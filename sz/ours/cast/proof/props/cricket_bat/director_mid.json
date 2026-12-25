@@ -1,45 +1,20 @@
 {
  "id": "cricket_bat",
  "stage": "mid",
- "round": 6,
- "sha": "1924dbb697a1cdb6",
- "verdict": "fix",
+ "round": 8,
+ "sha": "77a3ad2af1ade24a",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Ball hovers at bat toe and changes position during the taps",
-   "where": "2.7-3.5 s",
-   "fix": "Put the ball on the ground in one fixed spot with a contact shadow, or hold it in a hand until it is dropped."
-  },
-  {
-   "kind": "judge",
-   "what": "Ball not seen met by the bat face; it vanishes",
-   "where": "4.6-4.9 s",
-   "fix": "Show the ball in flight meeting the blade at 4.73 s and leaving the face; add a close-up still as proof."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a stroke.",
-   "where": "4.6-4.9 s (strip row 2 frame 12 to row 3 frame 13)",
-   "fix": "Show the ball in flight meeting the blade at contact, 4.73 s, with a still or a 12 fps crop at 4.6-4.85 s as proof. Then send it away off the face with no pop."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping.",
-   "where": "taps, about 2.7-3.5 s (strip row 2 frames 10-12; rough_views rows 2-3 middle)",
-   "fix": "Keep the ball resting on the ground in one fixed spot, or in the hand and then dropped, with a contact shadow. Do not leave it in front of the blade at knee height."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "c80328091ee7ca9b",
-  "sight": "5027",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "4222140b9e0de9b8",
+  "sight": "9706",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes on both. The boy in the red back-to-front cap, sky-blue tee and navy shorts reads at once as a boy batting. The bat reads as a cricket bat: long handle with ribbed red grip and blue binding, sloping shoulders, flat blade, taped toe. Carry, stance and backlift all read from the three angles. I saw no floating part, no hole and no bat through the body. Two things to watch. In the front backlift view (bottom right) the bat stands in front of the cap and the fists cover the mouth. In the stance views the red-yellow ball hangs at knee height on the blade face with no shadow, so it reads as floating.",
-   "2": "Yes. Both fists close round the handle, one stacked directly over the other with the handle showing above and below. The grip is in a right-hander's order (g02-g04, g06, g08). The carry (g01) is one fist on the handle with the rubber grip behind the hand and the bat trailing. I saw no clipping and no air gap in any view.",
-   "3": "Mostly, but not fully proven. The sequence reads as a cricket stroke: carry, stance, taps, flat backlift, big swing across the body and a follow-through with the bat up over the shoulder. But the ball is never seen met by the face. In the 4 fps strip the ball sits on the ground right of the foot (row 2, frames 10 and 12). In row 2 frame 11 it sits at the bat toe, so it jumps position within the taps. In row 3 frame 13, the first frame after contact at about 4.7 s, it is gone with the bat still across the hip. No frame shows ball and blade together, so I read it as a pop. In row 2 frame 9 (backlift) the bat tip meets the top of the stump and looks like it touches or clips it. I saw nothing passing through the body."
+   "1": "Yes. All three angles in rough_views.jpg read as a boy in a back-to-front red cap with a bat. The bat is a cricket bat: long handle with a ribbed red grip and blue binding, sloping shoulders, a flat scuffed face and a taped toe, with no lettering. Front, side and back views are consistent. Nothing floats, shows a hole or passes through the body. In the finish view the blade rises beside the head and the hands stay clear of the face.",
+   "2": "Yes in every view. Both gloves close round the handle, the left on top and the right directly under it with the blue binding showing below. Stance (2.4-3.2 s), tap, backlift (4.3 s), contact (4.73 s) and follow-through all read as a right-hander's order. The one-handed carry (1.8 s) has the right fist round the handle with the grip end and the blade both visible. No hand clips into the bat or leaves a gap.",
+   "3": "Yes. The strip reads as one cricket drive. It shows the carry (frames 20 and 54), the stance (82-112), the backlift (127-136), the bat coming down (139-141) and the ball met by the face at frame 142 HIT. After that the ball flies back to the right (143-145) and the bat swings through to a high finish (147-186). There is no pop, the ball and its trail stay in sight, and the bat never passes through the body or legs. Taste note only: the bat goes from low-left at frame 141 to vertical in front of the feet at frame 142, which is a big step for 1/30 s. It reads as speed at phone size, not as a fault."
   },
   "hands": {
    "g01": "ok",
@@ -53,54 +28,13 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "4.6-4.9 s (strip row 2 frame 12 to row 3 frame 13)",
-    "what": "The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a stroke.",
-    "fix": "Show the ball in flight meeting the blade at contact, 4.73 s, with a still or a 12 fps crop at 4.6-4.85 s as proof. Then send it away off the face with no pop."
-   },
-   {
-    "severity": "blocking",
-    "time": "taps, about 2.7-3.5 s (strip row 2 frames 10-12; rough_views rows 2-3 middle)",
-    "what": "The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping.",
-    "fix": "Keep the ball resting on the ground in one fixed spot, or in the hand and then dropped, with a contact shadow. Do not leave it in front of the blade at knee height."
-   },
-   {
     "severity": "note",
-    "time": "backlift, strip row 2 frame 9",
-    "what": "The bat tip meets the top of the stump and may clip it.",
-    "fix": "Check the clearance, or move the stump or the backlift line a few cm."
-   },
-   {
-    "severity": "note",
-    "time": "rough_views row 3 right",
-    "what": "In the front backlift view the bat stands in front of the cap and the fists cover the mouth. It reads as a tight crop, not a fault.",
-    "fix": "None needed."
+    "time": "4.70 s (frames 141-142)",
+    "what": "The bat travels a long arc in one frame just before contact, so the swing looks very fast.",
+    "fix": "Optional: add one in-between pose at frame 141.5 if a softer swing is wanted. No change is required."
    }
   ],
-  "fixes": [
-   {
-    "what": "Ball not seen met by the bat face; it vanishes",
-    "where": "4.6-4.9 s",
-    "fix": "Show the ball in flight meeting the blade at 4.73 s and leaving the face; add a close-up still as proof."
-   },
-   {
-    "what": "Ball hovers at bat toe and changes position during the taps",
-    "where": "2.7-3.5 s",
-    "fix": "Put the ball on the ground in one fixed spot with a contact shadow, or hold it in a hand until it is dropped."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a stroke.",
-    "where": "4.6-4.9 s (strip row 2 frame 12 to row 3 frame 13)",
-    "fix": "Show the ball in flight meeting the blade at contact, 4.73 s, with a still or a 12 fps crop at 4.6-4.85 s as proof. Then send it away off the face with no pop."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping.",
-    "where": "taps, about 2.7-3.5 s (strip row 2 frames 10-12; rough_views rows 2-3 middle)",
-    "fix": "Keep the ball resting on the ground in one fixed spot, or in the hand and then dropped, with a contact shadow. Do not leave it in front of the blade at knee height."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -148,6 +82,29 @@
    "fixes": [
     "Contact reads as a block, then a jump to a sideways sweep, with the ball never visibly struck",
     "The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hi"
+   ]
+  },
+  {
+   "round": 6,
+   "sha": "1924dbb697a1cdb6",
+   "verdict": "fix",
+   "fixes": [
+    "Ball hovers at bat toe and changes position during the taps",
+    "Ball not seen met by the bat face; it vanishes",
+    "The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a s",
+    "The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping."
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "d7ecc943d7a1eef5",
+   "verdict": "fix",
+   "fixes": [
+    "grip g08: a grip no real person would use",
+    "g08 grip is odd: the handle crosses the lower fist diagonally",
+    "The ball leaves left after contact and passes through the bat line",
+    "Just after contact the handle crosses the lower fist diagonally. The red grip shows in front of the palm, the fist axis does not match the handle, and the knob sticks out below the hand. It is a grip ",
+    "After contact the ball keeps moving left. At frame 143 it is left of the bat with its trail still pointing right, so it reads as passing through the bat. The facts say it flies back to the right."
    ]
   }
  ]

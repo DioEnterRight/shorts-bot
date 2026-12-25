@@ -16,3 +16,11 @@ moved to her right shoulder, bottle to her left hip. 3. From the side the hood r
 
 25 December, judge r5 (fix, the last round allowed): the braid lies on the front of her left shoulder, so the 3/4 view from behind does not show it. The five rounds are used: NOT ACCEPTED.
 She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start behind the ear and hang past the outline in every view from behind.
+
+## Second try (Dio's order of 26 December 2026: one new try, at most 5 rounds; the first five are kept in rounds_try1.json)
+Two braids instead of one, a parting in the middle: whichever way she turns, one hangs in sight.
+26 December, second try, judge r1 (fix): the braids started on the cheek and as lumps beside the head: they are painted under the head now and come out from behind the jaw. The white shoe showed its open top while it
+rolls off: teal shoes, whose inside is no pale ring.
+26 December, second try, judge r2 (final, fix): the hood on her back reached so far round her sides that a lighter patch showed in the three-quarter view: it is narrower now. The back of the head: no strand
+lines and no cream rim any more, solid hair with a short parting. Rough and mid are judged again, because her file changed.
+26 December, second try: rough, mid and final passed the strict judge, 2 of 5 fix rounds used. Accepted: she is in CAST_IN, group casual.

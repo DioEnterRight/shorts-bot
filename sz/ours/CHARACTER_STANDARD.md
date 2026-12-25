@@ -87,7 +87,7 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `rider` | parcel rider, **casual** | DRIVER_GREEN | square insulated bag on his back | blue windcheater, helmet with the visor up, jeans |
 | `banian_uncle` | older man on his balcony, **casual** | WORKER_BIG | thin green towel round his neck | ribbed vest, folded check lungi, glasses on his forehead |
 | `nightie_aunty` | the neighbour, **casual** | GRANNY | high bun with a yellow pencil through it | printed nightie, green dupatta, house keys |
-| `hoodie_girl` | college girl on a winter morning, **casual** | REPORTER | thick black braid | mustard hoodie, olive cargo trousers, laced sneakers, water bottle |
+| `hoodie_girl` | college girl on a winter morning, **casual** | REPORTER | two thick black braids | mustard hoodie, olive cargo trousers, teal laced sneakers, water bottle |
 | `barber` | the barber, **bazaar** | DRIVER_STACHE | grand rust moustache | plum apron over a striped shirt, comb and scissors in the pocket |
 | `halwai` | the sweet seller, **bazaar** | COOK | puffed striped cap | round teal kurta, checked gamcha over one shoulder |
 | `jugaadu` | the young man with a scheme for everything, **bazaar** | CYCLIST | cloud of curls | green zip jacket over a yellow tee, white laced shoes |

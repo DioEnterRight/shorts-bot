@@ -5,7 +5,7 @@
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
  ],
- "sha": "1924dbb697a1cdb6",
+ "sha": "77a3ad2af1ade24a",
  "grips": [
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g00.jpg",
@@ -53,14 +53,14 @@
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g06.jpg",
    "t": 4.83,
    "prop": "cricket bat",
-   "moment": "follow-through",
+   "moment": "just after the contact",
    "hands": "cricket_batter both hands"
   },
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g07.jpg",
    "t": 5.33,
    "prop": "cricket bat",
-   "moment": "just after the contact",
+   "moment": "follow-through",
    "hands": "cricket_batter both hands"
   }
  ]

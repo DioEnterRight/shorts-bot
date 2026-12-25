@@ -1,0 +1,56 @@
+{
+ "id": "hoodie_girl",
+ "stage": "mid",
+ "round": 2,
+ "sha": "539c9d8b049353fa",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "39c02260f93d4236",
+  "sight": "1145",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light her face, brown skin, gold studs, mustard hoodie, olive trousers and teal-laced sneakers all read. The bottle at her right hip reads too. At least one black braid with its teal tie hangs in sight in every frame, and both show in the last frame. The braids stay readable against the yellow hoodie. The dark braid end merges a little with the dark glove and bottle at the hip, but the outlines keep it legible. The teal sneakers are close in colour to the teal floor tiles (about 3-4 s) but their dark outline holds them. The front pocket and white drawstrings are only visible in the front view at the end, which is fine for side-on walking.",
+   "2": "Yes. At 1.1 s she reaches down and takes the key ring from the box. She carries it at hip height with a natural step (1.6-3.0 s). From about 3.0 s she lowers it onto the second box, and from 3.8 s it rests there. At 3.9 s she lets go and straightens up. The ring doesn't slide or pop, and it passes through nothing. At 3.0 s her sneaker sits right against the box's left edge (g03), so it might be touching the box. It reads as standing beside the box, so it is a note only.",
+   "3": "Yes. Both braids stay attached to the head and shoulders through the walk and swing a little with her. The hood lies flat on her back, as in the turnaround. Nothing detaches or floats."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.0 s",
+    "what": "The left sneaker sits close to the box's left edge and may touch it.",
+    "fix": "Optional: move the foot about 5 cm further out."
+   },
+   {
+    "severity": "note",
+    "time": "2-4 s",
+    "what": "The teal sneakers have low contrast against the teal floor tiles.",
+    "fix": "None needed. The outline keeps them readable."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c8302d0d41003cf6",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
