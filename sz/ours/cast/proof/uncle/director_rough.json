@@ -1,36 +1,36 @@
 {
  "id": "uncle",
  "stage": "rough",
- "round": 3,
- "sha": "d139135369c02a6b",
+ "round": 4,
+ "sha": "2b06f0b73d3eb63f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "d139135369c02a6b",
-  "sight": "1748",
+  "film_sha": "2be378819e2ecb66",
+  "sight": "5089",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "He belongs to the pack's cast. The head is the same round ball with a gloss highlight, the outline weight matches, and the limbs are thin black sticks. The body is a flat-colour bean with a ribbed knit, and the boots are brown lace-ups like the pack's. The face has the flat half-lidded eyes, brows and blush of the pack faces. Two small differences: his hands are skin-tone fists with white shirt cuffs, where the pack hands are dark mitts with coloured or white cuffs, and his face is wheat-toned where the pack faces are white. Both follow the facts (wheat skin, white shirt), so they are notes, not fixes.",
-   "2": "He reads as a middle-aged man on a winter morning from all three views. Front: bald crown with dark sides, square glasses, full moustache, green argyle sweater, maroon muffler end in front, key ring at the belt, pen in the pocket. Side: muffler end hangs at the front edge, the dark side hair shows, and the key ring sits at the hip. Back: dark hair band, muffler end hanging down the back, ribbed sweater. Grey trousers and brown shoes are present. Only the pen is small, and it shows in the front view only.",
-   "3": "Nothing floats or tears, and nothing crosses the outline. The muffler, the sweater hem and the belt stay on the body in the front, side and back views. The muffler end stays on its side between the front and back views. In the side view the near arm hangs in front of the belly and the cuff stays inside the silhouette. The key ring is visible in the front and 3/4 views and sits at the hip in profile, with no seam jump.",
-   "4": "Respectful. He is an ordinary man in everyday winter clothes. There is no caricature, no deity look, no brand, no lettering and no real emblem. The expressions in the faces strip are mild and human.",
-   "5": "All eight walk phases keep the feet planted, with the heel-toe stride on the ground and no sliding. The legs are stick legs that cross naturally, and in the side-on frames the knee bends forward. The sweater, muffler, belt and keys stay on the body in every phase. The arms swing opposite to the legs, and the hands stay at the sides with no clipping into the torso."
+   "1": "Yes, he belongs to the pack cast. He has the same round head with a glossy highlight, the same thick dark outline, thin stick arms and legs, and a flat-colour body blob with a rim light. His hands are drawn the same way, with a white cuff and a small fist or mitt, and the lace-up brown boots match the pack's boots. His half-lidded eyes and blush dots match the pack faces. The small differences all come from the brief: his skin hands, the bald crown, the square glasses and the moustache. The pack's older characters have darker mitts and he has skin-coloured hands with white cuffs, but the Cashier/Gent in the side-by-side has the same white cuffs, so this isn't a mismatch.",
+   "2": "Yes, he reads as the middle-aged uncle in all three views. Front: bald crown with dark side tufts, square glasses, full moustache, a maroon muffler with one end hanging down the chest, a bottle-green sweater with a clear argyle diamond front, a blue pen at the chest pocket, and a key ring on the belt over dark grey trousers. Side: the muffler end hangs at the front edge, the key ring shows at the hip, and the sweater and trousers read clearly. Back: a dark hair band under the bald crown, and the second muffler end hangs down the back with cream stripes. Nothing is missing. The shirt shows only as white cuffs because the muffler hides the collar.",
+   "3": "No. I see no floating or tearing in any view. The muffler stays on the shoulders and the chest in front, side and back. The hair band at the back and the side tufts stay inside the head outline. The sweater hem, belt and trousers hold together in every view. The muffler ends are clear of the arms. Nothing crosses the outline.",
+   "4": "Yes. He is an ordinary man of today in a plain winter outfit. There is no caricature, deity look, brand, lettering or real emblem. His expressions in the face strip are friendly and neutral, and nothing in them is mocking.",
+   "5": "Yes in all eight frames. In the top row (side-on) the feet alternate, the planted foot stays flat on the ground, and the swinging leg bends at the knee toward the walking direction. In the bottom row (front-on) the feet are planted. The muffler, the sweater with its argyle, the keys and the pen stay on the body in every frame, and the arms swing opposite the legs. The scissor crossings in the 2nd and 4th side frames are short, and the knees still bend forward."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "views",
-    "what": "His hands are skin-tone fists with white cuffs, where the pack hands are dark or white mitts with coloured cuffs. This follows the facts (white shirt, wheat skin).",
-    "fix": "None needed. If a stricter match to the pack is wanted, make the fist outline weight the same as the pack's."
+    "what": "The facts say brown shoes, but he wears brown lace-up boots, the same as the pack. This is taste and the colour matches.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
     "time": "views",
-    "what": "The pen in the pocket is tiny and shows only in the front view.",
-    "fix": "Optional: make it one pixel wider so it reads at phone size."
+    "what": "The trousers read as slate blue-grey in the light rather than dark grey, and the white shirt shows only at the cuffs. It is minor and not worth a rebuild.",
+    "fix": "Optional: darken the trousers a little."
    }
   ],
   "fixes": []
@@ -66,6 +66,12 @@
     "A black band spans the full width of the back of the head, outline to outline, and reads as a blindfold, visor or strap. The same hair is a hard black rectangle at the side in the 3/4 and side views, ",
     "The scarf's loose end flares out past the body outline and looks like a cape detached from the neck."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

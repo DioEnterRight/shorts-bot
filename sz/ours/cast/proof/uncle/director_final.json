@@ -1,66 +1,89 @@
 {
  "id": "uncle",
  "stage": "final",
- "round": 6,
- "sha": "339563e57fe2a731",
+ "round": 7,
+ "sha": "4094045035fe462b",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "The lower torso and trousers are see-through in the scene render",
-   "where": "final_scene.jpg, all three frames, trouser band under the sweater hem",
-   "fix": "Make the trouser and lower-torso layer opaque (alpha, depth and blend, draw order versus legs and floor), then re-render the scene frames."
+   "what": "Legs lost against the floor",
+   "where": "scene render, all three frames",
+   "fix": "Raise the contrast of the legs and boots against the tiles, and place the feet clear of the can."
+  },
+  {
+   "kind": "judge",
+   "what": "Transparent hips and trousers",
+   "where": "scene render, standing frames 1 and 3 and the mid-step frame 2",
+   "fix": "Make the body fill opaque, as in the turnaround and the pack cast."
   },
   {
    "kind": "judge:blocking",
-   "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
-   "where": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
-   "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+   "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+   "where": "final_scene frames 1 and 3",
+   "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
+   "where": "final_scene frames 1-3",
+   "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
   }
  ],
  "answer": {
-  "film_sha": "dc22d9470d82eec6",
-  "sight": "5382",
+  "film_sha": "89269490a7fefda0",
+  "sight": "5634",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "The uncle is on par with the pack cast in the side-by-side. He has the same thick outline, the same shading and the same face language. The argyle, the knit ribbing, the maroon muffler with one end in front and one behind, the key ring, the pen, the square glasses and the moustache are all there and read well. The back view has a dark side-hair band that matches the pack's back views. In the kitchen scene, though, the lower torso is weaker. In all three frames the trouser and hem area looks glassy: it is a darker, purple-grey translucent band, and the floor and the leg line show through it. In the side-by-side the same trousers are opaque grey. The pack characters have no see-through body. The sweater and scarf stay solid. The only soft parts allowed are the swinging leg and shoes in the middle frame, and the leg and boot behind the jar in the outer frames. The lower torso is not among those.",
-   "2": "Yes. At phone size the bald head with the dark side patch, the glasses, the moustache, the green sweater and the maroon scarf read at once. The key ring and the argyle are too small to read at phone size, but the green and maroon silhouette is enough to identify him.",
-   "3": "Yes, one fault. The trouser/hem area of the torso lets the background and the leg line show through in all three frames. It is most visible in the middle frame, where the leg line crosses it, and in the right frame, where the boots show through at the hem. I found no other edge faults, holes or flicker. The mid-step leg and shoes are soft, which is allowed. The hand on the jar handle sits in the right place, with no clipping and no gap."
+   "1": "In the side-by-side turnaround the uncle holds up well against the pack cast. The outline weight, the green argyle sweater, the maroon muffler with striped ends, the keys, the glasses and the moustache are all as detailed and charming as the pack. The weaker part is the scene render. In final_scene.jpg the lower body, below the sweater hem and over the trousers, is semi-transparent, so the tile lines and colours continue inside the outline. The pack characters are opaque. His legs are dark grey on teal and cream tiles and are barely visible, so he looks like a torso hovering above the can. In the first and last frames a boot is half hidden behind the can with no visible leg above it.",
+   "2": "Yes. At phone size the bald head with dark sides, the square glasses and moustache, the green sweater and the maroon scarf all read at once. The keys and the pen do not read at phone size. That is only a note, because the keys are the one strong trait. In the side-by-side they are readable.",
+   "3": "Yes. (a) In the scene frames the trouser and hip area is see-through, with the floor grid showing inside the outline. This is not motion blur, because it is in the standing frames 1 and 3 as well. (b) The torso looks glassy and tinted over the floor. (c) The legs are almost invisible against the tiles, and a boot pokes out behind the can in frames 1 and 3 with no leg joined to it. (d) In frame 2 the arm line crosses the body and the hand hangs from the hip. This is fine for holding a can."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
-    "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
-    "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+    "time": "final_scene frames 1-3",
+    "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
+    "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_scene frames 1 and 3",
+    "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+    "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
    },
    {
     "severity": "note",
-    "time": "final_scene.jpg, left and right frames",
-    "what": "The hand hangs on top of the jar's bail like a mitten. It reads as holding, with no gap or clipping.",
-    "fix": "None needed. Finger wrap would be extra polish."
-   },
-   {
-    "severity": "note",
-    "time": "final_phone.jpg",
-    "what": "The key ring and the argyle, the character's strong trait, are almost invisible at phone size in the walking pose, because the arm and jar cover the belt.",
-    "fix": "Optional: show the key ring on the near hip in the hero pose."
+    "time": "final_phone",
+    "what": "The keys on the belt and the pen in the pocket are very small at phone size.",
+    "fix": "Optionally make the key ring slightly larger or brighter. This is taste, not a fault."
    }
   ],
   "fixes": [
    {
-    "what": "The lower torso and trousers are see-through in the scene render",
-    "where": "final_scene.jpg, all three frames, trouser band under the sweater hem",
-    "fix": "Make the trouser and lower-torso layer opaque (alpha, depth and blend, draw order versus legs and floor), then re-render the scene frames."
+    "what": "Transparent hips and trousers",
+    "where": "scene render, standing frames 1 and 3 and the mid-step frame 2",
+    "fix": "Make the body fill opaque, as in the turnaround and the pack cast."
+   },
+   {
+    "what": "Legs lost against the floor",
+    "where": "scene render, all three frames",
+    "fix": "Raise the contrast of the legs and boots against the tiles, and place the feet clear of the can."
    },
    {
     "kind": "judge:blocking",
-    "what": "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body.",
-    "where": "final_scene.jpg, all 3 frames (lower torso, trouser band)",
-    "fix": "Make the lower-torso and trouser layer fully opaque in the scene render. Check the material's alpha, depth write and blend, and the draw order against the legs and the floor. Re-render and compare the trouser band with the side-by-side."
+    "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
+    "where": "final_scene frames 1-3",
+    "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+    "where": "final_scene frames 1 and 3",
+    "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
    }
   ]
  },
@@ -104,6 +127,15 @@
    "sha": "304688642a07811f",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "339563e57fe2a731",
+   "verdict": "fix",
+   "fixes": [
+    "The lower torso and trousers are see-through in the scene render",
+    "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body"
+   ]
   }
  ]
 }

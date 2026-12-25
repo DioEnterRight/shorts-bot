@@ -20,6 +20,37 @@
    "judge": "claude",
    "sha": "339563e57fe2a731",
    "director_round": 6
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "2b06f0b73d3eb63f",
+   "director_round": 4
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "4094045035fe462b",
+   "director_round": 5
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
+    "finding: The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4094045035fe462b",
+   "director_round": 7
   }
  ]
 }

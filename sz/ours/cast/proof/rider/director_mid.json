@@ -1,20 +1,20 @@
 {
  "id": "rider",
  "stage": "mid",
- "round": 1,
- "sha": "5eb043bc4b60c940",
+ "round": 2,
+ "sha": "1f5f7ea16d7c0d8f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b9598132f3c50ab2",
-  "sight": "2995",
+  "film_sha": "fa55d7cda4ce8a17",
+  "sight": "5262",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The graphite helmet with the pushed-up visor, the face with its blush and stubble, the blue windcheater with its reflective stripe and the dark boots all read against the cream and teal kitchen. The dark bag blends a little with the dark cabinet at the left edge in the first strip frame (0 to 0.3 s). That is a note, not a fault, because the bag's edge outline still separates it and he walks away from the cabinet. The pack's sheet shows no part lost in this light.",
-   "2": "Yes. He reaches the lamp on the box at about 1.1 s and lifts it by the handle. It hangs under the fist at about 1.6 s and swings a little as he walks, with no slide. At about 2.0 to 3.8 s he lowers it onto the far box, and it rests on the top. At 3.9 s he lets go with the fist still on the handle, and the free arm then drops to his side. Nothing passes through his body, and the lamp does not clip the box or the legs.",
-   "3": "Yes. The helmet stays seated on the head through the walk and the turn. The bag stays on his back in every frame, and its straps keep their place. He has no loose cloth or hair to detach."
+   "1": "Yes. In the strip the face (wheat skin, blush, heavy-lidded eyes) reads against the cream wall and yellow curtains. The graphite helmet with the light-blue visor pushed up stands out clearly. The bright blue windcheater with the white reflective stripe, the front zip and the cuffs read against the teal and cream tiles. The dark bag reads as a solid block on the back (rough_views shows its front-face detail). The dark legs and shoes hold up against the checker floor. Nothing is lost. Note: in the final front-facing frame (about 4.0 s) the bag's dark edges flank the face like long hair. This is only a note, since the last frame is meant to show the front.",
+   "2": "Yes. He stands at the left box, reaches down, and lifts the lamp by its handle at about 1.1-1.6 s. He walks it past his leg on the camera side. The lamp swings clear of the body and does not pass through the leg or the torso. He lowers it onto the right box at about 2.8-3.8 s and lets go at 3.9 s, then walks away with the lamp resting on the box. The lamp does not slide or pop, and it is not off the box when he releases it.",
+   "3": "Yes. The helmet stays on the head through the whole walk. The bag stays fixed to the back, with its straps and stripe in place. The jacket hem and cuffs follow the body. There is no loose hair, and no cloth or headwear detaches."
   },
   "hands": {
    "g00": "ok",
@@ -27,9 +27,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "0-0.3 s",
-    "what": "The dark bag merges slightly with the dark cabinet at the left edge in the first strip frame.",
-    "fix": "Optional: start him a few cm further from the cabinet."
+    "time": "about 4.0 s, final front frame",
+    "what": "The bag's dark side edges next to the face can read as long dark hair from the front.",
+    "fix": "Optional: narrow the bag slightly or add more shading between the bag and the head. No fix is required."
+   },
+   {
+    "severity": "note",
+    "time": "all grips",
+    "what": "The fist covers the top of the handle arc and rests on the cap. It is a simple hook-style grip with no gap and no clipping.",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -39,5 +45,12 @@
   "rough_views.jpg"
  ],
  "grips": 6,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "5eb043bc4b60c940",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

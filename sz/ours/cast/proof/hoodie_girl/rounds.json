@@ -13,6 +13,18 @@
    "judge": "claude",
    "sha": "2d68a123a607625e",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mouth, not a hood that is down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "008a4c3eed16ce9c",
+   "director_round": 2
   }
  ]
 }

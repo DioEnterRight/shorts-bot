@@ -1,66 +1,60 @@
 {
  "id": "rider",
  "stage": "final",
- "round": 1,
- "sha": "5eb043bc4b60c940",
+ "round": 2,
+ "sha": "1f5f7ea16d7c0d8f",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Bag is partly translucent (the bag is the model's one strong trait)",
-   "where": "the bag's lower part: back view lower right, kitchen scene frame 3, side/front left edge",
-   "fix": "Make the bag opaque and fix its draw order against the body card. Remove the bluish smear on the back face. Re-render the side-by-side and the scene."
+   "what": "Translucent lower half of the bag",
+   "where": "final_scene.jpg right frame",
+   "fix": "Render the bag opaque in all poses, then re-check all three frames."
   },
   {
    "kind": "judge:blocking",
-   "what": "The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the scene that lets the background through. A solid part has a see-through face, and this is not part of the design.",
-   "where": "back view; kitchen scene frame 3",
-   "fix": "Make the bag's material opaque (alpha 1, depth write on). Check the draw order against the body card so the jacket does not bleed through. Remove the smear or decal overlay on the lower right of the back face."
+   "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
+   "where": "final_scene.jpg right frame, bag lower half",
+   "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
   }
  ],
  "answer": {
-  "film_sha": "7342a5574871cd11",
-  "sight": "7539",
+  "film_sha": "bdfdc6161d926a81",
+  "sight": "7813",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Line weight, colour and charm match the pack cast. The helmet, the visor, the mic boom, the stubble, the blush and the reflective stripe are as detailed as the pack's. Two things are weaker. (a) The bag's lower part is not solid. The back view has a bluish smear at its lower right, and the jacket shows through at its left edge. In the kitchen scene's third frame the bag's bottom third is a translucent dark ghost with background lines behind it. Pack figures have no such effect. (b) The legs are thin dark-navy strokes with no visible jeans. The dark shoes are almost the same value as the legs and the floor shadow, so the feet read weakly. The pack's boots have lighter laces and highlights.",
-   "2": "Yes. The dark helmet with its light-blue visor, the bright blue jacket with the white stripe and the square black bag on the back all read in half a second at phone size. The face (heavy-lidded eyes, smile) is small under the helmet, but it still reads.",
-   "3": "Yes, one fault: the bag is partly see-through at its bottom or lower edge. It is visible in the back view (blue smear, jacket showing through) and in the third kitchen frame (ghosted bottom third). In the first kitchen frame the near leg and foot vanish behind the brown box, which is acceptable occlusion. In the second frame the shoe overlaps the canister cleanly. Nothing else flickers or has a hole."
+   "1": "Our rider is not weaker than the pack cast. The line weight and outline match. The colour is richer: blue jacket, white reflective stripe, dark helmet with a light-blue visor, wheat skin, blush, stubble and a mic boom. The bag, straps, zip and cuffs add detail the pack characters lack. The pack faces are white and the rider's are skin-toned, but the facts say wheat skin, so that is correct. Two weaker spots: (a) in the right frame of final_scene.jpg the lower part of the bag looks translucent (see finding); (b) the bag's reflective strip and the helmet's back stripe add stripes beyond the single one in the facts (note).",
+   "2": "Yes. On final_phone.jpg the helmet with its light-blue visor, the blue jacket with the white stripe, and the dark box on the back all read at once. The face is small but stays legible: sleepy eyes and a smirk. The bag is a big dark square, so it reads as a delivery rider in half a second. The jeans and shoes are weak at that size, but the silhouette carries it.",
+   "3": "One suspected fault: in the right frame of final_scene.jpg the bag's lower-left half looks see-through, with a lighter vertical ghost edge and the tile pattern faintly showing through. The facts say the bag is solid, and a bluish patch is only the arm's shadow. The middle frame has soft swinging legs and shoes, which is allowed. The left frame hides the legs behind the arm and can, and no hole shows there. The can handle sits in the hand with no clipping or gap. I see no flicker or edge fault elsewhere."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "back view; kitchen scene frame 3",
-    "what": "The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the scene that lets the background through. A solid part has a see-through face, and this is not part of the design.",
-    "fix": "Make the bag's material opaque (alpha 1, depth write on). Check the draw order against the body card so the jacket does not bleed through. Remove the smear or decal overlay on the lower right of the back face."
+    "time": "final_scene.jpg right frame, bag lower half",
+    "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
+    "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The jeans read as dark-navy stroke legs, and the dark shoes merge with the shadow. The facts name dark jeans and dark shoes, so this is within spec.",
-    "fix": "Optional: add a faint lighter sole or lace highlight to the shoes, like the pack's boots."
-   },
-   {
-    "severity": "note",
-    "time": "front/side",
-    "what": "The visor pushed up reads as a light-blue peak on the helmet. This matches the facts. Colours not sourced in the facts are [A].",
-    "fix": "None."
+    "time": "side_by_side back view / helmet",
+    "what": "The facts name one reflective stripe on the jacket. The helmet back and the bag also carry white stripes.",
+    "fix": "Optional: remove or dim the helmet and bag stripes so the single jacket stripe is the one. The facts do not source them either way."
    }
   ],
   "fixes": [
    {
-    "what": "Bag is partly translucent (the bag is the model's one strong trait)",
-    "where": "the bag's lower part: back view lower right, kitchen scene frame 3, side/front left edge",
-    "fix": "Make the bag opaque and fix its draw order against the body card. Remove the bluish smear on the back face. Re-render the side-by-side and the scene."
+    "what": "Translucent lower half of the bag",
+    "where": "final_scene.jpg right frame",
+    "fix": "Render the bag opaque in all poses, then re-check all three frames."
    },
    {
     "kind": "judge:blocking",
-    "what": "The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the scene that lets the background through. A solid part has a see-through face, and this is not part of the design.",
-    "where": "back view; kitchen scene frame 3",
-    "fix": "Make the bag's material opaque (alpha 1, depth write on). Check the draw order against the body card so the jacket does not bleed through. Remove the smear or decal overlay on the lower right of the back face."
+    "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
+    "where": "final_scene.jpg right frame, bag lower half",
+    "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
    }
   ]
  },
@@ -70,5 +64,15 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "5eb043bc4b60c940",
+   "verdict": "fix",
+   "fixes": [
+    "Bag is partly translucent (the bag is the model's one strong trait)",
+    "The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the"
+   ]
+  }
+ ]
 }

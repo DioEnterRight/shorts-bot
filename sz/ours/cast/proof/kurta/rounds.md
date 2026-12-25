@@ -11,3 +11,5 @@ bail poked through the front of the fist on 7 of 11 characters, found by the bui
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
 
 24 December, final (fix): the near-black churidar legs vanished on the floor lines: wine red now. The "ghosted" legs in the walking frame are the final settings' motion blur; the final's first question says so now (cast_lib.py).
+
+25 December, mid (fix): "the lamp disappears after the let-go". Looked at all twelve frames of the strip: the lamp stands on the box in every one. The mid is filmed again with the tiffin instead.

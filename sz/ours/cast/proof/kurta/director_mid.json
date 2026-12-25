@@ -1,20 +1,33 @@
 {
  "id": "kurta",
  "stage": "mid",
- "round": 5,
- "sha": "20231b4dc677f4bb",
- "verdict": "pass",
+ "round": 6,
+ "sha": "efa426d9a5c3a4c1",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The lamp vanishes after the release",
+   "where": "strip bottom row frames 10-11 (about 4 s onward)",
+   "fix": "After the let go, hold the lamp at its rest pose on the box for the rest of the clip. Do not set its visibility. Then re-render the strip and check that it is in every frame."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The handlamp disappears from the box after the let go (g05 at 3.9 s shows it standing on the box). It is missing for two strip frames while the hand is free, then it is back in the last frame. A viewer reads that as a prop popping.",
+   "where": "after 3.9 s, strip bottom row frames 10-11, back in frame 12",
+   "fix": "Keep the lamp's rest position on the box in ST.track after the release. Do not hide it or change its visibility. If the strip frames hide it behind the body or box, change the camera or the framing so it stays visible."
+  }
+ ],
  "answer": {
-  "film_sha": "411bdefe8f11c487",
-  "sight": "4869",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "744183beac4640c8",
+  "sight": "7636",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes. Black side-parted hair, almond skin, maroon bandhgala waistcoat, mustard kurta with the ivory zig-zag hem and slit, dark churidar legs and tan shoes all read against the cream wall and the teal and white floor. The face and hair stay clear at phone size. The waistcoat buttons and white handkerchief show in the front view (rough_views and the last strip frame). They are out of sight while he walks side-on, which is allowed. The maroon stays distinct from the pack's purple and navy cast.",
-   "2": "Yes. He reaches the lamp from the side and lifts it by the handle with the right hand. In the 4 fps strip, he carries it at hip height beside the leg and steps past the box while it swings slightly. The lamp lowers onto the box (about 2.0 to 3.8 s) and the hand opens at 3.9 s. There is no slide, no pop, and nothing passes through the body. The lamp rests flat on the box top.",
-   "3": "Yes. The kurta hem and slit follow the body on every step. The hair stays a clean cap with the side part. There is no headwear. The sleeve cuff stays on the wrist."
+   "1": "Yes, in the room's light the character reads. The face and almond skin hold against the cream wall and yellow curtains. The mustard kurta, the maroon waistcoat and the wine churidar legs stay separate from the teal and cream tiles. The tan shoes read. The black side-parted hair is clear against the curtain. In the last strip frame the waistcoat buttons and the white handkerchief show. The ivory hem embroidery on the kurta is visible only in rough_views.jpg and reads as a plain dark-outlined hem in the room strip. That is a note, because the walk is side-on.",
+   "2": "Mostly, but not all of it. The take, the carry and the set-down look right. The right hand hangs the lamp by its handle, the lamp swings a little with the stride, and the feet land with no slide. The lamp is lowered onto the box with the hand on the handle (g02 to g05, about 2.0 to 3.9 s). Nothing passes through the body. The fault is after the release. In the bottom row of the strip, frames 10 and 11 (about 4 s onward) show an empty box with no lamp, while the hand lifts away. Frame 12 shows the lamp on the box again. At g05 (3.9 s) the lamp was still standing on the box. A lamp that vanishes and returns after it is set down reads as a pop.",
+   "3": "Yes. The hair stays attached through the walk and the turn. The kurta hem and slits hang and swing with the body, with no tearing or detached cloth. The arm cuff stays on the wrist. There is no loose headwear, because the model has none."
   },
   "hands": {
    "g00": "ok",
@@ -26,19 +39,31 @@
   },
   "findings": [
    {
-    "severity": "note",
-    "time": "1.1-3.9 s",
-    "what": "The lamp handle arcs around the fist, which hangs from the top of the bail, the way a person holds a can by its handle. The lamp stays under the hand through take, carry, set-down and release, with no clipping and no gap.",
-    "fix": "none needed"
+    "severity": "blocking",
+    "time": "after 3.9 s, strip bottom row frames 10-11, back in frame 12",
+    "what": "The handlamp disappears from the box after the let go (g05 at 3.9 s shows it standing on the box). It is missing for two strip frames while the hand is free, then it is back in the last frame. A viewer reads that as a prop popping.",
+    "fix": "Keep the lamp's rest position on the box in ST.track after the release. Do not hide it or change its visibility. If the strip frames hide it behind the body or box, change the camera or the framing so it stays visible."
    },
    {
     "severity": "note",
-    "time": "strip, top row frame 5",
-    "what": "The kurta looks slightly translucent over the near leg. It reads as a light overlay and not as a hole.",
-    "fix": "optional polish only"
+    "time": "whole strip",
+    "what": "The ivory embroidered kurta hem from the facts is not readable in the room strip. It shows only in the rough_views front view.",
+    "fix": "None needed. It is a side-on walk, and the last frame shows the front."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "The lamp vanishes after the release",
+    "where": "strip bottom row frames 10-11 (about 4 s onward)",
+    "fix": "After the let go, hold the lamp at its rest pose on the box for the rest of the clip. Do not set its visibility. Then re-render the strip and check that it is in every frame."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The handlamp disappears from the box after the let go (g05 at 3.9 s shows it standing on the box). It is missing for two strip frames while the hand is free, then it is back in the last frame. A viewer reads that as a prop popping.",
+    "where": "after 3.9 s, strip bottom row frames 10-11, back in frame 12",
+    "fix": "Keep the lamp's rest position on the box in ST.track after the release. Do not hide it or change its visibility. If the strip frames hide it behind the body or box, change the camera or the framing so it stays visible."
+   }
+  ]
  },
  "files": [
   "mid_strip.jpg",
@@ -77,6 +102,12 @@
   {
    "round": 4,
    "sha": "8be887a6e7bd7168",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "20231b4dc677f4bb",
    "verdict": "pass",
    "fixes": []
   }

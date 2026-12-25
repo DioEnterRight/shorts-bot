@@ -1,36 +1,42 @@
 {
  "id": "rider",
  "stage": "rough",
- "round": 1,
- "sha": "00b8f326ace22d2c",
+ "round": 2,
+ "sha": "4c7f9b7e739389bd",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2a4d9ad6ba1c99d0",
-  "sight": "5415",
+  "film_sha": "4f2e2525a7fb4655",
+  "sight": "9710",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, same cast. The rider has the same round head, heavy-lidded flat eyes, blush cheeks and thick ink outline as the pack characters. The limbs are thin stick lines, the hands are mitten fists with a coloured cuff, and the flat colour blocks and corduroy-line hem match the pack. The differences are intended: the helmet and bag make him larger, and his skin is tan where several pack faces are white. His bare hands are a lighter peach than his face, a small mismatch. The boot style matches the pack's laced boots.",
-   "2": "Yes, in all three views. The front shows a graphite helmet with the visor up, stubble, a bright blue windcheater with a front zip, a white reflective stripe, two bag straps, dark jeans and dark shoes. The side shows the big square bag on his back and the straps. The back shows the helmet with a stripe and the bag with its flap and pocket. Not in the facts: the mic boom by the mouth, and the stripe on the helmet back. Both are notes. The stubble reads as freckles in the face strip, but it is light and acceptable.",
-   "3": "No. Nothing floats, tears or crosses the outline. The helmet shell, visor, bag and straps stay the same across the front, 3/4 and side views. In the back 3/4 view the bag shows as two boxes, which reads as its side panel. In walk phase 1 the far hand is a small fist at the hip edge, partly tucked behind the body. That is minor.",
-   "4": "Yes. He is an ordinary young delivery rider with a relaxed look. There is no brand, no lettering, no company colour and no emblem. The caricature level matches the pack.",
-   "5": "Mostly yes. The feet are planted with a visible heel and toe in every phase, and the knees bend gently forward. The costume stays on the body in all eight phases. The bag, straps and helmet do not shift. In phases 2, 4 and 6 the back leg crosses the standing leg and the trailing foot is raised, so the pose reads a little scissored. It is acceptable at phone size."
+   "1": "Yes, he is the same cast as the pack characters. He has the same ball head, thick ink outline, thin stick arms and legs, flat colour areas, mitten fists with cuffs, and small boots. Differences are all as the facts intend: wheat skin with cheek blush and stubble where the pack heads are white, a helmet wider than the pack's caps, and a big bag that no pack character has. The lacing on the shoes is the same.",
+   "2": "Yes, from all three views. The front shows the graphite helmet with the pale-blue visor pushed up, the blue windcheater with one white stripe, a front zip, two dark bag straps, dark jeans and dark shoes, and a square bag edge behind each shoulder. The side shows the bag as a box on his back and the strap over his chest. The back shows the square bag with a flap and handle panel, and the helmet. Nothing is missing. He reads as a parcel rider.",
+   "3": "No tears or floating parts in any view. The bag, straps and helmet stay attached in the front, 3/4, side, back and walk views. In the walk strip the far hand sits low and half-hidden behind the hip in top-row frames 1 and 3. That is the normal puppet far arm, not a fault. Nothing jumps between the views.",
+   "4": "Yes. He is an ordinary young delivery rider with a relaxed face and no caricature or deity look. There is no brand, no lettering and no company colours. The reflective stripe is plain white.",
+   "5": "Yes. The feet are planted in all eight phases, with boots flat or lifting in a normal stride. The legs bend as stick curves toward the front, and the legs cross in the passing phases. The jacket, bag, straps and helmet stay on the body throughout. In bottom-row frames 1 and 4 a fist overlaps the thigh, which is only a pose note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "walk 2, 4, 6",
-    "what": "The legs cross at the ankles in the passing phases, which reads slightly scissored.",
-    "fix": "Optional polish: widen the passing pose a little."
+    "time": "views, faces, walk",
+    "what": "A thin headset boom runs from the helmet to the chin. The facts do not name it.",
+    "fix": "Keep it or drop it. It is unsourced, so it is not required."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The mic boom and the helmet-back stripe are not in the facts. The hands are lighter than the face.",
-    "fix": "Optional: keep them as flavour, or remove the boom, and match the hand tone to the face."
+    "time": "back view",
+    "what": "A white stripe runs across the helmet's back. The facts give one reflective stripe, on the windcheater.",
+    "fix": "Optional: drop it so the only stripe is the one on the jacket."
+   },
+   {
+    "severity": "note",
+    "time": "walk strip, bottom row frames 1 and 4",
+    "what": "A hand rests on or crosses in front of the thigh in the near-front walk phases.",
+    "fix": "Optional: swing the hands a little further from the legs."
    }
   ],
   "fixes": []
@@ -42,5 +48,12 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "00b8f326ace22d2c",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

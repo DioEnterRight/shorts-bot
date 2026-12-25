@@ -29,6 +29,36 @@
    "judge": "claude",
    "sha": "5eb043bc4b60c940",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "4c7f9b7e739389bd",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1f5f7ea16d7c0d8f",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1f5f7ea16d7c0d8f",
+   "director_round": 2
   }
  ]
 }

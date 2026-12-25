@@ -1,134 +1,45 @@
 {
  "id": "banian_uncle",
  "stage": "rough",
- "round": 2,
- "sha": "5df6ec09cfb50d10",
- "verdict": "fix",
+ "round": 3,
+ "sha": "df57f1545349f40b",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Skin patch on the back of the head",
-   "where": "back view",
-   "fix": "Cover the crown and nape with grey hair; keep the receding hairline at the temples on the front only."
-  },
-  {
-   "kind": "judge",
-   "what": "Towel is a stiff slab off the shoulder",
-   "where": "front, 3/4 and front walk views",
-   "fix": "Drape it over the left shoulder and hang it on the body outline, with fringe at the hem."
-  },
-  {
-   "kind": "judge",
-   "what": "Towel missing in profile and side walk",
-   "where": "side view; side walk frames",
-   "fix": "Draw the towel as a shoulder drape with front and back drops, visible in profile."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bald crown.",
-   "where": "back view (views strip, figures 4 and 5; side-by-side, right)",
-   "fix": "Cover the back of the head fully with grey hair. Keep the receding look to the temples on the front. Remove the crown skin patch."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
-   "where": "front, 3/4 and front-walk views",
-   "fix": "Lay it over the shoulder point and let it hang down the chest and back, inside or on the outline, with the fringe at the hem. Make it a little narrower and let it follow the body."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side.",
-   "where": "side view; walk frames 1-4 (top row)",
-   "fix": "Make the towel a drape over the left shoulder with a front drop and a back drop. Keep it visible in profile as a hanging strip on the chest or back side."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "3c07ccdc92fbe9d6",
-  "sight": "2260",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "8573ebae9a49910c",
+  "sight": "9914",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly the same cast. The head size, thick ink outline, stick limbs, egg body, flat colour areas and ankle boots match the pack. Three differences: (a) his hands are bare skin-coloured mitts with no cuff, while the pack's hands are dark or coloured gloves with a coloured cuff (acceptable for a bare-armed man). (b) His brown ankle boots with a heel read as boots, not the slip-on shoes in the facts. (c) The back of his head has a large skin oval that no pack character has.",
-   "2": "Front and 3/4 views: yes. Vest, blue check lungi with a knot, glasses on the forehead, grey hair, stubble, smile and green towel all read. Side view: no. The green towel, the one strong trait, is missing in the side view and in all four side-walk frames, so he reads as a man in a vest and lungi with no towel. Back view: the towel is on the picture's left (his left), which is correct. But the big skin patch on top of the head reads as a bald spot, and the facts say only that the hair goes back at the temples. The lungi 'folded once' shows as a dark diagonal flap in front. From behind it becomes a square patch that reads like a pocket.",
-   "3": "Towel: in the front and 3/4 views it is a stiff upright green slab standing off the shoulder beside the head, outside the body outline. It reads as a backpack strap or cape, not a towel draped over the shoulder, and it has no front drop. It vanishes in profile, so it does not wrap the shoulder. Back view: the hair has a skin oval on the crown and skin at the nape, which looks like a hole in the hair. The 3/4 view has a tan lump (the bare shoulder) merging with the head outline. The vest, lungi and glasses stay on the body in every view, and glasses sit on the forehead in every view.",
-   "4": "Respectful. He is an ordinary older man of today with a warm face. There is no caricature, deity look, brand, lettering or emblem. The half-lidded eyes read slightly smug or sleepy rather than warm, but that is the pack's own eye style, so it is a note only.",
-   "5": "Feet are planted and the boots sit on the ground shadow in all eight frames. The knees barely bend: the legs are near-straight sticks that cross at the knee in side frames 2 and 4, so there is no clear forward knee bend. The vest and lungi stay on the body in all eight frames. The towel stays on in the four front frames but is absent in the four side frames. The hands often end up clasped at the lungi or groin height. In the bottom-row frames 1 and 4 the arm lines cross over the body, which reads awkwardly."
+   "1": "Same cast. The head is the same round shape with the same thick ink outline, the stick limbs match, the body is the same wide pear as WORKER_BIG with flat colour, and the half-lidded eyes are the pack's. Three small differences. The face is a little busier than most of the pack: cheek whisker ticks, grey brow lines and blush. The hands are larger tan mitts with no coloured cuff, where the pack hands are small and cuffed. The shoes are ankle boots with a heel, like the pack's, not slip-ons.",
+   "2": "Yes, from all three views. Front: grey hair with the temples swept back, glasses pushed up on the forehead, stubble, a warm smile, a green towel with both ends hanging on the chest, a ribbed white vest and a blue check lungi with a knot at the waist. Side: the towel ends hang on the chest and the vest and lungi read clearly. Back: grey hair, the towel at the neck, the vest and the check lungi. In the back views the towel is only a thin green band at the neck, which is acceptable.",
+   "3": "Nothing floats, tears or crosses the outline. The only oddity is a dark rectangular flap at the lower back of the lungi in the back views. It reads as a cloth fold or patch, not a hole, and it is consistent between the two back views. The lungi knot and the towel stay on the body in the front, side and walk views. The glasses stay on the forehead and the hair stays in place in every view.",
+   "4": "Yes. He is an ordinary older man in everyday home clothes, with a warm face, no caricature, no deity look, no brand, no lettering and no emblem.",
+   "5": "All eight walk frames keep the costume on the body: towel, vest, lungi knot and glasses do not move. Feet are on the ground line in the side-view frames, and the passing frames show the back foot lifted and the legs crossing. The legs are plain stick lines, so knee bend is only suggested, but there is a clear forward step. In the front-facing frames (bottom row) the hands cross over the lungi in frames 1 and 4. They overlap each other but do not clip into the body."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "side view; walk frames 1-4 (top row)",
-    "what": "The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side.",
-    "fix": "Make the towel a drape over the left shoulder with a front drop and a back drop. Keep it visible in profile as a hanging strip on the chest or back side."
-   },
-   {
-    "severity": "blocking",
-    "time": "front, 3/4 and front-walk views",
-    "what": "The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
-    "fix": "Lay it over the shoulder point and let it hang down the chest and back, inside or on the outline, with the fringe at the hem. Make it a little narrower and let it follow the body."
-   },
-   {
-    "severity": "blocking",
-    "time": "back view (views strip, figures 4 and 5; side-by-side, right)",
-    "what": "A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bald crown.",
-    "fix": "Cover the back of the head fully with grey hair. Keep the receding look to the temples on the front. Remove the crown skin patch."
+    "severity": "note",
+    "time": "back views",
+    "what": "The dark rectangular flap on the lower back of the lungi could read as a patch. It is likely the folded cloth.",
+    "fix": "Optional: make it a clearer fold with a lighter edge, or remove it."
    },
    {
     "severity": "note",
-    "time": "back view lungi",
-    "what": "The fold shows as a square patch that reads like a pocket.",
-    "fix": "Optionally draw it as a diagonal fold edge, as on the front."
+    "time": "side view and walk",
+    "what": "The hands are big, uncuffed tan mitts. In the side view the hand hanging at the thigh looks like an oven mitt next to the pack's small cuffed hands.",
+    "fix": "Optional: shrink the hands slightly, to match the pack."
    },
    {
     "severity": "note",
     "time": "all views",
-    "what": "The brown ankle boots read as boots, not slip-on shoes.",
-    "fix": "Optionally lower the shaft and drop the heel."
-   },
-   {
-    "severity": "note",
-    "time": "walk",
-    "what": "The knees barely bend and the legs cross in side frames 2 and 4.",
-    "fix": "Optionally add a clearer forward knee bend and a wider stride."
+    "what": "The shoes look like ankle boots, not slip-ons. The facts do not mark this as a requirement.",
+    "fix": "Optional: lower the shoe cuff."
    }
   ],
-  "fixes": [
-   {
-    "what": "Towel missing in profile and side walk",
-    "where": "side view; side walk frames",
-    "fix": "Draw the towel as a shoulder drape with front and back drops, visible in profile."
-   },
-   {
-    "what": "Towel is a stiff slab off the shoulder",
-    "where": "front, 3/4 and front walk views",
-    "fix": "Drape it over the left shoulder and hang it on the body outline, with fringe at the hem."
-   },
-   {
-    "what": "Skin patch on the back of the head",
-    "where": "back view",
-    "fix": "Cover the crown and nape with grey hair; keep the receding hairline at the temples on the front only."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side.",
-    "where": "side view; walk frames 1-4 (top row)",
-    "fix": "Make the towel a drape over the left shoulder with a front drop and a back drop. Keep it visible in profile as a hanging strip on the chest or back side."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
-    "where": "front, 3/4 and front-walk views",
-    "fix": "Lay it over the shoulder point and let it hang down the chest and back, inside or on the outline, with the fringe at the hem. Make it a little narrower and let it follow the body."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bald crown.",
-    "where": "back view (views strip, figures 4 and 5; side-by-side, right)",
-    "fix": "Cover the back of the head fully with grey hair. Keep the receding look to the temples on the front. Remove the crown skin patch."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -147,6 +58,19 @@
     "Towel drawn as a black slab in the side walk",
     "The towel is on the viewer's right, which is his right shoulder. In the front, 3/4 and back-3/4 views it is on his left. The towel jumps shoulder between views.",
     "In the side walk the towel renders as a solid black slab behind the shoulder, with no green fill. It reads as a render fault."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "5df6ec09cfb50d10",
+   "verdict": "fix",
+   "fixes": [
+    "Skin patch on the back of the head",
+    "Towel is a stiff slab off the shoulder",
+    "Towel missing in profile and side walk",
+    "A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bal",
+    "The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
+    "The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side."
    ]
   }
  ]

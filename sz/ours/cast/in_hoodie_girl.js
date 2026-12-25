@@ -9,12 +9,16 @@ const at = (B, lat, dep, v) => [B.bx(v) + B.W * (lat * B.X(HP) + dep * B.X(0)), 
 const hull = P => { const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const z of q) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], z) <= 0) h.pop(); h.push(z); } h.pop(); return h; }; return half(p).concat(half(p.slice().reverse())); };
 // the hood lying flat on her back: a collapsed pouch that starts at the collar, in the body's space
 function hood(c, B, under) {
-  const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j < 14; j++) { const e = -HP + PI * i / 8, a = j / 14 * PI * 2; const low = Math.max(0, -Math.sin(e)); P.push(at(B, (.86 - .12 * low) * Math.cos(e) * Math.sin(a), -.84 + .3 * Math.cos(e) * Math.cos(a), .82 + .17 * Math.sin(e))); }
+  const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j < 14; j++) { const e = -HP + PI * i / 8, a = j / 14 * PI * 2; const low = Math.max(0, -Math.sin(e)); P.push(at(B, (.64 - .1 * low) * Math.cos(e) * Math.sin(a), -.86 + .2 * Math.cos(e) * Math.cos(a), .83 + .15 * Math.sin(e))); }
   const H = hull(P), path = () => { c.beginPath(); H.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
   const rim = d => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - d * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
   c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; if (under) c.globalCompositeOperation = 'destination-over';
   if (under) { path(); c.lineWidth = B.wOut * 1.15; c.strokeStyle = OUT; c.stroke(); rim(.2); c.lineWidth = .016; c.strokeStyle = C.md; c.stroke(); path(); c.fillStyle = C.m; c.fill(); }   // (behind: the stroke first, then the fill goes under it)
-  else { path(); c.lineWidth = B.wOut * 2.2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); rim(.17); for (let i = 12; i >= 0; i--) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - .03 * (1 - u * u)); c.lineTo(q[0], q[1]); } c.closePath(); c.fillStyle = C.mi; c.fill(); c.lineWidth = .014; c.strokeStyle = OUT; c.stroke(); rim(.23); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); }
+  else {   // a folded pouch that hangs from the collar: closed, its mouth only a dark fold under a rolled rim, two creases below it
+    const fold = (v, dip, w) => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, w * u, -1.06 + .1 * u * u, v - dip * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
+    path(); c.lineWidth = B.wOut * 2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); c.save(); path(); c.clip();
+    fold(.93, .07, .6); c.lineWidth = .034; c.strokeStyle = C.mi; c.stroke(); fold(.955, .07, .6); c.lineWidth = .012; c.strokeStyle = C.md; c.stroke();
+    fold(.84, .06, .44); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); fold(.77, .04, .28); c.stroke(); c.restore(); }
   c.restore();
 }
 // the braid over her left shoulder: plaits along a line in the body's space, from behind the ear down the front

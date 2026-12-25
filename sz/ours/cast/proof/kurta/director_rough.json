@@ -1,42 +1,37 @@
 {
  "id": "kurta",
  "stage": "rough",
- "round": 3,
- "sha": "c1ecea051ee44392",
+ "round": 4,
+ "sha": "8bc6d3a4804d8b0f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c1ecea051ee44392",
-  "sight": "4171",
+  "film_sha": "e2b078ee1803b1e7",
+  "sight": "7001",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast: round head with the thick black outline, stick limbs, the same capsule body, mitten hands with a cuff, and boots of the same shape and tan tone as the pack's ENGINEER. Differences are intended. The skin is almond where the pack heads are white. The legs are dark maroon, not black. The hair is wider, with side lobes that sit like earmuffs. The pack hair sits closer to the skull.",
-   "2": "Yes in every view. From the front: mustard kurta with a zigzag embroidered hem, a maroon buttoned waistcoat, dark legs and tan shoes. From the side: the parted fringe, the slit and the legs. From the back: the waistcoat seam and a plain black head. The handkerchief, which the facts call the one strong trait, is only a small white shape on the left chest. At phone size it reads as a badge or tag. The two-tone body (maroon over mustard) also reads a little like a dress. The kurta sleeves are not drawn, so the arms are plain sticks with a mustard cuff.",
-   "3": "Nothing floats, tears or crosses the outline in any view. The side slit shows as a dark triangle in the walk frames and stays on the body. The waistcoat buttons stay on the front edge in the three-quarter views. The hair looks the same in all views. No jumps between views.",
-   "4": "Respectful: an ordinary young man, a calm half-lidded face, no caricature, no deity look, no lettering and no brand. The white plus-sign pattern on the kurta is not in the facts. It is small and reads as fabric, but it could be read as crosses.",
-   "5": "Feet are planted and alternate correctly in all eight phases, with the rear heel lifting on the push-off and no sliding. Knees bend forward, though the churidar legs are thin and the hem hides the upper thigh, so the bend is only seen below it. The kurta, slit, waistcoat and hair stay on the body in all eight. In top frames 1 and 3 the swinging hand sits just outside the hem. It is attached by its arm line and reads fine."
+   "1": "Yes. The head is the same round shape with the same thick ink outline, heavy-lidded eyes, blush and small smile. The body is the same rounded barrel with the same stick arms, mitten hands and chunky boots. The colour areas are flat with the same fine texture, and the shadow matches. Two differences are intended by the facts: the skin is almond rather than white, and the legs are wine-red churidar instead of black sticks. Both read as part of the same cast.",
+   "2": "Yes, from every side. The front shows a maroon buttoned waistcoat with a white handkerchief over a mustard knee-length kurta. The hem has ivory zigzag embroidery and the side slits show wine-red underneath (clearest in the walk frames). The legs are wine-red, the shoes tan and the hair side-parted black. The side view shows the part and the slit. The back view is plain maroon over mustard, which is correct. The handkerchief is small and looks a bit like a pennant, but it sits at the chest pocket. The welt pocket is not clearly visible.",
+   "3": "Nothing floats, tears or crosses the outline in any view. The hair stays on the head in front, side and back. The back view is a solid black cap with no hairline, which is acceptable. The slit wedge and the hem stay inside the body outline in the 3/4 and walk views. The waistcoat/kurta split sits at the same height in all five views.",
+   "3b": "No jumps between views.",
+   "4": "Yes. He is an ordinary young man in everyday kurta-pyjama with a waistcoat. There is no caricature, deity look, lettering, brand or real emblem. The hem embroidery is a generic zigzag.",
+   "5": "Yes, in all eight frames. The feet are planted or lift in a normal step cycle, and the legs swing with a slight forward knee bend. The kurta, slits, hem and waistcoat stay on the body, and the arms swing opposite to the legs. The knee bend is subtle because the legs are thin sticks, which matches the pack."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "front view",
-    "what": "The handkerchief is the one strong trait but reads as a white badge or tag, not a folded handkerchief.",
-    "fix": "Optional: show a pointed fold, or a slightly larger white square with a visible fold line, in the welt pocket."
+    "what": "The white handkerchief is small and reads somewhat like a badge. The welt pocket is barely visible.",
+    "fix": "Optional: make the handkerchief a little larger with a visible folded peak, and add a thin welt line under it."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The hair has side lobes that read as earmuffs or headphones, wider than the pack's ENGINEER hair.",
-    "fix": "Optional: bring the hair closer to the skull at the temples and keep the side part."
-   },
-   {
-    "severity": "note",
-    "time": "front and side",
-    "what": "The white plus-sign pattern on the kurta is not in the facts [A]. The churidar has no ankle gathers, and the legs are maroon sticks.",
-    "fix": "Optional: use a plain fabric or a tone-on-tone texture, and add small ankle wrinkles to the churidar."
+    "time": "back view",
+    "what": "The hair is a plain black blob with no part or hairline.",
+    "fix": "Optional: none needed. It matches the pack's back-of-head style."
    }
   ],
   "fixes": []
@@ -58,6 +53,12 @@
   {
    "round": 2,
    "sha": "cd960010e3a371e5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "c1ecea051ee44392",
    "verdict": "pass",
    "fixes": []
   }

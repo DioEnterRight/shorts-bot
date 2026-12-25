@@ -6,6 +6,7 @@ sz/ours/cast/proof/<id>/. A sibling of model_lib.py for the cast of sz/ours/cast
     python sz/ours/tools/cast_lib.py rough <id>             five views, the pack character it was copied from beside it at three angles, eight walk phases, six faces
     python sz/ours/tools/cast_lib.py mid <id> [--prop p]    the cast fixture (takes the prop, walks with it, sets it down) under stagecheck, every grip crop, a strip
     python sz/ours/tools/cast_lib.py final <id> [--prop p]  full final settings: three angles next to the pack character, the fixture in its light, phone size
+    python sz/ours/tools/cast_lib.py opaque <id> [--prop p] is the figure solid at the final scene's moments? (measured, opaque_check.mjs) -> opaque.json, told to the judge
     python sz/ours/tools/cast_lib.py judge <id> <stage>     the director's judge (pipeline.director.judge) on that stage's images -> director_<stage>.json
     python sz/ours/tools/cast_lib.py prop <p> [--who id]    a hand prop of cast/in_props.js on the same fixture, with its own judge call -> cast/proof/props/<p>/
     python sz/ours/tools/cast_lib.py status                 every character and prop: rounds, verdict per stage, whether the final verdict is on the current files
@@ -221,6 +222,20 @@ def final(cid: str, prop: str) -> None:
     tile([[(st[0], (0, 0, 1, 1), 202), (st[1], (0, 0, 1, 1), 202), (st[2], (0, 0, 1, 1), 202)]], pf / "final_phone.jpg", 92)
 
 
+def opaque(cid: str, prop: str) -> bool:
+    """tools/opaque_check.mjs at the final scene's moments -> opaque.json: is the drawn figure solid? Measured, because sun, beams and shadows on pale cloth look like glass."""
+    bench(GRIP)
+    out = WS / "qc" / GRIP / f"{cid}_{prop}_opaque.json"
+    out.unlink(missing_ok=True)
+    _, log = run("node", "../ours/tools/opaque_check.mjs", f"episodes/{GRIP}/index.html", "--q", f"s=1&nocap=1&who={cid}&prop={prop}", "--t", "1.70,2.50,3.95", "--json", out.relative_to(WS).as_posix())
+    print(log.strip()[-600:])
+    if not out.exists():
+        raise SystemExit(f"{cid}: opaque_check wrote no result")
+    data = {"sha": files_sha(cid, "final"), "prop": prop, **json.loads(out.read_text(encoding="utf-8"))}
+    (PROOF / cid / "opaque.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    return data["ok"]
+
+
 def pack_reference() -> Path:
     """The pack's own cast rendered by the same rig, light and camera: the judge's style reference (never a reference reel)."""
     out = PROOF / "pack_cast.jpg"
@@ -260,6 +275,10 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
         seen.update(Path(f).read_bytes())
     ask = [*(questions or QUESTIONS[stage])]
     ask[0] = FINDINGS_RULE + ask[0]
+    solid = director.load_json(pf / "opaque.json") or {}
+    if stage == "final" and questions is None and solid.get("sha") == sha:   # a measured fact, good or bad, only for the bytes it was measured on
+        ask[2] += (" (Measured on these moments by tools/opaque_check.mjs, the room behind the figure painted in two different colours: "
+                   + ("nothing inside the outline changed, the figure is solid, so a lighter or darker patch on it is sun or shadow.)" if solid["ok"] else "the room's colour DID show inside the outline: a see-through part is a real fault here.)"))
     packet = {"episode": cid, "step": "model", "stage": stage, "film_sha": seen.hexdigest()[:16], "files": files, "grips": grip_rows, "style_refs": [str(pack_reference().resolve())], "needs": None,
               "lines": [{"id": "facts", "text": text or facts(cid), "note": "what this is meant to be; the style reference image is the pack's own cast in the same light"}],
               "questions": ask, "machine": {"verdict": machine["verdict"], "fixes": rows}}
@@ -335,6 +354,9 @@ def main(argv: list[str]) -> int:
     if len(a) == 2 and a[0] == "mid":
         lint([])
         return 0 if mid(a[1], held) else 1
+    if len(a) == 2 and a[0] == "opaque":
+        lint([])
+        return 0 if opaque(a[1], held) else 1
     if len(a) == 2 and a[0] == "final":
         lint([]), final(a[1], held)
         return 0
