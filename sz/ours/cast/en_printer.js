@@ -1,7 +1,7 @@
 // cast/en_printer.js (Cons & Coins): US PRINTER, the printer of a flour mill in the USA in 1938 [pack STOKER].
 // A square hat folded from plain paper, as pressmen wore, dark grey hair and a moustache, a rust red shirt, a long cream bib apron with stains of red, blue and green ink, a streak of blue ink on his cheek, dark trousers and work shoes. No lettering.
 import { STOKER } from './costumes.js';
-import { OUT, TAU, PRINT, LWH, cheeks, nape, bare } from './en_kit.js';
+import { OUT, TAU, PI, PRINT, LWH, cheeks, nape, bare } from './en_kit.js';
 const P = { s: '#a8502e', sd: '#6e2f18', a: '#ecdfc4', ad: '#a8987a', h: '#4a4440' };
 export const US_PRINTER = bare({ ...STOKER, name: 'us_printer', from: 'stoker', base: P.s, hairCol: P.h, brow: '#3a3430', bodyW: 1.34, top: .8, flare: 1.08, capShade: undefined,
   hair(Hd) { Hd.side(-1, -.25, .7, .18, P.h); Hd.side(1, -.25, .7, .18, P.h); nape(Hd, P.h, -.25); },
@@ -9,6 +9,6 @@ export const US_PRINTER = bare({ ...STOKER, name: 'us_printer', from: 'stoker', 
     c.beginPath(); c.moveTo(-.96, .62); c.quadraticCurveTo(0, .88, .96, .62); c.lineWidth = .035; c.strokeStyle = '#b9ae98'; c.stroke(); c.beginPath(); c.moveTo(fx - .3, .84); c.lineTo(fx + .1, 1.28); c.stroke(); for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-.55 + fx, 1.2 - i * .06); c.lineTo(-.1 + fx - i * .06, 1.2 - i * .06); c.lineWidth = .016; c.strokeStyle = '#a49a86'; c.stroke(); } }); },
   face(c) { cheeks(c, .3); c.beginPath(); c.ellipse(.58, -.42, .11, .05, -.5, 0, TAU); c.fillStyle = 'rgba(61,111,176,.75)'; c.fill();   // a streak of blue ink
     c.beginPath(); c.moveTo(-.34, -.36); c.quadraticCurveTo(-.16, -.22, 0, -.31); c.quadraticCurveTo(.16, -.22, .34, -.36); c.quadraticCurveTo(.15, -.4, 0, -.37); c.quadraticCurveTo(-.15, -.4, -.34, -.36); c.closePath(); c.fillStyle = P.h; c.fill(); c.lineWidth = .03; c.strokeStyle = OUT; c.stroke(); }, mouthY: -.6,
-  costume(B) { B.band(0, 1, P.s); for (const v of [.6, .72, .84]) B.hline(v, .006, P.sd); B.vline(0, .7, 1, .008, P.sd); B.band(0, .16, '#3f4350'); B.panel(-1.25, 1.25, .1, .56, P.a, 24); for (const sg of [-1, 1]) B.vline(sg * 1.25, .1, .56, .008, OUT); B.hline(.1, .008, OUT, -1.25, 1.25); B.band(.54, .59, P.a); B.hline(.54, .006, P.ad); B.hline(.59, .006, P.ad);
+  costume(B) { B.band(0, 1, P.s); for (const v of [.6, .72, .84]) B.hline(v, .006, P.sd); B.vline(0, .7, 1, .008, P.sd); B.band(0, .5, '#3f4350'); B.vline(PI, 0, .5, .008, '#262934'); B.panel(-1.25, 1.25, .1, .56, P.a, 24); for (const sg of [-1, 1]) B.vline(sg * 1.25, .1, .56, .008, OUT); B.hline(.1, .008, OUT, -1.25, 1.25); B.band(.54, .59, P.a); B.hline(.54, .006, P.ad); B.hline(.59, .006, P.ad);
     B.poly([[-.5, .58], [.5, .58], [.42, .86], [-.42, .86]], P.a, OUT, .007); for (const sg of [-1, 1]) B.poly([[sg * .32, .85], [sg * .42, .85], [sg * .5, 1], [sg * .4, 1]], P.a, OUT, .005);
     for (const [ph, v, r, col] of [[-.5, .4, .032, PRINT.red], [-.3, .33, .018, PRINT.red], [.35, .44, .026, PRINT.blue], [.55, .28, .034, PRINT.blue], [.1, .24, .018, PRINT.leaf], [-.7, .22, .02, PRINT.blue], [.12, .7, .02, PRINT.red]]) B.spot(ph, v, c => { c.globalAlpha *= .85; c.beginPath(); c.ellipse(0, 0, r * 1.25, r * .8, ph * 3, 0, TAU); c.fillStyle = col; c.fill(); }); }, boot: { col: '#3a2c24', sole: '#140e0a', lace: '#8a7a60' } }, P.s, .1);

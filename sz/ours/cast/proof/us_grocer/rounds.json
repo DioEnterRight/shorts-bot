@@ -1,0 +1,17 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Hair and moustache read as a Hitler look: a short, square toothbrush moustache, a flat side-swept fringe over the forehead, and a stern stare. This is not respectful for an ordinary 1938 shopkeeper.",
+    "finding: A small shoe or foot fragment sticks out at the torso's lower-left edge. It reads as a stray piece."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "3c98f67382c84fcc",
+   "director_round": 1
+  }
+ ]
+}

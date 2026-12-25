@@ -1,0 +1,40 @@
+{
+ "id": "us_father",
+ "stage": "rough",
+ "round": 1,
+ "sha": "880c3aae43a9f7d8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dc3120ba7fbc580c",
+  "sight": "9881",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a round white ball with an ink outline and half-lidded eyes. The limbs are black sticks, the body is a flat-colour capsule, and the hands are mittens with a coloured cuff (red here, like the pack's blue and red cuffs). The boots are brown with laces. The outline width matches the pack. Two small differences, both notes: he has pink cheek blush (the pack's men have none, the women do), and his torso is a straight-sided slab, a little more boxy than the pack's rounded bodies.",
+   "2": "Yes, he reads as a 1938 US farm worker from the front, side and back. The wide straw hat has a brown band. The denim bib overalls sit over a brick-red check shirt, with a bib pocket, brass buttons at the strap tops and a light patch on the lower leg. He has stubble dots on the chin and laced brown boots. The back shows the straps over the plaid. The brass buttons are tiny and the patch is a pale square, but both are present.",
+   "3": "Nothing floats or tears. The hat sits on the head in every view and in all six faces, and its brim outline is closed. The hair is a brown side tuft from the front and side, and a solid brown cap from the back. The overall straps and bib match between front, 3/4, side and back with no seam jump. In the side view the near arm overlaps the torso as it does on the pack figures, which is fine.",
+   "4": "Yes. He is an ordinary working man of the period with a calm, dry face. There is no caricature, no lettering, no brand and no emblem. The stubble and blush are light.",
+   "5": "Yes. In all eight phases the feet touch the ground line, and the legs swing and cross as stick legs do in the pack walk. The knees bend forward in the side-on phases. The hat, the bib and the shirt stay fixed to the body in every frame, with no drift or tearing. In the crossing phases the swinging leg's boot looks slightly flipped. That is a note only and does not change the walk."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views / side_by_side",
+    "what": "The pink cheek blush and the boxy torso differ slightly from the pack's men. The brass buttons and the leg patch are small.",
+    "fix": "Optional: make the buttons and the patch a little bigger so they read on a phone. Optional: soften the torso corners."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

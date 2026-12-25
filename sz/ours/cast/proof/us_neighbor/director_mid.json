@@ -1,0 +1,49 @@
+{
+ "id": "us_neighbor",
+ "stage": "mid",
+ "round": 1,
+ "sha": "4acc3190a05977e8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e513fdfe79a4c7d0",
+  "sight": "1052",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light she reads clearly. The navy hat with its cream top, the blond hair (the strip shows only a small patch at the side), the coral coat with its navy belt, the navy cuffs and shoes all stay visible against the cream wall and the teal and cream tiles. The coat is a little darker and browner than in the neutral rough_views, but it is still clearly coral. The wide cream collar is only a small light wedge at phone size. The bag and strap show only in the last frontal frame, which is allowed while she walks side-on. Nothing is lost against the background. Navy shoes on teal tiles are the lowest-contrast spot, but the outline holds them.",
+   "2": "Yes. She walks up to the lamp on the first box and takes it at about 1.1 s. She carries it hanging at hip height at about 1.6 s and walks to the second box. At 2.0-2.8 s she lowers it, and at 3.8-3.9 s it stands centred on the box. She then lets go and turns to the front. The lamp does not slide, pop or pass through her legs or shoes. It overlaps the shoe only in depth, in front of or behind it. At 2.0 s and 2.8 s the lamp base briefly overhangs the box edge while it is being lowered, and it is centred by 3.8 s. The hand stays at the handle from the take to the let-go, so there is no jump.",
+   "3": "Yes. There is no loose cloth. The hair is part of the head shape and the hat stays on the head through the walk, the turn and the final front view. The bag strap is only seen in the last frame, lying flat across the coat."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The white mitt sits on top of the lamp's cap with the handle arc running up on both sides of it. It reads as a hand gripping the handle at the top, with no air gap and no clipping.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "strip",
+    "what": "The coat is slightly darker and browner in the room light than in the neutral views, and the cream collar is small at phone size.",
+    "fix": "Taste only. A touch more light on the collar would help, but it is not required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
