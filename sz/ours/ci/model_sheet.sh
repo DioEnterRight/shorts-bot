@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # model_sheet.sh: on a runner (or here): draw the lines of sz/ours/tests/model_sheets.txt and check the models. One line: <name> <page> <stills> <scale> [check]
 #   or: door <id> rough|mid = the evidence of that stage of the full-model test (model_lib.py door), into sz/ws/qc/sheets/door_<id>_<stage>/
+#   or: round <id> <n> [stills] = one measured round (model_lib.py round), into sz/ws/qc/sheets/round_<id>_<n>/
 #   page = props/<id> or sets/<id> of ours (episode with our modules in it), or pack:<page> for the shipped engine's own demo. Output: sz/ws/qc/sheets/<name>/
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"; cd "$ROOT/sz/ws"; P="file://$ROOT/sz/ours/tools/patient.mjs"; bad=0
@@ -9,6 +10,8 @@ node ../ours/tools/add-ours.mjs ex-models --force
 while read -r name page stills scale check; do [ -z "$name" ] || [ "${name#\#}" != "$name" ] && continue
   if [ "$name" = door ]; then D=qc/sheets/door_${page}_$stills; mkdir -p "$D"; (cd "$ROOT" && timeout 2500 python3 sz/ours/tools/model_lib.py door "$page" "$stills") > "$D/door.log" 2>&1 || bad=1; tail -3 "$D/door.log"
     [ -d "$ROOT/sz/ours/models/proof/$page/door/$stills" ] && cp -r "$ROOT/sz/ours/models/proof/$page/door/$stills" "$D/stage"; for k in open walk; do cp "$ROOT/sz/ours/models/proof/$page/$k.json" "$D/" 2>/dev/null; done; continue; fi
+  if [ "$name" = round ]; then D=qc/sheets/round_${page}_$stills; mkdir -p "$D"; (cd "$ROOT" && timeout 1500 python3 sz/ours/tools/model_lib.py round "$page" "$stills" --stills "${scale:-0,1,2,3}") > "$D/round.log" 2>&1 || bad=1; tail -3 "$D/round.log"
+    cp -r "$ROOT/sz/ours/models/proof/$page/r$stills" "$D/stage"; cp -r "qc/ex-models/$page/r$stills" "$D/full"; continue; fi
   D=qc/sheets/$name; mkdir -p "$D"; html=episodes/ex-models/index.html; m=$page; case $page in pack:*) html=engine/index.html; m=${page#pack:};; esac
   timeout 2400 node --import "$P" tools/render.mjs $html --q "m=$m&s=$scale" --stills "$stills" --dir "$D" > "$D/render.log" 2>&1 || { bad=1; tail -5 "$D/render.log"; }
   # one browser at a time: a whole shop three times over is more memory than a runner has (it died without pictures, 25 December)

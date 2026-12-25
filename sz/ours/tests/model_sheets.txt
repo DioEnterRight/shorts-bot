@@ -1,1 +1,2 @@
-ward_bed props/ward_bed 2,3,4 .7 check
+round ward_bed 4 0,1,2,3
+ward_bed props/ward_bed 4 .7 check
