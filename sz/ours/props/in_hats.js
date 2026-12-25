@@ -74,7 +74,7 @@ export const HOLDS = {
 export const gripAt = (kind, R6, G, pos, yaw) => { const H = HOLDS[kind], F = V(Math.cos(yaw), 0, Math.sin(yaw)), L = V(Math.sin(yaw), 0, -Math.cos(yaw));
   return V(...pos).addScaledVector(F, H.fwd).addScaledVector(L, -H.out).add(V(0, R6.standY(G) * .972 + G.TL - G.shDrop - G.ua + H.up, 0)); };
 export function hatHand(kind, at, yaw) {
-  const H = HOLDS[kind], d = V(...H.axis).normalize().applyAxisAngle(V(0, 1, 0), yaw - PI / 2);
+  const H = HOLDS[kind], d = V(...H.axis).normalize().applyAxisAngle(V(0, 1, 0), PI / 2 - yaw);
   return { bar: { a: at.clone().addScaledVector(d, -.06), b: at.clone().addScaledVector(d, .06) }, p: at.clone(), kind: 'grip', palmB: H.palmB, poleB: H.poleB };
 }
 
@@ -116,9 +116,9 @@ function prop(name) {
 
 // the white cotton topi: a boat cap. Long and pointed front and back, a low peak at each end, the band turned up round it with its crease line, the long fold pressed into the top.
 export function topiCap() {
-  const R = HEAD, L = .89 * R, W = .52 * R, H0 = .54 * R, BAND = .052, T = .008, CUT = -.83;   // half length, half width, height at the middle: as long as the worn cap is wide
+  const R = HEAD, L = .89 * R, W = .52 * R, H0 = .54 * R, BAND = .052, T = .008, CUT = -.875;   // half length, half width, height at the middle: as long as the worn cap is wide
   const wide = s => W * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(s) / .975, 1.5)), 1.15) + .004, high = s => H0 * (1 + .16 * Math.pow(Math.abs(s), 4)), bandH = s => BAND * (1 + .42 * Math.pow(Math.abs(s), 3));
-  const prof = new THREE.SplineCurve([[1, 0], [1.02, .28], [.96, .6], [.8, .88], [.55, 1], [.32, .98], [.13, .93], [0, .915]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const prof = new THREE.SplineCurve([[1, 0], [1.02, .28], [.95, .57], [.79, .83], [.55, .98], [.3, 1.02], [.1, .99], [0, .93]].map(([x, y]) => new THREE.Vector2(x, y)));
   const zAt = (s, y) => s * L * (.9 + .11 * y / H0);
   const xAt = f => { let lo = 0, hi = .6; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (prof.getPoint(m).y < f) lo = m; else hi = m; } return prof.getPoint(lo).x; };   // the wall's half width (share) at height f
   const weave = (base, more) => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), r = rnd(11); g.fillStyle = base; g.fillRect(0, 0, 512, 256);
@@ -149,13 +149,12 @@ export function topiCap() {
     H.add(par, out.geo(own), body); H.add(par, inn.geo(own), lining); H.add(par, out.geo(own, .0042), inkM);
     ends.forEach((e, i) => { if ((i === 0) === mine) H.add(par, e.geo(), body); });
     H.add(par, bands.geo(b => (sOf(b) <= CUT) === mine), band);
-    // the lines of the folds: the crease at the top of the turned band, its lower edge, the two ridges and the valley of the long fold
+    // the lines of the folds: the crease at the top of the turned band, its lower edge, and the long fold pressed into the top (no line along the ridges: two rims there read as an open dish)
     const line = (pts, r, mat) => { let run = []; const flush = () => { if (run.length > 1) H.add(par, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(run), run.length * 2, r, 6), mat); run = []; };
       for (const [p, s] of pts) { if ((s <= CUT) === mine) run.push(p); else flush(); } flush(); };
     const ring = (c, off) => Array.from({ length: 193 }, (_, i) => [bandAt(i / 192, c, off), sOf(i / 192)]);
     line(ring(1, .0076), .0034, fold); line(ring(0, .0046), .0046, edge);
-    for (const sg of [-1, 1]) line(Array.from({ length: 65 }, (_, i) => { const s = -.97 + 1.94 * i / 64, q = prof.getPoint(.6); return [V(sg * q.x * wide(s), q.y * high(s) + .0018, zAt(s, q.y * high(s))), s]; }), .0026, edge);
-    line(Array.from({ length: 65 }, (_, i) => { const s = -.98 + 1.96 * i / 64; return [V(0, .917 * high(s) + .001, zAt(s, .917 * high(s))), s]; }), .0026, fold);
+    line(Array.from({ length: 65 }, (_, i) => { const s = -.98 + 1.96 * i / 64; return [V(0, .932 * high(s) + .0008, zAt(s, .932 * high(s))), s]; }), .0024, fold);
   }
   H.dims = { length: 2 * L, width: 2 * W, height: H0, cut: CUT };
   return H;
@@ -176,8 +175,8 @@ export function farmerHat() {
   const bumps = picture(256, 256, (g) => { g.fillStyle = '#555'; g.fillRect(0, 0, 256, 256); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { g.fillStyle = (x + y) % 2 ? '#e0e0e0' : '#9a9a9a'; if ((x + y) % 2) g.fillRect(x * 16 + 2, y * 16, 12, 16); else g.fillRect(x * 16, y * 16 + 2, 16, 12); } });
   const normalMap = normalOf(bumps, 2); normalMap.repeat.set(12, 1);
   const bamboo = map => new THREE.MeshStandardMaterial({ map, normalMap, normalScale: new THREE.Vector2(.7, .7), roughness: .78, vertexColors: true, side: THREE.DoubleSide });
-  const straw = bamboo(tex(brimPic)), cone = bamboo(tex(conePic)), under = cloth('#b08a45'), lin = cloth('#8a6a2e'), dark = cloth('#9a7634');
-  under.vertexColors = lin.vertexColors = true;
+  const straw = bamboo(tex(brimPic)), cone = bamboo(tex(conePic)), under = bamboo(tex(brimPic)), lin = cloth('#8a6a2e'), dark = cloth('#9a7634');
+  under.color.set('#c2a878'); lin.vertexColors = true;   // the weave shows under the brim too
   const H = prop('farmer hat'), at = PI / 2, sector = .24;
   // a lathed skin with a shade per ring (AO: under the brim toward the crown, inside the crown toward its top, at the foot of the cone)
   const lathe = (profile, shade, p0 = 0, p1 = TAU) => { const g = skin(profile, p0, p1), n = g.attributes.position.count / profile.length, col = []; for (let i = 0; i < n; i++) for (let j = 0; j < profile.length; j++) col.push(shade[j], shade[j], shade[j]); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; };
@@ -194,7 +193,7 @@ export function farmerHat() {
   H.add(H.rest, lathe(prof.map(([r, y]) => [Math.max(0, r - t), y - t]), [.85, .66, .5, .45, .42]), lin);
   H.add(H.rest, skin([[r0 + .005, .006], [(r0 + r1) / 2 + .0058, h / 2 + .004], [r1 + .006, h + .004], [r1 * .75 + .005, h + (top - h) * .66 + .006], [0, top + .007]]), inkM);
   const hatband = y => r0 + (r1 - r0) * y / h + .0045;
-  H.add(H.rest, skin([[hatband(.004), .004], [hatband(.03), .03]]), dark);   // the dark band round the foot of the crown, as on the worn hat
+  H.add(H.rest, skin([[hatband(.004), .004], [hatband(.036), .036]]), cloth('#70501f'));   // the dark band round the foot of the crown, as on the worn hat
   H.add(H.rest, new THREE.SphereGeometry(.018, 16, 10).translate(0, top, 0), dark);
   // the frayed edge: split cane ends that stick out past the rim, none where the hand is
   const r = rnd(23), tips = [cloth('#c9a057'), cloth('#a57f3b'), cloth('#e6c67e')];
@@ -212,7 +211,7 @@ export function heldFarmer(tilt = TILT) {
   H.tilt = tilt; return H;
 }
 export function heldTopi() {
-  const H = topiCap(), y = .105, z = .208;   // the middle of the flat back end, over its half height
+  const H = topiCap(), y = .105, z = .212;   // the middle of the flat back end, over its half height
   H.hat.traverse(o => { if (o.isMesh) { o.geometry.translate(-.015, -y, z); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); } });
   return H;
 }
@@ -252,8 +251,8 @@ export async function demo(ctx) {
 // from under it (the hollow), and from the side
 function demoLevel(ctx, R6, who, on, bare, exOf) {
   const a = R6.make(ctx, on), b = R6.make(ctx, bare), held = who === 'farmer' ? heldFarmer() : heldTopi(), lone = who === 'farmer' ? farmerHat() : topiCap(); ctx.scene.add(held.group, lone.group);
-  const G = b.G, yaw = 0, xa = -.75, pos = [.12, 0, 0], at = gripAt(who, R6, G, pos, yaw), d = who === 'farmer' ? 4.2 : 2.2;
-  held.group.position.copy(at); if (who !== 'farmer') held.group.position.z -= .015; else held.group.position.y -= .015; held.group.rotation.y = yaw + PI / 2;
+  const G = b.G, yaw = who === 'farmer' ? PI / 2 : 0, side = who === 'farmer' ? -.2 : .2, xa = who === 'farmer' ? .55 : -.55, pos = [.02, 0, 0], at = gripAt(who, R6, G, pos, yaw), d = who === 'farmer' ? 4.2 : 2.2;   // the field hat: seen from the front, held out clear of the body; the topi: from the side, its boat profile
+  held.group.position.copy(at); if (who !== 'farmer') held.group.position.z -= .015; else held.group.position.y -= .015; held.group.rotation.y = PI / 2 - yaw;
   const rest = { L: { a: [.04, .4, -.8] }, R: { a: [.04, .4, -.8] } };
   const pose = (p, def, at0, yaw0, t, hands) => ({ ...R6.stand(p.G, at0, yaw0, t, { seed: 2 }), hands, E: R6.expr(exOf(def, 'smile', R6.EX)) });
   return { dur: 5, update(t) {
@@ -261,7 +260,7 @@ function demoLevel(ctx, R6, who, on, bare, exOf) {
     a.draw(two ? pose(a, on, [xa, 0, 0], PI / 2, t, rest) : { on: false }, { t });
     b.draw(two ? pose(b, bare, pos, yaw, t, { L: rest.L, R: hatHand(who, at, yaw) }) : { on: false }, { t });
     held.group.visible = two; lone.group.visible = !two;
-    if (k === 0) ctx.setCam([0, 1.75, 8.2], [0, .9, 0], 24); else if (k === 1) ctx.setCam([at.x + .15, at.y + .7, at.z + 2.6], [at.x + .2, at.y - .08, at.z], 24);
+    if (k === 0) ctx.setCam([who === 'farmer' ? -.15 : .05, 1.75, 8.8], [who === 'farmer' ? -.15 : .05, .9, 0], 24); else if (k === 1) ctx.setCam([at.x + side, at.y + .7, at.z + 2.6], [at.x + side, at.y - .08, at.z], 24);
     else { lone.group.position.set(0, .6, 0); lone.group.rotation.set(0, k === 4 ? PI / 2 : .7, 0); if (k === 3) lone.group.rotation.set(-2.25, .5, 0, 'YXZ'); lone.group.updateMatrixWorld(true);
       const m = new THREE.Box3().setFromObject(lone.group).getCenter(V()); ctx.setCam([m.x, m.y + d * (k === 4 ? .08 : .34), m.z + d], [m.x, m.y, m.z], 24); }
     ctx.setFocus(4, { max: 0 }); } };

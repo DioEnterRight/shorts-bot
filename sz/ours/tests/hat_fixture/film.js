@@ -1,6 +1,6 @@
 // film.js: HAT FIXTURE (Cons & Coins tests, not a Short): tests/cast_fixture for the two hats that are carried level (?prop=topi_cap | farmer_hat). The same kitchen, camera, walk and track keys; what differs:
-// the hand holds the hat at elbow height (props/in_hats.js HOLDS), lifts it straight off its stand and lowers it straight onto the other, every crate carries a small wooden stand (two low pegs
-// in front of the rim, two taller dowels behind the crown), and after the let-go that hand stays in front of the chest, clear of the hat.
+// the hand holds the hat at elbow height (props/in_hats.js HOLDS), lifts it straight off its stand and lowers it straight onto the other, every crate carries a small wooden stand (the field hat: two low pegs in front of the
+// rim and a tall post at each side, its pin under the brim; the cap: two pegs in front and two taller dowels behind), and after the let-go that hand stays in front of the chest, clear of the hat.
 //   ?bad=gap: the prop hangs 8 cm under the hand: tools/stagecheck.mjs must fail 'hand-gap' (the control of this fixture)
 // Filmed only through tools/cast_round.py (prop-sheets, measure-prop), which puts this film into episodes/ex-cast-grip for these two props and stamps their verdicts with it.
 import * as THREE from 'three';
@@ -24,8 +24,9 @@ function stand(kind, floor) {
     const b = .369, c = Math.cos(TILT), s = Math.sin(TILT);
     const under = (rho, phi, y) => { const X = rho * Math.sin(phi) - b, Y = y - .006; return [X * c - Y * s, X * s + Y * c, rho * Math.cos(phi)]; };
     for (const phi of [-Math.PI / 2 - .34, -Math.PI / 2 + .34]) { const [x, , z] = under(b + .03, phi, 0), [, y] = under(b, phi, .016); posts.push([x, z, y + .012, .016]); }   // two low pegs in front of the low rim
-    for (const phi of [Math.PI / 2 - .95, Math.PI / 2 + .95]) { const [x, y, z] = under(.3, phi, -.0095); posts.push([x, z, y - .016 * Math.tan(TILT) - .002, .016]); }                       // two dowels under the raised side
-    return { posts, floor, w: .6, d: .56, cx: -b * c, cz: 0 };
+    const pins = [];
+    for (const sg of [-1, 1]) { const [x, y] = under(b - .009, 0, -.005), z = sg * (b + .044); posts.push([x, z, y + .062, .013]); pins.push([x, y - .0135, z, sg * (b - .022), .009]); }   // a tall post beside each side of the rim, its pin in under the brim: the brim comes straight down onto the pins
+    return { posts, pins, floor, w: .6, d: .88, cx: -b * c, cz: 0 };
   }
   for (const z of [.1, .33]) { posts.push([-.175, z, floor + .03, .011]); posts.push([.145, z, floor + .115, .011]); }
   return { posts, floor, w: .4, d: .4, cx: -.015, cz: .215 };
@@ -52,7 +53,8 @@ export async function build(ctx) {
     const o = restOrigin(here), board = o.y + S0.floor, crate = box(S0.w - .08, board - .025 - at(0, 0, 0).y, S0.d - .06, i ? '#7b4f2b' : '#8a5a32', `crate ${i + 1}`);
     crate.position.set(o.x + S0.cx, at(0, 0, 0).y, o.z + S0.cz); ctx.scene.add(crate);
     const st = new THREE.Group(); st.name = `stand ${i + 1}`; const wood = '#b98a52', base = box(S0.w, .025, S0.d, wood, 'board'); base.position.set(o.x + S0.cx, board - .025, o.z + S0.cz); st.add(base);
-    for (const [x, z, top, r] of S0.posts) { const h = o.y + top - board, peg = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 14).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: '#8d6134', roughness: .75 })); peg.position.set(o.x + x, board, o.z + z); peg.castShadow = peg.receiveShadow = true; st.add(peg); }
+    for (const [x, z, top, r] of S0.posts) { const h = o.y + top - board, peg = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 14).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: '#6e4a26', roughness: .75 })); peg.position.set(o.x + x, board, o.z + z); peg.castShadow = peg.receiveShadow = true; st.add(peg); }
+    for (const [x, y, z0, z1, r] of S0.pins || []) { const len = Math.abs(z0 - z1), pin = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#6e4a26', roughness: .75 })); pin.position.set(o.x + x, o.y + y, o.z + (z0 + z1) / 2); pin.castShadow = pin.receiveShadow = true; st.add(pin); }
     ctx.scene.add(st);
   }
   const keys = [{ t: 0, rest: at(1.2, 0, -.6), yaw: 0 }, { t: 1.1, hand: [a, side] }, { t: 4.0, rest: at(1.2, 0, .5), yaw: 0 }];
@@ -82,7 +84,7 @@ export async function build(ctx) {
       else {   // the hand lifts off the rim and comes back in front of the chest, where it stays
         const p = restPalm(p2); hand = t < 4.25 ? off(p, .05 * ss(seg(t, 4.02, 4.22)), .11 * ss(seg(t, 4.02, 4.22))) : { mix: [off(p, .05, .11), near, ss(seg(t, 4.25, 4.65))] }; if (t < 4.3) look = p; }
       S = A.over(S, { hands: { [side]: { mix: [null, hand, 1] } }, holds, hand: side, vessel: 0, ...(look ? { lookAt: look.clone().add(V(0, .7, 0)) } : {}) });
-      if (t > 2.2) { const o = 'L', w = ss(seg(t, 2.2, 2.7)), front = ss(seg(t, 4.9, 5.5)), idle = { mix: [{ a: [-.14, .2, -.98] }, near, front] }; S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, idle, w] } } }; }   // the idle hand stays behind the body, then comes to the chest too: a hand hanging behind the hat reads as one that holds it
+      if (t > 2.2 && t < 5.6) { const o = 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
       S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
       a.draw(S, { t }); trk.update(t);
     },
