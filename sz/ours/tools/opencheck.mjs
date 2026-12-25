@@ -75,7 +75,8 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
   // every hit along a ray, front or back face, in order: { d, m, back }
   const all = (from, dir, far, list) => { const keep = []; for (const m of list) { const a = mat0(m); keep.push([a, a.side]); a.side = THREE.DoubleSide; }
     rc.set(from, dir); rc.near = 0; rc.far = far; const hs = rc.intersectObjects(list, false); for (let i = keep.length - 1; i >= 0; i--) keep[i][0].side = keep[i][1];
-    return hs.map(h => { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return { d: h.distance, p: h.point, m: h.object, back: (mat0(h.object).side === THREE.BackSide ? n.dot(dir) < -1e-4 : n.dot(dir) > 1e-4) && mat0(h.object).side !== THREE.DoubleSide, glass: clear(h.object) }; }); };
+    return hs.map(h => { const n = h.face.normal.clone(); if (h.instanceId != null && h.object.isInstancedMesh) { const I = new THREE.Matrix4(); h.object.getMatrixAt(h.instanceId, I); n.transformDirection(I); } n.transformDirection(h.object.matrixWorld);   // one of many copies stands turned in its own way
+      return { d: h.distance, p: h.point, m: h.object, back: (mat0(h.object).side === THREE.BackSide ? n.dot(dir) < -1e-4 : n.dot(dir) > 1e-4) && mat0(h.object).side !== THREE.DoubleSide, glass: clear(h.object) }; }); };
   const boxOf = m => { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); return m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); };
   for (const o of opens) {
     if (only && !o.name.includes(only)) continue;
