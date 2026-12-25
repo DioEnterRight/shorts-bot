@@ -1,3 +1,3 @@
-carrom_board props/carrom_board 0,1,2,3 .6
-carrom_powder props/carrom_powder 0,1 .5
-hospital_ward sets/hospital_ward 0,1,2,3 .5
+carrom_board props/carrom_board 0,1,2,3 .6 check
+carrom_powder props/carrom_powder 0,1 .5 check
+hospital_ward sets/hospital_ward 0,1,2,3 .5 check

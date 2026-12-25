@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { unpack } from '../lib/meshpack.js';
 import * as MESH from './ward_bed_mesh.js';
+import * as Lt from '../kit/letter.js';
 import { RAD, clamp, kit, own, painted, weave, measure } from './ward_kit.js';
 
 export const DIM = { BACK: 65, TURNS: 6, ZH: -.25, PY: .525, NEUTRAL: .545, BEND: .30 };
@@ -68,6 +69,14 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
   const group = new THREE.Group(); group.name = 'ward bed'; const inner = new THREE.Group(); inner.name = 'ward bed'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   // cream-white enamel, chipped to the dark iron at its shoulders
   const enamel = own(S.paint('#ebe5cf', { wear: .5, gloss: .72 }), { age: { uAgK: [.8, .85, .7, 1] } });
+  // the rails that hands rest on: the same enamel close up, with chips down to the iron, a rust halo round each, scratches and yellowed grime (u along the tube, v round it)
+  const chips = painted(2048, 1024, (c, w, h, R) => { c.fillStyle = '#d6cfb6'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { const x = R() * w, y = R() * h, r = 30 + R() * 150, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .6 ? '146,116,70' : '236,232,216'},${.08 + R() * .16})`); g.addColorStop(1, 'rgba(146,116,70,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 700; i++) { const x = R() * w, y = R() * h, a = (R() - .5) * .5, l = 6 + R() * R() * 90; c.strokeStyle = R() < .6 ? `rgba(98,88,72,${.12 + R() * .28})` : `rgba(248,244,230,${.2 + R() * .3})`; c.lineWidth = .7 + R() * 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+    const blot = (x, y, r, col, seed) => { const q = Lt.rng(seed); c.fillStyle = col; c.beginPath(); for (let k = 0; k <= 16; k++) { const a = k / 16 * 7, m = r * (.55 + q() * .75); c.lineTo(x + Math.cos(a) * m * 1.35, y + Math.sin(a) * m); } c.closePath(); c.fill(); };
+    for (let i = 0; i < 34; i++) { const cx = R() * w, cy = R() * h; for (let j = 0, m = 1 + (R() * R() * 9 | 0); j < m; j++) { const x = cx + (R() - .5) * 90, y = cy + (R() - .5) * 60, r = 2.5 + R() * R() * 19, s = 1 + (R() * 1e6 | 0); blot(x, y, r * 1.65, 'rgba(150,104,56,.55)', s); blot(x, y + 1.2, r * 1.14, 'rgba(250,246,230,.85)', s); blot(x, y, r, '#4a3426', s); blot(x, y, r * .6, '#2c2724', s + 3); } }
+  }, [1 / .5, 1 / .1194]);
+  const rail = own(enamel, { age: { uAgK: [.55, .3, .4, 1] } }, chips);
   // rexine: green leather-cloth with a shine
   const rexine = own(S.leather, { map: null, color: '#2f6247', roughness: .46, clearcoat: 0, age: { uAgK: [.55, .5, .8, 1], uAgT: [.16, .3, 0, 0] } });
   rexine.aged.U.uAgWear.value.set('#8fae97');
@@ -81,7 +90,7 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
     for (const x of [.085, .845]) { c.fillStyle = 'rgba(24,38,86,.92)'; c.fillRect(x * w, 0, .07 * w, h); c.fillStyle = 'rgba(214,198,160,.8)'; c.fillRect((x - .018) * w, 0, .007 * w, h); c.fillRect((x + .081) * w, 0, .007 * w, h); } }));
   const masonite = own(S.kraft, { color: '#6b4a30', roughness: .62 });
   const chart = own(S.paper, { normalMap: null, roughnessMap: null, roughness: .85 }, chartPaper());
-  const mats = { enamel, rexine, sheet, pillow, blanket, masonite, chart, steel: S.steel, iron: own(S.iron, { age: { uAgK: [.9, .5, .6, 1] } }), rubber: S.rubber, slot: S.slot, bakelite: S.enamel_black };
+  const mats = { enamel, rail, rexine, sheet, pillow, blanket, masonite, chart, steel: S.steel, iron: own(S.iron, { age: { uAgK: [.9, .5, .6, 1] } }), rubber: S.rubber, slot: S.slot, bakelite: S.enamel_black };
   const P = unpack(MESH, mats, inner), node = P.nodes, home = {}; for (const n in node) home[n] = node[n].position.clone();
   const soft = []; inner.traverse(m => { if (m.isMesh && /^(mattress|sheet|pillow)/.test(m.name)) soft.push(m); });
   const bend = bender(soft);
@@ -115,7 +124,7 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
   const fixed = { 'lift screw': 'turned by the crank', 'lift nut': 'runs on the screw as the crank turns', 'lift link': 'follows the nut and the back rest' };
   const drawn = { 'chart paper': 'a printed paper chart' };
   const api = { group, set, opens, fixed, drawn, sections: [], grips: [], plain: 'one thing of the hospital ward: no rooms',
-    dims: measure(group), anchors: { crank: v(0, SCREW.y - .116, 1.11), chart: v(0, .524, 1.03), pillow: v(0, .70, -.70), seat: v(.45, .62, .15), mattress: v(0, .62, .2), foot: v(0, .93, 1.0) },
+    dims: measure(group), anchors: { crank: v(0, SCREW.y - .116, 1.11), chart: v(0, .524, 1.03), pillow: v(0, .70, -.70), seat: v(.45, .62, .15), mattress: v(0, .62, .2), foot: v(0, .93, 1.0), railL: v(-.455, .477, .15), railR: v(.455, .477, .15), footRail: v(0, .945, 1.0) },
     walk: { for: 1.8, legs: WALK.legs.map(l => ({ ...l, keys: l.keys.map(k => [k[0], ...k.slice(1, 7).map(q => q * scale), k[7]]) })), at: WALK.at } };
   return api;
 }
@@ -128,5 +137,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const flat = { open: { 'back rest': 0, 'chart board': 0 } }, up = { open: { 'back rest': 1, 'chart board': 0 } };
   return stage(ctx, K, { kind: 'floor', views: [
-    { pos: [2.05, 1.75, 2.35], look: [0, .50, -.02], fov: 36, set: flat }, { pos: [2.5, 1.35, .25], look: [0, .60, -.05], fov: 40, set: up }, { pos: [.62, .80, 2.35], look: [0, .46, .80], fov: 32, set: { open: { 'back rest': .55, 'chart board': 0 } } }] });
+    { pos: [2.05, 1.75, 2.35], look: [0, .50, -.02], fov: 36, set: flat }, { pos: [2.5, 1.35, .25], look: [0, .60, -.05], fov: 40, set: up }, { pos: [.90, .66, .42], look: [.455, .50, .18], fov: 32, set: flat }] });
 }
