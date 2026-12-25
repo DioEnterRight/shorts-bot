@@ -17,6 +17,19 @@
    "judge": "claude",
    "sha": "190bd9ed4504e667",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lower torso and its bottom outline are see-through. Floor tile lines continue inside the belly outline, and the trousers are ghosted. Only the swinging leg and shoes may be soft in a mid-step frame.",
+    "finding: The legs vanish against the teal and cream floor. The green trousers are the same hue as the tiles, so the brown shoes seem to float behind the canister."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "190bd9ed4504e667",
+   "director_round": 1
   }
  ]
 }

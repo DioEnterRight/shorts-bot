@@ -92,6 +92,11 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `halwai` | the sweet seller, **bazaar** | COOK | puffed striped cap | round teal kurta, checked gamcha over one shoulder |
 | `jugaadu` | the young man with a scheme for everything, **bazaar** | CYCLIST | cloud of curls | green zip jacket over a yellow tee, white laced shoes |
 | `sabzi_didi` | the vegetable seller, **bazaar** | LADY_FLOWERS | twisted red and white head ring | marigold saree with an indigo border, small red money pouch at the waist |
+| `ward_hero` | the big laundry man in a doctor's coat, **ward** | CASHIER (curls of `jugaadu`) | the coat far too small, one straining button | checked shirt, blue trousers; `print` = a powder hand on the coat; tag `props/laundry_tag.js` |
+| `ward_elder` | the thin stubborn patient, **ward** | ENGINEER (the man of `topi`) | round dark steel glasses | blue striped pyjamas, white wristbands |
+| `ward_nurse` | the ward sister, **ward** | NURSE (the woman of `saree`) | white folded cap with a blue stripe | white dress, blue collar and belt, pinned watch |
+| `ward_patient` | the round neighbour, **ward** | CASHIER (the man of `uncle`) | two crossed plasters | mint checked pyjamas |
+| `ward_patient2` | the lean man by the door, **ward** | FARMER_SWEATER (the man of `farmer`) | bandage wound round the head | mint checked pyjamas |
 
 Who is accepted is not written here: `python sz/ours/tools/cast_round.py status`.
 
@@ -108,6 +113,8 @@ Hand props (origin at the grip, a part named `handle`, 1.3-1.5x real size; the j
 | `sz/ours/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |
 | `sz/ours/props/barber_scissors.js`, `samosa_tongs.js`, `note_fold.js`, `shop_slate.js` | what the four bazaar people hold, one hand each |
 | `sz/ours/props/barber_comb.js`, `steel_tongs.js`, `samosa.js`, `samosa_plate.js`, `play_note.js`, `chalk_stick.js`, `tape_ball.js` | spare single things, looked at but not judged |
+| `cast/ward_hands.js` (functions, not things) | carrom: slide, cocked, flick, crooked; rest, press, showCuff, glass, clap, standUp, waiting. Checked by `tests/carrom_fixture` (`touch.mjs`, `reach.mjs`) |
+| `sz/ours/props/macro_hand.js`, `laundry_tag.js`, `juice_glass.js` | a whole hand for close shots, the pink tag 7, a held glass: looked at, not judged |
 
 ## 6. The checks: rough, mid, final
 

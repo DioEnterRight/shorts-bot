@@ -1,0 +1,92 @@
+{
+ "id": "ward_patient",
+ "stage": "final",
+ "round": 1,
+ "sha": "190bd9ed4504e667",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Torso and legs go see-through or disappear in the scene frames",
+   "where": "final_scene.jpg, middle frame (belly, hem, trousers) and the first and third frames (legs against the teal tiles)",
+   "fix": "Render the torso and trousers fully opaque with the full outline, with blur only on the swinging leg and shoes. Change the trouser colour so it separates from the teal floor."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The legs vanish against the teal and cream floor. The green trousers are the same hue as the tiles, so the brown shoes seem to float behind the canister.",
+   "where": "final_scene first and third frames",
+   "fix": "Make the legs read: give the trouser colour more contrast with the teal (pale mint or a lighter, desaturated green, as the pyjama brief says) and keep the black outline fully visible. Check that the legs are in front of the floor and not clipped by the tile layer."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The lower torso and its bottom outline are see-through. Floor tile lines continue inside the belly outline, and the trousers are ghosted. Only the swinging leg and shoes may be soft in a mid-step frame.",
+   "where": "final_scene middle frame",
+   "fix": "Keep the torso, hem and thighs fully opaque and drawn with their outline. Apply motion blur only to the moving leg and shoes."
+  }
+ ],
+ "answer": {
+  "film_sha": "573ffa62c0094e90",
+  "sight": "8760",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "In the turnaround he matches the pack well: same thick outline, flat-shaded body, simple hands and a clear face. The check shirt, glasses, moustache and plaster are charming and more detailed than some pack members. In the scene he is weaker than the pack. The pack figures keep a solid body, but his lower belly and legs lose their outline and fill against the busy teal and cream floor. His thin green trousers are the same colour family as the teal tiles, so the legs almost vanish. The hospital pyjama read (mint) turns blue-grey under the scene light.",
+   "2": "Face: yes. The bald head with dark sides, square glasses, moustache and plaster read at once, even in the phone strip. Costume: only half. It reads as a checked top, but not as hospital pyjamas, because the trousers are lost against the floor and the shirt looks blue-grey instead of mint.",
+   "3": "Yes. In the middle (mid-step) frame the lower belly and its outline are faded, and the tile pattern continues inside the body. The trousers are ghosted too. Only the swinging leg and shoes may be soft, not the torso. In the first and third frames the legs are barely visible between the belly and the shoes, so the shoes seem to float or sit behind the canister. The plaster reads as one X rather than two crossed strips; that is minor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "final_scene middle frame",
+    "what": "The lower torso and its bottom outline are see-through. Floor tile lines continue inside the belly outline, and the trousers are ghosted. Only the swinging leg and shoes may be soft in a mid-step frame.",
+    "fix": "Keep the torso, hem and thighs fully opaque and drawn with their outline. Apply motion blur only to the moving leg and shoes."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_scene first and third frames",
+    "what": "The legs vanish against the teal and cream floor. The green trousers are the same hue as the tiles, so the brown shoes seem to float behind the canister.",
+    "fix": "Make the legs read: give the trouser colour more contrast with the teal (pale mint or a lighter, desaturated green, as the pyjama brief says) and keep the black outline fully visible. Check that the legs are in front of the floor and not clipped by the tile layer."
+   },
+   {
+    "severity": "note",
+    "time": "final_scene",
+    "what": "The shirt looks blue-grey under the scene light, not pale mint. Hospital pyjamas are less clear.",
+    "fix": "Optional: push the mint slightly so it survives the warm light."
+   },
+   {
+    "severity": "note",
+    "time": "final_side_by_side",
+    "what": "The two crossed plasters read as one X-shaped plaster.",
+    "fix": "Optional: make the two strips more distinct if the brief wants two."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Torso and legs go see-through or disappear in the scene frames",
+    "where": "final_scene.jpg, middle frame (belly, hem, trousers) and the first and third frames (legs against the teal tiles)",
+    "fix": "Render the torso and trousers fully opaque with the full outline, with blur only on the swinging leg and shoes. Change the trouser colour so it separates from the teal floor."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The lower torso and its bottom outline are see-through. Floor tile lines continue inside the belly outline, and the trousers are ghosted. Only the swinging leg and shoes may be soft in a mid-step frame.",
+    "where": "final_scene middle frame",
+    "fix": "Keep the torso, hem and thighs fully opaque and drawn with their outline. Apply motion blur only to the moving leg and shoes."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The legs vanish against the teal and cream floor. The green trousers are the same hue as the tiles, so the brown shoes seem to float behind the canister.",
+    "where": "final_scene first and third frames",
+    "fix": "Make the legs read: give the trouser colour more contrast with the teal (pale mint or a lighter, desaturated green, as the pyjama brief says) and keep the black outline fully visible. Check that the legs are in front of the floor and not clipped by the tile layer."
+   }
+  ]
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}
