@@ -14,6 +14,17 @@ import * as THREE from 'three';
 import { ss, seg } from '../core/cam.js';
 import * as R6 from '../cast/figure.js';
 import * as A from '../cast/acting.js';
+import * as AIR from './air.js';
+import * as L from '../core/layout.js';
+
+// ── our own light states (never over a state of the same name), after Dio's Hindi reference video: blue-violet evening, pink horizon, warm lamps ──
+const N3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
+const VIOLET = { aoRad: .9, aoStr: .8, bloom: .85, rays: 0, fogH: .02, fogY: 0, fogMax: .5, sat: 1.38, contrast: .8, sharp: .5, expo: 1.28, split: 1, vig: .22, cs: 0, shTint: [.80, .76, 1.24], hiTint: [1.12, .95, .90] };
+const OWN = {
+  town_violet: { sun: N3(-.9, .30, .22), col: [1.0, .60, .64], I: 3.0, env: .85, fog: ['#8a68b8', .0052, '#ff8fa8'], night: .8, lamps: 1, sky: ['#2c2a7c', '#f08aa6', '#3a2f52'], clouds: .4, post: VIOLET, shadow: { half: 45, cx: 0, cz: 0, near: 10, far: 220, bias: -.0003, normalBias: .03 },
+    puppet: { key: [1.0, .88, .86], amb: [.66, .62, 1.0] }, skyPreset: 'city_evening', hemi: ['#8f86ff', '#ff9a86', 1.0], label: 'violet evening: pink horizon, blue-violet shadows, warm lamps' },
+};
+for (const k in OWN) if (!L.STATES[k]) L.STATES[k] = OWN[k];
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u;
 
@@ -31,6 +42,12 @@ async function skyFill(ctx, st, center) {
   ctx.setState(st, false, true); sky.set(S.skyPreset || SK[st] || 'mid'); ctx.scene.environment = null; sky.bake(st, S.env); if (sky.setCenter) sky.setCenter(center[0], center[1]);
   const h = S.hemi || ['#c4ccff', '#8a6650', .34]; ctx.scene.add(new THREE.HemisphereLight(h[0], h[1], h[2]));
   return sky;
+}
+// what the plan adds to a finished scene: dust, shafts and birds of its light, the dark object of its camera move, the rim on the figures. Call it once, after the figures are made
+export function finish(ctx, P, W, camAt, centre) {
+  const L = P.light.p, K = P.camera.p, a = AIR.air(ctx, W, L.air); if (L.rim) AIR.rim(ctx, L.rim);
+  if (K.near) AIR.near(ctx, W, camAt, { ...K.near, t0: K.near.u ? K.near.u * camAt.dur : camAt.lands, centre });
+  return a;
 }
 export const PLACES = {
   kitchen: { mark: [0, 0], yaw: 0, maxH: 2.4, maxD: 6, async build(ctx) { const kit = await (await import('../sets/kitchen.js')).build(ctx); kit.state(); const o = kit.at(0, 0, 0); return { o: [o.x, o.y, o.z], flat: true }; } },
@@ -81,6 +98,10 @@ export async function place(ctx, light) {
 // ── the camera: a framing (distance, height, lens, where it looks) and a move over it. Numbers: plan.framing.p and plan.camera.p ──
 //   framing { dist, h, fov, ty, az }   metres from the centre, camera height over the floor, vertical lens angle, height of the look point, side angle (degrees, + = from the right)
 //   move    [[u, { d, az, h, ty, z, f }], …]   u = 0 the first frame, then 0-1 over the film from the hook's end (1 s); d, f multiply the framing's distance and lens, the rest adds to it
+//   more in a key: yaw, pitch = the lens looks past the action, in degrees (+ = right, up): from the sky down to the street; more in the move (plan.camera.p):
+//     smooth: true   one eased curve through all keys instead of even runs (a long flight);  whip: { deg, secs }   the shot begins in a fast turn that lands softly (real motion blur: render with mb)
+//     lands: u       the share of the film after which the people are in the picture; camAt.lands = that time in seconds (the film declares it as its establishing time)
+//     near: { kind, side, u }   a dark object close to the lens that the camera passes (lib/air.js near)
 //   o.wide = a staging that needs more room stands the camera further back; o.follow(t) → { y, z } = the whole view goes along with the action (a climb, a walk), in metres
 export function camera(P, W, o) {
   const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1, wide = o.wide ?? 1;
@@ -90,14 +111,23 @@ export function camera(P, W, o) {
   // the arc is not mirrored with the people: every place is proven clear (no cupboard, no wall) for this side of it
   const C = k => { const az = (F.az + (k.az || 0)) * Math.PI / 180, want = F.dist * wide * (k.d ?? 1), d = want * room, z0 = (c[1] + (k.z || 0)) * mir, h = Math.max(.35, Math.min(F.h + (k.h || 0), W.maxH));
     const fov = Math.min(88, 2 * Math.atan(Math.tan(F.fov * (k.f ?? 1) * Math.PI / 360) * want / d) * 180 / Math.PI);
-    const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0); return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
+    const p = W.at(c[0] - d * Math.cos(az), h, z0 + d * Math.sin(az)), q = W.at(c[0], F.ty + (k.ty || 0), z0);
+    if (k.yaw || k.pitch) { const v = q.clone().sub(p), L = v.length(), a = Math.atan2(v.z, v.x) + (k.yaw || 0) * Math.PI / 180, e = Math.max(-1.45, Math.min(1.45, Math.asin(v.y / L) + (k.pitch || 0) * Math.PI / 180)); q.set(p.x + L * Math.cos(e) * Math.cos(a), p.y + L * Math.sin(e), p.z + L * Math.cos(e) * Math.sin(a)); }
+    return [p.x, p.y, p.z, q.x, q.y, q.z, fov]; };
   // between the keys the move runs evenly on its own numbers (an arc stays an arc), distance and lens by equal ratios; the corner between two keys is rounded over .8 s. It never eases to a
   // stop: the film ends in mid-move. Every move changes the picture enough in every 1.5 s of a shot up to 11 s (the pack's camcheck rule: 5 % in distance or 3 % on screen); a longer film gets a new move per shot.
-  const V = K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), Math.log(k.d ?? 1), k.az || 0, k.h || 0, k.ty || 0, k.z || 0, Math.log(k.f ?? 1)]);
+  const V = K.map(([u, k]) => [u < 0 ? 0 : T0 + u * (dur - T0), Math.log(k.d ?? 1), k.az || 0, k.h || 0, k.ty || 0, k.z || 0, Math.log(k.f ?? 1), k.yaw || 0, k.pitch || 0]), M = P.camera.p, N = 9;
   const raw = t => { const x = t <= T0 ? t : T0 + ease((t - T0) / (dur - T0)) * (dur - T0); let i = 0; while (i < V.length - 2 && V[i + 1][0] <= x) i++;
     const a = V[i], b = V[i + 1], u = (x - a[0]) / (b[0] - a[0]); return a.map((v, c) => c === 1 && b[1] < a[1] ? (Math.log(lerp(Math.exp(a[1]), Math.exp(b[1]), u)) + lerp(a[1], b[1], u)) / 2 : v + (b[c] - v) * u); };   // coming nearer: half way between even on screen and even in metres (a little faster toward the end, when people straighten up and draw back)
-  const at = t => { const q = new Array(7).fill(0); for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; }); return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]) }); };
-  return !o.follow ? at : t => { const c = at(t), f = o.follow(t), m = W.dir(0, f.y || 0, f.z || 0); return [c[0] + m.x, c[1] + m.y, c[2] + m.z, c[3] + m.x, c[4] + m.y, c[5] + m.z, c[6]]; };
+  // smooth: one curve through every key (monotone per channel, so nothing overshoots); it keeps moving at both ends
+  const curve = t => { const n = V.length, x = Math.max(V[0][0], Math.min(V[n - 1][0], t)); let i = 0; while (i < n - 2 && V[i + 1][0] <= x) i++; const h = V[i + 1][0] - V[i][0], u = (x - V[i][0]) / h, u2 = u * u, u3 = u2 * u, g = (j, c) => (V[j + 1][c] - V[j][c]) / (V[j + 1][0] - V[j][0]);
+    const m = (j, c) => j === 0 ? g(0, c) : j === n - 1 ? g(n - 2, c) : g(j - 1, c) * g(j, c) <= 0 ? 0 : 2 * g(j - 1, c) * g(j, c) / (g(j - 1, c) + g(j, c));
+    return V[i].map((v, c) => c === 0 ? x : (2 * u3 - 3 * u2 + 1) * v + (u3 - 2 * u2 + u) * h * m(i, c) + (-2 * u3 + 3 * u2) * V[i + 1][c] + (u3 - u2) * h * m(i + 1, c)); };
+  const turn = t => M.whip ? M.whip.deg * mir * Math.pow(1 - Math.max(0, Math.min(1, t / M.whip.secs)), 4) : 0;
+  const at = t => { let q = new Array(N).fill(0); if (M.smooth) q = curve(t); else for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; });
+    return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]), yaw: q[7] + turn(t), pitch: q[8] }); };
+  at.dur = dur; at.lands = Math.max(M.lands ? T0 + M.lands * (dur - T0) : 0, M.whip ? .45 * M.whip.secs : 0);
+  return !o.follow ? at : Object.assign(t => { const c = at(t), f = o.follow(t), m = W.dir(0, f.y || 0, f.z || 0); return [c[0] + m.x, c[1] + m.y, c[2] + m.z, c[3] + m.x, c[4] + m.y, c[5] + m.z, c[6]]; }, { lands: at.lands, dur });
 }
 
 // ── pacing: where the action's beats fall in the film. beats = the action's own times (s), plan.pacing.p.at = the same beats as shares of the film ──

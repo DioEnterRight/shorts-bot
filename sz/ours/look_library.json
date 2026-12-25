@@ -408,6 +408,133 @@
     "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo camera=dolly_zoom"
    }
+  },
+  "sky_fall": {
+   "what": "starts on the evening sky, tilts down over the roofs and flies to the people in one curve",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "grand",
+    "hopeful",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "smooth": true,
+    "lands": 0.2,
+    "keys": [
+     [
+      -1,
+      {
+       "d": 3.5,
+       "h": 8.5,
+       "pitch": 50
+      }
+     ],
+     [
+      0,
+      {
+       "d": 2.9,
+       "h": 6.0,
+       "pitch": 16
+      }
+     ],
+     [
+      0.2,
+      {
+       "d": 1.75,
+       "h": 1.0,
+       "pitch": 0
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.95
+      }
+     ]
+    ]
+   }
+  },
+  "whip_land": {
+   "what": "begins in a whip pan with real motion blur, lands on the people and pushes in",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "funny",
+    "shock",
+    "playful",
+    "tense"
+   ],
+   "p": {
+    "whip": {
+     "deg": 52,
+     "secs": 0.7
+    },
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.72,
+       "az": -6
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.45,
+       "az": -5
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.86,
+       "az": 5
+      }
+     ]
+    ]
+   }
+  },
+  "glide_past": {
+   "what": "slides past a dark object close to the lens, then pushes in",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
+   "moods": [
+    "sly",
+    "intimate",
+    "serious",
+    "curious"
+   ],
+   "p": {
+    "near": {
+     "kind": "post",
+     "side": 1
+    },
+    "keys": [
+     [
+      -1,
+      {
+       "d": 1.85,
+       "az": -9,
+       "z": -0.35
+      }
+     ],
+     [
+      0,
+      {
+       "d": 1.5,
+       "az": -7,
+       "z": -0.25
+      }
+     ],
+     [
+      1,
+      {
+       "d": 0.88,
+       "az": 6,
+       "z": 0.08
+      }
+     ]
+    ]
+   }
   }
  },
  "framing": {
@@ -871,6 +998,52 @@
     },
     "checks": "stagecheck --strict, framecheck, camcheck --strict",
     "run": "python sz/ours/tools/look_film.py run look-demo light=amber_dawn"
+   }
+  },
+  "violet_evening": {
+   "what": "blue-violet evening in a town square, pink horizon, warm lamps, birds",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set town_square, sky city_evening",
+   "moods": [
+    "hopeful",
+    "intimate",
+    "playful",
+    "grand"
+   ],
+   "p": {
+    "place": "town_square",
+    "state": "town_violet",
+    "rim": 0.34,
+    "air": {
+     "dust": {
+      "n": 90,
+      "col": "#ffc9a0"
+     },
+     "birds": {
+      "n": 6
+     }
+    }
+   }
+  },
+  "sun_shafts": {
+   "what": "kitchen in the morning, sun beams through the window, dust in the light",
+   "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set kitchen",
+   "moods": [
+    "calm",
+    "intimate",
+    "curious",
+    "hopeful"
+   ],
+   "p": {
+    "place": "kitchen",
+    "state": "kitchen",
+    "rim": 0.26,
+    "air": {
+     "dust": {
+      "n": 130,
+      "col": "#ffe6b8",
+      "size": 0.009
+     }
+    }
    }
   }
  },
