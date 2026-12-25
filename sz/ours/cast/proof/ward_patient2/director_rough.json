@@ -1,0 +1,77 @@
+{
+ "id": "ward_patient2",
+ "stage": "rough",
+ "round": 1,
+ "sha": "45a7965f4ad55440",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The bandage's tucked end is missing",
+   "where": "head, all views (cast/in_ward_patient2.js)",
+   "fix": "Add a tucked tail or fold over one ear, and give the band slightly slanted wrap lines."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The facts say the bandage is wound round the head with its end tucked in over one ear. The drawing shows a plain flat band with no tucked end and no wrap lines that turn over the ear. It reads as a headband, and the named part is missing.",
+   "where": "all views (front, side, back, faces)",
+   "fix": "Add the tucked end of the bandage over one ear: a small folded tail or tuck lines at the ear, on the same side in every view. Let the band's wrap lines slant a little, as if wound round the head."
+  }
+ ],
+ "answer": {
+  "film_sha": "d88b133876d9f3e8",
+  "sight": "6584",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "He is the same cast as the pack. The head is round, the outline is thick, the limbs are black sticks, the eyes are half-lidded, and the hands are cuffed mitten fists. The shoes are the same tan boots as the pack's. Three small differences: the green check grid on the torso is finer and more regular than the pack's flat fills; the legs are green sticks, not black; and the bandage is a wide flat band that is drawn more cleanly than the pack's hats. None of these is blocking.",
+   "2": "Front, side and back all read as a lean man in a mint check pyjama shirt with a head bandage. The front shows the collar, the buttons and the one pocket. The side and back show the plain check body. The hair is short and black, there is stubble, and the skin is deep. What is missing is the bandage's tucked end over one ear. The facts call that end the one strong trait. In every view the bandage is a smooth horizontal band with no tail, so it reads as a sweatband or headband, not a wound bandage. The green sticks below the shirt read as tights or legs, not pyjama trousers, but you can accept that.",
+   "3": "Nothing floats or tears, and the costume stays on the body in every view. The back view has a zigzag hair hem under the band, which is fine. The ear shows on the right in the back views, and the bandage passes over it cleanly. Only the missing tuck end (see 2) is wrong.",
+   "4": "Yes. He is an ordinary man of today and is drawn respectfully. There is no lettering, no brand, no emblem and no caricature, and the expression is calm.",
+   "5": "In all eight walk phases the feet are planted and the costume stays on the body. The knees show little forward bend because the legs are thin sticks. The top-left phase has a small dark hand blob tucked behind the torso at the hip. The bottom-left phase has a back foot that turns into a stump-like sole shape. Both are one-frame glitches that are only mildly visible."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "all views (front, side, back, faces)",
+    "what": "The facts say the bandage is wound round the head with its end tucked in over one ear. The drawing shows a plain flat band with no tucked end and no wrap lines that turn over the ear. It reads as a headband, and the named part is missing.",
+    "fix": "Add the tucked end of the bandage over one ear: a small folded tail or tuck lines at the ear, on the same side in every view. Let the band's wrap lines slant a little, as if wound round the head."
+   },
+   {
+    "severity": "note",
+    "time": "walk phase 1 (top-left) and phase 5 (bottom-left)",
+    "what": "In phase 1 the rear hand is a small dark blob behind the hip. In phase 5 the back boot is a rotated stump-like sole.",
+    "fix": "Keep the rear hand visible beside the body, and tilt the back foot toe-down at toe-off."
+   },
+   {
+    "severity": "note",
+    "time": "front and side views",
+    "what": "The legs are thin green sticks that read as tights. Pyjama trousers are only suggested, and the knee bend is hard to see.",
+    "fix": "Optionally thicken the trouser colour a little at the thigh, or add a hem cuff at the ankle."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The bandage's tucked end is missing",
+    "where": "head, all views (cast/in_ward_patient2.js)",
+    "fix": "Add a tucked tail or fold over one ear, and give the band slightly slanted wrap lines."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The facts say the bandage is wound round the head with its end tucked in over one ear. The drawing shows a plain flat band with no tucked end and no wrap lines that turn over the ear. It reads as a headband, and the named part is missing.",
+    "where": "all views (front, side, back, faces)",
+    "fix": "Add the tucked end of the bandage over one ear: a small folded tail or tuck lines at the ear, on the same side in every view. Let the band's wrap lines slant a little, as if wound round the head."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

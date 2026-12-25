@@ -1,2 +1,5 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-ward-elder python sz/ours/tools/cast_lib.py rough ward_elder; python sz/ours/tools/cast_round.py measure ward_elder --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_elder
+ward-patient2 python sz/ours/tools/cast_lib.py rough ward_patient2; python sz/ours/tools/cast_round.py measure ward_patient2 --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_patient2
+wfinal-elder python sz/ours/tools/cast_lib.py final ward_elder
+wfinal-patient python sz/ours/tools/cast_lib.py final ward_patient
+wfinal-hero python sz/ours/tools/cast_lib.py final ward_hero

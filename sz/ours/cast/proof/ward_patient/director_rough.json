@@ -1,0 +1,46 @@
+{
+ "id": "ward_patient",
+ "stage": "rough",
+ "round": 1,
+ "sha": "ea2e2fcc35f2bcc8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3146829a5bb5231e",
+  "sight": "4736",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He belongs to the pack cast. The head is the same round ball with a gloss highlight, the black outline has the same weight, the limbs are thin black sticks with the same bent arms, and the colour areas are flat with soft shading. The torso is a stout pear like the pack cashier. The shoes are small boots like the others. Two small differences: his hands are bare wheat skin with a pale mint cuff, where the pack hands are mittens or gloves in a clothing colour (the cashier's are white), and his legs are dark green, where the pack legs are black sticks. Both read as part of the costume, so I treat them as notes.",
+   "2": "He reads as the round hospital neighbour in all three views. From the front you see the mint check pyjama shirt with buttons, a small collar, one chest pocket, glasses, a moustache, a bald crown and the plaster. From the side you see the collar, the cuff and the brown laced shoes. From the back you see the bald crown over a dark hair band, with no pocket or buttons, which is correct. Dark side hair shows clearly in the 3/4 and walk views. It is barely visible in the pure front view, which is minor. The two crossed plasters read as one X-shaped plaster, which is clear enough.",
+   "3": "Nothing floats or tears. The collar, cuffs, hem line and check pattern stay on the body in the front, 3/4, side and back views. No seam jumps between views. The arm sits inside the torso outline in the side and 3/4 views and does not cross the outline. The dark hair at the back and sides stays inside the head outline. In walk frames 1 and 3 of the top row the back hand is tiny and partly hidden at the hip, but it does not break the outline.",
+   "4": "Yes. He is an ordinary older man in hospital clothes. There is no caricature, no deity look, no brand, no lettering and no real emblem. The plaster is generic.",
+   "5": "All eight frames keep the costume on the body, with the hem, cuffs and buttons stable. The feet sit on the ground shadow in every frame, with no sliding or floating. The side-view walk (top row) shows a clear stride and a crossing pass. The knee bend is slight because the legs are thin sticks, but it goes forward and is in line with the pack style. In bottom-row frames 1 and 4 the hands overlap the thigh, which reads as a natural hand-in-front pose and not as a clip."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "Dark side hair is almost invisible in the straight front view, so the 'bald crown with dark sides' reads fully only in the 3/4, side and back views.",
+    "fix": "Optional: make the side-hair patches a little larger on the front view."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "Hands are bare skin with a pale cuff and the legs are dark green, a little different from the pack's glove-style hands and black stick legs. This works as pyjama and skin colour.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

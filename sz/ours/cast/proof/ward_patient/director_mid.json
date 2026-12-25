@@ -1,0 +1,49 @@
+{
+ "id": "ward_patient",
+ "stage": "mid",
+ "round": 1,
+ "sha": "190bd9ed4504e667",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7c0641df3c3e1a65",
+  "sight": "3715",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face still reads: bald crown, dark side hair, square glasses, full moustache, and the two crossed plasters on the forehead. Skin stays wheat against the cream wall. The check shirt reads as pale blue-lavender in this light, a little cooler than the mint in rough_views.jpg, but it still contrasts clearly with the wall and floor. The pocket and plain collar are not visible while he walks side-on and show in the last frame (about 5.5 s). The brown boots and green trousers hold against the teal tiles because of the outline.",
+   "2": "Yes. Frame 1 shows the lamp on the first box. Frames 2-3 show the right hand reaching down to the lamp handle and taking it. Frames 4-6 show him walking with it hanging at shin height, with no slide and no pop, and the lamp stays clear of his body. In the lower row he sets it on the second box, the lamp stands on the box top, he lets go, and his hand drops away. The last frame shows both hands empty and the lamp resting. Nothing passes through the body.",
+   "3": "Nothing loose is worn: no scarf, no tails, no hair beyond the dark side patches. The glasses, plasters, shirt collar and cuffs stay attached in every frame."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-3.8 s",
+    "what": "A faint lighter ghost shape of the far arm shows through the shirt while he turns (g02-g04).",
+    "fix": "Optional: stop the far-arm card showing through the torso at 3/4 turns."
+   },
+   {
+    "severity": "note",
+    "time": "walk strip",
+    "what": "Under the room light the shirt reads blue-lavender rather than the mint of the sheet.",
+    "fix": "Optional: warm the shirt tint a little so the mint stays readable."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
