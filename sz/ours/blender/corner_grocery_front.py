@@ -186,10 +186,10 @@ B(-BAY, BAY, 0, F + .006, -.41, .035, mat="stone", bevel=.012, seg=3)
 B(-BAY, BAY, HEAD - .02, HEAD + .02, -.4, -.1, mat="frame", bevel=.003)
 fx = DW / 2
 for s in (-1, 1):
-    B(s * fx, s * BAY, F, HEAD - .02, -.405, -.32, mat="frame", bevel=.004)
+    B(s * fx, s * BAY, F, HEAD - .02, -.396, -.32, mat="frame", bevel=.004)
     B(s * (fx - .014), s * (fx + .02), F, F + DH + .02, -.347, -.31, mat="frame", bevel=.005)   # the stop
     frame(min(s * (fx + .025), s * (BAY - .02)), max(s * (fx + .025), s * (BAY - .02)), F + .2, HEAD - .1, -.32, BEAD, mat="gilt")
-B(-fx, fx, F + DH, F + DH + .07, -.405, -.31, mat="frame", bevel=.005)
+B(-fx, fx, F + DH, F + DH + .07, -.396, -.31, mat="frame", bevel=.005)
 B(-fx, fx, F + DH - .014, F + DH + .01, -.347, -.31, mat="frame", bevel=.004)
 y0, y1 = F + DH + .07, HEAD - .02
 for f in (1, -1):

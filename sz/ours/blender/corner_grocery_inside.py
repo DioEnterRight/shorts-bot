@@ -265,7 +265,7 @@ def rrect(a, b, c, d, r, n=5):
 
 for j in range(1):   # the module hangs the same door three times
     a = Z0 + t + j * w3
-    dw, dh, oy = w3 - .012, Y1 - Y0 + .06, Y0 - .035
+    dw, dh, oy = w3 - .012, Y1 - Y0 + .03, Y0 - .035
     D = S.node(f"refrigerator door {j + 1}", (XF - .054, oy, a + .006))
     base = (XF - .054, oy, a + .006)
     # the plate's own x runs along the shop's z, its thickness towards the shelf
@@ -287,7 +287,7 @@ with P(name="stock room frame", longest=2.4):
     for s, zf in ((1, PART), (-1, PART - .1)):
         for xo, sg in ((a - .096, 1), (b + .096, -1)):
             run([(sg * u, s * o) for u, o in CAS], "y", F + .16, h + .001, (xo, zf))
-            S.box(.108, .17, .034, (xo + sg * .049, F + .085, zf + s * .017), mat="walnut", bevel=.004, seg=2)
+            S.box(.098, .17, .034, (xo + sg * .046, F + .085, zf + s * .017), mat="walnut", bevel=.004, seg=2)
         run([(s * o, .098 - u) for u, o in CAS], "x", a - .096, b + .096, (zf, h))
         run([(0, 0), (s * .03, 0), (s * .034, .006), (s * .036, .014), (s * .046, .024), (s * .05, .034), (s * .05, .040), (0, .040)], "x", a - .11, b + .11, (zf, h + .096))
     for x in (a, b):
@@ -476,9 +476,9 @@ with P(name="hand truck", longest=.6):
     S.plate([(-.2, -.01), (.2, -.01), (.2, .12), (.17, .17), (-.17, .17), (-.2, .12)], [], .006, (tx, F + .055, tz), mat="iron", bevel=.002, rot=[("X", 90)], seg=2)
 HW = S.node("hand truck wheels", (tx, F + .11, tz - .09))
 c = (tx, F + .11, tz - .09)
-S.cyl(.010, .47, c, HW, "iron", "X", 14)
+S.cyl(.010, .50, c, HW, "iron", "X", 14)
 for s in (-1, 1):
-    w_ = (c[0] + s * .215, c[1], c[2])
+    w_ = (c[0] + s * .229, c[1], c[2])
     S.lathe([(.078, -.017), (.098, -.018), (.106, -.012), (.109, 0), (.106, .012), (.098, .018), (.078, .017), (.078, -.017)], w_, HW, "rubber", "X", 26)
     S.lathe([(.066, -.014), (.080, -.014), (.080, .014), (.066, .014), (.066, -.014)], w_, HW, "iron", "X", 22)
     S.lathe([(.0, -.024), (.018, -.024), (.022, -.018), (.022, .018), (.018, .024), (0, .024)], w_, HW, "iron", "X", 20)
