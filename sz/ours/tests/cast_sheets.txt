@@ -1,3 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
 bz-street bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=1&place=bazaar&v=street' 0 own_street
-bz-day bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=1&place=bazaar&v=street&sky=day' 0 own_street_day; bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar&sky=day' 0.4,2.0,3.6,5.2,6.8,8.4 own_film_day
