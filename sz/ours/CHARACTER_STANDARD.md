@@ -79,25 +79,72 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `collegian` | student, **casual** | CYCLIST | earphones round the neck | open check shirt over a tee, jeans, backpack, sneakers |
 | `kurti` | young woman, **casual** | SHOPPER | yellow dupatta (flows) | printed kurti, jeans, sling bag, studs |
 | `uncle` | middle-aged man, **casual** | CASHIER | ring of house keys | sweater over a shirt, muffler, pen, glasses |
-| `cricket_kid` (not accepted yet, `CAST_OPEN`) | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
+| `cricket_kid` | boy, **casual** | KID | cap worn backwards | bat on the back in a loop, tee, shorts |
+| `topi` | older man in a kurta | ENGINEER | white cotton topi | sage green kurta, grey hair and moustache |
+| `himachali` | man from the hills | GENT_FLATCAP | flat wool cap with a woven band | brown sleeveless jacket, cream shirt |
+| `farmer` | farmer in the sun | FARMER_SWEATER | wide woven bamboo field hat | white vest, cream dhoti, red check gamcha at the waist, bare arms |
+| `ghagra` | woman in a ghagra | LADY_FLOWERS | yellow odhni (flows) | magenta ghagra with mirrors, green choli, jhumkas, bangles |
+| `rider` | parcel rider, **casual** | DRIVER_GREEN | square insulated bag on his back | blue windcheater, helmet with the visor up, jeans |
+| `banian_uncle` | older man on his balcony, **casual** | WORKER_BIG | thin green towel round his neck | ribbed vest, folded check lungi, glasses on his forehead |
+| `nightie_aunty` | the neighbour, **casual** | GRANNY | high bun with a yellow pencil through it | printed nightie, green dupatta, house keys |
+| `hoodie_girl` | college girl on a winter morning, **casual** | REPORTER | thick black braid | mustard hoodie, olive cargo trousers, laced sneakers, water bottle |
 
-Hand props (`in_props.js`, origin at the grip, a part named `handle`, 1.3-1.5x real size): `tiffin`, `kettle`, `chai_rack`, `jhola`.
+Who is accepted is not written here: `python sz/ours/tools/cast_round.py status`.
+
+**Forms** (`cast_in.js` `FORMS`): the same person for another moment, not characters of their own (no proof, no verdict). `cricket_batter`: the bat off
+his back, because it is in his hands. `topi_bare`, `himachali_bare`, `farmer_bare`: the hat off; the hat itself is then a hand prop.
+
+Hand props (origin at the grip, a part named `handle`, 1.3-1.5x real size; the jhola is real size):
+
+| where | props |
+|---|---|
+| `cast/in_props.js` | `tiffin`, `kettle`, `chai_rack`, `jhola` |
+| `sz/ours/props/key_ring.js` | `key_ring` (a bunch of keys) |
+| `sz/ours/props/in_hats.js`, one small file per hat | `topi_cap`, `himachali_cap`, `farmer_hat` (the hats of `topi`, `himachali`, `farmer`, held by the rim) |
+| `sz/ours/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |
 
 ## 6. The checks: rough, mid, final
 
-`python sz/ours/tools/cast_lib.py <step> <id>`; every image set is a round, at most 5 rounds, then the character is logged as not saved with the reason.
+`python sz/ours/tools/cast_lib.py <step> <id>` draws the pictures; `python sz/ours/tools/cast_round.py` judges them (the strict gate below).
 
 | stage | images | machine rows | the judge answers |
 |---|---|---|---|
 | lint | none | proportions, rig widths, skin contrast, limbs, hands, shoes, no lettering, nothing random | |
 | rough | five views; the pack character beside ours at three angles; eight walk phases; six faces | lint | same cast? readable? respectful? nothing floats or jumps? |
-| mid | `tests/cast_fixture`: takes a prop, walks 1.1 m, sets it down, in the pack's kitchen | `stagecheck` (the 1f3 hand rules) | every grip crop in one word; the walk; the light |
+| mid | `tests/cast_fixture`: takes a prop, walks 1.1 m, sets it down, in the pack's kitchen | `stagecheck` (the 1f3 hand rules), `hand_measure` | every grip crop in one word; the walk; the light |
 | final | full final settings: side by side, the scene, phone size | a grip run that passes | as good as the pack character beside it? what is weaker? |
 
 The judge is the director's (`pipeline.director.judge`, sight check, hands answers), shown the pack's own cast as the style reference. Before each call the
 builder opens every sheet and crop at full size and writes the defects in `proof/<id>/rounds.md`. A verdict is stamped with the hash of the costume and the
-kit, for mid and final also of the fixture. A changed costume needs its stages again. A pass of an unchanged costume is kept when a later
-round says fix ("passed once"); `cast_lib.py status` prints the newest verdict beside it, and a report names both. Judge full-size renders: shrink the proof images after the verdict. A character with a hand prop of its own is filmed with it: `final chaiwala --prop kettle`.
+kit, for mid and final also of the fixture. A changed costume needs its stages again; an edit of `in_kit.js`, `in_props.js` or the fixture voids
+every verdict that was stamped with it. Judge full-size renders: shrink the proof images after the verdict. A character with a hand prop of its own is filmed
+with it: `final chaiwala --prop kettle`.
+
+**The fixture's carry** (since 23 December 2026): the arm hangs, a little out from the body, the fingers point down and the bail runs fore and aft through
+the fist. Before, the forearm lay level and the bail ran along the fingers.
+
+### The strict gate (`tools/cast_round.py`)
+
+| command | does |
+|---|---|
+| `measure <id> [--prop p]` | `hand_measure.mjs` on the fixture's solved pose, judged by the limits of `hand_rules.mjs` -> `hand_measure.json` in the item's proof |
+| `measure-prop <p> [--who id]` | the same for a hand prop (default holder: `kurta`) |
+| `prop-sheets <p> [--who id]` | the pictures of a prop with its own file (`cast_lib.py prop <p>` does those of `in_props.js`) |
+| `judge <id> <rough\|mid\|final>`, `prop-judge <p>` | the director's judge, then the strict reading of its answer |
+| `bat-judge` | the two-hand bat grip (its proof: `tools/bat_lib.py`, `tests/bat_fixture`) |
+| `status` | one line per character and per prop of one hand: the newest verdict of each stage on the current files (`stale` = made on other files) |
+
+- **Strict pass** = no failed machine row, every grip crop `ok`, the judge's own verdict `pass`, no finding above `note`, and the director did not object.
+- A stage is judged only when every earlier stage has a strict pass on the current files. A mid or a prop is judged only with a passing
+  `hand_measure.json` of the same person and prop, stamped with the files on disk now.
+- `rounds.json` in the item's proof counts the judged rounds that were not a strict pass: at 5 the item is judged no more and is logged as not saved,
+  with the reason. No answer from the judge is no round.
+- The limits in `hand_rules.mjs` (gap, fist in the prop, wrap, handle angle, wrist, place, fingers hidden, two-hand spacing) are never loosened for an item.
+
+### Pictures on free runners (`.github/workflows/cast-sheets.yml`)
+
+A push to a branch `wip/cast-sheets-<n>` runs the jobs of `sz/ours/tests/cast_sheets.txt` (one line each: `<name> <command>`), at most 4 at a time. Each job
+returns an artifact `cast-<name>` with the changed proof files and its log. Stills only, software WebGL, no secrets; nothing is judged there.
 
 ## 7. Known traps (each cost a round)
 
@@ -123,6 +170,22 @@ round says fix ("passed once"); `cast_lib.py status` prints the newest verdict b
 - Round dark tufts at the ears of a bald man read as headphones: flat side hair inside the head circle.
 - `hairCol` paints the whole back of the head over `def.hair`: set it to `null` when the back has its own drawing.
 - The fixture's crates are as high as the figure's reach asks for; a short figure never stretches an arm (R1).
+
+- A bail that runs along the fingers cannot look held: the arm hangs and the bail goes through the fist (the fixture's carry, section 6).
+- Pale cloth over a pale floor reads as glass (pale grey trousers with a patch of window sun on them; a cream dhoti fading into the floor): deeper cloth
+  colour. Before believing "see-through", draw the same view on two loud backdrops (`&bg=`) and compare.
+- Near-black legs vanish on the kitchen's floor lines: a dark colour with a hue (wine red).
+- The sun's shadow of a figure's own arm on a big flat face reads as see-through (the rider's bag): name the shadow in the facts.
+- The final settings' motion blur reads as ghosted legs in a walking frame: the final's first question says so (`cast_lib.py`).
+- A loose end on the far side of the body is not drawn, only its fold over the shoulder: cloth that must show from every side lies round the neck with
+  both ends on the chest. From behind, a dupatta end slants from its own shoulder to the middle of the back.
+- An outline with little cloth inside it is a black slab (a towel in the side walk); a hood drawn standing off the back reads as a bent arm: a flat pouch.
+- The nape of every head with a cap or a strong hat: a nape line, ears, strokes of hair and the hat's shade, never one plain disc.
+- A lock of hair alone in a cap's back opening reads as a printed letter: fill the opening, let several strands fall.
+- The raised camera of a room looks under no wide brim: the farmer's brim went from 1.62 to 1.42 head radii and sits higher (`e0` .84).
+- A hat held by its rim hangs as far below the fist as it is wide: a wide field hat meets the slab it is set on, and a cut-off rim reads as torn. A hat set
+  down tilted with nothing under it reads as resting on air; a boat cap drawn as a round dome reads as a plate.
+- The rig's walk bob is in metres: on a child's short legs it lifts too much (`amp: .6`), and what he carries dips into the crate's edge.
 
 ## 8. In a film
 
