@@ -1,0 +1,39 @@
+{
+ "id": "ward_tea",
+ "what": "Small fluted cutting-chai glass of milky tea with a foam line; level and ripple settable (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_tea.js",
+ "episode_path": "props/ward_tea.js",
+ "demo": "m=props/ward_tea",
+ "tags": {
+  "kind": "tea glass",
+  "power": "none",
+  "era": [
+   1970,
+   2015
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "fluted Indian cutting-chai glass",
+ "copy_for": "sz/ours/lib/hi/props/ward_tea.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_tea_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.055,
+  0.085,
+  0.055
+ ],
+ "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_tea/",
+ "glb": null,
+ "triangles": 8636,
+ "budget": "Held prop: 25,000 triangles.",
+ "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm."
+}
