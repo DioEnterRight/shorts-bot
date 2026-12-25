@@ -1,8 +1,8 @@
 {
  "mode": "climb",
  "stagecheck_pass": true,
- "module_sha": "945cf00a703631ac",
- "film_sha": "56af146767fd6e9b",
+ "module_sha": "ee7930ff779029db",
+ "film_sha": "05a53747e9367185",
  "fixture": "door-test ready: episodes/door-test",
  "grips": [
   {

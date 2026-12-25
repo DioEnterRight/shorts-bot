@@ -1,6 +1,6 @@
 {
  "id": "class40",
- "module_sha": "945cf00a703631ac",
+ "module_sha": "ee7930ff779029db",
  "tool_sha": "59e4d0c195b646e6",
  "ok": true,
  "opens": [
@@ -1412,7 +1412,7 @@
    "opening": "engine hatch R",
    "rule": "no clip",
    "ok": true,
-   "detail": "456 points move clear of every fixed part"
+   "detail": "630 points move clear of every fixed part"
   },
   {
    "opening": "engine hatch L",
@@ -1460,7 +1460,7 @@
    "opening": "engine hatch L",
    "rule": "no clip",
    "ok": true,
-   "detail": "456 points move clear of every fixed part"
+   "detail": "630 points move clear of every fixed part"
   },
   {
    "opening": "radiator fan",
@@ -1538,7 +1538,7 @@
    "opening": "crankcase door R",
    "rule": "no clip",
    "ok": true,
-   "detail": "573 points move clear of every fixed part"
+   "detail": "558 points move clear of every fixed part"
   },
   {
    "opening": "crankcase door L",
@@ -1586,7 +1586,7 @@
    "opening": "crankcase door L",
    "rule": "no clip",
    "ok": true,
-   "detail": "573 points move clear of every fixed part"
+   "detail": "558 points move clear of every fixed part"
   },
   {
    "opening": "cubicle door a",
@@ -1598,7 +1598,7 @@
    "opening": "cubicle door a",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.3 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "cubicle door a",
@@ -1634,7 +1634,7 @@
    "opening": "cubicle door a",
    "rule": "no clip",
    "ok": true,
-   "detail": "357 points move clear of every fixed part"
+   "detail": "594 points move clear of every fixed part"
   },
   {
    "opening": "cubicle door b",
@@ -1646,7 +1646,7 @@
    "opening": "cubicle door b",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.3 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "cubicle door b",
@@ -1682,7 +1682,7 @@
    "opening": "cubicle door b",
    "rule": "no clip",
    "ok": true,
-   "detail": "357 points move clear of every fixed part"
+   "detail": "594 points move clear of every fixed part"
   },
   {
    "opening": "tool box lid",
@@ -1742,7 +1742,7 @@
    "opening": "boiler burner door",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (5.6 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.6 cm from the part's edge (5.8 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "boiler burner door",
@@ -1778,7 +1778,7 @@
    "opening": "boiler burner door",
    "rule": "no clip",
    "ok": true,
-   "detail": "330 points move clear of every fixed part"
+   "detail": "336 points move clear of every fixed part"
   },
   {
    "opening": "water filler cap",
@@ -1826,7 +1826,7 @@
    "opening": "water filler cap",
    "rule": "no clip",
    "ok": true,
-   "detail": "234 points move clear of every fixed part"
+   "detail": "204 points move clear of every fixed part"
   },
   {
    "opening": "cooling water valve",
@@ -1958,7 +1958,7 @@
    "opening": "nose door 1",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "nose door 1",
@@ -1982,7 +1982,7 @@
    "opening": "nose door 1",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 82 % of the rays land on 6 inside parts (nose floor 1, nose lining 1, gangway door 1L, gangway door 1R, sand box 1R, nose blower 1), 21 depths"
+   "detail": "open, 70 % of the rays land on 6 inside parts (nose floor 1, nose lining 1, gangway door 1L, gangway door 1R, sand box 1R, nose blower 1), 22 depths"
   },
   {
    "opening": "nose door 1",
@@ -1994,7 +1994,7 @@
    "opening": "nose door 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "548 points move clear of every fixed part"
+   "detail": "662 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 1R",
@@ -2030,7 +2030,7 @@
    "opening": "gangway door 1R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 3 inside parts (nose floor 1, nose bulkhead 1, nose door 1), 13 depths"
+   "detail": "open, 75 % of the rays land on 3 inside parts (nose floor 1, nose bulkhead 1, nose door 1), 17 depths"
   },
   {
    "opening": "gangway door 1R",
@@ -2042,7 +2042,7 @@
    "opening": "gangway door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 1L",
@@ -2078,7 +2078,7 @@
    "opening": "gangway door 1L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 3 inside parts (nose floor 1, nose door 1, nose bulkhead 1), 13 depths"
+   "detail": "open, 68 % of the rays land on 3 inside parts (nose floor 1, nose door 1, nose bulkhead 1), 17 depths"
   },
   {
    "opening": "gangway door 1L",
@@ -2090,7 +2090,7 @@
    "opening": "gangway door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "sand box lid 1R",
@@ -2126,7 +2126,7 @@
    "opening": "sand box lid 1R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (sand 1R, sand bed 1R, sand box 1R, sand scoop 1R), 4 depths"
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand 1R, sand bed 1R, sand box 1R, sand scoop 1R), 3 depths"
   },
   {
    "opening": "sand box lid 1R",
@@ -2174,7 +2174,7 @@
    "opening": "sand box lid 1L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (sand box 1L, sand bed 1L, sand 1L, sand scoop 1L), 4 depths"
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 1L, sand bed 1L, sand 1L, sand scoop 1L), 3 depths"
   },
   {
    "opening": "sand box lid 1L",
@@ -2222,7 +2222,7 @@
    "opening": "cab side window 1L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 48 % of the rays land on 4 inside parts (cab wall 1R, handbrake wheel 1, boiler console 1, cab front wall 1), 9 depths"
+   "detail": "open, 46 % of the rays land on 4 inside parts (cab wall 1R, handbrake wheel 1, boiler console 1, cab front wall 1), 9 depths"
   },
   {
    "opening": "cab side window 1L",
@@ -2294,7 +2294,7 @@
    "opening": "engine-room door 1",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 2.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "engine-room door 1",
@@ -2318,7 +2318,7 @@
    "opening": "engine-room door 1",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 75 % of the rays land on 14 inside parts (engine-room floor, engine-room ironwork, engine-room wall L, radiator fan cowl, engine block, fuel pumps, cylinder heads, timing case, boiler flue, turbocharger 1, radiator fan motor, main generator, generator cables, engine-room wall R), 58 depths"
+   "detail": "open, 76 % of the rays land on 15 inside parts (engine-room floor, engine-room ironwork, engine-room wall L, radiator fan cowl, engine block, fuel pumps, cylinder heads, timing case, boiler flue, turbocharger 1, radiator fan motor, main generator, exhaust stack 1, generator cables, engine-room wall R), 58 depths"
   },
   {
    "opening": "engine-room door 1",
@@ -2330,7 +2330,7 @@
    "opening": "engine-room door 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "561 points move clear of every fixed part"
+   "detail": "732 points move clear of every fixed part"
   },
   {
    "opening": "straight air brake lever 1",
@@ -2480,7 +2480,7 @@
    "opening": "master key 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "132 points move clear of every fixed part"
   },
   {
    "opening": "gauge dimmer 1",
@@ -2510,7 +2510,7 @@
    "opening": "gauge dimmer 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "sander button 1",
@@ -2720,7 +2720,7 @@
    "opening": "driver's wiper valve 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "second man's wiper valve 1",
@@ -2750,7 +2750,7 @@
    "opening": "second man's wiper valve 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "horn lever 1",
@@ -2792,7 +2792,7 @@
    "opening": "foot pedal 1",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "foot pedal 1",
@@ -2810,7 +2810,7 @@
    "opening": "foot pedal 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "192 points move clear of every fixed part"
+   "detail": "288 points move clear of every fixed part"
   },
   {
    "opening": "nose light switch 1",
@@ -2930,7 +2930,7 @@
    "opening": "boiler switch 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "boiler stop button 1",
@@ -2990,7 +2990,7 @@
    "opening": "handbrake wheel 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "160 points move clear of every fixed part"
+   "detail": "161 points move clear of every fixed part"
   },
   {
    "opening": "vacuum release valve 1",
@@ -3080,7 +3080,7 @@
    "opening": "AWS isolator lever 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "164 points move clear of every fixed part"
+   "detail": "204 points move clear of every fixed part"
   },
   {
    "opening": "change-end switch 1",
@@ -3176,7 +3176,7 @@
    "opening": "cab door 1L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 37 % of the rays land on 7 inside parts (cab wall 1R, second man's seat 1, footrest 1, driver's seat 1, cab front wall 1, boiler console 1, driver's desk 1), 23 depths"
+   "detail": "open, 36 % of the rays land on 7 inside parts (cab wall 1R, second man's seat 1, footrest 1, driver's seat 1, cab front wall 1, boiler console 1, driver's desk 1), 23 depths"
   },
   {
    "opening": "cab door 1L",
@@ -3188,7 +3188,7 @@
    "opening": "cab door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "cab door 1R",
@@ -3236,7 +3236,7 @@
    "opening": "cab door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "wiper 2L",
@@ -3308,7 +3308,7 @@
    "opening": "nose door 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "nose door 2",
@@ -3332,7 +3332,7 @@
    "opening": "nose door 2",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 83 % of the rays land on 6 inside parts (nose floor 2, nose exhauster 2, sand box 2L, nose lining 2, gangway door 2L, gangway door 2R), 21 depths"
+   "detail": "open, 71 % of the rays land on 6 inside parts (nose floor 2, nose exhauster 2, sand box 2L, nose lining 2, gangway door 2L, gangway door 2R), 22 depths"
   },
   {
    "opening": "nose door 2",
@@ -3344,7 +3344,7 @@
    "opening": "nose door 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "548 points move clear of every fixed part"
+   "detail": "662 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 2R",
@@ -3380,7 +3380,7 @@
    "opening": "gangway door 2R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 3 inside parts (nose floor 2, nose door 2, nose bulkhead 2), 13 depths"
+   "detail": "open, 68 % of the rays land on 3 inside parts (nose floor 2, nose door 2, nose bulkhead 2), 17 depths"
   },
   {
    "opening": "gangway door 2R",
@@ -3392,7 +3392,7 @@
    "opening": "gangway door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "gangway door 2L",
@@ -3428,7 +3428,7 @@
    "opening": "gangway door 2L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 3 inside parts (nose floor 2, nose bulkhead 2, nose door 2), 13 depths"
+   "detail": "open, 75 % of the rays land on 3 inside parts (nose floor 2, nose bulkhead 2, nose door 2), 17 depths"
   },
   {
    "opening": "gangway door 2L",
@@ -3440,7 +3440,7 @@
    "opening": "gangway door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "723 points move clear of every fixed part"
+   "detail": "618 points move clear of every fixed part"
   },
   {
    "opening": "sand box lid 2R",
@@ -3476,7 +3476,7 @@
    "opening": "sand box lid 2R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (sand box 2R, sand 2R, sand bed 2R, sand scoop 2R), 4 depths"
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 2R, sand bed 2R, sand 2R, sand scoop 2R), 3 depths"
   },
   {
    "opening": "sand box lid 2R",
@@ -3524,7 +3524,7 @@
    "opening": "sand box lid 2L",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (sand box 2L, sand bed 2L, sand 2L, sand scoop 2L), 4 depths"
+   "detail": "open, 97 % of the rays land on 4 inside parts (sand box 2L, sand bed 2L, sand 2L, sand scoop 2L), 3 depths"
   },
   {
    "opening": "sand box lid 2L",
@@ -3620,7 +3620,7 @@
    "opening": "cab side window 2R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 48 % of the rays land on 4 inside parts (cab wall 2L, handbrake wheel 2, boiler console 2, cab front wall 2), 9 depths"
+   "detail": "open, 46 % of the rays land on 4 inside parts (cab wall 2L, handbrake wheel 2, boiler console 2, cab front wall 2), 9 depths"
   },
   {
    "opening": "cab side window 2R",
@@ -3644,7 +3644,7 @@
    "opening": "engine-room door 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 2.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "engine-room door 2",
@@ -3668,7 +3668,7 @@
    "opening": "engine-room door 2",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 67 % of the rays land on 19 inside parts (engine-room floor, boiler flue, boiler, fire mouth, boiler gauges, engine-room wall L, flue tray, engine-room ironwork, main generator, commutator cover, radiator L, cylinder heads, radiator fan cowl, generator cables, auxiliary generator, turbocharger 2, radiator R, engine-room wall R, control cubicle), 61 depths"
+   "detail": "open, 68 % of the rays land on 21 inside parts (engine-room floor, boiler flue, boiler, fire mouth, boiler gauges, engine-room wall L, flue tray, engine-room ironwork, main generator, commutator cover, radiator L, cylinder heads, radiator fan cowl, generator cables, auxiliary generator, exhaust stack collars 2, exhaust stack 2, engine-room lamp 2, radiator R, engine-room wall R, control cubicle), 59 depths"
   },
   {
    "opening": "engine-room door 2",
@@ -3680,7 +3680,7 @@
    "opening": "engine-room door 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "561 points move clear of every fixed part"
+   "detail": "732 points move clear of every fixed part"
   },
   {
    "opening": "straight air brake lever 2",
@@ -3830,7 +3830,7 @@
    "opening": "master key 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "132 points move clear of every fixed part"
   },
   {
    "opening": "gauge dimmer 2",
@@ -3860,7 +3860,7 @@
    "opening": "gauge dimmer 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "sander button 2",
@@ -4070,7 +4070,7 @@
    "opening": "driver's wiper valve 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "second man's wiper valve 2",
@@ -4100,7 +4100,7 @@
    "opening": "second man's wiper valve 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "horn lever 2",
@@ -4142,7 +4142,7 @@
    "opening": "foot pedal 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 11.8 cm from the part's middle (half its size 11.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "foot pedal 2",
@@ -4160,7 +4160,7 @@
    "opening": "foot pedal 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "192 points move clear of every fixed part"
+   "detail": "288 points move clear of every fixed part"
   },
   {
    "opening": "nose light switch 2",
@@ -4280,7 +4280,7 @@
    "opening": "boiler switch 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "204 points move clear of every fixed part"
+   "detail": "276 points move clear of every fixed part"
   },
   {
    "opening": "boiler stop button 2",
@@ -4340,7 +4340,7 @@
    "opening": "handbrake wheel 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "160 points move clear of every fixed part"
+   "detail": "161 points move clear of every fixed part"
   },
   {
    "opening": "vacuum release valve 2",
@@ -4430,7 +4430,7 @@
    "opening": "AWS isolator lever 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "164 points move clear of every fixed part"
+   "detail": "204 points move clear of every fixed part"
   },
   {
    "opening": "change-end switch 2",
@@ -4538,7 +4538,7 @@
    "opening": "cab door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "cab door 2R",
@@ -4574,7 +4574,7 @@
    "opening": "cab door 2R",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 37 % of the rays land on 7 inside parts (cab wall 2L, second man's seat 2, footrest 2, driver's seat 2, cab front wall 2, boiler console 2, driver's desk 2), 23 depths"
+   "detail": "open, 36 % of the rays land on 7 inside parts (cab wall 2L, second man's seat 2, footrest 2, driver's seat 2, cab front wall 2, boiler console 2, driver's desk 2), 23 depths"
   },
   {
    "opening": "cab door 2R",
@@ -4586,7 +4586,7 @@
    "opening": "cab door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "1149 points move clear of every fixed part"
+   "detail": "1155 points move clear of every fixed part"
   },
   {
    "opening": "radiator shutters L",
@@ -4616,7 +4616,7 @@
    "opening": "radiator shutters L",
    "rule": "no clip",
    "ok": true,
-   "detail": "162 points move clear of every fixed part"
+   "detail": "24 points move clear of every fixed part"
   },
   {
    "opening": "side door L",
@@ -4664,7 +4664,7 @@
    "opening": "side door L",
    "rule": "no clip",
    "ok": true,
-   "detail": "674 points move clear of every fixed part"
+   "detail": "684 points move clear of every fixed part"
   },
   {
    "opening": "radiator shutters R",
@@ -4694,7 +4694,7 @@
    "opening": "radiator shutters R",
    "rule": "no clip",
    "ok": true,
-   "detail": "162 points move clear of every fixed part"
+   "detail": "24 points move clear of every fixed part"
   },
   {
    "opening": "side door R",
@@ -4742,7 +4742,7 @@
    "opening": "side door R",
    "rule": "no clip",
    "ok": true,
-   "detail": "674 points move clear of every fixed part"
+   "detail": "684 points move clear of every fixed part"
   },
   {
    "opening": "fuel cap R",
@@ -4790,7 +4790,7 @@
    "opening": "fuel cap R",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "188 points move clear of every fixed part"
   },
   {
    "opening": "fuel cap L",
@@ -4838,7 +4838,7 @@
    "opening": "fuel cap L",
    "rule": "no clip",
    "ok": true,
-   "detail": "210 points move clear of every fixed part"
+   "detail": "188 points move clear of every fixed part"
   },
   {
    "opening": "battery door 1R",
@@ -4886,7 +4886,7 @@
    "opening": "battery door 1R",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 1L",
@@ -4934,7 +4934,7 @@
    "opening": "battery door 1L",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 2R",
@@ -4982,7 +4982,7 @@
    "opening": "battery door 2R",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "battery door 2L",
@@ -5030,7 +5030,7 @@
    "opening": "battery door 2L",
    "rule": "no clip",
    "ok": true,
-   "detail": "324 points move clear of every fixed part"
+   "detail": "198 points move clear of every fixed part"
   },
   {
    "opening": "bogie 1",
@@ -5162,13 +5162,13 @@
    "opening": "engine room",
    "rule": "section",
    "ok": true,
-   "detail": "4500 rays from inside: 0 leave the model, 0 meet the back of a face, 44 named things seen (6 at least)"
+   "detail": "4500 rays from inside: 0 leave the model, 0 meet the back of a face, 47 named things seen (6 at least)"
   },
   {
    "opening": "nose 1",
    "rule": "section",
    "ok": true,
-   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 14 named things seen (6 at least)"
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 20 named things seen (6 at least)"
   },
   {
    "opening": "cab 1",
@@ -5180,7 +5180,7 @@
    "opening": "nose 2",
    "rule": "section",
    "ok": true,
-   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 14 named things seen (6 at least)"
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 20 named things seen (6 at least)"
   },
   {
    "opening": "cab 2",
@@ -5192,7 +5192,7 @@
    "opening": "-",
    "rule": "whole",
    "ok": true,
-   "detail": "every part named like one that works does, or is listed: 41 fixed, 38 drawn"
+   "detail": "every part named like one that works does, or is listed: 43 fixed, 40 drawn"
   },
   {
    "opening": "-",

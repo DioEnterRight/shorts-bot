@@ -20,7 +20,7 @@ export function boarding(G, cab, o = {}) {
   const s = (o.side || 'R') === 'R' ? 1 : -1, W = p => o.toW(p.clone()), K = o.k ?? 1, t0 = o.t0 ?? 0, T = x => t0 + x * K, gy = o.ground ?? 0, who = o.name || 'figure', n = o.tag || `1${o.side || 'R'}`;
   const cx = cab.sill.R.x, zs = cab.stepZ * s, out = W(V(cx, 0, 2 * s)).sub(W(V(cx, 0, 0))).setY(0).normalize(), along = W(V(cx + 1, 0, 0)).sub(W(V(cx, 0, 0))).setY(0).normalize();   // out of the cab's side; along the vehicle
   // the door: pushed the first third by his hand, then it swings on by itself and slows down
-  const D0 = 1.75, D1 = 2.32, D2 = 2.95, DK = .3, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 2; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
+  const D0 = 1.72, D1 = 2.32, D2 = 3.3, DK = .36, door = t => { const u = (t - t0) / K; if (u <= D0) return 0; if (u <= D1) return DK * ((u - D0) / (D1 - D0)) ** 1.25; const w = clamp((u - D1) / (D2 - D1)); return DK + (1 - DK) * (1 - (1 - w) ** 2); };
   const pull = t => o.pullAt(door(t));
   const yaw = Math.atan2(-out.z, -out.x), Lv = V(Math.sin(yaw), 0, -Math.cos(yaw));   // he faces the side of the cab; his left
   const base = W(V(cx, 0, zs)).setY(0), at = (a, up, off) => base.clone().addScaledVector(Lv, a).addScaledVector(out, off).setY(up);   // a = to his left, off = away from the steps
@@ -56,11 +56,13 @@ export function boarding(G, cab, o = {}) {
   // Keep one foot planted. Rising before the other boot lands overextends the supporting leg.
   const F = { L: [[.85, 1.3, gnd('L'), st('L', 0), .16], [2.6, 3.05, st('L', 0), st('L', 2), .18], [3.65, 4.15, st('L', 2), inn('L', .62), .16]], R: [[1.3, 1.7, gnd('R'), st('R', 1), .18], [3.1, 3.6, st('R', 1), inn('R', .34), .18], [4.15, 4.5, inn('R', .34), inn('R', .66), .06]] };
   const foot = (k, t) => { const u = (t - t0) / K, L = F[k]; let p = L[0][2], pitch = 0;
-    for (const [a, b, from, to, lift] of L) { if (u <= a) break; const w = clamp((u - a) / (b - a)), e = ss(w); p = from.clone().lerp(to, e).addScaledVector(Y, lift * Math.sin(Math.PI * w)).addScaledVector(out, (to.y > from.y + .05 ? .16 : 0) * Math.sin(Math.PI * Math.min(1, w * 1.15))); pitch = .4 * Math.sin(Math.PI * w); }
+    for (const [a, b, from, to, lift] of L) { if (u <= a) break; const w = clamp((u - a) / (b - a)), up = to.y > from.y + .05, over = up && to.y > fl - .01, e = over ? ss((w - .25) / .75) : ss(w);
+      // over the door sill the boot rises first and swings wider, then goes in: on one straight ease both boots cut through the sill plate
+      p = from.clone().lerp(to, e).setY(lerp(from.y, to.y, over ? ss(w * 1.4) : e)).addScaledVector(Y, lift * Math.sin(Math.PI * w)).addScaledVector(out, (over ? .2 : up ? .16 : 0) * Math.sin(Math.PI * Math.min(1, w * (over ? 1.4 : 1.15)))); pitch = .4 * Math.sin(Math.PI * w); }
     return { p, pitch, yaw: yaw - (k === 'L' ? 1 : -1) * .12, pole: out.clone().multiplyScalar(-1).addScaledVector(Lv, (k === 'L' ? 1 : -1) * .35).addScaledVector(Y, .35) }; };
 
   // ── hips: [u, height over the ground of the vehicle's side, distance from the steps, lean]; the weight goes over the standing leg ──
-  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .015, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy - .01, .27, .12], [2.6, stepY[0] + hy - .01, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .09, -.26, .26], [4.6, fl + hy, -.66, .03]];
+  const hy = R6.standY(G) * .965, body = [[0, gy + hy, .46, .02], [.75, gy + hy - .01, .42, .1], [1.3, gy + hy + .015, .33, .14], [1.65, stepY[0] + hy - .01, .29, .12], [2.2, stepY[0] + hy - .01, .27, .12], [2.6, stepY[0] + hy - .01, .28, .1], [3.1, stepY[1] + hy - .02, .26, .12], [3.65, stepY[2] + hy - .06, .12, .3], [4.15, fl + hy - .05, -.3, .26], [4.6, fl + hy, -.66, .03]];
   const hip = t => { const u = clamp((t - t0) / K, 0, 4.6); let i = 0; while (i < body.length - 2 && u > body[i + 1][0]) i++; const a = body[i], b = body[i + 1], w = clamp((u - a[0]) / (b[0] - a[0])), e = ss(w) * .6 + w * .4; return [1, 2, 3].map(j => lerp(a[j], b[j], e)); };
 
   const holds = []; for (const k of ['L', 'R']) for (const [a, b, , part] of H[k]) holds.push({ who, hand: k, part, t0: T(a), t1: T(b) });
@@ -68,7 +70,7 @@ export function boarding(G, cab, o = {}) {
     S(t) { const [h, off, lean] = hip(t), p = at(0, h - hy, off), u = (t - t0) / K, sway = u > 1 && u < 4 ? .02 * Math.sin((u - 1) * 2.6) * ss((4 - u) / .4) : 0;
       const S = { pos: p.addScaledVector(Lv, sway), yaw, hipY: hy, lean, spine: .4, feet: { L: foot('L', t), R: foot('R', t) }, hands: { L: hand('L', t), R: hand('R', t) } };
       // Ease the gaze onto the pull and up into the cab without switching targets in a single frame.
-      const gaze = ss((u - 1.22) / .36) * ss((2.64 - u) / .36);
+      const gaze = .4 * ss((u - 1.22) / .36) * ss((2.64 - u) / .36);   // a glance: turned fully to the pull beside him, his face flipped round to a camera behind him
       S.lookAt = at(0, lerp(gy, fl, ss((u - 2.72) / .56)) + 1.5, -1.2);
       if (gaze > 0) S.lookAt.lerp(pull(t), gaze);
       return S; } };

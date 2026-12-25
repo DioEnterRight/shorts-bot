@@ -1,51 +1,71 @@
 {
  "id": "class40",
- "module_sha": "206ac5d2d25a202c",
+ "module_sha": "ee7930ff779029db",
+ "hands_sha": "528162dcefcef574",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "206ac5d2d25a202c",
-  "sight": "9518",
+  "film_sha": "ee7930ff779029db+528162dcefcef574",
+  "sight": "7025",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads as a BR English Electric Type 4 (Class 40): a long body with a nose at both ends and four axles per bogie (1Co-Co1, side view t1.00). It has BR green with the small yellow panel, split headcode boxes '1M' and '44' either side of the nose doors (t7.00, t10.00), and D326 on the cab side (t9.00). I see no steam, electric, American or later-era feature. The black buffer beam, windscreen shapes, grille layout and white lower lamps are unsourced or [A], so they are notes only.",
-   "2": "Nothing blocking. The handrails bend into the body (t9.00), the step ladders hang from the solebar, the buffers sit on the beam and the wheels sit on the rails. I see no hole through the body. The bright windscreen in t2.00 reads as sun glare, not an opening. Minor: the dark centre bar on the windscreen reads as a loose stick (t7.00, t10.00).",
-   "3": "Yes. The side view (t1.00) gives a length-to-height ratio of about 5.5, against 5.4 for 21.18 x 3.91 m. The figure in t0.00 and t2.00 stands about half the loco's height, allowing for its distance from the camera. The gauge and wheel size look consistent with the body.",
-   "4": "Yes. It has clean PBR surfaces, bevelled edges that catch the light on the noses, frames and buffers, and a readable silhouette. It is plainer than the look_pack train (flat side panels, disc wheels, bare roof) but is not a stack of raw primitives."
+   "1": "Yes, it reads as a BR Class 40 diesel in 1960s green. The evidence: a 1Co-Co1 bogie row (t1.00 side view), a short nose with a centre gangway door (t0.00, t2.00), split headcode boxes showing 1M / 44, a three-pane windscreen with wipers, a red buffer beam, a small yellow warning panel, a D326 number on the side, side grilles and roof fans, and a diesel cab with a power lever, gauges and a steam-heating boiler. I found no steam, electric or foreign-region feature. The 1M44 headcode and the yellow panel are [A] items in the facts and fit 1963.",
+   "2": "No blocking fault. The see-through areas are all real design openings with clean edges. They are the open cab door showing the interior (t10-t11), the engine-room side grille with its diagonal brace (t23), the open roof hatch with a raised glazed lid (t13), the open boiler firebox door (t12), and the open bogie frames (t1.00, t24). Nothing clips through a solid, and no solid face is missing. Minor: the brass bell with a red disc under the frame at t24 is small and slightly detached-looking.",
+   "3": "Size is right. The drawn size is 21.18 x 3.93 x 2.92 m against the real 21.18 x 2.74 x 3.91 m. The figure at the nose (t0.00, t2.00) is about 1.7 m against the body height. The cab, seats and door handle at t10-t11 are human-sized.",
+   "4": "Yes. It has clean PBR, soft light, readable shapes and the same toon puppet style as the look frames. The cab interior is warm and well built (seats, gauges, wood floor). The body panels are fairly flat, with thin panel lines and few bevels on the side and roof.",
+   "5": "Ours looks at least as well made as the PACK model. The cab interior, the doors and the grab rails are as detailed as the pack's. Slightly worse: the flat green body sides have almost no bevel highlight, the boiler is glossy pale blue and clashes a little with the cab palette, and the sand-coloured ground is plain next to the pack's clean studio backdrop. All of this is taste."
   },
-  "hands": {},
+  "hands": {
+   "climb-g00": "ok",
+   "climb-g01": "ok",
+   "climb-g02": "ok",
+   "climb-g03": "ok",
+   "climb-g04": "ok",
+   "climb-g05": "ok",
+   "climb-g06": "ok",
+   "climb-g07": "ok",
+   "climbback-g00": "ok",
+   "climbback-g01": "ok",
+   "climbback-g02": "ok",
+   "climbback-g03": "ok",
+   "climbback-g04": "ok",
+   "climbback-g05": "ok",
+   "climbback-g06": "ok",
+   "climbhigh-g00": "ok",
+   "climbhigh-g01": "ok",
+   "climbhigh-g02": "ok",
+   "climbhigh-g03": "ok",
+   "climbhigh-g04": "ok",
+   "climbhigh-g05": "ok",
+   "climbhigh-g06": "ok",
+   "climbhigh-g07": "ok",
+   "climbside-g00": "ok",
+   "climbside-g01": "ok",
+   "climbside-g02": "ok",
+   "climbside-g03": "ok",
+   "climbside-g04": "ok",
+   "climbside-g05": "ok"
+  },
   "findings": [
    {
     "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The centre windscreen bar/wiper pokes up as a single dark stick and can read as detached on a close front view.",
-    "fix": "Optionally seat it flush in the window frame, ending at the glass edges."
+    "time": "t24.00",
+    "what": "A small brass bell/valve with a red disc hangs under the frame. It looks a little detached and is not in the facts.",
+    "fix": "Optional: mount it on a visible bracket."
    },
    {
     "severity": "note",
-    "time": "t2.00",
-    "what": "The windscreens flare cream-white at this angle while they are dark blue on the other views.",
-    "fix": "Optionally lower the glass reflectivity so it still reads as glass."
+    "time": "t12.00",
+    "what": "The glossy pale-blue boiler is a different material from the rest of the cab. It is an [A] detail and looks fine.",
+    "fix": "Optional: tone it down to match the cab palette."
    },
    {
     "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The front end is sparse: a small coupling hook only, with no screw coupling or brake hoses. The facts do not name them.",
-    "fix": "Optional detail for close shots."
-   },
-   {
-    "severity": "note",
-    "time": "t0.00, t2.00",
-    "what": "The roof is almost bare and there is no BR crest. The facts source neither.",
-    "fix": "Optional polish."
-   },
-   {
-    "severity": "note",
-    "time": "t7.00, t10.00",
-    "what": "The buffer beam is black. Its 1963 colour is [A] with no source.",
-    "fix": "Keep it unless a source is found."
+    "time": "t1.00, t23.00",
+    "what": "The body sides are flat, with thin panel lines and little bevel highlight.",
+    "fix": "Optional: add a soft bevel on the panel edges."
    }
   ],
   "fixes": []
@@ -54,10 +74,17 @@
   "t0.00.jpg",
   "t1.00.jpg",
   "t10.00.jpg",
+  "t11.00.jpg",
+  "t12.00.jpg",
+  "t13.00.jpg",
   "t2.00.jpg",
-  "t7.00.jpg",
-  "t8.00.jpg",
-  "t9.00.jpg"
+  "t20.00.jpg",
+  "t21.00.jpg",
+  "t22.00.jpg",
+  "t23.00.jpg",
+  "t24.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
  ],
- "grips": 0
+ "grips": 29
 }

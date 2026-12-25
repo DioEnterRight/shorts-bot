@@ -46,6 +46,15 @@ LANTERN_DEMO = """import { build } from './hand_lantern.js';
 export async function demo(ctx) { const { showcase } = await import('../world/showcase.js'), L = build(ctx, { parent: ctx.scene }); L.set({ p: [0, .306, 0], on: 1 });
   return showcase(ctx, L.group, { front: 'z', state: 'studio', figure: false, strip: [], views: [] }); }
 """
+ENDS = ("class40",)   # rail vehicles whose two ends are shown from outside: neither film passes in front of them
+ENDS_DEMO = """import * as THREE from 'three'; import * as L from '../core/layout.js'; import { build } from './%s.js';
+export async function demo(ctx) { const { showcase } = await import('../world/showcase.js'), TR = await import('./train.js'), R = L.RAIL_TOP;
+  const C = await build(ctx, { parent: ctx.scene }); C.group.position.set(0, R, 0); TR.track(ctx, { x0: -16, x1: 16, ballast: true }); ctx.scene.add(new THREE.HemisphereLight('#dfe9f2', '#b9ab92', 1.6));
+  const X = C.dims.L / 2, views = [1, -1].flatMap(e => [
+    { pos: [e * (X + 7), 2.5 + R, 0], look: [e * X, 2.0 + R, 0], fov: 44 }, { pos: [e * (X + 5.2), 2.7 + R, e * 5.2], look: [e * (X - .9), 1.9 + R, e * .2], fov: 42 },
+    { pos: [e * X * .55, 1.7 + R, e * 11.5], look: [e * X * .55, 1.9 + R, 0], fov: 80 }]);
+  return showcase(ctx, C.group, { front: 'x', groundY: 0, figure: false, strip: [], views }); }
+"""
 
 
 def proof(mid: str) -> Path:
@@ -230,6 +239,7 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
     for r in wk.get("rows") or []:
         if r.get("rule") == "works" and r.get("t") and r.get("box"):
             kind, area = re.sub(r"\s+\d?[RLab]?$", "", r["what"]), min(abs((b[2] - b[0]) * (b[3] - b[1])) for b in r["box"])
+            area += 9 * (len(r["box"]) > 1 and area >= .03)   # in the picture both shut and open beats a larger one that leaves it at one end
             if kind not in best or area > best[kind][0]:
                 turn = degs.get(r["what"], 0)   # what turns full circles ends where it began: shown 30 degrees round
                 best[kind] = (area, {"name": r["what"], "t": round(sum(r["t"]) / 2, 3), **({"to": 30 / turn} if turn >= 350 else {})})
@@ -243,6 +253,7 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path) -> None:
         raise SystemExit(out)
     w, h, cols, per = 200, 236, 4, 24
     pairs, pre = list(zip(best, json.loads((qc / "pairs.json").read_text(encoding="utf-8")), strict=True)), "walk_" if mid in director.WALK_PART else ""
+    (dst / f"{pre}motion_pairs.json").write_text(json.dumps([[kind, best[kind][1]["name"], best[kind][1]["t"]] for kind, _ in pairs], indent=1) + "\n", encoding="utf-8")   # which one each cell shows: the judge is told (director.pairs_line)
     for n in range(0, len(pairs), per):   # a sheet of 24 parts at most: the judge must be able to see a switch
         some = pairs[n:n + per]
         sheet = Image.new("RGB", (cols * (2 * w + 10), (len(some) + cols - 1) // cols * (h + 18)), "white")
@@ -310,6 +321,26 @@ def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pr
     return sc_ok, film, [f.name for f in sorted(dst.glob("*.jpg")) if f.name.startswith(pre) and (pre or not f.name.startswith("walk_"))]
 
 
+def ends(mid: str, stage: str, dst: Path) -> None:
+    """Both ends from outside, everything shut: end-on, three-quarter, and the half of the side behind that end with its bogie -> <walk_>ends1.jpg, ends2.jpg"""
+    from PIL import Image, ImageDraw
+
+    bench()
+    (WS / "episodes" / SLUG / "props" / "ends_demo.js").write_text(ENDS_DEMO % mid, encoding="utf-8")
+    d, pre = WS / "qc" / SLUG / mid / f"{stage}_ends", "walk_" if mid in director.WALK_PART else ""
+    shutil.rmtree(d, ignore_errors=True)
+    rc, out = run("node", "tools/render.mjs", f"episodes/{SLUG}/index.html", "--q", "m=props/ends_demo&s=1", "--stills", "4,5,6,7,8,9", "--dir", d.relative_to(WS).as_posix())
+    if rc:
+        raise SystemExit(out)
+    shots = sorted(d.glob("t*.jpg"), key=lambda f: float(f.stem[1:]))
+    for n in (1, 2):
+        sheet = Image.new("RGB", (3 * 540, 984), "white")
+        for i, (f, what) in enumerate(zip(shots[3 * n - 3:3 * n], ("end-on", "three-quarter", "side, bogie and wheels"), strict=True)):
+            sheet.paste(Image.open(f).convert("RGB").resize((540, 960)), (i * 540, 24))
+            ImageDraw.Draw(sheet).text((i * 540 + 8, 6), f"END {n}: {what}", fill="black")
+        sheet.save(dst / f"{pre}ends{n}.jpg", quality=90)
+
+
 def door(mid: str, stage: str) -> int:
     """One stage of the door-open test (MODEL_STANDARD.md section 7): rough = half-size stills, mid = full-size stills and a strip every half second,
     final = the rendered film (strips of it, and full frames). Every stage runs opencheck and walkcheck on the module and stagecheck on each film:
@@ -324,6 +355,8 @@ def door(mid: str, stage: str) -> int:
     ev = {"id": mid, "stage": stage, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid), "opencheck": op["ok"], "walkcheck": wk["ok"]}
     secs, two = float(wk.get("seconds") or 0), mid in director.WALK_PART
     motion_pairs(mid, wk, stage, dst)
+    if mid in ENDS:
+        ends(mid, stage, dst)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, DOOR_STILLS[mid], dst, CLIMB_SECONDS if two else secs)
     ev["holds"] = json.loads((WS / "qc" / DOOR / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
     if film:
@@ -362,7 +395,7 @@ def hands(mid: str, modes: list[str]) -> int:
         (out_dir / f"{mode}_stagecheck.log").write_text(log, encoding="utf-8")
         sj = json.loads(sj_path.read_text(encoding="utf-8"))
         R = sz_rules.Report(ep)
-        sz_rules.grip_sheet(ep, sj, R, q=f"s=1&nocap=1&{qs}")
+        sz_rules.grip_sheet(ep, sj, R, q=f"s={2 if climb else 1}&nocap=1&{qs}", close=climb)   # a climb is filmed from far off: twice the size, and the hand itself beside the wide crop
         gdir = WS / "qc" / slug / "grips"
         crops = json.loads((gdir / "grips.json").read_text(encoding="utf-8")) if (gdir / "grips.json").exists() else []
         dst = out_dir / mode

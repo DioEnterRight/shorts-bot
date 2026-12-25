@@ -1254,7 +1254,7 @@ def module_sha(e: dict) -> str:
 def door_film_sha(mid: str) -> str:
     """The files of sz/ours that make this model's door-open test film (a changed film is a new test)."""
     d = ROOT / "sz" / "ours"
-    names = ["lib/walk.js", *(["tests/door_test/film.js", "lib/boarding.js"] if DOOR_PART.get(mid) == "class40" else ["tests/door_test/film_props.js"])]
+    names = ["lib/walk.js", *(["tests/door_test/film.js", "lib/boarding.js", "lib/boot_depth.js"] if DOOR_PART.get(mid) == "class40" else ["tests/door_test/film_props.js"])]
     return files_sha([d / n for n in names if (d / n).exists()])
 
 
@@ -1417,7 +1417,8 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
     for gj in sorted((pf / "hands").glob("*/grips.json")):
         h = load_json(gj) or {}
         if h.get("stagecheck_pass"):
-            grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
+            # an id of its own per camera: "g02" of four cameras was one answer for four pictures
+            grips += [{**g, "id": f"{gj.parent.name}-{Path(g['file']).name.split('_')[0]}", "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
     hs, questions = hands_sha(mid), model_questions(e)
     if (pf / "side_by_side.jpg").exists():
         files.append(str((pf / "side_by_side.jpg").resolve()))
@@ -1432,6 +1433,13 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free) -> dict:
     pf.mkdir(parents=True, exist_ok=True)
     (pf / "director.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return out
+
+
+def pairs_line(d: Path, pre: str = "") -> list[dict]:
+    """The packet line that says which part and moment each cell of the motion_pairs sheets shows. It is part of the judging's input
+    (input_key): a cell aimed at another part or moment is judged anew, a plain re-render of the same cells is not."""
+    rows = load_json(d / f"{pre}motion_pairs.json")
+    return [{"id": "pairs", "text": "; ".join(f"{kind} = {name} at {t} s" for kind, name, t in rows), "note": "what the cells of the motion_pairs sheets show, in reading order"}] if rows else []
 
 
 def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
@@ -1488,6 +1496,8 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
               "questions": door_questions(e, stage), "machine": {"verdict": machine["verdict"], "fixes": machine["fixes"]}}
     if ev.get("holds"):
         packet["lines"].append({"id": "holds", "text": holds_text(ev["holds"]), "note": "measured on the film by stagecheck: between two holds the hand is opening, moving or closing. It says when a hand is on a part, not that the grip looks right: that is for the pictures"})
+    if mid not in WALK_PART:
+        packet["lines"] += pairs_line(d)
     ask = lambda pk: judge(dress(pk, pf / "judge"), machine, claude=claude, free=free, store=pf / "judge" / "answers.jsonl")
     walk = None
     if fixes:   # a failed machine row is never sent to a judge
@@ -1496,7 +1506,7 @@ def door_pass(mid: str, stage: str, claude=ask_claude, free=ask_free) -> dict:
         res = ask(packet)
         if mid in WALK_PART and res["verdict"] == "pass":   # the second film: the walk through the whole model, its own judging
             wf = [str((d / f).resolve()) for f in ev.get("walk_files") or [] if (d / f).exists()]
-            walk = ask({**packet, "notes": "no-hands", "film_sha": packet["film_sha"] + "+walk", "grips": [], "questions": walk_questions(e, stage), "files": wf + [f for f in files if f.endswith("side_by_side.jpg")]})
+            walk = ask({**packet, "notes": "no-hands", "film_sha": packet["film_sha"] + "+walk", "grips": [], "questions": walk_questions(e, stage), "lines": packet["lines"] + pairs_line(d, "walk_"), "files": wf + [f for f in files if f.endswith("side_by_side.jpg")]})
             res = {**res, "verdict": walk["verdict"], "fixes": res["fixes"] + walk["fixes"]}
     out = {"id": mid, "stage": stage, **now, "verdict": res["verdict"], "judge": res.get("judge"), "fixes": res["fixes"], "answer": res.get("answer"), "files": [Path(f).name for f in files]}
     if walk:
