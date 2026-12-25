@@ -47,6 +47,8 @@ const DRESS = { prussian: d => ({ ...d, hairTop: undefined,
     if ((Hd.vis ?? 1) > .05 && Math.abs(Hd.fx || 0) < .95) put(px + (Hd.fx || 0) * R * .5, py, () => { c.beginPath(); c.moveTo(0, R * .2); for (const [x, y] of [[-.12, .02], [-.34, .1], [-.3, -.14], [-.1, -.1], [0, -.24], [.1, -.1], [.3, -.14], [.34, .1], [.12, .02]]) c.lineTo(x * R, y * R); c.closePath(); c.fillStyle = brass; c.fill(); line(.7); }); } },
   costume(B) { B.band(0, 1, '#27385e'); B.band(.9, 1, '#b3262c'); B.band(.3, .38, '#17171b'); B.vline(0, .02, .3, .012, 'rgba(0,0,0,.35)'); B.vline(.1, .38, .9, .012, '#b3262c');
     for (const v of [.82, .72, .62, .52, .44]) B.spot(0, v, c => { c.beginPath(); c.arc(0, 0, .017, 0, TAU); c.fillStyle = '#d8b04e'; c.fill(); c.lineWidth = .005; c.strokeStyle = '#4a3410'; c.stroke(); });
+    B.spot(0, .62, c => { c.rotate(.62); c.fillStyle = '#4b2a14'; c.fillRect(-.016, -.27, .032, .54); });      // the sling of the rifle across the chest, the rifle on the back
+    B.spot(.5, .56, c => { c.rotate(-.5); c.lineWidth = .008; c.strokeStyle = '#1d1722'; c.fillStyle = '#7a4a26'; c.fillRect(-.03, -.34, .06, .3); c.strokeRect(-.03, -.34, .06, .3); c.fillRect(-.02, -.05, .04, .26); c.strokeRect(-.02, -.05, .04, .26); c.fillStyle = '#3a3f47'; c.fillRect(-.01, .2, .02, .2); c.strokeRect(-.01, .2, .02, .2); });
     B.spot(0, .34, c => { c.fillStyle = '#d8b04e'; c.fillRect(-.035, -.026, .07, .052); c.lineWidth = .006; c.strokeStyle = '#1d1722'; c.strokeRect(-.035, -.026, .07, .052); }); },
   boot: { col: '#17171b', sole: '#050507', lace: null } }),
   courier: d => ({ ...d, costume(B) {      // a messenger: brown jacket, brass buttons, a leather satchel on a strap across the chest
@@ -108,12 +110,12 @@ async function climb(ctx, W, P, sc) {
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
   const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot.clone().add(lean(0))), top: stand }, yEnd = A.climbEnd(L);
   // the empty barrel tips over its bottom edge to one side and the other, damped, from the moment the weight is on it; it stands on the full one below
-  const T0 = 3.05, tilt = u => u < T0 ? 0 : .16 * Math.sin(TAU * (u - T0) / 1.05) * Math.exp(-.95 * (u - T0));
+  const T0 = 3.05, tilt = u => u < T0 ? 0 : .22 * Math.sin(TAU * (u - T0) / 1.28) * Math.exp(-.45 * (u - T0));
   const rock = (u, p) => { const q = tilt(u), ez = zs + (Math.sign(q) || 1) * r * .96, c = Math.cos(q), s = Math.sin(q), y = p.y - h, z = p.z - ez; return V(p.x, h + y * c - z * s, ez + y * s + z * c); };   // tilt > 0: over to the right
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.1, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
-  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + .9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
+  const RAIL = {}, railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, RAIL[f] ??= wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + .9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; p.add(W.dir(nrm.x * .09 * k, 0, nrm.z * .09 * k)); return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
@@ -123,14 +125,14 @@ async function climb(ctx, W, P, sc) {
     const S = style(P, R6.stand(G, stand.toArray(), face, t, { seed: 1, stagger: .02 }), t), q = tilt(u), k = ss(seg(u, 2.35, 2.55)), wob = ss(seg(u, 3.05, 3.3)) * (1 - ss(seg(u, 4.4, 4.9))), knock = ss(seg(u, 4.75, 5.2));
     S.pos = onTop(u, stand); for (const f of ['L', 'R']) S.feet[f] = { ...S.feet[f], p: onTop(u, S.feet[f].p.clone().setY(stand.y)) };
     S.crouch += lerp(0, -.07, wob) - .1 * knock; S.roll = (S.roll || 0) - 1.5 * q; S.lean = lerp(.02, -.05, wob) + .3 * knock; S.head = { tilt: 1.2 * q, pitch: 0, yaw: 0 };
-    const sw = .3 * Math.sin(TAU * (u - T0) / 1.05 + .5) * wob; S.hands = {};       // the arms go out and balance
+    const sw = .3 * Math.sin(TAU * (u - T0) / 1.28 + .5) * wob; S.hands = {};       // the arms go out and balance
     for (const f of ['L', 'R']) S.hands[f] = mix(mix((S0.hands || {})[f] || A.REST, HIP, k), { a: [.25, .86, .05 + (f === 'L' ? sw : -sw)], kind: 'open', poleB: [-.4, .3, -.6] }, wob);
     if (u > 4.6) S.lookAt = wp(V(X - .6, .2, zs + .1));
     return S;
   };
   let cur = null;
   return {
-    beats: BEATS, centre: [X - .15, -.08], wide: 1.14, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
+    beats: BEATS, centre: [X - .15, -.08], wide: 1.3, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
     update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u)); a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
     staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }] }),
