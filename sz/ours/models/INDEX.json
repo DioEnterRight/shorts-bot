@@ -6070,14 +6070,14 @@
    "replaces": [],
    "grips": [],
    "target_m": [
-    6.48,
-    3.3,
-    5.68
+    8.58,
+    3.594,
+    6.54
    ],
    "size_m": [
-    6.48,
-    3.3,
-    5.68
+    8.58,
+    3.594,
+    6.54
    ],
    "poly": 67700,
    "triangles": 67700,
@@ -6085,7 +6085,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
    "glb": null,
-   "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
    "opens": [
     "window 1 leaf left",
     "window 1 leaf right",
@@ -6097,7 +6097,28 @@
     "switch 2",
     "switch 3"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+   "film": {
+    "set": "meadow",
+    "at": [
+     300,
+     0,
+     70
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "office_room",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_bed",
