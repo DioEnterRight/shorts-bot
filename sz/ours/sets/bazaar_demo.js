@@ -21,7 +21,7 @@ async function parts(ctx) {
     const c = document.createElement('canvas'); c.width = 512; c.height = 96; const q = c.getContext('2d'); q.fillStyle = '#e9e2d4'; q.fillRect(0, 0, 512, 96); q.fillStyle = '#2a2430'; q.textAlign = 'center'; q.font = '800 40px BazaarDeva'; q.fillText(n, 256, 40); q.font = '800 28px BazaarDeva'; q.fillStyle = '#7a6a60'; q.fillText(s.map(a => a.toFixed(2)).join(' × ') + ' m', 256, 80); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const l = new THREE.Mesh(new THREE.PlaneGeometry(2.8, .525), ctx.screenMaterial(t)); l.position.set(x, y - .42, 1.2); G.add(l); }); }
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#b9ad9c', roughness: 1 })); wall.position.z = -2.4; ctx.scene.add(wall); window.BZ = { stats: () => ({ parts: names.length, pages: pages.length }) };
-  return { dur: pages.length, update(t) { const i = Math.min(pages.length - 1, Math.floor(t + 1e-6)); pages.forEach((g, k) => { g.visible = k === i; }); ctx.sun.position.set(-20, 34, 60); ctx.sun.updateMatrixWorld(); ctx.post.P.fogDen = 0; ctx.setCam([0, 0, 62], [0, 0, 0], 19.6); ctx.setFocus(60, { max: 0 }); } };
+  return { dur: pages.length, update(t) { const i = Math.min(pages.length - 1, Math.floor(t + 1e-6)); pages.forEach((g, k) => { g.visible = k === i; }); ctx.sun.position.set(-20, 34, 60); ctx.sun.updateMatrixWorld(); ctx.post.P.fogDen = 0; ctx.setCam([0, -.1, 62], [0, -.1, 0], 20.4); ctx.setFocus(60, { max: 0 }); } };
 }
 
 export async function demo(ctx) {
