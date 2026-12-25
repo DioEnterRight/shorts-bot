@@ -1,4 +1,3 @@
-ward_tray props/ward_tray 0,1,2 .6 check
-ward_tea props/ward_tea 0,1,2 .6 check
 ward_table props/ward_table 0,1,2 .6 check
 ward_locker props/ward_locker 0,1,2 .6 check
+ward_tea props/ward_tea 0,1,2 .6 check

@@ -41,9 +41,9 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward locker'; const inner = new THREE.Group(); inner.name = 'ward locker'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const gloss = (color, rough, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.3, ...o });
-  const paint = own(S.paint('#b4c9b4', { wear: .68, gloss: .55 }), { bumpMap: hammer(), bumpScale: 1.0 });
+  const paint = own(S.paint('#b4c9b4', { wear: .34, gloss: .55 }), { bumpMap: hammer(), bumpScale: 1.0, age: { uAgK: [.36, .38, .75, 1] } });
   const card = c => own(S.kraft, { color: c });
-  const mats = { paint, steel: own(S.steel, { color: '#c8cacb', roughness: .28, envMapIntensity: 1.2 }), rubber: S.rubber, slot: S.slot,
+  const mats = { paint, steel: own(S.steel, { color: '#c6cacc', normalMap: null, roughnessMap: null, roughness: .32, metalness: .86, envMapIntensity: 1.1, age: { uAgK: [.35, .25, .6, 1] } }), glass_th: gloss('#dce8e6', .08, { transparent: true, opacity: .5 }), red: gloss('#b4231a', .3), rubber: S.rubber, slot: S.slot,
     card_a: card('#e9e2cf'), card_b: card('#d6b98a'), card_c: card('#bcd0dc'), card_d: card('#cfdcc4'),
     amber: gloss('#6a2c07', .1), dark: gloss('#2a1006', .12), plastic: gloss('#e2ddcc', .34, { clearcoat: .4 }),
     foil: own(S.nickel, { color: '#d9dcdd', roughness: .40 }), blister: gloss('#c9d2d6', .12, { metalness: .65 }), pill: gloss('#d77f6b', .3), bandage: own(S.cotton, { color: '#eee9dc' }), tin: S.paint('#27557f', { wear: .5, gloss: .7 }),
@@ -53,7 +53,7 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   const paper = map => new THREE.MeshPhysicalMaterial({ map, roughness: .6, clearcoat: .2 });
   CARTONS.forEach(([w, h, d, x, y, z, turn, name, line, band], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w - .006, h - .006), paper(carton(w, h, name, line, band, i))); const a = turn * RAD; m.position.set(x + Math.sin(a) * (d / 2 + .0006), y + h / 2, z + Math.cos(a) * (d / 2 + .0006)); m.rotation.y = a; m.name = 'printed label'; m.castShadow = false; m.receiveShadow = true; inner.add(m); });
   SYRUPS.forEach(([x, z, r, h, y, name], i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r + .0005, r + .0005, h * .44, 40, 1, true), paper(syrup(name))); m.position.set(x, y + h * .36, z); m.rotation.y = -Math.PI / 2 + (i % 3 - 1) * .25; m.name = 'printed label'; m.receiveShadow = true; inner.add(m); });
-  const seven = new THREE.Mesh(new THREE.PlaneGeometry(.042, .026), new THREE.MeshStandardMaterial({ map: painted(256, 160, c => { c.clearRect(0, 0, 256, 160); c.fillStyle = '#16130f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 118px Arial, sans-serif'; c.fillText('7', 128, 86); c.font = '700 26px Arial, sans-serif'; c.fillText('BED', 46, 86); }), alphaTest: .2, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const seven = new THREE.Mesh(new THREE.PlaneGeometry(.031, .019), new THREE.MeshStandardMaterial({ map: painted(256, 160, c => { c.clearRect(0, 0, 256, 160); c.fillStyle = '#16130f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 82px Arial, sans-serif'; c.fillText('BED 7', 128, 84, 236); }), alphaTest: .2, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
   seven.position.set(0, .710 - drawer.position.y, .2067 - home); seven.name = 'printed label'; drawer.add(seven);
 
   const st = { door: 0, drawer: 0, open: {} }, opens = [];
@@ -63,7 +63,7 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   opens.push({ name: 'cupboard door', part: 'cupboard door', kind: 'hinge', motion: 'swing', source: 'A', limits: { deg: [0, DIM.DOOR] }, axis: [0, -1, 0], set: k => set({ open: { 'cupboard door': k } }),
     outline: [[-.182, .150, .204], [.182, .150, .204], [.182, .590, .204], [-.182, .590, .204]].map(V), eye: V([.02, .56, .86]), inside: ['cupboard walls', 'cupboard floor', 'middle shelf', 'upper floor', 'syrup bottles', 'carton 1', 'carton 2', 'carton 3', 'carton 5', 'carton 7', 'strips on the shelf'] });
   opens.push({ name: 'locker drawer', part: 'locker drawer', kind: 'slide', motion: 'slide', source: 'A', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], set: k => set({ open: { 'locker drawer': k } }),
-    outline: [[-.182, .625, .204], [.182, .625, .204], [.182, .738, .204], [-.182, .738, .204]].map(V), eye: V([0, 1.06, .62]), inside: ['drawer box', 'strips', 'thermometer', 'bandage roll', 'ointment tin', 'upper floor', 'cupboard walls', 'locker top'] });
+    outline: [[-.182, .625, .204], [.182, .625, .204], [.182, .738, .204], [-.182, .738, .204]].map(V), eye: V([0, .90, .62]), inside: ['drawer box', 'strips', 'thermometer', 'bandage roll', 'ointment tin', 'upper floor', 'cupboard walls', 'locker top'] });
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, opens, sections: [], grips: [], fixed: { hinges: 'pin hinges screwed to the frame' }, drawn: { 'printed label': 'print on cartons, bottles and the number plate' }, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
