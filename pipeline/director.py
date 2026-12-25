@@ -1124,6 +1124,10 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     packet["gaps"] = step in PICTURE_STEPS
     from pipeline import variety
 
+    form = variety.own(variety.load_plan(ep)) if step == "script" else None
+    if form and "story" in packet:      # the judge held a film with its own form to the 45 second film's word count
+        packet["story"]["form"] = ("This film's shape has its OWN numbers, they replace the usual word count and pace: " + ", ".join(f"{k} {form[k][0]}-{form[k][1]}" for k in ("words", "line_words", "wpm", "quiet"))
+                                   + " (quiet = planned moments without words). Code has counted them: do not judge the number of words or the pace.")
     packet["variety"] = judge_rules.variety_rows(variety.load_plan(ep), step, str(j.get("lang", "en")) if isinstance(j, dict) else None)
     if step == "final":
         packet["sound"] = {k: load_json(ep / "audio" / f) for k, f in (("cues", "events.json"), ("music_plan", "music_plan.json")) if (ep / "audio" / f).exists()}

@@ -1525,6 +1525,123 @@
      }
     ]
    }
+  },
+  "ek_kamra": {
+   "what": "One room, one joke: a stubborn silence, two clumsy tries, a burst of temper, a feat, and a soft last line.",
+   "how": "1. One still picture shows how stuck somebody is. 2. A visitor comes in with one odd thing. 3. A polite try fails. 4. Two silly tries on purpose; bystanders pay for them. 5. A long look without words, then the stuck one bursts out (TWIST). 6. They show what they can do; no words while it happens. 7. Who the visitor really is. 8. The last line asks the visitor back, with the planted object.",
+   "not": "The visitor explains the plan, the stuck one changes without a reason we saw, or a moral follows the last line.",
+   "from": "our own shape for one-room films under 45 seconds (25 December 2026, the carrom reel)",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "trick",
+    "business"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "hopeful",
+    "intimate"
+   ],
+   "p": {
+    "lines": [
+     17,
+     21
+    ],
+    "plant": [
+     1,
+     6
+    ],
+    "twist": [
+     0.6,
+     0.7
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "stuck",
+      3
+     ],
+     [
+      "visitor",
+      1
+     ],
+     [
+      "polite try",
+      2
+     ],
+     [
+      "silly tries",
+      4
+     ],
+     [
+      "outburst",
+      2
+     ],
+     [
+      "feat",
+      2
+     ],
+     [
+      "who",
+      1
+     ],
+     [
+      "ask back",
+      2
+     ]
+    ],
+    "own": {
+     "line_words": [
+      2,
+      9
+     ],
+     "mean": [
+      4.5,
+      6.5
+     ],
+     "words": [
+      100,
+      112
+     ],
+     "wpm": [
+      128,
+      168
+     ],
+     "spoken": [
+      8,
+      13
+     ],
+     "quiet": [
+      3,
+      5
+     ],
+     "sums": false,
+     "ask": [
+      "Can a viewer see in the first picture, without the voice, that this person has not moved for a long time?",
+      "Do we see for ourselves why the silent person finally speaks, before anybody says it?",
+      "Is the feat shown without words, long enough to follow every step of it?",
+      "Does the very last line ask the visitor back with the planted object, warm and funny at once, with nothing after it?"
+     ]
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "दादी ने तीन महीने से रसोई में पैर नहीं रखा था। / मैंने चाय में नमक डाल दिया। / “ये चाय है या समंदर?” / दादी ने चम्मच छीन लिया। … “कल दूध तू लाना!”",
+      "bad": "दादी उदास थीं, इसलिए मैंने उन्हें खुश करने का एक तरीका सोचा और वे फिर से खाना बनाने लगीं।",
+      "why": "नमक वाली चाय दिखती है और दादी का गुस्सा भी; दूसरी लाइन बस नतीजा बता देती है।"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "मास्टर जी का हारमोनियम धूल खा रहा था। / मैंने जान-बूझकर बेसुरा गाया। / एक बार… दो बार… / “बंद कर! सा ऐसे लगता है!” … “और कल गला साफ़ करके आना।”",
+      "bad": "मास्टर जी ने संगीत छोड़ दिया था, लेकिन एक शिष्य की मेहनत देखकर उन्हें फिर से संगीत से प्यार हो गया।",
+      "why": "बेसुरा गाना सुनाई देता है और चिढ़ना सच्चा लगता है; दूसरी लाइन सीख देती है, तस्वीर नहीं।"
+     }
+    ]
+   }
   }
  }
 }
