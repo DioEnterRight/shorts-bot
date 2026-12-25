@@ -1,0 +1,86 @@
+{
+ "id": "blue_turtle",
+ "what": "blue turtle",
+ "words": [
+  "blue",
+  "turtle",
+  "blue",
+  "turtle",
+  "blue",
+  "turtle",
+  "blue",
+  "turtle"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.06,
+    0.0
+   ],
+   "size": [
+    0.16,
+    0.09,
+    0.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#1976d2",
+   "rough": 0.5,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    0.06,
+    0.12
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.07
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#64b5f6",
+   "rough": 0.5,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.02,
+    0.0
+   ],
+   "size": [
+    0.2,
+    0.02,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#0d47a1",
+   "rough": 0.6,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.2,
+  0.095,
+  0.255
+ ]
+}

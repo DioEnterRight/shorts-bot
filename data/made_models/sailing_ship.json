@@ -1,0 +1,84 @@
+{
+ "id": "sailing_ship",
+ "what": "sailing ship",
+ "words": [
+  "sailing",
+  "ship",
+  "sailing",
+  "ship",
+  "sailing",
+  "ship"
+ ],
+ "by": "freellm",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.5,
+    0.0
+   ],
+   "size": [
+    2.0,
+    0.5,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#443322",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.1,
+    2.0,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#221100",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    1.2,
+    0.1
+   ],
+   "size": [
+    1.5,
+    1.2,
+    0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#eeeeee",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  2.0,
+  2.0,
+  1.0
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "id": "vintage_globe",
+ "what": "vintage globe",
+ "words": [
+  "vintage",
+  "globe",
+  "vintage",
+  "globe",
+  "vintage",
+  "globe"
+ ],
+ "by": "freellm",
+ "shapes": [
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    1.1,
+    0.0
+   ],
+   "size": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#4466aa",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.2,
+    0.7,
+    0.3
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ddaa44",
+   "rough": 0.55,
+   "metal": 0,
+   "part": "island"
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "size": [
+    0.05,
+    0.6,
+    0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#443322",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {
+  "island": {
+   "kind": "spin",
+   "pivot": [
+    0.0,
+    0.6,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "lo": 0.0,
+   "hi": 90.0,
+   "group": "island",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  0.45,
+  1.3,
+  0.55
+ ]
+}

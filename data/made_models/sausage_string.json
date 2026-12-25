@@ -1,0 +1,90 @@
+{
+ "id": "sausage_string",
+ "what": "sausage string",
+ "words": [
+  "sausage",
+  "string",
+  "sausage",
+  "string",
+  "sausage",
+  "string",
+  "sausage",
+  "string",
+  "sausage",
+  "string",
+  "sausage",
+  "string"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "capsule",
+   "at": [
+    -0.2,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.22
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "color": "#9b3b2a",
+   "rough": 0.7,
+   "metal": 0
+  },
+  {
+   "s": "capsule",
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.22
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "color": "#a84432",
+   "rough": 0.7,
+   "metal": 0
+  },
+  {
+   "s": "capsule",
+   "at": [
+    0.2,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.07,
+    0.07,
+    0.22
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "color": "#9b3b2a",
+   "rough": 0.7,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.47,
+  0.07,
+  0.22
+ ]
+}

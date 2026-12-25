@@ -1,0 +1,90 @@
+{
+ "id": "giant",
+ "what": "giant",
+ "words": [
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant",
+  "giant"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "capsule",
+   "at": [
+    0.0,
+    0.8,
+    0.0
+   ],
+   "size": [
+    0.6,
+    1.6,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    90.0
+   ],
+   "color": "#9a9a92",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    -1.0,
+    0.8,
+    0.0
+   ],
+   "size": [
+    0.45,
+    0.45,
+    0.45
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#a5a59d",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    1.0,
+    0.7,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.3,
+    0.4
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#8d8d86",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  2.475,
+  1.6,
+  0.45
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "brain_diagram",
+ "what": "brain diagram",
+ "words": [
+  "brain",
+  "diagram",
+  "brain",
+  "diagram",
+  "brain",
+  "diagram",
+  "brain",
+  "diagram",
+  "brain",
+  "diagram",
+  "brain",
+  "diagram"
+ ],
+ "by": "freellm",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "size": [
+    0.8,
+    1.0,
+    0.05
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#eeeeee",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "sphere",
+   "at": [
+    0.0,
+    1.2,
+    0.1
+   ],
+   "size": [
+    0.4,
+    0.3,
+    0.3
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffaaaa",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    -0.15,
+    1.2,
+    0.25
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffffff",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.15,
+    1.2,
+    0.25
+   ],
+   "size": [
+    0.1,
+    0.1,
+    0.1
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#ffffff",
+   "rough": 0.55,
+   "metal": 0
+  }
+ ],
+ "parts": {},
+ "size": [
+  0.8,
+  1.0,
+  0.35
+ ]
+}

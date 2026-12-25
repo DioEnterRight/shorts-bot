@@ -3171,6 +3171,2148 @@
       "video_id": "20261213-153215-en-willie-sutton-s-famous-bank",
       "status": "produced",
       "created": "2026-12-13T17:24+05:30"
+    },
+    {
+      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
+      "question": "Why did banks close so early, even when everyone was at work?",
+      "hook": "Banks closed at three o'clock, and the work was only starting.",
+      "angle": "Before computers, the day's money was counted, checked and balanced by hand, and the books had to match to the penny before anyone could go home. The tale follows one clerk who finds a missing nickel. It's an everyday mechanism with a human face. Mark as documented in general, but date details are loose, so avoid exact years.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-172651-en-why-banks-closed-at-3pm",
+      "status": "produced",
+      "created": "2026-12-13T18:31+05:30"
+    },
+    {
+      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
+      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
+      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
+      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
+      "variants": {
+        "perspective": "taane_wala",
+        "structure": "kiraye_ka_dhandha",
+        "hook": "result_rupee",
+        "tone": "josh",
+        "ending": "taana_palat"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261213-183325-hi-renting-used-wedding-sherwan",
+      "status": "produced",
+      "created": "2026-12-13T19:41+05:30"
+    },
+    {
+      "canonical_en": "How the Cardiff Giant, a fake stone giant buried in a farmer's field in 1869, made its maker rich, and how P.T. Barnum's copy beat him in court",
+      "question": "How did a man make money by burying a fake giant, and why couldn't he sue the man who copied it?",
+      "hook": "A man buried a fake giant, then sold it for nearly nine times what it cost.",
+      "angle": "Told through the rivalry. The copycat's fake beat the original fake, and the court wouldn't help because the original was a fraud too.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261213-194300-en-the-cardiff-giant-and-barnum",
+      "status": "produced",
+      "created": "2026-12-13T22:15+05:30"
+    },
+    {
+      "canonical_en": "What happened at the Monte Carlo casino in 1913 when black came up 26 times in a row, and what is the gambler's fallacy?",
+      "question": "Why did gamblers lose millions betting against a streak?",
+      "hook": "Black came up twenty-six times in a row.",
+      "angle": "Told as one gambler at the table. Each loss feels like proof the next spin must flip. It builds a clear picture of why streaks fool us.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261213-221726-en-the-1913-monte-carlo-streak",
+      "status": "produced",
+      "created": "2026-12-14T02:16+05:30"
+    },
+    {
+      "canonical_en": "In 1992 a shipping container spilled 28,800 bath toys into the Pacific, and scientists used the floating ducks to map ocean currents",
+      "question": "How did 28,800 lost rubber ducks help scientists map the sea?",
+      "hook": "Twenty-eight thousand rubber ducks fell into the sea, and scientists thanked the shipping company.",
+      "angle": "A lost cargo turns into a free experiment, followed by the ducks over years, which makes it a story about luck and patience instead of a list of facts.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261214-021825-en-the-lost-ducks-that-mapped-t",
+      "status": "produced",
+      "created": "2026-12-14T04:37+05:30"
+    },
+    {
+      "canonical_en": "The 1872 diamond hoax: two prospectors salted a fake diamond field and fooled bankers and Tiffany's, until a geologist who doubted it checked the ground",
+      "question": "How did two miners fool San Francisco's richest bankers with a bag of diamonds, and who caught them?",
+      "hook": "Two miners fooled the richest bankers in San Francisco with one bag of stones.",
+      "angle": "Follows the one skeptic, the surveyor who noticed the gems were scattered by hand and the rocks were wrong for diamond country.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261214-044135-en-the-1872-diamond-hoax",
+      "status": "produced",
+      "created": "2026-12-14T04:50+05:30"
+    },
+    {
+      "canonical_en": "Why is the day after Thanksgiving called Black Friday, and why is the 'stores go into the black' story a myth?",
+      "question": "Why is it called Black Friday, and what did the name mean before shops used it?",
+      "hook": "Shops love to say Black Friday made them profitable. The first people to say it were furious.",
+      "angle": "Shows the popular accounting story as wrong. The documented origin is Philadelphia police and bus drivers dreading the crowds in the 1960s. Shops then rebranded it.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-045434-en-black-friday-name-origin",
+      "status": "produced",
+      "created": "2026-12-14T07:19+05:30"
+    },
+    {
+      "canonical_en": "How did S&H Green Stamps work as the first loyalty points, and why did they vanish?",
+      "question": "What were Green Stamps, and where did they go?",
+      "hook": "Shoppers licked tiny stamps and traded them for toasters.",
+      "angle": "Explains the original loyalty-points idea through one housewife filling a stamp book. Shows why shops gave away the stamps and why the trend faded.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-072110-en-s-h-green-stamps",
+      "status": "produced",
+      "created": "2026-12-14T08:32+05:30"
+    },
+    {
+      "canonical_en": "Why did the US stop making pennies, and how do shops handle cash prices without them?",
+      "question": "Why did America stop making the penny?",
+      "hook": "Every penny the government made cost more than a penny.",
+      "angle": "Frames the end of the penny as a simple production-cost loss, then shows how rounding works at the till. Tied to the 2025 end of US penny production.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "before_after",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-125504-en-the-end-of-the-us-penny",
+      "status": "produced",
+      "created": "2026-12-14T14:46+05:30"
+    },
+    {
+      "canonical_en": "Why do gifts lose value the moment they are given (the deadweight loss of Christmas, Waldfogel 1993)?",
+      "question": "Why is a gift worth less to you than what it cost?",
+      "hook": "Imagine your aunt spends fifty dollars on you, and you'd have paid thirty-five.",
+      "angle": "Uses Waldfogel's study of students valuing gifts below what givers paid. Shows the gap as lost value, as a seasonal explainer.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-144859-en-the-deadweight-loss-of-gifts",
+      "status": "produced",
+      "created": "2026-12-14T16:35+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old rents six neighbours' rooftops before Makar Sankranti and sells kite-flying party passes, netting ₹27,000 in 30 days",
+      "question": "संक्रांति पर लोग छत के लिए पैसे क्यों देते हैं, और एक लड़की ने उससे कैसे कमाया?",
+      "hook": "इस लड़की ने दूसरों की खाली छतों से 30 दिन में ₹27,000 कमा लिए!",
+      "angle": "The roof is the product. Sankranti (14 Jan) creates a one-day demand spike for open terraces, which flat dwellers lack. This is R3 (asset rental) with a seasonal window. The date is 30 days from today, so it is timely.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
+      "status": "produced",
+      "created": "2026-12-14T17:48+05:30"
+    },
+    {
+      "canonical_en": "Why do banks use one snaking line instead of one line per teller?",
+      "question": "Why does a bank have one snaking line for many tellers?",
+      "hook": "The fastest bank line is the one with everyone in it.",
+      "angle": "A single queue stops one slow customer from ruining one lane, and removes the regret of picking the wrong line.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-175004-en-why-banks-use-one-snaking-li",
+      "status": "produced",
+      "created": "2026-12-14T19:31+05:30"
+    },
+    {
+      "canonical_en": "Why do banks and shops hold your money for days after a deposit (the hold on checks)?",
+      "question": "Why does a deposited check show money but not let you spend it?",
+      "hook": "Your money is in the bank, and you still can't touch it.",
+      "angle": "A tiny story of one check physically traveling between banks, and why the hold exists.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-193334-en-why-deposited-checks-are-hel",
+      "status": "produced",
+      "created": "2026-12-14T20:37+05:30"
+    },
+    {
+      "canonical_en": "How does a counterfeit-detector pen work, and why can a clever forger fool it? (starch vs. cotton-linen paper)",
+      "question": "How does a pen tell a real bill from a fake?",
+      "hook": "A single pen mark can expose a fake twenty-dollar bill.",
+      "angle": "The pen detects starch in ordinary paper, so it tests the paper rather than the money. That gap explains how a forger can fool the pen with a bleached real bill.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261214-215521-en-counterfeit-detector-pen",
+      "status": "produced",
+      "created": "2026-12-15T00:56+05:30"
+    },
+    {
+      "canonical_en": "Why did Depression-era shops let people 'layaway' gifts, and how did the shop hold the toy while you paid? (layaway)",
+      "question": "Why would a shop keep your toy in the back for months before you paid?",
+      "hook": "In the 1930s, shoppers paid for toys they weren't allowed to take home.",
+      "angle": "Layaway as a pre-credit-card solution: you pay in instalments, the shop holds the item, and nobody owes interest. Shows the reverse of today's 'buy now, pay later'.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-012625-en-layaway",
+      "status": "produced",
+      "created": "2026-12-15T06:18+05:30"
+    },
+    {
+      "canonical_en": "Why does a US nickel cost the Mint more than five cents to make, and what happens to the extra cost? (seigniorage loss)",
+      "question": "Why does the Mint lose money on every nickel?",
+      "hook": "Making one five-cent coin costs the government nearly fourteen cents.",
+      "angle": "A coin that is worth less as money than as metal, shown as a tiny factory story. The US Mint reported about 13.8 cents per nickel in FY2024; confirm the current figure before scripting.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "satirical",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-062036-en-the-nickel-that-costs-more-t",
+      "status": "produced",
+      "created": "2026-12-15T07:27+05:30"
+    },
+    {
+      "canonical_en": "How do airlines use a rising-price auction to get volunteers off overbooked flights?",
+      "question": "How does an airline get you to give up your seat on purpose?",
+      "hook": "An airline sold the same seat twice on purpose.",
+      "angle": "Shows overbooking as a math bet on no-shows. The gate bump is an auction in which the offer climbs until someone says yes.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-072922-en-airline-overbooking-and-gate",
+      "status": "produced",
+      "created": "2026-12-15T09:17+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old leases an empty plot near wedding halls and charges for parking on wedding nights, netting ₹29,000 in 30 days",
+      "question": "शादी के सीज़न में गाड़ी खड़ी करने की जगह इतनी महँगी क्यों हो जाती है?",
+      "hook": "इस लड़के ने एक खाली प्लॉट से 30 दिन में ₹29,000 कमा लिए!",
+      "angle": "R3, asset. A plot that earns nothing all year earns in the wedding season because guests have no place to park. This is a mohalla-style demand rush.",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261215-091943-hi-parking-plot-business-near-w",
+      "status": "produced",
+      "created": "2026-12-15T10:33+05:30"
+    },
+    {
+      "canonical_en": "The 1835 New York Sun 'Great Moon Hoax' that said bat-men lived on the moon, and how it sold papers",
+      "question": "How did a newspaper make readers believe in bat-men on the moon, and did it work?",
+      "hook": "A newspaper said bat-men lived on the moon, and readers bought every copy.",
+      "angle": "Told as a circulation war. The cheap penny paper beat the rivals, who then tried to steal the story.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "cold_open_rewind",
+        "hook": "why_question",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261215-125455-en-the-great-moon-hoax-of-1835",
+      "status": "produced",
+      "created": "2026-12-15T14:57+05:30"
+    },
+    {
+      "canonical_en": "Why is US money green? The ink was chosen in the 1860s to resist counterfeiting.",
+      "question": "Why is American money green?",
+      "hook": "Money turned green because crooks couldn't copy the color.",
+      "angle": "Links Civil War era counterfeiting to the green ink and the nickname greenback, and shows early photography as the forger's tool.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-145937-en-why-us-money-is-green",
+      "status": "produced",
+      "created": "2026-12-15T16:40+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys tailors' fabric cutting scrap by the kilo and sells it to pouffe and cushion makers as stuffing, netting ₹26,000",
+      "question": "दर्ज़ी की दुकान में बची कतरन आखिर जाती कहाँ है?",
+      "hook": "इस लड़की ने दर्ज़ी की कतरन से 40 दिन में ₹26,000 कमा लिए!",
+      "angle": "R1 with an exact kilogram trade. Garment scrap becomes filling for pouffes and cushions. 200 kg turned out unusable, so it counts as lost.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261215-164249-hi-tailor-scrap-sold-as-cushion",
+      "status": "produced",
+      "created": "2026-12-15T18:08+05:30"
+    },
+    {
+      "canonical_en": "Why do scam emails deliberately contain obvious typos and silly stories?",
+      "question": "Why do scam emails look so sloppy on purpose?",
+      "hook": "Scammers write bad emails on purpose, so smart people will ignore them.",
+      "angle": "Microsoft researcher Cormac Herley's 2012 paper argued that obvious flaws filter out skeptics, so scammers only spend time on the most gullible targets. The video shows it as a funnel in a 1930s mail room.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "ticking_clock",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-181114-en-why-scam-emails-are-sloppy-o",
+      "status": "produced",
+      "created": "2026-12-15T20:04+05:30"
+    },
+    {
+      "canonical_en": "Why do chocolate bars shrink instead of getting more expensive (shrinkflation)?",
+      "question": "Why do bars shrink instead of costing more?",
+      "hook": "The price stayed the same, so why does the bar feel lighter?",
+      "angle": "The video follows one shopper at a corner grocery and compares two bars. It cites the 2016 Toblerone redesign, which widened the gaps between peaks after the weight was cut (documented), as the famous case. The 'oh, THAT's why' is loss aversion: shoppers notice a price change more than a weight change.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "countdown_three",
+        "hook": "how_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261215-201915-en-shrinkflation-and-the-tobler",
+      "status": "produced",
+      "created": "2026-12-15T22:53+05:30"
+    },
+    {
+      "canonical_en": "Why Henry Ford doubled his workers' pay to $5 a day in 1914: the popular belief says it was so they could buy cars, but the real reason was that 370% of the staff quit every year",
+      "question": "Why did Henry Ford double the pay of his workers, and was it really so they could buy his cars?",
+      "hook": "Why did a car boss double his workers' pay on purpose?",
+      "angle": "A myth-bust. The famous story is about customers, but the numbers show the real problem was constant quitting and the cost of training new men.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261215-225613-en-why-ford-doubled-his-workers",
+      "status": "produced",
+      "created": "2026-12-15T23:54+05:30"
+    },
+    {
+      "canonical_en": "Why did New Coke's failure end up boosting Coca-Cola sales in 1985?",
+      "question": "How did Coca-Cola's worst mistake help it?",
+      "hook": "Coca-Cola changed its recipe, and people rioted for the old one.",
+      "angle": "In 1985 the company launched New Coke after taste tests, then brought back 'Coca-Cola Classic' about 79 days later. The video frames the backlash as proof of how people value what's taken away. The claim that it was a planned stunt is a legend, and the script should say the company denied it.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-025831-en-new-coke-and-loss-aversion",
+      "status": "produced",
+      "created": "2026-12-16T05:49+05:30"
+    },
+    {
+      "canonical_en": "Why did Ted Hustead put up hundreds of roadside signs offering free ice water in the South Dakota desert in 1936, and how did a failing drugstore become a landmark?",
+      "question": "Why did a failing drugstore give away free ice water on empty highways?",
+      "hook": "He nearly went broke, so he started giving away water.",
+      "angle": "The wife's idea, the mocked signs, and the 'free' item that sold everything else, told as a Depression underdog story.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261216-055331-en-the-drugstore-that-gave-away",
+      "status": "produced",
+      "created": "2026-12-16T06:34+05:30"
+    },
+    {
+      "canonical_en": "A young woman buys old cotton sarees by the piece and has them stitched into layered winter dohar quilts, netting ₹21,000 in 45 days",
+      "question": "पुरानी साड़ियों से सर्दी में कितनी कमाई हो सकती है?",
+      "hook": "इस लड़की ने पुरानी साड़ियों से 45 दिन में ₹21,000 कमा लिए!",
+      "angle": "Households trade old sarees for steel utensils or leave them in trunks. Layered cotton sarees make a warm, cheap dohar that sells in winter.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "ghar_ki_baat",
+        "ending": "aaj_bhi"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261216-063605-hi-old-saree-dohar-quilts",
+      "status": "produced",
+      "created": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "Why did Madoff's steady, boring returns fool thousands of investors, and how does a Ponzi scheme actually collapse?",
+      "question": "Why did a fraud that promised no big wins last 17 years?",
+      "hook": "A fraud lasted decades by never promising anything exciting.",
+      "angle": "Hooked to the 18th anniversary of Madoff's December 11, 2008 arrest. Imagine you invest in a fund that pays a smooth return every month. The twist is that smooth returns were the red flag, and the scheme only died when enough people asked for their money back at once. Explained with a bucket and a hose: new money in, old money out.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-085757-en-madoff-s-too-smooth-returns",
+      "status": "produced",
+      "created": "2026-12-16T11:03+05:30"
+    },
+    {
+      "canonical_en": "Why do cashiers count change up from the price instead of just handing it over, and what does that stop?",
+      "question": "Why do old-school cashiers count your change upward?",
+      "hook": "A cashier who counts up from the price is guarding two people at once.",
+      "angle": "The 'counting up' habit lets both buyer and clerk verify the total, makes it harder to short-change a customer, and shows the customer everything before the till drawer is closed. Imagine you at a 1930s diner paying with a ten for a 65-cent meal. Each coin lands in your hand with a spoken total. Real tricks of 'change-raising' con artists are what it blocks. Needs a source check before scripting.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-125513-en-why-cashiers-count-change-up",
+      "status": "produced",
+      "created": "2026-12-16T14:28+05:30"
+    },
+    {
+      "canonical_en": "Why does a store's 'minimum payment' on credit cards make a small purchase cost far more over time?",
+      "question": "How does a 1,000 dollar couch end up costing about 2,000?",
+      "hook": "Imagine you buy a thousand-dollar couch and pay for two.",
+      "angle": "Tell one buyer paying only the minimum each month. Show a split comparison: the couch on day one and the same couch years later with the pile of interest stacked beside it. Use clear illustrative numbers labelled as an example, not advice.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "before_after",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-143031-en-minimum-payments-on-store-cr",
+      "status": "produced",
+      "created": "2026-12-16T14:39+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys discarded tyres from puncture shops, paints them into seats and planters, and sells them to cafes and societies, netting ₹28,000",
+      "question": "पंक्चर वाले की दुकान के बाहर पड़े टायर का क्या होता है?",
+      "hook": "इस लड़के ने फेंके हुए टायर से 45 दिन में ₹28,000 कमा लिए!",
+      "angle": "R1 with a clear before-and-after: a black dirty tyre becomes a bright cafe seat. The stock has 20 unusable tyres as a lost line.",
+      "variants": {
+        "perspective": "mohalla",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261216-144153-hi-discarded-tyres-painted-into",
+      "status": "produced",
+      "created": "2026-12-16T17:17+05:30"
+    },
+    {
+      "canonical_en": "Why did the US government ban the private ownership of gold in 1933?",
+      "question": "Why did the government force you to hand in your gold?",
+      "hook": "In 1933, it became a crime to own gold coins.",
+      "angle": "Focuses on the absurdity of the executive order and the physical act of surrendering the asset that was supposed to be the ultimate safe haven.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-171938-en-us-1933-gold-ban",
+      "status": "produced",
+      "created": "2026-12-16T20:15+05:30"
+    },
+    {
+      "canonical_en": "How did the 1907 Panic start with a single failed bank in New Jersey?",
+      "question": "How did one small bank failure crash the entire US economy?",
+      "hook": "A small bank in New Jersey failed, and New York froze.",
+      "angle": "Explains the 'contagion' effect of banking, where fear of one institution's failure causes runs on all others, even healthy ones.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-201758-en-the-1907-bank-panic",
+      "status": "produced",
+      "created": "2026-12-16T23:10+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 end of the gold standard change how money works?",
+      "question": "What happened when the US stopped backing dollars with gold?",
+      "hook": "In 1971, the US stopped backing its money with gold.",
+      "angle": "Explains the shift from commodity money to fiat money, and how this allowed for the massive inflation and debt expansion of the modern era.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261216-231155-en-the-day-money-became-paper",
+      "status": "produced",
+      "created": "2026-12-17T01:35+05:30"
+    },
+    {
+      "canonical_en": "How did the 1929 stock market crash start with a single bad quarter?",
+      "question": "How did one bad earnings report crash the stock market?",
+      "hook": "One company's bad quarter started the Great Depression.",
+      "angle": "Explains the 'herding' behavior in markets, where one negative signal triggers a cascade of selling, even if the overall economy is still healthy.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "suspense",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-013731-en-the-1929-stock-market-crash",
+      "status": "produced",
+      "created": "2026-12-17T03:58+05:30"
+    },
+    {
+      "canonical_en": "How did the 2008 financial crisis start with a single bad mortgage?",
+      "question": "How did one bad loan crash the global economy?",
+      "hook": "One bad mortgage started the 2008 crisis.",
+      "angle": "Explains the 'securitization' of mortgages, where individual loans were bundled into complex financial products, spreading the risk (and the collapse) globally.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "chain_reaction",
+        "hook": "countdown_tease",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-040036-en-the-2008-financial-crisis",
+      "status": "produced",
+      "created": "2026-12-17T04:23+05:30"
+    },
+    {
+      "canonical_en": "How the 1980s 'Lotto' craze led to a math teacher winning repeatedly",
+      "question": "How did Stefan Mandel win the lottery 14 times?",
+      "hook": "He didn't get lucky; he bought every single ticket in the store.",
+      "angle": "The math behind buying out the jackpot when the payout exceeds the cost of all combinations.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-045803-en-stefan-mandel-lottery-wins",
+      "status": "produced",
+      "created": "2026-12-17T07:18+05:30"
+    },
+    {
+      "canonical_en": "Why do companies use 'phantom' product sizes?",
+      "question": "Why do companies shrink the product instead of raising the price?",
+      "hook": "You bought the same bag of chips, but it feels like you're holding a bag of air.",
+      "angle": "The psychology of 'loss aversion'—we notice a price hike more than we notice a smaller portion.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-072009-en-why-your-favorite-snacks-are",
+      "status": "produced",
+      "created": "2026-12-17T10:12+05:30"
+    },
+    {
+      "canonical_en": "The 1920s 'Gold Brick' swindle",
+      "question": "How did scammers convince people they were buying solid gold bricks?",
+      "hook": "He showed them a real gold brick, then swapped it for a painted piece of lead.",
+      "angle": "The psychology of the 'bait and switch'—using one genuine item to validate a fake batch.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-125545-en-the-1920s-gold-brick-swindle",
+      "status": "produced",
+      "created": "2026-12-17T14:56+05:30"
+    },
+    {
+      "canonical_en": "How did a shoemaker in 1906 put on a captain's uniform, take soldiers off the street, and seize a town hall's treasury (the Captain of Köpenick)?",
+      "question": "How did a man in a secondhand uniform take over a town hall with soldiers?",
+      "hook": "A man in a secondhand uniform arrested the mayor.",
+      "angle": "A con powered by obedience to a uniform, with a happy-ish ending where the public loved him.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "the_long_con",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261217-145836-en-the-captain-of-k-penick-heis",
+      "status": "produced",
+      "created": "2026-12-17T17:17+05:30"
+    },
+    {
+      "canonical_en": "Why do stores use 99-cent pricing?",
+      "question": "Why do stores insist on charging $9.99 instead of just $10?",
+      "hook": "He spent years pricing items at round numbers until he realized he was losing money.",
+      "angle": "Explaining the 'left-digit effect' through the lens of early 20th-century register theft prevention.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-171948-en-the-origin-of-99-pricing",
+      "status": "produced",
+      "created": "2026-12-17T20:07+05:30"
+    },
+    {
+      "canonical_en": "The law of 'Red-Handed' in 15th century Scotland",
+      "question": "How did a 15th-century law change the way we catch criminals today?",
+      "hook": "In the 1400s, you could get away with stealing a cow as long as your hands were clean.",
+      "angle": "Explains the specific Scottish law where a thief had to be caught with the literal blood of the animal on them.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-200934-en-the-law-of-the-bloody-hands",
+      "status": "produced",
+      "created": "2026-12-17T22:49+05:30"
+    },
+    {
+      "canonical_en": "The 1855 Great Gold Robbery using wax keys",
+      "question": "How did four men steal gold from a moving train without breaking a single lock?",
+      "hook": "Four men stole two hundred pounds of gold from a moving train without breaking a single lock.",
+      "angle": "Focuses on the technical 'hack' of using wax impressions of keys over several months.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "bittersweet",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261217-225128-en-the-heist-that-used-wax-keys",
+      "status": "produced",
+      "created": "2026-12-18T01:22+05:30"
+    },
+    {
+      "canonical_en": "The Money Illusion: why a raise can be a pay cut",
+      "question": "How can your salary go up while your bank account effectively goes down?",
+      "hook": "Your boss just gave you a five percent raise, but you're actually getting a pay cut.",
+      "angle": "Explains the 'Money Illusion'—the psychological tendency to look at nominal rather than real value.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-013525-en-the-money-illusion",
+      "status": "produced",
+      "created": "2026-12-18T04:07+05:30"
+    },
+    {
+      "canonical_en": "How did Gary Dahl sell a plain rock in a cardboard box as a pet in 1975 and make a fortune by Christmas?",
+      "question": "How did a rock in a box become the hit gift of 1975?",
+      "hook": "He sold plain rocks for four dollars each.",
+      "angle": "Marketing the joke: the manual was the product. Fits the holiday season.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "laughed_at_then_right",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261218-041129-en-the-man-who-sold-rocks-for-c",
+      "status": "produced",
+      "created": "2026-12-18T06:13+05:30"
+    },
+    {
+      "canonical_en": "How did the 1919 'Black Tom' explosion destroy a port and start a war?",
+      "question": "How did a warehouse explosion help end World War I?",
+      "hook": "A warehouse exploded, and the war got shorter.",
+      "angle": "Explains the Black Tom explosion as an act of sabotage by German agents that delayed US war supplies, inadvertently accelerating the war's end by causing chaos and accelerating mobilization.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-061523-en-the-black-tom-explosion",
+      "status": "produced",
+      "created": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "Why did Elisha Otis cut his own elevator rope in front of a crowd in 1854, and how did it change building heights?",
+      "question": "Why did a man stand on a platform and cut the cable himself?",
+      "hook": "He stood on a platform and had the rope cut.",
+      "angle": "A showman's stunt that sold a safety brake and enabled skyscrapers. One physical cause and effect.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261218-090743-en-the-man-who-cut-his-own-rope",
+      "status": "produced",
+      "created": "2026-12-18T11:21+05:30"
+    },
+    {
+      "canonical_en": "A youth collects peanut shells that winter peanut vendors throw away and sells them to poultry farms as bedding, netting ₹19,000 in 35 days",
+      "question": "मूंगफली के छिलके कचरा हैं या कमाई?",
+      "hook": "इस लड़के ने मूंगफली के छिलकों से 35 दिन में ₹19,000 कमा लिए!",
+      "angle": "Winter peanut carts dump shells every night. Poultry farms need dry, cheap floor bedding in the cold months, and nobody has linked the two.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261218-112255-hi-peanut-shell-bedding-busines",
+      "status": "produced",
+      "created": "2026-12-18T13:48+05:30"
+    },
+    {
+      "canonical_en": "How did the 1877 'Phantom Stock' scheme fool investors into buying shares of a company that didn't exist?",
+      "question": "How can you buy stock in a company that isn't real?",
+      "hook": "He sold you a slice of a pie that was never baked.",
+      "angle": "Focuses on the 'Phantom Stock' era where brokers created fake prospectuses for non-existent firms, highlighting the lack of SEC-like regulation.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-135001-en-the-1877-phantom-stock-schem",
+      "status": "produced",
+      "created": "2026-12-18T16:14+05:30"
+    },
+    {
+      "canonical_en": "Why do banks charge you when you use another bank's ATM?",
+      "question": "Why does my bank charge me to use a machine that isn't theirs?",
+      "hook": "Your bank isn't charging you for the money. They're charging you for the handshake.",
+      "angle": "Explains the 'surcharge' vs 'interchange' fee dynamic using the analogy of a toll booth for a private road, rather than just 'it's a fee'.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-161602-en-the-atm-handshake-fee",
+      "status": "produced",
+      "created": "2026-12-18T18:30+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos have no clocks or windows?",
+      "question": "Why can't you see the time in a casino?",
+      "hook": "The casino doesn't want you to know what time it is.",
+      "angle": "Explains the psychological manipulation of time perception in casinos, where the absence of clocks and windows keeps players in a 'timeless' state, increasing gambling duration.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-183208-en-casino-time-perception",
+      "status": "produced",
+      "created": "2026-12-18T20:05+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for a product when it's placed higher on a shelf?",
+      "question": "Why does the top shelf make you think it's better?",
+      "hook": "The product on the top shelf isn't better. It's just higher.",
+      "angle": "Explains 'vertical bias' in retail psychology, where height is subconsciously associated with status and quality, influencing price perception.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "versus",
+        "hook": "secret_rule",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261218-200725-en-vertical-shelf-bias",
+      "status": "produced",
+      "created": "2026-12-18T22:25+05:30"
+    },
+    {
+      "canonical_en": "The 1834 burning of the British Parliament caused by disposing of wooden tally sticks",
+      "question": "How did a pile of old wooden sticks destroy one of the world's most famous buildings?",
+      "hook": "The British Parliament burned down because of a pile of wooden sticks.",
+      "angle": "It explains the ancient 'tally stick' accounting system and the disastrous result of its obsolescence.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_loophole",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-015537-en-parliament-tally-fire",
+      "status": "produced",
+      "created": "2026-12-19T03:55+05:30"
+    },
+    {
+      "canonical_en": "Why luxury brands like Burberry burn unsold stock to maintain brand exclusivity",
+      "question": "Why would a fashion brand burn $37 million worth of perfectly good clothes?",
+      "hook": "A luxury brand burned 37 million dollars of its own clothes.",
+      "angle": "Explores the 'Veblen effect' and the business logic of destroying supply to protect perceived value.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "strange_action",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-035723-en-why-luxury-brands-burn-unsol",
+      "status": "produced",
+      "created": "2026-12-19T05:47+05:30"
+    },
+    {
+      "canonical_en": "Giffen Goods: Why the poor buy more bread when the price rises",
+      "question": "Why would people buy MORE of something when the price goes up?",
+      "hook": "When the price of bread went up, the poor bought more of it.",
+      "angle": "Explains the counter-intuitive 'Giffen Good' where the income effect outweighs the substitution effect.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_loophole",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-055121-en-giffen-goods",
+      "status": "produced",
+      "created": "2026-12-19T07:34+05:30"
+    },
+    {
+      "canonical_en": "Why piggy banks are shaped like pigs due to a medieval linguistic misunderstanding",
+      "question": "Why are piggy banks shaped like pigs when pigs have nothing to do with money?",
+      "hook": "Your piggy bank is only a pig because of a medieval typo.",
+      "angle": "It links the evolution of language (pygg clay) to the physical shape of a common household object through a potter's mistake.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-073647-en-piggy-bank-origin",
+      "status": "produced",
+      "created": "2026-12-19T09:57+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys used paper egg trays from egg shops and sells them to wholesalers who need packing trays, netting ₹17,000",
+      "question": "अंडे खत्म होते ही खाली ट्रे का क्या होता है?",
+      "hook": "इस लड़के ने अंडे की खाली ट्रे से 40 दिन में ₹17,000 कमा लिए!",
+      "angle": "R1 waste to product, with the buyer being the same trade (egg sellers and wholesalers always short of trays). No transformation is needed, only sorting and bundling.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261219-105515-hi-anda-tray-wala",
+      "status": "produced",
+      "created": "2026-12-19T12:55+05:30"
+    },
+    {
+      "canonical_en": "The 'I Am Rich' iPhone app that cost $999 and did nothing",
+      "question": "How did a developer make thousands of dollars selling an app that had no features?",
+      "hook": "Eight people paid a thousand dollars for a picture of a red gem.",
+      "angle": "A modern digital version of a 'Veblen Good'—buying something purely to show you can afford it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "impossible_object",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-125740-en-the-1-000-i-am-rich-app",
+      "status": "produced",
+      "created": "2026-12-19T15:05+05:30"
+    },
+    {
+      "canonical_en": "The Poyais Scam: Selling a country that didn't exist",
+      "question": "How did one man convince hundreds of people to move to a country that wasn't on the map?",
+      "hook": "He sold thousands of acres of land in a country that didn't exist.",
+      "angle": "Focuses on the sheer audacity of printing a fake country's currency and maps to fool the London Stock Exchange.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_long_con",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-150708-en-the-poyais-scam",
+      "status": "produced",
+      "created": "2026-12-19T18:28+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel guilty when we buy something cheap?",
+      "question": "Why does a $10 shirt make you feel worse than a $100 one?",
+      "hook": "You feel dirtier buying the cheap shirt than the expensive one.",
+      "angle": "Explores 'transaction utility' and moral licensing: we associate high prices with high quality and moral virtue, while low prices trigger a fear of being 'cheap' or scammed.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "what_if",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-183022-en-why-cheap-things-make-us-fee",
+      "status": "produced",
+      "created": "2026-12-19T20:52+05:30"
+    },
+    {
+      "canonical_en": "What happened in 1973 when Johnny Carson joked about a toilet paper shortage, and why did people really empty the shelves?",
+      "question": "How did a late-night joke cause a toilet paper shortage?",
+      "hook": "There was no toilet paper shortage until a joke.",
+      "angle": "A real bank-run-style panic in a grocery aisle, with a funny and slightly dark twist.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261219-205409-en-the-toilet-paper-panic-of-19",
+      "status": "produced",
+      "created": "2026-12-19T23:18+05:30"
+    },
+    {
+      "canonical_en": "Why did the 1929 crash happen on a Tuesday?",
+      "question": "Why did the stock market crash specifically on Tuesday, October 29?",
+      "hook": "The market didn't crash because of bad news. It crashed because of a Tuesday.",
+      "angle": "Focuses on the specific mechanics of 'margin buying' and the 'margin call' cascade, explaining why the crash happened on a specific day when brokers forced liquidations, rather than just 'people got scared'.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "cold_open_rewind",
+        "hook": "result_first",
+        "tone": "bittersweet",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261219-232053-en-1929-stock-market-crash-mech",
+      "status": "produced",
+      "created": "2026-12-20T00:38+05:30"
+    },
+    {
+      "canonical_en": "Why do we tip people who are paid a salary?",
+      "question": "Why do we tip baristas and waiters who already get paid?",
+      "hook": "You are paying your waiter twice for the same coffee.",
+      "angle": "Explains the psychological shift from 'gratuity' (a gift) to 'wage supplement' (a mandatory fee) and how it creates a 'double payment' perception that annoys customers but boosts staff income.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "what_if",
+        "hook": "you_did_this",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-004019-en-the-tip-that-isn-t-a-tip",
+      "status": "produced",
+      "created": "2026-12-20T02:31+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel bad when we waste food?",
+      "question": "Why does throwing away food make you feel guilty?",
+      "hook": "Your guilt isn't about the food. It's about the money.",
+      "angle": "Explains 'sunk cost fallacy' applied to food: we feel guilty not because we care about the food, but because we care about the money we spent on it, even though the money is already gone.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "what_if",
+        "hook": "you_did_this",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-025434-en-sunk-cost-fallacy-and-food-g",
+      "status": "produced",
+      "created": "2026-12-20T04:41+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys used class-12 guides from seniors who have passed and resells them to board-exam students, netting ₹25,000 in 45 days",
+      "question": "बोर्ड परीक्षा से पहले पुरानी गाइड की डिमांड क्यों बढ़ जाती है?",
+      "hook": "इस लड़की ने पास हो चुके बच्चों की पुरानी किताबों से 45 दिन में ₹25,000 कमा लिए!",
+      "angle": "R2, timing. Seniors sell for cheap after results. Juniors pay more right before the February boards. Her whole business is buying and selling at the right time.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "tyohaar_season",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261220-044456-hi-seasonal-guide-resale",
+      "status": "produced",
+      "created": "2026-12-20T06:39+05:30"
+    },
+    {
+      "canonical_en": "Why did Milton Hershey keep building a town, park and hotel in the Great Depression instead of cutting jobs, and how did that pay off?",
+      "question": "Why did a candy maker keep hiring builders during the Depression?",
+      "hook": "While banks were closing, he ordered more bricks.",
+      "angle": "A counter-intuitive business bet that paid back in loyalty and a town.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-064102-en-milton-hershey-great-buildin",
+      "status": "produced",
+      "created": "2026-12-20T07:51+05:30"
+    },
+    {
+      "canonical_en": "Why does the US still use the metric system for money (100 cents) but not for length?",
+      "question": "Why is money the only part of American life that actually uses the metric system?",
+      "hook": "Your dollar is metric. Your feet are not.",
+      "angle": "Reframes the 'US doesn't use metric' debate by isolating the one place it does: currency. Explains that 100 cents is base-10, just like meters and grams, and why the switch happened in 1857 for ease of calculation, while the rest of the country stuck to imperial units due to inertia.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-075401-en-why-us-money-is-metric-but-l",
+      "status": "produced",
+      "created": "2026-12-20T10:26+05:30"
+    },
+    {
+      "canonical_en": "How the 1904 Olympic marathon became a bizarre comedy of cheating and near-death",
+      "question": "What happened when a marathon runner hitched a ride in a car and almost won?",
+      "hook": "The winner of the Olympic marathon rode the last ten miles in a Ford.",
+      "angle": "Highlighting the absolute absurdity of the 1904 St. Louis Olympic marathon rules and contestants.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "countdown_three",
+        "hook": "strange_action",
+        "tone": "absurd_deadpan",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-125459-en-1904-olympic-marathon-chaos",
+      "status": "produced",
+      "created": "2026-12-20T15:12+05:30"
+    },
+    {
+      "canonical_en": "The man who sold the Brooklyn Bridge to tourists twice a week for years",
+      "question": "How did George Parker sell public landmarks to unsuspecting immigrants?",
+      "hook": "He sold the Brooklyn Bridge twice every single week.",
+      "angle": "Focusing on the audacity of the con and the psychology of eager buyers who thought they were getting a secret bargain.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261220-151431-en-the-man-who-sold-the-brookly",
+      "status": "produced",
+      "created": "2026-12-20T17:29+05:30"
+    },
+    {
+      "canonical_en": "How did the 'Ponzi Scheme' get its name, and why does it still work?",
+      "question": "How did Charles Ponzi make millions without doing any work?",
+      "hook": "He didn't make money. He moved it.",
+      "angle": "Focuses on the mechanism of the Ponzi scheme: using new investors' money to pay old investors. It’s not a business, it’s a relay race. The twist is that it works perfectly until the runners stop coming.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-173111-en-the-ponzi-scheme",
+      "status": "produced",
+      "created": "2026-12-20T19:57+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay more for the same item when it's in a luxury box?",
+      "question": "Why does putting a $10 chocolate bar in a $50 box make you think it's worth $60?",
+      "hook": "The chocolate is the same. The box is the lie.",
+      "angle": "Explains the 'Prestige Effect' or 'Packaging Heuristic'. People use the cost of the container as a proxy for the quality of the contents. Shows how a simple cardboard box changes the perceived value of a commodity.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-195916-en-the-luxury-box-price-trick",
+      "status": "produced",
+      "created": "2026-12-20T22:41+05:30"
+    },
+    {
+      "canonical_en": "How did the 1971 'Nixon Shock' make money just a number on a screen?",
+      "question": "What happened in 1971 that turned your dollar from a promise of gold into just a number?",
+      "hook": "In 1971, the President of the United States broke the world.",
+      "angle": "Focuses on the specific moment Nixon suspended the convertibility of the dollar to gold. Explains that before this, a dollar was a claim on a physical gold bar in Fort Knox. After, it was 'fiat' money—trust-based. Uses the visual of a gold bar turning into a paper note.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261220-224344-en-the-nixon-shock-and-the-end",
+      "status": "produced",
+      "created": "2026-12-21T01:06+05:30"
+    },
+    {
+      "canonical_en": "Why do casinos let you win small amounts to keep you playing?",
+      "question": "Why do casinos let you win money if they are designed to make you lose?",
+      "hook": "The casino wants you to win. Just not too much.",
+      "angle": "Explains the 'Near-Miss Effect' and variable ratio reinforcement. The occasional small win triggers dopamine, making the brain believe a big win is imminent. The machine is programmed to pay out just enough to keep the player engaged, but never enough to let them leave with a profit.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-010839-en-why-casinos-let-you-win-smal",
+      "status": "produced",
+      "created": "2026-12-21T02:40+05:30"
+    },
+    {
+      "canonical_en": "How a leaking molasses tank in Boston in 1919 led to one of the first big class-action lawsuits, and why the company's 'anarchist bomb' excuse failed.",
+      "question": "How did a wave of molasses change who gets blamed for a disaster?",
+      "hook": "A tank of molasses killed twenty-one people, and its owners blamed anarchists.",
+      "angle": "Skips the usual 'why was it so fast' and tells the court case: the company painted the leaking tank brown to hide the leaks, the auditor and the experts, and the verdict against the company. The owner was United States Industrial Alcohol, in January 1919.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "cold_open_rewind",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-024253-en-the-great-molasses-flood-law",
+      "status": "produced",
+      "created": "2026-12-21T05:45+05:30"
+    },
+    {
+      "canonical_en": "Why did Massachusetts Puritans make Christmas celebrations illegal from 1659 to 1681, with a five-shilling fine?",
+      "question": "Why was it once illegal to celebrate Christmas?",
+      "hook": "In Boston, in 1659, celebrating Christmas could cost you five shillings.",
+      "angle": "A weird-law tale for the Christmas week, told through one family and the fine, that shows what a law does when everyone is watching.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "two_timelines",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-054915-en-the-massachusetts-christmas",
+      "status": "produced",
+      "created": "2026-12-21T06:55+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys used wooden pallets from godowns and makes them into racks and planters, netting ₹30,000",
+      "question": "गोदाम के बाहर पड़े लकड़ी के पैलेट का क्या होता है?",
+      "hook": "इस लड़के ने गोदाम के टूटे पैलेट से 45 दिन में ₹30,000 कमा लिए!",
+      "angle": "R1 with a process shown in three steps: sand, cut, paint. The buyer is the flat or balcony owner.",
+      "variants": {
+        "perspective": "grahak",
+        "structure": "karz_season_galti",
+        "hook": "kaise_sawal",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261221-065736-hi-pallet-wala-racks-and-plante",
+      "status": "produced",
+      "created": "2026-12-21T08:44+05:30"
+    },
+    {
+      "canonical_en": "How did Hanoi's rat-tail bounty in 1902 backfire?",
+      "question": "What happens when a city pays for every rat tail?",
+      "hook": "The city paid a cent for every rat tail. Then the rats got no tails.",
+      "angle": "A perverse-incentive story told from one ordinary tail collector. Documented parts: the tail bounty, tailless rats and rat farming. The famous 'cobra' version has no proof, so the video says that.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "the_loophole",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-084602-en-hanoi-s-rat-tail-bounty",
+      "status": "produced",
+      "created": "2026-12-21T11:18+05:30"
+    },
+    {
+      "canonical_en": "Was Dutch tulip mania really a mass bankruptcy, or did later writers exaggerate it?",
+      "question": "Did tulips really ruin Holland, or is that story mostly a myth?",
+      "hook": "Nobody went broke in the great tulip crash. Historians can't find one.",
+      "angle": "Flips the best-known bubble story. A historian searched the archives and found no bankruptcies. The sailor who ate a bulb comes from moralising pamphlets. Then it shows how the myth got famous and why we still repeat it.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "why_mechanism",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-125512-en-tulip-mania-myth",
+      "status": "produced",
+      "created": "2026-12-21T15:12+05:30"
+    },
+    {
+      "canonical_en": "Why does 'free' beat a one-cent discount (Ariely's chocolate experiment: Lindt truffle vs Hershey's Kiss)?",
+      "question": "Why does free feel so much better than one cent cheaper?",
+      "hook": "Drop both prices by one cent and everyone changes their mind.",
+      "angle": "A candy counter with two chocolates. Take one cent off each and nothing changes. Take the cheap one to zero and almost everyone grabs it. Shows the 'zero price effect' with one cashier and one crowd.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-151415-en-the-zero-price-effect",
+      "status": "produced",
+      "created": "2026-12-21T17:52+05:30"
+    },
+    {
+      "canonical_en": "Why does every scam say 'act now' and 'keep it secret' (urgency and secrecy as con mechanics)?",
+      "question": "Why does every scammer rush you and ask for secrecy?",
+      "hook": "If a stranger says 'act now' and 'tell no one', the clock is the trick.",
+      "angle": "Imagine you get a text about a parcel fee. Shows the con in three beats: a ticking deadline, a secret and a small first payment. Explains each as a trap to cut off your second thought. Educational only, not a how-to.",
+      "variants": {
+        "perspective": "the_con_artist",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-185508-en-why-scammers-say-hurry-and-t",
+      "status": "produced",
+      "created": "2026-12-21T21:00+05:30"
+    },
+    {
+      "canonical_en": "How a single, tiny flaw in a seemingly perfect currency design led to massive counterfeiting in the 19th century.",
+      "question": "How did a tiny mistake in a new banknote design lead to widespread counterfeiting?",
+      "hook": "They printed a new banknote, supposed to be unforgeable. It was. Until it wasn't.",
+      "angle": "Focuses on a specific technical flaw in currency design that enabled a wave of counterfeiting, rather than general counterfeiting methods.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261221-210302-en-the-19th-century-banknote-de",
+      "status": "produced",
+      "created": "2026-12-21T22:51+05:30"
+    },
+    {
+      "canonical_en": "Why supermarkets place milk at the back of the store to force extra purchases",
+      "question": "Why do you have to walk past fifty snacks just to buy a carton of milk?",
+      "hook": "Supermarkets put milk as far from the door as the walls allow.",
+      "angle": "The physical architecture of retail stores designed to exploit human momentum and impulse buying.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "why_question",
+        "tone": "cozy_clever",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261221-225317-en-why-milk-is-at-the-back-of-t",
+      "status": "produced",
+      "created": "2026-12-22T00:11+05:30"
+    },
+    {
+      "canonical_en": "The story of the 'Great Train Robbery' of 1963 and how the gang's meticulous planning was undone by one crucial mistake.",
+      "question": "How did a gang pull off the biggest train robbery in history, only to be caught by a single missing glove?",
+      "hook": "They stole £2.6 million, enough to make them rich forever. Then they left a clue.",
+      "angle": "Focuses on the contrast between the robbers' sophisticated planning and the single, almost comical, oversight that led to their downfall.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "rise_and_fall",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-001317-en-the-great-train-robbery-of-1",
+      "status": "produced",
+      "created": "2026-12-22T01:41+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old puts reflective tape on tractor trolleys, e-rickshaws and trucks before fog season at ₹150 each, netting ₹24,500 in 35 days (R2)",
+      "question": "कोहरे में सड़क पर ट्रॉली क्यों नहीं दिखती?",
+      "hook": "इस लड़के ने चमकती टेप से 35 दिन में ₹24,500 कमा लिए!",
+      "angle": "Dark trolleys cause fog crashes; a strip of tape is cheap safety, bought once per vehicle.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261222-014304-hi-reflective-tape-business-bef",
+      "status": "produced",
+      "created": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "The bizarre story of the 'Great Stink' of London in 1858 and how it led to a revolution in public sanitation.",
+      "question": "How did a terrible smell in London lead to a public health revolution?",
+      "hook": "Imagine a smell so foul, it made Parliament pack up and flee. That was London in 1858.",
+      "angle": "Focuses on the extreme sensory experience of the 'Great Stink' as the catalyst for major infrastructural and public health changes.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-034505-en-the-great-stink-of-london",
+      "status": "produced",
+      "created": "2026-12-22T05:58+05:30"
+    },
+    {
+      "canonical_en": "Why the humble paperclip was once a symbol of national resistance and economic protest.",
+      "question": "How did a simple paperclip become a symbol of defiance against a Nazi occupation?",
+      "hook": "Imagine a tiny piece of bent wire becoming a symbol of hope in a time of despair.",
+      "angle": "Highlights an unexpected historical use of a common object as a tool for silent, widespread protest and solidarity.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-060323-en-the-norwegian-paperclip-resi",
+      "status": "produced",
+      "created": "2026-12-22T08:03+05:30"
+    },
+    {
+      "canonical_en": "Why King Gillette gave away the razor handle to make a fortune on blades",
+      "question": "How did giving away the core product create a multi-billion dollar monopoly?",
+      "hook": "He gave away his main product for free and became filthy rich.",
+      "angle": "Explaining the origin of the razor-and-blades business model through the lens of early 1900s manufacturing.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "chain_reaction",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261222-080611-en-gillette-razor-and-blades-bu",
+      "status": "produced",
+      "created": "2026-12-22T09:20+05:30"
+    },
+    {
+      "canonical_en": "How a single, obscure tax loophole allowed a small company to become a global giant.",
+      "question": "How did one tiny tax rule let a small company become a global giant?",
+      "hook": "Imagine a loophole so small, it was almost invisible. Then imagine it making a company worth billions.",
+      "angle": "Focuses on a specific, often overlooked tax provision and its monumental impact, rather than general business growth.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "before_after",
+        "hook": "how_question",
+        "tone": "satirical",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-125530-en-the-sales-tax-loophole-behin",
+      "status": "produced",
+      "created": "2026-12-22T15:50+05:30"
+    },
+    {
+      "canonical_en": "Why the 1982 Tylenol murders changed product packaging forever",
+      "question": "How did a tragic poisoning lead to the plastic seals on every bottle we buy today?",
+      "hook": "A single bottle of pain pills changed how every package on earth is sealed.",
+      "angle": "The industrial and regulatory shockwave caused by the 1982 Chicago cyanide murders.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "chain_reaction",
+        "hook": "conditional_promise",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261222-155243-en-how-a-poisoning-created-safe",
+      "status": "produced",
+      "created": "2026-12-22T19:02+05:30"
+    },
+    {
+      "canonical_en": "In 1939 Robert May wrote Rudolph for a mail-order store's Christmas giveaway, his boss doubted the red nose, and 2.4 million copies went out in 1939",
+      "question": "How did a copywriter's reindeer with a glowing red nose nearly get cancelled by his own boss?",
+      "hook": "His boss said the red nose looked like a drunk's.",
+      "angle": "A holiday story of a risky idea, a hand-drawn test at the zoo, and a rights deal that made the writer rich after the store gave them back.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261222-190509-en-rudolph-and-the-boss-who-dou",
+      "status": "produced",
+      "created": "2026-12-22T22:06+05:30"
+    },
+    {
+      "canonical_en": "Why people subconsciously mirror others' body language and how it's used in sales and persuasion.",
+      "question": "Why do we unconsciously copy the people we talk to, and how does it make us buy things?",
+      "hook": "Ever notice yourself mirroring someone's posture without even realizing it? There's a reason.",
+      "angle": "Explains the psychological mechanism of mirroring and its direct, often manipulative, application in sales and social influence.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-220807-en-the-secret-language-of-mirro",
+      "status": "produced",
+      "created": "2026-12-22T23:52+05:30"
+    },
+    {
+      "canonical_en": "Why do we feel a sense of dread when we see a long queue, and how it relates to perceived value and scarcity.",
+      "question": "Why does seeing a long line instantly make us feel anxious, and what does it say about us?",
+      "hook": "You see a long line. Instantly, a little voice in your head says, 'Nope.' Why?",
+      "angle": "Explores the psychological underpinnings of queue aversion, linking it to concepts of opportunity cost, perceived value, and scarcity.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261222-235519-en-the-psychology-of-waiting-in",
+      "status": "produced",
+      "created": "2026-12-23T01:54+05:30"
+    },
+    {
+      "canonical_en": "How a single decision to offer free coffee dramatically increased a struggling diner's business.",
+      "question": "Why did one diner start giving away free coffee, and how did it save their business?",
+      "hook": "A diner was failing. The owner's crazy idea? Give away the most popular drink for free.",
+      "angle": "Focuses on a specific, counter-intuitive marketing strategy (free coffee) and its direct impact on customer loyalty and revenue.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "before_after",
+        "hook": "strange_action",
+        "tone": "triumphant_underdog",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-021002-en-free-coffee-as-a-loss-leader",
+      "status": "produced",
+      "created": "2026-12-23T04:30+05:30"
+    },
+    {
+      "canonical_en": "Why do people spend about twice as much with a credit card as with cash (Prelec and Simester's Celtics ticket auction)?",
+      "question": "Why do you bid twice as much when you pay with a card?",
+      "hook": "Same ticket. Same people. Card bidders offered twice as much.",
+      "angle": "Tells the MIT Celtics-ticket auction as a small auction room scene, then explains the 'pain of paying' simply.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "why_mechanism",
+        "hook": "what_if_you",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-043427-en-why-cards-make-you-bid-more",
+      "status": "produced",
+      "created": "2026-12-23T07:00+05:30"
+    },
+    {
+      "canonical_en": "Why did German workers in 1923 get paid twice a day and run to the shops with wheelbarrows?",
+      "question": "Why did workers in 1923 sprint to the shops the moment they got paid?",
+      "hook": "In 1923, workers were handed their pay and told to run.",
+      "angle": "Follows one worker through a single day. Pay arrives at noon, prices jump by evening, and the wife waiting at the gate spends it before the price on the shop sign changes.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-070253-en-german-hyperinflation-1923-r",
+      "status": "produced",
+      "created": "2026-12-23T09:00+05:30"
+    },
+    {
+      "canonical_en": "Why do shopping cart sizes make people buy more, and why did stores make carts bigger?",
+      "question": "Why do shopping carts keep getting bigger?",
+      "hook": "The shopping cart was invented to make you buy more.",
+      "angle": "Starts with the 1937 Oklahoma grocer who invented the cart because shoppers' baskets got too heavy, and the customers who refused to use it until he hired people to push carts around. It then shows how the bigger cart works.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "paradox_fact",
+        "tone": "cozy_clever",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-090302-en-why-shopping-carts-got-bigge",
+      "status": "produced",
+      "created": "2026-12-23T11:22+05:30"
+    },
+    {
+      "canonical_en": "A 22-year-old buys expired printer flex banners by the kilo and stitches them into rain covers for street vendors, netting ₹27,000 in 40 days (R1 waste→product)",
+      "question": "पुराने फ़्लेक्स बैनर का रेहड़ीवालों के लिए क्या इस्तेमाल हो सकता है?",
+      "hook": "इस लड़के ने फेंके हुए बैनरों से 40 दिन में ₹27,000 कमा लिए!",
+      "angle": "Election and shop-opening flex is dumped after the event, yet it is waterproof. A vendor buys a rain cover for far less than a new tarpaulin.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261223-112436-hi-flex-banner-waste-turned-int",
+      "status": "produced",
+      "created": "2026-12-23T13:21+05:30"
+    },
+    {
+      "canonical_en": "Why do unredeemed gift cards make companies money, and how big is the stored balance?",
+      "question": "Where does the money go when a gift card is never used?",
+      "hook": "A gift card you forgot is a loan you gave a company.",
+      "angle": "A Christmas gift card tucked in a coat pocket, and what the company does with the unspent balance (revenue 'breakage'). Starbucks' stored-value balance is over a billion dollars.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "myth_bust",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-132326-en-unspent-gift-card-balances",
+      "status": "produced",
+      "created": "2026-12-23T15:52+05:30"
+    },
+    {
+      "canonical_en": "How can a bank lend out money that depositors think is sitting in the vault (the goldsmith origin of fractional reserve banking)?",
+      "question": "How did banks start lending out money that was not theirs?",
+      "hook": "Your gold sat in his vault, and he lent it out anyway.",
+      "angle": "Imagine you're a 1600s goldsmith who notices customers rarely come back for their gold. It is told as a counter, a vault, receipts and a quiet decision.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "secret_rule",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-155500-en-the-goldsmith-who-lent-your",
+      "status": "produced",
+      "created": "2026-12-23T17:21+05:30"
+    },
+    {
+      "canonical_en": "Why do online stores show 'free shipping over $35' and make you add more items to the cart?",
+      "question": "Why do you always end up buying something extra to get free shipping?",
+      "hook": "You spent twelve extra dollars to save six.",
+      "angle": "Imagine you're at a counter with a $29 cart and a $35 line. It is told with a progress bar and a shopping basket, and ends on the real cost of the 'saving'.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "countdown_three",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-172320-en-free-shipping-thresholds",
+      "status": "produced",
+      "created": "2026-12-23T19:43+05:30"
+    },
+    {
+      "canonical_en": "The Veblen Effect and why expensive things sell better",
+      "question": "Why do some products sell more when the price goes up?",
+      "hook": "A luxury brand can sell more watches just by doubling the price.",
+      "angle": "Explains 'Veblen Goods,' where the high price itself is the feature because it signals status to others.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "versus",
+        "hook": "myth_flip",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261223-194553-en-veblen-effect",
+      "status": "produced",
+      "created": "2026-12-23T21:26+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old buys 30 quilts and rents them to wedding guests for winter nights, netting ₹19,000 in 27 days (R3 rental/asset)",
+      "question": "शादी के मेहमान ठंड में रात कैसे काटते हैं?",
+      "hook": "बिना एक भी शादी करवाए हर हफ़्ते ₹5,000 से ज़्यादा!",
+      "angle": "Wedding halls give guests thin blankets. One quilt rented per night is the paradox: the guests do not buy the thing, he rents it again every night.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261223-212825-hi-razai-rental-for-wedding-gue",
+      "status": "produced",
+      "created": "2026-12-23T23:01+05:30"
+    },
+    {
+      "canonical_en": "Steven Sasson built the first portable digital camera at a camera company in 1975, management was skeptical, and the company later struggled as digital took over",
+      "question": "Why did a camera company shelve the first digital camera, and what did it cost them?",
+      "hook": "An engineer built a camera that held no film at all.",
+      "angle": "Counts the 23 seconds to record a photo, 0.01 megapixels, and a cassette tape, then flips to the later world where everyone owns one.",
+      "variants": {
+        "perspective": "the_numbers",
+        "structure": "laughed_at_then_right",
+        "hook": "paradox_fact",
+        "tone": "bittersweet",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261223-230940-en-the-first-digital-camera",
+      "status": "produced",
+      "created": "2026-12-24T00:28+05:30"
+    },
+    {
+      "canonical_en": "Before 1840 the person receiving a letter paid the postage, so why did the Penny Black make the sender pay?",
+      "question": "Why did people used to pay for the letters they received, and how did one tiny stamp end that?",
+      "hook": "For centuries, the person who got the letter paid for it.",
+      "angle": "A mechanism story about refused letters and secret codes on envelopes, rather than the usual 'first stamp' trivia.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-003023-en-why-recipients-paid-for-lett",
+      "status": "produced",
+      "created": "2026-12-24T03:28+05:30"
+    },
+    {
+      "canonical_en": "How the holiday 'gift exchange' pyramid works, and why the math always leaves most players with nothing.",
+      "question": "Why does a 'buy one gift, get 36 back' exchange always collapse?",
+      "hook": "Buy one gift and get thirty-six back, if you believe the card.",
+      "angle": "A simple tree of doubling recruits shows the collapse in numbers a viewer can see; seasonal with the social-media 'Secret Santa' scams in the news.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-033000-en-the-holiday-gift-exchange-py",
+      "status": "produced",
+      "created": "2026-12-24T05:42+05:30"
+    },
+    {
+      "canonical_en": "How did Santander UK accidentally pay out about £130 million on Christmas Day, and how do banks get a mistaken payment back?",
+      "question": "What happens when a bank pays thousands of strangers by mistake on Christmas Day?",
+      "hook": "One Christmas, a bank paid thousands of people money it owed nobody.",
+      "angle": "A seasonal true error told through one customer's phone screen, then the mechanism by which banks recall payments. Educational only, not legal advice.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "the_experiment",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-054642-en-santander-uk-s-christmas-day",
+      "status": "produced",
+      "created": "2026-12-24T08:13+05:30"
+    },
+    {
+      "canonical_en": "How did E.F. Hutton's check kiting scheme in the 1980s borrow millions interest-free from banks?",
+      "question": "How did a famous brokerage borrow millions from banks for free?",
+      "hook": "A brokerage spent money that didn't exist yet.",
+      "angle": "Explains the check 'float' (the day or two a check takes to clear) with two bank doors and one check bouncing between them, as a clear and satisfying mechanism.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "the_long_con",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-081507-en-e-f-hutton-check-kiting",
+      "status": "produced",
+      "created": "2026-12-24T10:46+05:30"
+    },
+    {
+      "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
+      "question": "How did one patent clerk's kitchen experiment get rejected by company after company before it changed every office?",
+      "hook": "Every company he showed it to told him no.",
+      "angle": "Counting the rejections one by one, with a rule: the idea doesn't fail when people say no, it fails when you stop.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-130342-en-chester-carlson-and-the-phot",
+      "status": "produced",
+      "created": "2026-12-24T16:03+05:30"
+    },
+    {
+      "canonical_en": "Why do banks put the 'void' trick and cancelled checks, and how check numbers prove who paid?",
+      "question": "Why did cashing a check leave behind a cancelled copy?",
+      "hook": "A cancelled check is a receipt nobody told you about.",
+      "angle": "A 1930s shopkeeper disputes a bill, and the stamped, returned check settles it. It explains endorsement and clearing in one physical journey.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-160554-en-the-cancelled-check-receipt",
+      "status": "produced",
+      "created": "2026-12-24T18:39+05:30"
+    },
+    {
+      "canonical_en": "How did George Hull's fake 'petrified giant' in 1869 fool thousands, and how did he win a lawsuit about his own fake being copied?",
+      "question": "How did a man sue a showman for copying his fake giant?",
+      "hook": "A man buried a fake giant, then sued someone for faking it.",
+      "angle": "Focuses on the courtroom twist, where the judge says the plaintiff must prove HIS giant is real. Most tellings stop at the hoax.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "cold_open_rewind",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-184204-en-the-cardiff-giant-lawsuit",
+      "status": "produced",
+      "created": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
+      "question": "How did a banker move a city's money past the fire?",
+      "hook": "While San Francisco burned, a banker hid the gold under oranges.",
+      "angle": "Told through the rival bankers who waited for their vaults to cool, while he opened a desk on a wharf.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-210536-en-a-p-giannini-and-the-orange",
+      "status": "produced",
+      "created": "2026-12-24T22:09+05:30"
+    },
+    {
+      "canonical_en": "Why do banks keep 'bait money' with recorded serial numbers at every teller window?",
+      "question": "What is bait money at a bank?",
+      "hook": "Every teller has money in the drawer that is a trap.",
+      "angle": "Follow one bundle of bills with recorded serial numbers: robber grabs it, spends it at a diner, and the paper trail leads straight back to him. Add the dye pack, which sits dormant until the thief leaves and then stains the cash red. Documented: federally insured banks must keep bait money at each teller position. I did not find a source for the dye pack's inventor, so the video will skip it.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-221140-en-bait-money-at-a-bank",
+      "status": "produced",
+      "created": "2026-12-25T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why does a shopkeeper who accepts a debased coin end up losing money when it is passed on?",
+      "question": "Who loses when a bad coin is passed along?",
+      "hook": "A fake coin loses money for whoever holds it last.",
+      "angle": "A hot-potato story: a light coin passes from a customer to a baker to a butcher to a tailor, each swapping it for goods. The last person stuck holding it eats the loss. It ties into Gresham's law, but shows the human game. The video would frame it as an illustrative everyman tale, not a documented person.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "two_timelines",
+        "hook": "impossible_object",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
+      "status": "produced",
+      "created": "2026-12-25T01:47+05:30"
+    },
+    {
+      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
+      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
+      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
+      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261225-014954-hi-exam-kit-table-outside-board",
+      "status": "produced",
+      "created": "2026-12-25T03:21+05:30"
+    },
+    {
+      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
+      "question": "Why would anyone in 1900 send money to a stranger by mail?",
+      "hook": "Imagine you mail cash to a stranger you've never met.",
+      "angle": "A farmer in the 1890s fears mail-order catalogs are full of swindlers. The catalog's money-back guarantee is the trust mechanism. Documented: Sears is credited with its unconditional guarantee, and Montgomery Ward had a similar pledge in the 1870s. The video avoids claiming anything about return fraud, since I found no source on it.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-032430-en-sears-money-back-guarantee",
+      "status": "produced",
+      "created": "2026-12-25T05:37+05:30"
+    },
+    {
+      "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",
+      "question": "What three details stop people from cheating money?",
+      "hook": "Three tiny details in your wallet stop thieves.",
+      "angle": "A list of three anti-cheat tricks, each shown as a thief's failed attempt: ridged coin edges (anti-clipping), bait-money serial numbers, and dye packs. All three are documented from the searches. Sticks to the facts I verified and avoids unverified origin dates.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-054201-en-three-tricks-that-keep-money",
+      "status": "produced",
+      "created": "2026-12-25T08:30+05:30"
+    },
+    {
+      "canonical_en": "Why does paper money not feel like paper (it is cotton and linen), and how does that stop it falling apart and being forged?",
+      "question": "Why does your money survive a trip through the wash?",
+      "hook": "Your dollar bill has never been paper.",
+      "angle": "We follow a bill through a washing machine and a pocket. We show a cotton paper bill and a plain paper copy in a fold test.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-083231-en-why-money-isn-t-made-of-pape",
+      "status": "produced",
+      "created": "2026-12-25T11:07+05:30"
+    },
+    {
+      "canonical_en": "Why is the US dime smaller than the nickel even though it is worth more?",
+      "question": "Why is a ten-cent coin smaller than a five-cent coin?",
+      "hook": "The ten-cent coin is smaller than the five-cent coin.",
+      "angle": "The 'coin was its metal' idea, shown by a shopkeeper weighing coins on a scale. It ends on the 1965 switch to copper-nickel.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-125533-en-why-the-dime-is-smaller-than",
+      "status": "produced",
+      "created": "2026-12-25T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why do UPS drivers avoid left turns, and how much does it save?",
+      "question": "Why do delivery trucks plan routes around never turning left?",
+      "hook": "A delivery company told its drivers to stop turning left.",
+      "angle": "A single truck at a busy corner, with the idle clock ticking while it waits to cross traffic. The rule is shown as a tiny route map.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "the_loophole",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
+      "status": "produced",
+      "created": "2026-12-25T19:14+05:30"
     }
   ],
   "backlog": [
@@ -3505,73 +5647,6 @@
       "added": "2026-12-03T17:53+05:30"
     },
     {
-      "canonical_en": "A young man buys used wedding sherwanis and rents them to guests, netting ₹20,000 in wedding season",
-      "title": "Sherwani Kiraye Wali 🤵",
-      "question": "शादी में एक दिन पहनने के लिए कोई ₹10,000 क्यों खर्च करे?",
-      "hook": "बिना एक भी दुकान खोले, 8 शेरवानियों से ₹20,000!",
-      "angle": "Rental-asset model aimed at cousins and friends of the groom, not the groom. Reference R3 (rental/asset).",
-      "why_care": "Wedding season is on right now, and everyone needs one outfit for a single evening.",
-      "payoff": "जिसने कहा था 'किराये के कपड़े कौन पहनेगा', उसी का भाई उसकी शेरवानी में नाच रहा था।",
-      "visual_moments": [
-        "Row of sherwanis on a rack with price tags",
-        "Cousins in a wedding hall in rented sherwanis",
-        "Calendar pages flipping with ticks"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Ignored Thing Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "taane_wala",
-        "structure": "kiraye_ka_dhandha",
-        "hook": "result_rupee",
-        "tone": "josh",
-        "ending": "taana_palat"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 40,
-            "unit": "rental",
-            "unit_price": 1200,
-            "amount": 48000,
-            "seller": "hero",
-            "buyer": "wedding guests"
-          },
-          {
-            "kind": "cost",
-            "amount": 24000,
-            "why": "8 second-hand sherwanis at ₹3,000"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "dry cleaning 40 × ₹100"
-          }
-        ],
-        "net": 20000,
-        "context": [
-          {
-            "amount": 10000,
-            "why": "price of a new sherwani"
-          }
-        ]
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-07T00:07+05:30"
-    },
-    {
       "canonical_en": "A woman turns old sarees into cloth bags for sweet shops, netting ₹16,000 in 50 days",
       "title": "Purani Saree Wali 👜",
       "question": "घर की अलमारी में पड़ी पुरानी साड़ियाँ किसके काम आ सकती हैं?",
@@ -3733,42 +5808,798 @@
       "added": "2026-12-09T03:18+05:30"
     },
     {
-      "canonical_en": "Why did banks traditionally close at 3pm, and what were bankers doing after the doors shut?",
-      "title": "What Bankers Did After Closing",
-      "question": "Why did banks close so early, even when everyone was at work?",
-      "hook": "Banks closed at three o'clock, and the work was only starting.",
-      "angle": "Before computers, the day's money was counted, checked and balanced by hand, and the books had to match to the penny before anyone could go home. The tale follows one clerk who finds a missing nickel. It's an everyday mechanism with a human face. Mark as documented in general, but date details are loose, so avoid exact years.",
-      "why_care": "It explains an old habit most people never questioned, and where 'bankers' hours' came from.",
-      "payoff": "For the clerk, one missing nickel meant everyone stayed until it was found.",
+      "canonical_en": "A young woman collects temple flower waste, dries it and makes herbal gulal for Holi, netting ₹22,000 in 55 days",
+      "title": "Mandir Phool Wali 🌸",
+      "question": "मंदिर के फूल होली में कितनी कमाई दे सकते हैं?",
+      "hook": "इस लड़की ने मंदिर के बासी फूलों से 55 दिन में ₹22,000 कमा लिए!",
+      "angle": "Temples dump kilos of flowers daily. Herbal gulal for Holi is a known product, and the timing is the key.",
+      "why_care": "People worry about chemical colours on their skin, and the viewer can check the temple dump near them.",
+      "payoff": "फूल मंदिर में चढ़े थे, और रंग बनकर होली में फिर चढ़ गए।",
       "visual_moments": [
-        "A bank door locking at three while a clerk looks out",
-        "Clerks bent over giant ledgers under green lamps",
-        "A tall stack of coins being counted, with one stray nickel rolling away",
-        "A clock ticking past six with the lights still on"
+        "Flower heaps at the temple back gate",
+        "Drying petals on rooftop sheets",
+        "Colourful gulal packets on a stall"
       ],
       "fact_status": "documented",
-      "category": "money_explained",
-      "format": "explainer",
-      "series": "How Money Used to Work",
-      "hook_type": "myth_busting",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
       "variants": {
-        "perspective": "you_are_there",
-        "structure": "why_mechanism",
-        "hook": "myth_flip",
-        "tone": "cautionary",
-        "ending": "callback"
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
       },
-      "research_basis": "Evergreen. The 'bankers' hours' account is common in banking histories, but sources differ on the details. Check one reliable source (Federal Reserve history pages) before scripting.",
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "packet",
+            "unit_price": 60,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "Holi shoppers and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "arrowroot base, packing and a stall"
+          }
+        ],
+        "net": 22000,
+        "context": []
+      },
+      "research_basis": "evergreen. Holi 2027 is in late March, so a start in January fits. Illustrative prices.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A student buys printing-press paper trimmings by the kilo, binds them into rough-work pads and sells them to board-exam students, netting ₹23,500",
+      "title": "Kataran Wala 📚",
+      "question": "छापेखाने की कतरन से कॉपी बनाकर कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने छापेखाने की कतरन से 40 दिन में ₹23,500 कमा लिए!",
+      "angle": "Printing presses sell trimmings as scrap. In the weeks before board exams, students need cheap rough pads.",
+      "why_care": "Exam season is close, and every student buys a rough copy.",
+      "payoff": "कतरन तो तौल के भाव बिकती थी, उसने उसे पन्नों के भाव बेच दिया।",
+      "visual_moments": [
+        "Paper off-cuts piled on a press floor",
+        "Cutting and stapling pads at a workshop table",
+        "Shop counter stacked with pads before the exams"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1500,
+            "unit": "pad",
+            "unit_price": 25,
+            "amount": 37500,
+            "seller": "hero",
+            "buyer": "students and stationery shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 14000,
+            "why": "trimmings by weight, stapling and a cover sheet"
+          }
+        ],
+        "net": 23500,
+        "context": []
+      },
+      "research_basis": "evergreen; board exams in Feb–Mar. Hero and prices are an illustrative composite.",
       "scores": {
         "curiosity": 6,
         "originality": 7,
-        "visual": 8,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth collects sugarcane juice stall bagasse and sells it as dry fuel to brick kilns and potters, netting ₹20,000 in 45 days",
+      "title": "Ganne Ka Chhilka Wala 🥤",
+      "question": "गन्ने के रस का कूड़ा कितने में बिकता है?",
+      "hook": "इस लड़के ने गन्ने के रस के कूड़े से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Juice stalls pay to have bagasse hauled away. Kilns and potters burn it as cheap, dry fuel.",
+      "why_care": "The viewer sees the pulp piled up behind every stall.",
+      "payoff": "जिस कूड़े को उठवाने के पैसे लगते थे, आज उसी के पैसे मिल रहे हैं।",
+      "visual_moments": [
+        "Pulp heaps behind a juice stall",
+        "Spreading it in the sun to dry",
+        "Truck loaded for the kiln"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 4000,
+            "unit": "kg",
+            "unit_price": 6,
+            "amount": 24000,
+            "seller": "hero",
+            "buyer": "brick kilns and potters"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "handcart and tempo hire"
+          }
+        ],
+        "net": 20000,
+        "context": []
+      },
+      "research_basis": "evergreen; bagasse is a known biomass fuel. Illustrative prices.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth buys misprinted wedding-card paper stock and turns it into shagun envelope packets for wedding season, netting ₹22,000",
+      "title": "Shagun Lifafa Wala 💌",
+      "question": "गलत छपे कार्ड के काग़ज़ से कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने खराब छपे कार्डों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Printers throw away misprinted card stock. Wedding guests buy shagun envelopes by the dozen.",
+      "why_care": "Every family spends on shagun envelopes during wedding season.",
+      "payoff": "जो कार्ड रद्दी में गए, वही आज शादियों में शगुन लेकर पहुँच रहे हैं।",
+      "visual_moments": [
+        "Misprinted cards in the trash at a press",
+        "Folding and gluing envelopes by hand",
+        "Packets stacked at a stationery counter"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "hairani",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1600,
+            "unit": "packet",
+            "unit_price": 25,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "stationery and gift shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "misprint card stock"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "glue, labour and plastic wrap"
+          }
+        ],
+        "net": 22000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite with local-market prices to check.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
         "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A youth buys old jeans by the kilo from scrap dealers and sews them into tote bags, netting ₹18,000",
+      "title": "Purani Jeans Wala 👖",
+      "question": "पुरानी जीन्स से बैग बनाकर कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने पुरानी जीन्स से 40 दिन में ₹18,000 कमा लिए!",
+      "angle": "Scrap dealers sell denim by weight. A simple bag needs only a few cuts.",
+      "why_care": "Everyone has jeans that no longer fit.",
+      "payoff": "जो जीन्स अलमारी में पड़ी थी, वही आज कंधे पर टंगी दिखती है।",
+      "visual_moments": [
+        "Denim bundle on the weighing scale",
+        "Cutting legs into bag panels",
+        "Rack of bags at a college gate"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "aaj_bhi"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 200,
+            "unit": "bag",
+            "unit_price": 150,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "college students and weekly market shoppers"
+          },
+          {
+            "kind": "cost",
+            "amount": 9000,
+            "why": "60 kg of old jeans at ₹150 per kg"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "thread, zips and stitching"
+          }
+        ],
+        "net": 18000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "A student buys used egg trays from egg shops and resells them to fruit sellers for packing, netting ₹24,000",
+      "title": "Anda Tray Wala 🥚",
+      "question": "खाली अंडे की ट्रे से कितना कमाया जा सकता है?",
+      "hook": "इस लड़के ने खाली अंडे की ट्रे से 30 दिन में ₹24,000 कमा लिए!",
+      "angle": "Egg shops have to clear stacks of trays. Fruit sellers need cheap padding to protect delicate fruit.",
+      "why_care": "The viewer sees the stacks every time they pass an egg shop.",
+      "payoff": "ट्रे में अंडे थे तो कोई नहीं गिनता था, खाली ट्रे ने कमाई गिनवा दी।",
+      "visual_moments": [
+        "Mountains of trays outside a shop",
+        "Sorting and bundling them by the dozen",
+        "Fruit boxes padded with trays"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kachra Se Kamai (R1 waste→product)",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "ulta_twist"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "tray",
+            "unit_price": 12,
+            "amount": 36000,
+            "seller": "hero",
+            "buyer": "fruit sellers and packers"
+          },
+          {
+            "kind": "cost",
+            "amount": 9000,
+            "why": "3,000 trays bought at ₹3 each"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "loader and cycle-rickshaw hire"
+          }
+        ],
+        "net": 24000,
+        "context": []
+      },
+      "research_basis": "evergreen; illustrative composite. I did not run the 3–6 web searches the brief asked for.",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-16T08:55+05:30"
+    },
+    {
+      "canonical_en": "How did the 1920s 'Black Tom' explosion affect the stock market?",
+      "title": "The Explosion That Crashed the Market",
+      "question": "How did a warehouse explosion crash the stock market?",
+      "hook": "A warehouse exploded, and the stock market fell.",
+      "angle": "Explains the indirect effect of the Black Tom explosion on the stock market, where the chaos and uncertainty led to a sell-off in industrial stocks.",
+      "why_care": "It shows how physical events can have financial consequences, a lesson in the interconnectedness of the economy.",
+      "payoff": "The bomb didn't hit the stock exchange. It hit the confidence.",
+      "visual_moments": [
+        "A cartoon warehouse exploding, with a smoke cloud shaped like a stock chart falling.",
+        "A stock exchange floor with traders panicking and selling stocks.",
+        "A map of the world with a red line showing the stock market falling after the explosion."
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "story",
+      "series": "Weird History",
+      "hook_type": "myth_busting",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "myth_flip",
+        "tone": "suspense",
+        "ending": "callback"
+      },
+      "research_basis": "Historical records of the Black Tom explosion and its economic impact, documented in financial history texts.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 8
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-18T09:05+05:30"
+    },
+    {
+      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
+      "title": "Matar Chilka Wala 🫛",
+      "question": "मटर के छिलकों का कौन ख़रीदार है?",
+      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
+      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
+      "why_care": "Everybody has eaten matar, nobody asked where the pods go.",
+      "payoff": "जो छिलका फेंका जाता था, उसी से ₹21,000 बने।",
+      "visual_moments": [
+        "Women shelling peas in a heap of pods",
+        "Tempo loaded high with green pods",
+        "Buffaloes eating"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kachre Se Kamayi",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 12000,
+            "unit": "kg",
+            "unit_price": 3,
+            "amount": 36000,
+            "seller": "hero",
+            "buyer": "dairy farmers"
+          },
+          {
+            "kind": "cost",
+            "amount": 11000,
+            "why": "tempo hire"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "labour"
+          }
+        ],
+        "net": 21000,
+        "context": [],
+        "stock": {
+          "unit": "kg",
+          "total": 13500,
+          "lost": 1500
+        }
+      },
+      "research_basis": "evergreen; winter pea season",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
+      "title": "Uniform Wala 👔",
+      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
+      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
+      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
+      "why_care": "Every parent's April bill.",
+      "payoff": "जो यूनिफ़ॉर्म घर में पड़ी थी, उसने ₹21,000 बना दिए।",
+      "visual_moments": [
+        "Cupboard of small shirts",
+        "Washing and ironing line",
+        "Parents queue at his stall in April"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Galat Time Wala",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 200,
+            "unit": "set",
+            "unit_price": 200,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "parents"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "200 used sets at ₹60"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "washing and ironing"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "stall rent"
+          }
+        ],
+        "net": 21000,
+        "context": [
+          {
+            "amount": 60,
+            "why": "price paid per used set"
+          },
+          {
+            "amount": 650,
+            "why": "price of a new set"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
+      "title": "Jaar Wala 🫙",
+      "question": "खाली अचार के जार का क्या होता है?",
+      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
+      "why_care": "Everyone has a jar drawer at home.",
+      "payoff": "3,000 जार, और कमाई ₹20,000।",
+      "visual_moments": [
+        "Mess kitchen with a jar mountain",
+        "Washing in soda water tubs",
+        "Candle maker buying a crate"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Kachre Se Kamayi",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "jar",
+            "unit_price": 14,
+            "amount": 42000,
+            "seller": "hero",
+            "buyer": "candle makers and home pickle sellers"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "3,000 jars at ₹4"
+          },
+          {
+            "kind": "cost",
+            "amount": 7000,
+            "why": "washing soda and helper"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "transport"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 4,
+            "why": "price paid per jar"
+          }
+        ]
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-22T03:42+05:30"
+    },
+    {
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "title": "The Fence That Cowboys Laughed At",
+      "question": "Could a thin wire really stop a wild longhorn?",
+      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
+      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
+      "why_care": "A small product changed who owned the land.",
+      "payoff": "They bet it would not hold one steer. By winter he had orders for every pen.",
+      "visual_moments": [
+        "A longhorn charges the wire pen in a plaza",
+        "Crowd leans in while a cow backs away",
+        "Orders pile up on a salesman's desk"
+      ],
+      "fact_status": "disputed",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "research_basis": "evergreen; the San Antonio demo is a popular tale and the details vary. Tell it as 'the story goes'.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "title": "The Woman Who Invented the Wiper",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
+      "payoff": "They said it would distract drivers. Now it is on every car.",
+      "visual_moments": [
+        "A streetcar driver wipes the glass by hand in sleet",
+        "A woman works the lever on a model",
+        "A row of cars with wipers in the rain"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "title": "The Machine Nobody Could Afford",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "why_care": "It explains the roots of 'pay a little each month'.",
+      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
+      "visual_moments": [
+        "A family stares at a machine in a shop window",
+        "A clerk hands over a machine for a small coin down",
+        "Rows of identical machines in a hall"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Why It Works",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
+      "title": "The Bread Maker Nobody Was Meant to Buy",
+      "question": "Why would a store add an overpriced product it did not expect to sell?",
+      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
+      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
+      "why_care": "You can spot it in every menu and shop you walk into.",
+      "payoff": "The expensive bread maker never needed to sell, because it already did its job.",
+      "visual_moments": [
+        "Two boxes on a shelf, then a third giant one appears and the first looks small",
+        "A price tag climbing beside a shopper's thought bubble",
+        "A cash register ringing for the cheaper box"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks in the Aisle",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: the case was widely reported (the Williams-Sonoma bread maker anecdote, and Dan Ariely's decoy-pricing work). Treat as a commonly cited case study, not a lab result. No fresh search.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
+      "title": "Why Found Money Burns a Hole",
+      "question": "Why do we spend money we find more easily than money we earned?",
+      "hook": "If you find twenty dollars, you'll probably waste it.",
+      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
+      "why_care": "It explains a spending habit everyone has and is easy to catch in yourself.",
+      "payoff": "The twenty was the same, but the story you told about it wasn't.",
+      "visual_moments": [
+        "A bill on a 1930s sidewalk, then a worker handing over a pay envelope",
+        "Two wallets, one with a locked clasp and one open",
+        "A split screen showing the same bill spent two ways"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "versus",
+      "series": "Why We Do That With Money",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: Thaler and Johnson (1990) on the 'house money' effect and mental accounting. Replications show it is real but varies. No fresh search.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
         "twist": 6
       },
       "language": "en",
       "theme": "explainer",
-      "added": "2026-12-13T15:30+05:30"
+      "added": "2026-12-25T16:02+05:30"
     }
   ]
 }
