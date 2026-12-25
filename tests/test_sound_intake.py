@@ -447,3 +447,12 @@ def test_a_packs_preview_file_is_left_out(tmp_path, monkeypatch):
     monkeypatch.setattr(source_packs.net, "save", lambda url, path, **_: (path.parent.mkdir(exist_ok=True), path.write_bytes(b"x")))
     found = [row["name"] for row, *_ in source_packs.Source(tmp_path).candidates(unit)]
     assert len(found) == 1 and "Fan" in found[0]
+
+
+def test_a_damaged_file_is_refused(tmp_path):
+    samples = np.sin(np.arange(16000) / 9).astype("float32")
+    samples[50] = np.nan
+    path = tmp_path / "bad.wav"
+    sf.write(path, samples, 16000, subtype="FLOAT")
+    with pytest.raises(Refused, match="damaged"):
+        fingerprint.fingerprint(path)

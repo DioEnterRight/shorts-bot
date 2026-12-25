@@ -7,6 +7,8 @@ import base64
 
 import numpy as np
 
+from .licences import Refused
+
 RATE, SLOTS, BANDS = 16000, 24, 24
 FLOOR = 45.
 # Mean difference in decibels up to which two clips count as one recording. Set with calibrate_fingerprint.py.
@@ -44,6 +46,8 @@ def fingerprint(path):
         for block in f.blocks(blocksize=rate * 30, dtype="float32", always_2d=True):
             parts.append(block.mean(axis=1))
     x = np.concatenate(parts) if parts else np.zeros(0)
+    if not np.isfinite(x).all():  # a damaged MP3 can decode to NaN
+        raise Refused("damaged: it does not decode to sound")
     if rate != RATE and len(x):
         divisor = np.gcd(RATE, rate)
         x = resample_poly(x, RATE // divisor, rate // divisor)
