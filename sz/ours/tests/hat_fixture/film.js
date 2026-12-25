@@ -62,7 +62,7 @@ export async function build(ctx) {
   trk.keys[0].at = restOrigin(p1); trk.keys[2].at = restOrigin(p2); trk.update(0);   // on the stands, at the height the hand carries them (track would drop them onto what lies under the grip)
   const st = def.stride || .8, dist = p2.clone().sub(p1).length(), T0 = 1.85, T1 = T0 + 1.45;
   const path = s => p1.clone().lerp(p2, s / dist).toArray();
-  const camAt = t => { const z = THREE.MathUtils.lerp(-.2, .2, ss(seg(t, 1.6, 3.5))); return [...at(-2.2 + t * .01, 2.3, z - .05).toArray(), ...at(1.15, .8, z).toArray(), 52]; };
+  const camAt = t => { const z = THREE.MathUtils.lerp(-.2, kind === 'topi' ? .48 : .2, ss(seg(t, 1.6, 3.5)));   // the cap reaches forward of the hand: the camera pans on, so that it stands inside the frame return [...at(-2.2 + t * .01, 2.3, z - .05).toArray(), ...at(1.15, .8, z).toArray(), 52]; };
   const bow = S => { if (!def.bow) return S; const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(0, 1, 0).cross(F); for (const [k, sg] of [['L', 1], ['R', -1]]) S.feet[k].pole = Lv.clone().multiplyScalar(sg * def.bow * 1.6).addScaledVector(F, .35); return S; };
   const FWD = V(Math.cos(yaw), 0, Math.sin(yaw)), near = { chest: [.24, .17, -.24], kind: 'fist' };   // near: the free hand in front of the chest, well over the hat
   return {
@@ -84,7 +84,8 @@ export async function build(ctx) {
       else {   // the hand lifts off the rim and comes back in front of the chest, where it stays
         const p = restPalm(p2); hand = t < 4.25 ? off(p, .05 * ss(seg(t, 4.02, 4.22)), .11 * ss(seg(t, 4.02, 4.22))) : { mix: [off(p, .05, .11), near, ss(seg(t, 4.25, 4.65))] }; if (t < 4.3) look = p; }
       S = A.over(S, { hands: { [side]: { mix: [null, hand, 1] } }, holds, hand: side, vessel: 0, ...(look ? { lookAt: look.clone().add(V(0, .7, 0)) } : {}) });
-      if (t > 2.2 && t < 5.6) { const o = 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
+      if (t > 2.2 && (kind === 'farmer' || t < 5.6)) { const o = 'L', w = ss(seg(t, 2.2, 2.7)) * (kind === 'farmer' ? 1 : 1 - ss(seg(t, 5.0, 5.6))), behind = { a: [-.14, .2, -.98] };   // the idle hand stays behind the body, clear of the prop; by the big hat it then comes up to the chest: hanging, it shows over the brim as if it held it
+        S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, kind === 'farmer' ? { mix: [behind, near, ss(seg(t, 4.9, 5.5))] } : behind, w] } } }; }
       S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
       a.draw(S, { t }); trk.update(t);
     },

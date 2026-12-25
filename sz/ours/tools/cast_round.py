@@ -34,11 +34,13 @@ HAND_FILE = "hand_measure.json"
 OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally
     "key_ring": "A bunch of old keys on a steel ring, as a shopkeeper or caretaker in India carries: five keys, each of a different make, and a plain brass tag without lettering. "
                 "The fist closes round the top of the ring, the keys hang under it and swing. Built 1.5x real size.",
-    "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its rim, hollow, with a folded band. As big as the one the man wears. "
+    "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its back end, level, hollow, with a folded band. As big as the one the man wears. "
+                "It is picked up from and set down on a small wooden stand on a crate (two pegs in front, two taller dowels behind). "
                 "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
     "himachali_cap": "A flat wool Himachali cap with a woven patterned band across the front, taken off the head and held in the hand by its rim, hollow, lined. As big as the one the man wears. "
                      "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
     "farmer_hat": "A wide field hat woven from bamboo strips, taken off the head and held in the hand by its rim, hollow. As big as the one the farmer wears. "
+                  "It is picked up from and set down on a small wooden stand on a crate: it leans, its low edge on the board between two pegs, its sides on the pins of two posts. "
                   "In the first picture the same man stands twice: with the hat on, and bare-headed with the hat in his hand.",
 }
 OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jpg
