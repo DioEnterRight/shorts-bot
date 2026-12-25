@@ -49,7 +49,7 @@ OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jp
     "himachali_cap": ("m=props/in_hats&who=himachali", "0,1,2,3,4"),
     "farmer_hat": ("m=props/in_hats&who=farmer", "0,1,2,3,4"),
 }
-OWN_FILM = {"topi_cap": "hat_fixture", "farmer_hat": "hat_fixture"}   # props filmed in a film of their own (sz/ours/tests/<folder>), not in the cast fixture
+OWN_FILM = {"topi_cap": "hat_fixture/topi", "farmer_hat": "hat_fixture"}   # props filmed in a film of their own (sz/ours/tests/<folder>), not in the cast fixture
 PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
     "Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.",
     "Is it the right size in the hand of the figure (a held prop is a little over real size)?",

@@ -216,11 +216,12 @@ def test_prop_with_its_own_file(bench, monkeypatch):
     assert any(line.startswith("prop in_bat") and " stale " in line for line in cast_round.status())
 
 
-def test_a_hat_film_stales_the_hats_and_nothing_else(bench, monkeypatch):
+def test_a_hat_film_stales_its_hat_and_nothing_else(bench, monkeypatch):
     props, film = bench["ours"] / "props", bench["ours"] / "tests" / "hat_fixture"
-    film.mkdir(parents=True)
-    (film / "film.js").write_text(KEYS, encoding="utf-8")
-    (film / "timeline.json").write_text("{}\n", encoding="utf-8")
+    for d in (film, film / "topi"):
+        d.mkdir(parents=True)
+        (d / "film.js").write_text(KEYS, encoding="utf-8")
+        (d / "timeline.json").write_text("{}\n", encoding="utf-8")
     lamp = cast_lib.FIXTURE[0]
     monkeypatch.setattr(cast_lib, "FIXTURE", (lamp, lamp.with_name("timeline.json")))
     lamp.with_name("timeline.json").write_text("{}\n", encoding="utf-8")
@@ -234,15 +235,20 @@ def test_a_hat_film_stales_the_hats_and_nothing_else(bench, monkeypatch):
     before, man = stamps()
     (film / "film.js").write_text(KEYS + "// the stand moved\n", encoding="utf-8")
     after, man_after = stamps()
-    assert all(after[p][0] != before[p][0] and after[p][1] != before[p][1] for p in hats)
-    assert all(after[p] == before[p] for p in others) and man_after == man
+    assert after["farmer_hat"][0] != before["farmer_hat"][0] and after["farmer_hat"][1] != before["farmer_hat"][1]
+    assert all(after[p] == before[p] for p in ("topi_cap", *others)) and man_after == man
+    (film / "topi" / "film.js").write_text(KEYS + "// the take moved\n", encoding="utf-8")
+    capped, _ = stamps()
+    assert capped["topi_cap"][0] != after["topi_cap"][0] and capped["topi_cap"][1] != after["topi_cap"][1]
+    assert all(capped[p] == after[p] for p in ("farmer_hat", *others))
+    after = capped
     lamp.write_text(KEYS + "// the crate moved\n", encoding="utf-8")   # and the cast fixture is none of the hats' business
     last, _ = stamps()
     assert all(last[p] == after[p] for p in hats) and all(last[p] != after[p] for p in others)
 
 
 def test_the_hat_film_goes_into_the_grip_episode(bench, monkeypatch):
-    film = bench["ours"] / "tests" / "hat_fixture"
+    film = bench["ours"] / "tests" / "hat_fixture" / "topi"
     film.mkdir(parents=True)
     (film / "film.js").write_text("// hats\n", encoding="utf-8")
     cast_lib.FIXTURE[0].write_text("// lamp\n", encoding="utf-8")
