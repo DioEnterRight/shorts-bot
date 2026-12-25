@@ -2784,6 +2784,994 @@
     "part_of": "carrom_board"
    },
    "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_tube_light",
+   "name": "ward_tube_light",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_tube_light.js",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_switchboard",
+   "name": "ward_switchboard",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_switchboard.js",
+   "tags": {
+    "kind": "switchboard",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_silence_notice",
+   "name": "ward_silence_notice",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_silence_notice.js",
+   "tags": {
+    "kind": "notice",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_health_poster",
+   "name": "ward_health_poster",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_health_poster.js",
+   "tags": {
+    "kind": "poster",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_bed_number",
+   "name": "ward_bed_number",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_bed_number.js",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_curtain",
+   "name": "ward_curtain",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_curtain.js",
+   "tags": {
+    "kind": "curtain",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_window",
+   "name": "ward_window",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_window.js",
+   "tags": {
+    "kind": "window",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_swing_door",
+   "name": "ward_swing_door",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_swing_door.js",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_kidney_dish",
+   "name": "ward_kidney_dish",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_kidney_dish.js",
+   "tags": {
+    "kind": "kidney dish",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_glass_syringe",
+   "name": "ward_glass_syringe",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_glass_syringe.js",
+   "tags": {
+    "kind": "syringe",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_artery_forceps",
+   "name": "ward_artery_forceps",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_artery_forceps.js",
+   "tags": {
+    "kind": "forceps",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_lotion_bottle_1",
+   "name": "ward_lotion_bottle_1",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_lotion_bottle_1.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_lotion_bottle_2",
+   "name": "ward_lotion_bottle_2",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_lotion_bottle_2.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_folded_towel",
+   "name": "ward_folded_towel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_folded_towel.js",
+   "tags": {
+    "kind": "towel",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_steel_tumbler",
+   "name": "ward_steel_tumbler",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_steel_tumbler.js",
+   "tags": {
+    "kind": "tumbler",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_thermometer",
+   "name": "ward_thermometer",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_thermometer.js",
+   "tags": {
+    "kind": "thermometer",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_bandage_roll",
+   "name": "ward_bandage_roll",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_bandage_roll.js",
+   "tags": {
+    "kind": "bandage",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_ointment_tin",
+   "name": "ward_ointment_tin",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_ointment_tin.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_tablet_strips",
+   "name": "ward_tablet_strips",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_tablet_strips.js",
+   "tags": {
+    "kind": "tablets",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_paracetamol",
+   "name": "ward_carton_paracetamol",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_paracetamol.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_b_complex",
+   "name": "ward_carton_b_complex",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_b_complex.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_ors",
+   "name": "ward_carton_ors",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_ors.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_calcium",
+   "name": "ward_carton_calcium",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_calcium.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_iron",
+   "name": "ward_carton_iron",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_iron.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_antacid",
+   "name": "ward_carton_antacid",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_antacid.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_cotton",
+   "name": "ward_carton_cotton",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_cotton.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_gauze",
+   "name": "ward_carton_gauze",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_gauze.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_carton_syringes",
+   "name": "ward_carton_syringes",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_carton_syringes.js",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_cough_syrup",
+   "name": "ward_cough_syrup",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_cough_syrup.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_tonic",
+   "name": "ward_tonic",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_tonic.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_antacid_gel",
+   "name": "ward_antacid_gel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_antacid_gel.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_paracetamol_syrup",
+   "name": "ward_paracetamol_syrup",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_linctus",
+   "name": "ward_linctus",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_linctus.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_iodine",
+   "name": "ward_iodine",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_iodine.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_spirit",
+   "name": "ward_spirit",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_spirit.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_zinc_syrup",
+   "name": "ward_zinc_syrup",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_score_book",
+   "name": "ward_score_book",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_score_book.js",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_pencil",
+   "name": "ward_pencil",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_pencil.js",
+   "tags": {
+    "kind": "pencil",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_chalk",
+   "name": "ward_chalk",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_chalk.js",
+   "tags": {
+    "kind": "chalk",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_card_pack",
+   "name": "ward_card_pack",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_card_pack.js",
+   "tags": {
+    "kind": "playing cards",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_matchbox",
+   "name": "ward_matchbox",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_matchbox.js",
+   "tags": {
+    "kind": "matchbox",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_chalk_box",
+   "name": "ward_chalk_box",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_chalk_box.js",
+   "tags": {
+    "kind": "box",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_wax_tin",
+   "name": "ward_wax_tin",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_wax_tin.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_ink_bottle",
+   "name": "ward_ink_bottle",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_ink_bottle.js",
+   "tags": {
+    "kind": "ink bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_spare_net",
+   "name": "ward_spare_net",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_spare_net.js",
+   "tags": {
+    "kind": "net",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_pillow",
+   "name": "ward_pillow",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_pillow.js",
+   "tags": {
+    "kind": "pillow",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_blanket",
+   "name": "ward_blanket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_blanket.js",
+   "tags": {
+    "kind": "blanket",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_mattress",
+   "name": "ward_mattress",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_mattress.js",
+   "tags": {
+    "kind": "mattress",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_chart_board",
+   "name": "ward_chart_board",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_chart_board.js",
+   "tags": {
+    "kind": "chart",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_saline_bottle",
+   "name": "ward_saline_bottle",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_saline_bottle.js",
+   "tags": {
+    "kind": "saline bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_clay_pot",
+   "name": "ward_clay_pot",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_clay_pot.js",
+   "tags": {
+    "kind": "water pot",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_pot_stand",
+   "name": "ward_pot_stand",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_pot_stand.js",
+   "tags": {
+    "kind": "pot stand",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "status": "to rebuild"
   }
  ]
 }
