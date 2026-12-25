@@ -1,0 +1,18 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The braid starts on the cheek and jaw in front of the face and crosses the neck. It reads as a beard or scarf, not a braid hanging from behind the ear.",
+    "finding: The near braid starts as a round lump that sticks out past the head outline at ear height. In the 3/4 back view it looks detached from the head.",
+    "finding: The rear sneaker flips and shows its inside or grey sole as a ring. It reads as a shoe glitch, and the knees do not bend forward."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "81fd51d6163dc7a5",
+   "director_round": 6
+  }
+ ]
+}

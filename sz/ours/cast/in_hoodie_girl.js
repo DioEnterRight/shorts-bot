@@ -1,6 +1,6 @@
 // cast/in_hoodie_girl.js (Cons & Coins): HOODIE GIRL, a college girl on a winter morning in Delhi [pack REPORTER: braided hair]. CASUAL.
 // Two long thick black braids, one over each shoulder, each tied with teal (the one strong trait: from every side at least one hangs in sight), a big mustard yellow hoodie with the hood lying flat on her back, white
-// drawstrings and a front pocket, olive cargo trousers with flap pockets, white laced sneakers with a grey sole, a steel water bottle clipped at her right hip, small gold studs. Brown skin. No lettering.
+// drawstrings and a front pocket, olive cargo trousers with flap pockets, teal canvas sneakers with white laces, a steel water bottle clipped at her right hip, small gold studs. Brown skin. No lettering.
 import { OUT, GOLD, SILV, TONE, inTone, blush, lashes, blob, ears, ribs, area, edge, button, lerp } from './in_kit.js';
 const C = { m: '#e6a519', ml: '#f7c64c', md: '#96650a', mi: '#6d4706', k: '#59663a', kl: '#76854f', kd: '#2c351a', w: '#fbf7ea', h: '#241a1d', hl: '#9a7a84', hd: '#6e565e', t: '#2f8f8a' };
 const HP = Math.PI / 2, PI = Math.PI;
@@ -15,7 +15,7 @@ function hood(B) {
   line(u => .82 - .06 * (1 - u * u), .66, .009, C.md); line(u => .75 - .035 * (1 - u * u), .4, .009, C.md);
 }
 // a braid over each shoulder (sd 1 her left, -1 her right): plaits along a line in the body's space, from behind the ear down the front; it hangs wide of the body, so that it shows past the outline from behind too
-const LINE = [[.9, -.86, 1.2], [1.14, -.72, 1.04], [1.24, -.1, .92], [1.08, .58, .77], [.92, .94, .6], [.84, 1.0, .42]];   // it starts behind the ear: from the side it never crosses the face
+const LINE = [[.62, -.3, 1.16], [.86, -.18, 1.02], [1.06, .16, .9], [1.02, .62, .76], [.9, .92, .6], [.84, 1.0, .42]];   // the root lies inside the head's outline
 function braidPts(B, sd) {
   const P = LINE.map(([a, b, v]) => at(B, sd * a, b, v)), out = [], N = 10;
   for (let i = 0; i < N; i++) { const t = i / (N - 1) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), u = t - k, p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)];
@@ -77,13 +77,13 @@ const def = {
     ears(Hd, stud, -.4);
     if (Hd.back > .6) for (const sg of [-1, 1]) Hd.frame(c => { c.save(); c.translate(sg * 1.01, -.2); c.beginPath(); c.ellipse(sg * .03, 0, .12, .18, 0, 0, 7); c.fillStyle = TONE.brown.skin; c.fill(); c.lineWidth = .07; c.strokeStyle = OUT; c.stroke(); c.translate(sg * .04, -.2); stud(c); c.restore(); });
   },
-  extra(Hd) {
+  hairBack(Hd) {   // over the hoodie and under the head: a braid comes out from behind the ear and the jaw, never over the face
     if (!seen) return; const c = Hd.c, B = seen.B; c.save(); c.setTransform(seen.m);
     for (const sd of [1, -1]) { braid(c, B, true, sd); braid(c, B, false, sd); } c.restore();
   },
   G: { R: .26, TL: .64, BW: .19, th: .35, sh: .35, ua: .3, fa: .29, shW: .15, shDrop: .16, hipW: .08, foot: .092, handL: .125, handW: .086, cuffL: .075, bootK: 1.2 }, bodyW: 1.52, top: .86, flare: 1.04, arm: [.06, .52, -.77], sp: .98,
   face(c, E) { blush(c, TONE.brown, -.33); lashes(c, E); },
-  costume: hoodieCostume, boot: { col: '#f4f1e8', sole: '#7f8896', lace: '#c2410c' },
+  costume: hoodieCostume, boot: { col: '#2f8f8a', sole: '#1c4f50', lace: '#fbf7ea' },
   EX: { calm: { open: .7, browA: 1, browY: .02, smile: .5, mw: .14 }, smile: { open: .66, browA: 1, smile: 1, mw: .2 } },
 };
 export const HOODIE_GIRL = inTone(def, TONE.brown, C.ml, .55);

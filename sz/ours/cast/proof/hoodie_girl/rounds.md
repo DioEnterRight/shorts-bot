@@ -19,3 +19,5 @@ She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start be
 
 ## Second try (Dio's order of 26 December 2026: one new try, at most 5 rounds; the first five are kept in rounds_try1.json)
 Two braids instead of one, a parting in the middle: whichever way she turns, one hangs in sight.
+26 December, second try, judge r1 (fix): the braids started on the cheek and as lumps beside the head: they are painted under the head now and come out from behind the jaw. The white shoe showed its open top while it
+rolls off: teal shoes, whose inside is no pale ring.
