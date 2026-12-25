@@ -33,12 +33,13 @@ function boards(img) {
   for (let i = 0; i < 90; i++) { const side = i % 4, u = R(), q = R() * 70; blot(side < 2 ? u * NW : side === 2 ? q : NW - q, side < 2 ? (side ? NH - q : q) : u * NH, 20 + R() * 70, '30,16,8,.32'); }
   // the joints between the boards
   for (let i = 1; i < 7; i++) { c.fillStyle = 'rgba(28,13,6,.85)'; c.fillRect(0, i * H - 2.5, NW, 5); c.fillStyle = 'rgba(255,214,160,.20)'; c.fillRect(0, i * H + 2.5, NW, 3); }
-  // rings left by hot glasses, mostly on the free strip in front and in the margins that the carrom board leaves: a brown stain band, darkest at its outer edge, a pale heat mark outside it
-  for (const [x, z] of [[.36, .46], [.325, .475], [.29, .49], [-.33, .44], [-.47, .20], [.22, -.50], [-.18, .12], [.11, -.18]]) { const px = (x + IX) / (2 * IX) * NW, py = (z + IZ) / (2 * IZ) * NH, r = .027 / (2 * IX) * NW * (.9 + R() * .2), k = .65 + R() * .35;
-    const g = c.createRadialGradient(px, py, r * .45, px, py, r * 1.3); for (const [at, col] of [[0, '70,34,12,0'], [.42, `70,34,12,${.16 * k}`], [.60, `52,22,6,${.72 * k}`], [.68, `44,18,4,${.82 * k}`], [.76, `250,226,192,${.34 * k}`], [1, '250,226,192,0']]) g.addColorStop(at, `rgba(${col})`); c.fillStyle = g; c.beginPath(); c.arc(px, py, r * 1.3, 0, 7); c.fill();
-    c.strokeStyle = `rgba(36,14,3,${.45 * k})`; c.lineWidth = 3 + R() * 3; const from = R() * 6.3; c.beginPath(); c.arc(px + R() * 5 - 2, py + R() * 5 - 2, r * .99, from, from + 2.4 + R() * 2.6); c.stroke(); }
+  // rings left by hot glasses, mostly on the free strip in front and in the margins that the carrom board leaves: a broken brown band of uneven strength, open on one side, a little pale heat mark outside it
+  for (const [x, z] of [[.36, .46], [.322, .478], [-.33, .44], [-.47, .20], [.22, -.50], [-.18, .12], [.11, -.18]]) { const px = (x + IX) / (2 * IX) * NW, py = (z + IZ) / (2 * IZ) * NH, r = .027 / (2 * IX) * NW * (.86 + R() * .28), k = .55 + R() * .45, from = R() * 6.3, span = 3.6 + R() * 2.4, ph = R() * 6.3;
+    for (let s = 0; s < 40; s++) { const a0 = from + span * s / 40, a1 = from + span * (s + 1.04) / 40, e = Math.sqrt(Math.sin(Math.PI * (s + .5) / 40)) * (.62 + .38 * Math.sin(ph + s * .42));
+      for (const [q, wide, col, al] of [[.88, 13, '70,34,12', .22], [1.0, 6, '40,16,4', .70], [1.10, 4, '250,226,192', .22]]) { c.strokeStyle = `rgba(${col},${al * k * e})`; c.lineWidth = wide * (.65 + .5 * Math.sin(ph * 3 + s * .3) ** 2); c.beginPath(); c.arc(px, py, r * q + 2.6 * Math.sin(ph * 2 + s * .27), a0, a1); c.stroke(); } }
+    for (let i = 0; i < 5; i++) blot(px + (R() - .5) * r * 2.6, py + (R() - .5) * r * 2.6, 4 + R() * 9, `46,20,6,${.3 * k}`); }
   // scratches: short and straight, most of them along the grain
-  for (let i = 0; i < 430; i++) { const x = R() * NW, y = R() * NH, an = R() < .72 ? (R() - .5) * .45 : R() * 6.3, len = 8 + R() * R() * 130; c.strokeStyle = R() < .5 ? `rgba(236,208,170,${.06 + R() * .16})` : `rgba(32,16,6,${.16 + R() * .26})`; c.lineWidth = .7 + R() * .9; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len * Math.cos(an), y + len * Math.sin(an)); c.stroke(); }
+  for (let i = 0; i < 430; i++) { const x = R() * NW, y = R() * NH, an = R() < .72 ? (R() - .5) * .45 : R() * 6.3, len = 8 + R() * R() * 130; c.strokeStyle = R() < .5 ? `rgba(240,214,176,${.12 + R() * .22})` : `rgba(30,14,5,${.24 + R() * .34})`; c.lineWidth = .9 + R() * 1.1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len * Math.cos(an), y + len * Math.sin(an)); c.stroke(); }
   for (let i = 0; i < 14; i++) blot(R() * NW, R() * NH, 3 + R() * 9, '22,22,60,.75');
   const t = Lt.tex(cv); t.anisotropy = 8; return t;
 }
