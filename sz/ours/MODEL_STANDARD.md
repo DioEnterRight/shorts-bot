@@ -23,6 +23,13 @@ Every model in `sz/ours/lib/en/props/` is built to this. The method (brief, roun
 5. **The full-model test** (§7) runs on every model before it is saved: the camera goes through every section, every opening part is
    opened in view, and the director judges it at rough, mid and final: no empty shell, no gap, no fake flat face.
 
+6. **Every thing in a big model is also a model of its own** (owner, 25 December 2026: "all models in any mega model like grocery store should be available in
+   spare also like a bottle from grocery everything"). It holds for every shop, house, train, street and bazaar, English and Hindi. One source, no copies: the
+   big model and the spare one load the same shapes. How: a table `props/<model>_part.js` (example: `props/grocery_part.js`) says where each thing comes from
+   (a maker, or `take` / `cut` out of the big model); `tools/spares.mjs` measures every thing and writes one small module each (`props/grocery_milk_bottle.js`);
+   `tools/spares_index.py <model>` lists them in `INDEX.json` with `tags.part_of`. Each spare stands at real size on y = 0, front to +Z, and what moves in
+   the big model moves in the spare one. *Check: opencheck and walkcheck on every spare (`api.plain` = one thing, no rooms); the big model's own checks and picture stay as they were.*
+
 Order of work: start with the parts a script would open or look into, then the rest. All of it before the model is saved.
 
 ## 1. Insides
