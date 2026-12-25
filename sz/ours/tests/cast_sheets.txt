@@ -1,1 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
+all-banian_uncle python sz/ours/tools/cast_lib.py rough banian_uncle; python sz/ours/tools/cast_round.py measure banian_uncle --prop br_handlamp; python sz/ours/tools/cast_lib.py mid banian_uncle
