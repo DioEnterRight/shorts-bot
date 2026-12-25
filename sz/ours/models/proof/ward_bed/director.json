@@ -1,73 +1,67 @@
 {
  "id": "ward_bed",
- "module_sha": "e85b684216ff52df",
+ "module_sha": "1178011a7962e080",
  "hands_sha": "none",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "The pillow slot in the raised back rest reads as a hole or tear.",
-   "where": "t1.00, back-rest mattress at the pillow's right and lower edge",
-   "fix": "Remove the cut-out. Put the pillow on the back-rest surface, or close the gap between sheet, mattress and pillow."
+   "what": "Floating springs and a cut-off deck edge",
+   "where": "under the bed frame, under the back rest (3.00 s, 1.00 s)",
+   "fix": "Build a closed deck with thickness. Connect the springs between the frame tubes and the deck. Make sure no spring end hangs free in any back-rest position (0 to 65 degrees)."
   },
   {
    "kind": "judge:blocking",
-   "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
-   "where": "t1.00",
-   "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+   "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
+   "where": "3.00 s (also visible at 1.00 s)",
+   "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
   }
  ],
  "answer": {
-  "film_sha": "e85b684216ff52df",
-  "sight": "1884",
+  "film_sha": "1178011a7962e080",
+  "sight": "1000",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Mostly it reads as a government-ward iron bed. It has a cream tube frame with rounded spindle head and foot ends, a green vinyl mattress, castors, a foot-end hand crank with a shaft, and a clipboard temperature chart. Two features lean older or other than a 1990-2005 semi-Fowler. First, the spindle-and-arch ends and the bare coil-spring base seen at t3.00 (and just visible at t1.00) look like a 1930s-50s iron cot. A 1990s-2000s Indian semi-Fowler normally has a powder-coated steel frame with flat perforated steel panels under the mattress. Second, the paint looks quite aged and chipped. The facts do not source the coil springs, so I'm treating this as a note. The crank, castors, back rest raised to about 65 degrees, 40-80 degree range and mattress top height all fit the facts.",
-   "2": "One fault: at t1.00 the pillow sits in a visible rectangular slot in the raised back rest. A thin dark slit and a white flap show along its right and lower edge, so it reads as a tear or hole in the mattress where the pillow clips into it. That is blocking. At t0.00 the folded red blanket at the foot seems to hover over the green mattress with a gap, and it overhangs the foot rail. I'm treating that as a note. The open spindle ends and the open space under the frame are real design openings with clean edges and the background showing through, so they are fine. The t3.00 close-up shows the coil springs apparently lying on the floor and the room's floor ending in a curved edge against a grey wall. That is the demo set rather than the bed, so it is a note only.",
-   "3": "The bed is 1.02 x 2.20 m against a sourced 0.91 x 2.06 m, about 10% bigger. It is not a held prop, so this is acceptable. At 0.62 m the mattress top is right. The wooden crate beside it gives a plausible scale. No figure stands beside it.",
-   "4": "Yes. The PBR is clean, with bevelled tube joints that catch the light, readable chipped-paint and vinyl materials, a legible chart, and the same warm sunlit, soft-shadow look as the look_pack frames. It is not a stack of raw primitives.",
-   "5": "I could not make the comparison. The PACK panels in side_by_side.jpg are an empty sky-and-grass gradient with no model, so there is nothing to compare against. Judged alone, ours is well made. The only clearly weak spot is the pillow slot at t1.00."
+   "1": "Mostly right. It has a white enamelled tubular frame, four castors, a foot-end hand crank, a mattress top at about .62 m and a back rest that rises. The arched, spindled head and foot ends look like an older, European-style iron hospital bed. Indian semi-Fowler beds of 1990-2005 usually have flat tubular or ABS panel ends and often side rails. This one has no side rails. The wooden plank floor and wooden crate are set dressing, not the bed. I am recording the end style as a note, because the facts do not source it. The bed is still a believable old government-ward bed, with no steam, electric or other wrong traction.",
+   "2": "One problem, at 3.00 s (close-up under the raised back). The coil springs end in empty air, and their upper ends touch nothing. The grey deck or sheet edge above them is cut off in a hard straight diagonal, flat and thin, with the floor visible behind it. A viewer reads that as a torn or unattached deck and floating springs. The raised-back view at 1.00 s shows the same springs with no visible deck under the mattress. Elsewhere the frame joints, castors, crank housing and chart clip are solid and attached. The open spaces between the end spindles and under the frame are real open design with clean edges, so they are fine.",
+   "3": "Yes. It is drawn 1.02 x 2.20 m against the sourced 0.91 x 2.06 m, which is a little generous but within a held-prop-style tolerance. The mattress top at .62 m is right and the castors give a realistic height. No figure stands beside it.",
+   "4": "Yes. The look is clean PBR with bevelled, light-catching tubes, readable shapes, a worn enamel texture and a legible chart. It is not a stack of raw primitives and it fits the look_pack's warm, soft-lit world.",
+   "5": "Ours looks as well made as the PACK models, and the tubes, enamel wear, mattress, clipboard and crank are more detailed. The only clearly worse part is the under-bed spring and deck area at 3.00 s, which looks unfinished."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "t1.00",
-    "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
-    "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+    "time": "3.00 s (also visible at 1.00 s)",
+    "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
+    "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
    },
    {
     "severity": "note",
-    "time": "t0.00",
-    "what": "The folded red blanket at the foot seems to float above the green mattress and overhangs the foot rail.",
-    "fix": "Lower it onto the mattress, or tuck it so it clearly rests on the surface."
+    "time": "0.00 s",
+    "what": "The arched, spindled head and foot ends and the lack of side rails read as an older or European iron bed. The sources do not name an end style.",
+    "fix": "Optional: flatter tubular or panel ends and drop-down side rails would match a 1990-2005 Indian ward bed more closely."
    },
    {
     "severity": "note",
-    "time": "t3.00",
-    "what": "The coil-spring base and arched spindle ends look like an older iron cot than a 1990-2005 Indian semi-Fowler, which normally has flat steel panels. The facts do not source the springs.",
-    "fix": "If you want the exact era, swap the springs for perforated steel panels. This is optional."
-   },
-   {
-    "severity": "note",
-    "time": "t3.00",
-    "what": "The under-bed close-up shows the floor ending in a curved edge against a grey wall, and the springs look as if they lie on the floor.",
-    "fix": "Fix it in the demo stage only, if that shot is kept."
+    "time": "0.00 s",
+    "what": "The plank floor and wooden crate belong to the demo set, not an Indian ward floor.",
+    "fix": "Optional: use a tile or cement floor in the demo."
    }
   ],
   "fixes": [
    {
-    "what": "The pillow slot in the raised back rest reads as a hole or tear.",
-    "where": "t1.00, back-rest mattress at the pillow's right and lower edge",
-    "fix": "Remove the cut-out. Put the pillow on the back-rest surface, or close the gap between sheet, mattress and pillow."
+    "what": "Floating springs and a cut-off deck edge",
+    "where": "under the bed frame, under the back rest (3.00 s, 1.00 s)",
+    "fix": "Build a closed deck with thickness. Connect the springs between the frame tubes and the deck. Make sure no spring end hangs free in any back-rest position (0 to 65 degrees)."
    },
    {
     "kind": "judge:blocking",
-    "what": "The pillow sits in a rectangular slot in the raised back-rest mattress. A thin dark slit and a white flap show along its right and lower edge, so it reads as a hole or tear in a solid part.",
-    "where": "t1.00",
-    "fix": "Rest the pillow on top of the back rest, or seal the mattress and sheet around it so there is no slot or see-through seam. Check the pillow's edge on every back-rest angle."
+    "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
+    "where": "3.00 s (also visible at 1.00 s)",
+    "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
    }
   ]
  },

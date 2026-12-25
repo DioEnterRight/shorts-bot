@@ -1,37 +1,43 @@
 {
  "id": "ward_bed",
  "stage": "final",
- "module_sha": "e85b684216ff52df",
+ "module_sha": "1178011a7962e080",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e85b684216ff52df+ab55680a9bfd6660+final",
-  "sight": "3199",
+  "film_sha": "1178011a7962e080+ab55680a9bfd6660+final",
+  "sight": "4117",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The ward bed has no door, so the back rest is the opening part. It hinges at the mattress mid-point and rises from flat at 0.5 s to about 65 degrees by 2.5-3.5 s. It stays rigid and keeps its length. It does not slide, shrink or vanish. The support strut swings up with it. In motion_pairs the back rest is clearly rotated about the hinge.",
-   "2": "There is a real inside, with named parts at different depths. Under the mattress I see the wire-spring base with coil springs and a rail frame. Below that are the crank shaft with its worm-screw thread, the black push-rod/link strut to the back rest, and the cross rails. Beneath the raised back rest the spring mesh and the strut show clearly. Nothing is a black hole or a flat picture.",
-   "3": "I found no hole, torn face or see-through solid wall. Nothing passes through anything while the back rest rises, the crank turns or the chart swings. The gaps seen (between the head-end bars, under the mattress, below the raised back rest) are real open parts of an iron hospital bed. The background shows through them and their edges are clean.",
-   "4": "Yes. The side view (0.5-3.5 s) and the low foot-end close-ups (4-8.5 s) are well lit, in focus and not hidden. The foot-end tube rail crosses the view at 6.5-8.5 s as a foreground pass. That fits a continuous camera move and is not a fault.",
-   "5": "All four pairs fit the real type. The back rest is a hinged lever that rotates. The crank turns about the shaft axis, and the handle visibly swings 30 degrees. The chart board hangs from hooks and swings forward about its top edge, so it rotates and does not slide. The castor wheel turns about its axle in its fork. I found nothing wrong.",
-   "6": "None found. Parts are attached and seated. The crank sits on the shaft with a bearing block. The chart clip hangs from the rail hooks. The castors sit in their sockets. The pillow, blanket and mattress rest on the base without clipping. The back rest does not clip the head rail at 65 degrees.",
-   "7": "I was not given side_by_side.jpg, so I could not compare it. Judging the model alone against the look_pack, it is well made. It has rounded tube bends, collars and bolts, wear speckles on the paint, a leather-grain mattress, a printed chart and a terrazzo floor. I name nothing as clearly worse."
+   "1": "Yes. The back rest hinges at the mattress break. In strip1 it rises from flat at 0.5 s to about 65 degrees by 2.25 to 2.5 s. The prop rod swings with it, and the mattress and pillow rotate as one piece. It does not slide, shrink or vanish. The crank handle and the chart board also move on their own pivots in strip2.",
+   "2": "This is a bed, not a closed shell, and the open parts have real depth. Under the raised back rest I see the wire spring mesh, the black prop link, the threaded screw rod, and the crank on its bracket. Beyond those there are the cross rails and the castor forks. The mattress, folded red blanket and pillow stack above the frame. The crank screw rod and its nut are clear in t05.50 to t08.50.",
+   "3": "No hole, tear, missing face or clipping in any frame. The only see-through gaps are the open spring-mesh base, the gaps between the head and foot rail bars, and the gap between mattress and floor. All of these are real open parts of this bed type, with the green wall and floor visible through clean edges. The white sheet hanging at the right of the mattress in t06.50 to t08.50 is the raised back-rest cloth seen from the side. It is not a tear.",
+   "4": "Yes. The mechanism is lit and in focus. The back rest and its prop are clear at 1.5 to 3.75 s. The chart board, crank, screw rod and castor are sharp in the t04.50 to t08.50 close-ups. Nothing blocks them. The caption band is not at issue for a model proof.",
+   "5": "All four pairs are correct for the real type. The back rest is a hinge, with the head end tilting up about the mattress break. The crank turns the handle round its axis, and the screw rod stays put. The chart board swings on its hook, and its edge swings out in the right-hand cell. The castor wheel turns on its axle, shown by the moved hub and fork bolt. The castor pair is a subtle change, but it is right for a wheel turning in place. No part slides or passes through another.",
+   "6": "No. The mattress, blanket, pillow, frame, crank, chart board and castors are all solid and fixed in place. The chart board hangs from clips on the rail. The mid-frame castors and legs are attached to the frame. No flat picture stands in for a part, and nothing floats or clips.",
+   "7": "The PACK side is only an empty sky-and-grass gradient with no model, so there is nothing to compare against. Ours looks well made on its own. It has tube rails with bevelled joints and clamps, a leatherette mattress with a seam, a fabric blanket with stripes, a legible chart with graph and text, a threaded screw, a cast crank and rubber castors, all with chipped paint and wear. Nothing is clearly worse."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "2.5-3.5 s",
-    "what": "The raised back rest is correct for a semi-Fowler bed. The pillow sits against it and the blue-striped pillow edge reads fine.",
+    "time": "0-8.5 s",
+    "what": "A semi-Fowler bed with crank, castors and chart board that fits an Indian government ward: 2.2 x 1.02 m, green leatherette mattress, wall-mounted Hindi/English signs. The type, traction (none), era and region all fit the facts.",
     "fix": "none"
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The facts mark the crank turns, tube sizes, the screw-and-link layout and the chart swing as [A]. They look plausible for a government-ward bed. The Hindi wall posters and the green dado fit an Indian ward.",
+    "time": "side_by_side",
+    "what": "The PACK reference render is blank, so the comparison cannot be made. Ours looks finished.",
+    "fix": "none (a tooling note, not a model fault)"
+   },
+   {
+    "severity": "note",
+    "time": "5.5-8.5 s",
+    "what": "The red blanket's rolled end looks rounded in the close-up. This is perspective on a folded blanket and the shape is plausible.",
     "fix": "none"
    }
   ],
@@ -49,6 +55,7 @@
   "t05.50.jpg",
   "t06.50.jpg",
   "t07.50.jpg",
-  "t08.50.jpg"
+  "t08.50.jpg",
+  "side_by_side.jpg"
  ]
 }

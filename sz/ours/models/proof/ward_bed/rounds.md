@@ -63,3 +63,9 @@ The director's model pass on r4 (26 December) refused the pillow: its flat sides
 
 ## r5
 - defects: none new. The pillow swells above and below a seam at a quarter of its height, with round corners, and throws a shadow on the sheet. Left: the sheet's rounded edge is a little grainy close up; the blanket's layers are stiff.
+
+The director's model pass on r5 (26 December) refused the under side: the sheet hung so low that it hid the side bar the coil springs hook into, so the springs seemed to end in the air; the close view from above made it worse.
+Repaired: the sheet hangs 5 cm instead of 9, the edge of the mattress, the side bar and the hooked springs show; the fourth view looks at them from the side. The drain-bag hook sits 55 cm down the rail now, clear of a sitting leg.
+
+## r6
+- defects: none new: every spring is seen hooked between the side bar and the rail, the mattress edge shows under the sheet. Left: the sheet's rounded edge is a little grainy close up; the blanket's layers are stiff.
