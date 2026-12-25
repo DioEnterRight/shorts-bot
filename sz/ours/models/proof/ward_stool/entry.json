@@ -1,0 +1,39 @@
+{
+ "id": "ward_stool",
+ "what": "Revolving ward stool: round dished steel seat on a threaded spindle, four bent enamelled tube legs, chrome foot ring (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_stool.js",
+ "episode_path": "props/ward_stool.js",
+ "demo": "m=props/ward_stool",
+ "tags": {
+  "kind": "stool",
+  "power": "none",
+  "era": [
+   1970,
+   2015
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "revolving patient stool, screw type",
+ "copy_for": "sz/ours/lib/hi/props/ward_stool.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_stool_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.354,
+  0.45,
+  0.354
+ ],
+ "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_stool/",
+ "glb": null,
+ "triangles": 18208,
+ "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+ "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend."
+}

@@ -1,0 +1,38 @@
+// props/ward_stool.js (Cons & Coins, on the Segment Zero engine): a REVOLVING WARD STOOL: a round dished steel seat with a rolled rim on a threaded spindle, a bored hub on four bent
+// enamelled tube legs in rubber shoes, a chrome foot ring. Turning the seat screws it up. Shapes: sz/ours/blender/ward_stool.py. Facts: sz/ours/models/proof/ward_stool/rounds.md.
+// Units: metres, y = 0 the floor, +Z front. Seat .34 across, its top .45 (screwed up .12 more).
+//   const K = await build(ctx, { scale = 1 }) → { group, set, opens, …, dims, anchors, walk, plain }
+//   K.set({ height: 0..1, turn: turns, open: { seat, 'seat height' } })   height 1 = .12 m higher, the seat goes round with the screw. Only the passed fields change.
+import * as THREE from 'three';
+import { unpack } from '../lib/meshpack.js';
+import * as MESH from './ward_stool_mesh.js';
+import { kit, own, chipped, measure } from './ward_kit.js';
+
+export const DIM = { TOP: .45, RISE: .12, PITCH: .012 };
+
+export async function build(ctx, { scale = 1, parent = null } = {}) {
+  const S = await kit(ctx);
+  const group = new THREE.Group(); group.name = 'ward stool'; const inner = new THREE.Group(); inner.name = 'ward stool'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
+  const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.7, .25, .5, 1] } }), leg = chipped(enamel, .0128, { seed: 11, clusters: 30 });
+  const mats = { enamel, leg, chrome: S.nickel, steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.satin, { color: '#b4b3ae', age: { uAgK: [.7, .5, .7, 1] } }) };
+  const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw column'].position.y;
+  const st = { height: 0, turn: 0, open: {} }, opens = [];
+  const pose = () => { const o = st.open, h = Math.max(0, Math.min(1, o['seat height'] ?? st.height));
+    node['screw column'].position.y = home + DIM.RISE * h; node.seat.rotation.y = (h * DIM.RISE / DIM.PITCH + st.turn + (o.seat || 0)) * 2 * Math.PI; };
+  const set = (p = {}) => { if (p.height != null) { st.height = p.height; delete st.open['seat height']; } if (p.turn != null) st.turn = p.turn; if (p.open) Object.assign(st.open, p.open); pose(); return api; };
+  const add = o => opens.push({ source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
+  add({ name: 'seat', part: 'seat', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [0, 1, 0] });
+  add({ name: 'seat height', part: 'screw column', kind: 'push', motion: 'slide', limits: { m: [0, DIM.RISE * scale] }, axis: [0, 1, 0] });
+  pose();
+  const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
+  const api = { group, set, opens, sections: [], grips: [], fixed: {}, drawn: {}, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
+    anchors: { seat: v(0, DIM.TOP, 0), rim: v(0, DIM.TOP, .16), ring: v(0, .132, .168) },
+    walk: { for: 1.6, legs: [{ name: 'round the stool', keys: [[0, .95, .80, 1.05, 0, .30, 0, 36], [3, .35, .95, 1.15, 0, .32, 0, 36], [6, -.80, .78, 1.0, 0, .33, 0, 36]] }], at: { seat: .6, 'seat height': 3.2 } } };
+  return api;
+}
+
+export async function demo(ctx) {
+  const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
+  return stage(ctx, K, { kind: 'floor', views: [
+    { pos: [.82, .80, 1.02], look: [0, .25, 0], fov: 34, set: { open: { 'seat height': 0 } } }, { pos: [-.55, 1.05, .55], look: [0, .43, 0], fov: 32, set: { open: { 'seat height': 0 } } }, { pos: [.60, .42, .72], look: [0, .34, 0], fov: 32, set: { open: { 'seat height': 1 } } }] });
+}
