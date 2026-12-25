@@ -1335,10 +1335,10 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/coffee_mill/",
    "glb": null,
-   "triangles": 53780,
+   "triangles": 53924,
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
-   "poly": 53780,
+   "poly": 53924,
    "grips": []
   },
   {
@@ -2960,7 +2960,7 @@
    "type": "white three-door shop refrigerator with milk, butter, eggs and cheese inside",
    "copy_for": "sz/ours/lib/en/props/grocery_refrigerator.js",
    "grips": [],
-   "poly": 215057,
+   "poly": 100577,
    "size_m": [
     3.1,
     2.06,
@@ -3480,11 +3480,11 @@
    "type": "pressed tin ceiling panel, painted cream",
    "copy_for": "sz/ours/lib/en/props/grocery_tin_ceiling_panel.js",
    "grips": [],
-   "poly": 146,
+   "poly": 292,
    "size_m": [
     0.72,
-    0.026,
-    0.72
+    0.72,
+    0.027
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",

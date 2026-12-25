@@ -12,7 +12,7 @@ const FRUIT = ['apple', 'orange', 'lemon', 'pepper', 'potato', 'onion', 'pear', 
 //   make: T => group                    a maker of shop_goods.js; works: { '<opening>': { set of the group's userData, … } }
 //   take: names of the shop's parts, whole; cut: { '<name>': [x0, y0, z0, x1, y1, z1] } only the pieces that lie in this box (shop metres); nth: which of several parts with one name
 //   tiles: true = the part is one sheet of tiles that touch: take the triangles in the box
-//   opens: names of the shop's openings that come along; alone: openings that no longer lead into a room; ry: turn that brings the front to +Z; hang: y = 0 is the top; see: from where the walk watches what opens
+//   opens: names of the shop's openings that come along; alone: openings that no longer lead into a room; ry, rx: turn that brings the front to +Z; hang: y = 0 is the top; see: from where the walk watches what opens
 const fruitName = { apple: 'apple', orange: 'orange', lemon: 'lemon', pepper: 'green pepper', potato: 'potato', onion: 'onion', pear: 'pear', cabbage: 'cabbage' };
 export const PARTS = {
   ...Object.fromEntries(['red', 'green', 'yellow', 'mixed'].map(c => [`candy_jar_${c}`, { what: `glass jar of ${c} sweets with a lift-off lid`, kind: 'candy jar', make: T => T.jar(c), works: { 'jar lid': { kind: 'push', motion: 'lift', limits: { m: [0, .11] }, axis: [0, 1, 0], seal: ['jar'] } } }])),
@@ -62,7 +62,7 @@ export const PARTS = {
   cheese_wheel: { what: 'wheel of cheese', kind: 'food', cut: { cheese: [2.8, 1.4, -8.25, 3.4, 1.7, -7.95] } },
   butter_packs: { what: 'stack of wrapped butter packs', kind: 'food', cut: { 'butter and eggs': [2.8, .9, -8.25, 3.4, 1.3, -8.1] } },
   paper_bags: { what: 'stack of brown paper bags', kind: 'paper bags', cut: { 'paper bags': [-2.6, .4, -6.75, -1.9, .8, -6.1] } },
-  tin_ceiling_panel: { what: 'pressed tin ceiling panel, painted cream', kind: 'ceiling', cut: { 'tin ceiling': [-.72, 3.4, -5.32, 0, 3.6, -4.6] }, tiles: true, hang: true },
+  tin_ceiling_panel: { what: 'pressed tin ceiling panel, painted cream', kind: 'ceiling', cut: { 'tin ceiling': [-.72, 3.4, -5.32, 0, 3.6, -4.6] }, tiles: true, rx: -PI / 2 },
 };
 // one entry per printed tin and per printed packet
 export function labelled(T) { for (const l of T.TINS) PARTS[`tin_of_${l}`] ??= { what: `printed tin: ${l.replace(/_/g, ' ')}`, kind: 'tin', make: K => K.tin(l) }; for (const l of T.BOXES) PARTS[`packet_of_${l}`] ??= { what: `printed packet: ${l.replace(/_/g, ' ')}`, kind: 'packet', make: K => K.carton_box(l) }; return PARTS; }
@@ -87,7 +87,7 @@ async function fromShop(ctx, P, box) {
   const want = q => (P.take || []).flatMap(n => { const L = q.parts.get(n) || [], k = nth(n), W = k === undefined ? L : [L[k]]; if (!W.length || !W[0]) throw new Error(`grocery_part: the shop has no '${n}'`); return W; });
   let s = yard.find(q => want(q).every(o => !q.gone.has(o))); if (!s) { const holder = new THREE.Group(), api = await build(ctx, { parent: holder, machines: false, lights: 0 }), g = api.group, parts = new Map(); holder.updateMatrixWorld(true);
     g.traverse(o => { if (!o.name || o === g) return; for (let q = o.parent; q && q !== g; q = q.parent) if (q.name === o.name) return; if (!parts.has(o.name)) parts.set(o.name, []); parts.get(o.name).push(o); }); const home = new Map(); g.traverse(o => { if (o.isMesh) home.set(o, o.matrixWorld.clone()); }); yard.push(s = { api, gone: new Set(), parts, home }); }
-  for (const [n, b] of Object.entries(P.cut || {})) { let k = 0; for (const o of s.parts.get(n) || []) o.traverse(m => { if (m.isMesh && !m.isInstancedMesh) { const c = pieces(m, b, s.home.get(m), P.tiles); if (c && P.tiles) { c.material = c.material.clone(); c.material.side = THREE.DoubleSide; }   /* a loose sheet shows its back too */ if (c) { if (!c.name) c.name = n; box.add(c); k++; } } }); if (!k) console.warn(`grocery_part: nothing of '${n}' lies in that box`); }
+  for (const [n, b] of Object.entries(P.cut || {})) { let k = 0; for (const o of s.parts.get(n) || []) o.traverse(m => { if (m.isMesh && !m.isInstancedMesh) { const c = pieces(m, b, s.home.get(m), P.tiles); if (c && P.tiles) { const q = c.clone(), f = c.geometry.clone(), ix = f.index.array, N = f.attributes.normal; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; for (let i = 0; i < N.count; i++) N.setXYZ(i, -N.getX(i), -N.getY(i), -N.getZ(i)); q.geometry = f; q.position.y += .0015; box.add(q); }   /* a loose sheet has a back too */ if (c) { if (!c.name) c.name = n; box.add(c); k++; } } }); if (!k) console.warn(`grocery_part: nothing of '${n}' lies in that box`); }
   for (const o of want(s)) { box.attach(o); s.gone.add(o); }
   if (P.light) s.api.group.children.filter(o => o.isPointLight && Math.hypot(o.position.x - P.light[0], o.position.z - P.light[1]) < .05).forEach(o => box.attach(o));
   return s.api;
@@ -102,7 +102,7 @@ export async function part(ctx, id, { parent = null, scale = 1, lights = 1, open
   if (shop) { for (const n of P.opens || []) { const o = shop.opens.find(q => q.name === n); if (!o) throw new Error(`grocery_part: the shop does not open '${n}'`); const { outline, eye, inside, ...rest } = o; opens.push(P.alone ? { ...rest, kind: 'turn', at: 'end', min: 60 } : { ...o, inside: inside?.filter(q => names.has(q)) }); set1[n] = k => shop.set({ open: { [n]: k } }); set1[n](P.rest?.[n] ?? 0); }
     for (const k of ['fixed', 'drawn']) for (const [n, w] of Object.entries(shop[k])) if (names.has(n)) (k === 'fixed' ? fixed : drawn)[n] = w; }
   // stand it up: front to +Z, middle at 0, on the ground (or hanging from it)
-  turn.rotation.y = P.ry || 0; group.updateMatrixWorld(true); const b0 = new THREE.Box3().setFromObject(turn, true), c0 = b0.getCenter(V()); turn.position.set(-c0.x, P.hang ? -b0.max.y : -b0.min.y, -c0.z); group.scale.setScalar(scale); group.updateMatrixWorld(true);
+  turn.rotation.set(P.rx || 0, P.ry || 0, 0); group.updateMatrixWorld(true); const b0 = new THREE.Box3().setFromObject(turn, true), c0 = b0.getCenter(V()); turn.position.set(-c0.x, P.hang ? -b0.max.y : -b0.min.y, -c0.z); group.scale.setScalar(scale); group.updateMatrixWorld(true);
   const M4 = turn.matrixWorld.clone(), w = p => V(...p).applyMatrix4(M4).toArray(), d = p => V(...p).transformDirection(M4).toArray(), b = new THREE.Box3().setFromObject(group, true), size = b.getSize(V()), mid = b.getCenter(V());
   for (const o of opens) { if (shop) { o.axis = d(o.axis || [0, 1, 0]); if (o.outline) o.outline = o.outline.map(w); if (o.eye) o.eye = w(o.eye); } if (o.limits?.m) o.limits = { m: o.limits.m.map(v => v * scale) }; o.set = k => api.set({ open: { [o.name]: k } }); }
   const set = (q = {}) => { for (const [n, k] of Object.entries(q.open || {})) if (set1[n]) { state[n] = Math.max(0, Math.min(1, k)); set1[n](state[n]); } if (q.lights != null && shop) shop.set({ lights: q.lights }); return api; };

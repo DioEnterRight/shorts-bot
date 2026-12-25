@@ -657,7 +657,7 @@
     2.06,
     0.876
    ],
-   "triangles": 215057,
+   "triangles": 100577,
    "opens": [
     "refrigerator door 1",
     "refrigerator door 2",
@@ -870,10 +870,10 @@
    "kind": "ceiling",
    "size_m": [
     0.72,
-    0.026,
-    0.72
+    0.72,
+    0.027
    ],
-   "triangles": 146,
+   "triangles": 292,
    "opens": [],
    "module": "grocery_tin_ceiling_panel"
   },
