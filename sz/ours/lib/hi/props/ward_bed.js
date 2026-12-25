@@ -12,7 +12,7 @@ import * as Lt from '../kit/letter.js';
 import { RAD, clamp, kit, own, painted, weave, measure } from './ward_kit.js';
 
 export const DIM = { BACK: 65, TURNS: 6, ZH: -.25, PY: .525, NEUTRAL: .545, BEND: .30 };
-const SCREW = { y: .32, z0: -.056, lugY: .465, lugZ: -.70, L: .66 };
+const SCREW = { y: .32, z0: -.056, lugY: .448, lugZ: -.70, L: .66 };
 
 // where the nut and the link stand for a back rest at `a` radians
 function lift(a) {
@@ -74,7 +74,8 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
     for (let i = 0; i < 90; i++) { const x = R() * w, y = R() * h, r = 30 + R() * 150, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .6 ? '146,116,70' : '236,232,216'},${.08 + R() * .16})`); g.addColorStop(1, 'rgba(146,116,70,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
     for (let i = 0; i < 700; i++) { const x = R() * w, y = R() * h, a = (R() - .5) * .5, l = 6 + R() * R() * 90; c.strokeStyle = R() < .6 ? `rgba(98,88,72,${.12 + R() * .28})` : `rgba(248,244,230,${.2 + R() * .3})`; c.lineWidth = .7 + R() * 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     const blot = (x, y, r, col, seed) => { const q = Lt.rng(seed); c.fillStyle = col; c.beginPath(); for (let k = 0; k <= 16; k++) { const a = k / 16 * 7, m = r * (.55 + q() * .75); c.lineTo(x + Math.cos(a) * m * 1.35, y + Math.sin(a) * m); } c.closePath(); c.fill(); };
-    for (let i = 0; i < 34; i++) { const cx = R() * w, cy = R() * h; for (let j = 0, m = 1 + (R() * R() * 9 | 0); j < m; j++) { const x = cx + (R() - .5) * 90, y = cy + (R() - .5) * 60, r = 2.5 + R() * R() * 19, s = 1 + (R() * 1e6 | 0); blot(x, y, r * 1.65, 'rgba(150,104,56,.55)', s); blot(x, y + 1.2, r * 1.14, 'rgba(250,246,230,.85)', s); blot(x, y, r, '#4a3426', s); blot(x, y, r * .6, '#2c2724', s + 3); } }
+    for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${R() < .7 ? '104,82,56' : '60,52,44'},${.2 + R() * .5})`; c.beginPath(); c.arc(R() * w, R() * h, .5 + R() * R() * 2.6, 0, 7); c.fill(); }
+    for (let i = 0; i < 26; i++) { const cx = R() * w, cy = R() * h; for (let j = 0, m = 2 + (R() * R() * 14 | 0); j < m; j++) { const x = cx + (R() - .5) * 150, y = cy + (R() - .5) * 46, r = 1.5 + R() * R() * R() * 17, s = 1 + (R() * 1e6 | 0); blot(x, y, r * 1.35, 'rgba(156,112,64,.42)', s); blot(x, y + .8, r * 1.08, 'rgba(244,240,222,.7)', s); blot(x, y, r, '#6a5446', s); if (r > 5) blot(x + r * .15, y, r * .55, '#423a36', s + 3); } }
   }, [1 / .5, 1 / .1194]);
   const rail = own(enamel, { age: { uAgK: [.55, .3, .4, 1] } }, chips);
   // rexine: green leather-cloth with a shine
@@ -129,13 +130,14 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
   return api;
 }
 
-// the walk: from the right of the foot (the back rest and the crank work together), across the front to the chart and the castors. Keys [t, x, y, z, look x, y, z, fov].
-export const WALK = { legs: [{ name: 'round the foot', keys: [[0, 2.3, 1.55, 2.6, 0, .55, 0, 38], [2.5, 1.55, 1.15, 2.55, 0, .55, .15, 38], [5, .55, .95, 2.75, 0, .50, .45, 36], [7.5, -.70, .90, 2.45, 0, .45, .55, 36], [9.5, -1.5, 1.2, 2.2, 0, .50, .20, 38]] }],
-  at: { 'back rest': 1.0, crank: 1.0, 'chart board': 4.2, castors: 6.6 } };
+// the walk: low beside the bed, where the raised back frame and the crank are both in the picture; then a cut to the foot for the chart board and a castor. Keys [t, x, y, z, look x, y, z, fov].
+export const WALK = { legs: [{ name: 'under the side', keys: [[0, 3.25, .16, .45, 0, .56, .10, 60], [1.8, 3.2, .14, .20, 0, .58, .08, 60], [3.8, 3.1, .22, .05, 0, .58, .08, 60]] },
+  { name: 'the foot', keys: [[4.0, 1.25, .62, 2.55, .05, .45, .90, 40], [6.6, .95, .55, 2.45, .20, .35, .95, 40], [9.0, 1.45, .40, 2.15, .30, .28, .98, 38]] }],
+  at: { 'back rest': 1.0, crank: 1.0, 'chart board': 4.6, castors: 7.0 } };
 
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const flat = { open: { 'back rest': 0, 'chart board': 0 } }, up = { open: { 'back rest': 1, 'chart board': 0 } };
   return stage(ctx, K, { kind: 'floor', views: [
-    { pos: [2.05, 1.75, 2.35], look: [0, .50, -.02], fov: 36, set: flat }, { pos: [2.5, 1.35, .25], look: [0, .60, -.05], fov: 40, set: up }, { pos: [.90, .66, .42], look: [.455, .50, .18], fov: 32, set: flat }] });
+    { pos: [1.55, 1.95, 3.35], look: [0, .42, -.02], fov: 42, set: flat }, { pos: [2.6, 1.40, .55], look: [0, .60, -.10], fov: 40, set: up }, { pos: [.80, .74, 2.20], look: [.04, .43, .95], fov: 36, set: flat }, { pos: [.86, .70, .50], look: [.43, .50, .10], fov: 30, set: flat }] });
 }
