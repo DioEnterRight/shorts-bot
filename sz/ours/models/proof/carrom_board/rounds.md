@@ -26,3 +26,8 @@ Checks: opencheck 104 rows, walkcheck 20 of 20 pieces. Game: 25 of 25 aimed shot
 
 ## r4
 - defects: none at the corner any more: the grain runs round it and turns at the joint. Weak, left: very close (under 20 cm) and against the sun the outer edge's rounding still shows hair-fine lines; the grain's relief on the frame's top is a little restless in a glancing sun.
+
+Rough stage of the film, first look (before any judge): the seven inner pieces ended hanging in the air 6 cm over the board, and the board stood in the room's shade. Now they are lifted over the others and set down again; the test place has the table in the sun under the window.
+
+## r5
+- defects: none new in the four stills (the pieces' way does not show in them; it was looked at in the rough film: they land, none hangs). Left from r4: hair-fine lines on the outer edge under 20 cm against the sun.

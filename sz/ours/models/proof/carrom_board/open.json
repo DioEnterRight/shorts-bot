@@ -1,6 +1,6 @@
 {
  "id": "carrom_board",
- "module_sha": "9e70c61c73a2615c",
+ "module_sha": "14f2c37ef3beb273",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -8,11 +8,11 @@
    "name": "queen",
    "part": "queen",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.21500000000000002
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -21,11 +21,11 @@
    "name": "white 1",
    "part": "white 1",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.085
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -34,11 +34,11 @@
    "name": "black 1",
    "part": "black 1",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.08500000000000002
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -47,11 +47,11 @@
    "name": "white 2",
    "part": "white 2",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.085
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -60,11 +60,11 @@
    "name": "black 2",
    "part": "black 2",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.085
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -73,11 +73,11 @@
    "name": "white 3",
    "part": "white 3",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.08499999999999999
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -86,11 +86,11 @@
    "name": "black 3",
    "part": "black 3",
    "kind": "push",
-   "motion": "picked up",
+   "motion": "lifted over",
    "limits": {
     "m": [
      0,
-     0.06
+     0.08500000000000002
     ]
    },
    "source": "the Laws of Carrom: the pieces slide on the powdered board"
@@ -288,13 +288,13 @@
    "opening": "queen",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 215.0 mm"
   },
   {
    "opening": "queen",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 21.5 cm, the real part 21.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "queen",
@@ -318,13 +318,13 @@
    "opening": "white 1",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "white 1",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "white 1",
@@ -348,13 +348,13 @@
    "opening": "black 1",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "black 1",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "black 1",
@@ -378,13 +378,13 @@
    "opening": "white 2",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "white 2",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "white 2",
@@ -408,13 +408,13 @@
    "opening": "black 2",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "black 2",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "black 2",
@@ -438,13 +438,13 @@
    "opening": "white 3",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "white 3",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "white 3",
@@ -468,13 +468,13 @@
    "opening": "black 3",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 60.0 mm"
+   "detail": "goes in 85.0 mm"
   },
   {
    "opening": "black 3",
    "rule": "limits",
    "ok": true,
-   "detail": "picked up: moves 6.0 cm, the real part 6.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
   },
   {
    "opening": "black 3",
