@@ -1,0 +1,10 @@
+stagecheck: 0 figures, 6 objects, 60 frames at 10 fps ...
+places: P0@0.00s P1@0.10s P2@0.20s P3@0.30s P4@0.40s P5@0.50s P6@0.60s P7@0.70s P8@0.80s P9@0.90s P10@1.00s P11@1.10s P12@1.20s P13@1.30s P14@1.40s P15@1.50s P16@1.60s P17@1.70s P18@1.80s P19@1.90s P20@2.00s P21@2.10s P22@2.20s P23@2.30s P24@2.40s P25@2.50s P26@2.60s P27@2.70s P28@2.80s P29@2.90s P30@3.00s P31@3.10s P32@3.20s P33@3.30s P34@3.40s P35@3.50s P36@3.60s P37@3.70s P38@3.80s P39@3.90s P40@4.00s P41@4.10s P42@4.20s P43@4.30s P44@4.40s P45@4.50s P46@4.60s P47@4.70s P48@4.80s P49@4.90s P50@5.00s P51@5.10s P52@5.20s P53@5.30s P54@5.40s P55@5.50s P56@5.60s P57@5.70s P58@5.80s P59@5.90s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^ward stool$/ 0.6–2.2 · the full-model test works 'seat' by itself
+  free: /^seat swivel \(in ward stool\)$/ 0.6–2.2 · the full-model test works 'seat' by itself
+  free: /^ward stool$/ 3.2–4.800000000000001 · the full-model test works 'seat height' by itself
+  free: /^screw column \(in ward stool\)$/ 3.2–4.800000000000001 · the full-model test works 'seat height' by itself
+FAIL floating       0.1 s  screw column (in ward stool): rests 0.10 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (0.10–3.60 s)
+FAIL floating       4.4 s  screw column (in ward stool): rests 0.21 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (4.40–5.80 s)
+STAGECHECK: FAIL (floating 2)

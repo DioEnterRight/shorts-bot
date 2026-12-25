@@ -48,3 +48,5 @@ The seat's brushing reads as rays from the middle. The hot spots on the chrome r
 - defects: none new that a shot would show: the seat now reads as used. Both checks are run on this build.
 - repaired: nothing; the module stays as this round measured it.
 - still weak: in a low sun the rim's front carries one warm bright spot; the hub's shaded side shades a little wavy; very close, the arcs on the seat are more regular than real ones.
+
+After the rounds (lead, 26 December): the film's stage check took the "screw column" for a loose thing hanging in the air. It is the threaded axle the seat turns on, held by the hub; it is called "screw axle" now. Shapes and motion unchanged.

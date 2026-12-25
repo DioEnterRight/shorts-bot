@@ -25,7 +25,7 @@ with S.part(name="foot ring"):
 with S.part(name="hub", longest=.05):
     P.ring([(.0178, .250), (.0250, .250), (.0290, .258), (.0290, .268), (.0265, .272), (.0265, .354), (.0335, .360), (.0335, .378), (.0300, .384), (.0178, .384)], (0, 0, 0), "", E, "Y", 36)
 
-H = S.node("screw column", (0, .35, 0), alone=True)
+H = S.node("screw axle", (0, .35, 0), alone=True)
 with S.part(name="spindle"):
     P.sweep([(0, .112, 0), (0, .412, 0)], .0128, H, "steel", 20)
     for start in (0, math.pi):   # a two-start right-hand thread, lead 12 mm as the module turns it

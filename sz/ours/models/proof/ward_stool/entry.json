@@ -47,5 +47,26 @@
   "seat",
   "seat height"
  ],
- "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)"
+ "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+ "film": {
+  "set": "ward",
+  "at": [
+   -0.1,
+   0,
+   -0.3
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "office_chair",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
 }

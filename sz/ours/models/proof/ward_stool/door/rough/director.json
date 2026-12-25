@@ -1,0 +1,29 @@
+{
+ "id": "ward_stool",
+ "stage": "rough",
+ "module_sha": "5dc325512c2915e2",
+ "film_sha": "f8a587997c32cf1e",
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:stagecheck",
+   "what": "stagecheck did not pass",
+   "where": "proof/ward_stool/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  }
+ ],
+ "answer": null,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.33.jpg",
+  "t01.00.jpg",
+  "t01.67.jpg",
+  "t02.33.jpg",
+  "t03.00.jpg",
+  "t03.67.jpg",
+  "t04.33.jpg",
+  "t05.00.jpg",
+  "t05.67.jpg"
+ ]
+}
