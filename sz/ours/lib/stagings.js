@@ -50,10 +50,11 @@ const DRESS = { prussian: d => ({ ...d, hairTop: undefined,
     B.spot(0, .34, c => { c.fillStyle = '#d8b04e'; c.fillRect(-.035, -.026, .07, .052); c.lineWidth = .006; c.strokeStyle = '#1d1722'; c.strokeRect(-.035, -.026, .07, .052); }); },
   boot: { col: '#17171b', sole: '#050507', lace: null } }) };
 // key = a face of the cast, or "key/dress"; name = who it is in this story (the figure's name in lines.json "shows")
+let INDOOR = false;     // in a room the sun's shadow map lies grey over a whole face: there a figure casts a shadow but takes none
 async function person(ctx, key0, name) {
   const [key, dress] = key0.split('/'), d0 = CAST[key] || (await import('../cast/costumes_civil.js')).default[key] || (await import('../cast/costumes_military.js')).default[key];
   if (!d0 || (dress && !DRESS[dress])) throw new Error(`stagings: no person ${key0}`);
-  const d = dress ? DRESS[dress](d0) : d0; return R6.make(ctx, name ? { ...d, name } : d);
+  const d = dress ? DRESS[dress](d0) : d0; return R6.make(ctx, name ? { ...d, name } : d, INDOOR ? { receive: false } : {});
 }
 const sub = (p, feet, key) => ({ name: p.def.name, head: p.J.Hc.toArray(), feet: feet.toArray ? feet.toArray() : [...feet], key, face: p.J.F.toArray() });
 const expr = (keys, seed) => { const f = R6.exprTrack(keys.map(([t, e]) => [t, e, .25]), seed); return u => f(u).E; };
@@ -89,6 +90,9 @@ async function climb(ctx, W, P, sc) {
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
   for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s), foot.clone().addScaledVector(lat, .22 * s).setY((n + 3.4) * sp), .021);
   for (let i = 0; i < n; i++) bar(rung(i).addScaledVector(lat, -.195), rung(i).addScaledVector(lat, .195), .016);
+  { const c = document.createElement('canvas'); c.width = 256; c.height = 340; const x = c.getContext('2d'); x.fillStyle = '#26352f'; x.fillRect(0, 0, 256, 340); x.strokeStyle = x.fillStyle = '#f2efe2'; x.font = '700 44px Montserrat, sans-serif'; x.textAlign = 'center'; x.fillText('STOCK', 128, 56); x.lineWidth = 6; x.lineCap = 'round';      // the count so far, chalked on a board by the ladder
+    for (let r = 0; r < 4; r++) for (let k = 0; k < (r === 3 ? 1 : 2); k++) { const X0 = 38 + k * 104, Y0 = 92 + r * 58; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(X0 + i * 18, Y0); x.lineTo(X0 + i * 18 + 2, Y0 + 38); x.stroke(); } x.beginPath(); x.moveTo(X0 - 10, Y0 + 32); x.lineTo(X0 + 68, Y0 + 6); x.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const b = group('tally board'); add(b, 'tally board', box(.03, .78, .6), wood, 0, .39); add(b, 'tally board', new THREE.PlaneGeometry(.52, .69).rotateY(-Math.PI / 2), mat('#ffffff', { map: t, roughness: .95 }), -.018, .39); b.position.copy(W.at(X - r - .1, 0, zs + 2 * r + .02)); b.rotation.order = 'YXZ'; b.rotation.y = -W.yaw; b.rotation.z = -.16; ctx.scene.add(b); }
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
   const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot), top: stand }, yEnd = A.climbEnd(L);
   // the empty barrel tips over its bottom edge to one side and the other, damped, from the moment the weight is on it; it stands on the full one below
@@ -97,7 +101,7 @@ async function climb(ctx, W, P, sc) {
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.7, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
-  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y, (n + 3) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d));      // the palm on the outer side of the rail
+  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .13, (n + 3) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
@@ -155,14 +159,15 @@ async function alone(ctx, W, P, sc) {
   const E = expr([[0, 'calm'], [.75, 'think'], [1.5, 'worry'], [2.7, 'surprise'], [4.5, 'think'], [5.1, 'surprise'], [5.6, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
   let grip = null;
   return {
-    beats: BEATS, centre: [1.2, .0], wide: .98, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.06, -.1, ss(seg(u, .4, 2.6))) }), holds: () => 0,
+    beats: BEATS, centre: [1.2, .0], wide: 1.04, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.14, -.06, ss(seg(u, .4, 2.6))) }), holds: () => 0,
     update(u, t) {
       const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, .45, 1.0)) * (1 - ss(seg(u, 1.5, 2.6)));
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
       S.lean += .01 + .1 * k; S.head = { ...S.head, tilt: S.head.tilt + .05 * k };
-      const h = u < 1.0 ? mix(NEAR, POCKET, ss(seg(u, .6, 1.0))) : u < 1.9 ? mix(POCKET, OUT, ss(seg(u, 1.12, 1.9))) : mix(OUT, UP, ss(seg(u, 1.95, 2.75))); S.hands = { [side]: h, [far]: mix(LAP, CHIN, ss(seg(u, 4.5, 5.0))) };
+      const h = u < 1.0 ? mix(NEAR, POCKET, ss(seg(u, .6, 1.0))) : u < 1.9 ? mix(POCKET, OUT, ss(seg(u, 1.12, 1.9))) : mix(OUT, UP, ss(seg(u, 1.95, 2.75))); S.hands = { [side]: h, [far]: mix(HIP, CHIN, ss(seg(u, 4.3, 5.0))) };
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
-      const inPocket = palmOf(S, POCKET).clone(), thing = u < 1.05 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeAt.clone().lerp(thing, ss(seg(u, .7, 1.0))).lerp(tubeAt, ss(seg(u, 4.5, 4.9))); a.draw(talk(S, E(u)), { t });
+      const inPocket = palmOf(S, POCKET).clone(), thing = u < 1.05 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeAt.clone().lerp(thing, ss(seg(u, .7, 1.0))).lerp(W.at(.62, 1.22, .5), ss(seg(u, 4.5, 4.9)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
+      a.draw(talk(S, E(u)), { t });
       grip = u < 1.05 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25;
       B.set(1.5 * ss(seg(u, 1.6, 3.6)) + .05 * Math.sin(t * 5) * seg(u, 2, 3), .035 + .14 * ss(seg(u, 1.12, 1.75))); B.g.updateMatrixWorld(true);
     },
@@ -172,34 +177,37 @@ async function alone(ctx, W, P, sc) {
 }
 
 // ═══ file: one leader sends a file of people through a doorway ═══
-function townHall(sc) {      // the front of a brick town hall: a stone doorway, both leaves open inward, a hall behind it
+function townHall(sc, street) {      // the front of a brick town hall: a stone doorway, both leaves open inward, a hall behind it
   const g = group('town hall'), c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#c9ab8c'; x.fillRect(0, 0, 512, 512);
   for (let r = 0; r < 16; r++) for (let i = -1; i < 5; i++) { const k = Math.abs(Math.sin(r * 12.9 + i * 78.2)); x.fillStyle = `rgb(${140 + 26 * k | 0},${58 + 16 * k | 0},${42 + 12 * k | 0})`; x.fillRect(i * 112 + (r % 2) * 56 + 3, r * 32 + 3, 106, 26); }
   const brick = (w, h) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 1.1, h / 1.1); return mat('#ffffff', { map: t, roughness: .95 }); };
-  const stone = mat('#d9c9a8', { roughness: .9 }), wood = mat('#5a3420', { roughness: .6 }), dk = mat('#3c2114', { roughness: .7 }), brass = metal('#c9a24d', .35), glass = mat('#2d3b4a', { metalness: .2, roughness: .15 }), inn = mat('#7c6242', { roughness: .9 }), doors = [], H = 5.4, w = 1.16, hh = 2.16, th = .24, side = 3.2 - w / 2;
+  const stone = mat('#d9c9a8', { roughness: .9 }), wood = mat('#5a3420', { roughness: .6 }), dk = mat('#3c2114', { roughness: .7 }), brass = metal('#c9a24d', .35), glass = mat('#2d3b4a', { metalness: .2, roughness: .15 }), inn = mat('#7c6242', { roughness: .9 }), doors = [], H = 3.7, w = 1.16, hh = 2.16, th = .24, side = 3.2 - w / 2;
   for (const s of [-1, 1]) {
     add(g, 'wall', box(th, H, side), brick(side, H), th / 2, H / 2, s * (w / 2 + side / 2)); add(g, 'plinth', box(.08, .42, side - .1), stone, -.04, .21, s * (w / 2 + .1 + (side - .1) / 2)); add(g, 'door frame', box(th + .1, hh + .02, .15), stone, th / 2 - .05, hh / 2, s * (w / 2 + .055));
     const leaf = group('door'); add(leaf, 'door', box(w / 2 - .02, hh - .04, .05), wood, w / 4, hh / 2, 0); for (const y of [.55, 1.45]) add(leaf, 'door', box(w / 2 - .18, .62, .065), dk, w / 4, y, 0); add(leaf, 'door', new THREE.SphereGeometry(.03, 14, 10), brass, w / 2 - .1, 1.02, -s * .05); leaf.position.set(th, 0, s * (w / 2 - .01)); doors.push(leaf);
-    for (const y of [1.05, 3.45]) { const z = s * 1.95; add(g, 'window', box(.05, 1.25, .8), glass, -.005, y + .62, z); for (const [a, b, dy, dz] of [[1.4, .08, .62, .44], [1.4, .08, .62, -.44], [.08, .96, 0, 0], [.1, .96, 1.27, 0]]) add(g, 'window', box(.1, a, b), stone, -.04, y + dy, z + dz); add(g, 'window', box(.06, 1.25, .035), stone, -.02, y + .62, z); add(g, 'window', box(.06, .035, .8), stone, -.02, y + .8, z); }
+    for (const y of [1.05]) { const z = s * 1.95; add(g, 'window', box(.05, 1.25, .8), glass, -.005, y + .62, z); for (const [a, b, dy, dz] of [[1.4, .08, .62, .44], [1.4, .08, .62, -.44], [.08, .96, 0, 0], [.1, .96, 1.27, 0]]) add(g, 'window', box(.1, a, b), stone, -.04, y + dy, z + dz); add(g, 'window', box(.06, 1.25, .035), stone, -.02, y + .62, z); add(g, 'window', box(.06, .035, .8), stone, -.02, y + .8, z); }
   }
-  add(g, 'wall', box(th, H - hh, w), brick(w, H - hh), th / 2, hh + (H - hh) / 2, 0); add(g, 'door frame', box(th + .14, .16, w + .42), stone, th / 2 - .06, hh + .08); add(g, 'cornice', box(.18, .12, 6.4), stone, -.05, 3.02);
+  add(g, 'wall', box(th, H - hh, w), brick(w, H - hh), th / 2, hh + (H - hh) / 2, 0); add(g, 'door frame', box(th + .14, .16, w + .42), stone, th / 2 - .06, hh + .08); add(g, 'cornice', box(.18, .12, 6.4), stone, -.05, 3.02); add(g, 'cornice', box(.34, .16, 6.7), stone, th / 2 - .1, H + .06);
+  { const s = new THREE.Shape(); s.moveTo(-.3, 0); s.lineTo(1.9, 1.15); s.lineTo(4.1, 0); s.closePath(); add(g, 'roof', new THREE.ExtrudeGeometry(s, { depth: 6.7, bevelEnabled: false }).translate(0, 0, -3.35), mat('#6b5d57', { roughness: .95 }), 0, H + .14);      // a slate roof, the sky over it
+    const t = new THREE.Shape(); t.moveTo(-.95, 0); t.lineTo(0, .95); t.lineTo(.95, 0); t.closePath(); add(g, 'gable', new THREE.ExtrudeGeometry(t, { depth: .3, bevelEnabled: false }).rotateY(-Math.PI / 2), stone, .12, H + .14); add(g, 'clock', cyl(.24, .24, .05).rotateZ(Math.PI / 2), mat('#f6f0dc'), -.2, H + .52); add(g, 'clock', box(.02, .17, .025), dk, -.235, H + .6); add(g, 'clock', box(.02, .025, .13), dk, -.235, H + .52, .055); }
+  for (const s of [-1, 1]) { const z = s * 1.02; add(g, 'lantern', box(.26, .035, .035), dk, -.13, 2.0, z); add(g, 'lantern', box(.13, .2, .13), new THREE.MeshStandardMaterial({ color: '#ffdf9e', emissive: '#ffb347', emissiveIntensity: 1.5 }), -.25, 1.86, z); add(g, 'lantern', new THREE.ConeGeometry(.12, .1, 4).rotateY(Math.PI / 4), dk, -.25, 2.01, z); add(g, 'lantern', box(.15, .02, .15), dk, -.25, 1.75, z); }
   add(g, 'sign', box(.05, .36, 1.5), stone, -.03, hh + .46); add(g, 'sign', new THREE.PlaneGeometry(1.42, .29).rotateY(-Math.PI / 2), sign(sc.sign || ['RATHAUS'], 1.42, .29, { size: .66 }), -.058, hh + .46);
   // the pavement before it, of the town hall's own: worn grey setts, whatever the ground of the place is
   const c2 = document.createElement('canvas'); c2.width = c2.height = 512; const y2 = c2.getContext('2d'); y2.fillStyle = '#57534d'; y2.fillRect(0, 0, 512, 512); for (let r = 0; r < 12; r++) for (let i = -1; i < 9; i++) { const k = Math.abs(Math.sin(r * 31.7 + i * 17.3)); y2.fillStyle = `rgb(${132 + 34 * k | 0},${127 + 32 * k | 0},${118 + 30 * k | 0})`; y2.fillRect(i * 64 + (r % 2) * 32 + 3, r * 42.67 + 3, 57, 36); }
-  const pt = new THREE.CanvasTexture(c2); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(5, 8); pt.anisotropy = 8; add(g, 'pavement', new THREE.PlaneGeometry(7, 11).rotateX(-Math.PI / 2), mat('#ffffff', { map: pt, roughness: .95 }), -3.4, .012);
-  const D = 4.2, hw = 1.25; add(g, 'hall', box(D, .04, 2 * hw), mat('#8a7a62'), th + D / 2, -.012); add(g, 'hall', box(D, .06, 2 * hw), inn, th + D / 2, 2.75); add(g, 'hall', box(.06, 2.75, 2 * hw), inn, th + D, 1.37);
+  const pt = new THREE.CanvasTexture(c2); pt.colorSpace = THREE.SRGBColorSpace; pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set(5, 8); pt.anisotropy = 8; if (!street) add(g, 'pavement', new THREE.PlaneGeometry(7, 11).rotateX(-Math.PI / 2), mat('#ffffff', { map: pt, roughness: .95 }), -3.4, .012);
+  const D = 4.2, hw = 2.6; add(g, 'hall', box(D, .04, 2 * hw), mat('#8a7a62'), th + D / 2, -.012); add(g, 'hall', box(D, .06, 2 * hw), inn, th + D / 2, 2.75); add(g, 'hall', box(.06, 2.75, 2 * hw), inn, th + D, 1.37);
   for (const s of [-1, 1]) add(g, 'hall', box(D, 2.75, .06), inn, th + D / 2, 1.37, s * hw); add(g, 'hall lamp', new THREE.SphereGeometry(.1, 20, 14), new THREE.MeshStandardMaterial({ color: '#ffe9bd', emissive: '#ffc873', emissiveIntensity: .95 }), th + 2.6, 2.35);
   const l = new THREE.PointLight('#ffd08a', 5, 6, 1.6); l.position.set(th + 2.2, 2.1, 0); g.add(l); return { g, doors };
 }
 async function file(ctx, W, P, sc) {
-  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
+  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
   // the way: along the wall from the right, a round turn, straight in through the door (s = metres). One pace length and one gap: they march in step
-  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = .86;
-  const path = s => { const f = (s - l1) / R, q = s < l1 ? [xc, z0 - s] : s < l1 + la ? [xc + R - R * Math.cos(f), zc + R - R * Math.sin(f)] : [xc + R + s - l1 - la, zc]; return W.at(q[0], 0, q[1]).toArray(); };
+  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = 1.0, l2 = l1 + la + .42;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
+  const path = s => { const f = (s - l1) / R, q = s < l1 ? [xc, z0 - s] : s < l1 + la ? [xc + R - R * Math.cos(f), zc + R - R * Math.sin(f)] : s < l2 ? [xc + R + s - l1 - la, zc] : s < l2 + la ? [xc + R + .42 + R * Math.sin((s - l2) / R), zc - R + R * Math.cos((s - l2) / R)] : [xc + 2 * R + .42, zc - R - (s - l2 - la)]; return W.at(q[0], 0, q[1]).toArray(); };
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   let S = [];
   return {
-    beats: BEATS, centre: [1.45, 0], wide: 1.46, follow: () => ({ y: .34, z: .16 }), holds: () => 0,
+    beats: BEATS, centre: [1.45, 0], wide: 1.42, follow: () => ({ y: .3, z: .22 }), holds: () => 0,
     update(u, t) {
       const run = z0 - .75 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
@@ -237,7 +245,8 @@ async function chain(ctx, W, P, sc) {
   const wp = v => W.at(v.x, v.y, v.z), D = (x, y, z) => W.dir(n.x * x + e.x * z, y, n.z * x + e.z * z), A0 = wp(pA), B0 = wp(pB), C0 = wp(pC), hs = p => .84 * shoulderY(p.G), mid = (p, q, P0, Q0) => P0.clone().lerp(Q0, .5).add(V(0, Math.min(hs(p), hs(q)), 0)), m1 = mid(a, b, A0, B0), m2 = mid(b, c, B0, C0);
   const hT = Math.min(.6, crateY(a.G)), hP = Math.min(.56, crateY(c.G)), pT = V(1.2, 0, -.98), pP = V(.36, 0, .62);
   for (const [o, p, y] of [[table('counter', hT), pT, 0], [table('kitchen table', hP), pP, 0], [tin(), pT, hT], [teapot(), pP, hP]]) { o.position.copy(wp(V(p.x, y, p.z))); o.rotation.y = -W.yaw; ctx.scene.add(o); }
-  bag.userData.szGrip = 'handle'; ctx.scene.add(bag); ctx.scene.updateMatrixWorld(true);
+  bag.userData.szGrip = 'handle'; bag.scale.setScalar(1.5); ctx.scene.add(bag); ctx.scene.updateMatrixWorld(true);
+  ctx.scene.traverse(m => { if (m.name === 'floor' && m.material?.roughnessMap) { m.material.roughness = 1.8; m.material.envMapIntensity = .35; const old = m.material.onBeforeCompile; m.material.onBeforeCompile = (sh, r) => { old.call(m.material, sh, r); sh.fragmentShader = sh.fragmentShader.replace('kr / kw * kF', 'min(kr / kw, vec3(.9)) * kF'); }; m.material.needsUpdate = true; } });      // satin tiles: the window's mirror image was a white blob between their feet
   const T1 = 2.35, T2 = 4.0, fist = p => ({ grip: p, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }), open = p => ({ ...fist(p), kind: 'open', palmB: [0, -1, .3] }), carry = k => A.hold({ side: k, at: [.38, .12, -.24] }).hands[k].mix[1];
   const yAt = yawTo(V(), W.dir(-1, 0, .25)), yCt = yawTo(V(), W.dir(-1, 0, -.35)), yAB = yawTo(A0, B0), yBA = turn(yawTo(B0, A0), yAt, .24), yBC = yawTo(V(), W.dir(e.x - .55, 0, e.z)), yCB = turn(yawTo(C0, B0), yCt, .2), yCP = yawTo(C0, wp(pP)), cam = W.at(-4.5, 1.5, 0);
   const sA = ST.camSide(A0, yAB, cam), sB = ST.camSide(B0, yBA, cam), sC = ST.camSide(C0, yCB, cam), READY = k => ({ ...A.hold({ side: k, at: [.2, .24, -.22] }).hands[k].mix[1], kind: 'open', palmB: [0, -.3, -1] });
@@ -250,7 +259,7 @@ async function chain(ctx, W, P, sc) {
   const EA = expr([[0, 'smile'], [2.8, 'proud'], [4.2, 'calm'], [5.1, 'surprise']], 1), EB = expr([[0, 'calm'], [2.4, 'smile'], [4.3, 'calm'], [5.2, 'surprise']], 2), EC = expr([[0, 'calm'], [3.2, 'smile'], [4.6, 'think'], [5.3, 'grin']], 3);
   const palm = (p, s) => p.J['pa' + s].clone().addScaledVector(p.J['hn' + s], .015), st = (p, q, y, t, s) => ({ ...style(P, R6.stand(p.G, q.toArray(), y, t, { seed: s }), t, s - 1), hands: { L: HIP, R: HIP } }); let at = inTin;
   return {
-    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.24, follow: u => ({ y: .06, z: lerp(-.2, .22, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
+    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.22, follow: u => ({ y: -.16, z: lerp(.02, .04, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
     update(u, t) {
       const SA = st(a, A0, turn(yAt, yAB, ss(seg(u, 1.05, 1.8))), t, 1), SB = st(b, B0, u < 1.9 ? turn(yAt, yBA, ss(seg(u, .95, 1.6))) : turn(yBA, yBC, ss(seg(u, 2.75, 3.45))), t, 2), SC = st(c, C0, u < 3.6 ? turn(yCt, yCB, ss(seg(u, 2.55, 3.2))) : turn(yCB, yCP, ss(seg(u, 4.25, 4.7))), t, 3);
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
@@ -298,14 +307,14 @@ async function findsFirst(ctx, W, P, sc) {
   await F.build(ctx, { hedges: [{ a: [w1.x, w1.z], b: [w2.x, w2.z], h: 1.02, w: .56, y: w1.y }] });
   Q.position.copy(W.at(pq.x, 0, pq.z)); Q.rotation.y = -W.yaw + .5; ctx.scene.add(Q, D.g); ctx.scene.updateMatrixWorld(true); const it = W.at(pq.x, .1, pq.z);
   // the dog trots in and stops with its nose at the parcel; the man looks the other way, then comes after
-  const dogAt = u => { const k = ss(seg(u, 0, 1.35)); return V(lerp(1.12, 1.24, k), 0, lerp(-.42, .2, k)); }, aim = yawTo(dogAt(9), pq), from = V(1.5, 0, -1.12), len = .82, path = s => W.at(from.x, 0, from.z + s).toArray(), T0 = 2.05, T1 = 3.75;
+  const dogAt = u => { const k = ss(seg(u, 0, 1.35)); return V(lerp(1.12, 1.24, k), 0, lerp(-.42, .2, k)); }, aim = yawTo(dogAt(9), pq), from = V(1.5, 0, -1.0), len = .42, path = s => W.at(from.x, 0, from.z + s).toArray(), T0 = 2.05, T1 = 3.75;
   const along = yawTo(V(), W.dir(0, 0, 1)), away = yawTo(V(), W.dir(-.42, 0, -.91)), front = yawTo(V(), W.dir(-.5, 0, .87)), E = expr([[0, 'calm'], [1.7, 'think'], [2.9, 'surprise'], [4.0, 'scared'], [5.6, 'worry']], 1); let cur = null, dp = null;
   return {
-    beats: BEATS, centre: [1.2, -.05], wide: 1.26, follow: u => ({ y: lerp(-.34, -.24, ss(seg(u, 2.4, 4.2))), z: lerp(-.12, .12, ss(seg(u, .6, 3.6))) }), holds: () => 0,     // low enough that dog and parcel stay above the captions, wide enough for the man and the parcel together
+    beats: BEATS, centre: [1.2, -.05], wide: 1.26, follow: u => ({ y: lerp(-.26, -.2, ss(seg(u, 2.4, 4.2))), z: lerp(-.16, -.02, ss(seg(u, .6, 3.6))) }), holds: () => 0,     // low enough that dog and parcel stay above the captions, wide enough for the man and the parcel together
     update(u, t) {
       const s = len * ss(seg(u, T0, T1)), here = path(s), yaw = turn(turn(away, along, ss(seg(u, T0 - .55, T0 + .05))), front, ss(seg(u, T1 - .15, T1 + .4))), k = ss(seg(u, T0 - .1, T0 + .35)) * (1 - ss(seg(u, T1 - .4, T1 + .05)));
       const S = { ...style(P, R6.stand(G, here, yaw, t, { seed: 1 }), t), hands: { L: HIP, R: HIP } }; cur = S; if (k > 0) { const Z = R6.walk(G, path, s, { stride: len / 1.5, lean: .06 }); cur = { ...R6.mixS(S, Z, k), yaw, pos: here, feet: Z.feet, hands: { L: mix(HIP, Z.hands.L, k), R: mix(HIP, Z.hands.R, k) } }; }
-      const bend = ss(seg(u, 4.1, 4.65)) * (1 - .55 * ss(seg(u, 5.1, 5.6))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + .34 * bend; cur.crouch = (cur.crouch ?? .972) - .06 * bend; if (g > 0) cur.hands = { L: mix(HIP, LAP, g), R: mix(HIP, LAP, g) };
+      const bend = ss(seg(u, 4.1, 4.65)) * (1 - .55 * ss(seg(u, 5.1, 5.6))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + .62 * bend; cur.crouch = (cur.crouch ?? .972) - .17 * bend; if (g > 0) cur.hands = { L: mix(HIP, LAP, g), R: mix(HIP, LAP, g) };
       const p = dogAt(u), sn = ss(seg(u, 1.1, 1.6)) * (1 - .75 * ss(seg(u, 4.9, 5.3))); dp = W.at(p.x, .3, p.z); cur.lookAt = u < T0 - .5 ? null : u < T1 - .6 ? dp : it; a.draw(talk(cur, E(u)), { t });
       D.g.position.copy(W.at(p.x, 0, p.z)); D.g.rotation.y = -W.yaw - lerp(Math.PI / 2, aim, ss(seg(u, .6, 1.35))); D.set(p.z + .42, clamp(sn * (1 + .06 * Math.sin(u * 13))), .55 * Math.sin(t * (u > 1.3 ? 17 : 9)), -.75 * ss(seg(u, 4.95, 5.3))); D.g.updateMatrixWorld(true);
     },
@@ -318,5 +327,5 @@ export const STAGINGS = { climb, alone, file, chain, finds_first: findsFirst };
 export async function stage(ctx, W, P, sc) {
   const id = P.staging.id, f = STAGINGS[id], n = (sc.cast || []).length; if (!f) throw new Error(`stagings: no staging ${id}; one of handover, ${Object.keys(STAGINGS).join(', ')}`);
   if (n !== P.staging.p.people) throw new Error(`stagings: ${id} needs ${P.staging.p.people} people, the scene has ${n}`);
-  return f(ctx, W, P, sc);
+  INDOOR = W.maxH < 99; return f(ctx, W, P, sc);
 }
