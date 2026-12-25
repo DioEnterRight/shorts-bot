@@ -23,3 +23,22 @@ Silhouette: the slight taper and the fluted waist. Richest details: the flutes, 
    Still weak: the thinnest pass of the four; the lit side of the glass washes to cream, the thrown beads are plain balls, the last still (rings) is the weakest.
 
 Triangles: drawn about 40,400 with the module's own parts; over the 25,000 line of a held prop if it is counted as one (entry.json).
+
+# Measured rounds (model_lib.py round), 26 December
+
+## r1
+- defects: the lit side of the tea washes to pale cream (custard, not chai) with hard upright stripes; the thrown drops are five plain balls standing in a column; the rings in the last still are white stripes.
+- repaired: the glass reflects less and its turned-away edge is less solid; the tea browner and less glossy; the drops are drawn out along their flight, thrown outward in different directions, different sizes; the surface duller so the rings shade instead of flashing.
+
+## r2
+- defects: the tea is chai brown now and the rings shade. The drops are cartoon raindrops with sharp points; the flutes still draw hard upright bands on the tea. The round's size check failed: hidden drops were measured at one metre (2 x 3.1 x 2 m).
+- repaired: hidden drops are tiny and inside the tea; rounder drops with a blunt short tail; the glass's added shine weaker.
+
+## r3
+- defects: the drops are rounder and read as thrown tea. The size check failed again (2 x 2.32 x 2 m): the repair for the hidden drops had not reached the file.
+- repaired: hidden drops written small and inside the tea.
+
+## r4
+- defects: none new: the size check passes (0.055 x 0.085 x 0.055 m), the drops read as thrown tea.
+- repaired: nothing; the module stays as this round measured it.
+- still weak: the sunny side of the tea goes pale peach; the flutes draw upright bands on the tea; in the warm room the clear glass looks amber; the foam's bubbles are all the same round pearl.
