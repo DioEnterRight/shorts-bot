@@ -1,20 +1,20 @@
 {
  "id": "ward_patient",
  "stage": "mid",
- "round": 1,
- "sha": "190bd9ed4504e667",
+ "round": 2,
+ "sha": "ea2ee8ddf06fead9",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "7c0641df3c3e1a65",
-  "sight": "3715",
+  "film_sha": "8b750b1c20b2a928",
+  "sight": "5213",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the kitchen light the face still reads: bald crown, dark side hair, square glasses, full moustache, and the two crossed plasters on the forehead. Skin stays wheat against the cream wall. The check shirt reads as pale blue-lavender in this light, a little cooler than the mint in rough_views.jpg, but it still contrasts clearly with the wall and floor. The pocket and plain collar are not visible while he walks side-on and show in the last frame (about 5.5 s). The brown boots and green trousers hold against the teal tiles because of the outline.",
-   "2": "Yes. Frame 1 shows the lamp on the first box. Frames 2-3 show the right hand reaching down to the lamp handle and taking it. Frames 4-6 show him walking with it hanging at shin height, with no slide and no pop, and the lamp stays clear of his body. In the lower row he sets it on the second box, the lamp stands on the box top, he lets go, and his hand drops away. The last frame shows both hands empty and the lamp resting. Nothing passes through the body.",
-   "3": "Nothing loose is worn: no scarf, no tails, no hair beyond the dark side patches. The glasses, plasters, shirt collar and cuffs stay attached in every frame."
+   "1": "Yes. In the kitchen light the bald crown, dark side hair, square glasses, full moustache, wheat skin and the plaster on the forehead all read clearly against the cream wall and the teal and cream tiles. The check shirt turns a little blue-grey in the light, but the check, the cuffs, and the collar, buttons and pocket (shown in the last frame) are still there. Blue trouser legs and brown shoes stand out against the floor. The black outline keeps every part separate from the background. The pack's cast is built the same way.",
+   "2": "Yes. He walks in, reaches down, and the ring is on his fist at 1.1 s with the keys touching the box top. He carries it at the side while walking, and the keys swing near the shoe without going through the leg or shoe. At 2.0-2.8 s he steps beside the box and the keys hang in front of its edge. At 3.8-3.9 s they rest on the box top and the hand lifts away. The final frame shows him standing with the keys on the box and both hands free. There is no slide or pop. The ring stays on the fist until the keys touch down.",
+   "3": "Yes. There is no loose cloth, and the bald head has no hair or headwear to lose. The cuffs and collar stay on while he walks."
   },
   "hands": {
    "g00": "ok",
@@ -27,15 +27,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "2.0-3.8 s",
-    "what": "A faint lighter ghost shape of the far arm shows through the shirt while he turns (g02-g04).",
-    "fix": "Optional: stop the far-arm card showing through the torso at 3/4 turns."
+    "time": "1.1-3.9 s",
+    "what": "The ring is looped over the lower end of the fist, which reads as a hand holding it by the ring. It is a slightly unusual grip but believable, and the keys hang cleanly below it.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "walk strip",
-    "what": "Under the room light the shirt reads blue-lavender rather than the mint of the sheet.",
-    "fix": "Optional: warm the shirt tint a little so the mint stays readable."
+    "time": "whole strip",
+    "what": "The shoes read as plain brown boots at this size. The lacing is only visible in the rough views.",
+    "fix": "None needed."
    }
   ],
   "fixes": []
@@ -45,5 +45,12 @@
   "rough_views.jpg"
  ],
  "grips": 6,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "190bd9ed4504e667",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

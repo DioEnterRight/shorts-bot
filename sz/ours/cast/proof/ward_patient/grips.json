@@ -1,8 +1,8 @@
 {
  "who": "ward_patient",
- "prop": "br_handlamp",
- "prop_module": "sz/ours/props/br_handlamp.js",
- "prop_sha": "47dabe4228875ae2",
+ "prop": "key_ring",
+ "prop_module": "sz/ours/props/key_ring.js",
+ "prop_sha": "ee1551cdf34a8ee9",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
@@ -11,42 +11,42 @@
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g00_t1.10.jpg",
    "t": 1.1,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "take",
    "hands": "ward_patient R"
   },
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g01_t1.60.jpg",
    "t": 1.6,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "carry",
    "hands": "ward_patient R"
   },
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g02_t2.00.jpg",
    "t": 2.0,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "set down",
    "hands": "ward_patient R"
   },
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g03_t2.80.jpg",
    "t": 2.8,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "set down",
    "hands": "ward_patient R"
   },
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g04_t3.80.jpg",
    "t": 3.8,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "set down",
    "hands": "ward_patient R"
   },
   {
    "file": "sz/ours/cast/proof/ward_patient/grips/g05_t3.90.jpg",
    "t": 3.9,
-   "prop": "handlamp",
+   "prop": "key ring",
    "moment": "let go",
    "hands": "ward_patient R"
   }
