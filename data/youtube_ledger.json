@@ -1669,6 +1669,12 @@
       "video_id": "E6LXHPP1IwM",
       "local_id": "20261225-125533-en-why-the-dime-is-smaller-than",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-25T14:30:55+00:00",
+      "video_id": "PqFn-C9hgz4",
+      "local_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2735,6 +2741,10 @@
     {
       "ts": "2026-12-25T11:43:14+00:00",
       "local_id": "20261225-125533-en-why-the-dime-is-smaller-than"
+    },
+    {
+      "ts": "2026-12-25T14:30:55+00:00",
+      "local_id": "20261225-160424-en-delivery-trucks-avoiding-lef"
     }
   ],
   "attempts": [
@@ -4067,6 +4077,11 @@
       "ts": "2026-12-25T11:43:14+00:00",
       "local_id": "20261225-125533-en-why-the-dime-is-smaller-than",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-25T14:30:55+00:00",
+      "local_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4361,5 +4376,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T14:18:55+00:00"
+  "last_reconcile": "2026-12-25T14:30:55+00:00"
 }
