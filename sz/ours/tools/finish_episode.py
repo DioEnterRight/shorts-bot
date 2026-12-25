@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
-from pipeline import branding, qc
+from pipeline import branding, music_library, qc
 from pipeline.common import load_config
 
 ep = Path(sys.argv[1]).resolve()
@@ -59,6 +59,7 @@ subprocess.run(
     ],
     check=True,
 )
+meta = music_library.credited(ep, meta)  # a library track's credit line travels in the description and the caption
 cfg = load_config()
 tl = json.loads((ep / "kit_timeline.json").read_text(encoding="utf-8"))
 script = {

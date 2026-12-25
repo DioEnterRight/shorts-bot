@@ -65,6 +65,10 @@ def have(row: dict, base: Path = LIB) -> Path:
     """The sound's file; a Mixkit file is fetched the first time a film uses it and kept on this computer."""
     import urllib.request
 
+    if "library" in row:            # a track of the big free library: kept in the sounds cache (music_library.py)
+        from . import music_library
+
+        return music_library.path_of(row)
     p = Path(base) / row["file"]
     if "url" not in row:
         return p
@@ -80,6 +84,11 @@ def have(row: dict, base: Path = LIB) -> Path:
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_bytes(data)
     return p
+
+
+def _library_on() -> bool:
+    """config.yaml's switch; the library's code is not loaded without it (SHORTS_SOUND_DB is the other switch)."""
+    return bool(re.search(r"(?m)^sz_music_library:\s*true\b", (ROOT / "config.yaml").read_text(encoding="utf-8")))
 
 
 def usable(row: dict) -> bool:
@@ -258,7 +267,7 @@ def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, 
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
     # Adding fallback recordings must not change the seeded order of local choices.
-    for tid, m in sorted(idx["music"].items(), key=lambda item: ("url" in item[1], item[0])):
+    for tid, m in sorted(idx["music"].items(), key=lambda item: ("library" in item[1], "url" in item[1], item[0])):
         if tid in used or tid in tried or noisy(m):
             continue
         fit = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"])
@@ -423,6 +432,13 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
     tried = [*old.get("tried", []), *old.get("tracks", [old["music"]["id"]])] if again and old else []
     mp = moments(tl, script, key_word(script, tl))
     parts, by, others = scenes(script, tl, tuple(mp["twist_hole"])), "code", []
+    on = own and bool(os.getenv("SHORTS_SOUND_DB") or _library_on())
+    if on or (ep / "audio" / "music_library.json").exists():
+        from . import music_library
+
+        music_library.forget(ep)
+        if on:
+            idx = music_library.widen(idx, script, parts, ep.name, last[-WINDOW:], film_end(tl))
     for p in parts:
         cands, errors, gone = [], [], {q["id"] for q in parts if "id" in q}
         # Match the final mix gate before offering a track to either chooser.
@@ -432,7 +448,7 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
         fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
         # Only fetch a recording if the local library cannot cover this scene.
         fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
-                                 moods[0] not in idx["music"][t]["moods"], t not in gone))
+                                 moods[0] not in idx["music"][t]["moods"], "library" not in idx["music"][t], t not in gone))
         for t in fits:
             m = idx["music"][t]
             try:
@@ -467,6 +483,10 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
            "scenes": [{"lines": p["lines"], "moods": p["moods"], "music": idx["music"][p["id"]]["what"]} for p in parts]}
     if tried:
         out["tried"] = tried
+    if any("library" in idx["music"][t] for t in tracks):
+        from . import music_library
+
+        out["credits"] = music_library.record(ep, idx, tracks)
     dump(f, out)
     dump(ep / "audio" / "music_plan.json", dict(mp, id=tid))
     ev = draft_events(script, tl, mp, idx, last, ep.name)
@@ -611,6 +631,10 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
 
     ep, idx = Path(ep), idx or index()
     script, tl = script_of(ep), read(ep / "timeline.json")
+    if (ep / "audio" / "music_library.json").exists():       # what the plan took from the library; never searched again
+        from . import music_library
+
+        idx = music_library.recorded(ep, idx)
     mp = read(ep / "audio" / "music_plan.json")
     ev = resolve(read(ep / "audio" / "events.json"), tl)
     dump(ep / "audio" / "events.json", ev)
