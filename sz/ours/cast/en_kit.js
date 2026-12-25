@@ -3,7 +3,12 @@
 export const OUT = '#1d1722', TAU = Math.PI * 2, PI = Math.PI;
 // the pack draws every head in one paper white (figure.js SKIN); its bare hands get a warmer tone, so that they do not read as gloves
 export const TONE_EN = { paper: { skin: '#fcfbf7', hand: '#f6e6d8' } };
-export const bare = (def, sleeve, flare = .1, tone = TONE_EN.paper) => ({ ...def, skin: tone.skin, hand: [tone.hand], mitten: undefined, glove: { col: tone.hand, cuff: sleeve, flare } });
+// the rig's side hair is cut off square and from the side grows to the eye, a card on the cheek; here it ends in a sideburn (the same curve as in in_kit.js, which stays untouched: every Indian verdict is stamped with it)
+const soft = Hd => (sg, y0, y1, k, col) => Hd.frame(c => { const ke = Math.max(.03, Math.min(.52, k - sg * Hd.fx * .4)), X = y => sg * (Math.sqrt(Math.max(0, 1 - y * y)) - ke), yk = y0 + .34, n = 12;
+  c.beginPath(); c.moveTo(sg * 1.4, y1); for (let i = 0; i <= n; i++) { const y = y1 + (yk - y1) * i / n; c.lineTo(X(y), y); }
+  c.bezierCurveTo(X(yk - .12), yk - .12, X(yk - .2) + sg * .02, y0 + .02, X(y0) + sg * ke * .5, y0 + .02); c.quadraticCurveTo(X(y0) + sg * ke * .85, y0 - .02, sg * 1.4, y0 - .34); c.closePath(); c.fillStyle = col; c.fill(); });
+const softHair = hair => hair && (Hd => { const own = Hd.side; Hd.side = soft(Hd); hair(Hd); Hd.side = own; });
+export const bare = (def, sleeve, flare = .1, tone = TONE_EN.paper) => ({ ...def, hair: softHair(def.hair), skin: tone.skin, hand: [tone.hand], mitten: undefined, glove: { col: tone.hand, cuff: sleeve, flare } });
 export const PRINT = { ground: '#f3e7cc', red: '#c8402f', redMid: '#f2c14b', blue: '#3d6fb0', blueMid: '#f3e7cc', leaf: '#5c8a4a', ink: '#1c1a1c' };
 export const LWH = Hd => 2.2 * Hd.wOut / Hd.R;
 export const dot = (c, x, y, r, col) => { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = col; c.fill(); };

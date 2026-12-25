@@ -3,7 +3,7 @@
 import { STOKER } from './costumes.js';
 import { OUT, TAU, PRINT, LWH, cheeks, nape, bare } from './en_kit.js';
 const P = { s: '#a8502e', sd: '#6e2f18', a: '#ecdfc4', ad: '#a8987a', h: '#4a4440' };
-export const US_PRINTER = bare({ ...STOKER, name: 'us_printer', from: 'stoker', base: P.s, hairCol: P.h, brow: '#3a3430', bodyW: 1.34, top: .8, flare: 1.08, capShade: .5,
+export const US_PRINTER = bare({ ...STOKER, name: 'us_printer', from: 'stoker', base: P.s, hairCol: P.h, brow: '#3a3430', bodyW: 1.34, top: .8, flare: 1.08, capShade: undefined,
   hair(Hd) { Hd.side(-1, -.25, .7, .18, P.h); Hd.side(1, -.25, .7, .18, P.h); nape(Hd, P.h, -.25); },
   hairTop(Hd) { Hd.frame(c => { const fx = Hd.fx * .14, lw = LWH(Hd); c.lineJoin = 'round'; c.beginPath(); c.moveTo(-.98, .44); c.lineTo(-.86 + fx, 1.3); c.lineTo(.86 + fx, 1.3); c.lineTo(.98, .44); c.quadraticCurveTo(0, .7, -.98, .44); c.closePath(); c.lineWidth = lw; c.strokeStyle = OUT; c.stroke(); c.fillStyle = '#f7f2e6'; c.fill();
     c.beginPath(); c.moveTo(-.96, .62); c.quadraticCurveTo(0, .88, .96, .62); c.lineWidth = .035; c.strokeStyle = '#b9ae98'; c.stroke(); c.beginPath(); c.moveTo(fx - .3, .84); c.lineTo(fx + .1, 1.28); c.stroke(); for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-.55 + fx, 1.2 - i * .06); c.lineTo(-.1 + fx - i * .06, 1.2 - i * .06); c.lineWidth = .016; c.strokeStyle = '#a49a86'; c.stroke(); } }); },

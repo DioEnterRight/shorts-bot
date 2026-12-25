@@ -10,7 +10,7 @@ const girlHair = { hairCol: GH, brow: '#5c3018', hairBack(Hd) { if (Hd.back <= .
   face(c, E) { cheeks(c, .45); lashes(c, E); for (const [x, y] of [[-.4, -.2], [-.3, -.27], [-.5, -.14], [.4, -.2], [.3, -.27], [.5, -.14]]) dot(c, x, y, .022, 'rgba(150,84,44,.7)'); } };
 // the cut is one and the same: gathered skirt, round collar, a waistband; only the cloth differs
 const dressCut = (B, ground, line, trim) => { B.band(0, 1, ground); for (let i = 0; i < 12; i++) B.vline(i / 12 * TAU + .26, 0, .46, .006, line); return () => { B.band(.5, .56, trim); B.hline(.5, .006, OUT); B.hline(.56, .006, OUT); B.hline(.035, .007, line);
-  for (const sg of [-1, 1]) B.poly([[0, .95], [sg * .5, 1], [sg * .52, .88], [sg * .16, .84]], '#fbf8f0', OUT, .007); button(B, 0, .8, .011, trim, OUT); button(B, 0, .7, .011, trim, OUT); }; };
+  for (const sg of [-1, 1]) B.poly([[0, .9], [0, 1], [sg * .95, 1], [sg * .8, .82], [sg * .42, .74], [sg * .12, .78]], '#fbf8f0', OUT, .007); button(B, 0, .7, .012, trim, OUT); button(B, 0, .62, .012, trim, OUT); }; };
 const flowered = B => { const top = dressCut(B, PRINT.ground, 'rgba(150,120,80,.45)', PRINT.red); strew(B, .04, .5, 9, 4, .0165); strew(B, .57, .9, 8, 3, .0145); top(); };
 // the same cut in the plain cotton of a flour sack, a patch on the skirt; the mill's name belongs to the film, which paints it over this cloth
 const plain = B => { const top = dressCut(B, '#eadfc6', 'rgba(140,116,80,.55)', '#d8caa8'); B.poly([[.7, .12], [1.05, .13], [1.03, .22], [.72, .2]], '#d9c7a0', '#8d7a56', .006); top(); };
