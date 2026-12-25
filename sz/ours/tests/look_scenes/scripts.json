@@ -1355,8 +1355,8 @@
    "scene": {
     "cast": [
      "tycoon",
-     "driver_quiet",
-     "granny"
+     "journalist",
+     "reporter"
     ],
     "names": [
      "merchant",
@@ -1458,12 +1458,12 @@
     }
    },
    "light": {
-    "id": "day_kitchen",
-    "what": "bright clean day through a window",
+    "what": "candles in a stone room, dusk in the window",
     "p": {
-     "place": "kitchen",
-     "state": "kitchen"
-    }
+     "place": "stone_office",
+     "state": "fort_office"
+    },
+    "id": "candle_evening"
    },
    "motion": {
     "id": "wide_eyed",
@@ -1752,7 +1752,7 @@
    ],
    "scene": {
     "cast": [
-     "officer_navy",
+     "officer_navy/boots",
      "guard_30/prussian",
      "soldier_tache/prussian",
      "recruit/prussian"
