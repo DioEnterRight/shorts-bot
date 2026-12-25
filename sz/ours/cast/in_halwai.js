@@ -12,8 +12,8 @@ function halwaiCostume(B) {
   for (const sg of [-1, 1]) B.poly([[sg * .02, .9], [sg * .4, .925], [sg * .3, .985], [sg * .02, .985]], C.kl, OUT, .008);
   // the gamcha over his left shoulder, one end in front, one behind
   B.poly([[-1.75, .24], [-1.15, .24], [-1.1, .4], [-1.8, .4]], C.kl, OUT, .012); B.hline(.375, .008, C.kd, -1.78, -1.12); B.poly([[-1.66, .4], [-1.6, .3], [-1.44, .27], [-1.32, .31], [-1.24, .4], [-1.4, .455], [-1.54, .43]], C.cr, OUT, .01); B.vline(-1.45, .29, .42, .008, C.crd);   // his side pocket with a wiping cloth
-  for (const [a, b, v] of [[.5, 1.12, .36], [PI - 1.12, PI - .5, .44]]) { area(B, a, b, v, 1.02, C.g); checks(B, a, b, v, .97, 4, 8, C.ch, .013); B.hline(v + .04, .026, C.ch, a, b); B.hline(v, .012, OUT, a, b); B.vline(a, v, .99, .013, OUT); B.vline(b, v, .99, .013, OUT); for (let i = 0; i <= 5; i++) B.vline(lerp(a, b, i / 5), v - .036, v, .011, i % 2 ? C.ch : OUT); }
-  area(B, 1.12, PI - 1.12, .84, 1.02, C.g); checks(B, 1.12, PI - 1.12, .86, .98, 5, 3, C.ch, .012); edge(B, 1.12, PI - 1.12, () => .84, .012, OUT);
+  for (const [a, b, v] of [[.5, 1.12, .36], [PI - .88, PI - .14, .42]]) { area(B, a, b, v, 1.02, C.g); checks(B, a, b, v, .97, 4, 8, C.ch, .013); B.hline(v + .04, .026, C.ch, a, b); B.hline(v, .012, OUT, a, b); B.vline(a, v, .99, .013, OUT); B.vline(b, v, .99, .013, OUT); for (let i = 0; i <= 5; i++) B.vline(lerp(a, b, i / 5), v - .036, v, .011, i % 2 ? C.ch : OUT); }
+  area(B, 1.12, PI - .88, .84, 1.02, C.g); checks(B, 1.12, PI - .88, .86, .98, 6, 3, C.ch, .012); edge(B, 1.12, PI - .88, () => .84, .012, OUT);
 }
 // the cap: a band and a soft puff over it, gathered in stripes that turn with the head
 function capDeco(c, A, F) {
@@ -24,13 +24,11 @@ function capDeco(c, A, F) {
   F.ring(F.o.e0 - .02, F.o.e0 + .24, 1.04, 1.04); c.fillStyle = C.k; c.fill(); c.lineWidth = F.lw * .5; c.strokeStyle = OUT; c.lineJoin = 'round'; c.stroke(); F.arc(F.o.e0 + .11, 1.04); c.lineWidth = F.R * .04; c.strokeStyle = C.cr; c.stroke();
 }
 const cap = mkHat({ e0: .57, h: .56, r0: .88, r1: 1.04, dome: .5, k: .16, tilt: .07, col: C.cr, colD: '#d9c6a0', colL: '#fffaf0' }, capDeco);
-const ear = (Hd, sg) => Hd.frame(c => { c.save(); c.translate(sg * 1.0, -.16); c.beginPath(); c.ellipse(sg * .03, 0, .12, .18, 0, 0, 7); c.lineWidth = .1; c.strokeStyle = OUT; c.stroke(); c.fillStyle = TONE.wheat.skin; c.fill(); c.restore(); });
 function backHead(Hd) { if (Hd.back < .02) return; Hd.frame(c => { c.globalAlpha = Hd.back; const x0 = -Hd.fx * .3; c.beginPath(); c.moveTo(-1.3, 1.4); c.lineTo(-1.3, -.02); c.quadraticCurveTo(-.82, -.08, -.68, -.3); c.quadraticCurveTo(0, -.52, .68, -.3); c.quadraticCurveTo(.82, -.08, 1.3, -.02); c.lineTo(1.3, 1.4); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineWidth = .045; c.strokeStyle = OUT; c.lineCap = 'round'; c.stroke();
   c.strokeStyle = C.hl; c.lineWidth = .038; for (const a of [-.78, -.5, -.22, .08, .36, .64]) { c.beginPath(); c.moveTo(x0 + a * .95, .5); c.quadraticCurveTo(x0 * .6 + a * 1.05, .2, a * .92, -.06 - .2 * (1 - Math.abs(a))); c.stroke(); } c.globalAlpha = 1; }); }
 const def = {
   name: 'halwai', from: 'cook', base: C.k, hairCol: null, brow: C.h, browMin: 1, eyeY: -.17, mouthY: -.66, legCol: '#252a50', stride: .62, amp: .8,
   hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.28, .6, .13, C.h); Hd.side(1, -.28, .6, .13, C.h); } backHead(Hd); },
-  hairTop(Hd) { if (Hd.back > .5) for (const sg of [-1, 1]) ear(Hd, sg); },
   hat: cap,
   G: { R: .265, TL: .62, BW: .235, th: .25, sh: .25, ua: .29, fa: .28, shW: .18, shDrop: .2, hipW: .1, foot: .088, handL: .132, handW: .1, cuffL: .065, bootK: 1.1 }, bodyW: 1.54, top: .66, flare: 1.0, wp: egg(.42, .62), arm: [.06, .43, -.8], sp: 1.0,
   face(c, E) { blush(c, { blush: 'rgba(226,74,70,.42)' }, -.42); c.save(); c.translate(0, -.07); tache('full', C.h, C.hl)(c, E); c.restore(); },

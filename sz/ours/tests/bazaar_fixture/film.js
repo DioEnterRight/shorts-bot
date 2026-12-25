@@ -43,6 +43,7 @@ async function street(ctx, night) {
   for (let i = 0; i <= 96; i++) P.push(cat(i / 96)); const line = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 200, .009, 6), wire); ctx.scene.add(line);
   const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 14, 10), glow, 32), m4 = new THREE.Matrix4(); for (let i = 0; i < 32; i++) bulbs.setMatrixAt(i, m4.makeTranslation(...cat((i + .5) / 32).add(V(0, -.06, 0)).toArray())); bulbs.name = 'bulbs'; ctx.scene.add(bulbs);
   for (const x of [43.4, 48.6]) { const p = new THREE.PointLight('#ffb466', night ? 7 : 6, 9, 1.8); p.position.set(x, 2.9, -6.2); ctx.scene.add(p); }
+  { const p = new THREE.PointLight('#ffc98a', night ? 7 : 4, 8, 1.6); p.position.set(46, 2.3, -3.1); ctx.scene.add(p); }   // the lamp across the street: what they hold is lit from the front
   ctx.setShadow({ cx: 46, cz: -5, half: 12, dist: 90 }); return { x: 46, y: .122, z: -6.0, tint: night ? [1.0, .90, .86] : [1.08, .98, .93] };
 }
 // ── a warm shop corner of pack parts (kit/mat.js) in the pack's evening light, its indoor state: ochre wall, green boards, shelves with jars and tins, two lamps ──
@@ -100,8 +101,9 @@ export async function build(ctx) {
   const [l1, l2, l3, l4] = [1, 2, 3, 4].map(n => L.TL_(n)), talk = t => [[l1, .5, 2.2], [l2, 2.7, 4.3], [l3, 4.8, 6.5], [l4, 7.0, 8.4]].some(([, x, y]) => t > x && t < y && Math.sin(t * 5.3 + 1) > -.93);
   // the hustler: idea · the whole street · everybody comes · deal?
   const SWEEP = { L: { chest: [.1, .1, -.42], kind: 'fist', palmB: [0, -1, 0], poleB: [-.5, .8, -.4] }, R: { chest: [.3, .52, .06], kind: 'open', palmB: [.7, -.2, .6], dirB: [.45, .9, .25], poleB: [-.4, .7, -.8] } };
+  const FINGER = { R: { ...HANDS.finger.R, head: [.15, 2.05, .5] }, L: HIP };   // clear of his curls from this side
   const CROWD = { L: { chest: [.34, .1, -.12], kind: 'open', palmB: [0, -1, .25], dirB: [.85, -.1, .4], poleB: [-.3, .9, -.6] }, R: { chest: [.34, .1, -.12], kind: 'open', palmB: [0, -1, .25], dirB: [.85, -.1, .4], poleB: [-.3, .9, -.6] } }, DEAL = { L: { chest: [.46, .1, -.3], kind: 'open', palmB: [.1, -.5, .8], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, R: HIP };
-  const pose1 = poser([[0, { hands: HANDS.rest, turn: .1 }], [.42, { hands: HANDS.finger, lean: -.03, tilt: .07, pitch: .08, turn: .16 }], [2.6, { hands: SWEEP, lean: .02, twist: -.16, tilt: -.06, turn: -.3 }], [4.7, { hands: CROWD, lean: .11, tilt: .06, turn: .22 }], [5.6, { hands: HANDS.offer, lean: .06, tilt: -.05, pitch: .05, turn: .2 }, .3], [6.9, { hands: DEAL, lean: .13, tilt: .1, turn: .22 }], [8.75, { hands: HANDS.hips, lean: -.08, pitch: .12, turn: .12 }]]);
+  const pose1 = poser([[0, { hands: HANDS.rest, turn: .1 }], [.42, { hands: FINGER, lean: -.03, tilt: .07, pitch: .08, turn: .16 }], [2.6, { hands: SWEEP, lean: .02, twist: -.16, tilt: -.06, turn: -.3 }], [4.7, { hands: CROWD, lean: .11, tilt: .06, turn: .22 }], [5.6, { hands: HANDS.offer, lean: .06, tilt: -.05, pitch: .05, turn: .2 }, .3], [6.9, { hands: DEAL, lean: .13, tilt: .1, turn: .22 }], [8.75, { hands: HANDS.hips, lean: -.08, pitch: .12, turn: .12 }]]);
   const ex1 = R6.exprTrack([[0, exOf(J, 'calm', R6.EX)], [.38, exOf(J, 'idea', R6.EX)], [2.55, exOf(J, 'smile', R6.EX)], [4.65, exOf(J, 'pitch', R6.EX)], [6.85, exOf(J, 'raise', R6.EX)], [8.7, exOf(J, 'proud', R6.EX)]], 4), eye1 = track([[0, .7, 0], [.34, .3, .9], [1.15, .8, 0], [2.5, -.9, .25], [3.7, .8, 0], [4.6, .8, .1], [6.8, .8, 0], [8.7, .2, .1]]);
   // the barber listens: brow up · looks where the arm shows · sulks, not convinced · thinks at his moustache, then the proud chest
   const TIP = { R: { head: [.82, .98, -.42], kind: 'fist', palmB: [-1, 0, 0], dirB: [.2, -.35, .9], poleB: [.1, .9, -.6] }, L: HIP };

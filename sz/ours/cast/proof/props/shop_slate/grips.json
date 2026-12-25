@@ -2,7 +2,7 @@
  "who": "sabzi_didi",
  "prop": "shop_slate",
  "prop_module": "sz/ours/props/shop_slate.js",
- "prop_sha": "b31bb6a2e1d0f554",
+ "prop_sha": "50d6c9dcea0bd6ae",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

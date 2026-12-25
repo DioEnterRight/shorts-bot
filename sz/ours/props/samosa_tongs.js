@@ -14,7 +14,7 @@ export function build(ctx, o = {}) {
   const handle = new THREE.Group(); handle.name = 'handle'; const body = new THREE.Group(); body.name = 'tongs tips'; group.add(handle, body);
   for (const g of [handle, body]) g.position.set(.0215, -.014, 0);   // the handle lies 2.1 cm behind the middle of the palm (+X, away from the viewer), so the closed fist covers it
   // an arm: x (half the gap) along z, in the plane that rises to the front
-  const gap = z => z < -.09 ? .017 * Math.sqrt(Math.max(0, (z + .115) / .025)) : z < .03 ? .017 + .004 * Math.sin((z + .09) / .12 * Math.PI) : .017 + (.0165 - .017) * Math.min(1, (z - .03) / .23) + .006 * Math.sin(Math.min(1, (z - .03) / .23) * Math.PI);
+  const gap = z => z < -.09 ? .0142 * Math.sqrt(Math.max(0, (z + .115) / .025)) : z < .03 ? .0142 + .002 * Math.sin((z + .09) / .12 * Math.PI) : .0142 + (.0165 - .0142) * Math.min(1, (z - .03) / .23) + .006 * Math.sin(Math.min(1, (z - .03) / .23) * Math.PI);
   const pt = (z, sg) => [sg * gap(z), z * TAN, z], W = Math.cos(13 * Math.PI / 180), up = [0, W, -Math.sin(13 * Math.PI / 180)];
   const run = (z0, z1, sg, n) => Array.from({ length: n + 1 }, (_, i) => pt(z0 + (z1 - z0) * i / n, sg));
   part(handle, strip([...run(-.115, .07, -1, 26).reverse(), ...run(-.115, .07, 1, 26).slice(1)], .017, .0042, up), steel, .0026);

@@ -17,6 +17,18 @@
    "judge": "claude",
    "sha": "7c3af86f10f0d7bf",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=1655, y=485."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "7c3af86f10f0d7bf",
+   "director_round": 1
   }
  ]
 }

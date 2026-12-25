@@ -2,15 +2,15 @@
  "who": "halwai",
  "prop": "samosa_tongs",
  "prop_module": "sz/ours/props/samosa_tongs.js",
- "prop_sha": "3ed944b7dd11e91c",
+ "prop_sha": "b25f8aa0f9d27c3f",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
  ],
  "grips": [
   {
-   "file": "sz/ours/cast/proof/props/samosa_tongs/grips/g00_t1.00.jpg",
-   "t": 1.0,
+   "file": "sz/ours/cast/proof/props/samosa_tongs/grips/g00_t1.10.jpg",
+   "t": 1.1,
    "prop": "samosa tongs",
    "moment": "take",
    "hands": "halwai R"

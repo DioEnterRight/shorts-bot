@@ -2,7 +2,7 @@
  "who": "barber",
  "prop": "barber_scissors",
  "prop_module": "sz/ours/props/barber_scissors.js",
- "prop_sha": "a959ecf8d859a7b5",
+ "prop_sha": "c59a00f7ef782dbc",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

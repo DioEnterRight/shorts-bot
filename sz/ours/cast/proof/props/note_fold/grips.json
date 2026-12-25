@@ -2,7 +2,7 @@
  "who": "jugaadu",
  "prop": "note_fold",
  "prop_module": "sz/ours/props/note_fold.js",
- "prop_sha": "caf4c46aff2e3079",
+ "prop_sha": "8c47743561cabd90",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
