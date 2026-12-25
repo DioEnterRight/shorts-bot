@@ -65,8 +65,12 @@
   "beside": {
    "pack": [
     [
-     "office_room",
-     "0,1"
+     "guard_post",
+     "0"
+    ],
+    [
+     "vault_door",
+     "0"
     ]
    ],
    "ours": [

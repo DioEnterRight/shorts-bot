@@ -6239,8 +6239,12 @@
     "beside": {
      "pack": [
       [
-       "office_desk",
-       "0,1"
+       "news_board",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6355,18 +6359,22 @@
    ],
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
-    "set": "meadow",
+    "set": "courtyard",
     "at": [
-     300,
      0,
-     70
+     0,
+     0
     ],
     "yaw": 0,
     "beside": {
      "pack": [
       [
-       "office_room",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
       ]
      ],
      "ours": [
@@ -6412,11 +6420,11 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_bed/",
    "glb": null,
-   "triangles": 76732,
+   "triangles": 100298,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 76732,
+   "poly": 100298,
    "size_m": [
     1.02,
     1.1,
@@ -6440,8 +6448,12 @@
     "beside": {
      "pack": [
       [
-       "office_desk",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6788,34 +6800,57 @@
    "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_stool/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_stool.glb",
    "triangles": 24644,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 24644,
    "size_m": [
-    0.354,
+    0.3543,
     0.45,
-    0.354
+    0.3544
    ],
    "opens": [
-    "seat",
-    "seat height"
+    {
+     "name": "seat",
+     "part": "seat swivel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seat height",
+     "part": "screw column",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
      -0.1,
      0,
-     -0.3
+     -0.1
     ],
-    "yaw": 0,
+    "yaw": 180,
     "beside": {
      "pack": [
       [
-       "office_chair",
+       "guard_post",
        "0,1"
       ]
      ],
@@ -6824,7 +6859,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_table",
@@ -6861,11 +6897,11 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_table/",
    "glb": null,
-   "triangles": 66912,
+   "triangles": 68942,
    "budget": "Furniture: 150,000 triangles.",
    "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 66912,
+   "poly": 68942,
    "size_m": [
     1.02,
     0.742,
@@ -6874,7 +6910,28 @@
    "opens": [
     "table drawer"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0,
+     0.6
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "newspaper",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_tea",
@@ -6911,18 +6968,39 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tea/",
    "glb": null,
-   "triangles": 40400,
-   "budget": "About 40,400 drawn (by arithmetic: mesh pack 8,636; the module adds the shine copy, the tea, the foam and its bubbles). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "triangles": 31758,
+   "budget": "31,758 as the probe counts in round 4 (instanced bubbles once; drawn about 41,000 with all 90). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 40400,
+   "poly": 31758,
    "size_m": [
     0.055,
     0.085,
     0.055
    ],
    "opens": [],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0.742,
+     -0.9
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_tray",
@@ -6959,11 +7037,11 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tray/",
    "glb": null,
-   "triangles": 42400,
-   "budget": "About 42,400 drawn (by arithmetic: mesh pack 24,996; the module adds about 15,800 of cotton hairs and 1,600 for the barrel shine). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "triangles": 27014,
+   "budget": "27,014 as the probe counts in round 7 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 42400,
+   "poly": 27014,
    "size_m": [
     0.36,
     0.071,
@@ -6976,7 +7054,28 @@
     "bottle cap 1",
     "bottle cap 2"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0.742,
+     -0.9
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_water",
@@ -7203,7 +7302,7 @@
    "type": "wooden switchboard with three switches and a socket",
    "copy_for": "sz/ours/lib/hi/props/ward_switchboard.js",
    "grips": [],
-   "poly": 2088,
+   "poly": 2472,
    "size_m": [
     0.3,
     0.22,
@@ -7335,11 +7434,11 @@
    "type": "faded cotton curtain, gathered",
    "copy_for": "sz/ours/lib/hi/props/ward_curtain.js",
    "grips": [],
-   "poly": 2520,
+   "poly": 7920,
    "size_m": [
-    0.265,
-    1.732,
-    0.096
+    0.247,
+    1.724,
+    0.087
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -7437,10 +7536,10 @@
    "type": "steel kidney dish with cotton balls",
    "copy_for": "sz/ours/lib/hi/props/ward_kidney_dish.js",
    "grips": [],
-   "poly": 22396,
+   "poly": 33556,
    "size_m": [
     0.16,
-    0.034,
+    0.039,
     0.074
    ],
    "opens": [],
@@ -8597,11 +8696,11 @@
    "type": "spare cotton net for a carrom pocket",
    "copy_for": "sz/ours/lib/hi/props/ward_spare_net.js",
    "grips": [],
-   "poly": 624,
+   "poly": 2644,
    "size_m": [
-    0.057,
+    0.065,
     0.013,
-    0.05
+    0.055
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -8629,11 +8728,11 @@
    "type": "ward pillow with a blue stripe",
    "copy_for": "sz/ours/lib/hi/props/ward_pillow.js",
    "grips": [],
-   "poly": 4944,
+   "poly": 6880,
    "size_m": [
     0.62,
-    0.124,
-    0.376
+    0.123,
+    0.375
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -8663,9 +8762,9 @@
    "grips": [],
    "poly": 7880,
    "size_m": [
-    0.72,
-    0.078,
-    0.419
+    0.71,
+    0.075,
+    0.415
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",

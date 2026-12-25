@@ -62,8 +62,12 @@
   "beside": {
    "pack": [
     [
-     "office_demo",
-     "0,1"
+     "guard_post",
+     "0"
+    ],
+    [
+     "newspaper",
+     "0"
     ]
    ],
    "ours": [

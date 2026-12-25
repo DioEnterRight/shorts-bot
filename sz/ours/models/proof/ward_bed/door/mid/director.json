@@ -1,44 +1,44 @@
 {
  "id": "ward_bed",
  "stage": "mid",
- "module_sha": "e85b684216ff52df",
+ "module_sha": "1178011a7962e080",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e85b684216ff52df+ab55680a9bfd6660+mid",
-  "sight": "3894",
+  "film_sha": "1178011a7962e080+ab55680a9bfd6660+mid",
+  "sight": "9443",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The back rest is flat until about 1.0 s. It then hinges up about the head-end edge of the sprung base and reaches roughly 65 degrees by 2.5 s. It holds there through 3.5 s and keeps its thickness. The lift link (the black push rod) swings with it and its lower end follows the crank screw. Nothing slides, shrinks or vanishes. The crank handle goes round in the strip (t4.0 to t8.0). The chart board swings about its hook clip.",
-   "2": "Raised, the back rest shows the white-sheeted mattress panel, the pillow behind it, the frame and the prop strut underneath. Around the bed you can see the folded red and blue blanket, the green mattress, the sprung wire base, the lower side rails, the screw rod with its bracket, the crank and the castors. These parts have their own shapes at different depths. It is not an empty shell.",
-   "3": "No holes, torn faces or back-faces. I found no part clipping through another, shut or moving. The see-through areas are the sprung base mesh, the gaps between head-end bars and the gap under the frame. All have clean edges and show the green wall or the floor, as on a real hospital bed. That is right.",
-   "4": "Yes. The side-on strip (t0.5 to t3.5) shows the bed whole against the wall, with the raised back rest in focus and well lit. The close-ups (t4.5 to t8.5) show the crank, screw, chart and castors sharp and unhidden. The head-end rail tube sits in front of the back rest in the close-ups. That is the camera angle, not a fault.",
-   "5": "All four pairs are right for the real type. The back rest is a hinged lever and rises to about 65 degrees with its strut. The crank is a wheel: the handle sits at a new angle at 30 degrees round, with the hub fixed. The chart board is a hinged lever and swings out at the bottom on its clip, as a hanging clipboard does. The castor wheel turns and its fork is fixed, which is plausible for the real type. Nothing slides that should hinge.",
-   "6": "None found. No flat picture stands in for a part, nothing floats and nothing passes through anything. The chart, the clip, the crank and the castor fork all attach to the frame. The see-through gaps are real open design, as in answer 3.",
-   "7": "side_by_side.jpg was not in my file list, so I could not compare ours with the PACK model. I have no claim of anything clearly worse. In the stills the bevels, the aged paint, the tube joints, the screw thread and the chart print look well made."
+   "1": "Yes. The back rest hinges at the mattress middle. In the t00.50 to t03.50 strip it rises from flat at 0.5 s to about 60 degrees by 2.5 s and holds. It turns about its hinge and does not slide, shrink or vanish. The mattress bends at the hinge with a soft cloth fold, and the pillow rides up with it. The prop link under the frame swings with it. The crank turns round its shaft (handle at different angles from 4.5 s to 8.5 s). The chart board swings on its hooks. The castors turn. This is a bed, so there is no door and no hand is expected.",
+   "2": "Under the frame I see the wire spring mesh, a threaded screw rod running along the bed, the crank bearing block, the hinged prop and link arm, the cross rails, the legs with castor forks, and the folded red-and-blue blanket on the green mattress. These sit at different depths and have their own shapes, so it is a real structure and not a shell. The back rest has no hollow inside to show, because it is a solid mattress panel.",
+   "3": "I found no hole, tear or see-through solid wall, and no part passing through another, shut or moving. The gaps under the mattress show the spring mesh and the wall behind. That matches a real hospital bed, and the edges are clean. The blanket and the sheet flap at the foot end read as folded cloth, not holes. strip2.jpg is black after its first cell. It looks like unused cells, not a render fault.",
+   "4": "Yes. The raised back rest, the crank and screw, the chart board and the castors are all lit, in focus and not hidden. The low camera at t00.50 to t03.50 shows the rest rising against the green wall. The close shots from t04.50 show the mechanism clearly.",
+   "5": "The motion pairs are right for the real type. The back rest rises and leans back about the mattress middle. The crank handle rotates 30 degrees about its shaft with the screw staying put. The chart board swings out on its hook, and the castor wheel and fork turn. Nothing hinged slides and nothing is stuck. The range of about 0 to 65 degrees is plausible for a semi-Fowler bed and is marked [A].",
+   "6": "No hole, floating part, flat stand-in or clipping that I can point at. The chart board hangs from its hooks on the rail. The crank hangs from its bearing on the screw rod. The castors sit on their forks under the legs. The pillow rests on the back rest.",
+   "7": "Nothing compares: the PACK cells (office_desk) show only an empty sky-and-grass gradient with no model, so there is no shape, bevel or material to measure against. OURS looks well made. The tubular frame has screws and clamps, the chart has legible text and a graph, the mattress has a leather grain and the wood floor has a shine. Nothing is clearly worse. As a note, the side-by-side room (wood floor, yellow wall) differs from the ward in the door strips (tile, green dado). That is only a staging difference."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "t4.5-t8.5",
-    "what": "The side-rail tube and the chart board cover part of the back rest and mattress in the close-up angles. That is the camera position, not a model fault.",
-    "fix": "None needed."
+    "time": "side_by_side",
+    "what": "The PACK reference cell is an empty sky and grass gradient, so the comparison could not be made.",
+    "fix": "None needed for the model. Fix the pack render if side-by-side is to be used as a check."
+   },
+   {
+    "severity": "note",
+    "time": "2.5-3.5 s",
+    "what": "The mattress bends smoothly at the hinge. A real semi-Fowler has a rigid panel and the bend is only in the cloth. It reads fine.",
+    "fix": "Optional: a slightly tighter fold at the hinge."
    },
    {
     "severity": "note",
     "time": "strip2",
-    "what": "strip2.jpg is one frame (about 8.0 s) followed by black padding. This is a strip layout matter, not a model issue.",
-    "fix": "None needed."
-   },
-   {
-    "severity": "note",
-    "time": "model",
-    "what": "Crank turns, screw and link, chart swing and tube sizes are marked [A] (assumed) in the facts. They look plausible for an Indian government-ward semi-Fowler bed.",
-    "fix": "None needed."
+    "what": "Only the first cell of strip2.jpg is filled and the rest is black.",
+    "fix": "Check that the strip builder fills unused cells with nothing, or crops them."
    }
   ],
   "fixes": []
@@ -55,6 +55,7 @@
   "t05.50.jpg",
   "t06.50.jpg",
   "t07.50.jpg",
-  "t08.50.jpg"
+  "t08.50.jpg",
+  "side_by_side.jpg"
  ]
 }

@@ -1,0 +1,42 @@
+{
+ "id": "ward_stool",
+ "module_sha": "5a07e116833ffaa6",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5a07e116833ffaa6",
+  "sight": "6559",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a revolving screw-type patient stool: round dished seat with a rolled rim, a threaded central screw, a hub with four splayed legs, a ring brace, and black rubber feet. Cream enamel with chips fits an old government-ward stool in India. Nothing in the three stills belongs to another type, era or region. It has no backrest, no gas lift, no castors and no wood-and-fabric parts. The screw is drawn as a coil or thread around a rod. That is a fair read of a machine screw.",
+   "2": "I found no floating part, no pass-through, no hole and no tear. The legs meet the hub collar cleanly (t2.00). The ring is clamped to the legs by small collars (t0.00). The feet sit on the floor and the leg shadows land correctly. The only see-through areas are the open space between the legs and the thread gap on the screw. Both are real open parts of this design, with the background showing through and clean edges. The seat has a wooden-looking underside (t2.00) under a steel-looking top (t1.00). That is odd but not a fault, and the facts do not source it.",
+   "3": "The size is right. It is drawn 0.35 x 0.45 x 0.35 m, which matches the sourced seat of 300-330 mm and height of 450-700 mm. The legs, ring and floorboards give a believable scale. No figure stands beside it, so I could not check it against a person.",
+   "4": "It fits the look_pack's world. The PBR is clean, the rim and collars are bevelled and catch the light, and the shapes read clearly. The look is a little more realistic and worn than the cartoon pack frames. The chipped enamel still sits well with the warm light and the green panelled wall."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The seat underside shows a plywood-like grain, while the top reads as brushed steel with a brass-toned rim. The facts do not name this material. The dark steel top in t1.00 is a little murky.",
+    "fix": "Optional: make the underside painted metal to match the top, or brighten the top a little. No change is required."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The cream chipped enamel and the ring collars are extra detail beyond the facts. They are marked [A] and look good.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg"
+ ],
+ "grips": 0
+}

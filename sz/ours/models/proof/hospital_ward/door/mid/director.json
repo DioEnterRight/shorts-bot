@@ -1,0 +1,68 @@
+{
+ "id": "hospital_ward",
+ "stage": "mid",
+ "module_sha": "16231cd841c47751",
+ "film_sha": "f9e0cfb26eb77802",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "16231cd841c47751+f9e0cfb26eb77802+mid",
+  "sight": "1353",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Both leaves of window 1 and window 2 swing open about their side hinges (strip t2.0-t2.5, t4.0-t5.5, t14.0). The leaves keep their size and don't slide or vanish. Both ward-door leaves swing on their hinges (t7.0-t9.0). The switch is shown only in close-up, so its flip is hard to read (see the note).",
+   "2": "Windows: behind the opened leaf you see the iron grille bars, the sill, a blurred tree and sky, and the curtain on its rail. Door: an open doorway with a corridor behind it, showing a dark floor and a green-dado wall at a different depth. Also visible: the transom with four panes, hinges, a push plate and a kick plate. It is not an empty shell.",
+   "3": "No holes, torn faces or parts passing through each other that I can see. The only see-through gaps are the open window leaves (grille and background visible, clean edges) and the open doorway (corridor visible). Both are real open parts of the design. Curtains stay clear of the opening leaves.",
+   "4": "Yes. The windows and door are lit by daylight and sun patches, in focus and not hidden. Curtains cover part of the window 2 left leaf, but the leaf still reads. The switch plate is dark in a dark frame, but the toggles are readable.",
+   "5": "All the pairs are right for the type. The window leaves are casement leaves that swing inward on side hinges. The double ward-door leaves swing about their hinges. The switch toggle tilts. Nothing hinged slides and nothing moves where it can't.",
+   "6": "No hole, no see-through wall, no flat picture standing in for a part, nothing floating and nothing passing through anything. The wall signs and room numbers are painted on the wall as real plates and signs would be. The open doorway is a real opening.",
+   "7": "I could not check this. side_by_side.jpg was not in the files I was given, so I make no claim. In the stills, the materials (mottled distemper, oil-paint dado, speckled mosaic floor, wood grain on the door) and the frame bevels look well made and fit the look_pack style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "12.25 s",
+    "what": "The switch pair (rest vs end of travel) looks almost the same in the sheet. The toggle is cropped and dark, so the 28 degree flip is hard to read. In the strip (t10-t13) the plate is shown from afar.",
+    "fix": "Optional: light the switch plate better and frame the toggle from the side in the proof so the flip reads."
+   },
+   {
+    "severity": "note",
+    "time": "7.0-9.0 s",
+    "what": "The corridor behind the open door is a plain dado wall and a dark grey floor, with nothing in it. It matches the facts ('corridor behind the door') and is not a fault.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.32.jpg",
+  "t00.95.jpg",
+  "t01.58.jpg",
+  "t02.22.jpg",
+  "t02.85.jpg",
+  "t03.48.jpg",
+  "t04.12.jpg",
+  "t04.75.jpg",
+  "t05.38.jpg",
+  "t06.02.jpg",
+  "t06.65.jpg",
+  "t07.28.jpg",
+  "t07.92.jpg",
+  "t08.55.jpg",
+  "t09.18.jpg",
+  "t09.82.jpg",
+  "t10.45.jpg",
+  "t11.08.jpg",
+  "t11.72.jpg",
+  "t12.35.jpg",
+  "t12.98.jpg",
+  "t13.62.jpg",
+  "t14.25.jpg",
+  "t14.88.jpg"
+ ]
+}

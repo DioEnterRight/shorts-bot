@@ -1,7 +1,7 @@
 {
  "id": "ward_table",
  "stage": "rough",
- "module_sha": "128b091d1fbf4588",
+ "module_sha": "30f7639600bf8d76",
  "film_sha": "0ea1e4b6883add21",
  "opencheck": true,
  "walkcheck": true,
@@ -18,5 +18,5 @@
   "t04.72.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }
