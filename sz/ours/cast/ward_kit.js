@@ -23,8 +23,9 @@ export function smallCoat(B) {
   B.poly([[-.24, .625], [.24, .625], [.24, .575], [-.24, .575]], L.w, OUT, .008); button(B, 0, .6, .017, '#ffffff', L.wd);
 }
 // an open right hand in white powder, pressed on the cloth at (ph, v): k 0 none .. 1 whole
-export function handPrint(B, ph, v, k = 1) { if (k <= 0) return; B.spot(ph, v, c => { c.save(); c.globalAlpha *= Math.min(1, k); c.rotate(.18); c.lineCap = 'round';
-  for (const [w, col] of [[.036, 'rgba(120,146,184,.55)'], [.024, '#ffffff']]) { c.strokeStyle = c.fillStyle = col; const e = (w - .024) / 2; c.beginPath(); c.ellipse(0, -.005, .038 + e, .043 + e, 0, 0, TAU); c.fill(); for (const [x, y, x1, y1] of [[-.028, .03, -.042, .092], [-.01, .038, -.014, .112], [.01, .037, .014, .107], [.028, .028, .04, .085], [.034, -.014, .07, .014]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x1, y1); c.lineWidth = w; c.stroke(); } }
+export function handPrint(B, ph, v, k = 1) { if (k <= 0) return; B.spot(ph, v, c => { c.save(); c.globalAlpha *= Math.min(1, k); c.rotate(.18); c.scale(1.45, 1.45); c.lineCap = 'round';   // a little larger than the hand and with a dark rim: it is the last joke and must read on a phone, in warm lamp light too
+ 
+  for (const [w, col] of [[.046, 'rgba(70,92,150,.28)'], [.034, 'rgba(62,82,138,.8)'], [.024, '#ffffff']]) { c.strokeStyle = c.fillStyle = col; const e = (w - .024) / 2; c.beginPath(); c.ellipse(0, -.005, .038 + e, .043 + e, 0, 0, TAU); c.fill(); for (const [x, y, x1, y1] of [[-.028, .03, -.042, .092], [-.01, .038, -.014, .112], [.01, .037, .014, .107], [.028, .028, .04, .085], [.034, -.014, .07, .014]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x1, y1); c.lineWidth = w; c.stroke(); } }
   c.fillStyle = 'rgba(255,255,255,.75)'; for (const [x, y, r] of [[-.075, .05, .006], [.085, .06, .005], [-.06, -.05, .007], [.06, -.055, .005], [.02, .14, .005], [-.03, .135, .004]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } c.restore(); }); }
 export function chestPocket(B, ph = .98, v = .7) { patchPocket(B, ph, v, .19, .12, LINEN.w, LINEN.wd); pocketPen(B, ph - .07, v - .02); pocketPen(B, ph + .06, v - .02, '#c8372f'); }
 // a stethoscope hung round the neck: both tubes down the front, one ends in the ear pieces, the other in the disc

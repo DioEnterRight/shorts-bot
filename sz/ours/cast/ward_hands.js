@@ -26,7 +26,7 @@ export const slide = (G, side, at, away) => ({ ...finger(G, side, at, A3(away).s
 const SHOOT = (side, f) => V().crossVectors(UP, f).multiplyScalar(sgOf(side) * .2).addScaledVector(f, -.2).addScaledVector(UP, .9);
 export const IN = .42, OUTW = .05;
 const turned = (side, shot, ahead) => { const s = A3(shot).setY(0).normalize(); if (!ahead) return s; const f = A3(ahead).setY(0).normalize(), inw = V().crossVectors(UP, f).multiplyScalar(-sgOf(side)), a = Math.max(OUTW, Math.min(IN, Math.atan2(s.dot(inw), s.dot(f)))); return f.multiplyScalar(Math.cos(a)).addScaledVector(inw, Math.sin(a)); };
-export const flick = (G, side, at, shot, ahead) => ({ ...finger(G, side, at, turned(side, shot, ahead), .85), pole: SHOOT(side, A3(ahead || shot).setY(0).normalize()), kind: 'point' });   // elbow raised: over all shots at both far pockets the wrist bends 36 degrees at most (tests/carrom_fixture/reach.mjs)
+export const flick = (G, side, at, shot, ahead) => ({ ...finger(G, side, at, turned(side, shot, ahead), .76), pole: SHOOT(side, A3(ahead || shot).setY(0).normalize()), kind: 'point' });   // elbow raised: over all shots at both far pockets the wrist bends 40 degrees at most (tests/carrom_fixture/reach.mjs)
 export const cocked = (G, side, at, shot, ahead) => ({ ...flick(G, side, at, shot, ahead), kind: 'fist' });
 const palmAt = (G, mid, dir, palm, o) => ({ p: A3(mid).addScaledVector(dir.clone().normalize(), -.42 * G.handL), dir, palm, kind: 'open', straight: true, ...o });
 export function rest(G, side, at, ahead) { const f = A3(ahead).setY(0).normalize(); return palmAt(G, A3(at).addScaledVector(UP, half(G).b * 1.02), f, DOWN, { spread: .3, pole: POLE(side, f) }); }
