@@ -51,8 +51,8 @@ async function street(ctx, night) {
 async function bazaar(ctx, day) {
   const SK = await import('./world/skies.js'), name = day ? 'city_day' : 'city_evening', sky = await SK.build(ctx, { preset: name }), st = sky.stateOf(name); sky.bake(name); ctx.setState(st, false, true); sky.set(name); ctx.scene.add(new THREE.HemisphereLight(...(day ? ['#ffe9cc', '#b89a78', 1.5] : ['#a9b6ff', '#c9a08c', 1.3])));
   const B = await (await import('./sets/bazaar.js')).build(ctx); ctx.setShadow({ cx: 1, cz: -3, half: 13, dist: 90 });
-  { const p = new THREE.PointLight('#ffca90', day ? 0 : 5, 8, 1.6); p.position.set(-4.4, 2.4, -1.4); ctx.scene.add(p); }   // the lamp of the shop across the road, for those who stand on the left pavement
-  return { B, tick: t => B.set({ t, lamps: day ? .35 : 1, windows: day ? 0 : 1 }), x: -4.4, y: .16, z: -4.5, tint: day ? [1, 1, 1] : [1.05, .97, .92] };
+  { const p = new THREE.PointLight('#ffca90', day ? 0 : 9, 9, 1.5); p.position.set(-1.6, 2.5, -.6); ctx.scene.add(p); }   // the lamp of the shop across the road
+  return { B, tick: t => B.set({ t, lamps: day ? .35 : 1, windows: day ? 0 : 1 }), x: -1.7, y: 0, z: -2.7, tint: day ? [1, 1, 1] : [1.05, .97, .92] };
 }
 // ── a warm shop corner of pack parts (kit/mat.js) in the pack's evening light, its indoor state: ochre wall, green boards, shelves with jars and tins, two lamps ──
 async function room(ctx) {
@@ -75,7 +75,7 @@ async function four(ctx, shop) {
   let at, tint = [1, 1, 1], camAt;
   if (shop) { ctx.setRange(.1, 400); const S = await room(ctx); tint = S.tint; at = i => ({ p: V((i - 1.5) * 1.12 - .1, 0, 0), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [0, 1.5, 10.4, 0, 1.2, 0, 45]; }
   else if (ctx.Q.get('place') === 'bazaar') { ctx.setRange(.1, 900); const S = await bazaar(ctx, ctx.Q.get('sky') === 'day'), c = S.B.anchors.cart, P = { halwai: [c[0], .16, -3.95, PI / 2], jugaadu: [c[0] - 1.0, 0, -1.5, PI / 2 - .75], barber: [c[0] + 1.75, .16, -4.05, PI / 2 + .3], sabzi_didi: [c[0] - 1.95, .16, -4.1, PI / 2 - .25] };
-    S.tick(2); tint = S.tint; at = i => { const q = P[FOUR[i][0]]; return { p: V(q[0], q[1], q[2]), yaw: q[3] }; }; camAt = () => [c[0] - .1, 1.75, 4.6, c[0] - .1, 1.25, -3, 46]; }
+    S.tick(2); tint = S.tint; at = i => { const q = P[FOUR[i][0]]; return { p: V(q[0], q[1], q[2]), yaw: q[3] }; }; camAt = () => [c[0] - .1, 1.8, 4.9, c[0] - .1, 1.45, -3, 54]; }
   else { ctx.setRange(.1, 900); const S = await street(ctx, true); tint = S.tint; at = i => ({ p: V(S.x + (i - 1.5) * 1.12 - .1, S.y, S.z), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [S.x, 1.5, S.z + 10.4, S.x, 1.18, S.z, 45]; }
   const men = [];
   for (const [i, [who, prop, turn, roll = 0]] of FOUR.entries()) { const def = ALL[who], fig = tinted(R6.make(ctx, def), tint), thing = (await import(`./props/${prop}.js`)).build(ctx), w = at(i); ctx.scene.add(thing.group); men.push({ def, fig, thing, turn, roll, ...w, i }); contact(ctx, w.p.toArray(), def.G.BW * def.bodyW); }
