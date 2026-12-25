@@ -1,18 +1,8 @@
-grocery_awning props/grocery_awning 0 .35
-grocery_dairy_sign props/grocery_dairy_sign 0 .35
-grocery_gondola props/grocery_gondola 0 .35
-grocery_refrigerator props/grocery_refrigerator 0 .35
-grocery_service_counter props/grocery_service_counter 0 .35
-grocery_shop_sign props/grocery_shop_sign 0 .35
-grocery_shop_window props/grocery_shop_window 0 .35
-grocery_stone_planter props/grocery_stone_planter 0 .35
-grocery_wall_rack props/grocery_wall_rack 0 .35
-grocery_wall_shelves props/grocery_wall_shelves 0 .35
-grocery_paper_roll props/grocery_paper_roll 0 .35
-grocery_price_board props/grocery_price_board 0 .35
-grocery_rolling_ladder props/grocery_rolling_ladder 0 .35
-grocery_tin_ceiling_panel props/grocery_tin_ceiling_panel 0 .35
-grocery_tin_of_lard props/grocery_tin_of_lard 0 .35
-grocery_front_door props/grocery_front_door 0 .35
-grocery_rear_door props/grocery_rear_door 0 .35
-grocery_stock_room_door props/grocery_stock_room_door 0 .35
+grocery_apple props/grocery_apple 0 .35 check
+grocery_orange props/grocery_orange 0 .35 check
+grocery_lemon props/grocery_lemon 0 .35 check
+grocery_pepper props/grocery_pepper 0 .35 check
+grocery_potato props/grocery_potato 0 .35 check
+grocery_onion props/grocery_onion 0 .35 check
+grocery_pear props/grocery_pear 0 .35 check
+grocery_cabbage props/grocery_cabbage 0 .35 check
