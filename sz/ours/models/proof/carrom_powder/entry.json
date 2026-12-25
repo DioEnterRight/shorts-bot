@@ -1,0 +1,46 @@
+{
+ "id": "carrom_powder",
+ "what": "Tin of carrom powder, own brand, press-on lid over a sifter (ours, real size)",
+ "module": "sz/ours/lib/hi/props/carrom_powder.js",
+ "episode_path": "props/carrom_powder.js",
+ "demo": "m=props/carrom_powder",
+ "tags": {
+  "kind": "powder tin",
+  "power": "none",
+  "era": [
+   1960,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "seamed round tin, 70 g",
+ "copy_for": "sz/ours/lib/hi/props/carrom_powder.js",
+ "needs": [
+  "sz/ours/lib/hi/props/carrom_powder_mesh.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  0.074,
+  0.1072,
+  0.074
+ ],
+ "size_m": [
+  0.074,
+  0.1072,
+  0.074
+ ],
+ "poly": 14500,
+ "triangles": 14500,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/carrom_powder/",
+ "glb": null,
+ "facts": "Boric-acid powder is spread on the board (Wikipedia, Carrom). [A] the tin's size and label; the brand is made up.",
+ "opens": [
+  "powder lid"
+ ]
+}
