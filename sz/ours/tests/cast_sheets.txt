@@ -1,3 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-bz-row bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=1&place=bazaar&v=street' 0 own_street
-bz-film bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar' 0.00,0.40,0.80,1.20,1.60,2.00,2.40,2.80,3.20,3.60,4.00,4.40,4.80,5.20,5.60,6.00,6.40,6.80,7.20,7.60,8.00,8.40,8.80,9.20 own_film
+bz-odd bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar' 2.30,2.3333,2.3667,2.40,2.4333,2.4667,2.50,2.40 own_odd
