@@ -1,62 +1,37 @@
 {
  "id": "rider",
  "stage": "final",
- "round": 2,
+ "round": 3,
  "sha": "1f5f7ea16d7c0d8f",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Translucent lower half of the bag",
-   "where": "final_scene.jpg right frame",
-   "fix": "Render the bag opaque in all poses, then re-check all three frames."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
-   "where": "final_scene.jpg right frame, bag lower half",
-   "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "bdfdc6161d926a81",
-  "sight": "7813",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "f705a256280c406a",
+  "sight": "6356",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Our rider is not weaker than the pack cast. The line weight and outline match. The colour is richer: blue jacket, white reflective stripe, dark helmet with a light-blue visor, wheat skin, blush, stubble and a mic boom. The bag, straps, zip and cuffs add detail the pack characters lack. The pack faces are white and the rider's are skin-toned, but the facts say wheat skin, so that is correct. Two weaker spots: (a) in the right frame of final_scene.jpg the lower part of the bag looks translucent (see finding); (b) the bag's reflective strip and the helmet's back stripe add stripes beyond the single one in the facts (note).",
-   "2": "Yes. On final_phone.jpg the helmet with its light-blue visor, the blue jacket with the white stripe, and the dark box on the back all read at once. The face is small but stays legible: sleepy eyes and a smirk. The bag is a big dark square, so it reads as a delivery rider in half a second. The jeans and shoes are weak at that size, but the silhouette carries it.",
-   "3": "One suspected fault: in the right frame of final_scene.jpg the bag's lower-left half looks see-through, with a lighter vertical ghost edge and the tile pattern faintly showing through. The facts say the bag is solid, and a bluish patch is only the arm's shadow. The middle frame has soft swinging legs and shoes, which is allowed. The left frame hides the legs behind the arm and can, and no hole shows there. The can handle sits in the hand with no clipping or gap. I see no flicker or edge fault elsewhere."
+   "1": "Yes, it matches the pack. Line weight, flat colour with a soft gradient, face (half-lidded eyes, blush, stubble) and the fingerless-glove cuffs all match the pack cast. The graphite helmet with the visor up, the blue windcheater with its reflective stripe, zip and two straps, and the square bag are all there. Our figure is richer than the pack characters, with helmet gloss, a bag panel and a chin mic. Nothing is clearly weaker. Two small notes: the legs are thin dark navy lines, so the jeans read less than the shoes do, and the chin mic is not in the facts.",
+   "2": "Yes. At phone size (final_phone.jpg) the half-lidded face with its small smile reads at once. The blue jacket with its white stripe, the dark helmet with its pale visor and the bag on the back give a clear delivery-rider silhouette in under half a second.",
+   "3": "No render fault found. The edges are clean and the outline is closed. The middle frame's blurred legs and shoes are the allowed mid-step softness. The pale vertical band on the bag in the right-hand scene frame and the bluish smear on the back-view bag are the arm's sun shadow. The opaque check says the figure is solid, and the kitchen's lines and colours do not continue inside the outline."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "final_scene.jpg right frame, bag lower half",
-    "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
-    "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The hands hold only a key ring, which is not in the facts, and no grip crops were supplied. The hand rests at the ring and nothing clips.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "side_by_side back view / helmet",
-    "what": "The facts name one reflective stripe on the jacket. The helmet back and the bag also carry white stripes.",
-    "fix": "Optional: remove or dim the helmet and bag stripes so the single jacket stripe is the one. The facts do not source them either way."
+    "time": "side-by-side",
+    "what": "The chin mic and the helmet's top stripe are not in the facts. The facts do not source them, and they are small and harmless.",
+    "fix": "Optional: keep them or drop them."
    }
   ],
-  "fixes": [
-   {
-    "what": "Translucent lower half of the bag",
-    "where": "final_scene.jpg right frame",
-    "fix": "Render the bag opaque in all poses, then re-check all three frames."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object.",
-    "where": "final_scene.jpg right frame, bag lower half",
-    "fix": "Make the bag's face fully opaque in that pose, with no alpha or blend on the lower half. Check that the arm-shadow patch is a shadow tint and not a transparency hole, then re-render the frame."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -72,6 +47,15 @@
    "fixes": [
     "Bag is partly translucent (the bag is the model's one strong trait)",
     "The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the"
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "1f5f7ea16d7c0d8f",
+   "verdict": "fix",
+   "fixes": [
+    "Translucent lower half of the bag",
+    "The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object."
    ]
   }
  ]

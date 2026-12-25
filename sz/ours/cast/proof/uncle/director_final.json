@@ -1,91 +1,37 @@
 {
  "id": "uncle",
  "stage": "final",
- "round": 7,
+ "round": 8,
  "sha": "4094045035fe462b",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Legs lost against the floor",
-   "where": "scene render, all three frames",
-   "fix": "Raise the contrast of the legs and boots against the tiles, and place the feet clear of the can."
-  },
-  {
-   "kind": "judge",
-   "what": "Transparent hips and trousers",
-   "where": "scene render, standing frames 1 and 3 and the mid-step frame 2",
-   "fix": "Make the body fill opaque, as in the turnaround and the pack cast."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
-   "where": "final_scene frames 1 and 3",
-   "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
-   "where": "final_scene frames 1-3",
-   "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "89269490a7fefda0",
-  "sight": "5634",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "bfd7588f7eff6ed6",
+  "sight": "8022",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "In the side-by-side turnaround the uncle holds up well against the pack cast. The outline weight, the green argyle sweater, the maroon muffler with striped ends, the keys, the glasses and the moustache are all as detailed and charming as the pack. The weaker part is the scene render. In final_scene.jpg the lower body, below the sweater hem and over the trousers, is semi-transparent, so the tile lines and colours continue inside the outline. The pack characters are opaque. His legs are dark grey on teal and cream tiles and are barely visible, so he looks like a torso hovering above the can. In the first and last frames a boot is half hidden behind the can with no visible leg above it.",
-   "2": "Yes. At phone size the bald head with dark sides, the square glasses and moustache, the green sweater and the maroon scarf all read at once. The keys and the pen do not read at phone size. That is only a note, because the keys are the one strong trait. In the side-by-side they are readable.",
-   "3": "Yes. (a) In the scene frames the trouser and hip area is see-through, with the floor grid showing inside the outline. This is not motion blur, because it is in the standing frames 1 and 3 as well. (b) The torso looks glassy and tinted over the floor. (c) The legs are almost invisible against the tiles, and a boot pokes out behind the can in frames 1 and 3 with no leg joined to it. (d) In frame 2 the arm line crosses the body and the hand hangs from the hip. This is fine for holding a can."
+   "1": "Yes, it holds up beside the pack cast. The line weight and the outline are the same. The half-lidded eyes, blush and glossy head highlight match. The sweater has a ribbed knit, an argyle front and a scarf with stripes, and the keys on the belt read clearly. That is as much detail as the pack's polka-dot dress and quilted vest. It is a little weaker in two places. The sweater and trousers are a flatter, darker value than the pack's saturated colours. In the scene shots the scarf and sweater also go murky under the cool kitchen light. Both are taste, not faults.",
+   "2": "Yes. In the phone strip the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon scarf all read at once. The keys are tiny at that size, but the bald head, the glasses and the green and maroon colours identify him.",
+   "3": "No fault found. The mid-step frame has soft shoes and legs, which is allowed. The darker patches on the torso and trousers are the sun and the arm's shadow, and the opaque check confirms the figure is solid. The edges are clean, and the box does not clip the figure. The hand in the scene shots hangs over the belt keys and holds nothing. That is plausible for a hanging arm."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "final_scene frames 1-3",
-    "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
-    "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
-   },
-   {
-    "severity": "blocking",
-    "time": "final_scene frames 1 and 3",
-    "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
-    "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The hanging hand overlaps the key ring, so at a glance it could read as holding the keys. The facts say the keys are on the belt.",
+    "fix": "Optional: let the idle arm swing a little wider of the hip so the keys show clearly on the belt."
    },
    {
     "severity": "note",
-    "time": "final_phone",
-    "what": "The keys on the belt and the pen in the pocket are very small at phone size.",
-    "fix": "Optionally make the key ring slightly larger or brighter. This is taste, not a fault."
+    "time": "scene frames",
+    "what": "The sweater and scarf look slightly darker and flatter than in the side-by-side.",
+    "fix": "Optional: lift the sweater value a little in the kitchen light."
    }
   ],
-  "fixes": [
-   {
-    "what": "Transparent hips and trousers",
-    "where": "scene render, standing frames 1 and 3 and the mid-step frame 2",
-    "fix": "Make the body fill opaque, as in the turnaround and the pack cast."
-   },
-   {
-    "what": "Legs lost against the floor",
-    "where": "scene render, all three frames",
-    "fix": "Raise the contrast of the legs and boots against the tiles, and place the feet clear of the can."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one.",
-    "where": "final_scene frames 1-3",
-    "fix": "Make the sweater hem and trouser mesh opaque in the scene render, so the transparency or blend does not let the background through. Match the pack's opaque body fill."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
-    "where": "final_scene frames 1 and 3",
-    "fix": "Make the legs readable against the checkered floor, with a lighter or more contrasting trouser colour or a rim line. Keep the feet connected to the hips and out from behind the can."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -135,6 +81,17 @@
    "fixes": [
     "The lower torso and trousers are see-through in the scene render",
     "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body"
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "4094045035fe462b",
+   "verdict": "fix",
+   "fixes": [
+    "Legs lost against the floor",
+    "Transparent hips and trousers",
+    "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+    "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one."
    ]
   }
  ]

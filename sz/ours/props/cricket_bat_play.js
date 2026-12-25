@@ -61,7 +61,7 @@ export function batting(G, t, K, o = {}) {
   const held = t > K.thru ? Math.sin((t - K.thru) * 2.4) * Math.exp(-(t - K.thru) * 1.5) : 0; k.th += 5 * held; const br = Math.sin(t * 2.6) * .004;
   // the front foot steps toward the bowler while the bat is up: it lands before the bat comes down
   const s0 = K.top + .02, s1 = K.act + .02, sw = clamp((t - s0) / (s1 - s0)), ff = lerp(P.stance.ff, P.hit.ff, ss(sw)), foot = (b, out, yaw, x = {}) => ({ p: pos.clone().addScaledVector(F.b, b).addScaledVector(F.o, out), yaw, ...x });
-  const oy = Math.atan2(F.o.z, F.o.x), turn = a => oy - a, heel = t > K.act ? .75 * ss((t - K.act) / Math.max(.05, K.thru - K.act)) : 0;   // turn: from the chest side toward the bowler
+  const oy = Math.atan2(F.o.z, F.o.x), turn = a => oy - a, heel = t > K.act ? .1 * ss((t - K.act) / Math.max(.05, K.thru - K.act)) : 0;   // a low heel: higher, the open boot top would face the camera. turn: from the chest side toward the bowler
   const bat = batAt(F, pos, k), hip = pos.clone().addScaledVector(F.b, k.hip[0]).addScaledVector(F.o, k.hip[1]), yaw = turn(k.open);
   const Fw = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V().crossVectors(UP, Fw);
   let S = { pos: pos.clone(), yaw, hipOff: [hip.clone().sub(pos).dot(Fw), hip.clone().sub(pos).dot(Lv)], crouch: k.cr, bob: br, lean: k.lean, roll: k.roll, spine: .45, head: { yaw: 0, pitch: 0, tilt: 0 },
