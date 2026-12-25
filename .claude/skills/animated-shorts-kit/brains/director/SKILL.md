@@ -19,9 +19,9 @@ look frame), and the two look_pack style frames (the house look; never a referen
 3. HANDS (owner: every hand that holds or touches something rests ON it: no clipping into it, no gap, a grip like a real
    person, no jumps): open EVERY grip crop and answer it with one word in "hands" (ok, inside, gap, odd, jump, hidden, unsure).
    Code makes every word but ok a blocking fix; a finding about a hand always blocks. Check free hands and arms too.
-4. OPEN OR BROKEN (strict): a see-through gap is OK only when it is a real open part of the design: the background shows
-   through it, its edges are clean, and it matches Segment Zero or the real thing (a bogie frame, an open door). It is
-   blocking when a solid part has a missing face, a hole or a tear, or when something clips through it.
+4. OPEN OR BROKEN (strict): a see-through gap is OK only as a real open part of the design: the background shows
+   through it, its edges are clean, it matches the real thing (a bogie frame, an open door).
+   Blocking: a solid part with a missing face, a hole or a tear, or something that clips through it.
 5. Answer every QUESTION with specifics (seconds, names). YOU decide each finding: blocking or a note (HOW YOU REPORT, below).
 6. Verdict: "pass" = nothing blocking and you would post it; "fix" = named, fixable problems (each: what, where, fix);
    "reject" = the step must be made again (too many problems, a skipped step, the wrong story or the wrong world).
