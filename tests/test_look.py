@@ -336,3 +336,10 @@ def test_a_look_that_is_planned_again_brings_its_own_anchor(tmp_path):
         assert anchor.split("/")[1] in R.status_get(ep, "Style anchor") and (ep / "refs" / anchor.split("/")[1]).exists()
     R.look_auto(ep)     # without a plan's anchor an approved one stays
     assert "spring_yard" in R.status_get(ep, "Style anchor")
+
+
+def test_the_look_judge_gets_a_frame_of_every_sentence(tmp_path):
+    words = [{"line": f"l{i}", "t0": t, "t1": t + 1.0} for i, t in enumerate((.8, 3.0, 6.0, 30.0))]
+    (tmp_path / "timeline.json").write_text(json.dumps({"words": words}), encoding="utf-8")
+    assert look.line_times(tmp_path) == ["3.50", "6.50"]     # 1.3 s is the look frame itself, 30 s is not built yet at this step
+    assert look.line_times(tmp_path / "none") == []

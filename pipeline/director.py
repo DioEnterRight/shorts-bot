@@ -530,9 +530,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
     if free_work and not strict:   # Claude judging free work: the strict questions on top of its own, doubt = reject
         ans = model.get("answers") or {}
         qs = model.get("_questions") or QUESTIONS_FREE
-        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() not in ("yes", "no")]
+        unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) not in ("yes", "no")]
         extra += [{"kind": "judge:no", "what": q, "where": "judge (free work)", "fix": "fix what the question names"}
-                  for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() == "no"]
+                  for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) == "no"]
         if unsure or doubt:
             extra.append({"kind": "doubt", "what": f"free-model work: judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)", "where": "judge",
                           "fix": "doubt = reject for free-model work: make the problem visible or remove it"})
@@ -540,8 +540,8 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
     if strict:
         ans = model.get("answers") or {}
         qs = model.get("_questions") or []
-        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() not in ("yes", "no")]
-        noes = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() == "no"]
+        unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) not in ("yes", "no")]
+        noes = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
         extra += [{"kind": "judge:no", "what": q, "where": "free judge", "fix": "fix what the question names"} for q in noes]
         if unsure or doubt or mv not in VERDICTS:
             extra.append({"kind": "doubt", "what": f"free judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)" + (" and no verdict" if mv not in VERDICTS else ""),
@@ -563,6 +563,13 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         v = "reject"
     out["verdict"] = v
     return out
+
+
+def said(answer) -> str:
+    """The word of a closed answer: "yes", or "yes: the captain is in the frame" (a judge often adds its reason; on 25 Dec eight such answers were counted as no answer).
+    The word must stand alone or before a punctuation mark: "no people sit here" is no closed answer."""
+    m = re.match(r"\s*(yes|no|unsure)\s*(?:$|[:.,;(\u2013\u2014-])", str(answer or "").lower())
+    return m.group(1) if m else ""
 
 
 def stable(result: dict, key: str, store: Path | dict | None) -> dict:
@@ -725,7 +732,7 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
-JUDGE_RULE = "2026-12-25"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-25b"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
