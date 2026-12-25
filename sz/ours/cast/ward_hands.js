@@ -9,6 +9,7 @@
 //   press(G, side, at, into)        the flat palm on something upright (a coat): at = the point of the cloth, into = the level direction into it, the fingers up
 //   showCuff(G, side, at, toward)   the arm held out, the fist closed and turned so that the back of the wrist looks at `toward` (a person or the camera): at = where the wrist is
 //   standUp(R6, G, pos, yaw, seatY, u, o)   the whole state between sitting (u 0) and standing (u 1) on the same spot: leans over the feet first, then rises; o.step = how far in front of the seat he ends (.3 m)
+//   waiting(S, t, o)                small life while somebody waits (sitting or standing): breath, a slow shift of weight, a tilt of the head; o.seed (one per person), o.k strength (1; .35 for a man who has given up)
 //   clap(G, mid, ahead, t, o)       both palms meet at mid: { L, R }; o.beat claps a second (3.4), o.wide = the widest gap between the palms (.17 m)
 import * as THREE from 'three';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), A3 = a => a.isVector3 ? a.clone() : V(...a), UP = V(0, 1, 0), DOWN = V(0, -1, 0), sgOf = side => side === 'L' ? 1 : -1;
@@ -18,13 +19,14 @@ const POLE = (side, ahead) => V().addScaledVector(ahead, -.2).add(V().crossVecto
 // the wrist from which the drawn forefinger ends at tip
 export function wristFor(G, side, tip, dir, palm) { const { L, a, b } = half(G), { hx, pn, tb } = frame(dir, palm, side); return A3(tip).addScaledVector(hx, -(.9 * L + .21 * a)).addScaledVector(tb, -.64 * a).addScaledVector(pn, -.05 * b); }
 export function tipOf(G, side, wrist, hx, pn, tb) { const { L, a, b } = half(G); return wrist.clone().addScaledVector(hx, .9 * L + .21 * a).addScaledVector(tb, .64 * a).addScaledVector(pn, .05 * b); }
+// (the pitch of .6 to .8 keeps the thumb of the closed hand, which hangs lowest, off the wood)
 const finger = (G, side, tip, ahead, pitch) => { const dir = ahead.clone().setY(0).normalize().multiplyScalar(Math.cos(pitch)).addScaledVector(UP, -Math.sin(pitch)), palm = DOWN; return { p: wristFor(G, side, tip, dir, palm), dir, palm, pole: POLE(side, ahead.clone().setY(0).normalize()), straight: true }; };
-export const slide = (G, side, at, away) => ({ ...finger(G, side, at, A3(away).setY(0).applyAxisAngle(UP, -sgOf(side) * .6), .5), pole: POLE(side, A3(away).setY(0).normalize()), kind: 'point' });   // the hand turned in by 34 degrees, as an arm that comes from the shoulder lies
-export const flick = (G, side, at, shot) => ({ ...finger(G, side, at, A3(shot), .5), kind: 'point' });
+export const slide = (G, side, at, away) => ({ ...finger(G, side, at, A3(away).setY(0).applyAxisAngle(UP, -sgOf(side) * .6), .62), pole: POLE(side, A3(away).setY(0).normalize()), kind: 'point' });   // the hand turned in by 34 degrees, as an arm that comes from the shoulder lies
+export const flick = (G, side, at, shot) => ({ ...finger(G, side, at, A3(shot), .68), kind: 'point' });
 export const cocked = (G, side, at, shot) => ({ ...flick(G, side, at, shot), kind: 'fist' });
 const palmAt = (G, mid, dir, palm, o) => ({ p: A3(mid).addScaledVector(dir.clone().normalize(), -.42 * G.handL), dir, palm, kind: 'open', straight: true, ...o });
 export function rest(G, side, at, ahead) { const f = A3(ahead).setY(0).normalize(); return palmAt(G, A3(at).addScaledVector(UP, half(G).b * 1.02), f, DOWN, { spread: .3, pole: POLE(side, f) }); }
-export const crooked = (G, side, at, shot) => { const s = A3(shot).setY(0).normalize().applyAxisAngle(UP, sgOf(side) * .44); return { ...finger(G, side, A3(at).addScaledVector(UP, -.003), s, .72), kind: 'point' }; };
+export const crooked = (G, side, at, shot) => { const s = A3(shot).setY(0).normalize().applyAxisAngle(UP, sgOf(side) * .44); return { ...finger(G, side, A3(at).addScaledVector(UP, -.003), s, .8), kind: 'point' }; };
 export function press(G, side, at, into) { const n = A3(into).setY(0).normalize(), dir = UP.clone().multiplyScalar(.94).addScaledVector(n, .1); return palmAt(G, A3(at).addScaledVector(n, -half(G).b), dir, n, { spread: .45, pole: V().crossVectors(UP, n).multiplyScalar(sgOf(side) * .8).addScaledVector(UP, -.7) }); }
 export function showCuff(G, side, at, toward) { const p = A3(at), n = A3(toward).sub(p).normalize(); return { p, kind: 'fist', palm: n.clone().negate(), straight: false, pole: UP.clone().multiplyScalar(-1) }; }
 export function standUp(R6, G, pos, yaw, seatY, u, { step = .3 } = {}) {
@@ -42,5 +44,8 @@ export function clap(G, mid, ahead, t, { beat = 3.4, wide = .17 } = {}) {
   for (const side of ['L', 'R']) h[side] = palmAt(G, A3(mid).addScaledVector(left, sgOf(side) * g), dir, left.clone().multiplyScalar(-sgOf(side)), { spread: .2, pole: left.clone().multiplyScalar(sgOf(side) * .8).addScaledVector(UP, -.6) });
   return h;
 }
+// added to a finished state; lookAt, hands and feet stay where they are, so nothing that touches lets go. Slow sines of unequal length: never the same twice within a minute, the same at every render.
+export function waiting(S, t, { seed = 0, k = 1 } = {}) { const s = seed * 1.7, w = (f, p) => Math.sin(t * f + p + s), sh = .6 * w(.41, 0) + .4 * w(.67, 2.1), off = S.hipOff || [0, 0], head = S.head || {};
+  return { ...S, bob: (S.bob || 0) + .0045 * k * w(1.55, .4), lean: (S.lean || 0) + .011 * k * w(1.55, 1.1) + .008 * k * w(.37, 3), roll: (S.roll || 0) + .016 * k * sh, hipOff: [off[0], off[1] + .009 * k * sh], head: { ...head, yaw: (head.yaw || 0) + .05 * k * w(.53, 1.3), pitch: (head.pitch || 0) + .03 * k * w(.71, 4), tilt: (head.tilt || 0) + .035 * k * w(.47, 5.2) } }; }
 // the moment the palms meet (for the sound), n = 0, 1, 2 …
 export const clapAt = (n, beat = 3.4) => n / beat;
