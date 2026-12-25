@@ -1,0 +1,12 @@
+grocery_tin_of_beans props/grocery_tin_of_beans 0 .35 check
+grocery_tin_of_soup props/grocery_tin_of_soup 0 .35 check
+grocery_tin_of_salmon props/grocery_tin_of_salmon 0 .35 check
+grocery_tin_of_milk props/grocery_tin_of_milk 0 .35 check
+grocery_tin_of_pears props/grocery_tin_of_pears 0 .35 check
+grocery_tin_of_cherries props/grocery_tin_of_cherries 0 .35 check
+grocery_tin_of_coffee props/grocery_tin_of_coffee 0 .35 check
+grocery_tin_of_cocoa props/grocery_tin_of_cocoa 0 .35 check
+grocery_tin_of_syrup props/grocery_tin_of_syrup 0 .35 check
+grocery_tin_of_spinach props/grocery_tin_of_spinach 0 .35 check
+grocery_tin_of_powder props/grocery_tin_of_powder 0 .35 check
+grocery_tin_of_lard props/grocery_tin_of_lard 0 .35 check
