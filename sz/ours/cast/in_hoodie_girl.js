@@ -61,16 +61,16 @@ function bottle(q) {
 }
 // the back of her head: a centre parting and the hair drawn across to the braid on her left
 function backHead(Hd) {
-  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.08); c.bezierCurveTo(.66, -.62, .1, -.5, -.14, -.4); c.bezierCurveTo(-.5, -.3, -.86, -.26, -1.2, .08); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
+  Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.34); c.bezierCurveTo(.88, -.66, .42, -.83, 0, -.83); c.bezierCurveTo(-.42, -.83, -.88, -.62, -1.2, -.3); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
     // (seen from behind her left is on the left of the picture; the strands run there, to the start of the braid)
-    for (const [x0, y0, cx, cy] of [[.92, .5, .2, .5], [.96, .08, .2, -.08], [.6, -.3, .1, -.36], [.3, .9, -.34, .8], [-.5, .84, -.86, .4], [.1, .26, -.4, -.14]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, -.82, -.24); c.lineWidth = .032; c.strokeStyle = C.hd; c.stroke(); }
+    for (const [x0, y0, cx, cy] of [[.92, .5, .2, .5], [.96, .08, .2, -.08], [.6, -.3, .1, -.36], [.3, .9, -.34, .8], [-.5, .84, -.86, .4], [.1, .26, -.4, -.14], [.74, -.56, .1, -.66], [.16, -.76, -.36, -.68]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(cx, cy, -.82, -.24); c.lineWidth = .032; c.strokeStyle = C.hd; c.stroke(); }
     c.beginPath(); c.moveTo(.04, 1.0); c.quadraticCurveTo(.1, .66, -.02, .4); c.lineWidth = .05; c.strokeStyle = TONE.brown.skin; c.stroke(); c.globalAlpha = 1; });
 }
 // hair drawn back from a side parting into the braid; a few loose wisps at the forehead
 const TOP = c => { c.beginPath(); c.moveTo(-1.05, -.3); c.bezierCurveTo(-1.26, .72, -.64, 1.2, .06, 1.2); c.bezierCurveTo(.74, 1.2, 1.26, .72, 1.06, -.3); c.lineTo(.93, -.04); c.bezierCurveTo(.9, .36, .66, .62, .34, .72); c.quadraticCurveTo(.06, .8, -.3, .94); c.quadraticCurveTo(-.34, .74, -.56, .66); c.quadraticCurveTo(-.9, .46, -.92, .02); c.closePath(); };
 const stud = c => { c.beginPath(); c.arc(0, 0, .065, 0, 7); c.lineWidth = .055; c.strokeStyle = OUT; c.stroke(); c.fillStyle = GOLD; c.fill(); };
 const def = {
-  name: 'hoodie_girl', from: 'reporter', casual: 1, base: C.m, hairCol: null, brow: C.h, browMin: 1, legCol: '#3f4a28', stride: .72,
+  name: 'hoodie_girl', from: 'reporter', casual: 1, base: C.m, hairCol: null, brow: C.h, browMin: 1, legCol: '#3f4a28', stride: .64, amp: .6,
   hair(Hd) { if (Hd.back < .6) { Hd.side(-1, -.4, .6, .11, C.h); Hd.side(1, -.4, .6, .16, C.h); } if (Hd.back > .02) backHead(Hd); },
   hairTop(Hd) {
     if (Hd.back < .6) blob(Hd, TOP, C.h, [[-.32, .98, -.9, .2], [-.2, 1.06, .5, .98], [.3, .9, .96, .22]], C.hl);

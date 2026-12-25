@@ -3,7 +3,7 @@
 // Run from the workspace root (sz/ws), on an episode that has the module (node ../ours/tools/add-ours.mjs <slug> copies sz/ours/props):
 //   node ../ours/tools/model_probe.mjs episodes/<slug>/index.html props/<id> [--glb <file.glb>] [--max-tex 512] [--out <probe.json>]
 // It opens index.html?m=props/<id> (the module's demo, which returns { model: <the built group>, api }), puts the group at the origin with no
-// rotation, and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
+// rotation (a module whose demo takes a query: 'episodes/<slug>/index.html?who=farmer'), and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
 // grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170; unindexed meshes welded, same triangles), textures capped at --max-tex px (default 512).
 // Exit 1 on page errors or when the demo returns no model.
 import http from 'node:http';
@@ -37,7 +37,7 @@ const tab = await browser.newPage(), errors = [];
 tab.on('pageerror', e => errors.push(String(e)));
 tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 await tab.setViewport({ width: 540, height: 960 });
-await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.5`);
+await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}${page.includes('?') ? '&' : '?'}m=${encodeURIComponent(mod)}&s=.5`);
 await tab.waitForFunction('window.READY === true', { timeout: 120000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async glb => {
   const THREE = await import('three');

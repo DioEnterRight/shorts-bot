@@ -38,6 +38,20 @@
    "judge": "claude",
    "sha": "4d342e5b2482d454",
    "director_round": 3
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "finding: The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached.",
+    "finding: The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4612edb667ff0ab8",
+   "director_round": 4
   }
  ]
 }

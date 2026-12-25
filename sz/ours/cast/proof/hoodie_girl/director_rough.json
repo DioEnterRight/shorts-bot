@@ -1,97 +1,120 @@
 {
  "id": "hoodie_girl",
  "stage": "rough",
- "round": 3,
- "sha": "4d342e5b2482d454",
+ "round": 4,
+ "sha": "4612edb667ff0ab8",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Hood off-centre and crossing the outline in the back 3/4 view",
-   "where": "cast/in_hoodie_girl.js hood, back and 3/4 yaw",
-   "fix": "Anchor the hood to the neck centre. Keep it inside the body outline at every yaw."
+   "what": "Bare skin patch on the back of the head",
+   "where": "back views",
+   "fix": "Extend the hair to the nape in the back and back-3/4 views."
   },
   {
    "kind": "judge",
-   "what": "Stray hood tip and brown thread at the upper-left back",
-   "where": "cast/in_hoodie_girl.js, views 2-3 and the side-walk frames",
-   "fix": "Remove or tuck it so it does not cross the outline."
+   "what": "Detached near hand and stray blob",
+   "where": "walk phase 1",
+   "fix": "Attach the arm to the cuff or hide the cuff, and remove the blob."
+  },
+  {
+   "kind": "judge",
+   "what": "Tilted or overlapping sneakers",
+   "where": "walk phases 5 and 7",
+   "fix": "Limit foot pitch and separate the shoes."
   },
   {
    "kind": "judge:blocking",
-   "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
-   "where": "back 3/4 view",
-   "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+   "what": "The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+   "where": "back and back-3/4 views (rough_views, figures 4 and 5)",
+   "fix": "Cover the back of the head with hair down to the nape and the neck line, or make the lower area clearly read as neck with a soft, outlined hairline."
   },
   {
    "kind": "judge:blocking",
-   "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
-   "where": "side, 3/4 and walk views",
-   "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
+   "what": "The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass.",
+   "where": "walk bottom row frame 1",
+   "fix": "Keep the toe-off foot's pitch within about 30 degrees and the heel behind. Separate the two shoes in the crossing phase."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached.",
+   "where": "walk top row frame 1",
+   "fix": "Draw the arm from the shoulder to the cuff in this phase, or hide the cuff behind the torso. Remove the blob."
   }
  ],
  "answer": {
-  "film_sha": "12b6c819180b624b",
-  "sight": "8816",
+  "film_sha": "f66d891417be4008",
+  "sight": "4553",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Mostly the same cast. The round head, thick ink outline, stick arms and legs, flat colour and shaded body match the pack. Three things differ. (a) Her hands are skin-coloured with yellow cuffs, while the pack's hands are dark mittens with coloured cuffs. This reads as a costume choice and is acceptable. (b) Her sneakers are taller and whiter than the pack's small dark boots. (c) She has a heavier hair mass and lashed eyelids. Neither stands out from the cast.",
-   "2": "Yes, she reads as the Delhi college girl. The mustard hoodie, white drawstrings, front pocket, olive cargo trousers, white sneakers with a grey sole, long black braid, steel bottle at the right hip and studs are all there. The front and 3/4 views read best. From the back the hood and the braid on the left of the picture read correctly. The bottle is hidden from the back, which is natural. In the side view the braid sits behind the body and is dark against the dark outline, so it is a little hard to separate.",
-   "3": "Back 3/4 view (4th in rough_views, 5th in side_by_side): the hood is pushed off-centre to the picture-left. It crosses the body outline and reads as a detached yellow bowl or ear-muff beside the neck. In the straight back view it sits centred under the head, so the hood jumps between views. In the 3/4 and side views, and in the top-row walk frames, a small hood tip with a stray thin brown thread sticks out at the upper-left back of the body. The crown has an orange part-line stroke that reads as a stray mark. The braid, the pocket and the trousers stay on the body.",
-   "4": "Respectful. She is an ordinary girl of today with brown skin and small studs. There is no caricature, no deity look, no brand, no lettering and no emblem.",
-   "5": "The feet are planted and the cycle is readable in all eight frames. The legs are thin sticks with only a slight forward bend at the knee, so the knee bend is weak but acceptable. The swinging foot overlaps the planted leg in side-walk frames 2 and 4 and in bottom-row frame 3. This is slightly muddled but reads as a step. The hoodie, braid and bottle stay on the body in all eight. The only exception is the stray hood tip and thread at the upper-left back in the side-walk frames."
+   "1": "Mostly the same cast: same round head, thick ink outline, stick arms and legs, glossy flat-colour torso, cuffed mitten hands. Three things differ. (a) The sneakers are large, bulky and white with orange X lacing. The pack's boots are small, dark and low, so on her they read as chunky boots. (b) Her face has extra detail: lashes, blush, an earring and a shaded skin tone. The pack faces are plain white with a dot and line face. That is acceptable for a new character. (c) The braid and hoodie carry more shading than any pack figure.",
+   "2": "She reads at once as a college girl in a mustard hoodie. From the front, the pocket, white drawstrings, olive cargo trousers, bottle and braid over her left shoulder (picture right) are all clear. From the side, the braid, bottle and hood bulk read. From the back, the hood lies on her back and the braid is on picture left, which is her left, so that is correct. Weak points: (1) the back of the head, see the finding. (2) The back and back-3/4 views have no visible bottle on the back 3/4 and the straight back view, though it should be at her right hip. (3) The sneaker laces are orange, not white, and the grey sole is barely visible.",
+   "3": "Back and back-3/4 views: the lower third of the back of the head is bare brown skin, cut off by a hard diagonal hair edge. It looks like a face disc showing through, or hair worn as a cap. In the side view the braid overlaps the torso and the glossy torso shows through it, which is fine. Walk, top row frame 1: the near cuff and hand stick out in front of the body with no arm line, and a small black blob sits under the hip. Hood lines at the left edge of the torso touch the outline in walk top frame 1. Otherwise the costume stays on the body.",
+   "4": "Yes. She is an ordinary young woman of today in casual clothes. There is no caricature, deity look, brand, lettering or emblem. The bottle is plain steel.",
+   "5": "Feet are mostly planted and the costume stays on the body in all eight phases. Knees barely bend, so the legs read as straight sticks swinging, with a slight forward bend in the crossing frames (top 2 and 4). Walk bottom row frame 1: the left shoe is tilted toe-up and shows its grey sole, so it reads as a flipped or floating shoe. Top row frame 1: the near hand is detached from its arm. Bottom row frame 3: the two shoes overlap awkwardly."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "back 3/4 view",
-    "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
-    "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+    "time": "back and back-3/4 views (rough_views, figures 4 and 5)",
+    "what": "The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "fix": "Cover the back of the head with hair down to the nape and the neck line, or make the lower area clearly read as neck with a soft, outlined hairline."
    },
    {
     "severity": "blocking",
-    "time": "side, 3/4 and walk views",
-    "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
-    "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
+    "time": "walk top row frame 1",
+    "what": "The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached.",
+    "fix": "Draw the arm from the shoulder to the cuff in this phase, or hide the cuff behind the torso. Remove the blob."
+   },
+   {
+    "severity": "blocking",
+    "time": "walk bottom row frame 1",
+    "what": "The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass.",
+    "fix": "Keep the toe-off foot's pitch within about 30 degrees and the heel behind. Separate the two shoes in the crossing phase."
    },
    {
     "severity": "note",
-    "time": "back views",
-    "what": "An orange part-line stroke on the crown of the hair reads as a stray colour.",
-    "fix": "Optionally change it to a hair-tone highlight."
-   },
-   {
-    "severity": "note",
-    "time": "walk",
-    "what": "The knee bend is slight and the swinging foot overlaps the planted leg.",
-    "fix": "Optionally add more knee bend on the swing leg."
+    "time": "all views",
+    "what": "The sneaker laces are orange, but the facts say white laced sneakers. The grey sole is faint. The bottle is not visible from the straight back.",
+    "fix": "Optional: make the laces white or off-white with a grey outline, show the grey sole band, and let the bottle peek at her right hip from behind."
    }
   ],
   "fixes": [
    {
-    "what": "Hood off-centre and crossing the outline in the back 3/4 view",
-    "where": "cast/in_hoodie_girl.js hood, back and 3/4 yaw",
-    "fix": "Anchor the hood to the neck centre. Keep it inside the body outline at every yaw."
+    "what": "Bare skin patch on the back of the head",
+    "where": "back views",
+    "fix": "Extend the hair to the nape in the back and back-3/4 views."
    },
    {
-    "what": "Stray hood tip and brown thread at the upper-left back",
-    "where": "cast/in_hoodie_girl.js, views 2-3 and the side-walk frames",
-    "fix": "Remove or tuck it so it does not cross the outline."
+    "what": "Detached near hand and stray blob",
+    "where": "walk phase 1",
+    "fix": "Attach the arm to the cuff or hide the cuff, and remove the blob."
+   },
+   {
+    "what": "Tilted or overlapping sneakers",
+    "where": "walk phases 5 and 7",
+    "fix": "Limit foot pitch and separate the shoes."
    },
    {
     "kind": "judge:blocking",
-    "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
-    "where": "back 3/4 view",
-    "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+    "what": "The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "where": "back and back-3/4 views (rough_views, figures 4 and 5)",
+    "fix": "Cover the back of the head with hair down to the nape and the neck line, or make the lower area clearly read as neck with a soft, outlined hairline."
    },
    {
     "kind": "judge:blocking",
-    "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
-    "where": "side, 3/4 and walk views",
-    "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
+    "what": "The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached.",
+    "where": "walk top row frame 1",
+    "fix": "Draw the arm from the shoulder to the cuff in this phase, or hide the cuff behind the torso. Remove the blob."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass.",
+    "where": "walk bottom row frame 1",
+    "fix": "Keep the toe-off foot's pitch within about 30 degrees and the heel behind. Separate the two shoes in the crossing phase."
    }
   ]
  },
@@ -123,6 +146,17 @@
    "fixes": [
     "Hood hanging down, back view",
     "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mout"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "4d342e5b2482d454",
+   "verdict": "fix",
+   "fixes": [
+    "Hood off-centre and crossing the outline in the back 3/4 view",
+    "Stray hood tip and brown thread at the upper-left back",
+    "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark."
    ]
   }
  ]
