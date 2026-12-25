@@ -1,0 +1,57 @@
+name: Voice bench
+
+# Times voices on this free runner, so that "can it run on GitHub" is measured. Starts only on a push to wip/voice-bench.
+# Public weights and public sample voices only. No secrets, no audio kept: the artifacts hold timing numbers.
+on:
+  push:
+    branches: [wip/voice-bench]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: voice-bench
+  cancel-in-progress: false
+
+jobs:
+  time:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [voxcpm2, chatterbox_en]
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        working-directory: tools/voice_bench
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: The machine
+        run: |
+          mkdir -p "$RUNNER_TEMP/work"
+          { nproc; lscpu | grep "Model name"; free -m; df -h /; } | tee "$RUNNER_TEMP/work/machine.txt"
+      - name: VoxCPM2 in audio.cpp and in llama.cpp-omni
+        if: matrix.part == 'voxcpm2'
+        run: python run_voxcpm2.py "$RUNNER_TEMP/work"
+      - name: Chatterbox English, its own stock voice
+        if: matrix.part == 'chatterbox_en'
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "setuptools<81"
+          python run_chatterbox_en.py "$RUNNER_TEMP/work"
+      - name: The numbers
+        if: ${{ !cancelled() }}
+        run: cat "$RUNNER_TEMP"/work/*.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: voice-bench-${{ matrix.part }}
+          path: |
+            ${{ runner.temp }}/work/*.json
+            ${{ runner.temp }}/work/machine.txt
+          retention-days: 14
