@@ -216,6 +216,54 @@ def test_prop_with_its_own_file(bench, monkeypatch):
     assert any(line.startswith("prop in_bat") and " stale " in line for line in cast_round.status())
 
 
+def test_a_hat_film_stales_the_hats_and_nothing_else(bench, monkeypatch):
+    props, film = bench["ours"] / "props", bench["ours"] / "tests" / "hat_fixture"
+    film.mkdir(parents=True)
+    (film / "film.js").write_text(KEYS, encoding="utf-8")
+    (film / "timeline.json").write_text("{}\n", encoding="utf-8")
+    lamp = cast_lib.FIXTURE[0]
+    monkeypatch.setattr(cast_lib, "FIXTURE", (lamp, lamp.with_name("timeline.json")))
+    lamp.with_name("timeline.json").write_text("{}\n", encoding="utf-8")
+    for name in ("in_hats", "topi_cap", "farmer_hat", "himachali_cap"):
+        (props / f"{name}.js").write_text("// a hat\n" if name == "in_hats" else "import { h } from './in_hats.js';\n", encoding="utf-8")
+    hats, others = ("topi_cap", "farmer_hat"), ("himachali_cap", "br_handlamp", "tiffin")
+
+    def stamps():
+        return {p: (cast_round.prop_sha(p), cast_round.hand_sha("kurta", p)) for p in (*hats, *others)}, cast_lib.files_sha("kurta", "mid")
+
+    before, man = stamps()
+    (film / "film.js").write_text(KEYS + "// the stand moved\n", encoding="utf-8")
+    after, man_after = stamps()
+    assert all(after[p][0] != before[p][0] and after[p][1] != before[p][1] for p in hats)
+    assert all(after[p] == before[p] for p in others) and man_after == man
+    lamp.write_text(KEYS + "// the crate moved\n", encoding="utf-8")   # and the cast fixture is none of the hats' business
+    last, _ = stamps()
+    assert all(last[p] == after[p] for p in hats) and all(last[p] != after[p] for p in others)
+
+
+def test_the_hat_film_goes_into_the_grip_episode(bench, monkeypatch):
+    film = bench["ours"] / "tests" / "hat_fixture"
+    film.mkdir(parents=True)
+    (film / "film.js").write_text("// hats\n", encoding="utf-8")
+    cast_lib.FIXTURE[0].write_text("// lamp\n", encoding="utf-8")
+
+    def bench_copies_the_cast_fixture(slug):
+        episode = cast_lib.WS / "episodes" / slug
+        episode.mkdir(parents=True, exist_ok=True)
+        (episode / "film.js").write_bytes(cast_lib.FIXTURE[0].read_bytes())
+
+    monkeypatch.setattr(cast_lib, "bench", bench_copies_the_cast_fixture)
+    for prop, want in (("topi_cap", "// hats\n"), ("br_handlamp", "// lamp\n")):
+        with cast_round.filmed(prop):
+            cast_lib.bench(cast_lib.GRIP)
+            assert (cast_lib.WS / "episodes" / cast_lib.GRIP / "film.js").read_text(encoding="utf-8") == want
+        assert cast_lib.bench is bench_copies_the_cast_fixture
+
+
+def test_the_hat_film_gives_the_same_measure_times():
+    assert cast_round.hand_times("topi_cap") == cast_round.hand_times("farmer_hat") == TIMES
+
+
 def test_measure_writes_the_stamp_and_never_keeps_an_old_result(bench, monkeypatch):
     pf, seen = bench["proof"] / "kurta", []
     monkeypatch.setattr(cast_lib, "bench", lambda slug: seen.append(slug))
