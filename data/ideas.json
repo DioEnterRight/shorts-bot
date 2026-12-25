@@ -5241,6 +5241,24 @@
       "video_id": "20261225-032430-en-sears-money-back-guarantee",
       "status": "produced",
       "created": "2026-12-25T05:37+05:30"
+    },
+    {
+      "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",
+      "question": "What three details stop people from cheating money?",
+      "hook": "Three tiny details in your wallet stop thieves.",
+      "angle": "A list of three anti-cheat tricks, each shown as a thief's failed attempt: ridged coin edges (anti-clipping), bait-money serial numbers, and dye packs. All three are documented from the searches. Sticks to the facts I verified and avoids unverified origin dates.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-054201-en-three-tricks-that-keep-money",
+      "status": "produced",
+      "created": "2026-12-25T08:30+05:30"
     }
   ],
   "backlog": [
@@ -6454,43 +6472,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",
-      "title": "Three Cheap Tricks That Keep Money Honest",
-      "question": "What three details stop people from cheating money?",
-      "hook": "Three tiny details in your wallet stop thieves.",
-      "angle": "A list of three anti-cheat tricks, each shown as a thief's failed attempt: ridged coin edges (anti-clipping), bait-money serial numbers, and dye packs. All three are documented from the searches. Sticks to the facts I verified and avoids unverified origin dates.",
-      "why_care": "Quick, concrete, and the viewer can check at least one in their pocket.",
-      "payoff": "Every detail was added by someone who had just been robbed.",
-      "visual_moments": [
-        "Three thief characters each stopped by a different trick",
-        "Close-up of a ridged coin edge",
-        "Red dye explosion"
-      ],
-      "fact_status": "documented",
-      "category": "true_crime",
-      "format": "list",
-      "series": "Greatest Bank Traps",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "why_mechanism",
-        "hook": "countdown_tease",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "Web search (perthmint.com, popcenter.asu.edu): all three items verified.",
-      "scores": {
-        "curiosity": 6,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T00:33+05:30"
     }
   ]
 }
