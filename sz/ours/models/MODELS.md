@@ -62,6 +62,10 @@ in Blender and exported as GLB only (never rendered there); everything here was 
 **Keywords.** Pick from `sz/ours/MODEL_KEYWORDS.md` only the ones this model needs (owner: "Only which are needed, that keywords only"), note them in the entry as
 `"keywords": [{"k": "clearcoat", "where": "the bonnet"}]`, and build and judge on those alone: `python -m pipeline.model_keywords judge`.
 
+**Things in a big model.** Owner: "all models in any mega model like grocery store should be available in spare also like a bottle from grocery everything". A shop, room or
+street (`"place": true`) or another model full of things (`"big": true`) lists `"items": [{"name": "milk bottle", "id": "milk_bottle"}, ...]`; each id has its own entry, module and
+demo and loads without the big one (several may share a kit module). A thing that cannot be loaded alone, or is missing from the list, keeps the big model from passing (`pipeline/model_spares.py`).
+
 ## 4. Known traps (each one cost a round here)
 
 - A mesh whose geometry is already translated rotates about the model's origin, not about itself: place a part with
