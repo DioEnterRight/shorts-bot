@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -41,7 +41,7 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/hospital_ward/",
  "glb": null,
- "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL.",
+ "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards.",
  "opens": [
   "window 1 leaf left",
   "window 1 leaf right",
@@ -52,5 +52,6 @@
   "switch 1",
   "switch 2",
   "switch 3"
- ]
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

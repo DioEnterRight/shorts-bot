@@ -6,7 +6,7 @@
  "demo": "m=props/carrom_board",
  "tags": {
   "kind": "carrom board",
-  "power": "human",
+  "power": "none",
   "era": [
    1950,
    2030
@@ -46,5 +46,6 @@
   "striker",
   "white 1..9",
   "black 1..9"
- ]
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

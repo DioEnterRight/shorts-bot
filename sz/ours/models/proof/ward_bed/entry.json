@@ -6,15 +6,15 @@
  "demo": "m=props/ward_bed",
  "tags": {
   "kind": "ward bed",
-  "power": "screw crank",
+  "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
  },
- "type": "semi-Fowler ward bed, about 1990 to 2005",
+ "type": "semi-Fowler ward bed, about 1990 to 2005, back raised by a hand screw crank",
  "copy_for": "sz/ours/lib/hi/props/ward_bed.js",
  "needs": [
   "sz/ours/lib/hi/props/ward_bed_mesh.js",
@@ -36,5 +36,19 @@
  "glb": null,
  "triangles": 76732,
  "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
- "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes."
+ "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 76732,
+ "size_m": [
+  1.02,
+  1.1,
+  2.2
+ ],
+ "opens": [
+  "back rest",
+  "crank",
+  "chart board",
+  "castors"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

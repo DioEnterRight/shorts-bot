@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -35,5 +35,17 @@
  "glb": null,
  "triangles": 71036,
  "budget": "Furniture: 150,000 triangles.",
- "facts": "[A] .46 x .44, top .79; door 110 degrees, drawer 27 cm. Medicines are our own brand."
+ "facts": "[A] .46 x .44, top .79; door 110 degrees, drawer 27 cm. Medicines are our own brand. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 71036,
+ "size_m": [
+  0.46,
+  0.9,
+  0.44
+ ],
+ "opens": [
+  "cupboard door",
+  "locker drawer"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

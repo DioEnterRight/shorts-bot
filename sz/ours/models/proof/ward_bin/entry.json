@@ -9,7 +9,7 @@
   "power": "human",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -40,9 +40,10 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_bin/",
  "glb": null,
- "facts": "[A] sizes and details: common things of Indian wards.",
+ "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
  "opens": [
   "bin lid",
   "bin pedal"
- ]
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

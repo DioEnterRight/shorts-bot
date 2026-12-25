@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -35,5 +35,20 @@
  "glb": null,
  "triangles": 42400,
  "budget": "About 42,400 drawn (by arithmetic: mesh pack 24,996; the module adds about 15,800 of cotton hairs and 1,600 for the barrel shine). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
- "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own."
+ "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 42400,
+ "size_m": [
+  0.36,
+  0.071,
+  0.26
+ ],
+ "opens": [
+  "kidney dish",
+  "syringe plunger",
+  "forceps arm",
+  "bottle cap 1",
+  "bottle cap 2"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

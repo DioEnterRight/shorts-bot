@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -35,5 +35,17 @@
  "glb": null,
  "triangles": 18196,
  "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
- "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend."
+ "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 18196,
+ "size_m": [
+  0.354,
+  0.45,
+  0.354
+ ],
+ "opens": [
+  "seat",
+  "seat height"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

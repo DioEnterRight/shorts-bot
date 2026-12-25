@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -35,5 +35,14 @@
  "glb": null,
  "triangles": 40400,
  "budget": "About 40,400 drawn (by arithmetic: mesh pack 8,636; the module adds the shine copy, the tea, the foam and its bubbles). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
- "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm."
+ "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 40400,
+ "size_m": [
+  0.055,
+  0.085,
+  0.055
+ ],
+ "opens": [],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

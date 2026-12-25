@@ -42,5 +42,6 @@
  "facts": "Boric-acid powder is spread on the board (Wikipedia, Carrom). [A] the tin's size and label; the brand is made up.",
  "opens": [
   "powder lid"
- ]
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

@@ -9,7 +9,7 @@
   "power": "none",
   "era": [
    1970,
-   2015
+   2030
   ],
   "region": "India",
   "scale": 1.0
@@ -36,5 +36,19 @@
  "glb": null,
  "triangles": 25428,
  "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
- "facts": "[A] all sizes and travels: no source read. Pole out .30, roller .026, bottle label in our own wording."
+ "facts": "[A] all sizes and travels: no source read. Pole out .30, roller .026, bottle label in our own wording. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 25428,
+ "size_m": [
+  0.53,
+  1.65,
+  0.56
+ ],
+ "opens": [
+  "height knob",
+  "drip pole",
+  "clamp roller",
+  "castors"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
 }

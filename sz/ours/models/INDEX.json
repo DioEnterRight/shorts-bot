@@ -5922,6 +5922,894 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
+  },
+  {
+   "id": "carrom_board",
+   "what": "Full-size carrom board: birch ply with printed lines, rosewood frame, four netted pockets, 9 white, 9 black, the red queen, the striker, each piece its own part (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_board.js",
+   "episode_path": "props/carrom_board.js",
+   "demo": "m=props/carrom_board",
+   "tags": {
+    "kind": "carrom board",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "tournament-size carrom board",
+   "copy_for": "sz/ours/lib/hi/props/carrom_board.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_board_mesh.js",
+    "sz/ours/lib/carrom_play.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    0.88,
+    0.0795,
+    0.88
+   ],
+   "size_m": [
+    0.88,
+    0.0795,
+    0.88
+   ],
+   "poly": 72000,
+   "triangles": 72000,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_board/",
+   "glb": null,
+   "facts": "All India Carrom Federation page: playing square 73.5 to 74 cm, ply 8 mm or more, frame 6.35 to 7.6 cm wide and 1.9 to 2.54 cm above the ply, pockets 4.45 cm, coins 3.02 to 3.18 cm and 7 to 9 mm, striker 4.13 cm at most. [A] base lines 47 cm long at 10.15 cm, 3.18 cm circles, 26.7 cm arrows, 17 cm middle circle (from memory of the Laws; the PDF could not be read), the rose, the inlay.",
+   "opens": [
+    "queen",
+    "striker",
+    "white 1..9",
+    "black 1..9"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "carrom_powder",
+   "what": "Tin of carrom powder, own brand, press-on lid over a sifter (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_powder.js",
+   "episode_path": "props/carrom_powder.js",
+   "demo": "m=props/carrom_powder",
+   "tags": {
+    "kind": "powder tin",
+    "power": "none",
+    "era": [
+     1960,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "seamed round tin, 70 g",
+   "copy_for": "sz/ours/lib/hi/props/carrom_powder.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_powder_mesh.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    0.074,
+    0.1072,
+    0.074
+   ],
+   "size_m": [
+    0.074,
+    0.1072,
+    0.074
+   ],
+   "poly": 14500,
+   "triangles": 14500,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_powder/",
+   "glb": null,
+   "facts": "Boric-acid powder is spread on the board (Wikipedia, Carrom). [A] the tin's size and label; the brand is made up.",
+   "opens": [
+    "powder lid"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "hospital_ward",
+   "what": "Room of an Indian government-hospital ward: two-colour walls, barred windows that open, double ward door, mosaic floor, curtains, tube light, notices; furnish() puts beds and things in place (ours, real size)",
+   "module": "sz/ours/lib/hi/sets/hospital_ward.js",
+   "episode_path": "sets/hospital_ward.js",
+   "demo": "m=sets/hospital_ward",
+   "tags": {
+    "kind": "hospital ward",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "single-storey ward room, brick, plastered",
+   "copy_for": "sz/ours/lib/hi/sets/hospital_ward.js",
+   "needs": [
+    "sz/ours/lib/hi/sets/hospital_ward_mesh.js",
+    "sz/ours/lib/hi/sets/hospital_ward_font.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    6.48,
+    3.3,
+    5.68
+   ],
+   "size_m": [
+    6.48,
+    3.3,
+    5.68
+   ],
+   "poly": 67700,
+   "triangles": 67700,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/hospital_ward/",
+   "glb": null,
+   "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "opens": [
+    "window 1 leaf left",
+    "window 1 leaf right",
+    "window 2 leaf left",
+    "window 2 leaf right",
+    "ward door far leaf",
+    "ward door near leaf",
+    "switch 1",
+    "switch 2",
+    "switch 3"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_bed",
+   "what": "Government-hospital ward bed: white enamelled tube frames and round side rails, crank back rest that bends the rexine mattress, sheet, pillow, folded red blanket, chart board, four castors (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_bed.js",
+   "episode_path": "props/ward_bed.js",
+   "demo": "m=props/ward_bed",
+   "tags": {
+    "kind": "ward bed",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "semi-Fowler ward bed, about 1990 to 2005, back raised by a hand screw crank",
+   "copy_for": "sz/ours/lib/hi/props/ward_bed.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_bed_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/hi/props/ward_font.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    1.02,
+    1.1,
+    2.2
+   ],
+   "source": "built by sz/ours/blender/ward_bed.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_bed/",
+   "glb": null,
+   "triangles": 76732,
+   "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+   "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 76732,
+   "size_m": [
+    1.02,
+    1.1,
+    2.2
+   ],
+   "opens": [
+    "back rest",
+    "crank",
+    "chart board",
+    "castors"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_bin",
+   "what": "White enamel pedal bin; the pedal lifts the lid (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_bin.js",
+   "episode_path": "props/ward_bin.js",
+   "demo": "m=props/ward_bin",
+   "tags": {
+    "kind": "pedal bin",
+    "power": "human",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "enamel pedal bin",
+   "copy_for": "sz/ours/lib/hi/props/ward_bin.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_bin_mesh.js",
+    "sz/ours/lib/ward_thing.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    0.32,
+    0.43,
+    0.37
+   ],
+   "size_m": [
+    0.32,
+    0.43,
+    0.37
+   ],
+   "poly": 8200,
+   "triangles": 8200,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_bin/",
+   "glb": null,
+   "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "opens": [
+    "bin lid",
+    "bin pedal"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_clock",
+   "what": "Round steel wall clock with three hands under domed glass (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_clock.js",
+   "episode_path": "props/ward_clock.js",
+   "demo": "m=props/ward_clock",
+   "tags": {
+    "kind": "wall clock",
+    "power": "battery",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "office wall clock, 31 cm",
+   "copy_for": "sz/ours/lib/hi/props/ward_clock.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_clock_mesh.js",
+    "sz/ours/lib/ward_thing.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    0.314,
+    0.314,
+    0.051
+   ],
+   "size_m": [
+    0.314,
+    0.314,
+    0.051
+   ],
+   "poly": 5500,
+   "triangles": 5500,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_clock/",
+   "glb": null,
+   "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "opens": [
+    "hour hand",
+    "minute hand",
+    "second hand"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_drip",
+   "what": "Ward drip stand on five castors: sliding pole with four hooks, inverted saline bottle with level, drip chamber, line, roller clamp (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_drip.js",
+   "episode_path": "props/ward_drip.js",
+   "demo": "m=props/ward_drip",
+   "tags": {
+    "kind": "drip stand",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "saline stand with 500 ml soft bottle",
+   "copy_for": "sz/ours/lib/hi/props/ward_drip.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_drip_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/hi/props/ward_font.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.53,
+    1.65,
+    0.56
+   ],
+   "source": "built by sz/ours/blender/ward_drip.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_drip/",
+   "glb": null,
+   "triangles": 25428,
+   "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+   "facts": "[A] all sizes and travels: no source read. Pole out .30, roller .026, bottle label in our own wording. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 25428,
+   "size_m": [
+    0.53,
+    1.65,
+    0.56
+   ],
+   "opens": [
+    "height knob",
+    "drip pole",
+    "clamp roller",
+    "castors"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_fan",
+   "what": "Old Indian three-blade ceiling fan, cream-white: canopy, down rod, motor with brass trim ring, pressed blades on irons; y = 0 is the ceiling (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_fan.js",
+   "episode_path": "props/ward_fan.js",
+   "demo": "m=props/ward_fan",
+   "tags": {
+    "kind": "ceiling fan",
+    "power": "mains electric",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "1200 mm sweep ceiling fan",
+   "copy_for": "sz/ours/lib/hi/props/ward_fan.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_fan_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    1.06,
+    0.49,
+    0.94
+   ],
+   "source": "built by sz/ours/blender/ward_fan.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_fan/",
+   "glb": null,
+   "triangles": 22284,
+   "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+   "facts": "[A] 1200 mm sweep (the common Indian size), rod, casing, blade pitch: no source read. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 22284,
+   "size_m": [
+    1.06,
+    0.49,
+    0.94
+   ],
+   "opens": [
+    "fan"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_locker",
+   "what": "Bedside steel cupboard full of medicine: drawer, door, two shelves, gallery rail, towel and tumbler (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_locker.js",
+   "episode_path": "props/ward_locker.js",
+   "demo": "m=props/ward_locker",
+   "tags": {
+    "kind": "bedside locker",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "Indian government-ward steel bedside cupboard",
+   "copy_for": "sz/ours/lib/hi/props/ward_locker.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_locker_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.46,
+    0.9,
+    0.44
+   ],
+   "source": "built by sz/ours/blender/ward_locker.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_locker/",
+   "glb": null,
+   "triangles": 71036,
+   "budget": "Furniture: 150,000 triangles.",
+   "facts": "[A] .46 x .44, top .79; door 110 degrees, drawer 27 cm. Medicines are our own brand. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 71036,
+   "size_m": [
+    0.46,
+    0.9,
+    0.44
+   ],
+   "opens": [
+    "cupboard door",
+    "locker drawer"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_screen",
+   "what": "Folding ward screen: three tube frames on castors with gathered green cloth (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_screen.js",
+   "episode_path": "props/ward_screen.js",
+   "demo": "m=props/ward_screen",
+   "tags": {
+    "kind": "folding screen",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "three-leaf hospital screen",
+   "copy_for": "sz/ours/lib/hi/props/ward_screen.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_screen_mesh.js",
+    "sz/ours/lib/ward_thing.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    1.7,
+    1.63,
+    0.2
+   ],
+   "size_m": [
+    1.7,
+    1.63,
+    0.2
+   ],
+   "poly": 30000,
+   "triangles": 30000,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_screen/",
+   "glb": null,
+   "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "opens": [
+    "screen leaf left",
+    "screen leaf right"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_stool",
+   "what": "Revolving ward stool: round dished steel seat on a threaded spindle, four bent enamelled tube legs, chrome foot ring (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_stool.js",
+   "episode_path": "props/ward_stool.js",
+   "demo": "m=props/ward_stool",
+   "tags": {
+    "kind": "stool",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "revolving patient stool, screw type",
+   "copy_for": "sz/ours/lib/hi/props/ward_stool.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_stool_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.354,
+    0.45,
+    0.354
+   ],
+   "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_stool/",
+   "glb": null,
+   "triangles": 18196,
+   "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+   "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 18196,
+   "size_m": [
+    0.354,
+    0.45,
+    0.354
+   ],
+   "opens": [
+    "seat",
+    "seat height"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_table",
+   "what": "Government-hospital ward table: cream painted steel frame, worn teak top in aluminium trim, one sliding drawer with the carrom things (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_table.js",
+   "episode_path": "props/ward_table.js",
+   "demo": "m=props/ward_table",
+   "tags": {
+    "kind": "table",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "Indian ward table with one drawer, 1990s",
+   "copy_for": "sz/ours/lib/hi/props/ward_table.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_table_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    1.02,
+    0.742,
+    1.1
+   ],
+   "source": "built by sz/ours/blender/ward_table.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_table/",
+   "glb": null,
+   "triangles": 66912,
+   "budget": "Furniture: 150,000 triangles.",
+   "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 66912,
+   "size_m": [
+    1.02,
+    0.742,
+    1.1
+   ],
+   "opens": [
+    "table drawer"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_tea",
+   "what": "Small fluted cutting-chai glass of milky tea with a foam line; level and ripple settable (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_tea.js",
+   "episode_path": "props/ward_tea.js",
+   "demo": "m=props/ward_tea",
+   "tags": {
+    "kind": "tea glass",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "fluted Indian cutting-chai glass",
+   "copy_for": "sz/ours/lib/hi/props/ward_tea.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_tea_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.055,
+    0.085,
+    0.055
+   ],
+   "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_tea/",
+   "glb": null,
+   "triangles": 40400,
+   "budget": "About 40,400 drawn (by arithmetic: mesh pack 8,636; the module adds the shine copy, the tea, the foam and its bubbles). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 40400,
+   "size_m": [
+    0.055,
+    0.085,
+    0.055
+   ],
+   "opens": [],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_tray",
+   "what": "Stainless-steel ward tray with kidney dish, cotton balls, glass syringe, artery forceps and two brown medicine bottles; a clear 10 cm place for a carrom striker (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_tray.js",
+   "episode_path": "props/ward_tray.js",
+   "demo": "m=props/ward_tray",
+   "tags": {
+    "kind": "ward tray",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "stainless instrument tray of an Indian government-hospital ward",
+   "copy_for": "sz/ours/lib/hi/props/ward_tray.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_tray_mesh.js",
+    "sz/ours/lib/hi/props/ward_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.36,
+    0.071,
+    0.26
+   ],
+   "source": "built by sz/ours/blender/ward_tray.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_tray/",
+   "glb": null,
+   "triangles": 42400,
+   "budget": "About 42,400 drawn (by arithmetic: mesh pack 24,996; the module adds about 15,800 of cotton hairs and 1,600 for the barrel shine). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "grips": [],
+   "poly": 42400,
+   "size_m": [
+    0.36,
+    0.071,
+    0.26
+   ],
+   "opens": [
+    "kidney dish",
+    "syringe plunger",
+    "forceps arm",
+    "bottle cap 1",
+    "bottle cap 2"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_water",
+   "what": "Clay water pot (matka) with a brass tap on an iron stand, steel plate and tumbler on top (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_water.js",
+   "episode_path": "props/ward_water.js",
+   "demo": "m=props/ward_water",
+   "tags": {
+    "kind": "water pot",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "matka with tap",
+   "copy_for": "sz/ours/lib/hi/props/ward_water.js",
+   "needs": [
+    "sz/ours/lib/hi/props/ward_water_mesh.js",
+    "sz/ours/lib/ward_thing.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js"
+   ],
+   "replaces": [],
+   "grips": [],
+   "target_m": [
+    0.36,
+    0.86,
+    0.4
+   ],
+   "size_m": [
+    0.36,
+    0.86,
+    0.4
+   ],
+   "poly": 15400,
+   "triangles": 15400,
+   "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ward_water/",
+   "glb": null,
+   "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "opens": [
+    "pot lid",
+    "tap key"
+   ],
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "carrom_coin_white",
+   "what": "white carrom coin (light wood, 31 mm) (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_coin_white.js",
+   "episode_path": "props/carrom_coin_white.js",
+   "demo": "m=props/carrom_coin_white",
+   "tags": {
+    "kind": "carrom coin",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "type": "white carrom coin (light wood, 31 mm)",
+   "copy_for": "sz/ours/lib/hi/props/carrom_coin_white.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_piece.js",
+    "sz/ours/lib/hi/props/carrom_board.js"
+   ],
+   "grips": [],
+   "opens": [],
+   "source": "a thing of carrom_board, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_board/",
+   "glb": null,
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "carrom_coin_black",
+   "what": "black carrom coin (31 mm) (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_coin_black.js",
+   "episode_path": "props/carrom_coin_black.js",
+   "demo": "m=props/carrom_coin_black",
+   "tags": {
+    "kind": "carrom coin",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "type": "black carrom coin (31 mm)",
+   "copy_for": "sz/ours/lib/hi/props/carrom_coin_black.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_piece.js",
+    "sz/ours/lib/hi/props/carrom_board.js"
+   ],
+   "grips": [],
+   "opens": [],
+   "source": "a thing of carrom_board, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_board/",
+   "glb": null,
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "carrom_queen",
+   "what": "red queen of the carrom board (31 mm) (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_queen.js",
+   "episode_path": "props/carrom_queen.js",
+   "demo": "m=props/carrom_queen",
+   "tags": {
+    "kind": "carrom queen",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "type": "red queen of the carrom board (31 mm)",
+   "copy_for": "sz/ours/lib/hi/props/carrom_queen.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_piece.js",
+    "sz/ours/lib/hi/props/carrom_board.js"
+   ],
+   "grips": [],
+   "opens": [],
+   "source": "a thing of carrom_board, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_board/",
+   "glb": null,
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "carrom_striker",
+   "what": "carrom striker (cream acrylic with rings and a star, 41 mm) (ours, real size)",
+   "module": "sz/ours/lib/hi/props/carrom_striker.js",
+   "episode_path": "props/carrom_striker.js",
+   "demo": "m=props/carrom_striker",
+   "tags": {
+    "kind": "carrom striker",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "type": "carrom striker (cream acrylic with rings and a star, 41 mm)",
+   "copy_for": "sz/ours/lib/hi/props/carrom_striker.js",
+   "needs": [
+    "sz/ours/lib/hi/props/carrom_piece.js",
+    "sz/ours/lib/hi/props/carrom_board.js"
+   ],
+   "grips": [],
+   "opens": [],
+   "source": "a thing of carrom_board, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/carrom_board/",
+   "glb": null,
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
   }
  ]
 }
