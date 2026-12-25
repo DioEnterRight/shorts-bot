@@ -1,0 +1,49 @@
+{
+ "id": "hoodie_girl",
+ "stage": "mid",
+ "round": 1,
+ "sha": "c8302d0d41003cf6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9646929821e8d4e4",
+  "sight": "4965",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the character reads on every angle. The brown face with its studs and blush is clear against the cream wall. The mustard hoodie has a pocket, drawstrings and a flat hood on the back (back views in rough_views). The two black braids with teal ties show in every angle, and the strip shows at least one in front of the body. The olive trousers, steel bottle at the right hip and teal sneakers with white laces are all visible. The mustard hoodie sits near the yellow curtain, but the black outline keeps the two apart. Nothing is lost against the background. The dark braids and the dark outline merge a little when she is side-on, but the shape is still clear.",
+   "2": "Yes. At about 1.1 s the right hand takes the key ring, hooked on the fist. She walks with it hanging at hip height (1.6 to 3.0 s). The feet step to the box (the shoe at the box's left edge at 3.0 s), then the keys lower onto the box top (about 3.8 s) and she lets go (3.9 s). The ring stays on the hand through the lift and carry, with no slide and no pop. Nothing passes through the body, and the keys rest on the box top. The thin legs and the hidden feet behind the box read fine.",
+   "3": "Yes. The braids stay attached to the head and hang over the shoulders in every strip frame, with no detached strand or floating tie. The hood stays flat on the back. The hoodie hem and the trouser silhouette stay in place while she walks."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The ring is hooked over the fist like a finger through a key ring. It is a plausible grip, and the hand stays in the same place on the ring in all six crops.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "strip frames 1-6",
+    "what": "The strip is side-on, so one braid and the hood are hidden. The turnaround frame shows both braids and the front, which is enough.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
