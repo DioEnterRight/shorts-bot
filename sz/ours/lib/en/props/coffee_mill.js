@@ -45,14 +45,14 @@ export async function build(ctx, { scale = 1, turns = 0, open = 0, parent = null
   add({ name: 'mill wheels', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [1, 0, 0] });
   add({ name: 'grind screw', kind: 'turn', at: 'middle', motion: 'knob', limits: { deg: [0, 360] }, axis: [0, 0, -1] });
   add({ name: 'hopper lid', kind: 'hinge', motion: 'flip', limits: { deg: [0, DIM.LID] }, axis: [-1, 0, 0], outline: [[-.048, .59, -.048], [.048, .59, -.048], [.048, .59, .048], [-.048, .59, .048]].map(V), eye: V([0, .97, .26]), inside: ['beans', 'hopper'] });
-  add({ name: 'mill drawer', kind: 'slide', motion: 'slide', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], outline: [[-.087, .033, .122], [.087, .033, .122], [.087, .097, .122], [-.087, .097, .122]].map(V), eye: V([0, .40, .62]), inside: ['ground coffee', 'drawer box', 'coffee scoop', 'stray beans', 'foot'] });
+  add({ name: 'mill drawer', kind: 'slide', motion: 'slide', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], outline: [[-.087, .036, .122], [.087, .036, .122], [.087, .095, .122], [-.087, .095, .122]].map(V), eye: V([0, .40, .62]), inside: ['ground coffee', 'drawer box', 'coffee scoop', 'stray beans', 'foot'] });
   const ease = t => t * t * (3 - 2 * t), span = (k, a, b) => ease(clamp((k - a) / (b - a)));
   const grind = k => set({ wheels: 3 * span(k, 0, .7), drawer: span(k, .74, 1) });
   const fixed = { drum: 'two iron halves bolted together; the burrs are reached only by taking the mill down', 'drum bolts': 'screwed home', bearings: 'cast with the drum' };
   const drawn = { 'drawer lines': 'painted gilt lines' };
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, grind, opens, fixed, drawn,
-    sections: [{ name: 'coffee drawer', box: [[-.082, .038, -.078], [.082, .098, .12]].map(V), eye: V([0, .086, .03]), parts: ['ground coffee', 'drawer box', 'drawer front', 'coffee scoop', 'stray beans', 'knob nut', 'foot'] }],
+    sections: [{ name: 'coffee drawer', box: [[-.082, .041, -.078], [.082, .096, .12]].map(V), eye: V([0, .087, .03]), parts: ['ground coffee', 'drawer box', 'drawer front', 'coffee scoop', 'stray beans', 'knob nut', 'foot'] }],
     grips: [], dims: { W: DIM.W * scale, D: DIM.D * scale, H: DIM.H * scale, wheel: DIM.WHEEL * scale, run: DIM.RUN * scale }, anchors: { hopper: v(0, .59, 0), crank: v(.22, DIM.AXIS + .177, .138), drawer: v(0, .065, .29), screw: v(0, DIM.AXIS, .123), axle: v(0, DIM.AXIS, 0) },
     walk: { for: .9, legs: WALK.legs.map(l => ({ ...l, keys: l.keys.map(k => [k[0], ...k.slice(1, 7).map(q => q * scale), k[7]]) })), at: WALK.at } };
   pose(); return api;
@@ -67,5 +67,5 @@ export async function demo(ctx) {
   const rest = { open: { 'hopper lid': 0, 'mill drawer': 0 } };
   return stage(ctx, K, { kind: 'counter', views: [
     { pos: [.84, .76, 1.12], look: [0, .31, .03], fov: 36, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }, { pos: [-1.36, .60, .52], look: [0, .32, 0], fov: 34, set: rest },
-    { pos: [.26, 1.08, .52], look: [0, .575, -.03], fov: 36, set: { open: { 'hopper lid': 1, 'mill drawer': 0 } } }, { pos: [.26, .46, .68], look: [0, .10, .13], fov: 34, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }] });
+    { pos: [.06, 1.12, .56], look: [0, .575, -.03], fov: 36, set: { open: { 'hopper lid': 1, 'mill drawer': 0 } } }, { pos: [.26, .46, .68], look: [0, .10, .13], fov: 34, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }] });
 }

@@ -11,18 +11,18 @@ const { THREE, G, rng } = M, PI = Math.PI, RAD = PI / 180, { X, WALL, D, F, C, D
 const BM = 2 * OX / 27, Y0 = .4, YT = 4.47, BH = (YT - Y0) / 44, XO = 3.1, HEAD = 2.97, JOINT = .011, PROUD = .011;
 
 // ── bricks: 8 across, 24 courses high; every brick its own tone, rounded edges, pits; pale sunk mortar ──
-const brickM = () => M.memo('grocery bricks 3', () => {
-  const tones = ['#8d4a3b', '#97503e', '#7f4034', '#a25a44', '#8a4436', '#74392f', '#9c5540', '#86463a', '#653329', '#a9654d'].map(M.rgb), mort = M.rgb('#8b7d6e'), N = 1024;
+const brickM = () => M.memo('grocery bricks 4', () => {
+  const tones = ['#8d4a3b', '#97503e', '#7f4034', '#a25a44', '#8a4436', '#74392f', '#9c5540', '#86463a', '#653329', '#a9654d'].map(M.rgb), mort = M.rgb('#c2b19c'), N = 1024;
   const t = M.bake(N, (u, v) => { const r = Math.floor(v * 24), x = u * 8 + (r % 2) * .5, c = Math.floor(x) % 8, fx = (x - Math.floor(x)) * BM, fy = (v * 24 - r) * BH, q = M.hash2(c * 3.7 + 1, r * 5.3 + 2), q2 = M.hash2(c + 11, r + 31), wob = (M.vnoise(u * 190, v * 190) - .5) * .006;
     const e = Math.min(fx, BM - fx, fy, BH - fy) + wob, k = M.sst(JOINT * .45, JOINT * .45 + .005, e), rnd = M.sst(JOINT * .45, JOINT * .45 + .013, e), a = M.vnoise(fx * 60 + c * 17, fy * 70 + r * 13), b = M.vnoise(fx * 260 + c * 7, fy * 260 + r * 3), pit = M.sst(.74, .84, M.vnoise(fx * 150 + q * 90, fy * 150 + q2 * 70)), lime = M.sst(.62, .9, M.vnoise(fx * 18 + q * 40, fy * 26 + q2 * 50));
     let col = M.mul(tones[Math.floor(q * 9.99)], (.84 + .3 * q2) * (.78 + .3 * a + .16 * b) * (1 - .35 * pit) * (.86 + .14 * rnd)); col = M.mixc(col, [.66, .55, .47], lime * .16); const mo = M.mul(mort, .72 + .3 * M.vnoise(u * 330, v * 330) + .1 * a);
-    return [...M.mixc(mo, col, k), k * (.62 + .22 * rnd + .1 * a + .08 * b - .16 * pit) + (1 - k) * (.18 + .1 * M.vnoise(u * 300 + 9, v * 300)), k ? .74 + .14 * b + .08 * lime - .06 * q : .95]; }, { strength: 5.5, rough: true });
-  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, vertexColors: true, envMapIntensity: .75 }); });
+    return [...M.mixc(mo, col, k), k * (.62 + .22 * rnd + .1 * a + .08 * b - .16 * pit) + (1 - k) * (.18 + .1 * M.vnoise(u * 300 + 9, v * 300)), k ? .74 + .14 * b + .08 * lime - .06 * q : .95]; }, { strength: 7.5, rough: true });
+  return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, vertexColors: true, envMapIntensity: .75, color: '#e4e0e2' }); });
 
 function bricks(K) {
   const R = rng(41), P = [], N = [], U = [], CO = [], w = 8 * BM, h = 24 * BH;
   // soot and splash: darker under the coping and at the foot, streaks of rain
-  const age = (a, y) => { const s = M.vnoise(a * 2.3 + 7, y * .35), b = M.vnoise(a * .7, y * .9 + 3); return (.8 + .26 * b) * (1 - .26 * M.sst(YT - .5, YT, y) * (.5 + s)) * (1 - .3 * M.sst(Y0 + .7, Y0 - .1, y)) * (1 - .14 * M.sst(.6, .8, s)); };
+  const age = (a, y) => { const s = M.vnoise(a * 2.3 + 7, y * .35), b = M.vnoise(a * .7, y * .9 + 3); return (.8 + .26 * b) * (1 - .40 * M.sst(YT - .8, YT, y) * (.4 + s)) * (1 - .42 * M.sst(Y0 + .8, Y0 - .1, y) * (.5 + b)) * (1 - .26 * M.sst(.55, .8, s)); };
   // a wall's own frame: at(a, y, out) → world, a runs along the wall from the street corner
   const walls = [{ n: [0, 0, 1], at: (a, y, o) => [a - OX, y, o], ph: 0 }, { n: [-1, 0, 0], at: (a, y, o) => [-OX - o, y, -a], ph: 1 }, { n: [1, 0, 0], at: (a, y, o) => [OX + o, y, -a], ph: 1 }];
   const quad = (W, p, n, uv, k) => { const v = i => new THREE.Vector3(...p[i]), f = v(1).sub(v(0)).cross(v(2).sub(v(0))), o = f.x * n[0] + f.y * n[1] + f.z * n[2] > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2]; for (const i of o) { P.push(...p[i]); N.push(...n); U.push(...uv[i]); CO.push(k[i], k[i], k[i]); } };
@@ -125,7 +125,7 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   // plant crates beside the step, bushes in the stone troughs
   { const src = P.nodes['plant crate'], leafM = M.memo('grocery leaves', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, envMapIntensity: .7 })); src.name = 'plant crates'; src.removeFromParent();
     [[-1.62, .3, .06], [-1.1, .32, -.05], [1.5, .3, -.04]].forEach(([x, z, ry], i) => { const g = i ? src.clone() : src; g.position.set(x, .002, z); g.rotation.y = ry; const p = []; for (const [a, b] of [[-.13, -.06], [.02, .06], [.14, -.05], [-.05, -.08], [-.15, .07]]) p.push(leaves([a, .225, b], 13, .17, i * 31 + a * 900 + 77)); const m = new THREE.Mesh(G.merge(p), leafM); m.name = 'crate plants'; m.castShadow = m.receiveShadow = true; g.add(m); K.group.add(g); }); }
-  const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes';
+  const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes'; { const m = fo.group.children[0]?.material; if (m) m.color.setRGB(.62, .60, .48); }
 
   // what stands on the benches behind the glass: tins, packets and jars in rows, a stepped show at the back, crates of fruit
   const { mat: print, cell } = K.goods(), W = K.put, fruitM = c => M.memo('grocery fruit ' + c, () => new THREE.MeshStandardMaterial({ color: c, roughness: .42, envMapIntensity: .8 })), Q = rng(23);
