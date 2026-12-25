@@ -59,6 +59,33 @@
    "judge": "claude",
    "sha": "1b65a43caefb9d5c",
    "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "16506db4df54c87b",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "49699beb1b2ccdc7",
+   "director_round": 3
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "49699beb1b2ccdc7",
+   "director_round": 3
   }
  ]
 }

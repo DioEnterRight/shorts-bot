@@ -1,68 +1,37 @@
 {
  "id": "farmer",
  "stage": "final",
- "round": 2,
- "sha": "1b65a43caefb9d5c",
- "verdict": "fix",
+ "round": 3,
+ "sha": "49699beb1b2ccdc7",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Head has an unfilled pale patch at the right side in the 3/4-away pose",
-   "where": "final_scene.jpg, third frame, head right side next to the hat brim",
-   "fix": "Cover the whole head with hair or skin colour at every yaw, then re-render the scene frames."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through.",
-   "where": "final_scene.jpg, third frame (right)",
-   "fix": "Fill the back and side of the head in this 3/4-away pose with black hair or skin. Check that the hair mesh covers the whole rear of the head from every yaw and nothing lets the wall show through."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "e601a577a43f3871",
-  "sight": "9417",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "05f2a28262b0356e",
+  "sight": "9063",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Our farmer matches the pack's line weight, colour and charm. The hat is the strongest part: woven texture, a real cone, a clean outline. The vest, gamcha and dhoti read well in the turnaround. Two things are weaker. (a) The hair is only a thin black wedge on one side of the face in the front and 3/4 views, so 'short black hair' barely reads. (b) The dhoti's green border and pleats are faint compared with the pack's strong patterns (the sweater diamonds, the polka dots). On the dhoti the cream blends into the floor tiles and the green line is thin.",
-   "2": "Yes. At phone size (final_phone.jpg) the hat, brown face, white vest and red-check gamcha read at once. The dhoti is just a cream block there and its green border is lost. The half-lidded eyes and smirk still show on the brown skin.",
-   "3": "One fault. In the third scene frame (about the right third of final_scene.jpg), a pale grey-white crescent sits inside the head outline on the right, beside the hat brim. It is neither skin nor black hair, so it reads as a patch where the head has no colour or hair. The left side of the same head shows black hair, so the two sides don't match. Second thing to check: the legs are barely visible in the scene frames. The shoes sit at the can's base, and in the middle (mid-step) frame the swinging shoe looks detached with no leg line joining it to the dhoti. The turnaround shows thin brown legs, so this may be the brown leg lost against the floor or the can. I could not confirm it, so I list it as a note. No other holes or flicker. The soft swinging shoe in mid-step is allowed."
+   "1": "The farmer matches the pack cast in line weight, outline, flat colour and charm. He is arguably richer than the pack figures: the woven bamboo hat with a crown ring and finial, the ribbed white vest, the red check gamcha, the cream dhoti with green border and pleats, and the stubble all read. Nothing is clearly weaker. A taste-level note: his heavy-lidded face is the same deadpan as the pack's, so it fits. His brown arm lines are thinner than the pack's black limbs, but this stays consistent with the pack style.",
+   "2": "Yes. On the phone strip the hat is read first, then the dark face and the white vest with the red-check band. A farmer in the sun reads in under half a second. The hat is the one strong trait, as the facts say.",
+   "3": "No blocking fault. In the middle scene frame the swinging leg and shoe are soft and the shoe sits off the body, which is allowed mid-step. Nothing else lets the background through. The sun shadow on the vest and the window square are the engine's own. The three scene stills show no flicker, no clipping and no holes. The canister handle sits in the fist in frames 1 and 3. In frame 1 the near shoe is half behind the canister, which is a normal overlap."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "final_scene.jpg, third frame (right)",
-    "what": "Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through.",
-    "fix": "Fill the back and side of the head in this 3/4-away pose with black hair or skin. Check that the hair mesh covers the whole rear of the head from every yaw and nothing lets the wall show through."
+    "severity": "note",
+    "time": "scene frame 1",
+    "what": "The back foot is mostly hidden behind the canister, so it reads as a small stub of shoe.",
+    "fix": "None required. If the owner wants it clearer, turn the stance a little toward the camera."
    },
    {
     "severity": "note",
-    "time": "final_scene.jpg, middle frame",
-    "what": "The swinging shoe looks detached because the leg is hard to see against the can and floor. Check that the leg is attached and drawn.",
-    "fix": "If the leg is missing in the scene render, restore it. If it is there but low-contrast, nudge the leg or outline contrast."
-   },
-   {
-    "severity": "note",
-    "time": "all frames",
-    "what": "The hair reads only as a small black wedge at the temple. The green dhoti border and pleats are faint at phone size.",
-    "fix": "Optional: show more hair at the hairline and sides under the hat, and thicken the dhoti's green border."
+    "time": "turnaround, front and back",
+    "what": "A thin lighter skin strip shows at the vest's left edge at shoulder height, where the arm root meets the vest. It is small and reads as the shoulder.",
+    "fix": "None required."
    }
   ],
-  "fixes": [
-   {
-    "what": "Head has an unfilled pale patch at the right side in the 3/4-away pose",
-    "where": "final_scene.jpg, third frame, head right side next to the hat brim",
-    "fix": "Cover the whole head with hair or skin colour at every yaw, then re-render the scene frames."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through.",
-    "where": "final_scene.jpg, third frame (right)",
-    "fix": "Fill the back and side of the head in this 3/4-away pose with black hair or skin. Check that the hair mesh covers the whole rear of the head from every yaw and nothing lets the wall show through."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -78,6 +47,15 @@
    "fixes": [
     "Eyes hidden under the hat brim at the scene's camera pitch",
     "The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "1b65a43caefb9d5c",
+   "verdict": "fix",
+   "fixes": [
+    "Head has an unfilled pale patch at the right side in the 3/4-away pose",
+    "Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through."
    ]
   }
  ]

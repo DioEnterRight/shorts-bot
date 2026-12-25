@@ -44,7 +44,7 @@ const P = {
   lift: { e: [-.13, .74, .28], th: 128, tl: 12, hip: [-.03, -.03], cr: .93, lean: .16, roll: -.05, open: .1, ff: .125 },
   stride: { e: [-.08, .8, .28], th: 140, tl: 12, hip: [.04, -.02], cr: .9, lean: .18, roll: .02, open: .14, ff: .31 },
   hit: { e: [.27, .79, .27], th: 15, tl: 2, hip: [.13, -.03], cr: .84, lean: .24, roll: .16, open: .32, ff: .31 },
-  thru: { e: [.5, .9, .12], th: -166, tl: -3, hip: [.15, -.02], cr: .92, lean: .06, roll: .06, open: 1, ff: .31 },
+  thru: { e: [.5, .9, .12], th: -166, tl: -3, hip: [.15, -.02], cr: .88, lean: .06, roll: .06, open: 1, ff: .31 },
 };
 const mix = (a, b, u) => typeof a === 'number' ? lerp(a, b, u) : Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : Object.fromEntries(Object.keys(a).map(k => [k, mix(a[k], b[k], u)]));
 const batAt = (F, pos, k) => { const at = q => pos.clone().addScaledVector(F.b, q[0]).addScaledVector(UP, q[1]).addScaledVector(F.o, q[2]), th = k.th * D2, dir = F.b.clone().multiplyScalar(-Math.sin(th)).addScaledVector(UP, -Math.cos(th)).addScaledVector(F.o, Math.tan(k.tl * D2)).normalize();
@@ -61,11 +61,11 @@ export function batting(G, t, K, o = {}) {
   const held = t > K.thru ? Math.sin((t - K.thru) * 2.4) * Math.exp(-(t - K.thru) * 1.5) : 0; k.th += 5 * held; const br = Math.sin(t * 2.6) * .004;
   // the front foot steps toward the bowler while the bat is up: it lands before the bat comes down
   const s0 = K.top + .02, s1 = K.act + .02, sw = clamp((t - s0) / (s1 - s0)), ff = lerp(P.stance.ff, P.hit.ff, ss(sw)), foot = (b, out, yaw, x = {}) => ({ p: pos.clone().addScaledVector(F.b, b).addScaledVector(F.o, out), yaw, ...x });
-  const oy = Math.atan2(F.o.z, F.o.x), turn = a => oy - a, heel = t > K.act ? .1 * ss((t - K.act) / Math.max(.05, K.thru - K.act)) : 0;   // a low heel: higher, the open boot top would face the camera. turn: from the chest side toward the bowler
+  const oy = Math.atan2(F.o.z, F.o.x), turn = a => oy - a, plant = ss(clamp((t - K.top) / (K.hit - K.top)));   // plant: the back foot stays flat and its knee goes over it, so the shin stands in the boot; with the heel up the open boot top faced the camera. turn: from the chest side toward the bowler
   const bat = batAt(F, pos, k), hip = pos.clone().addScaledVector(F.b, k.hip[0]).addScaledVector(F.o, k.hip[1]), yaw = turn(k.open);
   const Fw = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V().crossVectors(UP, Fw);
   let S = { pos: pos.clone(), yaw, hipOff: [hip.clone().sub(pos).dot(Fw), hip.clone().sub(pos).dot(Lv)], crouch: k.cr, bob: br, lean: k.lean, roll: k.roll, spine: .45, head: { yaw: 0, pitch: 0, tilt: 0 },
-    feet: { L: foot(ff, .01, turn(lerp(.3, .75, ss(sw))), { lift: Math.sin(Math.PI * sw) * .05, pole: Fw.clone().multiplyScalar(.5).addScaledVector(F.b, .8) }), R: foot(-.135, 0, turn(.05), { pitch: heel, pole: Fw.clone().addScaledVector(F.b, .3) }) } };
+    feet: { L: foot(ff, .01, turn(lerp(.3, .75, ss(sw))), { lift: Math.sin(Math.PI * sw) * .05, pole: Fw.clone().multiplyScalar(.5).addScaledVector(F.b, .8) }), R: foot(-.135, 0, turn(.05), { pole: Fw.clone().addScaledVector(F.b, .3 - 1.1 * plant) }) } };
   const look = o.look ? V(...(o.look.toArray ? o.look.toArray() : o.look)) : pos.clone().addScaledVector(F.b, 6).addScaledVector(UP, .9).addScaledVector(F.o, .8); S.lookAt = look.toArray(); delete S.head;
   S = gripPair(G, S, bat, { frame: F, pole: o.wild ? POLE : { L: elbowAt('L', i, u), R: elbowAt('R', i, u) }, swap: o.swap });
   const phase = t < K.lift ? 'stance' : t < K.top ? 'backlift' : t < K.act ? 'stride' : t < K.hit ? 'drive' : t < K.thru ? 'follow-through' : 'held';

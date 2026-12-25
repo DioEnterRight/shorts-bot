@@ -6,20 +6,13 @@ const C = { m: '#e6a519', ml: '#f7c64c', md: '#96650a', mi: '#6d4706', k: '#5966
 const HP = Math.PI / 2, PI = Math.PI;
 // a point of the body's own space: lat = towards her left, dep = towards her front (both in body half-widths), v up the torso
 const at = (B, lat, dep, v) => [B.bx(v) + B.W * (lat * B.X(HP) + dep * B.X(0)), v * B.L + B.W * (lat * B.Yb(HP) + dep * B.Yb(0)) * .9];
-const hull = P => { const p = P.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const z of q) { while (h.length > 1 && cr(h[h.length - 2], h[h.length - 1], z) <= 0) h.pop(); h.push(z); } h.pop(); return h; }; return half(p).concat(half(p.slice().reverse())); };
-// the hood lying flat on her back: a collapsed pouch that starts at the collar, in the body's space
-function hood(c, B, under) {
-  const P = []; for (let i = 0; i <= 8; i++) for (let j = 0; j < 14; j++) { const e = -HP + PI * i / 8, a = j / 14 * PI * 2; const low = Math.max(0, -Math.sin(e)); P.push(at(B, (.64 - .1 * low) * Math.cos(e) * Math.sin(a), -.86 + .2 * Math.cos(e) * Math.cos(a), .83 + .15 * Math.sin(e))); }
-  const H = hull(P), path = () => { c.beginPath(); H.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); };
-  const rim = d => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, .64 * u, -1.15 + .22 * u * u, .9 - d * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
-  c.save(); c.lineJoin = 'round'; c.lineCap = 'round'; if (under) c.globalCompositeOperation = 'destination-over';
-  if (under) { path(); c.lineWidth = B.wOut * 1.15; c.strokeStyle = OUT; c.stroke(); rim(.2); c.lineWidth = .016; c.strokeStyle = C.md; c.stroke(); path(); c.fillStyle = C.m; c.fill(); }   // (behind: the stroke first, then the fill goes under it)
-  else {   // a folded pouch that hangs from the collar: closed, its mouth only a dark fold under a rolled rim, two creases below it
-    const fold = (v, dip, w) => { c.beginPath(); for (let i = 0; i <= 12; i++) { const u = -1 + i / 6, q = at(B, w * u, -1.06 + .1 * u * u, v - dip * (1 - u * u)); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } };
-    path(); c.lineWidth = B.wOut * 2; c.strokeStyle = OUT; c.stroke(); path(); c.fillStyle = C.ml; c.fill(); c.save(); path(); c.clip();
-    fold(.93, .07, .6); c.lineWidth = .034; c.strokeStyle = C.mi; c.stroke(); fold(.955, .07, .6); c.lineWidth = .012; c.strokeStyle = C.md; c.stroke();
-    fold(.84, .06, .44); c.lineWidth = .011; c.strokeStyle = C.md; c.stroke(); fold(.77, .04, .28); c.stroke(); c.restore(); }
-  c.restore();
+// the hood lying flat on her back: a folded pouch that hangs from the collar, painted on the body like the costume, so it turns with her and stays inside her outline
+function hood(B) {
+  const w = .98, N = 24, line = (f, k, lw, col) => { const P = []; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; P.push([PI + w * k * u, f(u)]); } B.curve(P, lw, col); };
+  const low = u => .84 - .2 * Math.sqrt(Math.max(0, 1 - u * u)), P = []; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; P.push([PI + w * u, low(u)]); } for (let i = N; i >= 0; i--) P.push([PI + w * (-1 + 2 * i / N), .995]);
+  B.poly(P, C.ml, OUT, .015);
+  line(u => .915 - .05 * (1 - u * u), .97, .026, C.mi); line(u => .94 - .05 * (1 - u * u), .97, .01, C.md);   // the mouth, closed: a dark fold under a rolled rim
+  line(u => .82 - .06 * (1 - u * u), .66, .009, C.md); line(u => .75 - .035 * (1 - u * u), .4, .009, C.md);
 }
 // the braid over her left shoulder: plaits along a line in the body's space, from behind the ear down the front
 const LINE = [[.82, -.2, 1.27], [1.12, .34, 1.1], [1.02, .9, .93], [.76, 1.18, .76], [.62, 1.24, .58], [.54, 1.22, .4]];
@@ -44,7 +37,7 @@ function braid(c, B, front, pick = () => true) {
 }
 let seen = null;
 function hoodieCostume(B) {
-  const c = B.c, behind = B.K(PI) > .3;   // (from the side the hood stays behind the body, also while the walk twists it)
+  const c = B.c;
   B.band(0, 1, C.m);
   B.band(0, .25, C.k); B.vline(0, 0, .25, .012, C.kd); B.vline(PI, 0, .25, .01, C.kd);                                                   // cargo trousers
   for (const sg of [-1, 1]) { const p = sg * 1.02; B.panel(p - .32, p + .32, .03, .165, C.kl); for (const q of [p - .32, p + .32]) B.vline(q, .03, .17, .009, OUT); B.hline(.035, .009, OUT, p - .32, p + .32); B.panel(p - .36, p + .36, .155, .205, C.k); B.hline(.155, .011, OUT, p - .36, p + .36); B.hline(.207, .007, C.kd, p - .36, p + .36); button(B, p, .178, .011); }
@@ -55,9 +48,9 @@ function hoodieCostume(B) {
   area(B, -PI, PI, roll, 1.05, C.ml, 72); edge(B, -PI, PI, roll, .014, OUT, 72); edge(B, -PI, PI, p => roll(p) + .04, .008, C.md, 72);
   B.poly([[-.34, 1], [.34, 1], [0, .86]], C.mi, OUT, .009);
   for (const [sg, len] of [[-1, .6], [1, .64]]) { const pts = [[sg * .13, .85], [sg * .16, .74], [sg * .14, len]]; B.curve(pts, .022, OUT); B.curve(pts, .012, C.w); B.spot(sg * .14, len - .012, q => { q.beginPath(); q.roundRect(-.012, -.028, .024, .032, .006); q.fillStyle = SILV; q.fill(); q.lineWidth = .007; q.strokeStyle = OUT; q.stroke(); }); }
+  hood(B);
   B.spot(-.8, .215, bottle);
-  seen = { m: c.getTransform(), B, behind };
-  if (!behind) { c.restore(); hood(c, B, true); c.save(); B.egg(); c.clip(); }
+  seen = { m: c.getTransform(), B };
 }
 // a steel bottle with a black cap on a loop (metres, y up)
 function bottle(q) {
@@ -86,7 +79,6 @@ const def = {
   },
   extra(Hd) {
     if (!seen) return; const c = Hd.c, B = seen.B; c.save(); c.setTransform(seen.m);
-    if (seen.behind) hood(c, B, false);
     braid(c, B, true); braid(c, B, false); c.restore();
   },
   G: { R: .26, TL: .64, BW: .19, th: .35, sh: .35, ua: .3, fa: .29, shW: .15, shDrop: .16, hipW: .08, foot: .092, handL: .125, handW: .086, cuffL: .075, bootK: 1.2 }, bodyW: 1.52, top: .86, flare: 1.04, arm: [.06, .52, -.77], sp: .98,

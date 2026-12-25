@@ -1,33 +1,33 @@
 {
  "id": "cricket_bat",
  "stage": "mid",
- "round": 3,
- "sha": "1beaf3e13373b475",
+ "round": 4,
+ "sha": "44ef03656af31af4",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Boot cuff shows as a hollow disc when the back foot is lifted",
-   "where": "cricket_batter boot, back foot in the stride and finish poses (about 1.5-1.8 s and 5.0-5.3 s)",
-   "fix": "Fill or close the cuff opening, or change the foot pitch so the opening is not shown. Then re-render rough_views and mid_strip."
+   "what": "Back boot shows an open, empty top and the leg does not enter it",
+   "where": "rough_views.jpg row 1, columns 2 and 3 (the 3/4 stance and contact views)",
+   "fix": "Close or cap the boot top and seat the leg inside it. Keep the back heel low so the opening is not visible."
   },
   {
    "kind": "judge:blocking",
-   "what": "The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part.",
-   "where": "about 1.5-1.8 s and 5.0-5.3 s (back foot lifted onto its toe: rough_views row 1 cols 2-3, row 2 col 3; mid_strip row 3 cols 5-6)",
-   "fix": "Close the boot cuff: fill the opening with the leg or sock colour, or take the leg line into it. Alternatively keep the lifted foot pitched so the cuff opening is not turned toward the camera."
+   "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
+   "where": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
+   "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
   }
  ],
  "answer": {
-  "film_sha": "6fc434856efc4225",
-  "sight": "9671",
+  "film_sha": "1a0809e299aeac85",
+  "sight": "8049",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes on both. In rough_views the boy reads at once as a boy batting: red cap worn back to front, sky-blue tee, navy shorts, stance, backlift and finish. The bat reads as a street-cricket bat: long handle with a red ribbed grip and blue binding, sloping shoulders, flat scuffed face, taped toe, no lettering. Nothing on the bat floats or passes through the body. The one hole-like part is the lifted boot, not the bat. In rough_views row 1 cols 2-3 and row 2 col 3, and in mid_strip row 3 cols 5-6 (about 5.0-5.3 s), the raised back boot shows its cuff opening as a flat grey or dark disc. The leg line ends beside the disc instead of going into it, so it reads as an empty, hollow boot. Minor, not a bat fault: the front view of the finish (rough_views row 3, col 3) puts the bat edge-on in front of the face and hides it.",
-   "2": "Yes. Both fists close round the handle, left hand at the butt end and right hand just below it toward the blade, in the right-hander's order. This holds in the stance, tap, backlift, contact and follow-through crops (g02-g07). In the vertical finish (g08) the hand nearer the blade is the right hand, which is correct. In the carry (g01) the right fist hangs on the handle, with the red grip showing on one side and the blue binding on the other. The hands are black outlined gloves with only slivers of handle showing. Small jagged red grip fragments show at the join between the hands (g02-g04, g07). That is the house outline overlapping the handle, and it still reads as grip.",
-   "3": "Mostly yes. The strip reads as carry (0-1 s), stance, taps, backlift with the bat swung back, stride, a downswing to a ball at about knee height by the bat face (row 3 cols 1-2, about 4.7 s), then the bat sweeping up over the shoulder to a held finish with a grin (row 3 cols 4-6). The ball is met by the face of the blade. I saw no pop and nothing passing through the body. One thing to check, which I am not counting as a fault: in the carry frames (row 1 cols 2-3) the dragging blade sits right beside the boot, and the overlap is hard to read at this size. The boot opening described in answer 1 is the only thing a viewer would read as a mistake."
+   "1": "Yes, it reads at once as a boy batting. The backwards red cap, the blue tee and the stance with the bat in front are clear in all three angles. The bat reads as a cricket bat: long handle with red ribbed grip and blue binding, sloping shoulders, a flat blade with scuffs, and tape at the toe. The finish views show the bat held high with the blade over the cap, and nothing passes through the body. One fault: in rough_views.jpg row 1, columns 2 and 3 (stance and contact, the 3/4 view), the back boot's top is an empty black open tube. The leg line ends beside it and does not go into it, so the boot shows a hole and the leg floats. The other boots are closed. In the front finish view (row 3, col 3) the bat and hands cover the mouth. That is a taste note, not a fault.",
+   "2": "Yes. In every grip crop (g01 to g08) the hands close round the handle with the red grip showing above and below them. The two fists are stacked one above the other and nearly touching (g02, g03, g04, g06). The top hand is the left and the lower is the right, which is correct for a right-hander. At the carry (g01) one fist wraps the handle just above the binding. At the backlift (g05) and the follow-through (g07, g08) both fists stay on the handle without sliding. Nothing sinks into the bat and no air shows between hand and handle.",
+   "3": "Mostly yes. The strip runs in order: carry (frames 1-3), stance and taps with the toe on the ground (4-6), backlift up and back (7-9), downswing (10-11), the face meeting the taped ball at the toe (12-13), a sweep through the body line (14-15) and a high finish over the shoulder (16-18). The ball is met by the blade face and there is no pop or pass-through. Two notes. Contact is very low, with the blade vertical at the front foot, so it reads a little like a block or scoop before the high finish. The ball also vanishes after contact (frame 15) with no flight shown. The boots in this strip are all closed."
   },
   "hands": {
    "g01": "ok",
@@ -42,28 +42,34 @@
   "findings": [
    {
     "severity": "blocking",
-    "time": "about 1.5-1.8 s and 5.0-5.3 s (back foot lifted onto its toe: rough_views row 1 cols 2-3, row 2 col 3; mid_strip row 3 cols 5-6)",
-    "what": "The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part.",
-    "fix": "Close the boot cuff: fill the opening with the leg or sock colour, or take the leg line into it. Alternatively keep the lifted foot pitched so the cuff opening is not turned toward the camera."
+    "time": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
+    "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
+    "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
    },
    {
     "severity": "note",
-    "time": "rough_views row 3 col 3",
-    "what": "In the front view of the finish the bat is edge-on in front of the face. It is a proof angle, not a film shot.",
-    "fix": "None needed. In the film, keep the finish at 3/4 view to the camera."
+    "time": "mid_strip.jpg, frames 12-15",
+    "what": "Contact is at the toe, low by the front foot, with a vertical blade. The ball disappears after contact with no flight.",
+    "fix": "Optional: meet the ball a little further forward and higher on the swing. Show the ball leaving for a few frames."
+   },
+   {
+    "severity": "note",
+    "time": "rough_views.jpg, row 3, column 3 (finish, front view)",
+    "what": "The hands and handle sit over the mouth, so the face is partly hidden. The bat is not clipping.",
+    "fix": "Taste only: turn the finish slightly away from the camera if the face matters."
    }
   ],
   "fixes": [
    {
-    "what": "Boot cuff shows as a hollow disc when the back foot is lifted",
-    "where": "cricket_batter boot, back foot in the stride and finish poses (about 1.5-1.8 s and 5.0-5.3 s)",
-    "fix": "Fill or close the cuff opening, or change the foot pitch so the opening is not shown. Then re-render rough_views and mid_strip."
+    "what": "Back boot shows an open, empty top and the leg does not enter it",
+    "where": "rough_views.jpg row 1, columns 2 and 3 (the 3/4 stance and contact views)",
+    "fix": "Close or cap the boot top and seat the leg inside it. Keep the back heel low so the opening is not visible."
    },
    {
     "kind": "judge:blocking",
-    "what": "The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part.",
-    "where": "about 1.5-1.8 s and 5.0-5.3 s (back foot lifted onto its toe: rough_views row 1 cols 2-3, row 2 col 3; mid_strip row 3 cols 5-6)",
-    "fix": "Close the boot cuff: fill the opening with the leg or sock colour, or take the leg line into it. Alternatively keep the lifted foot pitched so the cuff opening is not turned toward the camera."
+    "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
+    "where": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
+    "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
    }
   ]
  },
@@ -87,6 +93,15 @@
    "sha": "1b7f6a218d96687f",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "1beaf3e13373b475",
+   "verdict": "fix",
+   "fixes": [
+    "Boot cuff shows as a hollow disc when the back foot is lifted",
+    "The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part."
+   ]
   }
  ]
 }

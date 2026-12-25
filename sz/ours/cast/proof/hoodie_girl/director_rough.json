@@ -1,80 +1,97 @@
 {
  "id": "hoodie_girl",
  "stage": "rough",
- "round": 2,
- "sha": "008a4c3eed16ce9c",
+ "round": 3,
+ "sha": "4d342e5b2482d454",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Hood hanging down, back view",
-   "where": "cast/in_hoodie_girl.js, back and side hood geometry",
-   "fix": "Replace the wide open-bowl hood with a folded pouch inside the torso outline, with a fold line. It must not cross the body silhouette."
+   "what": "Hood off-centre and crossing the outline in the back 3/4 view",
+   "where": "cast/in_hoodie_girl.js hood, back and 3/4 yaw",
+   "fix": "Anchor the hood to the neck centre. Keep it inside the body outline at every yaw."
+  },
+  {
+   "kind": "judge",
+   "what": "Stray hood tip and brown thread at the upper-left back",
+   "where": "cast/in_hoodie_girl.js, views 2-3 and the side-walk frames",
+   "fix": "Remove or tuck it so it does not cross the outline."
   },
   {
    "kind": "judge:blocking",
-   "what": "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mouth, not a hood that is down.",
-   "where": "back views (rough_views 4-5; side_by_side 6)",
-   "fix": "Make the hood a folded pouch. Keep it inside the torso outline or just at the shoulder line, as a closed yellow lump with a fold line and a darker inner rim. Attach it at the collar and give it the same outline width as the body."
+   "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+   "where": "back 3/4 view",
+   "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
+   "where": "side, 3/4 and walk views",
+   "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
   }
  ],
  "answer": {
-  "film_sha": "ec6bcb864a840567",
-  "sight": "9952",
+  "film_sha": "12b6c819180b624b",
+  "sight": "8816",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Mostly the same cast. The head, thick ink outline, stick arms and legs, flat colour fills, rounded-trapezoid torso and half-lidded eyes all match the pack. Differences: (a) the hood sticks out beyond the torso outline in the back views, and no pack figure has a part wider than its body; (b) her hair has glossy strand lines, a visible parting and a braid with banding, so it is more detailed than the flat pack hair; (c) the sneakers are bigger and boxier than the small pack boots; (d) her hands are bare skin fists with yellow cuffs, where the pack has dark mitten hands. This is fine, because bare hands suit the brief. The overall shape is the pack's.",
-   "2": "Front: clearly a girl in a mustard hoodie. The white drawstrings, front pocket, olive trousers, laced white sneakers, braid over her left shoulder (picture right) and the studs all read. The bottle on her right hip (picture left) is visible. Side: the braid, bottle and hood bulge read. Back: the braid shows on the picture left, which is her left, so it is correct. The hood is the weak piece. It is drawn as a wide open bowl with a brown inside and a curved rim. It looks like a big smiling mouth or a flared collar, not a hood hanging down. The bottle is hidden from behind, which is acceptable. The cargo flap pockets are only thin lines at the hip and barely read.",
-   "3": "Back views (views 4 and 5 in rough_views, and the 6th figure in the side-by-side): the hood flares wider than the shoulders and crosses the body outline on both sides, so it looks stuck on and floating. In the 3/4 and side views a small yellow hood lump pokes out behind the shoulder and is acceptable. The braid passes behind the torso cleanly in profile. In the walk strip the hood lump stays put. I saw no jump or tear in the hair or the costume.",
-   "4": "Respectful. She is an ordinary college girl of today in casual clothes. There is no caricature, no deity look, no lettering, no brand and no emblem. The skin tone is natural and the expressions are neutral to friendly.",
-   "5": "Mostly yes. The costume stays on the body in all eight frames and the braid swings behind the torso. The feet look planted on the ground shadow. The legs are stick lines, like the pack's, so the knees do not visibly bend forward. In the top row, frames 2 and 4, the rear leg crosses in front of the standing leg like scissors and the foot looks flat. The swinging fist overlaps the bottle in the top row, frame 1, and the bottom row, frame 1. That is acceptable at this scale, but a small outward arm swing would be cleaner."
+   "1": "Mostly the same cast. The round head, thick ink outline, stick arms and legs, flat colour and shaded body match the pack. Three things differ. (a) Her hands are skin-coloured with yellow cuffs, while the pack's hands are dark mittens with coloured cuffs. This reads as a costume choice and is acceptable. (b) Her sneakers are taller and whiter than the pack's small dark boots. (c) She has a heavier hair mass and lashed eyelids. Neither stands out from the cast.",
+   "2": "Yes, she reads as the Delhi college girl. The mustard hoodie, white drawstrings, front pocket, olive cargo trousers, white sneakers with a grey sole, long black braid, steel bottle at the right hip and studs are all there. The front and 3/4 views read best. From the back the hood and the braid on the left of the picture read correctly. The bottle is hidden from the back, which is natural. In the side view the braid sits behind the body and is dark against the dark outline, so it is a little hard to separate.",
+   "3": "Back 3/4 view (4th in rough_views, 5th in side_by_side): the hood is pushed off-centre to the picture-left. It crosses the body outline and reads as a detached yellow bowl or ear-muff beside the neck. In the straight back view it sits centred under the head, so the hood jumps between views. In the 3/4 and side views, and in the top-row walk frames, a small hood tip with a stray thin brown thread sticks out at the upper-left back of the body. The crown has an orange part-line stroke that reads as a stray mark. The braid, the pocket and the trousers stay on the body.",
+   "4": "Respectful. She is an ordinary girl of today with brown skin and small studs. There is no caricature, no deity look, no brand, no lettering and no emblem.",
+   "5": "The feet are planted and the cycle is readable in all eight frames. The legs are thin sticks with only a slight forward bend at the knee, so the knee bend is weak but acceptable. The swinging foot overlaps the planted leg in side-walk frames 2 and 4 and in bottom-row frame 3. This is slightly muddled but reads as a step. The hoodie, braid and bottle stay on the body in all eight. The only exception is the stray hood tip and thread at the upper-left back in the side-walk frames."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "back views (rough_views 4-5; side_by_side 6)",
-    "what": "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mouth, not a hood that is down.",
-    "fix": "Make the hood a folded pouch. Keep it inside the torso outline or just at the shoulder line, as a closed yellow lump with a fold line and a darker inner rim. Attach it at the collar and give it the same outline width as the body."
+    "time": "back 3/4 view",
+    "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+   },
+   {
+    "severity": "blocking",
+    "time": "side, 3/4 and walk views",
+    "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
+    "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
    },
    {
     "severity": "note",
-    "time": "all front views",
-    "what": "The cargo trouser flap pockets are only faint lines at the hip. A viewer on a phone will not read them.",
-    "fix": "Draw one clear flap rectangle with a button dot on each thigh or hip, and keep the olive darker than the hoodie."
+    "time": "back views",
+    "what": "An orange part-line stroke on the crown of the hair reads as a stray colour.",
+    "fix": "Optionally change it to a hair-tone highlight."
    },
    {
     "severity": "note",
-    "time": "walk strip, top row frames 2 and 4",
-    "what": "The legs cross in a scissor shape and the feet are flat, so there is no clear forward knee bend.",
-    "fix": "Add a slight forward knee bend and keep the swing foot from crossing the standing leg."
-   },
-   {
-    "severity": "note",
-    "time": "walk strip, top row 1 and bottom row 1",
-    "what": "The swinging fist overlaps the bottle at the hip.",
-    "fix": "Move the arm swing a little forward or back so the fist passes clear of the bottle."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The sneakers are larger and boxier than the pack's boots. The grey sole is barely visible.",
-    "fix": "Make the sole a visible grey band and trim the shoe size slightly. Optional."
+    "time": "walk",
+    "what": "The knee bend is slight and the swinging foot overlaps the planted leg.",
+    "fix": "Optionally add more knee bend on the swing leg."
    }
   ],
   "fixes": [
    {
-    "what": "Hood hanging down, back view",
-    "where": "cast/in_hoodie_girl.js, back and side hood geometry",
-    "fix": "Replace the wide open-bowl hood with a folded pouch inside the torso outline, with a fold line. It must not cross the body silhouette."
+    "what": "Hood off-centre and crossing the outline in the back 3/4 view",
+    "where": "cast/in_hoodie_girl.js hood, back and 3/4 yaw",
+    "fix": "Anchor the hood to the neck centre. Keep it inside the body outline at every yaw."
+   },
+   {
+    "what": "Stray hood tip and brown thread at the upper-left back",
+    "where": "cast/in_hoodie_girl.js, views 2-3 and the side-walk frames",
+    "fix": "Remove or tuck it so it does not cross the outline."
    },
    {
     "kind": "judge:blocking",
-    "what": "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mouth, not a hood that is down.",
-    "where": "back views (rough_views 4-5; side_by_side 6)",
-    "fix": "Make the hood a folded pouch. Keep it inside the torso outline or just at the shoulder line, as a closed yellow lump with a fold line and a darker inner rim. Attach it at the collar and give it the same outline width as the body."
+    "what": "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "where": "back 3/4 view",
+    "fix": "Keep the hood attached at the back of the neck. Centre it on the spine and clip it inside the silhouette in every yaw, or turn it with the body."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark.",
+    "where": "side, 3/4 and walk views",
+    "fix": "Remove the thread, or make it a proper white drawstring end. Tuck the hood edge inside the outline."
    }
   ]
  },
@@ -97,6 +114,15 @@
     "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
     "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
     "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on h"
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "008a4c3eed16ce9c",
+   "verdict": "fix",
+   "fixes": [
+    "Hood hanging down, back view",
+    "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mout"
    ]
   }
  ]

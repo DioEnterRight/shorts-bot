@@ -25,6 +25,19 @@
    "judge": "claude",
    "sha": "008a4c3eed16ce9c",
    "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "finding: A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4d342e5b2482d454",
+   "director_round": 3
   }
  ]
 }
