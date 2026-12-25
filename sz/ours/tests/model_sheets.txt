@@ -1,0 +1,6 @@
+grocery_hand_truck props/grocery_hand_truck 0 .35 check
+grocery_cheese_wheel props/grocery_cheese_wheel 0 .35 check
+grocery_butter_packs props/grocery_butter_packs 0 .35 check
+grocery_paper_bags props/grocery_paper_bags 0 .35 check
+grocery_tin_ceiling_panel props/grocery_tin_ceiling_panel 0 .35 check
+grocery_a_board props/grocery_a_board 0 .35 check
