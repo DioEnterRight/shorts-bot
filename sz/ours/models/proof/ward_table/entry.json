@@ -1,0 +1,39 @@
+{
+ "id": "ward_table",
+ "what": "Government-hospital ward table: cream painted steel frame, worn teak top in aluminium trim, one sliding drawer with the carrom things (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_table.js",
+ "episode_path": "props/ward_table.js",
+ "demo": "m=props/ward_table",
+ "tags": {
+  "kind": "table",
+  "power": "none",
+  "era": [
+   1970,
+   2015
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "Indian ward table with one drawer, 1990s",
+ "copy_for": "sz/ours/lib/hi/props/ward_table.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_table_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  1.02,
+  0.742,
+  1.1
+ ],
+ "source": "built by sz/ours/blender/ward_table.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_table/",
+ "glb": null,
+ "triangles": 66912,
+ "budget": "Furniture: 150,000 triangles.",
+ "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm."
+}
