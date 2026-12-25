@@ -1,2 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-hfinal python sz/ours/tools/cast_lib.py final hoodie_girl --prop key_ring
+bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet

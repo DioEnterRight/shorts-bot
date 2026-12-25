@@ -152,7 +152,7 @@ def sheet(which: list[str]) -> None:
         shutil.rmtree(crops, ignore_errors=True)
         crops.mkdir(parents=True)
         rows = []
-        for i, (f, (moment, hands)) in enumerate(zip(st, [("carried at the side while walking", "right hand"), ("both hands taking their stance grip", "both hands"), *((m, "both hands") for m in MOMENTS), ("just after the contact", "both hands")], strict=True)):
+        for i, (f, (moment, hands)) in enumerate(zip(st, [(m, h) for _, m, h in sorted([(54 * F, "carried at the side while walking", "right hand"), (72 * F, "both hands taking their stance grip", "both hands"), *((t, m, "both hands") for m, t in MOMENTS.items()), (145 * F, "just after the contact", "both hands")])], strict=True)):   # the stills come in the order of time
             out = tile([[(f, (0, .22, 1, .78), 720)]], crops / f"g{i:02d}.jpg", 90)
             rows.append({"file": out.relative_to(cast_lib.ROOT).as_posix(), "t": float(f.stem[1:]), "prop": "cricket bat", "moment": moment, "hands": f"cricket_batter {hands}"})
         checked = json.loads((PROOF / "bat_check.json").read_text(encoding="utf-8"))
