@@ -1,0 +1,16 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "9ed26fe7ac48a0bb",
+   "director_round": 1
+  }
+ ]
+}
