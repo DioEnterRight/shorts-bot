@@ -33,7 +33,7 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_tea/",
  "glb": null,
- "triangles": 8636,
- "budget": "Held prop: 25,000 triangles.",
+ "triangles": 40400,
+ "budget": "About 40,400 drawn (by arithmetic: mesh pack 8,636; the module adds the shine copy, the tea, the foam and its bubbles). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
  "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm."
 }

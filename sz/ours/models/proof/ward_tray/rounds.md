@@ -27,3 +27,5 @@ The front right of the floor is left clear, 10 cm across (anchors.landing), for 
    Repaired: arms laid one on the other, smooth used steel with fine scratches, blue glass piston, finer cotton with fibres, darker brown glass, wider cameras.
 2. Sheet run 51824311038: opencheck pass, walkcheck pass. Judge (pipeline.judge_quality prop, three stills): ok, ours 4.0 (stills 4.0, 3.9, 4.1), the pack's references 2.92; its furthest measures: design, detail, surface.
    Still weak (seen at full size): the cotton balls are lumpy with stiff hairs, the tray floor is plain.
+
+Triangles: drawn about 42,400 with the module's own parts; over the 25,000 line of a held prop if it is counted as one (entry.json).

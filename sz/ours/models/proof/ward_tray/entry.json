@@ -33,7 +33,7 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_tray/",
  "glb": null,
- "triangles": 24996,
- "budget": "Held prop: 25,000 triangles.",
+ "triangles": 42400,
+ "budget": "About 42,400 drawn (by arithmetic: mesh pack 24,996; the module adds about 15,800 of cotton hairs and 1,600 for the barrel shine). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
  "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own."
 }

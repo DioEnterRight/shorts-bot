@@ -21,3 +21,5 @@ Silhouette: the slight taper and the fluted waist. Richest details: the flutes, 
 1. Sheet run 51823141713: opencheck and walkcheck passed. Seen at full size: glass, flutes, wave and jet read well; the tea looked like orange juice. Repaired: duller milky brown, skin and foam to match, thinner foam line.
 2. Sheet run 51826699773: opencheck pass, walkcheck pass. The tea now measures about #ae7a48 on its lit middle. Judge (pipeline.judge_quality prop, three stills): ok, ours 3.43 (stills 3.3, 4.0, 3.0), the pack's references 3.35; its furthest measures: detail, design, light.
    Still weak: the thinnest pass of the four; the lit side of the glass washes to cream, the thrown beads are plain balls, the last still (rings) is the weakest.
+
+Triangles: drawn about 40,400 with the module's own parts; over the 25,000 line of a held prop if it is counted as one (entry.json).
