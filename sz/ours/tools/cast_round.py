@@ -31,7 +31,7 @@ import cast_lib
 director = cast_lib.director
 HERE = Path(__file__).resolve().parent
 HAND_FILE = "hand_measure.json"
-OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally
+OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (props/<name>.js of the Hindi or the English library): name -> the facts the judge reads literally
     "key_ring": "A bunch of old keys on a steel ring, as a shopkeeper or caretaker in India carries: five keys, each of a different make, and a plain brass tag without lettering. "
                 "The fist closes round the top of the ring, the keys hang under it and swing. Built 1.5x real size.",
     "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its back end, level, hollow, with a folded band. As big as the one the man wears. "
@@ -122,12 +122,12 @@ def fix_rounds(pf: Path) -> int:
 
 
 def prop_module(prop: str) -> Path:
-    """The file a hand prop is built in: cast/in_props.js, or sz/ours/props/<prop>.js (the fixture looks them up in that order)."""
+    """The file a hand prop is built in: cast/in_props.js, or props/<prop>.js of its library (the fixture looks them up in that order)."""
     if prop in cast_lib.PROP_FACTS:
         return cast_lib.CAST / "in_props.js"
-    f = cast_lib.OURS / "props" / f"{prop}.js"
+    f = cast_lib.own_prop(prop)
     if not f.is_file():
-        raise SystemExit(f"{prop}: no such hand prop (neither in cast/in_props.js nor sz/ours/props/{prop}.js)")
+        raise SystemExit(f"{prop}: no such hand prop (neither in cast/in_props.js nor props/{prop}.js of a library)")
     return f
 
 

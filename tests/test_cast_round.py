@@ -32,9 +32,9 @@ def bench(tmp_path, monkeypatch):
     ws, proof, cast = tmp_path / "ws", tmp_path / "proof", tmp_path / "cast"
     fixture = (tmp_path / "film.js",)
     ours = tmp_path / "ours"
-    for d in (ws / "qc", cast, ours / "props", proof / "kurta", proof / "props" / "tiffin"):
+    for d in (ws / "qc", cast, ours / "lib" / "hi" / "props", ours / "lib" / "en" / "props", proof / "kurta", proof / "props" / "tiffin"):
         d.mkdir(parents=True)
-    for f in (cast / "kurta.js", cast / "in_kit.js", cast / "in_props.js", ours / "props" / "br_handlamp.js"):
+    for f in (cast / "kurta.js", cast / "in_kit.js", cast / "in_props.js", ours / "lib" / "en" / "props" / "br_handlamp.js"):
         f.write_text("// a man in a kurta\n", encoding="utf-8")
     fixture[0].write_text(KEYS, encoding="utf-8")
     Image.new("RGB", (8, 8)).save(tmp_path / "pack.jpg")
@@ -171,7 +171,7 @@ def edit(f, **more):
     (lambda b, f: edit(f, prop="kettle"), "measured kurta with kettle"),
     (lambda b, f: edit(f, who="hero"), "measured hero with br_handlamp"),
     (lambda b, f: edit(f, sha="0000"), "is stale"),
-    (lambda b, f: (b["ours"] / "props" / "br_handlamp.js").write_text("// moved bail\n", encoding="utf-8"), "is stale"),
+    (lambda b, f: (b["ours"] / "lib" / "en" / "props" / "br_handlamp.js").write_text("// moved bail\n", encoding="utf-8"), "is stale"),
     (lambda b, f: edit(f, grips=[{"t": 1.1}]), "does not cover"),
     (lambda b, f: b.update(hand_fails=True), "hand measure fails"),
 ])
@@ -193,7 +193,7 @@ def test_prop_judge_needs_a_passing_hand_measure(bench):
 
 
 def test_prop_with_its_own_file(bench, monkeypatch):
-    props, pf = bench["ours"] / "props", bench["proof"] / "props" / "in_bat"
+    props, pf = bench["ours"] / "lib" / "hi" / "props", bench["proof"] / "props" / "in_bat"
     with pytest.raises(SystemExit, match="no facts"):
         cast_round.judge("in_bat", "mid", is_prop=True, claude=judge_says())
     monkeypatch.setitem(cast_round.OWN_PROP_FACTS, "in_bat", "A wooden bat.")
@@ -217,7 +217,7 @@ def test_prop_with_its_own_file(bench, monkeypatch):
 
 
 def test_a_hat_film_stales_its_hat_and_nothing_else(bench, monkeypatch):
-    props, film = bench["ours"] / "props", bench["ours"] / "tests" / "hat_fixture"
+    props, film = bench["ours"] / "lib" / "hi" / "props", bench["ours"] / "tests" / "hat_fixture"
     for d in (film, film / "topi"):
         d.mkdir(parents=True)
         (d / "film.js").write_text(KEYS, encoding="utf-8")

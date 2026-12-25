@@ -52,6 +52,12 @@ QUESTIONS = {
 }
 
 
+def own_prop(name: str) -> Path:
+    """A hand prop with a file of its own: the Hindi library first, then the English one (the lamp). A file that is not there yet is looked for in the Hindi one."""
+    en, hi = (OURS / "lib" / half / "props" / f"{name}.js" for half in ("en", "hi"))
+    return en if en.is_file() and not hi.is_file() else hi
+
+
 def run(*cmd: str, cwd: Path = WS, timeout: int = 1800) -> tuple[int, str]:
     p = subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
     return p.returncode, (p.stdout or "") + (p.stderr or "")
@@ -193,7 +199,7 @@ def grips(cid: str, prop: str, dst: Path) -> bool:
         f = dst / "grips" / Path(g["file"]).name
         shutil.copy2(g["file"], f)
         rows.append({**g, "file": f.relative_to(ROOT).as_posix()})
-    module = OURS / "props" / f"{prop}.js"
+    module = own_prop(prop)
     module = module if module.exists() else CAST / "in_props.js"
     (dst / "grips.json").write_text(json.dumps({"who": cid, "prop": prop, "prop_module": module.relative_to(ROOT).as_posix(), "prop_sha": hashlib.sha256(module.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16],
                                                 "stagecheck_pass": ok, "stagecheck": [ln for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note"))], "grips": rows}, indent=1) + "\n", encoding="utf-8")
