@@ -26,11 +26,11 @@ export async function build(ctx, { scale = 1, turns = 0, open = 0, parent = null
   const like = (base, color, more = {}) => { const m = base.clone(); m.color.set(color); Object.assign(m, more); return m; };
   const age = (m, grime, wear) => { if (m.aged) { const K = m.aged.U.uAgK.value; K.x = grime; K.y = wear; } return m; };
   // the casting: red japan, two coats and varnish; rubbed to the iron where hands and sacks have been
-  const red = age(S.paint('#a81c14', { wear: .2, gloss: .72 }).clone(), .55, .3);
+  const red = age(S.paint('#8c130e', { wear: .3, gloss: .7 }).clone(), .75, .55);
   const gilt = age(like(S.brass, '#e2b65a', { roughness: S.brass.roughness * .8 }), .45, .25);
   const crumbMap = crumbs(), grounds = new THREE.MeshStandardMaterial({ map: crumbMap, bumpMap: crumbMap, bumpScale: 2.2, roughness: .86, metalness: 0, envMapIntensity: .5 });
   const roast = (color, rough) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: .35, clearcoatRoughness: .32, envMapIntensity: .8 });
-  const mats = { red, gilt, brass: S.brass, copper: S.copper, steel: S.steel, oak: S.oak, walnut: S.walnut, pine_raw: S.pine_raw, porcelain: S.enamel_white, slot: S.slot, grounds, bean: roast('#3f2012', .42), bean_light: roast('#5a3019', .46), bean_dark: roast('#23110a', .6) };
+  const mats = { red, gilt, brass: S.brass, copper: S.copper, steel: S.steel, oak: S.oak, walnut: S.walnut, pine_raw: S.pine_raw, porcelain: S.enamel_white, slot: S.slot, grounds, bean: roast('#2a1308', .36), bean_light: roast('#40200e', .4), bean_dark: roast('#190b05', .55) };
   const P = unpack(MESH, mats, inner), node = P.nodes, home = {}; for (const n in node) home[n] = node[n].position.clone();
 
   // ── what moves ──
@@ -45,11 +45,11 @@ export async function build(ctx, { scale = 1, turns = 0, open = 0, parent = null
   add({ name: 'mill wheels', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [1, 0, 0] });
   add({ name: 'grind screw', kind: 'turn', at: 'middle', motion: 'knob', limits: { deg: [0, 360] }, axis: [0, 0, -1] });
   add({ name: 'hopper lid', kind: 'hinge', motion: 'flip', limits: { deg: [0, DIM.LID] }, axis: [-1, 0, 0], outline: [[-.048, .59, -.048], [.048, .59, -.048], [.048, .59, .048], [-.048, .59, .048]].map(V), eye: V([0, .97, .26]), inside: ['beans', 'hopper'] });
-  add({ name: 'mill drawer', kind: 'slide', motion: 'slide', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], outline: [[-.087, .032, .122], [.087, .032, .122], [.087, .098, .122], [-.087, .098, .122]].map(V), eye: V([0, .40, .62]), inside: ['ground coffee', 'drawer box', 'coffee scoop', 'stray beans', 'foot'] });
+  add({ name: 'mill drawer', kind: 'slide', motion: 'slide', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], outline: [[-.087, .033, .122], [.087, .033, .122], [.087, .097, .122], [-.087, .097, .122]].map(V), eye: V([0, .40, .62]), inside: ['ground coffee', 'drawer box', 'coffee scoop', 'stray beans', 'foot'] });
   const ease = t => t * t * (3 - 2 * t), span = (k, a, b) => ease(clamp((k - a) / (b - a)));
   const grind = k => set({ wheels: 3 * span(k, 0, .7), drawer: span(k, .74, 1) });
   const fixed = { drum: 'two iron halves bolted together; the burrs are reached only by taking the mill down', 'drum bolts': 'screwed home', bearings: 'cast with the drum' };
-  const drawn = {};
+  const drawn = { 'drawer lines': 'painted gilt lines' };
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, grind, opens, fixed, drawn,
     sections: [{ name: 'coffee drawer', box: [[-.082, .038, -.078], [.082, .098, .12]].map(V), eye: V([0, .086, .03]), parts: ['ground coffee', 'drawer box', 'drawer front', 'coffee scoop', 'stray beans', 'knob nut', 'foot'] }],
@@ -66,6 +66,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const rest = { open: { 'hopper lid': 0, 'mill drawer': 0 } };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [.74, .72, .98], look: [0, .32, .02], fov: 36, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }, { pos: [-1.16, .56, .46], look: [0, .33, 0], fov: 34, set: rest },
-    { pos: [.14, .99, .46], look: [0, .545, -.02], fov: 34, set: { open: { 'hopper lid': 1, 'mill drawer': 0 } } }, { pos: [.26, .46, .68], look: [0, .10, .13], fov: 34, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }] });
+    { pos: [.84, .76, 1.12], look: [0, .31, .03], fov: 36, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }, { pos: [-1.36, .60, .52], look: [0, .32, 0], fov: 34, set: rest },
+    { pos: [.26, 1.08, .52], look: [0, .575, -.03], fov: 36, set: { open: { 'hopper lid': 1, 'mill drawer': 0 } } }, { pos: [.26, .46, .68], look: [0, .10, .13], fov: 34, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }] });
 }

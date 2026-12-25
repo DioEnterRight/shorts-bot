@@ -18,27 +18,36 @@ const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2]];   // to come: ['co
 
 export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1 } = {}) {
   const K = await kit(ctx, { parent }); await front(ctx, K, { name });
-  const inn = await part('./corner_grocery_inside.js'); if (inn) await inn.inside(ctx, K);
+  const inn = await part('./corner_grocery_inside.js'); const rooms = inn ? await inn.inside(ctx, K) : null;
   // the counter's machines: models of their own, the clerk's side towards -X
   for (const [n, at, ry] of MACHINES) { const m = await part(`./${n}.js`); if (m) K.place(n.replace('_', ' '), await m.build(ctx, {}), at, ry); }
   K.flush();
   const { group, opens, sections, fixed, drawn, state } = K, v = (...a) => new THREE.Vector3(...a);
   const set = p => { K.set(p); return api; };
-  const api = { group, set, opens, sections, fixed, drawn, state, grips: [{ name: 'front door pull', part: 'front door', kind: 'handle', at: [DOOR_W / 2 - .075, F + 1.05, DOOR_Z + .06] }], dims: { W: 2 * (X + WALL), D, H: TOP, floorY: F, ceiling: C, counterY: PLAN.COUNTER.y, door: { w: DOOR_W, h: DOOR_H, z: DOOR_Z } },
-    anchors: { door: v(0, F, DOOR_Z), clerk: v(-2.85, F, -3.1), customer: v(-1.45, F, -3.1), aisle: v(-.9, F, -5), stock: v(-.85, F, -10.4), front: v(0, 0, 2) }, walk: WALK };
-  set({ open: Object.fromEntries(Object.keys(K.movers).map(n => [n, 0])), lights }); return api;
+  const api = { group, set, opens, sections, fixed, drawn, state, room: null, grips: [], dims: { W: 2 * (X + WALL), D, H: TOP, floorY: F, ceiling: C, counterY: PLAN.COUNTER.y, door: { w: DOOR_W, h: DOOR_H, z: DOOR_Z } },
+    anchors: { doorPull: v(DOOR_W / 2 - .075, F + 1.05, DOOR_Z + .06), door: v(0, F, DOOR_Z), clerk: v(-2.85, F, -3.1), customer: v(-1.45, F, -3.1), aisle: v(-.9, F, -5), stock: v(-.85, F, -10.4), front: v(0, 0, 2) }, walk: WALK };
+  set({ open: Object.fromEntries(Object.keys(K.movers).map(n => [n, 0])), lights });
+  // the target's light: room('sales floor' | 'stock room') = low sun through a barred window into that room, the tiles mirror it; room(null) = the street's own light
+  // (made at the first call: its window and leaves outside are no part of the shop, and the stage measures the shop before)
+  if (inn) { let sun = null; api.room = n => { if (n || sun) (sun ??= inn.sunIn(ctx, K))(n || null); rooms.mirror(n === 'sales floor'); }; }
+  return api;
 }
 
 // the full-model walk: from the street under the awning, through the shop, behind the counter, into the stock room. Keys [t, x, y, z, look x, y, z, fov].
 export const WALK = { for: .9, legs: [
-  { name: 'street and counter', keys: [[0, -.2, 1.45, 2.9, -2.7, .6, .9, 44], [1.3, 1.6, 1.6, 4.6, -1.0, 1.6, .4, 50], [2.6, 2.6, 1.75, 5.6, 1.2, 2.3, 0, 50], [3.9, .7, 1.65, 4.2, 0, 1.8, -.6, 52], [5.1, .1, 1.6, 1.0, -.1, 1.45, -2, 58], [6.3, .08, 1.6, -1.6, -1.0, 1.4, -4.2, 62], [7.7, -.75, 1.6, -3.2, -2.3, 1.25, -4.3, 62], [9.1, -1.0, 1.62, -4.9, -2.3, 1.3, -6.1, 60], [10.7, -1.0, 1.62, -5.8, -2.2, 1.3, -6.4, 58]] },
-  { name: 'shelves and refrigerator', keys: [[10.7, 1.4, 1.65, -1.5, 2.7, 1.5, -4.2, 62], [12.5, 1.5, 1.62, -3.2, 3.0, 1.5, -5.0, 64], [14.1, 1.45, 1.6, -4.3, 2.9, 1.3, -6.0, 64], [15.5, 1.42, 1.6, -5.3, 2.9, 1.3, -7.0, 64], [16.9, 1.4, 1.6, -6.3, 2.9, 1.3, -8.0, 64], [18.3, 1.4, 1.6, -7.2, 2.6, 1.3, -8.3, 64]] },
-  { name: 'behind the counter', keys: [[18.3, -2.88, 1.75, -4.5, -2.3, 1.2, -3.2, 60], [19.9, -2.86, 1.62, -3.55, -2.28, 1.25, -3.08, 56], [21.5, -2.84, 1.55, -3.0, -2.25, 1.2, -3.1, 58], [23.1, -2.8, 1.5, -2.2, -2.22, 1.3, -2.95, 58]] },
-  { name: 'stock room', keys: [[23.1, -.85, 1.62, -6.6, -.85, 1.4, -9.2, 58], [24.9, -.85, 1.6, -8.5, -.7, 1.35, -11, 62], [26.3, -.85, 1.6, -9.8, .2, 1.1, -11.6, 66], [27.9, .3, 1.6, -10.4, 2.6, .9, -11.6, 66], [29.7, .5, 1.6, -10.7, 1.9, 1.2, -12.1, 66]] }],
-  at: { 'A-board rear leaf': .1, 'awning arms': 1.9, 'front door': 3.8, 'stock room door': 23.7 } };
+  { name: 'street and counter', keys: [[0, -0.2, 1.45, 2.9, -2.7, 0.6, 0.9, 44], [1.3, -2.4, 1.5, 4.6, -3, 1.9, 0.4, 48], [2.7, -5.2, 1.6, 3, -3.3, 2.5, 0.5, 46], [4.2, -3.2, 1.7, 5.4, -1, 2.4, 0, 50], [5.6, 0.7, 1.65, 4.2, 0, 1.8, -0.6, 52], [6.8, 0.1, 1.6, 1, -0.1, 1.45, -2, 58], [8, 0.08, 1.6, -1.6, -1, 1.4, -4.2, 62], [9.4, -0.75, 1.6, -3.2, -2.3, 1.25, -4.3, 62], [10.8, -1, 1.62, -4.9, -2.3, 1.3, -6.1, 60], [12.4, -1, 1.62, -5.8, -2.2, 1.3, -6.4, 58]] },
+  { name: 'shelves and refrigerator', keys: [[12.4, 1.4, 1.65, -1.5, 2.7, 1.5, -4.2, 62], [14.2, 1.5, 1.62, -3.2, 3, 1.5, -5, 64], [15.8, 1.45, 1.6, -4.3, 2.9, 1.3, -6, 64], [17.2, 1.42, 1.6, -5.3, 2.9, 1.3, -7, 64], [18.6, 1.4, 1.6, -6.3, 2.9, 1.3, -8, 64], [20, 1.4, 1.6, -7.2, 2.6, 1.3, -8.3, 64]] },
+  { name: 'behind the counter', keys: [[20, -2.88, 1.75, -4.3, -2.3, 1.3, -3.2, 60], [21.4, -2.84, 1.72, -3.3, -2.26, 1.42, -3.1, 44], [22.8, -2.72, 1.67, -3.04, -2.27, 1.43, -3.09, 40], [24.4, -2.7, 1.73, -2.9, -2.18, 1.51, -3.08, 40], [26, -2.62, 1.61, -2.54, -2.2, 1.41, -2.94, 44], [27.6, -2.76, 1.55, -2.7, -2.32, 1.27, -2.98, 48], [29.2, -3, 1.61, -2.9, -2.5, 1.15, -3.1, 50]] },
+  { name: 'stock room', keys: [[29.2, -0.85, 1.62, -6.6, -0.85, 1.4, -9.2, 58], [31, -0.85, 1.6, -8.5, -0.7, 1.35, -11, 62], [32.4, -0.85, 1.6, -9.8, 0.2, 1.1, -11.6, 66], [34, 0.3, 1.6, -10.4, 2.6, 0.9, -11.6, 66], [35.8, 0.5, 1.6, -10.7, 1.9, 1.2, -12.1, 66]] }],
+  at: { 'A-board rear leaf': .1, 'awning arms': 2.2, 'front door': 5.5, 'rolling ladder': 12.6, 'amount tablet 1': 22.6, 'amount tablet 2': 22.9, 'amount tablet 3': 23.2, 'amount tablet 4': 23.5, 'register lock': 24.2, 'register crank': 25.6, 'register drawer': 27.7, 'stock room door': 29.8 } };
 
 export async function demo(ctx) {
-  const { stage } = await import('../lib/stage.js'), S = await build(ctx, { parent: ctx.scene }), none = Object.fromEntries(S.opens.map(o => [o.name, 0])), st = o => ({ open: { ...none, 'awning arms': 1, ...o }, lights: 1 });
+  const { stage, treesBehind } = await import('../lib/stage.js'), S = await build(ctx, { parent: ctx.scene }), none = Object.fromEntries(S.opens.map(o => [o.name, 0])), AMOUNT = { 'amount tablet 1': 1, 'amount tablet 2': 1, 'amount tablet 3': 1, 'amount tablet 4': 1 }, st = o => ({ open: { ...none, ...AMOUNT, 'awning arms': 1, ...o }, lights: 1 });
+  // from inside, the shop windows look at soft trees across the street
+  const trees = treesBehind(ctx, { at: [0, 2.6, 8], w: 22, h: 8, ry: PI, bright: 1.5, blur: 4, seed: 6, parent: ctx.scene }); trees.visible = false;
   // the four pictures of the target: outside, inside, the register on its counter, the stock room
-  return stage(ctx, S, { kind: 'street', views: [{ pos: [-7.6, 1.5, 9.4], look: [-1.0, 2.75, -.4], fov: 47, set: st() }, { pos: [.2, 1.6, -2.2], look: [-1.75, 1.6, -7], fov: 62, inside: true, set: st({ 'stock room door': .85 }) }, { pos: [-2.95, 1.8, -4.05], look: [-2.1, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) }, { pos: [-.1, 1.5, -9.35], look: [-.15, 1.2, -12], fov: 58, inside: true, half: 3, set: st() }] });
+  return stage(ctx, S, { kind: 'street', onView: (i, v) => { S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 13.4], look: [-.9, 2.3, -.6], fov: 46, set: st() },
+    { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, set: st({ 'stock room door': .85 }) },
+    { room: 'sales floor', pos: [-2.95, 1.8, -4.05], look: [-2.1, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) },
+    { room: 'stock room', pos: [-.5, 1.5, -9.2], look: [-.42, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }] });
 }
