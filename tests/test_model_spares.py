@@ -25,3 +25,20 @@ def test_each_way_a_thing_is_stuck_in_the_shop_is_named(tmp_path):
     assert "no library model of its own" in says({**SHOP, "items": [{"name": "crate"}]}) and "listed twice" in says({**SHOP, "items": SHOP["items"] + SHOP["items"][:1]})
     assert "does not exist" in says(library=[good[0], {**good[1], "module": "gone.js"}]) and "no demo of its own" in says(library=[good[0], {**good[1], "demo": good[0]["demo"]}])
     assert "no demo of its own" in says(library=[good[0], {**good[1], "demo": SHOP["demo"]}])
+
+
+def test_things_that_name_their_big_model_count_as_listed(tmp_path):
+    (tmp_path / "jar.js").write_text("")
+    jar = {"id": "jar", "type": "sweet jar", "module": "jar.js", "demo": "m=jar", "tags": {"part_of": "shop"}}
+    shop = {"id": "shop", "place": True, "demo": "m=shop"}
+    assert ms.problems(shop, [shop, jar], tmp_path) == [] and "sweet jar" in ms.questions(shop, [shop, jar])[0]
+    assert ms.problems(shop, [shop, {**jar, "tags": {}}], tmp_path)
+    assert ms.problems({**shop, "items": [{"name": "jar", "id": "jar"}]}, [shop, jar], tmp_path) == []       # named in both ways = one thing
+
+
+def test_the_grocery_of_the_library_has_its_things():
+    from pipeline import director
+
+    lib = director.library()
+    shop = next(e for e in lib if e["id"] == "corner_grocery")
+    assert len(ms.things(shop, lib)) > 50 and ms.problems({**shop, "place": True}, lib) == []

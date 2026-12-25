@@ -1435,7 +1435,7 @@ def model_questions(e: dict) -> list[str]:
              "Name every feature that belongs to another type, era or region."),
             f"Does any part float, pass through another part, show a hole or a seam, or look unfinished? Say where. {OPEN_Q}",
             "Is it the right size for what it is (real metres; a held hero prop 1.3-1.5x real size)? Use the figure where one stands beside it.",
-            "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?", *model_keywords.questions(e), *model_spares.questions(e)]      # only the keywords its maker picked
+            "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?", *model_keywords.questions(e), *model_spares.questions(e, library())]      # only the keywords its maker picked
 
 
 # an open frame is not a hole (owner, 16 Dec 2026: grass seen through class40's bogie frame is the other side of the train); a torn solid part is

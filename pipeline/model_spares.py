@@ -17,12 +17,19 @@ def big(entry: dict) -> bool:
     return bool(entry.get("place") or entry.get("big"))
 
 
+def things(entry: dict, library: list[dict] | None = None) -> list:
+    """What it says is in it: its own "items", and every library model that names it in tags.part_of (sz/ours/tools/spares_index.py writes those)."""
+    own = entry.get("items") if isinstance(entry.get("items"), list) else []
+    listed = {i.get("id") for i in own if isinstance(i, dict)}
+    return own + [{"name": x.get("type") or x["id"], "id": x["id"]} for x in library or [] if entry.get("id") and (x.get("tags") or {}).get("part_of") == entry["id"] and x["id"] not in listed]
+
+
 def problems(entry: dict, library: list[dict], root: Path = ROOT) -> list[str]:
     """What keeps the things of a big model from being used alone ([] = fine, or not a big model)."""
     if not big(entry):
         return []
-    items = entry.get("items")
-    if not isinstance(items, list) or not items:
+    items = things(entry, library)
+    if not items:
         return ['no "items": list every loose thing in it with the id of its own library model']
     have, out, seen, demos = {x.get("id"): x for x in library}, [], set(), {}
     for it in items:
@@ -44,10 +51,10 @@ def problems(entry: dict, library: list[dict], root: Path = ROOT) -> list[str]:
     return out
 
 
-def questions(entry: dict) -> list[str]:
+def questions(entry: dict, library: list[dict] | None = None) -> list[str]:
     """For the judge of a big model: is the list complete?"""
     if not big(entry):
         return []
-    names = ", ".join(str(i.get("name")) for i in entry.get("items") or [] if isinstance(i, dict))
+    names = ", ".join(str(i.get("name")) for i in things(entry, library) if isinstance(i, dict))
     return [f"Every loose thing in it must also be a library model of its own. Listed: {names or 'nothing'}. Name each kind of loose thing you see that is not listed (goods, furniture, lamps, tools; "
             "not walls, floors, doors, built-in shelves). None = say none."]
