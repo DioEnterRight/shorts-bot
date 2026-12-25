@@ -4,6 +4,8 @@ import math
 import sys
 from pathlib import Path
 
+import bmesh
+from mathutils import Vector, noise
 import shapes as S
 import ward_parts as P
 import ward2_parts as Q
@@ -17,7 +19,19 @@ RAD = math.pi / 180
 with S.part(name="ward tray", longest=.04):
     roll = [(.0045 - .0046 * math.cos(a * RAD), .0305 + .0046 * math.sin(a * RAD)) for a in (-60, -30, 10, 50, 90, 135, 180)]
     Q.rect_shell(.180, .130, .040, [(.0250, 0), (.0205, .0006), (.0165, .0026), (.0130, .0070), (.0075, .0245), (.0058, .0266), *roll, (.0096, .0284), (.0140, .0110), (.0170, .0062), (.0205, .0041), (.0250, FLOOR)], n=6)
-    P.sweep(Q.rect_loop(.180 - .034, .130 - .034, .020, FLOOR - .0004), .0013, "", "steel", 6, closed=True, step=.025)
+    P.sweep(Q.rect_loop(.180 - .034, .130 - .034, .020, FLOOR - .0009), .0013, "", "steel", 6, closed=True, step=.025)
+
+def tuft(at, r, node, seed, amp=.34, squash=.85):
+    """a soft cotton ball: rounded lobes with creases between them (the wave folded back on itself), smooth all over"""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=4, radius=1)
+    off = Vector((seed * 7.3, seed * 3.1, seed * 5.7))
+    for v in bm.verts:
+        d = v.co.normalized()
+        k = 1 + amp * (abs(noise.noise(d * 2.3 + off)) - .22) + amp * .25 * noise.noise(d * 1.2 + off)
+        v.co = Vector((d.x * r * k, max(d.y * r * k * squash, -.72 * r), d.z * r * k))   # flat where it rests on the dish
+    S._add(S._from_bm(bm), node, "cotton", at=at, angle=80)
+
 
 # ── the kidney dish (lifts off with what is in it) ──
 DISH = (-.060, FLOOR, -.050)
@@ -37,10 +51,11 @@ def kidney(d, y, n=48, a=.080, b=.037, k=.021):
 
 rim = [(.0026 - .0027 * math.cos(a * RAD), .0285 + .0027 * math.sin(a * RAD)) for a in (-45, 0, 45, 90, 135, 180)]
 P.shell([kidney(d, y) for d, y in [(.0140, 0), (.0100, .0008), (.0072, .0032), (.0046, .0090), (.0028, .0240), *rim, (.0062, .0240), (.0078, .0100), (.0105, .0048), (.0140, .0028)]], "kidney dish", "dish")
-for i, (x, z, r, seed) in enumerate(((-.098, -.052, .0128, 3), (-.070, -.060, .0118, 8), (-.076, -.040, .0110, 5))):
-    nd = S.node(f"cotton ball {i + 1}", (x, FLOOR + .0028 + r * .8, z), parent="kidney dish")
-    Q.lump((x, FLOOR + .0028 + r * .8, z), r, nd, "cotton", .26, seed)
-Q.lump((-.040, FLOOR + .0118, -.052), .0112, "cotton ball 2", "cotton", .3, 11)
+for i, (x, z, r, seed) in enumerate(((-.090, -.051, .0128, 3), (-.064, -.055, .0118, 8), (-.077, -.049, .0105, 5))):
+    up = .0150 if i == 2 else 0   # the third lies on the other two: a small heap, clear of the walls
+    nd = S.node(f"cotton ball {i + 1}", (x, FLOOR + .0028 + r * .8 + up, z), parent="kidney dish")
+    tuft((x, FLOOR + .0028 + r * .8 + up, z), r, nd, seed)
+tuft((-.040, FLOOR + .0118, -.051), .0108, "cotton ball 2", 11)
 
 # ── a glass syringe: barrel with a luer nozzle and a finger flange; the plunger draws out ──
 SY, SZ, SX = FLOOR + .0121, .016, -.086
