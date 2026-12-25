@@ -3395,7 +3395,18 @@
    },
    "type": "samosa",
    "copy_for": null,
-   "grips": [],
+   "grips": [
+    {
+     "kind": "round",
+     "name": "middle",
+     "at": [
+      0,
+      0.05,
+      0
+     ],
+     "note": "one hand; taken from the shape, never tried on the hand fixture"
+    }
+   ],
    "poly": 9488,
    "size_m": [
     0.1308,
@@ -3484,7 +3495,18 @@
    },
    "type": "plate of samosas",
    "copy_for": null,
-   "grips": [],
+   "grips": [
+    {
+     "kind": "sides",
+     "name": "rim",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "note": "both hands at the rim; taken from the shape, never tried on the hand fixture"
+    }
+   ],
    "poly": 91792,
    "size_m": [
     0.4854,
@@ -3573,7 +3595,18 @@
    },
    "type": "single note",
    "copy_for": null,
-   "grips": [],
+   "grips": [
+    {
+     "kind": "sides",
+     "name": "short ends",
+     "at": [
+      0,
+      0.01,
+      0
+     ],
+     "note": "both hands at the short ends; taken from the shape, never tried on the hand fixture"
+    }
+   ],
    "poly": 1280,
    "size_m": [
     0.256,
@@ -3676,7 +3709,18 @@
    },
    "type": "stick of chalk",
    "copy_for": null,
-   "grips": [],
+   "grips": [
+    {
+     "kind": "round",
+     "name": "middle",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "note": "one hand; taken from the shape, never tried on the hand fixture"
+    }
+   ],
    "poly": 648,
    "size_m": [
     0.018,
