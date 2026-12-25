@@ -2742,10 +2742,10 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/coffee_mill/",
    "glb": null,
-   "triangles": 53924,
+   "triangles": 45244,
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
-   "poly": 53924,
+   "poly": 45244,
    "grips": []
   },
   {
@@ -7233,8 +7233,8 @@
     0.0795,
     0.88
    ],
-   "poly": 72000,
-   "triangles": 72000,
+   "poly": 78632,
+   "triangles": 78632,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/carrom_board/",
@@ -7246,7 +7246,28 @@
     "white 1..9",
     "black 1..9"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0.742,
+     -0.9
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "office_desk",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t3.00"
+     ]
+    }
+   }
   },
   {
    "id": "carrom_powder",
@@ -7368,7 +7389,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "type": "semi-Fowler ward bed, about 1990 to 2005, back raised by a hand screw crank",
+   "type": "semi-Fowler ward bed of the kind made about 1990 to 2005 and still in use in government wards today, back raised by a hand screw crank",
    "copy_for": "sz/ours/lib/hi/props/ward_bed.js",
    "needs": [
     "sz/ours/lib/hi/props/ward_bed_mesh.js",
@@ -8084,6 +8105,1691 @@
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": null,
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+  },
+  {
+   "id": "ward_tube_light",
+   "what": "tube light on its batten; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_tube_light.js",
+   "episode_path": "props/ward_tube_light.js",
+   "demo": "m=props/ward_tube_light",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "tube light on its batten; it can be lit",
+   "copy_for": "sz/ours/lib/hi/props/ward_tube_light.js",
+   "grips": [],
+   "poly": 1380,
+   "size_m": [
+    1.26,
+    0.072,
+    0.1
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_switchboard",
+   "what": "wooden switchboard with three switches and a socket (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_switchboard.js",
+   "episode_path": "props/ward_switchboard.js",
+   "demo": "m=props/ward_switchboard",
+   "tags": {
+    "kind": "switchboard",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "wooden switchboard with three switches and a socket",
+   "copy_for": "sz/ours/lib/hi/props/ward_switchboard.js",
+   "grips": [],
+   "poly": 2088,
+   "size_m": [
+    0.3,
+    0.22,
+    0.073
+   ],
+   "opens": [
+    "switch 1",
+    "switch 2",
+    "switch 3"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_silence_notice",
+   "what": "framed notice in Hindi and English: silence please (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_silence_notice.js",
+   "episode_path": "props/ward_silence_notice.js",
+   "demo": "m=props/ward_silence_notice",
+   "tags": {
+    "kind": "notice",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "framed notice in Hindi and English: silence please",
+   "copy_for": "sz/ours/lib/hi/props/ward_silence_notice.js",
+   "grips": [],
+   "poly": 1404,
+   "size_m": [
+    0.901,
+    0.635,
+    0.024
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_health_poster",
+   "what": "Hindi health poster: wash your hands (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_health_poster.js",
+   "episode_path": "props/ward_health_poster.js",
+   "demo": "m=props/ward_health_poster",
+   "tags": {
+    "kind": "poster",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "Hindi health poster: wash your hands",
+   "copy_for": "sz/ours/lib/hi/props/ward_health_poster.js",
+   "grips": [],
+   "poly": 12,
+   "size_m": [
+    0.42,
+    0.58,
+    0.004
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_bed_number",
+   "what": "bed number plate (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_bed_number.js",
+   "episode_path": "props/ward_bed_number.js",
+   "demo": "m=props/ward_bed_number",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "bed number plate",
+   "copy_for": "sz/ours/lib/hi/props/ward_bed_number.js",
+   "grips": [],
+   "poly": 12,
+   "size_m": [
+    0.15,
+    0.15,
+    0.004
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_curtain",
+   "what": "faded cotton curtain, gathered (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_curtain.js",
+   "episode_path": "props/ward_curtain.js",
+   "demo": "m=props/ward_curtain",
+   "tags": {
+    "kind": "curtain",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "faded cotton curtain, gathered",
+   "copy_for": "sz/ours/lib/hi/props/ward_curtain.js",
+   "grips": [],
+   "poly": 2520,
+   "size_m": [
+    0.265,
+    1.732,
+    0.096
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_window",
+   "what": "barred window with two glazed leaves that open (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_window.js",
+   "episode_path": "props/ward_window.js",
+   "demo": "m=props/ward_window",
+   "tags": {
+    "kind": "window",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "barred window with two glazed leaves that open",
+   "copy_for": "sz/ours/lib/hi/props/ward_window.js",
+   "grips": [],
+   "poly": 10740,
+   "size_m": [
+    1.25,
+    1.623,
+    0.263
+   ],
+   "opens": [
+    "window 1 leaf left",
+    "window 1 leaf right"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_swing_door",
+   "what": "double ward door with glazed leaves, steel kick plates and fanlight (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_swing_door.js",
+   "episode_path": "props/ward_swing_door.js",
+   "demo": "m=props/ward_swing_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "double ward door with glazed leaves, steel kick plates and fanlight",
+   "copy_for": "sz/ours/lib/hi/props/ward_swing_door.js",
+   "grips": [],
+   "poly": 13956,
+   "size_m": [
+    1.69,
+    2.715,
+    0.167
+   ],
+   "opens": [
+    "ward door far leaf",
+    "ward door near leaf"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_kidney_dish",
+   "what": "steel kidney dish with cotton balls (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_kidney_dish.js",
+   "episode_path": "props/ward_kidney_dish.js",
+   "demo": "m=props/ward_kidney_dish",
+   "tags": {
+    "kind": "kidney dish",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "steel kidney dish with cotton balls",
+   "copy_for": "sz/ours/lib/hi/props/ward_kidney_dish.js",
+   "grips": [],
+   "poly": 22396,
+   "size_m": [
+    0.16,
+    0.034,
+    0.074
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_glass_syringe",
+   "what": "all-glass syringe, 10 ml; the piston slides (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_glass_syringe.js",
+   "episode_path": "props/ward_glass_syringe.js",
+   "demo": "m=props/ward_glass_syringe",
+   "tags": {
+    "kind": "syringe",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "all-glass syringe, 10 ml; the piston slides",
+   "copy_for": "sz/ours/lib/hi/props/ward_glass_syringe.js",
+   "grips": [],
+   "poly": 4312,
+   "size_m": [
+    0.122,
+    0.024,
+    0.024
+   ],
+   "opens": [
+    "syringe plunger"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_artery_forceps",
+   "what": "steel artery forceps that open (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_artery_forceps.js",
+   "episode_path": "props/ward_artery_forceps.js",
+   "demo": "m=props/ward_artery_forceps",
+   "tags": {
+    "kind": "forceps",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "steel artery forceps that open",
+   "copy_for": "sz/ours/lib/hi/props/ward_artery_forceps.js",
+   "grips": [],
+   "poly": 4468,
+   "size_m": [
+    0.15,
+    0.01,
+    0.053
+   ],
+   "opens": [
+    "forceps arm"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_lotion_bottle_1",
+   "what": "small brown lotion bottle with a black cap (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_lotion_bottle_1.js",
+   "episode_path": "props/ward_lotion_bottle_1.js",
+   "demo": "m=props/ward_lotion_bottle_1",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "small brown lotion bottle with a black cap",
+   "copy_for": "sz/ours/lib/hi/props/ward_lotion_bottle_1.js",
+   "grips": [],
+   "poly": 2772,
+   "size_m": [
+    0.037,
+    0.067,
+    0.037
+   ],
+   "opens": [
+    "bottle cap 1"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_lotion_bottle_2",
+   "what": "small brown lotion bottle with a white cap (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_lotion_bottle_2.js",
+   "episode_path": "props/ward_lotion_bottle_2.js",
+   "demo": "m=props/ward_lotion_bottle_2",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "small brown lotion bottle with a white cap",
+   "copy_for": "sz/ours/lib/hi/props/ward_lotion_bottle_2.js",
+   "grips": [],
+   "poly": 2772,
+   "size_m": [
+    0.037,
+    0.067,
+    0.037
+   ],
+   "opens": [
+    "bottle cap 2"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_folded_towel",
+   "what": "three folded hospital towels (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_folded_towel.js",
+   "episode_path": "props/ward_folded_towel.js",
+   "demo": "m=props/ward_folded_towel",
+   "tags": {
+    "kind": "towel",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "three folded hospital towels",
+   "copy_for": "sz/ours/lib/hi/props/ward_folded_towel.js",
+   "grips": [],
+   "poly": 5408,
+   "size_m": [
+    0.216,
+    0.03,
+    0.165
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_steel_tumbler",
+   "what": "steel tumbler (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_steel_tumbler.js",
+   "episode_path": "props/ward_steel_tumbler.js",
+   "demo": "m=props/ward_steel_tumbler",
+   "tags": {
+    "kind": "tumbler",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "steel tumbler",
+   "copy_for": "sz/ours/lib/hi/props/ward_steel_tumbler.js",
+   "grips": [],
+   "poly": 1824,
+   "size_m": [
+    0.068,
+    0.104,
+    0.068
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_thermometer",
+   "what": "clinical glass thermometer (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_thermometer.js",
+   "episode_path": "props/ward_thermometer.js",
+   "demo": "m=props/ward_thermometer",
+   "tags": {
+    "kind": "thermometer",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "clinical glass thermometer",
+   "copy_for": "sz/ours/lib/hi/props/ward_thermometer.js",
+   "grips": [],
+   "poly": 272,
+   "size_m": [
+    0.137,
+    0.01,
+    0.046
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_bandage_roll",
+   "what": "roll of bandage (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_bandage_roll.js",
+   "episode_path": "props/ward_bandage_roll.js",
+   "demo": "m=props/ward_bandage_roll",
+   "tags": {
+    "kind": "bandage",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "roll of bandage",
+   "copy_for": "sz/ours/lib/hi/props/ward_bandage_roll.js",
+   "grips": [],
+   "poly": 576,
+   "size_m": [
+    0.053,
+    0.047,
+    0.053
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_ointment_tin",
+   "what": "blue ointment tin (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_ointment_tin.js",
+   "episode_path": "props/ward_ointment_tin.js",
+   "demo": "m=props/ward_ointment_tin",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "blue ointment tin",
+   "copy_for": "sz/ours/lib/hi/props/ward_ointment_tin.js",
+   "grips": [],
+   "poly": 432,
+   "size_m": [
+    0.064,
+    0.029,
+    0.064
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_tablet_strips",
+   "what": "three strips of tablets (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_tablet_strips.js",
+   "episode_path": "props/ward_tablet_strips.js",
+   "demo": "m=props/ward_tablet_strips",
+   "tags": {
+    "kind": "tablets",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "three strips of tablets",
+   "copy_for": "sz/ours/lib/hi/props/ward_tablet_strips.js",
+   "grips": [],
+   "poly": 2556,
+   "size_m": [
+    0.113,
+    0.016,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_paracetamol",
+   "what": "medicine carton: paracetamol tablets (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_paracetamol.js",
+   "episode_path": "props/ward_carton_paracetamol.js",
+   "demo": "m=props/ward_carton_paracetamol",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: paracetamol tablets",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_paracetamol.js",
+   "grips": [],
+   "poly": 330,
+   "size_m": [
+    0.105,
+    0.15,
+    0.065
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_b_complex",
+   "what": "medicine carton: B-complex (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_b_complex.js",
+   "episode_path": "props/ward_carton_b_complex.js",
+   "demo": "m=props/ward_carton_b_complex",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: B-complex",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_b_complex.js",
+   "grips": [],
+   "poly": 314,
+   "size_m": [
+    0.096,
+    0.12,
+    0.063
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_ors",
+   "what": "medicine carton: rehydration salts (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_ors.js",
+   "episode_path": "props/ward_carton_ors.js",
+   "demo": "m=props/ward_carton_ors",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: rehydration salts",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_ors.js",
+   "grips": [],
+   "poly": 258,
+   "size_m": [
+    0.118,
+    0.045,
+    0.093
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_calcium",
+   "what": "medicine carton: calcium tablets (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_calcium.js",
+   "episode_path": "props/ward_carton_calcium.js",
+   "demo": "m=props/ward_carton_calcium",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: calcium tablets",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_calcium.js",
+   "grips": [],
+   "poly": 198,
+   "size_m": [
+    0.088,
+    0.035,
+    0.08
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_iron",
+   "what": "medicine carton: iron and folic acid (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_iron.js",
+   "episode_path": "props/ward_carton_iron.js",
+   "demo": "m=props/ward_carton_iron",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: iron and folic acid",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_iron.js",
+   "grips": [],
+   "poly": 330,
+   "size_m": [
+    0.109,
+    0.14,
+    0.059
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_antacid",
+   "what": "medicine carton: antacid tablets (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_antacid.js",
+   "episode_path": "props/ward_carton_antacid.js",
+   "demo": "m=props/ward_carton_antacid",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: antacid tablets",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_antacid.js",
+   "grips": [],
+   "poly": 258,
+   "size_m": [
+    0.08,
+    0.1,
+    0.055
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_cotton",
+   "what": "medicine carton: cotton wool (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_cotton.js",
+   "episode_path": "props/ward_carton_cotton.js",
+   "demo": "m=props/ward_carton_cotton",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: cotton wool",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_cotton.js",
+   "grips": [],
+   "poly": 314,
+   "size_m": [
+    0.099,
+    0.11,
+    0.067
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_gauze",
+   "what": "medicine carton: gauze swabs (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_gauze.js",
+   "episode_path": "props/ward_carton_gauze.js",
+   "demo": "m=props/ward_carton_gauze",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: gauze swabs",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_gauze.js",
+   "grips": [],
+   "poly": 254,
+   "size_m": [
+    0.13,
+    0.04,
+    0.094
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_carton_syringes",
+   "what": "medicine carton: syringes (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_carton_syringes.js",
+   "episode_path": "props/ward_carton_syringes.js",
+   "demo": "m=props/ward_carton_syringes",
+   "tags": {
+    "kind": "medicine carton",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "medicine carton: syringes",
+   "copy_for": "sz/ours/lib/hi/props/ward_carton_syringes.js",
+   "grips": [],
+   "poly": 254,
+   "size_m": [
+    0.091,
+    0.038,
+    0.074
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_cough_syrup",
+   "what": "brown medicine bottle: cough syrup (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_cough_syrup.js",
+   "episode_path": "props/ward_cough_syrup.js",
+   "demo": "m=props/ward_cough_syrup",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: cough syrup",
+   "copy_for": "sz/ours/lib/hi/props/ward_cough_syrup.js",
+   "grips": [],
+   "poly": 1228,
+   "size_m": [
+    0.061,
+    0.15,
+    0.061
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_tonic",
+   "what": "brown medicine bottle: tonic (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_tonic.js",
+   "episode_path": "props/ward_tonic.js",
+   "demo": "m=props/ward_tonic",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: tonic",
+   "copy_for": "sz/ours/lib/hi/props/ward_tonic.js",
+   "grips": [],
+   "poly": 1228,
+   "size_m": [
+    0.061,
+    0.15,
+    0.061
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_antacid_gel",
+   "what": "brown medicine bottle: antacid gel (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_antacid_gel.js",
+   "episode_path": "props/ward_antacid_gel.js",
+   "demo": "m=props/ward_antacid_gel",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: antacid gel",
+   "copy_for": "sz/ours/lib/hi/props/ward_antacid_gel.js",
+   "grips": [],
+   "poly": 1100,
+   "size_m": [
+    0.053,
+    0.122,
+    0.053
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_paracetamol_syrup",
+   "what": "brown medicine bottle: paracetamol syrup (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
+   "episode_path": "props/ward_paracetamol_syrup.js",
+   "demo": "m=props/ward_paracetamol_syrup",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: paracetamol syrup",
+   "copy_for": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
+   "grips": [],
+   "poly": 1100,
+   "size_m": [
+    0.053,
+    0.122,
+    0.053
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_linctus",
+   "what": "brown medicine bottle: linctus (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_linctus.js",
+   "episode_path": "props/ward_linctus.js",
+   "demo": "m=props/ward_linctus",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: linctus",
+   "copy_for": "sz/ours/lib/hi/props/ward_linctus.js",
+   "grips": [],
+   "poly": 1228,
+   "size_m": [
+    0.057,
+    0.136,
+    0.057
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_iodine",
+   "what": "brown medicine bottle: iodine (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_iodine.js",
+   "episode_path": "props/ward_iodine.js",
+   "demo": "m=props/ward_iodine",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: iodine",
+   "copy_for": "sz/ours/lib/hi/props/ward_iodine.js",
+   "grips": [],
+   "poly": 996,
+   "size_m": [
+    0.049,
+    0.105,
+    0.049
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_spirit",
+   "what": "brown medicine bottle: spirit (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_spirit.js",
+   "episode_path": "props/ward_spirit.js",
+   "demo": "m=props/ward_spirit",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: spirit",
+   "copy_for": "sz/ours/lib/hi/props/ward_spirit.js",
+   "grips": [],
+   "poly": 996,
+   "size_m": [
+    0.045,
+    0.095,
+    0.045
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_zinc_syrup",
+   "what": "brown medicine bottle: zinc syrup (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
+   "episode_path": "props/ward_zinc_syrup.js",
+   "demo": "m=props/ward_zinc_syrup",
+   "tags": {
+    "kind": "medicine bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "brown medicine bottle: zinc syrup",
+   "copy_for": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
+   "grips": [],
+   "poly": 996,
+   "size_m": [
+    0.045,
+    0.1,
+    0.045
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_score_book",
+   "what": "blue score book for carrom (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_score_book.js",
+   "episode_path": "props/ward_score_book.js",
+   "demo": "m=props/ward_score_book",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "blue score book for carrom",
+   "copy_for": "sz/ours/lib/hi/props/ward_score_book.js",
+   "grips": [],
+   "poly": 506,
+   "size_m": [
+    0.134,
+    0.01,
+    0.167
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_pencil",
+   "what": "pencil (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_pencil.js",
+   "episode_path": "props/ward_pencil.js",
+   "demo": "m=props/ward_pencil",
+   "tags": {
+    "kind": "pencil",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "pencil",
+   "copy_for": "sz/ours/lib/hi/props/ward_pencil.js",
+   "grips": [],
+   "poly": 216,
+   "size_m": [
+    0.159,
+    0.009,
+    0.032
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_chalk",
+   "what": "sticks of chalk (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_chalk.js",
+   "episode_path": "props/ward_chalk.js",
+   "demo": "m=props/ward_chalk",
+   "tags": {
+    "kind": "chalk",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "sticks of chalk",
+   "copy_for": "sz/ours/lib/hi/props/ward_chalk.js",
+   "grips": [],
+   "poly": 192,
+   "size_m": [
+    0.047,
+    0.012,
+    0.031
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_card_pack",
+   "what": "pack of playing cards (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_card_pack.js",
+   "episode_path": "props/ward_card_pack.js",
+   "demo": "m=props/ward_card_pack",
+   "tags": {
+    "kind": "playing cards",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "pack of playing cards",
+   "copy_for": "sz/ours/lib/hi/props/ward_card_pack.js",
+   "grips": [],
+   "poly": 378,
+   "size_m": [
+    0.082,
+    0.021,
+    0.101
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_matchbox",
+   "what": "matchbox (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_matchbox.js",
+   "episode_path": "props/ward_matchbox.js",
+   "demo": "m=props/ward_matchbox",
+   "tags": {
+    "kind": "matchbox",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "matchbox",
+   "copy_for": "sz/ours/lib/hi/props/ward_matchbox.js",
+   "grips": [],
+   "poly": 190,
+   "size_m": [
+    0.065,
+    0.017,
+    0.056
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_chalk_box",
+   "what": "yellow chalk box (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_chalk_box.js",
+   "episode_path": "props/ward_chalk_box.js",
+   "demo": "m=props/ward_chalk_box",
+   "tags": {
+    "kind": "box",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "yellow chalk box",
+   "copy_for": "sz/ours/lib/hi/props/ward_chalk_box.js",
+   "grips": [],
+   "poly": 188,
+   "size_m": [
+    0.08,
+    0.04,
+    0.064
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_wax_tin",
+   "what": "blue tin of wax (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_wax_tin.js",
+   "episode_path": "props/ward_wax_tin.js",
+   "demo": "m=props/ward_wax_tin",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "blue tin of wax",
+   "copy_for": "sz/ours/lib/hi/props/ward_wax_tin.js",
+   "grips": [],
+   "poly": 560,
+   "size_m": [
+    0.063,
+    0.043,
+    0.063
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_ink_bottle",
+   "what": "ink bottle (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_ink_bottle.js",
+   "episode_path": "props/ward_ink_bottle.js",
+   "demo": "m=props/ward_ink_bottle",
+   "tags": {
+    "kind": "ink bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "ink bottle",
+   "copy_for": "sz/ours/lib/hi/props/ward_ink_bottle.js",
+   "grips": [],
+   "poly": 956,
+   "size_m": [
+    0.044,
+    0.053,
+    0.044
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_spare_net",
+   "what": "spare cotton net for a carrom pocket (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_spare_net.js",
+   "episode_path": "props/ward_spare_net.js",
+   "demo": "m=props/ward_spare_net",
+   "tags": {
+    "kind": "net",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "spare cotton net for a carrom pocket",
+   "copy_for": "sz/ours/lib/hi/props/ward_spare_net.js",
+   "grips": [],
+   "poly": 624,
+   "size_m": [
+    0.057,
+    0.013,
+    0.05
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_pillow",
+   "what": "ward pillow with a blue stripe (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_pillow.js",
+   "episode_path": "props/ward_pillow.js",
+   "demo": "m=props/ward_pillow",
+   "tags": {
+    "kind": "pillow",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "ward pillow with a blue stripe",
+   "copy_for": "sz/ours/lib/hi/props/ward_pillow.js",
+   "grips": [],
+   "poly": 4944,
+   "size_m": [
+    0.62,
+    0.124,
+    0.376
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_blanket",
+   "what": "folded red ward blanket (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_blanket.js",
+   "episode_path": "props/ward_blanket.js",
+   "demo": "m=props/ward_blanket",
+   "tags": {
+    "kind": "blanket",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "folded red ward blanket",
+   "copy_for": "sz/ours/lib/hi/props/ward_blanket.js",
+   "grips": [],
+   "poly": 7880,
+   "size_m": [
+    0.72,
+    0.078,
+    0.419
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_mattress",
+   "what": "green ward mattress with piping (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_mattress.js",
+   "episode_path": "props/ward_mattress.js",
+   "demo": "m=props/ward_mattress",
+   "tags": {
+    "kind": "mattress",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "green ward mattress with piping",
+   "copy_for": "sz/ours/lib/hi/props/ward_mattress.js",
+   "grips": [],
+   "poly": 4804,
+   "size_m": [
+    0.861,
+    0.108,
+    1.926
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_chart_board",
+   "what": "temperature chart on a clip board with hooks (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_chart_board.js",
+   "episode_path": "props/ward_chart_board.js",
+   "demo": "m=props/ward_chart_board",
+   "tags": {
+    "kind": "chart",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "temperature chart on a clip board with hooks",
+   "copy_for": "sz/ours/lib/hi/props/ward_chart_board.js",
+   "grips": [],
+   "poly": 3028,
+   "size_m": [
+    0.232,
+    0.376,
+    0.061
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_saline_bottle",
+   "what": "inverted saline bottle on its hanger with the drip chamber (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_saline_bottle.js",
+   "episode_path": "props/ward_saline_bottle.js",
+   "demo": "m=props/ward_saline_bottle",
+   "tags": {
+    "kind": "saline bottle",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "inverted saline bottle on its hanger with the drip chamber",
+   "copy_for": "sz/ours/lib/hi/props/ward_saline_bottle.js",
+   "grips": [],
+   "poly": 4328,
+   "size_m": [
+    0.076,
+    0.355,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_clay_pot",
+   "what": "clay water pot with a brass tap, plate and tumbler on top (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_clay_pot.js",
+   "episode_path": "props/ward_clay_pot.js",
+   "demo": "m=props/ward_clay_pot",
+   "tags": {
+    "kind": "water pot",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "clay water pot with a brass tap, plate and tumbler on top",
+   "copy_for": "sz/ours/lib/hi/props/ward_clay_pot.js",
+   "grips": [],
+   "poly": 12648,
+   "size_m": [
+    0.336,
+    0.425,
+    0.394
+   ],
+   "opens": [
+    "pot lid",
+    "tap key"
+   ],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
+  },
+  {
+   "id": "ward_pot_stand",
+   "what": "iron stand for a water pot (ours, real size)",
+   "module": "sz/ours/lib/hi/props/ward_pot_stand.js",
+   "episode_path": "props/ward_pot_stand.js",
+   "demo": "m=props/ward_pot_stand",
+   "tags": {
+    "kind": "pot stand",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "hospital_ward"
+   },
+   "type": "iron stand for a water pot",
+   "copy_for": "sz/ours/lib/hi/props/ward_pot_stand.js",
+   "grips": [],
+   "poly": 2704,
+   "size_m": [
+    0.34,
+    0.601,
+    0.34
+   ],
+   "opens": [],
+   "source": "a thing of hospital_ward, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/hospital_ward.json",
+   "glb": null
   }
  ]
 }

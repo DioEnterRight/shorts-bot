@@ -396,19 +396,19 @@ with S.part(name="beans", longest=.1):
     beans(spots[1::2], "", "bean_light")
 
 # the lid on its hinge
-HY, HZ = .598, -.097
+HY, HZ = .598, -.0990   # 2 mm behind the lid's rim: the knuckles never touch it
 L = S.node("hopper lid", (0, HY, HZ))
 with S.part(name="hopper lid", longest=.12):
     turned([(0, .6105), (.030, .6080), (.060, .5990), (.078, .5952), (.090, .5950), (.0935, .5975), (.091, .6008), (.081, .6025), (.074, .6070), (.062, .6120), (.040, .6190), (.016, .6230), (0, .6235)], (0, 0, 0), L, "brass", "Y", 96)
     S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 44, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
     turned([(0, .623), (.012, .6235), (.0125, .626), (.0065, .629), (.0060, .633), (.0115, .639), (.0120, .645), (.0075, .650), (0, .652)], (0, 0, 0), L, "brass", "Y", 24)
     S.cyl(.0046, .020, (0, HY, HZ), L, "brass", "X", 16, .0006)
-    S.box(.018, .0026, .016, (0, .5992, -.089), L, "brass", .0006)
+    S.box(.018, .0026, .020, (0, .5992, -.091), L, "brass", .0006)
 with S.part(name="hinge leaf"):
     for sx in (-1, 1):
         S.cyl(.0046, .012, (sx * .0172, HY, HZ), "", "brass", "X", 16, .0006)
-        S.box(.012, .010, .0028, (sx * .0172, .5935, -.0942), "", "brass", .0006)
-        S.box(.012, .0030, .0070, (sx * .0172, .5892, -.0918), "", "brass", .0006)
+        S.box(.012, .010, .0028, (sx * .0172, .5935, HZ), "", "brass", .0006)
+        S.box(.012, .0030, .0121, (sx * .0172, .5892, -.09435), "", "brass", .0006)
     S.cyl(.0020, .052, (0, HY, HZ), "", "steel", "X", 8, .0003)
 
 S.write(OUT / "coffee_mill_mesh.js", longest=.06, reach=.045)
