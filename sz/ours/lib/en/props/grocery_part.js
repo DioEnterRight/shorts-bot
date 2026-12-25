@@ -18,7 +18,7 @@ export const PARTS = {
   ...Object.fromEntries(['red', 'green', 'yellow', 'mixed'].map(c => [`candy_jar_${c}`, { what: `glass jar of ${c} sweets with a lift-off lid`, kind: 'candy jar', make: T => T.jar(c), works: { 'jar lid': { kind: 'push', motion: 'lift', limits: { m: [0, .11] }, axis: [0, 1, 0], seal: ['jar'] } } }])),
   ...Object.fromEntries(['red', 'green'].map(c => [`oil_can_${c}`, { what: `${c} lamp oil can with a screw cap and a bail handle`, kind: 'oil can', make: T => T.can_oil(c), works: { 'oil can cap': { kind: 'turn', at: 'middle', motion: 'screw', limits: { deg: [0, 270] }, axis: [0, 1, 0], seal: ['oil can'] } } }])),
   ...Object.fromEntries(FRUIT.map(f => [f, { what: `one ${fruitName[f]}`, kind: 'food', make: T => T.fruit(f) }])),
-  ...Object.fromEntries(FRUIT.map(f => [`crate_of_${f === 'potato' ? 'potatoes' : f === 'pear' ? 'pears' : f + 's'}`, { what: `slatted wooden crate full of ${f === 'potato' ? 'potatoes' : fruitName[f] + 's'}`, kind: 'crate', make: T => T.crate(.5, .24, .34, { fill: f }) }])),
+  ...Object.fromEntries(FRUIT.map(f => [`crate_of_${f === 'potato' ? 'potatoes' : f === 'pear' ? 'pears' : f + 's'}`, { what: `slatted wooden crate full of ${f === 'potato' ? 'potatoes' : fruitName[f] + 's'}`, kind: 'crate', make: T => T.crate(...(f === 'cabbage' ? [.58, .26, .42] : [.5, .24, .34]), { fill: f }) }])),
   milk_bottle: { what: 'glass milk bottle, full, with a paper cap', kind: 'bottle', make: T => T.bottle_milk() },
   flour_sack: { what: 'linen sack of flour, printed FLOUR', kind: 'sack', make: T => T.sack_flour(1) },
   flour_sacks_on_pallet: { what: 'four flour sacks on a wooden pallet', kind: 'sack', make: T => T.stack_flour(2, 2, 3) },

@@ -1606,7 +1606,7 @@
    "type": "one apple",
    "copy_for": "sz/ours/lib/en/props/grocery_apple.js",
    "grips": [],
-   "poly": 332,
+   "poly": 1900,
    "size_m": [
     0.077,
     0.079,
@@ -1638,7 +1638,7 @@
    "type": "one orange",
    "copy_for": "sz/ours/lib/en/props/grocery_orange.js",
    "grips": [],
-   "poly": 248,
+   "poly": 1496,
    "size_m": [
     0.076,
     0.075,
@@ -1670,7 +1670,7 @@
    "type": "one lemon",
    "copy_for": "sz/ours/lib/en/props/grocery_lemon.js",
    "grips": [],
-   "poly": 288,
+   "poly": 1856,
    "size_m": [
     0.09,
     0.061,
@@ -1702,10 +1702,10 @@
    "type": "one green pepper",
    "copy_for": "sz/ours/lib/en/props/grocery_pepper.js",
    "grips": [],
-   "poly": 524,
+   "poly": 2876,
    "size_m": [
     0.085,
-    0.109,
+    0.11,
     0.085
    ],
    "opens": [],
@@ -1734,11 +1734,11 @@
    "type": "one potato",
    "copy_for": "sz/ours/lib/en/props/grocery_potato.js",
    "grips": [],
-   "poly": 192,
+   "poly": 1280,
    "size_m": [
     0.1,
-    0.067,
-    0.072
+    0.068,
+    0.073
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
@@ -1766,7 +1766,7 @@
    "type": "one onion",
    "copy_for": "sz/ours/lib/en/props/grocery_onion.js",
    "grips": [],
-   "poly": 288,
+   "poly": 1856,
    "size_m": [
     0.075,
     0.086,
@@ -1798,11 +1798,11 @@
    "type": "one pear",
    "copy_for": "sz/ours/lib/en/props/grocery_pear.js",
    "grips": [],
-   "poly": 300,
+   "poly": 1708,
    "size_m": [
-    0.072,
+    0.073,
     0.113,
-    0.072
+    0.073
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
@@ -1830,7 +1830,7 @@
    "type": "one cabbage",
    "copy_for": "sz/ours/lib/en/props/grocery_cabbage.js",
    "grips": [],
-   "poly": 780,
+   "poly": 2140,
    "size_m": [
     0.184,
     0.146,
@@ -2086,11 +2086,11 @@
    "type": "slatted wooden crate full of cabbages",
    "copy_for": "sz/ours/lib/en/props/grocery_crate_of_cabbages.js",
    "grips": [],
-   "poly": 4864,
+   "poly": 8764,
    "size_m": [
-    0.52,
-    0.243,
-    0.397
+    0.6,
+    0.382,
+    0.484
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
@@ -3094,7 +3094,7 @@
    "type": "green enamel cone lamp of the stock room; it can be lit",
    "copy_for": "sz/ours/lib/en/props/grocery_stock_lamp.js",
    "grips": [],
-   "poly": 1098,
+   "poly": 1138,
    "size_m": [
     0.34,
     0.476,

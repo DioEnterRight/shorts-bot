@@ -101,7 +101,7 @@
     0.079,
     0.077
    ],
-   "triangles": 332,
+   "triangles": 1900,
    "opens": [],
    "module": "grocery_apple"
   },
@@ -114,7 +114,7 @@
     0.075,
     0.076
    ],
-   "triangles": 248,
+   "triangles": 1496,
    "opens": [],
    "module": "grocery_orange"
   },
@@ -127,7 +127,7 @@
     0.061,
     0.061
    ],
-   "triangles": 288,
+   "triangles": 1856,
    "opens": [],
    "module": "grocery_lemon"
   },
@@ -137,10 +137,10 @@
    "kind": "food",
    "size_m": [
     0.085,
-    0.109,
+    0.11,
     0.085
    ],
-   "triangles": 524,
+   "triangles": 2876,
    "opens": [],
    "module": "grocery_pepper"
   },
@@ -150,10 +150,10 @@
    "kind": "food",
    "size_m": [
     0.1,
-    0.067,
-    0.072
+    0.068,
+    0.073
    ],
-   "triangles": 192,
+   "triangles": 1280,
    "opens": [],
    "module": "grocery_potato"
   },
@@ -166,7 +166,7 @@
     0.086,
     0.075
    ],
-   "triangles": 288,
+   "triangles": 1856,
    "opens": [],
    "module": "grocery_onion"
   },
@@ -175,11 +175,11 @@
    "what": "one pear",
    "kind": "food",
    "size_m": [
-    0.072,
+    0.073,
     0.113,
-    0.072
+    0.073
    ],
-   "triangles": 300,
+   "triangles": 1708,
    "opens": [],
    "module": "grocery_pear"
   },
@@ -192,7 +192,7 @@
     0.146,
     0.177
    ],
-   "triangles": 780,
+   "triangles": 2140,
    "opens": [],
    "module": "grocery_cabbage"
   },
@@ -292,11 +292,11 @@
    "what": "slatted wooden crate full of cabbages",
    "kind": "crate",
    "size_m": [
-    0.52,
-    0.243,
-    0.397
+    0.6,
+    0.382,
+    0.484
    ],
-   "triangles": 4864,
+   "triangles": 8764,
    "opens": [],
    "module": "grocery_crate_of_cabbages"
   },
@@ -715,7 +715,7 @@
     0.476,
     0.34
    ],
-   "triangles": 1098,
+   "triangles": 1138,
    "opens": [],
    "module": "grocery_stock_lamp"
   },

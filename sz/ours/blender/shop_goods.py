@@ -598,38 +598,51 @@ with S.part(longest=FINE):
 
     def lobes(cnt, a, y0=None):
         return lambda p: Vector((p.x * (1 + a * math.cos(cnt * math.atan2(p.x, p.z)) * (1 if y0 is None else min(1, abs(p.y - y0) * 28))), p.y, p.z * (1 + a * math.cos(cnt * math.atan2(p.x, p.z)) * (1 if y0 is None else min(1, abs(p.y - y0) * 28)))))
-    ball([(0, .005), (.009, .001), (.018, .0015), (.029, .012), (.0365, .028), (.0385, .042), (.036, .055), (.029, .064), (.018, .0675), (.008, .063), (0, .056)], "fr_apple", "fr_apple", bend=lobes(5, .035, .038))
-    S.tube([(0, .055, 0), (.001, .068, .001), (.005, .079, .003)], [.0011, .0011, .0017], "fr_apple", "stem", 6, res=2)
-    ball([(0, .0015), (.012, 0), (.026, .009), (.0355, .024), (.038, .038), (.0355, .053), (.026, .0665), (.012, .0735), (0, .0735)], "fr_orange", "fr_orange")
-    S.lathe([(0, 0), (.003, .0002), (.0028, .0014), (0, .0018)], (0, .0732, 0), "fr_orange", "stem", "Y", 6)
-    turned([(0, -.046), (.0045, -.0445), (.0075, -.039), (.018, -.032), (.0275, -.018), (.0305, 0), (.0275, .018), (.018, .032), (.009, .038), (.006, .043), (0, .0445)], node("fr_lemon"), "fr_lemon", 16, at=(0, .03, 0), rot=[("Z", 86)])
-    ball([(0, .012), (.012, .003), (.022, .002), (.032, .012), (.037, .032), (.0395, .056), (.038, .074), (.03, .084), (.016, .083), (.007, .075), (0, .074)], "fr_pepper", "fr_pepper", 24, bend=lobes(4, .07))
-    S.tube([(0, .073, 0), (0, .088, 0), (.004, .102, .003), (.012, .108, .006)], [.0052, .0038, .0036, .0046], "fr_pepper", "stemgreen", 8, res=2)
-    turned([(0, -.05), (.014, -.047), (.026, -.036), (.034, -.016), (.0345, .008), (.029, .031), (.016, .046), (0, .05)], node("fr_potato"), "fr_potato", 16, at=(0, .033, 0), wobble=.45, rot=[("Z", 88)])
-    ball([(0, .003), (.007, .0005), (.016, .003), (.031, .016), (.0375, .032), (.035, .046), (.022, .0565), (.009, .063), (.005, .072), (.0065, .083), (0, .086)], "fr_onion", "fr_onion", bend=lobes(9, .012))
-    ball([(0, .003), (.012, .0005), (.026, .007), (.0355, .024), (.036, .038), (.029, .056), (.0205, .072), (.0165, .085), (.011, .0925), (0, .092)], "fr_pear", "fr_pear", bend=lambda p: Vector((p.x + .004 * (p.y / .09) ** 2, p.y, p.z)))
-    S.tube([(.004, .09, 0), (.005, .101, .001), (.011, .113, .002)], [.0012, .0012, .0019], "fr_pear", "stem", 6, res=2)
-    n = node("fr_cabbage")
-    turned([(0, .004), (.03, 0), (.058, .022), (.072, .055), (.072, .09), (.056, .122), (.03, .142), (0, .146)], n, "fr_cabbage", 20, wobble=.12)
-    for i in range(9):   # its outer leaves, each lapped over the next
-        a0, lo = i * 2.4, .2 if i < 5 else -.12
-        bm = bmesh.new()
-        lay = bm.loops.layers.uv.new("UVMap")
-        grid = []
-        for j in range(6):
-            t = j / 5
-            row = []
-            for k in range(7):
-                s = k / 6 * 2 - 1
-                e, a = -1.2 + (1.75 + lo) * t + .06 * s * s, a0 + s * (.25 + .55 * math.sin(PI * min(1, t * .8 + .15)))
-                r = .0815 + .0022 * i / 9 + (.016 if i > 4 else .004) * t ** 3 + .003 * math.sin(k * 2.2 + j) * t
-                row.append(bm.verts.new((r * math.cos(e) * math.sin(a), .073 + r * .92 * math.sin(e), r * math.cos(e) * math.cos(a))))
-            grid.append(row)
-        for j in range(5):
-            for k in range(6):
-                f = bm.faces.new([grid[j][k], grid[j][k + 1], grid[j + 1][k + 1], grid[j + 1][k]])
-                for lp, (p, q) in zip(f.loops, ((j, k), (j, k + 1), (j + 1, k + 1), (j + 1, k))):
-                    lp[lay].uv = (q / 6, p / 5)
-        put(bm, n, "leafcabbage", recalc=False)
+
+    def finer(prof):
+        """the same profile with two more rings between each pair (Catmull-Rom): for a fruit seen on its own"""
+        q = []
+        for i in range(len(prof) - 1):
+            p0, p1, p2, p3 = (np.array(prof[max(0, min(len(prof) - 1, j))], float) for j in (i - 1, i, i + 1, i + 2))
+            for t in (0, 1 / 3, 2 / 3):
+                x, y = .5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+                q.append((max(x, .0004) if i + t > 0 else x, y))
+        return [prof[0], *q[1:], prof[-1]]
+    # fr_ = in heaps, one_ = the same fruit on its own, finer
+    for pre, k, sm in (("fr_", 1, list), ("one_", 2, finer)):
+        ball(sm([(0, .005), (.009, .001), (.018, .0015), (.029, .012), (.0365, .028), (.0385, .042), (.036, .055), (.029, .064), (.018, .0675), (.008, .063), (0, .056)]), pre + "apple", "fr_apple", 16 * k, bend=lobes(5, .035, .038))
+        S.tube([(0, .055, 0), (.001, .068, .001), (.005, .079, .003)], [.0011, .0011, .0017], pre + "apple", "stem", 6, res=2)
+        ball(sm([(0, .0015), (.012, 0), (.026, .009), (.0355, .024), (.038, .038), (.0355, .053), (.026, .0665), (.012, .0735), (0, .0735)]), pre + "orange", "fr_orange", 16 * k)
+        S.lathe([(0, 0), (.003, .0002), (.0028, .0014), (0, .0018)], (0, .0732, 0), pre + "orange", "stem", "Y", 6)
+        turned(sm([(0, -.046), (.0045, -.0445), (.0075, -.039), (.018, -.032), (.0275, -.018), (.0305, 0), (.0275, .018), (.018, .032), (.009, .038), (.006, .043), (0, .0445)]), node(pre + "lemon"), "fr_lemon", 16 * k, at=(0, .03, 0), rot=[("Z", 86)])
+        ball(sm([(0, .012), (.012, .003), (.022, .002), (.032, .012), (.037, .032), (.0395, .056), (.038, .074), (.03, .084), (.016, .083), (.007, .075), (0, .074)]), pre + "pepper", "fr_pepper", 24 * k, bend=lobes(4, .07))
+        S.tube([(0, .073, 0), (0, .088, 0), (.004, .102, .003), (.012, .108, .006)], [.0052, .0038, .0036, .0046], pre + "pepper", "stemgreen", 8, res=2)
+        turned(sm([(0, -.05), (.014, -.047), (.026, -.036), (.034, -.016), (.0345, .008), (.029, .031), (.016, .046), (0, .05)]), node(pre + "potato"), "fr_potato", 16 * k, at=(0, .033, 0), wobble=.45, rot=[("Z", 88)])
+        ball(sm([(0, .003), (.007, .0005), (.016, .003), (.031, .016), (.0375, .032), (.035, .046), (.022, .0565), (.009, .063), (.005, .072), (.0065, .083), (0, .086)]), pre + "onion", "fr_onion", 16 * k, bend=lobes(9, .012))
+        ball(sm([(0, .003), (.012, .0005), (.026, .007), (.0355, .024), (.036, .038), (.029, .056), (.0205, .072), (.0165, .085), (.011, .0925), (0, .092)]), pre + "pear", "fr_pear", 16 * k, bend=lambda p: Vector((p.x + .004 * (p.y / .09) ** 2, p.y, p.z)))
+        S.tube([(.004, .09, 0), (.005, .101, .001), (.011, .113, .002)], [.0012, .0012, .0019], pre + "pear", "stem", 6, res=2)
+        n = node(pre + "cabbage")
+        turned(sm([(0, .004), (.03, 0), (.058, .022), (.072, .055), (.072, .09), (.056, .122), (.03, .142), (0, .146)]), n, "fr_cabbage", 20 * k, wobble=.12)
+        for i in range(9):   # its outer leaves, each lapped over the next
+            a0, lo = i * 2.4, .2 if i < 5 else -.12
+            bm = bmesh.new()
+            lay = bm.loops.layers.uv.new("UVMap")
+            grid = []
+            for j in range(6):
+                t = j / 5
+                row = []
+                for k in range(7):
+                    s = k / 6 * 2 - 1
+                    e, a = -1.2 + (1.75 + lo) * t + .06 * s * s, a0 + s * (.25 + .55 * math.sin(PI * min(1, t * .8 + .15)))
+                    r = .0815 + .0022 * i / 9 + (.016 if i > 4 else .004) * t ** 3 + .003 * math.sin(k * 2.2 + j) * t
+                    row.append(bm.verts.new((r * math.cos(e) * math.sin(a), .073 + r * .92 * math.sin(e), r * math.cos(e) * math.cos(a))))
+                grid.append(row)
+            for j in range(5):
+                for k in range(6):
+                    f = bm.faces.new([grid[j][k], grid[j][k + 1], grid[j + 1][k + 1], grid[j + 1][k]])
+                    for lp, (p, q) in zip(f.loops, ((j, k), (j, k + 1), (j + 1, k + 1), (j + 1, k))):
+                        lp[lay].uv = (q / 6, p / 5)
+            put(bm, n, "leafcabbage", recalc=False)
+
 
 S.write(OUT / "shop_goods_mesh.js", longest=.09, reach=.05, rays=12)
