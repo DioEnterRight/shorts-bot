@@ -117,8 +117,8 @@ function prop(name) {
 // the white cotton topi: a boat cap. Long and pointed front and back, a low peak at each end, the band turned up round it with its crease line, the long fold pressed into the top.
 export function topiCap() {
   const R = HEAD, L = .89 * R, W = .52 * R, H0 = .54 * R, BAND = .052, T = .008, CUT = -.875;   // half length, half width, height at the middle: as long as the worn cap is wide
-  const wide = s => W * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(s) / .975, 1.5)), 1.15) + .004, high = s => H0 * (1 + .16 * Math.pow(Math.abs(s), 4)), bandH = s => BAND * (1 + .42 * Math.pow(Math.abs(s), 3));
-  const prof = new THREE.SplineCurve([[1, 0], [1.02, .28], [.95, .57], [.79, .83], [.55, .98], [.3, 1.02], [.1, .99], [0, .93]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const wide = s => W * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(s) / .975, 1.5)), 1.15) + .004, high = s => H0 * (1 + .12 * (1 - s * s) + .17 * Math.pow(Math.abs(s), 4)), bandH = s => BAND * (1 + .42 * Math.pow(Math.abs(s), 3));
+  const prof = new THREE.SplineCurve([[1, 0], [1.02, .28], [.95, .57], [.79, .83], [.55, .97], [.3, 1], [.1, .99], [0, .975]].map(([x, y]) => new THREE.Vector2(x, y)));
   const zAt = (s, y) => s * L * (.9 + .11 * y / H0);
   const xAt = f => { let lo = 0, hi = .6; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (prof.getPoint(m).y < f) lo = m; else hi = m; } return prof.getPoint(lo).x; };   // the wall's half width (share) at height f
   const weave = (base, more) => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d'), r = rnd(11); g.fillStyle = base; g.fillRect(0, 0, 512, 256);
@@ -154,7 +154,7 @@ export function topiCap() {
       for (const [p, s] of pts) { if ((s <= CUT) === mine) run.push(p); else flush(); } flush(); };
     const ring = (c, off) => Array.from({ length: 193 }, (_, i) => [bandAt(i / 192, c, off), sOf(i / 192)]);
     line(ring(1, .0076), .0034, fold); line(ring(0, .0046), .0046, edge);
-    line(Array.from({ length: 65 }, (_, i) => { const s = -.98 + 1.96 * i / 64; return [V(0, .932 * high(s) + .0008, zAt(s, .932 * high(s))), s]; }), .0024, fold);
+    line(Array.from({ length: 65 }, (_, i) => { const s = -.98 + 1.96 * i / 64; return [V(0, .977 * high(s) + .0012, zAt(s, .977 * high(s))), s]; }), .0026, fold);
   }
   H.dims = { length: 2 * L, width: 2 * W, height: H0, cut: CUT };
   return H;
@@ -251,7 +251,7 @@ export async function demo(ctx) {
 // from under it (the hollow), and from the side
 function demoLevel(ctx, R6, who, on, bare, exOf) {
   const a = R6.make(ctx, on), b = R6.make(ctx, bare), held = who === 'farmer' ? heldFarmer() : heldTopi(), lone = who === 'farmer' ? farmerHat() : topiCap(); ctx.scene.add(held.group, lone.group);
-  const G = b.G, yaw = who === 'farmer' ? PI / 2 : 0, side = who === 'farmer' ? -.2 : .2, xa = who === 'farmer' ? .55 : -.55, pos = [.02, 0, 0], at = gripAt(who, R6, G, pos, yaw), d = who === 'farmer' ? 4.2 : 2.2;   // the field hat: seen from the front, held out clear of the body; the topi: from the side, its boat profile
+  const G = b.G, yaw = who === 'farmer' ? PI / 2 : 0, side = who === 'farmer' ? -.2 : .2, xa = who === 'farmer' ? .88 : -.8, pos = [.02, 0, 0], at = gripAt(who, R6, G, pos, yaw), d = who === 'farmer' ? 4.2 : 2.2;   // the field hat: seen from the front, held out clear of the body; the topi: from the side, its boat profile
   held.group.position.copy(at); if (who !== 'farmer') held.group.position.z -= .015; else held.group.position.y -= .015; held.group.rotation.y = PI / 2 - yaw;
   const rest = { L: { a: [.04, .4, -.8] }, R: { a: [.04, .4, -.8] } };
   const pose = (p, def, at0, yaw0, t, hands) => ({ ...R6.stand(p.G, at0, yaw0, t, { seed: 2 }), hands, E: R6.expr(exOf(def, 'smile', R6.EX)) });
@@ -260,7 +260,7 @@ function demoLevel(ctx, R6, who, on, bare, exOf) {
     a.draw(two ? pose(a, on, [xa, 0, 0], PI / 2, t, rest) : { on: false }, { t });
     b.draw(two ? pose(b, bare, pos, yaw, t, { L: rest.L, R: hatHand(who, at, yaw) }) : { on: false }, { t });
     held.group.visible = two; lone.group.visible = !two;
-    if (k === 0) ctx.setCam([who === 'farmer' ? -.15 : .05, 1.75, 8.8], [who === 'farmer' ? -.15 : .05, .9, 0], 24); else if (k === 1) ctx.setCam([at.x + side, at.y + .7, at.z + 2.6], [at.x + side, at.y - .08, at.z], 24);
+    if (k === 0) ctx.setCam([0, 1.85, who === 'farmer' ? 11.8 : 10.8], [0, .9, 0], 24); else if (k === 1) ctx.setCam([at.x + side, at.y + .7, at.z + 2.6], [at.x + side, at.y - .08, at.z], 24);
     else { lone.group.position.set(0, .6, 0); lone.group.rotation.set(0, k === 4 ? PI / 2 : .7, 0); if (k === 3) lone.group.rotation.set(-2.25, .5, 0, 'YXZ'); lone.group.updateMatrixWorld(true);
       const m = new THREE.Box3().setFromObject(lone.group).getCenter(V()); ctx.setCam([m.x, m.y + d * (k === 4 ? .08 : .34), m.z + d], [m.x, m.y, m.z], 24); }
     ctx.setFocus(4, { max: 0 }); } };
