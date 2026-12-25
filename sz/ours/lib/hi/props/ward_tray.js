@@ -32,23 +32,35 @@ function scale_() {
 }
 function fibres() { const t = painted(256, 256, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2600; i++) { const x = R() * w, y = R() * h, a = R() * 6.3, l = 4 + R() * 16; c.strokeStyle = R() < .5 ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.28)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * .5 * Math.cos(a + .7), y + l * .5 * Math.sin(a + .7), x + l * Math.cos(a), y + l * Math.sin(a)); c.stroke(); } }, [3, 2]); t.colorSpace = THREE.NoColorSpace; return t; }
 
+// fine short scratches from years of boiling and scouring, as a height picture (12 cm a repeat)
+function scratches() { const t = painted(512, 512, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { const x = R() * w, y = R() * h, a = R() * 6.3, l = 3 + R() * R() * 34; c.strokeStyle = R() < .55 ? `rgba(225,225,225,${.2 + R() * .45})` : `rgba(40,40,40,${.2 + R() * .45})`; c.lineWidth = .7 + R() * .8; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * .5 * Math.cos(a + .3), y + l * .5 * Math.sin(a + .3), x + l * Math.cos(a), y + l * Math.sin(a)); c.stroke(); }
+  for (let i = 0; i < 26; i++) { const x = R() * w, y = R() * h, r = 14 + R() * 60, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .5 ? '150,150,150' : '105,105,105'},.5)`); g.addColorStop(1, 'rgba(128,128,128,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); } }, [8.3, 8.3]); t.colorSpace = THREE.NoColorSpace; return t; }
+
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(), inner = new THREE.Group(); group.name = 'ward tray'; inner.name = 'ward tray'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const glass = (color, opacity, rough, o = {}) => new THREE.MeshPhysicalMaterial({ color, transparent: true, opacity, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.7, depthWrite: false, ...o });
-  const fz = fibres();
+  const fz = fibres(), nicks = scratches(), used = o => own(S.steel, { normalMap: null, roughnessMap: null, bumpMap: nicks, bumpScale: .22, envMapIntensity: 1.05, age: { uAgK: [.30, .22, .55, 1] }, ...o });
   const mats = {
-    steel: own(S.steel, { color: '#ccd0d2', roughness: .27, envMapIntensity: 1.2, age: { uAgK: [.35, .30, .7, 1] } }),
-    dish: own(S.steel, { color: '#dfe2e3', roughness: .20, envMapIntensity: 1.25, age: { uAgK: [.30, .25, .8, 1] } }),
-    nickel: own(S.nickel, { color: '#c6c5c0', roughness: .22, envMapIntensity: 1.2 }),
+    // used stainless: S.steel without its long brush streaks, only fine short scratches
+    steel: used({ color: '#c2c7ca', roughness: .40, metalness: .84 }), dish: used({ color: '#cdd3d6', roughness: .34, metalness: .82 }), nickel: used({ color: '#c6cbce', roughness: .30, metalness: .88 }),
     slot: S.slot,
-    glass: glass('#d9ecee', .24, .03), ground: glass('#eef3f2', .62, .42, { clearcoat: .4, depthWrite: true }),
-    glass_brown: glass('#8a3d0a', .74, .06, { depthWrite: true }),
-    medicine: new THREE.MeshPhysicalMaterial({ color: '#2b0f04', roughness: .16, clearcoat: 1 }),
+    // the old all-glass syringe: a clear barrel and a blue glass piston
+    glass: glass('#d4e8ec', .16, .03), ground: glass('#5d86bd', .58, .22, { depthWrite: true }),
+    glass_brown: glass('#3f1b05', .86, .06, { depthWrite: true }),
+    medicine: new THREE.MeshPhysicalMaterial({ color: '#160802', roughness: .16, clearcoat: 1 }),
     cotton: new THREE.MeshPhysicalMaterial({ color: '#f4f1e9', roughness: .96, sheen: 1, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: .8, bumpMap: fz, bumpScale: 1.6, envMapIntensity: .8 }),
     cap_black: own(S.enamel_black, { roughness: .34 }), cap_white: own(S.enamel_white, { color: '#e8e4d8', roughness: .34 }),
   };
   const P = unpack(MESH, mats, inner), node = P.nodes;
+  // the shine of the barrel: reflections only, added on top
+  const barrel = node['glass syringe'].children.find(m => m.isMesh && m.material === mats.glass);
+  if (barrel) { const g = new THREE.Mesh(barrel.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .08, clearcoat: 1, envMapIntensity: 2.0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'barrel shine'; g.renderOrder = 3; node['glass syringe'].add(g); }
+  // the cotton's loose fibres: hundreds of fine curled hairs standing off each ball
+  { const hair = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(.35, .6, 0), new THREE.Vector3(.15, 1, .35)), 4, .022, 3), m = new THREE.MeshStandardMaterial({ color: '#f6f4ee', roughness: 1, emissive: '#3a3832' }), R = Lt.rng(19), up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), M4 = new THREE.Matrix4();
+    for (const i of [1, 2, 3]) { const ball = node[`cotton ball ${i}`], src = ball.children.find(c => c.isMesh), p = src.geometry.attributes.position, n = src.geometry.attributes.normal, H = new THREE.InstancedMesh(hair, m, 220);
+      for (let k = 0; k < 220; k++) { const v = Math.floor(R() * p.count), at = new THREE.Vector3().fromBufferAttribute(p, v), nr = new THREE.Vector3().fromBufferAttribute(n, v).normalize(), L = .0020 + R() * .0035; q.setFromUnitVectors(up, nr); q2.setFromAxisAngle(nr, R() * 6.3); q.premultiply(q2); M4.compose(at.addScaledVector(nr, -.0004), q, new THREE.Vector3(L, L, L)); H.setMatrixAt(k, M4); }
+      H.name = 'cotton fibres'; H.computeBoundingSphere(); H.computeBoundingBox(); ball.add(H); } }
   // ── print: two labels and the syringe's scale ──
   const paper = (map, o = {}) => new THREE.MeshPhysicalMaterial({ map, roughness: .66, clearcoat: .15, ...o });
   [['TINCTURE IODINE', 'I.P.  2 % w/v', '#8a2b1c'], ['GENTIAN VIOLET', 'PAINT I.P.  0.5 %', '#4a2a6e']].forEach(([n, l, b], i) => {
@@ -90,7 +102,7 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const rest = { 'kidney dish': 0, 'syringe plunger': 0, 'forceps arm': 0, 'bottle cap 1': 0, 'bottle cap 2': 0 };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [.10, .44, .46], look: [0, .012, .004], fov: 32, set: { open: rest } },
-    { pos: [-.17, .21, .24], look: [-.052, .012, .016], fov: 30, set: { open: { ...rest, 'syringe plunger': 1, 'forceps arm': 1 } } },
-    { pos: [.27, .20, .25], look: [.035, .030, -.035], fov: 33, set: { open: { ...rest, 'kidney dish': .55, 'bottle cap 2': 1 } } }] });
+    { pos: [.30, 1.02, .78], look: [0, .012, .004], fov: 34, set: { open: rest } },
+    { pos: [-.22, .42, .40], look: [-.055, .012, .022], fov: 34, set: { open: { ...rest, 'syringe plunger': 1, 'forceps arm': 1 } } },
+    { pos: [-.36, .50, .62], look: [0, .040, -.030], fov: 36, set: { open: { ...rest, 'kidney dish': .55, 'bottle cap 2': 1 } } }] });
 }

@@ -22,7 +22,7 @@ const label = () => painted(1024, 512, (c, w, h) => {
   for (let i = 0; i <= 20; i++) { const y = 100 + i * 18; c.fillStyle = '#17222c'; c.fillRect(30, y, i % 5 ? 26 : 46, 3); if (!(i % 5)) { c.font = '600 24px Arial'; c.textAlign = 'left'; c.fillText(String(500 - i * 25), 84, y + 8); } }
 });
 
-export async function build(ctx, { scale = 1, level = .7, parent = null } = {}) {
+export async function build(ctx, { scale = 1, level = .82, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward drip'; const inner = new THREE.Group(); inner.name = 'ward drip'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.85, .9, .7, 1] } });
@@ -36,10 +36,11 @@ export async function build(ctx, { scale = 1, level = .7, parent = null } = {}) 
   const lathe = (pts, mat, name, x = DIM.BX, seg = 48) => { const m = new THREE.Mesh(new THREE.LatheGeometry(pts.map(([y, r]) => new THREE.Vector2(r, y)), seg), mat); m.name = name; m.position.x = x; m.renderOrder = 2; m.receiveShadow = true; hang.add(m); return m; };
   lathe([[1.372, .0128], [1.386, .0150], [1.404, .0355], [1.418, .0372], [1.530, .0372], [1.546, .0330], [1.555, .0200], [1.557, .0001]], clear(.20), 'saline bottle');
   for (const y of [1.452, 1.500]) lathe([[y - .002, .0372], [y, .0381], [y + .002, .0372]], clear(.35), 'saline bottle');
-  const tag = new THREE.Mesh(new THREE.CylinderGeometry(.0377, .0377, .084, 40, 1, true, -1.75, 3.5), new THREE.MeshPhysicalMaterial({ map: label(), roughness: .5, clearcoat: .25 }));
-  tag.name = 'bottle label'; tag.position.set(DIM.BX, 1.474, 0); tag.castShadow = tag.receiveShadow = true; hang.add(tag);
-  const water = new THREE.MeshPhysicalMaterial({ color: '#b9dbe4', roughness: .04, clearcoat: 1, envMapIntensity: 1.5, transparent: true, opacity: .42, depthWrite: false }); ctx.keepAlpha(water);
+  const tag = new THREE.Mesh(new THREE.CylinderGeometry(.0377, .0377, .074, 40, 1, true, -1.45, 3.5), new THREE.MeshPhysicalMaterial({ map: label(), roughness: .5, clearcoat: .25 }));
+  tag.name = 'bottle label'; tag.position.set(DIM.BX, 1.464, 0); tag.castShadow = tag.receiveShadow = true; hang.add(tag);
+  const water = new THREE.MeshPhysicalMaterial({ color: '#8fc6dc', roughness: .04, clearcoat: 1, envMapIntensity: 1.6, transparent: true, opacity: .58, depthWrite: false }); ctx.keepAlpha(water);
   const saline = lathe([[1.374, .001], [1.375, .001]], water, 'saline');
+  const meniscus = new THREE.Mesh(new THREE.TorusGeometry(.0343, .0009, 8, 48), new THREE.MeshPhysicalMaterial({ color: '#f2fbff', roughness: .1, clearcoat: 1, emissive: '#6d8d99', emissiveIntensity: .35 })); meniscus.name = 'saline surface'; meniscus.rotation.x = Math.PI / 2; meniscus.position.x = DIM.BX; hang.add(meniscus);
   lathe([[1.270, .0118], [1.318, .0118]], clear(.22), 'drip chamber');
   lathe([[1.2701, .0001], [1.2702, .0110], [1.287, .0110], [1.2871, .0001]], water, 'chamber pool');
   lathe([[1.316, .0014], [1.318, .0014]], nylon, 'drip nozzle');
@@ -51,7 +52,7 @@ export async function build(ctx, { scale = 1, level = .7, parent = null } = {}) 
   const st = { level: -1, height: 0, clamp: 0, knob: 0, open: {} }, opens = [], clamp = v => Math.max(0, Math.min(1, v));
   const fill = k => { const top = 1.374 + .171 * clamp(k), pts = [new THREE.Vector2(.0001, 1.3745)]; let r = INNER[0][1];
     for (let i = 0; i < INNER.length; i++) { const [y, q] = INNER[i]; if (y <= top) { pts.push(new THREE.Vector2(q, Math.max(y, 1.375))); r = q; } else { const [a, p] = INNER[i - 1] || INNER[0]; r = p + (q - p) * (top - a) / (y - a); break; } }
-    pts.push(new THREE.Vector2(r, top), new THREE.Vector2(.0001, top)); saline.geometry.dispose(); saline.geometry = new THREE.LatheGeometry(pts, 48); saline.visible = k > .01; };
+    pts.push(new THREE.Vector2(r, top), new THREE.Vector2(.0001, top)); saline.geometry.dispose(); saline.geometry = new THREE.LatheGeometry(pts, 48); saline.visible = meniscus.visible = k > .01; meniscus.position.y = top; meniscus.scale.setScalar(r / .0345); };
   const pose = () => { const o = st.open;
     pole.position.y = home + DIM.RISE * clamp(o['drip pole'] ?? st.height);
     node['clamp roller'].position.y = rollerHome - .026 * clamp(o['clamp roller'] ?? st.clamp);
@@ -74,7 +75,7 @@ export async function build(ctx, { scale = 1, level = .7, parent = null } = {}) 
 
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  const rest = { level: .7, open: { 'drip pole': 0 } };
+  const rest = { level: .82, open: { 'drip pole': 0 } };
   return stage(ctx, K, { kind: 'floor', views: [
     { pos: [1.6, 1.45, 2.75], look: [0, .84, 0], fov: 38, set: rest }, { pos: [.36, 1.52, .54], look: [.06, 1.40, 0], fov: 32, set: rest }, { pos: [.34, 1.14, .42], look: [.07, 1.05, 0], fov: 30, set: rest }, { pos: [.82, .55, .95], look: [0, .11, 0], fov: 34, set: rest }] });
 }
