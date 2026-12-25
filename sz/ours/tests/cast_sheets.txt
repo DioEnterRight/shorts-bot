@@ -1,2 +1,4 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-all-banian_uncle python sz/ours/tools/cast_lib.py rough banian_uncle; python sz/ours/tools/cast_round.py measure banian_uncle --prop br_handlamp; python sz/ours/tools/cast_lib.py mid banian_uncle
+all-hoodie_girl python sz/ours/tools/cast_lib.py rough hoodie_girl; python sz/ours/tools/cast_round.py measure hoodie_girl --prop br_handlamp; python sz/ours/tools/cast_lib.py mid hoodie_girl
+all-farmer python sz/ours/tools/cast_lib.py rough farmer; python sz/ours/tools/cast_round.py measure farmer --prop br_handlamp; python sz/ours/tools/cast_lib.py mid farmer
+mid-kurta python sz/ours/tools/cast_round.py measure kurta --prop tiffin; python sz/ours/tools/cast_lib.py mid kurta --prop tiffin
