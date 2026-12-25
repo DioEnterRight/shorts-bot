@@ -10188,12 +10188,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261225-014954-hi-exam-kit-table-outside-board",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-25T03:21+05:30",
       "slot": "2026-12-25 14:24",
       "ig_media_id": "18180817945458201",
       "ig_link": "https://www.instagram.com/reel/DhXZgwNBzVX/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "MNA9z720WoU",
+      "yt_state": "posted",
+      "published_at": "2026-12-25T15:00+05:30"
     },
     {
       "id": "20261225-032430-en-sears-money-back-guarantee",

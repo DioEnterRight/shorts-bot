@@ -1669,6 +1669,12 @@
       "video_id": "l1SfFVQsk58",
       "local_id": "20261225-083231-en-why-money-isn-t-made-of-pape",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-25T09:30:54+00:00",
+      "video_id": "MNA9z720WoU",
+      "local_id": "20261225-014954-hi-exam-kit-table-outside-board",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2727,6 +2733,10 @@
     {
       "ts": "2026-12-25T07:07:24+00:00",
       "local_id": "20261225-083231-en-why-money-isn-t-made-of-pape"
+    },
+    {
+      "ts": "2026-12-25T09:30:54+00:00",
+      "local_id": "20261225-014954-hi-exam-kit-table-outside-board"
     }
   ],
   "attempts": [
@@ -4049,6 +4059,11 @@
       "ts": "2026-12-25T07:07:24+00:00",
       "local_id": "20261225-083231-en-why-money-isn-t-made-of-pape",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-25T09:30:54+00:00",
+      "local_id": "20261225-014954-hi-exam-kit-table-outside-board",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4343,5 +4358,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T09:18:55+00:00"
+  "last_reconcile": "2026-12-25T09:30:54+00:00"
 }
