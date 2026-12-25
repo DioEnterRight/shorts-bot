@@ -1,5 +1,5 @@
 {
- "head": "347bf76fe8b282d985e5a93353c10ee4f2e9a737",
+ "head": "4c025202d2661ec7a98587d19d58eb9e3728b819",
  "parity": {
   "models": {
    "en": 47,
@@ -1808,25 +1808,25 @@
   },
   {
    "file": "sz/ours/models/INDEX.json",
-   "line": 1006,
+   "line": 2413,
    "text": "\"module\": \"sz/ours/props/gpo_mailbag.js\",",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/models/INDEX.json",
-   "line": 1020,
+   "line": 2427,
    "text": "\"copy_for\": \"sz/ours/props/gpo_mailbag.js\",",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/models/INDEX.json",
-   "line": 1097,
+   "line": 2504,
    "text": "\"module\": \"sz/ours/props/br_handlamp.js\",",
    "how": "rewrite"
   },
   {
    "file": "sz/ours/models/INDEX.json",
-   "line": 1111,
+   "line": 2518,
    "text": "\"copy_for\": \"sz/ours/props/br_handlamp.js\",",
    "how": "rewrite"
   },
@@ -1886,7 +1886,7 @@
   },
   {
    "file": "sz/ours/tests/door_test/film.js",
-   "line": 27,
+   "line": 28,
    "text": "const X0 = 263.4, f = line.frame(X0), C = await (await import('./props/class40.js')).build(ctx, { parent: ctx.scene }); ",
    "how": "kept: comment, or a hash-bound file whose imports are episode-relative"
   },

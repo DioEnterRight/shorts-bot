@@ -285,3 +285,14 @@ def test_climb_release_frames_are_required_visible_and_bound_to_review(tmp_path,
     (d / "t04.30.jpg").write_bytes(b"")
     assert "door:release" in {f["kind"] for f in director.door_pass("box", "rough")["fixes"]}
     assert len(packets) == 2
+
+
+def test_every_camera_of_a_grip_is_an_answer_of_its_own(monkeypatch):
+    """Four cameras each had a "g02": one word of the judge covered four pictures."""
+    seen = {}
+    monkeypatch.setattr(director, "judge", lambda pk, *a, **k: seen.update(pk) or {"verdict": "fix", "judge": "none", "fixes": []})
+    monkeypatch.setattr(director, "dress", lambda pk, out: pk)   # it would draw a sight image and a grip sheet into the proof
+    monkeypatch.setattr(director.Path, "write_text", lambda *a, **k: 0)
+    director.model_pass("class40", claude=None, free=None)
+    ids = [g["id"] for g in seen["grips"]]
+    assert len(ids) > 8 and len(ids) == len(set(ids))

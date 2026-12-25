@@ -4,6 +4,7 @@
 //   ?part=bag: the mail bag's label is lifted and its mouth opens, the packets inside. ?part=class40walk: the whole engine, room by room, every part at work (lib/walk.js). Judged at rough, mid and final by pipeline/director.py door (sz/ours/MODEL_STANDARD.md section 7).
 // ?bad=railgap (class40): every grip 9 cm beside its rail: tools/stagecheck.mjs must fail 'rail-grip'. ?bad=shut: the door stays shut: it must fail 'through'.
 // ?cam=side | back | high (class40): the same climb from three fixed cameras, for the grip crops from three angles.
+import { gripCam, GRIP_CUTS } from './grip_cams.js';
 import * as THREE from 'three';
 import * as L from './core/layout.js';
 import { place, seg, ss } from './core/cam.js';
@@ -67,13 +68,13 @@ async function class40(ctx, bad) {
     { const w = ss(u), F = V(Math.cos(S0.yaw), 0, Math.sin(S0.yaw)); S.feet = Object.fromEntries(['L', 'R'].map(k => { const f = S.feet[k], q = f.p.isVector3 ? f.p.clone() : V(...f.p); return [k, { ...f, p: q.addScaledVector(F, -.16 * w).addScaledVector(V(0, 1, 0), .043 * w), pitch: (f.pitch || 0) * (1 - w) + .19 * w }]; })); }
     const g = ss(seg(t, T3 - .1, T3 + .5)); if (g > 0) S = A.over(S, { hands: { R: { mix: [null, onKnob, g] } } }); return lap(S, t); };
   // the camera (model frame): from the wide three-quarter to the open doorway, in one move
-  const fixed = { side: [9.6, 2.0, 4.2, 6.6, 1.95, 1.1, 40], back: [6.6, 2.3, 5.2, 6.6, 2.0, 1.2, 40], high: [5.0, 4.4, 4.3, 6.6, 1.9, 1.1, 40] }[ctx.Q.get('cam')];
+  const fixed = ['side', 'back', 'high'].find(k => k === ctx.Q.get('cam'));   // grip_cams.js
   // in front of him while he takes the rails and the pull (both fists clear of his head), round behind him as the door swings in, up to the open doorway looking in
   const mv = path([[0, 9.2, 1.9, 8.4, 6.9, 1.5, .7, 39], [1.3, 7.5, 1.85, 6.3, 6.7, 1.3, 1.2, 41], [2.3, 7.9, 1.95, 5.2, 6.62, 1.6, 1.2, 42], [3.3, 6.9, 2.0, 4.8, 6.6, 2.05, 1.1, 41], [4.6, 6.2, 2.7, 4.0, 6.66, 2.3, .7, 41], [6.4, 6.12, 2.85, 2.9, 6.98, 2.32, -.1, 47], [8.6, 6.36, 2.72, 1.0, 7.3, 2.1, -.55, 58]]);
-  const camAt = t => { const c = fixed ? [fixed[0] + t * .01, ...fixed.slice(1)] : mv(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
+  const camAt = t => { const c = fixed ? gripCam(fixed, t) : mv(t); return [...W(V(c[0], c[1], c[2])).toArray(), ...W(V(c[3], c[4], c[5])).toArray(), c[6]]; };
   // the fixed cameras show one side each: there only the touch is measured, the moving camera must show every grip
   const holds = [...B.holds, { who: m.def.name, hand: 'R', part: 'power lever 1', t0: T3 + .5, t1: 8.6 }], off = bad === 'railgap' ? .09 : 0;
-  return { dur: 8.6, camAt, cuts: [], noDof: [], railGrips: holds.map(h => ({ ...h, seen: !fixed })), model: C,
+  return { dur: 8.6, camAt, cuts: fixed ? GRIP_CUTS : [], noDof: [], railGrips: holds.map(h => ({ ...h, seen: !fixed })), model: C,
     staging: { establish: 1.5, air: [{ who: m.def.name, t0: 0, t1: 9, why: 'climbs the cab steps by the grab rails, then sits at the desk' }] },
     subjects: t => { const J = m.J; return J ? [{ name: 'the driver\'s mate', head: J.Hc, feet: J.pos, key: J.paR }] : []; },
     update(ts, tc) { const t = tc, c = camAt(ts); place(ctx, c); if (MD) MD.update(t);
