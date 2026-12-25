@@ -39,8 +39,8 @@ function scratches() { const t = painted(512, 512, (c, w, h, R) => { c.fillStyle
 // what boiling and scouring leave on a tray: pale water marks, dull patches, fine scratches that show in the reflections only (tone = the colour's picture, else the roughness's)
 function usedFloor(tone) { const t = painted(1024, 1024, (c, w, h, R) => { c.fillStyle = tone ? '#f0f0f0' : '#8c8c8c'; c.fillRect(0, 0, w, h);
     const spots = (n, draw) => { for (let i = 0; i < n; i++) { const x = R() * w, y = R() * h, r = R(); for (const dx of [0, w, -w]) for (const dy of [0, h, -h]) draw(x + dx, y + dy, r); } };
-    spots(60, (x, y, q) => { const r = 24 + q * 120, g = c.createRadialGradient(x, y, 0, x, y, r), col = q < .5 ? (tone ? '146,134,112' : '238,238,238') : (tone ? '255,255,255' : '60,60,60'); g.addColorStop(0, `rgba(${col},${tone ? .34 : .7})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); });
-    spots(70, (x, y, q) => { const r = 4 + q * q * 20; c.strokeStyle = tone ? 'rgba(255,255,255,.7)' : 'rgba(230,230,230,.6)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, r, 0, 7); c.stroke(); if (tone) { c.fillStyle = 'rgba(150,140,120,.16)'; c.fill(); } });
+    spots(60, (x, y, q) => { const r = 24 + q * 120, g = c.createRadialGradient(x, y, 0, x, y, r), col = q < .5 ? (tone ? '146,134,112' : '238,238,238') : (tone ? '255,255,255' : '60,60,60'); g.addColorStop(0, `rgba(${col},${tone ? .24 : .7})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); });
+    spots(46, (x, y, q) => { const r = 9 + q * 34; c.strokeStyle = tone ? 'rgba(255,255,255,.55)' : 'rgba(230,230,230,.5)'; c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, r, q * 23, q * 23 + 1.2 + (q * 7 % 1) * 2.8); c.stroke(); });
     if (!tone) spots(900, (x, y, q) => { const a = .35 + (q - .5) * .7, l = 8 + q * 46; c.strokeStyle = q < .5 ? 'rgba(40,40,40,.45)' : 'rgba(220,220,220,.45)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + l * Math.cos(a), y + l * Math.sin(a)); c.stroke(); }); }, [4.2, 4.2]);
   if (!tone) t.colorSpace = THREE.NoColorSpace; return t; }
 
