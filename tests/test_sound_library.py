@@ -225,3 +225,33 @@ def test_missing_cues_create_reusable_auditions(tmp_path, catalogue):
     assert all(not t["verdict"]["ok"] for t in json.loads(manifest.read_text())["takes"])
     (manifest.parent / "take-0.wav").write_bytes(b"corrupt")
     assert sl.cue_sheet(tmp_path, catalogue)[0]["audition"] != first[0]["audition"]
+
+
+def test_listening_survives_a_header_that_promises_too_much(monkeypatch):
+    """A damaged or variable-rate MP3 can claim twice its length: the middle part is then empty (crashed five music units)."""
+    from contextlib import contextmanager
+    import numpy as np
+    from pipeline import sound_judge
+    from tools.sounds.embed import Encoder
+
+    class File:
+        samplerate, frames, at = 48000, 48000 * 100, 0
+
+        def seek(self, n):
+            self.at = n
+
+        def read(self, n, **_):
+            return np.ones((max(0, min(n, 48000 * 30 - self.at)), 2), "float32")
+
+    @contextmanager
+    def opened(_):
+        yield File()
+
+    enc = object.__new__(Encoder)
+    seen = []
+    enc.extractor = lambda windows, **_: seen.append([len(w) for w in windows]) or {"n": len(windows)}
+    enc.model = type("M", (), {"get_audio_features": None})()
+    enc._encode = lambda fn, inputs: np.ones((inputs["n"], 4), "float32")
+    monkeypatch.setattr(sound_judge, "_open", opened)
+    assert enc.audio(["a.mp3", "b.mp3"]).shape == (2, 4)
+    assert seen == [[480000, 480000]]

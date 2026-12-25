@@ -43,6 +43,10 @@ class Encoder:
                 for start in sorted({0, max(0, (f.frames - size) // 2)}):
                     f.seek(start)
                     samples = f.read(size, dtype="float32", always_2d=True).mean(axis=1)
+                    if not len(samples):       # an MP3 header can promise more than the file holds: no middle part there
+                        if start:
+                            continue
+                        raise ValueError("Empty sound")
                     windows.append(resample_poly(samples, 48000, f.samplerate)[:480000])
         features = self.extractor(windows, sampling_rate=48000, return_tensors="pt", truncation="rand_trunc")
         vectors = np.add.reduceat(self._encode(self.model.get_audio_features, features), starts, axis=0)
