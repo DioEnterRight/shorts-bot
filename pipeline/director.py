@@ -1327,6 +1327,11 @@ def model_rows(mid: str) -> list[dict]:
     t = e.get("tags") or {}
     add("tags", all(t.get(k) not in (None, "", []) for k in ("kind", "power", "era", "region", "scale")), str(t))
     add("source", bool(e.get("source")) and bool(e.get("licence")), f"{e.get('source')} / {e.get('licence')}")
+    from pipeline import model_spares
+
+    if model_spares.big(e):
+        stuck = model_spares.problems(e, library())
+        add("items", not stuck, "; ".join(stuck[:12]) or f"all {len(e['items'])} things in it are library models of their own")
     rd = rounds_of(mid)
     good = []
     for n, txt in sorted(rd.items()):
@@ -1354,7 +1359,7 @@ def model_rows(mid: str) -> list[dict]:
 
 
 def model_questions(e: dict) -> list[str]:
-    from pipeline import model_keywords
+    from pipeline import model_keywords, model_spares
 
     t = e.get("tags") or {}
     era = t.get("era") or ["?", "?"]
@@ -1362,7 +1367,7 @@ def model_questions(e: dict) -> list[str]:
              "Name every feature that belongs to another type, era or region."),
             "Does any part float, pass through another part, show a hole or a seam, or look unfinished? Say where.",
             "Is it the right size for what it is (real metres; a held hero prop 1.3-1.5x real size)? Use the figure where one stands beside it.",
-            "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?", *model_keywords.questions(e)]      # only the keywords its maker picked
+            "Does it sit in the look_pack's world (clean PBR, bevelled edges that catch the light, readable shapes, not a stack of raw primitives)?", *model_keywords.questions(e), *model_spares.questions(e)]      # only the keywords its maker picked
 
 
 def model_pass(mid: str, claude=ask_claude, free=ask_free, quality=None) -> dict:
