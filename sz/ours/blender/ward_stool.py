@@ -14,7 +14,7 @@ for i in range(4):
     a = tau * i / 4 + math.pi / 4
     c, s = math.cos(a), math.sin(a)
     with S.part(name="legs", longest=9):
-        P.sweep(P.path([(c * .026, .342, s * .026), (c * .085, .354, s * .085), (c * .132, .298, s * .132), (c * .205, .022, s * .205)], .05, 9), .0128, "", "leg", 20, uv="strip", step=.08)
+        P.sweep(P.path([(c * .019, .3408, s * .019), (c * .085, .354, s * .085), (c * .132, .298, s * .132), (c * .205, .022, s * .205)], .05, 9), .0128, "", "leg", 20, uv="strip", step=.08)
     with S.part(name="shoes"):
         S.lathe([(0, 0), (.0170, 0), (.0195, .005), (.0172, .026), (.0150, .032), (0, .032)], (c * .2065, 0, s * .2065), "", "rubber", "Y", 24)
     with S.part(name="leg joints"):
@@ -29,20 +29,18 @@ H = S.node("screw column", (0, .35, 0), alone=True)
 with S.part(name="spindle"):
     P.sweep([(0, .112, 0), (0, .412, 0)], .0128, H, "steel", 20)
     for start in (0, math.pi):   # a two-start right-hand thread, lead 12 mm as the module turns it
-        P.sweep([(.0139 * math.cos(tau * i / 8 + start), .130 + .0015 * i, -.0139 * math.sin(tau * i / 8 + start)) for i in range(int(.25 / .0015))], .0018, H, "steel", 4)
+        P.sweep([(.0139 * math.cos(tau * i / 24 + start), .130 + .0005 * i, -.0139 * math.sin(tau * i / 24 + start)) for i in range(int(.25 / .0005))], .0018, H, "steel", 5)
     S.lathe([(0, .098), (.017, .098), (.019, .104), (.017, .118), (0, .118)], (0, 0, 0), H, "steel", "Y", 24)
 
 T = S.node("seat", (0, .420, 0), H)
 with S.part(name="seat plate", longest=.05):
-    S.lathe([(0, .406), (.020, .406), (.062, .412), (.064, .418), (0, .418)], (0, 0, 0), T, "steel", "Y", 40)
+    S.lathe([(0, .406), (.056, .406), (.062, .412), (.064, .418), (0, .418)], (0, 0, 0), T, "steel", "Y", 40)
     for i in range(4):
         a = tau * i / 4 + .3
-        P.screw((.047 * math.cos(a), .4095, .047 * math.sin(a)), .006, T, "steel", "-Y", turn=40 * i)
+        S.lathe([(0, .4018), (.0042, .4018), (.0056, .4028), (.0058, .4062), (0, .4062)], (.047 * math.cos(a), 0, .047 * math.sin(a)), T, "steel", "Y", 6)   # a bolt head
 with S.part(name="seat pan", longest=.045):
-    S.lathe([(0, .416), (.120, .416), (.152, .420), (.163, .428), (.167, .440), (.165, .4475), (.158, .4495), (.152, .445), (.146, .4415), (.135, .4425), (.060, .4395), (0, .4385)], (0, 0, 0), T, "seat", "Y", 72)
+    S.lathe([(0, .416), (.120, .416), (.152, .420), (.163, .428), (.167, .440), (.165, .4475), (.158, .4495), (.152, .445), (.146, .4415), (.135, .4425), (.115, .4417), (.0995, .4411), (.0970, .4421), (.0945, .4409), (.0920, .4420), (.0895, .4407), (.075, .4401), (.060, .4395), (.030, .4389), (0, .4385)], (0, 0, 0), T, "seat", "Y", 72)
     P.sweep([(.1635 * math.cos(tau * i / 72), .4438, .1635 * math.sin(tau * i / 72)) for i in range(72)], .0062, T, "seat", 10, closed=True)
-    for r in (.092, .097):
-        P.sweep([(r * math.cos(tau * i / 56), .4408, r * math.sin(tau * i / 56)) for i in range(56)], .0011, T, "seat", 5, closed=True)
 
 P.bounds()
 S.write(OUT / "ward_stool_mesh.js", longest=.08, reach=.035, rays=12)

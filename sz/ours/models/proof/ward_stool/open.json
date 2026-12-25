@@ -1,0 +1,120 @@
+{
+ "id": "ward_stool",
+ "module_sha": "5dc325512c2915e2",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "seat",
+   "part": "seat swivel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "seat height",
+   "part": "screw column",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "2 openings: seat, seat height"
+  },
+  {
+   "opening": "seat",
+   "rule": "part",
+   "ok": true,
+   "detail": "'seat swivel' is a group of its own"
+  },
+  {
+   "opening": "seat",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 17.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "seat",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "seat",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "seat",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "499 points move clear of every fixed part"
+  },
+  {
+   "opening": "seat height",
+   "rule": "part",
+   "ok": true,
+   "detail": "'screw column' is a group of its own"
+  },
+  {
+   "opening": "seat height",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "seat height",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 120.0 mm"
+  },
+  {
+   "opening": "seat height",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 12.0 cm, the real part 12.0 cm (source A)"
+  },
+  {
+   "opening": "seat height",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "499 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing of the hospital ward: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}
