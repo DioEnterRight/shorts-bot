@@ -62,7 +62,7 @@ export async function build(ctx, { scale = 1, load = 0, open = 0, parent = null 
   const V = p => p.map(v => v * scale), add = o => opens.push({ part: o.name, source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
   add({ name: 'scale pan', kind: 'push', motion: 'push', limits: { m: [0, DIM.SINK * scale] }, axis: [0, -1, 0], linked: ['scale pointer', 'works beam'] });
   for (let i = 1; i <= 4; i++) add({ name: `levelling foot ${i}`, kind: 'turn', at: 'middle', motion: 'knob', limits: { deg: [0, 360] }, axis: [0, 1, 0] });
-  add({ name: 'rear door', kind: 'hinge', motion: 'flip', limits: { deg: [0, DIM.DOOR] }, axis: [-1, 0, 0], outline: [[-.135, .046, -.113], [.060, .046, -.113], [.060, .084, -.113], [-.135, .084, -.113]].map(V), eye: V([-.0375, .17, -.46]), inside: ['beam', 'poise weight', 'oil damper', 'return spring', 'knife blocks', 'base', 'lining', 'tare screw', 'link rod'] });
+  add({ name: 'rear door', kind: 'hinge', motion: 'flip', limits: { deg: [0, DIM.DOOR] }, axis: [-1, 0, 0], outline: [[-.135, .046, -.113], [.060, .046, -.113], [.060, .084, -.113], [-.135, .084, -.113]].map(V), eye: V([-.06, .17, -.46]), inside: ['beam', 'poise weight', 'oil damper', 'return spring', 'knife blocks', 'base', 'lining', 'tare screw', 'link rod'] });
   const fixed = {};
   const drawn = { chart: 'a printed card', badge: 'a printed card under a ring', plaque: 'a lettered plate', chips: 'chips in the enamel' };
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
