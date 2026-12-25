@@ -99,7 +99,7 @@ def test_the_keyword_menu_reaches_every_maker_and_only_the_picked_ones_reach_the
 
 
 def test_a_shop_whose_bottle_cannot_be_loaded_alone_does_not_pass(monkeypatch):
-    shop = {"id": "shop", "place": True, "tags": {}, "demo": "m=shop", "items": [{"name": "milk bottle", "id": "milk_bottle"}]}
+    shop = {"id": "shop", "place": True, "tags": {}, "module": "none.js", "demo": "m=shop", "items": [{"name": "milk bottle", "id": "milk_bottle"}]}
     monkeypatch.setattr(director, "library", lambda: [shop])
     row = next(r for r in director.model_rows("shop") if r["rule"] == "items")
     assert not row["ok"] and "milk_bottle is not in the library" in row["detail"] and any("milk bottle" in q for q in director.model_questions(shop))
