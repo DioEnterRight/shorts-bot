@@ -38,7 +38,7 @@ def make_script(cfg, history, stats, lp, theme, test):
     if test:
         return brain.sample_script(cfg, lp, theme), None
     perf = brain.performance_summary(stats, lp["code"])
-    idea = ideas.generate(cfg, history, theme, lp, perf, brain.call_claude, brain.extract_json)
+    idea = ideas.generate(cfg, history, theme, lp, perf, brain.writer(cfg), brain.extract_json)
     return brain.write_script(cfg, idea, lp, theme, perf), idea
 
 
