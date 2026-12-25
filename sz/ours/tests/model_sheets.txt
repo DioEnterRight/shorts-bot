@@ -1,0 +1,15 @@
+grocery_packet_of_flakes props/grocery_packet_of_flakes 0 .35 check
+grocery_packet_of_soda props/grocery_packet_of_soda 0 .35 check
+grocery_packet_of_tea props/grocery_packet_of_tea 0 .35 check
+grocery_packet_of_soap props/grocery_packet_of_soap 0 .35 check
+grocery_packet_of_crackers props/grocery_packet_of_crackers 0 .35 check
+grocery_packet_of_sugar props/grocery_packet_of_sugar 0 .35 check
+grocery_packet_of_rice props/grocery_packet_of_rice 0 .35 check
+grocery_packet_of_salt props/grocery_packet_of_salt 0 .35 check
+grocery_packet_of_starch props/grocery_packet_of_starch 0 .35 check
+grocery_packet_of_macaroni props/grocery_packet_of_macaroni 0 .35 check
+grocery_packet_of_raisins props/grocery_packet_of_raisins 0 .35 check
+grocery_packet_of_pancake props/grocery_packet_of_pancake 0 .35 check
+grocery_packet_of_matches props/grocery_packet_of_matches 0 .35 check
+grocery_packet_of_jelly props/grocery_packet_of_jelly 0 .35 check
+grocery_packet_of_coffeebag props/grocery_packet_of_coffeebag 0 .35 check
