@@ -1,0 +1,49 @@
+{
+ "id": "himachali_cap",
+ "stage": "mid",
+ "round": 1,
+ "sha": "7ec7b67d4f5ad427",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f33e4418eba4ca66",
+  "sight": "5901",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a flat wool Himachali cap. The walls are short, the top is flat, and a red, yellow and green diamond band runs round the side. The rough views show it on the head, then held. The side view shows a flat crown, a band and a short wall. The underside view shows a hollow with a lined inner wall. Nothing floats, passes through another part or shows a hole. The grey wool and the band match the pack's cartoon style (black outline, soft shading).",
+   "2": "Yes. Held, the cap is a little under the width of the man's head in the first picture, and bigger than the head in the close crop. That is the 'slightly over real size' read for a held prop. It looks about like the cap on his head, and it reads as a cap, not a pan or drum.",
+   "3": "Yes. The R hand takes it at the rim (1.1 s) and carries it with the arm hanging straight. The cap swings a little (1.6-2.0 s). At 2.8-3.9 s the cap is lowered toward the box and stays in the hand. The legs and body never pass through the cap or the box. The cap hovers just in front of the box top and never sinks into it."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The cap is held with its open side toward the camera, so the hollow reads a little like a pan. The facts do say it is hollow and lined, and the band still identifies it as a cap.",
+    "fix": "Optional: turn it a little more edge-on while carried so the band and crown show more."
+   },
+   {
+    "severity": "note",
+    "time": "3.8-3.9 s",
+    "what": "At let-go the cap hovers over the box top and is not yet resting on it. This is a model proof, not the film.",
+    "fix": "None needed for the model step."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

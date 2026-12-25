@@ -1,0 +1,74 @@
+{
+ "id": "farmer",
+ "stage": "final",
+ "round": 1,
+ "sha": "9e7e86253bbe4eca",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Eyes hidden under the hat brim at the scene's camera pitch",
+   "where": "cast/in_farmer.js hat and face layering",
+   "fix": "Raise or tilt back the hat, or move the brim shadow or eyes so both eyes stay readable in every scene frame. Then re-render final_scene and final_phone."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2.",
+   "where": "scene frames 1 and 2 (left and middle)",
+   "fix": "Raise the hat or tilt it back so the brim edge sits above the eye line. Alternatively draw the face card over the brim shadow, or lower the eyes slightly. Check that the eyes are visible in the same way in all three scene frames."
+  }
+ ],
+ "answer": {
+  "film_sha": "39b73c25c39d18e2",
+  "sight": "8634",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "In the side-by-side the farmer matches the pack on line weight, outline, mitten hands and flat-shaded body. He is arguably richer than the pack: woven hat, vest ribbing, red check gamcha, dhoti pleats with a green hem, and stubble. What is weaker is the face in the scene. In the left and middle frames the hat brim covers the eyes, so only a smile and freckles show. The pack faces always show both eyes. Smaller points: the vest turns lavender-blue in the kitchen light where the sheet shows it white, and the near arm starts at the neckline V instead of a shoulder. The back view shows only one ear and the dark hair hatching is busier than the pack's smooth hair, which is a minor point.",
+   "2": "The costume reads at once on a phone: the big straw hat, white vest, red check band and cream dhoti. The face does not. In the first two scene frames the eyes are lost under the brim, so the face is just a smile. In the third frame the eyes show and it reads well.",
+   "3": "Yes, one. The eyes are hidden by the hat brim in the first two scene frames and visible in the third, so the face looks like it changes between frames. The soft leading shoe in the middle frame is allowed motion blur. The foot behind the can in frames 1 and 3 is partly hidden by the can, which is a correct overlap. I found no holes or tears, and no background shows through the body."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "scene frames 1 and 2 (left and middle)",
+    "what": "The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2.",
+    "fix": "Raise the hat or tilt it back so the brim edge sits above the eye line. Alternatively draw the face card over the brim shadow, or lower the eyes slightly. Check that the eyes are visible in the same way in all three scene frames."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The near arm starts at the vest neckline instead of the shoulder when it carries the can. The pack's arms are drawn the same way, so this is taste.",
+    "fix": "Optional: start the arm root a little further out on the shoulder."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The vest looks lavender in the kitchen light, while the sheet shows it white. This is the engine's lighting.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Eyes hidden under the hat brim at the scene's camera pitch",
+    "where": "cast/in_farmer.js hat and face layering",
+    "fix": "Raise or tilt back the hat, or move the brim shadow or eyes so both eyes stay readable in every scene frame. Then re-render final_scene and final_phone."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2.",
+    "where": "scene frames 1 and 2 (left and middle)",
+    "fix": "Raise the hat or tilt it back so the brim edge sits above the eye line. Alternatively draw the face card over the brim shadow, or lower the eyes slightly. Check that the eyes are visible in the same way in all three scene frames."
+   }
+  ]
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

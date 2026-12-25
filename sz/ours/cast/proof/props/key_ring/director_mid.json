@@ -1,0 +1,49 @@
+{
+ "id": "key_ring",
+ "stage": "mid",
+ "round": 1,
+ "sha": "ffee029c96304081",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "91aa8977aadbab79",
+  "sight": "9424",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads at once as a shopkeeper's bunch of keys. The rough views show a steel ring, five keys that each look different, and a plain oval brass tag with no lettering. The five are a brass key with a round bow, a dark key with a round bow, a second dark wide-bitted key behind, a silver key behind on the left, and a silver key with a trefoil bow on the right. Nothing floats. No part passes through another or shows a hole. The ring is a clean open loop with the background showing through, which is the real design. The key silhouettes are distinct from the front, the three-quarter view and the side view.",
+   "2": "Yes. The ring is about as wide as the fist and the keys hang about a fist-length below it. That fits the 1.5x build and reads clearly at phone size. It is not oversized against the collegian's body.",
+   "3": "Yes. In the 4 fps and 6 fps strips (mid_strip) the collegian reaches down with the right arm, closes the fist on the ring, and walks with the keys hanging and swinging. The keys then go down onto the near crate top and are let go. Nothing passes through the body, the legs or the crates. The key tips stop at the crate top and cast a shadow on it (g03). The fist stays above the crate and does not sink into it. No mistake from the log shows: no pop, no teleport, no hidden hand, no glare blob."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist is a plain mitten shape with no visible fingers. That is the Segment Zero house hand, and it reads as closed round the ring top. The ring visibly loops round the fist's lower edge with no gap and no clipping.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "2.0 s",
+    "what": "At the set-down the dark key tips sit at the crate's front edge. They read as resting on it, not inside it.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

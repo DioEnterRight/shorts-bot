@@ -1,0 +1,17 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl.",
+    "finding: At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "cef625d354bd4be4",
+   "director_round": 1
+  }
+ ]
+}

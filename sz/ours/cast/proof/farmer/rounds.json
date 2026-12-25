@@ -17,6 +17,18 @@
    "judge": "claude",
    "sha": "9e7e86253bbe4eca",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "9e7e86253bbe4eca",
+   "director_round": 1
   }
  ]
 }

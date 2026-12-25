@@ -1,34 +1,34 @@
 {
  "id": "kurti",
  "stage": "final",
- "round": 5,
- "sha": "070ed6214d46e2c2",
+ "round": 6,
+ "sha": "2b9bc9e67ddd4c2f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2e6f0026d5183cac",
-  "sight": "7191",
+  "film_sha": "7928f25b5c500a0a",
+  "sight": "7313",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Kurti matches the pack cast in line weight, outline, flat colour, face template (lidded eyes, blush, smile) and the hair gloss. Nothing is weaker in a way a viewer would read as a mistake. Two small gaps against the facts: the turquoise yoke is not distinct, because the dupatta covers the neckline and the print runs unbroken to the collar. The bag is a thin strap and small box, so it reads as a lanyard badge in the front view (it reads as a bag in the side and back views). Both are notes only.",
-   "2": "Yes. In the phone strip the black hair frame, brown face, yellow-striped dupatta with red ends and teal print kurti read at once. Dark hair on the dark outline is the heaviest mass, but the face still holds because the brown skin contrasts with it.",
-   "3": "No hole, edge break or flicker that I can see. Two small things: the pale sparkle on the hair at the right of the forehead in the scene stills is a gloss highlight, not a fault. In the third scene still the dupatta looks slightly see-through over the torso where the print shows through. Neither one blocks."
+   "1": "Ours matches the pack in line weight, face, colour and charm, and has more detail: studs, printed kurti, yellow dupatta with red-and-white borders, sling bag, tan shoes, dark hair with strand lines. The face is as strong as the pack's. Two small things are weaker. First, the yoke the facts name is hard to pick out, because the dupatta covers the neck area and the dotted print starts right under it. Second, in the kitchen scene the kurti is lit toward blue-teal and sits close to the teal floor tiles, so it separates a little less than the pack's costumes do on their plain beige ground. Both are notes.",
+   "2": "Yes. At phone size (final_phone.jpg) the face reads at once: long black hair, heavy-lidded eyes, smile, gold stud. The costume reads too: a teal dotted kurti with a bright yellow dupatta whose red-and-white ends flow behind. The yellow stands out against the teal floor and the curtains are the same yellow. The bag is not visible in the scene, which is fine since it is on the far side.",
+   "3": "No blocking fault. In the middle frame (mid-step) the shoe and swinging leg are drawn sharp rather than soft, and the background does not show through the body. The kurti, dupatta and hair are opaque with clean outlines in all three frames. In the first and third frames the can hides most of the legs and only a sliver of shoe shows behind it. It reads as standing behind the can and the box, and the legs are hidden by the pose, not torn."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene still 3 (set-down)",
-    "what": "The dupatta tail looks slightly translucent over the kurti, so the print shows through the yellow.",
-    "fix": "Optional: make the dupatta layer opaque."
+    "time": "scene, all frames",
+    "what": "The yoke is not distinct from the print. The dupatta covers the neck and the dotted pattern starts straight below it. In the scene the kurti is lit blue-teal and sits near the teal floor tiles.",
+    "fix": "Optional: give the yoke a contrasting trim or panel colour or a stitched edge so it shows below the dupatta, and lift the kurti's turquoise a little against the floor."
    },
    {
     "severity": "note",
-    "time": "side-by-side, front view",
-    "what": "The sling bag reads as a small badge or lanyard, and the yoke is not distinct from the print.",
-    "fix": "Optional: widen the strap, or add a contrasting yoke band under the dupatta."
+    "time": "scene frames 1 and 3",
+    "what": "Only a sliver of one shoe shows behind the can and the legs are mostly hidden.",
+    "fix": "Optional: stage the can slightly to the side so both legs show."
    }
   ],
   "fixes": []
@@ -65,6 +65,12 @@
   {
    "round": 4,
    "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "070ed6214d46e2c2",
    "verdict": "pass",
    "fixes": []
   }

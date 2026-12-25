@@ -1,0 +1,137 @@
+{
+ "id": "farmer_hat",
+ "stage": "mid",
+ "round": 1,
+ "sha": "c81f7dce7c120b0f",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:gap",
+   "what": "grip g03: a gap between the hand and the prop",
+   "where": "5.8 s farmer hat (touch, collegian R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "Sliced or missing brim section",
+   "where": "2.6 s carry, hat lower-left rim",
+   "fix": "Repair the brim mesh or clipping, and keep the rim clear of the slab and floor."
+  },
+  {
+   "kind": "judge",
+   "what": "Hand not on the hat at touch",
+   "where": "5.8 s (g03)",
+   "fix": "Reach and land the hand on the rim before the touch moment."
+  },
+  {
+   "kind": "judge",
+   "what": "Hat unsupported after release",
+   "where": "5.8-5.9 s",
+   "fix": "Set the hat flat on the slab, or lean it on something solid."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The lower-left rim of the hat is cut off in a straight line, as if sliced. This is either a missing face on the brim or the hat passing through the slab or floor plane. A viewer reads it as a torn or missing hat edge.",
+   "where": "2.6 s (g01) and mid_strip frames 4-5",
+   "fix": "Find what clips the hat. Check the brim mesh for a missing or back-face-culled segment, check for a clip plane, and lift the hat or move the carry path so the rim never meets the slab or floor. Then re-render the carry."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The 'touch' moment has a gap. The hand is at the hip and the hat is about 40 px away, so it touches nothing.",
+   "where": "5.8 s (g03)",
+   "fix": "Slow the reach so the fingers land on the rim before the touch moment. Alternatively, move the touch to the moment of contact, or drop it if there is no contact."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "After the hand lets go, the hat stays tilted upright on the slab with no support. The rim hovers just above or inside the slab top and the hat does not lean on anything.",
+   "where": "5.8-5.9 s",
+   "fix": "Set the hat down flat, or rest it against something so it is visibly supported. Make sure the rim touches the slab top without clipping into it."
+  }
+ ],
+ "answer": {
+  "film_sha": "a18541aa8465421a",
+  "sight": "5712",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "The rough views read as a wide, shallow bamboo field hat. It has a woven weave, a low crown with a knob, a hollow inside and a wide flat brim, and the type and region fit. In the scene frames the weave is gone and the hat reads as a flat yellow disc with a darker round inner crown. At phone size it looks more like a cymbal or gong than woven bamboo. Mid strip frames 4-5 and g01 (about 2.6 s) show a flat straight slice across the lower-left rim, as if part of the brim is missing or cut off. The side view in rough_views has a similar flat cut at the bottom of the standing hat. This is the one blocking defect.",
+   "2": "The size is fine. The hat is about as wide as the torso and a bit more, so it matches the hat the farmer wears and is a little over real size in the hand. The grip is a pinch at the top of the rim, which is how a person holds a wide hat.",
+   "3": "The take (1.1 s) and the carry (2.6-4.0 s) look natural: the fingers sit on the top rim and the arm hangs straight down. The hat swings and tilts while it travels, and its lower rim passes through or behind the brown stand-in slab at about 2.6 s, which causes the sliced look. At the end (5.8-5.9 s) the hand lets go at the hip while the hat stays upright on the slab, so the hat looks held up by nothing. At 5.8 s the hand is not on the hat at all."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "gap",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.6 s (g01) and mid_strip frames 4-5",
+    "what": "The lower-left rim of the hat is cut off in a straight line, as if sliced. This is either a missing face on the brim or the hat passing through the slab or floor plane. A viewer reads it as a torn or missing hat edge.",
+    "fix": "Find what clips the hat. Check the brim mesh for a missing or back-face-culled segment, check for a clip plane, and lift the hat or move the carry path so the rim never meets the slab or floor. Then re-render the carry."
+   },
+   {
+    "severity": "blocking",
+    "time": "5.8 s (g03)",
+    "what": "The 'touch' moment has a gap. The hand is at the hip and the hat is about 40 px away, so it touches nothing.",
+    "fix": "Slow the reach so the fingers land on the rim before the touch moment. Alternatively, move the touch to the moment of contact, or drop it if there is no contact."
+   },
+   {
+    "severity": "blocking",
+    "time": "5.8-5.9 s",
+    "what": "After the hand lets go, the hat stays tilted upright on the slab with no support. The rim hovers just above or inside the slab top and the hat does not lean on anything.",
+    "fix": "Set the hat down flat, or rest it against something so it is visibly supported. Make sure the rim touches the slab top without clipping into it."
+   },
+   {
+    "severity": "note",
+    "time": "all scene frames",
+    "what": "The woven bamboo texture is lost at scene scale, so the hat looks like a smooth disc.",
+    "fix": "Raise the contrast of the weave lines or add rim banding so the weave reads at phone size. This is polish, not required."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Sliced or missing brim section",
+    "where": "2.6 s carry, hat lower-left rim",
+    "fix": "Repair the brim mesh or clipping, and keep the rim clear of the slab and floor."
+   },
+   {
+    "what": "Hand not on the hat at touch",
+    "where": "5.8 s (g03)",
+    "fix": "Reach and land the hand on the rim before the touch moment."
+   },
+   {
+    "what": "Hat unsupported after release",
+    "where": "5.8-5.9 s",
+    "fix": "Set the hat flat on the slab, or lean it on something solid."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The lower-left rim of the hat is cut off in a straight line, as if sliced. This is either a missing face on the brim or the hat passing through the slab or floor plane. A viewer reads it as a torn or missing hat edge.",
+    "where": "2.6 s (g01) and mid_strip frames 4-5",
+    "fix": "Find what clips the hat. Check the brim mesh for a missing or back-face-culled segment, check for a clip plane, and lift the hat or move the carry path so the rim never meets the slab or floor. Then re-render the carry."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The 'touch' moment has a gap. The hand is at the hip and the hat is about 40 px away, so it touches nothing.",
+    "where": "5.8 s (g03)",
+    "fix": "Slow the reach so the fingers land on the rim before the touch moment. Alternatively, move the touch to the moment of contact, or drop it if there is no contact."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "After the hand lets go, the hat stays tilted upright on the slab with no support. The rim hovers just above or inside the slab top and the hat does not lean on anything.",
+    "where": "5.8-5.9 s",
+    "fix": "Set the hat down flat, or rest it against something so it is visibly supported. Make sure the rim touches the slab top without clipping into it."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": []
+}
