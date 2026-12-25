@@ -22,9 +22,7 @@ look frame), and the two look_pack style frames (the house look; never a referen
 4. OPEN OR BROKEN (strict): a see-through gap is OK only when it is a real open part of the design: the background shows
    through it, its edges are clean, and it matches Segment Zero or the real thing (a bogie frame, an open door). It is
    blocking when a solid part has a missing face, a hole or a tear, or when something clips through it.
-5. Answer every QUESTION with specifics (seconds, names). YOU decide each finding: "blocking" = a real
-   fault a viewer reads as a mistake (a bad grip, a hidden carrying hand, a hole); "note" = looks good, or taste.
-   A note (about anything but a hand) never blocks: never put a real fault in one.
+5. Answer every QUESTION with specifics (seconds, names). YOU decide each finding: blocking or a note (HOW YOU REPORT, below).
 6. Verdict: "pass" = nothing blocking and you would post it; "fix" = named, fixable problems (each: what, where, fix);
    "reject" = the step must be made again (too many problems, a skipped step, the wrong story or the wrong world).
    Never pass what you could not see; never invent a finding you cannot point at.

@@ -70,6 +70,14 @@ PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
 ]
 
 
+def blocks(f) -> bool:
+    """Does this finding stop the item? The director's closed fields decide (judge_rules.sort_finding; what nobody can sort stops it too). An answer saved before
+    these fields existed has no "about": it keeps the rule it was given under (only a note does not stop it)."""
+    if isinstance(f, dict) and not f.get("about"):
+        return str(f.get("severity", "blocking")).strip().lower() != "note"
+    return director.judge_rules.sort_finding(f, asked=True) not in ("note", "ok")
+
+
 def strict(record: dict | None, grip_ids: list[str] | tuple = ()) -> dict:
     """A director record (director_<stage>.json) -> {"verdict": "pass" | "fix", "reasons": [...]}."""
     record = record or {}
@@ -91,7 +99,7 @@ def strict(record: dict | None, grip_ids: list[str] | tuple = ()) -> dict:
         out.append(f"raw verdict: {raw}")
     findings = answer.get("findings") or []
     findings = findings if isinstance(findings, list) else [findings]
-    out += [f"finding: {f.get('what', '') if isinstance(f, dict) else f}" for f in findings if director.blocking(f)]
+    out += [f"finding: {f.get('what', '') if isinstance(f, dict) else f}" for f in findings if blocks(f)]
     if not out and record.get("verdict") != "pass":   # raw "fixes", an earlier fix on the same images, no evidence: never looser than the director
         out.append(f"director: {record.get('verdict')}" + "".join(f"; {f.get('what', '')}" for f in fixes))
     return {"verdict": "fix" if out else "pass", "reasons": out}

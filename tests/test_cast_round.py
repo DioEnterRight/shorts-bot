@@ -69,7 +69,9 @@ def judge_says(verdict="pass", hands=None, findings=(), fixes=(), calls=None):
         if calls is not None:
             calls.append(1)
         sight = re.search(r"sight_(\d{4})", files[0]).group(1)
-        return json.dumps({"sight": sight, "verdict": verdict, "hands": {"g00": "ok"} if hands is None else hands, "findings": list(findings), "fixes": list(fixes)})
+        full = {"about": "model", "file": Path(files[1]).name, "where": "the coat", "viewer": "it looks unfinished"}      # what the director asks of every finding
+        said = [{**full, **f} for f in findings] or ([{**full, "severity": "note", "what": "taste"}] if verdict == "fix" and not fixes else [])
+        return json.dumps({"sight": sight, "verdict": verdict, "hands": {"g00": "ok"} if hands is None else hands, "findings": said, "fixes": [{**full, **f} for f in fixes]})
 
     return claude
 
@@ -307,3 +309,8 @@ def test_every_prop_with_its_own_file_has_facts_views_and_a_module():
         files = cast_round.sources(cast_round.prop_module(name))
         shared = "in_hats.js" if name in ("topi_cap", "himachali_cap", "farmer_hat") else None if name == "key_ring" else "bazaar_bits.js"   # what it is built from must stale it too
         assert files[0].name == f"{name}.js" and (shared is None or shared in [f.name for f in files])
+
+
+def test_an_answer_saved_before_the_closed_fields_keeps_its_rule():
+    assert not cast_round.blocks({"severity": "note", "what": "nice scarf"}) and cast_round.blocks({"what": "seam"}) and cast_round.blocks("a bare line")
+    assert cast_round.blocks({"about": "hand", "severity": "note", "what": "the thumb floats"}) and not cast_round.blocks({"about": "light", "severity": "note", "what": "warmer"})
