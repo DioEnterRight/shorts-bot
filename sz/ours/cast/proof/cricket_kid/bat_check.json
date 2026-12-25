@@ -21,9 +21,9 @@
    "ok   3.23 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 8 deg, at 0.59",
    "ok   4.30 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 1 deg, at 0.60",
    "ok   4.30 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 12 deg, at 0.23",
-   "ok   4.73 s cricket_batter L on cricket bat handle: gap 12 mm, wrap 360 deg, wrist 20 deg, at 0.23",
+   "ok   4.73 s cricket_batter L on cricket bat handle: gap 12 mm, wrap 360 deg, wrist 23 deg, at 0.23",
    "ok   4.73 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 34 deg, at 0.60",
-   "ok   5.33 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 47 deg, at 0.59",
+   "ok   5.33 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 49 deg, at 0.59",
    "ok   5.33 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 30 deg, at 0.23",
    "HAND MEASURE: pass (10 grips) -> qc/ex-bat/hands.json"
   ],
@@ -168,11 +168,11 @@
     "kind": "grip",
     "hold": "shaft",
     "gap_mm": 12.4,
-    "body_mm": 175.3,
-    "thick_mm": 40,
+    "body_mm": 175.2,
+    "thick_mm": 39.8,
     "wrap_deg": 360,
-    "axis_deg": 0.9,
-    "wrist_deg": 20.2,
+    "axis_deg": 0.7,
+    "wrist_deg": 22.9,
     "along": 0.23,
     "poke": 0,
     "sides": 2,
@@ -194,7 +194,7 @@
     "thick_mm": 39.2,
     "wrap_deg": 360,
     "axis_deg": 0.2,
-    "wrist_deg": 33.5,
+    "wrist_deg": 33.6,
     "along": 0.6,
     "poke": 0,
     "sides": 2,
@@ -216,7 +216,7 @@
     "thick_mm": 39,
     "wrap_deg": 360,
     "axis_deg": 0,
-    "wrist_deg": 47.1,
+    "wrist_deg": 48.8,
     "along": 0.59,
     "poke": 0,
     "sides": 2,
@@ -238,7 +238,7 @@
     "thick_mm": 40.2,
     "wrap_deg": 360,
     "axis_deg": 1,
-    "wrist_deg": 30.4,
+    "wrist_deg": 30.2,
     "along": 0.23,
     "poke": 0,
     "sides": 2,
@@ -349,7 +349,7 @@
  "whole": {
   "gap_mm": 14.1,
   "axis_deg": 1.2,
-  "wrist_deg": 58.4,
+  "wrist_deg": 54.3,
   "poke": 0.01,
   "ok": true,
   "lines": [
@@ -381,10 +381,29 @@
     "2.73 s: left at 0.59, right at 0.24 of the handle (left must be nearer its end)",
     "3.23 s: left at 0.59, right at 0.24 of the handle (left must be nearer its end)",
     "4.30 s: left at 0.59, right at 0.23 of the handle (left must be nearer its end)",
-    "4.73 s: left at 0.59, right at 0.23 of the handle (left must be nearer its end)",
+    "4.73 s: left at 0.6, right at 0.23 of the handle (left must be nearer its end)",
     "5.33 s: left at 0.59, right at 0.23 of the handle (left must be nearer its end)"
    ]
+  },
+  "slow ball": {
+   "caught": true,
+   "lines": [
+    "frame 142.25: the ball's middle is 31 mm in front of the face, its radius is 41",
+    "frame 142.50: the ball's middle is 26 mm in front of the face, its radius is 41",
+    "frame 142.75: the ball's middle is 24 mm in front of the face, its radius is 41",
+    "frame 143.00: the ball's middle is 24 mm in front of the face, its radius is 41",
+    "frame 143.25: the ball's middle is 23 mm in front of the face, its radius is 41",
+    "frame 143.50: the ball's middle is 21 mm in front of the face, its radius is 41"
+   ]
   }
+ },
+ "ball": {
+  "ok": true,
+  "near": 11,
+  "least_mm": 41,
+  "turn_before": 29.6,
+  "turn_after": 28.4,
+  "lines": []
  },
  "ok": true
 }

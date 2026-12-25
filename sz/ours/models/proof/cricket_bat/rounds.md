@@ -8,3 +8,6 @@ It has no model sheet and no GLB (`glb` null in INDEX.json), so it is not a save
 - Probe (r1/probe.json): 0.1236 x 0.6615 x 0.0618 m, 21580 triangles, 9 meshes.
 - Pictures: sz/ours/cast/proof/props/cricket_bat/; the verdict is in director_mid.json there.
 - Opencheck: not run (nothing on it opens).
+- Judge (cast_round.py bat-judge): not passed, 5 of 5 fix rounds used on 25 December 2026. r2 and r3: the back boot stood open (its foot stays flat now); r4: the blade ran through the ball (true: the swing is
+  smoother and the ball faster now, tests/bat_fixture/ball.mjs); r5: the ball "changes place" and "is never met". The strip shows frames 141, 142 and 143 of its flight: coming, on the face, leaving.
+  My reading: three neighbouring frames of a flying ball were taken for a ball lying still. No sixth round was asked. What would help: a ball trail or a slower ball, and a close-up of the contact.

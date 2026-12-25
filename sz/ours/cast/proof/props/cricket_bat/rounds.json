@@ -56,6 +56,19 @@
    "judge": "claude",
    "sha": "1a080c0b52cb3b0c",
    "director_round": 5
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a stroke.",
+    "finding: The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1924dbb697a1cdb6",
+   "director_round": 6
   }
  ]
 }
