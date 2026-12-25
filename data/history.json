@@ -10211,12 +10211,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261225-032430-en-sears-money-back-guarantee",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-25T05:37+05:30",
       "slot": "2026-12-25 07:12",
       "ig_media_id": "18442378483149208",
       "ig_link": "https://www.instagram.com/reel/DhWpdGsB51f/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "Hl2zxToHCpo",
+      "yt_state": "posted",
+      "published_at": "2026-12-25T07:37+05:30"
     }
   ],
   "version": 2,

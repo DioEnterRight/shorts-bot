@@ -1657,6 +1657,12 @@
       "video_id": "5_QjgTkxh20",
       "local_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-25T02:07:15+00:00",
+      "video_id": "Hl2zxToHCpo",
+      "local_id": "20261225-032430-en-sears-money-back-guarantee",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2703,6 +2709,10 @@
     {
       "ts": "2026-12-25T00:08:12+00:00",
       "local_id": "20261225-003508-en-the-coin-nobody-wanted-to-be"
+    },
+    {
+      "ts": "2026-12-25T02:07:15+00:00",
+      "local_id": "20261225-032430-en-sears-money-back-guarantee"
     }
   ],
   "attempts": [
@@ -4010,6 +4020,11 @@
       "ts": "2026-12-25T00:08:12+00:00",
       "local_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-25T02:07:15+00:00",
+      "local_id": "20261225-032430-en-sears-money-back-guarantee",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4304,5 +4319,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T01:57:11+00:00"
+  "last_reconcile": "2026-12-25T02:07:15+00:00"
 }
