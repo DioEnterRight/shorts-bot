@@ -1,3 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-od-a bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar' 2.40 a1; bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.4&place=bazaar' 2.3667,2.40,2.4333 a2
-od-b bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar&camtime=2.4' 2.3667,2.40,2.4333 b1; bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar' 2.40,2.3667,2.4333,2.20 b2
+od-fix bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar' 2.20,2.3667,2.40,2.4333 c1; bash sz/ours/tests/bazaar_fixture/bench.sh stills 's=.5&place=bazaar&v=street' 0 c2
