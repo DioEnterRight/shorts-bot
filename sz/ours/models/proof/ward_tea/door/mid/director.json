@@ -1,0 +1,58 @@
+{
+ "id": "ward_tea",
+ "stage": "mid",
+ "module_sha": "5fe5c19400058bb1",
+ "film_sha": "0fb2f75a49e0b268",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5fe5c19400058bb1+0fb2f75a49e0b268+mid",
+  "sight": "8037",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door or hinged part: this is a fluted tea glass. The strip (t0.0 to t4.0 s) is a camera orbit and rise over a static glass. Nothing slides, shrinks or vanishes. Not applicable.",
+   "2": "A real inside, not an empty shell. I see a separate glass wall with a thick base (the lower 1/5 shows a heavy clear glass bottom), a chai column with its own meniscus ring, a cream foam rim, and about 30 foam bubbles of different sizes on the surface. At 1.56-2.44 s the table seen through the empty upper glass is distorted by refraction. It is not a black hole or a flat picture.",
+   "3": "No hole, tear or missing face seen. The glass rim is closed and thin all the way round. The glass is clear by design, and the see-through is the right kind: wood grain and the shadow of the window bars show through with clean edges. The liquid, foam and glass wall never cross each other. The 12 flutes show as vertical facets on the liquid and wall.",
+   "4": "Yes. The glass, chai and foam are lit and in focus in every frame. The sun glints and window reflections on the rim and surface sit where they should. The glass reads a little faint against the warm wood (a ghostly look, mostly in the lower half). That is taste, not a fault.",
+   "5": "The packet lists no motions and no motion_pairs sheets were given. The glass has no working part, so there is nothing to check.",
+   "6": "None seen: no hole, back-face, flat stand-in or floating part. The glass sits on the table, the liquid stays inside the wall, and the foam bubbles stay on the surface. The clear walls are the right kind of see-through.",
+   "7": "side_by_side.jpg was not in my image list, so I cannot compare it. Against the look_pack frames, the glass has bevelled-looking rim highlights, refraction and foam detail. It is more realistic than the flat cartoon houses and soldiers in the pack, and the mix still holds up next to the train frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.0-3.8 s",
+    "what": "The chai goes from dark brown at 0 s to pale tan at about 3.5 s. This looks like a view-angle or light change as the camera rises, but a viewer could read it as the tea changing colour. The facts do not fix the shade.",
+    "fix": "Optional: hold the liquid tone steady across camera angles if the film shows the glass from more than one height."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The glass wall is very faint and casts almost no shadow or caustic on the wood. The base looks lightly 'floating-ghost' in the warm light.",
+    "fix": "Optional: a faint contact shadow or brighter wall edge. It is not required, because the facts do not name it."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts are twelve flutes, a 2.8 mm wall and a 9.6 mm base. The flutes show only softly, and the thick base is clear.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg"
+ ]
+}

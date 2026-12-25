@@ -42,3 +42,7 @@ Triangles: drawn about 40,400 with the module's own parts; over the 25,000 line 
 - defects: none new: the size check passes (0.055 x 0.085 x 0.055 m), the drops read as thrown tea.
 - repaired: nothing; the module stays as this round measured it.
 - still weak: the sunny side of the tea goes pale peach; the flutes draw upright bands on the tea; in the warm room the clear glass looks amber; the foam's bubbles are all the same round pearl.
+
+The film's rough stage (26 December): refused, the camera looked into the sun's mirror image on the tea. The glass now stands turned, the window behind the camera (film block, yaw 180); the model is unchanged.
+
+Still weak, seen after r4 and not repaired: the pale stripes on the glass of r1 are only partly gone (last still); the sunny side is pale peach; the bubbles are all alike.

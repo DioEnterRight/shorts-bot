@@ -1,0 +1,53 @@
+{
+ "id": "ward_stool",
+ "stage": "mid",
+ "module_sha": "5a07e116833ffaa6",
+ "film_sha": "b2258d1f32fd0f24",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5a07e116833ffaa6+b2258d1f32fd0f24+mid",
+  "sight": "9956",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "A stool has no door. Its two working parts are the seat and the seat height. The seat is a round disc that turns about the screw axis. The 30 degree pair looks the same because the disc is round, which is correct. The seat height works as a screw. From 0.33 s to 5.67 s the seat, thread and sleeve rise together on one axis. The thread shows above the hub collar and the lower stub shows under the sleeve. Nothing slides sideways, shrinks or vanishes, and the legs stay put.",
+   "2": "There is no cavity, and a stool needs none. It has real, separate parts at different depths. These are the steel seat with a rolled rim and a rusty underside, the threaded steel screw, the cream hub collar, the sleeve below it, four bent cream legs that run into the hub, and a steel foot ring held by clamps with screws. Each leg ends in a black rubber foot. The floor shows through between the legs, as it should.",
+   "3": "I found no hole, torn face or part passing through another, shut or moving. The see-through areas are between the legs and under the seat. Those are the real open design of a four-legged stool, with clean edges and the floor behind. The legs meet the hub cleanly and the ring clamps sit on the legs. The feet touch the floor and cast shadows.",
+   "4": "Yes. The screw, hub and leg joints are lit and sharp in every frame. The seat rim catches a highlight but does not hide the hub or thread. No part is hidden by another or by the frame. In the strip, t0.00 and t0.50 show a small orange tank and its stand at the top left. It is background, not a fault.",
+   "5": "Both motions fit the real type. The seat wheel turns about its axis, as a swivel stool does. The seat height slides 0.12 m along the screw, which is how a machine-screw ward stool rises. In the pair sheet, rest (left) has the seat low with the thread hidden. Moved (right) has the seat higher with the thread and lower stub showing. No hinged part slides and no part moves where it cannot.",
+   "6": "No hole, flat picture standing in for a part, floating part or pass-through. The seat sits on the screw, and the screw runs through the collar into the sleeve. The legs, clamps and ring are all connected, and the feet are planted. The gaps between the legs are the open design of the real stool.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare it. Judged alone, the stool looks well made. The seat has a bevelled rim and wear marks, the screw is threaded, the legs have rust speckle, the clamps have screws, and the feet are rubber. I saw nothing clearly poor. The look is more photoreal than the stylised look_pack frames. That is a taste note, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.33-5.67 s",
+    "what": "The facts name a seat 300-330 mm wide (ours 0.34 m) and 450-700 mm high by machine screw (ours 0.45-0.57 m). All of this is shown. The thread pitch and leg bend are marked [A] and look plausible.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The render is more photoreal than the cartoon-puppet look_pack frames. It matches the library's other ward props.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.33.jpg",
+  "t01.00.jpg",
+  "t01.67.jpg",
+  "t02.33.jpg",
+  "t03.00.jpg",
+  "t03.67.jpg",
+  "t04.33.jpg",
+  "t05.00.jpg",
+  "t05.67.jpg"
+ ]
+}

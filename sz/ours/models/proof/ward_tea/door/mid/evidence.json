@@ -1,0 +1,22 @@
+{
+ "id": "ward_tea",
+ "stage": "mid",
+ "module_sha": "5fe5c19400058bb1",
+ "film_sha": "0fb2f75a49e0b268",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "strip1.jpg",
+  "t00.22.jpg",
+  "t00.67.jpg",
+  "t01.11.jpg",
+  "t01.56.jpg",
+  "t02.00.jpg",
+  "t02.44.jpg",
+  "t02.89.jpg",
+  "t03.33.jpg",
+  "t03.78.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

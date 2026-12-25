@@ -50,3 +50,7 @@ The seat's brushing reads as rays from the middle. The hot spots on the chrome r
 - still weak: in a low sun the rim's front carries one warm bright spot; the hub's shaded side shades a little wavy; very close, the arcs on the seat are more regular than real ones.
 
 After the rounds (lead, 26 December): the film's stage check took the "screw column" for a loose thing hanging in the air. It is the threaded axle the seat turns on, held by the hub; it is called "screw axle" now. Shapes and motion unchanged.
+
+The film's rough stage (26 December): refused for a glare blob on the seat: the camera looked straight into the sun's mirror image. The stool now stands turned, the window behind the camera (film block, yaw 180); the model is unchanged.
+
+Still weak, seen after r4 and not repaired: fine lines on the underside of the seat's rim (the seat picture smears there); a warm glint on the rim; the arcs on the seat are a little too regular.

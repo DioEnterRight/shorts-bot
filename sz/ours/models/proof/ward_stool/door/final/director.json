@@ -1,0 +1,54 @@
+{
+ "id": "ward_stool",
+ "stage": "final",
+ "module_sha": "5a07e116833ffaa6",
+ "film_sha": "b2258d1f32fd0f24",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5a07e116833ffaa6+b2258d1f32fd0f24+final",
+  "sight": "9174",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door on this model; the moving parts are the seat and the screw. The seat turns on its post (motion_pairs left pair, strip1 0.25 to 2.0 s, shown by the moving rim highlight). Because it is a round seat, the turn is hard to see. The seat height rises by screw from about 2.25 s to 4.25 s (strip1 bottom row, then strip2). The seat and threaded post lift together out of the hub and stay in line. The seat does not slide sideways, shrink or vanish. The legs, hub sleeve and foot ring stay still.",
+   "2": "Not applicable as a shell: nothing closes. What you see is real, separate parts at different depths. The threaded steel screw runs up from the hub sleeve to the seat underside. The cream hub sleeve and top collar hold the four bent legs. The legs carry clamp bands with screws, a steel foot ring and black rubber tips. Below the sleeve, a threaded stub hangs inside the ring.",
+   "3": "No hole, tear, see-through wall or part passing through another at any time from 0.33 s to 5.75 s. The only gaps are the open space between the legs and under the seat, and the background shows through them cleanly, as on a real four-leg screw stool. The seat's underside is closed, with a rolled rim. The leg tops meet the hub collar without a gap.",
+   "4": "Yes. The screw, hub and legs are lit by window light and in focus in every frame. Nothing hides them, and the phone-size reading is clear (t03.67 to t05.67 show the screw best). The seat top is darker but readable.",
+   "5": "motion_pairs: the seat at rest and at 30 degrees look almost the same, because the seat is round. Only the rim highlight shifts, which is correct for a wheel. Seat height at rest and at the end of its travel shows the screw lifting the seat by about 12 cm, with the hub and legs unchanged. That is right for a screw stool and nothing slides wrongly. Both match the packet motions (seat 0-360 deg, height 0-0.12 m, A).",
+   "6": "No hole, floating part, flat picture or part passing through another. The seat sits on the screw, the screw on the hub, and the legs, clamps, ring and tips are all attached. The rubber tips touch the floor. At full height a small thread stub still hangs below the sleeve, which is believable for the real type.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare it with the PACK model. On its own, ours looks well made: it has a rolled seat rim, threaded screw, clamp bands with screw heads, rubber tips and worn paint chips. I found nothing clearly poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.25-2.0 s",
+    "what": "The 30-degree seat turn is hard to see on a round seat, with only a faint highlight shift.",
+    "fix": "None needed. A tilted camera or a mark on the seat would make it clearer, but that is optional."
+   },
+   {
+    "severity": "note",
+    "time": "0.33 s",
+    "what": "A real stool has an oval or round seat on a threaded post, and ours matches the Indian ward stool in the facts: 4 legs, a foot ring and a screw. The cream paint colour and the rust chips are assumed [A].",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.33.jpg",
+  "t01.00.jpg",
+  "t01.67.jpg",
+  "t02.33.jpg",
+  "t03.00.jpg",
+  "t03.67.jpg",
+  "t04.33.jpg",
+  "t05.00.jpg",
+  "t05.67.jpg"
+ ]
+}

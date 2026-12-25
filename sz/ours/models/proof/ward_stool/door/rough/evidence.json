@@ -1,8 +1,8 @@
 {
  "id": "ward_stool",
  "stage": "rough",
- "module_sha": "5dc325512c2915e2",
- "film_sha": "f8a587997c32cf1e",
+ "module_sha": "5a07e116833ffaa6",
+ "film_sha": "b2258d1f32fd0f24",
  "opencheck": true,
  "walkcheck": true,
  "files": [
@@ -18,5 +18,5 @@
   "t05.67.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }
