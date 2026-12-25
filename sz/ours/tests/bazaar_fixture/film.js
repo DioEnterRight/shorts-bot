@@ -124,5 +124,5 @@ export async function build(ctx) {
     fig.draw({ ...s, crouch: s.crouch - o.dip, lean: s.lean + o.lean + beat, twist: o.twist, head: { tilt: s.head.tilt + o.tilt, pitch: o.pitch + beat * 2, yaw: o.turn }, hands: o.hands, sq, E: { ...E, lookX: lx, lookY: ly, ...(say ? R6.talkE(t, 1, seed) : {}) } }, { t }); };
   return { dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5 }, mbMin: () => 4,
     subjects: () => [{ name: 'jugaadu', head: a.J ? a.J.Hc.toArray() : null, feet: pa, key: true }, { name: 'barber', head: b.J ? b.J.Hc.toArray() : null, feet: pb }],
-    update(ts, tc) { if (own) S.tick(tc); place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(5.5, { max: 0 }); act(J, a, pa, ya, tc, pose1, ex1, eye1, 3, talk(tc)); act(B, b, pb, yb, tc, pose2, ex2, eye2, 7, false); } };
+    update(ts, tc) { const q = k => ctx.Q.has(k) ? +ctx.Q.get(k) : null; if (own) S.tick(q('settime') ?? tc); place(ctx, camAt(q('camtime') ?? ts)); ctx.setFocus && ctx.setFocus(5.5, { max: 0 }); act(J, a, pa, ya, tc, pose1, ex1, eye1, 3, talk(tc)); act(B, b, pb, yb, tc, pose2, ex2, eye2, 7, false); } };
 }
