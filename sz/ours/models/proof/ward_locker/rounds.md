@@ -1,0 +1,25 @@
+# ward_locker: rounds
+
+## The type
+The steel bedside cupboard of an Indian government ward: drawer above, one door below with a shelf, tube legs, gallery rail round the top, pale green hammer paint.
+
+## [A] assumed
+No measured source was read. .46 x .44 m, top .79 m. Door swing 110 degrees, drawer travel 27 cm. All medicines are our own brand ("SITARA PHARMA"); no real maker or pack design.
+
+## What makes it
+Silhouette: tall box on short legs with a bent rail. Richest details: the stocked shelves, the hinged ribbed door, the folded towel and tumbler. Wear: chipped paint, stained cartons.
+
+## Keywords this model needs, and where
+- procedural modeling: sz/ours/blender/ward_locker.py; cartons' print in the module.
+- PBR materials: paint, steel, glass bottles, card, foil, terry cloth.
+- weathering: chips and grime (aged.js), stains on cartons and labels.
+- ambient occlusion: baked per vertex.
+- clearcoat: bottles and paint.
+- shadow mapping, soft shadows, contact shadows: the stage.
+
+## Rounds
+1. Sheet run 51824311038: walkcheck pass, opencheck failed (only two depths seen in the drawer). Seen: black lines at every edge from too much wear, brush streaks on the tumbler, a thermometer like a stick, "BED 7" cut off.
+   Repaired: less wear and grime on the paint, smooth steel, a glass thermometer with its red column, the plate redone, the drawer's view from lower.
+2. Sheet run 51826699773: one ray slipped along a seam of the shut drawer. Repaired: the opening's rays moved off the middle.
+3. Sheet run 51828949278: opencheck pass, walkcheck pass. Judge: not run yet (the PC was given to the reel's render; to run on t0, t1, t2).
+   Still weak (seen at full size): the steel tumbler is plain, the small print on the cartons is soft, the front bottles hide the labels behind them.
