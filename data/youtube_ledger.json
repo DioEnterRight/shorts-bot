@@ -1669,6 +1669,12 @@
       "video_id": "MNA9z720WoU",
       "local_id": "20261225-014954-hi-exam-kit-table-outside-board",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-25T11:43:14+00:00",
+      "video_id": "E6LXHPP1IwM",
+      "local_id": "20261225-125533-en-why-the-dime-is-smaller-than",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2731,6 +2737,10 @@
     {
       "ts": "2026-12-25T09:30:54+00:00",
       "local_id": "20261225-014954-hi-exam-kit-table-outside-board"
+    },
+    {
+      "ts": "2026-12-25T11:43:14+00:00",
+      "local_id": "20261225-125533-en-why-the-dime-is-smaller-than"
     }
   ],
   "attempts": [
@@ -4058,6 +4068,11 @@
       "ts": "2026-12-25T09:30:54+00:00",
       "local_id": "20261225-014954-hi-exam-kit-table-outside-board",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-25T11:43:14+00:00",
+      "local_id": "20261225-125533-en-why-the-dime-is-smaller-than",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4352,5 +4367,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T11:20:49+00:00"
+  "last_reconcile": "2026-12-25T11:43:14+00:00"
 }

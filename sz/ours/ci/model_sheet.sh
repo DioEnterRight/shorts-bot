@@ -7,9 +7,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"; cd "$ROOT/sz/ws";
 node ../ours/tools/add-ours.mjs ex-models --force
 while read -r name page stills scale check; do [ -z "$name" ] || [ "${name#\#}" != "$name" ] && continue
   D=qc/sheets/$name; mkdir -p "$D"; html=episodes/ex-models/index.html; m=$page; case $page in pack:*) html=engine/index.html; m=${page#pack:};; esac
-  if [ "${check:-}" = check ]; then for k in open walk; do timeout 900 node ../ours/tools/${k}check.mjs $html "$m" --out "$D/$k.json" > "$D/$k.log" 2>&1 & done; fi
   timeout 2400 node --import "$P" tools/render.mjs $html --q "m=$m&s=$scale" --stills "$stills" --dir "$D" > "$D/render.log" 2>&1 || { bad=1; tail -5 "$D/render.log"; }
-  wait; echo "$name: $(ls "$D"/*.jpg 2>/dev/null | wc -l) stills; $(tail -qn1 "$D/open.log" "$D/walk.log" 2>/dev/null | tr '\n' ' ')"
+  # one browser at a time: a whole shop three times over is more memory than a runner has (it died without pictures, 25 December)
+  if [ "${check:-}" = check ]; then for k in open walk; do timeout 900 node ../ours/tools/${k}check.mjs $html "$m" --out "$D/$k.json" > "$D/$k.log" 2>&1; done; fi
+  echo "$name: $(ls "$D"/*.jpg 2>/dev/null | wc -l) stills; $(tail -qn1 "$D/open.log" "$D/walk.log" 2>/dev/null | tr '\n' ' ')"
   python3 - "$D" <<'P' || bad=1
 import sys, glob
 from PIL import Image
