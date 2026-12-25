@@ -2,17 +2,17 @@
 // Units and axes: metres, Y up, road surface y = 0, the street runs along X (the clock tower stands at +X), +Z = right in the picture when the camera looks to +X. The shop is on the +Z side.
 //   road z -3.5…3.5 · pavements to |z| = 6 (y .16) · facades at |z| = 6, x -30…30 · clock tower at x 43 on a round chowk · city behind on every side
 //   shop: x 5.8…10.8, z 6…10.4, floor y .48 (two steps of .16 up from the pavement), ceiling 3.68, open to the street, arched window in the back wall (+Z)
-// API: build(ctx, { origin = [0, 0, 0], font }) → { group, origin, set({ t, lamps, windows }), anchors, flight, clear, stats }
+// API: build(ctx, { origin = [0, 0, 0] }) → { group, origin, set({ t, lamps, windows }), anchors, flight, clear, stats }
 //   set({ t, lamps, windows })  t = seconds (fan, clock hands, cloth, flags, leaves: pure functions of t) · lamps 0…1 (every lamp, tube, bulb and the warm light it throws on the set; real point
 //                               lights in the shop and at the cart light the figures) · windows 0…1 (lit windows of the houses and the city). A value left out keeps its last value.
 //   anchors (world [x, y, z])   street, cart, shop, steps, window, tower, pillar; more: vendor, customer, counter, clock, sign
-//   flight  (world points)      from 25 m up, down the street, up the steps, into the shop. PROVEN clear by ?m=sets/bazaar_demo&prove=1: a ball of `clear` m touches nothing, both on the straight
+//   flight  (world points)      from 25 m up, down the street, up the steps, into the shop. PROVEN clear by window.BZ.prove() of ?m=sets/bazaar_demo: a ball of `clear` m touches nothing, both on the straight
 //                               lines between the points and on the centripetal Catmull-Rom curve through them (closest distance to every triangle, one test per 5 cm).
 // PARTS = { name: ctx => group }: every model of the set alone (bottle, stool, cart_snacks, clock_tower, house_1 …), see the table; pictures: ?m=sets/bazaar_demo&parts=1
 //   stats() → { triangles, draws, meshes } counted on the group (instances included)
 // Light: the set brings no light state and no sky. Its lamps have their own uniforms (ctx.setState does not change them). Inside the shop the sky light is dimmed, as the roof would do it.
 // Needs next to it: sets/news_kit.js (geometry collector of the pack) and sets/Poppins-ExtraBold.ttf (OFL, the Devanagari face our Hindi captions use; the repo keeps it in toon2d/fonts).
-//   It is loaded as the captions load theirs (FontFace); if it is missing the build stops: no system font is ever used.
+//   It is loaded with FontFace, as the captions load theirs, when this module is imported; without the file the import fails: no system font is ever used.
 // Assumptions: shop names and signs are made up and neutral · 5 m of the shop lie along the street, 4.4 m go back · figures are 1.4 to 2.1 m tall · the sun may come from any side · no people, no
 //   moving vehicles (the film brings them) · the kerbs are painted black and cream as in many Indian towns.
 import * as THREE from 'three';
@@ -36,7 +36,7 @@ const SIGNS = {
   cloth: ['नीलकमल वस्त्रालय', 'साड़ी • दुपट्टा • शॉल', '#1f3f7a', '#ffe9b0'], spice: ['मोर मसाला भंडार', 'शुद्ध और ताज़ा', '#a3341f', '#ffe08a'], books: ['किताब कोना', 'पुस्तक • कॉपी • कलम', '#1c5b50', '#fff0c8'],
   pots: ['चाँदनी बर्तन', 'पीतल • ताँबा • स्टील', '#5a2a63', '#ffd98a'], bulbs: ['दीपक बिजली घर', 'पंखे • बल्ब • तार', '#e0a020', '#5a1712'], tailor: ['तारा टेलर्स', 'सिलाई एक दिन में', '#8c1f3c', '#fff0d0'],
   umbrella: ['बादल छाता घर', 'मरम्मत भी होती है', '#23648a', '#fff3cf'], flowers: ['हरियाली फूल', 'माला • गजरा • गुलदस्ता', '#2f6a34', '#ffe680'], tea: ['सुबह चाय घर', 'अदरक • इलायची', '#b5561c', '#fff2cc'],
-  toys: ['झूला खिलौने', 'गुब्बारे • लट्टू • पतंग', '#d2503a', '#fff3c4'], sweets: ['मधुबन मिठाई', 'लड्डू • पेड़ा • बरफ़ी', '#b32a5a', '#ffe9a8'], paint: ['रंगीला पेंट्स', 'हर रंग मिलेगा', '#2a7f86', '#fff1c0'], cycle: ['सूरज साइकिल', 'पंचर • हवा • मरम्मत', '#34406e', '#ffd070'],
+  toys: ['झूला खिलौने', 'गुब्बारे • लट्टू • पतंग', '#d2503a', '#fff3c4'], sweets: ['मधुबन मिठाई', 'लड्डू • पेड़ा • बरफ़ी', '#b32a5a', '#ffe9a8'], paint: ['इंद्रधनुष पेंट्स', 'हर रंग मिलेगा', '#2a7f86', '#fff1c0'], cycle: ['सूरज साइकिल', 'पंचर • हवा • मरम्मत', '#34406e', '#ffd070'],
 };
 const BLADES = [['चाय', '#b5561c', '#fff2cc'], ['पान', '#2f6a34', '#ffe680'], ['दवा', '#f2ead8', '#1f6a78'], ['घड़ी', '#3a2f6a', '#ffd98a'], ['लस्सी', '#23648a', '#fff3cf'], ['जूते', '#8c1f3c', '#fff0d0']];
 const POSTERS = [['मेला', 'रविवार शाम', '#e2703a', '#fff0c0'], ['कवि सम्मेलन', 'नगर भवन', '#3a4f9a', '#ffe6a0'], ['योग शिविर', 'रोज़ सुबह ६ बजे', '#3b8a63', '#fff6d8'], ['कमरा ख़ाली है', 'अंदर पूछें', '#f0e2b8', '#7a2a1c'], ['पतंग उत्सव', 'छत पर आइए', '#c63a5a', '#fff0b0'], ['नाटक', 'आज रात ८ बजे', '#6a3a86', '#ffd98a']];
@@ -170,7 +170,7 @@ function labels(F) {
     const cw = n % 2 ? .34 : .5; for (const s of [0, 1]) { const x0 = s ? W * (1 - cw * (.7 + R() * .3)) : 0, w = s ? W - x0 : W * cw * (.7 + R() * .3); for (let k = 0; k < 7; k++) { g.fillStyle = cur[(n + (n % 3 ? 0 : s)) % 8]; g.globalAlpha = .95; g.fillRect(x0 + k / 7 * w, 0, w / 7 + 1, H); g.fillStyle = k % 2 ? 'rgba(0,0,0,.24)' : 'rgba(255,255,255,.08)'; g.fillRect(x0 + k / 7 * w, 0, w / 7 + 1, H); g.globalAlpha = 1; } }
     g.fillStyle = 'rgba(190,205,235,.16)'; g.beginPath(); g.moveTo(0, H * .5); g.lineTo(W * .55, 0); g.lineTo(W * .8, 0); g.lineTo(0, H * .72); g.fill(); }));
   U.blade = BLADES.map(([a, bg, fg], n) => A.add(260, 260, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.strokeStyle = fg; g.lineWidth = 9; g.strokeRect(14, 14, W - 28, H - 28); txt(g, a, W / 2, H * .42, W - 60, 108, fg, 'rgba(0,0,0,.28)'); flower(g, W / 2, H * .83, 24, fg, bg); wear(g, W, H, 130 + n, .5); }));
-  U.mural = A.add(900, 620, (g, W, H) => { g.fillStyle = '#e9c65a'; g.fillRect(0, 0, W, H); g.fillStyle = '#b8322c'; g.fillRect(0, H * .72, W, H * .28); g.strokeStyle = '#1f6a68'; g.lineWidth = 16; g.strokeRect(20, 20, W - 40, H - 40); for (let k = 0; k < 6; k++) { g.fillStyle = ['#d9483a', '#e47a3a', '#f6efd8', '#3f9a7a', '#3f74b0', '#7a3f86'][k]; g.beginPath(); g.ellipse(W * (.15 + k * .14), H * .55, 46, 52, .3, 0, TAU); g.fill(); } txt(g, 'रंग भरो जीवन में', W / 2, H * .27, W - 110, 128, '#8a1f2a', 'rgba(0,0,0,.18)'); txt(g, 'रंगीला पेंट्स', W / 2, H * .85, W - 160, 104, '#fff0c4', 'rgba(0,0,0,.3)'); wear(g, W, H, 77, 5); });
+  U.mural = A.add(900, 620, (g, W, H) => { g.fillStyle = '#e9c65a'; g.fillRect(0, 0, W, H); g.fillStyle = '#b8322c'; g.fillRect(0, H * .72, W, H * .28); g.strokeStyle = '#1f6a68'; g.lineWidth = 16; g.strokeRect(20, 20, W - 40, H - 40); for (let k = 0; k < 6; k++) { g.fillStyle = ['#d9483a', '#e47a3a', '#f6efd8', '#3f9a7a', '#3f74b0', '#7a3f86'][k]; g.beginPath(); g.ellipse(W * (.15 + k * .14), H * .55, 46, 52, .3, 0, TAU); g.fill(); } txt(g, 'रंग भरो जीवन में', W / 2, H * .27, W - 110, 128, '#8a1f2a', 'rgba(0,0,0,.18)'); txt(g, 'इंद्रधनुष पेंट्स', W / 2, H * .85, W - 160, 104, '#fff0c4', 'rgba(0,0,0,.3)'); wear(g, W, H, 77, 5); });
   U.man = A.add(200, 200, (g, W) => { g.fillStyle = '#55504c'; g.fillRect(0, 0, W, W); g.fillStyle = '#3a3633'; for (let a = 0; a < 9; a++) for (let b = 0; b < 9; b++) if ((a + b) % 2) g.fillRect(a * 22 + 4, b * 22 + 4, 16, 16); });
   U.news = A.add(300, 210, (g, W, H) => { g.fillStyle = '#ece4d0'; g.fillRect(0, 0, W, H); txt(g, 'नगर समाचार', W / 2, 26, W - 40, 34, '#2a221c', 'rgba(0,0,0,0)'); greek(g, rng(5), 14, 52, 130, 146, 10); greek(g, rng(6), 156, 120, 130, 78, 10); g.fillStyle = '#b8aa90'; g.fillRect(156, 52, 130, 60); });
   U.tex = A.tex(); return U;
