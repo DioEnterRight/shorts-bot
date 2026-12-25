@@ -1,0 +1,1 @@
+{ "dur": 8.0, "film_dur": 8.6, "lines": [{ "id": "l1", "text": "Library test" }], "words": [{ "i": 0, "w": "Library", "t0": 0.3, "t1": 0.7, "line": "l1" }, { "i": 1, "w": "test", "t0": 0.8, "t1": 1.2, "line": "l1" }] }
