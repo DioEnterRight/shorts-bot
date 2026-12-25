@@ -1,5 +1,5 @@
 // props/ward_table.js (Cons & Coins, on the Segment Zero engine): a government-hospital WARD TABLE: square-tube legs in rubber shoes and a pressed apron in cream hammer paint, welded stretchers and gussets,
-// a top of seven worn teak boards (tea rings, scratches) in an aluminium edge trim, one shallow steel drawer with a bar handle; in it the score book, a pencil, chalk, a pack of cards, spare carrom coins and a matchbox.
+// a top of seven worn teak boards (tea rings, scratches) in an aluminium edge trim, one shallow steel drawer with a bar handle; in it the score book, a pencil, chalk, a pack of cards, spare carrom coins, a matchbox, a chalk box, a wax tin, an ink bottle and a spare pocket net.
 // Shapes: sz/ours/blender/ward_table.py. Facts: sz/ours/models/proof/ward_table/rounds.md. No real brand.
 // Units: metres, y = 0 the floor, +Z = the drawer's side. Top 1.02 wide (x), 1.10 deep (z), its face at .742. The .88 m carrom board stands toward the back (anchors.board), so .2 m stays
 // free in front for tea, the tin and a hand (anchors.front).
@@ -13,7 +13,7 @@ import { kit, own, painted, measure, clamp } from './ward_kit.js';
 
 export const DIM = { TOP: .742, W: 1.02, D: 1.10, RUN: .30 };
 // the same places as in ward_table.py
-const HX = DIM.W / 2, HZ = DIM.D / 2, LX = HX - .051, XA = HX - .043, ZA = HZ - .043, AT = DIM.TOP - .034, AH = .090, AB = AT - AH, AC = AT - AH / 2, IX = HX - .015, IZ = HZ - .015, F = AB + .0146, Z = ZA - .432;
+const HX = DIM.W / 2, HZ = DIM.D / 2, LX = HX - .051, XA = HX - .043, ZA = HZ - .043, AT = DIM.TOP - .034, AH = .090, AB = AT - AH, AC = AT - AH / 2, IX = HX - .015, IZ = HZ - .015, F = AB + .0146;
 
 // hammer-finish paint: hundreds of small shallow dents, as a height picture
 function hammer() { const t = painted(512, 512, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 2300; i++) { const x = R() * w, y = R() * h, r = 4 + R() * 9; for (const [dx, dy] of [[0, 0], [w, 0], [-w, 0], [0, h], [0, -h]]) { if (x + dx < -r || x + dx > w + r || y + dy < -r || y + dy > h + r) continue; const g = c.createRadialGradient(x + dx - r * .2, y + dy - r * .2, 0, x + dx, y + dy, r); g.addColorStop(0, 'rgba(40,40,40,.55)'); g.addColorStop(.75, 'rgba(120,120,120,.15)'); g.addColorStop(1, 'rgba(225,225,225,.0)'); c.fillStyle = g; c.beginPath(); c.arc(x + dx, y + dy, r, 0, 7); c.fill(); } } }, [9, 9]); t.colorSpace = THREE.NoColorSpace; return t; }
@@ -25,7 +25,7 @@ function boards(img) {
   if (img) for (let i = 0; i < 7; i++) { c.save(); c.beginPath(); c.rect(0, i * H, NW, H + 1); c.clip(); c.translate(0, i * H); c.rotate(-Math.PI / 2); const s = NW * 1.25, ox = -R() * H, oy = -R() * NW * .2; c.drawImage(img, ox - H, oy, s * .55, s); c.drawImage(img, ox - H + s * .55, oy, s * .55, s); c.restore(); }   // the scan's grain runs up its picture: turned a quarter
   const d = c.getImageData(0, 0, NW, NH), a = d.data; let mean = 0; for (let i = 0; i < a.length; i += 64) mean += a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11; mean /= a.length / 64;
   const tone = [0, 1, 2, 3, 4, 5, 6].map(() => .86 + R() * .3);
-  for (let y = 0; y < NH; y++) { const k = tone[Math.min(6, Math.floor(y / H))]; for (let x = 0; x < NW; x++) { const i = (y * NW + x) * 4, l = Math.pow((a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11) / mean, 1.25) * k; a[i] = Math.min(255, 138 * l); a[i + 1] = Math.min(255, 84 * l); a[i + 2] = Math.min(255, 46 * l); } }
+  for (let y = 0; y < NH; y++) { const k = tone[Math.min(6, Math.floor(y / H))]; for (let x = 0; x < NW; x++) { const i = (y * NW + x) * 4, l = Math.pow((a[i] * .3 + a[i + 1] * .59 + a[i + 2] * .11) / mean, 1.25) * k; a[i] = Math.min(255, 116 * l); a[i + 1] = Math.min(255, 80 * l); a[i + 2] = Math.min(255, 55 * l); } }
   c.putImageData(d, 0, 0);
   const blot = (x, y, r, col) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col})`); g.addColorStop(1, `rgba(${col.replace(/[^,]+$/, '0')})`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
   blot(NW / 2, NH * .45, NW * .48, '232,196,148,.24'); blot(NW / 2, NH * .9, NW * .25, '232,196,148,.22');
@@ -41,7 +41,7 @@ function boards(img) {
 }
 // a stencilled mark: broken strokes in white paint
 function stencil(text) {
-  const cv = Lt.canvas(768, 224), c = cv.getContext('2d'), R = Lt.rng(5); c.clearRect(0, 0, 768, 224); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 132px "Arial Narrow", Arial, sans-serif'; c.fillStyle = 'rgba(236,232,214,.94)'; c.fillText(text, 384, 116, 730);
+  const cv = Lt.canvas(768, 224), c = cv.getContext('2d'), R = Lt.rng(5); c.clearRect(0, 0, 768, 224); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 132px "Arial Narrow", Arial, sans-serif'; c.fillStyle = 'rgba(142,34,22,.92)'; c.fillText(text, 384, 116, 730);
   c.globalCompositeOperation = 'destination-out'; for (let x = 70; x < 768; x += 96) c.fillRect(x, 0, 6, 224); for (let i = 0; i < 900; i++) { c.globalAlpha = R(); c.beginPath(); c.arc(R() * 768, R() * 224, R() * 3.4, 0, 7); c.fill(); }
   return Lt.tex(cv);
 }
@@ -51,10 +51,10 @@ export async function build(ctx, { scale = 1, open = 0, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward table'; const inner = new THREE.Group(); inner.name = 'ward table'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const flat = (c, r = .45) => new THREE.MeshPhysicalMaterial({ color: c, roughness: r, clearcoat: .3 });
-  const paint = own(S.paint('#d9d2b6', { wear: .62, gloss: .55 }), { bumpMap: hammer(), bumpScale: 1.1 });
+  const paint = own(S.paint('#d9d2b6', { wear: .3, gloss: .55 }), { bumpMap: hammer(), bumpScale: 1.1, age: { uAgK: [.34, .34, .75, 1] } });
   const top = own(S.walnut, { roughness: .40 / .68, envMapIntensity: .8, age: { uAgK: [.45, .4, .7, 1], uAgT: [0, .2, 0, .15] } }, boards(S.walnut.map?.image));
   const mats = { paint, top, trim: own(S.nickel, { color: '#b9b7b0', roughness: .5 }), inside: own(S.pine_raw, { color: '#8b7458' }), rubber: S.rubber, nickel: own(S.nickel, { color: '#cbc7bd', roughness: .34 }), slot: S.slot,
-    book: own(S.kraft, { color: '#2f4f7c' }), leaves: own(S.kraft, { color: '#e8dfc6' }), pencil: flat('#b4442c'), wood_in: S.pine_raw, chalk: new THREE.MeshStandardMaterial({ color: '#e9e6dc', roughness: .95 }),
+    book: own(S.kraft, { color: '#2f4f7c' }), tin: S.paint('#27557f', { wear: .4, gloss: .7 }), ink: new THREE.MeshPhysicalMaterial({ color: '#101a3a', roughness: .08, clearcoat: 1 }), leaves: own(S.kraft, { color: '#e8dfc6' }), pencil: flat('#b4442c'), wood_in: S.pine_raw, chalk: new THREE.MeshStandardMaterial({ color: '#e9e6dc', roughness: .95 }),
     coin_w: own(S.pine_raw, { color: '#d9c49a' }), coin_b: own(S.walnut, { color: '#231a16' }), cards: own(S.kraft, { color: '#d8cdb4' }), cards_band: own(S.kraft, { color: '#8c2a22' }), match: own(S.kraft, { color: '#b8892e' }) };
   const P = unpack(MESH, mats, inner), node = P.nodes, drawer = node['table drawer'], home = drawer.position.z;
   // ── paint and print: the stencils on the apron, the labels of the book and the two packets ──
@@ -62,16 +62,16 @@ export async function build(ctx, { scale = 1, open = 0, parent = null } = {}) {
   decal('stencil', stencil('WARD 3'), .150, .044, [-(.200 + LX - .016) / 2, AC, ZA + .0053], 0, inner);
   decal('stencil', stencil('DIST. HOSPITAL'), .40, .046, [XA + .0053, AC, 0], Math.PI / 2, inner);
   const local = (x, y, z) => [x, y - drawer.position.y, z - home];
-  decal('printed label', card(512, 256, (c, w, h) => { c.fillStyle = '#e9e0c6'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8c2a22'; c.lineWidth = 10; c.strokeRect(12, 12, w - 24, h - 24); c.fillStyle = '#23201c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 92px Georgia, serif'; c.fillText('SCORE', w / 2, 96, 440); c.font = '700 46px Arial, sans-serif'; c.fillText('CARROM · WARD 3', w / 2, 184, 440); }), .078, .040, local(-.092, F + .0103, .300 + Z), 9 * Math.PI / 180, drawer, 1);
-  decal('printed label', card(512, 340, (c, w, h) => { c.fillStyle = '#c6952f'; c.fillRect(0, 0, w, h); c.fillStyle = '#7e1d17'; c.fillRect(24, 24, w - 48, h - 48); c.fillStyle = '#f3d58a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 96px Georgia, serif'; c.fillText('SITARA', w / 2, 130, 420); c.font = '700 48px Arial, sans-serif'; c.fillText('SAFETY MATCHES', w / 2, 232, 420); }), .052, .034, local(.110, F + .0173, .410 + Z), -24 * Math.PI / 180, drawer, 1);
-  decal('printed label', card(384, 512, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8c2a22'; c.lineWidth = 14; c.strokeRect(20, 20, w - 40, h - 40); c.fillStyle = '#8c2a22'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 210px Georgia, serif'; c.fillText('♠', w / 2, 210); c.font = '800 54px Arial, sans-serif'; c.fillText('PLAYING CARDS', w / 2, 410, 320); }), .050, .064, local(.108, F + .0205, .329 + Z), -13 * Math.PI / 180, drawer, 1);
+  decal('printed label', card(512, 256, (c, w, h) => { c.fillStyle = '#e9e0c6'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8c2a22'; c.lineWidth = 10; c.strokeRect(12, 12, w - 24, h - 24); c.fillStyle = '#23201c'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 92px Georgia, serif'; c.fillText('SCORE', w / 2, 96, 440); c.font = '700 46px Arial, sans-serif'; c.fillText('CARROM · WARD 3', w / 2, 184, 440); }), .078, .040, local(-.106, F + .0103, ZA - .168), 9 * Math.PI / 180, drawer, 1);
+  decal('printed label', card(512, 340, (c, w, h) => { c.fillStyle = '#c6952f'; c.fillRect(0, 0, w, h); c.fillStyle = '#7e1d17'; c.fillRect(24, 24, w - 48, h - 48); c.fillStyle = '#f3d58a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 96px Georgia, serif'; c.fillText('SITARA', w / 2, 130, 420); c.font = '700 48px Arial, sans-serif'; c.fillText('SAFETY MATCHES', w / 2, 232, 420); }), .052, .034, local(.150, F + .0173, ZA - .040), -24 * Math.PI / 180, drawer, 1);
+  decal('printed label', card(384, 512, (c, w, h) => { c.fillStyle = '#efe6cf'; c.fillRect(0, 0, w, h); c.strokeStyle = '#8c2a22'; c.lineWidth = 14; c.strokeRect(20, 20, w - 40, h - 40); c.fillStyle = '#8c2a22'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 210px Georgia, serif'; c.fillText('♠', w / 2, 210); c.font = '800 54px Arial, sans-serif'; c.fillText('PLAYING CARDS', w / 2, 410, 320); }), .050, .064, local(.116, F + .0205, ZA - .112), -13 * Math.PI / 180, drawer, 1);
 
   const st = { drawer: open, open: {} }, opens = [];
   const pose = () => { drawer.position.z = home + DIM.RUN * clamp(st.open['table drawer'] ?? st.drawer); };
   const set = (p = {}) => { if (p.drawer != null) { st.drawer = p.drawer; delete st.open['table drawer']; } if (p.open) Object.assign(st.open, p.open); pose(); return api; };
   const V = p => p.map(v => v * scale);
   opens.push({ name: 'table drawer', part: 'table drawer', kind: 'slide', motion: 'slide', source: 'A', limits: { m: [0, DIM.RUN * scale] }, axis: [0, 0, 1], set: k => set({ open: { 'table drawer': k } }),
-    outline: [[-.19, AB + .011, ZA + .0115], [.19, AB + .011, ZA + .0115], [.19, AT - .010, ZA + .0115], [-.19, AT - .010, ZA + .0115]].map(V), eye: V([0, DIM.TOP + .20, ZA + .55]), inside: ['drawer box', 'pencil', 'chalk', 'card pack', 'spare coins', 'matchbox', 'score book', 'dust board', 'apron', 'runners', 'table top'] });
+    outline: [[-.19, AB + .011, ZA + .0115], [.19, AB + .011, ZA + .0115], [.19, AT - .010, ZA + .0115], [-.19, AT - .010, ZA + .0115]].map(V), eye: V([0, AT + .09, ZA + .55]), inside: ['drawer box', 'pencil', 'chalk', 'card pack', 'spare coins', 'matchbox', 'score book', 'chalk box', 'wax tin', 'ink bottle', 'spare net', 'dust board', 'apron', 'runners', 'table top'] });
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, opens, sections: [], grips: [], fixed: {}, drawn: { stencil: 'paint on the apron', 'printed label': 'print on the book, the matchbox and the cards' }, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
@@ -83,5 +83,5 @@ export async function build(ctx, { scale = 1, open = 0, parent = null } = {}) {
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   return stage(ctx, K, { kind: 'floor', views: [
-    { pos: [2.05, 2.05, 2.55], look: [0, .42, 0], fov: 36, set: { open: { 'table drawer': 0 } } }, { pos: [.34, 1.36, 1.55], look: [0, .60, .66], fov: 32, set: { open: { 'table drawer': 1 } } }, { pos: [-1.20, 1.02, 1.22], look: [-.36, .66, .44], fov: 30, set: { open: { 'table drawer': 0 } } }] });
+    { pos: [2.05, 2.05, 2.55], look: [0, .42, 0], fov: 36, set: { open: { 'table drawer': 0 } } }, { pos: [.34, 1.34, 1.66], look: [0, .62, .64], fov: 32, set: { open: { 'table drawer': 1 } } }, { pos: [-1.20, 1.02, 1.22], look: [-.36, .66, .44], fov: 30, set: { open: { 'table drawer': 0 } } }] });
 }

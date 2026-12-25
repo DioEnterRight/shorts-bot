@@ -30,19 +30,19 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
 
   // ── the tea ──
   const N = 72, M = 40;
-  const chai = new THREE.MeshPhysicalMaterial({ color: '#8a6244', roughness: .26, clearcoat: .5, clearcoatRoughness: .1, emissive: '#22120a', emissiveIntensity: .35 });
+  const chai = new THREE.MeshPhysicalMaterial({ color: '#72584a', roughness: .28, clearcoat: .5, clearcoatRoughness: .1, emissive: '#1a120d', emissiveIntensity: .3 });
   const sideGeo = new THREE.BufferGeometry(); { const pos = new Float32Array((N + 1) * (M + 1) * 3), ix = []; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + N + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); } sideGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sideGeo.setIndex(ix); }
   const side = new THREE.Mesh(sideGeo, chai); side.name = 'tea'; inner.add(side);
   // the skin: milk-brown, paler at the wall, a few specks
-  const skin = painted(512, 512, (c, w, h, R) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, '#8d6342'); g.addColorStop(.72, '#976c4a'); g.addColorStop(.93, '#a98059'); g.addColorStop(1, '#ba966c'); c.fillStyle = g; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 260; i++) { const a = R() * 6.3, r = Math.sqrt(R()) * w * .49, x = w / 2 + r * Math.cos(a), y = h / 2 + r * Math.sin(a), s = 2 + R() * 16, k = c.createRadialGradient(x, y, 0, x, y, s); const col = R() < .6 ? '186,152,112' : '112,76,48'; k.addColorStop(0, `rgba(${col},${.10 + R() * .22})`); k.addColorStop(1, `rgba(${col},0)`); c.fillStyle = k; c.fillRect(x - s, y - s, 2 * s, 2 * s); } });
+  const skin = painted(512, 512, (c, w, h, R) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, '#806558'); g.addColorStop(.72, '#8a6f60'); g.addColorStop(.93, '#9c8270'); g.addColorStop(1, '#ae9783'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { const a = R() * 6.3, r = Math.sqrt(R()) * w * .49, x = w / 2 + r * Math.cos(a), y = h / 2 + r * Math.sin(a), s = 2 + R() * 16, k = c.createRadialGradient(x, y, 0, x, y, s); const col = R() < .6 ? '172,150,128' : '102,78,62'; k.addColorStop(0, `rgba(${col},${.10 + R() * .22})`); k.addColorStop(1, `rgba(${col},0)`); c.fillStyle = k; c.fillRect(x - s, y - s, 2 * s, 2 * s); } });
   const rings = 34;
   const topGeo = new THREE.BufferGeometry(); { const pos = new Float32Array((rings * N + 1) * 3), uv = new Float32Array((rings * N + 1) * 2), ix = [];
     for (let j = 0; j < rings; j++) for (let i = 0; i < N; i++) { const a = 1 + j * N + i, b = 1 + j * N + (i + 1) % N; if (!j) ix.push(0, b, a); else { const c = a - N, d = b - N; ix.push(c, d, a, a, d, b); } }
     topGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); topGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); topGeo.setIndex(ix); }
   const top = new THREE.Mesh(topGeo, new THREE.MeshPhysicalMaterial({ map: skin, roughness: .22, clearcoat: .55, clearcoatRoughness: .08, emissive: '#1a0e06', emissiveIntensity: .25 })); top.name = 'tea surface'; inner.add(top);
   // the foam line and its bubbles
-  const foamMat = new THREE.MeshPhysicalMaterial({ color: '#c9ad86', roughness: .55, clearcoat: .4, emissive: '#241608', emissiveIntensity: .25 });
+  const foamMat = new THREE.MeshPhysicalMaterial({ color: '#bcaa95', roughness: .55, clearcoat: .4, emissive: '#241608', emissiveIntensity: .25 });
   const foam = new THREE.Mesh(new THREE.TorusGeometry(1, .024, 8, 90).rotateX(Math.PI / 2), foamMat); foam.name = 'foam line'; inner.add(foam);
   const B = 90, bub = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), foamMat, B); bub.name = 'bubbles'; inner.add(bub);
   const R = rng(77), bubbles = Array.from({ length: B }, (_, i) => ({ a: i < 60 ? 2.2 + (R() - .5) * 2.2 : R() * 6.283, r: i < 80 ? .985 - R() * R() * .2 : R() * .75, s: .00028 + R() * R() * (i < 60 ? .0009 : .0006) }));
