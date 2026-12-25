@@ -1,7 +1,7 @@
 {
  "who": "hoodie_girl",
  "prop": "br_handlamp",
- "sha": "f992158fc61b2f08",
+ "sha": "ff78405634afc2a9",
  "times": [
   1.1,
   2.1,
@@ -41,17 +41,17 @@
    "part": "handlamp handle",
    "kind": "fist",
    "hold": "bail",
-   "gap_mm": 5.6,
-   "body_mm": 68.6,
-   "thick_mm": 40.2,
+   "gap_mm": 5.7,
+   "body_mm": 68.5,
+   "thick_mm": 42,
    "wrap_deg": 360,
-   "axis_deg": 17.6,
+   "axis_deg": 14.9,
    "wrist_deg": 29.3,
-   "along": 0.09,
+   "along": 0.08,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.396,
+    0.385,
     0.557
    ]
   },
@@ -62,18 +62,18 @@
    "part": "handlamp handle",
    "kind": "fist",
    "hold": "bail",
-   "gap_mm": 5.7,
-   "body_mm": 68.6,
-   "thick_mm": 42.2,
+   "gap_mm": 5.9,
+   "body_mm": 68.3,
+   "thick_mm": 41.4,
    "wrap_deg": 360,
-   "axis_deg": 9.3,
+   "axis_deg": 10.3,
    "wrist_deg": 29.3,
    "along": 0.08,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.706,
-    0.567
+    0.725,
+    0.564
    ]
   },
   {

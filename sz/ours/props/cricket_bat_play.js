@@ -14,7 +14,7 @@ import { DIM } from './cricket_bat.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), D2 = Math.PI / 180;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, ss = u => { u = clamp(u); return u * u * (3 - 2 * u); };
-const EASE = { s: ss, in: u => u * u * (1.6 - .6 * u), out: u => 1 - (1 - u) ** 2.2, lin: u => u };
+const EASE = { s: ss, in: u => u * u * (1.6 - .6 * u), out: u => 1 - (1 - u) ** 1.45, lin: u => u };
 const slerp = (a, b, u) => { const th = Math.acos(clamp(a.dot(b), -1, 1)); if (th < 1e-4) return b.clone(); const s = Math.sin(th); return a.clone().multiplyScalar(Math.sin((1 - u) * th) / s).addScaledVector(b, Math.sin(u * th) / s).normalize(); };
 export const blendBat = (a, b, u) => { const dir = slerp(a.dir, b.dir, u), f = slerp(a.face, b.face, u); return { end: a.end.clone().lerp(b.end, u), dir, face: f.addScaledVector(dir, -f.dot(dir)).normalize() }; };
 
@@ -22,8 +22,8 @@ export const blendBat = (a, b, u) => { const dir = slerp(a.dir, b.dir, u), f = s
 // where the elbows go while the bat swings (batting frame b u o): worked out by tests/bat_fixture/elbows.mjs (straight wrists, elbows off the body and the face, no fist that flips round the handle).
 // One list per phase: backlift, stride, drive, follow-through. The stance is the first entry, the held finish the last.
 const ELB = {
-  L: [[[0.47,-0.79,-0.39],[0.47,-0.81,-0.36],[0.48,-0.83,-0.28],[0.46,-0.86,-0.2],[0.38,-0.92,-0.12],[0.09,-0.96,-0.26],[-0.69,-0.22,-0.69],[-0.74,0.03,-0.67],[-0.74,0.03,-0.67]],[[-0.74,0.03,-0.67],[-0.73,0.03,-0.69],[-0.7,-0.08,-0.71],[-0.69,-0.24,-0.68]],[[-0.69,-0.24,-0.68],[-0.66,-0.41,-0.62],[-0.51,-0.76,-0.41],[-0.12,-0.99,-0.04],[0.21,-0.97,0.15],[0.46,-0.87,0.16],[0.69,-0.72,0.05]],[[0.69,-0.72,0.05],[0.83,-0.53,-0.15],[0.83,-0.44,-0.33],[0.79,-0.43,-0.43],[0.76,-0.42,-0.49],[0.74,-0.42,-0.53],[0.73,-0.41,-0.55],[0.72,-0.41,-0.56],[0.71,-0.41,-0.57],[0.71,-0.41,-0.57]]],
-  R: [[[-0.94,-0.31,0.16],[-0.95,-0.31,0.07],[-0.98,-0.2,0.01],[-1,-0.07,-0.05],[-0.98,0.03,-0.18],[-0.95,0,-0.3],[-0.91,-0.24,-0.34],[-0.88,-0.37,-0.3],[-0.89,-0.37,-0.27]],[[-0.89,-0.37,-0.27],[-0.89,-0.37,-0.26],[-0.87,-0.43,-0.22],[-0.72,-0.69,-0.07]],[[-0.72,-0.69,-0.07],[-0.65,-0.76,-0.03],[-0.61,-0.79,-0.07],[-0.57,-0.81,-0.13],[-0.51,-0.84,-0.2],[-0.44,-0.87,-0.23],[-0.39,-0.9,-0.18]],[[-0.39,-0.9,-0.18],[-0.25,-0.96,-0.13],[0,-0.94,-0.34],[0.19,-0.66,-0.73],[0.22,-0.4,-0.89],[0.22,-0.36,-0.9],[0.24,-0.4,-0.89],[0.25,-0.44,-0.86],[0.26,-0.46,-0.85],[0.26,-0.46,-0.85]]],
+  L: [[[0.47,-0.79,-0.39],[0.47,-0.81,-0.36],[0.48,-0.83,-0.28],[0.46,-0.86,-0.2],[0.38,-0.92,-0.12],[0.09,-0.96,-0.26],[-0.69,-0.22,-0.69],[-0.74,0.03,-0.67],[-0.74,0.03,-0.67]],[[-0.74,0.03,-0.67],[-0.73,0.03,-0.69],[-0.7,-0.08,-0.71],[-0.69,-0.24,-0.68]],[[-0.69,-0.24,-0.68],[-0.66,-0.41,-0.62],[-0.51,-0.76,-0.41],[-0.12,-0.99,-0.04],[0.19,-0.97,0.14],[0.41,-0.9,0.14],[0.64,-0.77,0.06]],[[0.64,-0.77,0.06],[0.82,-0.57,-0.08],[0.88,-0.41,-0.24],[0.86,-0.37,-0.36],[0.82,-0.37,-0.44],[0.79,-0.36,-0.5],[0.76,-0.39,-0.51],[0.74,-0.41,-0.53],[0.73,-0.41,-0.55],[0.72,-0.4,-0.56]]],
+  R: [[[-0.94,-0.31,0.16],[-0.95,-0.31,0.07],[-0.98,-0.2,0.01],[-1,-0.07,-0.05],[-0.98,0.03,-0.18],[-0.95,0,-0.3],[-0.91,-0.24,-0.34],[-0.88,-0.37,-0.3],[-0.89,-0.37,-0.27]],[[-0.89,-0.37,-0.27],[-0.89,-0.37,-0.26],[-0.87,-0.43,-0.22],[-0.72,-0.69,-0.07]],[[-0.72,-0.69,-0.07],[-0.65,-0.76,-0.03],[-0.61,-0.79,-0.07],[-0.57,-0.81,-0.13],[-0.51,-0.84,-0.2],[-0.44,-0.87,-0.23],[-0.43,-0.89,-0.15]],[[-0.43,-0.89,-0.15],[-0.36,-0.93,-0.04],[-0.19,-0.98,-0.05],[0.04,-0.95,-0.31],[0.21,-0.7,-0.69],[0.24,-0.45,-0.86],[0.24,-0.37,-0.9],[0.26,-0.41,-0.88],[0.29,-0.47,-0.84],[0.3,-0.5,-0.81]]],
 };
 const elbowAt = (k, ph, u) => { const A = ELB[k][Math.min(ph, ELB[k].length - 1)], x = clamp(u) * (A.length - 1), i = Math.min(A.length - 2, Math.floor(x)); if (i < 0) return A[0]; const q = ss(x - i) * .35 + (x - i) * .65; return A[i].map((v, j) => lerp(v, A[i + 1][j], q)); };
 const POLE = { L: [.9, .3, .35], R: [-1, .1, .15] };
@@ -50,6 +50,10 @@ const mix = (a, b, u) => typeof a === 'number' ? lerp(a, b, u) : Array.isArray(a
 const batAt = (F, pos, k) => { const at = q => pos.clone().addScaledVector(F.b, q[0]).addScaledVector(UP, q[1]).addScaledVector(F.o, q[2]), th = k.th * D2, dir = F.b.clone().multiplyScalar(-Math.sin(th)).addScaledVector(UP, -Math.cos(th)).addScaledVector(F.o, Math.tan(k.tl * D2)).normalize();
   const face = F.b.clone().multiplyScalar(Math.cos(th)).addScaledVector(UP, -Math.sin(th)); face.addScaledVector(dir, -face.dot(dir)).normalize(); return { end: at(k.e), dir, face }; };
 
+// the ball of the drive: from the bowler's hand, one bounce, onto the face at tHit (hit = batting().hit), then away past the bowler, faster than the blade that struck it (tests/bat_fixture/ball.mjs)
+export const AWAY = [12, 2.6, .4];
+export const flight = (tHit, hit, away = AWAY) => { const rel = tHit - .62, bnc = tHit - .2, p0 = V(8.6, 1.5, .1), p1 = V(2.5, DIM.ball, hit.z + .02), arc = (p, q, u, h) => p.clone().lerp(q, u).add(V(0, 4 * h * u * (1 - u), 0)), sg = (t, a, b) => clamp((t - a) / (b - a));
+  return t => { if (t <= rel) return p0; if (t < bnc) return arc(p0, p1, sg(t, rel, bnc), .1); if (t <= tHit) return arc(p1, hit, sg(t, bnc, tHit), .06); const u = t - tHit; return hit.clone().add(V(away[0] * u, away[1] * u - 1.4 * u * u, away[2] * u)); }; };
 export function poseAt(name) { return P[name]; }
 export function batting(G, t, K, o = {}) {
   const F = frameOf(o.yaw || 0), pos = o.pos ? V(...(o.pos.toArray ? o.pos.toArray() : o.pos)) : V();

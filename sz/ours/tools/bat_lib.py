@@ -23,7 +23,7 @@ SLUG = "ex-bat"
 PAGE, FIX, PROOF, QC = f"episodes/{SLUG}/index.html", OURS / "tests" / "bat_fixture", cast_lib.PROOF / "cricket_kid", WS / "qc" / SLUG
 F = 1 / 30
 MOMENTS = {"stance": 82 * F, "tap": 97 * F, "top of the backlift": 129 * F, "contact": 142 * F, "follow-through": 160 * F}   # frames of tests/bat_fixture/film.js (its K)
-STRIP = [20, 54, 68, 90, 97, 112, 120, 127, 136, 140, 141, 142, 143, 144, 146, 149, 152, 186]
+STRIP = [20, 54, 82, 97, 112, 127, 136, 139, 140, 141, 142, 143, 144, 145, 147, 149, 152, 186]
 
 
 def bench() -> None:
@@ -86,6 +86,12 @@ def staged(q: str, tag: str) -> dict:
     return {"ok": rc == 0 and "STAGECHECK: pass" in log, "lines": [ln[:300] for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note", "Page"))]}
 
 
+def ball_in_front(*extra: str) -> dict:
+    """The ball never inside or behind the blade, and no jump of the swing at the hit (tests/bat_fixture/ball.mjs, no render)."""
+    _, out = cast_lib.run("node", "../ours/tests/bat_fixture/ball.mjs", f"episodes/{SLUG}", *extra)
+    return json.loads([ln for ln in out.splitlines() if ln.startswith("{")][-1])
+
+
 def check() -> int:
     bench()
     t = list(MOMENTS.values())
@@ -94,13 +100,15 @@ def check() -> int:
     res["order"] = order(res["hands"]["grips"] + res["whole"]["grips"])
     plants = {"gap": measure("act=drive&bad=gap", t, 2, "plant_gap"), "swap": measure("act=drive&bad=swap", t, 2, "plant_swap")}
     res["planted"] = {"gap": {"caught": not plants["gap"]["ok"], "lines": plants["gap"]["lines"]}, "swap": {"caught": bool(order(plants["swap"]["grips"])), "lines": order(plants["swap"]["grips"])}}
-    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
+    res["ball"], slow = ball_in_front(), ball_in_front("--plant")
+    res["planted"]["slow ball"] = {"caught": not slow["ok"], "lines": slow["lines"]}
+    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and res["ball"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
     res["ok"] = ok
     res["whole"] = {**{k: max(g[k] for g in res["whole"]["grips"]) for k in ("gap_mm", "axis_deg", "wrist_deg", "poke")}, "ok": res["whole"]["ok"], "lines": [x for x in res["whole"]["lines"] if not x.startswith("ok")], "grips": len(res["whole"]["grips"])}
     PROOF.mkdir(parents=True, exist_ok=True)
     (PROOF / "bat_check.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(f"whole drive: {'ok' if res['whole']['ok'] else 'FAIL'}", *[x for x in res["whole"]["lines"] if not x.startswith("ok")], sep="\n  ")
-    for part in ("stagecheck", "hands", "carry"):
+    for part in ("stagecheck", "hands", "carry", "ball"):
         print(f"{part}: {'ok' if res[part]['ok'] else 'FAIL'}", *res[part]["lines"], sep="\n  ")
     print("order:", res["order"] or "left above right at every moment")
     for k, p in res["planted"].items():

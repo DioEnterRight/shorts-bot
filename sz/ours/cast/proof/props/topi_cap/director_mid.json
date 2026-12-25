@@ -1,20 +1,20 @@
 {
  "id": "topi_cap",
  "stage": "mid",
- "round": 3,
- "sha": "92866a94aa6fd69e",
+ "round": 4,
+ "sha": "ac5f69da7ce46467",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "a831a2e9c3c751cf",
-  "sight": "8018",
+  "film_sha": "2747d4aeec231421",
+  "sight": "8527",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads as a white cotton topi: a boat-shaped cap with a folded cream band and a stitched seam. The top-down view shows the hollow inside. Held level by its back end, as the facts say. The stand matches the facts: two short pegs in front and two taller dowels behind, on a crate (visible in g01 and in the strip from about 2.4 s). Nothing floats, no part passes through another, and I see no hole. In the first picture the same man stands twice, once with the cap on and once bare-headed holding it. The cap on his head reads as a rounder skullcap than the boat-shaped one in his hand (note only).",
-   "2": "Yes. The cap is about three fists long in g01 and g02, a little over real size, which suits a held prop. It is also about as wide as the head, so it matches the one the man wears.",
-   "3": "Yes. In the mid strip his right hand comes level to the back end of the cap, lifts it off the stand, carries it level at hip height, and sets it back on the stand between the pegs. The cap stays on the stand until about 0.9 s and is held from the take to about 3.8 s. The body, the crates and the chairs never intersect the cap or the hand. In the last strip frame the free arm and a shoe look slightly odd as he turns away, but that is after the let-go and does not involve the prop (note only)."
+   "1": "Yes. It reads at once as a white boat-shaped cotton topi. It has a folded cream band, a hollow interior (the fourth rough view shows the open inside) and a curved crown. In the rough views, the grip crops and the strip, no part floats, passes through another part, or shows a hole. The stand matches the facts: two short pegs in front and two taller dowels behind, on a crate. The first picture shows the same man twice, once with the cap on and once bare-headed (grey hair) with the cap in his hand. The cap on the head looks a little rounder and shorter than the held boat shape. That is a note only, since it is small at that scale.",
+   "2": "Yes. Held, the cap is about as wide as the man's head in the strip (about 0.9 to 1.1 head widths). That is the right size, and a little over real size as a held prop should be. It is held level by its back end.",
+   "3": "Yes. In the 12-frame strip he walks up to the stand, takes the cap by its end (0.9 s) and carries it level at hand height (2.4 s). He steps to the second stand and sets the cap down between the pegs and dowels (3.8 s). He lets go at 4.2 s, with the cap resting on the stand and his free hand dropping away. The cap and arm do not touch the body, the crate or the stand on the way. Both feet stay planted and nothing passes through the crates."
   },
   "hands": {
    "g00": "ok",
@@ -25,15 +25,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "4.2 s+ (last strip frame)",
-    "what": "After the let-go the figure turns front-on. The free hand hangs slightly oddly and the open front of the vest shows a white inner layer.",
-    "fix": "None needed for the model step. Check it in the film if this pose is used."
+    "time": "0.9-4.2 s",
+    "what": "The fist is a closed mitt that meets the cap's back end edge-on, so it reads as holding the end. Contact is clean in all four crops, with no clipping and no gap.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
     "time": "first picture",
-    "what": "The cap on the head reads as a round skullcap rather than a boat shape.",
-    "fix": "Taste only. Optionally give the worn cap a slightly more pointed front and back."
+    "what": "The capped man's cap reads rounder than the boat-shaped held cap, and the stand's front pegs and rear dowels are small at phone size.",
+    "fix": "Optional polish only."
    }
   ],
   "fixes": []
@@ -66,6 +66,12 @@
     "The fist is above and to the left of the cap, not touching it. The cap is still on the stand, so the take looks like the hand hovering.",
     "The fist hovers clear above the cap's end, with a visible gap, a moment after the cap is set down."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "92866a94aa6fd69e",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

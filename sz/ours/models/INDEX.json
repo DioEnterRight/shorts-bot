@@ -3040,6 +3040,662 @@
      "source": "A"
     }
    ]
+  },
+  {
+   "id": "key_ring",
+   "what": "Five old keys and a plain brass tag on a steel ring (ours, 1.5x)",
+   "module": "sz/ours/props/key_ring.js",
+   "episode_path": "props/key_ring.js",
+   "demo": "m=props/key_ring",
+   "tags": {
+    "kind": "keys",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "bunch of keys on a ring",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 19272,
+   "size_m": [
+    0.0551,
+    0.2601,
+    0.154
+   ],
+   "target_m": [
+    0.0551,
+    0.2601,
+    0.154
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/key_ring/",
+   "glb": null,
+   "facts": "[A] all sizes. The keys swing on the ring. No lettering.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "cricket_bat",
+   "what": "Street cricket bat: worn willow blade, red grip, taped toe (ours, child size)",
+   "module": "sz/ours/props/cricket_bat.js",
+   "episode_path": "props/cricket_bat.js",
+   "demo": "m=props/cricket_bat",
+   "tags": {
+    "kind": "cricket bat",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "cricket bat",
+   "copy_for": null,
+   "grips": [
+    {
+     "name": "top hand",
+     "part": "handle",
+     "kind": "shaft",
+     "at": [
+      0,
+      0.055,
+      0
+     ]
+    },
+    {
+     "name": "bottom hand",
+     "part": "handle",
+     "kind": "shaft",
+     "at": [
+      0,
+      0.142,
+      0
+     ]
+    }
+   ],
+   "poly": 21580,
+   "size_m": [
+    0.1236,
+    0.6615,
+    0.0618
+   ],
+   "target_m": [
+    0.1236,
+    0.6615,
+    0.0618
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/cricket_bat/",
+   "glb": null,
+   "facts": "[A] sizes. Held in both hands, top hand at the free end. Nothing opens or moves. How it is played: props/cricket_bat_play.js.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "tape_ball",
+   "what": "Tennis ball wound with red tape, for street cricket (ours, 1.2x)",
+   "module": "sz/ours/props/tape_ball.js",
+   "episode_path": "props/tape_ball.js",
+   "demo": "m=props/tape_ball",
+   "tags": {
+    "kind": "ball",
+    "power": "none",
+    "era": [
+     1970,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.2
+   },
+   "type": "taped tennis ball",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "round",
+     "name": "ball",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 2232,
+   "size_m": [
+    0.0828,
+    0.0842,
+    0.0819
+   ],
+   "target_m": [
+    0.0828,
+    0.0842,
+    0.0819
+   ],
+   "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/cricket_bat/",
+   "glb": null,
+   "facts": "[A] 41 mm radius, a tennis ball is about 33 mm. Built in props/cricket_bat.js. Seen with the bat, not judged alone.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "barber_scissors",
+   "what": "Barber's scissors: slim steel blades, brass screw, finger rings lined in red, finger rest (ours, 1.5x)",
+   "module": "sz/ours/props/barber_scissors.js",
+   "episode_path": "props/barber_scissors.js",
+   "demo": "m=props/barber_scissors",
+   "tags": {
+    "kind": "scissors",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "barber's scissors",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 8316,
+   "size_m": [
+    0.1397,
+    0.0507,
+    0.4517
+   ],
+   "target_m": [
+    0.1397,
+    0.0507,
+    0.4517
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/barber_scissors/",
+   "glb": null,
+   "facts": "Opens about the screw (set({ open })), held closed by the two shanks. [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": [
+    {
+     "name": "blade L",
+     "part": "blade L",
+     "kind": "turn",
+     "motion": "turns about the screw",
+     "limits": {
+      "deg": [
+       0,
+       18.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "blade R",
+     "part": "blade R",
+     "kind": "turn",
+     "motion": "turns about the screw",
+     "limits": {
+      "deg": [
+       0,
+       18.3
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "barber_comb",
+   "what": "Barber's cream comb: coarse teeth on one half, fine on the other (ours, 1.5x)",
+   "module": "sz/ours/props/barber_comb.js",
+   "episode_path": "props/barber_comb.js",
+   "demo": "m=props/barber_comb",
+   "tags": {
+    "kind": "comb",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "barber's comb",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 3784,
+   "size_m": [
+    0.0122,
+    0.0683,
+    0.2734
+   ],
+   "target_m": [
+    0.0122,
+    0.0683,
+    0.2734
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/barber_comb/",
+   "glb": null,
+   "facts": "The model of the comb that is drawn in the pocket of cast/in_barber.js. Origin in the back of the comb; its grip was not run on the fixture. [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "steel_tongs",
+   "what": "Sweet seller's long steel tongs (chimta), empty (ours, 1.5x)",
+   "module": "sz/ours/props/steel_tongs.js",
+   "episode_path": "props/steel_tongs.js",
+   "demo": "m=props/steel_tongs",
+   "tags": {
+    "kind": "tongs",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "flat steel kitchen tongs (chimta)",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 3208,
+   "size_m": [
+    0.0507,
+    0.1094,
+    0.4071
+   ],
+   "target_m": [
+    0.0507,
+    0.1094,
+    0.4071
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/steel_tongs/",
+   "glb": null,
+   "facts": "The same model as in samosa_tongs, without the samosa. [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "samosa",
+   "what": "One hot samosa: three-cornered golden crust, blisters, pinched seam (ours, 1.5x)",
+   "module": "sz/ours/props/samosa.js",
+   "episode_path": "props/samosa.js",
+   "demo": "m=props/samosa",
+   "tags": {
+    "kind": "snack",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "samosa",
+   "copy_for": null,
+   "grips": [],
+   "poly": 9488,
+   "size_m": [
+    0.1308,
+    0.1138,
+    0.1368
+   ],
+   "target_m": [
+    0.1308,
+    0.1138,
+    0.1368
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/samosa/",
+   "glb": null,
+   "facts": "Origin in the middle of its foot. [A] all sizes and travels.",
+   "held": false,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "samosa_tongs",
+   "what": "Steel tongs with one hot samosa between the tips (ours, 1.5x)",
+   "module": "sz/ours/props/samosa_tongs.js",
+   "episode_path": "props/samosa_tongs.js",
+   "demo": "m=props/samosa_tongs",
+   "tags": {
+    "kind": "tongs with food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "flat steel kitchen tongs (chimta) with a samosa",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 12696,
+   "size_m": [
+    0.1372,
+    0.1161,
+    0.466
+   ],
+   "target_m": [
+    0.1372,
+    0.1161,
+    0.466
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/samosa_tongs/",
+   "glb": null,
+   "facts": "set({ samosa: false }) hides the samosa. Set down, the samosa's foot stands on the ground. [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "samosa_plate",
+   "what": "Round steel plate with nine samosas, a bowl of green chutney and two green chillies (ours, 1.5x)",
+   "module": "sz/ours/props/samosa_plate.js",
+   "episode_path": "props/samosa_plate.js",
+   "demo": "m=props/samosa_plate",
+   "tags": {
+    "kind": "plate of food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "plate of samosas",
+   "copy_for": null,
+   "grips": [],
+   "poly": 91792,
+   "size_m": [
+    0.4854,
+    0.2054,
+    0.4854
+   ],
+   "target_m": [
+    0.4854,
+    0.2054,
+    0.4854
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/samosa_plate/",
+   "glb": null,
+   "facts": "set({ left: 0..9 }) = how many samosas are left, the top ones go first. [A] all sizes and travels.",
+   "held": false,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "note_fold",
+   "what": "Stack of nine plain play-money notes folded once; empty ovals, no number, no picture, no lettering (ours, 1.5x)",
+   "module": "sz/ours/props/note_fold.js",
+   "episode_path": "props/note_fold.js",
+   "demo": "m=props/note_fold",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "folded stack of notes",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 6360,
+   "size_m": [
+    0.1071,
+    0.1484,
+    0.1328
+   ],
+   "target_m": [
+    0.1071,
+    0.1484,
+    0.1328
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/note_fold/",
+   "glb": null,
+   "facts": "No real design. Held over the fold; set down it stands like a tent. set({ spread }). [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "play_note",
+   "what": "One plain play-money note lying with a soft wave; empty ovals, no number, no picture, no lettering (ours, 1.5x)",
+   "module": "sz/ours/props/play_note.js",
+   "episode_path": "props/play_note.js",
+   "demo": "m=props/play_note",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "type": "single note",
+   "copy_for": null,
+   "grips": [],
+   "poly": 1280,
+   "size_m": [
+    0.256,
+    0.0164,
+    0.128
+   ],
+   "target_m": [
+    0.256,
+    0.0164,
+    0.128
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/play_note/",
+   "glb": null,
+   "facts": "No real design. build(ctx, { colour: 0 | 1 | 2 }). [A] all sizes and travels.",
+   "held": false,
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "shop_slate",
+   "what": "Blank shop slate: worn brick-red wooden frame, hand slot, fold-out leg, chalk on a string (ours, 1.3x)",
+   "module": "sz/ours/props/shop_slate.js",
+   "episode_path": "props/shop_slate.js",
+   "demo": "m=props/shop_slate",
+   "tags": {
+    "kind": "slate board",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "type": "standing hand slate",
+   "copy_for": null,
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "poly": 7628,
+   "size_m": [
+    0.1075,
+    0.3353,
+    0.3163
+   ],
+   "target_m": [
+    0.1075,
+    0.3353,
+    0.3163
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/shop_slate/",
+   "glb": null,
+   "facts": "No lettering: a film puts its own texture on K.face. The leg folds: set({ leg }). [A] all sizes and travels.",
+   "held": true,
+   "sections": [],
+   "opens": [
+    {
+     "name": "slate leg",
+     "part": "slate leg",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       22.9
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "chalk_stick",
+   "what": "One stick of white chalk, worn slanted at its end (ours, 1.3x)",
+   "module": "sz/ours/props/chalk_stick.js",
+   "episode_path": "props/chalk_stick.js",
+   "demo": "m=props/chalk_stick",
+   "tags": {
+    "kind": "chalk",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "type": "stick of chalk",
+   "copy_for": null,
+   "grips": [],
+   "poly": 648,
+   "size_m": [
+    0.018,
+    0.0938,
+    0.0182
+   ],
+   "target_m": [
+    0.018,
+    0.0938,
+    0.0182
+   ],
+   "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/cast/proof/props/chalk_stick/",
+   "glb": null,
+   "facts": "The full-length stick; a shorter worn one hangs on shop_slate. [A] all sizes and travels.",
+   "held": false,
+   "sections": [],
+   "opens": []
   }
  ]
 }

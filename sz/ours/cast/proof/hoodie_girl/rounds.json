@@ -52,6 +52,18 @@
    "judge": "claude",
    "sha": "4612edb667ff0ab8",
    "director_round": 4
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It reads as a view jump."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "b67a61a7ad459c2f",
+   "director_round": 5
   }
  ]
 }

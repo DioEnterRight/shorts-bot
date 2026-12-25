@@ -1,20 +1,20 @@
 {
  "id": "himachali_cap",
  "stage": "mid",
- "round": 2,
- "sha": "afdcbdafefada144",
+ "round": 3,
+ "sha": "10918b04fb4dacb8",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3bfbb17b86cbcd3f",
-  "sight": "7904",
+  "film_sha": "4f70a3914e97269d",
+  "sight": "9865",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In rough_views the worn cap on the left man and the held cap on the right man are the same flat wool cap: a grey flat top, a straight side, and a diamond-pattern band (red, yellow, green) across the front only. It is hollow with a visible rim and lining. Nothing floats, clips or has a hole, and the band is flush with the side. The held cap's open side is wide, shallow and dark grey. At phone size in the grip crops it can read a little like a pan or drum, but the band and the rim keep it a cap. This is a note and not blocking.",
-   "2": "Yes. Held, the cap is about as wide as the man's head (about 100-130 px against about 120 px in mid_strip), which matches 'as big as the one he wears' and is a little over real size. That suits a held prop.",
-   "3": "Yes. From 1.1 s to 3.9 s the cap is taken at the rim and carried low at the side, and the cap stays in front of the leg and body. Around 2.8 s it swings past the knee and shoe without cutting into either. At 3.8-3.9 s it is set down on the box with its rim resting on the box top, tilted, and the hand lets go cleanly. The man then stands back up in the last strip frames. No crate or body passes through the cap."
+   "1": "Yes, with one caveat. The worn cap on the man is a flat-topped wool cap with a diamond-patterned band across the front. The held cap is the same cap: hollow, with a grey lining and the band on its outer wall. I see no missing, floating or clipping part and no hole. The caveat is that in the carry shots (1.1-3.9 s) the open side faces the camera almost flat. That reads a little like a pan or drum, and the band shows only as a thin strip on the left edge. This is a note, not a blocker.",
+   "2": "Yes. The held cap is about 1.2x the width of the head in the rough views. That is a little over real size, which is allowed for a held prop, and it still reads as the same cap the man wears.",
+   "3": "Yes. The right hand takes it by the rim at 1.1 s, carries it at hip height at 1.6 s, and sets it on the box at 2.0-3.8 s. At 3.9 s the hand lets go and the cap rests on its rim on the box top. The boot and leg sit behind or beside the cap, and nothing passes through the body or the box. The cap sits on the box without sinking into it or hovering above it."
   },
   "hands": {
    "g00": "ok",
@@ -28,20 +28,8 @@
    {
     "severity": "note",
     "time": "1.1-3.9 s",
-    "what": "Held with the opening toward the camera, the dark grey interior reads a bit like a pan. The lining is the same grey as the shell, so lined and wool look alike.",
-    "fix": "Optional: give the lining a slightly warmer or lighter tone, and tilt the cap more edge-on while carried so the band shows more."
-   },
-   {
-    "severity": "note",
-    "time": "2.0-3.9 s",
-    "what": "The cap rests tilted on the box rim and not flat. It reads as leaning and not as a flat set-down, but nothing clips or floats.",
-    "fix": "Optional: lay it flat, or tilt it less, at the set-down."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The grey wool colour and the band pattern are assumed [A] in the facts, and the hand is the house mitt without fingers. These are style choices that match the cast.",
-    "fix": "None needed."
+    "what": "The cap is held with its open lining facing the camera, so it can read as a pan or drum. The band shows only as a thin strip on the left edge.",
+    "fix": "Optional: turn the cap about 20-30 degrees so more of the patterned band shows, or tip it so the rim reads more clearly."
    }
   ],
   "fixes": []
@@ -55,6 +43,12 @@
   {
    "round": 1,
    "sha": "7ec7b67d4f5ad427",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "afdcbdafefada144",
    "verdict": "pass",
    "fixes": []
   }

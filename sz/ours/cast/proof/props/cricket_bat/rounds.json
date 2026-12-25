@@ -44,6 +44,18 @@
    "judge": "claude",
    "sha": "44ef03656af31af4",
    "director_round": 4
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hit and no ball leaving."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1a080c0b52cb3b0c",
+   "director_round": 5
   }
  ]
 }

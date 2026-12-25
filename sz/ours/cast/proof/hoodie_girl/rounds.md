@@ -9,3 +9,10 @@ moved to her right shoulder, bottle to her left hip. 3. From the side the hood r
 24 December, judge r1: the hood stood off her back like a bent arm: a flat pouch at the collar now; the loose wisp on the forehead is gone; the rig draws one shoe shape, so the facts say laced sneakers with a grey sole.
 
 25 December, judge r2: the hood read as an open bowl wider than the shoulders: a closed folded pouch inside the outline now, its mouth a dark fold.
+
+25 December, judge r3: the hood sat off-centre and jumped between views, with a stray thread: it is painted on her back now and turns with her.
+
+25 December, judge r4: skin showed under the back hair, the walking fist lost its arm, the lifted shoe stood toe-up: hair to the nape, a calmer walk (`amp` .6).
+
+25 December, judge r5 (fix, the last round allowed): the braid lies on the front of her left shoulder, so the 3/4 view from behind does not show it. The five rounds are used: NOT ACCEPTED.
+She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start behind the ear and hang past the outline in every view from behind.

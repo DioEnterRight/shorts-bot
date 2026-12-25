@@ -5,7 +5,7 @@
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
  ],
- "sha": "44ef03656af31af4",
+ "sha": "1a080c0b52cb3b0c",
  "grips": [
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g00.jpg",

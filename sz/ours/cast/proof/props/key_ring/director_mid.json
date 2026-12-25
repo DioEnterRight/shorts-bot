@@ -1,20 +1,20 @@
 {
  "id": "key_ring",
  "stage": "mid",
- "round": 1,
- "sha": "ffee029c96304081",
+ "round": 2,
+ "sha": "4880637983f8b2f2",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "91aa8977aadbab79",
-  "sight": "9424",
+  "film_sha": "ad2443bed55258b7",
+  "sight": "2103",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, it reads at once as a shopkeeper's bunch of keys. The rough views show a steel ring, five keys that each look different, and a plain oval brass tag with no lettering. The five are a brass key with a round bow, a dark key with a round bow, a second dark wide-bitted key behind, a silver key behind on the left, and a silver key with a trefoil bow on the right. Nothing floats. No part passes through another or shows a hole. The ring is a clean open loop with the background showing through, which is the real design. The key silhouettes are distinct from the front, the three-quarter view and the side view.",
-   "2": "Yes. The ring is about as wide as the fist and the keys hang about a fist-length below it. That fits the 1.5x build and reads clearly at phone size. It is not oversized against the collegian's body.",
-   "3": "Yes. In the 4 fps and 6 fps strips (mid_strip) the collegian reaches down with the right arm, closes the fist on the ring, and walks with the keys hanging and swinging. The keys then go down onto the near crate top and are let go. Nothing passes through the body, the legs or the crates. The key tips stop at the crate top and cast a shadow on it (g03). The fist stays above the crate and does not sink into it. No mistake from the log shows: no pop, no teleport, no hidden hand, no glare blob."
+   "1": "Yes. It reads as a bunch of old keys on a steel ring. The views show five keys, each a different make: a gold key, a dark skeleton key with a round bow, a second dark key behind it, a silver trefoil-bow key on the right and a silver key at the back left. A plain gold oval tag has no lettering. The ring is closed and steel-grey. Nothing floats, passes through another part or shows a hole. The keys are clustered at the bottom of the ring and hang straight down under the hand in every grip crop.",
+   "2": "Yes. The bunch is about palm-to-fingertip size in the collegian's hand. That is slightly over real size, which matches the 1.5x build. It stays readable at phone size in the 3x3 strip.",
+   "3": "Mostly yes. The ring is taken at 1.1 s, carried hanging at hip height, lowered at 2.0-2.8 s, and the dangling keys touch the box top at 3.8 s. Nothing clips into the box or the body. The key tips only meet the box top as a set-down contact. The ring stays hooked on the fist through 3.9 s, so the fist is the carrying hand and the 'let go' frame still shows it holding. Taste only: the fist sits inside the ring like a hooked finger, not closed round the top of it."
   },
   "hands": {
    "g00": "ok",
@@ -27,15 +27,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "1.1-3.9 s",
-    "what": "The fist is a plain mitten shape with no visible fingers. That is the Segment Zero house hand, and it reads as closed round the ring top. The ring visibly loops round the fist's lower edge with no gap and no clipping.",
-    "fix": "None needed."
+    "time": "3.9 s",
+    "what": "At 'let go' the fist is still inside the ring and the keys already rest on the box. It reads as a hold, not a release.",
+    "fix": "Optional: open the hand and lift it away after the set-down."
    },
    {
     "severity": "note",
-    "time": "2.0 s",
-    "what": "At the set-down the dark key tips sit at the crate's front edge. They read as resting on it, not inside it.",
-    "fix": "None needed."
+    "time": "all",
+    "what": "The fist threads through the ring like a finger hook, not closing round its top as the facts say. It sits on the ring cleanly, with no clip and no gap.",
+    "fix": "Optional polish only."
    }
   ],
   "fixes": []
@@ -45,5 +45,12 @@
   "mid_strip.jpg"
  ],
  "grips": 6,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "ffee029c96304081",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

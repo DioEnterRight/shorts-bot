@@ -1,33 +1,33 @@
 {
  "id": "cricket_bat",
  "stage": "mid",
- "round": 4,
- "sha": "44ef03656af31af4",
+ "round": 5,
+ "sha": "1a080c0b52cb3b0c",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Back boot shows an open, empty top and the leg does not enter it",
-   "where": "rough_views.jpg row 1, columns 2 and 3 (the 3/4 stance and contact views)",
-   "fix": "Close or cap the boot top and seat the leg inside it. Keep the back heel low so the opening is not visible."
+   "what": "Contact reads as a block, then a jump to a sideways sweep, with the ball never visibly struck",
+   "where": "mid_strip frames 12-15, about 4.6-5.0 s",
+   "fix": "Re-key the downswing and follow-through so the face meets the ball, then the ball leaves and the bat finishes over the shoulder along one smooth arc."
   },
   {
    "kind": "judge:blocking",
-   "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
-   "where": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
-   "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
+   "what": "The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hit and no ball leaving.",
+   "where": "4.6-4.9 s (contact, g06 to g07)",
+   "fix": "Time the swing so the downswing passes through the ball's position and the blade face meets it. Put the ball on the face centre for 2-3 frames, then send the ball away. Make the arc a continuous high-to-low-to-high curve, not hang then sweep."
   }
  ],
  "answer": {
-  "film_sha": "1a0809e299aeac85",
-  "sight": "8049",
+  "film_sha": "0bc2c01f1f82c032",
+  "sight": "5460",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes, it reads at once as a boy batting. The backwards red cap, the blue tee and the stance with the bat in front are clear in all three angles. The bat reads as a cricket bat: long handle with red ribbed grip and blue binding, sloping shoulders, a flat blade with scuffs, and tape at the toe. The finish views show the bat held high with the blade over the cap, and nothing passes through the body. One fault: in rough_views.jpg row 1, columns 2 and 3 (stance and contact, the 3/4 view), the back boot's top is an empty black open tube. The leg line ends beside it and does not go into it, so the boot shows a hole and the leg floats. The other boots are closed. In the front finish view (row 3, col 3) the bat and hands cover the mouth. That is a taste note, not a fault.",
-   "2": "Yes. In every grip crop (g01 to g08) the hands close round the handle with the red grip showing above and below them. The two fists are stacked one above the other and nearly touching (g02, g03, g04, g06). The top hand is the left and the lower is the right, which is correct for a right-hander. At the carry (g01) one fist wraps the handle just above the binding. At the backlift (g05) and the follow-through (g07, g08) both fists stay on the handle without sliding. Nothing sinks into the bat and no air shows between hand and handle.",
-   "3": "Mostly yes. The strip runs in order: carry (frames 1-3), stance and taps with the toe on the ground (4-6), backlift up and back (7-9), downswing (10-11), the face meeting the taped ball at the toe (12-13), a sweep through the body line (14-15) and a high finish over the shoulder (16-18). The ball is met by the blade face and there is no pop or pass-through. Two notes. Contact is very low, with the blade vertical at the front foot, so it reads a little like a block or scoop before the high finish. The ball also vanishes after contact (frame 15) with no flight shown. The boots in this strip are all closed."
+   "1": "Yes. rough_views.jpg reads at once as a boy batting: back-to-front red cap, blue tee, navy shorts, a right-hander's stance, the bat back and up, and the bat in front of him. The bat reads as a street-cricket bat: long handle with red ribbed grip and blue binding, sloping shoulders, flat face with scuffs, and a taped toe. Nothing floats and I see no holes. Two notes. In the bottom-right (front) view the bat stands right in front of his face with the hands at chin height, covering the mouth. The ball sits on the blade in the side views, but it is only a test pose.",
+   "2": "Mostly yes. In the stance, tap, backlift and follow-through crops (g02-g05, g07, g08) both mitts close round the handle, stacked one above the other, with the red grip end and blue binding visible. The handle sits between the fists, with no clipping and no gap. I cannot tell for certain from the mitts which hand is the left, so the right-hander order is plausible but not proven. At the contact crop (g06) only one fist is clearly readable. The carry crop (g01) is a single right hand wrapped round the handle, which is fine.",
+   "3": "Not convincingly. Carry, stance, taps and backlift read well, and I see no pop and nothing passing through the body. The stroke breaks at contact. In row 2, frames 10-12 (about 4.3-4.7 s), the bat comes down to hang vertically in front of the legs with the ball beside its toe edge. That looks like a dead-bat block, not a drive. In row 3, frame 14, the bat is suddenly horizontal on the far right, and the ball sits low on the left, behind and below the bat. No frame shows the face meeting the ball, and no frame shows the ball leaving. The swing arc from backlift to finish is flat and sweeps sideways. The finish (frames 16-18) is the bat held up beside the head, which reads as a bat on the shoulder."
   },
   "hands": {
    "g01": "ok",
@@ -42,34 +42,34 @@
   "findings": [
    {
     "severity": "blocking",
-    "time": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
-    "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
-    "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
+    "time": "4.6-4.9 s (contact, g06 to g07)",
+    "what": "The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hit and no ball leaving.",
+    "fix": "Time the swing so the downswing passes through the ball's position and the blade face meets it. Put the ball on the face centre for 2-3 frames, then send the ball away. Make the arc a continuous high-to-low-to-high curve, not hang then sweep."
    },
    {
     "severity": "note",
-    "time": "mid_strip.jpg, frames 12-15",
-    "what": "Contact is at the toe, low by the front foot, with a vertical blade. The ball disappears after contact with no flight.",
-    "fix": "Optional: meet the ball a little further forward and higher on the swing. Show the ball leaving for a few frames."
+    "time": "rough_views bottom right",
+    "what": "In the front view the bat and hands cover the face.",
+    "fix": "No change needed for the film. For the proof sheet, use a 3/4 view of this pose."
    },
    {
     "severity": "note",
-    "time": "rough_views.jpg, row 3, column 3 (finish, front view)",
-    "what": "The hands and handle sit over the mouth, so the face is partly hidden. The bat is not clipping.",
-    "fix": "Taste only: turn the finish slightly away from the camera if the face matters."
+    "time": "4.73 s",
+    "what": "Only one fist is clearly readable at contact (g06).",
+    "fix": "If you re-time the contact, keep both hands visible on the handle."
    }
   ],
   "fixes": [
    {
-    "what": "Back boot shows an open, empty top and the leg does not enter it",
-    "where": "rough_views.jpg row 1, columns 2 and 3 (the 3/4 stance and contact views)",
-    "fix": "Close or cap the boot top and seat the leg inside it. Keep the back heel low so the opening is not visible."
+    "what": "Contact reads as a block, then a jump to a sideways sweep, with the ball never visibly struck",
+    "where": "mid_strip frames 12-15, about 4.6-5.0 s",
+    "fix": "Re-key the downswing and follow-through so the face meets the ball, then the ball leaves and the bat finishes over the shoulder along one smooth arc."
    },
    {
     "kind": "judge:blocking",
-    "what": "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats.",
-    "where": "rough_views.jpg, row 1, columns 2 and 3 (stance and contact, 3/4 view)",
-    "fix": "Close the boot top or cap it with a sock or ankle cuff. Seat the leg end inside the boot. Keep the back heel low in this pose, as was already done for the batsman's film, so the opening is never seen. Re-render rough_views."
+    "what": "The drive does not read as a stroke. At contact the bat hangs vertical in front of the legs with the ball at its edge. Then it snaps to a horizontal sweep on the right, with no visible face-to-ball hit and no ball leaving.",
+    "where": "4.6-4.9 s (contact, g06 to g07)",
+    "fix": "Time the swing so the downswing passes through the ball's position and the blade face meets it. Put the ball on the face centre for 2-3 frames, then send the ball away. Make the arc a continuous high-to-low-to-high curve, not hang then sweep."
    }
   ]
  },
@@ -101,6 +101,15 @@
    "fixes": [
     "Boot cuff shows as a hollow disc when the back foot is lifted",
     "The lifted back boot shows its cuff opening as a flat grey or dark disc with no leg going into it. A viewer reads this as a hollow boot, a hole in a solid part."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "44ef03656af31af4",
+   "verdict": "fix",
+   "fixes": [
+    "Back boot shows an open, empty top and the leg does not enter it",
+    "The back boot shows an open, empty black tube at its top. The leg line ends beside it and does not enter it, so a solid part has a hole and the leg floats."
    ]
   }
  ]
