@@ -1,0 +1,49 @@
+{
+ "id": "ward_bin",
+ "what": "White enamel pedal bin; the pedal lifts the lid (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_bin.js",
+ "episode_path": "props/ward_bin.js",
+ "demo": "m=props/ward_bin",
+ "tags": {
+  "kind": "pedal bin",
+  "power": "human",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "enamel pedal bin",
+ "copy_for": "sz/ours/lib/hi/props/ward_bin.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_bin_mesh.js",
+  "sz/ours/lib/ward_thing.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  0.32,
+  0.43,
+  0.37
+ ],
+ "size_m": [
+  0.32,
+  0.43,
+  0.37
+ ],
+ "poly": 8200,
+ "triangles": 8200,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_bin/",
+ "glb": null,
+ "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "opens": [
+  "bin lid",
+  "bin pedal"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

@@ -2339,6 +2339,352 @@
    "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
    "uses": 0,
    "status": "ready"
+  },
+  {
+   "id": "ours:carrom_board",
+   "name": "carrom_board",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_board.js",
+   "tags": {
+    "kind": "carrom board",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:carrom_powder",
+   "name": "carrom_powder",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_powder.js",
+   "tags": {
+    "kind": "powder tin",
+    "power": "none",
+    "era": [
+     1960,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:hospital_ward",
+   "name": "hospital_ward",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/sets/hospital_ward.js",
+   "tags": {
+    "kind": "hospital ward",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_bed",
+   "name": "ward_bed",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_bed.js",
+   "tags": {
+    "kind": "ward bed",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_bin",
+   "name": "ward_bin",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_bin.js",
+   "tags": {
+    "kind": "pedal bin",
+    "power": "human",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_clock",
+   "name": "ward_clock",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_clock.js",
+   "tags": {
+    "kind": "wall clock",
+    "power": "battery",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_drip",
+   "name": "ward_drip",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_drip.js",
+   "tags": {
+    "kind": "drip stand",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_fan",
+   "name": "ward_fan",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_fan.js",
+   "tags": {
+    "kind": "ceiling fan",
+    "power": "mains electric",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_locker",
+   "name": "ward_locker",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_locker.js",
+   "tags": {
+    "kind": "bedside locker",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_screen",
+   "name": "ward_screen",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_screen.js",
+   "tags": {
+    "kind": "folding screen",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_stool",
+   "name": "ward_stool",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_stool.js",
+   "tags": {
+    "kind": "stool",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_table",
+   "name": "ward_table",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_table.js",
+   "tags": {
+    "kind": "table",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_tea",
+   "name": "ward_tea",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_tea.js",
+   "tags": {
+    "kind": "tea glass",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_tray",
+   "name": "ward_tray",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_tray.js",
+   "tags": {
+    "kind": "ward tray",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:ward_water",
+   "name": "ward_water",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/ward_water.js",
+   "tags": {
+    "kind": "water pot",
+    "power": "none",
+    "era": [
+     1970,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:carrom_coin_white",
+   "name": "carrom_coin_white",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_coin_white.js",
+   "tags": {
+    "kind": "carrom coin",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:carrom_coin_black",
+   "name": "carrom_coin_black",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_coin_black.js",
+   "tags": {
+    "kind": "carrom coin",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:carrom_queen",
+   "name": "carrom_queen",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_queen.js",
+   "tags": {
+    "kind": "carrom queen",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:carrom_striker",
+   "name": "carrom_striker",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/carrom_striker.js",
+   "tags": {
+    "kind": "carrom striker",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "India",
+    "scale": 1.0,
+    "part_of": "carrom_board"
+   },
+   "status": "to rebuild"
   }
  ]
 }

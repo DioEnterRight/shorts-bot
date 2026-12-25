@@ -1,0 +1,500 @@
+{
+ "id": "carrom_board",
+ "module_sha": "14f2c37ef3beb273",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 14.5,
+ "worked": "20 of 20",
+ "starts": {
+  "queen": 1,
+  "white 1": 1.62,
+  "black 1": 2.24,
+  "white 2": 2.86,
+  "black 2": 3.48,
+  "white 3": 4.1,
+  "black 3": 4.72,
+  "white 4": 5.34,
+  "black 4": 5.96,
+  "black 5": 6.58,
+  "white 5": 7.2,
+  "white 6": 7.82,
+  "black 6": 8.44,
+  "black 7": 9.06,
+  "white 7": 9.68,
+  "white 8": 10.3,
+  "black 8": 10.92,
+  "black 9": 11.54,
+  "white 9": 12.16,
+  "striker": 12.78
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "14.5 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 9855 rays meet the back of a face"
+  },
+  {
+   "what": "queen",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    1,
+    1.8
+   ],
+   "box": [
+    [
+     -0.183,
+     0.062,
+     0.025,
+     0.144
+    ]
+   ]
+  },
+  {
+   "what": "white 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.62,
+    2.42
+   ],
+   "box": [
+    [
+     -0.191,
+     0.114,
+     0.024,
+     0.208
+    ],
+    [
+     -0.185,
+     0.315,
+     0.017,
+     0.403
+    ]
+   ]
+  },
+  {
+   "what": "black 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.24,
+    3.04
+   ],
+   "box": [
+    [
+     0.063,
+     0.061,
+     0.281,
+     0.162
+    ],
+    [
+     0.627,
+     0.147,
+     0.849,
+     0.246
+    ]
+   ]
+  },
+  {
+   "what": "white 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.86,
+    3.66
+   ],
+   "box": [
+    [
+     0.091,
+     -0.057,
+     0.322,
+     0.041
+    ],
+    [
+     0.654,
+     -0.256,
+     0.907,
+     -0.146
+    ]
+   ]
+  },
+  {
+   "what": "black 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.48,
+    4.28
+   ],
+   "box": [
+    [
+     -0.14,
+     -0.135,
+     0.092,
+     -0.028
+    ],
+    [
+     -0.339,
+     -0.454,
+     -0.085,
+     -0.326
+    ]
+   ]
+  },
+  {
+   "what": "white 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.1,
+    4.9
+   ],
+   "box": [
+    [
+     -0.363,
+     -0.074,
+     -0.117,
+     0.03
+    ],
+    [
+     -0.998,
+     -0.137,
+     -0.826,
+     -0.027
+    ]
+   ]
+  },
+  {
+   "what": "black 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.72,
+    5.52
+   ],
+   "box": [
+    [
+     -0.292,
+     0.018,
+     -0.058,
+     0.126
+    ],
+    [
+     -0.661,
+     0.223,
+     -0.431,
+     0.323
+    ]
+   ]
+  },
+  {
+   "what": "white 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.34,
+    6.14
+   ],
+   "box": [
+    [
+     0.07,
+     0.138,
+     0.302,
+     0.228
+    ],
+    [
+     0.448,
+     0.36,
+     0.667,
+     0.442
+    ]
+   ]
+  },
+  {
+   "what": "black 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.96,
+    6.76
+   ],
+   "box": [
+    [
+     0.264,
+     0.036,
+     0.513,
+     0.147
+    ],
+    [
+     0.969,
+     0.175,
+     0.996,
+     0.232
+    ]
+   ]
+  },
+  {
+   "what": "black 5",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.58,
+    7.38
+   ],
+   "box": [
+    [
+     0.425,
+     -0.071,
+     0.684,
+     0.05
+    ]
+   ]
+  },
+  {
+   "what": "white 5",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.2 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.2,
+    8
+   ],
+   "box": [
+    [
+     0.27,
+     -0.169,
+     0.541,
+     -0.054
+    ],
+    [
+     0.997,
+     -0.366,
+     0.999,
+     -0.365
+    ]
+   ]
+  },
+  {
+   "what": "white 6",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.82,
+    8.62
+   ],
+   "box": [
+    [
+     0.073,
+     -0.278,
+     0.352,
+     -0.151
+    ],
+    [
+     0.412,
+     -0.684,
+     0.729,
+     -0.53
+    ]
+   ]
+  },
+  {
+   "what": "black 6",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.44,
+    9.24
+   ],
+   "box": [
+    [
+     -0.258,
+     -0.263,
+     0.039,
+     -0.133
+    ],
+    [
+     -0.438,
+     -0.723,
+     -0.095,
+     -0.557
+    ]
+   ]
+  },
+  {
+   "what": "black 7",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.06,
+    9.86
+   ],
+   "box": [
+    [
+     -0.572,
+     -0.28,
+     -0.296,
+     -0.147
+    ],
+    [
+     -0.998,
+     -0.668,
+     -0.874,
+     -0.524
+    ]
+   ]
+  },
+  {
+   "what": "white 7",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.7 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.68,
+    10.48
+   ],
+   "box": [
+    [
+     -0.689,
+     -0.193,
+     -0.391,
+     -0.072
+    ]
+   ]
+  },
+  {
+   "what": "white 8",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.3 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.3,
+    11.1
+   ],
+   "box": [
+    [
+     -0.786,
+     -0.116,
+     -0.51,
+     0.008
+    ]
+   ]
+  },
+  {
+   "what": "black 8",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.92,
+    11.72
+   ],
+   "box": [
+    [
+     -0.61,
+     0.028,
+     -0.333,
+     0.14
+    ]
+   ]
+  },
+  {
+   "what": "black 9",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.54,
+    12.34
+   ],
+   "box": [
+    [
+     -0.475,
+     0.251,
+     -0.23,
+     0.357
+    ],
+    [
+     -1,
+     0.595,
+     -0.875,
+     0.681
+    ]
+   ]
+  },
+  {
+   "what": "white 9",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.16,
+    12.96
+   ],
+   "box": [
+    [
+     -0.345,
+     0.47,
+     -0.107,
+     0.56
+    ],
+    [
+     -0.872,
+     0.813,
+     -0.665,
+     0.888
+    ]
+   ]
+  },
+  {
+   "what": "striker",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.78,
+    13.58
+   ],
+   "box": [
+    [
+     -0.677,
+     -0.408,
+     -0.286,
+     -0.209
+    ],
+    [
+     0.819,
+     -0.196,
+     0.999,
+     -0.017
+    ]
+   ]
+  }
+ ]
+}

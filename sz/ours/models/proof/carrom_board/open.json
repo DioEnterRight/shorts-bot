@@ -1,0 +1,894 @@
+{
+ "id": "carrom_board",
+ "module_sha": "14f2c37ef3beb273",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "queen",
+   "part": "queen",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.21500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 1",
+   "part": "white 1",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 1",
+   "part": "black 1",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 2",
+   "part": "white 2",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 2",
+   "part": "black 2",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 3",
+   "part": "white 3",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08499999999999999
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 3",
+   "part": "black 3",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 4",
+   "part": "white 4",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 4",
+   "part": "black 4",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 5",
+   "part": "black 5",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 5",
+   "part": "white 5",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 6",
+   "part": "white 6",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 6",
+   "part": "black 6",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 7",
+   "part": "black 7",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 7",
+   "part": "white 7",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.09999999999999999
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 8",
+   "part": "white 8",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 8",
+   "part": "black 8",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 9",
+   "part": "black 9",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 9",
+   "part": "white 9",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "striker",
+   "part": "striker",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.18
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "20 openings: queen, white 1, black 1, white 2, black 2, white 3, black 3, white 4, black 4, black 5, white 5, white 6, black 6, black 7, white 7, white 8, black 8, black 9, white 9, striker"
+  },
+  {
+   "opening": "queen",
+   "rule": "part",
+   "ok": true,
+   "detail": "'queen' is a group of its own"
+  },
+  {
+   "opening": "queen",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "queen",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 215.0 mm"
+  },
+  {
+   "opening": "queen",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 21.5 cm, the real part 21.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "queen",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 1' is a group of its own"
+  },
+  {
+   "opening": "white 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "white 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 1' is a group of its own"
+  },
+  {
+   "opening": "black 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "black 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 2' is a group of its own"
+  },
+  {
+   "opening": "white 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "white 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 2' is a group of its own"
+  },
+  {
+   "opening": "black 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "black 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 3' is a group of its own"
+  },
+  {
+   "opening": "white 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "white 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 3' is a group of its own"
+  },
+  {
+   "opening": "black 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 85.0 mm"
+  },
+  {
+   "opening": "black 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted over: moves 8.5 cm, the real part 8.5 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 4' is a group of its own"
+  },
+  {
+   "opening": "white 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 4' is a group of its own"
+  },
+  {
+   "opening": "black 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 5",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 5' is a group of its own"
+  },
+  {
+   "opening": "black 5",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 5",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 5",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 5",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 5",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 5' is a group of its own"
+  },
+  {
+   "opening": "white 5",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 5",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 5",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 5",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 6",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 6' is a group of its own"
+  },
+  {
+   "opening": "white 6",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 6",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 6",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 6",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 6",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 6' is a group of its own"
+  },
+  {
+   "opening": "black 6",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 6",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 6",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 6",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 7",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 7' is a group of its own"
+  },
+  {
+   "opening": "black 7",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 7",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 7",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 7",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 7",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 7' is a group of its own"
+  },
+  {
+   "opening": "white 7",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 7",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 7",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 7",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 8",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 8' is a group of its own"
+  },
+  {
+   "opening": "white 8",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 8",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 8",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 8",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 8",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 8' is a group of its own"
+  },
+  {
+   "opening": "black 8",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 8",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 8",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 8",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "black 9",
+   "rule": "part",
+   "ok": true,
+   "detail": "'black 9' is a group of its own"
+  },
+  {
+   "opening": "black 9",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "black 9",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "black 9",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "black 9",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "white 9",
+   "rule": "part",
+   "ok": true,
+   "detail": "'white 9' is a group of its own"
+  },
+  {
+   "opening": "white 9",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "white 9",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "white 9",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 10.0 cm, the real part 10.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "white 9",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "176 points move clear of every fixed part"
+  },
+  {
+   "opening": "striker",
+   "rule": "part",
+   "ok": true,
+   "detail": "'striker' is a group of its own"
+  },
+  {
+   "opening": "striker",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "striker",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 180.0 mm"
+  },
+  {
+   "opening": "striker",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 18.0 cm, the real part 18.0 cm (source the Laws of Carrom: the pieces slide on the powdered board)"
+  },
+  {
+   "opening": "striker",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "174 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing: a game board, no rooms; its pieces slide"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 2 fixed, 2 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

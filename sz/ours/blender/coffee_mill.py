@@ -123,7 +123,7 @@ def arc(x, rad, a0, a1, n):
 
 def spoke(x, th, node, sx):
     """one curved, tapering spoke of oval section in the wheel's plane"""
-    n, m = 17, 12
+    n, m = 13, 10
     us = np.linspace(0, 1, n)
 
     def at(u):
@@ -159,7 +159,7 @@ def spoke(x, th, node, sx):
 def beans(spots, node, mat, size=(.0084, .0052, .0060)):
     """coffee beans: half-round with the crease along the top, many in one mesh"""
     bm = bmesh.new()
-    nu, nv = 9, 5
+    nu, nv = 8, 4
     for p, yaw, tip, k in spots:
         M = Matrix.Translation(Vector(p)) @ Matrix.Rotation(yaw, 4, "Y") @ Matrix.Rotation(tip, 4, "X")
         rows = []
@@ -193,17 +193,17 @@ RIM = [(.2090, 0), (.2105, -.0090), (.2150, -.0125), (.2200, -.0110), (.2240, -.
 for sx in (-1, 1):
     x = sx * WX
     with S.part(longest=.1):
-        ring(RIM, (x, AY, 0), W, RED, seg=80)
+        ring(RIM, (x, AY, 0), W, RED, seg=68)
     # gilt lines on the rim, rubbed through here and there
     for rad, h, gaps in ((.2172, .0126, (.4, 2.9, 5.1)), (.2338, .0166, (1.3, 3.8))):
         e = [*gaps, gaps[0] + 2 * math.pi]
         for a0, a1 in zip(e, e[1:]):
-            stripe(arc(x + sx * h, rad, a0 + .045, a1 - .045, max(8, int((a1 - a0) * 11))), W, .0012)
-    stripe(arc(x - sx * .0126, .2172, 0, 2 * math.pi * 63 / 64, 64), W, .0012, closed=True)
+            stripe(arc(x + sx * h, rad, a0 + .045, a1 - .045, max(7, int((a1 - a0) * 7.5))), W, .0012)
+    stripe(arc(x - sx * .0126, .2172, 0, 2 * math.pi * 43 / 44, 44), W, .0012, closed=True)
     for i in range(6):
         spoke(x, i * math.pi / 3 + .2, W, sx)
     turned([(0, -.022), (.034, -.022), (.040, -.018), (.048, -.0135), (.0575, -.0124), (.060, -.0085), (.060, .0085), (.0575, .0124), (.050, .0126), (.047, .0165), (.040, .0150), (.032, .020), (.030, .026), (.022, .028), (0, .028)], (x, AY, 0), W, RED, "X", 40, flip=sx)
-    stripe(arc(x + sx * .0128, .0525, 0, 2 * math.pi * 31 / 32, 32), W, .0011, closed=True)
+    stripe(arc(x + sx * .0128, .0525, 0, 2 * math.pi * 23 / 24, 24), W, .0011, closed=True)
     turned([(0, .027), (.019, .027), (.020, .030), (.016, .032), (0, .032)], (x, AY, 0), W, "brass", "X", 24, flip=sx)
     S.cyl(.0125, .011, (x + sx * .0365, AY, 0), W, "brass", "X", 6, .0012)
     turned([(0, .040), (.0075, .041), (.0070, .045), (.0040, .048), (0, .049)], (x, AY, 0), W, "brass", "X", 16, flip=sx)
@@ -223,7 +223,7 @@ with S.part(name="crank handle"):
     turned([(0, .106), (.0122, .106), (.0130, .109), (.0090, .114), (.0050, .115), (.0048, .119), (0, .120)], (WX, hy, hz), W, "brass", "X", 24)
 
 # ── the drum (grinding chamber) ──
-with S.part(name="drum", longest=.07):
+with S.part(name="drum", longest=.12):
     turned([(0, -.098), (.040, -.098), (.048, -.0935), (.066, -.0880), (.074, -.0840), (.0855, -.0815), (.0880, -.0740), (.0855, -.0670), (.0790, -.0640), (.0790, -.0140), (.0830, -.0110), (.0830, .0110), (.0790, .0140), (.0790, .0640), (.0855, .0670), (.0880, .0740), (.0855, .0815), (.074, .0840), (.066, .0880), (.048, .0935), (.040, .098), (0, .098)], (0, AY, 0), "", RED, "X", 48)
 for sx in (-1, 1):
     stripe(arc(sx * .0915, .058, 0, 2 * math.pi * 39 / 40, 40), "", .0012, closed=True)
@@ -276,7 +276,7 @@ with S.part(name="hopper collar"):
 
 # ── the foot: a moulded casting on four buttons, with the drawer's pocket ──
 FOOT = [(.012, .128, .132, .034), (.018, .135, .139, .038), (.025, .131, .135, .034), (.0285, .119, .123, .022), (.0305, .118, .122, .020), (.1020, .118, .122, .020), (.1045, .123, .127, .026), (.1085, .129, .133, .034), (.1150, .128, .132, .034), (.1190, .118, .122, .030), (.1240, .112, .116, .032), (.1290, .100, .104, .032)]
-with S.part(name="foot", longest=.05):
+with S.part(name="foot", longest=.10):
     ob = loft(FOOT, k=7)
     cut(ob, (-.089, .034, -.092), (.089, .097, .20))
 with S.part(name="foot buttons"):
@@ -319,7 +319,7 @@ with S.part(name="drawer knob"):
 with S.part(name="knob nut"):
     S.cyl(.0078, .006, (0, .065, .1194), D, "steel", "Z", 6, .0008)
     S.cyl(.0035, .012, (0, .065, .1162), D, "steel", "Z", 8, .0005)
-with S.part(name="drawer box", longest=.07):
+with S.part(name="drawer box", longest=.16):
     S.box(.164, .007, .206, (0, .0385, .019), D, "pine_raw", .0008, uv=("grain", .1, .2, None))
     for sx in (-1, 1):
         S.box(.008, .048, .206, (sx * .0780, .0655, .019), D, "pine_raw", .0014, uv=("grain", .4 + sx * .2, .1, None))
@@ -367,11 +367,11 @@ with S.part(name="stray beans"):
     beans(spots, D, "bean")
 
 # ── the brass hopper ──
-with S.part(name="hopper", longest=.06):
+with S.part(name="hopper", longest=.12):
     ring([(.0300, .466), (.0345, .474), (.0325, .480), (.0360, .486), (.0520, .505), (.0700, .532), (.0800, .560), (.0825, .576), (.0885, .582), (.0900, .589), (.0860, .593), (.0795, .5905), (.0775, .578), (.0745, .560), (.0645, .532), (.0465, .505), (.0300, .488), (.0240, .470)], (0, 0, 0), "", "brass", "Y", 64)
 for y, rad in ((.5045, .0522), (.5735, .0828)):
     with S.part(name="hopper bands"):
-        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 56, endpoint=False)], .0022, "", "brass", seg=4, closed=True, res=1)
+        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 44, endpoint=False)], .0022, "", "brass", seg=4, closed=True, res=1)
 with S.part(name="hopper bands"):
     for i in range(8):   # rivets under the rim
         t = i * math.pi / 4 + .2
@@ -398,9 +398,9 @@ with S.part(name="beans", longest=.1):
 # the lid on its hinge
 HY, HZ = .598, -.097
 L = S.node("hopper lid", (0, HY, HZ))
-with S.part(name="hopper lid", longest=.06):
+with S.part(name="hopper lid", longest=.12):
     turned([(0, .6105), (.030, .6080), (.060, .5990), (.078, .5952), (.090, .5950), (.0935, .5975), (.091, .6008), (.081, .6025), (.074, .6070), (.062, .6120), (.040, .6190), (.016, .6230), (0, .6235)], (0, 0, 0), L, "brass", "Y", 96)
-    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 56, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
+    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 44, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
     turned([(0, .623), (.012, .6235), (.0125, .626), (.0065, .629), (.0060, .633), (.0115, .639), (.0120, .645), (.0075, .650), (0, .652)], (0, 0, 0), L, "brass", "Y", 24)
     S.cyl(.0046, .020, (0, HY, HZ), L, "brass", "X", 16, .0006)
     S.box(.018, .0026, .016, (0, .5992, -.089), L, "brass", .0006)

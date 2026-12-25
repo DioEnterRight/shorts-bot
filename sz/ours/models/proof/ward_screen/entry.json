@@ -1,0 +1,49 @@
+{
+ "id": "ward_screen",
+ "what": "Folding ward screen: three tube frames on castors with gathered green cloth (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_screen.js",
+ "episode_path": "props/ward_screen.js",
+ "demo": "m=props/ward_screen",
+ "tags": {
+  "kind": "folding screen",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "three-leaf hospital screen",
+ "copy_for": "sz/ours/lib/hi/props/ward_screen.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_screen_mesh.js",
+  "sz/ours/lib/ward_thing.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  1.7,
+  1.63,
+  0.2
+ ],
+ "size_m": [
+  1.7,
+  1.63,
+  0.2
+ ],
+ "poly": 30000,
+ "triangles": 30000,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_screen/",
+ "glb": null,
+ "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "opens": [
+  "screen leaf left",
+  "screen leaf right"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

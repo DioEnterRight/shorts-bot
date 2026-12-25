@@ -1,0 +1,50 @@
+{
+ "id": "ward_clock",
+ "what": "Round steel wall clock with three hands under domed glass (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_clock.js",
+ "episode_path": "props/ward_clock.js",
+ "demo": "m=props/ward_clock",
+ "tags": {
+  "kind": "wall clock",
+  "power": "battery",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "office wall clock, 31 cm",
+ "copy_for": "sz/ours/lib/hi/props/ward_clock.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_clock_mesh.js",
+  "sz/ours/lib/ward_thing.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  0.314,
+  0.314,
+  0.051
+ ],
+ "size_m": [
+  0.314,
+  0.314,
+  0.051
+ ],
+ "poly": 5500,
+ "triangles": 5500,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_clock/",
+ "glb": null,
+ "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "opens": [
+  "hour hand",
+  "minute hand",
+  "second hand"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

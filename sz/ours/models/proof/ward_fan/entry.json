@@ -1,0 +1,50 @@
+{
+ "id": "ward_fan",
+ "what": "Old Indian three-blade ceiling fan, cream-white: canopy, down rod, motor with brass trim ring, pressed blades on irons; y = 0 is the ceiling (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_fan.js",
+ "episode_path": "props/ward_fan.js",
+ "demo": "m=props/ward_fan",
+ "tags": {
+  "kind": "ceiling fan",
+  "power": "mains electric",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "1200 mm sweep ceiling fan",
+ "copy_for": "sz/ours/lib/hi/props/ward_fan.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_fan_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  1.06,
+  0.49,
+  0.94
+ ],
+ "source": "built by sz/ours/blender/ward_fan.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/ward_fan/",
+ "glb": null,
+ "triangles": 22284,
+ "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+ "facts": "[A] 1200 mm sweep (the common Indian size), rod, casing, blade pitch: no source read. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 22284,
+ "size_m": [
+  1.06,
+  0.49,
+  0.94
+ ],
+ "opens": [
+  "fan"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

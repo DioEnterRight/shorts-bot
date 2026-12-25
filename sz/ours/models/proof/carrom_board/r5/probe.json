@@ -1,0 +1,314 @@
+{
+ "size": [
+  0.88,
+  0.0805,
+  0.88
+ ],
+ "min": [
+  -0.44,
+  0,
+  -0.44
+ ],
+ "max": [
+  0.44,
+  0.0805,
+  0.44
+ ],
+ "triangles": 78632,
+ "meshes": 35,
+ "names": [
+  "battens",
+  "black 1",
+  "black 2",
+  "black 3",
+  "black 4",
+  "black 5",
+  "black 6",
+  "black 7",
+  "black 8",
+  "black 9",
+  "board frame",
+  "feet",
+  "frame inlay",
+  "frame screws",
+  "playing board",
+  "pocket net",
+  "queen",
+  "striker",
+  "white 1",
+  "white 2",
+  "white 3",
+  "white 4",
+  "white 5",
+  "white 6",
+  "white 7",
+  "white 8",
+  "white 9"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "queen",
+   "part": "queen",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.21500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 1",
+   "part": "white 1",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 1",
+   "part": "black 1",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 2",
+   "part": "white 2",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 2",
+   "part": "black 2",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.085
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 3",
+   "part": "white 3",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08499999999999999
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 3",
+   "part": "black 3",
+   "kind": "push",
+   "motion": "lifted over",
+   "limits": {
+    "m": [
+     0,
+     0.08500000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 4",
+   "part": "white 4",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 4",
+   "part": "black 4",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 5",
+   "part": "black 5",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 5",
+   "part": "white 5",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 6",
+   "part": "white 6",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 6",
+   "part": "black 6",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 7",
+   "part": "black 7",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 7",
+   "part": "white 7",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.09999999999999999
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 8",
+   "part": "white 8",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 8",
+   "part": "black 8",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "black 9",
+   "part": "black 9",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "white 9",
+   "part": "white 9",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.10000000000000002
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  },
+  {
+   "name": "striker",
+   "part": "striker",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.18
+    ]
+   },
+   "source": "the Laws of Carrom: the pieces slide on the powdered board"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}
