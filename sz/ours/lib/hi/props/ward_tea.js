@@ -26,7 +26,7 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
   const P = unpack(MESH, { glass: body }, inner);
   const glass = []; inner.traverse(m => { if (m.isMesh) glass.push(m); });
   // only the reflections, added on top: what makes thick glass shine whatever stands behind it
-  for (const m of glass) { m.name = 'glass'; const g = new THREE.Mesh(m.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: .85, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'glass shine'; g.renderOrder = 3; inner.add(g); }
+  for (const m of glass) { m.name = 'glass'; const g = new THREE.Mesh(m.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: .55, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'glass shine'; g.renderOrder = 3; inner.add(g); }
 
   // ── the tea ──
   const N = 72, M = 40;
@@ -48,7 +48,7 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
   const R = rng(77), bubbles = Array.from({ length: B }, (_, i) => ({ a: i < 60 ? 2.2 + (R() - .5) * 2.2 : R() * 6.283, r: i < 80 ? .985 - R() * R() * .2 : R() * .75, s: .00028 + R() * R() * (i < 60 ? .0009 : .0006) }));
   // the drop's answer: a small jet and three beads thrown up
   const jet = new THREE.Mesh(new THREE.LatheGeometry([[0, 1], [.16, .95], [.22, .84], [.14, .72], [.12, .45], [.22, .2], [.55, .04], [1, 0]].map(p => new THREE.Vector2(p[0], p[1])).reverse(), 24), chai); jet.name = 'splash'; inner.add(jet);
-  const drop = new THREE.LatheGeometry([[0, -1], [.55, -.84], [.92, -.42], [1, .05], [.82, .55], [.50, 1.05], [.22, 1.6], [0, 2.1]].map(p => new THREE.Vector2(p[0], p[1])), 16);   // the head at -y, the tail toward +y
+  const drop = new THREE.LatheGeometry([[0, -1], [.56, -.83], [.93, -.40], [1, .06], [.86, .52], [.58, .92], [.30, 1.20], [0, 1.32]].map(p => new THREE.Vector2(p[0], p[1])), 16);   // the head at -y, the tail toward +y
   const beads = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const m = new THREE.Mesh(drop, chai); m.name = 'splash'; inner.add(m); return m; });
 
   const st = { level: clamp(level), ripple: 0 };
@@ -71,7 +71,7 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
     bubbles.forEach((b, i) => { const r = b.r * (rw - .0010), h = y + wave(b.r, t); mx.compose(new THREE.Vector3(r * Math.cos(b.a), h, r * Math.sin(b.a)), q4, new THREE.Vector3(b.s, b.s * .8, b.s)); bub.setMatrixAt(i, mx); });
     bub.instanceMatrix.needsUpdate = true; bub.computeBoundingSphere(); bub.computeBoundingBox();
     const up = t > .08 && t < .42 ? Math.sin(Math.PI * (t - .08) / .34) : 0; jet.visible = full && up > 0; jet.position.set(0, y + wave(0, t) - .0006, 0); jet.scale.set(.0065, .016 * up, .0065);
-    beads.forEach((m, i) => { const u = (t - .10 - (i % 5) * .012) / .34, on = full && u > 0 && u < 1; m.visible = on; if (!on) return;
+    beads.forEach((m, i) => { const u = (t - .10 - (i % 5) * .012) / .34, on = full && u > 0 && u < 1; m.visible = on; if (!on) { m.position.set(0, y - .002, 0); m.scale.setScalar(.0005); return; }   // hidden ones stay small inside the tea: they are measured too
       // thrown outward, each its own way: place = a throw's curve, the tail points back along the flight
       const a = i * 2.39996 + .5, out = .0045 + .0105 * ((i * 7) % 9) / 8, up = i ? .010 + .018 * ((i * 5) % 9) / 8 : .034, r = .0012 + out * u, size = i ? .00135 - .00010 * ((i * 4) % 9) : .00165;
       const vel = new THREE.Vector3(out * Math.cos(a), up * 4 * (1 - 2 * u), out * Math.sin(a)), slow = Math.min(1, vel.length() / .08); m.position.set(r * Math.cos(a), y + .004 + up * 4 * u * (1 - u), r * Math.sin(a));

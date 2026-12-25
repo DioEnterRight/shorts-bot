@@ -4,17 +4,28 @@
 //   const K = await build(ctx, { scale = 1 }) → { group, set, opens, …, dims, anchors, walk, plain }
 //   K.set({ height: 0..1, turn: turns, open: { seat, 'seat height' } })   height 1 = .12 m higher, the seat goes round with the screw. Only the passed fields change.
 import * as THREE from 'three';
+import * as Lt from '../kit/letter.js';
 import { unpack } from '../lib/meshpack.js';
 import * as MESH from './ward_stool_mesh.js';
-import { kit, own, chipped, measure } from './ward_kit.js';
+import { kit, own, chipped, measure, painted } from './ward_kit.js';
 
 export const DIM = { TOP: .45, RISE: .12, PITCH: .012 };
+
+// the seat's top after years: rubbed pale where people sit, arcs from turning round on it, dull patches, small dings (one picture over the whole seat)
+function used() {
+  const t = painted(1024, 1024, (c, w, h) => { const R = Lt.rng(31), m = w / 2; c.fillStyle = '#dcdcda'; c.fillRect(0, 0, w, h);
+    const g = c.createRadialGradient(m, m, w * .06, m, m, w * .36); g.addColorStop(0, 'rgba(255,255,252,.75)'); g.addColorStop(.7, 'rgba(255,255,250,.35)'); g.addColorStop(1, 'rgba(255,255,250,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 90; i++) { const x = R() * w, y = R() * h, r = 10 + R() * R() * 90, k = c.createRadialGradient(x, y, 0, x, y, r); k.addColorStop(0, `rgba(112,100,82,${.07 + R() * .20})`); k.addColorStop(1, 'rgba(112,100,82,0)'); c.fillStyle = k; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+    for (let i = 0; i < 520; i++) { const r = w * (.04 + R() * .45), a = R() * 6.3; c.strokeStyle = R() < .6 ? `rgba(255,255,255,${.25 + R() * .5})` : `rgba(96,88,74,${.14 + R() * .3})`; c.lineWidth = .7 + R() * 1.4; c.beginPath(); c.arc(m + (R() - .5) * 18, m + (R() - .5) * 18, r, a, a + .08 + R() * R() * .8); c.stroke(); }
+    for (let i = 0; i < 60; i++) { const x = R() * w, y = R() * h; c.fillStyle = `rgba(70,62,50,${.2 + R() * .45})`; c.beginPath(); c.arc(x, y, 1 + R() * R() * 4.5, 0, 7); c.fill(); } }, [1 / .34, 1 / .34]);
+  t.offset.set(.5, .5); return t;
+}
 
 export async function build(ctx, { scale = 1, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward stool'; const inner = new THREE.Group(); inner.name = 'ward stool'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.7, .25, .5, 1] } }), leg = chipped(enamel, .0128, { seed: 11, clusters: 30 });
-  const mats = { enamel, leg, chrome: own(S.nickel, { color: '#a9a49b', roughness: 1.15, envMapIntensity: .75, age: { uAgR: [.8, .5, 1, 1] } }), steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.nickel, { color: '#a9aaa8', roughness: .56, envMapIntensity: .95, normalScale: new THREE.Vector2(.25, .25), age: { uAgK: [.7, .5, .7, 1] } }) };   // scratches with no direction: brushing on a turned pan fans out as rays
+  const mats = { enamel, leg, chrome: own(S.nickel, { color: '#a9a49b', roughness: 1.15, envMapIntensity: .75, age: { uAgR: [.8, .5, 1, 1] } }), steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.nickel, { color: '#b6b7b4', map: used(), roughness: .56, envMapIntensity: .95, normalScale: new THREE.Vector2(.25, .25), age: { uAgK: [.7, .5, .7, 1] } }) };   // scratches with no direction: brushing on a turned pan fans out as rays
   const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw column'].position.y;
   // the screw's axis, which stays put: the seat on its spindle turns about it and climbs the thread
   const swivel = new THREE.Group(); swivel.name = 'seat swivel'; inner.add(swivel); swivel.add(node['screw column']);
