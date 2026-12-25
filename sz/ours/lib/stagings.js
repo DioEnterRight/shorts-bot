@@ -299,9 +299,9 @@ async function findsFirst(ctx, W, P, sc) {
   Q.position.copy(W.at(pq.x, 0, pq.z)); Q.rotation.y = -W.yaw + .5; ctx.scene.add(Q, D.g); ctx.scene.updateMatrixWorld(true); const it = W.at(pq.x, .1, pq.z);
   // the dog trots in and stops with its nose at the parcel; the man looks the other way, then comes after
   const dogAt = u => { const k = ss(seg(u, 0, 1.35)); return V(lerp(1.12, 1.24, k), 0, lerp(-.42, .2, k)); }, aim = yawTo(dogAt(9), pq), from = V(1.5, 0, -1.12), len = .82, path = s => W.at(from.x, 0, from.z + s).toArray(), T0 = 2.05, T1 = 3.75;
-  const along = yawTo(V(), W.dir(0, 0, 1)), away = yawTo(V(), W.dir(-.9, 0, -.45)), front = yawTo(V(), W.dir(-.5, 0, .87)), E = expr([[0, 'calm'], [1.9, 'think'], [3.7, 'surprise'], [4.6, 'scared'], [5.5, 'worry']], 1); let cur = null, dp = null;
+  const along = yawTo(V(), W.dir(0, 0, 1)), away = yawTo(V(), W.dir(-.42, 0, -.91)), front = yawTo(V(), W.dir(-.5, 0, .87)), E = expr([[0, 'calm'], [1.7, 'think'], [2.9, 'surprise'], [4.0, 'scared'], [5.6, 'worry']], 1); let cur = null, dp = null;
   return {
-    beats: BEATS, centre: [1.2, -.05], wide: 1.0, follow: u => ({ y: -.04, z: lerp(-.14, .1, ss(seg(u, .2, 3.4))) }), holds: () => 0,
+    beats: BEATS, centre: [1.2, -.05], wide: 1.26, follow: u => ({ y: lerp(-.34, -.24, ss(seg(u, 2.4, 4.2))), z: lerp(-.12, .12, ss(seg(u, .6, 3.6))) }), holds: () => 0,     // low enough that dog and parcel stay above the captions, wide enough for the man and the parcel together
     update(u, t) {
       const s = len * ss(seg(u, T0, T1)), here = path(s), yaw = turn(turn(away, along, ss(seg(u, T0 - .55, T0 + .05))), front, ss(seg(u, T1 - .15, T1 + .4))), k = ss(seg(u, T0 - .1, T0 + .35)) * (1 - ss(seg(u, T1 - .4, T1 + .05)));
       const S = { ...style(P, R6.stand(G, here, yaw, t, { seed: 1 }), t), hands: { L: HIP, R: HIP } }; cur = S; if (k > 0) { const Z = R6.walk(G, path, s, { stride: len / 1.5, lean: .06 }); cur = { ...R6.mixS(S, Z, k), yaw, pos: here, feet: Z.feet, hands: { L: mix(HIP, Z.hands.L, k), R: mix(HIP, Z.hands.R, k) } }; }
