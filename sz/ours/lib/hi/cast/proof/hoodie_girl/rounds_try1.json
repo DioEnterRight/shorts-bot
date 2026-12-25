@@ -1,0 +1,69 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on her back.",
+    "finding: The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "finding: The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "2d68a123a607625e",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mouth, not a hood that is down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "008a4c3eed16ce9c",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "finding: A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4d342e5b2482d454",
+   "director_round": 3
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "finding: The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached.",
+    "finding: The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4612edb667ff0ab8",
+   "director_round": 4
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It reads as a view jump."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "b67a61a7ad459c2f",
+   "director_round": 5
+  }
+ ]
+}

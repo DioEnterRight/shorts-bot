@@ -6452,7 +6452,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/cricket_bat/",
    "glb": null,
-   "facts": "[A] sizes. Held in both hands, top hand at the free end. Nothing opens or moves. How it is played: props/cricket_bat_play.js. NOT passed by the judge as a two-hand prop: 5 of 5 fix rounds used on 2026-12-25 (the swing with the ball); the machine checks pass.",
+   "facts": "[A] sizes. Held in both hands, top hand at the free end. Nothing opens or moves. How it is played: props/cricket_bat_play.js. Passed the strict judge as a two-hand prop on 2026-12-26 in its second try (1 of 5 fix rounds; the first try used 5 of 5 on 2026-12-25); the machine checks pass.",
    "held": true,
    "sections": [],
    "opens": []

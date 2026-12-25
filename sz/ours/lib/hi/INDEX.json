@@ -2455,7 +2455,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:carrom_powder",
@@ -2491,7 +2491,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_bed",
@@ -2635,7 +2635,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_table",
@@ -2671,7 +2671,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_tray",

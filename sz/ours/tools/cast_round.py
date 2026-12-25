@@ -288,7 +288,8 @@ def own_prop_judge(name: str) -> dict:
 
 BAT_FACTS = ("A boy off to street cricket (red cap worn back to front, sky-blue tee, navy shorts) with a real wooden street-cricket bat: long handle with a ribbed red rubber grip and blue binding, sloping "
              "shoulders, flat face, tape round the toe, scuffs, no lettering. A right-hander: left hand at the top of the handle, right hand close under it. He carries the bat in one hand, takes his stance, "
-             "taps the ground, lifts the bat back, drives a taped tennis ball and holds the finish.")
+             "taps the ground, lifts the bat back, drives a taped tennis ball and holds the finish. The ball is bowled from the right, drags a short trail while it flies, meets the face and flies back to the right. "
+             "The cells of the strip carry their film frame, 30 frames a second: cells with neighbouring numbers lie 1/30 s apart, the hit is marked.")
 BAT_QUESTIONS = [
     "rough_views.jpg: stance, contact and finish from three angles. Is it at once readable as a boy batting, and does the bat read as a cricket bat? Name any part that floats, passes through the body or shows a hole.",
     "Hands: do both hands close round the handle, together and in a right-hander's order, the way a real batter holds a bat, in every view?",
