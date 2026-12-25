@@ -22,8 +22,8 @@ export const blendBat = (a, b, u) => { const dir = slerp(a.dir, b.dir, u), f = s
 // where the elbows go while the bat swings (batting frame b u o): worked out by tests/bat_fixture/elbows.mjs (straight wrists, elbows off the body and the face, no fist that flips round the handle).
 // One list per phase: backlift, stride, drive, follow-through. The stance is the first entry, the held finish the last.
 const ELB = {
-  L: [[[0.47,-0.79,-0.39],[0.47,-0.81,-0.36],[0.48,-0.83,-0.28],[0.46,-0.86,-0.2],[0.38,-0.92,-0.12],[0.09,-0.96,-0.26],[-0.69,-0.22,-0.69],[-0.74,0.03,-0.67],[-0.74,0.03,-0.67]],[[-0.74,0.03,-0.67],[-0.73,0.03,-0.69],[-0.7,-0.08,-0.71],[-0.69,-0.24,-0.68]],[[-0.69,-0.24,-0.68],[-0.66,-0.41,-0.62],[-0.51,-0.76,-0.41],[-0.12,-0.99,-0.04],[0.19,-0.97,0.14],[0.41,-0.9,0.14],[0.64,-0.77,0.06]],[[0.64,-0.77,0.06],[0.82,-0.57,-0.08],[0.88,-0.41,-0.24],[0.86,-0.37,-0.36],[0.82,-0.37,-0.44],[0.79,-0.36,-0.5],[0.76,-0.39,-0.51],[0.74,-0.41,-0.53],[0.73,-0.41,-0.55],[0.72,-0.4,-0.56]]],
-  R: [[[-0.94,-0.31,0.16],[-0.95,-0.31,0.07],[-0.98,-0.2,0.01],[-1,-0.07,-0.05],[-0.98,0.03,-0.18],[-0.95,0,-0.3],[-0.91,-0.24,-0.34],[-0.88,-0.37,-0.3],[-0.89,-0.37,-0.27]],[[-0.89,-0.37,-0.27],[-0.89,-0.37,-0.26],[-0.87,-0.43,-0.22],[-0.72,-0.69,-0.07]],[[-0.72,-0.69,-0.07],[-0.65,-0.76,-0.03],[-0.61,-0.79,-0.07],[-0.57,-0.81,-0.13],[-0.51,-0.84,-0.2],[-0.44,-0.87,-0.23],[-0.43,-0.89,-0.15]],[[-0.43,-0.89,-0.15],[-0.36,-0.93,-0.04],[-0.19,-0.98,-0.05],[0.04,-0.95,-0.31],[0.21,-0.7,-0.69],[0.24,-0.45,-0.86],[0.24,-0.37,-0.9],[0.26,-0.41,-0.88],[0.29,-0.47,-0.84],[0.3,-0.5,-0.81]]],
+  L: [[[0.47,-0.79,-0.39],[0.47,-0.81,-0.36],[0.48,-0.83,-0.28],[0.46,-0.86,-0.2],[0.38,-0.92,-0.12],[0.09,-0.96,-0.26],[-0.69,-0.22,-0.69],[-0.74,0.03,-0.67],[-0.74,0.03,-0.67]],[[-0.74,0.03,-0.67],[-0.72,0.03,-0.69],[-0.68,-0.06,-0.73],[-0.66,-0.2,-0.72]],[[-0.66,-0.2,-0.72],[-0.65,-0.34,-0.68],[-0.53,-0.68,-0.51],[-0.16,-0.98,-0.13],[0.11,-0.99,0.06],[0.27,-0.96,0.08],[0.49,-0.87,0.03]],[[0.49,-0.87,0.03],[0.73,-0.68,-0.07],[0.83,-0.53,-0.19],[0.82,-0.5,-0.27],[0.81,-0.5,-0.32],[0.8,-0.5,-0.34],[0.79,-0.49,-0.36],[0.79,-0.49,-0.37],[0.79,-0.49,-0.37],[0.79,-0.49,-0.38]]],
+  R: [[[-0.94,-0.31,0.16],[-0.95,-0.29,0.09],[-0.99,-0.15,0.06],[-1,-0.02,0],[-0.98,0.18,-0.09],[-0.95,0.23,-0.23],[-0.93,0.24,-0.29],[-0.92,0.24,-0.3],[-0.92,0.24,-0.3]],[[-0.92,0.24,-0.3],[-0.9,0.24,-0.35],[-0.86,0.24,-0.45],[-0.84,0.24,-0.49]],[[-0.84,0.24,-0.49],[-0.83,0.26,-0.49],[-0.83,0.33,-0.45],[-0.84,0.43,-0.34],[-0.88,0.46,-0.07],[-0.93,0.24,0.28],[-0.85,-0.2,0.49]],[[-0.85,-0.2,0.49],[-0.65,-0.63,0.43],[-0.33,-0.94,0.09],[0.07,-0.89,-0.45],[0.33,-0.24,-0.91],[0.07,0.85,-0.52],[-0.35,0.77,0.54],[-0.41,0.33,0.85],[-0.38,0.11,0.92],[-0.37,0.04,0.93]]],
 };
 const elbowAt = (k, ph, u) => { const A = ELB[k][Math.min(ph, ELB[k].length - 1)], x = clamp(u) * (A.length - 1), i = Math.min(A.length - 2, Math.floor(x)); if (i < 0) return A[0]; const q = ss(x - i) * .35 + (x - i) * .65; return A[i].map((v, j) => lerp(v, A[i + 1][j], q)); };
 const POLE = { L: [.9, .3, .35], R: [-1, .1, .15] };
@@ -42,16 +42,16 @@ const frameOf = yaw => { const b = V(Math.cos(yaw), 0, Math.sin(yaw)); return { 
 const P = {
   stance: { e: [.045, .665, .215], th: 9, tl: 6, hip: [-.005, -.045], cr: .9, lean: .27, roll: .03, open: .28, ff: .125 },
   lift: { e: [-.13, .74, .28], th: 128, tl: 12, hip: [-.03, -.03], cr: .93, lean: .16, roll: -.05, open: .1, ff: .125 },
-  stride: { e: [-.08, .8, .28], th: 140, tl: 12, hip: [.04, -.02], cr: .9, lean: .18, roll: .02, open: .14, ff: .31 },
+  stride: { e: [-.12, .78, .3], th: 140, tl: 12, hip: [.04, -.02], cr: .9, lean: .18, roll: .02, open: .14, ff: .31 },
   hit: { e: [.27, .79, .27], th: 15, tl: 2, hip: [.13, -.03], cr: .84, lean: .24, roll: .16, open: .32, ff: .31 },
-  thru: { e: [.5, .9, .12], th: -166, tl: -3, hip: [.15, -.02], cr: .88, lean: .06, roll: .06, open: 1, ff: .31 },
+  thru: { e: [.46, .82, .24], th: -166, tl: -3, hip: [.15, -.02], cr: .88, lean: .06, roll: .06, open: 1, ff: .31 },
 };
 const mix = (a, b, u) => typeof a === 'number' ? lerp(a, b, u) : Array.isArray(a) ? a.map((x, i) => lerp(x, b[i], u)) : Object.fromEntries(Object.keys(a).map(k => [k, mix(a[k], b[k], u)]));
 const batAt = (F, pos, k) => { const at = q => pos.clone().addScaledVector(F.b, q[0]).addScaledVector(UP, q[1]).addScaledVector(F.o, q[2]), th = k.th * D2, dir = F.b.clone().multiplyScalar(-Math.sin(th)).addScaledVector(UP, -Math.cos(th)).addScaledVector(F.o, Math.tan(k.tl * D2)).normalize();
   const face = F.b.clone().multiplyScalar(Math.cos(th)).addScaledVector(UP, -Math.sin(th)); face.addScaledVector(dir, -face.dot(dir)).normalize(); return { end: at(k.e), dir, face }; };
 
 // the ball of the drive: from the bowler's hand, one bounce, onto the face at tHit (hit = batting().hit), then away past the bowler, faster than the blade that struck it (tests/bat_fixture/ball.mjs)
-export const AWAY = [12, 2.6, .4];
+export const AWAY = [9.5, 2.4, .4];
 export const flight = (tHit, hit, away = AWAY) => { const rel = tHit - .62, bnc = tHit - .2, p0 = V(8.6, 1.5, .1), p1 = V(2.5, DIM.ball, hit.z + .02), arc = (p, q, u, h) => p.clone().lerp(q, u).add(V(0, 4 * h * u * (1 - u), 0)), sg = (t, a, b) => clamp((t - a) / (b - a));
   return t => { if (t <= rel) return p0; if (t < bnc) return arc(p0, p1, sg(t, rel, bnc), .1); if (t <= tHit) return arc(p1, hit, sg(t, bnc, tHit), .06); const u = t - tHit; return hit.clone().add(V(away[0] * u, away[1] * u - 1.4 * u * u, away[2] * u)); }; };
 export function poseAt(name) { return P[name]; }

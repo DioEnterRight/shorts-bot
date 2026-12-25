@@ -31,6 +31,9 @@ export async function build(ctx) {
   const hit = bat0(0).hit;
   // the ball: from the bowler's hand, one bounce, onto the face at K.hit, back past the bowler
   const ballAt = BP.flight(K.hit, hit);
+  // a short trail behind the flying ball (where it was up to 1.3 frames ago, after the hit a shorter one, that stays in front of the bat): so a still tells a flying ball from one that lies there
+  const trail = W && [0, 1].map(k => { const m = new THREE.Mesh(new THREE.CylinderGeometry(DIM.ball * (k ? .5 : .92), DIM.ball * .08, 1, 20, 1, true).translate(0, -.5, 0), new THREE.MeshBasicMaterial({ color: k ? '#fff3c4' : '#e8483a', transparent: true, opacity: k ? .75 : .5, depthWrite: false, side: THREE.DoubleSide })); m.name = 'ball trail'; ctx.scene.add(m); return m; });
+  const drawTrail = t => { if (!trail) return; const from = t > K.hit ? Math.max(K.hit, t - .35 / 30) : t - 1.3 / 30, p = ballAt(t), d = p.clone().sub(ballAt(from)), l = d.length(), on = t > K.hit - .6 && t < K.hit + .8 && l > .03; for (const m of trail) { m.visible = on; if (on) { m.position.copy(p); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); } } };
   const where = t => act === 'carry' ? V(0, 0, 0) : act === 'pair' ? V(0, 0, 0) : t < K.stand ? w1.clone().setX(along(sAt(t))[0]).lerp(at0, ss(seg(t, K.walk, K.stand))) : at0.clone().add(V(.13 * ss(seg(t, K.top, K.act)), 0, 0));
   const pose = t => {
     if (act === 'pair') { const r = bat0(0, null); r.S.lookAt = [2.2, .9, 6]; r.S.E = face('smile', t); return r; }
@@ -56,7 +59,7 @@ export async function build(ctx) {
     subjects: () => [{ name: def.name, head: a.J ? a.J.Hc.toArray() : null, feet: a.J ? a.J.pos.toArray() : null, key: true }], hit: () => hit.toArray(), K,
     update(ts, tc) { place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 }); const t = tc, r = pose(t); a.draw(r.S, { t });
       if (bad === 'gap') r.bat = { ...r.bat, end: r.bat.end.clone().addScaledVector(r.bat.face, .08) }; B.place(r.bat);
-      if (W) { W.group.position.copy(ballAt(t)); W.group.rotation.set(0, .4, -t * 14); }
+      if (W) { W.group.position.copy(ballAt(t)); W.group.rotation.set(0, .4, -t * 14); drawTrail(t); }
       for (const [p, d, x] of pals) p.draw({ ...R6.stand(p.G, [x, 0, 0], Math.PI / 2 - .2, t, { seed: 2 }), hands: { L: { a: [.04, .4, -.8] }, R: { a: [.04, .4, -.8] } }, E: R6.expr(exOf(d, 'smile', R6.EX)) }, { t }); },
   };
 }

@@ -86,6 +86,12 @@ def staged(q: str, tag: str) -> dict:
     return {"ok": rc == 0 and "STAGECHECK: pass" in log, "lines": [ln[:300] for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note", "Page"))]}
 
 
+def fists_in_sight() -> dict:
+    """No handle in front of the fingers, seen from the film's camera (tests/bat_fixture/sight.mjs, no render)."""
+    _, out = cast_lib.run("node", "../ours/tests/bat_fixture/sight.mjs", f"episodes/{SLUG}")
+    return json.loads(out.strip().splitlines()[-1])
+
+
 def ball_in_front(*extra: str) -> dict:
     """The ball never inside or behind the blade, and no jump of the swing at the hit (tests/bat_fixture/ball.mjs, no render)."""
     _, out = cast_lib.run("node", "../ours/tests/bat_fixture/ball.mjs", f"episodes/{SLUG}", *extra)
@@ -101,20 +107,34 @@ def check() -> int:
     plants = {"gap": measure("act=drive&bad=gap", t, 2, "plant_gap"), "swap": measure("act=drive&bad=swap", t, 2, "plant_swap")}
     res["planted"] = {"gap": {"caught": not plants["gap"]["ok"], "lines": plants["gap"]["lines"]}, "swap": {"caught": bool(order(plants["swap"]["grips"])), "lines": order(plants["swap"]["grips"])}}
     res["ball"], slow = ball_in_front(), ball_in_front("--plant")
+    res["sight"] = fists_in_sight()
     res["planted"]["slow ball"] = {"caught": not slow["ok"], "lines": slow["lines"]}
-    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and res["ball"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
+    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and res["ball"]["ok"] and res["sight"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
     res["ok"] = ok
     res["whole"] = {**{k: max(g[k] for g in res["whole"]["grips"]) for k in ("gap_mm", "axis_deg", "wrist_deg", "poke")}, "ok": res["whole"]["ok"], "lines": [x for x in res["whole"]["lines"] if not x.startswith("ok")], "grips": len(res["whole"]["grips"])}
     PROOF.mkdir(parents=True, exist_ok=True)
     (PROOF / "bat_check.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(f"whole drive: {'ok' if res['whole']['ok'] else 'FAIL'}", *[x for x in res["whole"]["lines"] if not x.startswith("ok")], sep="\n  ")
-    for part in ("stagecheck", "hands", "carry", "ball"):
+    for part in ("stagecheck", "hands", "carry", "ball", "sight"):
         print(f"{part}: {'ok' if res[part]['ok'] else 'FAIL'}", *res[part]["lines"], sep="\n  ")
     print("order:", res["order"] or "left above right at every moment")
     for k, p in res["planted"].items():
         print(f"planted {k}: {'caught' if p['caught'] else 'NOT CAUGHT'}", *p["lines"][:3], sep="\n  ")
     print(f"BAT CHECK: {'pass' if ok else 'FAIL'}")
     return 0 if ok else 1
+
+
+def number(f: Path, frames: list[int], cols: int) -> None:
+    """The film frame (30 a second) in the corner of every cell: neighbours of a fast swing must not be read as pictures of a slow one."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    im = Image.open(f).convert("RGB")
+    d, w, h = ImageDraw.Draw(im), im.width // cols, im.height // -(-len(frames) // cols)
+    for i, n in enumerate(frames):
+        x, y, text = i % cols * w, i // cols * h, f"frame {n}" + (" HIT" if n == round(MOMENTS["contact"] / F) else "")
+        d.rectangle((x, y, x + 18 + 13 * len(text), y + 34), fill="#1d1722")
+        d.text((x + 9, y + 5), text, fill="#ffffff", font=ImageFont.load_default(size=22))
+    im.save(f, quality=90)
 
 
 def sheet(which: list[str]) -> None:
@@ -127,6 +147,7 @@ def sheet(which: list[str]) -> None:
     if want("strip"):
         st = shots(full, [n * F for n in STRIP], "strip")
         tile([[(f, (0, .1, 1, .9), 330) for f in st[i:i + 6]] for i in range(0, len(st), 6)], PROOF / "bat_strip.jpg")
+        number(PROOF / "bat_strip.jpg", STRIP, 6)
     if want("carry"):
         st = shots(f"{full}&act=carry&bg=studio", [i * .6 / .74 / 8 for i in range(8)], "carry_v")
         tile([[(f, (.05, .2, .95, .84), 420) for f in st[i:i + 4]] for i in (0, 4)], PROOF / "bat_carry.jpg")
@@ -138,7 +159,7 @@ def sheet(which: list[str]) -> None:
         shutil.rmtree(crops, ignore_errors=True)
         crops.mkdir(parents=True)
         rows = []
-        for i, (f, (moment, hands)) in enumerate(zip(st, [("carried at the side while walking", "right hand"), ("both hands taking their stance grip", "both hands"), *((m, "both hands") for m in MOMENTS), ("just after the contact", "both hands")], strict=True)):
+        for i, (f, (moment, hands)) in enumerate(zip(st, [(m, h) for _, m, h in sorted([(54 * F, "carried at the side while walking", "right hand"), (72 * F, "both hands taking their stance grip", "both hands"), *((t, m, "both hands") for m, t in MOMENTS.items()), (145 * F, "just after the contact", "both hands")])], strict=True)):   # the stills come in the order of time
             out = tile([[(f, (0, .22, 1, .78), 720)]], crops / f"g{i:02d}.jpg", 90)
             rows.append({"file": out.relative_to(cast_lib.ROOT).as_posix(), "t": float(f.stem[1:]), "prop": "cricket bat", "moment": moment, "hands": f"cricket_batter {hands}"})
         checked = json.loads((PROOF / "bat_check.json").read_text(encoding="utf-8"))
