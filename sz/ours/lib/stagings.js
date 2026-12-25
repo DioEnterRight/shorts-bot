@@ -207,7 +207,7 @@ async function file(ctx, W, P, sc) {
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   let S = [];
   return {
-    beats: BEATS, centre: [1.45, 0], wide: 1.42, follow: () => ({ y: .3, z: .22 }), holds: () => 0,
+    beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.42, .56, ss(seg(u, 1, 5))), z: .22 }), holds: () => 0,
     update(u, t) {
       const run = z0 - .75 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
@@ -259,7 +259,7 @@ async function chain(ctx, W, P, sc) {
   const EA = expr([[0, 'smile'], [2.8, 'proud'], [4.2, 'calm'], [5.1, 'surprise']], 1), EB = expr([[0, 'calm'], [2.4, 'smile'], [4.3, 'calm'], [5.2, 'surprise']], 2), EC = expr([[0, 'calm'], [3.2, 'smile'], [4.6, 'think'], [5.3, 'grin']], 3);
   const palm = (p, s) => p.J['pa' + s].clone().addScaledVector(p.J['hn' + s], .015), st = (p, q, y, t, s) => ({ ...style(P, R6.stand(p.G, q.toArray(), y, t, { seed: s }), t, s - 1), hands: { L: HIP, R: HIP } }); let at = inTin;
   return {
-    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.22, follow: u => ({ y: -.16, z: lerp(.02, .04, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
+    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.22, follow: u => ({ y: -.16, z: lerp(.02, .13, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
     update(u, t) {
       const SA = st(a, A0, turn(yAt, yAB, ss(seg(u, 1.05, 1.8))), t, 1), SB = st(b, B0, u < 1.9 ? turn(yAt, yBA, ss(seg(u, .95, 1.6))) : turn(yBA, yBC, ss(seg(u, 2.75, 3.45))), t, 2), SC = st(c, C0, u < 3.6 ? turn(yCt, yCB, ss(seg(u, 2.55, 3.2))) : turn(yCB, yCP, ss(seg(u, 4.25, 4.7))), t, 3);
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
