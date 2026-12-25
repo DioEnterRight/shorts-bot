@@ -80,6 +80,7 @@ async function make(ctx) {
     for (const [n, L] of kinds) for (const [k, g] of T[n]) { const I = new THREE.InstancedMesh(g, mats[k], L.length); L.forEach((p, i) => { const wrap = n === 'candy', a = Math.atan2(p[0], p[2]); Q.position.set(p[0] * (wrap ? .93 : 1), p[1], p[2] * (wrap ? .93 : 1)); Q.rotation.set((R() - .5) * .9, wrap ? a + (R() - .5) * .9 : R() * 6, (R() - .5) * 1.6, 'YXZ'); Q.updateMatrix(); I.setMatrixAt(i, Q.matrix); I.setColorAt(i, c.set(C[Math.floor(R() * C.length)])); }); I.name = 'sweets'; I.castShadow = I.receiveShadow = true; o.add(I); }
     const lid = thing('jar lid', T.jar_lid); o.add(lid); o.userData.set = k => { lid.position.y = .11 * k; }; return o; };
   K.bottle_milk = () => thing('milk bottle', T.bottle);
+  K.prints = [LT.mat, LB.mat];   // the printed tins and the printed boxes, for a shop that wants them brighter
   K.sack_flour = (seed = 1) => { const o = new THREE.Group(), q = thing('', T[seed % 2 ? 'sack1' : 'sack2']); o.name = 'flour sack'; if (seed % 4 > 1) q.rotation.y = PI; o.add(q); return o; };
   K.pallet = () => thing('pallet', T.pallet);
   K.stack_flour = (cols = 2, rows = 2, seed = 1) => { const o = new THREE.Group(), R = Lt.rng(seed), p = K.pallet(); o.name = 'flour sacks'; o.add(p); for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const s = K.sack_flour(seed + i * 3 + j); s.position.set((i - (cols - 1) / 2) * .6 + (R() - .5) * .012, .131 + j * .254, .06 + (R() - .5) * .03 - j * .012); s.rotation.y = (R() - .5) * .07; o.add(s); } return o; };

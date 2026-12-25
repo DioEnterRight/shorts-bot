@@ -29,10 +29,11 @@ function sheet(u0, u1, v0, v1, at, { holes = [], step = .3, near = [], reach = .
 
 export async function inside(ctx, K) {
   const { put, open, sections, fixed, drawn, group } = K, S = K.surfaces, T = await K.stock();
-  const green = S.paint_wood('#27503f', { wear: .16, gloss: .55 }), cream = S.paint_wood('#e2d6b8', { wear: .06, gloss: .5 }), red = S.paint('#8e2a22', { wear: .45, gloss: .7 }), wallM = S.plaster.clone(); wallM.color.multiply(new THREE.Color('#f7e3dc').multiplyScalar(1.45));
+  for (const m of T.prints) m.color.multiplyScalar(1.45);
+  const green = S.paint_wood('#27503f', { wear: .16, gloss: .55 }), cream = S.paint('#ddd0b8', { wear: .05, gloss: .45 }), red = S.paint('#8e2a22', { wear: .45, gloss: .7 }), wallM = S.plaster.clone(); wallM.color.multiply(new THREE.Color('#f7e3dc').multiplyScalar(1.45));
   // the shop's woods: the library's, a warmer red-brown and a little lighter (the target's counter, shelves and floor)
   const warm = (m, r, g, b) => { const c = m.clone(); c.color.multiply(new THREE.Color(r, g, b)); return c; }, W = { oak: warm(S.oak, 1.38, .98, .80), oak_dark: warm(S.oak_dark, 1.75, 1.12, .82), walnut: warm(S.walnut, 1.6, 1.08, .84), floor: warm(S.oak, 1.15, .74, .56) };
-  const opal = new THREE.MeshStandardMaterial({ color: '#f6ecd8', emissive: '#ffc27a', emissiveIntensity: 1, roughness: .28 }), bulb = new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd08a', emissiveIntensity: 6, roughness: .3 }); K.glow(opal, .04, .42); K.glow(bulb, .1, 2.4);
+  const opal = new THREE.MeshStandardMaterial({ color: '#4a4238', emissive: '#ffcf98', emissiveIntensity: 1, roughness: .28 }), bulb = new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd08a', emissiveIntensity: 6, roughness: .3 }); K.glow(opal, .04, .62); K.glow(bulb, .1, 2.4);
   const mats = { walnut: W.walnut, oak: W.oak, oak_dark: W.oak_dark, pine_raw: S.pine_raw, green, cream, satin: S.satin, nickel: S.nickel, iron: S.iron, cast_iron: S.cast_iron, black: S.enamel_black, white: S.enamel_white, rubber: S.rubber, slot: S.slot, glass: S.glass, kraft: S.kraft, tin: S.pressed_tin, coneenamel: S.paint('#234a3c', { wear: .3, gloss: .8 }), opal, bulb };
   const mesh = (n, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.name = n; m.castShadow = !mat.transparent; m.receiveShadow = true; if (mat.transparent) m.renderOrder = 2; group.add(m); return m; };
 
@@ -138,7 +139,7 @@ const SUN = { 'sales floor': { dir: [.40, .36, .84], c: [-1.0, 1.2, -6], half: 5
 export function sunIn(ctx, K) {
   const g = {}, shell = /^(plaster walls|partition|tin ceiling|ceiling|floor bed|stock room ceiling|linoleum|stand-in|brick|roof)/;
   g['sales floor'] = sunThrough(ctx, { at: [-1.62, 1.75, PART], w: .95, h: 1.15, bars: [2, 2], bar: .05, leaves: .55, dir: SUN['sales floor'].dir, dist: 10.6, seed: 5, parent: K.group, also: [{ at: [-1.95, .8, -5.0], w: .7, h: 1.0, bars: [1, 2] }, { at: [-.75, F, -5.2], w: .8, h: 1.5, bars: [2, 3] }, { at: [-.2, F, -7.4], w: .7, h: .8, bars: [2, 2] }, { at: [-3.2, 1.9, -7.6], w: .7, h: .9, bars: [2, 2] }] });
-  g['stock room'] = sunThrough(ctx, { at: [-.02, 2.35, BACK], w: 1.1, h: 1.15, bars: [2, 2], bar: .13, leaves: .12, dir: SUN['stock room'].dir, dist: 5.2, seed: 9, parent: K.group, also: [{ at: [-.55, F, -10.85], w: 1.3, h: .75, bars: [2, 1], bar: .1, leaves: .4 }, { at: [.75, .5, -11.4], w: .6, h: .5, bars: [2, 1], leaves: .5 }] });
+  g['stock room'] = sunThrough(ctx, { at: [-.02, 2.35, BACK], w: 1.1, h: 1.15, bars: [2, 2], bar: .13, leaves: .12, dir: SUN['stock room'].dir, dist: 5.2, seed: 9, parent: K.group, also: [{ at: [.05, F, -10.95], w: 1.2, h: .8, bars: [2, 1], bar: .1, leaves: .4 }, { at: [.75, .5, -11.4], w: .6, h: .5, bars: [2, 1], leaves: .5 }] });
   const cast = new Map(), wide = new THREE.Box3(); for (const k in g) g[k].visible = false;
   return room => {
     for (const k in g) g[k].visible = k === room;
