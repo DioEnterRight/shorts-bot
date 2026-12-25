@@ -1755,12 +1755,10 @@
      "officer_navy",
      "guard_30/prussian",
      "soldier_tache/prussian",
-     "recruit/prussian",
-     "soldier_stout/prussian"
+     "recruit/prussian"
     ],
     "names": [
      "captain",
-     "soldier",
      "soldier",
      "soldier",
      "soldier"
@@ -1919,7 +1917,7 @@
     "id": "file",
     "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
     "p": {
-     "people": 5
+     "people": 4
     }
    },
    "moods": [

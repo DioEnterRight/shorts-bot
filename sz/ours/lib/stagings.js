@@ -83,25 +83,25 @@ async function climb(ctx, W, P, sc) {
   const put = (g, x, y, z) => { g.position.copy(W.at(x, y, z)); g.rotation.y = -W.yaw; return g; }, wall = group('barrels');       // the reserve: a wall of barrels behind, and the stack that is climbed
   for (let row = 0; row < 5; row++) for (let i = -3; i <= 3; i++) wall.add(put(drum(cols[(row * 5 + i + 9) % 3], (row + i) % 2 ? null : label), X + .95, row * h, .1 + i * (2 * r + .03)));
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
-  const empty = drum('#5b7d92', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
+  const empty = drum('#8fa9b6', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
-  const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
+  const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), lean = y => nrm.clone().multiplyScalar(.36 * Math.max(-.25, 1 - y / top)), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)).add(lean((i + 1) * sp)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
-  for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s), foot.clone().addScaledVector(lat, .22 * s).setY((n + 3.4) * sp), .021);
+  for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s).add(lean(0)), foot.clone().addScaledVector(lat, .22 * s).setY((n + 3.4) * sp).add(lean((n + 3.4) * sp)), .021);
   for (let i = 0; i < n; i++) bar(rung(i).addScaledVector(lat, -.195), rung(i).addScaledVector(lat, .195), .016);
   { const c = document.createElement('canvas'); c.width = 256; c.height = 340; const x = c.getContext('2d'); x.fillStyle = '#26352f'; x.fillRect(0, 0, 256, 340); x.strokeStyle = x.fillStyle = '#f2efe2'; x.font = '700 44px Montserrat, sans-serif'; x.textAlign = 'center'; x.fillText('STOCK', 128, 56); x.lineWidth = 6; x.lineCap = 'round';      // the count so far, chalked on a board by the ladder
     for (let r = 0; r < 4; r++) for (let k = 0; k < (r === 3 ? 1 : 2); k++) { const X0 = 38 + k * 104, Y0 = 92 + r * 58; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(X0 + i * 18, Y0); x.lineTo(X0 + i * 18 + 2, Y0 + 38); x.stroke(); } x.beginPath(); x.moveTo(X0 - 10, Y0 + 32); x.lineTo(X0 + 68, Y0 + 6); x.stroke(); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const b = group('tally board'); add(b, 'tally board', box(.03, .78, .6), wood, 0, .39); add(b, 'tally board', new THREE.PlaneGeometry(.52, .69).rotateY(-Math.PI / 2), mat('#ffffff', { map: t, roughness: .95 }), -.018, .39); b.position.copy(W.at(X - r - .1, 0, zs + 2 * r + .02)); b.rotation.order = 'YXZ'; b.rotation.y = -W.yaw; b.rotation.z = -.16; ctx.scene.add(b); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const b = group('tally board'); add(b, 'tally board', box(.03, .78, .6), wood, 0, .39); add(b, 'tally board', new THREE.PlaneGeometry(.52, .69).rotateY(-Math.PI / 2), mat('#ffffff', { map: t, roughness: .95 }), -.018, .39); b.scale.setScalar(.8); b.position.copy(W.at(X - .05, h, zs + 2 * r + .05)); b.rotation.order = 'YXZ'; b.rotation.y = -W.yaw; b.rotation.z = -.16; ctx.scene.add(b); }
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
-  const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot), top: stand }, yEnd = A.climbEnd(L);
+  const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot.clone().add(lean(0))), top: stand }, yEnd = A.climbEnd(L);
   // the empty barrel tips over its bottom edge to one side and the other, damped, from the moment the weight is on it; it stands on the full one below
   const T0 = 3.05, tilt = u => u < T0 ? 0 : .16 * Math.sin(TAU * (u - T0) / 1.05) * Math.exp(-.95 * (u - T0));
   const rock = (u, p) => { const q = tilt(u), ez = zs + (Math.sign(q) || 1) * r * .96, c = Math.cos(q), s = Math.sin(q), y = p.y - h, z = p.z - ez; return V(p.x, h + y * c - z * s, ez + y * s + z * c); };   // tilt > 0: over to the right
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.7, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
-  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .13, (n + 3) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d));      // the palm on the outer side of the rail
+  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .24, (n + 3) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
@@ -146,16 +146,17 @@ function softBar() {
   const mk = (w, d, m, l0, l1) => { const geo = new THREE.BoxGeometry(w, 1, d, 1, 18, 1), q = add(g, 'candy bar', geo, m); q.frustumCulled = false; q.userData = { base: geo.attributes.position.array.slice(), l0, l1 }; return q; };
   const parts = [mk(.062, .02, mat('#4a2413', { roughness: .28 }), .045, L), mk(.068, .026, mat('#d9b24a', { metalness: .5, roughness: .35 }), -.012, .075), mk(.069, .027, mat('#a5281f', { roughness: .5 }), .012, .05)];
   const set = (bend, out) => { for (const q of parts) { const { base, l0, l1 } = q.userData, p = q.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) { const s = Math.min(lerp(l1, l0, base[i * 3 + 1] + .5), out), f = clamp((s - .06) / (L - .06)), th = bend * f * f, w = 1 + .7 * bend * f * (1 - f);      // the soft end sags to the side and swells
-      p.setXYZ(i, base[i * 3] * w + .5 * th * s, -s * Math.cos(th * .8), base[i * 3 + 2]); }
+    for (let i = 0; i < p.count; i++) { const s = Math.min(lerp(l1, l0, base[i * 3 + 1] + .5), out), f = clamp((s - .06) / (L - .06)), th = bend * f * f, w = 1 + .7 * bend * f * (1 - f);      // the soft end hangs down, longer and thicker
+      p.setXYZ(i, base[i * 3] * w + .1 * th * s, -s * (1 + .3 * bend * f * f), base[i * 3 + 2]); }
     p.needsUpdate = true; q.geometry.computeVertexNormals(); q.geometry.computeBoundingBox(); q.geometry.computeBoundingSphere(); } };
   set(0, L); return { g, set };
 }
 async function alone(ctx, W, P, sc) {
   const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, M = radarSet(), B = softBar(), pos = W.at(1.12, 0, -.36), yaw = yawTo(V(), W.dir(-.72, 0, .69)), side = ST.camSide(pos, yaw, W.at(-4, 1.5, 0)), far = side === 'L' ? 'R' : 'L';
   M.g.position.copy(W.at(1.42, 0, .5)); M.g.rotation.y = -W.yaw - .28; B.g.scale.setScalar(1.4); M.tube.position.copy(M.g.position); M.tube.rotation.y = M.g.rotation.y; ctx.scene.add(M.g, M.tube, B.g); ctx.scene.updateMatrixWorld(true);
+  { const l = new THREE.PointLight('#ffe2b4', 9, 7, 1.5); l.position.copy(W.at(.35, 2.25, .1)); ctx.scene.add(l); const c = new THREE.PointLight('#bcd8ff', 4, 6, 1.5); c.position.copy(W.at(2.0, 1.9, -1.3)); ctx.scene.add(c); }      // a work lamp over him and cool light on the back wall: the coat and the green set stand out from the wood
   const tubeY = M.g.position.y, tubeAt = M.g.position.clone().add(V(0, 1.22, 0)), pinch = { kind: 'fist', palmB: [-.4, -1, 0], poleB: [-.5, .9, -.2] };
-  const POCKET = { ...pinch, chest: [.215, .15, -.4] }, NEAR = { ...pinch, chest: [.27, .23, -.26] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.38, .1, .07], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
+  const POCKET = { ...pinch, chest: [.215, .15, -.4] }, NEAR = { ...pinch, chest: [.27, .23, -.26] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.4, .3, -.1], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
   const E = expr([[0, 'calm'], [.75, 'think'], [1.5, 'worry'], [2.7, 'surprise'], [4.5, 'think'], [5.1, 'surprise'], [5.6, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
   let grip = null;
   return {
@@ -202,16 +203,17 @@ function townHall(sc, street) {      // the front of a brick town hall: a stone 
 async function file(ctx, W, P, sc) {
   const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
   // the way: along the wall from the right, a round turn, straight in through the door (s = metres). One pace length and one gap: they march in step
-  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = 1.0, l2 = l1 + la + .42;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
+  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = .72, NEXT = 1.6 * GAP, l2 = l1 + la + .42;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
   const path = s => { const f = (s - l1) / R, q = s < l1 ? [xc, z0 - s] : s < l1 + la ? [xc + R - R * Math.cos(f), zc + R - R * Math.sin(f)] : s < l2 ? [xc + R + s - l1 - la, zc] : s < l2 + la ? [xc + R + .42 + R * Math.sin((s - l2) / R), zc - R + R * Math.cos((s - l2) / R)] : [xc + 2 * R + .42, zc - R - (s - l2 - la)]; return W.at(q[0], 0, q[1]).toArray(); };
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   let S = [];
   return {
-    beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.42, .56, ss(seg(u, 1, 5))), z: .22 }), holds: () => 0,
+    beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.34, .5, ss(seg(u, 1, 5))), z: lerp(.4, .3, ss(seg(u, 1, 5))) }), holds: () => 0,
     update(u, t) {
-      const run = z0 - .75 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
+      const run = z0 - .62 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
-      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * GAP, { stride: GAP, lean: .03, crouch: .985 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; p.draw(Z, { t }); return Z; });
+      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .03, crouch: .985 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look);      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
+        p.draw(Z, { t }); return Z; });
     },
     subjects: () => [sub(lead, pos, true), ...men.map((p, i) => sub(p, S[i].pos, false))], contacts: () => [], focus: () => lead.J.Hc.clone().lerp(W.at(1.5, 1.2, .35), .35), staging: () => ({}),
   };
@@ -246,7 +248,7 @@ async function chain(ctx, W, P, sc) {
   const hT = Math.min(.6, crateY(a.G)), hP = Math.min(.56, crateY(c.G)), pT = V(1.2, 0, -.98), pP = V(.36, 0, .62);
   for (const [o, p, y] of [[table('counter', hT), pT, 0], [table('kitchen table', hP), pP, 0], [tin(), pT, hT], [teapot(), pP, hP]]) { o.position.copy(wp(V(p.x, y, p.z))); o.rotation.y = -W.yaw; ctx.scene.add(o); }
   bag.userData.szGrip = 'handle'; bag.scale.setScalar(1.5); ctx.scene.add(bag); ctx.scene.updateMatrixWorld(true);
-  ctx.scene.traverse(m => { if (m.name === 'floor' && m.material?.roughnessMap) { m.material.roughness = 1.8; m.material.envMapIntensity = .35; const old = m.material.onBeforeCompile; m.material.onBeforeCompile = (sh, r) => { old.call(m.material, sh, r); sh.fragmentShader = sh.fragmentShader.replace('kr / kw * kF', 'min(kr / kw, vec3(.9)) * kF'); }; m.material.needsUpdate = true; } });      // satin tiles: the window's mirror image was a white blob between their feet
+  ctx.scene.traverse(m => { if (m.name === 'floor' && m.material?.roughnessMap) { m.material.roughnessMap = null; m.material.roughness = .78; m.material.envMapIntensity = .35; const old = m.material.onBeforeCompile; m.material.onBeforeCompile = (sh, r) => { old.call(m.material, sh, r); sh.fragmentShader = sh.fragmentShader.replace('kr / kw * kF', 'min(kr / kw, vec3(.9)) * kF'); }; m.material.needsUpdate = true; } });      // satin tiles: the window's mirror image was a white blob between their feet
   const T1 = 2.35, T2 = 4.0, fist = p => ({ grip: p, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }), open = p => ({ ...fist(p), kind: 'open', palmB: [0, -1, .3] }), carry = k => A.hold({ side: k, at: [.38, .12, -.24] }).hands[k].mix[1];
   const yAt = yawTo(V(), W.dir(-1, 0, .25)), yCt = yawTo(V(), W.dir(-1, 0, -.35)), yAB = yawTo(A0, B0), yBA = turn(yawTo(B0, A0), yAt, .24), yBC = yawTo(V(), W.dir(e.x - .55, 0, e.z)), yCB = turn(yawTo(C0, B0), yCt, .2), yCP = yawTo(C0, wp(pP)), cam = W.at(-4.5, 1.5, 0);
   const sA = ST.camSide(A0, yAB, cam), sB = ST.camSide(B0, yBA, cam), sC = ST.camSide(C0, yCB, cam), READY = k => ({ ...A.hold({ side: k, at: [.2, .24, -.22] }).hands[k].mix[1], kind: 'open', palmB: [0, -.3, -1] });
@@ -259,7 +261,7 @@ async function chain(ctx, W, P, sc) {
   const EA = expr([[0, 'smile'], [2.8, 'proud'], [4.2, 'calm'], [5.1, 'surprise']], 1), EB = expr([[0, 'calm'], [2.4, 'smile'], [4.3, 'calm'], [5.2, 'surprise']], 2), EC = expr([[0, 'calm'], [3.2, 'smile'], [4.6, 'think'], [5.3, 'grin']], 3);
   const palm = (p, s) => p.J['pa' + s].clone().addScaledVector(p.J['hn' + s], .015), st = (p, q, y, t, s) => ({ ...style(P, R6.stand(p.G, q.toArray(), y, t, { seed: s }), t, s - 1), hands: { L: HIP, R: HIP } }); let at = inTin;
   return {
-    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.22, follow: u => ({ y: -.16, z: lerp(.02, .13, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
+    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.2, follow: u => ({ y: -.24, z: lerp(.0, .06, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
     update(u, t) {
       const SA = st(a, A0, turn(yAt, yAB, ss(seg(u, 1.05, 1.8))), t, 1), SB = st(b, B0, u < 1.9 ? turn(yAt, yBA, ss(seg(u, .95, 1.6))) : turn(yBA, yBC, ss(seg(u, 2.75, 3.45))), t, 2), SC = st(c, C0, u < 3.6 ? turn(yCt, yCB, ss(seg(u, 2.55, 3.2))) : turn(yCB, yCP, ss(seg(u, 4.25, 4.7))), t, 3);
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
