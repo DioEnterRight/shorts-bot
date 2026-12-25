@@ -1,0 +1,45 @@
+{
+ "id": "hospital_ward",
+ "module_sha": "16231cd841c47751",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "16231cd841c47751",
+  "sight": "2670",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a single-storey Indian government ward. The walls are plastered distemper with a green oil-paint dado. The window has iron bars and a green frame with a pivot sash. The floor is mosaic/terrazzo. There are painted iron-frame beds, a ceiling fan, a pendant lamp and a wall tube light. The door is a timber panel door with a glass panel and a transom. The signs are Hindi and English (Silence Please, Hand wash). The stool, bedside locker, IV stand, screens and DIST. HOSPITAL furniture all fit 1970-2030. I saw no feature from another type, era or region. The carrom board is plausible for an Indian ward.",
+   "2": "Nothing floats, clips or shows a hole. The beds, stool, table, screens and locker all rest on the floor. The bed chart hangs from the bed rail. The see-through gaps are real parts of the design with clean edges. These are the window panes and bars (foliage shows through), the door's glass panel and transom (the corridor wall shows through), the bed-head rails and the table's lower frame. The open door leaf is thin but solid. The corridor beyond the door is dark and plain, but that is correct for the space behind a door.",
+   "3": "The size is right. The room is 6.0 x 3.3 x 5.2 m inside. Beds, table, stool, door (about 2.1 m) and window are in proportion to each other. No figure is present, and the facts mark the measures as [A].",
+   "4": "Yes. It has clean PBR surfaces with soft sun patches on the floor. Edges catch the light on the table, bed frames and door frame. Shapes read clearly on a phone, and the colours (teal and cream) are warm and unified. It is a little more realistic and less cartoon than the look pack, but it is consistent with the pack's lighting and tone.",
+   "5": "Ours is as well made as the PACK models. It has bevels, readable materials, worn paint and a full interior. Nothing is clearly worse. The PACK models are chunkier and more stylised, and ours has finer, busier detail."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The bed-foot chart and the mattress/blanket on bed 7 are small details. They read fine, but at phone size the chart text is not legible.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The corridor behind the door is a bare dark box. Nothing in the facts requires more.",
+    "fix": "Optional: add a corridor light or a far wall if a shot looks through the door."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

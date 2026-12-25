@@ -6339,25 +6339,132 @@
     3.594,
     6.54
    ],
-   "poly": 79292,
+   "poly": 100892,
    "triangles": 79292,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hospital_ward.glb",
    "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
    "opens": [
-    "window 1 leaf left",
-    "window 1 leaf right",
-    "window 2 leaf left",
-    "window 2 leaf right",
-    "ward door far leaf",
-    "ward door near leaf",
-    "switch 1",
-    "switch 2",
-    "switch 3"
+    {
+     "name": "window 1 leaf left",
+     "part": "window 1 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 1 leaf right",
+     "part": "window 1 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf left",
+     "part": "window 2 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf right",
+     "part": "window 2 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door far leaf",
+     "part": "ward door far leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door near leaf",
+     "part": "ward door near leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 1",
+     "part": "switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 2",
+     "part": "switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 3",
+     "part": "switch 3",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "courtyard",
     "at": [
@@ -6382,7 +6489,10 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": [
+    "ward"
+   ]
   },
   {
    "id": "ward_bed",
