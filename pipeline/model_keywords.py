@@ -59,30 +59,45 @@ def questions(entry: dict) -> list[str]:
     m = {k.lower(): (k, v) for k, v in menu().items()}
     mine = [(m[p["k"].lower()], p.get("where")) for p in picked(entry) if str(p.get("k", "")).lower() in m]
     out = [f"{k} ({where or 'the model'}): it should give {v['what']}. Wrong when: {v['refuse']}. Is it right?" for (k, v), where in mine if v["group"] not in FILM_ONLY]
-    return out + ["Is there an effect or a part on it that the real thing does not have (a shine, a glow, a motion, an ornament)? Name it."] if out else []
+    return out + ["Did the maker add a whole part, a motion or a surface effect that such a thing never has? Name it. (A small slip in a texture or a print is not meant.)"] if out else []
 
 
 ASK = """You judge one 3D model for an animated series from its stills. Open EVERY picture. The maker picked these keywords for it. Judge only them, each in its place, as a viewer sees it.
-Simple real things may stay simple. Something else you would have liked is no fault. "no" only when the "wrong when" is plainly true in a picture; "unseen" when no picture shows the place.
+The pictures have the size a viewer sees on a phone. Simple real things may stay simple. Something else you would have liked is no fault. One word per keyword:
+yes = right. weak = it is there, but could be stronger; you would not send the model back for it. no = the "wrong when" is plainly true for the place as a whole and a viewer notices it at once.
+unseen = no picture shows the place.
 {rows}
-x. Is there an effect or a part on it that the real thing does not have? "yes" only when you can name it.
-Reply with ONLY JSON: {{"answers": {{"k1": "yes|no|unseen", ...}}, "x": "yes|no", "faults": [{{"about": "k1 or x", "file": "<picture>", "where": "<part>", "what": "<what is wrong>", "fix": "<the change>"}}]}}"""
+x. Did the maker add a whole part, a motion or a surface effect that such a thing never has (glowing wood, chrome on cloth, a second handle)? A small slip in a texture, a print or a seam is not meant: that is "no".
+Reply with ONLY JSON: {{"answers": {{"k1": "yes|weak|no|unseen", ...}}, "x": "yes|no", "faults": [{{"about": "k1 or x", "file": "<picture>", "where": "<part>", "what": "<what is wrong>", "fix": "<the change>"}}]}}"""
 
 
 def judge(entry: dict, files: list, call=None) -> dict:
-    """-> {ok, answers: {keyword: word}, faults}. "unseen" does not refuse, it is told; no answer is never a pass."""
-    from pipeline.judge_quality import _parse, ask_opus
+    """-> {ok, answers: {keyword: word}, faults}. "weak" and "unseen" do not refuse, they are told; no answer is never a pass. The first version (yes or no, sharp pictures) refused the pack's
+    own crate for a print on its inside and the register that Dio had approved (proof/2026-12-25_model_keywords/v1)."""
+    import shutil
+    import tempfile
+
+    from PIL import Image
+
+    from pipeline.judge_quality import WIDTH, _parse, ask_opus
 
     bad = problems(entry)
     qs = questions(entry)
     if bad or not qs or not files:
         return {"ok": False, "why": "; ".join(bad) or "no keywords noted for this model, or no stills"}
     names = [p["k"] for p in picked(entry) if menu()[next(k for k in menu() if k.lower() == p["k"].lower())]["group"] not in FILM_ONLY]
-    files = [str(Path(f).resolve()) for f in files]
-    j = _parse((call or ask_opus)(ASK.format(rows="\n".join(f"k{i}. {q}" for i, q in enumerate(qs[:-1], 1))) + "\n\nFILES: " + ", ".join(files), files))
+    tmp = Path(tempfile.mkdtemp(prefix="keywords_"))
+    try:
+        for f in files:
+            with Image.open(f) as im:
+                im.convert("RGB").resize((WIDTH, round(im.height * WIDTH / im.width))).save(tmp / f"{Path(f).stem}.jpg", quality=90)
+        small = sorted(map(str, tmp.glob("*.jpg")))
+        j = _parse((call or ask_opus)(ASK.format(rows="\n".join(f"k{i}. {q}" for i, q in enumerate(qs[:-1], 1))) + "\n\nFILES: " + ", ".join(Path(f).name for f in small), small))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     said = j.get("answers") if isinstance(j.get("answers"), dict) else {}
     ans = {n: str(said.get(f"k{i}", "")).strip().lower() for i, n in enumerate(names, 1)}
-    if any(a not in ("yes", "no", "unseen") for a in ans.values()) or str(j.get("x", "")).lower() not in ("yes", "no"):
+    if any(a not in ("yes", "weak", "no", "unseen") for a in ans.values()) or str(j.get("x", "")).lower() not in ("yes", "no"):
         return {"ok": False, "why": "the judge did not answer every keyword", "answers": ans}
     return {"ok": "no" not in ans.values() and str(j["x"]).lower() == "no", "answers": ans, "extra": str(j["x"]).lower(), "faults": [f for f in j.get("faults") or [] if isinstance(f, dict)]}
 
