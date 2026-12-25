@@ -15,6 +15,11 @@ on:
         type: boolean
         default: false
 
+      variety:
+        description: "also let a free model write ten true stories (5 English, 5 Hindi), each from its own variety plan, with title and description"
+        type: boolean
+        default: false
+
       films:
         description: "instead: film the look library's proof (library), the five test scenes (scenes) or both, or compare story stills (boards) or close-ups (inserts), no model call"
         type: choice
@@ -156,6 +161,19 @@ jobs:
       - name: Five free scripts and their looks
         if: inputs.looks
         run: python sz/ours/tools/look_live.py out/look_live ${{ inputs.replan && 'sz/ours/tests/look_scenes/scripts.json' || '' }}
+
+      - name: Ten free films, each from its variety plan
+        if: inputs.variety
+        run: python sz/ours/tools/variety_live.py out/variety_live
+
+      - name: Keep the ten films
+        if: always() && inputs.variety
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: variety-live
+          path: out/variety_live/
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Keep the scripts
         if: always() && inputs.looks

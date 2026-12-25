@@ -112,11 +112,12 @@ def test_the_saved_builds_carry_their_proof():
 
 
 def test_a_model_note_blocks_only_when_it_points_at_a_grip_crop():
-    still = {"severity": "note", "time": "turntable, all angles", "what": "the brass bezel is not in the facts", "fix": "check a photo of a BR hand lamp"}
-    crop = {"severity": "note", "time": "2.80 s", "what": "at the handover the two fists overlap on the bail", "fix": "offset them"}
-    assert director.blocking(still) and not director.blocking(still, "model")   # "hand lamp" on the turntable stills is the model's name
-    assert director.blocking(crop, "model") and director.blocking({**crop, "time": "g02"}, "model")   # a hands note on a grip crop still blocks
-    assert not director.blocking({**crop, "what": "the label stands off the canvas", "fix": "lay it flat"}, "model")
+    still = {"about": "model", "severity": "note", "time": "turntable, all angles", "what": "the brass bezel is not in the facts", "fix": "check a photo of a BR hand lamp"}
+    crop = {"about": "hand", "severity": "note", "time": "2.80 s", "what": "at the handover the two fists overlap on the bail", "fix": "offset them"}
+    how = director.judge_rules.sort_finding
+    assert how(still) == "note"                                       # "hand lamp" is the model's name: words promote nothing
+    assert how(crop) == "block" and how({**crop, "time": "g02"}) == "block"
+    assert how({**crop, "about": "model", "what": "the label stands off the canvas", "fix": "lay it flat"}) == "note"
 
 
 def test_spec_check_catches_a_wrong_size_and_missing_grips():

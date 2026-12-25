@@ -135,10 +135,10 @@ def test_hands_are_answered_per_grip_and_code_decides_they_block():
 def test_a_hand_finding_is_blocking_whatever_the_judge_calls_it():
     """The r3/r4 flip: the same hidden carrying hand was blocking in round 3 and a note in round 4."""
     ev = load("green_rough.json")
-    note = [{"severity": "note", "time": "1.3 s", "what": "the far hand carrying the parcel is hidden behind the body", "fix": "turn the holder"}]
+    note = [{"about": "hand", "severity": "note", "time": "1.3 s", "what": "the far hand carrying the parcel is hidden behind the body", "fix": "turn the holder"}]
     res = twice(lambda: director.judge(packet(ev), director.machine_verdict(ev), claude=answer("pass", hands=hands_ok(ev), findings=note), free=None))
     assert res["verdict"] == "fix" and "judge:blocking" in kinds(res)
-    taste = [{"severity": "note", "time": "2 s", "what": "the apron could be a brighter white", "fix": "lighter fabric"}]
+    taste = [{"about": "light", "severity": "note", "time": "2 s", "what": "the apron could be a brighter white", "fix": "lighter fabric"}]
     assert director.judge(packet(ev), director.machine_verdict(ev), claude=answer("pass", hands=hands_ok(ev), findings=taste), free=None)["verdict"] == "pass"
 
 
@@ -304,7 +304,7 @@ def test_same_input_twice_gives_the_same_verdict_and_the_stricter_one_wins():
     ev = load("green_rough.json")
     m = director.machine_verdict(ev)
     assert json.dumps(director.machine_verdict(ev), sort_keys=True) == json.dumps(m, sort_keys=True)   # deterministic machine JSON
-    flip = iter([answer("pass", hands=hands_ok(ev)), answer("fix", fixes=[{"what": "the cap pops", "where": "2 s", "fix": "keep it"}], hands=hands_ok(ev)),
+    flip = iter([answer("pass", hands=hands_ok(ev)), answer("fix", fixes=[{"about": "model", "file": packet(ev)["files"][0], "what": "the cap pops", "viewer": "the cap vanishes", "where": "2 s", "fix": "keep it"}], hands=hands_ok(ev)),
                  answer("pass", hands=hands_ok(ev))])
     store = {}
     first = director.judge(packet(ev), m, claude=lambda p, f: next(flip)(p, f), free=None, store=store)
@@ -390,7 +390,7 @@ def test_a_judged_step_is_the_films_independent_checker_and_records_the_gate(tmp
 
     def claude(prompt, files):
         code = re.search(r"sight_(\d{4})\.png", files[0]).group(1)   # Claude reads the number off the sight image
-        return json.dumps({"film_sha": "f1", "sight": code, "verdict": "pass", "hands": {}})
+        return json.dumps({"film_sha": "f1", "sight": code, "verdict": "pass", "hands": {}, "gaps": {"v01": "none"}})
 
     res = director.run_step(ep, "rough", claude=claude, free=None, runner=runner)
     assert res["verdict"] == "pass" and res["judge"] == "claude" and asked == ["animatic", "animatic"]   # judged, then the gate-recording run
@@ -640,3 +640,17 @@ def test_the_judge_brief_fits_before_the_slice(strict):
     for step in director.STEPS:
         fixed = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
         assert len(fixed) <= director.JUDGE_BRIEF_CAP - 5000, (step, len(fixed))
+
+
+def test_the_packet_command_prints_codes_severities(tmp_path, monkeypatch, capsys):
+    """1f5: a hand finding the judge called a note was filtered out of the printed answer, so sz_rules read a note and its checker row could pass."""
+    (tmp_path / "t.jpg").write_bytes(b"x")
+    pk = tmp_path / "packet.json"
+    pk.write_text(json.dumps({"stage": "animatic", "film_sha": "abc123", "files": [str(tmp_path / "t.jpg")], "grips": []}), encoding="utf-8")
+    monkeypatch.setattr(director, "canary", lambda code, out: None)
+    real = director.judge
+    said = [{"about": "hand", "severity": "note", "where": "1 s", "what": "the carrying hand is hidden"}, {"about": "light", "severity": "note", "where": "2 s", "what": "warmer"}]
+    monkeypatch.setattr(director, "judge", lambda p, m, **k: real(p, m, claude=answer("pass", findings=said), free=None))
+    director.main(["packet", str(pk)])
+    out = json.loads(capsys.readouterr().out)
+    assert out["pass"] is False and [(f["severity"], f["what"]) for f in out["findings"]] == [("blocking", "the carrying hand is hidden"), ("note", "warmer")]

@@ -17,7 +17,7 @@ look frame), and the two look_pack style frames (the house look; never a referen
    diesel, electric, horse, sail), era (the story year) and region (a 1970s Indian city bus is a diesel, not a
    1920s horse tram). A wrong one is blocking: name it and the model to build.
 3. HANDS (owner: every hand that holds or touches something rests ON it: no clipping into it, no gap, a grip like a real
-   person, no jumps): open EVERY grip crop and answer it with one word in "hands" (ok, inside, gap, odd, jump, unsure).
+   person, no jumps): open EVERY grip crop and answer it with one word in "hands" (ok, inside, gap, odd, jump, hidden, unsure).
    Code makes every word but ok a blocking fix; a hand, grip or held-prop finding is always blocking.
 4. Answer every QUESTION with specifics (seconds, names). A finding is anything a viewer reads as a mistake.
 5. Verdict: "pass" = nothing blocking and you would post it; "fix" = named, fixable problems (each: what, where, fix);
@@ -29,10 +29,10 @@ look frame), and the two look_pack style frames (the house look; never a referen
 You are the STRICT JUDGE of one Short. Rules, in this order, no exceptions:
 1. NUMBERS FIRST. The PACKET's "machine" block is the truth: any machine fix stays a fix. You only add problems.
 2. Answer EVERY question with exactly one word: "yes", "no" or "unsure". Look at the images to answer.
-3. "no" = a problem: add a fix {what, where, fix}. "unsure" = DOUBT, and DOUBT = REJECT.
+3. "no" = a problem: add a finding with all its fields. "unsure" = DOUBT, and DOUBT = REJECT.
 4. MODELS: if a vehicle, machine or building does not match the MODELS list (type, traction, era, region), answer
-   question 4 "no" and add the fix "wrong model: <what it is> for <what the script needs>".
-5. HANDS: every grip crop gets ONE word in "hands": ok, inside, gap, odd, jump or unsure. Anything but ok is a problem;
+   question 4 "no" and add a finding (about model) "wrong model: <what it is> for <what the script needs>".
+5. HANDS: every grip crop gets ONE word in "hands": ok, inside, gap, odd, jump, hidden or unsure. Anything but ok is a problem;
    unsure is doubt.
 6. verdict = "pass" ONLY if every answer is "yes", every hand is "ok" and the machine block says pass. Else "fix" (only "no" answers,
    fewer than 12 problems) or "reject" (any "unsure", any missing answer, 12 or more problems).
@@ -78,6 +78,6 @@ STEP model (one library model, sz/ours/models/MODELS.md; no film, no sentences).
 what the sources say, [A] = assumed. Judge it as the exact type its tags name (kind, power, era, region), in the look_pack's
 world, on every angle. BLOCKING: a feature of another type, era or region; a part that floats, passes through another or
 shows a hole; a clearly wrong size or proportion; a part the facts name that is missing; a hand that clips into it or holds
-it on air (each grip crop: one word). NOTE, never blocking: polish and detail density beyond the facts, and anything the
-facts do not source (an emblem, a colour marked [A]): say it as a note, not a fix the builder must make.
+it on air (each grip crop: one word). How well it is BUILT (design, shape, surface, detail) is scored apart, blind, beside the
+pack's own models (pipeline/judge_quality.py). NOTE, never blocking: anything the facts do not source (an emblem, a colour marked [A]): say it as a note, not a fix the builder must make.
 <!-- /packet -->
