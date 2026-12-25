@@ -1,0 +1,6 @@
+grocery_gondola props/grocery_gondola 0 .35 check
+grocery_rolling_ladder props/grocery_rolling_ladder 0 .35 check
+grocery_hanging_lamp props/grocery_hanging_lamp 0 .35 check
+grocery_stock_lamp props/grocery_stock_lamp 0 .35 check
+grocery_price_board props/grocery_price_board 0 .35 check
+grocery_part props/grocery_part 0,1,2 .6
