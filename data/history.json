@@ -10321,12 +10321,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261225-125533-en-why-the-dime-is-smaller-than",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-25T16:02+05:30",
       "slot": "2026-12-25 16:48",
       "ig_media_id": "17922353508259834",
       "ig_link": "https://www.instagram.com/reel/DhXp9w1hnUb/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "E6LXHPP1IwM",
+      "yt_state": "posted",
+      "published_at": "2026-12-25T17:13+05:30"
     }
   ],
   "version": 2,
