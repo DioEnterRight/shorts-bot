@@ -35,7 +35,7 @@ function boards(img) {
   for (let i = 1; i < 7; i++) { c.fillStyle = 'rgba(28,13,6,.85)'; c.fillRect(0, i * H - 2.5, NW, 5); c.fillStyle = 'rgba(255,214,160,.20)'; c.fillRect(0, i * H + 2.5, NW, 3); }
   // rings left by hot glasses, mostly on the free strip in front and in the margins that the carrom board leaves: a broken brown band of uneven strength, open on one side, a little pale heat mark outside it
   for (const [x, z, size, k, from, span] of [[.36, .46, .031, 1.0, .4, 4.4], [-.29, .41, .022, .68, 2.2, 2.9], [-.46, -.12, .027, .82, 4.4, 5.0], [.23, -.29, .034, .55, 1.0, 3.6], [.02, .19, .024, .90, 5.1, 2.6]]) { const px = (x + IX) / (2 * IX) * NW, py = (z + IZ) / (2 * IZ) * NH, r = size / (2 * IX) * NW, ph = R() * 6.3;   // far apart, no two alike: size, strength, how much of it is left
-    for (let s = 0; s < 40; s++) { const a0 = from + span * s / 40, a1 = from + span * (s + 1.04) / 40, e = Math.sqrt(Math.sin(Math.PI * (s + .5) / 40)) * (.62 + .38 * Math.sin(ph + s * .42));
+    for (let s = 0; s < 40; s++) { const a0 = from + span * s / 40, a1 = from + span * (s + 1.04) / 40, e = Math.sin(Math.PI * (s + .5) / 40) ** .25 * (.82 + .18 * Math.sin(ph + s * .42));
       for (const [q, wide, col, al] of [[.86, 22, '70,34,12', .30], [1.0, 11, '40,16,4', .82], [1.13, 6, '250,226,192', .26]]) { c.strokeStyle = `rgba(${col},${al * k * e})`; c.lineWidth = wide * (.65 + .5 * Math.sin(ph * 3 + s * .3) ** 2); c.beginPath(); c.arc(px, py, r * q + 2.6 * Math.sin(ph * 2 + s * .27), a0, a1); c.stroke(); } }
     for (let i = 0; i < 5; i++) blot(px + (R() - .5) * r * 2.6, py + (R() - .5) * r * 2.6, 4 + R() * 9, `46,20,6,${.3 * k}`); }
   // scratches: short and straight, most of them along the grain
