@@ -59,6 +59,9 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    copies the GLB to `glb/<id>.glb` and writes poly, size and grips into the entry. `python sz/ours/tools/model_lib.py check
    <id>` lists the machine rows.
 
+**Keywords.** Pick from `sz/ours/MODEL_KEYWORDS.md` only the ones this model needs (owner: "Only which are needed, that keywords only"), note them in the entry as
+`"keywords": [{"k": "clearcoat", "where": "the bonnet"}]`, and build and judge on those alone: `python -m pipeline.model_keywords judge`.
+
 ## 4. Known traps (each one cost a round here)
 
 - A mesh whose geometry is already translated rotates about the model's origin, not about itself: place a part with
