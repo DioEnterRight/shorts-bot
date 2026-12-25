@@ -28,7 +28,8 @@ with S.part(name="hub", longest=.05):
 H = S.node("screw column", (0, .35, 0), alone=True)
 with S.part(name="spindle"):
     P.sweep([(0, .112, 0), (0, .412, 0)], .0128, H, "steel", 20)
-    P.sweep([(.0139 * math.cos(tau * i / 8), .130 + .00075 * i, .0139 * math.sin(tau * i / 8)) for i in range(int(.25 / .00075))], .0018, H, "steel", 4)
+    for start in (0, math.pi):   # a two-start right-hand thread, lead 12 mm as the module turns it
+        P.sweep([(.0139 * math.cos(tau * i / 8 + start), .130 + .0015 * i, -.0139 * math.sin(tau * i / 8 + start)) for i in range(int(.25 / .0015))], .0018, H, "steel", 4)
     S.lathe([(0, .098), (.017, .098), (.019, .104), (.017, .118), (0, .118)], (0, 0, 0), H, "steel", "Y", 24)
 
 T = S.node("seat", (0, .420, 0), H)

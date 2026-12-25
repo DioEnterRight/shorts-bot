@@ -25,3 +25,6 @@ procedural modeling (sz/ours/blender/ward_stool.py), PBR materials (aged.js enam
 
 ## Still weak
 The seat's brushing reads as rays from the middle. The hot spots on the chrome ring are bright.
+
+## Last round (the lead's list)
+- Turning `seat` now lifts it 12 mm a turn (the part is the screw's axis, `seat swivel`, which stays put; the spindle and seat climb on it). The thread is drawn right-handed with that lead (two starts).
