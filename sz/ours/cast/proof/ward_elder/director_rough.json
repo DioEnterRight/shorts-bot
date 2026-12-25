@@ -1,70 +1,45 @@
 {
  "id": "ward_elder",
  "stage": "rough",
- "round": 1,
- "sha": "9ed26fe7ac48a0bb",
- "verdict": "fix",
+ "round": 2,
+ "sha": "343e3fff9be8a97f",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Back-of-head skin crescent reads as a grin",
-   "where": "cast/in_ward_elder.js, back and rear-3/4 views",
-   "fix": "Draw the hair cap over the full back of the head and remove the skin band below it. Leave the ears and a thin nape line only."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down.",
-   "where": "back views (views sheet 4-5, side-by-side 6)",
-   "fix": "Cover the whole back of the head with hair, as the pack does. Keep any skin to the ears and a thin nape line under the hair edge, and drop the curved band."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "b11ac9e53df5aa69",
-  "sight": "1844",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "197c078e2412b529",
+  "sight": "1079",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly the same cast. The head is a round ball, the ink outline is the same weight, the stick arms, flat colour areas, fist-with-cuff hands and closed shoes all match. Three differences: (a) the legs are pyjama blue where the pack's legs are black, which is fine for trousers; (b) the body is a tall, evenly wide capsule, and the pack uses a trapezoid or vest silhouette; (c) the back of the head differs from the pack (see 3).",
-   "2": "Yes from the front and the side. A thin old man with grey hair, round dark glasses, white stubble, striped pyjamas with buttons, a pocket and a collar, white wrist cuffs and blue-grey closed slippers. From the back he is still striped pyjamas with grey hair, but the skin crescent below the hair reads as a face (see 3). The pocket shows on the front and the 3/4 view. The side view shows no pocket, which is fine.",
-   "3": "The costume stays on the body in every view and nothing tears or crosses the outline. One fault in the two back views of the views sheet and in the back view of the side-by-side sheet. A skin-coloured curved band sits under the grey hair at the bottom of the head, and it looks like a smiling mouth on the back of the head. The pack's back views have hair covering the whole head, with no skin crescent. The two orange blotches on the crown read as glowing spots. Also, the back views show an ear on each side, and the second back view's ears sit a little outside the head outline.",
-   "4": "Respectful. He is an ordinary old patient, with no caricature, no deity look, no lettering, no brand and no emblem. The laughing face in the faces sheet is open-mouthed and broad but not a caricature.",
-   "5": "Yes. In all eight walk phases the feet are planted on the ground shadow, the knees bend forward and the legs cross cleanly in the passing phases. The pyjamas, cuffs and glasses stay on the body with no drape or seam jumping. The near arm stretches a little thin in frames 1 and 3 of the top row, but the hand stays attached."
+   "1": "He is the same cast. The head is a round ball with the same thick ink outline, the half-lidded eyes match the pack, and the torso is the same rounded body with a pocket and collar. The stick arms have the same ink line, and the hands are small mitten hands with a white cuff, like the pack's cuffs. The slippers are closed shoes like the pack's boots. Three small differences are all sourced in the facts and are not faults. His skin is brown where the pack faces are white. His legs are pyjama blue where the pack legs are black sticks. His glasses are dark steel where the pack's are gold.",
+   "2": "He reads at once as a thin old patient in pale blue striped pyjamas. Front: round dark glasses, grey hair, white stubble, tired eyes, buttons, collar, one chest pocket, white cuffs and blue-grey slippers. Side: the collar, the arm line, the cuff and the slippers are clear. Back: grey hair with striped back and cuffs, no pocket. Nothing the facts name is missing. The crown thinning is only a faint orange patch on the back view, so it reads weakly. See the note.",
+   "3": "Nothing floats, tears or crosses the outline in any view. The collar, the pocket and the stripes stay on the body, and the stripes keep their direction around the torso. The hair cap sits cleanly on the skull. The ear shows on the 3/4 and back views. In pure profile the hair covers where the ear would be, which is a small change between views and not a fault. In the first walk frame there is a small dark notch at the back of the torso, probably the far arm. It is minor and I'd call it a note.",
+   "4": "Yes, it is respectful. He is an ordinary elderly patient of today with a gentle expression. There is no caricature, no deity look, no brand, no lettering and no real emblem. The exaggerated faces in the face strip (laugh, shock, anger) are cartoon expressions in the pack's usual range, and none of them mocks him.",
+   "5": "In all eight walk frames the feet are planted or lifted cleanly, with no sliding or sinking, and the shadow stays under the shoes. The knees bend forward on the swing legs. Legs are thin sticks, so the knee bend is subtle in a few frames. The pyjama stripes, collar, cuffs and buttons stay on the body in all eight, and the arms swing in opposition."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "back views (views sheet 4-5, side-by-side 6)",
-    "what": "A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down.",
-    "fix": "Cover the whole back of the head with hair, as the pack does. Keep any skin to the ears and a thin nape line under the hair edge, and drop the curved band."
+    "severity": "note",
+    "time": "back view",
+    "what": "The thin-on-the-crown trait is a faint orange patch on the back of the head, and the hair is a full grey cap. From the front it is hardly visible.",
+    "fix": "Optional: make the crown thinner with a slightly lighter or more skin-toned parting. The patch is not in the sources, so a builder need not make this change."
    },
    {
     "severity": "note",
-    "time": "back views",
-    "what": "The orange crown patches (thin hair) look like glowing blobs. The crown is thin, as the facts say, but the patches could read as a stain.",
-    "fix": "Optional: make the scalp showing through thinner, a duller skin tone with fewer hair strands over it."
+    "time": "walk frame 1",
+    "what": "There is a small dark notch at the back of the torso, probably the far arm or hand behind the body.",
+    "fix": "Optional polish: check that the far arm does not leave a stray black mark."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The legs are blue where the pack's legs are black. This matches the pyjama trousers.",
-    "fix": "None needed."
+    "what": "Blue stick legs and dark steel glasses differ from the pack's black legs and gold glasses. Both follow the facts (pyjama trousers, dark steel glasses).",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Back-of-head skin crescent reads as a grin",
-    "where": "cast/in_ward_elder.js, back and rear-3/4 views",
-    "fix": "Draw the hair cap over the full back of the head and remove the skin band below it. Leave the ears and a thin nape line only."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down.",
-    "where": "back views (views sheet 4-5, side-by-side 6)",
-    "fix": "Cover the whole back of the head with hair, as the pack does. Keep any skin to the ears and a thin nape line under the hair edge, and drop the curved band."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -73,5 +48,15 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "9ed26fe7ac48a0bb",
+   "verdict": "fix",
+   "fixes": [
+    "Back-of-head skin crescent reads as a grin",
+    "A skin crescent under the hair at the bottom of the back of the head reads as a smile or face on the back of the head. The pack's backs are plain hair all the way down."
+   ]
+  }
+ ]
 }

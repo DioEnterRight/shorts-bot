@@ -2,7 +2,7 @@
 // a fingertip lies on the striker and a palm on the wood whoever plays. Pure functions; blend two with R6's { mix: [A, B, u] }. Checked by tests/carrom_fixture (touch.mjs measures the drawn hand).
 //   G = the figure's proportions (puppet.G) · side = 'L' | 'R' · at = [x, y, z] or Vector3 · shot = the direction the striker is to fly (level)
 //   slide(G, side, at, away)        the forefinger pushes the striker along the base line: at = the middle of the striker's top, away = from the player over the board
-//   cocked / flick(G, side, at, shot)   the hand lies behind the striker, closed; then the forefinger shoots out and meets its back edge. at = the point of that edge, half way up. The wrist is the same for both.
+//   cocked / flick(G, side, at, shot, ahead)   the hand lies behind the striker, closed; then the forefinger shoots out and meets its back edge. at = the point of that edge, half way up. The wrist is the same for both.
 //   rest(G, side, at, ahead)        the flat palm on the board's frame or on a table: at = the point of the wood under the palm
 //   glass(at)                       the fist round an upright glass: at = the middle of the glass, where it is held
 //   crooked(G, side, at, shot)      the same flick badly done: the hand twisted 25 degrees off the shot and the finger digging under the striker
@@ -22,8 +22,12 @@ export function tipOf(G, side, wrist, hx, pn, tb) { const { L, a, b } = half(G);
 // (the pitch of .6 to .8 keeps the thumb of the closed hand, which hangs lowest, off the wood)
 const finger = (G, side, tip, ahead, pitch) => { const dir = ahead.clone().setY(0).normalize().multiplyScalar(Math.cos(pitch)).addScaledVector(UP, -Math.sin(pitch)), palm = DOWN; return { p: wristFor(G, side, tip, dir, palm), dir, palm, pole: POLE(side, ahead.clone().setY(0).normalize()), straight: true }; };
 export const slide = (G, side, at, away) => ({ ...finger(G, side, at, A3(away).setY(0).applyAxisAngle(UP, -sgOf(side) * .6), .62), pole: POLE(side, A3(away).setY(0).normalize()), kind: 'point' });   // the hand turned in by 34 degrees, as an arm that comes from the shoulder lies
-export const flick = (G, side, at, shot) => ({ ...finger(G, side, at, A3(shot), .68), kind: 'point' });
-export const cocked = (G, side, at, shot) => ({ ...flick(G, side, at, shot), kind: 'fist' });
+// ahead (from the player over the board) keeps the wrist natural on slanted shots: the hand turns with the shot as far as a forearm allows (IN toward the player's other side, OUTW the other way), the fingertip stays on the back edge
+const SHOOT = (side, f) => V().crossVectors(UP, f).multiplyScalar(sgOf(side) * .2).addScaledVector(f, -.2).addScaledVector(UP, .9);
+export const IN = .42, OUTW = .05;
+const turned = (side, shot, ahead) => { const s = A3(shot).setY(0).normalize(); if (!ahead) return s; const f = A3(ahead).setY(0).normalize(), inw = V().crossVectors(UP, f).multiplyScalar(-sgOf(side)), a = Math.max(OUTW, Math.min(IN, Math.atan2(s.dot(inw), s.dot(f)))); return f.multiplyScalar(Math.cos(a)).addScaledVector(inw, Math.sin(a)); };
+export const flick = (G, side, at, shot, ahead) => ({ ...finger(G, side, at, turned(side, shot, ahead), .85), pole: SHOOT(side, A3(ahead || shot).setY(0).normalize()), kind: 'point' });   // elbow raised: over all shots at both far pockets the wrist bends 36 degrees at most (tests/carrom_fixture/reach.mjs)
+export const cocked = (G, side, at, shot, ahead) => ({ ...flick(G, side, at, shot, ahead), kind: 'fist' });
 const palmAt = (G, mid, dir, palm, o) => ({ p: A3(mid).addScaledVector(dir.clone().normalize(), -.42 * G.handL), dir, palm, kind: 'open', straight: true, ...o });
 export function rest(G, side, at, ahead) { const f = A3(ahead).setY(0).normalize(); return palmAt(G, A3(at).addScaledVector(UP, half(G).b * 1.02), f, DOWN, { spread: .3, pole: POLE(side, f) }); }
 export const crooked = (G, side, at, shot) => { const s = A3(shot).setY(0).normalize().applyAxisAngle(UP, sgOf(side) * .44); return { ...finger(G, side, A3(at).addScaledVector(UP, -.003), s, .8), kind: 'point' }; };
