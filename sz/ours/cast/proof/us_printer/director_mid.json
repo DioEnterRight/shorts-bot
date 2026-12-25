@@ -1,0 +1,49 @@
+{
+ "id": "us_printer",
+ "stage": "mid",
+ "round": 1,
+ "sha": "f666493f577e71ec",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2009243ca4494bad",
+  "sight": "1225",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the paper hat stays bright against the cream wall and yellow curtains. The dark grey hair patch shows at the side of the head. The moustache and the blue cheek streak read in the front and 3/4 frames. The rust red striped shirt, the dark trousers and the stained cream apron all read. The apron only shows on the right half in the 3/4 frames and in full in the last front frame, which fits the rough_views reference. The dark shoes are visible on the checkered floor.",
+   "2": "Yes. In the strip he reaches down to the lamp on the first crate and takes it by its bail handle. He lifts it and walks it past the crate, with legs crossing and the arm hanging straight. He lowers it onto the second crate and lets go at about 3.9 s. After that he stands and smiles with both hands free. The lamp doesn't slide or pop, and nothing passes through his body. The lamp swings close to his shin around 2.0 to 2.8 s but stays in front of the leg and boot without clipping.",
+   "3": "Yes. The paper hat stays on the head in every frame and keeps its shape. The hair stays in place at the side of the head, and the back view shows a full dark cap. There is no loose cloth, and the apron hangs with the body."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.6-3.9 s",
+    "what": "The grip is a mitten palm resting on the apex of the lamp's bail handle, with the handle tips running behind the hand. It reads as holding the handle and shows no gap or clipping.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The hair is a small dark patch at the side of the head, with a full dome only from behind. That matches the cast reference.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
