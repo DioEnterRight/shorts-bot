@@ -291,3 +291,16 @@ def test_hindi_captions_are_roman(tmp_path):
     assert json.loads(out) == [1, "Ek", "एक", "x"]
     src = (ROOT / "sz" / "ours" / "tools" / "sz_rules.py").read_text(encoding="utf-8")
     assert '"Roman captions on screen", "romanCaptions(" in film' in src
+
+
+def test_office_hindi_is_named_with_the_word_people_say(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("sz_rules_hi", ROOT / "sz" / "ours" / "tools" / "sz_rules.py")
+    R = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(R)
+    assert R.bookish("ग्राहकों द्वारा इसका उपयोग किया गया।") == ["द्वारा", "उपयोग", "किया गया"] and R.bookish("मूल्यवान चीज़, जलेबी और राशिफल") == []
+    ex = ROOT / "sz" / "ours" / "examples"
+    for f in ("hi.json", "hi_kahani.json"):
+        for e in json.loads((ex / f).read_text(encoding="utf-8"))["examples"]:
+            assert R.bookish(" ".join(x["text"] for x in e["script"]["lines"])) == [], e["id"]

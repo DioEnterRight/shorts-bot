@@ -29,9 +29,19 @@ ORDER: story -> voice -> look -> animatic -> hook (final quality, Gate B) -> ful
 HINDI EPISODE (lines.json "lang": "hi"; the Cons & Coins Hindi channel rules on top of everything above)
 - Voice text in Devanagari only: no Latin letters, no ₹, no decimal numbers; English loanwords as said (मशीन, सप्लाई), amounts as said (48000 रुपये).
 - First words: never a year ("सन् 1963 में"), "क्या आप जानते हैं" or a question.
-- Pace 160-185 words a minute (the Hindi channel's 2.78-2.97 words/s), not the English 230-250.
+- Pace 160-185 words a minute (the Hindi channel's 2.78-2.97 words/s), not the English 230-250; shape desi_jugaad: 120-158 with its pauses.
 - Screen text is Roman Hinglish only: every line has "roman" (one Roman word per Devanagari word; vo_edge.py copies it onto each timeline word); film.js calls romanCaptions(L) from lib/roman.js first in build, so the captions show the Roman words.
 - Transcript check with the multilingual Whisper model, language hi.
 - "shows" keep the scene's object names (English obj.name); the staging and film rules are the same as English.
 - Hands, the same as English: For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.
+- HOW PEOPLE TALK (every Hindi script): write what is said at home and in the bazaar, never what a newspaper prints. First think the
+  scene in Hindi; never write English and translate. One act per line. Verb pairs carry the life: पकड़ा दी, निकल गया, रख दिया, हँस पड़ा.
+  People words: चाचा, भैया, दीदी, साहब, माली, कबाड़ी, हलवाई; place words: ठेला, मोहल्ला, नुक्कड़, दुकान. People in the story speak in 1-6
+  words, each as that person would, and never explain the story. Joining words as spoken: और, पर, फिर, तभी, बस, तो.
+  sz_rules "everyday Hindi" stops office words (द्वारा, हेतु, प्राप्त, उपयोग, व्यक्ति, समस्या ...).
+- STORY SHAPE desi_jugaad (one of the shapes in variety/structure.json, never the only one): odd picture, back in time, small idea, offer,
+  proof, sums on a page, joke as the very last line. It has its OWN numbers (26-38 lines of 1-8 words, 130-165 words, 60-72 s, 120-158 words
+  a minute with the pauses, 3-7 silent moments in "pauses", "sums"); only a film whose variety/plan.json names it may use them.
+- True stories stay true: facts and sums only from the sources; what people say is dramatised and the description says so. A story of our own
+  carries "story": "own", names no real person, place or firm, and the description says it is made up.
 <!-- /packet:sz-rules-hi -->

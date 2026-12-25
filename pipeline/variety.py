@@ -98,6 +98,20 @@ SPEC = {   # step -> {key of "p": its limit}. The limits are the pack's and the 
 }
 
 
+# A structure option may bring its OWN form ("own" in its p): a film told in many very short lines cannot keep the numbers of a 45 s film with 12 long ones.
+OWN = {"line_words": _rng(1, 9), "mean": _rng(3, 7), "words": _rng(100, 200), "wpm": _rng(110, 185), "spoken": _rng(0, 20), "quiet": _rng(0, 8), "sums": _one(True, False),
+       "ask": lambda v: _words(v) and len(v) <= 6}
+OWN_LINES = {"lines": _rng(16, 40), "plant": _rng(1, 14), "beats": lambda v: isinstance(v, list) and len(v) >= 5 and all(len(b) == 2 and _str(b[0]) and b[1] >= 1 for b in v)}
+TAKES = ("hook", "tempo", "voice")      # menu steps such a structure decides itself: they are neither planned, briefed nor checked beside it
+QUIET = .7                              # seconds without a word that a viewer notices (lines.json "pauses")
+
+
+def own(plan: dict | None) -> dict | None:
+    """The numbers of the plan's structure when it brings its own form, else None (every other film keeps the channel's numbers)."""
+    s = (plan or {}).get("structure")
+    return ((s.get("p") or {}).get("own") if isinstance(s, dict) else None) or None
+
+
 def _moods() -> tuple:
     from pipeline import look
 
@@ -136,10 +150,18 @@ def menu_problems(step: str, options: dict) -> list[str]:
             bad(f'"niches" = ["any"] or some of {NICHES}')
         if not o.get("moods") or set(o["moods"]) - set(_moods()):
             bad("moods from look.MOODS")
-        p = o.get("p") or {}
-        if set(p) != set(SPEC[step]):
-            bad(f"p has {sorted(p)}, needs {sorted(SPEC[step])}")
-        for k, ok in SPEC[step].items():
+        p, spec = dict(o.get("p") or {}), dict(SPEC[step])
+        mine = p.pop("own", None) if step == "structure" else None
+        if mine is not None:
+            spec.update(OWN_LINES)
+            for k in sorted(set(OWN) | set(mine)):
+                if k not in OWN or k not in mine or not OWN[k](mine[k]):
+                    bad(f"p.own.{k} = {mine.get(k)!r} is outside the limits")
+            if p.get("beats") and sum(b[1] for b in p["beats"]) != (p.get("lines") or [0])[0]:
+                bad("the beats do not add up to the first number of lines")
+        if set(p) != set(spec):
+            bad(f"p has {sorted(p)}, needs {sorted(spec)}")
+        for k, ok in spec.items():
             try:
                 fine = k in p and ok(p[k])
             except (TypeError, ValueError, KeyError, IndexError):
@@ -253,6 +275,8 @@ def shortlist(story: dict | None, seed: int | str, lang: str, last: list[dict] |
     limit, picked = MAX_SHARED.get(work, 4), []
     for k in range(4000):      # mostly the best six fits, never always the first; the longer nothing goes together, the further down the menu
         c = {s: p[int(rnd.random() ** 2 * min(len(p), 6 + k // 400))] for s, p in pools.items()}
+        if m["structure"][c["structure"]]["p"].get("own"):
+            c = {s: o for s, o in c.items() if s not in TAKES}
         if _clash(c, m) or any(len(shared(c, f.get("plan") or {})) > limit for f in away) or any(len(shared(c, p)) > limit for p in picked):
             continue
         picked.append(c)
@@ -276,14 +300,14 @@ def plan_film(story: dict | None, seed: int | str, lang: str = "en", last: list[
                 k, by = int(got.group(1)) - 1, "model"
         except Exception as e:  # noqa: BLE001 - no answer: the code's first choice stands
             print(f"variety: no choice from the model ({str(e)[:120]}): the first plan stands")
-    return {**{s: {"id": cands[k][s], "p": m[s][cands[k][s]]["p"]} for s in STEPS}, "lang": lang, "seed": str(seed), "work": work, "by": by,
+    return {**{s: {"id": cands[k][s], "p": m[s][cands[k][s]]["p"]} for s in STEPS if s in cands[k]}, "lang": lang, "seed": str(seed), "work": work, "by": by,
             "others": [c for i, c in enumerate(cands) if i != k]}
 
 
 def menu(cands: list[dict], story: dict | None, all_menus: dict | None = None) -> str:
     """The three plans in words, for the model that chooses (only what shapes the story: the packaging follows)."""
     m = all_menus or menus()
-    rows = [f"{i}. " + " | ".join(f"{s}: {m[s][c[s]]['what']}" for s in ("angle", "hook", "structure", "tempo", "cast", "place", "prop", "title")) for i, c in enumerate(cands, 1)]
+    rows = [f"{i}. " + " | ".join(f"{s}: {m[s][c[s]]['what']}" for s in ("angle", "hook", "structure", "tempo", "cast", "place", "prop", "title") if s in c) for i, c in enumerate(cands, 1)]
     about = str((story or {}).get("topic") or "") or " ".join(str(x.get("text", "")) for x in (story or {}).get("lines") or [] if isinstance(x, dict))
     return ("VARIETY PLAN. Three ways to tell one true story, none used lately. Choose the one that tells THIS story best. Answer with the number only: 1, 2 or 3.\n"
             + "\n".join(rows) + "\n\nSTORY:\n" + about)
@@ -310,13 +334,38 @@ def brief(plan: dict, step: str, lang: str | None = None, shown: list[str] | Non
         if not o:
             continue
         _, ex = example_for(s, oid, lang, plan.get("seed", ""), shown, all_menus[s] if all_menus else None)
-        p = {k: (v[lang] if isinstance(v, dict) and set(v) == set(LANGS) else v) for k, v in o["p"].items()}
+        p = {k: (v[lang] if isinstance(v, dict) and set(v) == set(LANGS) else v) for k, v in o["p"].items() if k != "own"}
         rows.append(f"- {s.upper()} = {oid}: {o['how']} Not: {o['not']}\n  numbers: {json.dumps(p, ensure_ascii=False)}\n  good: {ex['good']}\n  bad: {ex['bad']} ({ex['why']})")
     if not rows:
         return ""
+    if step == "script" and own(plan):
+        rows.append(own_rules(own(plan)))
+        rows += whole_script(ids(plan)["structure"], lang, plan.get("seed", ""))
     return ("VARIETY PLAN OF THIS FILM (variety/plan.json; chosen so that this film is unlike the last ten). Do exactly these options; do not swap one and do not fall back on "
             "the usual way. The examples show the FORM only: never copy their story, object or words. Every quality rule stays as it is and wins over an option. "
             "The number of lines and the place of the plant come from STRUCTURE here, not from a template or an example.\n" + "\n".join(rows))
+
+
+def whole_script(oid: str, lang: str, seed: int | str) -> list[str]:
+    """One whole script of such a structure (sz/ours/examples/<lang>_kahani.json): a form of 30 tiny lines cannot be learnt from three of them."""
+    p = OURS / "examples" / f"{lang}_kahani.json"
+    if not p.exists() or oid != "desi_jugaad":
+        return []
+    e = random.Random(f"{seed}|{oid}").choice(json.loads(p.read_text(encoding="utf-8"))["examples"])
+    s = e["script"]
+    text = "\n".join(f"  {x['id']} {x['text']}" + (f"   [{s['pauses'][x['id']]} s without words before it]" if x["id"] in s["pauses"] else "") for x in s["lines"])
+    return [f"- ONE WHOLE SCRIPT IN THIS FORM (learn the form; its story, place, object, people and jokes are used up):\n{text}\n"
+            f"  plant {s['plant']['line']}, twist {s['twist']}, payoff {s['payoff']['line']}; sums {json.dumps(s['sums'], ensure_ascii=False)}"]
+
+
+def own_rules(o: dict) -> str:
+    """The numbers of a structure with its own form, in words: they replace the numbers of the 45 second film."""
+    r = "{0[0]}-{0[1]}".format
+    return (f"- THIS STRUCTURE HAS ITS OWN NUMBERS. They replace the word count, the line length, the pace and the 45 seconds of every other rule here: {r(o['words'])} words in all, "
+            f"each line {r(o['line_words'])} words (on average {r(o['mean'])}), {r(o['spoken'])} short lines spoken by the people of the story, in “ ”, {r(o['wpm'])} words a minute with the pauses. "
+            f"\"pauses\": {{\"<line id>\": seconds}} = silence BEFORE that line; {r(o['quiet'])} of them last {QUIET}-3.5 seconds, where the picture tells the story alone."
+            + (' "sums": {"unit": "...", "rows": [{"what": "...", "n": 6, "each": 500, "sign": "+"}, {... "sign": "-"}], "left": <the result>} = the page with the sums; the voice says '
+               'the same numbers in words. In a true story every number comes from the sources.' if o["sums"] else ""))
 
 
 def note_shown(plan: dict, step: str, lang: str | None = None, path: Path | None = None) -> None:
@@ -594,6 +643,8 @@ def off_plan(plan: dict | None, made: dict | None) -> list[dict]:
         k, slack = at.get(_line_of(j.get("twist"))), .5 / len(lines)
         if not k or not s["twist"][0] - slack <= k / len(lines) <= s["twist"][1] + slack:
             add("structure", f"the twist is at {k / len(lines):.0%} of the lines" if k else "no twist line", f"put it at {s['twist'][0]:.0%}-{s['twist'][1]:.0%}")
+    if lines and own(plan):
+        out += off_own(own(plan), j, lines)
     if lines and p.get("hook"):
         n, (lo, hi) = len(words(lines[0].get("text", ""))), p["hook"]["words"]
         if not lo <= n <= hi:
@@ -632,6 +683,51 @@ def off_plan(plan: dict | None, made: dict | None) -> list[dict]:
     return out
 
 
+def off_own(o: dict, j: dict, lines: list[dict]) -> list[dict]:
+    """A structure with its own form: its numbers, counted on the script."""
+    out: list[dict] = []
+
+    def add(what, fix):
+        out.append({"kind": "variety:off-plan-structure", "what": what, "where": "structure", "fix": fix})
+
+    n = [len(words(x.get("text", ""))) for x in lines]
+    (lo, hi), mean, total = o["line_words"], sum(n) / len(n), sum(n)
+    wrong = [f"{x.get('id')} ({k})" for x, k in zip(lines, n) if not lo <= k <= hi]
+    if wrong:
+        add(f"lines with too many or too few words: {', '.join(wrong[:8])}", f"{lo}-{hi} words a line: one act, then a new line")
+    if not o["mean"][0] <= mean <= o["mean"][1]:
+        add(f"{mean:.1f} words a line on average", f"{o['mean'][0]}-{o['mean'][1]} on average")
+    if not o["words"][0] <= total <= o["words"][1]:
+        add(f"{total} words in all", f"{o['words'][0]}-{o['words'][1]} words")
+    said = signature({"script": j})["voice"]["spoken"]
+    if not o["spoken"][0] <= said <= o["spoken"][1]:
+        add(f"{said} spoken lines", f"{o['spoken'][0]}-{o['spoken'][1]} short lines that people in the story say, in “ ”")
+    known = {x.get("id") for x in lines}
+    still = [k for k, v in (j.get("pauses") or {}).items() if k in known and isinstance(v, (int, float)) and QUIET <= v <= 3.5]
+    if not o["quiet"][0] <= len(still) <= o["quiet"][1]:
+        add(f"{len(still)} moments without words", f"{o['quiet'][0]}-{o['quiet'][1]} pauses of {QUIET}-3.5 s in \"pauses\", each before the line that follows a picture")
+    if _line_of(j.get("payoff")) != lines[-1].get("id"):
+        add("the payoff is not the last line", "the last line is the joke with the planted object; nothing comes after it")
+    if o["sums"]:
+        why = sums_wrong(j.get("sums"))
+        if why:
+            add(f"the sums: {why}", "put the page into \"sums\" (rows with n, each and sign, and left) and make it add up")
+    return out
+
+
+def sums_wrong(s) -> str:
+    """'' = the page adds up."""
+    try:
+        rows = [(float(r["n"]) * float(r["each"]), r["sign"]) for r in s["rows"]]
+        left = float(s["left"])
+    except (TypeError, KeyError, ValueError):
+        return "no page, or a row without n, each and sign"
+    if {x for _, x in rows} != {"+", "-"}:
+        return "the page needs what comes in and what goes out"
+    got = sum(v if x == "+" else -v for v, x in rows)
+    return "" if abs(got - left) < 1e-6 else f"the rows give {got:g}, the page says {left:g}"
+
+
 # ───────────────────────── an episode ─────────────────────────
 def _json(p: Path):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -662,14 +758,18 @@ def made_of(ep: Path) -> dict:
     return {k: v for k, v in out.items() if v}
 
 
-def plan_episode(ep: Path, lang: str | None = None, work: str = "free", story: dict | None = None, choose=None, again: bool = False) -> dict:
+def plan_episode(ep: Path, lang: str | None = None, work: str = "free", story: dict | None = None, choose=None, again: bool = False, structure: str | None = None) -> dict:
     """The PLAN step: writes <episode>/variety/plan.json (the seed is the episode's name, so a second run gives the same plan). It comes BEFORE the
-    script: story = {"niche", "mood", "topic"} of the idea; with a script on disk that one is read. again: the gate said too close."""
+    script: story = {"niche", "mood", "topic"} of the idea; with a script on disk that one is read. again: the gate said too close. structure: the story shape is
+    given (Claude or the owner wants this one), everything else is chosen around it."""
     ep, old = Path(ep), load_plan(ep)
     j = story or _json(ep / "lines.json") or {}
     tried = [*old.get("tried", []), ids(old)] if again and old else []
     last = [f for f in history() if f.get("slug") != ep.name]
-    plan = plan_film(j, ep.name, lang or str(j.get("lang", "en")), last, work, choose, tried=tried[-3:])
+    m = menus()
+    if structure:
+        m["structure"] = {structure: m["structure"][structure]}
+    plan = plan_film(j, ep.name, lang or str(j.get("lang", "en")), last, work, choose, m, tried=tried[-3:])
     if tried:
         plan["tried"] = tried
     (ep / "variety").mkdir(parents=True, exist_ok=True)
@@ -701,6 +801,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--lang", choices=LANGS)
     ap.add_argument("--work", default="free", choices=("claude", "free"))
     ap.add_argument("--again", action="store_true", help="the last plan was too close to another film: plan another one")
+    ap.add_argument("--structure", help="this story shape (an id of structure.json), the rest is chosen around it")
     a = ap.parse_args(argv)
     if a.cmd == "check":
         bad = 0
@@ -716,7 +817,7 @@ def main(argv: list[str] | None = None) -> int:
         ap.error("name the episode's folder")
     ep = Path(a.what[0])
     if a.cmd == "plan":
-        print("\n".join(f"{s}: {o}" for s, o in ids(plan_episode(ep, a.lang, a.work, again=a.again)).items()))
+        print("\n".join(f"{s}: {o}" for s, o in ids(plan_episode(ep, a.lang, a.work, again=a.again, structure=a.structure)).items()))
         return 0
     made, plan = made_of(ep), load_plan(ep)
     res = novelty(plan, made, [f for f in history() if f.get("slug") != ep.name], a.work)

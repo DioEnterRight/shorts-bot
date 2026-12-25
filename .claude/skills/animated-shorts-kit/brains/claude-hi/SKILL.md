@@ -57,6 +57,10 @@ strange thing: never a year ("सन् 1963 में"), never "क्या �
 camera shows ("shows" in English object names). Plant in the first third, twist at 60-80 %, payoff with the planted
 object, end at most 5 s later. "models": every vehicle, machine and building with kind, traction, year and region from
 the sources, and the module that plays it or "build". You may surprise; the gate and the director check the rest.
+Write it as a good storyteller at a tea stall tells it: leave out the reason until the viewer wants it, let a silence or a face do the work of
+a line, give the people their own voices, and end on the thing nobody saw coming, not on a moral. When the story is a small clever bazaar idea,
+the shape desi_jugaad tells it best (its numbers replace the ones above; Hindi rules block below). Read each line aloud: if your own
+aunt would not say it, write it again.
 <!-- /packet -->
 
 <!-- packet:sz_film -->

@@ -89,7 +89,7 @@ def test_forty_films_in_a_row_keep_apart(menus, work, real):
             assert len(variety.shared(plan, f["plan"])) <= variety.MAX_SHARED[work], (i, f["slug"])
         last.append({"slug": f"film-{i}", "plan": variety.ids(plan)})
     for s in variety.STEPS:
-        used = [f["plan"][s] for f in last]
+        used = [f["plan"][s] for f in last if s in f["plan"]]      # a structure with its own form decides hook, tempo and voice itself
         assert max(used.count(o) for o in used) <= 12, (s, used)      # no option carries the channel
         assert all(a != b for a, b in itertools.pairwise(used)), s          # never twice in a row
 
@@ -262,3 +262,65 @@ def test_an_episode_from_plan_to_gate(tmp_path, monkeypatch):
     assert variety.evidence(ep, "rough", "free") is None
     (ep / "variety" / "plan.json").unlink()
     assert variety.evidence(ep, "script", "claude") is None and variety.evidence(ep, "script", "free")["fixes"][0]["kind"] == "variety:no-plan"
+
+
+# ───────────────────────── a structure with its own form (the Hindi bazaar tale) ─────────────────────────
+def kahani(k=0):
+    return json.loads((ROOT / "sz" / "ours" / "examples" / "hi_kahani.json").read_text(encoding="utf-8"))["examples"][k]["script"]
+
+
+def own_plan():
+    o = variety.menu_file("structure")["options"]["desi_jugaad"]
+    return {"lang": "hi", "seed": "x", "structure": {"id": "desi_jugaad", "p": o["p"]}}
+
+
+@pytest.mark.parametrize("k", [0, 1])
+def test_the_whole_hindi_scripts_keep_their_own_form(k):
+    s = kahani(k)
+    assert variety.off_plan(own_plan(), {"script": s}) == []
+    assert all(len(x["text"].split()) == len(x["roman"].split()) and x["shows"] for x in s["lines"])
+    assert s["plant"]["object"] in next(x for x in s["lines"] if x["id"] == s["plant"]["line"])["shows"] and s["payoff"]["object"] in s["lines"][-1]["shows"]
+
+
+def test_each_number_of_the_own_form_bites():
+    def broken(change):
+        s = copy.deepcopy(kahani(1))
+        change(s)
+        return " | ".join(f["what"] for f in variety.off_plan(own_plan(), {"script": s}))
+
+    assert "too many or too few words" in broken(lambda s: s["lines"][4].update(text="यह लाइन बहुत लंबी है और इसमें दो तीन बातें एक साथ हैं"))
+    assert "moments without words" in broken(lambda s: s.update(pauses={}))
+    assert "not the last line" in broken(lambda s: s["payoff"].update(line="l33"))
+    assert "the page says 400" in broken(lambda s: s["sums"].update(left=400)) and "no page" in broken(lambda s: s.pop("sums"))
+    assert "what goes out" in broken(lambda s: s["sums"].update(rows=s["sums"]["rows"][:1]))
+    assert "spoken lines" in broken(lambda s: [x.update(text=x["text"].strip("“”")) for x in s["lines"]])
+    assert variety.off_plan({"structure": {"id": "x", "p": GOOD_P["structure"]}}, {"script": kahani(1)})      # and it is no free pass for the other shapes
+
+
+def test_the_own_form_decides_hook_tempo_and_voice_and_comes_with_a_whole_script(tmp_path, monkeypatch):
+    monkeypatch.setenv("SZ_VARIETY_HISTORY", str(tmp_path / "h.json"))
+    ep = tmp_path / "my-kahani"
+    ep.mkdir()
+    plan = variety.plan_episode(ep, "hi", story=story("business", ("playful",)), structure="desi_jugaad")
+    assert not set(variety.TAKES) & set(variety.ids(plan)) and set(variety.ids(plan)) == set(variety.STEPS) - set(variety.TAKES)
+    text = variety.brief(plan, "script")
+    assert "130-165 words in all" in text and "ONE WHOLE SCRIPT" in text and "HOOK =" not in text and '"own"' not in text
+    variety.note_shown(plan, "script")
+    with pytest.raises(ValueError):
+        variety.plan_film(story("business"), "x", "en", [], all_menus={**variety.menus(), "structure": {"desi_jugaad": variety.menus()["structure"]["desi_jugaad"]}})
+
+
+def test_the_own_form_is_one_shape_among_others():
+    m, got = variety.menus(), []
+    for i in range(60):
+        got.append(variety.ids(variety.plan_film(story("business", ("playful", "funny")), i, "hi", [], all_menus=m))["structure"])
+    assert 0 < got.count("desi_jugaad") < 45 and len(set(got)) >= 4
+
+
+def test_the_judge_is_asked_about_the_hindi_and_the_shape():
+    from pipeline import judge_rules
+
+    rows = judge_rules.variety_rows(own_plan(), "script")
+    qs = judge_rules.variety_questions(rows)
+    assert any("translated from English" in q for q in qs) and any("very last line a real joke" in q for q in qs) and not any(q.startswith("?") or "film? ?" in q for q in qs)
+    assert judge_rules.variety_rows(None, "script", "hi") == list(judge_rules.HINDI_ASK) and judge_rules.variety_rows(None, "script") == [] and judge_rules.variety_rows(None, "rough", "hi") == []

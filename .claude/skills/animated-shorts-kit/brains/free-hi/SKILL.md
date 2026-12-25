@@ -110,6 +110,10 @@ SZ SCRIPT (Hindi). Follow every rule exactly:
    from the sources; module = a library id if models/INDEX.json matches kind, traction, region and era; else "build".
 8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (vo_edge.py gives every
    timeline word its "roman"; the captions show it). film.js calls romanCaptions(L) (lib/roman.js) first in build.
+9. Spoken Hindi, not book Hindi. Wrong -> right:
+   उसने दुकानदार को धनराशि प्रदान की। -> उसने पैसे पकड़ा दिए।  |  ग्राहकों द्वारा इसका उपयोग किया गया। -> लोग इसे माँगने लगे।
+   उसे एक विचार आया। -> बस, बात जम गई।  |  वह अत्यंत क्रोधित हुआ। -> वो भड़क गया।  |  उसने ऐसा करने का निर्णय लिया। -> उसने ठान ली।
+10. If the VARIETY PLAN says STRUCTURE = desi_jugaad, use the numbers printed there. They replace rules 1 and 6 and the template.
 CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] every line has shows
 [ ] plant in lines 2-4, same object in payoff [ ] twist at 60-80 % [ ] every vehicle/machine/building in "models" [ ] roman on every word
 <!-- /packet -->

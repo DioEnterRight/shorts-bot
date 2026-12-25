@@ -1408,6 +1408,123 @@
      }
     ]
    }
+  },
+  "desi_jugaad": {
+   "what": "A bazaar tale in many tiny lines: odd picture, back in time, small clever idea, proof, sums on a page, a joke as the last line.",
+   "how": "1. An odd picture; somebody in the story asks about it, nobody explains. 2. A picture without words, then back in time. 3. One small everyday moment gives the idea: show it, do not explain it. 4. The offer in spoken words: price and what you get; somebody doubts it. 5. It works in front of us: now the odd picture is clear (TWIST). 6. It grows; the sums on a page: in, out, left. 7. The last line is a joke with the planted object.",
+   "not": "The hook is explained at once, a line tells two things, or a moral or a goodbye follows the joke.",
+   "from": "measured on the Hindi reel that Dio named as the target (24 December): form and numbers only, never its story, names or lines",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "business",
+    "loophole",
+    "invention",
+    "trick"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "sly",
+    "curious",
+    "busy"
+   ],
+   "p": {
+    "lines": [
+     26,
+     38
+    ],
+    "plant": [
+     1,
+     9
+    ],
+    "twist": [
+     0.6,
+     0.78
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "odd picture",
+      5
+     ],
+     [
+      "back in time",
+      4
+     ],
+     [
+      "small idea",
+      4
+     ],
+     [
+      "offer",
+      3
+     ],
+     [
+      "proof",
+      4
+     ],
+     [
+      "sums",
+      3
+     ],
+     [
+      "joke",
+      3
+     ]
+    ],
+    "own": {
+     "line_words": [
+      1,
+      8
+     ],
+     "mean": [
+      3.5,
+      6.5
+     ],
+     "words": [
+      130,
+      165
+     ],
+     "wpm": [
+      120,
+      158
+     ],
+     "spoken": [
+      5,
+      14
+     ],
+     "quiet": [
+      3,
+      7
+     ],
+     "sums": true,
+     "ask": [
+      "Is the first picture odd enough that a viewer wants it explained, and does it stay unexplained until the twist?",
+      "Does the idea come from one small everyday moment that we see, so that a viewer thinks: I could have had that idea?",
+      "Do the sums on the page fit the story, and can a viewer follow them at first hearing?",
+      "Is the very last line a real joke that turns the planted object round, with nothing after it?",
+      "Do the people talk in short lines that fit who they are, and not like the narrator?"
+     ]
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi_kahani.json thaili-thali (true)",
+      "good": "उसने थाली के बदले कचरा दिया। / “अरे, पैसे तो लो!” / “पैसे? यहाँ कचरा चलता है।” … कुछ साल पहले शहर परेशान था। … “आधा किलो?” / “तो समोसा!” … “खाना थैली में पैक कर दो!” / “थैली?” / “वो तो यहाँ नोट है!”",
+      "bad": "छत्तीसगढ़ के एक शहर में एक अनोखा कैफ़े है जहाँ प्लास्टिक कचरे के बदले लोगों को भरपेट खाना दिया जाता है।",
+      "why": "पहले अजीब तस्वीर, वजह बाद में; एक लाइन में सब बता दिया तो देखने को कुछ नहीं बचा।"
+     },
+     {
+      "src": "examples/hi_kahani.json akele-joote (our own story)",
+      "good": "मंदिर के बाहर हर जूता अकेला था। / “अरे, मेरा दूसरा जूता?” … “एक जूता कौन पहनेगा?” / बस, बात जम गई। … घर जाकर देखा… / सिर्फ़ बायाँ! … “दीदी…” / “दूसरा वाला कितने का दोगी?”",
+      "bad": "एक लड़की ने मंदिर में जूते चोरी होने की समस्या देखकर जोड़ी अलग रखने का उपाय निकाला और ख़ूब पैसे कमाए।",
+      "why": "छोटी बातों में चोर ख़ुद मज़ाक़ बनता है; एक लंबी लाइन बस रिपोर्ट है।"
+     }
+    ]
+   }
   }
  }
 }

@@ -20,7 +20,10 @@ English rule goes into `sz-rules`, a staging rule into `CONTINUITY.md` (both use
 6. Everything else is the English skill's steps 1–5 (`.claude/skills/sz-rules/SKILL.md`): shows, plant and payoff, the needs
    list, `lib/staging.js` (`track` with grip `'sides'` or `'handle'`, `sitOn`, `doorGate`; For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.), `--upto <stage>` before showing anything,
    the hook and Gate B first, then the full film, Gate C and publish (title and description in Roman Hinglish).
-7. The bot's prompt gets the same rules as text: `pipeline/sz_gate.rules_packet("hi")`.
+7. Words and shape: the Hindi block of `sz/ours/RULES_PACKET.md` ("HOW PEOPLE TALK", "STORY SHAPE desi_jugaad"). Two whole scripts in that
+   shape: `sz/ours/examples/hi_kahani.json`. To use it: `python -m pipeline.variety plan <ep> --lang hi --structure desi_jugaad` before the
+   script; then `python -m pipeline.variety gate <ep>` counts its lines, words, silences and sums, and the judge asks about hook, idea and joke.
+8. The bot's prompt gets the same rules as text: `pipeline/sz_gate.rules_packet("hi")`.
 
 Open (2026-12-13): the pack's caption layer burns `timeline.json` `w`; a Hindi episode needs it to show `roman` instead.
 That switch is an episode-side change in the copied caption module, not in `sz/pack`.

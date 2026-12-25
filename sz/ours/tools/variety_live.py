@@ -29,6 +29,16 @@ Answer with ONE JSON object, no other text:
 {{"lang": "{lang}", "niche": "{niche}", "mood": [one to three moods], "lines": [{{"id": "l1", "text": "...", {roman}"shows": ["..."]}}, ...], "plant": {{"line": "<line id>", "object": "<a thing in that line's shows>"}},
  "twist": "<line id>", "payoff": {{"line": "<last or second-to-last line id>", "object": "<the same thing>"}}, "cast": ["<role>"], "models": [...]}}"""
 WORDS = {"en": "172-188 words in all.", "hi": "120-139 words in all, spoken Hindi in Devanagari only; \"roman\" is the same line in Roman Hinglish, one word for each word."}
+
+
+def own_words(plan: dict) -> str:
+    """A structure with its own form has its own word count (variety.own_rules, already in the brief)."""
+    from pipeline import variety
+
+    o = variety.own(plan)
+    return f"{o['words'][0]}-{o['words'][1]} words in all, spoken Hindi in Devanagari only; \"roman\" is the same line in Roman Hinglish, one word for each word. Add \"pauses\" and \"sums\" as STRUCTURE says." if o else ""
+
+
 PACK = """The film is finished. Write its title and its description, exactly in the TITLE and DESC options of the VARIETY PLAN.
 STORY: {topic}
 FACTS: {facts}
@@ -91,7 +101,7 @@ def sheet(done: list[dict]) -> str:
     m = variety.menus()
     out = ["# Ten free films side by side", "", "| step | " + " | ".join(f"{d['slug']} ({d['lang']})" for d in done) + " |", "|" + "---|" * (len(done) + 1)]
     for s in variety.STEPS:
-        out.append(f"| {s} | " + " | ".join(m[s][variety.ids(d["plan"])[s]]["what"].replace("|", "/") for d in done) + " |")
+        out.append(f"| {s} | " + " | ".join(m[s].get(variety.ids(d["plan"]).get(s), {}).get("what", "(set by the structure)").replace("|", "/") for d in done) + " |")
     out.append("| first line | " + " | ".join(((d["script"] or {}).get("lines") or [{}])[0].get("text", "-") for d in done) + " |")
     out.append("| title written | " + " | ".join((d["pack"] or {}).get("title", "-") for d in done) + " |")
     out.append("| still wrong | " + " | ".join(str(len(d["findings"])) for d in done) + " |")
@@ -116,7 +126,7 @@ def main(out: Path, only: list[str], free=None) -> int:
         ep.mkdir(parents=True, exist_ok=True)
         brain._FREE["budget"] = None    # one video's call budget per film
         plan = variety.plan_episode(ep, lang, "free", {k: st[k] for k in ("niche", "mood", "topic")}, choose=free)
-        ask = SCRIPT.format(language="Hindi" if lang == "hi" else "English", lang=lang, topic=st["topic"], niche=st["niche"], facts="\n- ".join(st["facts"]), words=WORDS[lang], roman='"roman": "...", ' if lang == "hi" else "")
+        ask = SCRIPT.format(language="Hindi" if lang == "hi" else "English", lang=lang, topic=st["topic"], niche=st["niche"], facts="\n- ".join(st["facts"]), words=own_words(plan) or WORDS[lang], roman='"roman": "...", ' if lang == "hi" else "")
         s, bad, n = rounds(ask, lambda t, lang=lang, st=st, plan=plan: director.write_step("script", t, lang, primary="free", claude=None, free=free, niche=st["niche"], variety_plan=plan)[0],
                            lambda j, plan=plan, ep=ep: findings(j, plan, ep, R), director.MAX_ROUNDS_FREE, slug)
         pack, pbad, pn = None, ["no script"], 0

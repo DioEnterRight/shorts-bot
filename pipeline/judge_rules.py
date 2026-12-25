@@ -103,6 +103,12 @@ if you had never read them. Then answer. An option never excuses a mistake: a fi
 VARIETY_GOOD = "Without knowing the options: would a viewer watch this film to the end and understand it?"
 
 
+HINDI_ASK = (      # every Hindi script; rows that begin with "?" are asked word for word
+    "?Read every line aloud: would people really say it like this at home or in the bazaar? Name each line that sounds translated from English, like a newspaper or like a school book.",
+    "?Does every line hold one act or one thing that the camera can show, and could a ten year old follow it at first hearing?",
+)
+
+
 def rules(step: str | None, strict: bool = False) -> str:
     """The finding rules for the fixed part of the judge's brief."""
     return "\n".join(x for x in (FINDING_RULES, STRICT_RULES if strict else "", STEP_LINE.get(str(step), "")) if x)
@@ -124,10 +130,11 @@ def views(packet: dict, strict: bool = False) -> list[dict]:
     return [{"id": f"v{i:02d}", "file": f} for i, f in enumerate(own, 1)]
 
 
-def variety_rows(plan: dict | None, step: str) -> list[str]:
-    """What a viewer should notice of every chosen option of this step, one line each."""
+def variety_rows(plan: dict | None, step: str, lang: str | None = None) -> list[str]:
+    """What a viewer should notice of every chosen option of this step, one line each. A Hindi script is also asked about its Hindi, with or without a plan."""
+    hindi = list(HINDI_ASK) if step == "script" and (lang or (plan or {}).get("lang")) == "hi" else []
     if not plan:
-        return []
+        return hindi
     from pipeline import variety
 
     chosen = variety.ids(plan)
@@ -136,11 +143,12 @@ def variety_rows(plan: dict | None, step: str) -> list[str]:
         o = variety.menu_file(s)["options"].get(chosen.get(s)) if chosen.get(s) else None
         if o:
             out.append(f"{s}: {o['what']}")
-    return out
+            out += [f"?{q}" for q in ((o["p"].get("own") or {}).get("ask") or []) if step == "script"] if s == "structure" else []
+    return out + hindi
 
 
 def variety_questions(rows: list[str]) -> list[str]:
-    return [VARIETY_GOOD, *(f"Would a viewer notice this in the film? {r}" for r in rows)] if rows else []
+    return [VARIETY_GOOD, *(r[1:] if r.startswith("?") else f"Would a viewer notice this in the film? {r}" for r in rows)] if rows else []
 
 
 def earlier_rows(fixes: list | None) -> list[dict]:
@@ -332,8 +340,9 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
     for i, q in enumerate(variety_questions(packet.get("variety") or []), 1):
         a = _word(said.get(f"o{i}"))
         if a == "no":
-            fixes.append({"kind": "judge:no", "about": "story" if i == 1 else "variety", "what": q, "where": f"variety o{i}",
-                          "fix": "make the film clear and worth watching first" if i == 1 else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
+            story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
+            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
+                          "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
         elif a != "yes":
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}

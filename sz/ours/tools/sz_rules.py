@@ -38,6 +38,26 @@ PROFILES = {
 }
 
 
+# Written or office Hindi that nobody says at home or in the bazaar -> what people say. Whole words only.
+BOOKISH = {"तथा": "और", "एवं": "और", "हेतु": "के लिए", "द्वारा": "ने / से", "किंतु": "पर", "किन्तु": "पर", "परंतु": "पर", "परन्तु": "पर", "अतः": "इसलिए", "यद्यपि": "भले ही", "तथापि": "फिर भी",
+           "अत्यंत": "बहुत", "अत्यधिक": "बहुत", "पश्चात": "बाद", "पूर्व": "पहले", "प्राप्त": "मिला", "प्रदान": "दिया", "उपयोग": "इस्तेमाल", "आवश्यकता": "ज़रूरत", "आवश्यक": "ज़रूरी", "व्यक्ति": "आदमी",
+           "प्रयास": "कोशिश", "प्रयत्न": "कोशिश", "निर्णय": "फ़ैसला", "समक्ष": "सामने", "निर्मित": "बना", "निर्माण": "बनाना", "विक्रय": "बेचना", "क्रय": "ख़रीदना", "मूल्य": "दाम", "धनराशि": "पैसे", "राशि": "पैसे",
+           "उपस्थित": "मौजूद", "प्रारंभ": "शुरू", "आरंभ": "शुरू", "समाप्त": "ख़त्म", "विभिन्न": "अलग अलग", "संपूर्ण": "पूरा", "केवल": "सिर्फ़", "किया गया": "किया", "वाहन": "गाड़ी", "विज्ञापन": "इश्तिहार",
+           "भोजन": "खाना", "जल": "पानी", "गृह": "घर", "मार्ग": "रास्ता", "पुनः": "फिर", "शीघ्र": "जल्दी", "अनुसार": "हिसाब से", "कार्य": "काम", "स्थान": "जगह", "समस्या": "मुसीबत", "समाधान": "हल", "परिणामस्वरूप": "इसलिए"}
+
+
+def bookish(text: str) -> list[str]:
+    said = " " + " ".join(re.findall(r"[ऀ-ॣॱ-ॿ]+", text)) + " "
+    return [w for w in BOOKISH if f" {w} " in said]
+
+
+def own_form(ep: Path) -> dict | None:
+    """The numbers of a film whose structure brings its own form (variety/plan.json, pipeline/variety.py own())."""
+    plan = load(ep / "variety" / "plan.json", {}) or {}
+    s = plan.get("structure")
+    return ((s.get("p") or {}).get("own") if isinstance(s, dict) else None) or None
+
+
 def lang_of(ep: Path) -> str:
     _, meta = lines_of(ep)
     lang = str(meta.get("lang", "en")).lower()
@@ -270,6 +290,8 @@ def stage_story(ep: Path, R: Report):
         latin = re.findall(r"[A-Za-z]+", text)
         R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
               f"Latin words {latin[:6]} / ₹ / decimals in the Hindi voice text: write them as said (मशीन, 48000 रुपये)" if latin or "₹" in text else "voice text is Devanagari only")
+        stiff = bookish(text)
+        R.add(S, "everyday Hindi", not stiff, "nobody says these at home or in the bazaar: " + ", ".join(f"{w} -> {BOOKISH[w]}" for w in stiff) if stiff else "no office or book words")
     R.add(S, "no years in voice", not years, f"years in the voice text: {years}" if years else "none (years go into the description or a sign)")
     R.add(S, "no tags in voice", not re.search(r"\[[^\]]*\]", text), "no [delivery tags] anywhere in the voice text")
     no_show = [x["id"] for x in lines if not x.get("shows")]
@@ -300,7 +322,8 @@ def stage_voice(ep: Path, R: Report):
     R.add(S, "timeline = script", want == got, "word sequence of timeline.json equals lines.json" if want == got else f"{len(got)} timeline words vs {len(want)} script words")
     speech = words[-1]["t1"] - words[0]["t0"]
     wpm = len(words) / speech * 60 if speech > 0 else 0
-    R.add(S, "pace", P["wpm"][0] <= wpm <= P["wpm"][1], f"{wpm:.0f} wpm (target {P['wpm'][0]}-{P['wpm'][1]} for {lang}; " + ("sz-story tempo ~240)" if lang == "en" else "Hindi channel 2.78-2.97 words/s)"))
+    lo, hi = (own_form(ep) or P)["wpm"]
+    R.add(S, "pace", lo <= wpm <= hi, f"{wpm:.0f} wpm (target {lo}-{hi} for {lang}; " + ("the structure's own pace, pauses included)" if own_form(ep) else "sz-story tempo ~240)" if lang == "en" else "Hindi channel 2.78-2.97 words/s)"))
     if lang == "hi":   # channels/hindi rule 1+3: screen text is Roman Hinglish, the caption is the voice line word by word
         roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’.,!?\- ]+", str(w.get("roman", "")) or "")]
         R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")
