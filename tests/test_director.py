@@ -611,6 +611,16 @@ def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monke
     assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
 
 
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("step", ["script", "look", "rough", "mid", "final"])
+def test_every_judge_is_told_that_a_finding_names_a_fault(step, strict):
+    """23 Dec, tea-bag: the judge passed the script and wrote praise as notes ("the claims are all backed ... the 'floating' detail"). The hand words in it made them
+    blocking, as they must for a real note, and the script failed on praise. What blocks stays as it was; the judge is told what a finding is."""
+    p = director.judge_prompt({"episode": "x", "step": step, "stage": None, "film_sha": "a", "lines": [], "work": "free"}, strict)
+    assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p and "stays as asked above" in p     # a judge told to explain there wrote sentences, and only a bare yes counts
+    assert director.blocking({"severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}, step)
+
+
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
     monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))
@@ -654,3 +664,10 @@ def test_the_packet_command_prints_codes_severities(tmp_path, monkeypatch, capsy
     director.main(["packet", str(pk)])
     out = json.loads(capsys.readouterr().out)
     assert out["pass"] is False and [(f["severity"], f["what"]) for f in out["findings"]] == [("blocking", "the carrying hand is hidden"), ("note", "warmer")]
+
+
+def test_another_judge_rule_is_another_input(monkeypatch):
+    pk = {"film_sha": "f", "step": "rough"}
+    old = director.input_key(pk)
+    monkeypatch.setattr(director, "JUDGE_RULE", "next")
+    assert director.input_key(pk) != old

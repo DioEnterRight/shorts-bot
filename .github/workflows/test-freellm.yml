@@ -54,7 +54,7 @@ jobs:
           lib, f, out = json.load(open("sz/ours/look_library.json")), os.environ["FILMS"], []
           if f in ("library", "both"):
               out += [{"name": x, "run": f"python sz/ours/tools/look_film.py frames {x}; python sz/ours/tools/look_film.py prove light:{x}"} for x in lib["light"]]
-              for ax in ("camera", "framing", "motion", "pacing"):
+              for ax in ("camera", "framing", "motion", "pacing", "staging"):
                   o = [f"{ax}:{x}" for x in lib[ax]]
                   out += [{"name": f"{ax}-{i // 4}", "run": "python sz/ours/tools/look_film.py prove " + " ".join(o[i:i + 4])} for i in range(0, len(o), 4)]
           if f in ("scenes", "both"):
@@ -64,7 +64,7 @@ jobs:
               import shlex
               extra = " --insert" if f == "inserts" else ""
               out = [{"name": f + "-" + r["slug"], "run": "python sz/ours/tools/look_boards.py " + shlex.quote(r["slug"]) + extra}
-                     for r in json.load(open("sz/ours/tests/look_scenes/scripts.json"))]
+                     for r in json.load(open("sz/ours/tests/look_scenes/handover_scenes.json"))]
           print("shards=" + json.dumps(out))
           PY
 

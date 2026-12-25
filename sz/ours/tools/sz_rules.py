@@ -405,7 +405,8 @@ OURS_FRAMES = Path(__file__).resolve().parents[1] / "look_frames"
 
 def look_auto(ep: Path, anchor: str | None = None) -> int:
     """No image tool in the bot: the skill's honest route 'none (pack only)'. A pack look-pack frame is the anchor; the cast is the engine rig."""
-    if status_get(ep, "Style anchor"):
+    have = status_get(ep, "Style anchor")
+    if have and not (anchor and anchor.startswith("look_frames/") and Path(anchor).name not in have):     # a look that was planned again has another anchor
         print("Style anchor already set; nothing changed")
         return 0
     lp = ws_root(ep) / "look_pack"

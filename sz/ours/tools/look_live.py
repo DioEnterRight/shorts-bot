@@ -82,6 +82,8 @@ def findings(s: dict, ep: Path, R) -> list[str]:
     out += [f"{r['rule']}: {r['detail']}" + (HINT if r["rule"] in ("payoff tail", "twist position") else "") for r in rep.rows if not r["ok"]]
     sc = s.get("scene") if isinstance(s.get("scene"), dict) else {}
     cast, ls = sc.get("cast") or [], sc.get("lines") or []
+    if "shows" in sc:      # a scene in a staging of lib/stagings.js: written by hand with its own proofs, not the handover form below
+        return out
     if len(cast) != 2 or len(set(cast)) != 2 or not set(cast) <= set(CAST):
         out.append(f"scene cast must be two different names of: {', '.join(CAST)}")
     if sc.get("prop") not in PROPS:
@@ -137,7 +139,10 @@ def main(out: Path, old: Path | None = None) -> int:
             rec["script"]["scene"], rec["plan"] = before[slug]["scene"], recs[slug]["plan"]
             look.remember(slug, rec["plan"], None, "free")
         elif rec["script"] and not rec["findings"]:
-            plan = look.plan_look(rec["script"], slug, None, "free", choose=director._free_only)
+            lib = look.library()
+            if "shows" not in rec["script"]["scene"]:       # the form asks for two people and one thing: that is the handover
+                lib["staging"] = {"handover": lib["staging"]["handover"]}
+            plan = look.plan_look(rec["script"], slug, None, "free", choose=director._free_only, lib=lib)
             rec["plan"] = plan
             look.remember(slug, plan, None, "free")
             print(f"{slug} look ({plan['by']}):", look.ids(plan), flush=True)

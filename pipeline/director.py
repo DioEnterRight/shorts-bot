@@ -677,10 +677,12 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     if packet.get("step") == "script":
         work += ("\n\nTHIS STEP IS THE SCRIPT: no picture exists yet and none is missing. Judge the words and PACKET.story (plant, twist, payoff, models, facts); "
                  "the pictures, hands, light and models on screen are judged at the look, rough, mid and final steps.")
+    faults = ("\n\nA FINDING NAMES A FAULT: every entry in \"findings\" says what is wrong, where, and the change that repairs it; a small fault is a note, a fault all "
+              "the same. What is right, what you checked and what this step cannot show yet is no finding: leave it out. No fault = an empty list. The form of \"answers\" stays as asked above.")
     closed = judge_rules.ask(dict(packet, grips=grips), strict)
     tail = "\n\n" + judge_rules.form(dict(packet, grips=grips), strict)
     sight = ("\n\nSIGHT CHECK: the FIRST image shows a 4-digit number. Copy it into \"sight\". An answer without it is thrown away." if packet.get("sight") else "")
-    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + work + ("\n\n" + closed if closed else "") + sight
+    return (fixed + "\n\nQUESTIONS:\n" + "\n".join(f"{i}. {q}" for i, q in enumerate(qs, 1)) + work + ("\n\n" + closed if closed else "") + faults + sight
             + "\n\nPACKET:\n" + json.dumps(body, ensure_ascii=False, indent=1) + tail)
 
 
@@ -723,10 +725,14 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
+JUDGE_RULE = "2026-12-25"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords); a verdict given under another rule is never merged with a new one
+
+
 def input_key(packet: dict, blind: bool = False) -> str:
     """What the judge saw, as one hash: the film, the step, the stills and crops, the machine fixes (blind and free-work judgings are
     other inputs: they never merge with the informed Claude-work verdicts in stable())."""
     core = {k: packet.get(k) for k in ("film_sha", "step", "stage")}
+    core["rule"] = JUDGE_RULE
     if blind:
         core["blind"] = True
     if packet.get("work") == "free":

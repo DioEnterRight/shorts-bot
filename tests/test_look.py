@@ -95,10 +95,11 @@ def test_a_model_only_chooses_one_of_the_three():
         assert len(look.shared(a, b)) <= 2
     seen = []
     two = look.plan_look(script(), "x", [], "free", choose=lambda m: seen.append(m) or "2. because")
-    assert look.ids(two) == cands[1] and two["by"] == "model" and "1. camera:" in seen[0]
+    axes = lambda p: {ax: look.ids(p)[ax] for ax in look.AXES}
+    assert axes(two) == cands[1] and two["by"] == "model" and "1. camera:" in seen[0]
     for bad in (lambda m: "9", lambda m: "no idea", lambda m: 1 / 0):
         p = look.plan_look(script(), "x", [], "free", choose=bad)
-        assert look.ids(p) == cands[0] and p["by"] == "code"
+        assert axes(p) == cands[0] and p["by"] == "code"
 
 
 def test_looks_that_cannot_be_filmed_are_never_planned():
@@ -116,7 +117,7 @@ def test_the_same_look_is_a_fix_and_free_work_is_stricter():
     for work in ("claude", "free"):
         res = look.novelty(plan, None, last, work)
         assert not res["ok"] and res["fixes"][0]["kind"] == "look:repeat" and "--again" in res["fixes"][0]["fix"]
-    four = dict(look.ids(plan), light="another")
+    four = dict(look.ids(plan), light="another", staging="another")
     assert look.novelty(plan, None, [{"slug": "old", "look": four}], "claude")["ok"]
     assert not look.novelty(plan, None, [{"slug": "old", "look": four}], "free")["ok"]
     assert look.MIN_APART["free"] > look.MIN_APART["claude"] and look.MAX_SHARED["free"] < look.MAX_SHARED["claude"]
@@ -139,6 +140,61 @@ def test_the_gate_on_ten_real_films():
         for work in ("claude", "free"):
             res = look.novelty(plan, sa, [{"slug": b, "look": {}, "sig": sb}], work)
             assert res["ok"] == (a[0] != b[0]), (a, b, res["nearest"])
+
+
+# ───────────────────────── the staging ─────────────────────────
+STORY = {"climb": "He climbs a stack of barrels and one rocks.", "alone": "A sweet melts in his pocket beside the radar tube.", "file": "His soldiers march into the city hall.",
+         "chain": "The buyers dunk the bag of tea in the pot.", "finds_first": "The dog sniffs at a parcel.", "handover": "The thief hid in the palace all night."}
+
+
+def told(o, **kw):
+    return look.plan_look(script(kw.pop("niche", "scam"), ("sly",), STORY[o]), kw.pop("seed", 1), kw.pop("last", []), "free", **kw)
+
+
+def test_a_staging_tells_its_own_story_and_never_one_that_the_script_does_not_tell():
+    assert {o: told(o)["staging"]["id"] for o in STORY} == {o: o for o in STORY}
+    assert set(look.library()["staging"]) == set(STORY)
+    js = (ROOT / "sz" / "ours" / "lib" / "stagings.js").read_text(encoding="utf-8")
+    assert all(f"//   {o} " in js for o in STORY)
+    for seed in range(20):      # a script about a palace never gets a dog or a file of soldiers, however often the handover was used
+        p = told("handover", seed=seed, last=[{"slug": "a", "look": {"staging": "handover"}}])
+        assert p["staging"]["id"] == "handover" and p["staging"]["only"]
+
+
+def test_two_films_close_in_time_do_not_share_a_staging():
+    both = STORY["finds_first"] + " " + STORY["file"]
+    last = []
+    for i in range(9):
+        plan = look.plan_look(script("heist", ("tense",), both), i, last, "free")
+        assert plan["staging"]["id"] not in [f["look"]["staging"] for f in last[-2:]], i      # three stagings fit (dog, soldiers, handover): the third film back is the first that may share
+        last.append({"slug": f"f{i}", "look": look.ids(plan)})
+    assert {f["look"]["staging"] for f in last} == {"finds_first", "file", "handover"}
+    plan = told("climb")
+    old = [{"slug": "old", "look": {"staging": "climb"}}]
+    got = look.novelty(plan, None, old, "free")
+    assert [f["kind"] for f in got["fixes"]] == ["look:staging"] and "old" in got["fixes"][0]["what"]
+    assert look.novelty(plan, None, old + [{"slug": f"f{i}", "look": {}} for i in range(look.STAGING_RESTS)], "free")["ok"]
+
+
+def test_the_measured_staging_is_a_rule_of_its_own():
+    """The five handover films of 22 Dec had five lights and one staging. A staging that is far away never makes up for a light or a camera that is too close: it is not in "all"."""
+    real = json.loads((ROOT / "tests" / "fixtures" / "look" / "stagings.json").read_text(encoding="utf-8"))
+    plan, base = told("climb"), sig()
+    far = sig(**{f"{ax}__{k}": 9 * u for ax, unit in look.SCALE.items() for k, u in unit.items()})
+    for (a, sa), (b, sb) in itertools.combinations(real.items(), 2):
+        res = look.novelty(plan, dict(far, staging=sa), [{"slug": b, "look": {}, "sig": dict(base, staging=sb)}], "free")
+        same = a.split(".")[0] == b.split(".")[0]
+        assert [f["kind"] for f in res["fixes"]] == (["look:staging"] if same else []), (a, b, res["nearest"])
+    a, b = real["climb"], real["handover.syrup"]
+    assert look.distance(dict(base, staging=a), dict(base, staging=b))["all"] == 0
+
+
+def test_a_staging_is_only_planned_where_it_has_room():
+    lib = look.library()
+    for o in STORY:
+        for niche in NICHES:
+            p = look.ids(told(o, niche=niche))
+            assert not look._clash(p, lib), p
 
 
 def test_only_the_last_ten_films_count():
@@ -179,7 +235,7 @@ def test_a_finished_film_is_remembered_once_and_forty_are_kept(tmp_path, monkeyp
     look.remember_film(ep, None, "claude", "sha")
     look.remember_film(ep, look.plan_look(script(), 1, [], "free"), "free", "sha")
     h = look.history()
-    assert len(h) == 1 and h[0]["work"] == "free" and h[0]["sig"]["film"] == "sha" and set(h[0]["look"]) == set(look.AXES)
+    assert len(h) == 1 and h[0]["work"] == "free" and h[0]["sig"]["film"] == "sha" and set(h[0]["look"]) == {*look.AXES, "staging"}
     for i in range(50):
         look.remember(f"f{i}", None, None)
     assert len(look.history()) == look.KEEP
@@ -268,3 +324,15 @@ def test_the_hand_over_happens_on_its_own_sentence():
     for name, o in lib["pacing"].items():
         start, reach, lift, offer, passed, down, clear, end = o["p"]["at"]
         assert start == 0 and end == 1 and reach < lift < .25 < offer < passed <= .5 < down <= .75 and clear < .85, name
+
+
+def test_a_look_that_is_planned_again_brings_its_own_anchor(tmp_path):
+    """23 Dec: syrup was planned again for a brick yard and its rough step was still measured against the desert dusk of its first plan."""
+    R = director._rules_mod()
+    ep = tmp_path / "ws" / "episodes" / "x"
+    ep.mkdir(parents=True)
+    for anchor in ("look_frames/desert_dusk.level.jpg", "look_frames/spring_yard.low.jpg"):
+        assert R.look_auto(ep, anchor) == 0
+        assert anchor.split("/")[1] in R.status_get(ep, "Style anchor") and (ep / "refs" / anchor.split("/")[1]).exists()
+    R.look_auto(ep)     # without a plan's anchor an approved one stays
+    assert "spring_yard" in R.status_get(ep, "Style anchor")
