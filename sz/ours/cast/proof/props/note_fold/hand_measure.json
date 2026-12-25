@@ -1,7 +1,7 @@
 {
  "who": "jugaadu",
  "prop": "note_fold",
- "sha": "934825bb0eb2527c",
+ "sha": "e73673ab8eb25e1d",
  "times": [
   1.1,
   2.1,
@@ -25,13 +25,13 @@
    "thick_mm": 60.5,
    "wrap_deg": 320.3,
    "axis_deg": 13.9,
-   "wrist_deg": 7.7,
+   "wrist_deg": 7.4,
    "along": 0.35,
    "poke": 0,
    "sides": 2,
    "px": [
     0.283,
-    0.598
+    0.584
    ]
   },
   {
@@ -46,13 +46,13 @@
    "thick_mm": 60.3,
    "wrap_deg": 321.3,
    "axis_deg": 16.6,
-   "wrist_deg": 29.3,
+   "wrist_deg": 29.1,
    "along": 0.34,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.399,
-    0.582
+    0.392,
+    0.57
    ]
   },
   {
@@ -67,13 +67,13 @@
    "thick_mm": 60.6,
    "wrap_deg": 319.8,
    "axis_deg": 10.6,
-   "wrist_deg": 29.3,
+   "wrist_deg": 29.1,
    "along": 0.34,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.73,
-    0.579
+    0.723,
+    0.566
    ]
   },
   {
@@ -88,13 +88,13 @@
    "thick_mm": 60.5,
    "wrap_deg": 320.3,
    "axis_deg": 13.9,
-   "wrist_deg": 24.7,
+   "wrist_deg": 24.6,
    "along": 0.34,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.735,
-    0.586
+    0.729,
+    0.573
    ]
   }
  ],

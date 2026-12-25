@@ -2,7 +2,7 @@
  "who": "halwai",
  "prop": "samosa_tongs",
  "prop_module": "sz/ours/props/samosa_tongs.js",
- "prop_sha": "b25f8aa0f9d27c3f",
+ "prop_sha": "83805cada039a5a8",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
