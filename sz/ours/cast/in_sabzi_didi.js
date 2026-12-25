@@ -33,8 +33,8 @@ function ring(Hd) {
       const p = [[a - w - tw, -h], [a - w - tw * .3, -h * .1], [a - w + tw, h], [a + w + tw, h], [a + w + tw * .4, h * .1], [a + w - tw, -h]].map(([q, v]) => [X(q), Y(q) + v * 1.3]);
       c.beginPath(); c.moveTo(...p[0]); c.quadraticCurveTo(...p[1], ...p[2]); c.lineTo(...p[3]); c.quadraticCurveTo(...p[4], ...p[5]); c.closePath(); c.fillStyle = C.r; c.fill(); c.lineWidth = .035; c.strokeStyle = C.rd; c.stroke(); }
     // seen from higher up the same stripes run on over the top into the hollow
-    if (k > .1) for (let i = 0; i < N; i++) { const a = i / N * PI * 2 + al + .2, w = .115, q = (b, m) => [rx * m * Math.sin(b), h - d * .8 * m * Math.cos(b)];
-      c.beginPath(); c.moveTo(...q(a - w, 1.03)); c.quadraticCurveTo(...q(a - w + .22, .8), ...q(a - w + .55, .5)); c.lineTo(...q(a + w + .55, .5)); c.quadraticCurveTo(...q(a + w + .22, .8), ...q(a + w, 1.03)); c.closePath(); c.fillStyle = C.r; c.fill(); c.lineWidth = .03; c.strokeStyle = C.rd; c.stroke(); }
+    if (k > .2) for (let i = 0; i < N; i++) { const a = i / N * PI * 2 + al + .2, w = .09, q = (b, m) => [rx * m * Math.sin(b), h - d * .8 * m * Math.cos(b)];
+      c.beginPath(); c.moveTo(...q(a - w, 1.03)); c.quadraticCurveTo(...q(a - w + .14, .8), ...q(a - w + .32, .5)); c.lineTo(...q(a + w + .32, .5)); c.quadraticCurveTo(...q(a + w + .14, .8), ...q(a + w, 1.03)); c.closePath(); c.fillStyle = C.r; c.fill(); c.lineWidth = .02; c.strokeStyle = C.rd; c.stroke(); }
     const g = c.createLinearGradient(0, -h - d, 0, h + d); g.addColorStop(0, 'rgba(60,20,50,.42)'); g.addColorStop(.45, 'rgba(60,20,50,0)'); c.fillStyle = g; c.fillRect(-2, -1, 4, 2); c.restore();
     if (k > .1) { c.beginPath(); c.ellipse(0, h, rx * .52, d * .8 * .52, 0, 0, 7); c.fillStyle = '#4d1c20'; c.fill(); c.lineWidth = .045; c.strokeStyle = OUT; c.stroke(); }
     c.restore(); });

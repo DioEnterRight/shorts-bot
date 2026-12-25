@@ -12,7 +12,7 @@ export function build(ctx, o = {}) {
   const wear = M.bake(256, (u, v) => { const n = M.pn(u, v, 34, 3) * .4 + M.pn(u, v, 5, 8) * .6, k = .84 + .14 * n; return [k, k, k * 1.03, n, .36 + .3 * n]; }, { strength: .6, rough: true });
   const steel = new THREE.MeshStandardMaterial({ map: wear.map, metalness: .6, roughness: .38, envMapIntensity: 1.7, color: '#ffffff' });
   const handle = new THREE.Group(); handle.name = 'handle'; const body = new THREE.Group(); body.name = 'tongs tips'; group.add(handle, body);
-  handle.position.x = body.position.x = .0215;   // the handle lies 2.1 cm behind the middle of the palm (+X, away from the viewer), so the closed fist covers it
+  for (const g of [handle, body]) g.position.set(.0215, -.014, 0);   // the handle lies 2.1 cm behind the middle of the palm (+X, away from the viewer), so the closed fist covers it
   // an arm: x (half the gap) along z, in the plane that rises to the front
   const gap = z => z < -.09 ? .017 * Math.sqrt(Math.max(0, (z + .115) / .025)) : z < .03 ? .017 + .004 * Math.sin((z + .09) / .12 * Math.PI) : .017 + (.0165 - .017) * Math.min(1, (z - .03) / .17) + .006 * Math.sin((z - .03) / .17 * Math.PI);
   const pt = (z, sg) => [sg * gap(z), z * TAN, z], W = Math.cos(16 * Math.PI / 180), up = [0, W, -Math.sin(16 * Math.PI / 180)];
