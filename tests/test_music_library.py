@@ -6,13 +6,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 sys.path.insert(0, str(Path(__file__).parent))
-from test_sz_sound import episode, lib  # noqa: E402, F401 - the made library and film
+import test_sz_sound  # noqa: E402
 
 from pipeline import music_library as ml
 from pipeline import sound_library as sl
 from pipeline import sz_sound as S
 
 SR = 48000
+episode, lib = test_sz_sound.episode, test_sz_sound.lib     # the made library (a fixture) and the made film
 
 
 def item(key, **more):
