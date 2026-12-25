@@ -13,7 +13,7 @@ export const DIM = { TOP: .45, RISE: .12, PITCH: .012 };
 export async function build(ctx, { scale = 1, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward stool'; const inner = new THREE.Group(); inner.name = 'ward stool'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.85, .9, .7, 1] } });
+  const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.8, .6, .6, 1] } });
   const mats = { enamel, chrome: S.nickel, steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.satin, { color: '#b4b3ae', age: { uAgK: [.7, .5, .7, 1] } }) };
   const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw column'].position.y;
   const st = { height: 0, turn: 0, open: {} }, opens = [];
