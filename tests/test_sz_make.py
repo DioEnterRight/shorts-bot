@@ -188,3 +188,14 @@ def test_a_test_film_writes_its_own_memory(tmp_path, monkeypatch):
     assert sz_make.look.history_path() == tmp_path / "own" / "look_history.json" and sz_make.look.history_path().read_text() == "[1]"
     assert sz_make.variety.history_path().parent == tmp_path / "own" == sz_make.sz_sound.history_path().parent
     assert freellm.common.DATA == tmp_path / "own" / "data"
+
+
+def test_an_episode_brings_every_place_a_look_plan_can_name(tmp_path, monkeypatch):
+    import re
+
+    calls = []
+    monkeypatch.setattr(sz_make, "sh", lambda *cmd, **k: calls.append(cmd))
+    sz_make.workspace(tmp_path / "x")
+    want = set(re.findall(r"import\('\.\./(sets/\w+\.js)'\)", (sz_make.ROOT / "sz" / "ours" / "lib" / "look.js").read_text(encoding="utf-8")))
+    ours = {f"sets/{p.name}" for d in ("sets", "lib/en/sets", "lib/hi/sets") for p in (sz_make.ROOT / "sz" / "ours" / d).glob("*.js")}      # add-ours.mjs brings these
+    assert want and want - ours <= set(calls[0][calls[0].index("--with") + 1].split(","))

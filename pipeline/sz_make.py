@@ -16,6 +16,7 @@ The picture maker has no shell: it reads and writes files, this program runs the
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import re
@@ -62,6 +63,15 @@ def sh(*cmd, cwd: Path = ROOT, timeout: int = 7200) -> str:
     return r.stdout
 
 
+def tool(name: str):
+    """A module of sz/ours/tools."""
+    sys.path.insert(0, str(TOOLS))
+    try:
+        return importlib.import_module(name)
+    finally:
+        sys.path.remove(str(TOOLS))
+
+
 def voice(ep: Path) -> None:
     from pipeline import sz_voice
 
@@ -71,7 +81,7 @@ def voice(ep: Path) -> None:
 def workspace(ep: Path) -> None:
     """The engine, and our library's models and people, go into the episode (nothing that is already there is overwritten)."""
     if not (ep / "main.js").exists():
-        sh("node", "tools/new-episode.mjs", ep.name, cwd=WS)
+        sh("node", "tools/new-episode.mjs", ep.name, "--with", ",".join(tool("look_film").MODULES), cwd=WS)      # every place a look plan can name
         sh("node", "../ours/tools/add-ours.mjs", ep.name, cwd=WS)
 
 
@@ -195,11 +205,7 @@ def story_of(what: str | None, topic: str | None, lang: str, claude=words) -> di
 
 
 def script_task(story: dict, plan: dict) -> str:
-    sys.path.insert(0, str(TOOLS))
-    try:
-        import variety_live as v
-    finally:
-        sys.path.remove(str(TOOLS))
+    v = tool("variety_live")
     hi = story["lang"] == "hi"
     return v.SCRIPT.format(language="Hindi" if hi else "English", lang=story["lang"], topic=story["topic"], niche=story["niche"], facts="\n- ".join(story["facts"]),
                            words=v.own_words(plan) or v.WORDS[story["lang"]], roman='"roman": "...", ' if hi else "")
