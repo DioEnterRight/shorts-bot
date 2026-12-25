@@ -56,3 +56,5 @@ Silhouette: square legs, deep apron, two low side stretchers. Richest details: t
 - still weak: of most rings a half shows more than the rest; from across the room they are only hints; chip specks sit in a row on the drawer's front; the drawer's floor shows loud knots of the wood scan.
 
 After the rounds (lead, 26 December): the film's stage check took the drawer for a loose thing in the air. It hangs in its runners: marked as part of the table (userData.szFixed). Nothing else changed.
+
+Final stage, 26 December 04:35: the graphics driver of the PC reset while the film was drawn and left it black; the director rightly refused it. The film drawn again was whole, but the director keeps the stricter verdict for the same input, and that rule stays. The table stands nearer to the window now, with the sun on its top (it was a little dark there anyway): another film, so all three stages again. The model is unchanged.
