@@ -23,3 +23,4 @@ Two braids instead of one, a parting in the middle: whichever way she turns, one
 rolls off: teal shoes, whose inside is no pale ring.
 26 December, second try, judge r2 (final, fix): the hood on her back reached so far round her sides that a lighter patch showed in the three-quarter view: it is narrower now. The back of the head: no strand
 lines and no cream rim any more, solid hair with a short parting. Rough and mid are judged again, because her file changed.
+26 December, second try: rough, mid and final passed the strict judge, 2 of 5 fix rounds used. Accepted: she is in CAST_IN, group casual.

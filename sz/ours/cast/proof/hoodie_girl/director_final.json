@@ -1,91 +1,37 @@
 {
  "id": "hoodie_girl",
  "stage": "final",
- "round": 1,
- "sha": "c8302d0d41003cf6",
- "verdict": "fix",
+ "round": 2,
+ "sha": "539c9d8b049353fa",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Web pattern and pale rim on the back of the head",
-   "where": "cast/in_hoodie_girl.js back-of-head hair layer",
-   "fix": "Use a solid hair fill with one highlight. Remove the radial and diamond lines and the light rim."
-  },
-  {
-   "kind": "judge",
-   "what": "Hood visible through the torso in the 3/4 view and the scene",
-   "where": "cast/in_hoodie_girl.js hood layer",
-   "fix": "Draw the hood only on the back side and keep the torso opaque from the front and 3/4 angles."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
-   "where": "3/4 view and scene frames 1 and 3",
-   "fix": "Draw the hood only on the back face, or hide it when the body faces the camera, and make the torso card opaque. Give the hood a depth or cull test so it never draws over the front or side."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact.",
-   "where": "back view",
-   "fix": "Make the back of the head solid dark hair, as on the pack. Add at most one soft highlight and a short centre parting, and remove the pale rim. Keep the braid details on the braids."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "6a899251c767da44",
-  "sight": "8359",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "9e7c0f58542f2869",
+  "sight": "1510",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "In the front view she matches the pack. The line weight, outline, blush and heavy-lidded eyes are the same, and the braids, mustard hoodie, drawstrings, pocket, olive cargos, teal sneakers and bottle are richer than the pack's. Two things are weaker. (a) In the 3/4 view (4th figure) and in the scene stills, the flat hood on her back shows through the torso. A lighter hood-shaped polygon with its own outline sits on the upper-left of the hoodie front, and a lighter patch shows at the shoulder. The pack figures are fully opaque. (b) In the back view the head shows a spider-web or diamond line pattern, with a pale rim at the top of the skull. The pack's back heads are plain, smooth hair with one highlight, so this reads as a render artifact, not braided hair.",
-   "2": "Yes for the face. The brown skin, heavy-lidded eyes and teal-tied braid read at once at phone size. The mustard hoodie also reads, but in the kitchen scene it sits on a yellow curtain and a yellow-brown table, so it loses some contrast. That is a note, not a fault.",
-   "3": "Yes, two faults. (1) In the 3/4 view and in scene frames 1 and 3, the hood outline and a lighter hood patch show through the front of the hoodie, so lines of the back part continue inside the torso outline. This is a see-through fault, not motion blur. (2) The back view's head has a web-like line pattern and a pale rim, which should be plain hair. The soft shoes and trouser leg in the middle scene frame are mid-step blur, which is allowed. The black hair block on the cheek in the 3/4 face is the same pack-style hair shadow, so it is fine."
+   "1": "She holds up next to the pack cast. The line weight and outline match. The mustard hoodie has the knit hem, drawstrings, pocket and flat hood, and these read as clearly as the pack's jacket details. The olive cargo trousers, teal sneakers with white laces, the bottle at the hip and the gold studs all show. The braids with teal ties are a stronger trait than anything on the pack figures. The only weaker spots are small: in the back view a sliver of skin shows under the hair at the collar, and in the side view the hood and collar corner at the top of the torso is a bit boxy. The pack faces have a little more charm in the blush and eyes, but hers has the same heavy-lidded look.",
+   "2": "Yes. On the phone strip the mustard hoodie, the dark braid over the shoulder, the teal tie and the brown face with heavy lids all read in under half a second. Mustard against the teal floor gives strong contrast.",
+   "3": "No fault found. The only soft parts are the swinging leg and shoes in the middle scene frame, which is allowed for mid-step motion. The braid sits in front of the torso without clipping. The hoodie is solid, with no background showing through. The black hair wedge on the cheek in the 3/4 views matches the pack's own treatment. The hand and keys rest on the box in the scene frames. There are no grip crops, so no per-grip words."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "3/4 view and scene frames 1 and 3",
-    "what": "The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
-    "fix": "Draw the hood only on the back face, or hide it when the body faces the camera, and make the torso card opaque. Give the hood a depth or cull test so it never draws over the front or side."
-   },
-   {
-    "severity": "blocking",
-    "time": "back view",
-    "what": "The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact.",
-    "fix": "Make the back of the head solid dark hair, as on the pack. Add at most one soft highlight and a short centre parting, and remove the pale rim. Keep the braid details on the braids."
+    "severity": "note",
+    "time": "side_by_side back view",
+    "what": "A thin strip of skin shows under the back of the head at the collar, with the ears and studs visible behind the hair.",
+    "fix": "Optional: close the gap with the hair or hood so the back reads as solid."
    },
    {
     "severity": "note",
-    "time": "scene",
-    "what": "The yellow hoodie on yellow curtains gives less contrast than the pack's figures get against their background.",
-    "fix": "No change needed. A framing choice or a slightly deeper mustard would help if it is ever noticed."
+    "time": "side_by_side side view",
+    "what": "The hood and collar corner at the top of the torso is slightly boxy.",
+    "fix": "Optional: soften the corner."
    }
   ],
-  "fixes": [
-   {
-    "what": "Hood visible through the torso in the 3/4 view and the scene",
-    "where": "cast/in_hoodie_girl.js hood layer",
-    "fix": "Draw the hood only on the back side and keep the torso opaque from the front and 3/4 angles."
-   },
-   {
-    "what": "Web pattern and pale rim on the back of the head",
-    "where": "cast/in_hoodie_girl.js back-of-head hair layer",
-    "fix": "Use a solid hair fill with one highlight. Remove the radial and diamond lines and the light rim."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
-    "where": "3/4 view and scene frames 1 and 3",
-    "fix": "Draw the hood only on the back face, or hide it when the body faces the camera, and make the torso card opaque. Give the hood a depth or cull test so it never draws over the front or side."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact.",
-    "where": "back view",
-    "fix": "Make the back of the head solid dark hair, as on the pack. Add at most one soft highlight and a short centre parting, and remove the pale rim. Keep the braid details on the braids."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -93,5 +39,17 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "c8302d0d41003cf6",
+   "verdict": "fix",
+   "fixes": [
+    "Web pattern and pale rim on the back of the head",
+    "Hood visible through the torso in the 3/4 view and the scene",
+    "The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
+    "The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact."
+   ]
+  }
+ ]
 }

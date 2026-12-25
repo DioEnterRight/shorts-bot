@@ -1,35 +1,35 @@
 {
  "id": "hoodie_girl",
  "stage": "rough",
- "round": 7,
- "sha": "55c2df003bf513b3",
+ "round": 8,
+ "sha": "948254cc4db2796f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "dbcbefc321c2d488",
-  "sight": "9609",
+  "film_sha": "d8f8ced8a3c966fc",
+  "sight": "3048",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, she belongs to the same cast. She has the same round head with a thick ink outline, the same tapered tube torso, thin black stick arms and legs, flat colour areas with a small highlight, and the same soft shadow on the floor. The small differences are all notes. Her eyes are half-lidded with lashes and her brows are drawn in more detail than the pack's tiny dot eyes. Her hands are skin-coloured fists with big flared yellow cuffs, where the pack has small dark mittens with small cuffs. Her teal sneakers are slightly chunkier than the pack's small boots. None of this breaks the family look.",
-   "2": "Yes. The front view reads at once as a girl in a mustard hoodie. It shows two thick black braids with teal ties, white drawstrings, a front pocket, olive cargo trousers, teal sneakers with white X laces and gold studs. The side view shows the braid hanging over the chest, the bottle clipped at the hip and the yellow cuff. The back view shows the hood draped flat on her back, the braid pattern on the head and a braid at the side. At least one braid is in sight from every angle. The cargo flap pockets are faint, and the laces can't be seen from the side or back. Neither is a fault.",
-   "3": "No. The hoodie, hood drape, braids, bottle and cuffs stay attached to the body in every view. Nothing tears or crosses the outline. The hair patch on the forehead in the side and 3/4 views matches the pack reporter's treatment. In the back views, the braid emerges from under the head and the hood sits behind the neck, with no jump between views.",
-   "4": "Yes. She is an ordinary college girl of today with a neutral, friendly face. There is no caricature, no deity look, no brand, no lettering and no emblem. Skin tone and features are drawn respectfully in the pack's own style.",
-   "5": "Mostly yes. In all eight walk phases the feet stay on the floor shadow with no sliding or floating. The legs bend forward at the knee in the profile row, and the hoodie, braids, bottle and cuffs stay on the body. The 3/4 front row shows the arms swinging and the feet crossing without any costume glitch. The knee bend is subtle on such thin stick legs, but there is nothing wrong."
+   "1": "She belongs to the pack cast. She has the same round head, the same thick ink outline, the same tapered body, thin stick arms and legs, flat colour fills with a soft gradient, and drawn fists with cuffs. Her fists are skin-coloured with yellow cuffs, while the pack's are dark mitts with coloured cuffs. That follows from the costume and reads as the same drawing style. Her teal sneakers are slightly larger than the pack's small boots. Her eyelids and lashes are a bit more detailed than the pack girl's, but they stay inside the house style.",
+   "2": "She reads at once as the girl in the facts. From the front: two thick black braids over the shoulders with teal ties, a mustard hoodie with white drawstrings, a front pocket and ribbed hem, olive cargo trousers, teal sneakers with white laces, gold studs, and the steel bottle at her right hip (screen-left). From the side: a braid hangs in front and the bottle is visible. From the back: the flat hood drape on the hoodie, and a braid still hangs in sight. The cargo flap pockets are faint at phone size. The back hood is a subtle fold, but it is clear enough.",
+   "3": "Nothing floats or tears. The braids lie over the body outline on purpose, and they are the same in every view. There is a small hair patch beside the face in profile, and it matches the pack's profile heads. The hood drape stays on the back in both back views and the walk. The bottle stays clipped at the hip.",
+   "4": "She is respectful: an ordinary college girl of today, with no caricature, no deity look, no brand, no lettering and no emblem. Her brown skin is drawn plainly, and the gold studs are the only jewellery.",
+   "5": "All eight walk phases (4 side, 4 front) have the feet planted on the ground shadow, with no sliding or hovering. In the side phases the knees bend forward and the legs cross cleanly. The hoodie, braids, bottle and trousers stay on the body in every phase. Several side phases put a fist beside the bottle, but it does not grip it and does not clip into it."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The yellow cuffs on her fists are larger and more flared than the pack's small mittens, and her sneakers are a little bigger than the pack's boots.",
-    "fix": "Optional: shrink the cuff flare and shoe size about 10% to match the pack more closely."
+    "time": "back views",
+    "what": "The hood is only a faint fold on the back. It still reads as a hood lying flat.",
+    "fix": "Optional: a slightly darker hood edge line would help at phone size."
    },
    {
     "severity": "note",
-    "time": "face views",
-    "what": "Her face has lashes and thicker brows, so it is more detailed than the pack faces. It still reads as the same family.",
+    "time": "walk, side phases",
+    "what": "A fist passes close to the bottle at the hip. It does not clip into the bottle and does not hold it.",
     "fix": "None needed."
    }
   ],
@@ -109,6 +109,12 @@
     "The braid starts on the cheek and jaw in front of the face and crosses the neck. It reads as a beard or scarf, not a braid hanging from behind the ear.",
     "The rear sneaker flips and shows its inside or grey sole as a ring. It reads as a shoe glitch, and the knees do not bend forward."
    ]
+  },
+  {
+   "round": 7,
+   "sha": "55c2df003bf513b3",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }
