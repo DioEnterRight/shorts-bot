@@ -29,7 +29,7 @@ function sheet(u0, u1, v0, v1, at, { holes = [], step = .3, near = [], reach = .
 
 export async function inside(ctx, K) {
   const { put, open, sections, fixed, drawn, group } = K, S = K.surfaces, T = await K.stock();
-  const green = S.paint_wood('#1f4234', { wear: .35, gloss: .55 }), cream = S.paint_wood('#dccfae', { wear: .3, gloss: .4 }), red = S.paint('#8e2a22', { wear: .45, gloss: .7 }), wallM = S.plaster.clone(); wallM.color.multiply(new THREE.Color('#e6cba0'));
+  const green = S.paint_wood('#1f4234', { wear: .35, gloss: .55 }), cream = S.paint_wood('#e2d6b8', { wear: .06, gloss: .5 }), red = S.paint('#8e2a22', { wear: .45, gloss: .7 }), wallM = S.plaster.clone(); wallM.color.multiply(new THREE.Color('#f3e6d0').multiplyScalar(1.12));
   const opal = new THREE.MeshStandardMaterial({ color: '#f6ecd8', emissive: '#ffc27a', emissiveIntensity: 1, roughness: .28 }), bulb = new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd08a', emissiveIntensity: 6, roughness: .3 }); K.glow(opal, .04, .95); K.glow(bulb, .1, 6.5);
   const mats = { walnut: S.walnut, oak: S.oak, oak_dark: S.oak_dark, pine_raw: S.pine_raw, green, cream, satin: S.satin, nickel: S.nickel, iron: S.iron, cast_iron: S.cast_iron, black: S.enamel_black, white: S.enamel_white, rubber: S.rubber, slot: S.slot, glass: S.glass, kraft: S.kraft, tin: S.pressed_tin, coneenamel: S.paint('#234a3c', { wear: .3, gloss: .8 }), opal, bulb };
   const mesh = (n, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.name = n; m.castShadow = !mat.transparent; m.receiveShadow = true; if (mat.transparent) m.renderOrder = 2; group.add(m); return m; };
@@ -37,8 +37,11 @@ export async function inside(ctx, K) {
   // ── the Blender pack: named parts stand where they belong; a 'proto' is taken out and set up as often as it is needed ──
   const pack = new THREE.Group(); pack.name = 'pack'; const { nodes } = unpack({ HEAD, DATA }, mats, pack), proto = {};
   for (const m of [...pack.children]) { if (m.name.startsWith('proto ')) { (proto[m.name.slice(6)] ??= []).push(m); m.geometry.computeBoundingBox(); } else group.add(m); }
-  const ZERO = { tin: [0, 40, 0], 'wall board': [30, 40, 0], barrel: [0, 60, 0], 'barrel hoops': [0, 60, 0], lamp: [0, 50, 0], 'lamp shade': [0, 50, 0], 'lamp bulb': [0, 50, 0], cone: [1, 50, 0], 'shelf bay': [20, 0, 0] };   // where the script built it
+  const ZERO = { tin: [0, 40, 0], 'wall board': [30, 0, 40], barrel: [0, 60, 0], 'barrel hoops': [0, 60, 0], lamp: [0, 50, 0], 'lamp shade': [0, 50, 0], 'lamp bulb': [0, 50, 0], cone: [1, 50, 0], 'shelf bay': [20, 0, 0] };   // where the script built it
   const R = rng(1932), one = (p, n, spots, { shift = true } = {}) => { for (const m of proto[p] || []) { const g0 = m.geometry.clone().translate(...ZERO[p].map(v => -v)), L = spots.map(([x, y, z, ry = 0, sy = 1]) => { const g = g0.clone(); if (sy !== 1) g.scale(1, sy, 1); g.rotateY(ry).translate(x, y, z); const uv = g.attributes.uv, a = shift ? R() * 5 : 0, b = shift ? R() * 5 : 0; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) + a, uv.getY(i) * sy + b); return g; }); mesh(n, mergeGeometries(L, false), m.material); } };
+
+  // the counter's cream panels lie deep in their mouldings: painted boards that are wiped every day keep their grime in the corners only
+  for (const m of group.children) if (m.name === 'counter boards') { const a = m.geometry.attributes.aAge; for (let i = 0; i < a.count; i++) a.setX(i, .72 + .28 * a.getX(i)); }
 
   // the refrigerator's doors are one door hung three times, the wall board's irons one bracket under three places
   for (const j of [2, 3]) { const d = nodes['refrigerator door 1'].clone(true); d.name = `refrigerator door ${j}`; d.position.z += (j - 1) * (3.1 - .12) / 3; nodes[d.name] = d; }
@@ -47,7 +50,7 @@ export async function inside(ctx, K) {
   // ── walls, floors, ceilings ──
   const wall = { step: .45, lumps: .007 }, up = v => v - F, down = v => C - v;
   for (const s of [-1, 1]) {
-    const side = (a, b) => sheet(a, b, F - .02, C + .02, (z, y) => [s * X, y, z], { ...wall, flip: s > 0, near: [(z, y) => up(y), (z, y) => down(y), z => Math.min(z - a, b === PART - .1 ? b - z : 9)] });
+    const side = (a, b) => sheet(a, b, F - .02, C + .02, (z, y) => [s * X, y, z], { ...wall, flip: s < 0, near: [(z, y) => up(y), (z, y) => down(y), z => Math.min(z - a, b === PART - .1 ? b - z : 9)] });
     mesh('plaster walls', side(PART, -.2), wallM); mesh('plaster walls', side(BACK, PART - .1), wallM);
   }
   const hole = [SD[0] - .015, SD[1] + .015, F - .02, SD[3] + .015], nearHole = h => (x, y) => Math.max(h[0] - x, x - h[1], y - h[3], 0);
@@ -111,8 +114,8 @@ export async function inside(ctx, K) {
   { const y = 1.80, z = BACK + .15; ['green', 'red', 'green', 'red'].forEach((c, i) => settle('oil cans', T.can_oil(c), -.80 + i * .245 + (i % 2) * .012, y, z + (i % 3) * .008, i * 1.1)); settle('stock cartons', T.carton(.36, .135, .22), .34, y, z, .03); settle('stock cartons', T.carton(.34, .105, .21), .33, y + .1355, z + .004, -.05); settle('stock cartons', T.carton(.26, .31, .2), .84, y, z - .01, -.04);
     const p = T.plant_trailing(5); p.name = 'trailing plant'; p.position.set(-1.17, y, z + .02); p.scale.setScalar(1.12); p.rotation.y = 1.1; group.add(p);
     // flour on pallets in front of the boarding, crates to its left
-    const f1 = T.stack_flour(2, 2, 3), f2 = T.stack_flour(2, 3, 8); settle('flour sacks', f1, -.30, F, -11.52, .04); settle('flour sacks', f2, 1.0, F, -11.48, -.05);
-    settle('crates', T.crate(.52, .32, .38), -1.55, F, -11.72, .08); settle('crates', T.crate(.52, .32, .38), -1.52, F + .322, -11.71, -.06); settle('crates', T.crate(.5, .3, .36, { fill: 'potato' }), -2.3, F, -11.66, .12);
+    const f1 = T.stack_flour(2, 2, 3), f2 = T.stack_flour(2, 3, 8); settle('flour sacks', f1, -.62, F, -11.52, .04); settle('flour sacks', f2, .66, F, -11.48, -.05);   // clear of the rear door's swing
+    settle('crates', T.crate(.52, .32, .38), -1.78, F, -11.72, .08); settle('crates', T.crate(.52, .32, .38), -1.75, F + .322, -11.71, -.06); settle('crates', T.crate(.5, .3, .36, { fill: 'potato' }), -2.52, F, -11.66, .12);
     settle('broom', T.broom(), 1.55, F, -11.2, .3);
     for (const [s, z0, z1] of [[-1, BACK + .16, PART - .3], [1, BACK + 1.06, PART - .3]]) for (const [l, yy] of [.45, 1.0, 1.55].entries()) for (let q = z0 + .06; q < z1 - .32;) { const w = .27 + R() * .16, h = .22 + R() * .2; settle(l === 2 && R() < .4 ? 'crates' : 'stock cartons', l === 2 && R() < .4 ? T.crate(Math.max(.34, w), .24, .34) : T.carton(w, h, .34), s * (X - .30 + R() * .03), yy, q + w / 2, -s * PI / 2 + (R() - .5) * .1); q += w + .02 + R() * .07; }
     one('barrel', 'barrels', [[.62, F, -9.52, .3], [1.24, F, -9.55, 1.7]]); one('barrel hoops', 'barrel hoops', [[.62, F, -9.52, .3], [1.24, F, -9.55, 1.7]]); }
@@ -120,11 +123,11 @@ export async function inside(ctx, K) {
 
   // ── lamps ──
   const shop = [[-.72, -5.9], [-.72, -2.6], [2.0, -4.6]]; for (const [p, n] of [['lamp', 'lamp rods'], ['lamp shade', 'opal lamps'], ['lamp bulb', 'opal lamps']]) one(p, n, shop.map(([x, z]) => [x, C - .032, z]), { shift: false }); one('cone', 'stock room bulb', [[-.2, C - .002, -10.6]], { shift: false }); one('lamp bulb', 'stock room bulb', [[-.2, C + .245, -10.6]], { shift: false });
-  for (const [x, z, y, p] of [...shop.map(([x, z]) => [x, z, C - .82, 7]), [-.2, -10.6, C - .62, 3.4]]) { const l = new THREE.PointLight(new THREE.Color(1, .66, .34), 0, 8, 1.9); l.position.set(x, y, z); group.add(l); K.lamp(l, p); }
+  for (const [x, z, y, p] of [...shop.map(([x, z]) => [x, z, C - .82, 7]), [-.2, -10.6, C - .62, 3.4]]) { const l = new THREE.PointLight(new THREE.Color(1, .76, .5), 0, 8, 1.9); l.position.set(x, y, z); group.add(l); K.lamp(l, p); }
 
   sections.push({ name: 'sales floor', box: [[-X, F, PART], [X, C, DIM.DOOR_Z]], eyes: [[-.95, 1.6, -3.2], [2.0, 1.7, -4.2]], parts: ['linoleum floor', 'tin ceiling', 'service counter', 'service counter front', 'cash register', 'counter scale', 'coffee mill', 'wall shelves', 'canned goods', 'packets', 'gondola', 'gondola goods', 'refrigerator', 'rolling ladder', 'opal lamps', 'price board', 'stock room door', 'candy jars'] },
     { name: 'stock room', box: [[-X, F, BACK], [X, C, PART - .1]], eye: [-.4, 1.6, -10.5], parts: ['stock room floor', 'stock room ceiling', 'stock room boarding', 'stock shelves', 'stock cartons', 'flour sacks', 'crates', 'barrels', 'hand truck', 'wall rack', 'oil cans', 'rear door', 'stock room bulb', 'partition'] });
-  drawn['price board'] = drawn['dairy sign'] = 'painted lettering';
+  drawn['linoleum floor'] = 'a thin sheet of linoleum glued to its bed'; drawn['price board'] = drawn['dairy sign'] = 'painted lettering';
   return { mirror: on => Rf.on(on !== false), tiles };
 }
 

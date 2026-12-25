@@ -89,7 +89,7 @@ function awning(K, P) {
     const f = (i, j) => { const x = -W / 2 + i * w / kk, v = j / 4; return [x, -v * scal((i % kk) / kk), wave(x, v)]; }, g = sheetGeo(n * kk, 4, f, (i, j) => [i / (n * kk), .1 - j * .02], s => [0, 0, s ? -T : 0]), m = new THREE.Mesh(g, cloth); m.castShadow = m.receiveShadow = true; val.add(m);
     const pts = []; for (let i = 0; i <= n * kk; i++) { const q = f(i, 4); pts.push(new THREE.Vector3(q[0], q[1], q[2] - T / 2)); } const cu = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0), bind = new THREE.Mesh(new THREE.TubeGeometry(cu, n * kk, .0055, 5), M.matte('#d8c9a6', .9)); bind.castShadow = true; val.add(bind); } K.group.add(val);
   K.moves('awning arms', P.nodes['awning arms'], (g, k1) => { const a = (4 + 72 * k1) * RAD, y = PY + L * Math.cos(a), z = AZ + L * Math.sin(a), dy = y + .024 - (AY + .036), dz = z - AZ + .004, len = Math.max(.03, Math.hypot(dy, dz)); g.rotation.x = a; sheet.rotation.x = -Math.atan2(dy, dz); sheet.scale.set(1, .25 + .75 * k1, len); val.position.set(0, y + .024, z + .022); });
-  K.open({ name: 'awning arms', kind: 'turn', at: 'end', motion: 'swing', limits: { deg: [0, 72] }, min: 60, axis: [1, 0, 0], linked: ['awning cloth', 'awning valance'] });
+  K.open({ name: 'awning arms', kind: 'turn', at: 'end', motion: 'swing', limits: { deg: [0, 72] }, min: 60, axis: [1, 0, 0], linked: ['awning cloth', 'awning valance'], seal: ['awning cloth', 'awning valance'] });
 }
 
 // broad curled leaves round one plant's heart: [x, y, z], how many, how long
