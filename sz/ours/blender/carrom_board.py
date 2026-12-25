@@ -32,7 +32,8 @@ with P(name="playing board", longest=.4):
 
 # ── the frame: four mitred beams, round inside corners where the coins run into the pockets ──
 o, c, oc = HALF + FW, HALF - IR, HALF + FW - OR
-beam = [*arc(-oc, -oc, OR, 225, 270, 8), *arc(oc, -oc, OR, 270, 315, 8), *arc(c, -c, IR, 315, 270, 10), *arc(-c, -c, IR, 270, 225, 10)]   # the near beam, outline in (x, -z)
+# the near beam, outline in (x, -z). Each end follows the corner's curve 16 degrees past the joint: the bevels lie inside the neighbour, the joint is a fine line and no groove
+beam = [*arc(-oc, -oc, OR, 209, 270, 10), *arc(oc, -oc, OR, 270, 331, 10), *arc(c, -c, IR, 331, 270, 12), *arc(-c, -c, IR, 270, 209, 12)]
 for k in range(4):
     a = math.radians(90 * k)
     pts = [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in beam]

@@ -72,9 +72,9 @@ with P(name="skirting", longest=.5):
     K(.014, DOOR[0] - .07 + Z, -X + .007, (DOOR[0] - .07 - Z) / 2)
     K(.014, Z - DOOR[1] - .07, -X + .007, (DOOR[1] + .07 + Z) / 2)
 with P(name="ceiling beam", longest=.5):
-    S.box(2 * X, .30, .26, (0, H - .15, -.1), mat="distemper", bevel=.012, seg=3)
+    S.box(2 * X, .30, .26, (0, H - .15, -.1), mat="whitewash", bevel=.012, seg=3)
 with P(name="ceiling", longest=.7):
-    S.box(2 * X + 2 * T, .14, 2 * Z + 2 * T, (0, H + .07, 0), mat="distemper", bevel=0)
+    S.box(2 * X + 2 * T, .14, 2 * Z + 2 * T, (0, H + .07, 0), mat="whitewash", bevel=0)
 with P(name="floor slab", longest=1):
     S.box(2 * X + 2 * T, .15, 2 * Z + 2 * T, (0, -.079, 0), mat="concrete", bevel=0)
 
