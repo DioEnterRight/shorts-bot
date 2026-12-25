@@ -1,1 +1,1 @@
-hospital_ward_left sets/hospital_ward_left 0,1,2,3 .5
+round hospital_ward 1 0,1,2,3
