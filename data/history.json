@@ -10255,6 +10255,32 @@
       "yt_video_id": "FpviESiWcIU",
       "yt_state": "posted",
       "published_at": "2026-12-25T10:13+05:30"
+    },
+    {
+      "id": "20261225-083231-en-why-money-isn-t-made-of-pape",
+      "title": "Your Money Is Not Made of Paper",
+      "topic": "Why money isn't made of paper",
+      "canonical_en": "Why does paper money not feel like paper (it is cotton and linen), and how does that stop it falling apart and being forged?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "Your dollar bill has never been paper.",
+      "duration": 67.05,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261225-083231-en-why-money-isn-t-made-of-pape",
+      "status": "queued",
+      "created": "2026-12-25T11:07+05:30"
     }
   ],
   "version": 2,

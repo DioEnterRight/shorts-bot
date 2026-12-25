@@ -5259,6 +5259,24 @@
       "video_id": "20261225-054201-en-three-tricks-that-keep-money",
       "status": "produced",
       "created": "2026-12-25T08:30+05:30"
+    },
+    {
+      "canonical_en": "Why does paper money not feel like paper (it is cotton and linen), and how does that stop it falling apart and being forged?",
+      "question": "Why does your money survive a trip through the wash?",
+      "hook": "Your dollar bill has never been paper.",
+      "angle": "We follow a bill through a washing machine and a pocket. We show a cotton paper bill and a plain paper copy in a fold test.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-083231-en-why-money-isn-t-made-of-pape",
+      "status": "produced",
+      "created": "2026-12-25T11:07+05:30"
     }
   ],
   "backlog": [
