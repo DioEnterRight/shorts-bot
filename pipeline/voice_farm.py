@@ -41,7 +41,7 @@ from .common import MODELS, ROOT, load_config, log, run
 
 WORKFLOW = "voice-chunks.yml"
 ENGINES = {"hi": "voxcpm2", "en": "chatterbox"}
-SECRETS = ("VOICE_PACK_SOURCE", "VOICE_HF_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN", "VOICE_PART_KEY", "GH_TOKEN", "GITHUB_TOKEN")
+SECRETS = ("VOICE_PACK_SOURCE", "VOICE_GH_TOKEN", "VOICE_HF_TOKEN", "KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN", "VOICE_PART_KEY", "GH_TOKEN", "GITHUB_TOKEN")
 PACK_FILES = {"hi": ("hi_sample.wav", "hi_transcript.txt", "lora_weights.safetensors", "lora_config.json"), "en": ("en_speaker.pt",)}
 
 # public models and the public test voice, pinned
@@ -143,6 +143,30 @@ def _fetch_hf(kind, where, names, dest):
                   headers={"Authorization": f"Bearer {token}"} if token else {})
 
 
+def _fetch_gh(where, names, dest):
+    repo, _, rev = where.partition("@")
+    token = os.environ.get("VOICE_GH_TOKEN", "").strip()
+    if not token:
+        raise VoiceError("voice pack: a private GitHub repository needs VOICE_GH_TOKEN")
+    for name in names:
+        _download(f"https://api.github.com/repos/{repo}/contents/voice/{name}?ref={quote(rev or 'main', safe='')}", dest / name,
+                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github.raw+json"})
+
+
+def pack_source():
+    """VOICE_PACK_SOURCE (secret), or voice.farm.pack from the config once VOICE_GH_TOKEN is there; empty = public test voice"""
+    source = os.environ.get("VOICE_PACK_SOURCE", "").strip()
+    if not source and os.environ.get("VOICE_GH_TOKEN", "").strip():
+        source = str((load_config()["voice"].get("farm") or {}).get("pack") or "")
+    return source
+
+
+def part_key():
+    """VOICE_PART_KEY (secret), or a key made from VOICE_GH_TOKEN, so that one secret is enough; every machine gets the same"""
+    key, token = (os.environ.get(n, "").strip() for n in ("VOICE_PART_KEY", "VOICE_GH_TOKEN"))
+    return key or (hashlib.sha256(b"voice part " + token.encode()).hexdigest() if token else "")
+
+
 def _fetch_kaggle(where, names, dest):
     user, key, token = (os.environ.get(n, "").strip() for n in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN"))
     if key.startswith("{") or not (token or (user and key)):
@@ -159,23 +183,25 @@ def _fetch_kaggle(where, names, dest):
 
 
 def voice_pack(lang, dest):
-    """the voice of one language, into dest. VOICE_PACK_SOURCE (secret) = hf:owner/repo[@rev] (model repo),
+    """the voice of one language, into dest. pack_source() = gh:owner/repo[@rev] (private GitHub repo, files in voice/), hf:owner/repo[@rev] (model repo),
     hfd:owner/repo[@rev] (dataset repo) or kaggle:owner/dataset, holding PACK_FILES; empty = the public test voice.
     -> {private, sample, transcript, lora, speaker} (speaker None = Chatterbox's own stock voice)"""
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
     pack = {"private": False, "sample": None, "transcript": None, "lora": None, "speaker": None}
-    source = os.environ.get("VOICE_PACK_SOURCE", "").strip()
+    source = pack_source()
     if not source:
         if lang == "hi":
             pack.update(sample=_download(TEST_SAMPLE, dest / "hi_sample.wav"), transcript=TEST_SAID)
         return pack
     kind, _, where = source.partition(":")
-    if kind not in ("hf", "hfd", "kaggle") or not re.fullmatch(r"[\w.-]+/[\w.-]+(@[\w./-]+)?", where):
-        raise VoiceError("voice pack: VOICE_PACK_SOURCE is not hf:owner/repo, hfd:owner/repo or kaggle:owner/dataset")
+    if kind not in ("gh", "hf", "hfd", "kaggle") or not re.fullmatch(r"[\w.-]+/[\w.-]+(@[\w./-]+)?", where):
+        raise VoiceError("voice pack: the source is not gh:owner/repo, hf:owner/repo, hfd:owner/repo or kaggle:owner/dataset")
     try:
         if kind == "kaggle":
             _fetch_kaggle(where, PACK_FILES[lang], dest)
+        elif kind == "gh":
+            _fetch_gh(where, PACK_FILES[lang], dest)
         else:
             _fetch_hf(kind, where, PACK_FILES[lang], dest)
         pack["private"] = True
@@ -280,13 +306,13 @@ def say(job_path, part, out_dir):
     lang = job["lang"]
     settings = load_config()["voice"]["farm"]
     texts = {int(i): " ".join(job["lines"][i].split()) for i in job["parts"][part]}
-    key = os.environ.get("VOICE_PART_KEY", "").strip()
+    key = part_key()
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="voice-", dir=os.environ.get("RUNNER_TEMP") or None))  # outside every cached path
     held = {}
     try:
-        if os.environ.get("VOICE_PACK_SOURCE", "").strip() and not key:
+        if pack_source() and not key:
             raise VoiceError("a private voice needs VOICE_PART_KEY: its lines never travel unencrypted")
         pack = voice_pack(lang, tmp / "pack")
         held = {n: os.environ.pop(n) for n in SECRETS if n in os.environ}  # the model code gets none of them
@@ -379,7 +405,7 @@ def _round(tag, rnd, waiting, parts, key, work, timeout):
 def collect(cfg, lines, lang, name, work):
     """every line spoken by the farm -> ({line number: wav}, private voice used)"""
     f = cfg["voice"]["farm"]
-    key = os.environ.get("VOICE_PART_KEY", "").strip()
+    key = part_key()
     if not f.get("allow_public") and not key:
         raise VoiceError("no VOICE_PART_KEY: the private voice cannot be used")
     parts = share(lines, f.get("machines", 5))
@@ -496,7 +522,7 @@ def main():
             try_run(a.lang)
     except BaseException as e:  # noqa: BLE001 - no traceback: it could quote a private path, address or text
         log(f"voice farm: {e if isinstance(e, VoiceError) else type(e).__name__}", "ERROR")
-        if not os.environ.get("VOICE_PACK_SOURCE", "").strip():  # public voice only: nothing private to quote
+        if not any(os.environ.get(n, "").strip() for n in ("VOICE_PACK_SOURCE", "VOICE_GH_TOKEN")):  # public voice only: nothing private to quote
             traceback.print_exc()
         sys.exit(1)
 

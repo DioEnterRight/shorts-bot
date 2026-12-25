@@ -107,7 +107,8 @@ voice:
   gap_seconds: 0.2        # short pause between sentences (each line is one sentence)
   farm:                   # cloned voices on parallel GitHub jobs (pipeline/voice_farm.py, voice-chunks.yml)
     enabled: false        # OFF: the engine above speaks. On: farm first, any gap = the engine above for the whole video
-    languages: [hi, en]   # hi = VoxCPM2 Q8 + sample + LoRA, en = Chatterbox + speaker file
+    pack: gh:DioEnterRight/shorts-bot-voice   # private repo, read with the secret VOICE_GH_TOKEN
+    languages: [hi]       # en joins when its speaker file is in the pack. hi = VoxCPM2 Q8 + sample + LoRA, en = Chatterbox + speaker file
     machines: 5
     timeout_minutes: 20   # per try; a missing or failed part gets one more
     allow_public: false   # false = only the private voice pack may speak a video (never the public test voice)

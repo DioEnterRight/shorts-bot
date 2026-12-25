@@ -168,6 +168,7 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}   # its Google AI Studio key = the Gemini voice (pipeline/gemini_tts.py)
           LANGUAGE: ${{ github.event_name == 'workflow_dispatch' && inputs.language || 'auto' }}
+          VOICE_GH_TOKEN: ${{ secrets.VOICE_GH_TOKEN }}   # read-only key of the private voice repo; also makes the part key
           VOICE_PART_KEY: ${{ secrets.VOICE_PART_KEY }}   # opens the voice farm's parts (empty while the farm is off)
         run: |
           ARGS=""

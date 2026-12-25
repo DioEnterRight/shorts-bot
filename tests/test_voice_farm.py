@@ -23,7 +23,7 @@ SOURCE = "hf:someone-private/hidden-voice"
 
 def _cfg(**farm_keys):
     cfg = common.load_config()
-    cfg["voice"]["farm"].update({"enabled": True, "allow_public": True, "machines": 3, **farm_keys})
+    cfg["voice"]["farm"].update({"enabled": True, "allow_public": True, "machines": 3, "languages": ["hi", "en"], **farm_keys})
     return cfg
 
 
@@ -263,6 +263,22 @@ def test_private_pack_is_fetched_and_never_shown(monkeypatch, tmp_path, capsys):
     assert all(h == {"Authorization": "Bearer hf_secret_token_value"} for _, h, _ in store.urls)
     out = capsys.readouterr().out
     assert not any(s in out for s in (SAID, "someone-private", "hidden-voice", "hf_secret"))
+
+
+def test_one_github_key_is_enough(monkeypatch, tmp_path, capsys):
+    """VOICE_GH_TOKEN alone: address from the config, files from the private repo, a part key made from it"""
+    store = _private(monkeypatch)
+    monkeypatch.delenv("VOICE_PACK_SOURCE")
+    monkeypatch.delenv("VOICE_PART_KEY", raising=False)
+    monkeypatch.setenv("VOICE_GH_TOKEN", "github_pat_secret_value")
+    assert voice_farm.voice_pack("hi", tmp_path / "p")["private"]
+    assert all(u.startswith("https://api.github.com/repos/") and "/contents/voice/" in u for u, _, _ in store.urls)
+    assert all(h["Authorization"] == "Bearer github_pat_secret_value" for _, h, _ in store.urls)
+    key = voice_farm.part_key()
+    assert len(key) == 64 and "github_pat" not in key
+    monkeypatch.setenv("VOICE_PART_KEY", "own")
+    assert voice_farm.part_key() == "own"
+    assert "github_pat" not in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("status", [401, "boom"])

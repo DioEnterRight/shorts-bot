@@ -1,5 +1,5 @@
 name: Voice chunks
-run-name: Voice chunks ${{ inputs.tag || 'test on push' }}   # voice_farm.py finds (and cancels) this run by its tag
+run-name: Voice chunks ${{ inputs.tag }}   # voice_farm.py finds (and cancels) this run by its tag
 
 # The voice farm (pipeline/voice_farm.py). Each job speaks its share of a script's lines and puts them, encrypted when
 # VOICE_PART_KEY is set, on the temporary pre-release that the Make video job made and will delete.
@@ -13,11 +13,9 @@ on:
       lang: {description: "hi or en", required: true, type: string}
       parts: {description: "JSON list of part numbers", required: true, type: string}
       round: {description: "1, or 2 for the second try", required: true, type: string}
-  push:
-    branches: [wip/voice-farm]   # TEST ONLY, remove before merge: a real farm run with the public voices
 
 concurrency:
-  group: voice-${{ inputs.tag || 'test' }}-${{ inputs.round || '0' }}
+  group: voice-${{ inputs.tag }}-${{ inputs.round }}
   cancel-in-progress: false
 
 permissions:
@@ -73,6 +71,7 @@ jobs:
         timeout-minutes: 20
         env:   # no GitHub token in this step: the model code runs here
           VOICE_PACK_SOURCE: ${{ secrets.VOICE_PACK_SOURCE }}
+          VOICE_GH_TOKEN: ${{ secrets.VOICE_GH_TOKEN }}   # the one secret needed: read-only key of the private voice repo
           VOICE_HF_TOKEN: ${{ secrets.VOICE_HF_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -99,40 +98,3 @@ jobs:
         with:
           path: models/voice/voxcpm2-q8_0.gguf
           key: voxcpm2-q8-8df1faf274e1bdee
-
-  try:   # TEST ONLY, remove before merge: the whole path (release, dispatch, wait, join, delete) on eight fixed lines
-    if: github.event_name == 'push'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 100
-    permissions:
-      contents: write
-      actions: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-
-      - name: Install ffmpeg + Python packages
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q "numpy>=1.26" "soundfile>=0.12" "requests>=2.31" "pyyaml>=6.0"
-
-      - name: Speak both test scripts on the farm
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VOICE_PART_KEY: ${{ secrets.VOICE_PART_KEY }}
-        run: |
-          python -m pipeline.voice_farm try --lang hi
-          python -m pipeline.voice_farm try --lang en
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: ${{ !cancelled() }}
-        with:   # public voice only: try_run deletes a private one
-          name: voice-try
-          path: out/voice_try/*/voice.wav
-          if-no-files-found: ignore
-          retention-days: 3
