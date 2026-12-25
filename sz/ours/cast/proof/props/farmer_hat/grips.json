@@ -2,43 +2,36 @@
  "who": "collegian",
  "prop": "farmer_hat",
  "prop_module": "sz/ours/props/farmer_hat.js",
- "prop_sha": "06a0b1abe26b15a9",
+ "prop_sha": "547f51d3082b3e0a",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
  ],
  "grips": [
   {
-   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g00_t1.10.jpg",
-   "t": 1.1,
+   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g00_t1.00.jpg",
+   "t": 1.0,
    "prop": "farmer hat",
    "moment": "take",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g01_t2.60.jpg",
-   "t": 2.6,
+   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g01_t2.40.jpg",
+   "t": 2.4,
    "prop": "farmer hat",
    "moment": "carry",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g02_t4.00.jpg",
-   "t": 4.0,
+   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g02_t3.80.jpg",
+   "t": 3.8,
    "prop": "farmer hat",
-   "moment": "let go",
+   "moment": "set down",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g03_t5.80.jpg",
-   "t": 5.8,
-   "prop": "farmer hat",
-   "moment": "touch",
-   "hands": "collegian R"
-  },
-  {
-   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g04_t5.90.jpg",
-   "t": 5.9,
+   "file": "sz/ours/cast/proof/props/farmer_hat/grips/g03_t4.10.jpg",
+   "t": 4.1,
    "prop": "farmer hat",
    "moment": "let go",
    "hands": "collegian R"

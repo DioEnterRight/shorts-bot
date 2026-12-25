@@ -12,6 +12,23 @@
    "judge": "claude",
    "sha": "cef625d354bd4be4",
    "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "grip g00: gap",
+    "grip g03: gap",
+    "grip: grip g00: a gap between the hand and the prop",
+    "grip: grip g03: a gap between the hand and the prop",
+    "raw verdict: fix",
+    "finding: The fist is above and to the left of the cap, not touching it. The cap is still on the stand, so the take looks like the hand hovering.",
+    "finding: The fist hovers clear above the cap's end, with a visible gap, a moment after the cap is set down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "3efb0c48b3513cef",
+   "director_round": 2
   }
  ]
 }
