@@ -1,0 +1,12 @@
+grocery_candy_jar_red props/grocery_candy_jar_red 0 .35 check
+grocery_candy_jar_green props/grocery_candy_jar_green 0 .35 check
+grocery_candy_jar_yellow props/grocery_candy_jar_yellow 0 .35 check
+grocery_candy_jar_mixed props/grocery_candy_jar_mixed 0 .35 check
+grocery_oil_can_red props/grocery_oil_can_red 0 .35 check
+grocery_oil_can_green props/grocery_oil_can_green 0 .35 check
+grocery_carton props/grocery_carton 0 .35 check
+grocery_stock_rack props/grocery_stock_rack 0 .35 check
+grocery_tin_of_peas props/grocery_tin_of_peas 0 .35 check
+grocery_tin_of_corn props/grocery_tin_of_corn 0 .35 check
+grocery_tin_of_peaches props/grocery_tin_of_peaches 0 .35 check
+grocery_part props/grocery_part 0,1,2 .6
