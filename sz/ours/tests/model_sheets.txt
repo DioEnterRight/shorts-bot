@@ -1,1 +1,1 @@
-round ward_table 7 0,1,2
+round ward_tray 6 0,1,2
