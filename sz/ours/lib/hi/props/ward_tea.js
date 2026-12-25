@@ -22,25 +22,25 @@ function rimmed(m, power, to) {
 export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) {
   await kit(ctx);
   const group = new THREE.Group(), inner = new THREE.Group(); group.name = 'cutting chai'; inner.name = 'cutting chai'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const body = rimmed(new THREE.MeshPhysicalMaterial({ color: '#cfe6dd', transparent: true, opacity: .13, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.6, depthWrite: false }), 2.4, .80);
+  const body = rimmed(new THREE.MeshPhysicalMaterial({ color: '#cfe6dd', transparent: true, opacity: .10, roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: .9, depthWrite: false }), 3.2, .50);
   const P = unpack(MESH, { glass: body }, inner);
   const glass = []; inner.traverse(m => { if (m.isMesh) glass.push(m); });
   // only the reflections, added on top: what makes thick glass shine whatever stands behind it
-  for (const m of glass) { m.name = 'glass'; const g = new THREE.Mesh(m.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 2.2, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'glass shine'; g.renderOrder = 3; inner.add(g); }
+  for (const m of glass) { m.name = 'glass'; const g = new THREE.Mesh(m.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .06, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: .55, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'glass shine'; g.renderOrder = 3; inner.add(g); }
 
   // ── the tea ──
   const N = 72, M = 40;
-  const chai = new THREE.MeshPhysicalMaterial({ color: '#72584a', roughness: .28, clearcoat: .5, clearcoatRoughness: .1, emissive: '#1a120d', emissiveIntensity: .3 });
+  const chai = new THREE.MeshPhysicalMaterial({ color: '#5c3d2b', roughness: .42, clearcoat: .2, clearcoatRoughness: .15, envMapIntensity: .6, emissive: '#160b05', emissiveIntensity: .3 });
   const sideGeo = new THREE.BufferGeometry(); { const pos = new Float32Array((N + 1) * (M + 1) * 3), ix = []; for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) { const a = j * (N + 1) + i, b = a + N + 1; ix.push(a, b, a + 1, a + 1, b, b + 1); } sideGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sideGeo.setIndex(ix); }
   const side = new THREE.Mesh(sideGeo, chai); side.name = 'tea'; inner.add(side);
   // the skin: milk-brown, paler at the wall, a few specks
-  const skin = painted(512, 512, (c, w, h, R) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, '#806558'); g.addColorStop(.72, '#8a6f60'); g.addColorStop(.93, '#9c8270'); g.addColorStop(1, '#ae9783'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  const skin = painted(512, 512, (c, w, h, R) => { const g = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, '#6b4a37'); g.addColorStop(.72, '#755341'); g.addColorStop(.93, '#8a6750'); g.addColorStop(1, '#a18068'); c.fillStyle = g; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 260; i++) { const a = R() * 6.3, r = Math.sqrt(R()) * w * .49, x = w / 2 + r * Math.cos(a), y = h / 2 + r * Math.sin(a), s = 2 + R() * 16, k = c.createRadialGradient(x, y, 0, x, y, s); const col = R() < .6 ? '172,150,128' : '102,78,62'; k.addColorStop(0, `rgba(${col},${.10 + R() * .22})`); k.addColorStop(1, `rgba(${col},0)`); c.fillStyle = k; c.fillRect(x - s, y - s, 2 * s, 2 * s); } });
   const rings = 34;
   const topGeo = new THREE.BufferGeometry(); { const pos = new Float32Array((rings * N + 1) * 3), uv = new Float32Array((rings * N + 1) * 2), ix = [];
     for (let j = 0; j < rings; j++) for (let i = 0; i < N; i++) { const a = 1 + j * N + i, b = 1 + j * N + (i + 1) % N; if (!j) ix.push(0, b, a); else { const c = a - N, d = b - N; ix.push(c, d, a, a, d, b); } }
     topGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); topGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); topGeo.setIndex(ix); }
-  const top = new THREE.Mesh(topGeo, new THREE.MeshPhysicalMaterial({ map: skin, roughness: .22, clearcoat: .55, clearcoatRoughness: .08, emissive: '#1a0e06', emissiveIntensity: .25 })); top.name = 'tea surface'; inner.add(top);
+  const top = new THREE.Mesh(topGeo, new THREE.MeshPhysicalMaterial({ map: skin, roughness: .40, clearcoat: .28, clearcoatRoughness: .14, envMapIntensity: .65, emissive: '#1a0e06', emissiveIntensity: .25 })); top.name = 'tea surface'; inner.add(top);
   // the foam line and its bubbles
   const foamMat = new THREE.MeshPhysicalMaterial({ color: '#bcaa95', roughness: .55, clearcoat: .4, emissive: '#241608', emissiveIntensity: .25 });
   const foam = new THREE.Mesh(new THREE.TorusGeometry(1, .024, 8, 90).rotateX(Math.PI / 2), foamMat); foam.name = 'foam line'; inner.add(foam);
@@ -48,7 +48,8 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
   const R = rng(77), bubbles = Array.from({ length: B }, (_, i) => ({ a: i < 60 ? 2.2 + (R() - .5) * 2.2 : R() * 6.283, r: i < 80 ? .985 - R() * R() * .2 : R() * .75, s: .00028 + R() * R() * (i < 60 ? .0009 : .0006) }));
   // the drop's answer: a small jet and three beads thrown up
   const jet = new THREE.Mesh(new THREE.LatheGeometry([[0, 1], [.16, .95], [.22, .84], [.14, .72], [.12, .45], [.22, .2], [.55, .04], [1, 0]].map(p => new THREE.Vector2(p[0], p[1])).reverse(), 24), chai); jet.name = 'splash'; inner.add(jet);
-  const beads = [0, 1, 2, 3, 4].map(i => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), chai); m.name = 'splash'; inner.add(m); return m; });
+  const drop = new THREE.LatheGeometry([[0, -1], [.56, -.83], [.93, -.40], [1, .06], [.86, .52], [.58, .92], [.30, 1.20], [0, 1.32]].map(p => new THREE.Vector2(p[0], p[1])), 16);   // the head at -y, the tail toward +y
+  const beads = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => { const m = new THREE.Mesh(drop, chai); m.name = 'splash'; inner.add(m); return m; });
 
   const st = { level: clamp(level), ripple: 0 };
   const surfaceY = () => DIM.BASE + (DIM.BRIM - DIM.BASE) * st.level;
@@ -70,7 +71,11 @@ export async function build(ctx, { parent = null, level = .8, scale = 1 } = {}) 
     bubbles.forEach((b, i) => { const r = b.r * (rw - .0010), h = y + wave(b.r, t); mx.compose(new THREE.Vector3(r * Math.cos(b.a), h, r * Math.sin(b.a)), q4, new THREE.Vector3(b.s, b.s * .8, b.s)); bub.setMatrixAt(i, mx); });
     bub.instanceMatrix.needsUpdate = true; bub.computeBoundingSphere(); bub.computeBoundingBox();
     const up = t > .08 && t < .42 ? Math.sin(Math.PI * (t - .08) / .34) : 0; jet.visible = full && up > 0; jet.position.set(0, y + wave(0, t) - .0006, 0); jet.scale.set(.0065, .016 * up, .0065);
-    beads.forEach((m, i) => { const u = (t - .10 - i * .012) / .34, on = full && u > 0 && u < 1; m.visible = on; const a = i * 2.51, r = .002 + .010 * clamp(u) * (i ? 1 : .15); m.position.set(r * Math.cos(a), y + .004 + (i ? .030 : .040) * 4 * clamp(u) * (1 - clamp(u)) * (1 - i * .1), r * Math.sin(a)); m.scale.setScalar(.0016 - i * .0002); });
+    beads.forEach((m, i) => { const u = (t - .10 - (i % 5) * .012) / .34, on = full && u > 0 && u < 1; m.visible = on; if (!on) { m.position.set(0, y - .002, 0); m.scale.setScalar(.0005); return; }   // hidden ones stay small inside the tea: they are measured too
+      // thrown outward, each its own way: place = a throw's curve, the tail points back along the flight
+      const a = i * 2.39996 + .5, out = .0045 + .0105 * ((i * 7) % 9) / 8, up = i ? .010 + .018 * ((i * 5) % 9) / 8 : .034, r = .0012 + out * u, size = i ? .00135 - .00010 * ((i * 4) % 9) : .00165;
+      const vel = new THREE.Vector3(out * Math.cos(a), up * 4 * (1 - 2 * u), out * Math.sin(a)), slow = Math.min(1, vel.length() / .08); m.position.set(r * Math.cos(a), y + .004 + up * 4 * u * (1 - u), r * Math.sin(a));
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), vel.normalize()); m.scale.set(size * (1 - .18 * slow), size * (1 + .45 * slow), size * (1 - .18 * slow)); });
   };
   const set = (p = {}) => { if (p.level != null) st.level = clamp(p.level); if (p.ripple != null) st.ripple = clamp(p.ripple); pose(); return api; };
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);

@@ -1,4 +1,18 @@
-ward_part props/ward_part 0,1,2 .8
-ward_window props/ward_window 0,1 .5 check
-ward_swing_door props/ward_swing_door 0,1 .5 check
-ward_switchboard props/ward_switchboard 0,1 .5 check
+ward_tube_light props/ward_tube_light 0 .4 check
+ward_switchboard props/ward_switchboard 0 .4 check
+ward_silence_notice props/ward_silence_notice 0 .4 check
+ward_health_poster props/ward_health_poster 0 .4 check
+ward_bed_number props/ward_bed_number 0 .4 check
+ward_curtain props/ward_curtain 0 .4 check
+ward_window props/ward_window 0 .4 check
+ward_swing_door props/ward_swing_door 0 .4 check
+ward_kidney_dish props/ward_kidney_dish 0 .4 check
+ward_glass_syringe props/ward_glass_syringe 0 .4 check
+ward_artery_forceps props/ward_artery_forceps 0 .4 check
+ward_lotion_bottle_1 props/ward_lotion_bottle_1 0 .4 check
+ward_lotion_bottle_2 props/ward_lotion_bottle_2 0 .4 check
+ward_folded_towel props/ward_folded_towel 0 .4 check
+ward_steel_tumbler props/ward_steel_tumbler 0 .4 check
+ward_thermometer props/ward_thermometer 0 .4 check
+ward_bandage_roll props/ward_bandage_roll 0 .4 check
+ward_ointment_tin props/ward_ointment_tin 0 .4 check
