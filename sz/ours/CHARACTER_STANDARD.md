@@ -88,6 +88,10 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | `banian_uncle` | older man on his balcony, **casual** | WORKER_BIG | thin green towel round his neck | ribbed vest, folded check lungi, glasses on his forehead |
 | `nightie_aunty` | the neighbour, **casual** | GRANNY | high bun with a yellow pencil through it | printed nightie, green dupatta, house keys |
 | `hoodie_girl` | college girl on a winter morning, **casual** | REPORTER | thick black braid | mustard hoodie, olive cargo trousers, laced sneakers, water bottle |
+| `barber` | the barber, **bazaar** | DRIVER_STACHE | grand rust moustache | plum apron over a striped shirt, comb and scissors in the pocket |
+| `halwai` | the sweet seller, **bazaar** | COOK | puffed striped cap | round teal kurta, checked gamcha over one shoulder |
+| `jugaadu` | the young man with a scheme for everything, **bazaar** | CYCLIST | cloud of curls | green zip jacket over a yellow tee, white laced shoes |
+| `sabzi_didi` | the vegetable seller, **bazaar** | LADY_FLOWERS | twisted red and white head ring | marigold saree with an indigo border, small red money pouch at the waist |
 
 Who is accepted is not written here: `python sz/ours/tools/cast_round.py status`.
 
@@ -102,6 +106,8 @@ Hand props (origin at the grip, a part named `handle`, 1.3-1.5x real size; the j
 | `sz/ours/props/key_ring.js` | `key_ring` (a bunch of keys) |
 | `sz/ours/props/in_hats.js`, one small file per hat | `topi_cap`, `himachali_cap`, `farmer_hat` (the hats of `topi`, `himachali`, `farmer`, held by the rim) |
 | `sz/ours/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |
+| `sz/ours/props/barber_scissors.js`, `samosa_tongs.js`, `note_fold.js`, `shop_slate.js` | what the four bazaar people hold, one hand each |
+| `sz/ours/props/barber_comb.js`, `steel_tongs.js`, `samosa.js`, `samosa_plate.js`, `play_note.js`, `chalk_stick.js`, `tape_ball.js` | spare single things, looked at but not judged |
 
 ## 6. The checks: rough, mid, final
 

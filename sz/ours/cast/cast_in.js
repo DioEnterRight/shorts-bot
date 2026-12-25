@@ -27,9 +27,9 @@ import { HALWAI } from './in_halwai.js';
 import { JUGAADU } from './in_jugaadu.js';
 import { SABZI_DIDI } from './in_sabzi_didi.js';
 export { exOf };
-export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE };
-export const CAST_OPEN = { cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA, rider: RIDER, banian_uncle: BANIAN_UNCLE, nightie_aunty: NIGHTIE_AUNTY, hoodie_girl: HOODIE_GIRL, barber: BARBER, halwai: HALWAI, jugaadu: JUGAADU, sabzi_didi: SABZI_DIDI };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
+export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE, cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA, rider: RIDER, banian_uncle: BANIAN_UNCLE, nightie_aunty: NIGHTIE_AUNTY, barber: BARBER, halwai: HALWAI, jugaadu: JUGAADU, sabzi_didi: SABZI_DIDI };
+export const CAST_OPEN = { hoodie_girl: HOODIE_GIRL };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
 // other forms of the same person, one costume file each: the boy with the bat off his back (it is in his hands), the hat off (the hat itself is a hand prop, props/in_hats.js). Not characters of their own: no proof, no verdict.
 export const FORMS = { cricket_batter: CRICKET_BATTER, topi_bare: TOPI_BARE, himachali_bare: HIMACHALI_BARE, farmer_bare: FARMER_BARE };
-export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani'], work: ['police', 'chaiwala', 'auto_driver'], casual: ['collegian', 'kurti', 'uncle'] };
+export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani', 'topi', 'himachali', 'ghagra'], work: ['police', 'chaiwala', 'auto_driver', 'farmer', 'rider'], casual: ['collegian', 'kurti', 'uncle', 'cricket_kid', 'banian_uncle', 'nightie_aunty'], bazaar: ['barber', 'halwai', 'jugaadu', 'sabzi_didi'] };
 export default CAST_IN;

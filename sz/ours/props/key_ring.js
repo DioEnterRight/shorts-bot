@@ -107,11 +107,11 @@ export async function demo(ctx) {
   const hooks = ctx.preRender.length, K = build(ctx); K.group.position.set(0, .34, 0); ctx.scene.add(K.group);
   ctx.preRender.splice(hooks);   // the sheet poses its own ring itself: each still is a moment of its own
   // the last two stills: the man of cast/in_topi.js holding his keys, whole figure (phone size) and close
-  const R6 = await import('../cast/figure.js'), { CAST_OPEN, exOf } = await import('../cast/cast_in.js'), def = CAST_OPEN.topi, man = R6.make(ctx, def), held = build(ctx); ctx.scene.add(held.group);
+  const R6 = await import('../cast/figure.js'), { CAST_IN, exOf } = await import('../cast/cast_in.js'), def = CAST_IN.topi, man = R6.make(ctx, def), held = build(ctx); ctx.scene.add(held.group);
   const q = V(.4, .92, .2), along = V(1, 0, 0), arm = { bar: { a: q.clone().addScaledVector(along, -.07), b: q.clone().addScaledVector(along, .07) }, p: q, kind: 'grip', pole: V(.9, -.6, -.35) };
   held.group.position.copy(q); held.group.rotation.y = -PI / 2;
   const VIEW = [0, .65, PI / 2, 0, 0, 0, 0, 'whole', 'close'];
-  return { dur: VIEW.length, update(t) { const k = Math.min(VIEW.length - 1, Math.floor(t + 1e-6)), fig = typeof VIEW[k] === 'string'; K.group.visible = !fig; held.group.visible = fig;
+  return { dur: VIEW.length, model: K.group, api: K, update(t) { const k = Math.min(VIEW.length - 1, Math.floor(t + 1e-6)), fig = typeof VIEW[k] === 'string'; K.group.visible = !fig; held.group.visible = fig;
     const S = R6.stand(man.G, [0, 0, 0], PI / 2, t, { seed: 2 });
     man.draw(fig ? { ...S, hands: { L: arm, R: { a: [.04, .4, -.8] } }, E: R6.expr(exOf(def, 'smile', R6.EX)) } : { on: false }, { t });
     if (fig) { if (VIEW[k] === 'whole') ctx.setCam([0, 1.15, 6.2], [0, .85, 0], 24); else ctx.setCam([q.x, q.y + .05, 1.9], [q.x - .05, q.y - .12, q.z], 24); ctx.setFocus(4, { max: 0 }); held.set({ t }); return; }

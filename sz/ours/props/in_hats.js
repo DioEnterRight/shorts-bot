@@ -221,9 +221,9 @@ export const carried = (hat, x = .012) => ctx => { const H = hat(ctx), group = n
 export const IN_HATS = { topi: topiCap, himachali: himachaliCap, farmer: farmerHat };
 
 export async function demo(ctx) {
-  const R6 = await import('../cast/figure.js'), { CAST_OPEN, FORMS, exOf } = await import('../cast/cast_in.js');
+  const R6 = await import('../cast/figure.js'), { CAST_IN, FORMS, exOf } = await import('../cast/cast_in.js');
   await (await import('../world/studio.js')).build(ctx, { size: 2.4, color: '#cdc4b8' });
-  const who = ctx.Q.get('who') || 'topi', on = CAST_OPEN[who], bare = FORMS[`${who}_bare`];
+  const who = ctx.Q.get('who') || 'topi', on = CAST_IN[who], bare = FORMS[`${who}_bare`];
   if (!on || !bare) throw new Error(`in_hats: no hat for ${who}`);
   if (who !== 'himachali') return demoLevel(ctx, R6, who, on, bare, exOf);
   const a = R6.make(ctx, on), b = R6.make(ctx, bare), H = IN_HATS[who](ctx), lone = IN_HATS[who](ctx); ctx.scene.add(H.group, lone.group);
@@ -234,7 +234,7 @@ export async function demo(ctx) {
   const along = V(0, 0, 1).applyAxisAngle(V(0, 1, 0), H.group.rotation.y);
   const pose = (p, def, x, t, hands) => { const S = R6.stand(p.G, [x, 0, 0], yaw, t, { seed: 2 }); return { ...S, hands, E: R6.expr(exOf(def, 'smile', R6.EX)) }; };
   const arm = { bar: { a: q.clone().addScaledVector(along, -.07), b: q.clone().addScaledVector(along, .07) }, p: q, kind: 'grip', pole: L.clone().multiplyScalar(.9).add(V(0, -.6, 0)).addScaledVector(F, -.35) };
-  return { dur: 5, update(t) {
+  return { dur: 5, model: lone.group, api: lone, update(t) {
     const k = Math.min(4, Math.floor(t + 1e-6)), held = k < 2;
     a.draw(held ? pose(a, on, xa, t, { L: { a: [.04, .4, -.8] }, R: { a: [.04, .4, -.8] } }) : { on: false }, { t });
     b.draw(held ? pose(b, bare, xb, t, { L: arm, R: { a: [.04, .4, -.8] } }) : { on: false }, { t });
@@ -255,7 +255,7 @@ function demoLevel(ctx, R6, who, on, bare, exOf) {
   held.group.position.copy(at); if (who !== 'farmer') held.group.position.z -= .015; else held.group.position.y -= .015; held.group.rotation.y = PI / 2 - yaw;
   const rest = { L: { a: [.04, .4, -.8] }, R: { a: [.04, .4, -.8] } };
   const pose = (p, def, at0, yaw0, t, hands) => ({ ...R6.stand(p.G, at0, yaw0, t, { seed: 2 }), hands, E: R6.expr(exOf(def, 'smile', R6.EX)) });
-  return { dur: 5, update(t) {
+  return { dur: 5, model: lone.group, api: lone, update(t) {
     const k = Math.min(4, Math.floor(t + 1e-6)), two = k < 2;
     a.draw(two ? pose(a, on, [xa, 0, 0], PI / 2, t, rest) : { on: false }, { t });
     b.draw(two ? pose(b, bare, pos, yaw, t, { L: rest.L, R: hatHand(who, at, yaw) }) : { on: false }, { t });
