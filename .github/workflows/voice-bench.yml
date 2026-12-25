@@ -17,6 +17,7 @@ jobs:
   time:
     strategy:
       fail-fast: false
+      max-parallel: 1        # one slot: the account is shared with the renders
       matrix:
         part: [voxcpm2, chatterbox_en]
     runs-on: ubuntu-latest
