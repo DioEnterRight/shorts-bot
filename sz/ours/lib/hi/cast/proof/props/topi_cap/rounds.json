@@ -1,0 +1,52 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl.",
+    "finding: At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "cef625d354bd4be4",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "grip g00: gap",
+    "grip g03: gap",
+    "grip: grip g00: a gap between the hand and the prop",
+    "grip: grip g03: a gap between the hand and the prop",
+    "raw verdict: fix",
+    "finding: The fist is above and to the left of the cap, not touching it. The cap is still on the stand, so the take looks like the hand hovering.",
+    "finding: The fist hovers clear above the cap's end, with a visible gap, a moment after the cap is set down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "3efb0c48b3513cef",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "92866a94aa6fd69e",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "ac5f69da7ce46467",
+   "director_round": 4
+  }
+ ]
+}

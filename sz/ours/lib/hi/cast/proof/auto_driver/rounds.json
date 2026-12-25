@@ -1,0 +1,22 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "9fdd9cff1af3ddee",
+   "director_round": 6
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "9fdd9cff1af3ddee",
+   "director_round": 6
+  }
+ ]
+}

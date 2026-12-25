@@ -1,8 +1,8 @@
 // cast/in_uncle.js (Cons & Coins): UNCLE, a middle-aged man on a winter morning [pack CASHIER / GENT: waistcoat over a shirt, glasses, balding]. CASUAL.
-// White shirt, bottle-green sleeveless sweater with an argyle front, a maroon wool muffler round the neck with one end in front and one behind, grey trousers, a ring of house keys on the belt (the one strong
+// White shirt, bottle-green sleeveless sweater with an argyle front, a maroon wool muffler round the neck with one end in front and one behind, dark grey trousers, a ring of house keys on the belt (the one strong
 // trait), a pen in the pocket, brown shoes; bald crown with dark sides, square glasses, full moustache. Wheat skin.
 import { OUT, TONE, inTone, spectacles, tache, G_STOUT, egg, button, ribs, keyRing, pocketPen, area, clamp, lerp, blush } from './in_kit.js';
-const U = { g: '#2c6b48', gl: '#4d9468', gd: '#123a25', s: '#f6f3ea', sd: '#a59f92', t: '#6b6a70', td: '#33323a', m: '#8e2a36', ml: '#b65561', md: '#4b0f18', h: '#3d3539', hl: '#6f666a', c: '#e7d8ae' };
+const U = { g: '#2c6b48', gl: '#4d9468', gd: '#123a25', s: '#f6f3ea', sd: '#a59f92', t: '#4e4d5a', td: '#25242c', m: '#8e2a36', ml: '#b65561', md: '#4b0f18', h: '#3d3539', hl: '#6f666a', c: '#e7d8ae' };
 function uncleCostume(B) {
   B.band(0, 1, U.g); ribs(B, -3.1, 3.1, .34, .95, .075, .003, 'rgba(8,40,22,.35)');
   B.band(0, .27, U.t); B.vline(0, 0, .27, .011, U.td); B.vline(Math.PI, 0, .27, .01, U.td); for (const sg of [-1, 1]) B.vline(sg * .7, 0, .26, .006, U.td);   // trousers

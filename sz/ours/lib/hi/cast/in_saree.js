@@ -21,13 +21,18 @@ function sareeCostume(B) {
   B.curve([[-.34, .97], [-.2, .9], [0, .865], [.2, .9], [.34, .97]], .016, OUT); B.curve([[-.34, .97], [-.2, .9], [0, .865], [.2, .9], [.34, .97]], .0085, GOLD);   // necklace
   B.spot(0, .855, c => { c.beginPath(); c.arc(0, 0, .02, 0, 7); c.fillStyle = GOLD; c.fill(); c.lineWidth = .008; c.strokeStyle = OUT; c.stroke(); c.beginPath(); c.arc(0, 0, .008, 0, 7); c.fillStyle = S.r; c.fill(); });
 }
+// from behind: a centre parting from the crown, oiled hair combed down both sides into the bun, one soft shine on each side
+const combed = Hd => { const g = clamp((Hd.back - .5) * 2), x = -Hd.fx * .98, y = -.22; Hd.frame(c => { c.save(); c.globalAlpha = g; c.beginPath(); c.arc(0, 0, .97, 0, 7); c.clip(); c.lineCap = 'round'; const top = x * .35;
+  c.strokeStyle = TONE.wheat.skin; c.lineWidth = .026; c.beginPath(); c.moveTo(top * .8, 1.0); c.quadraticCurveTo(top, .7, lerp(top, x, .5), .34); c.stroke();
+  c.strokeStyle = S.hl; c.lineWidth = .034; for (const sg of [-1, 1]) for (const [o, h, l] of [[.3, .72, .14], [.58, .5, .02], [.82, .18, -.12], [.9, -.3, -.3]]) { c.beginPath(); c.moveTo(top + sg * o * .35, .92 - o * .16); c.bezierCurveTo(top + sg * o, h + .12, x + sg * (.42 + o * .55), l + .22, x + sg * .4, y + l * .8); c.stroke(); }
+  c.restore(); }); };
 const def = {
   name: 'saree', from: 'nurse', base: S.r, hairCol: S.h, brow: S.h, browMin: 1, stride: .5, amp: .62,
   G: { ...G_SLIM, BW: .18, TL: .72, th: .25, sh: .25, handL: .12, handW: .082, bootK: .92 }, bodyW: 1.2, top: .74, flare: 1.26,
   hairBack(Hd) { if (Hd.back <= .5) lowBun(Hd, S.h, S.hl, '#f2c84a'); },
   hair(Hd) { Hd.side(-1, -.35, .6, .13, S.h); Hd.side(1, -.35, .6, .13, S.h); nape(Hd, S.h, -.4, { colL: S.hl }); },
   hairTop(Hd) { blob(Hd, PARTED_MID, S.h, [[-.2, 1.0, -.75, .55], [.2, 1.0, .75, .55], [-.45, 1.0, -.9, .5]], S.hl); if (Hd.back < .5) Hd.frame(c => { c.beginPath(); c.moveTo(.2 * Hd.fx, .87); c.lineTo(.12 * Hd.fx, 1.1); c.lineWidth = .035; c.strokeStyle = S.hl; c.stroke(); });
-    ears(Hd, c => jhumka(c)); if (Hd.back > .5) lowBun(Hd, S.h, S.hl, '#f2c84a'); },
+    ears(Hd, c => jhumka(c)); if (Hd.back > .5) combed(Hd); if (Hd.back > .5) lowBun(Hd, S.h, S.hl, '#f2c84a'); },
   face(c, E) { blush(c, TONE.wheat); lashes(c, E); c.beginPath(); c.arc(0, .34, .05, 0, 7); c.fillStyle = '#b3122c'; c.fill(); },
   extra(Hd, s) { flowEnd(Hd, s, { y0: -1.2, len: 1.9, w: .5, col: S.r, colD: S.rd, border: S.z, fringe: S.z, side: -1 }); },
   costume: sareeCostume, boot: { col: '#c98a2c', sole: '#5a3414', lace: null },

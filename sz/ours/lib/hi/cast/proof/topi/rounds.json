@@ -1,0 +1,56 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
+    "finding: The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "113ef051ac4c3e6e",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "26a85dafc25536bc",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "e513b029a931b394",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "a483d9578e8482b1",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "a483d9578e8482b1",
+   "director_round": 1
+  }
+ ]
+}

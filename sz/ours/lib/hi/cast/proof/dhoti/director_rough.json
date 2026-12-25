@@ -1,42 +1,48 @@
 {
  "id": "dhoti",
  "stage": "rough",
- "round": 4,
- "sha": "73fe16b197e414f6",
+ "round": 5,
+ "sha": "2d7ab106ae5749df",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "73fe16b197e414f6",
-  "sight": "9284",
+  "film_sha": "ddb20c5c3af49713",
+  "sight": "2096",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. The head is a round ball with the same thick ink outline. The body is a rounded bean, like the pack's. The limbs are black sticks, the fists are drawn mitten hands with a cuff, the shoes are small boots, and the colours are flat with soft shading. The differences all follow the OLD pack type and are intended: the body is rounder and fatter, the legs are short and bowed, and there are white ear tufts and a moustache. The turban is much wider than the head. The cuffs are white where other pack figures have coloured ones.",
-   "2": "Yes, from all three views. Front: saffron turban with white bandhani dots, heavy-lidded face with a white moustache, kurta with buttons, indigo shawl down one side, cream dhoti with a red border, tan shoes. Side: turban tail, moustache and dhoti are clear. Back: turban tail and the shawl on the other side read well. Weaker points: the fan of pleats in front is faint, only thin lines with a little red, and the dhoti stops at the hips with stick legs below it. The shawl is thin or missing in the 3/4 and profile views (see finding 1).",
-   "3": "Nothing floats, tears or crosses the outline in any of the views. The turban tail hangs flat on the head and body, and the shawl stays on the shoulder. The shawl only shows in some views because it sits on one shoulder. It is thin at the front 3/4 and hidden in the profile and back 3/4, which is plausible and does not look like a jump.",
-   "4": "Yes. This is an ordinary rural elder in everyday wear. There is no caricature, no deity look, no forehead mark, no lettering, no brand and no real emblem. The bandhani dots are a generic pattern.",
-   "5": "Yes. In the eight walk frames the feet land on the floor with a shadow, the knees bend forward in profile, and the legs cross cleanly. The kurta, dhoti, turban tail and shawl stay on the body in all eight, with no tearing or popping. The profile row shows no shawl, which fits it sitting on the far shoulder."
+   "1": "Same cast. The head is a round ball with heavy lids and a white brow line. The stick limbs, the thick dark outline, the flat colour areas with a light stripe texture, the mitten hands with cuffs and the tan boots all match the pack. The pack's grey-haired man has the same ear tufts and the same lidded face. The deep-brown skin, the very big turban and the pear body are meant to differ. Minor: the pack figures are slimmer, and Dhoti's legs are not clearly 'short and bowed' as the facts say. They look about pack length with a slight bow.",
+   "2": "Yes, he reads as a village elder from all three angles. Front: orange turban with dots, white moustache, white kurta with two buttons, indigo shawl with its end hanging at the viewer's right (his left), cream dhoti with a red border, tan shoes. Side: the turban tail, the moustache and the shawl end all read. Back: the turban with its hanging tail, the shawl as a band, and a plain cream dhoti with a red hem. Weakest piece: the 'fan of pleats in front' is only thin tan lines plus two red vertical stripes. It reads as a gathered front but not as a clear fan.",
+   "3": "Nothing floats, tears or crosses the outline in the front, side or back views. The turban tail is outlined and sits cleanly on the shoulder and shawl in every view. The shawl stays on the shoulders in all views. In the pure back view (4th) the shawl ends are not visible, while the back-3/4 view (5th) shows them hanging on the viewer's left. That is a small inconsistency, not a tear. A small light triangle sits at the kurta/dhoti join in the side, back and walk frames. It reads as a dhoti tuck at the waist.",
+   "4": "Yes. He is an ordinary rural elder in everyday wear. The moustache and the turban are big but drawn in the pack's style, with no caricature. He has no forehead mark, no deity look, no lettering, no brand and no real emblem.",
+   "5": "Walk: in all eight frames the feet are planted or in a clean swing, and the lifted foot's leg bends back so the knee goes forward. The kurta, dhoti, shawl and turban tail stay on the body with no tearing, and the dhoti red border stays at the hem. The arm swing is small but readable. There is no hand grip in this step."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "views 3-4",
-    "what": "The indigo shawl is nearly invisible in the profile and back 3/4 views and only a sliver at front 3/4, so it reads as a trait that comes and goes.",
-    "fix": "Optional: let the shawl end show a little at the front or back in profile so it reads in every view."
+    "time": "side, back, walk",
+    "what": "A small light triangle at the kurta/dhoti waist join (the tuck) can read as a seam artifact at phone size.",
+    "fix": "Optional: make it clearly a dhoti tuck (a rounded fold in the dhoti colour) or drop it."
    },
    {
     "severity": "note",
-    "time": "front view",
-    "what": "The fan of pleats in front of the dhoti is faint. It reads as thin lines and a small red edge, not a pleat fan.",
-    "fix": "Optional: make the pleat lines a little darker or wider and carry the red border further down the pleats."
+    "time": "front",
+    "what": "The fan of pleats is weak: thin tan lines and two red stripes.",
+    "fix": "Optional: add 3-4 fanned pleat lines widening towards the hem."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The turban is much wider than the head. It matches the facts ('big wound turban, the one strong trait'). The ear tufts are white, so the left ear reads as a big white blob in the front views.",
-    "fix": "None required; trim the ear tuft slightly only if it looks heavy at phone size."
+    "time": "back",
+    "what": "The orange turban tail is not named in the facts. It is a normal part of a wound turban and is respectful.",
+    "fix": "None needed. Add it to the facts if it stays."
+   },
+   {
+    "severity": "note",
+    "time": "back",
+    "what": "The shawl ends show in the back-3/4 view but not in the pure back view.",
+    "fix": "Optional: keep the ends visible on his left in the back view too."
    }
   ],
   "fixes": []
@@ -75,6 +81,12 @@
     "Back of the head reads as a pale cloth sphere and not the deep-skinned elder",
     "The back of the head is a pale cream striped sphere, so it reads as a bald white head or a hood. The front face is deep brown, and no pack character has a back of the head that differs this way from t"
    ]
+  },
+  {
+   "round": 4,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

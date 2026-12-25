@@ -1,0 +1,57 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The green dupatta is missing from the back three-quarter view. It shows in the front, side and back views and in the walk, so it jumps between views."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "70d42f00e79b0ef0",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The pencil does not turn with the head. The tip points screen-left in the back views, as it does from the front, so it jumps between views.",
+    "finding: The dupatta anchor jumps. It crosses her left shoulder in front, but the back views show it at the screen-left edge (view 4) and as a centred panel from the nape (view 5).",
+    "finding: The facts name 'black hair with a little grey', and no grey reads in any view. The pale strokes are only highlights."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "43a9baddccf42622",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "4fa06016a58d5254",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "02bc04335453d5f6",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "02bc04335453d5f6",
+   "director_round": 1
+  }
+ ]
+}

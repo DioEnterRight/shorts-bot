@@ -1,34 +1,40 @@
 {
  "id": "dhoti",
  "stage": "final",
- "round": 5,
- "sha": "742968b213da4f3d",
+ "round": 7,
+ "sha": "c1e08d8aa1531f24",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c546ca49bf74021b",
-  "sight": "5054",
+  "film_sha": "387db5a24d89349f",
+  "sight": "3738",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Our Dhoti matches the pack in line weight, outline, shading and gradient fill, and it has its own charm: orange bandhani turban with a tail, white moustache, and a kurta with buttons. Only small things are weaker. The cream dhoti's pleat fan is thin and faint beside the pack's bold patterns (dots, stripes, patches). The indigo shawl shows well in the turnaround but is hidden or tiny in the scene stills. The hands are plain white-cuffed fists, where the pack has chunky gloves.",
-   "2": "Yes. At phone size the orange dotted turban, white moustache and white kurta read at once. The sleepy brow and moustache give a clear grumpy-elder face. The red dhoti border and the shawl are too small to read at that size.",
-   "3": "No hole, flicker or bad overlap that I can point at. The turban tail hangs cleanly over the shoulder. In the scene stills the box hides the legs, and the walking frame's shoes connect to their legs. The grip on the can handle (frames 1 and 2) and the fist on the can top (frame 3) sit on the prop without clipping or a gap. No grip crops were supplied, so I judged these from the scene stills only."
+   "1": "Our dhoti elder holds up next to the pack cast. He has the same thick black line, the same flat colour with a few detail marks, and the same round body and thin limbs. His strong traits are the saffron bandhani turban, the white moustache, the indigo shawl and the tan shoes. He is a little weaker in three places, none of them a fault. The kurta reads lavender-grey in the scene frames, not white. The red dhoti border and the pleat fan are clear on the turnaround sheet but nearly gone in the scene, where the camera looks down on him. The shawl reads as a neck scarf from the front, and its hanging end is not visible in the scene.",
+   "2": "Yes. At phone size (final_phone.jpg) the orange dotted turban, the white moustache with the stern brows, and the blue shawl read at once. The cream torso reads as a kurta and dhoti. The face is clear in all three frames.",
+   "3": "I found no fault. The soft shoes and legs in the middle frame are the allowed mid-step blur. The sun square and the arm shadow are the engine's own. The arm line drawn across the front of the torso is the pack's usual puppet style. The turban tail is on the viewer's left in the first two frames and hidden in the third, which is just the head turning. No background shows through the body, turban or head. The can handle sits in the fist with no clip and no gap."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene stills",
-    "what": "The indigo shawl named in the facts is not visible in the scene views, only in the turnaround. The cream dhoti with its red border and pleat fan is weakly readable at phone size.",
-    "fix": "Optional: make the shawl cross the chest or hang lower on the camera side, and make the pleat fan and red border bolder. These are polish, not blocking."
+    "time": "scene frames 1-3",
+    "what": "The red dhoti border and the pleat fan are almost invisible in the top-down scene view, and the kurta reads lavender-grey. The sheet shows them well.",
+    "fix": "Optional: raise the border and pleat contrast a little, or warm the kurta white."
    },
    {
     "severity": "note",
-    "time": "turnaround",
-    "what": "The white side tufts by the ears look like the pack's OLD style, but they are smaller than the pack's. This is in line with the facts and is not a mistake.",
-    "fix": "None needed."
+    "time": "sheet and scene",
+    "what": "The turban has an orange hanging tail, which the facts do not list. The shawl's hanging end on his left is not seen in the scene.",
+    "fix": "Optional: say in the facts that the tail is assumed [A]. Optional: show the shawl end in a scene angle."
+   },
+   {
+    "severity": "note",
+    "time": "scene",
+    "what": "The packet has no grip entries, though he carries a milk can by the handle. The grip looks fine by eye.",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -67,6 +73,23 @@
    "sha": "73fe16b197e414f6",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "742968b213da4f3d",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "db36b9b69e4cac11",
+   "verdict": "fix",
+   "fixes": [
+    "Costume washed out and see-through in scene light",
+    "Shawl missing in scene views",
+    "In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not",
+    "The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it."
+   ]
   }
  ]
 }

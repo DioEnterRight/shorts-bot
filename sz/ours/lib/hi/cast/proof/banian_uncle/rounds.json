@@ -1,0 +1,58 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: In the side walk the towel renders as a solid black slab behind the shoulder, with no green fill. It reads as a render fault.",
+    "finding: The towel is on the viewer's right, which is his right shoulder. In the front, 3/4 and back-3/4 views it is on his left. The towel jumps shoulder between views."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "ef590942df6b6668",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The green towel, the one strong trait, is missing in profile and in the side walk. The cast reads as having no towel from the side.",
+    "finding: The towel is a stiff rectangle standing up beside the neck, outside the body outline. It reads as a backpack or cape, not a towel draped over a shoulder.",
+    "finding: A large skin-coloured oval sits on the crown, with skin below the hair at the nape. It reads as a bald patch or a hole in the hair. The facts say short grey hair going back at the temples, with no bald crown."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "5df6ec09cfb50d10",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "df57f1545349f40b",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "5ba6f0db4b943dbe",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "5ba6f0db4b943dbe",
+   "director_round": 1
+  }
+ ]
+}

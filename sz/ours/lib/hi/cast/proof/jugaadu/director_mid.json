@@ -1,0 +1,50 @@
+{
+ "id": "jugaadu",
+ "stage": "mid",
+ "round": 2,
+ "sha": "7d7fa3cd082aa2f8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "25efae94d14b79a6",
+  "sight": "9995",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the dark curls, brown skin, green jacket with its silver zip and cream hem and cuffs, plum legs and white sneakers all separate cleanly from the cream and teal room. The curls lean to one side and keep their light curl strokes. The yellow tee with red stripes only shows in the last frame, which faces the camera. In the side-on walking frames the jacket covers it, as the brief allows. The red laces show in the last frame. The jacket green is a little muted against the teal floor, but it still reads.",
+   "2": "Yes. About 0.0-1.0 s the arm reaches down to the lamp on the left box. At about 1.1 s the fist takes the handle, and the lamp lifts with the arm and swings slightly as the person walks. The feet step with no slide. At about 1.9-2.8 s the lamp is lowered onto the right box. At about 3.8-3.9 s the hand lets go and the lamp stands on the box top. The last frame shows a free hand and an open pose. Nothing passes through the body or the box.",
+   "3": "Yes. The curls stay attached to the head in every frame, with no gap or drift. The jacket hem and cuffs follow the body. No loose cloth detaches."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all grips",
+    "what": "The fist sits on the arched handle, and the handle visibly wraps around the fist on both sides. The fist is close to the lamp cap, but it does not clip into it.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "7c3af86f10f0d7bf",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

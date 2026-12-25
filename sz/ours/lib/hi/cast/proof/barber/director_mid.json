@@ -1,0 +1,49 @@
+{
+ "id": "barber",
+ "stage": "mid",
+ "round": 1,
+ "sha": "3c4e77481a842461",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4a8e285ef8f453ae",
+  "sight": "9357",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, almond skin, henna hair with grey temple strands and the curled moustache tips all read against the cream wall and yellow curtain. The plum and pale-green apron, white cuffs and brown laced shoes stay readable against the teal and cream floor. In the front frame at the end of the strip the tan pocket with comb and scissors is clear. Side-on, the pocket is out of view, which is allowed. Nothing is lost against the background.",
+   "2": "Yes. The strip shows him lowering his right hand to the lamp (1.1 s), lifting it, walking with it (about 1.6 to 2.0 s), then setting it on the right box (2.8 to 3.8 s) and letting go (3.9 s). The lamp hangs from the handle and follows the hand. It does not slide, pop or pass through his body or legs, and the box is not clipped. The stride and the hand lowering are natural.",
+   "3": "Yes. The hair, moustache and apron stay attached throughout the walk, the set-down and the front-facing finish. The apron straps and bib sit on the body in every frame. There is no loose cloth or headwear to detach."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all grips",
+    "what": "The fist sits at the top of the lamp's bail handle with the handle arcs on both sides. It reads as a hold from above, and the handle never passes through the fist or leaves a gap.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "3.8-3.9 s",
+    "what": "The lamp stands on the box and the hand stays on the handle until 3.9 s, with no drop or snap at the let-go.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

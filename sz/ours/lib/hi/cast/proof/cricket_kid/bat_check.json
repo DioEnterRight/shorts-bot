@@ -1,0 +1,409 @@
+{
+ "moments": {
+  "stance": 2.733,
+  "tap": 3.233,
+  "top of the backlift": 4.3,
+  "contact": 4.733,
+  "follow-through": 5.333
+ },
+ "stagecheck": {
+  "ok": true,
+  "lines": [
+   "STAGECHECK: pass (no findings)"
+  ]
+ },
+ "hands": {
+  "ok": true,
+  "lines": [
+   "ok   2.73 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 1 deg, at 0.23",
+   "ok   2.73 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 10 deg, at 0.59",
+   "ok   3.23 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 0 deg, at 0.23",
+   "ok   3.23 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 8 deg, at 0.59",
+   "ok   4.30 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 1 deg, at 0.60",
+   "ok   4.30 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 12 deg, at 0.23",
+   "ok   4.73 s cricket_batter L on cricket bat handle: gap 12 mm, wrap 360 deg, wrist 23 deg, at 0.23",
+   "ok   4.73 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 34 deg, at 0.60",
+   "ok   5.33 s cricket_batter R on cricket bat handle: gap 13 mm, wrap 360 deg, wrist 49 deg, at 0.59",
+   "ok   5.33 s cricket_batter L on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 30 deg, at 0.23",
+   "HAND MEASURE: pass (10 grips) -> qc/ex-bat/hands.json"
+  ],
+  "grips": [
+   {
+    "t": 2.7333,
+    "who": "cricket_batter",
+    "hand": "L",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.7,
+    "body_mm": 174.8,
+    "thick_mm": 39.7,
+    "wrap_deg": 360,
+    "axis_deg": 0.6,
+    "wrist_deg": 0.7,
+    "along": 0.23,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.481,
+     0.556
+    ],
+    "spacing_mm": 86
+   },
+   {
+    "t": 2.7333,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.8,
+    "body_mm": 88.5,
+    "thick_mm": 39.2,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 10.1,
+    "along": 0.59,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.468,
+     0.587
+    ],
+    "spacing_mm": 86
+   },
+   {
+    "t": 3.2333,
+    "who": "cricket_batter",
+    "hand": "L",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.6,
+    "body_mm": 174.8,
+    "thick_mm": 39.7,
+    "wrap_deg": 360,
+    "axis_deg": 0.6,
+    "wrist_deg": 0.1,
+    "along": 0.23,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.476,
+     0.555
+    ],
+    "spacing_mm": 86
+   },
+   {
+    "t": 3.2333,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.8,
+    "body_mm": 88.4,
+    "thick_mm": 39.2,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 7.5,
+    "along": 0.59,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.461,
+     0.586
+    ],
+    "spacing_mm": 86
+   },
+   {
+    "t": 4.3,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 12.6,
+    "body_mm": 87.8,
+    "thick_mm": 39.3,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 0.6,
+    "along": 0.6,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.299,
+     0.474
+    ],
+    "spacing_mm": 88
+   },
+   {
+    "t": 4.3,
+    "who": "cricket_batter",
+    "hand": "L",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.9,
+    "body_mm": 176.2,
+    "thick_mm": 40.2,
+    "wrap_deg": 360,
+    "axis_deg": 1.1,
+    "wrist_deg": 12.2,
+    "along": 0.23,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.341,
+     0.494
+    ],
+    "spacing_mm": 88
+   },
+   {
+    "t": 4.7333,
+    "who": "cricket_batter",
+    "hand": "L",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 12.4,
+    "body_mm": 175.2,
+    "thick_mm": 39.8,
+    "wrap_deg": 360,
+    "axis_deg": 0.7,
+    "wrist_deg": 22.9,
+    "along": 0.23,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.573,
+     0.519
+    ],
+    "spacing_mm": 88
+   },
+   {
+    "t": 4.7333,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.2,
+    "body_mm": 87.7,
+    "thick_mm": 39.2,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 33.6,
+    "along": 0.6,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.558,
+     0.551
+    ],
+    "spacing_mm": 88
+   },
+   {
+    "t": 5.3333,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.3,
+    "body_mm": 89,
+    "thick_mm": 39,
+    "wrap_deg": 360,
+    "axis_deg": 0,
+    "wrist_deg": 48.8,
+    "along": 0.59,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.736,
+     0.418
+    ],
+    "spacing_mm": 87
+   },
+   {
+    "t": 5.3333,
+    "who": "cricket_batter",
+    "hand": "L",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.9,
+    "body_mm": 176,
+    "thick_mm": 40.2,
+    "wrap_deg": 360,
+    "axis_deg": 1,
+    "wrist_deg": 30.2,
+    "along": 0.23,
+    "poke": 0,
+    "sides": 2,
+    "px": [
+     0.72,
+     0.45
+    ],
+    "spacing_mm": 87
+   }
+  ]
+ },
+ "carry": {
+  "ok": true,
+  "lines": [
+   "ok   0.30 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 30 deg, at 0.59",
+   "ok   0.70 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 39 deg, at 0.59",
+   "ok   1.10 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 35 deg, at 0.59",
+   "ok   1.50 s cricket_batter R on cricket bat handle: gap 14 mm, wrap 360 deg, wrist 39 deg, at 0.59",
+   "HAND MEASURE: pass (4 grips) -> qc/ex-bat/carry.json"
+  ],
+  "grips": [
+   {
+    "t": 0.3,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.6,
+    "body_mm": 88.5,
+    "thick_mm": 39.3,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 29.5,
+    "along": 0.59,
+    "poke": 0.01,
+    "sides": 2,
+    "px": [
+     -0.003,
+     0.65
+    ]
+   },
+   {
+    "t": 0.7,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.6,
+    "body_mm": 88.6,
+    "thick_mm": 39.2,
+    "wrap_deg": 360,
+    "axis_deg": 0.1,
+    "wrist_deg": 38.9,
+    "along": 0.59,
+    "poke": 0.01,
+    "sides": 2,
+    "px": [
+     0.234,
+     0.646
+    ]
+   },
+   {
+    "t": 1.1,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.6,
+    "body_mm": 88.5,
+    "thick_mm": 39.3,
+    "wrap_deg": 360,
+    "axis_deg": 0.2,
+    "wrist_deg": 34.5,
+    "along": 0.59,
+    "poke": 0.01,
+    "sides": 2,
+    "px": [
+     0.311,
+     0.647
+    ]
+   },
+   {
+    "t": 1.5,
+    "who": "cricket_batter",
+    "hand": "R",
+    "part": "cricket bat handle",
+    "kind": "grip",
+    "hold": "shaft",
+    "gap_mm": 13.6,
+    "body_mm": 88.6,
+    "thick_mm": 39.2,
+    "wrap_deg": 360,
+    "axis_deg": 0.1,
+    "wrist_deg": 38.7,
+    "along": 0.59,
+    "poke": 0.01,
+    "sides": 2,
+    "px": [
+     0.429,
+     0.653
+    ]
+   }
+  ]
+ },
+ "whole": {
+  "gap_mm": 14.1,
+  "axis_deg": 1.2,
+  "wrist_deg": 54.3,
+  "poke": 0.01,
+  "ok": true,
+  "lines": [
+   "HAND MEASURE: pass (72 grips) -> qc/ex-bat/whole.json"
+  ],
+  "grips": 72
+ },
+ "order": [],
+ "planted": {
+  "gap": {
+   "caught": true,
+   "lines": [
+    "FAIL 2.73 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 2.73 s cricket_batter R on cricket bat handle: gap: 62 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 3.23 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 3.23 s cricket_batter R on cricket bat handle: gap: 62 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 4.30 s cricket_batter R on cricket bat handle: gap: 60 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 4.30 s cricket_batter L on cricket bat handle: gap: 62 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 4.73 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 4.73 s cricket_batter R on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 5.33 s cricket_batter R on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "FAIL 5.33 s cricket_batter L on cricket bat handle: gap: 61 mm between the palm and the cricket bat handle (26 at most)",
+    "HAND MEASURE: FAIL (10 grips) -> qc/ex-bat/plant_gap.json"
+   ]
+  },
+  "swap": {
+   "caught": true,
+   "lines": [
+    "2.73 s: left at 0.59, right at 0.24 of the handle (left must be nearer its end)",
+    "3.23 s: left at 0.59, right at 0.24 of the handle (left must be nearer its end)",
+    "4.30 s: left at 0.59, right at 0.23 of the handle (left must be nearer its end)",
+    "4.73 s: left at 0.6, right at 0.23 of the handle (left must be nearer its end)",
+    "5.33 s: left at 0.59, right at 0.23 of the handle (left must be nearer its end)"
+   ]
+  },
+  "slow ball": {
+   "caught": true,
+   "lines": [
+    "frame 142.25: the ball's middle is 31 mm in front of the face, its radius is 41",
+    "frame 142.50: the ball's middle is 26 mm in front of the face, its radius is 41",
+    "frame 142.75: the ball's middle is 24 mm in front of the face, its radius is 41",
+    "frame 143.00: the ball's middle is 24 mm in front of the face, its radius is 41",
+    "frame 143.25: the ball's middle is 23 mm in front of the face, its radius is 41",
+    "frame 143.50: the ball's middle is 21 mm in front of the face, its radius is 41"
+   ]
+  }
+ },
+ "ball": {
+  "ok": true,
+  "near": 11,
+  "least_mm": 41,
+  "turn_before": 29.6,
+  "turn_after": 28.4,
+  "lines": []
+ },
+ "ok": true
+}

@@ -2,6 +2,402 @@
  "about": "The Hindi library. Only this language's skill reads it. Use only status ready; to rebuild = old, not usable as it is; checklist = old, only a list of what to build new. Dropped things and their reasons: SPLIT_PLAN.md.",
  "entries": [
   {
+   "id": "ours:in_tiffin",
+   "name": "in_tiffin",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_tiffin.js",
+   "tags": {
+    "kind": "lunch carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_kettle",
+   "name": "in_kettle",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_kettle.js",
+   "tags": {
+    "kind": "tea kettle",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_chai_rack",
+   "name": "in_chai_rack",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_chai_rack.js",
+   "tags": {
+    "kind": "tea glass carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_jhola",
+   "name": "in_jhola",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_jhola.js",
+   "tags": {
+    "kind": "cloth shoulder bag",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:key_ring",
+   "name": "key_ring",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/key_ring.js",
+   "tags": {
+    "kind": "keys",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cricket_bat",
+   "name": "cricket_bat",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/cricket_bat.js",
+   "tags": {
+    "kind": "cricket bat",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:tape_ball",
+   "name": "tape_ball",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/tape_ball.js",
+   "tags": {
+    "kind": "ball",
+    "power": "none",
+    "era": [
+     1970,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.2
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:barber_scissors",
+   "name": "barber_scissors",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/barber_scissors.js",
+   "tags": {
+    "kind": "scissors",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:barber_comb",
+   "name": "barber_comb",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/barber_comb.js",
+   "tags": {
+    "kind": "comb",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:steel_tongs",
+   "name": "steel_tongs",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/steel_tongs.js",
+   "tags": {
+    "kind": "tongs",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa",
+   "name": "samosa",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa.js",
+   "tags": {
+    "kind": "snack",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa_tongs",
+   "name": "samosa_tongs",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa_tongs.js",
+   "tags": {
+    "kind": "tongs with food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa_plate",
+   "name": "samosa_plate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa_plate.js",
+   "tags": {
+    "kind": "plate of food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:note_fold",
+   "name": "note_fold",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/note_fold.js",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:play_note",
+   "name": "play_note",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/play_note.js",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:shop_slate",
+   "name": "shop_slate",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/shop_slate.js",
+   "tags": {
+    "kind": "slate board",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:chalk_stick",
+   "name": "chalk_stick",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/chalk_stick.js",
+   "tags": {
+    "kind": "chalk",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:topi_cap",
+   "name": "topi_cap",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/topi_cap.js",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1920,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:farmer_hat",
+   "name": "farmer_hat",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/farmer_hat.js",
+   "tags": {
+    "kind": "hat",
+    "power": "none",
+    "era": [
+     1850,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:himachali_cap",
+   "name": "himachali_cap",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/himachali_cap.js",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours-helper:bazaar_bits",
+   "name": "bazaar_bits",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/bazaar_bits.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:cricket_bat_play",
+   "name": "cricket_bat_play",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/cricket_bat_play.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:in_bench",
+   "name": "in_bench",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/in_bench.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:in_hats",
+   "name": "in_hats",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/in_hats.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:cast_in",
    "name": "cast_in",
    "kind": "cast",
@@ -25,6 +421,24 @@
    "kind": "cast",
    "source": "ours",
    "path": "sz/ours/lib/hi/cast/in_auto.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_banian_uncle",
+   "name": "in_banian_uncle",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_banian_uncle.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_barber",
+   "name": "in_barber",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_barber.js",
    "uses": 0,
    "status": "ready"
   },
@@ -65,6 +479,60 @@
    "status": "ready"
   },
   {
+   "id": "ours:in_farmer",
+   "name": "in_farmer",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_farmer.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ghagra",
+   "name": "in_ghagra",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ghagra.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_halwai",
+   "name": "in_halwai",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_halwai.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_himachali",
+   "name": "in_himachali",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_himachali.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_hoodie_girl",
+   "name": "in_hoodie_girl",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_hoodie_girl.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_jugaadu",
+   "name": "in_jugaadu",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_jugaadu.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:in_kit",
    "name": "in_kit",
    "kind": "cast",
@@ -92,6 +560,15 @@
    "status": "ready"
   },
   {
+   "id": "ours:in_nightie_aunty",
+   "name": "in_nightie_aunty",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_nightie_aunty.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:in_police",
    "name": "in_police",
    "kind": "cast",
@@ -110,6 +587,24 @@
    "status": "ready"
   },
   {
+   "id": "ours:in_rider",
+   "name": "in_rider",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_rider.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_sabzi_didi",
+   "name": "in_sabzi_didi",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_sabzi_didi.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
    "id": "ours:in_saree",
    "name": "in_saree",
    "kind": "cast",
@@ -124,6 +619,15 @@
    "kind": "cast",
    "source": "ours",
    "path": "sz/ours/lib/hi/cast/in_sherwani.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_topi",
+   "name": "in_topi",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_topi.js",
    "uses": 0,
    "status": "ready"
   },

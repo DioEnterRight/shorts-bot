@@ -1,0 +1,83 @@
+name: Cast sheets
+
+# Pictures and checks of the Indian cast (sz/ours/cast) on free runners, so the owner's PC does not have to draw them all.
+# Runs only on a push to a wip/cast-sheets-* branch. sz/ours/tests/cast_sheets.txt holds one job per line: "<name> <command>[ && <command>]", run from the
+# repo root. The changed proof files and the small files in sz/ws/qc (not the raw stills) come back as one artifact per job. Stills only, drawn with software
+# WebGL as the daily films are. Read-only: no secrets, no video, no queue, no data/. At most 4 jobs of one push draw at the same time.
+on:
+  push:
+    branches: ["wip/cast-sheets-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cast-sheets-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          rows = [ln.split(None, 1) for ln in open("sz/ours/tests/cast_sheets.txt", encoding="utf-8") if ln.strip() and not ln.startswith("#")]
+          print("jobs=" + json.dumps([{"name": n, "run": c.strip()} for n, c in rows]))
+          PY
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    name: ${{ matrix.job.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          pip install -q -r requirements.txt pillow numpy
+          bash sz/ours/setup_ws.sh > setup.log 2>&1 || { tail -40 setup.log; exit 1; }
+      - name: Draw
+        env:
+          CMD: ${{ matrix.job.run }}
+        run: |
+          touch start.stamp
+          bash -c "$CMD" 2>&1 | tee draw.log
+          exit "${PIPESTATUS[0]}"
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p out
+          [ -f start.stamp ] && find sz/ours/lib/hi/cast/proof sz/ws/qc -type f -newer start.stamp -not -path '*/qc/ex-*' \( -name '*.jpg' -o -name '*.json' -o -name '*.md' \) -exec cp --parents {} out/ \;
+          cp draw.log out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: cast-${{ matrix.job.name }}
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7

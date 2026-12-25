@@ -1,0 +1,95 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a brand or letter on the cap, and the key trait is lost."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "24cfe5aa413cf97f",
+   "director_round": 5
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "04456551c75db9d1",
+   "director_round": 6
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lamp's base clips into the corner of the second crate. The crate's near edge cuts a notch out of the lamp's lower right, so the lamp sits partly inside the crate volume while it is still being set down."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "e4b7c3fc96282b05",
+   "director_round": 7
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "85043a32f1b4f981",
+   "director_round": 7
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "7fd5f010b2882764",
+   "director_round": 8
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
+    "finding: A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "7fd5f010b2882764",
+   "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "0e7e737853445a3a",
+   "director_round": 8
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "f00a352b6e48e78c",
+   "director_round": 9
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "f00a352b6e48e78c",
+   "director_round": 3
+  }
+ ]
+}

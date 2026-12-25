@@ -1,36 +1,50 @@
 {
  "id": "chai_rack",
  "stage": "mid",
- "round": 6,
- "sha": "b6641e645aeb2891",
+ "round": 7,
+ "sha": "ad7ba03f21dfc4de",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b72545c324459b0a",
-  "sight": "5254",
+  "film_sha": "47e558487c5e9318",
+  "sight": "1822",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads as an Indian tea-boy carrier: a grey wire frame with a curved bail and six glasses of milk tea in a 3x2 layout. The front, three-quarter and side views show nothing missing, floating or passing through another part, and no holes. The bail rises from both long sides and the glasses sit inside the base frame.",
-   "2": "Yes. At 1.4x the rack reads a little over real size in the fist, and the six glasses stay readable at phone size. The fist is not dwarfed and the rack is not oversized.",
-   "3": "Yes. In the strip (take 1.1 s, carry 2.1 s, set-down 3.0-3.7 s, let go 4.0 s) the right hand lifts the rack by the bail and carries it beside the body. The rack is put down on the crate top with the base resting on it. Nothing clips into the body or the crates. At 3.7 s the rack sits at the crate's back edge, which still reads as resting on it. Note only: the bail's top end runs into the fist's edge rather than visibly wrapping through it, so the grip is a little stylised."
+   "1": "Yes. It reads at once as a wire tea-boy carrier: a grey wire frame with a single arched bail and six clear glasses of milk tea in a 2x3 grid. The front, three-quarter and side views show no missing part, no floating part, no hole and no part passing through another. The glasses sit inside the wire grid and the bail is joined at both sides. The small orange tag at the side is not in the facts, so it is a note only.",
+   "2": "Yes. It is a little over real size, as the facts say (1.4x), and it reads clearly in the mitten fist. It stays readable at phone size in the strip, though the glasses are small. The carrier hangs under the fist at a believable height, with its base near knee level.",
+   "3": "Yes. In the strip the figure walks to the first crate, lifts the rack by the bail, carries it with a swinging arm, and sets it on the second crate. The fist stays on the bail the whole time, and the rack never passes through the legs or the crate. The legs pass behind the rack, which is correct for the camera side. At 2.8 s the rack is still just above the crate edge while being lowered. By 3.8 s it rests flat on the crate top."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
    "g03": "ok",
-   "g04": "ok"
+   "g04": "ok",
+   "g05": "ok"
   },
-  "findings": [],
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "A small orange tag or tie on the left side of the frame is not in the facts.",
+    "fix": "Optional. Keep it, or drop it if the facts stay strict."
+   },
+   {
+    "severity": "note",
+    "time": "3.9",
+    "what": "At 'let go' the fist is still on the bail. It reads as a release about to happen, not yet a release.",
+    "fix": "None needed. If the film cuts here, lift the hand off after 3.9 s."
+   }
+  ],
   "fixes": []
  },
  "files": [
   "rough_views.jpg",
   "mid_strip.jpg"
  ],
- "grips": 5,
+ "grips": 6,
  "history": [
   {
    "round": 1,
@@ -65,6 +79,12 @@
   {
    "round": 5,
    "sha": "b0a4ce11a717a199",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "b6641e645aeb2891",
    "verdict": "pass",
    "fixes": []
   }

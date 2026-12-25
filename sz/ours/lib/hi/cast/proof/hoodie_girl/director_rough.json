@@ -1,0 +1,118 @@
+{
+ "id": "hoodie_girl",
+ "stage": "rough",
+ "round": 5,
+ "sha": "b67a61a7ad459c2f",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Braid missing in the 3/4-back view",
+   "where": "cast/in_hoodie_girl.js, braid draw order and visibility for back-facing yaws",
+   "fix": "Show the braid in every back-facing yaw, on picture-left (her left shoulder), drawn in front of the back torso, and re-render rough_views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It reads as a view jump.",
+   "where": "rough_views 4th figure (3/4 back)",
+   "fix": "Draw the braid hanging on her left shoulder (picture-left from behind) in every back-facing yaw. Make it visible in the 3/4-back view and keep the same length and position."
+  }
+ ],
+ "answer": {
+  "film_sha": "eb525b8fa26e262f",
+  "sight": "4120",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly the same cast: same round head, thick ink outline, stick arms and legs, flat colour areas, and the same soft shadow. Differences a viewer could notice: (a) the heavy glossy hair mass and braid are far bigger and darker than any pack hair. (b) The hoodie body has a glossy gradient, and its outline looks thicker than the pack bodies'. (c) Her hands are bare skin-tone fists with yellow cuffs, where the pack hands are dark mitten-gloves. The cuffs sit close to the pack's coloured glove cuffs, so I'd call this taste. (d) The shoes are tall white blocks with orange X lacing, where the pack has small dark boots. The orange laces are not in the facts, so this is a note.",
+   "2": "Front and 3/4 front read at once as a college girl in a mustard hoodie. The pocket, white drawstrings, olive cargo trousers, steel bottle at her right hip and the braid over her left shoulder (picture-right from the front) are all clear. Side view: the braid sits behind the body and the bottle shows at the hip, so it still reads. Back: the hood lying on her back reads as a drape under the head. The BRAID is missing in the 3/4-back view (4th figure in rough_views). Only the ear and the hair fan show, and nothing hangs on picture-left. In the full back view (5th) it is back on picture-left. The facts call the braid the one strong trait, so it must not vanish. The bottle also does not show in the full back view, which is minor. Cargo flap pockets are barely visible at this size, a note.",
+   "3": "Nothing tears or floats. Two points. (1) In the 3/4-back view the braid is gone, which makes the hair jump between the two back views. (2) In the side walk phases (top row of rough_walk) the braid is hidden behind the torso, and the front-view braid ends at the hands. That is fine.",
+   "4": "Respectful: an ordinary college student of today, with no caricature, deity look, brand, lettering or emblem. The half-lidded eyes and lashes are cool, not mocking. Brown skin is kept. The small gold studs are right.",
+   "5": "Feet look planted in all eight, with no sliding or floating. The knees do not visibly bend forward: the legs are thin straight sticks that cross or angle, and it reads as a stick-figure walk like the pack's. The costume stays on the body in all eight. The hoodie, bottle and braid stay attached. The bottom (front-facing) row has both fists meeting low in front of the hem, which looks a bit stiff and clasped. It is not a grip on anything. The top-row shoes lose their laces and grey sole and look like plain white blobs. That is a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "rough_views 4th figure (3/4 back)",
+    "what": "The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It reads as a view jump.",
+    "fix": "Draw the braid hanging on her left shoulder (picture-left from behind) in every back-facing yaw. Make it visible in the 3/4-back view and keep the same length and position."
+   },
+   {
+    "severity": "note",
+    "time": "rough_walk top row, rough_views 5th",
+    "what": "The shoes in side walk phases lose their laces and grey sole, and the bottle is hidden in the full back view. The bottom-row hands cross low and look stiff.",
+    "fix": "Optional polish: keep the lace and sole detail at every yaw. The orange laces are not sourced in the facts, so keep them subtle or make them white."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Braid missing in the 3/4-back view",
+    "where": "cast/in_hoodie_girl.js, braid draw order and visibility for back-facing yaws",
+    "fix": "Show the braid in every back-facing yaw, on picture-left (her left shoulder), drawn in front of the back torso, and re-render rough_views."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It reads as a view jump.",
+    "where": "rough_views 4th figure (3/4 back)",
+    "fix": "Draw the braid hanging on her left shoulder (picture-left from behind) in every back-facing yaw. Make it visible in the 3/4-back view and keep the same length and position."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "2d68a123a607625e",
+   "verdict": "fix",
+   "fixes": [
+    "Forehead wedge",
+    "Hood lump, detached in back 3/4",
+    "Shoes read as boots",
+    "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
+    "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on h"
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "008a4c3eed16ce9c",
+   "verdict": "fix",
+   "fixes": [
+    "Hood hanging down, back view",
+    "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mout"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "4d342e5b2482d454",
+   "verdict": "fix",
+   "fixes": [
+    "Hood off-centre and crossing the outline in the back 3/4 view",
+    "Stray hood tip and brown thread at the upper-left back",
+    "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "4612edb667ff0ab8",
+   "verdict": "fix",
+   "fixes": [
+    "Bare skin patch on the back of the head",
+    "Detached near hand and stray blob",
+    "Tilted or overlapping sneakers",
+    "The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass.",
+    "The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached."
+   ]
+  }
+ ]
+}

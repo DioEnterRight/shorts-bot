@@ -1,0 +1,73 @@
+{
+ "id": "topi",
+ "stage": "rough",
+ "round": 3,
+ "sha": "e513b029a931b394",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8412d0b6a0762a5b",
+  "sight": "5056",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, same cast. It has the same round head, thick black outline, stick arms and legs, flat-shaded tapered torso, mitten-style fists with a cuff, and the same ankle-boot shoes and soft floor shadow. The differences are intended: brown skin, a white cap, and a green kurta with a placket and ribbed texture. The pack characters have no ears and no side slits. Topi shows ears only in the back views.",
+   "2": "Yes, from all three angles. The front and 3/4 views show the white topi, short grey hair at the temples, grey moustache, sage-green kurta with its button placket, dark trousers and tan shoes. The side view shows the cap, hair and moustache. The back view shows the cap over grey hair and a plain kurta back. Nothing is missing. In the back view the white strokes on the hair look a bit like a ribbed knit, and a strip of brown skin shows under the hair.",
+   "3": "No floating, tearing or outline crossing in any view. The cap sits cleanly on the head with a seam line in every view. The hair stays in the same place, and the kurta cuffs stay on the wrists. The only small jump is that ears appear in the back views and nowhere else.",
+   "4": "Yes. He reads as an ordinary older man of today. There is no caricature, no deity look, no lettering, no badge and no brand. The expression sheet is plain. The heavy-lidded face matches the pack's house face.",
+   "5": "Yes. The feet are planted on the shadow line in all eight phases, and the passing frames lift one foot cleanly. The legs are thin sticks like the pack's, so the knees bend only a little forward, but the bend reads in the passing frames (top 2 and 4, bottom 3). The kurta stays on the body in all eight, with the hem moving a little and the side slit showing. Both hands stay at the sides with the cuffs on."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back views",
+    "what": "The white strokes on the grey back hair read slightly like a ribbed knit cap. A brown skin crescent shows under the hair.",
+    "fix": "Optional: use fewer, shorter strokes and shrink the skin crescent. The pack's back hair is smoother."
+   },
+   {
+    "severity": "note",
+    "time": "back views",
+    "what": "Ears show in the back views only. The pack characters have no ears, and Topi has none in the front or side views.",
+    "fix": "Optional: hide the ears or draw them in every view."
+   },
+   {
+    "severity": "note",
+    "time": "walk, bottom row frame 1",
+    "what": "The left boot tilts a lot at toe-off.",
+    "fix": "Optional polish."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "113ef051ac4c3e6e",
+   "verdict": "fix",
+   "fixes": [
+    "Jagged hair edge at the nape",
+    "Kurta side-slit wedge and stray stroke",
+    "The kurta side slit draws as a solid black wedge at the hem, with a stray black stroke beside the near hand in the 3/4 front view. It reads as a hole or tear in a solid garment.",
+    "The hair edge at the nape is jagged and scalloped, so it reads as a torn mask or a rendering fault."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "26a85dafc25536bc",
+   "verdict": "fix",
+   "fixes": [
+    "Hair and moustache colour contradicts the facts (short grey hair, grey moustache)",
+    "The facts say short grey hair. It is drawn near-black charcoal with white strand lines, so it reads as black hair on an older man. The grey moustache also reads dark."
+   ]
+  }
+ ]
+}

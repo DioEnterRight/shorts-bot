@@ -1,34 +1,35 @@
 {
  "id": "tiffin",
  "stage": "mid",
- "round": 5,
- "sha": "b6641e645aeb2891",
+ "round": 6,
+ "sha": "ad7ba03f21dfc4de",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b1ff375774d6a9cd",
-  "sight": "6369",
+  "film_sha": "4a0b223660432ec6",
+  "sight": "6763",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads at once as an Indian three-tier steel tiffin. It has three stacked tiers with rim ridges, a shallow domed lid with a knob, side clamps at the lid line, two side rods running to a base frame, and an arched carrying bail. In the three rough views no part floats, passes through another or shows a hole. Note only: seen from above at 2.1 s the lid's white rim and grey centre can read as an open pot. That is polish and not blocking.",
-   "2": "Yes. The tiffin is about 2.3 fist-widths wide and about 2 fist-heights tall in the figure's hand. That reads as a little over real size and matches the 1.4x in the facts. The grey metal sits fine in the pack's warm light and outlines.",
-   "3": "Yes. The strip shows the take at 1.1 s from the box, the carry at 2.1 s with the tiffin hanging clear of the legs, the set-down at 3.0 to 3.7 s over the box top, and the let-go at 4.0 s with the base resting on the box. Nothing passes through the body or the crates. The bail hangs from the fist the way a person carries a bucket-style tiffin."
+   "1": "Yes. It reads at once as a three-tier round steel tiffin. It has a domed lid with a knob, three stacked tiers, side clamp bars with pivots, and a carrying bail. All three rough views (front, three-quarter, side) show no missing part, no floating part, no hole and no part passing through another. The bail pivots sit on the lid rim and the clamp bars run down to under the bottom tier. The lid is only gently domed, and the red and yellow dots on the lid are unsourced decoration (note only).",
+   "2": "Yes. At 1.4x it is a little over real size, about as tall as the forearm and hand together. The fist holds the bail top, so it reads as a held prop, not a giant one. The bail is the right length for the figure's hand height.",
+   "3": "Yes. In the mid strip the hand reaches down to the bail, lifts the tiffin, and swings it past the legs without touching the body. It lowers the tiffin onto the crate with the base flat on the top face, then lets go and the arm relaxes. Nothing passes through the body or the crate. At 3.8-3.9 s the base rests on the crate top and the bail feet end at crate level."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
    "g03": "ok",
-   "g04": "ok"
+   "g04": "ok",
+   "g05": "ok"
   },
   "findings": [
    {
     "severity": "note",
-    "time": "2.1 s",
-    "what": "Seen from above the lid's white rim and grey centre can read as an open top rather than a domed lid.",
-    "fix": "Optional: darken or tint the rim so the lid reads as closed. Do not block on this."
+    "time": "all",
+    "what": "The lid dome is shallow and the lid dots are unsourced decoration.",
+    "fix": "None needed. Optionally raise the dome a little."
    }
   ],
   "fixes": []
@@ -37,7 +38,7 @@
   "rough_views.jpg",
   "mid_strip.jpg"
  ],
- "grips": 5,
+ "grips": 6,
  "history": [
   {
    "round": 1,
@@ -66,6 +67,12 @@
   {
    "round": 4,
    "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "b6641e645aeb2891",
    "verdict": "pass",
    "fixes": []
   }

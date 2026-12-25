@@ -1,42 +1,42 @@
 {
  "id": "police",
  "stage": "rough",
- "round": 3,
- "sha": "169a14f785df6922",
+ "round": 4,
+ "sha": "587d85f3c35acb73",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "4f6802f1bb44d13c",
-  "sight": "7466",
+  "film_sha": "8c4c3e825a2833a4",
+  "sight": "2362",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. The head is a round ball, the outline is thick and black, the limbs are stick lines, the colour areas are flat with the same soft shading, and the mitten fists and boots match the pack. The cap is a wide flat disc, broader than the head. The pack's hats sit closer to the head. It is a deliberate police-cap shape, so I count it as a note, not a break.",
-   "2": "Readable as an Indian police officer from the front, the side and the back. The front shows the khaki cap with a round cockade, the moustache, the two flap pockets, the buttons, the belt with a brass buckle and the navy cord. The side shows the cord running over the shoulder and the belt. The back shows the khaki cap, the black hair and the belt. Two small gaps: the red-and-blue ribbon on the shoulder boards reads as blue only, and the blank name plate is a tiny dark bar on one side of the chest. Neither changes who it is.",
-   "3": "Nothing floats, tears or crosses the outline. In the back and side views the cap sits cleanly on the head. The black hair dome is heavy in the back view but stays attached. The navy cord stays on the shoulder in the front, 3/4 and side views.",
-   "4": "Respectful. An ordinary officer with a neat moustache, a bored or serious face and the same proportions as the rest of the cast. No caricature, no deity look, no brand, no lettering and no real emblem. The cockade is plain.",
-   "5": "Feet are planted on the ground shadow in all eight phases. The knees bend forward and the legs cross naturally mid-stride. The costume stays on the body in every phase: the cap, cord, pockets and belt do not drift. In the top-left phase the far hand peeks out at the lower back edge of the torso, and the thin near-arm leaves a gap before the fist in the top-left and top-third phases. Both are small."
+   "1": "Yes, it is the same cast. The round head, thick dark ink outline, stick arms and legs, flat colour with a soft gradient, mitten hands with a tinted cuff, and lace-up brown boots all match the pack figures. It also sits well beside the green commander in the side-by-side. The hooded-lid, flat-mouth face is the pack's deadpan. The torso is a rounded capsule like theirs. The only difference is the cap: its top disc is wide and flat, and it reads a little like a plate. It is still in the family, since the commander's cap is also wide-brimmed.",
+   "2": "Yes, it reads as a police officer from all three views. Front: peaked cap with a black band and round cockade, black moustache, two flap pockets, brass buttons, belt with brass buckle, and the navy cord on the shoulder. Side: the cap peak, cockade, moustache, cord and boots are readable. Back: black hair under the cap, khaki coat, brown belt, boots. The red part of the red-and-blue shoulder ribbon is not visible in any view. The blue reads clearly, but the red is missing or too small to see. The blank name plate shows on the front view only.",
+   "3": "Nothing floats, tears or crosses the outline. The cap sits on the head in every view and in the walk. The cord stays on the shoulder and chest in front, side and back, and its tail peeks past the shoulder at the back. The back cap has no black band, which matches a band that wraps only the front of the cap. This is a note and not a fault. In the walk the arm line crosses over the torso in the side views, the same way the pack figures draw it.",
+   "4": "Yes, it is respectful. It is an ordinary officer of today with a neat moustache, brown skin and a calm face. There is no caricature, no deity look and no brand. There is no lettering, and the cockade is a plain silver ring with no state emblem. The name plate is blank. The expression sheet is neutral, with some comedic faces that stay in the pack's style.",
+   "5": "Yes. In all eight phases the boots touch the ground line, and the knees bend forward or sideways without hyperextending. The coat, cap and cord stay on the body. In the side phases (top row) the leading fist swings out on a long thin arm. It stays attached to the arm and looks fine. In the near-front phases (bottom row) the legs cross naturally. No costume piece slides or jumps between phases."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "walk phase 1 (top-left)",
-    "what": "The far hand peeks out at the lower back corner of the torso. The thin near-arm also looks slightly detached from its fist in phases 1 and 3.",
-    "fix": "Optional: keep the far hand hidden behind the torso, and shorten the forearm line so the fist sits on its end."
+    "time": "views / walk",
+    "what": "The red half of the 'red and blue ribbon' on the shoulder board is not visible. Only blue reads.",
+    "fix": "Optional: add a thin red stripe to the shoulder-board ribbon so it matches the facts."
    },
    {
     "severity": "note",
-    "time": "front and 3/4 views",
-    "what": "The red half of the shoulder-board ribbon and the name plate barely read at phone size. The facts source both.",
-    "fix": "Optional: make the red stripe wider, and make the name plate a bit larger or lighter."
+    "time": "views, back",
+    "what": "The cap has no black band on the back view. It shows only on the front and side.",
+    "fix": "Optional: wrap the band around the full cap, if the pack's commander cap does the same."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The cap disc is wider than the pack's hats.",
-    "fix": "Optional: narrow the cap a few percent if it clashes next to the pack cast."
+    "time": "walk, top row",
+    "what": "The swinging arm is very thin and long next to the torso.",
+    "fix": "None needed. It matches the pack's stick-limb style."
    }
   ],
   "fixes": []
@@ -58,6 +58,12 @@
   {
    "round": 2,
    "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "169a14f785df6922",
    "verdict": "pass",
    "fixes": []
   }

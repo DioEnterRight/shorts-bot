@@ -1,0 +1,43 @@
+{
+ "id": "nightie_aunty",
+ "stage": "final",
+ "round": 1,
+ "sha": "02bc04335453d5f6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8047e8fbd58601f5",
+  "sight": "7393",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, ours matches the pack and is richer. The line weight and the black outline are the same. The colour is stronger (magenta floral print, green dupatta, yellow pencil). The detail is better: the bindi, studs, keys, yoke dots and the frilled hem. The pencil in the bun is a clear trait and gives her charm. Nothing is weaker. Small notes: the shoes read as brown ankle boots more than slip-ons, and the print could pass for a day dress. The yoke, frill and long hem still say nightie.",
+   "2": "Yes. On the phone strip the bun with the yellow pencil, the bindi, the heavy-lidded smirk, the green dupatta and the floral dress all read at once. The dupatta and the keys at the waist are small but readable.",
+   "3": "No blocking fault. The mid-step frame (middle) has soft shoes and a soft leg, which is allowed. The yellow curtains, the fridge and the chair behind her show no see-through areas on the figure. The hand sits on the churn handle in the left and right frames. The middle frame shows the same hand-and-handle contact. The pencil is mostly hidden behind the bun in the left frame, but that is just the head angle. The dupatta shows on the picture-left in both the front and the back views. That is taste, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side-by-side, front/back",
+    "what": "The dupatta sits on the picture-left shoulder in the front view. The brief says her left shoulder, which is picture-right from the front. Only from behind is it picture-left.",
+    "fix": "Optional: check which shoulder is meant. If it is her left, mirror the sash in the front view."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The shoes read as brown ankle boots, not slip-ons. The brief calls for brown slip-on shoes.",
+    "fix": "Optional: lower the shoe collar."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

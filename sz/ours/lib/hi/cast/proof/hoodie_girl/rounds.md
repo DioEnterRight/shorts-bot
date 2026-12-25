@@ -1,0 +1,18 @@
+# hoodie_girl: rounds (rough stage only; no judge was run on this character)
+
+Cheap turnaround stills first: 1. A missing import broke the render. 2. Back of the head one dark disc: parting and strands drawn to the braid. 3. Hood a disc over the head, then a
+pointed kerchief: a rounded pouch with its opening.
+
+Full sheets, round 1 (lint 10 rows ok): 1. One walk phase drew the hood over her arm (jumped between frames): fixed threshold. 2. The braid was on the far side in the side view and walk:
+moved to her right shoulder, bottle to her left hip. 3. From the side the hood read as a plain yellow ball: opening line added.
+
+24 December, judge r1: the hood stood off her back like a bent arm: a flat pouch at the collar now; the loose wisp on the forehead is gone; the rig draws one shoe shape, so the facts say laced sneakers with a grey sole.
+
+25 December, judge r2: the hood read as an open bowl wider than the shoulders: a closed folded pouch inside the outline now, its mouth a dark fold.
+
+25 December, judge r3: the hood sat off-centre and jumped between views, with a stray thread: it is painted on her back now and turns with her.
+
+25 December, judge r4: skin showed under the back hair, the walking fist lost its arm, the lifted shoe stood toe-up: hair to the nape, a calmer walk (`amp` .6).
+
+25 December, judge r5 (fix, the last round allowed): the braid lies on the front of her left shoulder, so the 3/4 view from behind does not show it. The five rounds are used: NOT ACCEPTED.
+She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start behind the ear and hang past the outline in every view from behind.

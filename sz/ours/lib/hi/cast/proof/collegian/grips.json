@@ -2,7 +2,7 @@
  "who": "collegian",
  "prop": "br_handlamp",
  "prop_module": "sz/ours/props/br_handlamp.js",
- "prop_sha": "22fb6330c8f00dd9",
+ "prop_sha": "47dabe4228875ae2",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"
@@ -16,29 +16,36 @@
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/collegian/grips/g01_t2.10.jpg",
-   "t": 2.1,
+   "file": "sz/ours/cast/proof/collegian/grips/g01_t1.60.jpg",
+   "t": 1.6,
    "prop": "handlamp",
    "moment": "carry",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/collegian/grips/g02_t3.10.jpg",
-   "t": 3.1,
+   "file": "sz/ours/cast/proof/collegian/grips/g02_t2.00.jpg",
+   "t": 2.0,
    "prop": "handlamp",
    "moment": "set down",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/collegian/grips/g03_t3.70.jpg",
-   "t": 3.7,
+   "file": "sz/ours/cast/proof/collegian/grips/g03_t2.80.jpg",
+   "t": 2.8,
    "prop": "handlamp",
    "moment": "set down",
    "hands": "collegian R"
   },
   {
-   "file": "sz/ours/cast/proof/collegian/grips/g04_t4.00.jpg",
-   "t": 4.0,
+   "file": "sz/ours/cast/proof/collegian/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "collegian R"
+  },
+  {
+   "file": "sz/ours/cast/proof/collegian/grips/g05_t3.90.jpg",
+   "t": 3.9,
    "prop": "handlamp",
    "moment": "let go",
    "hands": "collegian R"

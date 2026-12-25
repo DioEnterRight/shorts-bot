@@ -1,0 +1,49 @@
+{
+ "id": "banian_uncle",
+ "stage": "mid",
+ "round": 1,
+ "sha": "5ba6f0db4b943dbe",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d47b8ec0a667d256",
+  "sight": "1749",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face keeps its almond skin, pink cheeks, grey stubble, heavy-lidded eyes and the glasses pushed up on the forehead. The grey hair, white ribbed vest, green towel with both ends on the chest, and blue check lungi all hold against the cream wall and fridge because the black outline stays closed. The lungi's fold reads in the front views and the knot shows at 0 s and in the last frame. The brown shoes stand out against the teal and white tiles. Nothing is lost. The lamp is the shared test prop.",
+   "2": "Yes. In the 4 fps strip the right hand reaches down to the lamp at about 1.1 s. It lifts the lamp off the left box and carries it with a straight arm, at knee height and clear of the floor (g01 at 1.6 s). He then lowers it onto the right box (g02 and g03 at 2.0 and 2.8 s) and lets go at about 3.9 s. The lamp does not slide, pop or pass through his body or legs. The free hand stays at his side and ends in a happy wave. In g03 at 2.8 s the lamp is still in the air and its base slightly overhangs the box's back edge. It is lowering, so I read that as motion and not a fault.",
+   "3": "Yes. The towel ends stay on his chest through the walk, the carry and the set-down. The hair stays on the head, and the glasses stay on the forehead in every frame. Nothing detaches or floats."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The mitten fist sits on the lamp's handle apex over the cap, with the handle arch flanking it. This reads as a hang-by-the-handle grip with no clipping and no gap.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0-1 s",
+    "what": "The towel reads as a scarf at phone size. It is the intended strong trait and matches the facts.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

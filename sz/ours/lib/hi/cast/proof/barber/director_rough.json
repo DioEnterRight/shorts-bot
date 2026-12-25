@@ -1,0 +1,46 @@
+{
+ "id": "barber",
+ "stage": "rough",
+ "round": 1,
+ "sha": "338c2dd46e243747",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f190dd217dc5a1d3",
+  "sight": "4432",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, same cast. The head is a round ball with a thick black outline. The limbs are black stick arms and thin legs. The colour areas are flat with the pack's soft rim light. He has the pack's heavy half-lidded eyes, drawn hands with a cuff, and laced boots. Differences are small and match the facts: almond skin, hands left bare with a white cuff (like the grandmother's lilac cuffs), brown legs where most of the pack has black, and a finely pinstriped shirt (the pack's navy coat has a similar texture). The torso is a little straighter-sided than the pack's tapered bodies. Nothing breaks the family look.",
+   "2": "Yes. Front: the handlebar moustache with curled tips standing out past the cheeks is the first thing you read. After it come the henna hair with grey at both temples, the plum bib apron over a pale green shirt, and the tan pocket holding a cream comb and steel scissors. Side: the apron covers only the front half, the green shirt shows behind it, and the moustache tip curls out in profile. Back: crossed pink straps and a bow on the green shirt, and the plum shows only at the hem. Dark brown trousers show only as the brown legs and a sliver under the hem. That is acceptable, because the legs are the trousers.",
+   "3": "No tears or crossing of the outline in any view. The apron stays flush on the torso in the front, 3/4, side and back views. The straps and bow are consistent between the back views. The moustache tips and the hair sit inside the head outline in every view without a seam. Two small things: the grey temple strands look like faint white scratches in the 3/4 view, and from behind the grey marks beside the ears look like stray squiggles (they could be read as letters). The bare nape under the hair is a plausible barber's neckline. Both are polish only.",
+   "4": "Respectful. He is an ordinary working barber uncle of today. The moustache is a strong trait but not a caricature. There is no deity look, no brand, no lettering and no real emblem. The sleepy, calm face reads as friendly. The emotion faces (surprise, worry, laugh, anger) keep the same moustache and outline and stay on model.",
+   "5": "Yes. In the 8 walk phases the feet are planted on the ground line and lift only on the passing frames. The legs cross cleanly at the passing poses and bend slightly forward at the knee. The arms swing opposite to the legs. The apron, straps, pocket and shirt hem stay on the body in every phase, with no drift or tearing. In top frames 1 and 3 the far hand peeks out at the hem, which is acceptable."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The grey strands beside the ears at the back of the head read as small stray squiggles, not hair.",
+    "fix": "Optional: make them thinner and place them clearly on the hair at the temples or ears."
+   },
+   {
+    "severity": "note",
+    "time": "walk, side",
+    "what": "The knee bend in profile is subtle, because the stick legs are almost straight.",
+    "fix": "Optional: add a little more forward knee bend on the passing frames."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

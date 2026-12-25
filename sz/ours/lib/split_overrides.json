@@ -10,5 +10,9 @@
  "kit-place:park": {
   "lang": "en",
   "reason": "not an Indian place by itself; the Hindi library gets its own new ones in 1g4 (nothing is shared)"
+ },
+ "ours-helper:cricket_bat_play": {
+  "lang": "hi",
+  "reason": "the film of the Indian cricket bat (cast 1g4a): only its proof page loads it"
  }
 }

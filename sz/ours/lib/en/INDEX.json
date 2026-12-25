@@ -188,7 +188,6 @@
     "region": "generic",
     "scale": 1.0
    },
-   "uses": 0,
    "status": "to rebuild"
   },
   {
@@ -644,7 +643,6 @@
     "region": "UK",
     "scale": 1.0
    },
-   "uses": 2,
    "status": "ready"
   },
   {
@@ -663,7 +661,6 @@
     "region": "UK",
     "scale": 1.3
    },
-   "uses": 0,
    "status": "ready"
   },
   {
@@ -682,7 +679,6 @@
     "region": "UK",
     "scale": 1.3
    },
-   "uses": 1,
    "status": "ready"
   },
   {
@@ -2663,6 +2659,1925 @@
    "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
    "uses": 0,
    "status": "ready"
+  },
+  {
+   "id": "ours:corner_grocery",
+   "name": "corner_grocery",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/corner_grocery.js",
+   "tags": {
+    "kind": "grocery store",
+    "power": "none",
+    "era": [
+     1930,
+     1942
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "grocery_inside",
+    "grocery_front"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cash_register",
+   "name": "cash_register",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/cash_register.js",
+   "tags": {
+    "kind": "cash register",
+    "power": "hand crank",
+    "era": [
+     1905,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:coffee_mill",
+   "name": "coffee_mill",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/coffee_mill.js",
+   "tags": {
+    "kind": "coffee mill",
+    "power": "hand crank",
+    "era": [
+     1890,
+     1950
+    ],
+    "region": "US, UK",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:counter_scale",
+   "name": "counter_scale",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/counter_scale.js",
+   "tags": {
+    "kind": "counter scale",
+    "power": "weights and levers",
+    "era": [
+     1925,
+     1960
+    ],
+    "region": "US, UK",
+    "scale": 1.0
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_candy_jar_red",
+   "name": "grocery_candy_jar_red",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_candy_jar_red.js",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_candy_jar_green",
+   "name": "grocery_candy_jar_green",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_candy_jar_green.js",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_candy_jar_yellow",
+   "name": "grocery_candy_jar_yellow",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_candy_jar_yellow.js",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_candy_jar_mixed",
+   "name": "grocery_candy_jar_mixed",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_candy_jar_mixed.js",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_oil_can_red",
+   "name": "grocery_oil_can_red",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_oil_can_red.js",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_oil_can_green",
+   "name": "grocery_oil_can_green",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_oil_can_green.js",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_apple",
+   "name": "grocery_apple",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_apple.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_orange",
+   "name": "grocery_orange",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_orange.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_lemon",
+   "name": "grocery_lemon",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_lemon.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_pepper",
+   "name": "grocery_pepper",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_pepper.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_potato",
+   "name": "grocery_potato",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_potato.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_onion",
+   "name": "grocery_onion",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_onion.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_pear",
+   "name": "grocery_pear",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_pear.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_cabbage",
+   "name": "grocery_cabbage",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_cabbage.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_apples",
+   "name": "grocery_crate_of_apples",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_apples.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_oranges",
+   "name": "grocery_crate_of_oranges",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_oranges.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_lemons",
+   "name": "grocery_crate_of_lemons",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_lemons.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_peppers",
+   "name": "grocery_crate_of_peppers",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_peppers.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_potatoes",
+   "name": "grocery_crate_of_potatoes",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_potatoes.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_onions",
+   "name": "grocery_crate_of_onions",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_onions.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_pears",
+   "name": "grocery_crate_of_pears",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_pears.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_cabbages",
+   "name": "grocery_crate_of_cabbages",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_cabbages.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_milk_bottle",
+   "name": "grocery_milk_bottle",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_milk_bottle.js",
+   "tags": {
+    "kind": "bottle",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_flour_sack",
+   "name": "grocery_flour_sack",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_flour_sack.js",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_flour_sacks_on_pallet",
+   "name": "grocery_flour_sacks_on_pallet",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_flour_sacks_on_pallet.js",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_pallet",
+   "name": "grocery_pallet",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_pallet.js",
+   "tags": {
+    "kind": "pallet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_wooden_crate",
+   "name": "grocery_wooden_crate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_wooden_crate.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_carton",
+   "name": "grocery_carton",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_carton.js",
+   "tags": {
+    "kind": "carton",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_crate_of_herbs",
+   "name": "grocery_crate_of_herbs",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_crate_of_herbs.js",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_trailing_plant",
+   "name": "grocery_trailing_plant",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_trailing_plant.js",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_bush",
+   "name": "grocery_bush",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_bush.js",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_shelf_bracket",
+   "name": "grocery_shelf_bracket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_shelf_bracket.js",
+   "tags": {
+    "kind": "bracket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_broom",
+   "name": "grocery_broom",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_broom.js",
+   "tags": {
+    "kind": "broom",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_basket",
+   "name": "grocery_basket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_basket.js",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_basket_of_lemons",
+   "name": "grocery_basket_of_lemons",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_basket_of_lemons.js",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_front_door",
+   "name": "grocery_front_door",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_front_door.js",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_rear_door",
+   "name": "grocery_rear_door",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_rear_door.js",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_stock_room_door",
+   "name": "grocery_stock_room_door",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_stock_room_door.js",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_shop_window",
+   "name": "grocery_shop_window",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_shop_window.js",
+   "tags": {
+    "kind": "window",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_shop_sign",
+   "name": "grocery_shop_sign",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_shop_sign.js",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_awning",
+   "name": "grocery_awning",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_awning.js",
+   "tags": {
+    "kind": "awning",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_a_board",
+   "name": "grocery_a_board",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_a_board.js",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_stone_planter",
+   "name": "grocery_stone_planter",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_stone_planter.js",
+   "tags": {
+    "kind": "planter",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_plant_crate",
+   "name": "grocery_plant_crate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_plant_crate.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_fruit_box",
+   "name": "grocery_fruit_box",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_fruit_box.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_roof_vent",
+   "name": "grocery_roof_vent",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_roof_vent.js",
+   "tags": {
+    "kind": "vent",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_service_counter",
+   "name": "grocery_service_counter",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_service_counter.js",
+   "tags": {
+    "kind": "counter",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_wall_shelves",
+   "name": "grocery_wall_shelves",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_wall_shelves.js",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_refrigerator",
+   "name": "grocery_refrigerator",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_refrigerator.js",
+   "tags": {
+    "kind": "refrigerator",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_gondola",
+   "name": "grocery_gondola",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_gondola.js",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_rolling_ladder",
+   "name": "grocery_rolling_ladder",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_rolling_ladder.js",
+   "tags": {
+    "kind": "ladder",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_hanging_lamp",
+   "name": "grocery_hanging_lamp",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_hanging_lamp.js",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_stock_lamp",
+   "name": "grocery_stock_lamp",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_stock_lamp.js",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_price_board",
+   "name": "grocery_price_board",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_price_board.js",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_dairy_sign",
+   "name": "grocery_dairy_sign",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_dairy_sign.js",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_paper_roll",
+   "name": "grocery_paper_roll",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_paper_roll.js",
+   "tags": {
+    "kind": "counter tool",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_plant_shelf",
+   "name": "grocery_plant_shelf",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_plant_shelf.js",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_wall_rack",
+   "name": "grocery_wall_rack",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_wall_rack.js",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_stock_rack",
+   "name": "grocery_stock_rack",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_stock_rack.js",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_barrel",
+   "name": "grocery_barrel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_barrel.js",
+   "tags": {
+    "kind": "barrel",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_hand_truck",
+   "name": "grocery_hand_truck",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_hand_truck.js",
+   "tags": {
+    "kind": "hand truck",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_cheese_wheel",
+   "name": "grocery_cheese_wheel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_cheese_wheel.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_butter_packs",
+   "name": "grocery_butter_packs",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_butter_packs.js",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_paper_bags",
+   "name": "grocery_paper_bags",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_paper_bags.js",
+   "tags": {
+    "kind": "paper bags",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_ceiling_panel",
+   "name": "grocery_tin_ceiling_panel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_ceiling_panel.js",
+   "tags": {
+    "kind": "ceiling",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_tomatoes",
+   "name": "grocery_tin_of_tomatoes",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_tomatoes.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_peas",
+   "name": "grocery_tin_of_peas",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_peas.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_corn",
+   "name": "grocery_tin_of_corn",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_corn.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_peaches",
+   "name": "grocery_tin_of_peaches",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_peaches.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_beans",
+   "name": "grocery_tin_of_beans",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_beans.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_soup",
+   "name": "grocery_tin_of_soup",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_soup.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_salmon",
+   "name": "grocery_tin_of_salmon",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_salmon.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_milk",
+   "name": "grocery_tin_of_milk",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_milk.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_pears",
+   "name": "grocery_tin_of_pears",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_pears.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_cherries",
+   "name": "grocery_tin_of_cherries",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_cherries.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_coffee",
+   "name": "grocery_tin_of_coffee",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_coffee.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_cocoa",
+   "name": "grocery_tin_of_cocoa",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_cocoa.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_syrup",
+   "name": "grocery_tin_of_syrup",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_syrup.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_spinach",
+   "name": "grocery_tin_of_spinach",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_spinach.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_powder",
+   "name": "grocery_tin_of_powder",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_powder.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_tin_of_lard",
+   "name": "grocery_tin_of_lard",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_tin_of_lard.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_oats",
+   "name": "grocery_packet_of_oats",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_oats.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_flakes",
+   "name": "grocery_packet_of_flakes",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_flakes.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_soda",
+   "name": "grocery_packet_of_soda",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_soda.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_tea",
+   "name": "grocery_packet_of_tea",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_tea.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_soap",
+   "name": "grocery_packet_of_soap",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_soap.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_crackers",
+   "name": "grocery_packet_of_crackers",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_crackers.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_sugar",
+   "name": "grocery_packet_of_sugar",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_sugar.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_rice",
+   "name": "grocery_packet_of_rice",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_rice.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_salt",
+   "name": "grocery_packet_of_salt",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_salt.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_starch",
+   "name": "grocery_packet_of_starch",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_starch.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_macaroni",
+   "name": "grocery_packet_of_macaroni",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_macaroni.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_raisins",
+   "name": "grocery_packet_of_raisins",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_raisins.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_pancake",
+   "name": "grocery_packet_of_pancake",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_pancake.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_matches",
+   "name": "grocery_packet_of_matches",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_matches.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_jelly",
+   "name": "grocery_packet_of_jelly",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_jelly.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:grocery_packet_of_coffeebag",
+   "name": "grocery_packet_of_coffeebag",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/grocery_packet_of_coffeebag.js",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "status": "to rebuild"
   }
  ]
 }

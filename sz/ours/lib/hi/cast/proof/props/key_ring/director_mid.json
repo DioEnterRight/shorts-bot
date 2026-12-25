@@ -1,0 +1,56 @@
+{
+ "id": "key_ring",
+ "stage": "mid",
+ "round": 2,
+ "sha": "4880637983f8b2f2",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ad2443bed55258b7",
+  "sight": "2103",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a bunch of old keys on a steel ring. The views show five keys, each a different make: a gold key, a dark skeleton key with a round bow, a second dark key behind it, a silver trefoil-bow key on the right and a silver key at the back left. A plain gold oval tag has no lettering. The ring is closed and steel-grey. Nothing floats, passes through another part or shows a hole. The keys are clustered at the bottom of the ring and hang straight down under the hand in every grip crop.",
+   "2": "Yes. The bunch is about palm-to-fingertip size in the collegian's hand. That is slightly over real size, which matches the 1.5x build. It stays readable at phone size in the 3x3 strip.",
+   "3": "Mostly yes. The ring is taken at 1.1 s, carried hanging at hip height, lowered at 2.0-2.8 s, and the dangling keys touch the box top at 3.8 s. Nothing clips into the box or the body. The key tips only meet the box top as a set-down contact. The ring stays hooked on the fist through 3.9 s, so the fist is the carrying hand and the 'let go' frame still shows it holding. Taste only: the fist sits inside the ring like a hooked finger, not closed round the top of it."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.9 s",
+    "what": "At 'let go' the fist is still inside the ring and the keys already rest on the box. It reads as a hold, not a release.",
+    "fix": "Optional: open the hand and lift it away after the set-down."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The fist threads through the ring like a finger hook, not closing round its top as the facts say. It sits on the ring cleanly, with no clip and no gap.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ffee029c96304081",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
