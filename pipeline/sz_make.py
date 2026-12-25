@@ -130,7 +130,8 @@ Write thumb.json: {{"t": <second of a clean frame>, "hero": [x, y, w, h], "prop"
 
 
 def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | None = None) -> str:
-    out = [brief, f"TASK: you work on ONE film, in the folder episodes/{ep.name} (you stand in the workspace; change nothing outside that folder). Read lines.json, timeline.json and design.md there first.",
+    out = [brief, f"TASK: you work on ONE film, in the folder episodes/{ep.name} (you stand in the workspace; change nothing outside that folder). Read lines.json, timeline.json and design.md there first. The words, "
+           "facts and timing are approved: never change them (in lines.json you may only add to shows and models).",
            PICTURE[step].format(slug=ep.name), "FACTS OF THE STORY (nothing else is a fact):\n- " + "\n- ".join(story["facts"])]
     if fixes:
         out.append("FIX EXACTLY THESE, keep the rest:\n" + "\n".join("- " + (f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)) for f in fixes))
@@ -209,6 +210,12 @@ def named(res: dict) -> str:
     return "; ".join(str(f.get("what", f) if isinstance(f, dict) else f) for f in (res.get("fixes") or [])[:4]) or str(res.get("verdict"))
 
 
+def told(ep: Path) -> list:
+    """What the script step and the voice settled. The picture maker may add to lines.json (what a line shows, the models), never change this."""
+    j, tl = (json.loads(p.read_text(encoding="utf-8")) if p.exists() else {} for p in (ep / "lines.json", ep / "timeline.json"))
+    return [[(x.get("id"), x.get("text")) for x in j.get("lines", [])], *(j.get(k) for k in ("lang", "facts", "sources", "plant", "twist", "payoff")), tl]
+
+
 class Film:
     def __init__(self, ep: Path, story: dict, primary=None, claude=words, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None):
         self.ep, self.story, self.claude, self.free, self.pictures, self.run = Path(ep), story, claude, free, pictures, run
@@ -234,7 +241,10 @@ class Film:
         if step == "look":
             self.do["workspace"](ep)
         brief = brief or director.step_brief(step, self.lang, True, director.needs_of(ep), seed=ep.name, niche=self.story["niche"], plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+        said = told(ep)
         self.pictures(ep, picture_task(ep, step, self.story, brief, fixes))
+        if told(ep) != said:
+            raise Stopped("the picture maker changed the approved words, their facts or their timing")
         if step == "look":
             self.do["style_target"](ep)
         return "claude"

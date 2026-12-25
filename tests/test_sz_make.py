@@ -167,6 +167,16 @@ def test_a_picture_maker_that_leaves_its_folder_is_stopped(tmp_path, monkeypatch
         sz_make.draw(tmp_path, "x")
 
 
+def test_a_picture_maker_that_changes_the_words_is_stopped(tmp_path, monkeypatch):
+    s = Studio(tmp_path, monkeypatch)
+
+    def sly(ep, prompt):
+        (ep / "lines.json").write_text((ep / "lines.json").read_text(encoding="utf-8").replace("opened one door", "opened every door"), encoding="utf-8")
+
+    out = s.make(pictures=sly)
+    assert out["stopped_at"] == "look" and "approved words" in out["why"]
+
+
 def test_a_test_film_writes_its_own_memory(tmp_path, monkeypatch):
     for name in ("LOOK", "VARIETY", "SOUND"):
         monkeypatch.setenv(f"SZ_{name}_HISTORY", str(tmp_path / f"channel_{name}.json"))
