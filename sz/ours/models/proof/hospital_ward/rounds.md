@@ -18,3 +18,8 @@ Round 3. door moved to the right wall for the film, furnished: beds, lockers, ta
 
 ## r3
 - defects: none that a film picture shows. Weak, left: the window's picture of trees is a soft sheet (no depth if the camera walks along it); the curtains hang in even folds; the corridor is bare.
+
+Rough stage of the film (26 December): the director refused the curtains: jagged hems (the folds were cut too coarsely), and an open window leaf stood right before the gathered curtain, so that one seemed to pass through the other. Repaired: finer folds, a level heavy hem, the curtains hang 18 cm clear of the open leaves; bed number 8 no longer hides behind one. The meadow was the wrong place too (open sun through the wall behind the camera, grass through the floor): the ward now stands in a courtyard with indoor light (tests/lib_test/sets/courtyard.js).
+
+## r4
+- defects: none new; the curtains hang level and clear of the leaves. Left: the trees outside are a soft picture, the corridor is bare.

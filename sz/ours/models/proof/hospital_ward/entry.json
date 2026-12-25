@@ -55,11 +55,11 @@
  ],
  "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
  "film": {
-  "set": "meadow",
+  "set": "courtyard",
   "at": [
-   300,
    0,
-   70
+   0,
+   0
   ],
   "yaw": 0,
   "beside": {
