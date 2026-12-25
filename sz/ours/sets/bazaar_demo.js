@@ -1,23 +1,35 @@
 // sets/bazaar_demo.js (Cons & Coins): views and proofs of sets/bazaar.js.   ?m=sets/bazaar_demo, t = view number
 // Views (t): 0 street from above · 1 street at eye height · 2 cart side · 3 pavement to the shop · 4 inside, to the window · 5 inside, looking out · 6 shop sign close · 7 roofs and tower
 //   10…21 = the camera on point 0…11 of the flight, looking along it (inside: to the window)
-// ?sky=evening (default, sky preset city_evening) | day (city_day) · ?lamps= ?windows= 0…1 (default evening 1 / 1, day 0 / 0) · ?origin=x,y,z moves the set (proof that nothing depends on the world origin)
+// ?parts=1: every model of the set alone (PARTS), 24 on a picture, t = page 0…4; each one is scaled to its field here, the text gives its name and real width × height × depth
+// ?sky=evening (default, sky preset city_evening) | day (city_day) · ?lamps= ?windows= 0…1 (default evening 1 / 1, day .35 / 0) · ?origin=x,y,z moves the set (proof that nothing depends on the world origin)
 // ?hemi=0 takes away the demo's weak sky fill
 // window.BZ.prove() → { straight, curve, ok }: the smallest distance from the flight to any triangle of the set (needs node_modules/three-mesh-bvh). Every 5 cm on the straight lines and on the
 //   centripetal Catmull-Rom curve through the points; instances are tested one by one; the sway of the cloth (at most .11 m) is taken off the distance.
 import * as THREE from 'three';
-import { build } from './bazaar.js';
+import { build, PARTS } from './bazaar.js';
 
 const VIEWS = [
   { c: [-31, 15.5, -.6, -4, 2.2, .3, 58], sh: [-8, 0, 34] }, { c: [-9.5, 1.65, .5, 12, 2.9, .1, 60], sh: [8, 0, 28] }, { c: [-1.0, 1.55, .1, 5.0, 1.75, -3.0, 58], sh: [6, 0, 24] },
   { c: [3.4, 1.7, 1.0, 8.6, 2.1, 6.6, 62], sh: [8, 4, 20] }, { c: [8.3, 2.0, 6.5, 8.3, 1.95, 10.4, 66], sh: [8, 6, 16] }, { c: [9.0, 1.95, 9.5, 6.9, 1.75, 3.0, 66], sh: [6, 2, 20] },
   { c: [6.6, 1.9, 1.9, 8.6, 3.55, 6, 52], sh: [8, 4, 16] }, { c: [12, 9.5, 1.5, 42, 7.0, -1, 50], sh: [30, 0, 36] }];
 
+async function parts(ctx) {
+  const SK = await import('../world/skies.js'), sky = await SK.build(ctx, { preset: 'city_day' }), st = sky.stateOf('city_day'); sky.bake('city_day'); ctx.setState(st, false, true); sky.set('city_day'); ctx.sun.position.set(-20, 34, 60); ctx.sun.target.position.set(0, 0, 0); ctx.scene.add(new THREE.HemisphereLight('#dfe6ff', '#a08a70', 1.2));
+  const names = Object.keys(PARTS), C = 4, R = 6, W = 3, H = 3.5, pages = [];
+  for (let p = 0; p * C * R < names.length; p++) { const G = new THREE.Group(); G.visible = false; ctx.scene.add(G); pages.push(G); names.slice(p * C * R, (p + 1) * C * R).forEach((n, i) => { const g = PARTS[n](ctx), s = g.userData.size, k = Math.min(2.5 / s[0], 2.55 / s[1], 3.4 / s[2]), x = (i % C - 1.5) * W, y = (2.5 - Math.floor(i / C)) * H - 1.25, h = new THREE.Group(); h.add(g); h.scale.setScalar(k); h.position.set(x, y, 0); h.rotation.set(.16, -.42, 0); G.add(h);
+    const c = document.createElement('canvas'); c.width = 512; c.height = 96; const q = c.getContext('2d'); q.fillStyle = '#e9e2d4'; q.fillRect(0, 0, 512, 96); q.fillStyle = '#2a2430'; q.textAlign = 'center'; q.font = '800 40px BazaarDeva'; q.fillText(n, 256, 40); q.font = '800 28px BazaarDeva'; q.fillStyle = '#7a6a60'; q.fillText(s.map(a => a.toFixed(2)).join(' × ') + ' m', 256, 80); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const l = new THREE.Mesh(new THREE.PlaneGeometry(2.8, .525), ctx.screenMaterial(t)); l.position.set(x, y - .42, 1.2); G.add(l); }); }
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: '#b9ad9c', roughness: 1 })); wall.position.z = -2.4; ctx.scene.add(wall); window.BZ = { stats: () => ({ parts: names.length, pages: pages.length }) };
+  return { dur: pages.length, update(t) { const i = Math.min(pages.length - 1, Math.floor(t + 1e-6)); pages.forEach((g, k) => { g.visible = k === i; }); ctx.sun.position.set(-20, 34, 60); ctx.sun.updateMatrixWorld(); ctx.post.P.fogDen = 0; ctx.setCam([0, 0, 62], [0, 0, 0], 19.6); ctx.setFocus(60, { max: 0 }); } };
+}
+
 export async function demo(ctx) {
+  if (ctx.Q.get('parts') === '1') return parts(ctx);
   const Q = ctx.Q, day = Q.get('sky') === 'day', o = Q.has('origin') ? Q.get('origin').split(',').map(Number) : [0, 0, 0];
   const SK = await import('../world/skies.js'), name = day ? 'city_day' : 'city_evening', sky = await SK.build(ctx, { preset: name }), st = sky.stateOf(name); sky.bake(name); ctx.setState(st, false, true); sky.set(name);
-  const h = day ? ['#c4d4ff', '#a08a70', .6] : ['#a9b6ff', '#c9a08c', 1.3]; if (Q.get('hemi') !== '0') ctx.scene.add(new THREE.HemisphereLight(...h));   // weak fill, as the town sets of the pack have it
-  const B = await build(ctx, { origin: o }), lamps = Q.has('lamps') ? +Q.get('lamps') : day ? 0 : 1, windows = Q.has('windows') ? +Q.get('windows') : day ? 0 : 1;
+  const h = day ? ['#ffe9cc', '#b89a78', 1.5] : ['#a9b6ff', '#c9a08c', 1.3]; if (Q.get('hemi') !== '0') ctx.scene.add(new THREE.HemisphereLight(...h));   // weak fill, as the town sets of the pack have it
+  const B = await build(ctx, { origin: o }), lamps = Q.has('lamps') ? +Q.get('lamps') : day ? .35 : 1, windows = Q.has('windows') ? +Q.get('windows') : day ? 0 : 1;
   const F = B.flight, W = p => [p[0] + o[0], p[1] + o[1], p[2] + o[2]];
   window.BZ = { B, stats: B.stats, prove: () => prove(B) };
   return { dur: 22, update(t) { const i = Math.floor(t + 1e-6); B.set({ t: 3.2, lamps, windows });
