@@ -1,0 +1,102 @@
+{
+ "size": [
+  0.2047,
+  0.54,
+  0.336
+ ],
+ "min": [
+  -0.1024,
+  -0.54,
+  -0.168
+ ],
+ "max": [
+  0.1024,
+  0,
+  0.168
+ ],
+ "triangles": 12612,
+ "meshes": 23,
+ "names": [
+  "coriander",
+  "cotton bag",
+  "exercise book",
+  "gamcha",
+  "handle",
+  "hem",
+  "lining",
+  "newspaper roll",
+  "pocket",
+  "stitches",
+  "strap end",
+  "tomatoes"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.017,
+    -0.2404,
+    -0.1567
+   ],
+   "max": [
+    0.017,
+    0,
+    0.1567
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "mouth",
+   "part": "mouth",
+   "kind": "soft",
+   "motion": "pulled apart",
+   "limits": {
+    "m": [
+     0.046,
+     0.091
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "gamcha",
+    "exercise book",
+    "newspaper roll",
+    "tomatoes",
+    "coriander",
+    "pocket",
+    "lining"
+   ]
+  },
+  {
+   "name": "strap swing",
+   "part": "strap swing",
+   "kind": "turn",
+   "motion": "falls back",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "inside the bag"
+ ],
+ "spec": null
+}
