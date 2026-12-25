@@ -1,3 +1,2 @@
-round ward_table 4 0,1,2
-round ward_tray 4 0,1,2
-round ward_tea 4 0,1,2
+round ward_table 5 0,1,2
+round ward_tray 5 0,1,2
