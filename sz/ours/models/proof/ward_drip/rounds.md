@@ -22,3 +22,4 @@ The clamp close up is plain; the pole is one dull tone; the drop and chamber are
 
 ## Last round (the lead's list)
 - Label: Poppins ExtraBold carried in props/ward_font.js (OFL), the same letters on the runner and the PC.
+- Sheet run 51828954535: opencheck pass (24 of 24 rows), walkcheck pass (7 of 7).

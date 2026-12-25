@@ -28,3 +28,4 @@ The seat's brushing reads as rays from the middle. The hot spots on the chrome r
 
 ## Last round (the lead's list)
 - Turning `seat` now lifts it 12 mm a turn (the part is the screw's axis, `seat swivel`, which stays put; the spindle and seat climb on it). The thread is drawn right-handed with that lead (two starts).
+- Sheet run 51828954535: opencheck pass (14 of 14 rows), walkcheck pass (5 of 5). `set({ turn })` still spins the seat without lifting it; only the opening `seat` climbs.

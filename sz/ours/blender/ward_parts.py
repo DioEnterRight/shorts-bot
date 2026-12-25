@@ -93,8 +93,8 @@ def castor(x, z, wheel, R=.055, w=.030, top=.135, trail=0.0, frame="steel", tyre
     return node
 
 
-def surface(f, nu, nv, thick, node="", mat="brass", uv=None, name=None):
-    """cloth: a sheet f(u, v) -> point, u, v in 0..1, given a thickness downwards (against its normal), closed all round. uv(u, v) -> metres. The normal is dP/du x dP/dv."""
+def surface(f, nu, nv, thick, node="", mat="brass", uv=None, name=None, rim=(0.0, 0.0)):
+    """cloth: a sheet f(u, v) -> point, u, v in 0..1, given a thickness downwards (against its normal), closed all round. uv(u, v) -> metres. The normal is dP/du x dP/dv. rim = (du, dv): how far the picture goes on over the thick edge (0 = one line of it smeared down the edge)."""
     us, vs = [i / nu for i in range(nu + 1)], [j / nv for j in range(nv + 1)]
     top = [[V(f(u, v)) for u in us] for v in vs]
     nor = []
@@ -124,7 +124,9 @@ def surface(f, nu, nv, thick, node="", mat="brass", uv=None, name=None):
     edge = [(i, 0) for i in range(nu)] + [(nu, j) for j in range(nv)] + [(i, nv) for i in range(nu, 0, -1)] + [(0, j) for j in range(nv, 0, -1)]
     for k, (i, j) in enumerate(edge):
         a, b = edge[(k + 1) % len(edge)]
-        face([B[j][i], B[b][a], A[b][a], A[j][i]], [(us[i], vs[j]), (us[a], vs[b]), (us[a], vs[b]), (us[i], vs[j])])
+        du = 0.0 if j == b else (rim[0] if i == 0 else -rim[0])
+        dv = (rim[1] if j == 0 else -rim[1]) if j == b else 0.0
+        face([B[j][i], B[b][a], A[b][a], A[j][i]], [(us[i] + du, vs[j] + dv), (us[a] + du, vs[b] + dv), (us[a], vs[b]), (us[i], vs[j])])
     me = bpy.data.meshes.new("m")
     bm.to_mesh(me)
     bm.free()

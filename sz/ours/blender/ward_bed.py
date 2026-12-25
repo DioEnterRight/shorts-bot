@@ -249,7 +249,7 @@ def blanket(u, v):
 
 
 with S.part(name="blanket", longest=9):
-    P.surface(lambda u, v: blanket(u, 1 - v), 30, len(prof) - 1, .0165, "", "blanket", uv=lambda u, v: (u, ln[min(len(ln) - 1, int(round((1 - v) * (len(ln) - 1))))] / ln[-1]))
+    P.surface(lambda u, v: blanket(u, 1 - v), 30, len(prof) - 1, .0165, "", "blanket", uv=lambda u, v: (u, ln[max(0, min(len(ln) - 1, int(round((1 - v) * (len(ln) - 1)))))] / ln[-1]), rim=(.024, .015))
 
 # ── the chart board on the foot rail ──
 CB = S.node("chart board", (0, .72, 1.0), alone=True)

@@ -36,3 +36,8 @@ The side drape of the sheet is smooth with a regular wavy hem, not heavy cloth. 
 - The lift screw, nut and link are listed with the crank (linked), not as fixed. One travel: 6 turns, the nut runs 14 cm towards the head, the link tilts 50 degrees, the back rest rises 65 degrees.
 - Blanket edge: the fine noise on the fold is taken out. Sheet hem: folds of unequal depth and spacing.
 - Chart: Poppins ExtraBold carried in props/ward_font.js (OFL), the same letters on the runner and the PC.
+- Sheet run 51828954535: opencheck pass (24 of 24 rows), walkcheck pass (7 of 7).
+
+## Open, waits for the PC
+The blanket's thick edge smears one line of its picture across the thickness (streaks in the foot-rail macro, lower left). The script is repaired (ward_parts.surface rim, used by the blanket); the mesh is NOT rebuilt yet.
+When Blender may run: `bash sz/ours/blender/run.sh ward_bed "$(pwd -W)/sz/ours/lib/hi/props"`, then `bash sz/ours/ci/sheets.sh ward "ward_bed props/ward_bed 0,1,2,3,4 .7 check"`, commit the mesh.
