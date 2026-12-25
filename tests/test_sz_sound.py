@@ -119,17 +119,26 @@ def test_a_hit_is_found_where_it_is():
 
 # ── the plan: variety ──
 def test_ten_films_in_a_row_never_share_a_track(lib, tmp_path):
-    idx = lib[1]
-    last, seen = [], []
+    # Each film can now use several tracks. Give each mood enough distinct
+    # choices for the entire rest window, without changing the shared fixture.
+    idx = dict(lib[1])
+    idx["music"] = {f"{tid}_{i}": m for tid, m in idx["music"].items() for i in range(12)}
+    last = []
     for k in range(12):
         ep = episode(tmp_path, f"film{k}")
         p = sz_sound.plan(ep, idx=idx, last=last)
         ev = json.loads((ep / "audio" / "events.json").read_text(encoding="utf-8"))
+        recent = {t for film in last[-10:] for t in film["tracks"]}
+        assert p["music"]["id"] in p["tracks"]
+        assert recent.isdisjoint(p["tracks"])
         last = sz_sound.remember(ep.name, p, ev)
-        seen.append(p["music"]["id"])
-    for k in range(len(seen)):
-        assert len(set(seen[max(0, k - 10): k + 1])) == len(seen[max(0, k - 10): k + 1]), seen
     assert last[0]["sfx"] != last[1]["sfx"]                       # the effects turn over too
+
+
+def test_exhausted_music_does_not_reuse_a_recent_scene(lib):
+    idx = lib[1]
+    last = [{"music": "t00", "tracks": list(idx["music"])}]
+    assert sz_sound.shortlist({"lang": "en"}, "seed", last, idx, want=["tense"]) == []
 
 
 def test_the_mood_and_the_language_choose_the_shortlist(lib):
@@ -163,11 +172,38 @@ def test_the_track_is_cut_to_the_story(film):
     w = tl["words"]
     tw = next(x for x in w if x["line"] == "l5")
     assert mp["downbeat_t"] == w[mp["key_word"]]["t0"] and mp["twist_hole"][0] <= tw["t0"] and mp["twist_hole"][1] - mp["twist_hole"][0] >= 1.399
-    assert mp["final_hit_t"] == w[-1]["t1"] and abs(mp["part_b_from"] + (mp["final_hit_t"] - mp["twist_hole"][1]) - 80.0) < .01
+    final = mp["parts"][-1]
+    assert mp["final_hit_t"] == w[-1]["t1"] and final["hit"] == 80.0
+    assert abs(final["from"] + (mp["final_hit_t"] - final["t0"]) - final["hit"]) < .01
 
 
 def test_short_word_stems_do_not_match_other_words():
     assert sz_sound.starts("cars.", "car truck") and not sz_sound.starts("carpet", "car truck") and sz_sound.starts("दरवाज़े", "door दरवाज़")
+
+
+@pytest.mark.parametrize("text,tags", [
+    ("Battery braked banknotes board game wiped human chain", ["metal", "metal", "paper", "piece", None, "cloth", None, "cloth"]),
+    ("बैटरी बजे ब्रेक नोटों गेम बोर्ड साफ़ कर पैसों।", ["metal", "clock", "metal", "paper", "piece", None, "cloth", None, "coins"]),
+    ("Board meeting game plan bracket", [None] * 5),
+])
+def test_action_contacts_respect_phrases_and_punctuation(text, tags):
+    words = [{"line": "a", "w": word} for word in text.split()]
+    assert [(sz_sound.action_hit(words, i) or (None,))[0] for i in range(len(words))] == tags
+    assert not sz_sound.action_hit([{"line": "a", "w": "game"}, {"line": "b", "w": "board"}], 0)
+
+
+def test_story_contacts_before_filler():
+    idx = sz_sound.index()
+    text = "Money sacks banknotes board game then गेम बोर्ड नोटों पैसों।"
+    words = [{"line": "a", "w": word, "i": i, "t0": i * .5, "t1": i * .5 + .4} for i, word in enumerate(text.split())]
+    tl = {"words": words}
+    script = {"lines": [{"id": "a", "text": text}]}
+    mp = {"twist_hole": [3.4, 4.8], "key_word": 0}
+    events = sz_sound.draft_events(script, tl, mp, idx, [], "test")
+    contacts = {e["i"]: e["sfx"] for e in events if ': "' in e["event"]}
+    for i, tag in [(0, "coins"), (2, "paper"), (3, "piece"), (6, "piece"), (8, "paper"), (9, "coins")]:
+        assert tag in idx["sfx"][contacts[i]]["tags"]
+    assert len({idx["sfx"][e["sfx"]]["sha256"] for e in events}) == len(events)
 
 
 # ── the mix and its checks ──
@@ -177,6 +213,26 @@ def test_a_good_film_passes_every_check(film):
     x, sr = sf.read(str(ep / "audio" / "mix.wav"))
     assert sr == SR and abs(len(x) / SR - sz_sound.read(ep / "timeline.json")["film_dur"]) < .05
     assert len({c["sha"] for c in rep["cues"]}) == len(rep["cues"])
+
+
+def test_key_lock_tunes_the_ring_and_nothing_else(lib, film, tmp_path, monkeypatch):
+    import shutil
+
+    d, idx = lib
+    ep = tmp_path / "ep"
+    shutil.copytree(film[0], ep)
+    stem = lambda: sf.read(str(ep / "audio" / "stems" / "sfx.wav"))[0]
+    before = stem()
+    rep = sz_sound.mix(ep, "final", idx=idx, base=d, key_lock=True)
+    assert rep["key_lock"]["tuned"] == [] and np.array_equal(before, stem()) and not failed(rep)     # noise and thuds stay as they are
+    t = np.arange(int(.8 * SR)) / SR
+    sf.write(str(tmp_path / "bell.wav"), np.concatenate([np.zeros(2400), .8 * np.sin(2 * np.pi * 905 * t) * np.exp(-t / .2)]), SR)
+    e = next(e for e in json.loads((ep / "audio" / "events.json").read_text(encoding="utf-8")) if e["kind"] == "hit")
+    more = dict(idx, sfx=idx["sfx"] | {e["sfx"]: {"file": str(tmp_path / "bell.wav"), "seconds": .85, "tags": ["bell"], "peak": .05, "sha256": "bell"}})
+    monkeypatch.setattr(sz_sound.sz_key, "key", lambda x: {"name": "C major", "root": 0, "mode": "major", "notes": [0, 2, 4, 5, 7, 9, 11], "cents": 0.0, "fit": 1.0})
+    rep = sz_sound.mix(ep, "final", idx=more, base=d, key_lock=True)
+    assert [(x["sfx"], x["cents"]) for x in rep["key_lock"]["tuned"]] == [(e["sfx"], -48)]      # 905 Hz to the A of 880
+    assert next(c for c in rep["cues"] if c["sfx"] == e["sfx"])["off_ms"] <= 30
 
 
 def test_rough_and_mid_and_hook(lib, film):
@@ -212,9 +268,13 @@ def test_each_check_catches_its_fault(lib, tmp_path):
     bad["sfx"][hit["sfx"]]["peak"] += .06                        # the file's peak is not where the index says
     assert "on the word" in run(index=bad)
     assert "hole under the twist" in run(mus=dict(mp, twist_hole=[mp["twist_hole"][0], mp["twist_hole"][0] + .3]))
-    assert "last hit on the last word" in run(mus=dict(mp, final_hit_track_t=mp["final_hit_track_t"] + .22, part_b_from=mp["part_b_from"] + .22))
+    shifted = json.loads(json.dumps(mp))
+    shifted["parts"][-1]["from"] += .22
+    assert "last hit on the last word" in run(mus=shifted)
     assert "clear voice" in run([dict(e, db=e["db"] + 30) if e["event"].startswith("ambience") else e for e in good])
-    assert "downbeat on the key word" in run(mus=dict(mp, music_start=mp["music_start"] + .13))
+    early = json.loads(json.dumps(mp))
+    early["parts"][0]["from"] += .13
+    assert "downbeat on the key word" in run(mus=early)
 
 
 def test_the_report_asks_for_a_fix_the_director_can_give(film):
@@ -332,3 +392,166 @@ def test_a_line_that_loses_its_words_never_ships(monkeypatch):
         sz_voice.speak_zonos(["In 1963, a gang stopped a mail train with a glove and a battery."], {"rate": 17.0, "takes": 3}, "en",
                              ear=lambda x, lang: [(0, .5, w) for w in "a gang stopped".split()])
     assert rates == [17.0, 16.0, 15.0]
+
+
+def test_ambience_gap_at_the_exact_limit():
+    assert sz_sound.ambience_gap([False]) == 0
+    assert sz_sound.ambience_gap([True, True, False, True, True, True]) == .6
+    assert sz_sound.ambience_gap([True] * 4) == .7
+
+
+def test_track_measurements_are_used_before_the_mix():
+    idx = sz_sound.index()
+    local = [m for m in idx["music"].values() if "url" not in m]
+    assert local and all("sound" in m for m in local)
+    assert any(sz_sound.noisy(m) for m in local)
+    choices = sz_sound.shortlist({"lang": "hi"}, "test", [], idx, n=len(idx["music"]), want=["calm"])
+    assert choices and all(not sz_sound.noisy(idx["music"][t]) for t in choices)
+
+def test_scene_music_rejects_a_fourth_choice_before_mixing(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"wrong": dict(track, moods=["funny"])}
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: ["calm", "tense", "playful", "funny"])
+    with pytest.raises(ValueError, match="no track fits scene l1"):
+        sz_sound.plan(ep, idx=idx, last=[])
+    assert not (ep / "audio" / "music_plan.json").exists()
+    idx["music"]["right"] = dict(track, moods=["playful"])
+    plan = sz_sound.plan(ep, idx=idx, last=[], choose=lambda _: "2")
+    assert plan["tracks"] == ["right"] and not plan["others"]
+
+
+def test_continue_a_fitting_track_when_no_main_mood_is_available(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"a": dict(track, moods=["sly"]), "b": dict(track, moods=["tense"])}
+    moods = iter([["sly"]] + [["calm", "tense", "sly"]] * 10)
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: next(moods))
+    plan = sz_sound.plan(ep, idx=idx, last=[])
+    assert len(plan["scenes"]) >= 2 and plan["tracks"] == ["a"]
+
+
+def test_cache_must_match_measured_recording(tmp_path):
+    f = tmp_path / "example.mp3"
+    f.write_bytes(b"original")
+    row = {"file": f.name, "url": "https://example.invalid/example.mp3", "sha256": hashlib.sha256(b"original").hexdigest()}
+    assert sz_sound.have(row, tmp_path) == f
+    f.write_bytes(b"changed")
+    with pytest.raises(OSError, match="cached recording"):
+        sz_sound.have(row, tmp_path)
+
+
+def test_remote_music_is_only_a_reserve(lib, tmp_path, monkeypatch):
+    ep = episode(tmp_path)
+    idx = dict(lib[1])
+    track = next(iter(idx["music"].values()))
+    idx["music"] = {"local": dict(track, moods=["sly"]), "reserve": dict(track, moods=["calm"], url="https://example.invalid/test.mp3")}
+    calls = []
+    monkeypatch.setattr(sz_sound, "scene_moods", lambda *args: ["calm", "sly"])
+    monkeypatch.setattr(sz_sound, "usable", lambda m: calls.append(m["url"]) or True)
+    assert sz_sound.plan(ep, idx=idx, last=[])["tracks"] == ["local"]
+    assert not calls
+    assert sz_sound.plan(ep, idx=idx, last=[{"slug": "previous", "music": "local"}])["tracks"] == ["reserve"]
+    assert calls
+
+
+def test_reserve_tracks_are_distinct_measured_and_cannot_escape_cache():
+    idx = sz_sound.index()
+    music = idx["music"]
+    eligible = {m["sha256"] for m in music.values() if not sz_sound.noisy(m)
+                and set(m["moods"]).intersection(("calm", "tense", "playful"))}
+    assert len(eligible) > sz_sound.WINDOW
+    for tid, m in music.items():
+        if "url" not in m:
+            continue
+        number = int(tid.removeprefix("mixkit_"))
+        assert m["url"] == f"https://assets.mixkit.co/music/{number}/{number}.mp3"
+        assert m["file"] == f"music/mixkit/music_{number}.mp3"
+        assert m["sound"] and not sz_sound.noisy(m)
+        assert m["hits"] and m["downbeats"] and m["moods"]
+        assert all(0 <= t < m["seconds"] for t in m["downbeats"])
+        assert all(0 <= h["t"] < m["seconds"] for h in m["hits"])
+
+
+def test_ambience_continuity_keeps_clean_cuts_and_crossfades_past_dropouts(monkeypatch, tmp_path):
+    source = np.random.default_rng(14).normal(0, .05, (10 * SR, 2))
+    source[3 * SR:5 * SR] = 0
+    assert sz_sound.continuous_ambience(source, 2.9, -24) is source
+    selected = sz_sound.continuous_ambience(source, 10, -24)
+    assert np.shares_memory(selected, source)
+    assert 4 * SR < len(selected) <= 5 * SR
+    monkeypatch.setattr(sz_sound, "load", lambda _: source)
+    cue = {"kind": "bed", "event": "ambience: night", "dur": 10, "db": -24}
+    audio, lead = sz_sound.cue_sound(cue, {"file": "night.wav"}, tmp_path, -16)
+    assert lead == 0 and audio.shape == source.shape
+    dead = sz_loud.blocks(sz_loud.make_room(audio), .4, .1) < 10 ** ((-16 - 45) / 10)
+    assert sz_sound.ambience_gap(dead) == 0
+    # A deliberate gap in an effect other than ambience must remain intact.
+    other, _ = sz_sound.cue_sound(dict(cue, event="passing train"), {"file": "train.wav"}, tmp_path, -16)
+    assert not other[3 * SR:5 * SR].any()
+
+
+def test_unusable_ambience_stays_silent_for_the_gate():
+    silent = np.zeros((5 * SR, 2))
+    assert sz_sound.continuous_ambience(silent, 5, -24) is silent
+
+
+@pytest.mark.parametrize("empty", ["voice", "mix", "both"])
+def test_empty_transcript_cannot_earn_a_pass(tmp_path, empty):
+    ep = episode(tmp_path)
+    audio = ep / "audio"
+    (audio / "mix.wav").write_bytes((audio / "vo.wav").read_bytes())
+    side = iter(["voice", "mix"] * len(LINES))
+
+    def ear(x, lang):
+        current = next(side)
+        return [] if empty in (current, "both") else [(0, .2, "a")]
+
+    score, why = sz_sound.words_heard(ep, ear=ear)
+    assert score == 0 and "l1" in why
+
+
+def test_only_a_planned_hook_may_omit_later_lines(tmp_path):
+    ep = episode(tmp_path)
+    audio = ep / "audio"
+    samples, rate = sf.read(audio / "vo.wav")
+    tl = sz_sound.read(ep / "timeline.json")
+    end = sz_sound.hook_end(sz_sound.script_of(ep), tl)
+    for file in ("mix_hook.wav", "mix.wav"):
+        sf.write(audio / file, samples[:int(end * rate)], rate)
+
+    def ear(x, lang):
+        return [(0, .2, "clerk")]
+
+    assert sz_sound.words_heard(ep, "mix_hook.wav", ear=ear)[0] == 1
+    score, why = sz_sound.words_heard(ep, ear=ear)
+    assert score == 0 and "truncated" in why
+    sf.write(audio / "mix_hook.wav", samples[:rate], rate)
+    assert sz_sound.words_heard(ep, "mix_hook.wav", ear=ear)[0] == 0
+
+@pytest.mark.parametrize("line", [
+    "The glove hid the green signal. The battery lit the red one.",
+    "Then the gang vanished to a lonely farm twenty-seven miles away.",
+])
+def test_zonos_never_accepts_a_missing_final_word(monkeypatch, line):
+    monkeypatch.setattr(sz_voice, "zonos_line", lambda *args: take())
+    marks = [(0, .5, w) for w in line.split()]
+    with pytest.raises(RuntimeError, match="not what was written"):
+        sz_voice.speak_zonos([line], {"rate": 17}, "en", ear=lambda *_: marks[:-1])
+    takes = iter([marks[:-1], marks])
+    assert sz_voice.speak_zonos([line], {"rate": 17}, "en", ear=lambda *_: next(takes))[0][1] == marks
+
+
+def test_english_tempo_preserves_final_consonant():
+    x = np.r_[tone(220, .7), tone(3100, .021)]
+    y = sz_voice.speed(x, 1.16)
+    assert np.max(np.abs(np.diff(y[-1800:]))) > .07
+    assert abs(len(y) - len(x)/1.16) < .04 * SR
+
+
+def test_ending_accepts_spoken_numbers_and_punctuation():
+    assert sz_voice.matches_ending("All 27.", [(0, 1, "twenty"), (1, 2, "seven!"), (2, 2, ".")])
+    assert sz_voice.matches_ending("The red one.", [(0, 1, "1")])
+    assert not sz_voice.matches_ending("The red one.", [])

@@ -5,7 +5,7 @@
 English: ZONOS3-Mini (Apache-2.0 weights, CPU, sz/ours/sound/zonos_setup.sh), a stock voice chosen by its numbers against the bakery
 reference (sz/ours/sound/voices.json); then edge-tts, then Kokoro. Hindi: Gemini TTS only (owner); when its quota runs out (429) edge-tts
 finishes from the first line without audio (owner rule: never a full redo). English engines never mix inside one film.
-The reference was only measured. No voice is cloned: CLONE_SLOT stays off until a voice's terms allow it.
+A configured private English narrator takes priority on this machine. Explicit engine selection still runs stock benchmarks.
 
 Input  <ep>/lines.json {"lang", "lines": [{id, text, roman?, outro?}], "pauses": {"l10": .3}}  (pause = silence before that line)
 Output <ep>/audio/vo.wav (48 kHz mono), <ep>/timeline.json, <ep>/kit_timeline.json (as tools/vo_edge.py), <ep>/audio/voice.json (what spoke
@@ -35,7 +35,7 @@ OURS = ROOT / "sz" / "ours" / "sound"
 VOICES = OURS / "voices.json"
 ZONOS = Path(os.environ.get("ZONOS3_DIR") or MODELS / "zonos3")
 SPEED_LIMIT = 1.16      # atempo beyond this is heard as a chipmunk or a drawl: the pace is set by the engine, this only trims it
-CLONE_SLOT = None       # a speaker file whose owner's terms allow cloning (voices.json "clone"); None = stock voices only
+CLONE_SLOT = None       # No private voice is bundled with the project.
 _WHISPER: dict = {}
 
 
@@ -198,6 +198,17 @@ def similar(text: str, heard: list, lang: str) -> float:
     return difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio() if a and b else 0.0
 
 
+def matches_ending(text: str, marks: list) -> bool:
+    """Compare the last spoken word, ignoring punctuation and expanding digits."""
+    from .common import norm_text
+
+    def last(words):
+        return next((norm_text(w) for w in reversed(say_numbers(words).split()) if norm_text(w)), "")
+
+    expected = last(text)
+    return bool(expected and expected == last(" ".join(m[2] for m in marks)))
+
+
 def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
     """Line by line; each line gets up to s["takes"] seeds, each a little slower (a quick line can lose its last words), and keeps the first one heard
     right, else the best heard. A line nobody can make out fails the engine: the next voice takes the film."""
@@ -212,7 +223,11 @@ def speak_zonos(lines: list[str], s: dict, lang: str, ear=hear) -> list:
                 empty += 1
                 continue
             marks = ear(x, lang)
-            r = similar(t, marks, lang) - (0 if marks and similar(t.split()[-1], marks[-1:], lang) else .1)      # a lost last word is the usual fault
+            # A high whole-line score can hide a missing final word. Retry
+            # slower and never let a clipped take win as the fallback.
+            r = similar(t, marks, lang)
+            if lang == "en" and not matches_ending(t, marks):
+                r = 0.0
             if best is None or r > best[0]:
                 best = (r, x, marks)
             if r >= .97:
@@ -351,7 +366,7 @@ def pause_before(prev: str, ln: dict, spec: dict, st: dict) -> float:
     return float(st["gap"] if prev.rstrip()[-1:] in ".!?।…\"" else st["gap"] * .6)
 
 
-def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float]) -> tuple[list, float, float]:
+def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float], *, directed=False) -> tuple[list, float, float]:
     """The film's words a minute, pauses counted as the gate counts them, brought inside the band with at most SPEED_LIMIT of tempo change."""
     talk = sum(len(x) for x, _ in segs) / SR
     pause = sum(gaps)
@@ -361,6 +376,16 @@ def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float
         return segs, wpm, 1.0
     want = words / (lo if wpm < lo else hi) * 60 - pause
     f = float(np.clip(talk / max(want, .1), 1 / SPEED_LIMIT, SPEED_LIMIT))
+    if directed:
+        # Keep the real ending through the last overlap window of ffmpeg atempo.
+        if abs(f - 1) < .01:
+            return segs, wpm, 1.
+        out = []
+        for x, marks in segs:
+            y = speed(np.pad(x, (0, SR // 5)), f)
+            end = max(span(y, pad=.075)[1], round(len(x) / f))
+            out.append((y[:end], [(a / f, b / f, w) for a, b, w in marks]))
+        return out, words / (sum(len(x) for x, _ in out) / SR + pause) * 60, f
     out = [(speed(x, f), None if m is None else [(a / f, b / f, w) for a, b, w in m]) for x, m in segs]
     return out, words / (talk / f + pause) * 60, f
 
@@ -370,22 +395,38 @@ def band_of(lang: str) -> tuple[float, float]:
     sys.path.insert(0, str(ROOT / "sz" / "ours" / "tools"))
     import sz_rules
 
-    return tuple(sz_rules.PROFILES[lang]["wpm"])
+    return sz_rules.NARRATOR_WPM if lang == "narrator" else tuple(sz_rules.PROFILES[lang]["wpm"])
 
 
 def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=hear, st: dict | None = None) -> dict:
     ep = Path(ep)
     spec = json.loads((ep / "lines.json").read_text(encoding="utf-8"))
     lang = str(spec.get("lang", "en"))
+    from . import narration
+
+    path = narration.profile() if lang == "en" and engine is None and engines is None and st is None else None
     st = st or settings(lang)
     lines = spec["lines"]
     t0 = time.time()
-    segs, by = speak([x.get("say") or x["text"] for x in lines], lang, engine, engines, st)
+    if path:
+        segs, directions, actor = narration.record(path, spec)
+        by = ["narrator"] * len(lines)
+        st = dict(st, narrator={"actor": actor, "direction": {ln["id"]: d for ln, d in zip(lines, directions)}})
+    else:
+        segs, by = speak([x.get("say") or x["text"] for x in lines], lang, engine, engines, st)
     spoke = time.time() - t0
     segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
     gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st) for i in range(1, len(lines))]
     words = sum(len(x["text"].split()) for x in lines)
-    segs, wpm, f = fit_pace(segs, gaps, words, band_of(lang))
+    if path:
+        gaps = [d["gap"] for d in directions[1:]]
+        segs = [(x * 10 ** (d["gain_db"] / 20), m) for (x, m), d in zip(segs, directions)]
+        band = band_of("narrator")
+        if all(d["style"] in ("warm", "reflective") for d in directions):
+            band = (band[0], min(175, band[1]))
+    else:
+        band = band_of(lang)
+    segs, wpm, f = fit_pace(segs, gaps, words, band, directed=bool(path))
     t, pieces, tw, kitl = .15, [np.zeros(int(.15 * SR), np.float32)], [], []
     for i, (ln, (x, m)) in enumerate(zip(lines, segs)):
         if i:
@@ -413,10 +454,12 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     sf.write(str(ep / "audio" / "vo.wav"), audio, SR, subtype="PCM_16")
     tl = {"dur": round(len(audio) / SR, 3), "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": tw,
           "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (sz-sound mix.md): music tail, end card
+    if path:
+        tl["delivery"] = "narrator"
     (ep / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     (ep / "kit_timeline.json").write_text(json.dumps(kitl, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = {"lang": lang, "engines": {x["id"]: b for x, b in zip(lines, by)}, "settings": {b: st[b] for b in dict.fromkeys(by)}, "wpm": round(wpm, 1), "tempo": round(f, 3),
-           "dur": tl["dur"], "speak_seconds": round(spoke, 1), "clone": CLONE_SLOT}
+           "dur": tl["dur"], "speak_seconds": round(spoke, 1), "clone": actor if path else CLONE_SLOT}
     (ep / "audio" / "voice.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"voice: {tl['dur']:.1f} s, {wpm:.0f} wpm, tempo x{f:.2f}, {'/'.join(dict.fromkeys(by))}, made in {spoke:.0f} s")
     return rep
@@ -433,7 +476,7 @@ def main() -> int:
     if a.voice:
         st[a.engine or st["order"][0]]["voice"] = a.voice
     load_config()
-    print(json.dumps(make(a.episode, a.engine, st=st), ensure_ascii=False))
+    print(json.dumps(make(a.episode, a.engine, st=st if a.voice else None), ensure_ascii=False))
     return 0
 
 
