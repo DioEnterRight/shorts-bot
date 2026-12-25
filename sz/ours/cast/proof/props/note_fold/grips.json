@@ -1,0 +1,54 @@
+{
+ "who": "jugaadu",
+ "prop": "note_fold",
+ "prop_module": "sz/ours/props/note_fold.js",
+ "prop_sha": "caf4c46aff2e3079",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "note fold",
+   "moment": "take",
+   "hands": "jugaadu R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g01_t1.60.jpg",
+   "t": 1.6,
+   "prop": "note fold",
+   "moment": "carry",
+   "hands": "jugaadu R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g02_t2.00.jpg",
+   "t": 2.0,
+   "prop": "note fold",
+   "moment": "set down",
+   "hands": "jugaadu R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g03_t2.80.jpg",
+   "t": 2.8,
+   "prop": "note fold",
+   "moment": "set down",
+   "hands": "jugaadu R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "note fold",
+   "moment": "set down",
+   "hands": "jugaadu R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/note_fold/grips/g05_t3.90.jpg",
+   "t": 3.9,
+   "prop": "note fold",
+   "moment": "let go",
+   "hands": "jugaadu R"
+  }
+ ]
+}

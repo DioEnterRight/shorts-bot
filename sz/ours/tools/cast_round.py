@@ -39,12 +39,24 @@ OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/o
                      "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
     "farmer_hat": "A wide field hat woven from bamboo strips, taken off the head and held in the hand by its rim, hollow. As big as the one the farmer wears. "
                   "In the first picture the same man stands twice: with the hat on, and bare-headed with the hat in his hand.",
+    "barber_scissors": "A pair of barber's scissors: two slim steel blades a little open, a brass screw, two finger rings lined in red, a small finger rest behind one ring. "
+                       "Carried closed in the fist by the two shanks: the rings show behind the fist, the blades in front. Built 1.5x real size.",
+    "samosa_tongs": "A sweet seller's long steel tongs with one hot samosa held between the tips: a fat three-cornered pastry of golden crust. "
+                    "The fist closes round the two arms, the samosa is in front of it. Set down, the samosa's foot stands on the crate. Built 1.5x real size.",
+    "note_fold": "A small stack of nine plain play-money notes in three colours, folded once in the middle: a frame, waves and empty ovals, no number, no picture, no lettering. "
+                 "The fist closes over the fold, the two halves hang down under it. Set down, the stack stands like a small tent. Built 1.5x real size.",
+    "shop_slate": "A shop's blank writing slate: dark slate with old chalk dust in a worn brick-red wooden frame with an arched top, a hand slot under the arch, a fold-out leg behind and a stick of chalk on a "
+                  "string. Nothing is written on it. The fist closes round the bar over the slot, the board hangs under it. Built 1.3x real size.",
 }
 OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jpg
     "key_ring": ("m=props/key_ring", "0,1,2,7,8"),
     "topi_cap": ("m=props/in_hats&who=topi", "0,1,2,3,4"),
     "himachali_cap": ("m=props/in_hats&who=himachali", "0,1,2,3,4"),
     "farmer_hat": ("m=props/in_hats&who=farmer", "0,1,2,3,4"),
+    "barber_scissors": ("m=props/barber_scissors", "0,1,2,3,4"),
+    "samosa_tongs": ("m=props/samosa_tongs", "0,1,2,3,4"),
+    "note_fold": ("m=props/note_fold", "0,1,2,3,4"),
+    "shop_slate": ("m=props/shop_slate", "0,1,2,3,4"),
 }
 PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
     "Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.",

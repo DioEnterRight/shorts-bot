@@ -1,0 +1,5 @@
+# jugaadu: looks before the judge (25 December 2026)
+
+Look 1: a small lock on the forehead read as a scribble: taken out.
+Look 2: the fringe hid the raised brow: fringe up, eyes lower.
+Look 3 (rough, walk, faces, mid strip, all six grip crops at full size): the cloud of curls keeps its shape from all sides, no jump in the walk, hem and zip stay on the body, the fist closes over the bail. Nothing open.

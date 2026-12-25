@@ -1,0 +1,102 @@
+{
+ "who": "sabzi_didi",
+ "prop": "shop_slate",
+ "sha": "9d38f070ba98222a",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=sabzi_didi&prop=shop_slate",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "sabzi_didi",
+   "hand": "R",
+   "part": "shop slate handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 12.7,
+   "body_mm": 57.5,
+   "thick_mm": 53.9,
+   "wrap_deg": 353.9,
+   "axis_deg": 13.6,
+   "wrist_deg": 7.7,
+   "along": 0.31,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.284,
+    0.607
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "sabzi_didi",
+   "hand": "R",
+   "part": "shop slate handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 12.4,
+   "body_mm": 57.9,
+   "thick_mm": 54,
+   "wrap_deg": 353.3,
+   "axis_deg": 15.5,
+   "wrist_deg": 29.3,
+   "along": 0.29,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.387,
+    0.589
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "sabzi_didi",
+   "hand": "R",
+   "part": "shop slate handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 12.7,
+   "body_mm": 57.4,
+   "thick_mm": 54,
+   "wrap_deg": 353.3,
+   "axis_deg": 16,
+   "wrist_deg": 29.3,
+   "along": 0.31,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.756,
+    0.595
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "sabzi_didi",
+   "hand": "R",
+   "part": "shop slate handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 12.5,
+   "body_mm": 57.8,
+   "thick_mm": 53.9,
+   "wrap_deg": 353.9,
+   "axis_deg": 13.6,
+   "wrist_deg": 24.7,
+   "along": 0.29,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.732,
+    0.595
+   ]
+  }
+ ],
+ "missing": []
+}
