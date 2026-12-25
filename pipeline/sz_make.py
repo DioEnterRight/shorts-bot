@@ -1,0 +1,357 @@
+"""The film maker of the story style: walks one film through script -> look -> rough -> mid -> final, with the director after every step.
+
+    python -m pipeline.sz_make mailed-bank                      a story of sz/ours/tests/variety_live/stories.json
+    python -m pipeline.sz_make path/to/story.json --upto rough  a story of your own: slug, lang, niche, mood, topic, facts, sources
+    python -m pipeline.sz_make --topic "the bank that came by post" --lang en     Claude first finds the facts and their sources
+
+It writes what a step needs, calls the tools that turn it into files, and hands the step to director.run_step, which runs the machine rules, asks the
+judge and sends named fixes back here. A step that does not pass stops the film (Stopped): the next step never starts on a refused one. Run it again and
+it goes on at the first step without a pass. It never posts, never queues and never writes to data/ by itself: a finished film lies in <episode>/out/.
+
+Who makes what: words by director.write_step (Claude or the free models, each backing up the other). Pictures (design.md, film.js, the upload text) by
+Claude working on the episode's files; the free models have no such maker, so a film whose pictures would have to come from them stops with a plain message.
+The picture maker has no shell: it reads and writes files, this program runs the tools. It may change its own episode only (checked after every call).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from pipeline import director, look, sz_sound, variety
+from pipeline.common import log
+
+ROOT = Path(__file__).resolve().parents[1]
+WS = ROOT / "sz" / "ws"
+TOOLS = ROOT / "sz" / "ours" / "tools"
+STORIES = ROOT / "sz" / "ours" / "tests" / "variety_live" / "stories.json"
+NEED = ("slug", "niche", "topic", "facts", "sources")
+ANSWERS = 3          # tries for an answer that is JSON at all
+AGAIN = 2            # how often a repair at the final may send the changed picture back through rough and mid
+PICTURE_TOOLS = "Read,Write,Edit,Glob,Grep"
+PICTURE_TURNS = 150
+PICTURE_TIMEOUT = 5400
+
+
+class Stopped(RuntimeError):
+    """The film ends here: a step was refused, or something it needs does not exist."""
+
+
+# ───────────────────────── tools: each turns the maker's text into files ─────────────────────────
+def sh(*cmd, cwd: Path = ROOT, timeout: int = 7200) -> str:
+    r = subprocess.run([str(c) for c in cmd], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
+    if r.returncode:
+        raise Stopped(f"{Path(str(cmd[1] if len(cmd) > 1 else cmd[0])).name} failed: {(r.stdout + r.stderr).strip()[-900:]}")
+    return r.stdout
+
+
+def voice(ep: Path) -> None:
+    from pipeline import sz_voice
+
+    sz_voice.make(ep)
+
+
+def workspace(ep: Path) -> None:
+    """The engine, and our library's models and people, go into the episode (nothing that is already there is overwritten)."""
+    if not (ep / "main.js").exists():
+        sh("node", "tools/new-episode.mjs", ep.name, cwd=WS)
+        sh("node", "../ours/tools/add-ours.mjs", ep.name, cwd=WS)
+
+
+def style_target(ep: Path) -> None:
+    sh(sys.executable, TOOLS / "sz_rules.py", ep, "look-auto")
+
+
+def hook(ep: Path) -> None:
+    """The first seconds in final quality, with their sound."""
+    script, tl = sz_sound.script_of(ep), json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+    sh("bash", TOOLS / "render_hook.sh", ep.name, f"{sz_sound.hook_end(script, tl):.2f}")
+    sz_sound.mix(ep, "mid", hook=True)
+
+
+def film(ep: Path) -> None:
+    """The whole picture, the mix, the channel's own marks, the director's final verdict and the upload checks (finish_episode.py)."""
+    sh("bash", TOOLS / "render_chunks.sh", ep.name, timeout=6 * 3600)
+    sz_sound.mix(ep, "final")
+    r = subprocess.run([sys.executable, str(TOOLS / "finish_episode.py"), str(ep), str(ep / "meta.json")], cwd=ROOT, check=False)
+    if r.returncode and not (ep / "out" / "final.mp4").exists():
+        raise Stopped("finish_episode.py made no final.mp4 (its message is above)")
+
+
+DO = {"voice": voice, "workspace": workspace, "style_target": style_target, "hook": hook, "film": film}
+
+
+# ───────────────────────── the picture maker ─────────────────────────
+def changed() -> set[str]:
+    """Files of the repository that differ from the last commit, the episodes apart."""
+    out = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", ".", ":(exclude)sz/ws/episodes", ":(exclude)sz/ws/qc"], cwd=ROOT, capture_output=True, text=True, check=False).stdout
+    return set(out.splitlines())
+
+
+def draw(ep: Path, prompt: str) -> None:
+    """Claude works on the episode's files."""
+    from pipeline import brain
+
+    if brain.USED.get("limit"):
+        raise Stopped(f"Claude usage limit this run: {brain.USED['limit']}; the free models have no picture maker")
+    before = changed()
+    brain._call_claude(prompt, PICTURE_TOOLS, PICTURE_TURNS, None, str(WS), PICTURE_TIMEOUT, None, None)
+    brain.USED["claude"] += 1
+    if out := changed() - before:
+        raise Stopped("the picture maker changed files outside its episode: " + ", ".join(sorted(out)[:5]))
+
+
+PICTURE = {
+    "look": """Write design.md (the visual plan: every sentence's place, people, things, light and camera) and film.js up to the FIRST FRAME of the film in its real light: place, people, key prop.
+Models and people come from the library the episode already holds (props/, cast/, sets/); build only what it lacks.""",
+    "rough": """Finish film.js: the whole film from the first to the last word, every sentence shown, people acting, the camera moving as the LOOK PLAN says, contacts(t) for everything a hand holds.""",
+    "mid": """The hook gets its last polish in film.js: hands, faces, light and small movements of the first seconds, and what the notes of the rough named. Check audio/events.json: every visible event of the hook has its sound.""",
+    "final": """The picture is finished: do not touch film.js unless a fix below names the picture. Write UPLOAD.md ("## Title", "## Description", at least three #hashtags, "## Pinned comment", no <placeholders>)
+and meta.json (title = the one in UPLOAD.md, description, hashtags as a list, comment_hook, language) in the TITLE and DESC options of the VARIETY PLAN, from the facts below only.
+Write thumb.json: {{"t": <second of a clean frame>, "hero": [x, y, w, h], "prop": [x, y, w, h], "words": "<up to four words, one in *stars*>"}}, boxes as fractions of that frame; look at the key stills in qc/{slug}/key first.""",
+}
+
+
+def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | None = None) -> str:
+    out = [brief, f"TASK: you work on ONE film, in the folder episodes/{ep.name} (you stand in the workspace; change nothing outside that folder). Read lines.json, timeline.json and design.md there first.",
+           PICTURE[step].format(slug=ep.name), "FACTS OF THE STORY (nothing else is a fact):\n- " + "\n- ".join(story["facts"])]
+    if fixes:
+        out.append("FIX EXACTLY THESE, keep the rest:\n" + "\n".join("- " + (f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)) for f in fixes))
+    out.append("You have no shell: write the files, the program runs and checks them.")
+    return "\n\n".join(out)
+
+
+def thumb(ep: Path) -> None:
+    """out/thumb.png from the maker's thumb.json, on a clean still of the film."""
+    j = json.loads((ep / "thumb.json").read_text(encoding="utf-8"))
+    d = WS / "qc" / ep.name / "thumb"
+    sh("node", "tools/render.mjs", f"episodes/{ep.name}/index.html", "--q", "nocap=1&s=2", "--stills", f"{float(j['t']):.2f}", "--dir", f"qc/{ep.name}/thumb", cwd=WS)
+    still = max(d.glob("*.*"), key=lambda p: p.stat().st_mtime)
+    sh(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"])
+
+
+DO["thumb"] = thumb
+
+
+# ───────────────────────── the story and its script ─────────────────────────
+FIND = """Find the facts of a true story for a 45 second Short: {topic}
+Read at least two independent sources. Take only what they agree on; leave out what one source alone claims. Answer with ONE JSON object, no other text:
+{{"slug": "<two or three words-with-hyphens>", "lang": "{lang}", "niche": "<heist | scam | loophole | business | invention | trick>", "mood": ["<one to three moods>"], "topic": "<one sentence>",
+ "facts": ["<six to ten facts>"], "sources": [{{"name": "...", "url": "https://..."}}]}}"""
+
+
+def answer_json(ask, prompt: str) -> tuple[dict, str]:
+    """ask(prompt) -> (text, who); a broken answer is asked for again."""
+    from pipeline import freellm
+
+    why = ""
+    for _ in range(ANSWERS):
+        text, who = ask(prompt)
+        try:
+            got = freellm.extract_json(text)
+        except Exception as e:  # noqa: BLE001 - whatever is wrong with the answer, the next try is the cure
+            why = str(e)[:200]
+            continue
+        if isinstance(got, dict):
+            return got, who
+        why = "not one JSON object"
+    raise Stopped(f"no usable answer in {ANSWERS} tries: {why}")
+
+
+def story_of(what: str | None, topic: str | None, lang: str, claude=director._claude_only) -> dict:
+    if topic:
+        s = answer_json(lambda p: (claude(p), "claude"), FIND.format(topic=topic, lang=lang))[0]
+    elif what and Path(what).is_file():
+        s = json.loads(Path(what).read_text(encoding="utf-8"))
+    else:
+        s = next((x for x in json.loads(STORIES.read_text(encoding="utf-8")) if x["slug"] == what), None)
+        if s is None:
+            raise Stopped(f"no story {what!r} in {STORIES.name}")
+    if lack := [k for k in NEED if not s.get(k)]:
+        raise Stopped(f"the story lacks {', '.join(lack)}")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", s["slug"]):
+        raise Stopped(f"the story's slug is not a plain folder name: {s['slug']!r}")
+    if len(s["sources"]) < 2:
+        raise Stopped("a true story needs two sources")
+    return {"mood": [], "lang": lang, **s}
+
+
+def script_task(story: dict, plan: dict) -> str:
+    sys.path.insert(0, str(TOOLS))
+    try:
+        import variety_live as v
+    finally:
+        sys.path.remove(str(TOOLS))
+    hi = story["lang"] == "hi"
+    return v.SCRIPT.format(language="Hindi" if hi else "English", lang=story["lang"], topic=story["topic"], niche=story["niche"], facts="\n- ".join(story["facts"]),
+                           words=v.own_words(plan) or v.WORDS[story["lang"]], roman='"roman": "...", ' if hi else "")
+
+
+# ───────────────────────── the walk ─────────────────────────
+def named(res: dict) -> str:
+    return "; ".join(str(f.get("what", f) if isinstance(f, dict) else f) for f in (res.get("fixes") or [])[:4]) or str(res.get("verdict"))
+
+
+class Film:
+    def __init__(self, ep: Path, story: dict, primary=None, claude=director._claude_only, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None):
+        self.ep, self.story, self.claude, self.free, self.pictures, self.run = Path(ep), story, claude, free, pictures, run
+        self.do, self.primary, self.judges = {**DO, **(do or {})}, primary or director.first("maker"), judges or {}
+        self.lang = story["lang"]
+
+    def script(self, brief: str | None = None, fixes: list | None = None) -> str:
+        """lines.json and the voice that reads it."""
+        ep, plan = self.ep, variety.load_plan(self.ep)
+        task = script_task(self.story, plan)
+        if fixes:
+            task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
+        got, who = answer_json(lambda p: director.write_step("script", p, self.lang, self.primary, self.claude, self.free, niche=self.story["niche"], variety_plan=plan), task)
+        got.update(lang=self.lang, niche=self.story["niche"], facts=self.story["facts"], sources=self.story["sources"])
+        (ep / "lines.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
+        self.do["voice"](ep)
+        return who
+
+    def picture(self, step: str, brief: str | None = None, fixes: list | None = None) -> str:
+        ep = self.ep
+        if self.pictures is None:
+            raise Stopped("no picture maker: the free models cannot write a film's pictures yet")
+        if step == "look":
+            self.do["workspace"](ep)
+        brief = brief or director.step_brief(step, self.lang, True, director.needs_of(ep), seed=ep.name, niche=self.story["niche"], plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+        self.pictures(ep, picture_task(ep, step, self.story, brief, fixes))
+        if step == "look":
+            self.do["style_target"](ep)
+        return "claude"
+
+    def step(self, step: str, judge_only: bool = False) -> dict:
+        """Make the step, then the director: machine rules, judge, named fixes, at most its own number of rounds. judge_only: the picture is there already."""
+        ep = self.ep
+
+        def fix(s, brief, fixes):
+            who = self.script(brief, fixes) if s == "script" else self.picture(s, brief, fixes)
+            if s == "mid":
+                self.hook()
+            return who
+
+        worker = self.primary if judge_only else self.script() if step == "script" else self.picture(step)
+        if step == "mid":
+            self.hook()
+        return self.run(ep, step, maker=fix, worker=worker, primary=self.judges.get("primary"), **{k: v for k, v in self.judges.items() if k in ("claude", "free")})
+
+    def hook(self) -> None:
+        """The hook in final quality. The polish changed the picture, so the rough's verdict is for another film: the director looks again first."""
+        if not director.passed_upto(self.ep, "rough")[0]:
+            res = self.step("rough", judge_only=True)
+            if res["verdict"] != "pass":
+                raise Stopped(f"after the hook's polish the rough no longer passes ({res['verdict']}): {named(res)}")
+        self.do["hook"](self.ep)
+
+    def final(self) -> dict:
+        """The upload text, the full render and the director's verdict. finish_episode.py asks the director itself, so the fix rounds are counted here."""
+        ep, fixes = self.ep, None
+        for n in range(director.MAX_ROUNDS + 1):
+            film0 = director.film_sha(ep)
+            self.picture("final", None, fixes)
+            if director.film_sha(ep) != film0:
+                return {"verdict": "again", "fixes": fixes or []}     # the picture changed: rough and mid judge it first
+            self.do["thumb"](ep)
+            old = director.record_path(ep, "final")
+            old.unlink(missing_ok=True)                               # a verdict of an earlier render never counts for this one
+            self.do["film"](ep)
+            res = director.record(ep, "final") or {"verdict": "reject", "fixes": [{"what": "the final render has no verdict of the director"}]}
+            log(f"{ep.name} final round {n}: {res['verdict']}")
+            if res["verdict"] != "fix":
+                return res
+            fixes = res.get("fixes")
+        return dict(res, verdict="reject")
+
+    def open_steps(self, upto: str) -> list[str]:
+        """The steps still to make. A pass on a picture that has changed since is no pass."""
+        steps = list(director.ORDER[: director.ORDER.index(upto) + 1])
+        for i, s in enumerate(steps):
+            ok = director.passed_upto(self.ep, s)[0] if s in ("rough", "mid", "final") else s in director.done_steps(self.ep)
+            if not ok:
+                return steps[i:]
+        return []
+
+    def make(self, upto: str = "final") -> dict:
+        ep = self.ep
+        ep.mkdir(parents=True, exist_ok=True)
+        if not (director.qc_dir(ep) / "director_start.json").exists():
+            director.start_video(ep)
+        choose = self.free if self.primary == "free" else None
+        if variety.load_plan(ep) is None:
+            variety.plan_episode(ep, self.lang, self.primary, {k: self.story[k] for k in ("niche", "mood", "topic")}, choose=choose)
+        said, again, todo = {}, 0, self.open_steps(upto)
+        try:
+            return self.walk(said, again, todo, choose)
+        except Stopped as e:
+            return self.report(said, next((s for s in director.ORDER if s not in said or said[s] != "pass"), "final"), str(e))
+
+    def walk(self, said: dict, again: int, todo: list[str], choose) -> dict:
+        ep = self.ep
+        while todo:
+            step = todo[0]
+            if step == "look" and look.load_plan(ep) is None:
+                look.plan_episode(ep, self.primary, choose=choose)
+            res = self.final() if step == "final" else self.step(step, judge_only=again > 0)
+            said[step] = res["verdict"]
+            log(f"{ep.name}: {step} {res['verdict']}")
+            if res["verdict"] == "again" and again < AGAIN:
+                again += 1
+                todo = ["rough", "mid", "final"]
+                continue
+            if res["verdict"] != "pass":
+                return self.report(said, step, named(res))
+            todo = todo[1:]
+        return self.report(said, None, "")
+
+    def report(self, said: dict, stopped: str | None, why: str) -> dict:
+        ok, post = director.may_post(self.ep)
+        out = {"slug": self.ep.name, "steps": said, "passed": director.done_steps(self.ep), "stopped_at": stopped, "why": why, "may_post": ok, "may_post_why": post}
+        (director.qc_dir(self.ep) / "make.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        return out
+
+
+def own_memory(folder: Path) -> None:
+    """Copies of the channel's three memories; this run writes to the copies."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, mod in (("LOOK", look), ("VARIETY", variety), ("SOUND", sz_sound)):
+        src, dst = mod.history_path(), folder / f"{name.lower()}_history.json"
+        if src.exists():
+            dst.write_bytes(src.read_bytes())
+        os.environ[f"SZ_{name}_HISTORY"] = str(dst)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("story", nargs="?", help="slug in stories.json, or a story file")
+    ap.add_argument("--topic")
+    ap.add_argument("--lang", default="en", choices=("en", "hi"))
+    ap.add_argument("--upto", default="final", choices=director.ORDER)
+    ap.add_argument("--test", action="store_true", help="a test film: the channel's memory of looks, sounds and stories is read but not written")
+    a = ap.parse_args(argv)
+    if not (a.story or a.topic):
+        ap.error("a story or a --topic is needed")
+    if not (WS / "engine" / "main.js").exists() or not (WS / "tools" / "new-episode.mjs").exists():
+        print("the workspace has no engine: run bash sz/ours/setup_ws.sh first")
+        return 2
+    os.environ.setdefault("SZ_FINDINGS_LOG", str(WS / "qc" / "sz_findings.jsonl"))      # a film made by hand or in a test leaves data/ alone
+    if a.test:
+        own_memory(WS / "qc" / "test_memory")
+    try:
+        story = story_of(a.story, a.topic, a.lang)
+        out = Film(WS / "episodes" / story["slug"], story).make(a.upto)
+    except Stopped as e:
+        print(f"STOPPED: {e}")
+        return 1
+    print(json.dumps(out, ensure_ascii=False, indent=1))
+    return 0 if out["stopped_at"] is None else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
