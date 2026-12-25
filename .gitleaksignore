@@ -1,0 +1,4 @@
+# Two false alarms in one old commit: an Actions cache name that held 16 characters of a PUBLIC model file's SHA-256
+# (pipeline/voice_farm.py Q8). The name is changed since; only these two lines are excused.
+91f81cb5a416b5ac42d11dae7373e9a311c70dd8:.github/workflows/voice-chunks.yml:generic-api-key:65
+91f81cb5a416b5ac42d11dae7373e9a311c70dd8:.github/workflows/voice-chunks.yml:generic-api-key:101
