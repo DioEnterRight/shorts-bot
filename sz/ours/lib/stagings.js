@@ -52,13 +52,19 @@ const DRESS = { prussian: d => ({ ...d, hairTop: undefined,
   courier: d => ({ ...d, costume(B) {      // a messenger: brown jacket, brass buttons, a leather satchel on a strap across the chest
     B.band(0, 1, '#8a5a34'); B.band(.93, 1, '#e8dcc0'); B.band(0, .05, '#6a4124'); B.vline(0, .05, .93, .01, 'rgba(40,20,8,.55)'); for (const v of [.8, .66, .52, .38]) B.spot(.03, v, c => { c.beginPath(); c.arc(0, 0, .015, 0, TAU); c.fillStyle = '#e0b04a'; c.fill(); c.lineWidth = .004; c.strokeStyle = '#4a3410'; c.stroke(); });
     B.spot(0, .58, c => { c.rotate(.62); c.fillStyle = '#4b2a14'; c.fillRect(-.024, -.3, .048, .6); }); B.spot(.13, .24, c => { c.fillStyle = '#5b3318'; c.strokeStyle = '#1d1722'; c.lineWidth = .009; c.fillRect(-.1, -.075, .2, .15); c.strokeRect(-.1, -.075, .2, .15); c.fillStyle = '#7a4826'; c.fillRect(-.1, -.075, .2, .07); c.fillStyle = '#e0b04a'; c.fillRect(-.014, -.02, .028, .03); }); } }),
-  boots: d => ({ ...d, legCol: '#1c2a4c', boot: { col: '#17171b', sole: '#050507', lace: null } }) };      // the face and coat as they are, with trousers and closed boots
+  boots: d => ({ ...d, legCol: '#1c2a4c', boot: { col: '#17171b', sole: '#050507', lace: null }, hat: { ...d.hat, col: '#2c3d6b', colD: '#1a2546', colL: '#5a70a8', band: '#b3262c' },      // an army officer: blue cap with a red band, red collar, shoulder boards, a belt; trousers and closed boots
+    costume(B) { d.costume(B); B.band(.92, 1, '#b3262c'); B.band(.32, .39, '#d9b45a'); for (const u of [-.17, .17]) B.spot(u, .9, c => { c.fillStyle = '#d8b04e'; c.strokeStyle = '#1d1722'; c.lineWidth = .008; c.fillRect(-.055, -.02, .11, .04); c.strokeRect(-.055, -.02, .11, .04); }); } }) };      // the face and coat as they are, with trousers and closed boots
 // key = a face of the cast, or "key/dress"; name = who it is in this story (the figure's name in lines.json "shows")
 let INDOOR = false;     // in a room the sun's shadow map lies grey over a whole face: there a figure casts a shadow but takes none
 async function person(ctx, key0, name) {
   const [key, dress] = key0.split('/'), d0 = CAST[key] || (await import('../cast/costumes_civil.js')).default[key] || (await import('../cast/costumes_military.js')).default[key];
   if (!d0 || (dress && !DRESS[dress])) throw new Error(`stagings: no person ${key0}`);
-  const d = dress ? DRESS[dress](d0) : d0; return R6.make(ctx, name ? { ...d, name } : d, INDOOR ? { receive: false } : {});
+  const d = dress ? DRESS[dress](d0) : d0, p = R6.make(ctx, name ? { ...d, name } : d, INDOOR ? { receive: false } : {}), m = p.mesh.material, K = 'nz = min(nz, -.05);', U = 'uniform float expo,', draw = p.draw;
+  // a boot is drawn at the depth of its ankle: seen from above, its toe lay under the floor and only the outline was left. What lies below the ankles comes .2 m nearer
+  if (!m.fragmentShader.includes(K) || !m.fragmentShader.includes(U)) throw new Error('stagings: the figure shader has changed');
+  m.uniforms.ankY = { value: -1e3 }; m.fragmentShader = m.fragmentShader.replace(U, 'uniform float ankY, expo,').replace(K, 'nz += .2 * (1. - smoothstep(ankY, ankY + .06, cameraPosition.y + (vW.y - cameraPosition.y) * nz / vVz)); ' + K);
+  p.draw = (S, o) => { const r = draw(S, o); m.uniforms.ankY.value = Math.min(p.J.anL.y, p.J.anR.y); return r; };
+  return p;
 }
 const sub = (p, feet, key) => ({ name: p.def.name, head: p.J.Hc.toArray(), feet: feet.toArray ? feet.toArray() : [...feet], key, face: p.J.F.toArray() });
 const expr = (keys, seed) => { const f = R6.exprTrack(keys.map(([t, e]) => [t, e, .25]), seed); return u => f(u).E; };
@@ -94,25 +100,23 @@ async function climb(ctx, W, P, sc) {
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
   for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s).add(lean(0)), foot.clone().addScaledVector(lat, .22 * s).setY((n + 2.3) * sp).add(lean((n + 2.3) * sp)), .021);
   for (let i = 0; i < n; i++) bar(rung(i).addScaledVector(lat, -.195), rung(i).addScaledVector(lat, .195), .016);
-  { const c = document.createElement('canvas'); c.width = 256; c.height = 340; const x = c.getContext('2d'); x.fillStyle = '#26352f'; x.fillRect(0, 0, 256, 340); x.strokeStyle = x.fillStyle = '#f2efe2'; x.font = '700 44px Montserrat, sans-serif'; x.textAlign = 'center'; x.fillText('STOCK', 128, 56); x.lineWidth = 6; x.lineCap = 'round';      // the count so far, chalked on a board by the ladder
-    for (let r = 0; r < 4; r++) for (let k = 0; k < (r === 3 ? 1 : 2); k++) { const X0 = 38 + k * 104, Y0 = 92 + r * 58; for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(X0 + i * 18, Y0); x.lineTo(X0 + i * 18 + 2, Y0 + 38); x.stroke(); } x.beginPath(); x.moveTo(X0 - 10, Y0 + 32); x.lineTo(X0 + 68, Y0 + 6); x.stroke(); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const b = group('tally board'); add(b, 'tally board', box(.03, .78, .6), wood, 0, .39); add(b, 'tally board', new THREE.PlaneGeometry(.52, .69).rotateY(-Math.PI / 2), mat('#ffffff', { map: t, roughness: .95 }), -.018, .39); b.scale.setScalar(.8); b.position.copy(W.at(X - .05, h, zs + 2 * r + .05)); b.rotation.order = 'YXZ'; b.rotation.y = -W.yaw; b.rotation.z = -.16; ctx.scene.add(b); }
+  ctx.scene.traverse(m => { if (m.isMesh && m.material?.color?.getHexString() === '151413') m.visible = false; });      // the yard's own sign, a tractor, has nothing to do with syrup
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
   const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot.clone().add(lean(0))), top: stand }, yEnd = A.climbEnd(L);
   // the empty barrel tips over its bottom edge to one side and the other, damped, from the moment the weight is on it; it stands on the full one below
   const T0 = 3.05, tilt = u => u < T0 ? 0 : .16 * Math.sin(TAU * (u - T0) / 1.05) * Math.exp(-.95 * (u - T0));
   const rock = (u, p) => { const q = tilt(u), ez = zs + (Math.sign(q) || 1) * r * .96, c = Math.cos(q), s = Math.sin(q), y = p.y - h, z = p.z - ez; return V(p.x, h + y * c - z * s, ez + y * s + z * c); };   // tilt > 0: over to the right
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
-  const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.7, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
+  const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.1, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
   const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + 1.9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; p.add(W.dir(nrm.x * .09 * k, 0, nrm.z * .09 * k)); return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
-    if (u < 1.75) { const st = yEnd / (sp), v0 = st * clamp(.18 + .82 * u / 1.75), n0 = Math.floor(v0), C = raise(A.climb(G, L, sp * Math.min(st, n0 + ss(seg(v0 - n0, .45, 1))), { railW: .22 }), 1);      // rung by rung: a moment with both boots down, then the next step
+    if (u < 1.35) { const st = yEnd / (sp), v0 = st * clamp(.18 + .82 * u / 1.35), n0 = Math.floor(v0), C = raise(A.climb(G, L, sp * Math.min(st, n0 + ss(seg(v0 - n0, .45, 1))), { railW: .22 }), 1);      // rung by rung: a moment with both boots down, then the next step
       return { ...C, hands: railHands(C) }; }
-    const v = seg(u, 1.75, 2.95), O = raise(A.stepOff(G, L, v, { face, railW: .22 }), 1 - ss(seg(u, 1.75, 2.35)) + 3 * R6.bump(u, 2.2, 2.95)), go = ss(seg(v, .7, .93)), rh = v <= .35 ? railHands(O) : topHands, S0 = { ...O, hands: { L: mix(rh.L, A.REST, go), R: mix(rh.R, A.REST, go) } }; if (u < 2.95) return S0;
-    const S = style(P, R6.stand(G, stand.toArray(), face, t, { seed: 1, stagger: .02 }), t), q = tilt(u), k = ss(seg(u, 2.95, 3.12)), wob = ss(seg(u, 3.05, 3.3)) * (1 - ss(seg(u, 4.4, 4.9))), knock = ss(seg(u, 4.75, 5.2));
+    const v = seg(u, 1.35, 2.35), O = raise(A.stepOff(G, L, v, { face, railW: .22 }), 1 - ss(seg(u, 1.35, 1.85)) + 3 * R6.bump(u, 1.73, 2.35)), go = ss(seg(v, .7, .93)), rh = v <= .35 ? railHands(O) : topHands, S0 = { ...O, hands: { L: mix(rh.L, A.REST, go), R: mix(rh.R, A.REST, go) } }; if (u < 2.35) return S0;
+    const S = style(P, R6.stand(G, stand.toArray(), face, t, { seed: 1, stagger: .02 }), t), q = tilt(u), k = ss(seg(u, 2.35, 2.55)), wob = ss(seg(u, 3.05, 3.3)) * (1 - ss(seg(u, 4.4, 4.9))), knock = ss(seg(u, 4.75, 5.2));
     S.pos = onTop(u, stand); for (const f of ['L', 'R']) S.feet[f] = { ...S.feet[f], p: onTop(u, S.feet[f].p.clone().setY(stand.y)) };
     S.crouch += lerp(0, -.07, wob) - .1 * knock; S.roll = (S.roll || 0) - 1.5 * q; S.lean = lerp(.02, -.05, wob) + .3 * knock; S.head = { tilt: 1.2 * q, pitch: 0, yaw: 0 };
     const sw = .3 * Math.sin(TAU * (u - T0) / 1.05 + .5) * wob; S.hands = {};       // the arms go out and balance
@@ -122,10 +126,10 @@ async function climb(ctx, W, P, sc) {
   };
   let cur = null;
   return {
-    beats: BEATS, centre: [X - .15, .02], wide: 1.22, follow: u => ({ y: lerp(.12, 1.1, ss(seg(u, 0, 3.1))), z: .06 }), holds: () => 0,
+    beats: BEATS, centre: [X - .15, -.08], wide: 1.14, follow: u => ({ y: lerp(.3, 1.1, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
     update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u)); a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
-    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.95), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }] }),
+    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }] }),
   };
 }
 
@@ -164,28 +168,28 @@ function softBar() {
   set(0, L); return { g, set };
 }
 async function alone(ctx, W, P, sc) {
-  const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, M = radarSet(), B = softBar(), pos = W.at(1.12, 0, -.36), yaw = yawTo(V(), W.dir(-.72, 0, .69)), side = ST.camSide(pos, yaw, W.at(-4, 1.5, 0)), far = side === 'L' ? 'R' : 'L';
-  M.g.position.copy(W.at(1.42, 0, .5)); M.g.rotation.y = -W.yaw - .28; B.g.scale.setScalar(1.75); M.tube.scale.setScalar(1.3); M.tube.position.copy(M.g.position); M.tube.rotation.y = M.g.rotation.y; ctx.scene.add(M.g, M.tube, B.g); ctx.scene.updateMatrixWorld(true);
+  const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, M = radarSet(), B = softBar(), pos = W.at(1.12, 0, -.46), yaw = yawTo(V(), W.dir(-.72, 0, .69)), side = ST.camSide(pos, yaw, W.at(-4, 1.5, 0)), far = side === 'L' ? 'R' : 'L';
+  M.g.position.copy(W.at(1.42, 0, .38)); M.g.rotation.y = -W.yaw - .28; B.g.scale.setScalar(1.75); M.tube.scale.setScalar(1.3); M.tube.position.copy(M.g.position); M.tube.rotation.y = M.g.rotation.y; ctx.scene.add(M.g, M.tube, B.g); ctx.scene.updateMatrixWorld(true);
   { const l = new THREE.PointLight('#ffe2b4', 9, 7, 1.5); l.position.copy(W.at(.35, 2.25, .1)); ctx.scene.add(l); const c = new THREE.PointLight('#bcd8ff', 4, 6, 1.5); c.position.copy(W.at(2.0, 1.9, -1.3)); ctx.scene.add(c); }      // a work lamp over him and cool light on the back wall: the coat and the green set stand out from the wood
   const tubeY = M.g.position.y, tubeAt = M.g.position.clone().add(V(0, 1.22, 0)), pinch = { kind: 'fist', palmB: [-.4, -1, 0], poleB: [-.5, .9, -.2] };
   const POCKET = { ...pinch, chest: [.215, .15, -.4] }, NEAR = { ...pinch, chest: [.27, .23, -.26] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.4, .3, -.1], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
-  const E = expr([[0, 'calm'], [.75, 'think'], [2.4, 'worry'], [3.5, 'surprise'], [4.6, 'think'], [5.1, 'surprise'], [5.6, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
+  const E = expr([[0, 'calm'], [1.9, 'think'], [3.3, 'worry'], [4.2, 'surprise'], [5.0, 'think'], [5.3, 'surprise'], [5.7, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
   let grip = null;
   return {
     beats: BEATS, centre: [1.2, .0], wide: 1.04, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.14, -.06, ss(seg(u, .4, 2.6))) }), holds: () => 0,
     update(u, t) {
-      const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, .45, 1.0)) * (1 - ss(seg(u, 2.6, 3.5)));
+      const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, 1.8, 2.5)) * (1 - ss(seg(u, 3.3, 4.0)));
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
       S.lean += .01 + .1 * k; S.head = { ...S.head, tilt: S.head.tilt + .05 * k };
-      const h = u < 1.0 ? mix(NEAR, POCKET, ss(seg(u, .6, 1.0))) : u < 3.0 ? mix(POCKET, OUT, ss(seg(u, 2.3, 3.0))) : mix(OUT, UP, ss(seg(u, 3.05, 3.7))); S.hands = { [side]: h, [far]: mix(HIP, CHIN, ss(seg(u, 4.3, 5.0))) };
+      const h = u < 2.3 ? mix(HIP, NEAR, ss(seg(u, 1.7, 2.3))) : u < 2.7 ? mix(NEAR, POCKET, ss(seg(u, 2.3, 2.7))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(HIP, CHIN, ss(seg(u, 4.95, 5.45))) };
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
-      const inPocket = palmOf(S, POCKET).clone(), thing = u < 2.25 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeAt.clone().lerp(thing, ss(seg(u, .7, 1.0))).lerp(W.at(.62, 1.22, .5), ss(seg(u, 4.5, 4.9)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
+      const inPocket = palmOf(S, POCKET).clone(), thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeAt.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
-      grip = u < 2.25 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25;
-      B.set(1.5 * ss(seg(u, 2.6, 4.4)) + .05 * Math.sin(t * 5) * seg(u, 3, 4), .035 + .14 * ss(seg(u, 2.3, 2.9)), t); B.g.updateMatrixWorld(true);
+      grip = u < 3.1 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25;
+      B.set(1.5 * ss(seg(u, 3.4, 4.7)) + .05 * Math.sin(t * 5) * seg(u, 4, 4.6), .035 + .14 * ss(seg(u, 3.15, 3.7)), t); B.g.updateMatrixWorld(true);
     },
-    subjects: () => [sub(a, pos, true)], focus: u => u < 1 ? a.J.Hc : grip, staging: inv => ({ free: [{ match: 'candy bar', t0: 0, t1: inv(2.25), why: 'it sticks out of the coat pocket until the hand takes it' }] }),
-    contacts: u => u > 2.3 ? [{ name: `${a.def.name} ${side} ↔ candy bar`, a: a.J['pa' + side], b: B.g.position, max: .025 }] : [],
+    subjects: () => [sub(a, pos, true)], focus: u => u < 2.2 ? a.J.Hc : grip, staging: inv => ({ free: [{ match: 'candy bar', t0: 0, t1: inv(3.1), why: 'it sticks out of the coat pocket until the hand takes it' }] }),
+    contacts: u => u > 3.15 ? [{ name: `${a.def.name} ${side} ↔ candy bar`, a: a.J['pa' + side], b: B.g.position, max: .025 }] : [],
   };
 }
 
@@ -216,16 +220,17 @@ function townHall(sc, street) {      // the front of a brick town hall: a stone 
 async function file(ctx, W, P, sc) {
   const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
   // the way: along the wall from the right, a round turn, straight in through the door (s = metres). One pace length and one gap: they march in step
-  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = .72, NEXT = 1.6 * GAP, l2 = l1 + la + .42;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
+  const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = .72, NEXT = 2.5 * GAP, l2 = l1 + la + .42;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
   const path = s => { const f = (s - l1) / R, q = s < l1 ? [xc, z0 - s] : s < l1 + la ? [xc + R - R * Math.cos(f), zc + R - R * Math.sin(f)] : s < l2 ? [xc + R + s - l1 - la, zc] : s < l2 + la ? [xc + R + .42 + R * Math.sin((s - l2) / R), zc - R + R * Math.cos((s - l2) / R)] : [xc + 2 * R + .42, zc - R - (s - l2 - la)]; return W.at(q[0], 0, q[1]).toArray(); };
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   let S = [];
   return {
     beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.34, .5, ss(seg(u, 1, 5))), z: lerp(.28, .1, ss(seg(u, 1, 5))) }), holds: () => 0,
     update(u, t) {
-      const run = z0 - .62 + .62 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
+      const run = z0 - .47 + NEXT + .5 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
       S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .03, crouch: .985 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look);      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
+        Z.on = run - i * NEXT < l2 + la + .4;      // out of sight behind the wall: not drawn (his boots would show through it)
         p.draw(Z, { t }); return Z; });
     },
     subjects: () => [sub(lead, pos, true), ...men.map((p, i) => sub(p, S[i].pos, false))], contacts: () => [], focus: () => lead.J.Hc.clone().lerp(W.at(1.5, 1.2, .35), .35), staging: () => ({}),
