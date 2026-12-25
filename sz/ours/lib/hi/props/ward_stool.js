@@ -26,16 +26,16 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   const group = new THREE.Group(); group.name = 'ward stool'; const inner = new THREE.Group(); inner.name = 'ward stool'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.7, .25, .5, 1] } }), leg = chipped(enamel, .0128, { seed: 11, clusters: 30 });
   const mats = { enamel, leg, chrome: own(S.nickel, { color: '#a9a49b', roughness: 1.15, envMapIntensity: .75, age: { uAgR: [.8, .5, 1, 1] } }), steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.nickel, { color: '#b6b7b4', map: used(), roughness: .56, envMapIntensity: .95, normalScale: new THREE.Vector2(.25, .25), age: { uAgK: [.7, .5, .7, 1] } }) };   // scratches with no direction: brushing on a turned pan fans out as rays
-  const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw column'].position.y;
+  const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw axle'].position.y;
   // the screw's axis, which stays put: the seat on its spindle turns about it and climbs the thread
-  const swivel = new THREE.Group(); swivel.name = 'seat swivel'; inner.add(swivel); swivel.add(node['screw column']);
+  const swivel = new THREE.Group(); swivel.name = 'seat swivel'; inner.add(swivel); swivel.add(node['screw axle']);
   const st = { height: 0, turn: 0, open: {} }, opens = [];
   const pose = () => { const o = st.open, h = Math.max(0, Math.min(1, o['seat height'] ?? st.height)), spin = o.seat || 0;
-    node['screw column'].position.y = home + DIM.RISE * h + DIM.PITCH * spin; swivel.rotation.y = spin * 2 * Math.PI; node.seat.rotation.y = (h * DIM.RISE / DIM.PITCH + st.turn) * 2 * Math.PI; };
+    node['screw axle'].position.y = home + DIM.RISE * h + DIM.PITCH * spin; swivel.rotation.y = spin * 2 * Math.PI; node.seat.rotation.y = (h * DIM.RISE / DIM.PITCH + st.turn) * 2 * Math.PI; };
   const set = (p = {}) => { if (p.height != null) { st.height = p.height; delete st.open['seat height']; } if (p.turn != null) st.turn = p.turn; if (p.open) Object.assign(st.open, p.open); pose(); return api; };
   const add = o => opens.push({ source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
   add({ name: 'seat', part: 'seat swivel', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [0, 1, 0], facts: 'a screw stool: one turn lifts the seat 12 mm' });
-  add({ name: 'seat height', part: 'screw column', kind: 'push', motion: 'slide', limits: { m: [0, DIM.RISE * scale] }, axis: [0, 1, 0] });
+  add({ name: 'seat height', part: 'screw axle', kind: 'push', motion: 'slide', limits: { m: [0, DIM.RISE * scale] }, axis: [0, 1, 0] });
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, opens, sections: [], grips: [], fixed: {}, drawn: {}, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
