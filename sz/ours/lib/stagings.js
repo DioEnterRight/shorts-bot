@@ -102,7 +102,7 @@ async function climb(ctx, W, P, sc) {
   const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), lean = y => nrm.clone().multiplyScalar(.36 * Math.max(-.25, 1 - y / top)), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)).add(lean((i + 1) * sp)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
   const bar = (p, q, rad) => { const A0 = wp(p), B0 = wp(q), m = add(lad, 'ladder', cyl(rad, rad, A0.distanceTo(B0), 10), wood); m.position.copy(A0).lerp(B0, .5); m.quaternion.setFromUnitVectors(V(0, 1, 0), B0.sub(A0).normalize()); };
-  for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s).add(lean(0)), foot.clone().addScaledVector(lat, .22 * s).setY((n + 2.3) * sp).add(lean((n + 2.3) * sp)), .021);
+  for (const s of [-1, 1]) bar(foot.clone().addScaledVector(lat, .22 * s).add(lean(0)), foot.clone().addScaledVector(lat, .22 * s).setY((n + 1.2) * sp).add(lean((n + 1.2) * sp)), .021);
   for (let i = 0; i < n; i++) bar(rung(i).addScaledVector(lat, -.195), rung(i).addScaledVector(lat, .195), .016);
   ctx.scene.traverse(m => { if (m.isMesh && m.material?.color?.getHexString() === '151413') m.visible = false; });      // the yard's own sign, a tractor, has nothing to do with syrup
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
@@ -113,7 +113,7 @@ async function climb(ctx, W, P, sc) {
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.1, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
-  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + 1.9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
+  const railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + .9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; p.add(W.dir(nrm.x * .09 * k, 0, nrm.z * .09 * k)); return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
@@ -130,7 +130,7 @@ async function climb(ctx, W, P, sc) {
   };
   let cur = null;
   return {
-    beats: BEATS, centre: [X - .15, -.08], wide: 1.14, follow: u => ({ y: lerp(-.05, .56, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
+    beats: BEATS, centre: [X - .15, -.08], wide: 1.14, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
     update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u)); a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
     staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }] }),
@@ -179,17 +179,17 @@ async function alone(ctx, W, P, sc) {
   M.g.position.copy(W.at(1.42, 0, .38)); M.g.rotation.y = -W.yaw - .28; B.g.scale.setScalar(1.75); M.tube.scale.setScalar(1.3); M.tube.position.copy(M.g.position); M.tube.rotation.y = M.g.rotation.y; ctx.scene.add(M.g, M.tube, B.g); ctx.scene.updateMatrixWorld(true);
   { const l = new THREE.PointLight('#ffe2b4', 3, 2.2, 1.5); l.position.copy(W.at(.6, 1.75, .35)); ctx.scene.add(l); const c = new THREE.PointLight('#bcd8ff', .8, 6, 1.5); c.position.copy(W.at(2.0, 1.9, -1.3)); ctx.scene.add(c); }      // a small work lamp over the set only: the hut keeps the light of its look (lookcheck: within a fifth of the look frame)
   const tubeY = M.g.position.y, tubeAt = M.g.position.clone().add(V(0, 1.22, 0)), pinch = { kind: 'fist', palmB: [-.4, -1, 0], poleB: [-.5, .9, -.2] };
-  const INP = { ...pinch, chest: [.215, .15, -.4] }, NEAR = { ...pinch, chest: [.27, .2, -.28] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.36, .46, -.1], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
+  const INP = { ...pinch, chest: [.215, .15, -.4] }, NEAR = { ...pinch, chest: [.27, .2, -.28] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.3, .64, -.22], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
   const E = expr([[0, 'calm'], [1.9, 'think'], [3.3, 'worry'], [4.2, 'surprise'], [5.0, 'think'], [5.3, 'surprise'], [5.7, 'grin']], 1), palmOf = (S, h) => R6.solve(G, { ...S, hands: { [side]: h } })['pa' + side];
   let grip = null;
   return {
-    beats: BEATS, centre: [1.2, -.12], wide: 1.04, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.2, -.06, ss(seg(u, 1.2, 3.2))) }), holds: () => 0,
+    beats: BEATS, centre: [1.2, -.12], wide: 1.04, follow: u => ({ y: .02 + .06 * ss(seg(u, 1.2, 3)), z: lerp(.26, -.1, seg(u, .4, 3.6)) }), holds: () => 0,
     update(u, t) {
       const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, 2.7, 3.1)) * (1 - ss(seg(u, 3.3, 4.0)));
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.dish.rotation.y = .5 * Math.sin(t * .8); M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
       S.lean += .01 + .1 * k; S.head = { ...S.head, tilt: S.head.tilt + .05 * k };
       const inPocket = palmOf(S, INP).clone().add(W.dir(0, 0, .055)), POCKET = { ...pinch, grip: inPocket };
-      const h = u < 2.3 ? mix(HIP, NEAR, ss(seg(u, 1.7, 2.3))) : u < 2.7 ? mix(NEAR, POCKET, ss(seg(u, 2.3, 2.7))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(HIP, CHIN, ss(seg(u, 4.95, 5.45))) };
+      const h = u < 2.7 ? mix(HIP, POCKET, ss(seg(u, 2.15, 2.7))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(HIP, CHIN, ss(seg(u, 4.95, 5.45))) };
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
       const thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeAt.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
@@ -282,7 +282,7 @@ async function chain(ctx, W, P, sc) {
   bag.userData.szGrip = 'handle'; bag.scale.setScalar(1.5); ctx.scene.add(bag); ctx.scene.updateMatrixWorld(true);
   ctx.scene.traverse(m => { if (m.name === 'floor' && m.material?.roughnessMap) { m.material.roughnessMap = null; m.material.roughness = .78; m.material.envMapIntensity = .35; const old = m.material.onBeforeCompile; m.material.onBeforeCompile = (sh, r) => { old.call(m.material, sh, r); sh.fragmentShader = sh.fragmentShader.replace('kr / kw * kF', 'min(kr / kw, vec3(.9)) * kF'); }; m.material.needsUpdate = true; } });      // satin tiles: the window's mirror image was a white blob between their feet
   for (const k of ['fortMap', 'banner']) { const o = ctx.scene.getObjectByName(k); if (o) o.visible = false; }      // a fortress map and a crown have no place at a tea merchant's
-  for (const [x, y, z, r, k] of [[1.8, 0, -1.42, .12, 1], [1.77, .52, -1.4, -.1, .86], [1.1, 0, -1.5, .3, .9], [-.1, 0, -.3, .25, .8]]) { const q = chest(); q.position.copy(wp(V(x, y, z))); q.rotation.y = -W.yaw + r; q.scale.setScalar(k); ctx.scene.add(q); }
+  for (const [x, y, z, r, k] of [[1.8, 0, -1.42, .12, 1], [1.77, .52, -1.4, -.1, .86], [1.15, 0, -1.38, .2, .9], [-.1, 0, -.3, .25, .8]]) { const q = chest(); q.position.copy(wp(V(x, y, z))); q.rotation.y = -W.yaw + r; q.scale.setScalar(k); ctx.scene.add(q); }
   { const m = add(ctx.scene, 'floor joints', new THREE.PlaneGeometry(9, 9).rotateX(-Math.PI / 2), mat('#5d5348', { roughness: 1 })); m.castShadow = false; m.position.copy(wp(V(1.2, -.014, 0))); }      // mortar between the slabs: near the camera the joints were black slits
   const T1 = 2.35, T2 = 4.0, fist = p => ({ grip: p, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }), open = p => ({ ...fist(p), kind: 'open', palmB: [0, -1, .3] }), carry = k => A.hold({ side: k, at: [.38, .12, -.24] }).hands[k].mix[1];
   const yAt = yawTo(V(), W.dir(-1, 0, .25)), yCt = yawTo(V(), W.dir(-1, 0, -.35)), yAB = yawTo(A0, B0), yBA = turn(yawTo(B0, A0), yAt, .24), yBC = yawTo(V(), W.dir(e.x - .55, 0, e.z)), yCB = turn(yawTo(C0, B0), yCt, .2), yCP = yawTo(C0, wp(pP)), cam = W.at(-4.5, 1.5, 0);
@@ -291,18 +291,18 @@ async function chain(ctx, W, P, sc) {
   // the giver's and the taker's hands of one pass, times from the moment it changes hands (the numbers of lib/handover.js, along this chain)
   const give = (q, m, from) => { const cl = open(m.clone().add(D(0, .07, -.2))), off = open(m.clone().add(D(-.02, .14, -.36)));
     return q < -.1 ? mix(from, fist(m), ss(seg(q, -.45, -.1))) : q < .02 ? fist(m) : q < .16 ? mix(fist(m), cl, ss(seg(q, .02, .16))) : q < .44 ? mix(cl, off, ss(seg(q, .16, .44))) : mix(off, HIP, ss(seg(q, .44, .85))); };
-  const at2 = m => m.clone().add(D(0, -.026, .05)), take = (q, m, k, to) => { const p = at2(m), op = open(p.clone().add(D(0, .14, .07))), hi = open(p.clone().add(D(0, .17, .17)));
-    return q < -.75 ? mix(HIP, READY(k), ss(seg(q, -1.4, -.95))) : q < -.4 ? mix(READY(k), hi, ss(seg(q, -.75, -.45))) : q < -.14 ? mix(hi, op, ss(seg(q, -.36, -.18))) : q < 0 ? mix(op, fist(p), ss(seg(q, -.13, -.01))) : q < .24 ? fist(p) : mix(fist(p), to, ss(seg(q, .24, .62))); };
+  const at2 = m => m.clone().add(D(0, -.026, .05)), take = (q, m, k, to, rest = HIP) => { const p = at2(m), op = open(p.clone().add(D(0, .14, .07))), hi = open(p.clone().add(D(0, .17, .17)));
+    return q < -.75 ? mix(rest, READY(k), ss(seg(q, -1.4, -.95))) : q < -.4 ? mix(READY(k), hi, ss(seg(q, -.75, -.45))) : q < -.14 ? mix(hi, op, ss(seg(q, -.36, -.18))) : q < 0 ? mix(op, fist(p), ss(seg(q, -.13, -.01))) : q < .24 ? fist(p) : mix(fist(p), to, ss(seg(q, .24, .62))); };
   const EA = expr([[0, 'smile'], [2.8, 'proud'], [4.2, 'calm'], [5.1, 'surprise']], 1), EB = expr([[0, 'calm'], [2.4, 'smile'], [4.3, 'calm'], [5.2, 'surprise']], 2), EC = expr([[0, 'calm'], [3.2, 'smile'], [4.6, 'think'], [5.3, 'grin']], 3);
   const palm = (p, s) => p.J['pa' + s].clone().addScaledVector(p.J['hn' + s], .015), st = (p, q, y, t, s) => ({ ...style(P, R6.stand(p.G, q.toArray(), y, t, { seed: s }), t, s - 1), hands: { L: HIP, R: HIP } }); let at = inTin;
   return {
-    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.32, follow: u => ({ y: -.42, z: lerp(.42, -.06, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
+    beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.32, follow: u => ({ y: -.42, z: lerp(.6, -.08, ss(seg(u, 1.2, 4.6))) }), holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
     update(u, t) {
       const SA = st(a, A0, turn(yAt, yAB, ss(seg(u, 1.05, 1.8))), t, 1), SB = st(b, B0, u < 1.9 ? turn(yAt, yBA, ss(seg(u, .95, 1.6))) : turn(yBA, yBC, ss(seg(u, 2.75, 3.45))), t, 2), SC = st(c, C0, u < 3.6 ? turn(yCt, yCB, ss(seg(u, 2.55, 3.2))) : turn(yCB, yCP, ss(seg(u, 4.25, 4.7))), t, 3);
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
       SB.hands[sB] = u < 3.35 ? take(u - T1, m1, sB, carry(sB)) : give(u - T2, m2, carry(sB));
       const dip = .035 * Math.sin(TAU * (u - 5.25) / .75) * seg(u, 5.25, 5.45);       // up and down in the hot water, never quite out of it
-      SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC)) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
+      SC.hands[sC === 'L' ? 'R' : 'L'] = LAP; SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC), LAP) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
       for (const [p, S, E] of [[a, SA, EA], [b, SB, EB], [c, SC, EC]]) { S.lookAt = u < .9 ? overTin : p === a ? (u < T2 ? b : c).J.Hc : u < T1 ? m1 : u < T2 ? m2 : inPot; p.draw(talk(S, E(u)), { t }); }
       const hand = [[a, sA], [b, sB], [c, sC]], w = (i, T) => palm(...hand[i]).lerp(palm(...hand[i + 1]), ss(seg(u, T - .08, T + .02))); at = u < T1 + .02 ? w(0, T1) : u < T2 + .02 ? w(1, T2) : palm(...hand[2]);
       bag.position.copy(at); bag.rotation.set(0, -W.yaw, 0); bag.updateMatrixWorld(true);
@@ -343,7 +343,7 @@ async function findsFirst(ctx, W, P, sc) {
   await F.build(ctx, { hedges: [{ a: [w1.x, w1.z], b: [w2.x, w2.z], h: 1.02, w: .5, y: w1.y }] });
   Q.position.copy(W.at(pq.x, 0, pq.z)); Q.rotation.y = -W.yaw + .5; ctx.scene.add(Q, D.g, new THREE.HemisphereLight('#fff6e4', '#d8b890', .4)); ctx.scene.updateMatrixWorld(true); const it = W.at(pq.x, .1, pq.z);
   // the dog trots in and stops with its nose at the parcel; the man looks the other way, then comes after
-  const T0 = 2.05, T1 = 3.75, dogAt = u => { const k = ss(seg(u, 0, 1.35)), m = ss(seg(u, T0 + .1, T1 - .2)); return V(lerp(lerp(1.12, 1.24, k), 1.78, m), 0, lerp(lerp(-.42, .2, k), .66, m)); }, aim = yawTo(dogAt(9), pq), from = V(1.34, 0, -.92), len = 1.02, path = s => W.at(from.x, 0, from.z + s).toArray();
+  const T0 = 2.05, T1 = 3.75, dogAt = u => { const k = ss(seg(u, 0, 1.35)), m = ss(seg(u, T0 + .1, T1 - .2)); return V(lerp(lerp(1.12, 1.24, k), 1.3, m) + .38 * Math.sin(Math.PI * m), 0, lerp(lerp(-.42, .2, k), 1.18, m)); }, aim0 = yawTo(dogAt(1.6), pq), aim = yawTo(dogAt(9), pq), dogYaw = u => { const p = dogAt(u - .04), q = dogAt(u + .04), go = p.distanceTo(q) > .012; return u < T0 ? lerp(Math.PI / 2, aim0, ss(seg(u, .6, 1.35))) : turn(go ? yawTo(p, q) : u < 2.9 ? aim0 : aim, u < 2.9 ? aim0 : aim, u < 2.9 ? 1 - ss(seg(u, T0 + .1, T0 + .5)) : ss(seg(u, T1 - .6, T1 - .2))); }, from = V(1.34, 0, -.92), len = 1.02, path = s => W.at(from.x, 0, from.z + s).toArray();
   const along = yawTo(V(), W.dir(0, 0, 1)), away = yawTo(V(), W.dir(-.42, 0, -.91)), front = yawTo(V(), W.dir(-.5, 0, .87)), E = expr([[0, 'calm'], [1.7, 'think'], [2.9, 'surprise'], [4.0, 'scared'], [5.6, 'worry']], 1); let cur = null, dp = null;
   return {
     beats: BEATS, centre: [1.2, -.05], wide: 1.26, follow: u => ({ y: lerp(-.5, -.3, ss(seg(u, .5, 2))), z: lerp(-.1, .3, ss(seg(u, 1.6, 4))) }), holds: () => 0,     // low enough that dog and parcel stay above the captions, wide enough for the man and the parcel together
@@ -352,7 +352,7 @@ async function findsFirst(ctx, W, P, sc) {
       const S = { ...style(P, R6.stand(G, here, yaw, t, { seed: 1 }), t), hands: { L: HIP, R: HIP } }; cur = S; if (k > 0) { const Z = R6.walk(G, path, s, { stride: len / 2, lean: .06 }); cur = { ...R6.mixS(S, Z, k), yaw, pos: here, feet: Z.feet, hands: { L: mix(HIP, Z.hands.L, k), R: mix(HIP, Z.hands.R, k) } }; }
       const bend = ss(seg(u, 4.1, 4.65)) * (1 - .55 * ss(seg(u, 5.1, 5.6))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + .7 * bend; cur.crouch = (cur.crouch ?? .972) - .17 * bend; if (g > 0) { const f = ST.camSide(W.at(from.x, 0, from.z + len), front, W.at(-4, 1.5, 0)), o = f === 'L' ? 'R' : 'L', sh = R6.solve(G, cur)['sh' + f], to = sh.clone().add(it.clone().sub(sh).setLength(.44)); cur.hands = { [o]: mix(HIP, LAP, g), [f]: mix(HIP, { grip: to, kind: 'open', palmB: [0, -1, 0], poleB: [-.3, .8, -.7] }, g) }; }      // one hand down to it, one at his chest
       const p = dogAt(u), sn = ss(seg(u, 1.1, 1.6)) * (1 - .75 * ss(seg(u, 4.9, 5.3))); dp = W.at(p.x, .3, p.z); cur.lookAt = u < T0 - .5 ? null : u < T1 - .6 ? dp : it; a.draw(talk(cur, E(u)), { t });
-      D.g.position.copy(W.at(p.x, 0, p.z)); D.g.rotation.y = -W.yaw - lerp(Math.PI / 2, aim, ss(seg(u, .6, 1.35))); D.set(p.z + .42 + .5 * ss(seg(u, T0 + .1, T1 - .2)), clamp(sn * (1 + .06 * Math.sin(u * 13))), .55 * Math.sin(t * (u > 1.3 ? 17 : 9)), -.75 * ss(seg(u, 4.95, 5.3))); D.g.updateMatrixWorld(true);
+      D.g.position.copy(W.at(p.x, 0, p.z)); D.g.rotation.y = -W.yaw - dogYaw(u); D.set(p.z + .42 + .5 * ss(seg(u, T0 + .1, T1 - .2)), clamp(sn * (1 + .06 * Math.sin(u * 13))), .55 * Math.sin(t * (u > 1.3 ? 17 : 9)), -.75 * ss(seg(u, 4.95, 5.3))); D.g.updateMatrixWorld(true);
     },
     subjects: u => [sub(a, cur.pos, u > 2.6), { name: 'dog', head: D.g.localToWorld(V(.3, lerp(.42, .2, ss(seg(u, 1.1, 1.6))), 0)).toArray(), feet: D.g.position.toArray(), key: u <= 2.6, r: .09 }], contacts: () => [],
     focus: u => u < T1 ? dp.clone().lerp(it, ss(seg(u, 1.2, 1.7)) * .5) : a.J.Hc.clone().lerp(it, .3), staging: () => ({ free: [{ match: 'dog', t0: 0, t1: 99, why: 'a dog walks, sniffs and wags by itself' }] }),
