@@ -1,0 +1,49 @@
+{
+ "id": "ward_patient2",
+ "stage": "final",
+ "round": 1,
+ "sha": "d780ed5b73f078f3",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f5570789a190a734",
+  "sight": "3481",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Close to the pack's level. Ours has the same heavy-lidded face, thick outline, soft shading and cuffed hands. The bandage cross-wrap, stubble freckles, check shirt with collar and pocket, and tan boots all read clearly. Slightly weaker than the pack: (a) the shirt hem fades to a pale, flat band with no trousers shape or belt, where the pack has a clear dark lower block; (b) the check is thinner and cooler, so in the kitchen scene it reads pale blue-grey instead of mint; (c) the bandage end is a stiff white flag that looks a bit like a paper tag; (d) the legs are plain thin green lines with little detail. None of this is a fault.",
+   "2": "Yes. At phone size (final_phone.jpg) the white head bandage on a dark-brown face with black hair reads at once, and the pale check shirt gives a clear silhouette against the yellow curtains and teal floor. The canister he carries is also clear. The shirt colour looks more blue-grey than mint on the phone, which is only a note.",
+   "3": "No blocking fault. The middle frame (mid-step) has soft leg and shoe, which is allowed. The lower shirt looks pale and washed in all three scene frames, but I see no background lines or tile colours continuing inside the outline, so I don't call it see-through. In the back view of the side-by-side there is a faint lavender smudge at the bottom of the shirt, a shading artefact at most. In the first and third scene frames his feet are mostly hidden behind the canister and box, which is just the staging."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene, all frames",
+    "what": "The bandage end reads as a stiff white paper flag at the forehead, not a tucked end over the ear. In the front view it does sit at the temple above the ear, as the facts say.",
+    "fix": "Optional: make the end a little shorter and softer, and tint it like the wrap."
+   },
+   {
+    "severity": "note",
+    "time": "scene and phone",
+    "what": "The shirt reads pale blue-grey in the kitchen light, not pale mint with a green check.",
+    "fix": "Optional: push the check lines and base slightly greener."
+   },
+   {
+    "severity": "note",
+    "time": "side-by-side back view",
+    "what": "A faint lavender smudge sits at the bottom of the back torso, and the hem fades to a pale band.",
+    "fix": "Optional: even out the hem shading."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

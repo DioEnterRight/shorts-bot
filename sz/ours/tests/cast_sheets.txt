@@ -1,2 +1,4 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet
+ward-patient python sz/ours/tools/cast_lib.py rough ward_patient; python sz/ours/tools/cast_round.py measure ward_patient --prop key_ring; python sz/ours/tools/cast_lib.py mid ward_patient --prop key_ring
+wfinal-patient python sz/ours/tools/cast_lib.py final ward_patient --prop key_ring
+wopaque-patient python sz/ours/tools/cast_lib.py opaque ward_patient --prop key_ring

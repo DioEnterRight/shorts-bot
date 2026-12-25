@@ -1,0 +1,43 @@
+{
+ "id": "ward_patient2",
+ "stage": "mid",
+ "round": 1,
+ "sha": "d780ed5b73f078f3",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "6baddedca5d5e20d",
+  "sight": "6406",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's warm light the face, deep skin, short black hair, stubble, white head bandage and the check shirt with its cuffs all read against the cream wall, yellow curtains and teal floor. Nothing is lost against the background. The shirt looks a little bluer than the mint in rough_views, but the check pattern still reads, so I count that as a note. The pocket only shows in the last frame, which the brief allows because he walks side-on.",
+   "2": "Yes. He reaches the lamp at about 1.1 s and lifts it. He carries it at hip height on his right arm and the lamp swings a little as he walks. At about 2.0 s he sets it on the brown box, and from 2.8 s he lowers it onto the second box and lets go at 3.9 s. After that he raises his free hand. The lamp does not slide, pop or pass through his body. His legs step around it. The one thing to polish is the shoes in the last frame, where they splay a little, and that is a note.",
+   "3": "Yes. The bandage and its tag, the hair and the shirt hem stay fixed to the head and body in every strip frame, with no detached or floating pieces."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "strip",
+    "what": "Under the room light the shirt reads pale blue-lavender rather than the mint in the costume sheet. The bandage end shows as a small tag on the forehead, not tucked over the ear.",
+    "fix": "Optional. Warm the shirt tint slightly. The costume sheet was already passed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

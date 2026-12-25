@@ -1,0 +1,49 @@
+{
+ "id": "ward_elder",
+ "stage": "mid",
+ "round": 1,
+ "sha": "f0b9efa085005e4c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d7cb2994d9b3fa0b",
+  "sight": "8982",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light (cream wall, teal and cream floor, yellow curtains) he reads clearly at every angle. The grey hair is thin on the crown, with a warm patch showing from behind. The round dark glasses, white stubble, brown skin and tired eyes hold up. The blue-striped pyjamas, white wrist cuffs and blue-grey slippers keep a strong black outline against the floor. The buttons, collar and one pocket show in the last strip frame and the front view. No lettering. Nothing is lost against the background. The slippers are the lowest-contrast part against the teal tiles, but the outline keeps them readable.",
+   "2": "Yes. In the strip he reaches the lamp, lifts it by the handle and walks with it, with the lamp swinging slightly beside his leg. He steps over to the crate and sets it on top, with the base meeting the crate top. Then he lets go and walks off with an open hand. I saw no slide, no pop and no pass-through. The lamp stays in front of his thigh and the legs step around it. g00 to g05 (1.1 s to 3.9 s) show the grip holding steady through the carry and set-down.",
+   "3": "Yes. The grey hair keeps its cap shape in every strip frame and in the front, side and back views. The pyjama hem and cuffs stay on the body, and nothing detaches. He has no headwear, as the facts say."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.6-3.9 s",
+    "what": "He holds the lamp by its top handle with a closed fist, which is how a person carries a lamp. The handle wraps the fist on both sides with no gap and no clipping. The lamp hangs under the hand, and the free arm and hand look natural.",
+    "fix": "none needed"
+   },
+   {
+    "severity": "note",
+    "time": "model",
+    "what": "The slippers are a little low in contrast on the teal tiles. The outline keeps them readable.",
+    "fix": "optional: a slightly deeper blue-grey"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

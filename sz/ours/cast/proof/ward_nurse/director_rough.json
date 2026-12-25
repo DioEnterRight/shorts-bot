@@ -1,0 +1,46 @@
+{
+ "id": "ward_nurse",
+ "stage": "rough",
+ "round": 1,
+ "sha": "afa82e55c1f75604",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ea95e618545ae3b0",
+  "sight": "6443",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "She is the same cast as the pack characters. The head is a round ball, the outline is thick and black, the limbs are stick lines, the body is a tapered flat-colour bell, and the faces share the same heavy-lidded eyes, small smile and pink cheeks. The hands are mitts with a coloured cuff and the shoes are ankle boots, like the pack. Small differences: her hands are skin-coloured where the pack's are dark or coloured gloves, and her skin is wheat where the pack's faces are pale. Both follow the facts. The collar, pockets, buttons and belt are drawn a little more finely than the pack's costumes, but they stay flat colour and fit the house look.",
+   "2": "Yes, she reads as a ward sister from all three angles. Front: white dress, blue collar, blue belt, button row, small watch at her left chest, striped cap, bindi, gold studs. Side: the bun sits low at the back, the cap and blue belt show, and the pocket is on the skirt. Back: the bun and the cap stripe are clear. Two small points. The collar is a modest bow-like flap, not very broad, and it nearly vanishes in the side view. The blue hem is only a thin strip at the bottom edge. Neither changes who she is.",
+   "3": "No. The cap sits on the hair in every view with no gap and no tear. The bun is attached to the head in the side, three-quarter and back views. The dark side lock in the three-quarter views is part of the head outline and does not cross it. The collar, belt and pockets stay on the body between views. I saw no seam jump, drape floating or outline crossing.",
+   "4": "Yes. She is an ordinary ward sister of today, drawn as a friendly cartoon with no caricature. There is no cross, lettering, brand or real emblem on the cap or dress, and nothing that reads as a deity. The bindi, studs and bun are everyday details.",
+   "5": "Yes. In all eight walk frames the costume stays on the body: the cap, belt, collar and pockets do not slide, and the hem does not tear. The feet land on the ground line and the shadow follows them. The legs are plain sticks under the dress, so the knee bend is slight but forward in the passing frames (top row, frames 2 and 4). The arms swing with small cuffed hands and no clipping. Front-facing frames in the bottom row only shift weight, which is fine."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front/side views",
+    "what": "The collar is described as broad. It is drawn as a small bow-like flap, and it is almost hidden in the side view. The blue hem is only a thin strip.",
+    "fix": "Optional: widen the collar a little and thicken the hem band. This is polish and not required."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The shoes are tan ankle boots, a little more boot-like than the 'slip-on' in the facts. They match the pack's boot shape.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

@@ -1,0 +1,52 @@
+{
+ "id": "ward_hero",
+ "stage": "rough",
+ "round": 1,
+ "sha": "233dbd1de7a40576",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5a301802e5be3486",
+  "sight": "1615",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He is the same cast. The head shape, ink outline width, stick arms and legs, flat colour with soft shading, and cuffed fists and boots match the pack (Cashier-style stout body). Three things differ, and all are sourced or acceptable. His eyes are wide round whites with pupils, where the pack has half-lidded eyes, and the facts ask for 'soft wide eyes'. His curls have light tan highlight strokes that are busier than the pack's smooth hair. He has brown skin and a bigger belly, as intended.",
+   "2": "Yes, from all three sides. Front: a big man with dark curls and a thick moustache. His white-blue coat is too short and gapes over a red and cream checked shirt, over dark blue trousers, a brown belt and brown shoes. Side: the coat's pocket and the checked shirt peeking at the front edge still read. Back: a curly head, a plain coat down to the belt, and the belt and trousers. The straining button is a small white tab at mid-chest. It is readable but looks a bit like a belt tab, so it could be a touch more button-like. The shoes read as short boots rather than slip-ons, which is minor.",
+   "3": "Nothing floats or tears. The coat stays on the body in the front, side, back and three-quarter views, and the lapels and shirt edge stay on the silhouette. In the three-quarter back views the red checks show along the side edge. That matches a coat that gapes and is open at the front, so it is not a seam jump. The hair stays on the head in every view.",
+   "4": "Yes. He is an ordinary laundry man of today, shown warm and soft-eyed. The moustache is thick but not exaggerated, and there is no caricature, deity look, brand, lettering or emblem. The cuffs are plain cream.",
+   "5": "In all eight walk frames the feet land on the ground line with a shadow, and the legs alternate and cross correctly. The coat, shirt and belt stay on the body in every frame, with no drift or tearing. The knees are hard to read because the legs are thin sticks, but the leg bends forward at mid-stride and nothing buckles backward. The swinging hands stay clear of the body, and in some frames the fist overlaps the belly. They are not holding anything, so this is not a grip."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The strained button is a small white tab with a few strain lines. It could be read as a belt clip.",
+    "fix": "Optional: make it a round button with thread and pull lines so the 'one straining button' trait reads at phone size."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The shoes read as short boots, not slip-ons. The facts say 'brown slip-on shoes'.",
+    "fix": "Optional: lower the shoe opening to an ankle-height slip-on."
+   },
+   {
+    "severity": "note",
+    "time": "walk",
+    "what": "The knee bend is subtle on stick legs.",
+    "fix": "Optional: slightly exaggerate the forward knee at mid-stride."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

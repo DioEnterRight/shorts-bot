@@ -1,0 +1,43 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The facts say the bandage is wound round the head with its end tucked in over one ear. The drawing shows a plain flat band with no tucked end and no wrap lines that turn over the ear. It reads as a headband, and the named part is missing."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "45a7965f4ad55440",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "9fdab7498d79ce2b",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "d780ed5b73f078f3",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "d780ed5b73f078f3",
+   "director_round": 1
+  }
+ ]
+}
