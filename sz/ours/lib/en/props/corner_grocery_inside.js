@@ -29,7 +29,6 @@ function sheet(u0, u1, v0, v1, at, { holes = [], step = .3, near = [], reach = .
 
 export async function inside(ctx, K) {
   const { put, open, sections, fixed, drawn, group } = K, S = K.surfaces, T = await K.stock();
-  for (const m of T.prints) m.color.multiplyScalar(1.45);
   const green = S.paint_wood('#27503f', { wear: .16, gloss: .55 }), cream = S.paint('#ddd0b8', { wear: .05, gloss: .45 }), red = S.paint('#8e2a22', { wear: .45, gloss: .7 }), wallM = S.plaster.clone(); wallM.color.multiply(new THREE.Color('#f7e3dc').multiplyScalar(1.45));
   // the shop's woods: the library's, a warmer red-brown and a little lighter (the target's counter, shelves and floor)
   const warm = (m, r, g, b) => { const c = m.clone(); c.color.multiply(new THREE.Color(r, g, b)); return c; }, W = { oak: warm(S.oak, 1.38, .98, .80), oak_dark: warm(S.oak_dark, 1.75, 1.12, .82), walnut: warm(S.walnut, 1.6, 1.08, .84), floor: warm(S.oak, 1.15, .74, .56) };
@@ -95,7 +94,8 @@ export async function inside(ctx, K) {
   for (let i = 0; i < 5; i++) { const h = .10 + .03 * (i % 3); for (let q = 0; q < 4; q++) put('paper bags', S.kraft, K.block(.24, h / 4 - .002, .3, .003).rotateY((R() - .5) * .07).translate(-2.28, .526 + (q + .5) * h / 4, -6.4 + i * .85)); } fixed['jar lid'] = 'the glass lids stay on their jars; shop_goods.js lifts them where a story needs it';
 
   // ── the refrigerator's cold goods ──
-  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3, bed = .505, milk = (x, z) => { put('milk bottles', S.celluloid, G.lathe([[0, .003], [.036, .003], [.04, .008], [.04, .14], [.031, .174], [.0185, .2], [.0185, .222], [.021, .226], [.021, .236], [0, .237]], 14).translate(x, bed, z)); put('milk bottles', red, K.cyl(.0195, .004, x, bed + .239, z, 14)); }; for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w; for (let i = 0; i < 9; i++) for (const x of [XF + .17, XF + .28, XF + .39]) if (!(i === 5 && j === 1 && x < XF + .2)) milk(x + R() * .008, a + .09 + i * (w - .18) / 8);
+  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3, bed = .505, back = (x, z) => { put('milk bottles', S.celluloid, G.lathe([[0, .003], [.036, .003], [.04, .008], [.04, .14], [.031, .174], [.0185, .2], [.0185, .222], [.021, .226], [.021, .236], [0, .237]], 14).translate(x, bed, z)); put('milk bottles', red, K.cyl(.0195, .004, x, bed + .239, z, 14)); },
+      milk = (x, z) => x < XF + .2 ? settle('milk bottles', T.bottle_milk(), x, bed, z, x * 9 + z * 7) : back(x, z); for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w; for (let i = 0; i < 9; i++) for (const x of [XF + .17, XF + .28, XF + .39]) if (!(i === 5 && j === 1 && x < XF + .2)) milk(x + R() * .008, a + .09 + i * (w - .18) / 8);
       for (let i = 0; i < 6; i++) for (let u = 0; u < 2 + (i + j) % 2; u++) put('butter and eggs', (i + j) % 3 ? S.paper : S.kraft, K.block(.2, .064, .11, .004).rotateY((R() - .5) * .08).translate(XF + .24, .99 + u * .066, a + .13 + i * .148)); }
     const rind = S.paint('#c98f3a', { wear: .1, gloss: .35 }), wheel = (r, h) => G.lathe([[0, 0], [r - .014, 0], [r - .004, .006], [r, .018], [r, h - .018], [r - .004, h - .006], [r - .014, h], [0, h]], 36); for (let j = 0; j < 3; j++) for (const [i, r, h] of [[0, .12, .1], [1, .095, .085], [2, .125, .11]]) put('cheese', i === 1 ? red : rind, wheel(r, h).translate(XF + .27, 1.457, Z0 + .06 + j * w + .19 + i * .3)); }
 

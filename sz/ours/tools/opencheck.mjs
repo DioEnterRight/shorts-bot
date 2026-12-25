@@ -20,6 +20,7 @@
 //   section    per room of api.sections ({ name, box, eye | eyes, parts }): from inside, everything shut, no ray leaves but through glass, none meets the back of a face, ≥ 6 of its named parts are seen
 //   whole      every part named like something that works (door, hatch, lid, window, panel, wheel, lever, knob, cap, valve …) belongs to an opening, or api.fixed / api.drawn says why not
 //   flat face  no opaque plane stands in for a part, but for what api.drawn lists as paint or paper
+// A spare (one thing of a big model on its own: a tin, a lamp, a door) says api.plain = 'one thing of <model>: no rooms': it needs no section, and no opening where nothing opens; every other row holds.
 // --plant breaks the model on purpose (the test of this test): empty = the inside parts are hidden, centre = the part's pivot is moved to its middle,
 // gap = the shut part is 6 cm short of its frame, stuck = set() does nothing, short = it stops at three quarters of its way, undeclared = one opening is not declared,
 // flat = a plane hangs in the first room, hole = whatever stands behind one direction of the first room's view is missing. Exit 0 = OPENCHECK: pass.
@@ -62,7 +63,8 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
   const rows = [], add = (opening, rule, ok, detail) => rows.push({ opening, rule, ok: !!ok, detail });
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
   const opens = [...((A && A.opens) || [])], sections = (A && A.sections) || [], fixed = (A && A.fixed) || {}, drawn = (A && A.drawn) || {}; const dropped = plant === 'undeclared' ? opens.splice(0, 1) : [];
-  add('-', 'declared', opens.length > 0, opens.length ? `${opens.length} openings: ${opens.map(o => o.name).join(', ')}` : 'the model declares no openings (api.opens): nothing opens, nothing can be looked into');
+  const plain = typeof (A && A.plain) === 'string' && A.plain;   // a single thing out of a big model
+  add('-', 'declared', opens.length > 0 || !!plain, !opens.length && plain ? plain : opens.length ? `${opens.length} openings: ${opens.map(o => o.name).join(', ')}` : 'the model declares no openings (api.opens): nothing opens, nothing can be looked into');
   let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); } catch {}
   const mat0 = m => Array.isArray(m.material) ? m.material[0] : m.material, under = (o, r) => { for (let q = o; q; q = q.parent) if (q === r) return true; return false; };
   const clear = m => { const a = mat0(m); return !a || a.visible === false || (a.transparent && (a.opacity ?? 1) < .7); };   // glass, glow: a ray passes it
@@ -150,7 +152,7 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
   if (!only && (!plant || ['undeclared', 'flat', 'hole'].includes(plant))) {
     const all0 = () => { for (const o of [...opens, ...dropped]) o.set(0); g.updateMatrixWorld(true); }; all0();
     const dirs = []; for (let i = 0, n = 900; i < n; i++) { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963; dirs.push(new THREE.Vector3(r * Math.cos(a), y, r * Math.sin(a))); }
-    add('-', 'sections', sections.length > 0, sections.length ? `${sections.length} rooms: ${sections.map(q => q.name).join(', ')}` : 'the model lists no sections (api.sections): what is inside it?');
+    add('-', 'sections', sections.length > 0 || !!plain, !sections.length && plain ? plain : sections.length ? `${sections.length} rooms: ${sections.map(q => q.name).join(', ')}` : 'the model lists no sections (api.sections): what is inside it?');
     const eyesOf = q => (q.eyes || [q.eye]).map(V);
     if (plant === 'hole' && sections[0]) { const vis = meshes.filter(shown); for (const d of dirs) { const hs = all(eyesOf(sections[0])[0], d, 60, vis); if (hs.length && !hs.some(h => h.glass)) { for (const h of hs) h.m.visible = false; break; } } }
     if (plant === 'flat' && sections[0]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.5, .5), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide })); m.name = 'painted hatchway'; m.position.copy(eyesOf(sections[0])[0]).add(new THREE.Vector3(.3, 0, 0)); g.add(m); g.updateMatrixWorld(true); meshes.push(m); }
