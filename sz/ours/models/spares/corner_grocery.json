@@ -1,0 +1,1297 @@
+{
+ "from": "corner_grocery",
+ "lang": "en",
+ "parts": [
+  {
+   "id": "candy_jar_red",
+   "what": "glass jar of red sweets with a lift-off lid",
+   "kind": "candy jar",
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "triangles": 18452,
+   "opens": [
+    "jar lid"
+   ],
+   "module": "grocery_candy_jar_red"
+  },
+  {
+   "id": "candy_jar_green",
+   "what": "glass jar of green sweets with a lift-off lid",
+   "kind": "candy jar",
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "triangles": 18452,
+   "opens": [
+    "jar lid"
+   ],
+   "module": "grocery_candy_jar_green"
+  },
+  {
+   "id": "candy_jar_yellow",
+   "what": "glass jar of yellow sweets with a lift-off lid",
+   "kind": "candy jar",
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "triangles": 18452,
+   "opens": [
+    "jar lid"
+   ],
+   "module": "grocery_candy_jar_yellow"
+  },
+  {
+   "id": "candy_jar_mixed",
+   "what": "glass jar of mixed sweets with a lift-off lid",
+   "kind": "candy jar",
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "triangles": 18452,
+   "opens": [
+    "jar lid"
+   ],
+   "module": "grocery_candy_jar_mixed"
+  },
+  {
+   "id": "oil_can_red",
+   "what": "red lamp oil can with a screw cap and a bail handle",
+   "kind": "oil can",
+   "size_m": [
+    0.219,
+    0.363,
+    0.224
+   ],
+   "triangles": 5064,
+   "opens": [
+    "oil can cap"
+   ],
+   "module": "grocery_oil_can_red"
+  },
+  {
+   "id": "oil_can_green",
+   "what": "green lamp oil can with a screw cap and a bail handle",
+   "kind": "oil can",
+   "size_m": [
+    0.219,
+    0.363,
+    0.224
+   ],
+   "triangles": 5064,
+   "opens": [
+    "oil can cap"
+   ],
+   "module": "grocery_oil_can_green"
+  },
+  {
+   "id": "apple",
+   "what": "one apple",
+   "kind": "food",
+   "size_m": [
+    0.077,
+    0.079,
+    0.077
+   ],
+   "triangles": 332,
+   "opens": [],
+   "module": "grocery_apple"
+  },
+  {
+   "id": "orange",
+   "what": "one orange",
+   "kind": "food",
+   "size_m": [
+    0.076,
+    0.075,
+    0.076
+   ],
+   "triangles": 248,
+   "opens": [],
+   "module": "grocery_orange"
+  },
+  {
+   "id": "lemon",
+   "what": "one lemon",
+   "kind": "food",
+   "size_m": [
+    0.09,
+    0.061,
+    0.061
+   ],
+   "triangles": 288,
+   "opens": [],
+   "module": "grocery_lemon"
+  },
+  {
+   "id": "pepper",
+   "what": "one green pepper",
+   "kind": "food",
+   "size_m": [
+    0.085,
+    0.109,
+    0.085
+   ],
+   "triangles": 524,
+   "opens": [],
+   "module": "grocery_pepper"
+  },
+  {
+   "id": "potato",
+   "what": "one potato",
+   "kind": "food",
+   "size_m": [
+    0.1,
+    0.067,
+    0.072
+   ],
+   "triangles": 192,
+   "opens": [],
+   "module": "grocery_potato"
+  },
+  {
+   "id": "onion",
+   "what": "one onion",
+   "kind": "food",
+   "size_m": [
+    0.075,
+    0.086,
+    0.075
+   ],
+   "triangles": 288,
+   "opens": [],
+   "module": "grocery_onion"
+  },
+  {
+   "id": "pear",
+   "what": "one pear",
+   "kind": "food",
+   "size_m": [
+    0.072,
+    0.113,
+    0.072
+   ],
+   "triangles": 300,
+   "opens": [],
+   "module": "grocery_pear"
+  },
+  {
+   "id": "cabbage",
+   "what": "one cabbage",
+   "kind": "food",
+   "size_m": [
+    0.184,
+    0.146,
+    0.177
+   ],
+   "triangles": 780,
+   "opens": [],
+   "module": "grocery_cabbage"
+  },
+  {
+   "id": "crate_of_apples",
+   "what": "slatted wooden crate full of apples",
+   "kind": "crate",
+   "size_m": [
+    0.514,
+    0.302,
+    0.352
+   ],
+   "triangles": 11936,
+   "opens": [],
+   "module": "grocery_crate_of_apples"
+  },
+  {
+   "id": "crate_of_oranges",
+   "what": "slatted wooden crate full of oranges",
+   "kind": "crate",
+   "size_m": [
+    0.515,
+    0.307,
+    0.353
+   ],
+   "triangles": 9752,
+   "opens": [],
+   "module": "grocery_crate_of_oranges"
+  },
+  {
+   "id": "crate_of_lemons",
+   "what": "slatted wooden crate full of lemons",
+   "kind": "crate",
+   "size_m": [
+    0.503,
+    0.338,
+    0.362
+   ],
+   "triangles": 17128,
+   "opens": [],
+   "module": "grocery_crate_of_lemons"
+  },
+  {
+   "id": "crate_of_peppers",
+   "what": "slatted wooden crate full of green peppers",
+   "kind": "crate",
+   "size_m": [
+    0.505,
+    0.386,
+    0.36
+   ],
+   "triangles": 16928,
+   "opens": [],
+   "module": "grocery_crate_of_peppers"
+  },
+  {
+   "id": "crate_of_potatoes",
+   "what": "slatted wooden crate full of potatoes",
+   "kind": "crate",
+   "size_m": [
+    0.514,
+    0.344,
+    0.381
+   ],
+   "triangles": 11176,
+   "opens": [],
+   "module": "grocery_crate_of_potatoes"
+  },
+  {
+   "id": "crate_of_onions",
+   "what": "slatted wooden crate full of onions",
+   "kind": "crate",
+   "size_m": [
+    0.507,
+    0.362,
+    0.387
+   ],
+   "triangles": 15112,
+   "opens": [],
+   "module": "grocery_crate_of_onions"
+  },
+  {
+   "id": "crate_of_pears",
+   "what": "slatted wooden crate full of pears",
+   "kind": "crate",
+   "size_m": [
+    0.503,
+    0.376,
+    0.376
+   ],
+   "triangles": 15604,
+   "opens": [],
+   "module": "grocery_crate_of_pears"
+  },
+  {
+   "id": "crate_of_cabbages",
+   "what": "slatted wooden crate full of cabbages",
+   "kind": "crate",
+   "size_m": [
+    0.52,
+    0.243,
+    0.397
+   ],
+   "triangles": 4864,
+   "opens": [],
+   "module": "grocery_crate_of_cabbages"
+  },
+  {
+   "id": "milk_bottle",
+   "what": "glass milk bottle, full, with a paper cap",
+   "kind": "bottle",
+   "size_m": [
+    0.083,
+    0.24,
+    0.083
+   ],
+   "triangles": 2428,
+   "opens": [],
+   "module": "grocery_milk_bottle"
+  },
+  {
+   "id": "flour_sack",
+   "what": "linen sack of flour, printed FLOUR",
+   "kind": "sack",
+   "size_m": [
+    0.602,
+    0.259,
+    0.418
+   ],
+   "triangles": 3844,
+   "opens": [],
+   "module": "grocery_flour_sack"
+  },
+  {
+   "id": "flour_sacks_on_pallet",
+   "what": "four flour sacks on a wooden pallet",
+   "kind": "sack",
+   "size_m": [
+    1.21,
+    0.646,
+    0.797
+   ],
+   "triangles": 20882,
+   "opens": [],
+   "module": "grocery_flour_sacks_on_pallet"
+  },
+  {
+   "id": "pallet",
+   "what": "wooden pallet",
+   "kind": "pallet",
+   "size_m": [
+    1.21,
+    0.134,
+    0.797
+   ],
+   "triangles": 5506,
+   "opens": [],
+   "module": "grocery_pallet"
+  },
+  {
+   "id": "wooden_crate",
+   "what": "empty slatted wooden crate",
+   "kind": "crate",
+   "size_m": [
+    0.503,
+    0.422,
+    0.362
+   ],
+   "triangles": 4372,
+   "opens": [],
+   "module": "grocery_wooden_crate"
+  },
+  {
+   "id": "carton",
+   "what": "cardboard carton with a stencil, taped shut",
+   "kind": "carton",
+   "size_m": [
+    0.405,
+    0.3,
+    0.326
+   ],
+   "triangles": 2026,
+   "opens": [],
+   "module": "grocery_carton"
+  },
+  {
+   "id": "crate_of_herbs",
+   "what": "wooden crate of green plants",
+   "kind": "plant",
+   "size_m": [
+    0.483,
+    0.376,
+    0.342
+   ],
+   "triangles": 6124,
+   "opens": [],
+   "module": "grocery_crate_of_herbs"
+  },
+  {
+   "id": "trailing_plant",
+   "what": "trailing green plant in a clay pot (hangs over a shelf)",
+   "kind": "plant",
+   "size_m": [
+    0.393,
+    0.764,
+    0.336
+   ],
+   "triangles": 6142,
+   "opens": [],
+   "module": "grocery_trailing_plant"
+  },
+  {
+   "id": "bush",
+   "what": "round green bush",
+   "kind": "plant",
+   "size_m": [
+    0.675,
+    0.562,
+    0.683
+   ],
+   "triangles": 7180,
+   "opens": [],
+   "module": "grocery_bush"
+  },
+  {
+   "id": "shelf_bracket",
+   "what": "cast-iron shelf bracket",
+   "kind": "bracket",
+   "size_m": [
+    0.038,
+    0.248,
+    0.278
+   ],
+   "triangles": 2748,
+   "opens": [],
+   "module": "grocery_shelf_bracket"
+  },
+  {
+   "id": "broom",
+   "what": "corn broom",
+   "kind": "broom",
+   "size_m": [
+    0.3,
+    1.421,
+    0.063
+   ],
+   "triangles": 3696,
+   "opens": [],
+   "module": "grocery_broom"
+  },
+  {
+   "id": "basket",
+   "what": "empty shopping basket of woven splint",
+   "kind": "basket",
+   "size_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "triangles": 5140,
+   "opens": [],
+   "module": "grocery_basket"
+  },
+  {
+   "id": "basket_of_lemons",
+   "what": "woven basket of lemons",
+   "kind": "basket",
+   "size_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "triangles": 12628,
+   "opens": [],
+   "module": "grocery_basket_of_lemons"
+  },
+  {
+   "id": "front_door",
+   "what": "green shop door with a tall light, brass pulls and kick plate, in its frame",
+   "kind": "door",
+   "size_m": [
+    0.99,
+    2.37,
+    0.162
+   ],
+   "triangles": 5192,
+   "opens": [
+    "front door"
+   ],
+   "module": "grocery_front_door"
+  },
+  {
+   "id": "rear_door",
+   "what": "plank back door of the stock room in its frame",
+   "kind": "door",
+   "size_m": [
+    1.07,
+    2.29,
+    0.219
+   ],
+   "triangles": 2752,
+   "opens": [
+    "rear door"
+   ],
+   "module": "grocery_rear_door"
+  },
+  {
+   "id": "stock_room_door",
+   "what": "five-panel walnut door with brass knobs in its moulded frame",
+   "kind": "door",
+   "size_m": [
+    1.16,
+    2.246,
+    0.231
+   ],
+   "triangles": 7776,
+   "opens": [
+    "stock room door"
+   ],
+   "module": "grocery_stock_room_door"
+  },
+  {
+   "id": "shop_window",
+   "what": "shop window with its goods on show: tins, packets, a box of fruit",
+   "kind": "window",
+   "size_m": [
+    3.099,
+    2.76,
+    0.772
+   ],
+   "triangles": 19728,
+   "opens": [],
+   "module": "grocery_shop_window"
+  },
+  {
+   "id": "shop_sign",
+   "what": "long green shop sign with raised gilt letters GROCERY and gilt mouldings",
+   "kind": "sign",
+   "size_m": [
+    5.5,
+    0.86,
+    0.101
+   ],
+   "triangles": 3144,
+   "opens": [],
+   "module": "grocery_shop_sign"
+  },
+  {
+   "id": "awning",
+   "what": "green and cream striped awning with a scalloped valance; it folds up on its iron arms",
+   "kind": "awning",
+   "size_m": [
+    6.858,
+    1.48,
+    1.401
+   ],
+   "triangles": 12084,
+   "opens": [
+    "awning arms"
+   ],
+   "module": "grocery_awning"
+  },
+  {
+   "id": "a_board",
+   "what": "chalked A-board: FRESH EGGS, COFFEE, GROCERIES; it folds flat",
+   "kind": "sign",
+   "size_m": [
+    0.62,
+    1.125,
+    0.523
+   ],
+   "triangles": 1440,
+   "opens": [
+    "A-board rear leaf"
+   ],
+   "module": "grocery_a_board"
+  },
+  {
+   "id": "stone_planter",
+   "what": "long stone trough with green bushes",
+   "kind": "planter",
+   "size_m": [
+    3.739,
+    1.741,
+    1.697
+   ],
+   "triangles": 5962,
+   "opens": [],
+   "module": "grocery_stone_planter"
+  },
+  {
+   "id": "plant_crate",
+   "what": "crate of leafy greens from beside the shop door",
+   "kind": "crate",
+   "size_m": [
+    0.626,
+    0.325,
+    0.465
+   ],
+   "triangles": 3276,
+   "opens": [],
+   "module": "grocery_plant_crate"
+  },
+  {
+   "id": "fruit_box",
+   "what": "slatted show box heaped with fruit",
+   "kind": "crate",
+   "size_m": [
+    0.512,
+    0.226,
+    0.352
+   ],
+   "triangles": 5032,
+   "opens": [],
+   "module": "grocery_fruit_box"
+  },
+  {
+   "id": "roof_vent",
+   "what": "galvanized roof ventilator",
+   "kind": "vent",
+   "size_m": [
+    0.34,
+    1.06,
+    0.34
+   ],
+   "triangles": 380,
+   "opens": [],
+   "module": "grocery_roof_vent"
+  },
+  {
+   "id": "service_counter",
+   "what": "long shop counter: plank top, green front with cream panels in gilt beads, shelves with paper bags on the clerk's side",
+   "kind": "counter",
+   "size_m": [
+    4.668,
+    0.902,
+    0.708
+   ],
+   "triangles": 12872,
+   "opens": [],
+   "module": "grocery_service_counter"
+  },
+  {
+   "id": "wall_shelves",
+   "what": "dark wall shelves, three bays, full of tins and packets",
+   "kind": "shelf",
+   "size_m": [
+    3.752,
+    2.6,
+    0.36
+   ],
+   "triangles": 78222,
+   "opens": [],
+   "module": "grocery_wall_shelves"
+  },
+  {
+   "id": "refrigerator",
+   "what": "white three-door shop refrigerator with milk, butter, eggs and cheese inside",
+   "kind": "refrigerator",
+   "size_m": [
+    3.1,
+    2.06,
+    0.876
+   ],
+   "triangles": 100577,
+   "opens": [
+    "refrigerator door 1",
+    "refrigerator door 2",
+    "refrigerator door 3"
+   ],
+   "module": "grocery_refrigerator"
+  },
+  {
+   "id": "gondola",
+   "what": "free-standing stepped shelf full of tins, packets and cartons, goods on both sides",
+   "kind": "shelf",
+   "size_m": [
+    4.056,
+    1.42,
+    0.94
+   ],
+   "triangles": 97566,
+   "opens": [],
+   "module": "grocery_gondola"
+  },
+  {
+   "id": "rolling_ladder",
+   "what": "oak shelf ladder that rolls along its brass rail",
+   "kind": "ladder",
+   "size_m": [
+    3.558,
+    2.478,
+    0.65
+   ],
+   "triangles": 4446,
+   "opens": [
+    "rolling ladder"
+   ],
+   "module": "grocery_rolling_ladder"
+  },
+  {
+   "id": "hanging_lamp",
+   "what": "hanging shop lamp with an opal glass shade; it can be lit",
+   "kind": "lamp",
+   "size_m": [
+    0.34,
+    0.72,
+    0.34
+   ],
+   "triangles": 2976,
+   "opens": [],
+   "module": "grocery_hanging_lamp"
+  },
+  {
+   "id": "stock_lamp",
+   "what": "green enamel cone lamp of the stock room; it can be lit",
+   "kind": "lamp",
+   "size_m": [
+    0.34,
+    0.476,
+    0.34
+   ],
+   "triangles": 1098,
+   "opens": [],
+   "module": "grocery_stock_lamp"
+  },
+  {
+   "id": "price_board",
+   "what": "green price board in a gilt moulding: FRESH EGGS 10¢, COFFEE GROUND HERE",
+   "kind": "sign",
+   "size_m": [
+    1.95,
+    0.56,
+    0.056
+   ],
+   "triangles": 184,
+   "opens": [],
+   "module": "grocery_price_board"
+  },
+  {
+   "id": "dairy_sign",
+   "what": "blue and cream sign COLD MILK on two nickel posts",
+   "kind": "sign",
+   "size_m": [
+    1.7,
+    0.52,
+    0.056
+   ],
+   "triangles": 280,
+   "opens": [],
+   "module": "grocery_dairy_sign"
+  },
+  {
+   "id": "paper_roll",
+   "what": "roll of wrapping paper on its iron stand with a cutter bar",
+   "kind": "counter tool",
+   "size_m": [
+    0.522,
+    0.196,
+    0.169
+   ],
+   "triangles": 1164,
+   "opens": [],
+   "module": "grocery_paper_roll"
+  },
+  {
+   "id": "plant_shelf",
+   "what": "small bracket shelf with a trailing plant",
+   "kind": "plant",
+   "size_m": [
+    0.356,
+    0.764,
+    0.339
+   ],
+   "triangles": 6698,
+   "opens": [],
+   "module": "grocery_plant_shelf"
+  },
+  {
+   "id": "wall_rack",
+   "what": "long wall shelf on iron brackets with lamp oil cans, cartons and a trailing plant",
+   "kind": "shelf",
+   "size_m": [
+    2.64,
+    0.861,
+    0.397
+   ],
+   "triangles": 37214,
+   "opens": [],
+   "module": "grocery_wall_rack"
+  },
+  {
+   "id": "stock_rack",
+   "what": "plain stock room rack with cartons and crates",
+   "kind": "shelf",
+   "size_m": [
+    2.7,
+    2.2,
+    0.47
+   ],
+   "triangles": 40128,
+   "opens": [],
+   "module": "grocery_stock_rack"
+  },
+  {
+   "id": "barrel",
+   "what": "oak barrel with iron hoops",
+   "kind": "barrel",
+   "size_m": [
+    0.576,
+    0.74,
+    0.576
+   ],
+   "triangles": 3020,
+   "opens": [],
+   "module": "grocery_barrel"
+  },
+  {
+   "id": "hand_truck",
+   "what": "iron hand truck; its wheels turn",
+   "kind": "hand truck",
+   "size_m": [
+    0.506,
+    1.333,
+    0.368
+   ],
+   "triangles": 4160,
+   "opens": [
+    "hand truck wheels"
+   ],
+   "module": "grocery_hand_truck"
+  },
+  {
+   "id": "cheese_wheel",
+   "what": "wheel of cheese",
+   "kind": "food",
+   "size_m": [
+    0.24,
+    0.1,
+    0.24
+   ],
+   "triangles": 504,
+   "opens": [],
+   "module": "grocery_cheese_wheel"
+  },
+  {
+   "id": "butter_packs",
+   "what": "stack of wrapped butter packs",
+   "kind": "food",
+   "size_m": [
+    0.204,
+    0.13,
+    0.117
+   ],
+   "triangles": 88,
+   "opens": [],
+   "module": "grocery_butter_packs"
+  },
+  {
+   "id": "paper_bags",
+   "what": "stack of brown paper bags",
+   "kind": "paper bags",
+   "size_m": [
+    0.249,
+    0.098,
+    0.307
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "grocery_paper_bags"
+  },
+  {
+   "id": "tin_ceiling_panel",
+   "what": "pressed tin ceiling panel, painted cream",
+   "kind": "ceiling",
+   "size_m": [
+    0.72,
+    0.72,
+    0.027
+   ],
+   "triangles": 292,
+   "opens": [],
+   "module": "grocery_tin_ceiling_panel"
+  },
+  {
+   "id": "tin_of_tomatoes",
+   "what": "printed tin: tomatoes",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_tomatoes"
+  },
+  {
+   "id": "tin_of_peas",
+   "what": "printed tin: peas",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_peas"
+  },
+  {
+   "id": "tin_of_corn",
+   "what": "printed tin: corn",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_corn"
+  },
+  {
+   "id": "tin_of_peaches",
+   "what": "printed tin: peaches",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_peaches"
+  },
+  {
+   "id": "tin_of_beans",
+   "what": "printed tin: beans",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_beans"
+  },
+  {
+   "id": "tin_of_soup",
+   "what": "printed tin: soup",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_soup"
+  },
+  {
+   "id": "tin_of_salmon",
+   "what": "printed tin: salmon",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_salmon"
+  },
+  {
+   "id": "tin_of_milk",
+   "what": "printed tin: milk",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_milk"
+  },
+  {
+   "id": "tin_of_pears",
+   "what": "printed tin: pears",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_pears"
+  },
+  {
+   "id": "tin_of_cherries",
+   "what": "printed tin: cherries",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_cherries"
+  },
+  {
+   "id": "tin_of_coffee",
+   "what": "printed tin: coffee",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_coffee"
+  },
+  {
+   "id": "tin_of_cocoa",
+   "what": "printed tin: cocoa",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_cocoa"
+  },
+  {
+   "id": "tin_of_syrup",
+   "what": "printed tin: syrup",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_syrup"
+  },
+  {
+   "id": "tin_of_spinach",
+   "what": "printed tin: spinach",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_spinach"
+  },
+  {
+   "id": "tin_of_powder",
+   "what": "printed tin: powder",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_powder"
+  },
+  {
+   "id": "tin_of_lard",
+   "what": "printed tin: lard",
+   "kind": "tin",
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "triangles": 2112,
+   "opens": [],
+   "module": "grocery_tin_of_lard"
+  },
+  {
+   "id": "packet_of_oats",
+   "what": "printed packet: oats",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_oats"
+  },
+  {
+   "id": "packet_of_flakes",
+   "what": "printed packet: flakes",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_flakes"
+  },
+  {
+   "id": "packet_of_soda",
+   "what": "printed packet: soda",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_soda"
+  },
+  {
+   "id": "packet_of_tea",
+   "what": "printed packet: tea",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_tea"
+  },
+  {
+   "id": "packet_of_soap",
+   "what": "printed packet: soap",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_soap"
+  },
+  {
+   "id": "packet_of_crackers",
+   "what": "printed packet: crackers",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_crackers"
+  },
+  {
+   "id": "packet_of_sugar",
+   "what": "printed packet: sugar",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_sugar"
+  },
+  {
+   "id": "packet_of_rice",
+   "what": "printed packet: rice",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_rice"
+  },
+  {
+   "id": "packet_of_salt",
+   "what": "printed packet: salt",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_salt"
+  },
+  {
+   "id": "packet_of_starch",
+   "what": "printed packet: starch",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_starch"
+  },
+  {
+   "id": "packet_of_macaroni",
+   "what": "printed packet: macaroni",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_macaroni"
+  },
+  {
+   "id": "packet_of_raisins",
+   "what": "printed packet: raisins",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_raisins"
+  },
+  {
+   "id": "packet_of_pancake",
+   "what": "printed packet: pancake",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_pancake"
+  },
+  {
+   "id": "packet_of_matches",
+   "what": "printed packet: matches",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_matches"
+  },
+  {
+   "id": "packet_of_jelly",
+   "what": "printed packet: jelly",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_jelly"
+  },
+  {
+   "id": "packet_of_coffeebag",
+   "what": "printed packet: coffeebag",
+   "kind": "packet",
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "triangles": 640,
+   "opens": [],
+   "module": "grocery_packet_of_coffeebag"
+  }
+ ]
+}

@@ -107,7 +107,7 @@ SZ SCRIPT (English). Follow every rule exactly:
    second-to-last line, with the SAME object as the plant.
 6. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}.
    Take kind, traction, year and region from the sources, never from the catalog. module = a catalog id only if
-   models/INDEX.json has the same kind, traction and region and an era that holds the year; else "build".
+   lib/en/INDEX.json has the same kind, traction and region and an era that holds the year; else "build".
 7. Facts: only what 2 sources say. Write the 2 source names in design.md.
 8. Forbidden: filler ("amazing", "incredible"), calls to action, [tags], numbers in more than 2 lines.
 CHECK before you answer: [ ] 172-188 words [ ] line 1 no year/"In"/question [ ] every line has shows

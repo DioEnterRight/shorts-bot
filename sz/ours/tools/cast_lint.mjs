@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/cast_lint.mjs (Cons & Coins): the machine rows of the channel's characters (sz/ours/cast/in_*.js) against the pack's own cast. Plain Node, no browser, no workspace:
+// tools/cast_lint.mjs (Cons & Coins): the machine rows of the channel's characters (sz/ours/lib/hi/cast/in_*.js) against the pack's own cast. Plain Node, no browser, no workspace:
 //   node sz/ours/tools/cast_lint.mjs [id …] [--json file] [--table]      (--table prints the pack's range of every measure)
 // Rules (sz/ours/CHARACTER_STANDARD.md): every proportion inside the pack's smallest-largest range; the rig's head, limb and outline widths untouched; dark limbs;
 // a known skin tone the ink still reads on; drawn hands and shoes (a dot hand cannot grip); no lettering or pictures (so no brand); nothing random (pure function of time).
@@ -15,7 +15,7 @@ const fig = readFileSync(path.join(PACK, 'figure.js'), 'utf8'), G0 = Function(`r
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'szcast-'));
 writeFileSync(path.join(tmp, 'package.json'), '{"type":"module"}');
 for (const f of ['costumes.js', 'costumes_civil.js', 'costumes_military.js']) cpSync(path.join(PACK, f), path.join(tmp, f));
-const ours = readdirSync(path.join(OURS, 'cast')).filter(f => f.endsWith('.js')); for (const f of ours) cpSync(path.join(OURS, 'cast', f), path.join(tmp, f));
+const ours = readdirSync(path.join(OURS, 'lib', 'hi', 'cast')).filter(f => f.endsWith('.js')); for (const f of ours) cpSync(path.join(OURS, 'lib', 'hi', 'cast', f), path.join(tmp, f));
 const im = f => import(pathToFileURL(path.join(tmp, f)).href);
 const pack = { ...(await im('costumes_military.js')).CAST_MILITARY, ...(await im('costumes_civil.js')).CAST_CIVIL, ...(await im('costumes.js')).CAST };
 const { CAST_IN: ACCEPTED, CAST_OPEN } = await im('cast_in.js'), CAST_IN = { ...ACCEPTED, ...CAST_OPEN }, { TONE } = await im('in_kit.js');
@@ -26,7 +26,7 @@ const measure = d => { const G = { ...G0, ...(d.G || {}) }, hip = ((G.th + G.sh)
 const range = {}; for (const d of Object.values(pack)) for (const [k, v] of Object.entries(measure(d))) { const q = range[k] ||= [v, v]; q[0] = Math.min(q[0], v); q[1] = Math.max(q[1], v); }
 const lin = h => { const n = parseInt(h.slice(1), 16), f = x => { x /= 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }; return .2126 * f(n >> 16 & 255) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
 const INK = lin('#1d1722'), contrast = h => (lin(h) + .05) / (INK + .05);
-const src = Object.fromEntries(ours.map(f => [f, readFileSync(path.join(OURS, 'cast', f), 'utf8').replace(/\/\/[^\n]*/g, '')]));
+const src = Object.fromEntries(ours.map(f => [f, readFileSync(path.join(OURS, 'lib', 'hi', 'cast', f), 'utf8').replace(/\/\/[^\n]*/g, '')]));
 const fileOf = d => ours.find(f => new RegExp(`name: '${d.name}'`).test(src[f]));
 if (argv.includes('--table')) console.table(range);
 

@@ -1,5 +1,8 @@
 # Models for Segment Zero episodes: the exact type from the library, or build it
 
+What a finished model **is** (real insides, opening parts on their hinges, names, grips, terrain): `sz/ours/MODEL_STANDARD.md`. This
+file is the method.
+
 Owner (13 Dec 2026): a model is used only when it is **exactly** the type the video needs — kind, era, region, power. No
 near match: an American 1880s steam engine is not "close enough" to the 1963 British mail train's diesel. A missing model
 is built by the method below, checked, and saved to the library with its tags, so the next video (Claude's or a free
@@ -8,10 +11,10 @@ director's model check (`pipeline/director.py`) reads it.
 
 ## 1. The library: `INDEX.json`
 
-Each entry: `id`, `module` (`sz/ours/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
+Each entry: `id`, `module` (`sz/ours/lib/en/props/<id>.js` or the pack module), `tags` {`kind`, `power`, `era` [first, last
 year it fits, from what the module shows], `region`, `scale` (1.0 real size; held hero props 1.3-1.5, the SZ rule)},
 `type` (the exact model, e.g. "English Electric Type 4 (Class 40)"), `size_m` and `target_m`, `poly` (triangles), `grips`
-(grip points: kind `round` | `sides` | `handle`, for lib/staging.js track), `source` + `licence`, `facts` (what the
+(grip points: kind `round` | `sides` | `handle` | `neck`, for lib/staging.js track), `sections` (its rooms), `opens` (every part that works: name, part, kind, `motion`, `limits`, `source`; written by `save`), `source` + `licence`, `facts` (what the
 sources say; [A] = assumed), `proof` (this folder's `proof/<id>/`), `glb` (`glb/<id>.glb`).
 Pack entries carry the tags 1f read from the module headers and `CATALOG.md`; their poly, size and GLB are not measured.
 
@@ -39,7 +42,7 @@ in Blender and exported as GLB only (never rendered there); everything here was 
 1. **Brief** (top of `proof/<id>/rounds.md`): what the story needs it for, the real dimensions in metres, materials,
    moving parts, what the camera sees; the facts from two sources (written into the entry's `facts`).
 2. **Spec**: part hierarchy, pivots, grip points, the size the entry's `target_m` states, a triangle budget
-   (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building).
+   (`director.HELD_POLY` 25k for a held prop, `BIG_POLY` 150k for a vehicle or building, `ROOM_POLY` 30k more for every room past the second).
 3. **Blockout** at true scale, then **geometry**: lathes, bevelled extrusions, tubes, trims and seams; never a stack of raw
    boxes and spheres. Moving parts are their own named groups; the grip of a held prop is a part named `handle`, or its
    sides for a `round` grip (`gripUp`, the height of the fists). A held prop's origin is its grip (lib/staging.js `track` grip `handle`).
@@ -51,7 +54,11 @@ in Blender and exported as GLB only (never rendered there); everything here was 
    `## r<n>` in `rounds.md`. Never say a still was checked unless it was opened.
 6. **Hands** (held props): `python sz/ours/tools/model_lib.py hands <id> <mode>` runs the stage fixture with the model taken,
    carried, passed and set down (`sz/ours/tests/stage_fixture`: `mailbag`, `lamp` must pass stagecheck's hand rules; the
-   planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size.
+   planted `mailbagin` / `lampgap` must fail them) and crops every grip at full size. A vehicle with grab rails is climbed by a
+   figure: modes `climb`, `climbside`, `climbback`, `climbhigh` (`sz/ours/tests/door_test`, stagecheck rule `rail-grip`).
+   **What opens** (a model with `opens`): `model_lib.py open <id>` and `walk <id>` (opencheck, walkcheck: rays, no render), then the door-open test film at
+   rough, mid and final: `model_lib.py door <id> <stage>` makes the evidence, `python -m pipeline.director door <id> <stage>` judges it;
+   each stage needs the one before it on the same module. `model_lib.py beside <id>` puts the pack's closest model next to ours.
 7. **Director's pass**: `python -m pipeline.director model <id>`: the machine rows, then Claude on the last round's angles
    and every grip crop (one word per crop: ok / inside / gap / odd / jump), the entry's facts in the packet. A `fix` names
    what to change: make it, run a new round, judge again. The verdict is stamped with the module's hash.
@@ -74,15 +81,15 @@ demo and loads without the big one (several may share a kit module). A thing tha
   put the comment on its own line. Hit twice on the Class 40 (r8, r9) and once before in 1f.
 - A two-hand prop carried by its narrow neck puts its body in the rig's reach path (hand-in-prop at the take); grip it low on
   its sides (`round`, `gripUp` where the belly is still full, `across: 'short'` for a flattened body): fists up on a broad face
-  read as stuck on it. Seen in profile, each holder's far fist hides behind a big round prop at a hand-to-hand pass (the
-  mail bag's director pass stops there: see its rounds.md).
+  read as stuck on it. Seen in profile, each holder's far fist hides behind a big round prop: give it a part thin enough
+  for a fist (≤ 7 cm) and hold it there, the other hand on the belly on the camera side (grip `neck`, the mail bag since r9).
 - A one-hand handle prop (the lamp): `A.take` arrives with an OPEN hand and closes at its pass, so the take crop shows an open
   mitten on the bail. Bring the hand over the handle and down already closed; set the bail in the plane facing the lens (seen
   edge-on, its near leg runs up over the front of the fist); carry it 0.40 m out from the chest (`A.hold({ at })`), or a wide
   prop goes into the holder's body; at a hand-to-hand pass the taker grips the bail's shoulder, not the apex next to the giver's
   fist; set it down inside the support's edge and lift the open hand straight off, never drop it to rest beside the prop.
-- The director's hand words promote a judge's note to blocking. On a model's pass (step `model`) only a note that points at a
-  grip crop or the fixture's timeline counts: a turntable note about a "hand lamp" is the model's name, not a hand.
+- The judge decides each finding: a real fault blocks, a note does not, whatever words it uses (owner, 16 Dec). Every grip crop still gets one
+  word, and only "ok" passes.
 
 ## 5. Honesty (from the owner's file)
 
@@ -92,6 +99,13 @@ answered in `rounds.md` with the reason, not built.
 
 ## 6. Use it in a film
 
-`node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/props/*.js` into the episode; import `./props/<id>.js` in
+`node ../ours/tools/add-ours.mjs <slug>` copies `sz/ours/lib/en/props/*.js` into the episode; import `./props/<id>.js` in
 `film.js` and name it in the need: `{"what": "...", "kind": "locomotive", "traction": "diesel", "year": 1963, "region":
 "UK", "module": "class40"}`.
+
+## 7. Models older than the whole-model rule
+
+`MODEL_STANDARD.md` §0 (15 December 2026) holds for every model. Built to it: `class40`, `br_handlamp`, `gpo_mailbag`. Saved before it, so
+without `sections`, `opens` with motion data and a walk: `mail_van`, and the pack's modules the library lists (the pack itself
+is never edited: a pack model that must open gets its own copy here). Each is rebuilt the next time a script needs it to open or to be
+entered; until then a script may show it from outside only.

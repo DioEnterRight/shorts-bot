@@ -245,7 +245,7 @@
   {
    "id": "mail_van",
    "what": "fictional 1960s maroon railway mail van with sliding doors and sacks (ours): 12.4 m, coach.js-style bogies, 'MAIL' lettering",
-   "module": "sz/ours/props/mail_van.js",
+   "module": "sz/ours/lib/en/props/mail_van.js",
    "episode_path": "props/mail_van.js",
    "demo": "m=props/mail_van",
    "tags": {
@@ -258,13 +258,13 @@
     "region": "generic",
     "scale": 1.0
    },
-   "copy_for": "sz/ours/props/mail_van.js",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
    "grips": [],
    "poly": null,
    "size_m": null,
    "source": "ours (Cons & Coins), module header",
    "licence": "own work on the Segment Zero engine",
-   "proof": "sz/ours/props/mail_van.js",
+   "proof": "sz/ours/lib/en/props/mail_van.js",
    "glb": null,
    "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
   },
@@ -869,7 +869,7 @@
   {
    "id": "class40",
    "what": "British Railways English Electric Type 4 (Class 40) diesel-electric locomotive, BR green, small yellow panel, D326 (ours)",
-   "module": "sz/ours/props/class40.js",
+   "module": "sz/ours/lib/en/props/class40.js",
    "episode_path": "props/class40.js",
    "demo": "m=props/class40",
    "tags": {
@@ -883,7 +883,7 @@
     "scale": 1.0
    },
    "type": "English Electric Type 4 (Class 40)",
-   "copy_for": "sz/ours/props/class40.js",
+   "copy_for": "sz/ours/lib/en/props/class40.js",
    "grips": [
     {
      "name": "handle cab1 La",
@@ -989,7 +989,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/class40/",
    "glb": "sz/ours/models/glb/class40.glb",
-   "facts": "Wikipedia 'British Rail Class 40' (read 2026-12-14): 21.18 m long, 2.74 m wide, 3.91 m high, 1Co-Co1, wheels 1.143 m driving / 0.914 m idling, wheelbase 18.67 m, built 1958-1962, BR diesel green; D325-D344 split headcode boxes. 'Great Train Robbery (1963)': D326 hauled the TPO Up Special. [A] era 1960-1967 = BR green with the small yellow panel (the model's look), width 2.92 m over the grab rails (body 2.74), driven-axle spacing, window and grille layout. Headcode 1M44 on the split boxes: two railforums.co.uk posts name 1M44 for the West Coast Postal, no official source [A]. Buffer beam colour in 1963: no source found, kept black [A] (the director's judge asked for red without a source).",
+   "facts": "Wikipedia 'British Rail Class 40' (read 2026-12-14): 21.18 m long, 2.74 m wide, 3.91 m high, 1Co-Co1, wheels 1.143 m driving / 0.914 m idling, wheelbase 18.67 m, built 1958-1962, BR diesel green; D325-D344 split headcode boxes. 'Great Train Robbery (1963)': D326 hauled the TPO Up Special. cfps.co.uk (history): nose gangway doors on D210-D344. Class 40 simulator manual with photographs (armstrongpowerhouse.com APC40_Manual.pdf, pages 6-23, read 2026-12-15) = source M: which controls the cab has and how they are worked (power, reverser and the two brake levers, master key, push buttons, AWS reset and sunflower, horn lever, pedal, wiper valves, handbrake wheel, boiler switches), the radiator shutters, three-pane windscreen, a red buffer beam. [A] how far each part moves in degrees or centimetres, all of it; era 1960-1967 = BR green with the small yellow panel (the model's look); width 2.92 m over the grab rails (body 2.74); driven-axle spacing; the layout of the engine room, the cab doors swinging inwards, the side doors beside the engine room. Headcode 1M44: two railforums.co.uk posts name it for the West Coast Postal, no official source [A].",
    "needs": [
     {
      "what": "the night mail's engine, Sears Crossing 1963 (train-robbery)",
@@ -1003,7 +1003,7 @@
   {
    "id": "gpo_mailbag",
    "what": "1960s British General Post Office mail bag, full and tied: canvas, cord, lead seal, brass label, 'GPO' stencil (ours, 1.3x)",
-   "module": "sz/ours/props/gpo_mailbag.js",
+   "module": "sz/ours/lib/en/props/gpo_mailbag.js",
    "episode_path": "props/gpo_mailbag.js",
    "demo": "m=props/gpo_mailbag",
    "tags": {
@@ -1017,38 +1017,84 @@
     "scale": 1.3
    },
    "type": "GPO canvas mail bag",
-   "copy_for": "sz/ours/props/gpo_mailbag.js",
+   "copy_for": "sz/ours/lib/en/props/gpo_mailbag.js",
    "grips": [
     {
-     "kind": "round",
-     "name": "widest",
-     "gripUp": 0.091,
-     "note": "both hands low on its sides, .07 m (real) over the bottom where the full belly still is: track grip \"round\" with gripUp"
+     "kind": "neck",
+     "name": "neck",
+     "part": "handle",
+     "at": [
+      0,
+      0.67925,
+      0
+     ],
+     "note": "the gathered neck above the tie: the hand away from the camera closes round it (lib/staging.js track grip \"neck\")"
+    },
+    {
+     "kind": "neck",
+     "name": "belly",
+     "part": "mail bag body",
+     "at": [
+      0,
+      0.29900000000000004,
+      0.22100000000000003
+     ],
+     "note": "the belly: the camera-side hand lies on it, toward the holder, and takes the weight"
     }
    ],
-   "poly": 6840,
+   "poly": 15636,
    "size_m": [
-    0.5939,
-    0.78,
-    0.4692
+    0.5905,
+    0.8364,
+    0.4591
    ],
    "target_m": [
     0.594,
-    0.78,
+    0.832,
     0.46
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/gpo_mailbag/",
-   "glb": null,
-   "status": "built (8 rounds, hands 8/8 crops ok) but the director's pass is fix: not saved, never matched (MODELS.md section 4)",
-   "facts": "[A] real size about 0.46 x 0.60 x 0.35 m full; 'GPO' until the Post Office became a corporation in 1969; 120 bags taken in the 1963 robbery (Wikipedia 'Great Train Robbery (1963)'). Carried by the gathered neck in one hand (a part named handle), or in both hands at its widest.",
-   "held": true
+   "glb": "sz/ours/models/glb/gpo_mailbag.glb",
+   "facts": "[A] real size about 0.46 x 0.60 x 0.35 m full; 'GPO' until the Post Office became a corporation in 1969; 120 bags taken in the 1963 robbery (Wikipedia 'Great Train Robbery (1963)'). Lead bag seals from 1911, about 18 mm square (historydetector.com, read 2026-12-15): crimped on, so the seal itself does not open. [A] the gathered neck, the brass label on its cord, and how far they move. Carried by the gathered neck in one hand (a part named handle) with the other hand under the belly.",
+   "held": true,
+   "sections": [
+    "inside the bag"
+   ],
+   "opens": [
+    {
+     "name": "mouth",
+     "part": "mail bag mouth",
+     "kind": "soft",
+     "motion": "gather",
+     "limits": {
+      "m": [
+       0.08,
+       0.26
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "brass label",
+     "part": "brass label",
+     "kind": "turn",
+     "motion": "flap",
+     "limits": {
+      "deg": [
+       0,
+       100.3
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "br_handlamp",
    "what": "British Railways paraffin hand lamp: tinned drum, bullseye with red/green/clear shade, strap handle (ours, 1.3x)",
-   "module": "sz/ours/props/br_handlamp.js",
+   "module": "sz/ours/lib/en/props/br_handlamp.js",
    "episode_path": "props/br_handlamp.js",
    "demo": "m=props/br_handlamp",
    "tags": {
@@ -1062,7 +1108,7 @@
     "scale": 1.3
    },
    "type": "BR paraffin hand lamp",
-   "copy_for": "sz/ours/props/br_handlamp.js",
+   "copy_for": "sz/ours/lib/en/props/br_handlamp.js",
    "grips": [
     {
      "kind": "handle",
@@ -1076,9 +1122,9 @@
      "note": "one hand closes round the top of the handle (the origin)"
     }
    ],
-   "poly": 4304,
+   "poly": 12756,
    "size_m": [
-    0.2172,
+    0.2176,
     0.4589,
     0.1898
    ],
@@ -1091,8 +1137,3384 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/br_handlamp/",
    "glb": "sz/ours/models/glb/br_handlamp.glb",
-   "facts": "[A] real size: drum 0.146 m across, 0.35 m to the top of the handle; British Railways from 1948; this pattern in use into the 1980s.",
-   "held": true
+   "facts": "[A] real size: drum 0.146 m across, 0.35 m to the top of the handle; British Railways from 1948; this pattern in use into the 1980s. A guard's lamp shows clear, green or red by turning coloured glass in front of the flame (S: Culham Ticket Office museum page, read as a search summary 2026-12-15). [A] the back door, the filler cap, the wick winder and the knob that turns the glass, and how far each moves.",
+   "held": true,
+   "sections": [
+    "drum"
+   ],
+   "opens": [
+    {
+     "name": "back door",
+     "part": "hand lamp door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       111.7
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "filler cap",
+     "part": "filler cap",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       111.7
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wick winder",
+     "part": "wick winder",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "aspect knob",
+     "part": "aspect knob",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       180
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "shade",
+     "part": "hand lamp shade",
+     "kind": "turn",
+     "motion": "rotate",
+     "limits": {
+      "deg": [
+       0,
+       180
+      ]
+     },
+     "source": "S"
+    }
+   ]
+  },
+  {
+   "id": "corner_grocery",
+   "what": "American neighbourhood grocery of the 1930s: brick storefront with awning and recessed entry, sales floor, stock room (ours, real size)",
+   "module": "sz/ours/lib/en/props/corner_grocery.js",
+   "episode_path": "props/corner_grocery.js",
+   "demo": "m=props/corner_grocery",
+   "tags": {
+    "kind": "grocery store",
+    "power": "none",
+    "era": [
+     1930,
+     1942
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-storey brick neighbourhood grocery, counter service",
+   "copy_for": "sz/ours/lib/en/props/corner_grocery.js",
+   "needs": [
+    "sz/ours/lib/en/props/corner_grocery_front.js",
+    "sz/ours/lib/en/props/corner_grocery_inside.js",
+    "sz/ours/lib/en/props/corner_grocery_kit.js",
+    "sz/ours/lib/en/props/corner_grocery_dims.js",
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/cash_register.js",
+    "sz/ours/lib/en/props/coffee_mill.js",
+    "sz/ours/lib/en/props/counter_scale.js"
+   ],
+   "grips": [],
+   "poly": null,
+   "size_m": [
+    10.4,
+    4.9,
+    14
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/corner_grocery/",
+   "glb": null,
+   "parts": "sz/ours/models/spares/corner_grocery.json",
+   "replaces": [
+    "grocery_inside",
+    "grocery_front"
+   ],
+   "facts": "See proof/corner_grocery/rounds.md: about 600 sq ft sales floor and counter service (Effting Grocery nomination), 16 ft parapet, recessed entry, mid-1930s refrigerator (Grant Street Grocery nomination), bulkheads, transoms and movable awnings (NPS Preservation Brief 11). [A] plan, ceiling, fittings, all travels."
+  },
+  {
+   "id": "cash_register",
+   "what": "Brass counter cash register on a stained plank drawer case: drawer with coins and notes, twenty keys, rising amount tablets, crank, lid lock (ours, real size)",
+   "module": "sz/ours/lib/en/props/cash_register.js",
+   "episode_path": "props/cash_register.js",
+   "demo": "m=props/cash_register",
+   "tags": {
+    "kind": "cash register",
+    "power": "hand crank",
+    "era": [
+     1905,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "smooth brass amount-key register with a rising tablet window (about 1905 to 1915)",
+   "copy_for": "sz/ours/lib/en/props/cash_register.js",
+   "needs": [
+    "sz/ours/lib/en/props/cash_register_mesh.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "poly": 70416,
+   "size_m": [
+    0.54,
+    0.61,
+    0.46
+   ],
+   "source": "built by sz/ours/blender/cash_register.py for Cons & Coins, 2026-12-24",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/cash_register/",
+   "glb": null,
+   "replaces": [],
+   "target_m": [
+    0.46,
+    0.61,
+    0.43
+   ],
+   "triangles": 69502,
+   "budget": "Hero prop seen very close. It stands on a counter and is never held, so the 25,000 limit of held props does not apply (brief of lane register: about 60,000).",
+   "facts": "52.1 cm high, 50.8 cm wide: National Museums Scotland T.1964.49; 50 x 46 x 41 cm: Smithsonian NMAH 694236 (read as search summaries). Ours 46 x 61 x 43 cm, 54 cm over the crank. [A] drawer run .29 m, key travel 7 mm, tablet rise 82 mm, one crank turn per sale, key values, note designs."
+  },
+  {
+   "id": "coffee_mill",
+   "what": "Red double-wheel shop coffee mill: two spoked flywheels with crank handle, grind screw, brass hopper with hinged lid over beans, drawer of ground coffee (ours, real size)",
+   "module": "sz/ours/lib/en/props/coffee_mill.js",
+   "episode_path": "props/coffee_mill.js",
+   "demo": "m=props/coffee_mill",
+   "tags": {
+    "kind": "coffee mill",
+    "power": "hand crank",
+    "era": [
+     1890,
+     1950
+    ],
+    "region": "US, UK",
+    "scale": 1.0
+   },
+   "type": "double-wheel cast-iron counter mill, about 1900",
+   "copy_for": "sz/ours/lib/en/props/coffee_mill.js",
+   "needs": [
+    "sz/ours/lib/en/props/coffee_mill_mesh.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.47,
+    0.65,
+    0.48
+   ],
+   "source": "built by sz/ours/blender/coffee_mill.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/coffee_mill/",
+   "glb": null,
+   "triangles": 53924,
+   "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
+   "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
+   "poly": 53924,
+   "grips": []
+  },
+  {
+   "id": "counter_scale",
+   "what": "White enamel fan-chart counter scale: pan that sinks, pointers on a two-faced chart, rear door on the levers, four levelling feet, spirit level (ours, real size)",
+   "module": "sz/ours/lib/en/props/counter_scale.js",
+   "episode_path": "props/counter_scale.js",
+   "demo": "m=props/counter_scale",
+   "tags": {
+    "kind": "counter scale",
+    "power": "weights and levers",
+    "era": [
+     1925,
+     1960
+    ],
+    "region": "US, UK",
+    "scale": 1.0
+   },
+   "type": "enamelled fan-chart computing scale of the 1930s",
+   "copy_for": "sz/ours/lib/en/props/counter_scale.js",
+   "needs": [
+    "sz/ours/lib/en/props/counter_scale_mesh.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)",
+    "sz/ours/lib/en/props/shop_goods_fonts.js"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.456,
+    0.576,
+    0.25
+   ],
+   "source": "built by sz/ours/blender/counter_scale.py for Cons & Coins, 2026-12-25",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/counter_scale/",
+   "glb": null,
+   "triangles": 46728,
+   "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
+   "facts": "Coffs Harbour M2021.27.2 fan scale 60 x 40 cm; Science Museum Group dial counter scale 550 x 300 x 380 mm (search summaries). [A] pan travel 15 mm, sweep 60 degrees for 3 lb, lever layout, chart.",
+   "poly": 46728,
+   "grips": []
+  },
+  {
+   "id": "grocery_candy_jar_red",
+   "what": "glass jar of red sweets with a lift-off lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_candy_jar_red.js",
+   "episode_path": "props/grocery_candy_jar_red.js",
+   "demo": "m=props/grocery_candy_jar_red",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "glass jar of red sweets with a lift-off lid",
+   "copy_for": "sz/ours/lib/en/props/grocery_candy_jar_red.js",
+   "grips": [],
+   "poly": 18452,
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "opens": [
+    "jar lid"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_candy_jar_green",
+   "what": "glass jar of green sweets with a lift-off lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_candy_jar_green.js",
+   "episode_path": "props/grocery_candy_jar_green.js",
+   "demo": "m=props/grocery_candy_jar_green",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "glass jar of green sweets with a lift-off lid",
+   "copy_for": "sz/ours/lib/en/props/grocery_candy_jar_green.js",
+   "grips": [],
+   "poly": 18452,
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "opens": [
+    "jar lid"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_candy_jar_yellow",
+   "what": "glass jar of yellow sweets with a lift-off lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_candy_jar_yellow.js",
+   "episode_path": "props/grocery_candy_jar_yellow.js",
+   "demo": "m=props/grocery_candy_jar_yellow",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "glass jar of yellow sweets with a lift-off lid",
+   "copy_for": "sz/ours/lib/en/props/grocery_candy_jar_yellow.js",
+   "grips": [],
+   "poly": 18452,
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "opens": [
+    "jar lid"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_candy_jar_mixed",
+   "what": "glass jar of mixed sweets with a lift-off lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_candy_jar_mixed.js",
+   "episode_path": "props/grocery_candy_jar_mixed.js",
+   "demo": "m=props/grocery_candy_jar_mixed",
+   "tags": {
+    "kind": "candy jar",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "glass jar of mixed sweets with a lift-off lid",
+   "copy_for": "sz/ours/lib/en/props/grocery_candy_jar_mixed.js",
+   "grips": [],
+   "poly": 18452,
+   "size_m": [
+    0.174,
+    0.274,
+    0.174
+   ],
+   "opens": [
+    "jar lid"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_oil_can_red",
+   "what": "red lamp oil can with a screw cap and a bail handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_oil_can_red.js",
+   "episode_path": "props/grocery_oil_can_red.js",
+   "demo": "m=props/grocery_oil_can_red",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "red lamp oil can with a screw cap and a bail handle",
+   "copy_for": "sz/ours/lib/en/props/grocery_oil_can_red.js",
+   "grips": [],
+   "poly": 5064,
+   "size_m": [
+    0.219,
+    0.363,
+    0.224
+   ],
+   "opens": [
+    "oil can cap"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_oil_can_green",
+   "what": "green lamp oil can with a screw cap and a bail handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_oil_can_green.js",
+   "episode_path": "props/grocery_oil_can_green.js",
+   "demo": "m=props/grocery_oil_can_green",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "green lamp oil can with a screw cap and a bail handle",
+   "copy_for": "sz/ours/lib/en/props/grocery_oil_can_green.js",
+   "grips": [],
+   "poly": 5064,
+   "size_m": [
+    0.219,
+    0.363,
+    0.224
+   ],
+   "opens": [
+    "oil can cap"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_apple",
+   "what": "one apple (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_apple.js",
+   "episode_path": "props/grocery_apple.js",
+   "demo": "m=props/grocery_apple",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one apple",
+   "copy_for": "sz/ours/lib/en/props/grocery_apple.js",
+   "grips": [],
+   "poly": 332,
+   "size_m": [
+    0.077,
+    0.079,
+    0.077
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_orange",
+   "what": "one orange (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_orange.js",
+   "episode_path": "props/grocery_orange.js",
+   "demo": "m=props/grocery_orange",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one orange",
+   "copy_for": "sz/ours/lib/en/props/grocery_orange.js",
+   "grips": [],
+   "poly": 248,
+   "size_m": [
+    0.076,
+    0.075,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_lemon",
+   "what": "one lemon (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_lemon.js",
+   "episode_path": "props/grocery_lemon.js",
+   "demo": "m=props/grocery_lemon",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one lemon",
+   "copy_for": "sz/ours/lib/en/props/grocery_lemon.js",
+   "grips": [],
+   "poly": 288,
+   "size_m": [
+    0.09,
+    0.061,
+    0.061
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_pepper",
+   "what": "one green pepper (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_pepper.js",
+   "episode_path": "props/grocery_pepper.js",
+   "demo": "m=props/grocery_pepper",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one green pepper",
+   "copy_for": "sz/ours/lib/en/props/grocery_pepper.js",
+   "grips": [],
+   "poly": 524,
+   "size_m": [
+    0.085,
+    0.109,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_potato",
+   "what": "one potato (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_potato.js",
+   "episode_path": "props/grocery_potato.js",
+   "demo": "m=props/grocery_potato",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one potato",
+   "copy_for": "sz/ours/lib/en/props/grocery_potato.js",
+   "grips": [],
+   "poly": 192,
+   "size_m": [
+    0.1,
+    0.067,
+    0.072
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_onion",
+   "what": "one onion (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_onion.js",
+   "episode_path": "props/grocery_onion.js",
+   "demo": "m=props/grocery_onion",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one onion",
+   "copy_for": "sz/ours/lib/en/props/grocery_onion.js",
+   "grips": [],
+   "poly": 288,
+   "size_m": [
+    0.075,
+    0.086,
+    0.075
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_pear",
+   "what": "one pear (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_pear.js",
+   "episode_path": "props/grocery_pear.js",
+   "demo": "m=props/grocery_pear",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one pear",
+   "copy_for": "sz/ours/lib/en/props/grocery_pear.js",
+   "grips": [],
+   "poly": 300,
+   "size_m": [
+    0.072,
+    0.113,
+    0.072
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_cabbage",
+   "what": "one cabbage (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_cabbage.js",
+   "episode_path": "props/grocery_cabbage.js",
+   "demo": "m=props/grocery_cabbage",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "one cabbage",
+   "copy_for": "sz/ours/lib/en/props/grocery_cabbage.js",
+   "grips": [],
+   "poly": 780,
+   "size_m": [
+    0.184,
+    0.146,
+    0.177
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_apples",
+   "what": "slatted wooden crate full of apples (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_apples.js",
+   "episode_path": "props/grocery_crate_of_apples.js",
+   "demo": "m=props/grocery_crate_of_apples",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of apples",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_apples.js",
+   "grips": [],
+   "poly": 11936,
+   "size_m": [
+    0.514,
+    0.302,
+    0.352
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_oranges",
+   "what": "slatted wooden crate full of oranges (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_oranges.js",
+   "episode_path": "props/grocery_crate_of_oranges.js",
+   "demo": "m=props/grocery_crate_of_oranges",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of oranges",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_oranges.js",
+   "grips": [],
+   "poly": 9752,
+   "size_m": [
+    0.515,
+    0.307,
+    0.353
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_lemons",
+   "what": "slatted wooden crate full of lemons (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_lemons.js",
+   "episode_path": "props/grocery_crate_of_lemons.js",
+   "demo": "m=props/grocery_crate_of_lemons",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of lemons",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_lemons.js",
+   "grips": [],
+   "poly": 17128,
+   "size_m": [
+    0.503,
+    0.338,
+    0.362
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_peppers",
+   "what": "slatted wooden crate full of green peppers (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_peppers.js",
+   "episode_path": "props/grocery_crate_of_peppers.js",
+   "demo": "m=props/grocery_crate_of_peppers",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of green peppers",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_peppers.js",
+   "grips": [],
+   "poly": 16928,
+   "size_m": [
+    0.505,
+    0.386,
+    0.36
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_potatoes",
+   "what": "slatted wooden crate full of potatoes (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_potatoes.js",
+   "episode_path": "props/grocery_crate_of_potatoes.js",
+   "demo": "m=props/grocery_crate_of_potatoes",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of potatoes",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_potatoes.js",
+   "grips": [],
+   "poly": 11176,
+   "size_m": [
+    0.514,
+    0.344,
+    0.381
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_onions",
+   "what": "slatted wooden crate full of onions (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_onions.js",
+   "episode_path": "props/grocery_crate_of_onions.js",
+   "demo": "m=props/grocery_crate_of_onions",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of onions",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_onions.js",
+   "grips": [],
+   "poly": 15112,
+   "size_m": [
+    0.507,
+    0.362,
+    0.387
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_pears",
+   "what": "slatted wooden crate full of pears (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_pears.js",
+   "episode_path": "props/grocery_crate_of_pears.js",
+   "demo": "m=props/grocery_crate_of_pears",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of pears",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_pears.js",
+   "grips": [],
+   "poly": 15604,
+   "size_m": [
+    0.503,
+    0.376,
+    0.376
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_cabbages",
+   "what": "slatted wooden crate full of cabbages (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_cabbages.js",
+   "episode_path": "props/grocery_crate_of_cabbages.js",
+   "demo": "m=props/grocery_crate_of_cabbages",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted wooden crate full of cabbages",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_cabbages.js",
+   "grips": [],
+   "poly": 4864,
+   "size_m": [
+    0.52,
+    0.243,
+    0.397
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_milk_bottle",
+   "what": "glass milk bottle, full, with a paper cap (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_milk_bottle.js",
+   "episode_path": "props/grocery_milk_bottle.js",
+   "demo": "m=props/grocery_milk_bottle",
+   "tags": {
+    "kind": "bottle",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "glass milk bottle, full, with a paper cap",
+   "copy_for": "sz/ours/lib/en/props/grocery_milk_bottle.js",
+   "grips": [],
+   "poly": 2428,
+   "size_m": [
+    0.083,
+    0.24,
+    0.083
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_flour_sack",
+   "what": "linen sack of flour, printed FLOUR (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_flour_sack.js",
+   "episode_path": "props/grocery_flour_sack.js",
+   "demo": "m=props/grocery_flour_sack",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "linen sack of flour, printed FLOUR",
+   "copy_for": "sz/ours/lib/en/props/grocery_flour_sack.js",
+   "grips": [],
+   "poly": 3844,
+   "size_m": [
+    0.602,
+    0.259,
+    0.418
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_flour_sacks_on_pallet",
+   "what": "four flour sacks on a wooden pallet (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_flour_sacks_on_pallet.js",
+   "episode_path": "props/grocery_flour_sacks_on_pallet.js",
+   "demo": "m=props/grocery_flour_sacks_on_pallet",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "four flour sacks on a wooden pallet",
+   "copy_for": "sz/ours/lib/en/props/grocery_flour_sacks_on_pallet.js",
+   "grips": [],
+   "poly": 20882,
+   "size_m": [
+    1.21,
+    0.646,
+    0.797
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_pallet",
+   "what": "wooden pallet (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_pallet.js",
+   "episode_path": "props/grocery_pallet.js",
+   "demo": "m=props/grocery_pallet",
+   "tags": {
+    "kind": "pallet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "wooden pallet",
+   "copy_for": "sz/ours/lib/en/props/grocery_pallet.js",
+   "grips": [],
+   "poly": 5506,
+   "size_m": [
+    1.21,
+    0.134,
+    0.797
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_wooden_crate",
+   "what": "empty slatted wooden crate (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_wooden_crate.js",
+   "episode_path": "props/grocery_wooden_crate.js",
+   "demo": "m=props/grocery_wooden_crate",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "empty slatted wooden crate",
+   "copy_for": "sz/ours/lib/en/props/grocery_wooden_crate.js",
+   "grips": [],
+   "poly": 4372,
+   "size_m": [
+    0.503,
+    0.422,
+    0.362
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_carton",
+   "what": "cardboard carton with a stencil, taped shut (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_carton.js",
+   "episode_path": "props/grocery_carton.js",
+   "demo": "m=props/grocery_carton",
+   "tags": {
+    "kind": "carton",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "cardboard carton with a stencil, taped shut",
+   "copy_for": "sz/ours/lib/en/props/grocery_carton.js",
+   "grips": [],
+   "poly": 2026,
+   "size_m": [
+    0.405,
+    0.3,
+    0.326
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_crate_of_herbs",
+   "what": "wooden crate of green plants (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_crate_of_herbs.js",
+   "episode_path": "props/grocery_crate_of_herbs.js",
+   "demo": "m=props/grocery_crate_of_herbs",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "wooden crate of green plants",
+   "copy_for": "sz/ours/lib/en/props/grocery_crate_of_herbs.js",
+   "grips": [],
+   "poly": 6124,
+   "size_m": [
+    0.483,
+    0.376,
+    0.342
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_trailing_plant",
+   "what": "trailing green plant in a clay pot (hangs over a shelf) (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_trailing_plant.js",
+   "episode_path": "props/grocery_trailing_plant.js",
+   "demo": "m=props/grocery_trailing_plant",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "trailing green plant in a clay pot (hangs over a shelf)",
+   "copy_for": "sz/ours/lib/en/props/grocery_trailing_plant.js",
+   "grips": [],
+   "poly": 6142,
+   "size_m": [
+    0.393,
+    0.764,
+    0.336
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_bush",
+   "what": "round green bush (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_bush.js",
+   "episode_path": "props/grocery_bush.js",
+   "demo": "m=props/grocery_bush",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "round green bush",
+   "copy_for": "sz/ours/lib/en/props/grocery_bush.js",
+   "grips": [],
+   "poly": 7180,
+   "size_m": [
+    0.675,
+    0.562,
+    0.683
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_shelf_bracket",
+   "what": "cast-iron shelf bracket (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_shelf_bracket.js",
+   "episode_path": "props/grocery_shelf_bracket.js",
+   "demo": "m=props/grocery_shelf_bracket",
+   "tags": {
+    "kind": "bracket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "cast-iron shelf bracket",
+   "copy_for": "sz/ours/lib/en/props/grocery_shelf_bracket.js",
+   "grips": [],
+   "poly": 2748,
+   "size_m": [
+    0.038,
+    0.248,
+    0.278
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_broom",
+   "what": "corn broom (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_broom.js",
+   "episode_path": "props/grocery_broom.js",
+   "demo": "m=props/grocery_broom",
+   "tags": {
+    "kind": "broom",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "corn broom",
+   "copy_for": "sz/ours/lib/en/props/grocery_broom.js",
+   "grips": [],
+   "poly": 3696,
+   "size_m": [
+    0.3,
+    1.421,
+    0.063
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_basket",
+   "what": "empty shopping basket of woven splint (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_basket.js",
+   "episode_path": "props/grocery_basket.js",
+   "demo": "m=props/grocery_basket",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "empty shopping basket of woven splint",
+   "copy_for": "sz/ours/lib/en/props/grocery_basket.js",
+   "grips": [],
+   "poly": 5140,
+   "size_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_basket_of_lemons",
+   "what": "woven basket of lemons (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_basket_of_lemons.js",
+   "episode_path": "props/grocery_basket_of_lemons.js",
+   "demo": "m=props/grocery_basket_of_lemons",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "woven basket of lemons",
+   "copy_for": "sz/ours/lib/en/props/grocery_basket_of_lemons.js",
+   "grips": [],
+   "poly": 12628,
+   "size_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_front_door",
+   "what": "green shop door with a tall light, brass pulls and kick plate, in its frame (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_front_door.js",
+   "episode_path": "props/grocery_front_door.js",
+   "demo": "m=props/grocery_front_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "green shop door with a tall light, brass pulls and kick plate, in its frame",
+   "copy_for": "sz/ours/lib/en/props/grocery_front_door.js",
+   "grips": [],
+   "poly": 5192,
+   "size_m": [
+    0.99,
+    2.37,
+    0.162
+   ],
+   "opens": [
+    "front door"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_rear_door",
+   "what": "plank back door of the stock room in its frame (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_rear_door.js",
+   "episode_path": "props/grocery_rear_door.js",
+   "demo": "m=props/grocery_rear_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "plank back door of the stock room in its frame",
+   "copy_for": "sz/ours/lib/en/props/grocery_rear_door.js",
+   "grips": [],
+   "poly": 2752,
+   "size_m": [
+    1.07,
+    2.29,
+    0.219
+   ],
+   "opens": [
+    "rear door"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_stock_room_door",
+   "what": "five-panel walnut door with brass knobs in its moulded frame (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_stock_room_door.js",
+   "episode_path": "props/grocery_stock_room_door.js",
+   "demo": "m=props/grocery_stock_room_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "five-panel walnut door with brass knobs in its moulded frame",
+   "copy_for": "sz/ours/lib/en/props/grocery_stock_room_door.js",
+   "grips": [],
+   "poly": 7776,
+   "size_m": [
+    1.16,
+    2.246,
+    0.231
+   ],
+   "opens": [
+    "stock room door"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_shop_window",
+   "what": "shop window with its goods on show: tins, packets, a box of fruit (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_shop_window.js",
+   "episode_path": "props/grocery_shop_window.js",
+   "demo": "m=props/grocery_shop_window",
+   "tags": {
+    "kind": "window",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "shop window with its goods on show: tins, packets, a box of fruit",
+   "copy_for": "sz/ours/lib/en/props/grocery_shop_window.js",
+   "grips": [],
+   "poly": 19728,
+   "size_m": [
+    3.099,
+    2.76,
+    0.772
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_shop_sign",
+   "what": "long green shop sign with raised gilt letters GROCERY and gilt mouldings (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_shop_sign.js",
+   "episode_path": "props/grocery_shop_sign.js",
+   "demo": "m=props/grocery_shop_sign",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "long green shop sign with raised gilt letters GROCERY and gilt mouldings",
+   "copy_for": "sz/ours/lib/en/props/grocery_shop_sign.js",
+   "grips": [],
+   "poly": 3144,
+   "size_m": [
+    5.5,
+    0.86,
+    0.101
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_awning",
+   "what": "green and cream striped awning with a scalloped valance; it folds up on its iron arms (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_awning.js",
+   "episode_path": "props/grocery_awning.js",
+   "demo": "m=props/grocery_awning",
+   "tags": {
+    "kind": "awning",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "green and cream striped awning with a scalloped valance; it folds up on its iron arms",
+   "copy_for": "sz/ours/lib/en/props/grocery_awning.js",
+   "grips": [],
+   "poly": 12084,
+   "size_m": [
+    6.858,
+    1.48,
+    1.401
+   ],
+   "opens": [
+    "awning arms"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_a_board",
+   "what": "chalked A-board: FRESH EGGS, COFFEE, GROCERIES; it folds flat (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_a_board.js",
+   "episode_path": "props/grocery_a_board.js",
+   "demo": "m=props/grocery_a_board",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "chalked A-board: FRESH EGGS, COFFEE, GROCERIES; it folds flat",
+   "copy_for": "sz/ours/lib/en/props/grocery_a_board.js",
+   "grips": [],
+   "poly": 1440,
+   "size_m": [
+    0.62,
+    1.125,
+    0.523
+   ],
+   "opens": [
+    "A-board rear leaf"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_stone_planter",
+   "what": "long stone trough with green bushes (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_stone_planter.js",
+   "episode_path": "props/grocery_stone_planter.js",
+   "demo": "m=props/grocery_stone_planter",
+   "tags": {
+    "kind": "planter",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "long stone trough with green bushes",
+   "copy_for": "sz/ours/lib/en/props/grocery_stone_planter.js",
+   "grips": [],
+   "poly": 5962,
+   "size_m": [
+    3.739,
+    1.741,
+    1.697
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_plant_crate",
+   "what": "crate of leafy greens from beside the shop door (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_plant_crate.js",
+   "episode_path": "props/grocery_plant_crate.js",
+   "demo": "m=props/grocery_plant_crate",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "crate of leafy greens from beside the shop door",
+   "copy_for": "sz/ours/lib/en/props/grocery_plant_crate.js",
+   "grips": [],
+   "poly": 3276,
+   "size_m": [
+    0.626,
+    0.325,
+    0.465
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_fruit_box",
+   "what": "slatted show box heaped with fruit (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_fruit_box.js",
+   "episode_path": "props/grocery_fruit_box.js",
+   "demo": "m=props/grocery_fruit_box",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "slatted show box heaped with fruit",
+   "copy_for": "sz/ours/lib/en/props/grocery_fruit_box.js",
+   "grips": [],
+   "poly": 5032,
+   "size_m": [
+    0.512,
+    0.226,
+    0.352
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_roof_vent",
+   "what": "galvanized roof ventilator (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_roof_vent.js",
+   "episode_path": "props/grocery_roof_vent.js",
+   "demo": "m=props/grocery_roof_vent",
+   "tags": {
+    "kind": "vent",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "galvanized roof ventilator",
+   "copy_for": "sz/ours/lib/en/props/grocery_roof_vent.js",
+   "grips": [],
+   "poly": 380,
+   "size_m": [
+    0.34,
+    1.06,
+    0.34
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_service_counter",
+   "what": "long shop counter: plank top, green front with cream panels in gilt beads, shelves with paper bags on the clerk's side (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_service_counter.js",
+   "episode_path": "props/grocery_service_counter.js",
+   "demo": "m=props/grocery_service_counter",
+   "tags": {
+    "kind": "counter",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "long shop counter: plank top, green front with cream panels in gilt beads, shelves with paper bags on the clerk's side",
+   "copy_for": "sz/ours/lib/en/props/grocery_service_counter.js",
+   "grips": [],
+   "poly": 12872,
+   "size_m": [
+    4.668,
+    0.902,
+    0.708
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_wall_shelves",
+   "what": "dark wall shelves, three bays, full of tins and packets (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_wall_shelves.js",
+   "episode_path": "props/grocery_wall_shelves.js",
+   "demo": "m=props/grocery_wall_shelves",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "dark wall shelves, three bays, full of tins and packets",
+   "copy_for": "sz/ours/lib/en/props/grocery_wall_shelves.js",
+   "grips": [],
+   "poly": 78222,
+   "size_m": [
+    3.752,
+    2.6,
+    0.36
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_refrigerator",
+   "what": "white three-door shop refrigerator with milk, butter, eggs and cheese inside (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_refrigerator.js",
+   "episode_path": "props/grocery_refrigerator.js",
+   "demo": "m=props/grocery_refrigerator",
+   "tags": {
+    "kind": "refrigerator",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "white three-door shop refrigerator with milk, butter, eggs and cheese inside",
+   "copy_for": "sz/ours/lib/en/props/grocery_refrigerator.js",
+   "grips": [],
+   "poly": 100577,
+   "size_m": [
+    3.1,
+    2.06,
+    0.876
+   ],
+   "opens": [
+    "refrigerator door 1",
+    "refrigerator door 2",
+    "refrigerator door 3"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_gondola",
+   "what": "free-standing stepped shelf full of tins, packets and cartons, goods on both sides (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_gondola.js",
+   "episode_path": "props/grocery_gondola.js",
+   "demo": "m=props/grocery_gondola",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "free-standing stepped shelf full of tins, packets and cartons, goods on both sides",
+   "copy_for": "sz/ours/lib/en/props/grocery_gondola.js",
+   "grips": [],
+   "poly": 97566,
+   "size_m": [
+    4.056,
+    1.42,
+    0.94
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_rolling_ladder",
+   "what": "oak shelf ladder that rolls along its brass rail (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_rolling_ladder.js",
+   "episode_path": "props/grocery_rolling_ladder.js",
+   "demo": "m=props/grocery_rolling_ladder",
+   "tags": {
+    "kind": "ladder",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "oak shelf ladder that rolls along its brass rail",
+   "copy_for": "sz/ours/lib/en/props/grocery_rolling_ladder.js",
+   "grips": [],
+   "poly": 4446,
+   "size_m": [
+    3.558,
+    2.478,
+    0.65
+   ],
+   "opens": [
+    "rolling ladder"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_hanging_lamp",
+   "what": "hanging shop lamp with an opal glass shade; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_hanging_lamp.js",
+   "episode_path": "props/grocery_hanging_lamp.js",
+   "demo": "m=props/grocery_hanging_lamp",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "hanging shop lamp with an opal glass shade; it can be lit",
+   "copy_for": "sz/ours/lib/en/props/grocery_hanging_lamp.js",
+   "grips": [],
+   "poly": 2976,
+   "size_m": [
+    0.34,
+    0.72,
+    0.34
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_stock_lamp",
+   "what": "green enamel cone lamp of the stock room; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_stock_lamp.js",
+   "episode_path": "props/grocery_stock_lamp.js",
+   "demo": "m=props/grocery_stock_lamp",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "green enamel cone lamp of the stock room; it can be lit",
+   "copy_for": "sz/ours/lib/en/props/grocery_stock_lamp.js",
+   "grips": [],
+   "poly": 1098,
+   "size_m": [
+    0.34,
+    0.476,
+    0.34
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_price_board",
+   "what": "green price board in a gilt moulding: FRESH EGGS 10¢, COFFEE GROUND HERE (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_price_board.js",
+   "episode_path": "props/grocery_price_board.js",
+   "demo": "m=props/grocery_price_board",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "green price board in a gilt moulding: FRESH EGGS 10¢, COFFEE GROUND HERE",
+   "copy_for": "sz/ours/lib/en/props/grocery_price_board.js",
+   "grips": [],
+   "poly": 184,
+   "size_m": [
+    1.95,
+    0.56,
+    0.056
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_dairy_sign",
+   "what": "blue and cream sign COLD MILK on two nickel posts (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_dairy_sign.js",
+   "episode_path": "props/grocery_dairy_sign.js",
+   "demo": "m=props/grocery_dairy_sign",
+   "tags": {
+    "kind": "sign",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "blue and cream sign COLD MILK on two nickel posts",
+   "copy_for": "sz/ours/lib/en/props/grocery_dairy_sign.js",
+   "grips": [],
+   "poly": 280,
+   "size_m": [
+    1.7,
+    0.52,
+    0.056
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_paper_roll",
+   "what": "roll of wrapping paper on its iron stand with a cutter bar (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_paper_roll.js",
+   "episode_path": "props/grocery_paper_roll.js",
+   "demo": "m=props/grocery_paper_roll",
+   "tags": {
+    "kind": "counter tool",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "roll of wrapping paper on its iron stand with a cutter bar",
+   "copy_for": "sz/ours/lib/en/props/grocery_paper_roll.js",
+   "grips": [],
+   "poly": 1164,
+   "size_m": [
+    0.522,
+    0.196,
+    0.169
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_plant_shelf",
+   "what": "small bracket shelf with a trailing plant (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_plant_shelf.js",
+   "episode_path": "props/grocery_plant_shelf.js",
+   "demo": "m=props/grocery_plant_shelf",
+   "tags": {
+    "kind": "plant",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "small bracket shelf with a trailing plant",
+   "copy_for": "sz/ours/lib/en/props/grocery_plant_shelf.js",
+   "grips": [],
+   "poly": 6698,
+   "size_m": [
+    0.356,
+    0.764,
+    0.339
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_wall_rack",
+   "what": "long wall shelf on iron brackets with lamp oil cans, cartons and a trailing plant (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_wall_rack.js",
+   "episode_path": "props/grocery_wall_rack.js",
+   "demo": "m=props/grocery_wall_rack",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "long wall shelf on iron brackets with lamp oil cans, cartons and a trailing plant",
+   "copy_for": "sz/ours/lib/en/props/grocery_wall_rack.js",
+   "grips": [],
+   "poly": 37214,
+   "size_m": [
+    2.64,
+    0.861,
+    0.397
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_stock_rack",
+   "what": "plain stock room rack with cartons and crates (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_stock_rack.js",
+   "episode_path": "props/grocery_stock_rack.js",
+   "demo": "m=props/grocery_stock_rack",
+   "tags": {
+    "kind": "shelf",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "plain stock room rack with cartons and crates",
+   "copy_for": "sz/ours/lib/en/props/grocery_stock_rack.js",
+   "grips": [],
+   "poly": 40128,
+   "size_m": [
+    2.7,
+    2.2,
+    0.47
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_barrel",
+   "what": "oak barrel with iron hoops (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_barrel.js",
+   "episode_path": "props/grocery_barrel.js",
+   "demo": "m=props/grocery_barrel",
+   "tags": {
+    "kind": "barrel",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "oak barrel with iron hoops",
+   "copy_for": "sz/ours/lib/en/props/grocery_barrel.js",
+   "grips": [],
+   "poly": 3020,
+   "size_m": [
+    0.576,
+    0.74,
+    0.576
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_hand_truck",
+   "what": "iron hand truck; its wheels turn (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_hand_truck.js",
+   "episode_path": "props/grocery_hand_truck.js",
+   "demo": "m=props/grocery_hand_truck",
+   "tags": {
+    "kind": "hand truck",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "iron hand truck; its wheels turn",
+   "copy_for": "sz/ours/lib/en/props/grocery_hand_truck.js",
+   "grips": [],
+   "poly": 4160,
+   "size_m": [
+    0.506,
+    1.333,
+    0.368
+   ],
+   "opens": [
+    "hand truck wheels"
+   ],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_cheese_wheel",
+   "what": "wheel of cheese (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_cheese_wheel.js",
+   "episode_path": "props/grocery_cheese_wheel.js",
+   "demo": "m=props/grocery_cheese_wheel",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "wheel of cheese",
+   "copy_for": "sz/ours/lib/en/props/grocery_cheese_wheel.js",
+   "grips": [],
+   "poly": 504,
+   "size_m": [
+    0.24,
+    0.1,
+    0.24
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_butter_packs",
+   "what": "stack of wrapped butter packs (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_butter_packs.js",
+   "episode_path": "props/grocery_butter_packs.js",
+   "demo": "m=props/grocery_butter_packs",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "stack of wrapped butter packs",
+   "copy_for": "sz/ours/lib/en/props/grocery_butter_packs.js",
+   "grips": [],
+   "poly": 88,
+   "size_m": [
+    0.204,
+    0.13,
+    0.117
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_paper_bags",
+   "what": "stack of brown paper bags (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_paper_bags.js",
+   "episode_path": "props/grocery_paper_bags.js",
+   "demo": "m=props/grocery_paper_bags",
+   "tags": {
+    "kind": "paper bags",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "stack of brown paper bags",
+   "copy_for": "sz/ours/lib/en/props/grocery_paper_bags.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.249,
+    0.098,
+    0.307
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_ceiling_panel",
+   "what": "pressed tin ceiling panel, painted cream (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_ceiling_panel.js",
+   "episode_path": "props/grocery_tin_ceiling_panel.js",
+   "demo": "m=props/grocery_tin_ceiling_panel",
+   "tags": {
+    "kind": "ceiling",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "pressed tin ceiling panel, painted cream",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_ceiling_panel.js",
+   "grips": [],
+   "poly": 292,
+   "size_m": [
+    0.72,
+    0.72,
+    0.027
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_tomatoes",
+   "what": "printed tin: tomatoes (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_tomatoes.js",
+   "episode_path": "props/grocery_tin_of_tomatoes.js",
+   "demo": "m=props/grocery_tin_of_tomatoes",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: tomatoes",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_tomatoes.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_peas",
+   "what": "printed tin: peas (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_peas.js",
+   "episode_path": "props/grocery_tin_of_peas.js",
+   "demo": "m=props/grocery_tin_of_peas",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: peas",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_peas.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_corn",
+   "what": "printed tin: corn (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_corn.js",
+   "episode_path": "props/grocery_tin_of_corn.js",
+   "demo": "m=props/grocery_tin_of_corn",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: corn",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_corn.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_peaches",
+   "what": "printed tin: peaches (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_peaches.js",
+   "episode_path": "props/grocery_tin_of_peaches.js",
+   "demo": "m=props/grocery_tin_of_peaches",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: peaches",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_peaches.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_beans",
+   "what": "printed tin: beans (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_beans.js",
+   "episode_path": "props/grocery_tin_of_beans.js",
+   "demo": "m=props/grocery_tin_of_beans",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: beans",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_beans.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_soup",
+   "what": "printed tin: soup (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_soup.js",
+   "episode_path": "props/grocery_tin_of_soup.js",
+   "demo": "m=props/grocery_tin_of_soup",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: soup",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_soup.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_salmon",
+   "what": "printed tin: salmon (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_salmon.js",
+   "episode_path": "props/grocery_tin_of_salmon.js",
+   "demo": "m=props/grocery_tin_of_salmon",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: salmon",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_salmon.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_milk",
+   "what": "printed tin: milk (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_milk.js",
+   "episode_path": "props/grocery_tin_of_milk.js",
+   "demo": "m=props/grocery_tin_of_milk",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: milk",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_milk.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_pears",
+   "what": "printed tin: pears (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_pears.js",
+   "episode_path": "props/grocery_tin_of_pears.js",
+   "demo": "m=props/grocery_tin_of_pears",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: pears",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_pears.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_cherries",
+   "what": "printed tin: cherries (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_cherries.js",
+   "episode_path": "props/grocery_tin_of_cherries.js",
+   "demo": "m=props/grocery_tin_of_cherries",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: cherries",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_cherries.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_coffee",
+   "what": "printed tin: coffee (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_coffee.js",
+   "episode_path": "props/grocery_tin_of_coffee.js",
+   "demo": "m=props/grocery_tin_of_coffee",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: coffee",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_coffee.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_cocoa",
+   "what": "printed tin: cocoa (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_cocoa.js",
+   "episode_path": "props/grocery_tin_of_cocoa.js",
+   "demo": "m=props/grocery_tin_of_cocoa",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: cocoa",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_cocoa.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_syrup",
+   "what": "printed tin: syrup (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_syrup.js",
+   "episode_path": "props/grocery_tin_of_syrup.js",
+   "demo": "m=props/grocery_tin_of_syrup",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: syrup",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_syrup.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_spinach",
+   "what": "printed tin: spinach (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_spinach.js",
+   "episode_path": "props/grocery_tin_of_spinach.js",
+   "demo": "m=props/grocery_tin_of_spinach",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: spinach",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_spinach.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_powder",
+   "what": "printed tin: powder (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_powder.js",
+   "episode_path": "props/grocery_tin_of_powder.js",
+   "demo": "m=props/grocery_tin_of_powder",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: powder",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_powder.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_tin_of_lard",
+   "what": "printed tin: lard (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_tin_of_lard.js",
+   "episode_path": "props/grocery_tin_of_lard.js",
+   "demo": "m=props/grocery_tin_of_lard",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed tin: lard",
+   "copy_for": "sz/ours/lib/en/props/grocery_tin_of_lard.js",
+   "grips": [],
+   "poly": 2112,
+   "size_m": [
+    0.085,
+    0.115,
+    0.085
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_oats",
+   "what": "printed packet: oats (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_oats.js",
+   "episode_path": "props/grocery_packet_of_oats.js",
+   "demo": "m=props/grocery_packet_of_oats",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: oats",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_oats.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_flakes",
+   "what": "printed packet: flakes (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_flakes.js",
+   "episode_path": "props/grocery_packet_of_flakes.js",
+   "demo": "m=props/grocery_packet_of_flakes",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: flakes",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_flakes.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_soda",
+   "what": "printed packet: soda (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_soda.js",
+   "episode_path": "props/grocery_packet_of_soda.js",
+   "demo": "m=props/grocery_packet_of_soda",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: soda",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_soda.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_tea",
+   "what": "printed packet: tea (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_tea.js",
+   "episode_path": "props/grocery_packet_of_tea.js",
+   "demo": "m=props/grocery_packet_of_tea",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: tea",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_tea.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_soap",
+   "what": "printed packet: soap (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_soap.js",
+   "episode_path": "props/grocery_packet_of_soap.js",
+   "demo": "m=props/grocery_packet_of_soap",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: soap",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_soap.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_crackers",
+   "what": "printed packet: crackers (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_crackers.js",
+   "episode_path": "props/grocery_packet_of_crackers.js",
+   "demo": "m=props/grocery_packet_of_crackers",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: crackers",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_crackers.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_sugar",
+   "what": "printed packet: sugar (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_sugar.js",
+   "episode_path": "props/grocery_packet_of_sugar.js",
+   "demo": "m=props/grocery_packet_of_sugar",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: sugar",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_sugar.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_rice",
+   "what": "printed packet: rice (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_rice.js",
+   "episode_path": "props/grocery_packet_of_rice.js",
+   "demo": "m=props/grocery_packet_of_rice",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: rice",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_rice.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_salt",
+   "what": "printed packet: salt (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_salt.js",
+   "episode_path": "props/grocery_packet_of_salt.js",
+   "demo": "m=props/grocery_packet_of_salt",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: salt",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_salt.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_starch",
+   "what": "printed packet: starch (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_starch.js",
+   "episode_path": "props/grocery_packet_of_starch.js",
+   "demo": "m=props/grocery_packet_of_starch",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: starch",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_starch.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_macaroni",
+   "what": "printed packet: macaroni (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_macaroni.js",
+   "episode_path": "props/grocery_packet_of_macaroni.js",
+   "demo": "m=props/grocery_packet_of_macaroni",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: macaroni",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_macaroni.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_raisins",
+   "what": "printed packet: raisins (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_raisins.js",
+   "episode_path": "props/grocery_packet_of_raisins.js",
+   "demo": "m=props/grocery_packet_of_raisins",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: raisins",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_raisins.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_pancake",
+   "what": "printed packet: pancake (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_pancake.js",
+   "episode_path": "props/grocery_packet_of_pancake.js",
+   "demo": "m=props/grocery_packet_of_pancake",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: pancake",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_pancake.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_matches",
+   "what": "printed packet: matches (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_matches.js",
+   "episode_path": "props/grocery_packet_of_matches.js",
+   "demo": "m=props/grocery_packet_of_matches",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: matches",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_matches.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_jelly",
+   "what": "printed packet: jelly (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_jelly.js",
+   "episode_path": "props/grocery_packet_of_jelly.js",
+   "demo": "m=props/grocery_packet_of_jelly",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: jelly",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_jelly.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
+  },
+  {
+   "id": "grocery_packet_of_coffeebag",
+   "what": "printed packet: coffeebag (ours, real size)",
+   "module": "sz/ours/lib/en/props/grocery_packet_of_coffeebag.js",
+   "episode_path": "props/grocery_packet_of_coffeebag.js",
+   "demo": "m=props/grocery_packet_of_coffeebag",
+   "tags": {
+    "kind": "packet",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "corner_grocery"
+   },
+   "type": "printed packet: coffeebag",
+   "copy_for": "sz/ours/lib/en/props/grocery_packet_of_coffeebag.js",
+   "grips": [],
+   "poly": 640,
+   "size_m": [
+    0.132,
+    0.201,
+    0.069
+   ],
+   "opens": [],
+   "source": "a thing of corner_grocery, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/corner_grocery.json",
+   "glb": null
   }
  ]
 }

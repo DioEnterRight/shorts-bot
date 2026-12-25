@@ -63,3 +63,41 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
 - changed: the upper step under the solebar, two step hangers per door; reservoirs strapped up to the tank, pipe clips to the
   tank side and the battery boxes. One more build failed node --check first (again a comment added after code on a line that
   went on): fixed. Spec check ok: 21.18 x 3.926 x 2.92 m.
+## r10 (1g2: rebuilt to MODEL_STANDARD.md; model_lib.py round: t0-t3, t10-t13; opencheck on all four doors)
+- defects of r9 against the standard: the cabs were empty behind dark panes, the doors were drawn on the side and never opened,
+  the grab rails started out of the rig's reach from the ballast (15-25 cm too high).
+- changed: walls 6 cm thick with real door and window holes, two furnished cabs (desk, dials, levers, seats, locker, lamp), four
+  doors hinged at their rear edge (88 degrees inwards) with a pull, three steps and rails set out for the rig. First opencheck
+  runs found the hinge knuckles in the rear pillar lining (fixed). Opencheck passes on all four doors; the planted faults
+  (empty, centre, gap, stuck) fail. Spec check ok: 21.18 x 3.926 x 2.92 m, 138,178 triangles.
+## r11 (the director's door test, rough: model_lib.py round: t0-t3, t10-t13; opencheck)
+- defects (the judge on the climb's crop g01, "gap"; the stills at full size show the fist on the bar): the grab rails ended exactly
+  at the first hold, so no rail came out under the fist and it read as a hand beside the rail.
+- changed: the rails start 17 cm lower (y 0.99, fixed to the solebar) and pass visibly through the fist. Spec check ok.
+## r12 (the whole engine; model_lib.py round: t0-t3, t10-t13, t20-t24 + opencheck + walkcheck)
+- defects of r11 against the hard rule (MODEL_STANDARD.md section 0): only the cabs had an inside; the noses and the engine room were closed
+  boxes, the roof, sides and underframe were flat faces with lines on them, and only the four cab doors moved.
+- changed: five rooms (two noses, two cabs, the engine room with engine, generator, electrical compartment, boiler and bench) and 104 parts
+  on their pivots (doors, hatches, shutters, sliding windows, brake valves, controller, switches, pedals, handbrake, fans, bogies, wheels),
+  each with motion, limits and source. Parts with no source were taken out again (folding seats, desk cupboard, locker, panel lid).
+- seen on the 13 stills: both gangway doors, half and fully open cab door, desk and seats, fuses and contactors in the electrical compartment,
+  boiler with its burner door open, roof hatches up, shutters open, battery door down with the cells behind it. No empty shell, no flat door.
+- spec check ok: 237,370 triangles (budget 240,000 for five rooms).
+## r13 (the director's final door test on r12; model_lib.py round + opencheck + walkcheck)
+- defect (the judge, final film at 2.50 s): the fist reads as sitting under the door's pull. Cause: he let go at 2.40 s, so the picture caught an open hand
+  below the handle; and the door post hid the fist's outer edge as the door swung in (85 mm from handle to post, the fist is 65 mm to each side).
+- changed: the pull is 3 cm further in from the door's free edge (PULL_X); he holds it 3 cm above its middle and pushes until 2.57 s (lib/boarding.js).
+  The whole fist stays in view round the handle. Nothing else in the model changed.
+## r14 (the director's walk judge on r13, then the triangle budget; model_lib.py round with t0-t3, t10-t13, t20-t24)
+- defects (the walk's judge): burner door, fuel cap, filler cap, cubicle, nose and engine-room doors had no hinge joining them to their frames; cab pipes
+  ended in the air; the handbrake indicator was a bare plate; the noses were empty; the turbochargers' exhausts ended inside; the coat was a plain cone.
+- changed: hinges on all of them, a junction box with unions, a framed indicator card, contactor case, conduit, fire bucket and tread plates in the noses,
+  two exhaust stacks through ceiling and roof, sand in the sand boxes, a coat with sleeves, collar and folds, words on the fire pull.
+- defect (spec check): 258,374 triangles against 240,000. Changed, not the budget: round bars are a line, a quarter arc and a line (306 triangles, were 684; a first try, rings
+  spaced along the old spline, pinched the bend: seen at full size on t11 and replaced),
+  plates and grille frames with a rounding of 4 mm or less are plain boxes, axleboxes, coat, handbrake rims and door light rings have fewer segments.
+  Part names, pivots, bar radii and grip points are the same.
+- spec check ok: 223,470 triangles, 104 parts, 12 grip points, 21.18 x 3.996 x 2.92 m.
+- the rough judge on the walk then blocked 50.38 s: the open cab door hid the isolator box, so the picture was cream ceiling behind a door edge and read as a
+  void. Changed (class40_walk.js): the view takes in the box, the lamp, the pipe, the coat and the inner door, and the cab door opens after it. Same in both cabs.
+  walkcheck: 104 of 104 parts at work in the picture, nothing within 5 cm.

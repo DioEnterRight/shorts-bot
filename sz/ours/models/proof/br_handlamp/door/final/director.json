@@ -1,0 +1,62 @@
+{
+ "id": "br_handlamp",
+ "stage": "final",
+ "module_sha": "47dabe4228875ae2",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "47dabe4228875ae2+1047a85ae6ed0fac+final",
+  "sight": "8550",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The back door swings open about its two black pin hinges at the edge of the aperture, with no slide, shrink or vanish (strip1 t2.25-3.75, strip3 t9.0). The coloured glass cylinder turns inside as a rotating shade: red, then a green and red split at t8.50, then red again with a green sliver at the edge. It reads as a turning part.",
+   "2": "Yes, there is a real inside at several depths. I see a brass reservoir, a conical wick tube with a pale wick block and a teardrop flame, a toothed wick winder wheel with its spindle, a dark filler cap and a short cylinder beside it, a grey ring rail, and a curved coloured-glass cylinder behind the flame. It is not an empty shell or a black hole.",
+   "3": "No gap, hole or see-through wall that I can point at. The open door aperture shows the interior, and the cream behind the glass at t3.0-3.5 is the room seen through the lens opening. The door edge, hinges and body do not cross. A minor note: the red glass shows a stepped, pixelated glare hotspot at t4.0-4.5.",
+   "4": "Yes. The interior is lit warmly by the flame and reservoir glow, in focus and unobstructed from t3.75 to t7.0. The door only blocks the view during the swing and in the pull-out shots.",
+   "5": "No part is wrong for the type. The back door is a hinged swing, the filler cap tilts up on its rim hinge, the wick winder is a wheel that turns, the aspect knob is a rotating knob with a bar, and the shade is a rotating coloured glass. Each pair shows a plausible rest and moved pose.",
+   "6": "None found. The wick, flame, winder and cap sit on or against the burner and reservoir, and nothing floats or passes through another part. The flame stands on the wick block.",
+   "7": "Ours is better made than the PACK hand_lantern: it has a rolled base rim, a handle with pins, a ventilator cap, a brass-ringed lens, a hinged door and a detailed interior. The only weaker parts are the flat, uniform red glass, which has no texture or reflection, and the faceted flame and low-poly brass, both of which are polish."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.00-4.50",
+    "what": "The glare hotspot on the red glass is stepped and pixelated.",
+    "fix": "Optional: soften the hotspot with a smoother gradient."
+   },
+   {
+    "severity": "note",
+    "time": "0.00-1.00",
+    "what": "The front lens looks washed-out pink rather than clearly red or clear.",
+    "fix": "Optional: deepen the lens tint. The colour is not sourced, so this is not required."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The grey-beige body and the brass details are not backed by a source.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t03.00.jpg",
+  "t04.40.jpg",
+  "t05.20.jpg",
+  "t06.40.jpg",
+  "t08.20.jpg",
+  "t08.60.jpg",
+  "t09.40.jpg",
+  "side_by_side.jpg"
+ ]
+}

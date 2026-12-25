@@ -558,10 +558,12 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1"):
         cx, cy, w, h = (x0 + x1) / 4 + .5, .5 - (y0 + y1) / 4, (x1 - x0) / 2, (y1 - y0) / 2
         w = min(1.0, max(.34, w * 2.4))
         h = min(1.0, max(.2, h * 2.4))
+        if g.get("wide"):   # hands on fixed rails (a climb): the whole width, so the crop's edge never cuts the other fist in half
+            w, h = 1.0, max(.45, h)
         fx, fy = min(max(0.0, cx - w / 2), 1 - w), min(max(0.0, cy - h / 2), 1 - h)
         dst = qc / "grips" / f"g{j:02d}_t{g['t']:.2f}.jpg"
         if src.exists():
-            ff("-y", "-i", str(src), "-vf", f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale=720:-2", str(dst))
+            ff("-y", "-i", str(src), "-vf", f"crop=iw*{w:.4f}:ih*{h:.4f}:iw*{fx:.4f}:ih*{fy:.4f},scale={1080 if g.get('wide') else 720}:-2", str(dst))
         if dst.exists():
             out.append({"file": str(dst), "t": g["t"], "prop": g["prop"], "moment": g["ev"], "hands": g["hands"]})
     (qc / "grips" / "grips.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

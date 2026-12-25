@@ -49,10 +49,14 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
   g.traverse(o => { if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
     if (o.name) names.add(o.name); if (/handle/i.test(o.name)) { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } });
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
-    names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], spec: (api.api && api.api.spec) || null };
+    names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], opens: ((api.api && api.api.opens) || []).map(({ name, part, kind, inside, motion, limits, source }) => ({ name, part, kind, motion, limits, source, inside })), sections: ((api.api && api.api.sections) || []).map(q => q.name), spec: (api.api && api.api.spec) || null };
   if (glb) { const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js'), { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js');
     // a welded copy for the file (extrusions and lathes come unindexed: the same corner stored once per triangle); the scene keeps its own geometry
     const w = g.clone(true); w.traverse(m => { if (m.isMesh && m.geometry && !m.geometry.index) m.geometry = mergeVertices(m.geometry, 1e-5); });
+    // the exporter joins a roughness and a metalness map through a 2D canvas, which refuses a data texture (kit/mat.js noise maps): the file goes without those two
+    const raw = t => t && t.image && t.image.data && !t.image.getContext, plain = new Map();
+    const fixM = m => { if (!raw(m.roughnessMap) && !raw(m.metalnessMap)) return m; if (!plain.has(m)) { const c = m.clone(); c.roughnessMap = c.metalnessMap = null; plain.set(m, c); } return plain.get(m); };
+    w.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(fixM) : fixM(m.material); });
     const buf = await new GLTFExporter().parseAsync(w, { binary: true, onlyVisible: true, maxTextureSize: glb });
     let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); out.glb = btoa(s); }
   return out;

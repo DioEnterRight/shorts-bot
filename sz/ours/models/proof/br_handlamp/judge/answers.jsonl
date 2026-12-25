@@ -6,3 +6,16 @@
 {"key": "63ae1ec86b333207efc6", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "At the handover the two fists overlap on the narrow bail.", "where": "2.80 s", "fix": "Optionally offset the two fists a little more along the bail."}, {"kind": "judge:blocking", "what": "While still held, the base sits right at the crate's left edge and can look like an overhang.", "where": "4.40 s", "fix": "Optionally set the lamp down a few centimetres further in."}, {"kind": "judge:blocking", "what": "Brass bezel, red glass, shoulder knob, rear door and grey-cream paint are not in the sourced facts.", "where": "turntable, all angles", "fix": "Check them against a photo of a BR hand lamp and record the source in MODELS.md."}]}
 {"key": "3c43908c47ddd2ce5bd3", "verdict": "pass", "fixes": []}
 {"key": "3980c933b832ec647290", "verdict": "pass", "fixes": []}
+{"key": "0f1e1216bd3a98d99a18", "verdict": "pass", "fixes": []}
+{"key": "773dc4e472c1190f1218", "verdict": "pass", "fixes": []}
+{"key": "6ec43b7f552e9b4bddf9", "verdict": "pass", "fixes": []}
+{"key": "37ff4ad3085ad202b946", "verdict": "pass", "fixes": []}
+{"key": "bd8704eb15ab4e600c3f", "verdict": "pass", "fixes": []}
+{"key": "2c2311a881b0c5e8f5db", "verdict": "fix", "fixes": [{"kind": "judge:blocking", "what": "The lamp is not enlarged as a held hero prop, so it reads small on a phone.", "where": "g01-g06", "fix": "Optional: scale it 1.3x when it is held."}]}
+{"key": "2c2311a881b0c5e8f5db", "verdict": "pass", "fixes": []}
+{"key": "8ad179fabbcd851d43b7", "verdict": "pass", "fixes": []}
+{"key": "a145126e50c6f3071fb3", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Filler cap shown open and moving", "where": "motion_pairs.jpg, filler cap pair", "fix": "Re-frame the camera so the cap is visible at rest and at the end of its travel, with its hinge turning, and not hidden by the post."}, {"kind": "judge:blocking", "what": "The moved half of the filler-cap pair does not show the cap. The dark cap on the left at rest is gone in the moved frame, hidden behind the grey post or out of the shot. The swing of a 0-111.7 deg hinged cap cannot be checked, and it looks like the cap vanished.", "where": "motion_pairs.jpg: filler cap", "fix": "Re-render the filler-cap pair from a camera that sees the cap open: no post in front, the cap's hinge in view. The open cap should show as a lid standing on its hinge beside the opening."}]}
+{"key": "46c73f44a22e80b41e15", "verdict": "pass", "fixes": []}
+{"key": "c30ac65f7bbe5269069f", "verdict": "pass", "fixes": []}
+{"key": "7ac02ab6c5dd31b3803c", "verdict": "pass", "fixes": []}
+{"key": "5c19abd0fcc95f3cd005", "verdict": "pass", "fixes": []}

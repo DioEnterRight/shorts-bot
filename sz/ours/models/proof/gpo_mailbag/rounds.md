@@ -58,3 +58,30 @@ narrow side); fixed before r1.
   judged: the bag stays parked (built, not passed, not saved).
 - after the third rebase (1f3's 3/4 carry and stricter hand-absent): the bag mode failed (take-jump and hand-in-prop at the pass,
   a take fist 4 cm off). Fixture: the bag keeps the profile turn to B, A 1.3 m from the crate; stagecheck pass. Not judged.
+## r9 (1g2: rebuilt to MODEL_STANDARD.md; model_lib.py round: t0-t7 + opencheck)
+- defects of r8 against the standard: the bag was a closed solid (nothing inside, no mouth to open) and 0.78 m tall with a short
+  neck, so from the side the far fist always lay behind the belly.
+- changed: one cloth profile blended from tied to open, a plain lining, packets inside, the cord and labels follow the mouth; a
+  neck long enough to grip (target_m height 0.832). Spec check FAIL: depth 3.9 % off, grip kind 'neck' unknown to the check.
+## r10 (model_lib.py round: t0-t7 + opencheck)
+- defects: the depth still 3.9 % under target; looking down the tied ruffle one saw a tube into the bag (opencheck `shut`: 4 of 441 rays).
+- changed: the belly 4 % deeper, gathered folds fill the tied neck. The name tag's brass was a flat yellow: darker, rougher.
+## r11 (model_lib.py round: t0-t7 + opencheck + the stage fixture from three angles)
+- defects: none left that I can name on the sheet; the dashed back seam is a drawn line, not a ridge (kept: it reads as a seam).
+- Spec check ok: 0.591 x 0.836 x 0.459 m, 14,862 triangles. opencheck pass (the planted empty and stuck fail). Fixture modes
+  mailbag, mailbagleft, mailbagright pass stagecheck: one fist round the neck, one hand on the belly, both seen at take, carry,
+  pass and set-down; the planted mailbagin fails.
+## r12 (the director's door test, rough: model_lib.py round: t0-t7)
+- defects (the judge, twice, as a note; seen on the sheet too): the worn spots in the 'GPO' stencil read as rivets or stitching.
+- changed: thin streaks of lighter ink along the weave instead of 5 x 3 pixel spots. Seen on this sheet (t4): the folds filling the
+  tied neck poked through its pleats as a row of brown dashes (since r10): their rim now follows the pleats. Spec check ok.
+## r13 (every opening part works; model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects of r12 against the hard rule (MODEL_STANDARD.md section 0): only the mouth moved; the label was stuck to the cord.
+- changed: the label swings on its cord, both parts carry motion, limits and source. Seen on the 8 stills: shut neck with two turns of cord,
+  mouth opens to the folded rim, lining and tied packets inside, label and seal hang from the knot.
+- spec check ok: 0.591 x 0.836 x 0.459 m, 15,384 triangles, 2 parts at work.
+## r14 (the director's door test, mid: model_lib.py round: t0-t7 + opencheck + walkcheck)
+- defects (the judge on the mid stage): the lead seal was a round disc about twice the 18 mm square of the facts; the room's yellow curtain
+  stood right above the neck and read as a loose yellow part.
+- changed: a square pellet of 18 mm (times the model's scale) crimped on the cord, a line pressed into each face; the walk starts higher, so
+  the floor is behind the neck. Spec check ok.

@@ -1,6 +1,7 @@
 {
  "mode": "lamp",
  "stagecheck_pass": true,
+ "module_sha": "47dabe4228875ae2",
  "fixture": "ok   lamp (expects pass) \u00b7 findings: none",
  "grips": [
   {

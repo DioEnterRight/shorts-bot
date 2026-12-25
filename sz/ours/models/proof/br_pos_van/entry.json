@@ -1,0 +1,17 @@
+{
+ "id": "br_pos_van",
+ "what": "British Railways / LMS-design Post Office Sorting Van, diagram 2167, whole: registered end, sorting saloon, exchange bay, lavatory (ours, real size)",
+ "module": "sz/ours/lib/en/props/br_pos_van.js",
+ "episode_path": "props/br_pos_van.js",
+ "demo": "m=props/br_pos_van",
+ "tags": { "kind": "mail van", "power": "none", "era": [1950, 1971], "region": "UK", "scale": 1.0 },
+ "type": "LMS-design Post Office Sorting Van, diagram 2167 (type of M30272M)",
+ "copy_for": "sz/ours/lib/en/props/br_pos_van.js",
+ "target_m": null,
+ "film": { "set": "rail", "at": [450, 0, 0], "yaw": 0, "ends": true, "beside": { "pack": [["coach", "0,2"], ["car", "0,2"]], "ours": ["t0.00"] } },
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-24",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/br_pos_van/",
+ "glb": null,
+ "facts": "See proof/br_pos_van/rounds.md. Body 60 ft x 8 ft 8 in (imber.me.uk), 9 ft wheelbase bogies (LMS Society drawing D14/4763). [A] over buffers 63 ft 8 in, bogie centres, heights, the whole plan of the inside, most travels. target_m is left open: no source gives the height over the ventilators or the width over the foot boards."
+}

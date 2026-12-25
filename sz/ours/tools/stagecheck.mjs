@@ -25,6 +25,8 @@
 //   hand-gap     the hand nearest a carried prop is > 4.5 cm off its surface (a visible gap between hand and prop)
 //                (all three in the prop's own box; thin or long props held round a handle and parts of a bigger prop are left out of the first two)
 //   through      a prop or a figure passes through solid geometry between two frames (a wall, a closed door, the side of a coach)
+//   rail-grip    a hand declared on a fixed part (the film's railGrips: a grab rail, a door's pull, a lever) is not closed round it (palm > 3.5 cm off the part's
+//                mesh), or the viewer never sees it there (out of the frame, behind the head or the body, behind a wall); every such grip joins the grip sheet
 //   hand-in-surface, take-jump, hand-snap, hand-absent, hand-on-near-face   the hands themselves (see the block above the narration rules); --strict = free-model work's tighter limits
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
@@ -38,6 +40,7 @@
 //              pops:   [{ match, t0, t1, why }],                 objects allowed to appear/vanish in view (FX bursts); match = object name or regex
 //              free:   [{ match, t0, t1, why }],                 props allowed to move without a hand (thrown, falling, blown, on a belt)
 //              air:    [{ who, t0, t1, why }] }                  figures allowed off the ground (a jump, a climb on a rope)
+//   railGrips: [{ who, hand: 'L'|'R', part, t0, t1, seen }]   hands that close round a fixed part (lib/boarding.js B.holds); seen: false = only the touch is measured
 //   cuts: [{ t, why, skip }] (the pack's field): skip: true, or a why with "later", "days", "next morning"…, marks a cut that jumps in time.
 // Name the props (obj.name = 'mail sack 3'): the report uses names; unnamed objects are reported by type, size and position.
 // Rules and helpers: sz/ours/CONTINUITY.md, sz/ours/lib/staging.js. Exit 0 = STAGECHECK: pass.
@@ -106,13 +109,14 @@ async function pageInit() {
   for (const it of items) { it.nm = meshCount(it.o); let nm = it.o.name; if (!nm) it.o.traverse(m => { if (!nm && m.name && m !== it.o) nm = m.name; }); it.name = it.o.name || (nm ? `${nm} (${it.label})` : `${it.o.type} ${it.label}`); let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && !m.isPoints && !m.isSprite && solid(m)) solidAny = true; }); it.fx = FX.test(chainName(it.o) + ' ' + it.name) || !solidAny; }
   // nested props: children of a set or vehicle whose local position or visibility changes during the film (a sack taken out of a van). Probed at 7 times.
   // Mechanism parts (doors, wheels, rods …) and animals move by themselves and are not props.
-  { const MECH = /door|hatch|lid|gate|shutter|wheel|axle|rod|piston|lever|valve|crank|gear|rotor|blade|propeller|flag|hen|chicken|bird|dog|cat|horse|cow|sheep|pig|duck|fish|gull|crow|smoke|steam|flame|cloud/i;
+  { const MECH = /door|hatch|lid|gate|shutter|wheel|axle|rod|piston|lever|valve|crank|gear|bogie|fan|flap|panel|\bcap\b|window|wiper|button|pedal|switch|knob|winder|sunflower|rotor|blade|propeller|flag|hen|chicken|bird|dog|cat|horse|cow|sheep|pig|duck|fish|gull|crow|smoke|steam|flame|cloud/i;
     const cand = []; for (const it of items) it.o.traverse(o => { if (o !== it.o && (o.isMesh || o.isGroup) && !underFig(o)) cand.push([o, it]); });
     if (cand.length && cand.length < 60000 && api.update && !api.layers) {
       const snaps = [0, .15, .3, .45, .6, .75, .9].map(f => { api.update(f * window.DUR, f * window.DUR); return cand.map(([o]) => [o.position.x, o.position.y, o.position.z, o.visible ? 1 : 0]); });
       const dyn = new Set(cand.filter(([o], i) => snaps.some(sn => Math.abs(sn[i][0] - snaps[0][i][0]) + Math.abs(sn[i][1] - snaps[0][i][1]) + Math.abs(sn[i][2] - snaps[0][i][2]) > .01 || sn[i][3] !== snaps[0][i][3])).map(([o]) => o));
       for (const [o, it] of cand) { if (!dyn.has(o)) continue; let up = false; for (let q = o.parent; q && q !== it.o; q = q.parent) if (dyn.has(q)) up = true; if (up) continue;
-        if (MECH.test(chainName(o))) continue; const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
+        if (MECH.test(chainName(o)) || o.userData.szFixed) continue;   // szFixed: tied to its model (a label on a bag's cord), it moves only as the model opens
+        const b = new THREE.Box3().setFromObject(o); if (b.isEmpty() || b.getSize(new THREE.Vector3()).length() > 3.5) continue;
         addItem(o, `${it.name} > ${o.name || o.type}`); items[items.length - 1].nested = true; it.hasNested = true; } } }
   for (const it of items.filter(x => x.nested)) { it.nm = meshCount(it.o); it.name = it.o.name ? `${it.o.name} (in ${it.label.split(' > ')[0]})` : it.label; let solidAny = false; it.o.traverse(m => { if (!solidAny && m.isMesh && solid(m)) solidAny = true; }); it.fx = !solidAny; }
   // which tracked item a mesh belongs to (nested props come later in items, so they win): the hand rules name the surface a hand sinks into
@@ -124,6 +128,7 @@ async function pageInit() {
     it.hdl = it.o.userData && it.o.userData.szGrip === 'handle' ? (() => { let h = null; it.o.traverse(m => { if (!h && m !== it.o && /handle|bail|grip/i.test(m.name || '')) h = m; }); return h; })() : null;
     it.o.traverse(m => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(m4.multiplyMatrices(inv, m.matrixWorld)); ob.union(b);
       let inH = false; for (let q = m; q && q !== it.o; q = q.parent) if (q === it.hdl) inH = true; if (!inH) obB.union(b); });
+    it.neck = it.o.userData && it.o.userData.szGrip === 'neck' ? (() => { let h = null; it.o.traverse(m => { if (!h && m.isMesh && /handle/i.test(m.name || '')) h = m; }); return h; })() : null;   // grip 'neck': a hand may close round that thin part
     it.obB = it.hdl && !obB.isEmpty() ? obB.clone() : null;
     it.ob = ob.isEmpty() ? null : ob.clone();   // its own box, for the hand rules
     const sz = ob.isEmpty() ? null : ob.getSize(new THREE.Vector3()), sw = it.o.getWorldScale(new THREE.Vector3()); const d = sz ? [sz.x * sw.x, sz.y * sw.y, sz.z * sw.z].sort((a, b) => a - b) : null; it.osz = d ? d.map(v => +v.toFixed(3)) : null;
@@ -132,12 +137,12 @@ async function pageInit() {
     // (and calls a hand at an empty corner "on it"). Its triangles (prop frame, metres) are kept so the hand rules measure the mesh itself.
     if (it.ob && !it.thin && !it.hdl) { const sw3 = it.o.getWorldScale(new THREE.Vector3()), tris = [], A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3();
       let n = 0; it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count; n += k / 3; });
-      if (n > 0 && n <= 8000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
+      if (n > 0 && n <= 16000) { it.o.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh || mat0(m)?.side === THREE.BackSide) return; const pos = m.geometry.attributes.position, ix = m.geometry.index, k = ix ? ix.count : pos.count, M = m4.multiplyMatrices(inv, m.matrixWorld).clone();
           const vtx = (j, out) => out.fromBufferAttribute(pos, ix ? ix.getX(j) : j).applyMatrix4(M).multiply(sw3);
           for (let j = 0; j + 2 < k; j += 3) { vtx(j, A3); vtx(j + 1, B3); vtx(j + 2, C3); const tr = new THREE.Triangle(A3.clone(), B3.clone(), C3.clone()); if (tr.getArea() > 1e-9) tris.push(tr); } });   // degenerate triangles (a lathe's axis) give NaN
         const mn = ob.min.clone().multiply(sw3), mx = ob.max.clone().multiply(sw3), cr = Math.max(.03, .12 * Math.min(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)); let empty = 0;
         for (let k = 0; k < 8; k++) { const q = new THREE.Vector3(k & 1 ? mx.x : mn.x, k & 2 ? mx.y : mn.y, k & 4 ? mx.z : mn.z); let best = 99; for (const tr of tris) best = Math.min(best, tr.closestPointToPoint(q, A3).distanceTo(q)); if (best > cr) empty++; }
-        if (empty >= 6) { it.round = true; it.tris = tris; } } }
+        if (empty >= 6 || it.neck) { it.round = true; it.tris = tris; } } }
     if (it.ob) it.oc = it.ob.getCenter(new THREE.Vector3()).multiply(it.o.getWorldScale(new THREE.Vector3())).toArray(); }   // its own centre (metres), for the half-turn symmetry of hand-jump
   // signed distance (metres, negative inside) from a point in the prop frame (metres) to a round prop's mesh: the nearest triangle, inside by ray parity on 3 axes
   const ray3 = new THREE.Ray(), hitP = new THREE.Vector3(), cpt = new THREE.Vector3();
@@ -164,6 +169,11 @@ async function pageInit() {
   const overlapFrac = (a, b) => { const w = Math.max(0, Math.min(a[1], b[1]) - Math.max(a[0], b[0])), h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[2], b[2])); return w * h / Math.max(1e-9, (a[1] - a[0]) * (a[3] - a[2])); };
   const segOf = (m, out) => { const d = V().set(0, 1, 0).applyQuaternion(m.quaternion), l = m.scale.y / 2; out[0] = m.position.clone().addScaledVector(d, -l); out[1] = m.position.clone().addScaledVector(d, l); return out; };
   const under = (o, root) => { for (let q = o; q; q = q.parent) if (q === root) return true; return false; };
+  // grips on fixed parts: the part's meshes (found by name once) and, per frame, how far the palm is from them and whether the viewer sees the fist
+  const railG = (api.railGrips || []).map(g => { let o = null; sc.traverse(q => { if (!o && q.name === g.part) o = q; }); const ms = []; if (o) o.traverse(m => { if (m.isMesh) { tree(m); ms.push(m); } }); return { g, o, ms, f: figs.findIndex(f => f.name === g.who) }; });
+  const meshDist = (ms, p) => { let best = 99; const q = V(), tri = new THREE.Triangle(), c = V(); for (const m of ms) { q.copy(p); m.worldToLocal(q); const sw = m.getWorldScale(V()).x, g = m.geometry;
+      if (g.boundsTree) { const h = g.boundsTree.closestPointToPoint(q, {}, 0, best / sw); if (h) best = Math.min(best, h.distance * sw); continue; }
+      const a = g.attributes.position, ix = g.index, n = ix ? ix.count : a.count; for (let i = 0; i < n; i += 3) { tri.setFromAttributeAndIndices(a, ix ? ix.getX(i) : i, ix ? ix.getX(i + 1) : i + 1, ix ? ix.getX(i + 2) : i + 2); tri.closestPointToPoint(q, c); best = Math.min(best, c.distanceTo(q) * sw); } } return best; };
   let prev = null;
   const sample = (t, cutBetween) => {
     // the film's update(t, t) places the camera and poses everything without drawing a frame (no GL, no post); films with layers (dissolves) are drawn
@@ -198,11 +208,20 @@ async function pageInit() {
         { const a = head.clone().add(V().set(0, .27, 0)).project(cam), b = V().set((ankL.x + ankR.x) / 2, Math.min(ankL.y, ankR.y) - .06, (ankL.z + ankR.z) / 2).project(cam); F.sh = +(Math.abs(a.y - b.y) / 2).toFixed(4); } F.occ = F.inF ? occluded(pel.clone().lerp(head, .5)) : false;
         const pf = prev && !cutBetween && prev.F[fi]; if (pf && pf.ex) F.thr = through(new THREE.Vector3(...pf.pel), pel, null) || through(new THREE.Vector3(...pf.head), head, null); }
       row.F.push(F); });
-    row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid ? 1 : 0]);   // every palm (the hand rules after the run; --rows dumps them)
+    row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid && (() => { const n = q.p.clone().project(cam), [x0, x1, y0, y1] = q.rect; return n.x > x0 && n.x < x1 && n.y > y0 && n.y < y1; })() ? 1 : 0]);   // 'behind the body' = its arm is drawn behind the body AND the fist lies within the body's outline (held out beside it, the fist is seen)
+      // every palm (the hand rules after the run; --rows dumps them)
     // the surfaces under each palm in the frame (a ray down from 30 cm above it, every solid hit, nearest first): a palm whose centre is under or just
     // above a surface sinks into it (the mitten into the crate under the parcel it takes). Node drops the hits on the prop the hand holds.
     row.S = palms.map(q => { if (!inFramePt(q.p)) return null; rc.set(q.p.clone().add(V().set(0, .3, 0)), DOWN); rc.near = 0; rc.far = .9; rc.firstHitOnly = false;
       return rc.intersectObjects(solids, false).slice(0, 6).map(h => [+h.point.y.toFixed(4), meshItem.get(h.object) ?? -1, String(h.object.name || h.object.parent?.name || h.object.type).slice(0, 40)]); });
+    // grips on fixed parts: distance to the part, seen or why not, and the screen box round the fist (for the crop)
+    row.H = railG.map(({ g, o, ms, f }) => { if (t < g.t0 - 1e-6 || t > g.t1 + 1e-6) return null; if (!o) return { no: 'part' }; const fg = figs[f]; if (!fg || !fg.prox.visible && !fg.mesh.visible) return { no: 'figure' };
+      const c = fg.prox.children, p = c[g.hand === 'L' ? 13 : 14].position.clone(), d = meshDist(ms, p), dz = q => q.clone().sub(cp).dot(cf), z = dz(p), n = q => q.clone().project(cam), P2 = n(p); let hid = null;
+      if (!inFramePt(p)) hid = 'out of the frame';
+      if (!hid) { const hd = c[0].position, e = n(hd), r = n(hd.clone().add(V().set(0, .25, 0))), rr = Math.abs(r.y - e.y), as = cam.aspect; if (z > dz(hd) + .05 && Math.hypot((P2.x - e.x) * as, P2.y - e.y) < rr) hid = 'behind the head'; }
+      if (!hid && z > dz(c[1].position) + .05) { const b = projRect(new THREE.Box3().setFromObject(c[1])), mx = (b[1] - b[0]) * .12; if (P2.x > b[0] + mx && P2.x < b[1] - mx && P2.y > b[2] && P2.y < b[3]) hid = 'behind the body'; }
+      if (!hid) { const l = p.distanceTo(cp), h = castRay(cp, p.clone().sub(cp).normalize(), l - .08, m => ms.includes(m)); if (h) hid = 'behind ' + (h.object.name || h.object.parent?.name || 'a wall').slice(0, 50); }
+      const q = projRect(new THREE.Box3().setFromCenterAndSize(p, V().set(.5, .5, .5))); return { d: +d.toFixed(4), hid, pr: q.map(v => +Math.max(-1, Math.min(1, v)).toFixed(3)) }; });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
     items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
@@ -236,6 +255,8 @@ async function pageInit() {
           return { who: q.who, sd, ed, under, top }; };
         const ms = near.map(q => meas(it.ob, q)), hb = it.hdl ? new THREE.Box3().setFromObject(it.hdl) : null;
         if (it.round) ms.forEach((m, j) => { m.sd = meshSd(it.tris, near[j].p.clone().applyMatrix4(inv).multiply(sc3)); });   // a sack: the hand against its real surface, not its box
+        // grip 'neck': a palm on the axis of the gathered neck (a part at most 8 cm thick) closes round it: that is contact, not a hand inside the prop
+        if (it.neck) { const nb = new THREE.Box3().setFromObject(it.neck); ms.forEach((m, j) => { const p = near[j].p, r = Math.hypot(p.x - (nb.min.x + nb.max.x) / 2, p.z - (nb.min.z + nb.max.z) / 2); if (p.y > nb.min.y - .02 && p.y < nb.max.y && r < .04) m.sd = Math.max(m.sd, 0); }); }
         I.hsd = +Math.min(...ms.map(m => m.sd)).toFixed(3);
         // where each hand on it sits in the prop's own frame (metres): a hand that jumps across the prop while holding it (hand-jump)
         ms.forEach((m, j) => { if (m.sd <= .05) { I.hl = I.hl || {}; I.hl[m.who] = near[j].p.clone().applyMatrix4(inv).multiply(sc3).toArray().map(v => +v.toFixed(4)); I.hs = I.hs || {}; I.hs[m.who] = +m.sd.toFixed(4);
@@ -256,10 +277,10 @@ async function pageInit() {
   };
   // big moving items (vehicles) must not count as walls for a prop that rides along: marked per row in node; here only static info
   const run = (ts, cutFlags) => ts.map((t, k) => sample(t, cutFlags[k]));
-  const decl = { cuts: api.cuts || [], staging: api.staging || {}, dur: window.DUR };
+  const decl = { cuts: api.cuts || [], staging: api.staging || {}, railGrips: api.railGrips || [], dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -414,18 +435,20 @@ const STRICT = !!opt.strict || process.env.SZ_WORK === 'free';
 const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9, FACE = STRICT ? .75 : .82, ON = STRICT ? .012 : .015;
 const two2 = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);
 const hn = (rows[0]?.P || []).map(p => p[0]);
+// a rail, a pull or a lever the hand closes round (declared in railGrips, rule rail-grip; a group's own parts carry its name: 'brake lever 1 knob') is what it holds, not a surface it sinks into: from .4 s before to .4 s after the grip
+const railOf = (nm, w, t) => (D.railGrips || []).some(g => (nm === g.part || nm.startsWith(g.part + ' ')) && `${g.who} ${g.hand}` === w && t >= g.t0 - .4 && t <= g.t1 + .4);
 const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
 for (let h = 0; h < hn.length; h++) {
   const w = hn[h], inK = [], snK = [];
   rows.forEach((r, k) => { const S = r.S && r.S[h], P = r.P[h]; if (!S || !P) return;
     // the first surface under the palm that is not a prop this hand holds (on it now) and not a carried prop (it moves)
-    const hit = S.find(([y, id]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)));
+    const hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t));
     if (hit && P[2] - hit[0] < SURF && P[2] - hit[0] > -.5) inK.push(k);
     if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = Math.hypot(P[1] - rows[k - 1].P[h][1], P[2] - rows[k - 1].P[h][2], P[3] - rows[k - 1].P[h][3]);
       const nb = [k > 1 && !cutAt[k - 1] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
         k + 1 < rows.length && !cutAt[k + 1] && rows[k + 1].P[h] ? Math.hypot(rows[k + 1].P[h][1] - P[1], rows[k + 1].P[h][2] - P[2], rows[k + 1].P[h][3] - P[3]) : 0];
       if (d0 / dt > SNAP && d0 > .08 && d0 > 3 * Math.max(...nb, .01)) snK.push(k); } });
-  const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND))); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
+  const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t)); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
   span('hand-in-surface', w, two2(inK), s => { const [nm, cl] = surf(s); return `the palm sinks into ${nm} (its centre ${cl < 0 ? Math.round(-cl * 100) + ' cm under' : Math.round(cl * 100) + ' cm over'} its surface, needs ≥ ${(SURF * 100).toFixed(1)} cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface)`; });
   span('hand-snap', w, snK, s => `the hand jumps ${Math.round(Math.hypot(rows[s].P[h][1] - rows[s - 1].P[h][1], rows[s].P[h][2] - rows[s - 1].P[h][2], rows[s].P[h][3] - rows[s - 1].P[h][3]) * 100)} cm in one frame step: a pose switched with no blend; blend the hands too (lib/staging.js sitDown, A.over with a mix)`);
 }
@@ -436,7 +459,7 @@ for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[
 for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name, oc = info.items[i].oc, tjK = [], tjW = {};
   rows.forEach((r, k) => { if (!k || cutAt[k]) return; const I = r.I[i], P = rows[k - 1].I[i]; if (!I.v || !P.v || !I.hl || !P.hl || !I.hs || !P.hs || I.hj) return;
     const half = v => oc ? [2 * oc[0] - v[0], v[1], 2 * oc[2] - v[2]] : v;
-    for (const w of Object.keys(I.hl)) { if (!P.hl[w] || P.hs[w] == null || I.hs[w] == null) continue; const dd = Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w]))), dn = I.hs[w] - P.hs[w], tg = Math.sqrt(Math.max(0, dd * dd - dn * dn));
+    for (const w of Object.keys(I.hl)) { if (!P.hl[w] || P.hs[w] == null || I.hs[w] == null) continue; if (info.items[i].neck && (I.hs[w] === 0) !== (P.hs[w] === 0)) continue; /* closing round the neck or opening off it: straight in or out, not a slide */ const dd = Math.min(sub3(I.hl[w], P.hl[w]), sub3(I.hl[w], half(P.hl[w]))), dn = I.hs[w] - P.hs[w], tg = Math.sqrt(Math.max(0, dd * dd - dn * dn));
       if (tg > TJ) { tjK.push(k); tjW[k] = `${w} ${Math.round(tg * 100)} cm`; break; } } });
   span('take-jump', nm, [...new Set(tjK)], s => `a hand slides across it in one frame step (${tjW[s]} along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to the grip, then hold)`);
 }
@@ -492,6 +515,14 @@ for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) contin
     { let a = k, b = k; while (onAt(a - 1, i, w)) a--; while (onAt(b + 1, i, w)) b++; const on0 = info.items[i].round ? .035 : ON, near0 = Math.min(...Array.from({ length: b - a + 1 }, (_, j) => rows[a + j].I[i].hs[w]));
       if (near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
     if (why.length) add('hand-absent', g.t, `${g.prop} (${g.ev})`, `${w} is not seen on it at the ${g.ev} (${why.join(', ')}): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)`); } }
+// rail-grip: hands on fixed parts (grab rails, a door's pull, a lever), as the film declares them
+const holds = [];   // every declared hold with the palm's largest measured distance from the part (for the judge: what the film really does, and when)
+(D.railGrips || []).forEach((g, j) => { const R2 = rows.filter(r => r.H && r.H[j]).map(r => ({ t: r.t, ...r.H[j] })), label = `${g.who} ${g.hand} on ${g.part}`; if (!R2.length) return;
+  const no = R2.find(r => r.no); if (no) return add('rail-grip', no.t, label, no.no === 'part' ? 'no part of that name in the scene' : 'no such figure in the scene');
+  const worst = R2.reduce((a, b) => b.d > a.d ? b : a); holds.push({ who: g.who, hand: g.hand, part: g.part, t0: +g.t0.toFixed(2), t1: +g.t1.toFixed(2), off_mm: Math.round(worst.d * 1000) }); if (worst.d > .035) add('rail-grip', worst.t, label, `the palm is ${Math.round(worst.d * 100)} cm off it: the fist closes on air`);
+  const seen = R2.filter(r => !r.hid); if (g.seen !== false && seen.length < .4 * R2.length) add('rail-grip', R2[0].t, label, `seen on ${seen.length} of ${R2.length} frames (${[...new Set(R2.map(r => r.hid).filter(Boolean))].join(', ')}): move the camera or use the other hand`);
+  const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr, wide: true /* he climbs with both hands: the crop shows both */ }); });
+grips.sort((a, b) => a.t - b.t);
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;
 for (const n of info.notes || []) console.log('note: ' + n);
@@ -502,7 +533,7 @@ for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padSta
 const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
-if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, findings: out }, null, 1)); }
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, findings: out }, null, 1)); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();

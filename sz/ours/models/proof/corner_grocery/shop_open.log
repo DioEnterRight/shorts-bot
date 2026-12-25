@@ -1,0 +1,272 @@
+ok   declared  -: 47 openings: awning arms, front door, rear door, A-board rear leaf, stock room door, refrigerator door 1, refrigerator door 2, refrigerator door 3, rolling ladder, hand truck wheels, register drawer, register key 1, register key 2, register key 3, register key 4, register key 5, register key 6, register key 7, register key 8, register key 9, register key 10, register key 11, register key 12, register key 13, register key 14, register key 15, register key 16, register key 17, register key 18, register key 19, register key 20, amount tablet 1, amount tablet 2, amount tablet 3, amount tablet 4, register crank, register lock, scale pan, levelling foot 1, levelling foot 2, levelling foot 3, levelling foot 4, scale door, mill wheels, grind screw, hopper lid, mill drawer
+ok   part      awning arms: 'awning arms' is a group of its own
+ok   pivot     awning arms: the axis is 65.1 cm from the part's middle (half its size 67.1 cm; declared to turn about its end), the pivot moved 0.0 cm
+ok   moves     awning arms: turns 72° (60 at least)
+ok   limits    awning arms: swing: moves 72.0°, the real part 72.0° (source A)
+ok   no clip   awning arms: 167 points move clear of every fixed part
+ok   part      front door: 'front door' is a group of its own
+ok   pivot     front door: the hinge line is 0.7 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     front door: turns 92° (60 at least)
+ok   limits    front door: swing: moves 92.0°, the real part 92.0° (source A)
+ok   shut      front door: no gap: 276 rays stop at the shut part or its frame
+ok   inside    front door: open, 77 % of the rays land on 10 inside parts (linoleum floor, service counter front, service counter, canned goods, packets, partition, tin ceiling, stock room door, gondola, gondola goods), 60 depths
+ok   no shell  front door: every ray meets a real face
+ok   no clip   front door: 397 points move clear of every fixed part
+ok   part      rear door: 'rear door' is a group of its own
+ok   pivot     rear door: the hinge line is 0.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     rear door: turns 100° (60 at least)
+ok   limits    rear door: swing: moves 100.0°, the real part 100.0° (source A)
+ok   shut      rear door: no gap: 441 rays stop at the shut part or its frame
+ok   inside    rear door: open, 88 % of the rays land on 3 inside parts (stock room floor, barrels, partition), 22 depths
+ok   no shell  rear door: every ray meets a real face
+ok   no clip   rear door: 386 points move clear of every fixed part
+ok   part      A-board rear leaf: 'A-board rear leaf' is a group of its own
+ok   pivot     A-board rear leaf: the axis is 57.3 cm from the part's middle (half its size 55.7 cm; declared to turn about its end), the pivot moved 0.0 cm
+ok   moves     A-board rear leaf: turns 19° (15 at least)
+ok   limits    A-board rear leaf: swing: moves 19.0°, the real part 19.0° (source A)
+ok   no clip   A-board rear leaf: 416 points move clear of every fixed part
+ok   part      stock room door: 'stock room door' is a group of its own
+ok   pivot     stock room door: the hinge line is 0.5 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     stock room door: turns 95° (60 at least)
+ok   limits    stock room door: swing: moves 95.0°, the real part 95.0° (source A)
+ok   shut      stock room door: no gap: 441 rays stop at the shut part or its frame
+ok   inside    stock room door: open, 86 % of the rays land on 7 inside parts (stock room floor, plaster walls, stock room boarding, crates, flour sacks, oil cans, stock cartons), 25 depths
+ok   no shell  stock room door: every ray meets a real face
+ok   no clip   stock room door: 376 points move clear of every fixed part
+ok   part      refrigerator door 1: 'refrigerator door 1' is a group of its own
+ok   pivot     refrigerator door 1: the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     refrigerator door 1: turns 95° (60 at least)
+ok   limits    refrigerator door 1: swing: moves 95.0°, the real part 95.0° (source A)
+ok   shut      refrigerator door 1: no gap: 82 rays stop at the shut part or its frame
+ok   inside    refrigerator door 1: open, 100 % of the rays land on 5 inside parts (milk bottles, refrigerator, butter and eggs, cheese, refrigerator shelves), 8 depths
+ok   no shell  refrigerator door 1: every ray meets a real face
+ok   no clip   refrigerator door 1: 424 points move clear of every fixed part
+ok   part      refrigerator door 2: 'refrigerator door 2' is a group of its own
+ok   pivot     refrigerator door 2: the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     refrigerator door 2: turns 95° (60 at least)
+ok   limits    refrigerator door 2: swing: moves 95.0°, the real part 95.0° (source A)
+ok   shut      refrigerator door 2: no gap: 82 rays stop at the shut part or its frame
+ok   inside    refrigerator door 2: open, 100 % of the rays land on 5 inside parts (milk bottles, refrigerator, butter and eggs, cheese, refrigerator shelves), 7 depths
+ok   no shell  refrigerator door 2: every ray meets a real face
+ok   no clip   refrigerator door 2: 424 points move clear of every fixed part
+ok   part      refrigerator door 3: 'refrigerator door 3' is a group of its own
+ok   pivot     refrigerator door 3: the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm
+ok   moves     refrigerator door 3: turns 95° (60 at least)
+ok   limits    refrigerator door 3: swing: moves 95.0°, the real part 95.0° (source A)
+ok   shut      refrigerator door 3: no gap: 82 rays stop at the shut part or its frame
+ok   inside    refrigerator door 3: open, 100 % of the rays land on 5 inside parts (milk bottles, refrigerator, butter and eggs, cheese, refrigerator shelves), 8 depths
+ok   no shell  refrigerator door 3: every ray meets a real face
+ok   no clip   refrigerator door 3: 424 points move clear of every fixed part
+ok   part      rolling ladder: 'rolling ladder' is a group of its own
+ok   pivot     rolling ladder: it slides along its axis (0.0 mm beside it)
+ok   moves     rolling ladder: goes in 2500.0 mm
+ok   limits    rolling ladder: slide: moves 250.0 cm, the real part 250.0 cm (source A)
+ok   no clip   rolling ladder: 533 points move clear of every fixed part
+ok   part      hand truck wheels: 'hand truck wheels' is a group of its own
+ok   pivot     hand truck wheels: the axis is 0.0 cm from the part's middle (half its size 10.9 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     hand truck wheels: turns 360° (30 at least)
+ok   limits    hand truck wheels: wheel: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   hand truck wheels: 362 points move clear of every fixed part
+ok   part      register drawer: 'register drawer' is a group of its own
+ok   pivot     register drawer: a slide does not turn (0.0°)
+ok   moves     register drawer: travels 0.29 m of a 0.39 m opening
+ok   limits    register drawer: slide: moves 29.0 cm, the real part 29.0 cm (source A)
+ok   shut      register drawer: no gap: 441 rays stop at the shut part or its frame
+ok   inside    register drawer: open, 100 % of the rays land on 4 inside parts (notes, drawer box, note clips, dividers), 3 depths
+ok   no shell  register drawer: every ray meets a real face
+ok   no clip   register drawer: 2075 points move clear of every fixed part
+ok   part      register key 1: 'register key 1' is a group of its own
+ok   pivot     register key 1: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 1: goes in 7.0 mm
+ok   limits    register key 1: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 1: 562 points move clear of every fixed part
+ok   part      register key 2: 'register key 2' is a group of its own
+ok   pivot     register key 2: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 2: goes in 7.0 mm
+ok   limits    register key 2: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 2: 561 points move clear of every fixed part
+ok   part      register key 3: 'register key 3' is a group of its own
+ok   pivot     register key 3: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 3: goes in 7.0 mm
+ok   limits    register key 3: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 3: 561 points move clear of every fixed part
+ok   part      register key 4: 'register key 4' is a group of its own
+ok   pivot     register key 4: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 4: goes in 7.0 mm
+ok   limits    register key 4: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 4: 561 points move clear of every fixed part
+ok   part      register key 5: 'register key 5' is a group of its own
+ok   pivot     register key 5: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 5: goes in 7.0 mm
+ok   limits    register key 5: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 5: 562 points move clear of every fixed part
+ok   part      register key 6: 'register key 6' is a group of its own
+ok   pivot     register key 6: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 6: goes in 7.0 mm
+ok   limits    register key 6: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 6: 562 points move clear of every fixed part
+ok   part      register key 7: 'register key 7' is a group of its own
+ok   pivot     register key 7: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 7: goes in 7.0 mm
+ok   limits    register key 7: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 7: 560 points move clear of every fixed part
+ok   part      register key 8: 'register key 8' is a group of its own
+ok   pivot     register key 8: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 8: goes in 7.0 mm
+ok   limits    register key 8: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 8: 561 points move clear of every fixed part
+ok   part      register key 9: 'register key 9' is a group of its own
+ok   pivot     register key 9: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 9: goes in 7.0 mm
+ok   limits    register key 9: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 9: 559 points move clear of every fixed part
+ok   part      register key 10: 'register key 10' is a group of its own
+ok   pivot     register key 10: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 10: goes in 7.0 mm
+ok   limits    register key 10: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 10: 561 points move clear of every fixed part
+ok   part      register key 11: 'register key 11' is a group of its own
+ok   pivot     register key 11: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 11: goes in 7.0 mm
+ok   limits    register key 11: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 11: 559 points move clear of every fixed part
+ok   part      register key 12: 'register key 12' is a group of its own
+ok   pivot     register key 12: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 12: goes in 7.0 mm
+ok   limits    register key 12: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 12: 560 points move clear of every fixed part
+ok   part      register key 13: 'register key 13' is a group of its own
+ok   pivot     register key 13: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 13: goes in 7.0 mm
+ok   limits    register key 13: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 13: 560 points move clear of every fixed part
+ok   part      register key 14: 'register key 14' is a group of its own
+ok   pivot     register key 14: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 14: goes in 7.0 mm
+ok   limits    register key 14: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 14: 561 points move clear of every fixed part
+ok   part      register key 15: 'register key 15' is a group of its own
+ok   pivot     register key 15: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 15: goes in 7.0 mm
+ok   limits    register key 15: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 15: 561 points move clear of every fixed part
+ok   part      register key 16: 'register key 16' is a group of its own
+ok   pivot     register key 16: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 16: goes in 7.0 mm
+ok   limits    register key 16: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 16: 557 points move clear of every fixed part
+ok   part      register key 17: 'register key 17' is a group of its own
+ok   pivot     register key 17: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 17: goes in 7.0 mm
+ok   limits    register key 17: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 17: 560 points move clear of every fixed part
+ok   part      register key 18: 'register key 18' is a group of its own
+ok   pivot     register key 18: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 18: goes in 7.0 mm
+ok   limits    register key 18: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 18: 557 points move clear of every fixed part
+ok   part      register key 19: 'register key 19' is a group of its own
+ok   pivot     register key 19: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 19: goes in 7.0 mm
+ok   limits    register key 19: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 19: 560 points move clear of every fixed part
+ok   part      register key 20: 'register key 20' is a group of its own
+ok   pivot     register key 20: it slides along its axis (0.0 mm beside it)
+ok   moves     register key 20: goes in 7.0 mm
+ok   limits    register key 20: push: moves 0.7 cm, the real part 0.7 cm (source A)
+ok   no clip   register key 20: 559 points move clear of every fixed part
+ok   part      amount tablet 1: 'amount tablet 1' is a group of its own
+ok   pivot     amount tablet 1: it slides along its axis (0.0 mm beside it)
+ok   moves     amount tablet 1: goes in 82.0 mm
+ok   limits    amount tablet 1: rise: moves 8.2 cm, the real part 8.2 cm (source A)
+ok   no clip   amount tablet 1: 36 points move clear of every fixed part
+ok   part      amount tablet 2: 'amount tablet 2' is a group of its own
+ok   pivot     amount tablet 2: it slides along its axis (0.0 mm beside it)
+ok   moves     amount tablet 2: goes in 82.0 mm
+ok   limits    amount tablet 2: rise: moves 8.2 cm, the real part 8.2 cm (source A)
+ok   no clip   amount tablet 2: 36 points move clear of every fixed part
+ok   part      amount tablet 3: 'amount tablet 3' is a group of its own
+ok   pivot     amount tablet 3: it slides along its axis (0.0 mm beside it)
+ok   moves     amount tablet 3: goes in 82.0 mm
+ok   limits    amount tablet 3: rise: moves 8.2 cm, the real part 8.2 cm (source A)
+ok   no clip   amount tablet 3: 36 points move clear of every fixed part
+ok   part      amount tablet 4: 'amount tablet 4' is a group of its own
+ok   pivot     amount tablet 4: it slides along its axis (0.0 mm beside it)
+ok   moves     amount tablet 4: goes in 82.0 mm
+ok   limits    amount tablet 4: rise: moves 8.2 cm, the real part 8.2 cm (source A)
+ok   no clip   amount tablet 4: 36 points move clear of every fixed part
+ok   part      register crank: 'register crank' is a group of its own
+ok   pivot     register crank: the axis is 5.1 cm from the part's middle (half its size 6.5 cm; declared to turn about its end), the pivot moved 0.0 cm
+ok   moves     register crank: turns 360° (30 at least)
+ok   limits    register crank: crank: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   register crank: 365 points move clear of every fixed part
+ok   part      register lock: 'register lock' is a group of its own
+ok   pivot     register lock: the axis is 0.2 cm from the part's middle (half its size 1.2 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     register lock: turns 90° (30 at least)
+ok   limits    register lock: key: moves 90.0°, the real part 90.0° (source A)
+ok   no clip   register lock: 329 points move clear of every fixed part
+ok   part      scale pan: 'scale pan' is a group of its own
+ok   pivot     scale pan: it slides along its axis (0.0 mm beside it)
+ok   moves     scale pan: goes in 15.0 mm
+ok   limits    scale pan: push: moves 1.5 cm, the real part 1.5 cm (source A)
+ok   no clip   scale pan: 757 points move clear of every fixed part
+ok   part      levelling foot 1: 'levelling foot 1' is a group of its own
+ok   pivot     levelling foot 1: the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     levelling foot 1: turns 360° (30 at least)
+ok   limits    levelling foot 1: knob: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   levelling foot 1: 535 points move clear of every fixed part
+ok   part      levelling foot 2: 'levelling foot 2' is a group of its own
+ok   pivot     levelling foot 2: the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     levelling foot 2: turns 360° (30 at least)
+ok   limits    levelling foot 2: knob: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   levelling foot 2: 534 points move clear of every fixed part
+ok   part      levelling foot 3: 'levelling foot 3' is a group of its own
+ok   pivot     levelling foot 3: the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     levelling foot 3: turns 360° (30 at least)
+ok   limits    levelling foot 3: knob: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   levelling foot 3: 535 points move clear of every fixed part
+ok   part      levelling foot 4: 'levelling foot 4' is a group of its own
+ok   pivot     levelling foot 4: the axis is 0.0 cm from the part's middle (half its size 2.2 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     levelling foot 4: turns 360° (30 at least)
+ok   limits    levelling foot 4: knob: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   levelling foot 4: 535 points move clear of every fixed part
+ok   part      scale door: 'scale door' is a group of its own
+ok   pivot     scale door: the hinge line is 0.3 cm from the part's edge (0.9 at most), the pivot moved 0.0 cm
+ok   moves     scale door: turns 92° (60 at least)
+ok   limits    scale door: flip: moves 92.0°, the real part 92.0° (source A)
+ok   shut      scale door: no gap: 441 rays stop at the shut part or its frame
+ok   inside    scale door: open, 100 % of the rays land on 8 inside parts (lining, beam, oil damper, knife blocks, poise weight, link rod, return spring, tare screw), 8 depths
+ok   no shell  scale door: every ray meets a real face
+ok   no clip   scale door: 338 points move clear of every fixed part
+ok   part      mill wheels: 'mill wheels' is a group of its own
+ok   pivot     mill wheels: the axis is 0.0 cm from the part's middle (half its size 24.1 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     mill wheels: turns 360° (30 at least)
+ok   limits    mill wheels: wheel: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   mill wheels: 1479 points move clear of every fixed part
+ok   part      grind screw: 'grind screw' is a group of its own
+ok   pivot     grind screw: the axis is 0.0 cm from the part's middle (half its size 3.0 cm; declared to turn about its middle), the pivot moved 0.0 cm
+ok   moves     grind screw: turns 360° (30 at least)
+ok   limits    grind screw: knob: moves 360.0°, the real part 360.0° (source A)
+ok   no clip   grind screw: 459 points move clear of every fixed part
+ok   part      hopper lid: 'hopper lid' is a group of its own
+ok   pivot     hopper lid: the hinge line is 0.5 cm from the part's edge (2.9 at most), the pivot moved 0.0 cm
+ok   moves     hopper lid: turns 115° (60 at least)
+ok   limits    hopper lid: flip: moves 115.0°, the real part 115.0° (source A)
+ok   shut      hopper lid: no gap: 441 rays stop at the shut part or its frame
+ok   inside    hopper lid: open, 100 % of the rays land on 2 inside parts (hopper, beans), 3 depths
+ok   no shell  hopper lid: every ray meets a real face
+ok   no clip   hopper lid: 163 points move clear of every fixed part
+ok   part      mill drawer: 'mill drawer' is a group of its own
+ok   pivot     mill drawer: a slide does not turn (0.0°)
+ok   moves     mill drawer: travels 0.15 m of a 0.17 m opening
+ok   limits    mill drawer: slide: moves 15.0 cm, the real part 15.0 cm (source A)
+ok   shut      mill drawer: no gap: 441 rays stop at the shut part or its frame
+ok   inside    mill drawer: open, 100 % of the rays land on 3 inside parts (ground coffee, drawer box, stray beans), 6 depths
+ok   no shell  mill drawer: every ray meets a real face
+ok   no clip   mill drawer: 1827 points move clear of every fixed part
+ok   sections  -: 2 rooms: sales floor, stock room
+ok   section   sales floor: 1800 rays from inside: 0 leave the model, 0 meet the back of a face, 17 named things seen (6 at least)
+ok   section   stock room: 900 rays from inside: 0 leave the model, 0 meet the back of a face, 14 named things seen (6 at least)
+ok   whole     -: every part named like one that works does, or is listed: 21 fixed, 12 drawn
+ok   flat face -: no opaque plane but the listed paint and paper
+OPENCHECK: pass

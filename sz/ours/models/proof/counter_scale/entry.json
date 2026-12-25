@@ -1,0 +1,39 @@
+{
+ "id": "counter_scale",
+ "what": "White enamel fan-chart counter scale: pan that sinks, pointers on a two-faced chart, rear door on the levers, four levelling feet, spirit level (ours, real size)",
+ "module": "sz/ours/lib/en/props/counter_scale.js",
+ "episode_path": "props/counter_scale.js",
+ "demo": "m=props/counter_scale",
+ "tags": {
+  "kind": "counter scale",
+  "power": "weights and levers",
+  "era": [
+   1925,
+   1960
+  ],
+  "region": "US, UK",
+  "scale": 1.0
+ },
+ "type": "enamelled fan-chart computing scale of the 1930s",
+ "copy_for": "sz/ours/lib/en/props/counter_scale.js",
+ "needs": [
+  "sz/ours/lib/en/props/counter_scale_mesh.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)",
+  "sz/ours/lib/en/props/shop_goods_fonts.js"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.456,
+  0.576,
+  0.25
+ ],
+ "source": "built by sz/ours/blender/counter_scale.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/counter_scale/",
+ "glb": null,
+ "triangles": 46728,
+ "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
+ "facts": "Coffs Harbour M2021.27.2 fan scale 60 x 40 cm; Science Museum Group dial counter scale 550 x 300 x 380 mm (search summaries). [A] pan travel 15 mm, sweep 60 degrees for 3 lb, lever layout, chart."
+}
