@@ -74,7 +74,7 @@ const tinted = (p, tint) => { p.mesh.material.uniforms.tint.value.setRGB(...tint
 async function four(ctx, shop) {
   let at, tint = [1, 1, 1], camAt;
   if (shop) { ctx.setRange(.1, 400); const S = await room(ctx); tint = S.tint; at = i => ({ p: V((i - 1.5) * 1.12 - .1, 0, 0), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [0, 1.5, 10.4, 0, 1.2, 0, 45]; }
-  else if (ctx.Q.get('place') === 'bazaar') { ctx.setRange(.1, 900); const S = await bazaar(ctx, ctx.Q.get('sky') === 'day'), c = S.B.anchors.cart, P = { halwai: [c[0], .16, -3.95, PI / 2], jugaadu: [c[0] - 1.0, 0, -1.5, PI / 2 - .75], barber: [c[0] + 1.75, .16, -4.05, PI / 2 + .3], sabzi_didi: [c[0] - 1.95, .16, -4.1, PI / 2 - .25] };
+  else if (ctx.Q.get('place') === 'bazaar') { ctx.setRange(.1, 900); const S = await bazaar(ctx, ctx.Q.get('sky') === 'day'), c = S.B.anchors.cart, P = { halwai: [c[0], .16, -3.95, PI / 2], jugaadu: [c[0] - .72, 0, -1.5, PI / 2 - .75], barber: [c[0] + 1.75, .16, -4.05, PI / 2 + .3], sabzi_didi: [c[0] - 1.95, .16, -4.1, PI / 2 - .25] };
     S.tick(2); tint = S.tint; at = i => { const q = P[FOUR[i][0]]; return { p: V(q[0], q[1], q[2]), yaw: q[3] }; }; camAt = () => [c[0] - .1, 1.8, 4.9, c[0] - .1, 1.45, -3, 54]; }
   else { ctx.setRange(.1, 900); const S = await street(ctx, true); tint = S.tint; at = i => ({ p: V(S.x + (i - 1.5) * 1.12 - .1, S.y, S.z), yaw: PI / 2 + (1.5 - i) * .07 }); camAt = () => [S.x, 1.5, S.z + 10.4, S.x, 1.18, S.z, 45]; }
   const men = [];
