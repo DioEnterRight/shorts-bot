@@ -130,7 +130,7 @@ with S.part(name="card pack"):
     S.box(.064, .020, .090, at(.116, .0100, .112), D_, "cards", .0022, rot=[("Y", -13)])
     S.box(.0646, .0206, .020, at(.116, .0101, .112), D_, "cards_band", .0012, rot=[("Y", -13)])
 with S.part(name="spare coins"):
-    for x, back, y, m in ((.004, .082, 0, "coin_w"), (.036, .104, 0, "coin_b"), (.006, .084, .0081, "coin_b")):
+    for x, back, y, m in ((.004, .082, 0, "coin_b"), (.036, .104, 0, "coin_b"), (.006, .084, .0081, "coin_w")):
         S.lathe([(0, 0), (.0145, 0), (.0155, .0015), (.0155, .0065), (.0145, .008), (.0105, .008), (.0096, .0070), (.0060, .0070), (.0052, .0079), (0, .0079)], at(x, y, back), D_, m, "Y", 36)
 with S.part(name="matchbox"):
     S.box(.056, .017, .038, at(.150, .0086, .040), D_, "match", .0018, rot=[("Y", -24)])
@@ -141,9 +141,18 @@ with S.part(name="wax tin"):
 with S.part(name="ink bottle"):
     S.lathe([(0, 0), (.019, 0), (.022, .003), (.022, .028), (.012, .036), (.010, .038), (.010, .043), (0, .043)], at(-.100, 0, .262), D_, "ink", "Y", 32)
     Q.fluted(at(-.100, .042, .262), .0118, .0110, D_, "rubber", 24, .06)
-with S.part(name="spare net"):
-    for k in range(3):
-        P.sweep([(x, F + .004 + k * .0035, z) for x, z in [(.140 + (.026 - k * .004) * math.cos(a), ZA - .240 + (.022 - k * .003) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 14)[:-1]]], .0032, D_, "leaves", 8, closed=True)
+with S.part(name="spare net"):   # a new pocket net lying loose: a corded rim, the bag's cords crossing both ways, knotted at the bottom
+    cx, cz, ra, rb = .140, ZA - .240, .030, .025
+
+    def on_bag(q, a):
+        """q 0 = the rim, 1 = the knot: the bag lies slumped toward one side"""
+        return (cx + ra * (1 - .86 * q) * math.cos(a) + .006 * q, F + .0028 + .0085 * math.sin(q * math.pi * .62), cz + rb * (1 - .86 * q) * math.sin(a) - .004 * q)
+
+    P.sweep([on_bag(0, 2 * math.pi * i / 28) for i in range(28)], .0024, D_, "leaves", 8, closed=True)
+    for k in range(11):
+        for turn in (-1, 1):
+            P.sweep([on_bag(i / 9, 2 * math.pi * k / 11 + turn * 1.5 * i / 9) for i in range(10)], .00075, D_, "leaves", 5)
+    S.lathe([(0, -.0024), (.0030, -.0012), (.0034, .0006), (.0022, .0024), (0, .0028)], on_bag(1, 0), D_, "leaves", "Y", 14)
 
 Q.soften()
 P.bounds()
