@@ -5,7 +5,7 @@
 // ?sky=evening (default, sky preset city_evening) | day (city_day) · ?lamps= ?windows= 0…1 (default evening 1 / 1, day .35 / 0) · ?origin=x,y,z moves the set (proof that nothing depends on the world origin)
 // ?hemi=0 takes away the demo's weak sky fill
 // window.BZ.prove() → { straight, curve, ok }: the smallest distance from the flight to any triangle of the set (needs node_modules/three-mesh-bvh). Every 5 cm on the straight lines and on the
-//   centripetal Catmull-Rom curve through the points; instances are tested one by one; the sway of the cloth (at most .11 m) is taken off the distance.
+//   centripetal Catmull-Rom curve through the points; instances are tested one by one; the sway of cloth and leaves (at most .11 m) and of the strings across the road (.24 m) is taken off the distance.
 import * as THREE from 'three';
 import { build, PARTS } from './bazaar.js';
 
@@ -41,7 +41,7 @@ export async function demo(ctx) {
 export async function prove(B) {
   const { MeshBVH } = await import('/node_modules/three-mesh-bvh/build/index.module.js'), L = []; B.group.updateMatrixWorld(true);
   const m = new THREE.Matrix4(), s = new THREE.Vector3();
-  B.group.traverse(q => { if (!q.isMesh || !q.visible) return; const g = q.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k); g.computeBoundingSphere(); const bvh = new MeshBVH(g), sway = /cloth/.test(q.name) ? .11 : 0;
+  B.group.traverse(q => { if (!q.isMesh || !q.visible) return; const g = q.geometry.clone(); for (const k of Object.keys(g.attributes)) if (k !== 'position') g.deleteAttribute(k); g.computeBoundingSphere(); const bvh = new MeshBVH(g), sway = /flag|rope|bulbS/.test(q.name) ? .24 : /cloth|leaf/.test(q.name) ? .11 : 0;
     for (let i = 0, n = q.isInstancedMesh ? q.count : 1; i < n; i++) { const w = q.matrixWorld.clone(); if (q.isInstancedMesh) { q.getMatrixAt(i, m); w.multiply(m); } s.setFromMatrixScale(w); L.push({ bvh, inv: w.clone().invert(), w, name: q.name, sway, c: g.boundingSphere.center.clone().applyMatrix4(w), r: g.boundingSphere.radius * Math.max(s.x, s.y, s.z) }); } });
   const P = B.flight.map(p => new THREE.Vector3(...p)), a = new THREE.Vector3(), hit = {};
   const dist = p => { let d = 9, who = ''; for (const o of L) { if (o.c.distanceTo(p) - o.r > d) continue; a.copy(p).applyMatrix4(o.inv); const h = o.bvh.closestPointToPoint(a, hit); if (!h) continue; const e = h.point.clone().applyMatrix4(o.w).distanceTo(p) - o.sway; if (e < d) { d = e; who = o.name; } } return [d, who]; };
