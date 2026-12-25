@@ -1173,6 +1173,10 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         if step == "script" and work == "free" and variety.load_plan(ep) is None:   # normally made from the idea, before the script is written
             variety.plan_episode(ep, lang, work, choose=pick)
         sound = sz_sound.ensure(ep, work, pick) if step != "script" else None   # the SOUND PLAN, once the voice is timed
+        # Optional library shortlist. The editor retains control of the timed events.
+        if sound and os.getenv("SHORTS_SOUND_DB") and (ep / "audio/events.json").is_file():
+            from .sound_library import cue_sheet
+            cue_sheet(ep, os.environ["SHORTS_SOUND_DB"])
         rows = []
         for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
             _, rep = _with_work(work, runner, ep, st)

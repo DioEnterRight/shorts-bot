@@ -304,3 +304,16 @@ def test_office_hindi_is_named_with_the_word_people_say(tmp_path):
     for f in ("hi.json", "hi_kahani.json"):
         for e in json.loads((ex / f).read_text(encoding="utf-8"))["examples"]:
             assert R.bookish(" ".join(x["text"] for x in e["script"]["lines"])) == [], e["id"]
+def test_directed_english_has_its_own_pace_without_skipping_checks(tmp_path):
+    ep = episode(tmp_path, GOOD, words_per_s=2.85)
+    assert not rows(ep, "voice")["pace"]["ok"]
+    p = ep / "timeline.json"
+    data = json.loads(p.read_text())
+    data["delivery"] = "narrator"
+    p.write_text(json.dumps(data))
+    report = rows(ep, "voice")
+    assert report["pace"]["ok"]
+    assert not report["transcript check"]["ok"]
+    data["words"][-1]["t1"] += 15
+    p.write_text(json.dumps(data))
+    assert not rows(ep, "voice")["pace"]["ok"]

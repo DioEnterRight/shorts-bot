@@ -123,6 +123,10 @@ def main(src: Path) -> int:
                 continue
         else:
             row["peak"] = round(int(np.argmax(np.abs(y).max(1))) / SR, 4)
+            # Preserve existing file names but reserve table-piece recordings
+            # for board games. Money cues must not exhaust these before play.
+            if r["title"].endswith(("/chip-lay-1.ogg", "/chips-collide-1.ogg")):
+                row["tags"] = ["piece"]
         out["music" if music else "sfx"][name] = row
         if r["title"].endswith(SIGNATURE):
             out["signature"] = name

@@ -24,27 +24,70 @@ from pathlib import Path
 
 import numpy as np
 
-from . import look
+from . import look, sound_approved, sz_key
 from .common import ROOT, log
-from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, true_peak, voice_peak
+from .sz_loud import SR, blocks, db, duck, fade, limit, load, loudest, lufs, make_room, place, ride, soft_top, soften, texture, true_peak, voice_peak
 
 LIB = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "library"
 INDEX = LIB / "SOUND_INDEX.json"
 OURS = ROOT / "sz" / "ours" / "sound"
+MIXKIT = OURS / "mixkit.json"
 WINDOW = 10             # a track rests for this many films
 KEEP = 30
 TAIL = 1.35             # the picture goes on this long after the last word
 STAGES = ("rough", "mid", "final")
+KEY_LOCK = True         # ringing effects are tuned to the key of the music under them (sz_key.py)
 
 LIMITS = {  # the pack's mix.md; loudness and peak as sz_rules has them
-    "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (12.5, 15.5), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
+    "lufs": (-14.5, -13.5), "true_peak": -2.0, "music_under": (14.5, 18.0), "music_duck_db": 3.0, "hook_sfx_under": (3.0, 8.0),
     "cues_per_s": .8, "cues_first_5s": 3, "align_ms": 30, "hole_s": 1.0, "hole_db": -12.0, "words_heard": {"en": .95, "hi": .9}, "clear_voice": (.83, .6), "bed_gap_s": .6,
+    "noise": {"hiss": -15.0, "hum": .65, "swell": 12.0, "notes": 1.5},       # a drone, hiss or pumping is noise under a narrator (measured: the film the owner called noisy had hum .89)
 }
 
 
 # ───────────────────────── library and history ─────────────────────────
 def index(path: Path | None = None) -> dict:
-    return json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
+    """The library; without a path also the Mixkit list (sz/ours/sound/mixkit.json): those files are not in git (their licence: use in films, no sharing of the raw file)."""
+    d = json.loads(Path(path or INDEX).read_text(encoding="utf-8"))
+    if path is None:
+        # Measurements belong to the exact recording, even if a title is reused.
+        scores = json.loads((OURS / "music_texture.json").read_text(encoding="utf-8"))
+        for row in d["music"].values():
+            if row.get("sha256") in scores:
+                row["sound"] = scores[row["sha256"]]
+    if path is None and MIXKIT.exists():
+        m = json.loads(MIXKIT.read_text(encoding="utf-8"))
+        d["music"], d["sfx"] = d["music"] | m["music"], d["sfx"] | m["sfx"]
+    return d
+
+
+def have(row: dict, base: Path = LIB) -> Path:
+    """The sound's file; a Mixkit file is fetched the first time a film uses it and kept on this computer."""
+    import urllib.request
+
+    p = Path(base) / row["file"]
+    if "url" not in row:
+        return p
+    if p.exists():
+        if hashlib.sha256(p.read_bytes()).hexdigest() != row["sha256"]:
+            raise OSError(f"{row['file']}: cached recording differs from its measurements")
+        return p
+    req = urllib.request.Request(row["url"], headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=60) as f:
+        data = f.read()
+    if hashlib.sha256(data).hexdigest() != row["sha256"]:
+        raise OSError(f"{row['file']}: the file at {row['url']} is another one now")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(data)
+    return p
+
+
+def usable(row: dict) -> bool:
+    try:
+        return have(row).exists()
+    except OSError as e:
+        log(f"sound: {row['file']} left out ({str(e)[:100]})", "WARN")
+        return False
 
 
 def read(p: Path):
@@ -68,7 +111,7 @@ def history(path: Path | None = None) -> list[dict]:
 
 def remember(slug: str, plan: dict, events: list[dict], path: Path | None = None) -> list[dict]:
     p = Path(path or history_path())
-    films = [f for f in history(p) if f["slug"] != slug] + [{"slug": slug, "music": plan["music"]["id"], "sfx": sorted({e["sfx"] for e in events if not e["event"].startswith("signature")})}]
+    films = [f for f in history(p) if f["slug"] != slug] + [{"slug": slug, "music": plan["music"]["id"], "tracks": plan.get("tracks", [plan["music"]["id"]]), "sfx": sorted({e["sfx"] for e in events if not e["event"].startswith("signature")})}]
     dump(p, {"about": "The sounds of the last Segment Zero films, newest last (pipeline/sz_sound.py): a track rests ten films, an effect goes to the back of its queue.", "films": films[-KEEP:]})
     return films[-KEEP:]
 
@@ -90,6 +133,12 @@ PLACES = [  # words of a line -> the ambience under it; a line's own "place" in 
     ("rain storm बारिश तूफ़ान", "amb_rain"), ("farm field barn village forest खेत गाँव जंगल", "amb_birds"), ("factory machine works मशीन फ़ैक्टर फैक्ट्र", "amb_factory"), ("station train railway स्टेशन ट्रेन रेल", "amb_station"),
     ("kitchen bakery restaurant cook रसोई होटल", "amb_kitchen"), ("office bank museum court room बैंक दफ़्तर अदालत म्यूज़ियम कमर", "amb_room"), ("wind snow mountain desert पहाड़ बर्फ़", "amb_wind"),
 ]
+SCENE_MOODS = {"amb_market": "busy playful", "amb_street": "busy", "amb_harbour": "curious", "amb_night": "tense sly", "amb_rain": "sad tense", "amb_birds": "calm playful", "amb_factory": "busy",
+               "amb_station": "tense", "amb_kitchen": "playful calm", "amb_room": "", "amb_wind": "curious sad"}       # a place's own colour; the words weigh more
+HINDI_MOODS = {  # word starts, as look.MOOD_WORDS has them for English
+    "tense": "चोर चुर लूट लुट पुलिस छिप छुप भाग ताल जेल पकड़ ख़तर खतर बंदूक पीछा गिरफ़्तार गिरफ्तार", "sly": "ठग धोख चाल नकली झूठ राज़ चुपके बेवकूफ़ बेवकूफ", "shock": "अचानक गायब ग़ायब धमाक टूट",
+    "sad": "मर मौत अकेल गरीब ग़रीब रो उम्रकैद सज़ा सजा साल", "grand": "राजा महल सोन लाख करोड़ अरब", "hopeful": "जीत सपन नया कामयाब बचा", "curious": "कैसे क्यों अजीब सवाल", "serious": "अदालत कानून क़ानून जज टैक्स",
+    "busy": "दुकान बाज़ार बेच ख़रीद ग्राहक मशीन", "playful": "खेल खिलौन नाच मोनोपोली", "funny": "हँस मज़ाक मज़े बोर बकरी गधा", "intimate": "माँ बेट भाई बहन दोस्त पत्नी", "calm": "सुबह घर चाय गाँव खेत"}
 SMALL = ["cloth", "steps_one", "paper", "cloth", "thump", "steps_one", "rope", "paper"]     # foley that fills a silent stretch
 STOP = set("a an the of in on at to for and or but so it its his her their he she they was were had did not one with by from as that this there then who को का की के ने से में पर और था थी थे है हैं एक वह उस यह इस तो भी कर".split())
 
@@ -147,50 +196,140 @@ def hook_end(script: dict, tl: dict) -> float:
 
 
 # ───────────────────────── the SOUND PLAN ─────────────────────────
-def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=()) -> list[str]:
+def line_words(ln: dict) -> list[str]:
+    return re.split(r"[\s_,]+", ln["text"] + " " + " ".join(map(str, ln.get("shows") or [])))
+
+
+def places(script: dict, tl: dict) -> list[tuple[int, str]]:
+    """[(first word, ambience tag)] of the film's places: a line's own "place", else its words; a place from words holds 12 words at least."""
+    sp, here, cuts = spans(tl), None, []
+    for ln in script["lines"]:
+        tag = ln.get("place") or next((t for stems, t in PLACES if any(starts(w, stems) for w in line_words(ln))), None)
+        if tag and tag != here and (not cuts or ln.get("place") or sp[ln["id"]][0] - cuts[-1][0] >= 12):
+            here = tag
+            cuts.append((sp[ln["id"]][0], tag))
+    cuts = cuts or [(0, "amb_room")]
+    cuts[0] = (0, cuts[0][1])
+    return cuts
+
+
+def scene_moods(script: dict, lines: list[dict], tag: str = "") -> list[str]:
+    """How a scene feels, strongest first: its lines' own "mood", the words said and shown there (English and Hindi), the place, then the niche."""
+    words, score = [w for ln in lines for w in line_words(ln)], {}
+    for m in look.MOODS:
+        score[m] = sum(any(clean(w).startswith(clean(q)) for q in look.MOOD_WORDS[m].split()) for w in words if len(clean(w)) > 2) + sum(starts(w, HINDI_MOODS[m]) for w in words)
+        score[m] += 8 * sum(m == ln.get("mood") or m in (ln.get("mood") if isinstance(ln.get("mood"), list) else []) for ln in lines)
+        score[m] += 1.5 * (m in SCENE_MOODS.get(tag, "").split()) + .5 * (m in look.NICHE_MOODS.get(str(script.get("niche", "")).lower(), ()))
+    top = sorted((m for m in score if score[m] > 0), key=lambda m: (-score[m], look.MOODS.index(m)))
+    return (top or look.moods(script))[:4]
+
+
+def scenes(script: dict, tl: dict, hole: tuple[float, float]) -> list[dict]:
+    """The film's music scenes, 1 to 3: before the twist (cut once more where the place and its mood change, 7 s at least on both sides), and after it."""
+    lines, sp, words = script["lines"], spans(tl), tl["words"]
+    k = next((n for n, ln in enumerate(lines) if words[sp[ln["id"]][0]]["t0"] >= hole[0]), len(lines))
+    cuts = places(script, tl)
+    tag_at = lambda i: [t for a, t in cuts if a <= i][-1]
+    row = lambda a, b, t0, t1: {"t0": round(t0, 3), "t1": round(t1, 3), "lines": [x["id"] for x in lines[a:b]], "moods": scene_moods(script, lines[a:b], tag_at(sp[lines[a]["id"]][0]))}
+    out, best = [row(0, k, 0.0, hole[1])], None
+    for n in range(1, k):
+        i = sp[lines[n]["id"]][0]
+        t = words[i]["t0"] - .1
+        if t < 7 or hole[0] - t < 7 or not (any(a == i for a, _ in cuts) or lines[n].get("mood")):
+            continue
+        a, b = row(0, n, 0.0, t), row(n, k, t, hole[1])
+        if a["moods"][0] != b["moods"][0] and (best is None or abs(t - hole[0] / 2) < abs(best[0]["t1"] - hole[0] / 2)):
+            best = [a, b]
+    return (best or out) + ([row(k, len(lines), hole[1], film_end(tl))] if k < len(lines) else [])
+
+
+def noisy(m: dict) -> bool:
+    """Would this track be noise under a voice? (sz_loud.texture, measured when the library is built)"""
+    s, L = m.get("sound"), LIMITS["noise"]
+    return bool(s) and (s["hiss"] > L["hiss"] or s["hum"] > L["hum"] or s["swell"] > L["swell"] or s["notes"] < L["notes"])
+
+
+def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None) -> list[str]:
     """n tracks: the script's moods and language first, none of the last ten films', the longest rested first among equals."""
-    want, hi = look.moods(script), str(script.get("lang", "en")) == "hi"
-    used = {f["music"] for f in last[-WINDOW:]}
-    ago = {f["music"]: len(last) - 1 - k for k, f in enumerate(last)}
+    want, hi = want or look.moods(script), str(script.get("lang", "en")) == "hi"
+    heard = lambda f: f.get("tracks") or [f["music"]]
+    used = {t for f in last[-WINDOW:] for t in heard(f)}
+    ago = {t: len(last) - 1 - k for k, f in enumerate(last) for t in heard(f)}
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
-    for tid, m in sorted(idx["music"].items()):
-        if tid in tried:
+    # Adding fallback recordings must not change the seeded order of local choices.
+    for tid, m in sorted(idx["music"].items(), key=lambda item: ("url" in item[1], item[0])):
+        if tid in used or tid in tried or noisy(m):
             continue
-        s = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"]) + (3 if hi else -2) * ("indian" in m["tags"])
-        rows.append((tid in used, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
-    return [t for _, _, t in sorted(rows)][:n]
+        fit = sum(4 - i for i, w in enumerate(want[:4]) if w in m["moods"])
+        s = fit + (1 if hi else -2) * ("indian" in m["tags"])
+        rows.append((not fit, -(s + min(ago.get(tid, KEEP), KEEP) / KEEP + rnd.random()), tid))
+    return [t for *_, t in sorted(rows)][:n]
 
 
-def menu(cands: list[str], script: dict, idx: dict) -> str:
+def menu(cands: list[str], script: dict, idx: dict, scene: dict | None = None) -> str:
     rows = [f"{i}. {idx['music'][t]['what']} ({', '.join(idx['music'][t]['moods'])}; {idx['music'][t]['bpm']:.0f} beats a minute)" for i, t in enumerate(cands, 1)]
-    return (f"SOUND PLAN. Three tracks, none used in the last ten films. Choose the one that carries THIS story (its moods: {', '.join(look.moods(script))}). Answer with the number only.\n"
-            + "\n".join(rows) + "\n\nSCRIPT:\n" + "\n".join(str(x.get("text", "")) for x in script["lines"]))
+    return (f"SOUND PLAN. Three tracks, none used in the last ten films. Choose the one that carries {'THIS SCENE' if scene else 'THIS story'} (its moods: {', '.join(scene['moods'] if scene else look.moods(script))}). Answer with the number only.\n"
+            + "\n".join(rows) + "\n\nSCRIPT:\n" + "\n".join(str(x.get("text", "")) for x in script["lines"] if not scene or x["id"] in scene["lines"]))
 
 
-def cut_music(m: dict, tl: dict, script: dict, kw: int) -> dict:
-    """Where the track starts, stops and comes back: a strong downbeat of a full section on the hook's key word, a hole under the twist, one of the track's
-    own hits on the end of the last word. The track's times are measured (SOUND_INDEX.json); its tempo is never changed."""
+def moments(tl: dict, script: dict, kw: int) -> dict:
+    """The film's three music moments: the hook's key word, the hole under the twist, the end of the last word."""
     words, sp, lines = tl["words"], spans(tl), script["lines"]
-    t_key, t_end = words[kw]["t0"], words[-1]["t1"]
     tw = script.get("twist")
     tw = (tw.get("line") if isinstance(tw, dict) else tw) or lines[max(1, int(len(lines) * .7))]["id"]
     a = sp[tw][0]
     h0 = words[a - 1]["t1"]
-    h1 = max(h0 + 1.4, words[a]["t0"] + .9)
-    first = [d for d in m["downbeats"] if d >= t_key and d - t_key + h0 <= m["seconds"] - .5]
-    if not first:
-        raise ValueError(f"{m['file']}: too short for a first part of {h0:.0f} s")
+    return {"key_word": kw, "downbeat_t": round(words[kw]["t0"], 3), "twist_hole": [round(h0, 3), round(max(h0 + 1.4, words[a]["t0"] + .9), 3)], "final_hit_t": round(words[-1]["t1"], 3)}
+
+
+def cut_part(m: dict, part: dict, mp: dict) -> dict:
+    """Where a track starts for one scene: a strong downbeat of a full section on the hook's key word (first scene) or on the cut (a later one); the last
+    scene is cut from its end, one of the track's own hits on the film's last word. Times are measured; the tempo is never changed."""
     full = lambda t: any(x <= t <= y for x, y in m["full"])
     power = lambda d: max((h["power"] for h in m["hits"] if abs(h["t"] - d) < .06), default=0)
-    d0 = max(first[:40], key=lambda d: (full(d), power(d), -d))
-    need = t_end - h1
-    ends = [h for h in m["hits"] if h["t"] >= need + .05]
-    if not ends:
-        raise ValueError(f"{m['file']}: no hit of its own {need:.0f} s or more into the track")
-    last = max(ends, key=lambda h: (bool(h.get("final")), h["power"]))
-    return {"track": m["file"], "key_word": kw, "downbeat_t": round(t_key, 3), "music_start": round(d0 - t_key, 3), "twist_hole": [round(h0, 3), round(h1, 3)],
-            "part_b_from": round(last["t"] - need, 3), "final_hit_t": round(t_end, 3), "final_hit_track_t": round(last["t"], 3)}
+    if part["t1"] > mp["final_hit_t"]:
+        need = mp["final_hit_t"] - part["t0"]
+        ends = [h for h in m["hits"] if h["t"] >= need + .05]
+        if not ends:
+            raise ValueError(f"{m['file']}: no hit of its own {need:.0f} s or more into the track")
+        last = max(ends, key=lambda h: (bool(h.get("final")), h["power"]))
+        return {"from": round(last["t"] - need, 3), "hit": round(last["t"], 3)}
+    on = mp["downbeat_t"] if part["t0"] == 0 else part["t0"]
+    good = [d for d in m["downbeats"] if d >= on - part["t0"] and d - on + part["t1"] <= m["seconds"] - .5]
+    if not good:
+        raise ValueError(f"{m['file']}: too short for a scene of {part['t1'] - part['t0']:.0f} s")
+    d = max(good[:40], key=lambda d: (full(d), power(d), -d))
+    return {"from": round(d - on + part["t0"], 3), "hit": round(d, 3)}
+
+
+def action_hit(words: list[dict], i: int) -> tuple[str, int] | None:
+    """Prefer the sound of the object in context to a generic word stem.
+
+    Exact forms keep 'board meeting', 'bracket' and unrelated Hindi stems silent.
+    Read adjacent words only within this line, never across a cut.
+    """
+    def token(j):
+        if 0 <= j < len(words) and words[j]["line"] == words[i]["line"]:
+            return clean(words[j]["w"]).rstrip("।॥")
+        return ""
+
+    prev, word, following = token(i - 1), token(i), token(i + 1)
+    if (word, following) in {("board", "game"), ("game", "board"), ("बोर्ड", "गेम"), ("गेम", "बोर्ड")}:
+        return "piece", -12
+    if word in {"banknote", "banknotes", "नोट", "नोटों"}:
+        return "paper", -12
+    if word in {"पैसों", "पाउंड", "रुपयों", "कॉइन्स"}:
+        return "coins", -11
+    if word in {"brake", "braked", "braking", "brakes", "ब्रेक", "battery", "batteries", "बैटरी"}:
+        return "metal", -13
+    if word == "बजे":
+        return "clock", -14
+    if word in {"wiped", "wiping"} or (word == "साफ़" and following in {"कर", "किया"}):
+        return "cloth", -13
+    if (prev, word) == ("human", "chain"):
+        return "cloth", -15
+    return None
 
 
 class Picker:
@@ -209,6 +348,8 @@ class Picker:
             if pool:
                 s = min(pool, key=lambda s: (-min(self.ago.get(s, KEEP), KEEP), self.rnd.random()))
                 self.used.add(self.sfx[s]["sha256"])
+                if "url" in self.sfx[s] and not usable(self.sfx[s]):
+                    return self(*tags)
                 return s
         return None
 
@@ -216,7 +357,7 @@ class Picker:
 def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], seed: str) -> list[dict]:
     """A first event list from the words alone; the film's maker corrects it against the picture. An ambience under every place, a sound on each word
     that names a thing with a sound, weight under the hook's blow, a riser in the twist hole, small foley where nothing else sounds."""
-    pick, words, sp, ev = Picker(idx, last, seed), tl["words"], spans(tl), []
+    pick, words, ev = Picker(idx, last, seed), tl["words"], []
     end, at = film_end(tl), lambda e: words[e["i"]]["t0"] + e["dt"]
 
     def add(i, dt, sfx, level, kind, what, **more):
@@ -224,24 +365,24 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
             ev.append({"i": i, "dt": round(dt, 3), "sfx": sfx, "db": level, "kind": kind, "event": what, **more})
         return sfx
 
-    here, cuts = None, []
-    for ln in script["lines"]:
-        text = re.split(r"[\s_,]+", ln["text"] + " " + " ".join(map(str, ln.get("shows") or [])))
-        tag = ln.get("place") or next((t for stems, t in PLACES if any(starts(w, stems) for w in text)), None)
-        if tag and tag != here and (not cuts or ln.get("place") or sp[ln["id"]][0] - cuts[-1][0] >= 12):
-            here = tag
-            cuts.append((sp[ln["id"]][0], tag))
-    cuts = cuts or [(0, "amb_room")]
-    cuts[0] = (0, cuts[0][1])
+    cuts = places(script, tl)
     for n, (i, tag) in enumerate(cuts):
         t0 = words[i]["t0"] - .25 if n else 0.0
         t1 = words[cuts[n + 1][0]]["t0"] + .25 if n + 1 < len(cuts) else end
-        add(i, t0 - words[i]["t0"], pick(tag, "amb_room", "amb_street", "amb_wind"), -21, "bed", f"ambience: {tag[4:]}", dur=round(t1 - t0, 2), fade=.4)
+        add(i, t0 - words[i]["t0"], pick(tag, "amb_room", "amb_street", "amb_wind"), -24, "bed", f"ambience: {tag[4:]}", dur=round(t1 - t0, 2), fade=.4)
         if n:
             add(i, -.1, pick("whoosh"), -17, "whoosh", "the move to the next place")
     kw, prev = mp["key_word"], -9.0
     blow = None
     for w in words:
+        action = action_hit(words, w["i"])
+        if action:
+            # A second contact (e.g. banknotes after a sack lands) can be
+            # closer than two long beds. Never substitute a different object.
+            tag, level = action
+            if w["t0"] - prev >= .35 and add(w["i"], 0.0, pick(tag), level, "hit", f"{tag}: \"{w['w']}\""):
+                prev, blow = w["t0"], blow or w["i"] == kw
+            continue
         for stems, tag, kind, level in CUES:
             if starts(w["w"], stems) and w["t0"] - prev >= (.45 if w["t0"] < 5 else .7):
                 got = pick(tag)
@@ -275,49 +416,82 @@ def draft_events(script: dict, tl: dict, mp: dict, idx: dict, last: list[dict], 
 
 def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: dict | None = None, last: list[dict] | None = None) -> dict:
     """The SOUND PLAN step. The same episode and history give the same plan; again=True drops the track tried last."""
-    ep, idx = Path(ep), idx or index()
+    own, ep, idx = idx is None, Path(ep), idx or index()
     script, tl, f = script_of(ep), read(ep / "timeline.json"), ep / "audio" / "sound_plan.json"
     last = [x for x in (history() if last is None else last) if x["slug"] != ep.name]
     old = read(f) if f.exists() else None
-    tried = [*old.get("tried", []), old["music"]["id"]] if again and old else []
-    kw, cands, errors = key_word(script, tl), [], []
-    for t in shortlist(script, ep.name, last, idx, len(idx["music"]), tried):
-        try:
-            cands.append((t, cut_music(idx["music"][t], tl, script, kw)))
-        except ValueError as e:
-            errors.append(str(e))
-        if len(cands) == 3:
-            break
-    if not cands:
-        raise ValueError("no track of the library fits this film: " + "; ".join(errors[:3]))
-    k, by = 0, "code"
-    if choose is not None and len(cands) > 1:
-        try:
-            m = re.search(r"[1-3]", str(choose(menu([t for t, _ in cands], script, idx))))
-            if m and int(m.group()) <= len(cands):
-                k, by = int(m.group()) - 1, "model"
-        except Exception as e:  # noqa: BLE001 - no answer: the code's first track stands
-            log(f"sound: no choice from the model ({str(e)[:120]}): the first track stands")
-    tid, mp = cands[k]
-    out = {"music": {"id": tid, "what": idx["music"][tid]["what"]}, "others": [t for t, _ in cands if t != tid], "by": by, "work": work, "moods": look.moods(script)}
+    tried = [*old.get("tried", []), *old.get("tracks", [old["music"]["id"]])] if again and old else []
+    mp = moments(tl, script, key_word(script, tl))
+    parts, by, others = scenes(script, tl, tuple(mp["twist_hole"])), "code", []
+    for p in parts:
+        cands, errors, gone = [], [], {q["id"] for q in parts if "id" in q}
+        # Match the final mix gate before offering a track to either chooser.
+        # Prefer the main mood, then continue a fitting cue over a needless cut.
+        moods = p["moods"][:3]
+        ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods)
+        fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
+        # Only fetch a recording if the local library cannot cover this scene.
+        fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
+                                 moods[0] not in idx["music"][t]["moods"], t not in gone))
+        for t in fits:
+            m = idx["music"][t]
+            try:
+                cut = cut_part(m, p, mp)
+            except ValueError as e:
+                errors.append(str(e))
+                continue
+            if "url" in m and cands:
+                break
+            if "url" in m and not usable(m):
+                continue
+            cands.append((t, cut))
+            if len(cands) == 3 or t in gone:
+                break
+        if not cands:
+            detail = "; ".join(errors[:3]) or "no eligible track after noise, availability and rotation checks"
+            raise ValueError(f"no track fits scene {p['lines'][0]} ({', '.join(moods)}): {detail}")
+        k = 0
+        if choose is not None and len(cands) > 1:
+            try:
+                m = re.search(r"[1-3]", str(choose(menu([t for t, _ in cands], script, idx, p))))
+                if m and int(m.group()) <= len(cands):
+                    k, by = int(m.group()) - 1, "model"
+            except Exception as e:  # noqa: BLE001 - no answer: the code's first track stands
+                log(f"sound: no choice from the model ({str(e)[:120]}): the first track stands")
+        t, cut = cands[k]
+        others += [q for q, _ in cands if q != t]
+        p.update(id=t, track=idx["music"][t]["file"], track_moods=idx["music"][t]["moods"], **cut)
+    tid, tracks = parts[0]["id"], list(dict.fromkeys(p["id"] for p in parts))
+    mp |= {"track": parts[0]["track"], "parts": parts}
+    out = {"music": {"id": tid, "what": idx["music"][tid]["what"]}, "tracks": tracks, "others": others, "by": by, "work": work, "moods": parts[0]["moods"],
+           "scenes": [{"lines": p["lines"], "moods": p["moods"], "music": idx["music"][p["id"]]["what"]} for p in parts]}
     if tried:
         out["tried"] = tried
     dump(f, out)
     dump(ep / "audio" / "music_plan.json", dict(mp, id=tid))
-    dump(ep / "audio" / "events.json", resolve(draft_events(script, tl, mp, idx, last, ep.name), tl))
+    ev = draft_events(script, tl, mp, idx, last, ep.name)
+    if own:     # the approvals belong to the real library, not to a list handed in
+        ev = sound_approved.choose(ev, tl, last, idx, SR, rest=WINDOW, starts=starts)
+    dump(ep / "audio" / "events.json", resolve(ev, tl))
     return out
 
 
 def resolve(ev: list[dict], tl: dict) -> list[dict]:
     """"t" (seconds) of every cue from its word and offset, always on the timeline of now."""
-    return [dict(e, t=round(tl["words"][e["i"]]["t0"] + e["dt"], 3)) for e in ev]
+    events = [dict(e, t=round(tl["words"][e["i"]]["t0"] + e["dt"], 3)) for e in ev]
+    for event in events:
+        if "library_id" in event:
+            # Keep history and downstream cue sheets aligned with the actual recording.
+            event["sfx"] = event["library_id"]
+    return events
 
 
 def brief(ep: Path) -> str:
     """The plan in words for the film's maker."""
     p, mp = read(Path(ep) / "audio" / "sound_plan.json"), read(Path(ep) / "audio" / "music_plan.json")
-    return (f"SOUND PLAN (audio/; keep the track): {p['music']['what']}. Its downbeat falls on word {mp['key_word']} ({mp['downbeat_t']} s), it stops under the twist at "
-            f"{mp['twist_hole'][0]}-{mp['twist_hole'][1]} s, its hit lands at {mp['final_hit_t']} s: put the film's events on those three moments. audio/events.json is a draft from the words; correct it against the picture.")
+    each = "; ".join(f"{x['lines'][0]}-{x['lines'][-1]} ({', '.join(x['moods'][:2])}): {x['music']}" for x in p["scenes"])
+    return (f"SOUND PLAN (audio/; keep the tracks, one for each scene's mood): {each}. The first downbeat falls on word {mp['key_word']} ({mp['downbeat_t']} s), the music stops under the twist at "
+            f"{mp['twist_hole'][0]}-{mp['twist_hole'][1]} s, its last hit lands at {mp['final_hit_t']} s: put the film's events on those three moments. audio/events.json is a draft from the words; correct it against the picture.")
 
 
 def ensure(ep: Path, work: str = "claude", choose=None) -> str | None:
@@ -342,21 +516,48 @@ def remember_film(ep: Path) -> None:
 
 
 # ───────────────────────── the mix ─────────────────────────
-def music_bed(mp: dict, n: int, src: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """(the two parts of the track on the film's clock, the gain ride with the hole under the twist)"""
-    bed, (h0, h1), a0, b0 = np.zeros((n, 2)), mp["twist_hole"], mp["music_start"], mp["part_b_from"]
-    place(bed, fade(src[max(0, int(a0 * SR)): int((a0 + h1) * SR)], .01, h1 - h0), max(0.0, -a0))
-    pre = min(.06, b0)
-    place(bed, fade(src[int((b0 - pre) * SR): int((mp["final_hit_track_t"] + 1.3) * SR)], .05, 1.0), h1 - pre)
+def music_bed(mp: dict, n: int, get) -> tuple[np.ndarray, np.ndarray]:
+    """(each scene's track on the film's clock, all at one loudness, the gain ride with the hole under the twist). get(file) -> its samples."""
+    bed, (h0, h1) = np.zeros((n, 2)), mp["twist_hole"]
+    for p in mp["parts"]:
+        src, last = get(p["track"]), p["t1"] > mp["final_hit_t"]
+        pre = 0.0 if p["t0"] == 0 else min(.06, max(0.0, p["from"]))
+        stop = p["hit"] + 1.3 if last else p["from"] + p["t1"] - p["t0"] + (0 if p["t1"] == h1 else .5)
+        x = soften(src[max(0, int((p["from"] - pre) * SR)): int(stop * SR)])
+        x = x * 10 ** ((-20 - lufs(x)) / 20)
+        place(bed, fade(x, .01 if p["t0"] == 0 else .05, 1.0 if last else h1 - h0 if p["t1"] == h1 else .9), p["t0"] - pre + max(0.0, -p["from"]))
     return bed, ride(n, [(0, 0), (h0 - .12, 0), (h0 + .03, -18), (h1 - .08, -18), (h1, 0), (n / SR + 1, 0)])
+
+
+def continuous_ambience(x: np.ndarray, seconds: float, gain_db: float) -> np.ndarray:
+    """Use a continuous stretch of the same recording if the requested cut has a dropout."""
+    cut = x[:int(seconds * SR)]
+    if len(cut) <= 2 * SR:
+        return x
+    reference = loudest(cut, min(3.0, len(cut) / SR / 2))
+    # Measure after the same voice-band EQ as the mix. The cue plays at
+    # gain_db relative to narration, and the final gate still checks the whole bed.
+    quiet = blocks(make_room(x), .4, .1) < 10 ** ((reference - gain_db - 45) / 10)
+    hop = SR // 10
+    count = 1 + (len(cut) - 4 * hop) // hop
+    if ambience_gap(quiet[:count]) <= LIMITS["bed_gap_s"]:
+        return x
+    edges = np.flatnonzero(np.diff(np.r_[False, ~quiet, False]))
+    # Leave 300 ms at the end of each window clear of the following quiet run.
+    start, stop = max(edges.reshape(-1, 2), key=lambda pair: pair[1] - pair[0], default=(0, 0))
+    if (stop - start) * hop <= 2 * SR:
+        return x
+    return x[start * hop:stop * hop]
 
 
 def cue_sound(e: dict, v: dict, base: Path, voice: float) -> tuple[np.ndarray, float]:
     """(the cue at its level against the voice, the seconds from its start to the moment that belongs on the word)"""
-    x, kind = load(base / v["file"]), e["kind"]
+    x, kind = load(have(v, base)), e["kind"]
     if kind == "bed":
         want, f = float(e.get("dur") or len(x) / SR), float(e.get("fade", .4))
         x = x[int(v.get("from", 0) * SR):]
+        if e.get("event", "").startswith("ambience"):
+            x = continuous_ambience(x, want, float(e["db"]))
         while 2 * SR < len(x) < want * SR:          # a short ambience goes round, crossfaded into itself
             k = int(.8 * SR)
             x = np.concatenate([x[:-k], x[-k:] * np.linspace(1, 0, k)[:, None] + x[:k] * np.linspace(0, 1, k)[:, None], x[k:]])
@@ -374,8 +575,38 @@ def peak_at(x: np.ndarray) -> float:
     return int(np.argmax(np.abs(x).max(1))) / SR
 
 
-def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB) -> dict:
-    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked."""
+def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, float, str]:
+    """Return leveled stereo samples, lead time and the identity of the source samples."""
+    if "library_id" not in e:
+        s = idx["sfx"][e["sfx"]]
+        x, lead = cue_sound(e, s, base, voice)
+        return x, lead, s["sha256"]
+
+    from .sound_library import reviewed_audio
+    if not {"verdict", "sample_sha256"} & e.keys():     # a cue of the bot's own choice names the sound only; the approval lies in the registry
+        row = sound_approved.find(e["library_id"])
+        x, digest = sound_approved.audio(row, SR), row["sample_sha256"]
+    else:
+        x, digest = reviewed_audio(e, SR), e["sample_sha256"]
+    if x.ndim == 1:
+        x = np.repeat(x[:, None], 2, axis=1)
+    # The reviewed cut already has its fades. Never trim, loop or stretch after approval.
+    kind = e["kind"]
+    if kind == "bed":
+        if e.get("dur") is not None and round(float(e["dur"]) * SR) != len(x):
+            raise ValueError("Bed duration differs from the reviewed cut")
+        lead, ref = 0., loudest(x, min(3., max(.4, len(x) / SR / 2)))
+    elif kind in ("hit", "whoosh", "riser"):
+        lead = peak_at(x)
+        ref = loudest(x, .1) - 3 if kind == "hit" else loudest(x, .4)
+    else:
+        raise ValueError("Unknown reviewed cue kind")
+    return x * 10 ** ((voice + float(e["db"]) - ref) / 20), lead, digest
+
+
+def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = None, base: Path = LIB, key_lock: bool | None = None) -> dict:
+    """rough = voice and the places' ambience; mid = and every effect; final = and the music. Each one is mastered and checked.
+    key_lock (default KEY_LOCK) works on the final only: without music there is no key."""
     import soundfile as sf
 
     ep, idx = Path(ep), idx or index()
@@ -390,17 +621,25 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     voice = np.zeros((n, 2))
     place(voice, np.repeat(v[:, :1], 2, 1), 0)
     vl, top = lufs(voice), voice_peak(voice)
+    get = lambda f: load(have(next(m for m in idx["music"].values() if m["file"] == f), base))
+    lock, keys, tuned, bed = stage == "final" and (KEY_LOCK if key_lock is None else key_lock), [], [], None
+    if lock:
+        bed, hole = music_bed(mp, n, get)
+        keys = sz_key.keys_of(mp["parts"], bed)
     beds, hits, cues = np.zeros((n, 2)), np.zeros((n, 2)), []
     for e in ev:
         amb = e["event"].startswith("ambience")
         if stage == "rough" and not amb:
             continue
-        s = idx["sfx"][e["sfx"]]
-        x, lead = cue_sound(e, s, base, vl)
+        x, lead, digest = _mix_cue(e, idx, base, vl)
+        if lock and e["kind"] in ("hit", "whoosh") and "library_id" not in e and e["sfx"] != idx.get("signature"):     # an approved cut and the channel's own sound stay as they are
+            x, lead, done = sz_key.tune(x, lead, sz_key.at(keys, e["t"]))
+            if done:
+                tuned.append({"t": e["t"], "sfx": e["sfx"]} | done)
         x = x * min(1.0, .9 * top / max(1e-9, float(np.abs(x).max())))       # no cue over the voice's peaks
         place(beds if amb else hits, x, e["t"] - lead)
         off = peak_at(x) - lead if e["kind"] == "hit" else 0.0
-        cues.append({"t": e["t"], "sfx": e["sfx"], "kind": e["kind"], "event": e["event"], "off_ms": round(off * 1000), "sha": s["sha256"]})
+        cues.append({"t": e["t"], "sfx": e["sfx"], "kind": e["kind"], "event": e["event"], "off_ms": round(off * 1000), "sha": digest})
     beds = make_room(beds)
     h, moved = int(5.5 * SR), 0.0
     if np.abs(hits[:h]).max() > 0:       # the first 5.5 s: the effects layer 5-6 LU under the voice
@@ -409,12 +648,13 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     hits = soft_top(hits, top)
     music = np.zeros((n, 2))
     if stage == "final":
-        bed, hole = music_bed(mp, n, load(base / mp["track"]))
-        g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 2), (5, 2), (6.5, 0), (n / SR + 1, 0)])
+        if bed is None:
+            bed, hole = music_bed(mp, n, get)
+        g = duck(voice, LIMITS["music_duck_db"]) * ride(n, [(0, 1), (5, 1), (6.5, 0), (n / SR + 1, 0)])
         for a, b in quiet_lines(script, tl):
             g = g * ride(n, [(0, 0), (a - .15, 0), (a, -10), (b - .05, -10), (b + .1, 0), (n / SR + 1, 0)])
         bed = make_room(bed) * g[:, None]
-        bed *= 10 ** ((vl - 14 - lufs(bed)) / 20)
+        bed *= 10 ** ((vl - 16 - lufs(bed)) / 20)
         music = bed * hole[:, None]
     end = int((hook_end(script, tl) if hook else n / SR) * SR)
     out = fade((voice + beds + hits + music)[:end], 0, .15 if hook else .02)
@@ -427,6 +667,8 @@ def mix(ep: Path, stage: str = "final", hook: bool = False, idx: dict | None = N
     rep = {"stage": stage, "hook": hook, "vo_sha": hashlib.sha256((ep / "audio" / "vo.wav").read_bytes()).hexdigest()[:16],
            **report(stage, hook, tl, mp, cues, voice, hits + beds, music, out), "hook_sfx_moved_db": round(moved, 1), "cues": cues,
            "not_measured": "whether a sound is the right one for what is seen (read the cue sheet against the picture), and how it feels to a listener"}
+    if lock:
+        rep["key_lock"] = {"scenes": [{"id": p["id"], "key": k and k["name"], "fit": k and k["fit"]} for p, (_, k) in zip(mp["parts"], keys)], "tuned": tuned}
     dump(ep / "audio" / ("mix_report_hook.json" if hook else "mix_report.json"), rep)
     return rep
 
@@ -447,11 +689,7 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
     add("loudness", L["lufs"][0] <= il <= L["lufs"][1], round(il, 2), "-14 LUFS within .5", "run the mix again")
     add("true peak", tp <= L["true_peak"], round(tp, 2), f"<= {L['true_peak']} dBTP", "lower the limiter's ceiling")
     dead = blocks(sfx, .4, .1) < 10 ** ((lufs(vo) - 45) / 10)
-    run = best = 0
-    for d in dead:
-        run = run + 1 if d else 0
-        best = max(best, run)
-    gap = best * .1 + .3 if best else 0.0
+    gap = ambience_gap(dead)
     add("ambience everywhere", any(c["event"].startswith("ambience") for c in cues) and gap <= L["bed_gap_s"], f"longest dead stretch {gap:.1f} s", f"<= {L['bed_gap_s']} s", "add a bed (event \"ambience: ...\") under the dead stretch")
     if stage != "rough":
         mine = [c for c in cues if c["t"] <= dur]
@@ -468,7 +706,13 @@ def report(stage: str, hook: bool, tl: dict, mp: dict, cues: list[dict], voice, 
         add("nothing startles", over <= .5, f"loudest effect {over:+.1f} dB against the voice's peaks", "<= 0 dB", "lower that cue")
     if stage == "final" and not hook:
         u = lufs(vo) - lufs(m)
-        add("music under the voice", L["music_under"][0] <= u <= L["music_under"][1], f"{u:.1f} LU", "13-15 LU", "change the music's level")
+        add("music under the voice", L["music_under"][0] <= u <= L["music_under"][1], f"{u:.1f} LU", "14.5-18 LU", "change the music's level")
+        t, N = texture(m), L["noise"]
+        bad = [k for k, v in t.items() if (v < N[k] if k == "notes" else v > N[k])]
+        add("music is not noise", not bad, ", ".join(f"{k} {v}" for k, v in t.items()), f"hiss <= {N['hiss']:.0f} dB, hum <= {N['hum']}, swell <= {N['swell']:.0f} dB, notes >= {N['notes']} a second", "take another track (plan --again)")
+        odd = [f"{p['lines'][0]}-{p['lines'][-1]} is {'/'.join(p['moods'][:2])}, its track {'/'.join(p['track_moods'])}" for p in mp.get("parts", []) if not set(p["moods"][:3]) & set(p["track_moods"])]
+        add("music fits each scene", bool(mp.get("parts")) and not odd, "; ".join(odd) or "; ".join(f"{p['lines'][0]}-{p['lines'][-1]} {p['moods'][0]}: {p['id']}" for p in mp.get("parts", [])) or "one track, no scenes",
+            "every scene's track carries one of its three strongest moods", "name the scene's mood in lines.json (\"mood\") and plan again")
         mean, low, line = clear_voice(tl, vo, out)
         add("clear voice", mean >= L["clear_voice"][0] and low >= L["clear_voice"][1], f"{mean:.2f}, worst line {line} {low:.2f}", f"ESTOI >= {L['clear_voice'][0]}, every line >= {L['clear_voice'][1]}",
             "lower the cues under that line 3 dB, or the music")
@@ -496,6 +740,16 @@ def clear_voice(tl: dict, voice: np.ndarray, out: np.ndarray) -> tuple[float, fl
             got[ln] = float(stoi(voice[t0:t1].mean(1), out[t0:t1].mean(1), SR, extended=True))
     worst = min(got, key=got.get)
     return float(np.mean(list(got.values()))), got[worst], worst
+
+
+def ambience_gap(dead) -> float:
+    """Duration of the longest quiet run of 400 ms windows at 100 ms hops."""
+    run = best = 0
+    for quiet in dead:
+        run = run + 1 if quiet else 0
+        best = max(best, run)
+    # Count deciseconds before converting to avoid rounding 0.6 above the limit.
+    return (best + 3) / 10 if best else 0.0
 
 
 def hit_offset(x: np.ndarray, t: float, reach: float = .3) -> float | None:
@@ -529,12 +783,29 @@ def words_heard(ep: Path, wav: str = "mix.wav", ear=None) -> tuple[float, str]:
     plain = by_sound if hindi else clean
     same = lambda a, b: difflib.SequenceMatcher(a=a, b=b, autojunk=False).ratio()
     got, n, worst = 0.0, 0, (1.0, "")
+    # Derive coverage from the planned edit. A truncated final must never be
+    # mistaken for an intentional hook, even if the surviving lines are clear.
+    limit = hook_end(script, tl) if Path(wav).name == "mix_hook.wav" else None
+    bounds = spans(tl)
+    windows = []
     for ln in script["lines"]:
-        a, b = spans(tl)[ln["id"]]
-        t0, t1 = max(0.0, tl["words"][a]["t0"] - .15), tl["words"][b]["t1"] + .15
-        if t1 > len(tracks[1]) / SR + .2:
-            break               # the hook's mix ends here
+        lid = ln["id"]
+        if lid not in bounds:
+            return 0.0, f"{lid} missing word times"
+        a, b = bounds[lid]
+        end = tl["words"][b]["t1"]
+        if limit is not None and end > limit:
+            continue
+        for name, track in zip(("voice", "mix"), tracks):
+            if end > len(track) / SR + .001:  # timeline timestamps round to milliseconds
+                return 0.0, f"{lid} truncated {name}"
+        windows.append((ln, max(0.0, tl["words"][a]["t0"] - .15), end + .15))
+    for ln, t0, t1 in windows:
         alone, mixed = ("".join(plain(w[2]) for w in ear(x[int(t0 * SR): int(t1 * SR)], "hi" if hindi else "en")) for x in tracks)
+        # Empty transcripts compare as identical. They provide no evidence of speech.
+        if not alone or not mixed:
+            missing = "voice" if not alone else "mix"
+            return 0.0, f"{ln['id']} empty {missing} transcript"
         text = "".join(map(plain, (ln["text"] if hindi else sz_voice.say_numbers(ln["text"])).split()))
         r = max(same(alone, mixed), min(1.0, same(text, mixed) / max(.01, same(text, alone))))
         size = len(ln["text"])
@@ -571,8 +842,13 @@ def main() -> int:
     if a.hear:
         least = LIMITS["words_heard"]["hi" if script_of(a.episode).get("lang") == "hi" else "en"]        # Whisper's own Hindi spelling wavers more
         r, worst = words_heard(a.episode, "mix_hook.wav" if a.hook else "mix.wav")
+        fix = "music or ambience down 1-2 dB"
+        if "truncated" in worst or "missing word times" in worst:
+            fix = "restore the complete voice, timeline and mix before checking the words"
+        elif "empty" in worst:
+            fix = "check the line for silence and verify the recognizer heard the narration"
         rep["checks"] = [c for c in rep["checks"] if c["check"] != "words heard"] + [
-            {"check": "words heard", "ok": r >= least, "got": f"{r} (worst line {worst})", "want": f">= {least}", "fix": "music or ambience down 1-2 dB"}]
+            {"check": "words heard", "ok": r >= least, "got": f"{r} (worst line {worst})", "want": f">= {least}", "fix": fix}]
         dump(f, rep)
     for c in rep["checks"]:
         print("ok  " if c["ok"] else "FAIL", c["check"], "|", c["got"], "| wants", c["want"])

@@ -10,7 +10,7 @@ the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PAC
 | stage | what must exist | gate | command (from the repo root) |
 |---|---|---|---|
 | story | `design.md`, `lines.json` with `shows` per line, `plant`, `payoff` (and `twist`) | Gate A (with voice) | `python sz/ours/tools/sz_rules.py sz/ws/episodes/<slug> --upto story` |
-| voice | `audio/vo.wav`, `timeline.json` at 230–250 wpm, `audio/transcript_check.json` ≥ 0.99 | Gate A | `… transcribe` then `… --upto voice` |
+| voice | `audio/vo.wav`, `timeline.json` at 230–250 wpm (private English narrator 160–185), `audio/transcript_check.json` ≥ 0.99 | Gate A | `… transcribe` then `… --upto voice` |
 | look | `refs/` style anchor + `REVIEW.md`; without an image tool: `… look-auto` (pack-only route, said honestly) | pack `gate.mjs` | `… --upto look` |
 | animatic | `film.js` with `subjects(t)`, `contacts(t)`, `cuts`, `staging`; built with `lib/staging.js` | staging check, proofs, one camera, framecheck, camcheck, holes, lookcheck, independent checker | `… review --for animatic` then `… --upto animatic` |
 | hook | `out/hook.mp4` in final quality (`render_hook.sh`), `audio/mix_hook.wav` | **Gate B** (+ hook lock stills) | `bash sz/ours/tools/render_hook.sh <slug> <s>`, `… review --for hook`, `… --upto hook` |
@@ -64,7 +64,7 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
 | twist object planted in the first third | `plant` in `lines.json`; `voice` (timing) and `animatic` (on screen) stages |
 | one continuous camera | `same-place-cut` + at most 2 cuts, and only at a change of place or time |
 | framecheck, holes, lookcheck, grid, notes checklist | `animatic` stage runs each; grid + notes go to the independent checker |
-| transcript ≥ 0.99, pace 230–250 wpm | `voice` stage (`transcribe` uses faster-whisper, `sz/ours/requirements-sz.txt`) |
+| transcript ≥ 0.99, pace 230–250 wpm (private English narrator 160–185) | `voice` stage (`transcribe` uses faster-whisper, `sz/ours/requirements-sz.txt`) |
 | music cut to the story | `sound` stage: `music_plan.json` with a real track, downbeat on the key word, hole under the twist, final hit on the last word |
 | Gates A/B/C and the hook-only render first | gate lines by the tool; the full render refuses without Gate B |
 | thumbnail and `UPLOAD.md` | `publish` stage |
@@ -90,7 +90,7 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
 
 - Two separate skills over one gate: `.claude/skills/sz-rules` (English) and `.claude/skills/sz-rules-hi` (Hindi). The
   staging rules (this file, `stagecheck.mjs`, `lib/staging.js`) are shared; the language rules live in `sz_rules.py`
-  profiles chosen by `lines.json` `"lang"`: English = the pack (230–250 wpm, `small.en`); Hindi = the Hindi channel
+  profiles chosen by `lines.json` `"lang"`: English = the pack (230–250 wpm (private English narrator 160–185), `small.en`); Hindi = the Hindi channel
   (Devanagari-only voice, Roman Hinglish captions via a `roman` spelling on every timeline word, 160–185 wpm, multilingual
   Whisper with language `hi`). The bot gets them as text: `pipeline/sz_gate.rules_packet("en" | "hi")`.
 - Next, as the owner planned (not built yet): four skills, Claude-English, Claude-Hindi, free-English, free-Hindi.
@@ -101,3 +101,10 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
   made it, what, where) to a file, and each new video's prompt carries the mistakes found so far. Today's pieces to build on:
   the independent checker (`sz_rules.py review`, blocking vs note findings, raw answers kept), `LESSONS.md`, and
   `rules_packet()` as the place where the mistake list joins the prompt.
+
+
+### Private English voice
+
+On a provisioned machine, normal English episodes and the daily producer share one local Chatterbox actor. Configuration lives outside the checkout under ~/shorts-bot-local/voice/english.json or SHORTS_NARRATOR_PROFILE. The JSON gives absolute paths for python, models, actor, asr_python and whisper, plus the actor file sha256. Keep this trusted local configuration, actor and adjacent takes directory off Git and out of uploads. An explicit stock engine still selects a stock benchmark. Machines without the profile retain their existing engines. A broken configured profile must fail visibly instead of changing narrators.
+
+The director reads style, mood, niche, genre, theme, topic and story text. It respects pauses, twist, payoff, outro and emphasis. A line can supply style (mystery, playful, warm, action, reflective or curious) or beat (hook, build, turn, payoff or outro). The director never rewrites lines. It records the actor ID and each reading in audio/voice.json. The final transcript check is still required. The procedural daily adapter uses the same timing for captions. Confirm cold and cached output in both formats after a model update.
