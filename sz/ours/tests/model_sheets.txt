@@ -1,0 +1,2 @@
+coffee_mill props/coffee_mill 0,1,2,3 .7 check
+counter_scale props/counter_scale 0,1,2,3 .7 check
