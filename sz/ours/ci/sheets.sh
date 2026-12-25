@@ -2,6 +2,7 @@
 # sheets.sh: pictures and checks of our models on a GitHub runner, without touching this checkout's branch or index.
 #   bash sz/ours/ci/sheets.sh <lane> "<name> <page> <stills> <scale> [check]" ["<line 2>" ...]     push, wait, fetch into sz/ws/qc/sheets/<name>/ (about 5 minutes)
 #   a line "door <id> rough|mid" draws that stage of the full-model test there and puts its evidence into sz/ours/models/proof/<id>/door/<stage>/
+#   a line "round <id> <n> [stills]" does one measured round there: proof/<id>/r<n>/, full-size stills and the GLB in sz/ws/qc/ex-models/<id>/
 #   bash sz/ours/ci/sheets.sh <lane> fetch                                                       wait for and fetch the lane's last run again
 # The pushed branch wip/model-sheets-<lane> is origin/main plus the files listed in PUT (as they stand on disk): nothing else of this checkout leaves the PC. Never a force push.
 set -euo pipefail
@@ -13,7 +14,7 @@ if [ "$1" != fetch ]; then
   put sz/ours/ci/model-sheets.yml .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
   for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
   # the full-model test needs its own tools, the director and the library table
-  if printf '%s\n' "$@" | grep -q '^door '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && put "$f" "$f"; done; fi
+  if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && put "$f" "$f"; done; fi
   par=$(git ls-remote origin "refs/heads/$br" | cut -f1); [ -n "$par" ] && git fetch -q origin "$br" || par=$(git rev-parse origin/main)
   sha=$(git commit-tree "$(git write-tree)" -p "$par" -m "Model sheets: $lane
 
@@ -28,4 +29,4 @@ for _ in $(seq 1 20); do id=$(gh run list -R $R -w "Model sheets" -c "$sha" -L 1
 [ -n "$id" ] || { echo "no run found for $sha"; exit 1; }
 for _ in $(seq 1 24); do st=$(gh run view "$id" -R $R --json status,conclusion -q '.status+" "+.conclusion' 2>/dev/null || true); case $st in completed*) break;; esac; sleep 20; done
 case $st in completed*) ;; *) echo "still $st: run 'bash sz/ours/ci/sheets.sh $lane fetch' again"; exit 3;; esac
-t=$T/b; mkdir -p "$t"; gh run download "$id" -R $R -n sheets -D "$t"; cp -r "$t"/. sz/ws/qc/sheets/; for d in "$t"/door_*/; do [ -f "$d/stage/evidence.json" ] || continue; n=$(basename "$d"); n=${n#door_}; s=${n##*_}; i=${n%_*}; q=sz/ours/models/proof/$i; rm -rf "$q/door/$s"; mkdir -p "$q/door"; cp -r "$d/stage" "$q/door/$s"; cp "$d"/{open,walk}.json "$q/"; echo "$i $s: evidence fetched"; done; echo "run $id: $st"; for d in "$t"/*/; do n=$(basename "$d"); echo "sz/ws/qc/sheets/$n/sheet.jpg  $(grep -h 'CHECK: ' "$d"/*.log 2>/dev/null | tr '\n' ' ')"; done
+t=$T/b; mkdir -p "$t"; gh run download "$id" -R $R -n sheets -D "$t"; cp -r "$t"/. sz/ws/qc/sheets/; for d in "$t"/door_*/; do [ -f "$d/stage/evidence.json" ] || continue; n=$(basename "$d"); n=${n#door_}; s=${n##*_}; i=${n%_*}; q=sz/ours/models/proof/$i; rm -rf "$q/door/$s"; mkdir -p "$q/door"; cp -r "$d/stage" "$q/door/$s"; cp "$d"/{open,walk}.json "$q/"; echo "$i $s: evidence fetched"; done; for d in "$t"/round_*/; do [ -f "$d/stage/spec.json" ] || continue; n=$(basename "$d"); n=${n#round_}; s=${n##*_}; i=${n%_*}; q=sz/ours/models/proof/$i; w=sz/ws/qc/ex-models/$i; rm -rf "$q/r$s" "$w/r$s"; mkdir -p "$q" "$w"; cp -r "$d/stage" "$q/r$s"; cp -r "$d/full" "$w/r$s"; cp "$d/full/$i.glb" "$w/$i.glb"; echo "$i r$s: round fetched"; done; echo "run $id: $st"; for d in "$t"/*/; do n=$(basename "$d"); echo "sz/ws/qc/sheets/$n/sheet.jpg  $(grep -h 'CHECK: ' "$d"/*.log 2>/dev/null | tr '\n' ' ')"; done
