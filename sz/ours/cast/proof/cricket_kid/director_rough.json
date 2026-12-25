@@ -1,42 +1,36 @@
 {
  "id": "cricket_kid",
  "stage": "rough",
- "round": 7,
- "sha": "85043a32f1b4f981",
+ "round": 8,
+ "sha": "0e7e737853445a3a",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "8c6be694a949bbb4",
-  "sight": "4067",
+  "film_sha": "75acb124f420d098",
+  "sight": "1088",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. The kid has the pack's round head, thick black outline, stick arms and legs, flat colour areas, mitten fists with a cuff and boot-like shoes, and the same half-lidded smirk. The differences are meant ones: brown skin and blush, black hair, a red cap, a diagonal cloth strap, and dusty cream shoes with brown laces where the pack has teal. One small difference: the back view shows ears, but the pack's back views show none.",
-   "2": "Yes, from all three angles. Front: red cap worn backwards with a black hair tuft through the strap opening, sky-blue tee with orange side panels, red bracelets, white shoes. Side: the brim points backwards, the bat handle with its red grip stands up behind the shoulder, and the orange panel shows. Back: the bat blade with its taped toe sits under a diagonal cloth loop, and the hair is cut to the nape. The navy shorts are only a thin band under the tee. The white side stripe shows only as a faint white line at the side-view hem.",
-   "3": "No tears or floating parts, and nothing crosses the outline. The hair tuft stays inside the cap opening in every view. The bat and loop stay attached to the back in the side and back views. Note: in the lower-row walk frames 2 and 3 (turned toward the camera) the bat and its red grip are hidden behind the body, while frames 1 and 4 show the handle at the left edge. That reads as a turn, not a jump.",
-   "4": "Yes. He is an ordinary kid in street cricket kit, with no caricature, deity look, brand, lettering or emblem. Note: the skin reads medium brown, a little lighter than 'deep skin' in the facts.",
-   "5": "Yes. In the top-row side walk the feet land on the ground line and swap front to back, and the knees bend forward on the lifted leg. The costume, cap, bat and loop stay on the body in all eight frames. The arms swing a little."
+   "1": "He is the same cast as the pack. The head is round with the same heavy-lidded eyes, smirk and blush. The ink outline is the same weight. The limbs are thin black sticks, the colour areas are flat with the same soft shading, and the fists have cuffs like the pack's. The shoes are the same chunky white boot shape as the pack kid's. The skin is deeper and the hair is black, as the facts say. Nothing breaks the family.",
+   "2": "He reads as a boy off to street cricket in all three views. Front: sky-blue tee with orange edge panels, navy shorts, a red cap worn back to front with hair poking out of the strap opening, a white sling strap across the chest, and the red bracelet cuffs. Side: the bat sits upright on his back, with a red grip, a taped handle and a taped toe, and the orange side panel shows. Back: the cap peak sits at the nape and the bat blade is clear under the cloth loop. The white side stripe on the shorts is thin and only visible in profile.",
+   "3": "No view has a tear or a floating part. The bat stays on the back in every view and in the walk. The cap and hair keep the same shape from front, side and back. The sling strap stays on the body. The back and 3/4-back views show the blade overlapping the torso outline cleanly.",
+   "4": "He is respectful. He is an ordinary kid of today with no caricature, deity look, brand or real emblem. The only lettering-like thing is the small dust scuff marks on the shorts, which look a little like a scribbled 'ih'. That is a note, not a fault.",
+   "5": "All eight walk frames hold up. The feet land flat and are planted on the ground line. The knees bend forward on the lifted leg. The cap, bat, strap and shorts stay on the body in every frame. The near arm is drawn over the torso in some frames, which is the same as the pack's side views."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "back view",
-    "what": "The kid's ears show in the back view, but the pack cast shows no ears in any view.",
-    "fix": "Optional: hide the ears behind the hair to match the pack."
+    "time": "front and side views, shorts",
+    "what": "The dust scuff marks on the shorts look a bit like a scribbled letter pair.",
+    "fix": "Optional: make them plain dabs or flecks so they can't read as lettering."
    },
    {
     "severity": "note",
-    "time": "walk frames 6-7 (lower row, 2nd and 3rd)",
-    "what": "The bat handle and red grip are hidden when the body turns toward the camera. Frames 1 and 4 show them.",
-    "fix": "Optional: let a little of the handle show above the shoulder in these frames."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The skin tone is a medium brown. The white side stripe on the shorts is barely visible, because the tee hides most of the shorts.",
-    "fix": "Optional: go a shade deeper on the skin, and lengthen the shorts a little or brighten the stripe."
+    "time": "side view",
+    "what": "The bat handle only reaches shoulder height. It could stick up a little higher to read more clearly as a bat on his back. The facts do not specify this.",
+    "fix": "Optional: raise the grip about 10 % if the builder wants it stronger."
    }
   ],
   "fixes": []
@@ -92,6 +86,12 @@
   {
    "round": 6,
    "sha": "04456551c75db9d1",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 7,
+   "sha": "85043a32f1b4f981",
    "verdict": "pass",
    "fixes": []
   }

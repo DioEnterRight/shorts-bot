@@ -1,97 +1,37 @@
 {
  "id": "cricket_kid",
  "stage": "final",
- "round": 2,
- "sha": "7fd5f010b2882764",
- "verdict": "fix",
+ "round": 3,
+ "sha": "f00a352b6e48e78c",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Translucent band and broken outline on the chin",
-   "where": "final_scene.jpg frame 3",
-   "fix": "Correct the head and torso overlap and draw order so the chin is solid and fully outlined."
-  },
-  {
-   "kind": "judge",
-   "what": "Legs and shoes missing or detached in the scene view",
-   "where": "final_scene.jpg frames 1-2",
-   "fix": "Draw the legs so they join hips to shoes, with the feet on the floor."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
-   "where": "final_scene frame 3",
-   "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
-   "where": "final_scene frames 1-2",
-   "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "a4288550ed8b061d",
-  "sight": "7349",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "d2bc6c2da9d6594d",
+  "sight": "2602",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Line, colour and charm match the pack: same thick outline, same sleepy-eyed face, and the red cap with hair through the strap opening is a strong trait. Weaker points: (a) the navy shorts show as a thin sliver at the hem of the torso, and the white side stripe can't be seen on any angle. (b) The bat reads clearly from the side and back, but from the front it shows only as a strap. (c) In the scene frames the legs and shoes are weaker than the pack's: the shoes look like loose white blobs and the dust on them can't be seen. (d) The wrist bracelet is tiny, but it does read as red.",
-   "2": "Mostly yes. At phone size the red back-to-front cap, the hair tuft, the blue tee with orange panels and the diagonal strap all read in half a second. The brim and tuft combination takes a moment longer. The shorts and shoes do not read.",
-   "3": "Yes, two faults. (1) In the scene frames the shoes float. In the first two frames a white shoe sits beside or behind the milk can, with no visible leg between the torso hem and the shoe (a gap of about 80 px at full size). The legs seem to be missing or hidden. (2) In the third scene frame, a darker horizontal band crosses the lower face and chin where the head meets the torso. It looks like a translucent overlap or a neck seam showing through the face, and the chin outline looks broken there. The side-by-side sheet is clean."
+   "1": "Our kid holds up next to the pack cast. The line weight, heavy-lidded eyes, blush, glossy cap gradient and bracelet cuffs all match the pack's look. Nothing is clearly weaker. The one small gap is the shorts. They are a thin strip under the tee, and the white side stripe from the facts can't be seen. The pack figures have just as little lower-body detail, so this is a note and not a fix.",
+   "2": "Yes. At phone size the red back-to-front cap with the black hair tuft at its strap opening, the dark face and the blue and orange tee read at once. The bat with its red grip shows at the shoulder in the 3/4 and profile views. A viewer would call him a street-cricket kid in half a second.",
+   "3": "I found no render fault. The mid-step frame has soft shoes and leg only, which is allowed. I saw no hole, no background showing through the body, no edge tear and no wrong overlap. The torso, cap, hair tuft and bat strap stay solid in every view. The brown boxes hide the lower legs in two scene frames, but they sit in front of the figure and the overlap is correct."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "final_scene frames 1-2",
-    "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
-    "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
-   },
-   {
-    "severity": "blocking",
-    "time": "final_scene frame 3",
-    "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
-    "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The kid carries a key ring. The facts do not list it (the facts do not mention keys). The hand rests on the ring and the ring hangs from the fist with no gap or clipping.",
+    "fix": "None needed. If the ring is a scene prop, fine. If it is not meant to be there, drop it."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The navy shorts and white side stripe, named in the facts, are nearly invisible. The torso hem hides them.",
-    "fix": "If cheap, lengthen the shorts a little or show the stripe at the hem."
-   },
-   {
-    "severity": "note",
-    "time": "front view",
-    "what": "The bat can't be seen from the front, only its strap. It is visible from the side and back.",
-    "fix": "None needed. Optionally let the bat handle show above the shoulder."
+    "time": "front/back views",
+    "what": "The shorts are mostly hidden and the white side stripe is not readable. In the front view the orange side panels show as a thin sliver at one edge, and in the 3/4 view they look like a centre panel.",
+    "fix": "Optional: make the stripe and the orange panels a little more visible. The model is not blocked on either."
    }
   ],
-  "fixes": [
-   {
-    "what": "Legs and shoes missing or detached in the scene view",
-    "where": "final_scene.jpg frames 1-2",
-    "fix": "Draw the legs so they join hips to shoes, with the feet on the floor."
-   },
-   {
-    "what": "Translucent band and broken outline on the chin",
-    "where": "final_scene.jpg frame 3",
-    "fix": "Correct the head and torso overlap and draw order so the chin is solid and fully outlined."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
-    "where": "final_scene frames 1-2",
-    "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
-    "where": "final_scene frame 3",
-    "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -107,6 +47,17 @@
    "fixes": [
     "The bat looks like a bottle from the side",
     "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under "
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "7fd5f010b2882764",
+   "verdict": "fix",
+   "fixes": [
+    "Translucent band and broken outline on the chin",
+    "Legs and shoes missing or detached in the scene view",
+    "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
+    "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air."
    ]
   }
  ]
