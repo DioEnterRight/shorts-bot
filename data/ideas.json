@@ -5097,6 +5097,204 @@
       "video_id": "20261224-081507-en-e-f-hutton-check-kiting",
       "status": "produced",
       "created": "2026-12-24T10:46+05:30"
+    },
+    {
+      "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
+      "question": "How did one patent clerk's kitchen experiment get rejected by company after company before it changed every office?",
+      "hook": "Every company he showed it to told him no.",
+      "angle": "Counting the rejections one by one, with a rule: the idea doesn't fail when people say no, it fails when you stop.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-130342-en-chester-carlson-and-the-phot",
+      "status": "produced",
+      "created": "2026-12-24T16:03+05:30"
+    },
+    {
+      "canonical_en": "Why do banks put the 'void' trick and cancelled checks, and how check numbers prove who paid?",
+      "question": "Why did cashing a check leave behind a cancelled copy?",
+      "hook": "A cancelled check is a receipt nobody told you about.",
+      "angle": "A 1930s shopkeeper disputes a bill, and the stamped, returned check settles it. It explains endorsement and clearing in one physical journey.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "what_if",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-160554-en-the-cancelled-check-receipt",
+      "status": "produced",
+      "created": "2026-12-24T18:39+05:30"
+    },
+    {
+      "canonical_en": "How did George Hull's fake 'petrified giant' in 1869 fool thousands, and how did he win a lawsuit about his own fake being copied?",
+      "question": "How did a man sue a showman for copying his fake giant?",
+      "hook": "A man buried a fake giant, then sued someone for faking it.",
+      "angle": "Focuses on the courtroom twist, where the judge says the plaintiff must prove HIS giant is real. Most tellings stop at the hoax.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "cold_open_rewind",
+        "hook": "paradox_fact",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-184204-en-the-cardiff-giant-lawsuit",
+      "status": "produced",
+      "created": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did A.P. Giannini save his bank's money in the 1906 San Francisco earthquake and fire by hauling it out under crates of oranges?",
+      "question": "How did a banker move a city's money past the fire?",
+      "hook": "While San Francisco burned, a banker hid the gold under oranges.",
+      "angle": "Told through the rival bankers who waited for their vaults to cool, while he opened a desk on a wharf.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "laughed_at_then_right",
+        "hook": "result_first",
+        "tone": "suspense",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261224-210536-en-a-p-giannini-and-the-orange",
+      "status": "produced",
+      "created": "2026-12-24T22:09+05:30"
+    },
+    {
+      "canonical_en": "Why do banks keep 'bait money' with recorded serial numbers at every teller window?",
+      "question": "What is bait money at a bank?",
+      "hook": "Every teller has money in the drawer that is a trap.",
+      "angle": "Follow one bundle of bills with recorded serial numbers: robber grabs it, spends it at a diner, and the paper trail leads straight back to him. Add the dye pack, which sits dormant until the thief leaves and then stains the cash red. Documented: federally insured banks must keep bait money at each teller position. I did not find a source for the dye pack's inventor, so the video will skip it.",
+      "variants": {
+        "perspective": "the_insider",
+        "structure": "why_mechanism",
+        "hook": "quote_open",
+        "tone": "dark_funny",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261224-221140-en-bait-money-at-a-bank",
+      "status": "produced",
+      "created": "2026-12-25T00:33+05:30"
+    },
+    {
+      "canonical_en": "Why does a shopkeeper who accepts a debased coin end up losing money when it is passed on?",
+      "question": "Who loses when a bad coin is passed along?",
+      "hook": "A fake coin loses money for whoever holds it last.",
+      "angle": "A hot-potato story: a light coin passes from a customer to a baker to a butcher to a tailor, each swapping it for goods. The last person stuck holding it eats the loss. It ties into Gresham's law, but shows the human game. The video would frame it as an illustrative everyman tale, not a documented person.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "two_timelines",
+        "hook": "impossible_object",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-003508-en-the-coin-nobody-wanted-to-be",
+      "status": "produced",
+      "created": "2026-12-25T01:47+05:30"
+    },
+    {
+      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
+      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
+      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
+      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261225-014954-hi-exam-kit-table-outside-board",
+      "status": "produced",
+      "created": "2026-12-25T03:21+05:30"
+    },
+    {
+      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
+      "question": "Why would anyone in 1900 send money to a stranger by mail?",
+      "hook": "Imagine you mail cash to a stranger you've never met.",
+      "angle": "A farmer in the 1890s fears mail-order catalogs are full of swindlers. The catalog's money-back guarantee is the trust mechanism. Documented: Sears is credited with its unconditional guarantee, and Montgomery Ward had a similar pledge in the 1870s. The video avoids claiming anything about return fraud, since I found no source on it.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-032430-en-sears-money-back-guarantee",
+      "status": "produced",
+      "created": "2026-12-25T05:37+05:30"
+    },
+    {
+      "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",
+      "question": "What three details stop people from cheating money?",
+      "hook": "Three tiny details in your wallet stop thieves.",
+      "angle": "A list of three anti-cheat tricks, each shown as a thief's failed attempt: ridged coin edges (anti-clipping), bait-money serial numbers, and dye packs. All three are documented from the searches. Sticks to the facts I verified and avoids unverified origin dates.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "countdown_tease",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-054201-en-three-tricks-that-keep-money",
+      "status": "produced",
+      "created": "2026-12-25T08:30+05:30"
+    },
+    {
+      "canonical_en": "Why does paper money not feel like paper (it is cotton and linen), and how does that stop it falling apart and being forged?",
+      "question": "Why does your money survive a trip through the wash?",
+      "hook": "Your dollar bill has never been paper.",
+      "angle": "We follow a bill through a washing machine and a pocket. We show a cotton paper bill and a plain paper copy in a fold test.",
+      "variants": {
+        "perspective": "follow_the_money",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-083231-en-why-money-isn-t-made-of-pape",
+      "status": "produced",
+      "created": "2026-12-25T11:07+05:30"
+    },
+    {
+      "canonical_en": "Why is the US dime smaller than the nickel even though it is worth more?",
+      "question": "Why is a ten-cent coin smaller than a five-cent coin?",
+      "hook": "The ten-cent coin is smaller than the five-cent coin.",
+      "angle": "The 'coin was its metal' idea, shown by a shopkeeper weighing coins on a scale. It ends on the 1965 switch to copper-nickel.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-125533-en-why-the-dime-is-smaller-than",
+      "status": "produced",
+      "created": "2026-12-25T16:02+05:30"
     }
   ],
   "backlog": [
@@ -5986,73 +6184,6 @@
       "added": "2026-12-18T09:05+05:30"
     },
     {
-      "canonical_en": "A 19-year-old runs an exam-kit table outside board exam centres, netting ₹21,000 in 28 days (R2)",
-      "title": "Exam Table Wala ✏️",
-      "question": "परीक्षा सेंटर के बाहर बच्चे आख़िरी मिनट में क्या ढूँढते हैं?",
-      "hook": "इस लड़के ने एक टेबल से 28 दिन में ₹21,000 कमा लिए!",
-      "angle": "Boards require a transparent pouch and a black pen; kids forget them, so one ₹60 kit sells itself in the last ten minutes.",
-      "why_care": "Every student remembers the pen panic.",
-      "payoff": "एक पेन भूलने की घबराहट, ₹21,000 की कमाई।",
-      "visual_moments": [
-        "Panicked kids at the gate",
-        "Kit being handed over the table",
-        "Table packed up at the bell"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Galat Time Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 700,
-            "unit": "kit",
-            "unit_price": 60,
-            "amount": 42000,
-            "seller": "hero",
-            "buyer": "board exam students"
-          },
-          {
-            "kind": "cost",
-            "amount": 17500,
-            "why": "700 kits at ₹25 of pen, pouch, pencil"
-          },
-          {
-            "kind": "cost",
-            "amount": 3500,
-            "why": "helper"
-          }
-        ],
-        "net": 21000,
-        "context": [
-          {
-            "amount": 25,
-            "why": "cost of one kit"
-          }
-        ]
-      },
-      "research_basis": "evergreen; boards Feb–Mar",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
-    },
-    {
       "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
       "title": "Matar Chilka Wala 🫛",
       "question": "मटर के छिलकों का कौन ख़रीदार है?",
@@ -6268,78 +6399,226 @@
       "added": "2026-12-22T03:42+05:30"
     },
     {
-      "canonical_en": "Chester Carlson invented the photocopier in 1938 but was turned down by dozens of companies for years",
-      "title": "Twenty Companies Said No to Copies",
-      "question": "How did one patent clerk's kitchen experiment get rejected by company after company before it changed every office?",
-      "hook": "Every company he showed it to told him no.",
-      "angle": "Counting the rejections one by one, with a rule: the idea doesn't fail when people say no, it fails when you stop.",
-      "why_care": "A habit lesson told as a story of persistence, where the doubters' own offices later depended on his machine.",
-      "payoff": "Today you copy a page without a second thought, and the word 'no' sits in a drawer somewhere.",
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "title": "The Fence That Cowboys Laughed At",
+      "question": "Could a thin wire really stop a wild longhorn?",
+      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
+      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
+      "why_care": "A small product changed who owned the land.",
+      "payoff": "They bet it would not hold one steer. By winter he had orders for every pen.",
       "visual_moments": [
-        "A man in a cramped kitchen workshop pressing a glass slide with 'Astoria 10-22-38' on it",
-        "A stack of rejection letters growing taller than he is",
-        "A busy office with machines humming and executives lining up to use one"
+        "A longhorn charges the wire pen in a plaza",
+        "Crowd leans in while a cow backs away",
+        "Orders pile up on a salesman's desk"
+      ],
+      "fact_status": "disputed",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Right",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "research_basis": "evergreen; the San Antonio demo is a popular tale and the details vary. Tell it as 'the story goes'.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "title": "The Woman Who Invented the Wiper",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
+      "payoff": "They said it would distract drivers. Now it is on every car.",
+      "visual_moments": [
+        "A streetcar driver wipes the glass by hand in sleet",
+        "A woman works the lever on a model",
+        "A row of cars with wipers in the rain"
       ],
       "fact_status": "documented",
-      "category": "self_improvement",
+      "category": "business",
       "format": "story",
       "series": "Laughed At, Then Right",
       "hook_type": "story",
       "variants": {
         "perspective": "narrator_tale",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "bittersweet",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
         "ending": "ironic_twist"
       },
-      "research_basis": "evergreen: Carlson's 1938 Astoria demo and the long rejections (often cited as 20+ companies) are documented; the exact number is approximate, so say 'dozens'.",
+      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "title": "The Machine Nobody Could Afford",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "why_care": "It explains the roots of 'pay a little each month'.",
+      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
+      "visual_moments": [
+        "A family stares at a machine in a shop window",
+        "A clerk hands over a machine for a small coin down",
+        "Rows of identical machines in a hall"
+      ],
+      "fact_status": "documented",
+      "category": "money_explained",
+      "format": "story",
+      "series": "Why It Works",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
       "scores": {
         "curiosity": 7,
         "originality": 6,
         "visual": 7,
-        "clarity": 8,
-        "twist": 6
+        "clarity": 9,
+        "twist": 7
       },
       "language": "en",
       "theme": "story",
-      "added": "2026-12-22T22:06+05:30"
+      "added": "2026-12-24T21:03+05:30"
     },
     {
-      "canonical_en": "Why do banks put the 'void' trick and cancelled checks, and how check numbers prove who paid?",
-      "title": "The Receipt Hiding in a Check",
-      "question": "Why did cashing a check leave behind a cancelled copy?",
-      "hook": "A cancelled check is a receipt nobody told you about.",
-      "angle": "A 1930s shopkeeper disputes a bill, and the stamped, returned check settles it. It explains endorsement and clearing in one physical journey.",
-      "why_care": "Reveals the hidden paper trail behind everyday payments.",
-      "payoff": "His signature on the back won the argument.",
+      "canonical_en": "Why do UPS drivers avoid left turns, and how much does it save?",
+      "title": "The Delivery Company That Fears Left Turns",
+      "question": "Why do delivery trucks plan routes around never turning left?",
+      "hook": "A delivery company told its drivers to stop turning left.",
+      "angle": "A single truck at a busy corner, with the idle clock ticking while it waits to cross traffic. The rule is shown as a tiny route map.",
+      "why_care": "A small rule that sounds silly saved real fuel. It is a good example of how tiny habits scale.",
+      "payoff": "One truck waiting is nothing, but a hundred thousand of them waiting is a fuel tank you can see from space.",
       "visual_moments": [
-        "Check stamped PAID and stacked in a box",
-        "Shopkeeper and customer arguing over a bill",
-        "The check turned over to show an endorsement"
+        "A truck idling at a left-turn light as a fuel gauge drops",
+        "A route map drawn as a loop of only right turns",
+        "A fleet of trucks all turning right in a line"
       ],
       "fact_status": "documented",
-      "category": "money_explained",
+      "category": "business",
       "format": "explainer",
-      "series": "Why Money Does Weird Things",
+      "series": "One Rule That Made Millions",
       "hook_type": "story",
       "variants": {
-        "perspective": "the_crowd",
-        "structure": "what_if",
+        "perspective": "the_founder",
+        "structure": "the_loophole",
         "hook": "strange_action",
-        "tone": "cozy_clever",
-        "ending": "callback"
+        "tone": "wonder",
+        "ending": "still_today"
       },
-      "research_basis": "evergreen (general banking practice; the 'receipt' framing is simplified, so verify details)",
+      "research_basis": "evergreen: UPS has publicly described its route-planning that avoids left turns, with large reported fuel savings (often cited as millions of gallons). Exact totals vary by source, so use soft numbers. No fresh search.",
       "scores": {
-        "curiosity": 5,
+        "curiosity": 8,
         "originality": 6,
-        "visual": 6,
-        "clarity": 8,
-        "twist": 5
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
       },
       "language": "en",
       "theme": "explainer",
-      "added": "2026-12-24T10:46+05:30"
+      "added": "2026-12-25T16:02+05:30"
+    },
+    {
+      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
+      "title": "The Bread Maker Nobody Was Meant to Buy",
+      "question": "Why would a store add an overpriced product it did not expect to sell?",
+      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
+      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
+      "why_care": "You can spot it in every menu and shop you walk into.",
+      "payoff": "The expensive bread maker never needed to sell, because it already did its job.",
+      "visual_moments": [
+        "Two boxes on a shelf, then a third giant one appears and the first looks small",
+        "A price tag climbing beside a shopper's thought bubble",
+        "A cash register ringing for the cheaper box"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Tricks in the Aisle",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: the case was widely reported (the Williams-Sonoma bread maker anecdote, and Dan Ariely's decoy-pricing work). Treat as a commonly cited case study, not a lab result. No fresh search.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
+      "title": "Why Found Money Burns a Hole",
+      "question": "Why do we spend money we find more easily than money we earned?",
+      "hook": "If you find twenty dollars, you'll probably waste it.",
+      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
+      "why_care": "It explains a spending habit everyone has and is easy to catch in yourself.",
+      "payoff": "The twenty was the same, but the story you told about it wasn't.",
+      "visual_moments": [
+        "A bill on a 1930s sidewalk, then a worker handing over a pay envelope",
+        "Two wallets, one with a locked clasp and one open",
+        "A split screen showing the same bill spent two ways"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "versus",
+      "series": "Why We Do That With Money",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "research_basis": "evergreen: Thaler and Johnson (1990) on the 'house money' effect and mental accounting. Replications show it is real but varies. No fresh search.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-25T16:02+05:30"
     }
   ]
 }
