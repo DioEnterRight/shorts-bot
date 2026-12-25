@@ -7,6 +7,9 @@ Asked "is ours as good as these references?", the judge said no to everything, t
   passes = no picture of the model is under FLOOR          (one weak side is what a viewer sees; the references only keep the judge's scale steady)
 FLOOR comes from Opus on 24 Dec (score_s3_opus.json): every pack picture 2.83 or more, and each model of ours that must fail has a picture at 2.2 or less. Sonnet could not
 tell the clock from the pack (score_s2.json), so this judge is Opus. "life" counts only for a place: a prop alone on a stage has none. Small sample: see JUDGE.md.
+
+HOW FAR TO TRUST IT (hard set, 25 Dec, judge/hard/RESULT.md): an adviser, not a gate. It refused 9 of 26 good models (plain things: a hoist, a notice board, a stove, paper)
+and passed 1 of 7 rejected ones (the park bench). Two clearer wordings gained nothing; known bad pictures beside it moved good and bad up alike. None was kept.
 """
 
 from __future__ import annotations
