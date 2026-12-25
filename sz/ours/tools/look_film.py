@@ -1,0 +1,198 @@
+"""The look film: one proven action filmed by a LOOK PLAN, and the proof of every option of the look library (1f4).
+
+  python sz/ours/tools/look_film.py prove [axis[:option] ...]   every option (or the named ones) on the base look, with stagecheck --strict (the hand and
+                                                                staging rules of free work); writes sz/ws/qc/look-film/proof.json
+  python sz/ours/tools/look_film.py frames [light ...]         the look frame (style anchor) of every light, checked with the pack's lookcheck
+  python sz/ours/tools/look_film.py record                      the passes go into look_library.json as each option's `worked` run, then LOOK_LIBRARY.md is written
+  python sz/ours/tools/look_film.py run <slug> camera=arc_left light=lantern_night ... [--still=1,4,7] [--nocheck]   one combination
+
+Run from anywhere; needs sz/ws (bash sz/ours/setup_ws.sh). An option that fails is not in the library: fix its numbers or take it out.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
+LIB = OURS / "look_library.json"
+FILM = OURS / "tests" / "look_film" / "film.js"
+BASE = {"camera": "arc_right", "framing": "high_view", "light": "day_kitchen", "motion": "calm_sure", "pacing": "steady"}
+WPM = 245
+LINES = [("l1", "The porter lifted the hand lamp off the crate.", ["hero", "hand lamp"]), ("l2", "He passed it to the fireman beside him.", ["fireman", "hand lamp"]),
+         ("l3", "The fireman stood it on the second crate.", ["crate 2", "hand lamp"]), ("l4", "Nobody had looked inside the hand lamp.", ["hand lamp", "fireman"])]
+
+
+def timeline(lines: list, lead: float = .25, tail: float = .45, wpm: float = WPM) -> dict:
+    """An estimated word timeline (picture only): one slot per word, a breath between the lines."""
+    step, t, words = 60 / wpm, lead, []
+    for lid, text, *_ in lines:
+        for w in text.split():
+            words.append({"i": len(words), "w": w, "t0": round(t, 3), "t1": round(t + step * .9, 3), "line": lid})
+            t += step
+        t += .12
+    end = words[-1]["t1"]
+    return {"dur": round(end, 3), "film_dur": round(end + tail, 2), "estimated": True, "lines": [{"id": i, "text": x} for i, x, *_ in lines], "words": words}
+
+
+def resolve(look: dict) -> dict:
+    """{axis: option id} -> the plan the film reads (the library's own numbers)."""
+    lib = json.loads(LIB.read_text(encoding="utf-8"))
+    return {ax: {"id": look[ax], "what": lib[ax][look[ax]]["what"], "p": lib[ax][look[ax]]["p"]} for ax in lib["axes"]}
+
+
+MODULES = ["sets/kitchen.js", "sets/fort_office.js", "sets/lab.js", "sets/barn.js", "sets/winter_farm.js", "sets/factory_yard.js", "sets/harbour.js", "sets/sea.js", "sets/desert_cave.js", "sets/desert_flora.js",
+           "sets/desert_cave_layout.js", "sets/lab_kit.js", "sets/town_kit.js", "sets/town_square_demo.js", "props/guard_post.js"]
+
+
+def setup(slug: str, look: dict, scene: dict | None = None, lines: list | None = None, meta: dict | None = None) -> Path:
+    """episodes/<slug> with the look film, its lines, timeline, scene and plan."""
+    ep, lines = WS / "episodes" / slug, lines or LINES
+    if not (ep / "main.js").exists():
+        subprocess.run(["node", "tools/new-episode.mjs", slug, "--with", ",".join(MODULES)], cwd=WS, check=True, capture_output=True)
+    subprocess.run(["node", "../ours/tools/add-ours.mjs", slug, "--force"], cwd=WS, check=True, capture_output=True)
+    shutil.copy(FILM, ep / "film.js")
+    (ep / "look").mkdir(exist_ok=True)
+    w = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    w(ep / "look" / "plan.json", resolve(look))
+    w(ep / "scene.json", scene or {"cast": ["hero", "fireman"], "prop": "lamp", "mirror": False})
+    w(ep / "timeline.json", timeline(lines))
+    name = {"lamp": "hand lamp", "cashbox": "cash box"}.get((scene or {}).get("prop", "lamp"), (scene or {}).get("prop", "lamp"))
+    w(ep / "lines.json", {"lines": [{"id": i, "text": t, "shows": s} for i, t, s in lines], "plant": {"line": "l1", "object": name}, "payoff": {"line": lines[-1][0], "object": name}, "models": [], **(meta or {})})
+    return ep
+
+
+def check(slug: str, scale: str = ".25") -> dict:
+    """stagecheck --strict on the film -> {ok, findings, secs}."""
+    qc, t = WS / "qc" / slug, time.time()
+    qc.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["node", "../ours/tools/stagecheck.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--strict", "--json", f"qc/{slug}/stagecheck.json"],
+                       check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = r.stdout + r.stderr
+    (qc / "stagecheck.log").write_text(out, encoding="utf-8")
+    fails = re.findall(r"^FAIL (.*)$", out, re.MULTILINE)
+    fails = fails or ([] if r.returncode == 0 and "STAGECHECK: pass" in out else [out.strip()[-300:]])
+    for cmd, bad in ((["tools/framecheck.mjs", f"episodes/{slug}/index.html"], "a frame is badly framed"), (["tools/render.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--camcheck", "--strict"], "frame barely changes")):
+        r = subprocess.run(["node", *cmd], check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")   # the two camera checks of the animatic stage
+        out = r.stdout + r.stderr
+        hit = next((x for x in out.splitlines() if "barely changes" in x), None)
+        if r.returncode or hit:
+            fails.append(f"{cmd[0].split('/')[1]}{' camcheck' if '--camcheck' in cmd else ''}: {(hit or out.strip().splitlines()[-1] if out.strip() else bad)[:230]}")
+    return {"ok": not fails, "findings": fails, "secs": round(time.time() - t)}
+
+
+def stills(slug: str, times: str, scale: str = ".5", sub: str = "look") -> None:
+    subprocess.run(["node", "tools/render.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--stills", times, "--dir", f"qc/{slug}/{sub}"], cwd=WS, check=True, capture_output=True)
+
+
+def prove(names: list[str]) -> int:
+    lib = json.loads(LIB.read_text(encoding="utf-8"))
+    todo = [(ax, o) for ax in lib["axes"] for o in lib[ax] if not names or ax in names or f"{ax}:{o}" in names]
+    pf = WS / "qc" / "look-film" / "proof.json"
+    pf.parent.mkdir(parents=True, exist_ok=True)
+    proof, bad = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}, 0
+    for ax, o in todo:
+        look = dict(BASE, **{ax: o})
+        if o in ("long_lens", "low_hero"):
+            look["light"] = "country_day"          # the library's "never": these two are outdoor framings
+        if o.startswith("crane"):
+            look["framing"] = "eye_normal"         # a crane starts or ends at the eyes
+        setup("look-film", look)
+        r = check("look-film")
+        proof[f"{ax}:{o}"] = {"look": look, **r}
+        pf.write_text(json.dumps(proof, indent=1), encoding="utf-8")
+        bad += not r["ok"]
+        print("ok  " if r["ok"] else "FAIL", f"{ax}:{o}", f"{r['secs']}s", *[x[:170] for x in r["findings"][:4]], sep=" | ", flush=True)
+    return 1 if bad else 0
+
+
+def frames(names: list[str]) -> int:
+    """One clean look frame per light (sz/ours/look_frames/<light>.jpg): the style anchor of every film planned in that light. Each set of stills must pass the pack's lookcheck."""
+    lib, bad = json.loads(LIB.read_text(encoding="utf-8")), 0
+    (OURS / "look_frames").mkdir(exist_ok=True)
+    for light in names or lib["light"]:
+        setup("look-film", dict(BASE, light=light))
+        out = WS / "qc" / "look-film" / "frame"
+        shutil.rmtree(out, ignore_errors=True)
+        stills("look-film", "1.3,3.5,6.2,8.4", "1&nocap=1", "frame")
+        st = [f"qc/look-film/frame/{p.name}" for p in sorted(out.glob("t*.jpg"))]
+        r = subprocess.run(["node", "tools/lookcheck.mjs", *st], check=False, cwd=WS, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        print("ok  " if r.returncode == 0 else "FAIL", light, next((x for x in r.stdout.splitlines() if x.startswith("MEAN")), ""), flush=True)
+        bad += r.returncode != 0
+        if r.returncode == 0:
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(WS / st[1]), "-vf", "scale=540:-2", "-q:v", "4", str(OURS / "look_frames" / f"{light}.jpg")], check=True)
+    return 1 if bad else 0
+
+
+def record() -> int:
+    """proof.json -> the library's `worked` runs (the worked example of every option) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
+    lib, proof = json.loads(LIB.read_text(encoding="utf-8")), json.loads((WS / "qc" / "look-film" / "proof.json").read_text(encoding="utf-8"))
+    bad = [f"{ax}:{o}" for ax in lib["axes"] for o in lib[ax] if not proof.get(f"{ax}:{o}", {}).get("ok")]
+    if bad:
+        print("not proven:", ", ".join(bad))
+        return 1
+    for ax in lib["axes"]:
+        for o, v in lib[ax].items():
+            look = proof[f"{ax}:{o}"]["look"]
+            v["worked"] = {"look": look, "stagecheck": "pass --strict", "run": "python sz/ours/tools/look_film.py run look-demo " + " ".join(f"{k}={x}" for k, x in look.items() if x != BASE[k])}
+    LIB.write_text(json.dumps(lib, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (OURS / "LOOK_LIBRARY.md").write_text(markdown(lib), encoding="utf-8")
+    print(f"{sum(len(lib[ax]) for ax in lib['axes'])} options recorded")
+    return 0
+
+
+def markdown(lib: dict) -> str:
+    out = ["# LOOK LIBRARY: every film gets its own look", "", "<!-- written by sz/ours/tools/look_film.py record from look_library.json; do not edit by hand -->", "",
+           "Free-model films read alike because each of them is filmed the safe way. Measured on the films of 1-8 December 2026 (1f4 report): the camera stands square in front in 36 % of",
+           "the free films' shots against 8 % of Claude's, holds or barely drifts 63 % of the time against 48 %, with 18 camera keys a film against 27; nine moves in ten are the same arc.",
+           "(Their spread from film to film is NOT smaller than Claude's: the sameness is the default inside every film.) The cure is choice, not looser rules: every option here passed",
+           "`stagecheck --strict` (the hand and staging rules of free work) on the look film, so a model may take any of them without risking the hands.", "",
+           "## How a film gets its look", "",
+           "1. **LOOK PLAN** (`python -m pipeline.look plan <episode>`; `director.run_step` does it by itself for free work): code reads the script's `mood` and `niche`, ranks the options,",
+           "   leaves out what the last 10 films used (`sz/ours/look_history.json`) and writes three looks. A model may choose one of the three by number; it never invents a number.",
+           "   The plan is `<episode>/look/plan.json`. A free film shares at most 2 of the 5 axes with any of the last 10, a Claude film at most 3, and no film repeats a whole combination.",
+           "2. **Film it** with `sz/ours/lib/look.js`: `place(ctx, light)`, `camera(plan, place, …)`, `body(plan)`, `clock(plan, dur, beats)`. The look film",
+           "   (`sz/ours/tests/look_film/film.js`) is the worked use of all four.",
+           "3. **NOVELTY GATE** (`director.look_evidence`): at the look step the plan, at the rough step the measured film (camera path, light, motion, framing, pacing) is compared with the",
+           "   last 10 films. Too close = a fix that names the axes to change (`plan --again`). It never loosens a hand, staging or quality rule. Free work must stay further apart.",
+           "4. A final that passes goes into the history.", "", "## What each category may take", "", "| category | camera | framing | light | motion | pacing |", "|---|---|---|---|---|---|"]
+    for n, c in lib["categories"].items():
+        out.append(f"| {n} | " + " | ".join(", ".join(c[ax]) for ax in lib["axes"]) + " |")
+    out += ["", "Never together: " + "; ".join(" with ".join(f"{ax} {'/'.join(v)}" for ax, v in r.items()) for r in lib["never"]) + " (no room for that camera indoors)."]
+    for ax, title in (("camera", "Camera moves"), ("framing", "Lens and framing"), ("light", "Light and place"), ("motion", "How people move"), ("pacing", "Pacing")):
+        out += ["", f"## {title}", "", "| option | what it is | taken from | moods | worked run |", "|---|---|---|---|---|"]
+        for o, v in lib[ax].items():
+            w = {k: x for k, x in v["worked"]["look"].items() if x != BASE[k]}
+            out.append(f"| `{o}` | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
+    out += ["", "Base look of the worked runs: " + ", ".join(f"{k}={x}" for k, x in BASE.items()) + ". Re-run one: `python sz/ours/tools/look_film.py run look-demo <what is in the last column>`.", "",
+            "## Adding an option", "", "Add it to `look_library.json` with numbers (`p`), its source (`from`) and moods, name it in the categories, then `look_film.py prove <axis>:<option>` and `look_film.py record`.",
+            "An option that fails `stagecheck --strict` does not go in: fix its numbers or leave it out.", ""]
+    return "\n".join(out)
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "frames":
+        sys.exit(frames(a[1:]))
+    if a and a[0] == "record":
+        sys.exit(record())
+    if a and a[0] == "prove":
+        sys.exit(prove(a[1:]))
+    if len(a) > 1 and a[0] == "run":
+        pick = dict(x.split("=") for x in a[2:] if "=" in x and not x.startswith("--"))
+        setup(a[1], dict(BASE, **pick))
+        s = next((x.split("=")[1] for x in a[2:] if x.startswith("--still=")), None)
+        if s:
+            stills(a[1], s)
+        if "--nocheck" not in a:
+            print(json.dumps(check(a[1]), indent=1))
+        sys.exit(0)
+    print(__doc__)
+    sys.exit(2)
