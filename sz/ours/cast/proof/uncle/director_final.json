@@ -1,28 +1,34 @@
 {
  "id": "uncle",
  "stage": "final",
- "round": 5,
- "sha": "304688642a07811f",
+ "round": 8,
+ "sha": "4094045035fe462b",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ced8012812b41bd9",
-  "sight": "7057",
+  "film_sha": "bfd7588f7eff6ed6",
+  "sight": "8022",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Nothing is weaker than the pack character. The uncle has the same thick black outline, the same soft shading and the same lidded-eye glasses look as the pack CASHIER. He carries more detail than the pack figure: argyle front, ribbed sweater, muffler with striped ends, key ring, pen, laced boots and a dark side-hair patch. Two small differences, neither a fault. He has no eyebrows, where the pack cashier has faint ones. His hands are a white cuff with a skin-coloured fist, where the pack uses white mitts. Both fit the house look.",
-   "2": "Yes. At phone size the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon muffler all read in half a second. The key ring and pen are too small to see in the scene frames. They do read in the front turnaround, and the facts mark the key ring as the one strong trait. That is a note, not a fix.",
-   "3": "No render fault on the figure. The outline is clean and there are no holes or flicker. The muffler tail shows behind the head and body in the side and back views. In the scene, the box hides the uncle's lower body in frames 1 and 3 and his thin leg reads as behind it. The can handle sits at his fist in all three frames."
+   "1": "Yes, it holds up beside the pack cast. The line weight and the outline are the same. The half-lidded eyes, blush and glossy head highlight match. The sweater has a ribbed knit, an argyle front and a scarf with stripes, and the keys on the belt read clearly. That is as much detail as the pack's polka-dot dress and quilted vest. It is a little weaker in two places. The sweater and trousers are a flatter, darker value than the pack's saturated colours. In the scene shots the scarf and sweater also go murky under the cool kitchen light. Both are taste, not faults.",
+   "2": "Yes. In the phone strip the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon scarf all read at once. The keys are tiny at that size, but the bald head, the glasses and the green and maroon colours identify him.",
+   "3": "No fault found. The mid-step frame has soft shoes and legs, which is allowed. The darker patches on the torso and trousers are the sun and the arm's shadow, and the opaque check confirms the figure is solid. The edges are clean, and the box does not clip the figure. The hand in the scene shots hangs over the belt keys and holds nothing. That is plausible for a hanging arm."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frames 1-3",
-    "what": "The key ring, the strong trait, is not visible in the scene frames. The sweater and box hide it.",
-    "fix": "Optional: in a film shot, turn him toward the camera for a beat so the keys show."
+    "time": "scene frames 1 and 3",
+    "what": "The hanging hand overlaps the key ring, so at a glance it could read as holding the keys. The facts say the keys are on the belt.",
+    "fix": "Optional: let the idle arm swing a little wider of the hip so the keys show clearly on the belt."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The sweater and scarf look slightly darker and flatter than in the side-by-side.",
+    "fix": "Optional: lift the sweater value a little in the kitchen light."
    }
   ],
   "fixes": []
@@ -61,6 +67,32 @@
    "sha": "d139135369c02a6b",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "304688642a07811f",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "339563e57fe2a731",
+   "verdict": "fix",
+   "fixes": [
+    "The lower torso and trousers are see-through in the scene render",
+    "The trouser and hem area is semi-transparent. The floor tiles and the leg line show through the body, unlike the opaque grey trousers in the side-by-side. A viewer reads it as a hole or a ghosted body"
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "4094045035fe462b",
+   "verdict": "fix",
+   "fixes": [
+    "Legs lost against the floor",
+    "Transparent hips and trousers",
+    "The legs read as missing. Only a boot shows beside or behind the can, so the feet look detached from the body.",
+    "The lower torso and trousers are see-through. Floor tile lines and colours continue inside the outline, in standing frames as well as the mid-step one."
+   ]
   }
  ]
 }

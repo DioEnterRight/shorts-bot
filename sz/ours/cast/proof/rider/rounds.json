@@ -1,0 +1,73 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "00b8f326ace22d2c",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "5eb043bc4b60c940",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The insulated bag is not a solid part. Its lower part is translucent: a bluish smear at the lower right in the back view, the jacket showing through at the left edge, and a ghosted bottom third in the scene that lets the background through. A solid part has a see-through face, and this is not part of the design."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "5eb043bc4b60c940",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "4c7f9b7e739389bd",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1f5f7ea16d7c0d8f",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The bag's lower part looks translucent: a lighter ghost strip and the floor showing through, though the bag is a solid object."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1f5f7ea16d7c0d8f",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1f5f7ea16d7c0d8f",
+   "director_round": 3
+  }
+ ]
+}

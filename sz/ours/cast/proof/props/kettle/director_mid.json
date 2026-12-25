@@ -1,33 +1,41 @@
 {
  "id": "kettle",
  "stage": "mid",
- "round": 4,
- "sha": "b6641e645aeb2891",
+ "round": 5,
+ "sha": "ad7ba03f21dfc4de",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "8b286469fac27c2d",
-  "sight": "1682",
+  "film_sha": "5df98a6a70789cd8",
+  "sight": "2379",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads at once as a round aluminium tea kettle: domed lid with a knob, curved spout, wire bail on side rings, and a seam band near the base. In the three rough views nothing floats, passes through another part, or shows a hole. The spout joins the body cleanly and the bail rings sit on the shoulder. Notes only: the finish is a dull grey and could be a little brighter for aluminium, and the spout is short.",
-   "2": "Yes. At 1.4x it is a little over real size. In g01 and g02 it is about a third of the torso width, so it reads clearly on a phone without looking like a toy or a cauldron.",
-   "3": "Yes. He takes it by the bail from the crate (g00), carries it at his side with the bail up into the fist (g01), lowers it onto the crate top (g02), and lets go with the fist still on the bail top (g03). The mid strip shows nothing passing through his body or the crates. The kettle rests on the crate top at the end and he walks off."
+   "1": "Yes. At once it reads as a round aluminium tea kettle: a bulged body with a seam ring, a domed lid with a dark knob, a curved spout and a wire bail on side pins. All three rough views show every part joined, with no floating part, no hole and nothing passing through anything. The tartan cloth on the bail is not in the facts, so it is a note only. The bail is a flat dark rod rather than a thin wire, which is also only a note.",
+   "2": "Yes. The body is about 2.5 fist-widths across, a little over real size, which fits the 1.4x build. It is not oversized against the figure in the strip. The bail's top rests under the fist and the cloth knots show on both sides of it.",
+   "3": "Yes. She takes it from the box at 1.1 s, walks with it hanging from the fist (1.6 and 2.8 s) and sets it on the second box at 3.8-3.9 s. The kettle stays clear of her legs and the crate edges. The leg passes behind the kettle, which reads as depth. It lands on the box top and she lets go with the bail upright. Nothing clips."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
-   "g03": "ok"
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
   },
   "findings": [
    {
     "severity": "note",
-    "time": "model",
-    "what": "The finish is a flat matte grey and the spout is short. Neither is sourced beyond 'aluminium' and 'curved spout'.",
-    "fix": "Optional: a slightly brighter metal and a longer spout curve. Not required."
+    "time": "1.1-3.9 s",
+    "what": "Seen from above and in front, the spout rises as a grey column between the lid and the fist. It looks slightly like a neck, but it is the real spout pointing at the camera.",
+    "fix": "None needed. If it bothers, turn the spout a little to the side when carried."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The tartan cloth on the bail and the flat-rod bail are not sourced in the facts.",
+    "fix": "Optional: thin the bail to a wire look. The cloth is a good touch."
    }
   ],
   "fixes": []
@@ -36,7 +44,7 @@
   "rough_views.jpg",
   "mid_strip.jpg"
  ],
- "grips": 4,
+ "grips": 6,
  "history": [
   {
    "round": 1,
@@ -63,6 +71,12 @@
   {
    "round": 3,
    "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "b6641e645aeb2891",
    "verdict": "pass",
    "fixes": []
   }

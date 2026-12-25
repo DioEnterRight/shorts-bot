@@ -1,0 +1,77 @@
+{
+ "id": "topi_cap",
+ "stage": "mid",
+ "round": 4,
+ "sha": "ac5f69da7ce46467",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2747d4aeec231421",
+  "sight": "8527",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a white boat-shaped cotton topi. It has a folded cream band, a hollow interior (the fourth rough view shows the open inside) and a curved crown. In the rough views, the grip crops and the strip, no part floats, passes through another part, or shows a hole. The stand matches the facts: two short pegs in front and two taller dowels behind, on a crate. The first picture shows the same man twice, once with the cap on and once bare-headed (grey hair) with the cap in his hand. The cap on the head looks a little rounder and shorter than the held boat shape. That is a note only, since it is small at that scale.",
+   "2": "Yes. Held, the cap is about as wide as the man's head in the strip (about 0.9 to 1.1 head widths). That is the right size, and a little over real size as a held prop should be. It is held level by its back end.",
+   "3": "Yes. In the 12-frame strip he walks up to the stand, takes the cap by its end (0.9 s) and carries it level at hand height (2.4 s). He steps to the second stand and sets the cap down between the pegs and dowels (3.8 s). He lets go at 4.2 s, with the cap resting on the stand and his free hand dropping away. The cap and arm do not touch the body, the crate or the stand on the way. Both feet stay planted and nothing passes through the crates."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.9-4.2 s",
+    "what": "The fist is a closed mitt that meets the cap's back end edge-on, so it reads as holding the end. Contact is clean in all four crops, with no clipping and no gap.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "first picture",
+    "what": "The capped man's cap reads rounder than the boat-shaped held cap, and the stand's front pegs and rear dowels are small at phone size.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 4,
+ "history": [
+  {
+   "round": 1,
+   "sha": "cef625d354bd4be4",
+   "verdict": "fix",
+   "fixes": [
+    "Tilted set-down",
+    "Boat shape and folded band",
+    "At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air.",
+    "Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "3efb0c48b3513cef",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "grip g03: a gap between the hand and the prop",
+    "Hand absent or hovering at the take and the let-go",
+    "The fist is above and to the left of the cap, not touching it. The cap is still on the stand, so the take looks like the hand hovering.",
+    "The fist hovers clear above the cap's end, with a visible gap, a moment after the cap is set down."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "92866a94aa6fd69e",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

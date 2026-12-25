@@ -1,48 +1,48 @@
 {
  "id": "chaiwala",
  "stage": "rough",
- "round": 3,
- "sha": "289cd939bb719209",
+ "round": 4,
+ "sha": "1376036f628d0b60",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "289cd939bb719209",
-  "sight": "4009",
+  "film_sha": "329627560eb76d16",
+  "sight": "5818",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. It has the pack's round head with a thick ink outline, the pear body with flat colour areas, thin black stick limbs, cuffed mitten hands, and the pack's boot-style shoes. The differences are intended and sourced: deep skin, brown hands where the pack uses black mittens, and a printed check on the shirt, lungi, gamcha and apron. The pack's white-skinned figures also have dark hands, so brown hands read as skin and not as a style break.",
-   "2": "Yes, a tea seller in all three views. The front shows the dark hair with grey temples, the thick moustache, the red and white check gamcha with both ends hanging down the chest, the faded blue shirt, the cream stained apron with a pocket and a blue check cloth in it, and a blue check lungi at the hem. The side shows one gamcha end, and the apron sits on the front half of the body while the lungi sits on the back half. The back shows the apron bow and the lungi. Two things are unclear: the lungi is only a thin band under the apron, and the 'rolled' sleeves read as light blue wrist cuffs, not folded fabric.",
-   "3": "No. In the front, side, back and all eight walk frames the gamcha, apron, pocket and cloth stay on the body and nothing crosses the outline. In the side view the apron and lungi meet in a hard vertical seam down the middle of the body, which is a note and not a tear. In the walk frames the gamcha ends swing slightly but stay attached.",
-   "4": "Yes. He is an ordinary working man of today with a calm, slightly wry face. There is no caricature, no deity look, no lettering, no brand and no emblem. The grey temple patch and the stubble read as age.",
-   "5": "Yes. The feet are planted and the legs alternate in a believable stride, with the stick legs crossing in the passing frames. The knees do not visibly bend forward, because the stick legs are near-straight lines, but that matches the pack's own rig. The costume stays on the body in all eight frames. In the bottom row the hands cross the apron in frames 1 and 4, and that is fine."
+   "1": "Yes, he is the same cast. The head is the same round ball with the same thick ink outline and heavy-lidded face. The limbs are stick limbs. The torso is the same pear body with flat colour panels. The hands are mitten fists with a coloured cuff, as on the pack's old man and girl. The shoes are brown boots like the pack's brown-booted figures. Small differences: his skin and hair carry more gradient and gloss than the flatter white-faced pack heads, and his stubble dots are extra. Both are tolerable and read as the same family.",
+   "2": "Yes, he reads as a chaiwala from the front, the side and the back. Front: the red and white check gamcha lies round the neck with both ends down the chest. He wears a cream apron with tea stains and a pocket holding a small blue check glass-cloth. A blue shirt shows above the apron and a blue check lungi below it. He has a thick moustache, short dark hair and deep skin. Side: the gamcha ends hang down the front and the apron is a front panel. Back: the apron tie with its bow, the lungi, the gamcha collar band and dark hair. Weak points: the grey at the temples reads only as a pale shine streak on one temple. The 'rolled sleeves' read as light-blue wrist cuffs on stick arms, not as rolled sleeves. Both are notes.",
+   "3": "Nothing floats, tears or crosses the outline in any view. The gamcha ends, apron and pocket cloth stay inside the silhouette. In the 3/4 and side views the apron edge is a hard vertical line against the lungi check. It reads as the apron front wrapping the body, not as a seam jump. The back view's bow and lungi panel are stable. The hair, with no headwear, is consistent from front to back.",
+   "4": "Yes, he is respectful. He is an ordinary working man of today with a moustache, stubble and a tired, dry look. There is no caricature, deity look, brand, lettering or real emblem. The check cloths are generic patterns.",
+   "5": "Yes. In all eight phases the feet touch the ground line and the costume stays on the body. The gamcha, apron and lungi do not slip or tear. The stick legs cross and swing with a slight forward bend at the knee. Some frames, such as top 2 and bottom 3, overlap the feet and legs a little, but they still read as planted steps. Bottom frame 1 has a small curl where the arm stick meets the fist. It is minor."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "front/side views",
-    "what": "The grey at the temples is a large flat patch on the cheek side of the face, and it is asymmetric in the front view. It reads a little like a grey face area, not hair at the temple.",
-    "fix": "Optional: shrink the patch and tuck it under the hairline on both sides."
+    "time": "views, front/3-4",
+    "what": "The grey at the temples reads as a white shine streak on one temple, not as grey hair.",
+    "fix": "Optional: add a few grey hair strokes on both temples."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The sleeves are described as rolled, but they show as pale blue wrist cuffs with no fold or forearm.",
-    "fix": "Optional: add a thin darker roll line above the cuff."
+    "time": "views, all",
+    "what": "The shoes are ankle boots with a shaft, though the facts say worn brown slip-ons.",
+    "fix": "Optional: lower the shaft so they read as slip-ons."
    },
    {
     "severity": "note",
-    "time": "side view",
-    "what": "The apron and lungi meet in a hard vertical split down the middle of the body.",
-    "fix": "Optional: wrap the apron round to the side seam, or soften the split."
+    "time": "views, front",
+    "what": "The sleeves read as wrist cuffs, not as rolled sleeves with forearm showing.",
+    "fix": "Optional: move the cuff band up the forearm so a bare forearm shows below it."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The shoes read as ankle boots, not slip-ons.",
-    "fix": "Optional: lower the shoe top. The pack's own shoes look the same, so this is low priority."
+    "time": "walk bottom frame 1",
+    "what": "A small curl where the arm stick meets the fist.",
+    "fix": "Optional: smooth the arm swing at that phase."
    }
   ],
   "fixes": []
@@ -80,6 +80,12 @@
     "The glass-cloth that the facts place in the apron pocket is not visible.",
     "The gamcha is a stiff plank that crosses the body outline and floats off the shoulder. It does not drape."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

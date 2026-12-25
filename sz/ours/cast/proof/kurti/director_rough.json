@@ -1,42 +1,36 @@
 {
  "id": "kurti",
  "stage": "rough",
- "round": 2,
- "sha": "1a04267b7eb92c83",
+ "round": 3,
+ "sha": "6683d7c8b00142a4",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1a04267b7eb92c83",
-  "sight": "5585",
+  "film_sha": "bb79013f786e654f",
+  "sight": "6861",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. The head shape, thick ink outline, stick limbs, flat colour with a soft sheen, mitten-style cuffed hands and boxy shoes all match the pack. Small differences: she has winged lashes and heavier lids that the pack faces lack, and her hair is longer and more solid black than the pack's bobs. Her legs are navy where the pack's are black. None of these breaks the family look.",
-   "2": "She reads as a young Indian woman in a turquoise tunic with a yellow dupatta and a brown sling bag. Front: the dupatta is a draped collar and the bag sits at the hip. Side: the dupatta ends hang in front of the body. Back: the two long ends with a red and orange border hang down the back, and the bag strap is visible. Weak points: the printed kurti reads closer to a snowflake sweater or tunic. The small white and red yoke patch at the chest reads as a badge or tag, not an embroidered yoke. The jeans are only thin navy sticks, so they read as jeans only by colour. The bag is not visible in the pure side view.",
-   "3": "Nothing floats or tears. The dupatta stays attached at the neck in all views. In the side view its ends hang in front and in the back view they hang behind, which is a plausible swing but is the biggest change between views, so check it in motion. The hair and the hem trim hold in every view. In the first top-row walk frame the far arm stretches long, with the cuff away from the body.",
-   "4": "Respectful: an ordinary modern young woman, no caricature, no deity look, no brand, no lettering and no real emblem. The yoke patch is only a small abstract red and white motif.",
-   "5": "Mostly yes. The feet are planted on the ground shadow and the dupatta and kurti stay on the body in all eight phases. The knees are not clearly drawn because the legs are plain sticks. The bend is slight and mostly forward. In the lower row, frame 1 shows the left boot rotated and lifted, and frame 3 shows the legs crossing with overlapping boots. Both read as walk contact poses, not a fault."
+   "1": "Yes, she is the same cast as the pack. The head is a round brown ball with the same thick ink outline, the half-lidded eyes and small smile, and the same blush spots. The body is the same bell shape with a hem. The limbs are thin ink sticks. The hands are mitten fists with a coloured cuff, and the shoes are the same chunky short boots. Small differences: she has lashes and winged liner, gold studs, and a printed fabric with a yoke and an embroidered hem band. These suit her and still sit inside the pack's flat-colour look.",
+   "2": "Yes, from all three angles. Front: long dark open hair, a yellow dupatta round the neck, a turquoise printed kurti with a small embroidered yoke, a brown sling bag on a diagonal strap, dark jeans and tan shoes. Side: the dupatta ends fall behind the shoulder with a red border and fringe. Back: the hair covers the neck, the dupatta tails hang down the back, and the strap shows. Small points: the hair stops at about chest length, so it reads as long-ish rather than very long. The bag is hidden in the side and back views, which is correct for a bag on the far hip.",
+   "3": "Nothing floats or tears. The dupatta wraps the neck in every view. In the walk its tails stream back from behind the hair and stay attached. The strap crosses the body cleanly. The only change between views is the bag, which is hidden on the far side in profile and back. That is correct geometry, not a pop. The hair and the dupatta overlap cleanly in the back views.",
+   "4": "Yes. She is an ordinary young woman of today in everyday clothes. There is no caricature, no lettering, no brand and no emblem. The print is a generic small motif and the border is a generic stripe pattern.",
+   "5": "All eight walk frames have the feet on the ground line with a shadow and a believable heel-toe cycle. The legs are straight sticks like the pack's, so the knee bend is slight but reads forward in the crossing frames. The kurti, bag strap and dupatta stay on the body in every frame. The dupatta tails trail flat and consistently behind her."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "walk top row, frame 1",
-    "what": "The far arm looks stretched, with the cuff and hand well away from the body.",
-    "fix": "Optional: shorten the swing so the hand stays near the hip."
+    "time": "all views",
+    "what": "The shoes read as short ankle boots with a shaft, close to the pack's boots, not low slip-on shoes as the facts say.",
+    "fix": "Optional: lower the shaft or add a visible opening so they read as slip-ons. This does not block."
    },
    {
     "severity": "note",
-    "time": "front/side views",
-    "what": "The yoke patch reads as a badge or tag, and the dot pattern reads as a snowflake sweater.",
-    "fix": "Optional: widen the yoke into a coloured neck panel and use a paisley or block print. These details are only [A] in the facts."
-   },
-   {
-    "severity": "note",
-    "time": "side view",
-    "what": "The sling bag is hidden in the pure profile.",
-    "fix": "Optional: show the bag at the hip in profile."
+    "time": "front/back",
+    "what": "Hair ends near the chest, so 'long open hair' reads as shoulder-to-chest length.",
+    "fix": "Optional: lengthen it a little."
    }
   ],
   "fixes": []
@@ -57,6 +51,12 @@
     "Shoes read as lace-up boots, not tan sandals",
     "The facts say tan sandals. The footwear is the pack's lace-up ankle boot, with crossed laces on the front view and a closed shaft."
    ]
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

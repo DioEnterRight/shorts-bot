@@ -1,34 +1,34 @@
 {
  "id": "police",
  "stage": "final",
- "round": 3,
- "sha": "4eba66f2c37337ad",
+ "round": 4,
+ "sha": "0a337a15003936db",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c4d7349a9be3c0fc",
-  "sight": "4324",
+  "film_sha": "74adb0faf6992854",
+  "sight": "1969",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Ours matches the pack captain beside it in line weight, outline, flat colour and charm. The khaki has a pinstripe texture and a gradient like the pack coat. The cap is a richer tan with a cockade, and the face is readable. The moustache, heavy-lidded look and blue cord give it a clear identity. Two small notes, nothing weaker: the cap's gold band is a bit busy, and the lower body is slightly lighter than the pack's flat colour.",
-   "2": "Yes. At phone size the peaked cap, the moustache and the heavy-lidded face read as a police officer at once. The khaki body, the blue cord and the brown belt read straight away too. The cockade is a dot at that size, and that is fine.",
-   "3": "No hole, flicker or wrong overlap that I can point at. In the middle scene frame the lower coat looks very slightly see-through against the fridge edge. It is minor and shows at full size only. The can is drawn in front of the body in the right frame, and that is correct."
+   "1": "Ours holds up next to the pack cast. It has the same thick outline, the same shaded fill and the same mitten fists with cuffs. It has more detail than the pack, with flap pockets, boards, a buckle, a cockade and a moustache, and the khaki, navy cord and brown boots stay inside the pack palette. Nothing is clearly weaker. One small thing: the lighter hair or head-card sliver at the right edge of the head in the 3/4 scene frame (right panel, about the cap's right side) is also in the pack's own side views.",
+   "2": "Yes. At phone size the khaki peaked cap with its round cockade, the moustache, the blue whistle cord and the khaki coat read at once. He reads as a police officer even at about 60 px of head.",
+   "3": "No blocking fault. The outlines are clean, with no holes or flicker. The can hangs from the handle with the cuffed fist on it in all three scene frames, with no clipping and no gap. In the walking frame the boots and legs sit correctly behind and beside the can. The only thing I noted is the light sliver at the head edge in the right-hand scene frame, which is minor and matches the pack."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "scene frame 2 (walking)",
-    "what": "The lower coat and belt look faintly translucent over the background.",
-    "fix": "Optional: make the body fill opaque at the hem. Not blocking."
+    "time": "scene frame 3",
+    "what": "A light sliver shows at the right edge of the head in 3/4 view, probably the back of the head card. The pack's side views show the same thing.",
+    "fix": "Optional: tint the back-of-head edge to the hair colour."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The shoulder boards with the red and blue ribbon are small and only read as a ribbon on the chest in the front view. No emblem or lettering appears, as the facts require.",
-    "fix": "Optional polish only."
+    "time": "model",
+    "what": "The cockade, the blank name plate and the ribbon colours are not sourced beyond the facts list, but they match it (plain round cockade, no lettering).",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -54,6 +54,12 @@
   {
    "round": 2,
    "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "4eba66f2c37337ad",
    "verdict": "pass",
    "fixes": []
   }

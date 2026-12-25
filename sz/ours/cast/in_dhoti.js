@@ -1,8 +1,8 @@
 // cast/in_dhoti.js (Cons & Coins): DHOTI, a village elder in a dhoti [pack OLD: round body, short bowed legs, big white moustache].
 // White cotton kurta, cream dhoti with a red border and a fan of pleats in front, a big wound saffron turban with bandhani dots (the one strong trait), an indigo
-// shawl over the shoulder, white moustache, tan leather shoes. Deep skin. Everyday rural wear, no marks on the forehead.
+// shawl laid round his shoulders with both ends hanging on his left, white moustache, tan leather shoes. Deep skin. Everyday rural wear, no marks on the forehead.
 import { OUT, TONE, inTone, G_STOUT, egg, button, ribs, turban, turbanTail, earTuft, area, edge, sideFar } from './in_kit.js';
-const D = { k: '#f3ecdc', kd: '#a0957c', d: '#eadfc3', dd: '#8d7d58', r: '#b8342b', t: '#ee8a1d', tl: '#f9a943', td: '#a64a08', s: '#31498c', sl: '#5f7bc0', sd: '#182552', w: '#f3f0ea', h: '#d9d3c8', wd: '#b9b3ab' };
+const D = { k: '#fbf1dc', kd: '#a0957c', d: '#ebcf94', dd: '#b08f4e', r: '#c62f26', t: '#ee8a1d', tl: '#f9a943', td: '#a64a08', s: '#31498c', sl: '#5f7bc0', sd: '#182552', w: '#f3f0ea', h: '#d9d3c8', wd: '#b9b3ab' };
 const tuft = earTuft(D.w, D.wd, .8);
 // a white drooping moustache: thick beside the nose, notched in the middle, thin tips hanging past the mouth corners (face units). It stays clear of the eyes: a wide
 // band right under them read as a face mask, two clean white halves as teeth.
@@ -21,15 +21,17 @@ function dhotiCostume(B) {
   // dhoti: folds swing from both hips to the middle, the pleats fan down the front, red border down the fan and round the hem
   B.band(0, .42, D.d);
   for (const sg of [-1, 1]) { for (let i = 0; i < 3; i++) B.curve([[sg * (.3 + i * .3), .41], [sg * (.42 + i * .33), .27], [sg * (.5 + i * .34), .11]], .0085, D.dd); B.curve([[sg * .16, .4], [sg * .6, .33], [sg * 1.2, .355]], .0085, D.dd); }   // folds down the legs, one swag at the waist
-  for (const sg of [-1, 1]) edge(B, sg > 0 ? .34 : -2.8, sg > 0 ? 2.8 : -.34, p => .075 + .03 * Math.cos(p), .02, D.r);
-  B.poly([[-.11, .42], [.11, .42], [.3, .03], [.1, .0], [-.1, .0], [-.3, .03]], '#f6eed8', OUT, .01);
+  for (const sg of [-1, 1]) edge(B, sg > 0 ? .34 : -2.8, sg > 0 ? 2.8 : -.34, p => .085 + .03 * Math.cos(p), .036, D.r);
+  B.poly([[-.11, .42], [.11, .42], [.3, .03], [.1, .0], [-.1, .0], [-.3, .03]], '#f7e2b4', OUT, .01);
   for (const x of [-.6, -.2, .2, .6]) B.curve([[x * .11, .41], [x * .2, .2], [x * .3, .03]], .008, D.dd);
-  for (const sg of [-1, 1]) B.curve([[sg * .09, .42], [sg * .17, .2], [sg * .255, .035]], .02, D.r);
-  area(B, 2.55, 3.73, .0, .42, '#e2d5b4'); for (const p of [2.75, 3.0, 3.28, 3.53]) B.vline(p, .03, .41, .009, D.dd);   // the end tucked in behind
+  for (const sg of [-1, 1]) B.curve([[sg * .09, .42], [sg * .17, .2], [sg * .255, .035]], .028, D.r);
+  area(B, 2.55, 3.73, .0, .42, '#dfc080'); for (const p of [2.75, 3.0, 3.28, 3.53]) B.vline(p, .03, .41, .009, D.dd);   // the end tucked in behind
   // kurta hem, slits, placket, collar
   edge(B, -Math.PI, Math.PI, () => .42, .013, D.kd); for (const sg of [-1, 1]) { area(B, sg * 1.57 - .1, sg * 1.57 + .1, .42, p => .42 + .12 * (1 - Math.abs(p - sg * 1.57) / .1), D.d, 16); edge(B, sg * 1.57 - .1, sg * 1.57 + .1, p => .42 + .12 * (1 - Math.abs(p - sg * 1.57) / .1), .008, D.kd, 16); }
   B.poly([[-.085, .62], [.085, .62], [.085, .93], [-.085, .93]], '#fbf6ea', D.kd, .008); for (const v of [.68, .77, .86]) button(B, 0, v, .0125, '#c9a35a', '#6b4a1c');
   B.band(.925, 1, '#fbf6ea'); B.hline(.925, .009, D.kd);
+  const lie = p => .8 + .035 * Math.cos(2 * p) + .012 * Math.sin(5 * p); area(B, -Math.PI, Math.PI, lie, 1.05, D.s, 72); edge(B, -Math.PI, Math.PI, lie, .013, OUT, 72);   // the shawl round his shoulders, seen from every side
+  edge(B, -Math.PI, Math.PI, p => lie(p) + .045, .009, D.sl, 72); for (const d of [.09, .135]) edge(B, -Math.PI, Math.PI, p => lie(p) + d, .008, D.sd, 72);
   shawl(B, .42, 1.12, .34); shawl(B, 1.95, 2.7, .36);   // over the left shoulder, in front and behind
 }
 const def = {

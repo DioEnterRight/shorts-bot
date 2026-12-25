@@ -11,3 +11,5 @@ bail poked through the front of the fist on 7 of 11 characters, found by the bui
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
 
 Recheck on the final fixture (mid r4, costume unchanged): one remark, "optional polish only: tuck the wire slightly further into the fist". Not changed.
+
+23 Dec, costume raised (all stages open again): from behind the head was a plain dark disc beside the bun: a centre parting and strands combed into the bun. The lamp's wire in the fist belongs to the fixture, not to her.

@@ -9,3 +9,5 @@ Mid (all characters): the faults were in the fixture, not the costumes. The hand
 (turns at the end now); the idle hand showed beside the prop (stays behind the body); the bail ended at the fist's edge (8 mm deeper in the grip now); at set-down the
 bail poked through the front of the fist on 7 of 11 characters, found by the builder in the finals, not by the judge (the fist passes 3 cm nearer the camera now).
 The hand rule of the director turns every remark that points at a grip crop into a blocking one, also "none needed": such remarks cost rounds without a fault behind them.
+
+24 December, final (fix): the pale grey trousers read as glass over the pale floor. Checked at full size: the cloth is opaque, the patch on it is the window's sun. Trousers a darker grey now.

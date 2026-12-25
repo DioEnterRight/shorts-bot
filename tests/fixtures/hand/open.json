@@ -1,0 +1,93 @@
+{
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=kurta&prop=tiffin",
+ "part": "handle",
+ "plant": "open",
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "tiffin handle",
+   "kind": "open",
+   "hold": "bail",
+   "gap_mm": 3.9,
+   "body_mm": 96,
+   "thick_mm": 23.7,
+   "wrap_deg": 360,
+   "axis_deg": 13.5,
+   "wrist_deg": 7.9,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.281,
+    0.574
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "tiffin handle",
+   "kind": "open",
+   "hold": "bail",
+   "gap_mm": 3.9,
+   "body_mm": 96.3,
+   "thick_mm": 24.8,
+   "wrap_deg": 360,
+   "axis_deg": 16.1,
+   "wrist_deg": 29.2,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.559
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "tiffin handle",
+   "kind": "open",
+   "hold": "bail",
+   "gap_mm": 4.1,
+   "body_mm": 96.5,
+   "thick_mm": 23.6,
+   "wrap_deg": 360,
+   "axis_deg": 10.8,
+   "wrist_deg": 29.2,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.732,
+    0.555
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "kurta",
+   "hand": "R",
+   "part": "tiffin handle",
+   "kind": "open",
+   "hold": "bail",
+   "gap_mm": 4,
+   "body_mm": 96.3,
+   "thick_mm": 23.7,
+   "wrap_deg": 360,
+   "axis_deg": 13.5,
+   "wrist_deg": 24.6,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.562
+   ]
+  }
+ ],
+ "missing": []
+}

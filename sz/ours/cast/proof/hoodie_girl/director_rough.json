@@ -1,0 +1,120 @@
+{
+ "id": "hoodie_girl",
+ "stage": "rough",
+ "round": 8,
+ "sha": "948254cc4db2796f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d8f8ced8a3c966fc",
+  "sight": "3048",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "She belongs to the pack cast. She has the same round head, the same thick ink outline, the same tapered body, thin stick arms and legs, flat colour fills with a soft gradient, and drawn fists with cuffs. Her fists are skin-coloured with yellow cuffs, while the pack's are dark mitts with coloured cuffs. That follows from the costume and reads as the same drawing style. Her teal sneakers are slightly larger than the pack's small boots. Her eyelids and lashes are a bit more detailed than the pack girl's, but they stay inside the house style.",
+   "2": "She reads at once as the girl in the facts. From the front: two thick black braids over the shoulders with teal ties, a mustard hoodie with white drawstrings, a front pocket and ribbed hem, olive cargo trousers, teal sneakers with white laces, gold studs, and the steel bottle at her right hip (screen-left). From the side: a braid hangs in front and the bottle is visible. From the back: the flat hood drape on the hoodie, and a braid still hangs in sight. The cargo flap pockets are faint at phone size. The back hood is a subtle fold, but it is clear enough.",
+   "3": "Nothing floats or tears. The braids lie over the body outline on purpose, and they are the same in every view. There is a small hair patch beside the face in profile, and it matches the pack's profile heads. The hood drape stays on the back in both back views and the walk. The bottle stays clipped at the hip.",
+   "4": "She is respectful: an ordinary college girl of today, with no caricature, no deity look, no brand, no lettering and no emblem. Her brown skin is drawn plainly, and the gold studs are the only jewellery.",
+   "5": "All eight walk phases (4 side, 4 front) have the feet planted on the ground shadow, with no sliding or hovering. In the side phases the knees bend forward and the legs cross cleanly. The hoodie, braids, bottle and trousers stay on the body in every phase. Several side phases put a fist beside the bottle, but it does not grip it and does not clip into it."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back views",
+    "what": "The hood is only a faint fold on the back. It still reads as a hood lying flat.",
+    "fix": "Optional: a slightly darker hood edge line would help at phone size."
+   },
+   {
+    "severity": "note",
+    "time": "walk, side phases",
+    "what": "A fist passes close to the bottle at the hip. It does not clip into the bottle and does not hold it.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "2d68a123a607625e",
+   "verdict": "fix",
+   "fixes": [
+    "Forehead wedge",
+    "Hood lump, detached in back 3/4",
+    "Shoes read as boots",
+    "The black fringe wedge on the forehead reads as a dark patch on the face and is not consistent with the front view.",
+    "The shoes read as tall white boots or high-tops with no sole. The facts say chunky white sneakers.",
+    "The hood reads as a detached yellow lump or flap. In the back 3/4 view it sticks out past the torso outline. In side and 3/4 views it looks like a bent arm behind the shoulder, not a hood resting on h"
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "008a4c3eed16ce9c",
+   "verdict": "fix",
+   "fixes": [
+    "Hood hanging down, back view",
+    "The hood hanging down her back is drawn as a wide open bowl with a brown inside. It is wider than the shoulders and crosses the torso outline on both sides. It reads as a floating collar or a big mout"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "4d342e5b2482d454",
+   "verdict": "fix",
+   "fixes": [
+    "Hood off-centre and crossing the outline in the back 3/4 view",
+    "Stray hood tip and brown thread at the upper-left back",
+    "The hood sits off-centre, crosses the body outline on the picture-left and looks like a floating bowl. It is centred in the straight back view, so it jumps between views.",
+    "A stray hood tip with a thin brown thread pokes out at the upper-left back of the body. It reads as a loose mark."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "4612edb667ff0ab8",
+   "verdict": "fix",
+   "fixes": [
+    "Bare skin patch on the back of the head",
+    "Detached near hand and stray blob",
+    "Tilted or overlapping sneakers",
+    "The back of the head shows a brown skin patch below a hard diagonal hair edge, like a second face or a cap of hair. Pack figures have hair or hat to the nape.",
+    "The left sneaker is tilted toe-up and shows a flipped grey sole, so it reads as an unplanted or odd foot. In bottom frame 3 the two shoes overlap into one mass.",
+    "The near cuff and fist float in front of the body with no arm line, and a stray black blob sits under the hip. The hand reads as detached."
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "b67a61a7ad459c2f",
+   "verdict": "fix",
+   "fixes": [
+    "Braid missing in the 3/4-back view",
+    "The braid, the character's one strong trait, is missing in the 3/4-back view. The hair shows only a fan, with nothing hanging on picture-left, while the full back view shows it on picture-left. It rea"
+   ]
+  },
+  {
+   "round": 6,
+   "sha": "81fd51d6163dc7a5",
+   "verdict": "fix",
+   "fixes": [
+    "Braid root in side and 3/4 views overlaps the face or bulges out of the head",
+    "Rear sneaker flips and the knees stay straight in the walk",
+    "The near braid starts as a round lump that sticks out past the head outline at ear height. In the 3/4 back view it looks detached from the head.",
+    "The braid starts on the cheek and jaw in front of the face and crosses the neck. It reads as a beard or scarf, not a braid hanging from behind the ear.",
+    "The rear sneaker flips and shows its inside or grey sole as a ring. It reads as a shoe glitch, and the knees do not bend forward."
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "55c2df003bf513b3",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

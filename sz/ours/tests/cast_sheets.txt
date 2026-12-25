@@ -1,0 +1,2 @@
+# one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
+bat python sz/ours/tools/bat_lib.py check; python sz/ours/tools/bat_lib.py sheet

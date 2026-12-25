@@ -1,0 +1,44 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Skin-coloured ears stick out past the head outline in the back views only. They are absent in the front, 3/4 and face views, and the pack cast has no ears. The part pops between views and breaks the pack head.",
+    "finding: The pink check gamcha is missing in the first back view. It should hang over his left shoulder, at picture-left from behind. It appears in the second back view at almost the same angle, so it flickers between views."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "a1a020d47cdb6c66",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1d7109389dd00b20",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "acac622b544de3d0",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "acac622b544de3d0",
+   "director_round": 1
+  }
+ ]
+}

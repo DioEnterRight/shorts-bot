@@ -3,7 +3,7 @@
 // Run from the workspace root (sz/ws), on an episode that has the module (node ../ours/tools/add-ours.mjs <slug> copies sz/ours/props):
 //   node ../ours/tools/model_probe.mjs episodes/<slug>/index.html props/<id> [--glb <file.glb>] [--max-tex 512] [--out <probe.json>]
 // It opens index.html?m=props/<id> (the module's demo, which returns { model: <the built group>, api }), puts the group at the origin with no
-// rotation, and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
+// rotation (a module whose demo takes a query: 'episodes/<slug>/index.html?who=farmer'), and reports: size (x, y, z in metres, of the group's own frame), triangles, meshes, named parts, the parts named /handle/, the api's
 // grips, the box of each 'handle' part, and page errors. --glb writes the same group as a binary glTF (three.js GLTFExporter, 0.170; unindexed meshes welded, same triangles), textures capped at --max-tex px (default 512).
 // Exit 1 on page errors or when the demo returns no model.
 import http from 'node:http';
@@ -37,7 +37,7 @@ const tab = await browser.newPage(), errors = [];
 tab.on('pageerror', e => errors.push(String(e)));
 tab.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
 await tab.setViewport({ width: 540, height: 960 });
-await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.5`);
+await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}${page.includes('?') ? '&' : '?'}m=${encodeURIComponent(mod)}&s=.5`);
 await tab.waitForFunction('window.READY === true', { timeout: 120000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async glb => {
   const THREE = await import('three');
@@ -46,7 +46,8 @@ const res = errors.length ? null : await tab.evaluate(async glb => {
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(g, true), size = box.getSize(new THREE.Vector3());
   let tris = 0, meshes = 0; const names = new Set(), handles = [];
-  g.traverse(o => { if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
+  // (a part named exactly 'handle' may be a group of several meshes, as tools/hand_measure.mjs and stagecheck take it)
+  g.traverse(o => { if (!o.isMesh && o.name === 'handle') { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } if (!o.isMesh) return; meshes++; const gg = o.geometry; tris += (gg.index ? gg.index.count : gg.attributes.position.count) / 3;
     if (o.name) names.add(o.name); if (/handle/i.test(o.name)) { const b = new THREE.Box3().setFromObject(o, true); handles.push({ name: o.name, min: b.min.toArray().map(v => +v.toFixed(4)), max: b.max.toArray().map(v => +v.toFixed(4)) }); } });
   const r4 = v => +v.toFixed(4), out = { size: size.toArray().map(r4), min: box.min.toArray().map(r4), max: box.max.toArray().map(r4), triangles: Math.round(tris), meshes,
     names: [...names].sort(), handles, grips: (api.api && api.api.grips) || [], opens: ((api.api && api.api.opens) || []).map(({ name, part, kind, inside, motion, limits, source }) => ({ name, part, kind, motion, limits, source, inside })), sections: ((api.api && api.api.sections) || []).map(q => q.name), spec: (api.api && api.api.spec) || null };

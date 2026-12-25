@@ -1,0 +1,102 @@
+{
+ "who": "collegian",
+ "prop": "farmer_hat",
+ "sha": "cb86203661befe36",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=collegian&prop=farmer_hat",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "grip",
+   "hold": "bail",
+   "gap_mm": 2.4,
+   "body_mm": 30.2,
+   "thick_mm": 63,
+   "wrap_deg": 307.4,
+   "axis_deg": 1.1,
+   "wrist_deg": 7.7,
+   "along": 0.08,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.296,
+    0.569
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "grip",
+   "hold": "bail",
+   "gap_mm": 0.3,
+   "body_mm": 32.9,
+   "thick_mm": 63.1,
+   "wrap_deg": 306.9,
+   "axis_deg": 2.6,
+   "wrist_deg": 6.8,
+   "along": 0.12,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.304,
+    0.546
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "grip",
+   "hold": "bail",
+   "gap_mm": 0.9,
+   "body_mm": 32.3,
+   "thick_mm": 63.1,
+   "wrap_deg": 306.9,
+   "axis_deg": 2.4,
+   "wrist_deg": 10.3,
+   "along": 0.11,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.698,
+    0.544
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "collegian",
+   "hand": "R",
+   "part": "farmer hat handle",
+   "kind": "grip",
+   "hold": "bail",
+   "gap_mm": 2,
+   "body_mm": 31.4,
+   "thick_mm": 63,
+   "wrap_deg": 307.3,
+   "axis_deg": 1,
+   "wrist_deg": 9.3,
+   "along": 0.09,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.704,
+    0.558
+   ]
+  }
+ ],
+ "missing": []
+}

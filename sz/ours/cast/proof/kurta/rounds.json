@@ -1,0 +1,66 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "20231b4dc677f4bb",
+   "director_round": 5
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The lower body is see-through and the legs are missing or invisible between the hem and the shoes. The floor shows through the kurta and the shoes look detached, so the figure reads as ghosted or torn. A solid part has a see-through face.",
+    "finding: Dark smudge or shadow patches sit on the lower hem (right side of the back view, lower right of the side view). They read as a dirty or torn spot.",
+    "finding: The dark churidar legs nearly vanish against the dark floor lines and shadow, so the lower figure reads as hem plus floating shoes."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "20231b4dc677f4bb",
+   "director_round": 4
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "8bc6d3a4804d8b0f",
+   "director_round": 4
+  },
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The handlamp disappears from the box after the let go (g05 at 3.9 s shows it standing on the box). It is missing for two strip frames while the hand is free, then it is back in the last frame. A viewer reads that as a prop popping."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "efa426d9a5c3a4c1",
+   "director_round": 6
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "efa426d9a5c3a4c1",
+   "director_round": 7
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "efa426d9a5c3a4c1",
+   "director_round": 5
+  }
+ ]
+}

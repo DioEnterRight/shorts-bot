@@ -1,0 +1,102 @@
+{
+ "who": "kurta",
+ "prop": "jhola",
+ "sha": "e1c811e1e3cf6ac3",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=kurta&prop=jhola",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "jhola handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 2.5,
+   "body_mm": 237.1,
+   "thick_mm": 39.2,
+   "wrap_deg": 360,
+   "axis_deg": 13.5,
+   "wrist_deg": 7.9,
+   "along": 0.07,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.281,
+    0.574
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "jhola handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 2.3,
+   "body_mm": 237.5,
+   "thick_mm": 42,
+   "wrap_deg": 360,
+   "axis_deg": 19,
+   "wrist_deg": 29.2,
+   "along": 0.07,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.559
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "kurta",
+   "hand": "R",
+   "part": "jhola handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 2.3,
+   "body_mm": 237.7,
+   "thick_mm": 39.2,
+   "wrap_deg": 360,
+   "axis_deg": 10.8,
+   "wrist_deg": 29.2,
+   "along": 0.07,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.732,
+    0.555
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "kurta",
+   "hand": "R",
+   "part": "jhola handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 2.4,
+   "body_mm": 237.5,
+   "thick_mm": 39.2,
+   "wrap_deg": 360,
+   "axis_deg": 13.5,
+   "wrist_deg": 24.6,
+   "along": 0.07,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.562
+   ]
+  }
+ ],
+ "missing": []
+}

@@ -1,8 +1,8 @@
 // cast/in_kurta.js (Cons & Coins): KURTA, a young man in a kurta-pyjama [pack ENGINEER: no hat, combed hair, open work coat → buttoned waistcoat].
-// Mustard cotton kurta to the knee with an ivory embroidered hem and side slits over a dark churidar pyjama (the legs); buttoned maroon bandhgala waistcoat with a welt pocket and a
+// Mustard cotton kurta to the knee with an ivory embroidered hem and side slits over a wine red churidar pyjama (the legs); buttoned maroon bandhgala waistcoat with a welt pocket and a
 // folded white handkerchief (the one strong trait); side-parted black hair, tan leather shoes. Almond skin. Any adult man in town, office or at a festival, 1950s to today.
 import { OUT, TONE, inTone, blush, hairDo, G_MID, button, ribs, zari, buti, print, slit } from './in_kit.js';
-const K = { k: '#e7a935', kl: '#f7cf78', kd: '#8f5a10', iv: '#f8f0dd', j: '#7d2136', jl: '#a5435a', jd: '#3d0d1a', ch: '#3b1822', h: '#221b20', hl: '#5b4f58' };
+const K = { k: '#e7a935', kl: '#f7cf78', kd: '#8f5a10', iv: '#f8f0dd', j: '#7d2136', jl: '#a5435a', jd: '#3d0d1a', ch: '#6d2a43', h: '#221b20', hl: '#5b4f58' };
 function kurtaCostume(B) {
   B.band(0, 1, K.k); ribs(B, -3.1, 3.1, .18, .95, .11, .0028, 'rgba(120,74,10,.3)');                                              // cotton weave
   zari(B, .05, .115, K.iv, K.kd, '#b4482e', .22);                                                                                  // embroidered hem
@@ -18,7 +18,7 @@ function kurtaCostume(B) {
 }
 const def = {
   name: 'kurta', from: 'engineer', base: K.k, ...hairDo('parted', K.h, K.hl, { hl: [[-.45, .98, .3, 1.08], [-.1, .84, .6, .92], [-.62, .6, -.4, .9]] }),
-  brow: K.h, browMin: 1, G: { ...G_MID, TL: .72, th: .3, sh: .3 }, bodyW: 1.22, top: .84, flare: 1.16, legCol: K.ch,
+  brow: K.h, browMin: 1, G: { ...G_MID, TL: .72, th: .3, sh: .3 }, bodyW: 1.22, top: .84, flare: 1.16, legCol: '#8a3a55',
   face(c) { blush(c, TONE.almond); },
   costume: kurtaCostume, boot: { col: '#a5672f', sole: '#4a2a14', lace: null },
   EX: { calm: { open: .68, browA: 1, smile: .5, mw: .15 }, smile: { open: .62, browA: 1, smile: .95, mw: .2 }, worry: { wide: .9, browA: 1, browY: .1, browTilt: -.75, smile: -.6, mw: .13, sweat: 1 } },

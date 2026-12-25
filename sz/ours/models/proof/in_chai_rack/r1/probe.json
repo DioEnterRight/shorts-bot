@@ -1,0 +1,134 @@
+{
+ "size": [
+  0.1641,
+  0.3374,
+  0.2523
+ ],
+ "min": [
+  -0.082,
+  -0.3372,
+  -0.1282
+ ],
+ "max": [
+  0.082,
+  0.0002,
+  0.124
+ ],
+ "triangles": 16380,
+ "meshes": 30,
+ "names": [
+  "handle",
+  "rack frame",
+  "wiping cloth"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0048,
+    -0.266,
+    -0.1219
+   ],
+   "max": [
+    0.0048,
+    0.0002,
+    0.1219
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "glass 1",
+   "part": "glass 1",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glass 2",
+   "part": "glass 2",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glass 3",
+   "part": "glass 3",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glass 4",
+   "part": "glass 4",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glass 5",
+   "part": "glass 5",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glass 6",
+   "part": "glass 6",
+   "kind": "push",
+   "motion": "lift out and set down",
+   "limits": {
+    "m": [
+     0,
+     0.1239
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

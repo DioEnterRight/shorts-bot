@@ -1,0 +1,40 @@
+{
+ "who": "halwai",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "47dabe4228875ae2",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/halwai/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "halwai R"
+  },
+  {
+   "file": "sz/ours/cast/proof/halwai/grips/g01_t2.00.jpg",
+   "t": 2.0,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "halwai R"
+  },
+  {
+   "file": "sz/ours/cast/proof/halwai/grips/g02_t2.90.jpg",
+   "t": 2.9,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "halwai R"
+  },
+  {
+   "file": "sz/ours/cast/proof/halwai/grips/g03_t3.90.jpg",
+   "t": 3.9,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "halwai R"
+  }
+ ]
+}

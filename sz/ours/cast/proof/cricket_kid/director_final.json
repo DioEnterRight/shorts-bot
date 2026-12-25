@@ -1,68 +1,37 @@
 {
  "id": "cricket_kid",
  "stage": "final",
- "round": 1,
- "sha": "e4d191c368b69bc8",
- "verdict": "fix",
+ "round": 3,
+ "sha": "f00a352b6e48e78c",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The bat looks like a bottle from the side",
-   "where": "cast/in_cricket.js CRICKET_KID bat prop, side and 3/4 views",
-   "fix": "Rebuild the bat as a flat, thin-edged blade with a tapered handle and red grip, keeping the cloth loop. It should read as a cricket bat in profile."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-   "where": "side and 3/4 views; scene frames 1-2",
-   "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "8ded497e9438b243",
-  "sight": "2075",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "d2bc6c2da9d6594d",
+  "sight": "2602",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "The face, line weight, outline, heavy-lidded eyes, blush and cheek shading match the pack cast, and the cap, shirt and shoes are as detailed as theirs. Three things are weaker. (a) The bat in side and 3/4 view is a fat tan tube with a cream band and a red top. It reads as a bottle or thermos, not a bat, and the same shape shows in the scene frames. (b) The back view of the head is a flat black disc with no hair highlight or sheen. The pack's back-of-head views have the sheen and a hair shape, so this one looks unfinished. (c) In the front view the black hair tufts stick out at the sides under the cap like earmuffs. The pack heads have no such parts.",
-   "2": "Yes. The red back-to-front cap, the deep skin, the sky-blue tee with orange panels and the white shoes read at once in the phone frame. The only thing that does not read is the bat, which looks like a bottle on the back.",
-   "3": "No holes, flicker or bad overlaps on the figure. Two small things: the cap brim underside in the back view looks like a dark lip floating over the black head, and in scene frame 3 the legs are hidden behind the box, which is staging and not a model fault."
+   "1": "Our kid holds up next to the pack cast. The line weight, heavy-lidded eyes, blush, glossy cap gradient and bracelet cuffs all match the pack's look. Nothing is clearly weaker. The one small gap is the shorts. They are a thin strip under the tee, and the white side stripe from the facts can't be seen. The pack figures have just as little lower-body detail, so this is a note and not a fix.",
+   "2": "Yes. At phone size the red back-to-front cap with the black hair tuft at its strap opening, the dark face and the blue and orange tee read at once. The bat with its red grip shows at the shoulder in the 3/4 and profile views. A viewer would call him a street-cricket kid in half a second.",
+   "3": "I found no render fault. The mid-step frame has soft shoes and leg only, which is allowed. I saw no hole, no background showing through the body, no edge tear and no wrong overlap. The torso, cap, hair tuft and bat strap stay solid in every view. The brown boxes hide the lower legs in two scene frames, but they sit in front of the figure and the overlap is correct."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "side and 3/4 views; scene frames 1-2",
-    "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-    "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The kid carries a key ring. The facts do not list it (the facts do not mention keys). The hand rests on the ring and the ring hangs from the fist with no gap or clipping.",
+    "fix": "None needed. If the ring is a scene prop, fine. If it is not meant to be there, drop it."
    },
    {
     "severity": "note",
-    "time": "back view",
-    "what": "The back of the head is a flat black disc with no sheen or hair shape. The pack's hair has a highlight arc.",
-    "fix": "Add the pack's hair highlight arc and a slight hair outline shape under the cap."
-   },
-   {
-    "severity": "note",
-    "time": "front view",
-    "what": "The black side tufts under the cap read like earmuffs.",
-    "fix": "Make them smaller, or shape them as short curls tucked under the cap rim."
+    "time": "front/back views",
+    "what": "The shorts are mostly hidden and the white side stripe is not readable. In the front view the orange side panels show as a thin sliver at one edge, and in the 3/4 view they look like a centre panel.",
+    "fix": "Optional: make the stripe and the orange panels a little more visible. The model is not blocked on either."
    }
   ],
-  "fixes": [
-   {
-    "what": "The bat looks like a bottle from the side",
-    "where": "cast/in_cricket.js CRICKET_KID bat prop, side and 3/4 views",
-    "fix": "Rebuild the bat as a flat, thin-edged blade with a tapered handle and red grip, keeping the cloth loop. It should read as a cricket bat in profile."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-    "where": "side and 3/4 views; scene frames 1-2",
-    "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -70,5 +39,26 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "fix",
+   "fixes": [
+    "The bat looks like a bottle from the side",
+    "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under "
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "7fd5f010b2882764",
+   "verdict": "fix",
+   "fixes": [
+    "Translucent band and broken outline on the chin",
+    "Legs and shoes missing or detached in the scene view",
+    "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
+    "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air."
+   ]
+  }
+ ]
 }
