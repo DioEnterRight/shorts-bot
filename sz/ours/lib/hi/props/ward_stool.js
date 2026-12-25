@@ -6,15 +6,15 @@
 import * as THREE from 'three';
 import { unpack } from '../lib/meshpack.js';
 import * as MESH from './ward_stool_mesh.js';
-import { kit, own, measure } from './ward_kit.js';
+import { kit, own, chipped, measure } from './ward_kit.js';
 
 export const DIM = { TOP: .45, RISE: .12, PITCH: .012 };
 
 export async function build(ctx, { scale = 1, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward stool'; const inner = new THREE.Group(); inner.name = 'ward stool'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.85, .9, .7, 1] } });
-  const mats = { enamel, chrome: S.nickel, steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.satin, { color: '#b4b3ae', age: { uAgK: [.7, .5, .7, 1] } }) };
+  const enamel = own(S.paint('#e3ddc6', { wear: .55, gloss: .65 }), { age: { uAgK: [.7, .25, .5, 1] } }), leg = chipped(enamel, .0128, { seed: 11, clusters: 30 });
+  const mats = { enamel, leg, chrome: S.nickel, steel: S.steel, rubber: S.rubber, slot: S.slot, seat: own(S.satin, { color: '#b4b3ae', age: { uAgK: [.7, .5, .7, 1] } }) };
   const P = unpack(MESH, mats, inner), node = P.nodes, home = node['screw column'].position.y;
   const st = { height: 0, turn: 0, open: {} }, opens = [];
   const pose = () => { const o = st.open, h = Math.max(0, Math.min(1, o['seat height'] ?? st.height));

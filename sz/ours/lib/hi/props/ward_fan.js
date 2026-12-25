@@ -36,5 +36,5 @@ export async function demo(ctx) {
   // the ceiling of the demo: the fan hangs from it
   const roof = new THREE.Mesh(new THREE.BoxGeometry(6, .1, 5), new THREE.MeshStandardMaterial({ color: '#b9ac90', roughness: .95 })); roof.name = 'demo ceiling'; roof.position.set(0, .05, 1.9); roof.receiveShadow = true; ctx.scene.add(roof);
   return stage(ctx, K, { kind: 'wall', views: [
-    { pos: [.95, -1.15, 1.45], look: [0, -.30, 0], fov: 36, set: { spin: 0 } }, { pos: [.20, -.82, .50], look: [0, -.39, 0], fov: 32, set: { spin: .09 } }, { pos: [-1.25, -.56, 1.05], look: [0, -.30, 0], fov: 36, set: { spin: .2 } }] });
+    { pos: [1.35, -1.55, 2.25], look: [0, -.28, 0], fov: 40, set: { spin: 0 } }, { pos: [.42, -.95, .72], look: [.02, -.40, .08], fov: 36, set: { spin: .09 } }, { pos: [-1.25, -.56, 1.05], look: [0, -.30, 0], fov: 36, set: { spin: .2 } }] });
 }
