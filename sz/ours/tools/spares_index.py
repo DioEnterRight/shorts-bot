@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 OURS = Path(__file__).resolve().parents[1]
-ERA = {"corner_grocery": ([1920, 1965], "US")}   # the years and the country the big model shows
+ERA = {"corner_grocery": ([1920, 1965], "US"), "hospital_ward": ([1970, 2030], "India")}   # the years and the country the big model shows
 
 
 def entry(q: dict, src: dict) -> dict:
