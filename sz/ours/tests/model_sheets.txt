@@ -1,0 +1,12 @@
+grocery_crate_of_apples props/grocery_crate_of_apples 0 .35 check
+grocery_crate_of_oranges props/grocery_crate_of_oranges 0 .35 check
+grocery_crate_of_lemons props/grocery_crate_of_lemons 0 .35 check
+grocery_crate_of_peppers props/grocery_crate_of_peppers 0 .35 check
+grocery_crate_of_potatoes props/grocery_crate_of_potatoes 0 .35 check
+grocery_crate_of_onions props/grocery_crate_of_onions 0 .35 check
+grocery_crate_of_pears props/grocery_crate_of_pears 0 .35 check
+grocery_crate_of_cabbages props/grocery_crate_of_cabbages 0 .35 check
+grocery_oil_can_red props/grocery_oil_can_red 0 .35 check
+grocery_milk_bottle props/grocery_milk_bottle 0 .35 check
+grocery_flour_sack props/grocery_flour_sack 0 .35 check
+grocery_candy_jar_red props/grocery_candy_jar_red 0 .35 check
