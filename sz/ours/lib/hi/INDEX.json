@@ -1,0 +1,2364 @@
+{
+ "about": "The Hindi library. Only this language's skill reads it. Use only status ready; to rebuild = old, not usable as it is; checklist = old, only a list of what to build new. Dropped things and their reasons: SPLIT_PLAN.md.",
+ "entries": [
+  {
+   "id": "ours:in_tiffin",
+   "name": "in_tiffin",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_tiffin.js",
+   "tags": {
+    "kind": "lunch carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_kettle",
+   "name": "in_kettle",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_kettle.js",
+   "tags": {
+    "kind": "tea kettle",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_chai_rack",
+   "name": "in_chai_rack",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_chai_rack.js",
+   "tags": {
+    "kind": "tea glass carrier",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.4
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:in_jhola",
+   "name": "in_jhola",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/in_jhola.js",
+   "tags": {
+    "kind": "cloth shoulder bag",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:key_ring",
+   "name": "key_ring",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/key_ring.js",
+   "tags": {
+    "kind": "keys",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:cricket_bat",
+   "name": "cricket_bat",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/cricket_bat.js",
+   "tags": {
+    "kind": "cricket bat",
+    "power": "none",
+    "era": [
+     1950,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:tape_ball",
+   "name": "tape_ball",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/tape_ball.js",
+   "tags": {
+    "kind": "ball",
+    "power": "none",
+    "era": [
+     1970,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.2
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:barber_scissors",
+   "name": "barber_scissors",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/barber_scissors.js",
+   "tags": {
+    "kind": "scissors",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 1,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:barber_comb",
+   "name": "barber_comb",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/barber_comb.js",
+   "tags": {
+    "kind": "comb",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:steel_tongs",
+   "name": "steel_tongs",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/steel_tongs.js",
+   "tags": {
+    "kind": "tongs",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa",
+   "name": "samosa",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa.js",
+   "tags": {
+    "kind": "snack",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa_tongs",
+   "name": "samosa_tongs",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa_tongs.js",
+   "tags": {
+    "kind": "tongs with food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 1,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:samosa_plate",
+   "name": "samosa_plate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/samosa_plate.js",
+   "tags": {
+    "kind": "plate of food",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:note_fold",
+   "name": "note_fold",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/note_fold.js",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 1,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:play_note",
+   "name": "play_note",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/play_note.js",
+   "tags": {
+    "kind": "play money",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.5
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:shop_slate",
+   "name": "shop_slate",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/shop_slate.js",
+   "tags": {
+    "kind": "slate board",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "uses": 1,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:chalk_stick",
+   "name": "chalk_stick",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/chalk_stick.js",
+   "tags": {
+    "kind": "chalk",
+    "power": "none",
+    "era": [
+     1960,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.3
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:topi_cap",
+   "name": "topi_cap",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/topi_cap.js",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1920,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "uses": 4,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:farmer_hat",
+   "name": "farmer_hat",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/farmer_hat.js",
+   "tags": {
+    "kind": "hat",
+    "power": "none",
+    "era": [
+     1850,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "uses": 2,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:himachali_cap",
+   "name": "himachali_cap",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/props/himachali_cap.js",
+   "tags": {
+    "kind": "cap",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours-helper:bazaar_bits",
+   "name": "bazaar_bits",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/bazaar_bits.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:cricket_bat_play",
+   "name": "cricket_bat_play",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/cricket_bat_play.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:in_bench",
+   "name": "in_bench",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/in_bench.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:in_hats",
+   "name": "in_hats",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/hi/props/in_hats.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:cast_in",
+   "name": "cast_in",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/cast_in.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:cast_in_demo",
+   "name": "cast_in_demo",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/cast_in_demo.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_auto",
+   "name": "in_auto",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_auto.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_banian_uncle",
+   "name": "in_banian_uncle",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_banian_uncle.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_barber",
+   "name": "in_barber",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_barber.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_chaiwala",
+   "name": "in_chaiwala",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_chaiwala.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_collegian",
+   "name": "in_collegian",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_collegian.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_cricket",
+   "name": "in_cricket",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_cricket.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_dhoti",
+   "name": "in_dhoti",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_dhoti.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_farmer",
+   "name": "in_farmer",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_farmer.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_ghagra",
+   "name": "in_ghagra",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_ghagra.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_halwai",
+   "name": "in_halwai",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_halwai.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_himachali",
+   "name": "in_himachali",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_himachali.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_hoodie_girl",
+   "name": "in_hoodie_girl",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_hoodie_girl.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_jugaadu",
+   "name": "in_jugaadu",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_jugaadu.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_kit",
+   "name": "in_kit",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_kit.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_kurta",
+   "name": "in_kurta",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_kurta.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_kurti",
+   "name": "in_kurti",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_kurti.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_nightie_aunty",
+   "name": "in_nightie_aunty",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_nightie_aunty.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_police",
+   "name": "in_police",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_police.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_props",
+   "name": "in_props",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_props.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_rider",
+   "name": "in_rider",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_rider.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_sabzi_didi",
+   "name": "in_sabzi_didi",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_sabzi_didi.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_saree",
+   "name": "in_saree",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_saree.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_sherwani",
+   "name": "in_sherwani",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_sherwani.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_topi",
+   "name": "in_topi",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_topi.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:in_uncle",
+   "name": "in_uncle",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/hi/cast/in_uncle.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-blender:blend/in_street_road_module",
+   "name": "blend/in_street_road_module",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_street_road_module.glb",
+   "thing": "road",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_pavement_module",
+   "name": "blend/in_pavement_module",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_pavement_module.glb",
+   "thing": "pavement",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_pavement_drain_module",
+   "name": "blend/in_pavement_drain_module",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_pavement_drain_module.glb",
+   "thing": "drain",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_stone_paving_module",
+   "name": "blend/in_stone_paving_module",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_stone_paving_module.glb",
+   "thing": "paving",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_shopfront_bay_with_shu",
+   "name": "blend/in_shopfront_bay_with_shu",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_shopfront_bay_with_shu.glb",
+   "thing": "shutter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_shopfront_bay_open",
+   "name": "blend/in_shopfront_bay_open",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_shopfront_bay_open.glb",
+   "thing": "trade",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_balcony_bay_with_jali_",
+   "name": "blend/in_balcony_bay_with_jali_",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_balcony_bay_with_jali_.glb",
+   "thing": "screen",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_corner_building_block",
+   "name": "blend/in_corner_building_block",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_corner_building_block.glb",
+   "thing": "block",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_plaster_wall_run",
+   "name": "blend/in_plaster_wall_run",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_plaster_wall_run.glb",
+   "thing": "wall",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_stepped_doorway",
+   "name": "blend/in_stepped_doorway",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_stepped_doorway.glb",
+   "thing": "doorway",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_arched_colonnade_bay",
+   "name": "blend/in_arched_colonnade_bay",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_arched_colonnade_bay.glb",
+   "thing": "bay",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_rooftop_water_tank",
+   "name": "blend/in_rooftop_water_tank",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_rooftop_water_tank.glb",
+   "thing": "frame",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_external_staircase",
+   "name": "blend/in_external_staircase",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_external_staircase.glb",
+   "thing": "staircase",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_compound_wall_with_gat",
+   "name": "blend/in_compound_wall_with_gat",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_compound_wall_with_gat.glb",
+   "thing": "gate",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_street_shrine_with_tow",
+   "name": "blend/in_street_shrine_with_tow",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_street_shrine_with_tow.glb",
+   "thing": "tower",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_carved_tier_band",
+   "name": "blend/in_carved_tier_band",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_carved_tier_band.glb",
+   "thing": "band",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_pillared_porch",
+   "name": "blend/in_pillared_porch",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_pillared_porch.glb",
+   "thing": "porch",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_temple_bell_on_frame",
+   "name": "blend/in_temple_bell_on_frame",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_temple_bell_on_frame.glb",
+   "thing": "frame",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_offering_tray",
+   "name": "blend/in_offering_tray",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_offering_tray.glb",
+   "thing": "tray",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_oil_lamp_row",
+   "name": "blend/in_oil_lamp_row",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_oil_lamp_row.glb",
+   "thing": "row",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_lamp_column",
+   "name": "blend/in_lamp_column",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_lamp_column.glb",
+   "thing": "column",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_step_tank_edge",
+   "name": "blend/in_step_tank_edge",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_step_tank_edge.glb",
+   "thing": "edge",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_temple_flagpole",
+   "name": "blend/in_temple_flagpole",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_temple_flagpole.glb",
+   "thing": "flagpole",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_tulsi_planter",
+   "name": "blend/in_tulsi_planter",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_tulsi_planter.glb",
+   "thing": "planter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_painted_shrine_niche",
+   "name": "blend/in_painted_shrine_niche",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_painted_shrine_niche.glb",
+   "thing": "niche",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_carved_figure_on_plint",
+   "name": "blend/in_carved_figure_on_plint",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_carved_figure_on_plint.glb",
+   "thing": "plinth",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_fruit_and_vegetable_st",
+   "name": "blend/in_fruit_and_vegetable_st",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_fruit_and_vegetable_st.glb",
+   "thing": "stall",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_produce_crate_stack",
+   "name": "blend/in_produce_crate_stack",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_produce_crate_stack.glb",
+   "thing": "stack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_jute_sack_stack",
+   "name": "blend/in_jute_sack_stack",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_jute_sack_stack.glb",
+   "thing": "sack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_spice_stall",
+   "name": "blend/in_spice_stall",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_spice_stall.glb",
+   "thing": "sacks",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_cloth_stall_with_bolt_",
+   "name": "blend/in_cloth_stall_with_bolt_",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_cloth_stall_with_bolt_.glb",
+   "thing": "rack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_tea_stall",
+   "name": "blend/in_tea_stall",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_tea_stall.glb",
+   "thing": "rack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_sweet_counter",
+   "name": "blend/in_sweet_counter",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_sweet_counter.glb",
+   "thing": "trays",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_flower_garland_stall",
+   "name": "blend/in_flower_garland_stall",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_flower_garland_stall.glb",
+   "thing": "stall",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_vending_barrow",
+   "name": "blend/in_vending_barrow",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_vending_barrow.glb",
+   "thing": "barrow",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_weighing_scale_with_we",
+   "name": "blend/in_weighing_scale_with_we",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_weighing_scale_with_we.glb",
+   "thing": "weights",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_tin_trunk_stack",
+   "name": "blend/in_tin_trunk_stack",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_tin_trunk_stack.glb",
+   "thing": "trunks",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_rope_and_basket_rack",
+   "name": "blend/in_rope_and_basket_rack",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_rope_and_basket_rack.glb",
+   "thing": "rack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_awning_run_on_poles",
+   "name": "blend/in_awning_run_on_poles",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_awning_run_on_poles.glb",
+   "thing": "poles",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_auto_rickshaw",
+   "name": "blend/in_auto_rickshaw",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_auto_rickshaw.glb",
+   "thing": "rickshaw",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_bicycle_with_carrier",
+   "name": "blend/in_bicycle_with_carrier",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_bicycle_with_carrier.glb",
+   "thing": "carrier",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_handcart",
+   "name": "blend/in_handcart",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_handcart.glb",
+   "thing": "handcart",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_scooter",
+   "name": "blend/in_scooter",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_scooter.glb",
+   "thing": "scooter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_parked_motorcycle",
+   "name": "blend/in_parked_motorcycle",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_parked_motorcycle.glb",
+   "thing": "motorcycle",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_plastic_stool",
+   "name": "blend/in_plastic_stool",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_plastic_stool.glb",
+   "thing": "stool",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_plastic_stool_stack",
+   "name": "blend/in_plastic_stool_stack",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_plastic_stool_stack.glb",
+   "thing": "stack",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_charpoy",
+   "name": "blend/in_charpoy",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_charpoy.glb",
+   "thing": "cot",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_water_pot_set",
+   "name": "blend/in_water_pot_set",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_water_pot_set.glb",
+   "thing": "pot",
+   "uses": 1,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_public_tap",
+   "name": "blend/in_public_tap",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_public_tap.glb",
+   "thing": "tap",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_street_bin",
+   "name": "blend/in_street_bin",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_street_bin.glb",
+   "thing": "bin",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_cow_trough",
+   "name": "blend/in_cow_trough",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_cow_trough.glb",
+   "thing": "trough",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_utility_pole_with_tran",
+   "name": "blend/in_utility_pole_with_tran",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_utility_pole_with_tran.glb",
+   "thing": "transformer",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_overhead_cable_span",
+   "name": "blend/in_overhead_cable_span",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_overhead_cable_span.glb",
+   "thing": "span",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_wall_cable_bundle",
+   "name": "blend/in_wall_cable_bundle",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_wall_cable_bundle.glb",
+   "thing": "boxes",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_satellite_dish",
+   "name": "blend/in_satellite_dish",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_satellite_dish.glb",
+   "thing": "dish",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_hoarding_frame",
+   "name": "blend/in_hoarding_frame",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_hoarding_frame.glb",
+   "thing": "frame",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_bunting_line",
+   "name": "blend/in_bunting_line",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_bunting_line.glb",
+   "thing": "line",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_speaker_horn_on_pole",
+   "name": "blend/in_speaker_horn_on_pole",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_speaker_horn_on_pole.glb",
+   "thing": "pole",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_potted_plant_group",
+   "name": "blend/in_potted_plant_group",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_potted_plant_group.glb",
+   "thing": "plant",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_plastic_stool_blue",
+   "name": "blend/in_plastic_stool_blue",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_plastic_stool_blue.glb",
+   "thing": "blue",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_awning_run_on_poles_cr",
+   "name": "blend/in_awning_run_on_poles_cr",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_awning_run_on_poles_cr.glb",
+   "thing": "crimson",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/in_starter_scene",
+   "name": "blend/in_starter_scene",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/india/in_starter_scene.glb",
+   "thing": "hours",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/flag_saffron",
+   "name": "blend/flag_saffron",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/flag_saffron.glb",
+   "thing": "flag",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/bunting_india",
+   "name": "blend/bunting_india",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/bunting_india.glb",
+   "thing": "bunting",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/money_bag__rupee",
+   "name": "blend/money_bag__rupee",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/money_bag__rupee.glb",
+   "thing": "money_bag",
+   "uses": 1,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/cash__rupee",
+   "name": "blend/cash__rupee",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/cash__rupee.glb",
+   "thing": "cash",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/thela__fruit",
+   "name": "blend/thela__fruit",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/thela__fruit.glb",
+   "thing": "thela",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/thela__veg",
+   "name": "blend/thela__veg",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/thela__veg.glb",
+   "thing": "thela",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/thela__chaat",
+   "name": "blend/thela__chaat",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/thela__chaat.glb",
+   "thing": "thela",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tempo__yellow",
+   "name": "blend/tempo__yellow",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tempo__yellow.glb",
+   "thing": "tempo",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tempo__blue",
+   "name": "blend/tempo__blue",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tempo__blue.glb",
+   "thing": "tempo",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tempo__green",
+   "name": "blend/tempo__green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tempo__green.glb",
+   "thing": "tempo",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tandoor__clay",
+   "name": "blend/tandoor__clay",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tandoor__clay.glb",
+   "thing": "tandoor",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tandoor__white",
+   "name": "blend/tandoor__white",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tandoor__white.glb",
+   "thing": "tandoor",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/tandoor__drum",
+   "name": "blend/tandoor__drum",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/tandoor__drum.glb",
+   "thing": "tandoor",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/charpai__rope",
+   "name": "blend/charpai__rope",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/charpai__rope.glb",
+   "thing": "charpai",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/charpai__blue",
+   "name": "blend/charpai__blue",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/charpai__blue.glb",
+   "thing": "charpai",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/charpai__red",
+   "name": "blend/charpai__red",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/charpai__red.glb",
+   "thing": "charpai",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/bell__temple",
+   "name": "blend/bell__temple",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/bell__temple.glb",
+   "thing": "bell",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/auto_rickshaw__green",
+   "name": "blend/auto_rickshaw__green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/auto_rickshaw__green.glb",
+   "thing": "auto_rickshaw",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/auto_rickshaw__yellow",
+   "name": "blend/auto_rickshaw__yellow",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/auto_rickshaw__yellow.glb",
+   "thing": "auto_rickshaw",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/auto_rickshaw__black",
+   "name": "blend/auto_rickshaw__black",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/auto_rickshaw__black.glb",
+   "thing": "auto_rickshaw",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/clothesline__saree",
+   "name": "blend/clothesline__saree",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/clothesline__saree.glb",
+   "thing": "clothesline",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/rangoli__diwali",
+   "name": "blend/rangoli__diwali",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/rangoli__diwali.glb",
+   "thing": "rangoli",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/rangoli__green",
+   "name": "blend/rangoli__green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/rangoli__green.glb",
+   "thing": "rangoli",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/rangoli__pink",
+   "name": "blend/rangoli__pink",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/rangoli__pink.glb",
+   "thing": "rangoli",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/calendar__god",
+   "name": "blend/calendar__god",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/calendar__god.glb",
+   "thing": "calendar",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/pooja_shelf__wood",
+   "name": "blend/pooja_shelf__wood",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/pooja_shelf__wood.glb",
+   "thing": "pooja_shelf",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/pooja_shelf__white",
+   "name": "blend/pooja_shelf__white",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/pooja_shelf__white.glb",
+   "thing": "pooja_shelf",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/almirah__steel",
+   "name": "blend/almirah__steel",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/almirah__steel.glb",
+   "thing": "almirah",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/almirah__green",
+   "name": "blend/almirah__green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/almirah__green.glb",
+   "thing": "almirah",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/almirah__wood",
+   "name": "blend/almirah__wood",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/almirah__wood.glb",
+   "thing": "almirah",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/almirah__cream",
+   "name": "blend/almirah__cream",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/almirah__cream.glb",
+   "thing": "almirah",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/matka__clay",
+   "name": "blend/matka__clay",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/matka__clay.glb",
+   "thing": "matka",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/matka__black",
+   "name": "blend/matka__black",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/matka__black.glb",
+   "thing": "matka",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/matka__painted",
+   "name": "blend/matka__painted",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/matka__painted.glb",
+   "thing": "matka",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/sweets_counter__pink",
+   "name": "blend/sweets_counter__pink",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/sweets_counter__pink.glb",
+   "thing": "sweets_counter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/sweets_counter__glass",
+   "name": "blend/sweets_counter__glass",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/sweets_counter__glass.glb",
+   "thing": "sweets_counter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/sweets_counter__wood",
+   "name": "blend/sweets_counter__wood",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/sweets_counter__wood.glb",
+   "thing": "sweets_counter",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/kadhai__iron",
+   "name": "blend/kadhai__iron",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/kadhai__iron.glb",
+   "thing": "kadhai",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/kadhai__brass",
+   "name": "blend/kadhai__brass",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/kadhai__brass.glb",
+   "thing": "kadhai",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/garland__marigold",
+   "name": "blend/garland__marigold",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/garland__marigold.glb",
+   "thing": "garland",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/garland__rose",
+   "name": "blend/garland__rose",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/garland__rose.glb",
+   "thing": "garland",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/garland__white",
+   "name": "blend/garland__white",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/garland__white.glb",
+   "thing": "garland",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/chai_glass__chai",
+   "name": "blend/chai_glass__chai",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/chai_glass__chai.glb",
+   "thing": "chai_glass",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/chai_glass__coffee",
+   "name": "blend/chai_glass__coffee",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/chai_glass__coffee.glb",
+   "thing": "chai_glass",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-blender:blend/chai_glass__water",
+   "name": "blend/chai_glass__water",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/chai_glass__water.glb",
+   "thing": "chai_glass",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "made:made/rose_pot",
+   "name": "made/rose_pot",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/rose_pot.json",
+   "uses": 2,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:bazaar_street",
+   "name": "bazaar_street",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:dhaba_row",
+   "name": "dhaba_row",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:workshop_yard",
+   "name": "workshop_yard",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:nursery",
+   "name": "nursery",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:colony_street",
+   "name": "colony_street",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:construction_site",
+   "name": "construction_site",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:village_house",
+   "name": "village_house",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:field",
+   "name": "field",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 6,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:mandi_shed",
+   "name": "mandi_shed",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:temple_stall",
+   "name": "temple_stall",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:cold_storage",
+   "name": "cold_storage",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:desk_insert",
+   "name": "desk_insert",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:kirana_inside",
+   "name": "kirana_inside",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:home_hall",
+   "name": "home_hall",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:home_kitchen",
+   "name": "home_kitchen",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:sarkari_office",
+   "name": "sarkari_office",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:clinic",
+   "name": "clinic",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:bank_branch",
+   "name": "bank_branch",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:sweet_shop",
+   "name": "sweet_shop",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:railway_platform",
+   "name": "railway_platform",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:chai_tapri",
+   "name": "chai_tapri",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:city_road",
+   "name": "city_road",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:ghat",
+   "name": "ghat",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_rail_yard_hi",
+   "name": "reel_rail_yard_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_border_road_hi",
+   "name": "reel_border_road_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_snow_forest_hi",
+   "name": "reel_snow_forest_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_dutch_square_hi",
+   "name": "reel_dutch_square_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_airfield_hi",
+   "name": "reel_airfield_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_harbour_hi",
+   "name": "reel_harbour_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_pow_camp_hi",
+   "name": "reel_pow_camp_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-place:reel_space_launch_hi",
+   "name": "reel_space_launch_hi",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 0,
+   "status": "checklist"
+  },
+  {
+   "id": "kit-character:hero_hustler",
+   "name": "hero_hustler",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 9,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:hero_check",
+   "name": "hero_check",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:hero_girl",
+   "name": "hero_girl",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:chaiwala",
+   "name": "chaiwala",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:thelewala",
+   "name": "thelewala",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:dhaba_owner",
+   "name": "dhaba_owner",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:contractor",
+   "name": "contractor",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:aadhati",
+   "name": "aadhati",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:aunty",
+   "name": "aunty",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:village_women",
+   "name": "village_women",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:nursery_owner",
+   "name": "nursery_owner",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:elder_farmer",
+   "name": "elder_farmer",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:uncle_shirt",
+   "name": "uncle_shirt",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:kirana_owner",
+   "name": "kirana_owner",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:auto_driver",
+   "name": "auto_driver",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:indian_cop",
+   "name": "indian_cop",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:bank_babu",
+   "name": "bank_babu",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:dadi",
+   "name": "dadi",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:sabziwali",
+   "name": "sabziwali",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:student",
+   "name": "student",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:delivery_boy",
+   "name": "delivery_boy",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:bachcha",
+   "name": "bachcha",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:bachchi",
+   "name": "bachchi",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:pandit",
+   "name": "pandit",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:masterji",
+   "name": "masterji",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:doctor_sahab",
+   "name": "doctor_sahab",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:nurse_didi",
+   "name": "nurse_didi",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:chowkidar",
+   "name": "chowkidar",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:naai",
+   "name": "naai",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:darzi",
+   "name": "darzi",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:doodhwala",
+   "name": "doodhwala",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:sahukar",
+   "name": "sahukar",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:makaan_malik",
+   "name": "makaan_malik",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:mummy",
+   "name": "mummy",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:papa",
+   "name": "papa",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:dadaji",
+   "name": "dadaji",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:techie",
+   "name": "techie",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:office_boss",
+   "name": "office_boss",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  }
+ ]
+}

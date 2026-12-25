@@ -4,7 +4,7 @@ How the pack builds its characters, why they look good, and what every character
 pack's code and from renders of its cast (`cast/figure.js`, `costumes.js`, `costumes_civil.js`, `costumes_military.js`: 87 characters measured by
 `sz/ours/tools/cast_lint.mjs --table`). The pack's own words: `sz-visual/references/characters.md`, `sz-niche/references/character-style.md`.
 
-Ours live in `sz/ours/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
+Ours live in `sz/ours/lib/hi/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
 
 ## 1. The rig never changes
 
@@ -103,11 +103,11 @@ Hand props (origin at the grip, a part named `handle`, 1.3-1.5x real size; the j
 | where | props |
 |---|---|
 | `cast/in_props.js` | `tiffin`, `kettle`, `chai_rack`, `jhola` |
-| `sz/ours/props/key_ring.js` | `key_ring` (a bunch of keys) |
-| `sz/ours/props/in_hats.js`, one small file per hat | `topi_cap`, `himachali_cap`, `farmer_hat` (the hats of `topi`, `himachali`, `farmer`, held by the rim) |
-| `sz/ours/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |
-| `sz/ours/props/barber_scissors.js`, `samosa_tongs.js`, `note_fold.js`, `shop_slate.js` | what the four bazaar people hold, one hand each |
-| `sz/ours/props/barber_comb.js`, `steel_tongs.js`, `samosa.js`, `samosa_plate.js`, `play_note.js`, `chalk_stick.js`, `tape_ball.js` | spare single things, looked at but not judged |
+| `sz/ours/lib/hi/props/key_ring.js` | `key_ring` (a bunch of keys) |
+| `sz/ours/lib/hi/props/in_hats.js`, one small file per hat | `topi_cap`, `himachali_cap`, `farmer_hat` (the hats of `topi`, `himachali`, `farmer`, held by the rim) |
+| `sz/ours/lib/hi/props/cricket_bat.js` (its play: `cricket_bat_play.js`) | the street bat, held in both hands |
+| `sz/ours/lib/hi/props/barber_scissors.js`, `samosa_tongs.js`, `note_fold.js`, `shop_slate.js` | what the four bazaar people hold, one hand each |
+| `sz/ours/lib/hi/props/barber_comb.js`, `steel_tongs.js`, `samosa.js`, `samosa_plate.js`, `play_note.js`, `chalk_stick.js`, `tape_ball.js` | spare single things, looked at but not judged |
 
 ## 6. The checks: rough, mid, final
 

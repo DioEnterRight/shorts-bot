@@ -1,0 +1,3262 @@
+{
+ "about": "The English library. Only this language's skill reads it. Use only status ready; to rebuild = old, not usable as it is; checklist = old, only a list of what to build new. Dropped things and their reasons: SPLIT_PLAN.md.",
+ "entries": [
+  {
+   "id": "pack:loco",
+   "name": "loco",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/loco.js",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1870,
+     1905
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:old_loco",
+   "name": "old_loco",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/old_loco.js",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1880,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:rival_loco",
+   "name": "rival_loco",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/rival_loco.js",
+   "tags": {
+    "kind": "locomotive",
+    "power": "steam",
+    "era": [
+     1880,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:express",
+   "name": "express",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/express.js",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1885,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:freight",
+   "name": "freight",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/freight.js",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1885,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:train",
+   "name": "train",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/train.js",
+   "tags": {
+    "kind": "train",
+    "power": "steam",
+    "era": [
+     1880,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 4,
+   "status": "ready"
+  },
+  {
+   "id": "pack:cab",
+   "name": "cab",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/cab.js",
+   "tags": {
+    "kind": "train cab",
+    "power": "steam",
+    "era": [
+     1870,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "pack:coach",
+   "name": "coach",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/coach.js",
+   "tags": {
+    "kind": "passenger coach",
+    "power": "none",
+    "era": [
+     1875,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:car",
+   "name": "car",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/car.js",
+   "tags": {
+    "kind": "boxcar",
+    "power": "none",
+    "era": [
+     1875,
+     1915
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "ours:mail_van",
+   "name": "mail_van",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/mail_van.js",
+   "tags": {
+    "kind": "mail van",
+    "power": "none",
+    "era": [
+     1960,
+     1969
+    ],
+    "region": "generic",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "to rebuild"
+  },
+  {
+   "id": "pack:cars",
+   "name": "cars",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/cars.js",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1995,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:road_vehicles",
+   "name": "road_vehicles",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/road_vehicles.js",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1995,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:staff_car",
+   "name": "staff_car",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/staff_car.js",
+   "tags": {
+    "kind": "car",
+    "power": "petrol",
+    "era": [
+     1940,
+     1946
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:bicycle",
+   "name": "bicycle",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/bicycle.js",
+   "tags": {
+    "kind": "bicycle",
+    "power": "human",
+    "era": [
+     1895,
+     1935
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:crawler_tractor",
+   "name": "crawler_tractor",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/crawler_tractor.js",
+   "tags": {
+    "kind": "tractor",
+    "power": "engine",
+    "era": [
+     1930,
+     1945
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:kv2",
+   "name": "kv2",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/kv2.js",
+   "tags": {
+    "kind": "tank",
+    "power": "diesel",
+    "era": [
+     1940,
+     1942
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:t34",
+   "name": "t34",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/t34.js",
+   "tags": {
+    "kind": "tank",
+    "power": "diesel",
+    "era": [
+     1941,
+     1945
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:panzer4",
+   "name": "panzer4",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/panzer4.js",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1941,
+     1942
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:tiger",
+   "name": "tiger",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/tiger.js",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:tiger_workshop",
+   "name": "tiger_workshop",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/tiger_workshop.js",
+   "tags": {
+    "kind": "tank",
+    "power": "petrol",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:bismarck",
+   "name": "bismarck",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/bismarck.js",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1940,
+     1941
+    ],
+    "region": "Germany",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:harbour_life",
+   "name": "harbour_life",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/harbour_life.js",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1880,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:fleet",
+   "name": "fleet",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/fleet.js",
+   "tags": {
+    "kind": "ship",
+    "power": "steam",
+    "era": [
+     1939,
+     1945
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:swordfish",
+   "name": "swordfish",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/swordfish.js",
+   "tags": {
+    "kind": "aircraft",
+    "power": "piston",
+    "era": [
+     1936,
+     1945
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:soviet_kit",
+   "name": "soviet_kit",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/soviet_kit.js",
+   "tags": {
+    "kind": "military kit",
+    "power": "engine",
+    "era": [
+     1939,
+     1941
+    ],
+    "region": "USSR",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:winter_gear",
+   "name": "winter_gear",
+   "kind": "models",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/props/winter_gear.js",
+   "tags": {
+    "kind": "military kit",
+    "power": "none",
+    "era": [
+     1939,
+     1941
+    ],
+    "region": "Finland",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:depot",
+   "name": "depot",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/depot.js",
+   "tags": {
+    "kind": "railway depot",
+    "power": "none",
+    "era": [
+     1890,
+     1920
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:alpine_valley",
+   "name": "alpine_valley",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_valley_demo.js",
+   "tags": {
+    "kind": "railway line",
+    "power": "none",
+    "era": [
+     1890,
+     1920
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:town",
+   "name": "town",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town.js",
+   "tags": {
+    "kind": "town",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:town_square",
+   "name": "town_square",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_square.js",
+   "tags": {
+    "kind": "town",
+    "power": "none",
+    "era": [
+     1950,
+     2030
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "pack:desert_range",
+   "name": "desert_range",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range.js",
+   "tags": {
+    "kind": "test range",
+    "power": "none",
+    "era": [
+     1940,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:lab",
+   "name": "lab",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/lab.js",
+   "tags": {
+    "kind": "laboratory",
+    "power": "none",
+    "era": [
+     1940,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:war_room",
+   "name": "war_room",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room.js",
+   "tags": {
+    "kind": "war room",
+    "power": "none",
+    "era": [
+     1939,
+     1950
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:class40",
+   "name": "class40",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/class40.js",
+   "tags": {
+    "kind": "locomotive",
+    "power": "diesel",
+    "era": [
+     1960,
+     1967
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "uses": 2,
+   "status": "ready"
+  },
+  {
+   "id": "ours:gpo_mailbag",
+   "name": "gpo_mailbag",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/gpo_mailbag.js",
+   "tags": {
+    "kind": "mail bag",
+    "power": "none",
+    "era": [
+     1940,
+     1969
+    ],
+    "region": "UK",
+    "scale": 1.3
+   },
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:br_handlamp",
+   "name": "br_handlamp",
+   "kind": "props",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/br_handlamp.js",
+   "tags": {
+    "kind": "hand lamp",
+    "power": "paraffin",
+    "era": [
+     1948,
+     1980
+    ],
+    "region": "UK",
+    "scale": 1.3
+   },
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:class40_inside",
+   "name": "class40_inside",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/en/props/class40_inside.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours-helper:class40_walk",
+   "name": "class40_walk",
+   "kind": "props",
+   "source": "ours-helper",
+   "path": "sz/ours/lib/en/props/class40_walk.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:costumes",
+   "name": "costumes",
+   "kind": "cast",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:costumes_civil",
+   "name": "costumes_civil",
+   "kind": "cast",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes_civil.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:costumes_military",
+   "name": "costumes_military",
+   "kind": "cast",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes_military.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:alpine_dress",
+   "name": "alpine_dress",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_dress.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:alpine_massif",
+   "name": "alpine_massif",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_massif.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:alpine_peak2",
+   "name": "alpine_peak2",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_peak2.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:alpine_peaks",
+   "name": "alpine_peaks",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_peaks.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:atrium",
+   "name": "atrium",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/atrium.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:barn",
+   "name": "barn",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/barn.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:boardroom",
+   "name": "boardroom",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/boardroom.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:datacenter",
+   "name": "datacenter",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/datacenter.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:desert_cave",
+   "name": "desert_cave",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_cave_rock",
+   "name": "desert_cave_rock",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave_rock.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_cave_shack",
+   "name": "desert_cave_shack",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave_shack.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:desert_flora",
+   "name": "desert_flora",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_flora.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_range_base",
+   "name": "desert_range_base",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_base.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_range_deck",
+   "name": "desert_range_deck",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_deck.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_range_flora",
+   "name": "desert_range_flora",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_flora.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:desert_range_fx",
+   "name": "desert_range_fx",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_fx.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:dock",
+   "name": "dock",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/dock.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:dugout",
+   "name": "dugout",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/dugout.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:explain_loops",
+   "name": "explain_loops",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/explain_loops.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:explain_wedges",
+   "name": "explain_wedges",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/explain_wedges.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:factory_yard",
+   "name": "factory_yard",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/factory_yard.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:fort_barracks",
+   "name": "fort_barracks",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_barracks.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:fort_chamber",
+   "name": "fort_chamber",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_chamber.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:fort_fortress",
+   "name": "fort_fortress",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_fortress.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:fort_light",
+   "name": "fort_light",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_light.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:fort_office",
+   "name": "fort_office",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_office.js",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:fort_room",
+   "name": "fort_room",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_room.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:fort_stone",
+   "name": "fort_stone",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_stone.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:fort_tunnel",
+   "name": "fort_tunnel",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_tunnel.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:harbour",
+   "name": "harbour",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/harbour.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_booth",
+   "name": "hill_booth",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_booth.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_coaster",
+   "name": "hill_coaster",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_coaster.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_dress",
+   "name": "hill_dress",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_dress.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_line",
+   "name": "hill_line",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_line.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_meadow",
+   "name": "hill_meadow",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_meadow.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:hill_race",
+   "name": "hill_race",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_race.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_signs",
+   "name": "hill_signs",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_signs.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_station",
+   "name": "hill_station",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_station.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:hill_town",
+   "name": "hill_town",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_town.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:hill_valley",
+   "name": "hill_valley",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_valley.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:hq",
+   "name": "hq",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hq.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:kitchen",
+   "name": "kitchen",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/kitchen.js",
+   "uses": 4,
+   "status": "ready"
+  },
+  {
+   "id": "pack:map_table",
+   "name": "map_table",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/map_table.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news",
+   "name": "news",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news_bldg",
+   "name": "news_bldg",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_bldg.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news_press",
+   "name": "news_press",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_press.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news_room",
+   "name": "news_room",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_room.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news_street",
+   "name": "news_street",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_street.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:news_tex",
+   "name": "news_tex",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_tex.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:outhouse",
+   "name": "outhouse",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/outhouse.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:parking_lot",
+   "name": "parking_lot",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/parking_lot.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:polder_ground",
+   "name": "polder_ground",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_ground.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:polder_map",
+   "name": "polder_map",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_map.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:polder_water",
+   "name": "polder_water",
+   "kind": "terrain",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_water.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:polder_world",
+   "name": "polder_world",
+   "kind": "terrain",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_world.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:portal",
+   "name": "portal",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/portal.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:sea",
+   "name": "sea",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/sea.js",
+   "uses": 14,
+   "status": "ready"
+  },
+  {
+   "id": "pack:skyline",
+   "name": "skyline",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/skyline.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:steppe",
+   "name": "steppe",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/steppe.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:town_crossing",
+   "name": "town_crossing",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_crossing.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:town_foliage",
+   "name": "town_foliage",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_foliage.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:town_office",
+   "name": "town_office",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_office.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:town_traffic",
+   "name": "town_traffic",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_traffic.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:war_room_city",
+   "name": "war_room_city",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_city.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:war_room_shell",
+   "name": "war_room_shell",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_shell.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:war_room_table",
+   "name": "war_room_table",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_table.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:winter_farm",
+   "name": "winter_farm",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/winter_farm.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack-part:winter_front",
+   "name": "winter_front",
+   "kind": "places",
+   "source": "pack-part",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/winter_front.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "pack:yard",
+   "name": "yard",
+   "kind": "places",
+   "source": "pack",
+   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/yard.js",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-blender:blend/plane_triplane_red",
+   "name": "blend/plane_triplane_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/air/plane_triplane_red.glb",
+   "thing": "plane",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/plane_biplane_green",
+   "name": "blend/plane_biplane_green",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/air/plane_biplane_green.glb",
+   "thing": "plane",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/capsule_vostok",
+   "name": "blend/capsule_vostok",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/air/capsule_vostok.glb",
+   "thing": "capsule",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rocket_white_red",
+   "name": "blend/rocket_white_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/air/rocket_white_red.glb",
+   "thing": "rocket",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/heli_red_white",
+   "name": "blend/heli_red_white",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/air/heli_red_white.glb",
+   "thing": "heli",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/house_dutch_brick",
+   "name": "blend/house_dutch_brick",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/house_dutch_brick.glb",
+   "thing": "house",
+   "uses": 10,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 10x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/house_dutch_brown",
+   "name": "blend/house_dutch_brown",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/house_dutch_brown.glb",
+   "thing": "house",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/house_dutch_cream",
+   "name": "blend/house_dutch_cream",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/house_dutch_cream.glb",
+   "thing": "house",
+   "uses": 8,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 8x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/town_hall_brick",
+   "name": "blend/town_hall_brick",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/town_hall_brick.glb",
+   "thing": "town",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/cabin_log_snow_lit",
+   "name": "blend/cabin_log_snow_lit",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/cabin_log_snow_lit.glb",
+   "thing": "cabin",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/barracks_wood",
+   "name": "blend/barracks_wood",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/barracks_wood.glb",
+   "thing": "barracks",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/barracks_grey",
+   "name": "blend/barracks_grey",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/barracks_grey.glb",
+   "thing": "barracks",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/watchtower_wood",
+   "name": "blend/watchtower_wood",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/watchtower_wood.glb",
+   "thing": "watchtower",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/station_wood_blue",
+   "name": "blend/station_wood_blue",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/station_wood_blue.glb",
+   "thing": "station",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hangar_grey",
+   "name": "blend/hangar_grey",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/hangar_grey.glb",
+   "thing": "hangar",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/sentry_box_czech",
+   "name": "blend/sentry_box_czech",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/sentry_box_czech.glb",
+   "thing": "sentry",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tank_panzer_grey",
+   "name": "blend/tank_panzer_grey",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/military/tank_panzer_grey.glb",
+   "thing": "tank",
+   "uses": 3,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/czech_hedgehog",
+   "name": "blend/czech_hedgehog",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/military/czech_hedgehog.glb",
+   "thing": "czech",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/pine_snow_small",
+   "name": "blend/pine_snow_small",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/pine_snow_small.glb",
+   "thing": "pine",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/pine_mid",
+   "name": "blend/pine_mid",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/pine_mid.glb",
+   "thing": "pine",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/pine_snow_mid",
+   "name": "blend/pine_snow_mid",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/pine_snow_mid.glb",
+   "thing": "pine",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/pine_snow_tall",
+   "name": "blend/pine_snow_tall",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/pine_snow_tall.glb",
+   "thing": "pine",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tree_oak_green",
+   "name": "blend/tree_oak_green",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/tree_oak_green.glb",
+   "thing": "tree",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tree_oak_dark",
+   "name": "blend/tree_oak_dark",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/tree_oak_dark.glb",
+   "thing": "tree",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tree_autumn_orange",
+   "name": "blend/tree_autumn_orange",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/tree_autumn_orange.glb",
+   "thing": "tree",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tree_autumn_yellow",
+   "name": "blend/tree_autumn_yellow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/tree_autumn_yellow.glb",
+   "thing": "tree",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tree_birch",
+   "name": "blend/tree_birch",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/tree_birch.glb",
+   "thing": "tree",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bush_green",
+   "name": "blend/bush_green",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/bush_green.glb",
+   "thing": "bush",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bush_flowers",
+   "name": "blend/bush_flowers",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/bush_flowers.glb",
+   "thing": "bush",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bush_snow",
+   "name": "blend/bush_snow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/bush_snow.glb",
+   "thing": "bush",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rock_grey",
+   "name": "blend/rock_grey",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/rock_grey.glb",
+   "thing": "rock",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rock_pile",
+   "name": "blend/rock_pile",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/rock_pile.glb",
+   "thing": "rock",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rock_snow",
+   "name": "blend/rock_snow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/rock_snow.glb",
+   "thing": "rock",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/mound_snow",
+   "name": "blend/mound_snow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/mound_snow.glb",
+   "thing": "mound",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/mound_dirt",
+   "name": "blend/mound_dirt",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/mound_dirt.glb",
+   "thing": "mound",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hill_forest_green",
+   "name": "blend/hill_forest_green",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/hill_forest_green.glb",
+   "thing": "hill",
+   "uses": 8,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 8x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hill_forest_pine",
+   "name": "blend/hill_forest_pine",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/hill_forest_pine.glb",
+   "thing": "hill",
+   "uses": 12,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 12x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hill_forest_autumn",
+   "name": "blend/hill_forest_autumn",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/hill_forest_autumn.glb",
+   "thing": "hill",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hill_forest_snow",
+   "name": "blend/hill_forest_snow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/hill_forest_snow.glb",
+   "thing": "hill",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/hill_meadow",
+   "name": "blend/hill_meadow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/hill_meadow.glb",
+   "thing": "hill",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/treeline_green",
+   "name": "blend/treeline_green",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/treeline_green.glb",
+   "thing": "treeline",
+   "uses": 10,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 10x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/treeline_pine",
+   "name": "blend/treeline_pine",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/treeline_pine.glb",
+   "thing": "treeline",
+   "uses": 12,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 12x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/treeline_snow",
+   "name": "blend/treeline_snow",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/treeline_snow.glb",
+   "thing": "treeline",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/cloud_white",
+   "name": "blend/cloud_white",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/cloud_white.glb",
+   "thing": "cloud",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/grass_tuft",
+   "name": "blend/grass_tuft",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/grass_tuft.glb",
+   "thing": "grass",
+   "uses": 10,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 10x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/grass_flowers",
+   "name": "blend/grass_flowers",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/grass_flowers.glb",
+   "thing": "grass",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/grass_dry",
+   "name": "blend/grass_dry",
+   "kind": "terrain",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/nature/grass_dry.glb",
+   "thing": "grass",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/loco_440_teal",
+   "name": "blend/loco_440_teal",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/rail/loco_440_teal.glb",
+   "thing": "locomotive",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/tender_teal",
+   "name": "blend/tender_teal",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/rail/tender_teal.glb",
+   "thing": "tender",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/coach_wood_red",
+   "name": "blend/coach_wood_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/rail/coach_wood_red.glb",
+   "thing": "coach",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/car_hatch_red",
+   "name": "blend/car_hatch_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/road/car_hatch_red.glb",
+   "thing": "car",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bus_red",
+   "name": "blend/bus_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/road/bus_red.glb",
+   "thing": "bus",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bike_black",
+   "name": "blend/bike_black",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/road/bike_black.glb",
+   "thing": "bike",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bike_basket",
+   "name": "blend/bike_basket",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/road/bike_basket.glb",
+   "thing": "bike",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/boat_row_white",
+   "name": "blend/boat_row_white",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/sea/boat_row_white.glb",
+   "thing": "boat",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/boat_fishing_blue",
+   "name": "blend/boat_fishing_blue",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/sea/boat_fishing_blue.glb",
+   "thing": "boat",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/warship_grey",
+   "name": "blend/warship_grey",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/sea/warship_grey.glb",
+   "thing": "warship",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/buoy_red",
+   "name": "blend/buoy_red",
+   "kind": "models",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/sea/buoy_red.glb",
+   "thing": "buoy",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/lamp_post_iron",
+   "name": "blend/lamp_post_iron",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/lamp_post_iron.glb",
+   "thing": "lamp",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/lamp_post_green",
+   "name": "blend/lamp_post_green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/lamp_post_green.glb",
+   "thing": "lamp",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/telegraph_pole",
+   "name": "blend/telegraph_pole",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/telegraph_pole.glb",
+   "thing": "telegraph",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bench_wood",
+   "name": "blend/bench_wood",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/bench_wood.glb",
+   "thing": "bench",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/bench_green",
+   "name": "blend/bench_green",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/bench_green.glb",
+   "thing": "bench",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/border_barrier_red",
+   "name": "blend/border_barrier_red",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/border_barrier_red.glb",
+   "thing": "border",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/flag_czech",
+   "name": "blend/flag_czech",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/flag_czech.glb",
+   "thing": "flag",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/flag_tricolour_v",
+   "name": "blend/flag_tricolour_v",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/flag_tricolour_v.glb",
+   "thing": "flag",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/fence_rail_wood",
+   "name": "blend/fence_rail_wood",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/fence_rail_wood.glb",
+   "thing": "fence",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/fence_barbed",
+   "name": "blend/fence_barbed",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/fence_barbed.glb",
+   "thing": "fence",
+   "uses": 16,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 16x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rail_track",
+   "name": "blend/rail_track",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/rail_track.glb",
+   "thing": "rail",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/rail_signal",
+   "name": "blend/rail_signal",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/rail_signal.glb",
+   "thing": "rail",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/mailbox_red",
+   "name": "blend/mailbox_red",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/mailbox_red.glb",
+   "thing": "mailbox",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/money_bag__jute",
+   "name": "blend/money_bag__jute",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/money_bag__jute.glb",
+   "thing": "money_bag",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/crates__parcel",
+   "name": "blend/crates__parcel",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/crates__parcel.glb",
+   "thing": "crates",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/basket__fruit",
+   "name": "blend/basket__fruit",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/basket__fruit.glb",
+   "thing": "basket",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/pots__clay",
+   "name": "blend/pots__clay",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/pots__clay.glb",
+   "thing": "pots",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-blender:blend/shopping_cart__steel",
+   "name": "blend/shopping_cart__steel",
+   "kind": "props",
+   "source": "kit-blender",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/shopping_cart__steel.glb",
+   "thing": "shopping_cart",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-kaykit:graveyard/cross",
+   "name": "graveyard/cross",
+   "kind": "props",
+   "source": "kit-kaykit",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/graveyard/cross.glb",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-kaykit:graveyard/crypt",
+   "name": "graveyard/crypt",
+   "kind": "props",
+   "source": "kit-kaykit",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/graveyard/crypt.glb",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-kaykit:pirate/barrel",
+   "name": "pirate/barrel",
+   "kind": "props",
+   "source": "kit-kaykit",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/pirate/barrel.glb",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-kaykit:pirate/cannon",
+   "name": "pirate/cannon",
+   "kind": "props",
+   "source": "kit-kaykit",
+   "path": ".claude/skills/animated-shorts-kit/code/public/models/pirate/cannon.glb",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/auction_clock",
+   "name": "made/auction_clock",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/auction_clock.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/deer_head",
+   "name": "made/deer_head",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/deer_head.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/domino_broker",
+   "name": "made/domino_broker",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/domino_broker.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/domino_lender",
+   "name": "made/domino_lender",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/domino_lender.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/domino_tank",
+   "name": "made/domino_tank",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/domino_tank.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/h4_watch_cushion",
+   "name": "made/h4_watch_cushion",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/h4_watch_cushion.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/hook_wall",
+   "name": "made/hook_wall",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/hook_wall.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/house_on_silver",
+   "name": "made/house_on_silver",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/house_on_silver.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/raft_logs",
+   "name": "made/raft_logs",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/raft_logs.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/stone_disc",
+   "name": "made/stone_disc",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/stone_disc.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/striped_scarf",
+   "name": "made/striped_scarf",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/striped_scarf.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/thumb_ruler",
+   "name": "made/thumb_ruler",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/thumb_ruler.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/tin_sauce",
+   "name": "made/tin_sauce",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/tin_sauce.json",
+   "uses": 3,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/toaster",
+   "name": "made/toaster",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/toaster.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/umbrella",
+   "name": "made/umbrella",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/umbrella.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/wall_clock",
+   "name": "made/wall_clock",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/wall_clock.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/wall_clock_big",
+   "name": "made/wall_clock_big",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/wall_clock_big.json",
+   "uses": 2,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/wallet_card",
+   "name": "made/wallet_card",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/wallet_card.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/watch_home",
+   "name": "made/watch_home",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/watch_home.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "made:made/watch_local",
+   "name": "made/watch_local",
+   "kind": "props",
+   "source": "made",
+   "path": "data/made_models/watch_local.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-place:pier",
+   "name": "pier",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-place:sea",
+   "name": "sea",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 13,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 13x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-place:office",
+   "name": "office",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 1,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-place:kitchen",
+   "name": "kitchen",
+   "kind": "places",
+   "source": "kit-place",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
+   "uses": 3,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:grocery_front",
+   "name": "grocery_front",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 5,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 5x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:grocery_inside",
+   "name": "grocery_inside",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 6,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:workshop",
+   "name": "workshop",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 4,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:bank",
+   "name": "bank",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 3,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:barber",
+   "name": "barber",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 3,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-spot:street",
+   "name": "street",
+   "kind": "places",
+   "source": "kit-spot",
+   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+   "uses": 5,
+   "status": "to rebuild",
+   "action": "rebuild",
+   "reason": "scripts name it 5x; to MODEL_STANDARD, never used as-is"
+  },
+  {
+   "id": "kit-character:goldman",
+   "name": "goldman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:woman",
+   "name": "woman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:man",
+   "name": "man",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 3,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:grandma",
+   "name": "grandma",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 6,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:youngman",
+   "name": "youngman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 10,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:youngwoman",
+   "name": "youngwoman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:shopper",
+   "name": "shopper",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 13,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:shopper2",
+   "name": "shopper2",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 2,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:kid",
+   "name": "kid",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:magee",
+   "name": "magee",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:preacher",
+   "name": "preacher",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:rancher",
+   "name": "rancher",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:cop",
+   "name": "cop",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:nurse",
+   "name": "nurse",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 5,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:teacher",
+   "name": "teacher",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:banker",
+   "name": "banker",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:oldman",
+   "name": "oldman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:paperboy",
+   "name": "paperboy",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:mechanic",
+   "name": "mechanic",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:baker",
+   "name": "baker",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:captain",
+   "name": "captain",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:sailor",
+   "name": "sailor",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:widow",
+   "name": "widow",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:doctor",
+   "name": "doctor",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:judge",
+   "name": "judge",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:salaryman",
+   "name": "salaryman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:showman",
+   "name": "showman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 1,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:robber",
+   "name": "robber",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:robber2",
+   "name": "robber2",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:robber3",
+   "name": "robber3",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:detective",
+   "name": "detective",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:scientist",
+   "name": "scientist",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:reporter",
+   "name": "reporter",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:teller",
+   "name": "teller",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:chef",
+   "name": "chef",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:executive",
+   "name": "executive",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:waiter",
+   "name": "waiter",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:pirate",
+   "name": "pirate",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:tycoon",
+   "name": "tycoon",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 2,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:girl",
+   "name": "girl",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:firefighter",
+   "name": "firefighter",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:soldier",
+   "name": "soldier",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:mailman",
+   "name": "mailman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:lawyer",
+   "name": "lawyer",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:accountant",
+   "name": "accountant",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:businessman",
+   "name": "businessman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:mayor",
+   "name": "mayor",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 3,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:miner",
+   "name": "miner",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:fisherman",
+   "name": "fisherman",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:builder",
+   "name": "builder",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:artist",
+   "name": "artist",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:librarian",
+   "name": "librarian",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:guard",
+   "name": "guard",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 3,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:bartender",
+   "name": "bartender",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:taxi_driver",
+   "name": "taxi_driver",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:farmer",
+   "name": "farmer",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 5,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:ww2_soldier",
+   "name": "ww2_soldier",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:ww2_soldier_green",
+   "name": "ww2_soldier_green",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:tank_crew",
+   "name": "tank_crew",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:officer",
+   "name": "officer",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:soviet_soldier",
+   "name": "soviet_soldier",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:finn_sniper",
+   "name": "finn_sniper",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:pilot",
+   "name": "pilot",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:train_driver",
+   "name": "train_driver",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:conductor",
+   "name": "conductor",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:pow",
+   "name": "pow",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:camp_guard",
+   "name": "camp_guard",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:astronaut",
+   "name": "astronaut",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "kit-character:kid_beanie",
+   "name": "kid_beanie",
+   "kind": "cast",
+   "source": "kit-character",
+   "path": ".claude/skills/animated-shorts-kit/library/characters/characters.json",
+   "uses": 0,
+   "status": "ready"
+  }
+ ]
+}
