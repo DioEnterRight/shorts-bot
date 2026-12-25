@@ -5223,6 +5223,24 @@
       "video_id": "20261225-014954-hi-exam-kit-table-outside-board",
       "status": "produced",
       "created": "2026-12-25T03:21+05:30"
+    },
+    {
+      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
+      "question": "Why would anyone in 1900 send money to a stranger by mail?",
+      "hook": "Imagine you mail cash to a stranger you've never met.",
+      "angle": "A farmer in the 1890s fears mail-order catalogs are full of swindlers. The catalog's money-back guarantee is the trust mechanism. Documented: Sears is credited with its unconditional guarantee, and Montgomery Ward had a similar pledge in the 1870s. The video avoids claiming anything about return fraud, since I found no source on it.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-032430-en-sears-money-back-guarantee",
+      "status": "produced",
+      "created": "2026-12-25T05:37+05:30"
     }
   ],
   "backlog": [
@@ -6436,43 +6454,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
-      "title": "The Promise That Made Strangers Trust Mail",
-      "question": "Why would anyone in 1900 send money to a stranger by mail?",
-      "hook": "Imagine you mail cash to a stranger you've never met.",
-      "angle": "A farmer in the 1890s fears mail-order catalogs are full of swindlers. The catalog's money-back guarantee is the trust mechanism. Documented: Sears is credited with its unconditional guarantee, and Montgomery Ward had a similar pledge in the 1870s. The video avoids claiming anything about return fraud, since I found no source on it.",
-      "why_care": "It shows how a single promise created trust where scams had already ruined it.",
-      "payoff": "The guarantee was the only thing in the whole box that cost nothing to open.",
-      "visual_moments": [
-        "Farmer at a rural mailbox holding a catalog and a cash envelope",
-        "Giant catalog page with a stamped 'Money Back' banner",
-        "Crate arriving at the farm porch, family crowding round"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "One Decision That Built a Company",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "ticking_clock",
-        "hook": "quote_open",
-        "tone": "triumphant_underdog",
-        "ending": "karma_payback"
-      },
-      "research_basis": "Web search (encyclopedia.com, wttw.com, history.com): the guarantee is credited to Richard Sears, Montgomery Ward had a similar pledge in the 1870s, and first-catalog dates conflict (1887/1888).",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T00:33+05:30"
     },
     {
       "canonical_en": "Why did banknotes and coins add micro-details like edge ridges and hard-to-copy patterns to fight forgery?",

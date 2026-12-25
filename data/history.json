@@ -10183,6 +10183,32 @@
       "tag": "vid-20261225-014954-hi-exam-kit-table-outside-board",
       "status": "queued",
       "created": "2026-12-25T03:21+05:30"
+    },
+    {
+      "id": "20261225-032430-en-sears-money-back-guarantee",
+      "title": "The Promise That Made Strangers Trust Mail",
+      "topic": "Sears money-back guarantee",
+      "canonical_en": "How did Sears's unconditional money-back guarantee help it win over distrustful rural mail-order customers?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Farmers once mailed cash to a company they'd never seen.",
+      "duration": 55.66,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "ticking_clock",
+        "hook": "quote_open",
+        "tone": "triumphant_underdog",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261225-032430-en-sears-money-back-guarantee",
+      "status": "queued",
+      "created": "2026-12-25T05:37+05:30"
     }
   ],
   "version": 2,
