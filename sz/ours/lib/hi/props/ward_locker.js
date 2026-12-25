@@ -37,6 +37,16 @@ function hammer() { const t = painted(512, 512, (c, w, h, R) => { c.fillStyle = 
 const cloth = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#e8e4d8'; c.fillRect(0, 0, w, h); for (const x of [70, 118, 390]) { c.fillStyle = 'rgba(40,86,140,.85)'; c.fillRect(x, 0, x === 118 ? 14 : 30, h); } weave(c, w, h, R, { thread: 4, a: .12, stains: 18 }); }, [5.2, 5.2]);
 function terry() { const t = painted(256, 256, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { c.fillStyle = R() < .5 ? 'rgba(255,255,255,.4)' : 'rgba(0,0,0,.35)'; c.beginPath(); c.arc(R() * w, R() * h, .8 + R() * 1.5, 0, 7); c.fill(); } }, [22, 22]); t.colorSpace = THREE.NoColorSpace; return t; }
 
+// a knock in old paint: the primer shows round bare dark steel with a little rust, the outline never the same twice
+function chip(seed) {
+  const cv = Lt.canvas(256, 256), c = cv.getContext('2d'), R = Lt.rng(seed); c.clearRect(0, 0, 256, 256);
+  const blob = (r, col, rough) => { c.fillStyle = col; c.beginPath(); for (let i = 0; i <= 28; i++) { const a = i / 28 * 6.2832, k = r * (1 - rough + R() * rough * 2); c[i ? 'lineTo' : 'moveTo'](128 + k * Math.cos(a), 128 + k * .9 * Math.sin(a)); } c.fill(); };
+  blob(86, '#d6cfb4', .34); blob(62, '#4a3f37', .42); blob(36, '#2a2420', .5);
+  for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(${R() < .6 ? '140,74,32' : '96,50,24'},${.4 + R() * .5})`; const a = R() * 6.3, d = R() * 58; c.beginPath(); c.arc(128 + d * Math.cos(a), 128 + d * Math.sin(a), 2 + R() * 6, 0, 7); c.fill(); }
+  for (let i = 0; i < 26; i++) { c.fillStyle = 'rgba(74,63,55,.85)'; const a = R() * 6.3, d = 80 + R() * 40; c.beginPath(); c.arc(128 + d * Math.cos(a), 128 + d * Math.sin(a), 1 + R() * 5, 0, 7); c.fill(); }
+  return Lt.tex(cv);
+}
+
 export async function build(ctx, { scale = 1, parent = null } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(); group.name = 'ward locker'; const inner = new THREE.Group(); inner.name = 'ward locker'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
@@ -56,6 +66,13 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
   const seven = new THREE.Mesh(new THREE.PlaneGeometry(.031, .019), new THREE.MeshStandardMaterial({ map: painted(256, 160, c => { c.clearRect(0, 0, 256, 160); c.fillStyle = '#16130f'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '900 82px Arial, sans-serif'; c.fillText('BED 7', 128, 84, 236); }), alphaTest: .2, transparent: true, roughness: .5, polygonOffset: true, polygonOffsetFactor: -2 }));
   seven.position.set(0, .710 - drawer.position.y, .2067 - home); seven.name = 'printed label'; drawer.add(seven);
 
+  // ── paint knocked off where hands, trolleys and mops reach: [x, y, z, width, height, turned to face (radians about y)] ──
+  const chips = [chip(3), chip(11), chip(29)].map(map => new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: .2, roughness: .55, metalness: .25, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const knock = (into, from, list) => list.forEach(([x, y, z, w, h, ry = 0], i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), chips[i % 3]); m.position.set(x - from[0], y - from[1], z - from[2]); m.rotation.y = ry; m.rotateZ(i * 2.1); m.name = 'paint chip'; m.receiveShadow = true; into.add(m); });
+  knock(inner, [0, 0, 0], [[-.196, .7815, .2084, .034, .016], [.171, .7800, .2084, .022, .013], [-.022, .7790, .2084, .013, .010], [.085, .1300, .1919, .032, .018], [-.150, .1290, .1919, .022, .014],
+    [-.2085, .170, .150, .046, .036, -Math.PI / 2], [-.2085, .480, .172, .016, .024, -Math.PI / 2], [.2085, .150, .120, .050, .038, Math.PI / 2], [.2085, .735, .168, .022, .018, Math.PI / 2], [.2085, .420, -.150, .018, .014, Math.PI / 2]]);
+  knock(drawer, [0, drawer.position.y, home], [[-.1765, .6290, .2040, .026, .022], [.1740, .6320, .2040, .020, .018], [.072, .6500, .2040, .016, .012], [.178, .7360, .2040, .012, .014]]);
+  knock(door, [-.189, .369, .204], [[.1700, .1580, .2040, .038, .030], [.1480, .3240, .2040, .024, .017], [-.1740, .1520, .2040, .022, .019], [.1780, .5820, .2040, .015, .022], [.020, .1495, .2040, .018, .012]]);
   const st = { door: 0, drawer: 0, open: {} }, opens = [];
   const pose = () => { door.rotation.y = -DIM.DOOR * RAD * clamp(st.open['cupboard door'] ?? st.door); drawer.position.z = home + DIM.RUN * clamp(st.open['locker drawer'] ?? st.drawer); };
   const set = (p = {}) => { if (p.door != null) { st.door = p.door; delete st.open['cupboard door']; } if (p.drawer != null) { st.drawer = p.drawer; delete st.open['locker drawer']; } if (p.open) Object.assign(st.open, p.open); pose(); return api; };
@@ -66,7 +83,7 @@ export async function build(ctx, { scale = 1, parent = null } = {}) {
     outline: [[-.1813, .6253, .204], [.1821, .6253, .204], [.1821, .7378, .204], [-.1813, .7378, .204]].map(V), eye: V([.0031, .90, .62]), inside: ['drawer box', 'strips', 'thermometer', 'bandage roll', 'ointment tin', 'upper floor', 'cupboard walls', 'locker top'] });
   pose();
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
-  const api = { group, set, opens, sections: [], grips: [], fixed: { hinges: 'pin hinges screwed to the frame' }, drawn: { 'printed label': 'print on cartons, bottles and the number plate' }, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
+  const api = { group, set, opens, sections: [], grips: [], fixed: { hinges: 'pin hinges screwed to the frame' }, drawn: { 'printed label': 'print on cartons, bottles and the number plate', 'paint chip': 'bare steel where the paint is knocked off' }, plain: 'one thing of the hospital ward: no rooms', dims: measure(group),
     anchors: { top: v(0, DIM.TOP, 0), shelf: v(0, .3725, 0), drawer: v(0, .66, .40), door: v(.15, .355, .24) },
     walk: { for: 1.4, legs: [{ name: 'the cupboard', keys: [[0, .80, 1.20, 1.25, 0, .46, 0, 36], [2.5, .16, .66, 1.12, -.04, .37, 0, 34], [5, -.02, .66, 1.05, -.02, .37, 0, 34], [7.5, .12, 1.22, .92, 0, .64, .22, 34], [9.5, .30, 1.15, .88, 0, .62, .20, 34]].map(k => [k[0], ...k.slice(1, 7).map(a => a * scale), k[7]]) }], at: { 'cupboard door': 2.4, 'locker drawer': 6.6 } } };
   return api;
