@@ -1,0 +1,82 @@
+// film.js: the topi's film (tools/cast_round.py OWN_FILM): ../film.js, the field hat's, with what differs for the cap: the hand comes in level from behind the back end and is on it before the take
+// is looked at (from above and beside it the fist hung in the air over a cap that had not moved), and leaves it the same way at the let-go. A film of its own, so that a change here leaves the
+// field hat's verdict standing. (The cap's branches still in ../film.js are no longer filmed: they go the next time that film changes for the field hat.)
+import * as THREE from 'three';
+import * as L from './core/layout.js';
+import { place, seg, ss } from './core/cam.js';
+import * as R6 from './cast/figure.js';
+import * as A from './cast/acting.js';
+import { CAST } from './cast/costumes.js';
+import { CAST_IN, CAST_OPEN, exOf } from './cast/cast_in.js';
+import * as ST from './lib/staging.js';
+import { gripAt, hatHand } from './props/in_hats.js';
+
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: col, roughness: .8 })); m.name = name; m.castShadow = m.receiveShadow = true; return m; };
+const LIFT = .08;   // the hat is lifted this far straight up off its stand before it travels: over every peg
+
+// the stand of one crate, in the cap's own frame as it rests (origin = the grip): posts [x, z, top, radius] on a board whose top is `floor` (the cap's lowest point: it rests on the board), the crate under it
+function stand(floor) {
+  const posts = [];
+  for (const z of [.1, .33]) { posts.push([-.175, z, floor + .03, .011]); posts.push([.145, z, floor + .115, .011]); }
+  return { posts, floor, w: .4, d: .4, cx: -.015, cz: .215 };
+}
+
+export async function build(ctx) {
+  const Q = ctx.Q, bad = Q.get('bad') || '', who = Q.get('who') || 'hero', propId = Q.get('prop') || 'topi_cap', kind = 'topi', def = CAST_IN[who] || CAST_OPEN[who] || CAST[who];
+  if (!def) throw new Error(`hat fixture: no character ${who}`);
+  if (propId !== 'topi_cap') throw new Error(`hat fixture: this film is the topi's, not ${propId}'s`);
+  ctx.setRange(.1, 400);
+  const K = await import('./sets/kitchen.js'), kit = await K.build(ctx); kit.state();
+  kit.group.getObjectByName('outside').material.color.multiplyScalar(.4); ctx.post.P.bloom *= .2;   // the window right behind the heads: its glow spilled over dark hair as a white blob
+  const at = (x, y, z) => kit.at(x, y, z), yawTo = (p, q) => Math.atan2(q.z - p.z, q.x - p.x);
+  const a = R6.make(ctx, def), G = a.G;
+  // the prop: its origin is the grip (the hand closes there), its stretch in the fist a part named 'handle'
+  const inner = (await import(`./props/${propId}.js`)).build(ctx), prop = new THREE.Group(); inner.group.updateMatrixWorld(true); const low = new THREE.Box3().setFromObject(inner.group).min.y; inner.group.position.y = bad === 'gap' ? -.08 : 0; prop.add(inner.group); prop.name = propId.replace(/_/g, ' '); ctx.scene.add(prop);
+  const p1 = at(1.2, 0, -.6), p2 = at(1.2, 0, .5), yaw = yawTo(p1, p2), camP0 = at(-2.2, 2.3, -.05), side = 'R';
+  if (ST.camSide(p1, yaw, camP0) !== side) throw new Error('hat fixture: the hats are held in the right hand, on the camera side');
+  // the palm when the hat stands on its stand, and where the prop's origin then is (lib/staging.js track sets it 1.5 cm out from the palm: down under a brim, toward the body beside the cap)
+  const carryAt = here => gripAt(kind, R6, G, here, yaw), restPalm = here => carryAt(here).add(V(0, -LIFT, 0));
+  const left = V(Math.sin(yaw), 0, -Math.cos(yaw)), out15 = left.clone().multiplyScalar(.015), restOrigin = here => restPalm(here).add(out15);
+  const S0 = stand(low);
+  for (const [i, here] of [p1, p2].entries()) {
+    const o = restOrigin(here), board = o.y + S0.floor, crate = box(S0.w - .08, board - .025 - at(0, 0, 0).y, S0.d - .06, i ? '#7b4f2b' : '#8a5a32', `crate ${i + 1}`);
+    crate.position.set(o.x + S0.cx, at(0, 0, 0).y, o.z + S0.cz); ctx.scene.add(crate);
+    const st = new THREE.Group(); st.name = `stand ${i + 1}`; const wood = '#b98a52', base = box(S0.w, .025, S0.d, wood, 'board'); base.position.set(o.x + S0.cx, board - .025, o.z + S0.cz); st.add(base);
+    for (const [x, z, top, r] of S0.posts) { const h = o.y + top - board, peg = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 14).translate(0, h / 2, 0), new THREE.MeshStandardMaterial({ color: '#6e4a26', roughness: .75 })); peg.position.set(o.x + x, board, o.z + z); peg.castShadow = peg.receiveShadow = true; st.add(peg); }
+    ctx.scene.add(st);
+  }
+  const keys = [{ t: 0, rest: at(1.2, 0, -.6), yaw: 0 }, { t: 1.1, hand: [a, side] }, { t: 4.0, rest: at(1.2, 0, .5), yaw: 0 }];
+  const trk = ST.track(ctx, prop, keys, { skip: m => /^figure/.test(m.name), grip: 'handle' });
+  trk.keys[0].at = restOrigin(p1); trk.keys[2].at = restOrigin(p2); trk.update(0);   // on the stands, at the height the hand carries them (track would drop them onto what lies under the grip)
+  const st = def.stride || .8, dist = p2.clone().sub(p1).length(), T0 = 1.85, T1 = T0 + 1.45;
+  const path = s => p1.clone().lerp(p2, s / dist).toArray();
+  // the cap reaches forward of the hand: the camera pans on for it, so that it stands inside the frame
+  const camAt = t => { const z = THREE.MathUtils.lerp(-.2, .48, ss(seg(t, 1.6, 3.5))); return [...at(-2.2 + t * .01, 2.3, z - .05).toArray(), ...at(1.15, .8, z).toArray(), 52]; };
+  const bow = S => { if (!def.bow) return S; const F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(0, 1, 0).cross(F); for (const [k, sg] of [['L', 1], ['R', -1]]) S.feet[k].pole = Lv.clone().multiplyScalar(sg * def.bow * 1.6).addScaledVector(F, .35); return S; };
+  const FWD = V(Math.cos(yaw), 0, Math.sin(yaw)), near = { chest: [.24, .17, -.24], kind: 'fist' };   // near: the free hand in front of the chest, well over the hat
+  return {
+    dur: L.DUR, camAt, cuts: [], noDof: [], staging: { establish: 1.5 },
+    contacts: t => trk.contacts(t),
+    subjects: () => [{ name: who, head: a.J ? a.J.Hc.toArray() : null, feet: a.J ? a.J.pos.toArray() : null, key: true }],
+    update(ts, tc) { const t = tc; place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 });
+      // stands at crate 1, walks from crate 1 to crate 2 (short steps at both ends), stands there
+      const u = seg(t, T0, T1), s = dist * ss(u), here = path(s);
+      const face = yawTo(p2, camP0), dy = Math.atan2(Math.sin(face - yaw), Math.cos(face - yaw));   // at the end the person turns to the camera: the front of the costume in the room's light
+      let S = bow(R6.stand(G, here, yaw + dy * ss(seg(t, 4.9, 5.7)), t, { seed: 1 }));
+      if (t > T0 && t < T1) { const W = bow(R6.walk(G, path, s, { stride: st, lean: .05, amp: def.amp ?? .9 })), w = Math.min(ss(seg(t, T0, T0 + .22)), 1 - ss(seg(t, T1 - .25, T1))), hands = W.hands; S = R6.mixS({ ...S, hands: { L: A.REST, R: A.REST } }, W, w); S.hands = { L: { mix: [A.REST, hands.L, w] }, R: { mix: [A.REST, hands.R, w] } }; }
+      const grip = p => hatHand(kind, p, yaw), off = (p, back, up) => grip(p.clone().addScaledVector(FWD, -back).add(V(0, up, 0)));
+      let hand, holds = false, look = null;
+      if (t < 1.1) {   // from in front of the chest to well behind the cap's back end (over 5 cm from it all the way), down level with the grip, then straight forward onto it by 0.88 s
+        const p = restPalm(p1); look = p; hand = t < .62 ? { mix: [near, off(p, .2, .05), ss(seg(t, .3, .6))] } : off(p, t < .78 ? .2 - .07 * ss(seg(t, .62, .78)) : .13 * (1 - ss(seg(t, .78, .88))), .05 * (1 - ss(seg(t, .62, .78)))); }
+      else if (t < 4.0) {   // straight up off the stand, carried, straight down onto the other one
+        const up = ss(seg(t, 1.15, 1.6)) * (1 - ss(seg(t, 3.45, 3.92))); hand = grip(carryAt(t < 1.85 ? p1 : t > 3.3 ? p2 : V(...here)).add(V(0, -LIFT * (1 - up), 0))); holds = true; if (t < 1.3 || t > 3.45) look = t < 1.3 ? restPalm(p1) : restPalm(p2); }
+      else {   // the hand stays on the cap's end until it stands, draws back level, then comes in front of the chest, where it stays
+        const p = restPalm(p2), up = .05 * ss(seg(t, 4.34, 4.5)); hand = t < 4.52 ? off(p, t < 4.34 ? .13 * ss(seg(t, 4.22, 4.32)) : .13 + .07 * ss(seg(t, 4.34, 4.5)), up) : { mix: [off(p, .2, .05), near, ss(seg(t, 4.52, 4.8))] }; if (t < 4.3) look = p; }
+      S = A.over(S, { hands: { [side]: { mix: [null, hand, 1] } }, holds, hand: side, vessel: 0, ...(look ? { lookAt: look.clone().add(V(0, .7, 0)) } : {}) });
+      if (t > 2.2 && t < 5.6) { const o = 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
+      S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
+      a.draw(S, { t }); trk.update(t);
+    },
+  };
+}

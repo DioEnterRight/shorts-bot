@@ -1,97 +1,71 @@
 {
  "id": "topi_cap",
  "stage": "mid",
- "round": 1,
- "sha": "cef625d354bd4be4",
- "verdict": "fix",
+ "round": 3,
+ "sha": "92866a94aa6fd69e",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Tilted set-down",
-   "where": "3.8–3.9 s",
-   "fix": "Lay the cap flat on the box top, then release."
-  },
-  {
-   "kind": "judge",
-   "what": "Boat shape and folded band",
-   "where": "topi_cap model, rough views and held pose",
-   "fix": "Elongated boat outline with front and back peaks. Folded band with a visible crease. Hold it so the cap profile faces the camera."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air.",
-   "where": "3.8–3.9 s (g04, g05)",
-   "fix": "Lower it until it lies flat on the box top, rim down and dome up (or on its side with the band touching the surface). Let go only after it has stopped touching in that pose."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl.",
-   "where": "rough_views, mid_strip 0–4 s",
-   "fix": "Rebuild the outline as an elongated oval with a peak at the front and back. Make the folded band a visible folded strip with a crease. Hold it with the rim edge or the band toward the camera so the cap profile reads as a cap."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "27ba9c9060ca8fce",
-  "sight": "3167",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "a831a2e9c3c751cf",
+  "sight": "8018",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "No. The facts name a boat-shaped topi with a folded band. The model is a round, shallow dome with a circular rim. In rough_views it reads as a kufi or round skull cap, not a boat-shaped topi. In the held view (mid_strip 1–4 s, grips g00–g05) the open side faces the camera and it reads as a plate or bowl, not a cap. I saw no floating parts, holes or parts passing through each other. The hollow inside and the lighter rim band are present, but the band is not clearly folded.",
-   "2": "Yes. Held, it is about head-wide, and the worn cap on the man in the first picture is about the same width. A held prop should be a little over real size, so this is fine. It looks slightly large in the hand only because the open face is turned to the camera.",
-   "3": "Mostly. The hand takes it from above by the rim at 1.1 s, carries it by the rim at 1.6–2.8 s, and the legs and body do not clip through it. Setting it down is the weak part. At 3.8–3.9 s the cap rests tilted about 25° on the box edge with the hand still on the rim, so it looks balanced on air instead of lying flat. The 3.9 s let-go frame is the clearest case."
+   "1": "Yes. It reads as a white cotton topi: a boat-shaped cap with a folded cream band and a stitched seam. The top-down view shows the hollow inside. Held level by its back end, as the facts say. The stand matches the facts: two short pegs in front and two taller dowels behind, on a crate (visible in g01 and in the strip from about 2.4 s). Nothing floats, no part passes through another, and I see no hole. In the first picture the same man stands twice, once with the cap on and once bare-headed holding it. The cap on his head reads as a rounder skullcap than the boat-shaped one in his hand (note only).",
+   "2": "Yes. The cap is about three fists long in g01 and g02, a little over real size, which suits a held prop. It is also about as wide as the head, so it matches the one the man wears.",
+   "3": "Yes. In the mid strip his right hand comes level to the back end of the cap, lifts it off the stand, carries it level at hip height, and sets it back on the stand between the pegs. The cap stays on the stand until about 0.9 s and is held from the take to about 3.8 s. The body, the crates and the chairs never intersect the cap or the hand. In the last strip frame the free arm and a shoe look slightly odd as he turns away, but that is after the let-go and does not involve the prop (note only)."
   },
   "hands": {
    "g00": "ok",
    "g01": "ok",
    "g02": "ok",
-   "g03": "ok",
-   "g04": "ok",
-   "g05": "ok"
+   "g03": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "rough_views, mid_strip 0–4 s",
-    "what": "Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl.",
-    "fix": "Rebuild the outline as an elongated oval with a peak at the front and back. Make the folded band a visible folded strip with a crease. Hold it with the rim edge or the band toward the camera so the cap profile reads as a cap."
+    "severity": "note",
+    "time": "4.2 s+ (last strip frame)",
+    "what": "After the let-go the figure turns front-on. The free hand hangs slightly oddly and the open front of the vest shows a white inner layer.",
+    "fix": "None needed for the model step. Check it in the film if this pose is used."
    },
    {
-    "severity": "blocking",
-    "time": "3.8–3.9 s (g04, g05)",
-    "what": "At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air.",
-    "fix": "Lower it until it lies flat on the box top, rim down and dome up (or on its side with the band touching the surface). Let go only after it has stopped touching in that pose."
+    "severity": "note",
+    "time": "first picture",
+    "what": "The cap on the head reads as a round skullcap rather than a boat shape.",
+    "fix": "Taste only. Optionally give the worn cap a slightly more pointed front and back."
    }
   ],
-  "fixes": [
-   {
-    "what": "Boat shape and folded band",
-    "where": "topi_cap model, rough views and held pose",
-    "fix": "Elongated boat outline with front and back peaks. Folded band with a visible crease. Hold it so the cap profile faces the camera."
-   },
-   {
-    "what": "Tilted set-down",
-    "where": "3.8–3.9 s",
-    "fix": "Lay the cap flat on the box top, then release."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl.",
-    "where": "rough_views, mid_strip 0–4 s",
-    "fix": "Rebuild the outline as an elongated oval with a peak at the front and back. Make the folded band a visible folded strip with a crease. Hold it with the rim edge or the band toward the camera so the cap profile reads as a cap."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air.",
-    "where": "3.8–3.9 s (g04, g05)",
-    "fix": "Lower it until it lies flat on the box top, rim down and dome up (or on its side with the band touching the surface). Let go only after it has stopped touching in that pose."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
   "mid_strip.jpg"
  ],
- "grips": 6,
- "history": []
+ "grips": 4,
+ "history": [
+  {
+   "round": 1,
+   "sha": "cef625d354bd4be4",
+   "verdict": "fix",
+   "fixes": [
+    "Tilted set-down",
+    "Boat shape and folded band",
+    "At set-down the cap sits tilted on the box edge with nothing propping it, then is let go in that pose. It reads as resting on air.",
+    "Wrong shape for the type. The facts call for a boat-shaped topi, but the model is a round dome with a circular rim. Held with the open side to the camera, it reads as a plate or bowl."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "3efb0c48b3513cef",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "grip g03: a gap between the hand and the prop",
+    "Hand absent or hovering at the take and the let-go",
+    "The fist is above and to the left of the cap, not touching it. The cap is still on the stand, so the take looks like the hand hovering.",
+    "The fist hovers clear above the cap's end, with a visible gap, a moment after the cap is set down."
+   ]
+  }
+ ]
 }

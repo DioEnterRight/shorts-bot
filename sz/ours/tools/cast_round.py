@@ -21,6 +21,7 @@ import functools
 import io
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -33,11 +34,13 @@ HAND_FILE = "hand_measure.json"
 OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/ours/props/<name>.js): name -> the facts the judge reads literally
     "key_ring": "A bunch of old keys on a steel ring, as a shopkeeper or caretaker in India carries: five keys, each of a different make, and a plain brass tag without lettering. "
                 "The fist closes round the top of the ring, the keys hang under it and swing. Built 1.5x real size.",
-    "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its rim, hollow, with a folded band. As big as the one the man wears. "
+    "topi_cap": "A white cotton topi (a boat-shaped cap) taken off the head and held in the hand by its back end, level, hollow, with a folded band. As big as the one the man wears. "
+                "It is picked up from and set down on a small wooden stand on a crate (two pegs in front, two taller dowels behind). "
                 "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
     "himachali_cap": "A flat wool Himachali cap with a woven patterned band across the front, taken off the head and held in the hand by its rim, hollow, lined. As big as the one the man wears. "
                      "In the first picture the same man stands twice: with the cap on, and bare-headed with the cap in his hand.",
     "farmer_hat": "A wide field hat woven from bamboo strips, taken off the head and held in the hand by its rim, hollow. As big as the one the farmer wears. "
+                  "It is picked up from and set down on a small wooden stand on a crate: it leans, its low edge on the board between two pegs, its sides on the pins of two posts. "
                   "In the first picture the same man stands twice: with the hat on, and bare-headed with the hat in his hand.",
 }
 OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jpg
@@ -46,6 +49,7 @@ OWN_PROP_VIEWS = {   # name -> (the demo's query, its stills) for rough_views.jp
     "himachali_cap": ("m=props/in_hats&who=himachali", "0,1,2,3,4"),
     "farmer_hat": ("m=props/in_hats&who=farmer", "0,1,2,3,4"),
 }
+OWN_FILM = {"topi_cap": "hat_fixture/topi", "farmer_hat": "hat_fixture"}   # props filmed in a film of their own (sz/ours/tests/<folder>), not in the cast fixture
 PROP_QUESTIONS = [   # the words of cast_lib.prop_judge
     "Is it at once readable as what the FACTS say? Name any part that is missing, floats, passes through another part or shows a hole.",
     "Is it the right size in the hand of the figure (a held prop is a little over real size)?",
@@ -114,6 +118,36 @@ def prop_module(prop: str) -> Path:
     return f
 
 
+def film_of(prop: str) -> tuple[Path, ...]:
+    """The film a hand prop is measured, sheeted and judged in: the cast fixture, or the prop's own (a hat is carried level and set down on a stand)."""
+    if prop not in OWN_FILM:
+        return cast_lib.FIXTURE
+    return tuple(cast_lib.OURS / "tests" / OWN_FILM[prop] / f.name for f in cast_lib.FIXTURE)
+
+
+@contextlib.contextmanager
+def filmed(prop: str):
+    """While this runs, cast_lib's grip episode carries the film of this prop. cast_lib.bench copies the cast fixture in every time, so the prop's own goes in after it."""
+    if prop not in OWN_FILM:
+        yield
+        return
+    real = cast_lib.bench
+
+    def bench(slug: str) -> None:
+        real(slug)
+        if slug == cast_lib.GRIP:
+            episode = cast_lib.WS / "episodes" / slug
+            episode.mkdir(parents=True, exist_ok=True)
+            for f in film_of(prop):
+                shutil.copy2(f, episode / f.name)
+
+    cast_lib.bench = bench
+    try:
+        yield
+    finally:
+        cast_lib.bench = real
+
+
 def sources(module: Path) -> list[Path]:
     """A prop's own file and every file of ours it imports by a relative path: a thin wrapper must go stale when what it wraps changes.
     Only what the prop is built from: a demo's `await import(...)` of the whole cast is not (the holder's costume has its own place in hand_sha)."""
@@ -128,28 +162,29 @@ def sources(module: Path) -> list[Path]:
 
 
 def prop_sha(name: str) -> str:
-    """The stamp of a prop's verdict: the file(s) it is built in and the fixture."""
+    """The stamp of a prop's verdict: the file(s) it is built in and the film it is shown in."""
     if name in cast_lib.PROP_FACTS:
         return cast_lib.bytes_sha(prop_module(name), *cast_lib.FIXTURE)
-    return cast_lib.bytes_sha(*sources(prop_module(name)), *cast_lib.FIXTURE)
+    return cast_lib.bytes_sha(*sources(prop_module(name)), *film_of(name))
 
 
 def hand_sha(who: str, prop: str) -> str:
-    """The stamp of a hand measurement: costume, shared kit, fixture, prop, and the tool and its limits."""
+    """The stamp of a hand measurement: costume, shared kit, the prop's film, the prop, and the tool and its limits."""
     module = prop_module(prop)
     built = [module] if prop in cast_lib.PROP_FACTS else sources(module)
-    return cast_lib.bytes_sha(cast_lib.CAST / cast_lib.lint_row(who)["file"], cast_lib.CAST / "in_kit.js", *cast_lib.FIXTURE, *built, HERE / "hand_measure.mjs", HERE / "hand_rules.mjs")
+    return cast_lib.bytes_sha(cast_lib.CAST / cast_lib.lint_row(who)["file"], cast_lib.CAST / "in_kit.js", *film_of(prop), *built, HERE / "hand_measure.mjs", HERE / "hand_rules.mjs")
 
 
-def hand_times() -> list[float]:
-    """When a hand must hold the prop, from the fixture's own keys (rest, take, set down): the take, two moments of the carry, the set-down."""
-    keys = re.findall(r"\{ *t: *([\d.]+), *(rest|hand):", cast_lib.FIXTURE[0].read_text(encoding="utf-8"))
+def hand_times(prop: str | None = None) -> list[float]:
+    """When a hand must hold the prop, from its film's own keys (rest, take, set down): the take, two moments of the carry, the set-down."""
+    film = film_of(prop)[0]
+    keys = re.findall(r"\{ *t: *([\d.]+), *(rest|hand):", film.read_text(encoding="utf-8"))
     if [k for _, k in keys] != ["rest", "hand", "rest"]:
-        raise SystemExit(f"{cast_lib.FIXTURE[0].name}: its track keys are no longer rest, hand, rest: hand_times() in cast_round.py must follow it")
+        raise SystemExit(f"{film.name}: its track keys are no longer rest, hand, rest: hand_times() in cast_round.py must follow it")
     take, down = float(keys[1][0]), float(keys[2][0])
     times = [round(t, 2) for t in (take, take + 1.0, take + 2.0, down - .3)]
     if times != sorted(set(times)):
-        raise SystemExit(f"{cast_lib.FIXTURE[0].name}: the carry from {take} to {down} s is too short for hand_times() in cast_round.py")
+        raise SystemExit(f"{film.name}: the carry from {take} to {down} s is too short for hand_times() in cast_round.py")
     return times
 
 
@@ -160,11 +195,12 @@ def rules_say(f: Path) -> tuple[int, str]:
 
 def measure(who: str, prop: str, pf: Path) -> bool:
     """hand_measure on the cast fixture at hand_times() -> pf/hand_measure.json with the stamp of the bytes it measured."""
-    times = hand_times()
+    times = hand_times(prop)
     prop_module(prop)
     cast_lib.lint([])
     sha = hand_sha(who, prop)   # the bytes as they were when the run began
-    cast_lib.bench(cast_lib.GRIP)
+    with filmed(prop):
+        cast_lib.bench(cast_lib.GRIP)
     raw = cast_lib.WS / "qc" / cast_lib.GRIP / f"{who}_{prop}_hand.json"
     raw.parent.mkdir(parents=True, exist_ok=True)
     for f in (raw, pf / HAND_FILE):   # exit 1 means a failed grip or a crash: only a file written by this run is a result
@@ -198,8 +234,8 @@ def hand_gate(item: str, pf: Path, is_prop: bool) -> None:
     cast_lib.lint([])
     if data.get("sha") != hand_sha(who, prop):
         no(f"{HAND_FILE} is stale: the costume, kit, fixture, prop or measure tool changed since")
-    if not set(hand_times()) <= {r.get("t") for r in [*data.get("grips", []), *data.get("missing", [])]}:
-        no(f"{HAND_FILE} does not cover {hand_times()} s")
+    if not set(hand_times(prop)) <= {r.get("t") for r in [*data.get("grips", []), *data.get("missing", [])]}:
+        no(f"{HAND_FILE} does not cover {hand_times(prop)} s")
     rc, log = rules_say(pf / HAND_FILE)
     if rc:
         no("the hand measure fails:\n" + "\n".join(ln for ln in log.splitlines() if ln.startswith(("FAIL", "HAND")))[-1500:] + "\n")
@@ -213,8 +249,9 @@ def own_prop_sheets(name: str, who: str) -> bool:
     cast_lib.bench(cast_lib.BENCH)
     st = cast_lib.stills(cast_lib.BENCH, f"{q}&s=1", times, cast_lib.WS / "qc" / cast_lib.BENCH / f"prop_{name}")
     cast_lib.tile([[(f, (0, .1, 1, .9), 480) for f in st]], pf / "rough_views.jpg")
-    ok = cast_lib.grips(who, name, pf)
-    strip = cast_lib.fixture(who, name, "s=1", cast_lib.PHASES, "strip")
+    with filmed(name):
+        ok = cast_lib.grips(who, name, pf)
+        strip = cast_lib.fixture(who, name, "s=1", cast_lib.PHASES, "strip")
     cast_lib.tile([[(f, (0, .12, 1, .86), 330) for f in strip[:6]], [(f, (0, .12, 1, .86), 330) for f in strip[6:]]], pf / "mid_strip.jpg")
     return ok
 

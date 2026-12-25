@@ -1,7 +1,7 @@
 {
  "who": "collegian",
  "prop": "topi_cap",
- "sha": "09a5104ee9a0bb49",
+ "sha": "256403c6138daf6d",
  "times": [
   1.1,
   2.1,
@@ -18,20 +18,20 @@
    "who": "collegian",
    "hand": "R",
    "part": "topi cap handle",
-   "kind": "fist",
+   "kind": "grip",
    "hold": "bail",
-   "gap_mm": 22.5,
-   "body_mm": 57,
-   "thick_mm": 58.7,
-   "wrap_deg": 330.1,
-   "axis_deg": 10.9,
-   "wrist_deg": 7.8,
-   "along": 0.16,
+   "gap_mm": 0.1,
+   "body_mm": 22.2,
+   "thick_mm": 62.3,
+   "wrap_deg": 311,
+   "axis_deg": 2.6,
+   "wrist_deg": 34.9,
+   "along": 0.37,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.282,
-    0.583
+    0.432,
+    0.534
    ]
   },
   {
@@ -39,20 +39,20 @@
    "who": "collegian",
    "hand": "R",
    "part": "topi cap handle",
-   "kind": "fist",
+   "kind": "grip",
    "hold": "bail",
-   "gap_mm": 22.7,
-   "body_mm": 57.1,
-   "thick_mm": 58.9,
-   "wrap_deg": 328.8,
-   "axis_deg": 9.8,
-   "wrist_deg": 29.3,
-   "along": 0.15,
+   "gap_mm": 0,
+   "body_mm": 21.2,
+   "thick_mm": 62.3,
+   "wrap_deg": 311,
+   "axis_deg": 2.4,
+   "wrist_deg": 26.7,
+   "along": 0.37,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.399,
-    0.567
+    0.415,
+    0.512
    ]
   },
   {
@@ -60,20 +60,20 @@
    "who": "collegian",
    "hand": "R",
    "part": "topi cap handle",
-   "kind": "fist",
+   "kind": "grip",
    "hold": "bail",
-   "gap_mm": 22.4,
-   "body_mm": 56.8,
-   "thick_mm": 58.7,
-   "wrap_deg": 330.1,
-   "axis_deg": 10.2,
-   "wrist_deg": 29.3,
-   "along": 0.16,
+   "gap_mm": 0,
+   "body_mm": 21.1,
+   "thick_mm": 62.3,
+   "wrap_deg": 310.7,
+   "axis_deg": 3.1,
+   "wrist_deg": 26.6,
+   "along": 0.36,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.731,
-    0.563
+    0.673,
+    0.511
    ]
   },
   {
@@ -81,20 +81,20 @@
    "who": "collegian",
    "hand": "R",
    "part": "topi cap handle",
-   "kind": "fist",
+   "kind": "grip",
    "hold": "bail",
-   "gap_mm": 22.5,
-   "body_mm": 56.9,
-   "thick_mm": 58.7,
-   "wrap_deg": 330.1,
-   "axis_deg": 10.6,
-   "wrist_deg": 24.7,
-   "along": 0.16,
+   "gap_mm": 0,
+   "body_mm": 20.8,
+   "thick_mm": 62.3,
+   "wrap_deg": 310.8,
+   "axis_deg": 2.5,
+   "wrist_deg": 31.6,
+   "along": 0.36,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.736,
-    0.57
+    0.661,
+    0.524
    ]
   }
  ],
