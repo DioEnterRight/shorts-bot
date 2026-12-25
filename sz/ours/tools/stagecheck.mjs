@@ -28,6 +28,9 @@
 //   rail-grip    a hand declared on a fixed part (the film's railGrips: a grab rail, a door's pull, a lever) is not closed round it (palm > 3.5 cm off the part's
 //                mesh), or the viewer never sees it there (out of the frame, behind the head or the body, behind a wall); every such grip joins the grip sheet
 //   hand-in-surface, take-jump, hand-snap, hand-absent, hand-on-near-face   the hands themselves (see the block above the narration rules); --strict = free-model work's tighter limits
+//   fist-cut     the edge of a held box cuts a piece out of the fist on a face the viewer sees (>= 25 % of the fist, two frames in a row). A WARNING until
+//                lib/staging.js has the repair (it is in our own clean films too, MISTAKES SZ3J): printed as 'warn', written to the json as fist_cuts,
+//                never a finding; with --fist-cut it fails like every other rule
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
 //   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
@@ -265,6 +268,14 @@ async function pageInit() {
           if (!it.round && !thin && !it.hdl) { const L = near[j].p.clone().applyMatrix4(inv), B = it.ob; let best = 99, nk = 0, sg = 1;
             ['x', 'y', 'z'].forEach((k, a) => { for (const [v, g] of [[B.min[k], -1], [B.max[k], 1]]) { const dd = Math.abs(L[k] - v) * sc3[k]; if (dd < best) { best = dd; nk = a; sg = g; } } });
             if (nk !== 1) { const n = new THREE.Vector3(nk === 0 ? sg : 0, 0, nk === 2 ? sg : 0).transformDirection(it.o.matrixWorld), tc = cpz.clone().sub(near[j].p).normalize(); I.hf = I.hf || {}; I.hf[m.who] = +n.dot(tc).toFixed(3); } } } });
+        // fist-cut: how much of the drawn fist the prop itself hides although the hand lies on a face the camera sees. The rig draws a gripping fist flat, at one
+        // depth, 3.5 cm in front of the palm (cast/figure.js drawHand); where the seen face comes nearer than that, its edge cuts a piece out of the fist (SZ3J).
+        // 17 points of the fist (the palm, 8 at 3 cm, 8 at 5 cm across the view) at that depth; I.fc = [share hidden, how much the face looks at the camera]
+        ms.forEach((m, j) => { if (m.sd > .05 || !I.hf || I.hf[m.who] == null || near[j].hid) return; const p = near[j].p, z = p.clone().sub(cpz).dot(cfz), k0 = (z - .035) / z; if (!(z > .3)) return;
+          const cr = V().setFromMatrixColumn(cam.matrixWorld, 0), cu = V().setFromMatrixColumn(cam.matrixWorld, 1); let n = 0;
+          for (let k = 0; k < 17; k++) { const r = k === 16 ? 0 : k < 8 ? .03 : .05, a = k * Math.PI / 4 + (k < 8 ? 0 : Math.PI / 8), d = p.clone().addScaledVector(cr, r * Math.cos(a)).addScaledVector(cu, r * Math.sin(a)).sub(cpz).multiplyScalar(k0), l = d.length();
+            rc.set(cpz, d.normalize()); rc.near = 0; rc.far = l - .002; rc.firstHitOnly = true; rc.camera = cam; if (rc.intersectObject(it.o, true).length) n++; }
+          I.fc = I.fc || {}; I.fc[m.who] = [+(n / 17).toFixed(2), I.hf[m.who]]; });
         if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
           const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
           const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
@@ -464,6 +475,16 @@ for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[
   span('take-jump', nm, [...new Set(tjK)], s => `a hand slides across it in one frame step (${tjW[s]} along its surface) while it is taken, set down or let go: the hand must arrive on its grip place and stay there (lib/staging.js track: reach to the grip, then hold)`);
 }
 
+// fist-cut: the seen face (it looks at the camera by more than FSEEN, 3 degrees off edge-on) hides FCUT or more of the fist that lies on it. An edge-on or far face hides
+// a hand as it does in life; the share is measured in the page (I.fc). The two limits lie in the gap of the 8 labelled hand pictures of the green film: 3 cut (.35 hidden, face .10-.22), 5 not (<= .12 hidden, or edge-on, face <= .01)
+const FCUT = .25, FSEEN = .05, fistCuts = [];
+for (const i of smallIdx) { if (!moved.has(i) || info.items[i].fx || info.items[i].handle) continue; const nm = info.items[i].name;
+  for (const w of hn) { const ks = two2(rows.map((r, k) => { const c = r.I[i]?.v && r.I[i].inF && r.I[i].fc?.[w]; return c && c[0] >= FCUT && c[1] > FSEEN ? k : -1; }).filter(k => k >= 0));
+    for (let j = 0; j < ks.length;) { let e = j; while (ks[e + 1] === ks[e] + 1) e++; const top = Math.max(...ks.slice(j, e + 1).map(k => rows[k].I[i].fc[w][0]));
+      fistCuts.push({ prop: nm, hand: w, t0: rows[ks[j]].t, t1: rows[ks[e]].t, share: top }); j = e + 1; } } }
+for (const c of fistCuts) { const msg = `the edge of ${c.prop} cuts ${Math.round(c.share * 100)} % out of the fist of ${c.hand} (${c.t0}-${c.t1} s): turn the holder until that side of the box is edge-on, or well turned to the camera (30 degrees or more)`;
+  if (opt['fist-cut']) add('fist-cut', c.t0, c.prop, msg); else console.log(`warn fist-cut ${c.t0} s: ${msg}`); }
+
 // ── picture proves narration: every line of lines.json names what proves it (shows), the plant and payoff objects are seen on their lines ──
 const linesF = opt.lines || path.join(path.dirname(page), 'lines.json'); let LJ = null;
 if (existsSync(linesF)) { try { const j = JSON.parse(await readFile(linesF, 'utf8')); LJ = Array.isArray(j) ? { lines: j } : j; } catch (e) { add('no-proof', 0, 'lines.json', `cannot read ${linesF}: ${e.message}`); } }
@@ -533,7 +554,7 @@ for (const o of out) console.log(`FAIL ${o.rule.padEnd(11)} ${String(o.t).padSta
 const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filter(a => !a.why));
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
-if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, findings: out }, null, 1)); }
+if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, fist_cuts: fistCuts, findings: out }, null, 1)); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();

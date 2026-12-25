@@ -9,10 +9,13 @@ cp "$HERE/stage_fixture/film.js" "$HERE/stage_fixture/timeline.json" "$EP/"
 node ../ours/tools/add-ours.mjs stage-fixture --force >/dev/null
 declare -A RULE=([clean]=pass [pop]=pop [cutpop]=cut-pop [reveal]=reveal [sit]=sit-on-air [float]=float [selfmove]=self-moving [floating]=floating [through]=through [teleport]=teleport [vanopen]=pass [vanclosed]=through [vannofree]=self-moving [farhand]=hidden-hand [covered]=hand-in-prop [midface]=grip-place [gap]=hand-gap [bucket]=pass [sack]=pass [sackgap]=hand-gap [sackin]=hand-in-prop [jump]=hand-jump [surface]=hand-in-surface [takejump]=take-jump [snap]=hand-snap [brush]=hand-absent [nearmiss]=hand-absent [mailbag]=pass [mailbagleft]=pass [mailbagright]=pass [mailbagin]=hand-in-prop [lamp]=pass [lampgap]=hand-gap)
 MODES=("$@"); [ ${#MODES[@]} -eq 0 ] && MODES=(clean pop cutpop reveal sit float selfmove floating through teleport vanopen vanclosed vannofree farhand covered midface gap bucket sack sackgap sackin jump surface takejump snap brush nearmiss mailbag mailbagleft mailbagright mailbagin lamp lampgap)
+# fist-cut (a warning without --fist-cut): one film, two windows. fistcut = A lifts the parcel facing the camera, its edge cuts his fist; fistclean = the pass, the box at 3/4 to the lens
+RULE[fistcut]=fist-cut; RULE[fistclean]=pass; [ $# -eq 0 ] && MODES+=(fistcut fistclean)
 mkdir -p qc/stage-fixture; bad=0
 for m in "${MODES[@]}"; do
   case $m in clean) q="s=.25";; vanopen) q="s=.25&scene=van";; vanclosed) q="s=.25&scene=van&bad=closed";; vannofree) q="s=.25&scene=van&bad=nofree";; *) q="s=.25&bad=$m";; esac
-  node ../ours/tools/stagecheck.mjs "$EP/index.html" --q "$q" > "qc/stage-fixture/$m.log" 2>&1; rc=$?
+  x=(); case $m in fistcut) q="s=.25"; x=(--fist-cut --t0 1.1 --t1 1.7);; fistclean) q="s=.25"; x=(--fist-cut --t0 2.2 --t1 3.5);; esac
+  node ../ours/tools/stagecheck.mjs "$EP/index.html" --q "$q" "${x[@]}" > "qc/stage-fixture/$m.log" 2>&1; rc=$?
   if [ "${RULE[$m]}" = pass ]; then ok=$([ $rc -eq 0 ] && grep -q "STAGECHECK: pass" "qc/stage-fixture/$m.log" && echo 1 || echo 0)
   else ok=$([ $rc -ne 0 ] && grep -q "^FAIL ${RULE[$m]} " "qc/stage-fixture/$m.log" && echo 1 || echo 0); fi
   extra=$(grep "^FAIL" "qc/stage-fixture/$m.log" | awk '{print $2}' | sort | uniq -c | tr '\n' ' ')
