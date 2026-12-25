@@ -15,7 +15,7 @@ function hood(B) {
   line(u => .82 - .06 * (1 - u * u), .66, .009, C.md); line(u => .75 - .035 * (1 - u * u), .4, .009, C.md);
 }
 // a braid over each shoulder (sd 1 her left, -1 her right): plaits along a line in the body's space, from behind the ear down the front; it hangs wide of the body, so that it shows past the outline from behind too
-const LINE = [[1.0, -.3, 1.25], [1.36, .02, 1.08], [1.3, .52, .91], [1.02, .96, .75], [.84, 1.12, .58], [.76, 1.12, .41]];
+const LINE = [[.9, -.86, 1.2], [1.14, -.72, 1.04], [1.24, -.1, .92], [1.08, .58, .77], [.92, .94, .6], [.84, 1.0, .42]];   // it starts behind the ear: from the side it never crosses the face
 function braidPts(B, sd) {
   const P = LINE.map(([a, b, v]) => at(B, sd * a, b, v)), out = [], N = 10;
   for (let i = 0; i < N; i++) { const t = i / (N - 1) * (P.length - 1), k = Math.min(P.length - 2, Math.floor(t)), u = t - k, p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)];
