@@ -11,7 +11,7 @@ if (!slug) { console.error('usage: node ../ours/tools/add-ours.mjs <slug> [--for
 const EP = path.join(process.cwd(), 'episodes', slug), OURS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (!existsSync(path.join(EP, 'main.js'))) { console.error(`episodes/${slug}/ has no engine copy (node tools/new-episode.mjs ${slug} first)`); process.exit(1); }
 const done = [];
-for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast'], ['sets', 'lib/en/sets'], ['tex', 'lib/tex']]) { const src = path.join(OURS, from); if (!existsSync(src)) continue; mkdirSync(path.join(EP, dir), { recursive: true });
+for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast'], ['sets', 'lib/en/sets'], ['sets', 'lib/hi/sets'], ['tex', 'lib/tex']]) { const src = path.join(OURS, from); if (!existsSync(src)) continue; mkdirSync(path.join(EP, dir), { recursive: true });
   for (const f of readdirSync(src).filter(f => f.endsWith(dir === 'tex' ? '.jpg' : '.js'))) { const d = path.join(EP, dir, f); if (existsSync(d) && !force) continue; cpSync(path.join(src, f), d); done.push(`${dir}/${f}`); } }
 // the episode's copy of the pack's figure draws a boot with its real depth (lib/boot_depth.js); sz/pack itself stays as shipped
 const FIG = path.join(EP, 'cast', 'figure.js'), BOOT = /^( *if \(below\) drawSole\(\);)(\r?\n\})/m;

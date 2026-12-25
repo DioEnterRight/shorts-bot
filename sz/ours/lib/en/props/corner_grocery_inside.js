@@ -125,7 +125,7 @@ export async function inside(ctx, K) {
   bake();
 
   // ── lamps ──
-  const shop = [[-.72, -5.9], [-.72, -2.6], [2.0, -4.6]]; for (const [p, n] of [['lamp', 'lamp rods'], ['lamp shade', 'opal lamps'], ['lamp bulb', 'opal lamps']]) one(p, n, shop.map(([x, z]) => [x, C - .032, z]), { shift: false }); one('cone', 'stock room bulb', [[-.2, C - .002, -10.6]], { shift: false }); one('lamp bulb', 'stock room bulb', [[-.2, C + .245, -10.6]], { shift: false });
+  const shop = [[-.72, -5.9], [-.72, -2.6], [2.0, -4.6]]; for (const [p, n] of [['lamp', 'lamp rods'], ['lamp shade', 'opal lamps'], ['lamp bulb', 'opal lamps']]) one(p, n, shop.map(([x, z]) => [x, C - .032, z]), { shift: false }); put('stock room bulb', S.rubber, K.cyl(.0045, .29, -.2, C - .155, -10.6, 10)); one('cone', 'stock room bulb', [[-.2, C - .002, -10.6]], { shift: false }); one('lamp bulb', 'stock room bulb', [[-.2, C + .245, -10.6]], { shift: false });
   for (const [x, z, y, p] of [...shop.map(([x, z]) => [x, z, C - .82, 7]), [-.2, -10.6, C - .62, 3.4]]) { const l = new THREE.PointLight(new THREE.Color(1, .77, .58), 0, 8, 1.9); l.position.set(x, y, z); group.add(l); K.lamp(l, p); }
   { const l = new THREE.PointLight(new THREE.Color(1, .84, .68), 0, 7, 1.6); l.position.set(-1.35, 1.75, -6.2); group.add(l); K.lamp(l, 4.5); }   // the sunlit floor's light thrown back on the shelves behind the counter
 
