@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The character builder's tool (sz/ours/CHARACTER_STANDARD.md): one command per step, every result a file in the character's proof folder
-sz/ours/cast/proof/<id>/. A sibling of model_lib.py for the cast of sz/ours/cast/cast_in.js. Needs the workspace sz/ws (setup_ws.sh).
+sz/ours/lib/hi/cast/proof/<id>/. A sibling of model_lib.py for the cast of sz/ours/lib/hi/cast/cast_in.js. Needs the workspace sz/ws (setup_ws.sh).
 
     python sz/ours/tools/cast_lib.py lint [<id> ...]        the machine rows (cast_lint.mjs: proportions, rig, skin, limbs, hands, no lettering)
     python sz/ours/tools/cast_lib.py rough <id>             five views, the pack character it was copied from beside it at three angles, eight walk phases, six faces
@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from pipeline import director  # (the judge, the sight check and the hands answers: one director)
 
 OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
-CAST, PROOF = OURS / "cast", OURS / "cast" / "proof"
+CAST, PROOF = OURS / "lib" / "hi" / "cast", OURS / "lib" / "hi" / "cast" / "proof"
 BENCH, GRIP = "ex-cast", "ex-cast-grip"          # bench episodes (gitignored: episodes/ex-*)
 STAGES = ("rough", "mid", "final")
 MAX_ROUNDS = 5
@@ -199,7 +199,7 @@ def grips(cid: str, prop: str, dst: Path) -> bool:
         f = dst / "grips" / Path(g["file"]).name
         shutil.copy2(g["file"], f)
         rows.append({**g, "file": f.relative_to(ROOT).as_posix()})
-    module = OURS / "props" / f"{prop}.js"
+    module = OURS / "lib" / "en" / "props" / f"{prop}.js"
     module = module if module.exists() else CAST / "in_props.js"
     (dst / "grips.json").write_text(json.dumps({"who": cid, "prop": prop, "prop_module": module.relative_to(ROOT).as_posix(), "prop_sha": hashlib.sha256(module.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16],
                                                 "stagecheck_pass": ok, "stagecheck": [ln for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note"))], "grips": rows}, indent=1) + "\n", encoding="utf-8")

@@ -245,7 +245,7 @@
   {
    "id": "mail_van",
    "what": "fictional 1960s maroon railway mail van with sliding doors and sacks (ours): 12.4 m, coach.js-style bogies, 'MAIL' lettering",
-   "module": "sz/ours/props/mail_van.js",
+   "module": "sz/ours/lib/en/props/mail_van.js",
    "episode_path": "props/mail_van.js",
    "demo": "m=props/mail_van",
    "tags": {
@@ -258,13 +258,13 @@
     "region": "generic",
     "scale": 1.0
    },
-   "copy_for": "sz/ours/props/mail_van.js",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
    "grips": [],
    "poly": null,
    "size_m": null,
    "source": "ours (Cons & Coins), module header",
    "licence": "own work on the Segment Zero engine",
-   "proof": "sz/ours/props/mail_van.js",
+   "proof": "sz/ours/lib/en/props/mail_van.js",
    "glb": null,
    "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
   },
@@ -869,7 +869,7 @@
   {
    "id": "class40",
    "what": "British Railways English Electric Type 4 (Class 40) diesel-electric locomotive, BR green, small yellow panel, D326 (ours)",
-   "module": "sz/ours/props/class40.js",
+   "module": "sz/ours/lib/en/props/class40.js",
    "episode_path": "props/class40.js",
    "demo": "m=props/class40",
    "tags": {
@@ -883,7 +883,7 @@
     "scale": 1.0
    },
    "type": "English Electric Type 4 (Class 40)",
-   "copy_for": "sz/ours/props/class40.js",
+   "copy_for": "sz/ours/lib/en/props/class40.js",
    "grips": [
     {
      "name": "cab door handle 1L",
@@ -2410,7 +2410,7 @@
   {
    "id": "gpo_mailbag",
    "what": "1960s British General Post Office mail bag, full and tied: canvas, cord, lead seal, brass label, 'GPO' stencil (ours, 1.3x)",
-   "module": "sz/ours/props/gpo_mailbag.js",
+   "module": "sz/ours/lib/en/props/gpo_mailbag.js",
    "episode_path": "props/gpo_mailbag.js",
    "demo": "m=props/gpo_mailbag",
    "tags": {
@@ -2424,7 +2424,7 @@
     "scale": 1.3
    },
    "type": "GPO canvas mail bag",
-   "copy_for": "sz/ours/props/gpo_mailbag.js",
+   "copy_for": "sz/ours/lib/en/props/gpo_mailbag.js",
    "grips": [
     {
      "kind": "neck",
@@ -2501,7 +2501,7 @@
   {
    "id": "br_handlamp",
    "what": "British Railways paraffin hand lamp: tinned drum, bullseye with red/green/clear shade, strap handle (ours, 1.3x)",
-   "module": "sz/ours/props/br_handlamp.js",
+   "module": "sz/ours/lib/en/props/br_handlamp.js",
    "episode_path": "props/br_handlamp.js",
    "demo": "m=props/br_handlamp",
    "tags": {
@@ -2515,7 +2515,7 @@
     "scale": 1.3
    },
    "type": "BR paraffin hand lamp",
-   "copy_for": "sz/ours/props/br_handlamp.js",
+   "copy_for": "sz/ours/lib/en/props/br_handlamp.js",
    "grips": [
     {
      "kind": "handle",
@@ -2620,7 +2620,7 @@
   {
    "id": "in_tiffin",
    "what": "Indian three-tier steel lunch carrier (tiffin, dabba): domed lid, two side catches, carrying bail; rice, potato curry and rotis inside (ours, 1.4x)",
-   "module": "sz/ours/props/in_tiffin.js",
+   "module": "sz/ours/lib/hi/props/in_tiffin.js",
    "episode_path": "props/in_tiffin.js",
    "demo": "m=props/in_tiffin",
    "tags": {
@@ -2634,7 +2634,7 @@
     "scale": 1.4
    },
    "type": "three-tier tiffin carrier",
-   "copy_for": "sz/ours/cast/in_props.js",
+   "copy_for": "sz/ours/lib/hi/cast/in_props.js",
    "grips": [
     {
      "kind": "handle",
@@ -2661,7 +2661,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/tiffin/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/tiffin/",
    "glb": null,
    "facts": "Real about 0.15 m across and 0.30 m tall. 'S': \"Tiffin carriers are opened by unlocking a small catch on either side of the handle\" (en.wikipedia.org/wiki/Tiffin_carrier, read 2026-12-23; it also gives the rice to the bottom tier). [A] every travel in degrees and metres. The handle falls back, the catches flip, then the lid and the tiers come off one by one and are set down beside it: open it while it stands. Held in one hand by the bail (a part named handle).",
    "held": true,
@@ -2754,7 +2754,7 @@
   {
    "id": "in_kettle",
    "what": "Indian street tea seller's aluminium kettle: dented, sooty, a checked rag round the bail, tea inside (ours, 1.4x)",
-   "module": "sz/ours/props/in_kettle.js",
+   "module": "sz/ours/lib/hi/props/in_kettle.js",
    "episode_path": "props/in_kettle.js",
    "demo": "m=props/in_kettle",
    "tags": {
@@ -2768,7 +2768,7 @@
     "scale": 1.4
    },
    "type": "aluminium tea kettle with a wire bail",
-   "copy_for": "sz/ours/cast/in_props.js",
+   "copy_for": "sz/ours/lib/hi/cast/in_props.js",
    "grips": [
     {
      "kind": "handle",
@@ -2795,7 +2795,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/kettle/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/kettle/",
    "glb": null,
    "facts": "[A] real about 0.20 m across and 0.29 m tall, and how far lid and bail move. The bail falls back away from the spout, then the lid lifts off and is set down: open it while it stands. Held in one hand by the bail (a group named handle).",
    "held": true,
@@ -2834,7 +2834,7 @@
   {
    "id": "in_chai_rack",
    "what": "Indian tea boy's welded wire carrier with six small glasses of milk tea (ours, 1.4x)",
-   "module": "sz/ours/props/in_chai_rack.js",
+   "module": "sz/ours/lib/hi/props/in_chai_rack.js",
    "episode_path": "props/in_chai_rack.js",
    "demo": "m=props/in_chai_rack",
    "tags": {
@@ -2848,7 +2848,7 @@
     "scale": 1.4
    },
    "type": "six-glass wire tea carrier",
-   "copy_for": "sz/ours/cast/in_props.js",
+   "copy_for": "sz/ours/lib/hi/cast/in_props.js",
    "grips": [
     {
      "kind": "handle",
@@ -2875,7 +2875,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/chai_rack/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/chai_rack/",
    "glb": null,
    "facts": "[A] real about 0.17 x 0.11 m and 0.24 m tall. An open wire frame: it has no room inside, so it lists no section (opencheck's row 'sections' stays red for it, not silenced; every other row passes). Each glass lifts out of its ring; the handle is one bent wire welded to the frame. Held in one hand by the handle.",
    "held": true,
@@ -2964,7 +2964,7 @@
   {
    "id": "in_jhola",
    "what": "Indian block-printed cotton shoulder bag (jhola), full: gamcha, exercise book, newspaper roll, tomatoes, coriander inside (ours, real size)",
-   "module": "sz/ours/props/in_jhola.js",
+   "module": "sz/ours/lib/hi/props/in_jhola.js",
    "episode_path": "props/in_jhola.js",
    "demo": "m=props/in_jhola",
    "tags": {
@@ -2978,7 +2978,7 @@
     "scale": 1.0
    },
    "type": "cotton jhola",
-   "copy_for": "sz/ours/cast/in_props.js",
+   "copy_for": "sz/ours/lib/hi/cast/in_props.js",
    "grips": [
     {
      "kind": "handle",
@@ -3005,7 +3005,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/jhola/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/jhola/",
    "glb": null,
    "facts": "[A] real about 0.34 m wide and 0.54 m with the strap, and how far the mouth is pulled apart. The strap falls back and the mouth opens by its shape. Carried in one hand by the strap (a part named handle).",
    "held": true,
@@ -3044,7 +3044,7 @@
   {
    "id": "key_ring",
    "what": "Five old keys and a plain brass tag on a steel ring (ours, 1.5x)",
-   "module": "sz/ours/props/key_ring.js",
+   "module": "sz/ours/lib/hi/props/key_ring.js",
    "episode_path": "props/key_ring.js",
    "demo": "m=props/key_ring",
    "tags": {
@@ -3084,7 +3084,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/key_ring/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/key_ring/",
    "glb": null,
    "facts": "[A] all sizes. The keys swing on the ring. No lettering.",
    "held": true,
@@ -3094,7 +3094,7 @@
   {
    "id": "cricket_bat",
    "what": "Street cricket bat: worn willow blade, red grip, taped toe (ours, child size)",
-   "module": "sz/ours/props/cricket_bat.js",
+   "module": "sz/ours/lib/hi/props/cricket_bat.js",
    "episode_path": "props/cricket_bat.js",
    "demo": "m=props/cricket_bat",
    "tags": {
@@ -3144,7 +3144,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/cricket_bat/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/cricket_bat/",
    "glb": null,
    "facts": "[A] sizes. Held in both hands, top hand at the free end. Nothing opens or moves. How it is played: props/cricket_bat_play.js. NOT passed by the judge as a two-hand prop: 5 of 5 fix rounds used on 2026-12-25 (the swing with the ball); the machine checks pass.",
    "held": true,
@@ -3154,7 +3154,7 @@
   {
    "id": "tape_ball",
    "what": "Tennis ball wound with red tape, for street cricket (ours, 1.2x)",
-   "module": "sz/ours/props/tape_ball.js",
+   "module": "sz/ours/lib/hi/props/tape_ball.js",
    "episode_path": "props/tape_ball.js",
    "demo": "m=props/tape_ball",
    "tags": {
@@ -3193,7 +3193,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/cricket_bat/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/cricket_bat/",
    "glb": null,
    "facts": "[A] 41 mm radius, a tennis ball is about 33 mm. Built in props/cricket_bat.js. Seen with the bat, not judged alone.",
    "held": true,
@@ -3203,7 +3203,7 @@
   {
    "id": "barber_scissors",
    "what": "Barber's scissors: slim steel blades, brass screw, finger rings lined in red, finger rest (ours, 1.5x)",
-   "module": "sz/ours/props/barber_scissors.js",
+   "module": "sz/ours/lib/hi/props/barber_scissors.js",
    "episode_path": "props/barber_scissors.js",
    "demo": "m=props/barber_scissors",
    "tags": {
@@ -3243,7 +3243,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/barber_scissors/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/barber_scissors/",
    "glb": null,
    "facts": "Opens about the screw (set({ open })), held closed by the two shanks. [A] all sizes and travels.",
    "held": true,
@@ -3280,7 +3280,7 @@
   {
    "id": "barber_comb",
    "what": "Barber's cream comb: coarse teeth on one half, fine on the other (ours, 1.5x)",
-   "module": "sz/ours/props/barber_comb.js",
+   "module": "sz/ours/lib/hi/props/barber_comb.js",
    "episode_path": "props/barber_comb.js",
    "demo": "m=props/barber_comb",
    "tags": {
@@ -3320,7 +3320,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/barber_comb/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/barber_comb/",
    "glb": null,
    "facts": "The model of the comb that is drawn in the pocket of cast/in_barber.js. Origin in the back of the comb; its grip was not run on the fixture. [A] all sizes and travels.",
    "held": true,
@@ -3330,7 +3330,7 @@
   {
    "id": "steel_tongs",
    "what": "Sweet seller's long steel tongs (chimta), empty (ours, 1.5x)",
-   "module": "sz/ours/props/steel_tongs.js",
+   "module": "sz/ours/lib/hi/props/steel_tongs.js",
    "episode_path": "props/steel_tongs.js",
    "demo": "m=props/steel_tongs",
    "tags": {
@@ -3370,7 +3370,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/steel_tongs/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/steel_tongs/",
    "glb": null,
    "facts": "The same model as in samosa_tongs, without the samosa. [A] all sizes and travels.",
    "held": true,
@@ -3380,7 +3380,7 @@
   {
    "id": "samosa",
    "what": "One hot samosa: three-cornered golden crust, blisters, pinched seam (ours, 1.5x)",
-   "module": "sz/ours/props/samosa.js",
+   "module": "sz/ours/lib/hi/props/samosa.js",
    "episode_path": "props/samosa.js",
    "demo": "m=props/samosa",
    "tags": {
@@ -3420,7 +3420,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/samosa/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/samosa/",
    "glb": null,
    "facts": "Origin in the middle of its foot. [A] all sizes and travels.",
    "held": false,
@@ -3430,7 +3430,7 @@
   {
    "id": "samosa_tongs",
    "what": "Steel tongs with one hot samosa between the tips (ours, 1.5x)",
-   "module": "sz/ours/props/samosa_tongs.js",
+   "module": "sz/ours/lib/hi/props/samosa_tongs.js",
    "episode_path": "props/samosa_tongs.js",
    "demo": "m=props/samosa_tongs",
    "tags": {
@@ -3470,7 +3470,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/samosa_tongs/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/samosa_tongs/",
    "glb": null,
    "facts": "set({ samosa: false }) hides the samosa. Set down, the samosa's foot stands on the ground. [A] all sizes and travels.",
    "held": true,
@@ -3480,7 +3480,7 @@
   {
    "id": "samosa_plate",
    "what": "Round steel plate with nine samosas, a bowl of green chutney and two green chillies (ours, 1.5x)",
-   "module": "sz/ours/props/samosa_plate.js",
+   "module": "sz/ours/lib/hi/props/samosa_plate.js",
    "episode_path": "props/samosa_plate.js",
    "demo": "m=props/samosa_plate",
    "tags": {
@@ -3520,7 +3520,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/samosa_plate/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/samosa_plate/",
    "glb": null,
    "facts": "set({ left: 0..9 }) = how many samosas are left, the top ones go first. [A] all sizes and travels.",
    "held": false,
@@ -3530,7 +3530,7 @@
   {
    "id": "note_fold",
    "what": "Stack of nine plain play-money notes folded once; empty ovals, no number, no picture, no lettering (ours, 1.5x)",
-   "module": "sz/ours/props/note_fold.js",
+   "module": "sz/ours/lib/hi/props/note_fold.js",
    "episode_path": "props/note_fold.js",
    "demo": "m=props/note_fold",
    "tags": {
@@ -3570,7 +3570,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/note_fold/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/note_fold/",
    "glb": null,
    "facts": "No real design. Held over the fold; set down it stands like a tent. set({ spread }). [A] all sizes and travels.",
    "held": true,
@@ -3580,7 +3580,7 @@
   {
    "id": "play_note",
    "what": "One plain play-money note lying with a soft wave; empty ovals, no number, no picture, no lettering (ours, 1.5x)",
-   "module": "sz/ours/props/play_note.js",
+   "module": "sz/ours/lib/hi/props/play_note.js",
    "episode_path": "props/play_note.js",
    "demo": "m=props/play_note",
    "tags": {
@@ -3620,7 +3620,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/play_note/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/play_note/",
    "glb": null,
    "facts": "No real design. build(ctx, { colour: 0 | 1 | 2 }). [A] all sizes and travels.",
    "held": false,
@@ -3630,7 +3630,7 @@
   {
    "id": "shop_slate",
    "what": "Blank shop slate: worn brick-red wooden frame, hand slot, fold-out leg, chalk on a string (ours, 1.3x)",
-   "module": "sz/ours/props/shop_slate.js",
+   "module": "sz/ours/lib/hi/props/shop_slate.js",
    "episode_path": "props/shop_slate.js",
    "demo": "m=props/shop_slate",
    "tags": {
@@ -3670,7 +3670,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/shop_slate/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/shop_slate/",
    "glb": null,
    "facts": "No lettering: a film puts its own texture on K.face. The leg folds: set({ leg }). [A] all sizes and travels.",
    "held": true,
@@ -3694,7 +3694,7 @@
   {
    "id": "chalk_stick",
    "what": "One stick of white chalk, worn slanted at its end (ours, 1.3x)",
-   "module": "sz/ours/props/chalk_stick.js",
+   "module": "sz/ours/lib/hi/props/chalk_stick.js",
    "episode_path": "props/chalk_stick.js",
    "demo": "m=props/chalk_stick",
    "tags": {
@@ -3734,7 +3734,7 @@
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/chalk_stick/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/chalk_stick/",
    "glb": null,
    "facts": "The full-length stick; a shorter worn one hangs on shop_slate. [A] all sizes and travels.",
    "held": false,
@@ -3744,7 +3744,7 @@
   {
    "id": "topi_cap",
    "what": "White cotton boat cap (topi) off the head (ours, as big as the one worn)",
-   "module": "sz/ours/props/topi_cap.js",
+   "module": "sz/ours/lib/hi/props/topi_cap.js",
    "episode_path": "props/topi_cap.js",
    "demo": "m=props/in_hats&who=topi",
    "tags": {
@@ -3784,7 +3784,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/topi_cap/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/topi_cap/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
    "held": true,
@@ -3794,7 +3794,7 @@
   {
    "id": "farmer_hat",
    "what": "Wide woven bamboo field hat off the head (ours, as big as the one worn)",
-   "module": "sz/ours/props/farmer_hat.js",
+   "module": "sz/ours/lib/hi/props/farmer_hat.js",
    "episode_path": "props/farmer_hat.js",
    "demo": "m=props/in_hats&who=farmer",
    "tags": {
@@ -3834,7 +3834,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/farmer_hat/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/farmer_hat/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
    "held": true,
@@ -3844,7 +3844,7 @@
   {
    "id": "himachali_cap",
    "what": "Flat wool Himachali cap with a patterned band, off the head (ours, as big as the one worn)",
-   "module": "sz/ours/props/himachali_cap.js",
+   "module": "sz/ours/lib/hi/props/himachali_cap.js",
    "episode_path": "props/himachali_cap.js",
    "demo": "m=props/in_hats&who=himachali",
    "tags": {
@@ -3884,7 +3884,7 @@
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/cast/proof/props/himachali_cap/",
+   "proof": "sz/ours/lib/hi/cast/proof/props/himachali_cap/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow, lined. Nothing opens.",
    "held": true,
