@@ -50,6 +50,19 @@
    "judge": "claude",
    "sha": "7fd5f010b2882764",
    "director_round": 8
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
+    "finding: A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "7fd5f010b2882764",
+   "director_round": 2
   }
  ]
 }

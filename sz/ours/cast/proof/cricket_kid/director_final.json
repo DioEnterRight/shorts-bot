@@ -1,66 +1,95 @@
 {
  "id": "cricket_kid",
  "stage": "final",
- "round": 1,
- "sha": "e4d191c368b69bc8",
+ "round": 2,
+ "sha": "7fd5f010b2882764",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "The bat looks like a bottle from the side",
-   "where": "cast/in_cricket.js CRICKET_KID bat prop, side and 3/4 views",
-   "fix": "Rebuild the bat as a flat, thin-edged blade with a tapered handle and red grip, keeping the cloth loop. It should read as a cricket bat in profile."
+   "what": "Translucent band and broken outline on the chin",
+   "where": "final_scene.jpg frame 3",
+   "fix": "Correct the head and torso overlap and draw order so the chin is solid and fully outlined."
+  },
+  {
+   "kind": "judge",
+   "what": "Legs and shoes missing or detached in the scene view",
+   "where": "final_scene.jpg frames 1-2",
+   "fix": "Draw the legs so they join hips to shoes, with the feet on the floor."
   },
   {
    "kind": "judge:blocking",
-   "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-   "where": "side and 3/4 views; scene frames 1-2",
-   "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
+   "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
+   "where": "final_scene frame 3",
+   "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
+   "where": "final_scene frames 1-2",
+   "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
   }
  ],
  "answer": {
-  "film_sha": "8ded497e9438b243",
-  "sight": "2075",
+  "film_sha": "a4288550ed8b061d",
+  "sight": "7349",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "The face, line weight, outline, heavy-lidded eyes, blush and cheek shading match the pack cast, and the cap, shirt and shoes are as detailed as theirs. Three things are weaker. (a) The bat in side and 3/4 view is a fat tan tube with a cream band and a red top. It reads as a bottle or thermos, not a bat, and the same shape shows in the scene frames. (b) The back view of the head is a flat black disc with no hair highlight or sheen. The pack's back-of-head views have the sheen and a hair shape, so this one looks unfinished. (c) In the front view the black hair tufts stick out at the sides under the cap like earmuffs. The pack heads have no such parts.",
-   "2": "Yes. The red back-to-front cap, the deep skin, the sky-blue tee with orange panels and the white shoes read at once in the phone frame. The only thing that does not read is the bat, which looks like a bottle on the back.",
-   "3": "No holes, flicker or bad overlaps on the figure. Two small things: the cap brim underside in the back view looks like a dark lip floating over the black head, and in scene frame 3 the legs are hidden behind the box, which is staging and not a model fault."
+   "1": "Line, colour and charm match the pack: same thick outline, same sleepy-eyed face, and the red cap with hair through the strap opening is a strong trait. Weaker points: (a) the navy shorts show as a thin sliver at the hem of the torso, and the white side stripe can't be seen on any angle. (b) The bat reads clearly from the side and back, but from the front it shows only as a strap. (c) In the scene frames the legs and shoes are weaker than the pack's: the shoes look like loose white blobs and the dust on them can't be seen. (d) The wrist bracelet is tiny, but it does read as red.",
+   "2": "Mostly yes. At phone size the red back-to-front cap, the hair tuft, the blue tee with orange panels and the diagonal strap all read in half a second. The brim and tuft combination takes a moment longer. The shorts and shoes do not read.",
+   "3": "Yes, two faults. (1) In the scene frames the shoes float. In the first two frames a white shoe sits beside or behind the milk can, with no visible leg between the torso hem and the shoe (a gap of about 80 px at full size). The legs seem to be missing or hidden. (2) In the third scene frame, a darker horizontal band crosses the lower face and chin where the head meets the torso. It looks like a translucent overlap or a neck seam showing through the face, and the chin outline looks broken there. The side-by-side sheet is clean."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "side and 3/4 views; scene frames 1-2",
-    "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-    "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
+    "time": "final_scene frames 1-2",
+    "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
+    "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_scene frame 3",
+    "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
+    "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
    },
    {
     "severity": "note",
-    "time": "back view",
-    "what": "The back of the head is a flat black disc with no sheen or hair shape. The pack's hair has a highlight arc.",
-    "fix": "Add the pack's hair highlight arc and a slight hair outline shape under the cap."
+    "time": "all views",
+    "what": "The navy shorts and white side stripe, named in the facts, are nearly invisible. The torso hem hides them.",
+    "fix": "If cheap, lengthen the shorts a little or show the stripe at the hem."
    },
    {
     "severity": "note",
     "time": "front view",
-    "what": "The black side tufts under the cap read like earmuffs.",
-    "fix": "Make them smaller, or shape them as short curls tucked under the cap rim."
+    "what": "The bat can't be seen from the front, only its strap. It is visible from the side and back.",
+    "fix": "None needed. Optionally let the bat handle show above the shoulder."
    }
   ],
   "fixes": [
    {
-    "what": "The bat looks like a bottle from the side",
-    "where": "cast/in_cricket.js CRICKET_KID bat prop, side and 3/4 views",
-    "fix": "Rebuild the bat as a flat, thin-edged blade with a tapered handle and red grip, keeping the cloth loop. It should read as a cricket bat in profile."
+    "what": "Legs and shoes missing or detached in the scene view",
+    "where": "final_scene.jpg frames 1-2",
+    "fix": "Draw the legs so they join hips to shoes, with the feet on the floor."
+   },
+   {
+    "what": "Translucent band and broken outline on the chin",
+    "where": "final_scene.jpg frame 3",
+    "fix": "Correct the head and torso overlap and draw order so the chin is solid and fully outlined."
    },
    {
     "kind": "judge:blocking",
-    "what": "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under a cloth loop.",
-    "where": "side and 3/4 views; scene frames 1-2",
-    "fix": "Give the bat a flat blade that is thin from the side and wide from the back. Taper the handle with a red grip, and keep the cloth loop around the blade. In profile it should be a slim wooden slab with the red-wrapped handle above the shoulder."
+    "what": "Shoes float. A white shoe shows next to the milk can with no leg joining it to the body, so the kid seems to have no legs and the feet hang in the air.",
+    "where": "final_scene frames 1-2",
+    "fix": "Make the leg strokes draw in the scene view, or place the shoes under the hips with legs visible. The can should not hide the only leg."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "A darker translucent band crosses the lower face and chin, and the chin outline is broken. The head and torso overlap wrongly, a render fault.",
+    "where": "final_scene frame 3",
+    "fix": "Fix the draw order or overlap of the head card and the torso or neck at this angle. Give the chin a solid, clean outline with no band."
    }
   ]
  },
@@ -70,5 +99,15 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "fix",
+   "fixes": [
+    "The bat looks like a bottle from the side",
+    "The bat has the wrong proportion. Seen from the side it is as thick as it is wide, with a band and a red top, so it reads as a bottle or thermos. The facts name a wooden bat upright on the back under "
+   ]
+  }
+ ]
 }

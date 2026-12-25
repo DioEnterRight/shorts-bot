@@ -1,91 +1,43 @@
 {
  "id": "dhoti",
  "stage": "final",
- "round": 6,
- "sha": "db36b9b69e4cac11",
- "verdict": "fix",
+ "round": 7,
+ "sha": "c1e08d8aa1531f24",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Costume washed out and see-through in scene light",
-   "where": "cast/in_dhoti.js, kurta and dhoti materials under the kitchen light",
-   "fix": "Keep the kurta white and opaque. Keep the cream dhoti, red border and pleats readable at phone size."
-  },
-  {
-   "kind": "judge",
-   "what": "Shawl missing in scene views",
-   "where": "cast/in_dhoti.js, scene render",
-   "fix": "Show the indigo shawl over the shoulder from the scene camera angle."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not read as white kurta over cream dhoti.",
-   "where": "scene frames 1-3",
-   "fix": "Fix the lighting or tint on the scene. Keep the kurta warm white and the dhoti cream with a clear red border. Make the kurta opaque so no lines show through. Check against the sheet colours."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it.",
-   "where": "scene frames 1-3",
-   "fix": "Make the shawl read from the scene camera angle. Put it over the shoulder facing the camera, or add a hanging end that shows in the 3/4 view."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "ffac0c5f72f36a88",
-  "sight": "8186",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "387db5a24d89349f",
+  "sight": "3738",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "On the sheet he matches the pack's line, outline weight, shading and charm. The face is strong: heavy lids, white moustache, ear tufts. The orange bandhani turban is the clearest trait. In the kitchen scene he is weaker. The kurta turns a grey-lilac and looks translucent. The cream dhoti, its red border and its pleats are almost gone. The indigo shawl does not show in any of the three scene frames. Only the sheet shows it, on the right shoulder in front and on the back. The legs and shoes under the body are thin and cluttered, and one shoe sits oddly beside the can.",
-   "2": "The face and turban read at once on the phone strip: orange turban, moustache, dark skin. The costume does not. The body is a pale grey-lilac blob. The white kurta, red-bordered dhoti and blue shawl are lost, so he reads as a man in a turban and a grey sack, not a village elder in a dhoti.",
-   "3": "There are no holes or flicker. There is one wrong overlap. In scene frames 1-2 the lower body looks washed out, and the arm line and the dhoti fold lines show through the kurta as if it were transparent. The shoes near the can look detached from the legs. The turban tail is on the left in frames 1-2 and gone in frame 3, which fits the turn, so it is not a pop."
+   "1": "Our dhoti elder holds up next to the pack cast. He has the same thick black line, the same flat colour with a few detail marks, and the same round body and thin limbs. His strong traits are the saffron bandhani turban, the white moustache, the indigo shawl and the tan shoes. He is a little weaker in three places, none of them a fault. The kurta reads lavender-grey in the scene frames, not white. The red dhoti border and the pleat fan are clear on the turnaround sheet but nearly gone in the scene, where the camera looks down on him. The shawl reads as a neck scarf from the front, and its hanging end is not visible in the scene.",
+   "2": "Yes. At phone size (final_phone.jpg) the orange dotted turban, the white moustache with the stern brows, and the blue shawl read at once. The cream torso reads as a kurta and dhoti. The face is clear in all three frames.",
+   "3": "I found no fault. The soft shoes and legs in the middle frame are the allowed mid-step blur. The sun square and the arm shadow are the engine's own. The arm line drawn across the front of the torso is the pack's usual puppet style. The turban tail is on the viewer's left in the first two frames and hidden in the third, which is just the head turning. No background shows through the body, turban or head. The can handle sits in the fist with no clip and no gap."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
+    "severity": "note",
     "time": "scene frames 1-3",
-    "what": "The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it.",
-    "fix": "Make the shawl read from the scene camera angle. Put it over the shoulder facing the camera, or add a hanging end that shows in the 3/4 view."
-   },
-   {
-    "severity": "blocking",
-    "time": "scene frames 1-3",
-    "what": "In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not read as white kurta over cream dhoti.",
-    "fix": "Fix the lighting or tint on the scene. Keep the kurta warm white and the dhoti cream with a clear red border. Make the kurta opaque so no lines show through. Check against the sheet colours."
+    "what": "The red dhoti border and the pleat fan are almost invisible in the top-down scene view, and the kurta reads lavender-grey. The sheet shows them well.",
+    "fix": "Optional: raise the border and pleat contrast a little, or warm the kurta white."
    },
    {
     "severity": "note",
-    "time": "scene frames 1-2",
-    "what": "The legs and shoes under the body are thin and cluttered next to the can, and one shoe floats beside it.",
-    "fix": "Optional: plant the feet clearly apart from the can."
+    "time": "sheet and scene",
+    "what": "The turban has an orange hanging tail, which the facts do not list. The shawl's hanging end on his left is not seen in the scene.",
+    "fix": "Optional: say in the facts that the tail is assumed [A]. Optional: show the shawl end in a scene angle."
+   },
+   {
+    "severity": "note",
+    "time": "scene",
+    "what": "The packet has no grip entries, though he carries a milk can by the handle. The grip looks fine by eye.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Shawl missing in scene views",
-    "where": "cast/in_dhoti.js, scene render",
-    "fix": "Show the indigo shawl over the shoulder from the scene camera angle."
-   },
-   {
-    "what": "Costume washed out and see-through in scene light",
-    "where": "cast/in_dhoti.js, kurta and dhoti materials under the kitchen light",
-    "fix": "Keep the kurta white and opaque. Keep the cream dhoti, red border and pleats readable at phone size."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it.",
-    "where": "scene frames 1-3",
-    "fix": "Make the shawl read from the scene camera angle. Put it over the shoulder facing the camera, or add a hanging end that shows in the 3/4 view."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not read as white kurta over cream dhoti.",
-    "where": "scene frames 1-3",
-    "fix": "Fix the lighting or tint on the scene. Keep the kurta warm white and the dhoti cream with a clear red border. Make the kurta opaque so no lines show through. Check against the sheet colours."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -127,6 +79,17 @@
    "sha": "742968b213da4f3d",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "db36b9b69e4cac11",
+   "verdict": "fix",
+   "fixes": [
+    "Costume washed out and see-through in scene light",
+    "Shawl missing in scene views",
+    "In kitchen light the kurta is grey-lilac and the dhoti, its red border and its pleats nearly vanish. The lower body looks see-through, with the arm and fold lines showing through. The costume does not",
+    "The indigo shawl, a named part of the facts, is not visible in any scene frame. Only the sheet shows it."
+   ]
   }
  ]
 }

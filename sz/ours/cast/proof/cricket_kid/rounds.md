@@ -31,3 +31,5 @@ What I saw on the sheets and what I changed:
 
 24 December, new fixture. Rough r5 fix: the lock in the cap's opening read as a printed letter: the opening is full of hair now, five strands fall out of it (r6 pass). Mid fix: the lamp's base cut the
 crate's edge while he carried it over. Measured for the whole cast (palm over the crate top, walking): 10-22 mm, he had 7 mm: the rig's bob is in metres, too big for his short legs. His def says `amp: .6` now: 15 mm.
+
+25 December, final (fix): the test lamp is as tall as his legs and hid them, and a square of window sun on his chin was read as a band. The final is filmed with the key ring; the hair from the cap no longer hangs over an eye.

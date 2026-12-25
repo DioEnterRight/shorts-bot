@@ -16,8 +16,8 @@ function capBack(c, A, F, h) {
     const moon = () => { c.beginPath(); M(-1, .15); Z(-1, .56, 1, .56, 1, .15); Z(.5, .09, -.5, .09, -1, .15); c.closePath(); };   // the strap opening
     c.lineJoin = 'round'; c.lineCap = 'round'; moon(); c.fillStyle = R.h; c.fill();   // full of hair: no skin in it, so that nothing in there makes a letter or a badge
     moon(); c.lineWidth = Hd.wOut * .8; c.strokeStyle = OUT; c.stroke(); for (const u of [-.55, 0, .55]) { const q = Q(u, .045 + .03 * u * u); c.beginPath(); c.arc(q[0], q[1], r * .022, 0, 7); c.fillStyle = h.colD; c.fill(); }   // the strap under it, with its holes
-    // his hair bursts out of it: five pointed strands of different length that fall over the strap and past the cap's edge onto the forehead
-    const T = [[-.62, -.98, -.02, .26], [-.3, -.6, -.24, .3], [.06, -.14, -.36, .32], [.4, .42, -.2, .3], [.68, .96, -.06, .24]], strand = ([u, e, v, w]) => { c.beginPath(); M(u - w, .3); Z(u - w * .9, .1, e - w * .5, v + .12, e, v); Z(e + w * .3, v + .14, u + w * .9, .14, u + w, .3); c.closePath(); };
+    // his hair bursts out of it: five pointed strands of different length that fall over the strap and just past the cap's edge, clear of his eyes
+    const T = [[-.62, -.98, .06, .26], [-.3, -.6, -.06, .3], [.06, -.14, -.13, .32], [.4, .42, -.05, .3], [.68, .96, .04, .24]], strand = ([u, e, v, w]) => { c.beginPath(); M(u - w, .3); Z(u - w * .9, .1, e - w * .5, v + .12, e, v); Z(e + w * .3, v + .14, u + w * .9, .14, u + w, .3); c.closePath(); };
     for (const s of T) { strand(s); c.lineWidth = Hd.wOut * .9; c.strokeStyle = OUT; c.stroke(); } for (const s of T) { strand(s); c.fillStyle = R.h; c.fill(); }
     for (const [u, e, v] of T) { c.beginPath(); M(u, .36); Z(u, .2, e * .8 + u * .2, v + .24, e * .9 + u * .1, v + .12); c.lineWidth = r * .026; c.strokeStyle = R.hl; c.stroke(); }
     c.restore(); }

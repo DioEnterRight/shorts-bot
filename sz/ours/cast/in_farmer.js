@@ -44,7 +44,7 @@ function farmerCostume(B) {
   B.spot(.72, .42, c => { c.beginPath(); c.ellipse(0, 0, .045, .032, -.4, 0, TAU); c.fillStyle = F_.r; c.fill(); c.lineWidth = .01; c.strokeStyle = OUT; c.stroke(); });
 }
 // the bamboo hat: spokes and rings woven over the wide brim, then the cone over them with its own weave
-const BRIM = 1.62;
+const BRIM = 1.42;
 const weave = (c, A) => { const { C, R, ang, k, mj } = A, F = hatFrame(A, def.hat, c), e0 = F.o.e0, [x, y] = C(e0), el = f => { c.beginPath(); c.ellipse(x, y, R * BRIM * f, R * BRIM * f * k, ang, 0, TAU); };
   const up = [-mj[1], mj[0]], P = (a, f) => [x + (mj[0] * Math.cos(a) + up[0] * Math.sin(a) * k) * R * BRIM * f, y + (mj[1] * Math.cos(a) + up[1] * Math.sin(a) * k) * R * BRIM * f];
   c.save(); el(.99); c.clip(); c.strokeStyle = F_.w; c.lineWidth = R * .028; c.lineCap = 'round';
@@ -59,7 +59,7 @@ const weave = (c, A) => { const { C, R, ang, k, mj } = A, F = hatFrame(A, def.ha
   const [tx, ty] = F.P(0, F.e1 + F.o.r1 * F.o.dome); c.beginPath(); c.arc(tx, ty, R * .07, 0, TAU); c.fillStyle = F_.sd; c.fill(); c.lineWidth = R * .035; c.strokeStyle = OUT; c.stroke(); };
 const def = {
   name: 'farmer', from: 'farmer_sweater', base: F_.v, hairCol: null, brow: F_.h, browMin: 1, mouthY: -.56, legCol: '#583522', armCol: '#6a4028', stride: .74, sp: 1.0,
-  hat: mkHat({ e0: .68, h: .5, r0: .94, r1: .3, dome: .6, brim: BRIM, brimLine: F_.sd, col: F_.s, colD: F_.sd, colL: F_.sl, tilt: .06, k: .19 }, weave),
+  hat: mkHat({ e0: .84, h: .46, r0: .82, r1: .3, dome: .6, brim: BRIM, brimLine: F_.sd, col: F_.s, colD: F_.sd, colL: F_.sl, tilt: .06, k: .19 }, weave),
   hair(Hd) { Hd.side(-1, -.3, .6, .15, F_.h); Hd.side(1, -.3, .6, .15, F_.h); }, hairTop: headHair, face: stubble,
   G: { ...G_SLIM, TL: .62, th: .34, sh: .34 }, bodyW: 1.2, top: .86, flare: 1.02,
   costume: farmerCostume, boot: slipOns('#b5793a', '#4a2a12'),
