@@ -378,4 +378,6 @@ def test_workflow_keeps_the_secrets_in_one_step():
     assert "env" not in wf and all("secrets." not in json.dumps(j.get("env", {})) for j in wf["jobs"].values())
     cached = {s["with"]["path"] for s in steps if "actions/cache" in s.get("uses", "")}
     assert cached == {voice_farm.Q8_PATH.relative_to(ROOT).as_posix()}
-    assert voice_farm.Q8[1][:16] in text
+    # a new model file needs a new cache name: change both lines here together (no hash in the name, gitleaks takes it for a key)
+    assert {s["with"]["key"] for s in steps if "actions/cache" in s.get("uses", "")} == {"voxcpm2-q8-model-v1"}
+    assert voice_farm.Q8[1].startswith("8df1faf2")
