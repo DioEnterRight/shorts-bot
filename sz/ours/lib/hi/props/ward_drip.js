@@ -40,7 +40,7 @@ export async function build(ctx, { scale = 1, level = .82, parent = null } = {})
   tag.name = 'bottle label'; tag.position.set(DIM.BX, 1.464, 0); tag.castShadow = tag.receiveShadow = true; hang.add(tag);
   const water = new THREE.MeshPhysicalMaterial({ color: '#8fc6dc', roughness: .04, clearcoat: 1, envMapIntensity: 1.6, transparent: true, opacity: .58, depthWrite: false }); ctx.keepAlpha(water);
   const saline = lathe([[1.374, .001], [1.375, .001]], water, 'saline');
-  const meniscus = new THREE.Mesh(new THREE.TorusGeometry(.0343, .0009, 8, 48), new THREE.MeshPhysicalMaterial({ color: '#f2fbff', roughness: .1, clearcoat: 1, emissive: '#6d8d99', emissiveIntensity: .35 })); meniscus.name = 'saline surface'; meniscus.rotation.x = Math.PI / 2; meniscus.position.x = DIM.BX; hang.add(meniscus);
+  const meniscus = new THREE.Mesh(new THREE.TorusGeometry(.0343, .0012, 8, 48), new THREE.MeshPhysicalMaterial({ color: '#f2fbff', roughness: .1, clearcoat: 1, emissive: '#6d8d99', emissiveIntensity: .35 })); meniscus.name = 'saline surface'; meniscus.rotation.x = Math.PI / 2; meniscus.position.x = DIM.BX; hang.add(meniscus);
   lathe([[1.270, .0118], [1.318, .0118]], clear(.22), 'drip chamber');
   lathe([[1.2701, .0001], [1.2702, .0110], [1.287, .0110], [1.2871, .0001]], water, 'chamber pool');
   lathe([[1.316, .0014], [1.318, .0014]], nylon, 'drip nozzle');
