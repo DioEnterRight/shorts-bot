@@ -171,6 +171,10 @@ def test_a_test_film_writes_its_own_memory(tmp_path, monkeypatch):
     for name in ("LOOK", "VARIETY", "SOUND"):
         monkeypatch.setenv(f"SZ_{name}_HISTORY", str(tmp_path / f"channel_{name}.json"))
     (tmp_path / "channel_LOOK.json").write_text("[1]")
+    from pipeline import common, freellm
+
+    monkeypatch.setattr(common, "DATA", common.DATA)
     sz_make.own_memory(tmp_path / "own")
     assert sz_make.look.history_path() == tmp_path / "own" / "look_history.json" and sz_make.look.history_path().read_text() == "[1]"
     assert sz_make.variety.history_path().parent == tmp_path / "own" == sz_make.sz_sound.history_path().parent
+    assert freellm.common.DATA == tmp_path / "own" / "data"

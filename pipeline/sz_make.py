@@ -325,6 +325,10 @@ def own_memory(folder: Path) -> None:
         if src.exists():
             dst.write_bytes(src.read_bytes())
         os.environ[f"SZ_{name}_HISTORY"] = str(dst)
+    from pipeline import common
+
+    common.DATA = folder / "data"      # the free models' token ledger of a test stays out of data/
+    common.DATA.mkdir(exist_ok=True)
 
 
 def main(argv=None) -> int:
