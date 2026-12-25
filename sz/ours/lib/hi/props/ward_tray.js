@@ -17,9 +17,9 @@ function label(name, line, band) {
   return painted(1024, 300, (c, w, h, R) => {
     c.fillStyle = '#e9dfc4'; c.fillRect(0, 0, w, h); c.fillStyle = band; c.fillRect(0, 0, w, 26); c.fillRect(0, h - 26, w, 26);
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#23201c';
-    c.font = '700 30px Arial, sans-serif'; c.fillText('DISTRICT HOSPITAL', w / 2, 62, 420); c.font = '900 56px Georgia, serif'; c.fillText(name, w / 2, 130, 470);
-    c.font = '700 30px Arial, sans-serif'; c.fillText(line, w / 2, 192, 440); c.fillStyle = '#a22a1e'; c.fillText('FOR EXTERNAL USE ONLY', w / 2, 236, 440);
-    c.strokeStyle = '#23201c'; c.lineWidth = 3; c.strokeRect(w / 2 - 250, 36, 500, 228); c.fillStyle = '#23201c'; c.font = '700 26px Arial, sans-serif'; c.fillText('BATCH 0419', 120, 130); c.fillText('30 ml', 120, 176); c.fillText('WARD 3', w - 120, 130); c.fillText('BED 7', w - 120, 176);
+    c.font = '700 30px Arial, sans-serif'; c.fillText('DISTRICT HOSPITAL', w / 2, 62, 300); c.font = '900 56px Georgia, serif'; c.fillText(name, w / 2, 130, 330);
+    c.font = '700 30px Arial, sans-serif'; c.fillText(line, w / 2, 192, 300); c.fillStyle = '#a22a1e'; c.fillText('FOR EXTERNAL USE ONLY', w / 2, 236, 330);
+    c.strokeStyle = '#23201c'; c.lineWidth = 3; c.strokeRect(w / 2 - 182, 36, 364, 228); c.fillStyle = '#23201c'; c.font = '700 26px Arial, sans-serif'; c.fillText('BATCH 0419', 120, 130); c.fillText('30 ml', 120, 176); c.fillText('WARD 3', w - 120, 130); c.fillText('BED 7', w - 120, 176);
     for (let i = 0; i < 40; i++) { const x = R() * w, y = R() * h, r = 6 + R() * 40, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(150,100,40,${.04 + R() * .10})`); g.addColorStop(1, 'rgba(150,100,40,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
   });
 }
@@ -36,6 +36,14 @@ function fibres() { const t = painted(256, 256, (c, w, h, R) => { c.fillStyle = 
 function scratches() { const t = painted(512, 512, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { const x = R() * w, y = R() * h, a = R() * 6.3, l = 3 + R() * R() * 34; c.strokeStyle = R() < .55 ? `rgba(225,225,225,${.2 + R() * .45})` : `rgba(40,40,40,${.2 + R() * .45})`; c.lineWidth = .7 + R() * .8; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + l * .5 * Math.cos(a + .3), y + l * .5 * Math.sin(a + .3), x + l * Math.cos(a), y + l * Math.sin(a)); c.stroke(); }
   for (let i = 0; i < 26; i++) { const x = R() * w, y = R() * h, r = 14 + R() * 60, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .5 ? '150,150,150' : '105,105,105'},.5)`); g.addColorStop(1, 'rgba(128,128,128,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); } }, [8.3, 8.3]); t.colorSpace = THREE.NoColorSpace; return t; }
 
+// what boiling and scouring leave on a tray: pale water marks, dull patches, arcs of the scouring pad (tone = the colour's picture, else the roughness's)
+function usedFloor(tone) { const t = painted(1024, 1024, (c, w, h, R) => { c.fillStyle = tone ? '#f2f2f2' : '#8c8c8c'; c.fillRect(0, 0, w, h);
+    const spots = (n, draw) => { for (let i = 0; i < n; i++) { const x = R() * w, y = R() * h, r = R(); for (const dx of [0, w, -w]) for (const dy of [0, h, -h]) draw(x + dx, y + dy, r); } };
+    spots(46, (x, y, q) => { const r = 30 + q * 110, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, tone ? 'rgba(150,140,122,.30)' : 'rgba(235,235,235,.75)'); g.addColorStop(1, tone ? 'rgba(150,140,122,0)' : 'rgba(235,235,235,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); });
+    spots(38, (x, y, q) => { c.strokeStyle = tone ? 'rgba(128,118,100,.34)' : 'rgba(245,245,245,.7)'; c.lineWidth = 2 + q * 3; c.beginPath(); c.arc(x, y, 9 + q * 34, q * 9, q * 9 + 4.6); c.stroke(); });
+    spots(260, (x, y, q) => { c.strokeStyle = q < .5 ? (tone ? 'rgba(255,255,255,.55)' : 'rgba(40,40,40,.6)') : (tone ? 'rgba(120,112,100,.35)' : 'rgba(210,210,210,.6)'); c.lineWidth = 1 + q * 1.4; c.beginPath(); c.arc(x, y, 40 + q * 120, q * 17, q * 17 + .25 + q * .5); c.stroke(); }); }, [4.2, 4.2]);
+  if (!tone) t.colorSpace = THREE.NoColorSpace; return t; }
+
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx);
   const group = new THREE.Group(), inner = new THREE.Group(); group.name = 'ward tray'; inner.name = 'ward tray'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
@@ -43,11 +51,11 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const fz = fibres(), nicks = scratches(), used = o => own(S.steel, { normalMap: null, roughnessMap: null, bumpMap: nicks, bumpScale: .22, envMapIntensity: 1.05, age: { uAgK: [.30, .22, .55, 1] }, ...o });
   const mats = {
     // used stainless: S.steel without its long brush streaks, only fine short scratches
-    steel: used({ color: '#c2c7ca', roughness: .40, metalness: .84 }), dish: used({ color: '#cdd3d6', roughness: .34, metalness: .82 }), nickel: used({ color: '#c6cbce', roughness: .30, metalness: .88 }),
+    steel: used({ color: '#c2c7ca', map: usedFloor(true), roughness: .66, roughnessMap: usedFloor(false), metalness: .84 }), dish: used({ color: '#cdd3d6', roughness: .34, metalness: .82 }), nickel: used({ color: '#c6cbce', roughness: .30, metalness: .88 }),
     slot: S.slot,
     // the old all-glass syringe: a clear barrel and a blue glass piston
-    glass: glass('#d4e8ec', .16, .03), ground: glass('#5d86bd', .58, .22, { depthWrite: true }),
-    glass_brown: glass('#3f1b05', .86, .06, { depthWrite: true }),
+    glass: glass('#e2f0f4', .11, .03, { envMapIntensity: .7 }), ground: glass('#5d86bd', .58, .22, { depthWrite: true }),
+    glass_brown: new THREE.MeshPhysicalMaterial({ color: '#35170a', roughness: .07, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.6 }),
     medicine: new THREE.MeshPhysicalMaterial({ color: '#160802', roughness: .16, clearcoat: 1 }),
     cotton: new THREE.MeshPhysicalMaterial({ color: '#f4f1e9', roughness: .96, sheen: 1, sheenColor: new THREE.Color('#ffffff'), sheenRoughness: .8, bumpMap: fz, bumpScale: 1.6, envMapIntensity: .8 }),
     cap_black: own(S.enamel_black, { roughness: .34 }), cap_white: own(S.enamel_white, { color: '#e8e4d8', roughness: .34 }),
@@ -55,17 +63,17 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const P = unpack(MESH, mats, inner), node = P.nodes;
   // the shine of the barrel: reflections only, added on top
   const barrel = node['glass syringe'].children.find(m => m.isMesh && m.material === mats.glass);
-  if (barrel) { const g = new THREE.Mesh(barrel.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .08, clearcoat: 1, envMapIntensity: 2.0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'barrel shine'; g.renderOrder = 3; node['glass syringe'].add(g); }
+  if (barrel) { const g = new THREE.Mesh(barrel.geometry, new THREE.MeshPhysicalMaterial({ color: '#000000', roughness: .08, clearcoat: 1, envMapIntensity: .55, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); g.name = 'barrel shine'; g.renderOrder = 3; node['glass syringe'].add(g); }
   // the cotton's loose fibres: hundreds of fine curled hairs standing off each ball
-  { const hair = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(.35, .6, 0), new THREE.Vector3(.15, 1, .35)), 4, .022, 3), m = new THREE.MeshStandardMaterial({ color: '#f6f4ee', roughness: 1, emissive: '#3a3832' }), R = Lt.rng(19), up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), M4 = new THREE.Matrix4();
-    for (const i of [1, 2, 3]) { const ball = node[`cotton ball ${i}`], src = ball.children.find(c => c.isMesh), p = src.geometry.attributes.position, n = src.geometry.attributes.normal, H = new THREE.InstancedMesh(hair, m, 220);
-      for (let k = 0; k < 220; k++) { const v = Math.floor(R() * p.count), at = new THREE.Vector3().fromBufferAttribute(p, v), nr = new THREE.Vector3().fromBufferAttribute(n, v).normalize(), L = .0020 + R() * .0035; q.setFromUnitVectors(up, nr); q2.setFromAxisAngle(nr, R() * 6.3); q.premultiply(q2); M4.compose(at.addScaledVector(nr, -.0004), q, new THREE.Vector3(L, L, L)); H.setMatrixAt(k, M4); }
+  { const hair = new THREE.TubeGeometry(new THREE.CubicBezierCurve3(new THREE.Vector3(0, 0, 0), new THREE.Vector3(.85, .45, -.35), new THREE.Vector3(-.55, .75, .60), new THREE.Vector3(.35, .55, .25)), 5, .016, 3), m = new THREE.MeshStandardMaterial({ color: '#f6f4ee', roughness: 1, emissive: '#3a3832' }), R = Lt.rng(19), up = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), M4 = new THREE.Matrix4();
+    for (const i of [1, 2, 3]) { const ball = node[`cotton ball ${i}`], src = ball.children.find(c => c.isMesh), p = src.geometry.attributes.position, n = src.geometry.attributes.normal, H = new THREE.InstancedMesh(hair, m, 170);
+      for (let k = 0; k < 170; k++) { const v = Math.floor(R() * p.count), at = new THREE.Vector3().fromBufferAttribute(p, v), nr = new THREE.Vector3().fromBufferAttribute(n, v).normalize(), L = .0015 + R() * .0024; q.setFromUnitVectors(up, nr); q2.setFromAxisAngle(nr, R() * 6.3); q.premultiply(q2); M4.compose(at.addScaledVector(nr, -.0004), q, new THREE.Vector3(L, L, L)); H.setMatrixAt(k, M4); }
       H.name = 'cotton fibres'; H.computeBoundingSphere(); H.computeBoundingBox(); ball.add(H); } }
   // ── print: two labels and the syringe's scale ──
   const paper = (map, o = {}) => new THREE.MeshPhysicalMaterial({ map, roughness: .66, clearcoat: .15, ...o });
   [['TINCTURE IODINE', 'I.P.  2 % w/v', '#8a2b1c'], ['GENTIAN VIOLET', 'PAINT I.P.  0.5 %', '#4a2a6e']].forEach(([n, l, b], i) => {
     const b_ = node[`medicine bottle ${i + 1}`], L = new THREE.Mesh(new THREE.CylinderGeometry(.01868, .01868, .0300, 56, 1, true).translate(0, .0232, 0), paper(label(n, l, b)));
-    L.rotation.y = Math.PI + (i ? -.22 : .12); L.name = 'printed label'; L.castShadow = L.receiveShadow = true; b_.add(L);
+    L.rotation.y = Math.PI - (i ? .30 : .20); L.name = 'printed label'; L.castShadow = L.receiveShadow = true; b_.add(L);
   });
   const sc = new THREE.Mesh(new THREE.CylinderGeometry(.00868, .00868, .0700, 48, 1, true).rotateZ(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: scale_(), alphaTest: .45, roughness: .4, side: THREE.DoubleSide }));
   sc.position.set(0, DIM.FLOOR + .0121, 0); sc.rotation.x = -1.15; sc.name = 'printed scale'; node['glass syringe'].add(sc);

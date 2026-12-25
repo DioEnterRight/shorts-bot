@@ -1,1 +1,2 @@
-round hospital_ward 2 0,1,2,3
+round hospital_ward 3 0,1,2,3
+ward_switchboard props/ward_switchboard 0 .7
