@@ -5295,6 +5295,24 @@
       "video_id": "20261225-125533-en-why-the-dime-is-smaller-than",
       "status": "produced",
       "created": "2026-12-25T16:02+05:30"
+    },
+    {
+      "canonical_en": "Why do UPS drivers avoid left turns, and how much does it save?",
+      "question": "Why do delivery trucks plan routes around never turning left?",
+      "hook": "A delivery company told its drivers to stop turning left.",
+      "angle": "A single truck at a busy corner, with the idle clock ticking while it waits to cross traffic. The rule is shown as a tiny route map.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "the_loophole",
+        "hook": "strange_action",
+        "tone": "wonder",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
+      "status": "produced",
+      "created": "2026-12-25T19:14+05:30"
     }
   ],
   "backlog": [
@@ -6508,43 +6526,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why do UPS drivers avoid left turns, and how much does it save?",
-      "title": "The Delivery Company That Fears Left Turns",
-      "question": "Why do delivery trucks plan routes around never turning left?",
-      "hook": "A delivery company told its drivers to stop turning left.",
-      "angle": "A single truck at a busy corner, with the idle clock ticking while it waits to cross traffic. The rule is shown as a tiny route map.",
-      "why_care": "A small rule that sounds silly saved real fuel. It is a good example of how tiny habits scale.",
-      "payoff": "One truck waiting is nothing, but a hundred thousand of them waiting is a fuel tank you can see from space.",
-      "visual_moments": [
-        "A truck idling at a left-turn light as a fuel gauge drops",
-        "A route map drawn as a loop of only right turns",
-        "A fleet of trucks all turning right in a line"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "One Rule That Made Millions",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "the_loophole",
-        "hook": "strange_action",
-        "tone": "wonder",
-        "ending": "still_today"
-      },
-      "research_basis": "evergreen: UPS has publicly described its route-planning that avoids left turns, with large reported fuel savings (often cited as millions of gallons). Exact totals vary by source, so use soft numbers. No fresh search.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T16:02+05:30"
     },
     {
       "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",

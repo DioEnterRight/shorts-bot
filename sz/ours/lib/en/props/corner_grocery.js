@@ -2,7 +2,7 @@
 // the stock room behind it. This file only puts the parts together: corner_grocery_front.js (outside), corner_grocery_inside.js (both rooms), cash_register.js, coffee_mill.js, counter_scale.js.
 // Built to sz/ours/MODEL_STANDARD.md section 0. Facts and what is assumed: sz/ours/models/proof/corner_grocery/rounds.md. All names on signs and labels are fictional.
 // Units: metres. +Z = the street, y = 0 = the pavement, x = 0 = the middle of the front, the front wall stands at z = 0, the building runs back to z = -D.
-//   const S = await build(ctx, { name = 'GROCERY', parent, lights = 1 }) → { group, dims, anchors, set, opens, sections, fixed, drawn, grips, walk }
+//   const S = await build(ctx, { name = 'GROCERY', parent, lights = 1, machines = true }) → { group, dims, anchors, set, opens, sections, fixed, drawn, grips, walk }
 //   S.set({ open: { '<opening>': 0..1 }, lights: 0..1 })   only the passed fields change; a pure function of its arguments
 //   anchors (LOCAL): door (the threshold), clerk (behind the register), customer (in front of it), aisle, stock, front (on the pavement)
 import * as THREE from 'three';
@@ -16,13 +16,13 @@ const part = async f => { try { return await import(f); } catch (e) { console.wa
 
 const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2], ['counter_scale', PLAN.SCALE, -PI / 2, { rename: { 'rear door': 'scale door' } }], ['coffee_mill', PLAN.MILL, -PI / 2]];
 
-export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1 } = {}) {
+export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1, machines = true } = {}) {
   const K = await kit(ctx, { parent }); await front(ctx, K, { name });
   const inn = await part('./corner_grocery_inside.js'); const rooms = inn ? await inn.inside(ctx, K) : null;
   // the counter's machines: models of their own, the clerk's side towards -X
   // the scale and the mill bring their own walks: they follow the shop's, turned into its frame
   const walk = { ...WALK, legs: [...WALK.legs], at: { ...WALK.at } };
-  for (const [n, at, ry, o = {}] of MACHINES) { const m = await part(`./${n}.js`); if (!m) continue; const a = await m.build(ctx, {}); K.place(n.replace('_', ' '), a, at, ry, o); if (n === 'cash_register') continue;
+  for (const [n, at, ry, o = {}] of machines ? MACHINES : []) { const m = await part(`./${n}.js`); if (!m) continue; const a = await m.build(ctx, {}); K.place(n.replace('_', ' '), a, at, ry, o); if (n === 'cash_register') continue;
     a.group.updateMatrix(); const M4 = a.group.matrix, w = (x, y, z, eye) => { const q = new THREE.Vector3(x, y, z).applyMatrix4(M4); if (eye) q.x = Math.max(q.x, -3.1); return q.toArray(); }, t0 = walk.legs.at(-1).keys.at(-1)[0];
     for (const l of a.walk.legs) walk.legs.push({ ...l, keys: l.keys.map(k => [t0 + k[0], ...w(k[1], k[2], k[3], true), ...w(k[4], k[5], k[6]), k[7]]) }); for (const [k, t] of Object.entries(a.walk.at || {})) walk.at[o.rename?.[k] || k] = t0 + t; }
   K.flush();
@@ -50,7 +50,7 @@ export async function demo(ctx) {
   // from inside, the shop windows look at soft trees across the street
   const trees = treesBehind(ctx, { at: [0, 2.55, 3.0], w: 20, h: 5, ry: PI, bright: 2.0, blur: 3, seed: 6, parent: ctx.scene }); trees.visible = false;
   // the four pictures of the target: outside, inside, the register on its counter, the stock room
-  let sky = null; const st0 = await stage(ctx, S, { kind: 'street', sun: [-.34, .46, .82], onView: (i, v) => { sky?.(7.4); S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 15.5], look: [-1.72, 2.75, .9], fov: 46.5, blur: 1.0, set: { ...st(), lights: 3.5 } },
+  let sky = null; const st0 = await stage(ctx, S, { kind: 'street', sun: [-.34, .46, .82], onView: (i, v) => { sky?.(7.4); S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 15.5], look: [-1.66, 2.75, .9], fov: 48, blur: 1.0, set: { ...st(), lights: 3.5 } },
     { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, focus: 4.8, blur: 1.1, set: st({ 'stock room door': .85 }) },
     { room: 'sales floor', pos: [-3.12, 1.8, -3.95], look: [-2.13, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) },
     { room: 'stock room', pos: [-.68, 1.5, -9.2], look: [-.62, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }] }); sky = n => { st0.place.sky.U.uSeed.value = n; };   // the cloud layout: a heap over the roof, one in the upper corner

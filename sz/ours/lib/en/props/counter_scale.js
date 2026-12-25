@@ -2,7 +2,7 @@
 // spirit level and a rear door on the levers (beam, poise weight, oil damper, spring, knife blocks), a waisted column, a fan-shaped casing glazed on both faces round a printed computing chart
 // with a red pointer each side, and a polished pan on its stem. Built to sz/ours/MODEL_STANDARD.md section 0.
 // Shapes: sz/ours/blender/counter_scale.py. Facts and what is assumed: sz/ours/models/proof/counter_scale/rounds.md. No maker's name is drawn.
-// Units: metres, y = 0 is the counter, +Z = the clerk's side, the customer stands at -Z (the rear door is on that side). The pan is at -X. Width .45, depth .23, height .57.
+// Units: metres, y = 0 is the counter, +Z = the clerk's side, the customer stands at -Z (the rear door is on that side). The pan is at -X. Width .456, depth .25 with the door's catch, height .576.
 //   const K = await build(ctx, { scale = 1, load = 0, open = 0 }) → { group, set, opens, sections, fixed, drawn, grips, dims, anchors, walk, weigh }
 //   K.set({ load: 0..1 (0..3 lb), feet: turns, door: 0..1, open: { '<opening>': 0..1 } })   only the passed fields change
 //   K.weigh(pounds) = put that weight on the pan: it sinks, the pointers swing
@@ -14,7 +14,7 @@ import { unpack } from '../lib/meshpack.js';
 import * as MESH from './counter_scale_mesh.js';
 
 const RAD = Math.PI / 180;
-export const DIM = { W: .45, D: .23, H: .574, SINK: .015, SWEEP: 50, LB: 3, DOOR: 92 };
+export const DIM = { W: .456, D: .25, H: .576, SINK: .015, SWEEP: 50, LB: 3, DOOR: 92 };
 const FONT = `"${FACE.clarendon}", Georgia, serif`, INK = '#1d1915', RED = '#8e1c14';
 
 const paper = (c, W, H, seed) => { const R = Lt.rng(seed); c.fillStyle = '#efe7d2'; c.fillRect(0, 0, W, H); for (let k = 0; k < 150; k++) { c.fillStyle = `rgba(122,88,42,${R() * .055})`; c.beginPath(); c.ellipse(R() * W, R() * H, 3 + R() * R() * 90, 2 + R() * R() * 60, R() * 3, 0, 7); c.fill(); } };
@@ -31,7 +31,7 @@ const chart = side => { const PX = 4000, W = .38 * PX, H = .25 * PX, cv = Lt.can
   const RATES = [10, 20, 30, 40, 50, 60];
   RATES.forEach((rate, i) => { const r = .214 - i * .0168; if (i % 2 === 0) arc(r, at(0), at(DIM.LB), 62, 'rgba(160,120,60,.14)'); word(`${rate}¢`, r, side * -28.6 * RAD, 30, RED, 66);
     for (let q = 1; q <= 2 * DIM.LB; q++) { const cents = rate * q / 2, t = cents < 100 ? String(cents) : (cents / 100).toFixed(2); word(t, r, at(q / 2), 42, INK, .019 * PX * r / .14); } });
-  arc(.118, -spread, spread, 4); bend('COMPUTING SCALE', .1055, 27); bend('3 LB. CAPACITY', .0915, 21, RED);
+  arc(.118, -spread, spread, 4); bend('COMPUTING SCALE', .106, side > 0 ? 27 : 21); bend('3 LB. CAPACITY', .0925, side > 0 ? 21 : 18, RED);
   return Lt.tex(cv); };
 const badge = () => { const W = 640, H = 280, cv = Lt.canvas(W, H), c = cv.getContext('2d'); paper(c, W, H, 9); c.textAlign = 'center'; c.textBaseline = 'middle'; c.strokeStyle = RED; c.lineWidth = 7; c.beginPath(); c.ellipse(W / 2, H / 2, W * .445, H * .40, 0, 0, 7); c.stroke(); c.fillStyle = INK; c.font = `400 76px ${FONT}`; c.fillText('HONEST', W / 2, H * .37, 440); c.fillText('WEIGHT', W / 2, H * .66, 460); return Lt.tex(cv); };
 const plaque = () => { const W = 832, H = 240, cv = Lt.canvas(W, H), c = cv.getContext('2d'); c.fillStyle = '#171b19'; c.fillRect(0, 0, W, H); c.strokeStyle = '#c9a352'; c.lineWidth = 6; c.strokeRect(22, 22, W - 44, H - 44); c.fillStyle = '#d8b566'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `400 72px ${FONT}`; c.fillText('NO SPRINGS', W / 2, H * .36, W - 110); c.font = `400 50px ${FONT}`; c.fillText('WATCH THE POINTER', W / 2, H * .68, W - 110); return Lt.tex(cv); };

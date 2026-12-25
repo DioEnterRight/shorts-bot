@@ -11,6 +11,7 @@
 //   blank      no picture is filled by one part (over 80 %, or fewer than three parts in it) for half a second
 //   works      per opening: while it moves it is in the picture with nothing before it, at ≥ 3 of 5 moments: ≥ 1 % of the picture's height; a part over 30 cm: ≥ 5 % and
 //              a quarter of what is in the frame free to the camera (a tenth for what the real thing half hides: opens[].behind says by what)
+// A spare (api.plain, see opencheck) has open air round it: its row blank does not count.
 // --plant puts a fault in to test the test (exit 1 expected): shut = nothing opens (clear and works fail), aside = the camera goes 70 cm beside its way, or far too close to a small model (clear fails), skip = one part
 // is never worked (works fails), blank = a second of the walk shows one spot (blank fails). Prints one line per failing row; the last line is 'WALKCHECK: pass' or 'WALKCHECK: FAIL'; exit 1 on FAIL.
 import http from 'node:http';
@@ -87,12 +88,12 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, dir }) => 
     const share = {}; let grid = 0;
     const inR = rooms.filter(r => r.box.containsPoint(p)); for (const r of inR) r.t += .2;
     for (let i = 0; i < 9; i++) for (let j = 0; j < 15; j++) { const d = new THREE.Vector3((i + .5) / 9 * 2 - 1, (j + .5) / 15 * 2 - 1, .5).unproject(M).sub(p).normalize(), hs = hits(p, d, 60, list), h = hs.find(q => !clear(q.object)); rays++; grid++; { const q = h ? nameOf(h.object) : 'the open air'; share[q] = (share[q] || 0) + 1; } if (!h) continue;
-      const isBack = q => { const n = q.face.normal.clone().transformDirection(q.object.matrixWorld), s0 = q.object.userData.side0; return s0 !== THREE.DoubleSide && (s0 === THREE.BackSide ? n.dot(d) < -1e-4 : n.dot(d) > 1e-4); };
+      const isBack = q => { const n = q.face.normal.clone(), s0 = q.object.userData.side0; if (q.instanceId != null && q.object.isInstancedMesh) { const I = new THREE.Matrix4(); q.object.getMatrixAt(q.instanceId, I); n.transformDirection(I); } n.transformDirection(q.object.matrixWorld); return s0 !== THREE.DoubleSide && (s0 === THREE.BackSide ? n.dot(d) < -1e-4 : n.dot(d) > 1e-4); };
       if (isBack(h) && !hs.some(q => Math.abs(q.distance - h.distance) < .001 && !clear(q.object) && !isBack(q))) {   /* a cloth's lining lies on the cloth: the face turned to the camera counts */ back++; const q = nameOf(h.object); backs[q] = (backs[q] || 0) + 1; }
       for (const r of rooms) if (r.big ? inR.includes(r) : true) for (const q of r.q.parts) if (named(h.object, q)) r.met.add(q); }
     const top = Object.entries(share).sort((x, y) => y[1] - x[1])[0]; if (top[1] > .8 * grid || Object.keys(share).length < 3) { if (dull && t - dull.b < .25) { dull.b = t; } else { dull = { a: t, b: t, q: top[0], n: Math.round(top[1] / grid * 100) }; dulls.push(dull); } } }
   add('-', 'clear', !bad.length, bad.length ? `${bad.length} moments too close or through: ${bad.slice(0, 6).join('; ')}` : `${W.dur.toFixed(1)} s, never within ${NEAR * 100} cm of a part`);
-  const bl = dulls.filter(q => q.b - q.a > .35); add('-', 'blank', !bl.length, bl.length ? `an empty picture: ${bl.map(q => `${q.a.toFixed(1)}-${q.b.toFixed(1)} s (${q.q} fills ${q.n} %)`).join(', ')}` : `no picture filled by one part (over 80 %) for half a second`);
+  const bl = dulls.filter(q => q.b - q.a > .35); add('-', 'blank', !bl.length || typeof A.plain === 'string', bl.length && typeof A.plain === 'string' ? 'one thing on its own: open air round it' : bl.length ? `an empty picture: ${bl.map(q => `${q.a.toFixed(1)}-${q.b.toFixed(1)} s (${q.q} fills ${q.n} %)`).join(', ')}` : `no picture filled by one part (over 80 %) for half a second`);
   for (const r of rooms) add(r.q.name, 'rooms', (!r.big || r.t >= .8) && r.met.size >= Math.min(6, r.q.parts.length), `${r.big ? `${r.t.toFixed(1)} s inside, ` : 'looked into, '}${r.met.size} of ${r.q.parts.length} named parts in the picture`);
   add('-', 'backs', back <= rays / 200, `${back} of ${rays} rays meet the back of a face${back ? ` (${Object.entries(backs).sort((a, b) => b[1] - a[1]).slice(0, 5).map(e => e.join(' ×')).join(', ')})` : ''}`);
   let worked = 0;
