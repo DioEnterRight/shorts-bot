@@ -6,7 +6,7 @@
    "niche": "business",
    "story": "true",
    "sources": "Yahoo News quoting the BBC (August 2025) and The Better India (19 July 2019) on the Garbage Cafe in Ambikapur, Chhattisgarh. The spoken lines are dramatised.",
-   "why": "the plastic bag of l2 comes back as the money nobody can pack food in (l34)",
+   "why": "the plastic bag of l2 comes back as the money nobody can pack food in (l35)",
    "script": {
     "lang": "hi",
     "niche": "business",
@@ -116,11 +116,11 @@
      },
      {
       "id": "l11",
-      "text": "और सौ परिवार बिना छत के।",
-      "roman": "Aur sau parivaar bina chhat ke.",
+      "text": "और कई घरों में चूल्हा ठंडा।",
+      "roman": "Aur kai gharon mein choolha thanda.",
       "shows": [
        "family",
-       "footpath"
+       "cold_stove"
       ]
      },
      {
@@ -143,8 +143,8 @@
      },
      {
       "id": "l14",
-      "text": "नगर निगम के साहब ने दोनों देखे।",
-      "roman": "Nagar nigam ke saahab ne dono dekhe.",
+      "text": "निगम के साहब ने दोनों देखे।",
+      "roman": "Nigam ke saahab ne dono dekhe.",
       "shows": [
        "officer",
        "plastic_heap",
@@ -233,8 +233,8 @@
      },
      {
       "id": "l24",
-      "text": "कचरा सचमुच नोट बन गया।",
-      "roman": "Kachra sachmuch note ban gaya.",
+      "text": "गल्ले में नोट नहीं, थैलियाँ भरी थीं।",
+      "roman": "Galle mein note nahin, thailiyan bhari thin.",
       "shows": [
        "plastic_bag",
        "cash_box"
@@ -261,8 +261,8 @@
      },
      {
       "id": "l27",
-      "text": "पहले साल का पाँच टन कूड़े में।",
-      "roman": "Pehle saal ka paanch ton koode mein.",
+      "text": "पहले साल भर में फेंकते थे,",
+      "roman": "Pehle saal bhar mein phenkte the,",
       "shows": [
        "notebook",
        "plastic_heap"
@@ -270,14 +270,23 @@
      },
      {
       "id": "l28",
-      "text": "अब सिर्फ़ दो टन।",
-      "roman": "Ab sirf do ton.",
+      "text": "पाँच टन से ज़्यादा प्लास्टिक।",
+      "roman": "Paanch ton se zyaada plastic.",
+      "shows": [
+       "notebook",
+       "plastic_heap"
+      ]
+     },
+     {
+      "id": "l29",
+      "text": "अब साल भर में सिर्फ़ दो।",
+      "roman": "Ab saal bhar mein sirf do.",
       "shows": [
        "notebook"
       ]
      },
      {
-      "id": "l29",
+      "id": "l30",
       "text": "तीन टन गायब!",
       "roman": "Teen ton gaayab!",
       "shows": [
@@ -286,7 +295,7 @@
       ]
      },
      {
-      "id": "l30",
+      "id": "l31",
       "text": "तभी एक भैया जल्दी में आए।",
       "roman": "Tabhi ek bhaiya jaldi mein aaye.",
       "shows": [
@@ -295,7 +304,7 @@
       ]
      },
      {
-      "id": "l31",
+      "id": "l32",
       "text": "“खाना थैली में पैक कर दो!”",
       "roman": "“Khaana thaili mein pack kar do!”",
       "shows": [
@@ -304,7 +313,7 @@
       ]
      },
      {
-      "id": "l32",
+      "id": "l33",
       "text": "रसोइया हँस पड़ा।",
       "roman": "Rasoiya hans pada.",
       "shows": [
@@ -312,7 +321,7 @@
       ]
      },
      {
-      "id": "l33",
+      "id": "l34",
       "text": "“थैली?”",
       "roman": "“Thaili?”",
       "shows": [
@@ -321,7 +330,7 @@
       ]
      },
      {
-      "id": "l34",
+      "id": "l35",
       "text": "“वो तो यहाँ नोट है!”",
       "roman": "“Woh toh yahan note hai!”",
       "shows": [
@@ -337,7 +346,7 @@
     },
     "twist": "l24",
     "payoff": {
-     "line": "l34",
+     "line": "l35",
      "object": "plastic_bag"
     },
     "pauses": {
@@ -346,7 +355,7 @@
      "l14": 0.8,
      "l23": 1.2,
      "l26": 1.0,
-     "l34": 0.8
+     "l35": 0.8
     },
     "sums": {
      "unit": "tonnes of plastic a year in the dump",
@@ -456,8 +465,8 @@
      },
      {
       "id": "l6",
-      "text": "छोटी हँसी।",
-      "roman": "Chhoti hansi.",
+      "text": "छोटी हँस पड़ी।",
+      "roman": "Chhoti hans padi.",
       "shows": [
        "girl"
       ]
@@ -545,10 +554,11 @@
      },
      {
       "id": "l16",
-      "text": "बस, बात जम गई।",
-      "roman": "Bas, baat jam gayi.",
+      "text": "“तो जोड़ी ही तोड़ दो!”",
+      "roman": "“Toh jodi hi tod do!”",
       "shows": [
-       "girl"
+       "girl",
+       "single_shoe"
       ]
      },
      {

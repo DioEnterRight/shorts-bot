@@ -58,7 +58,7 @@ def findings(s: dict, plan: dict, ep: Path, R) -> list[str]:
     (ep / "lines.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")
     (ep / "design.md").write_text("variety test", encoding="utf-8")
     lang = str(s.get("lang", "en"))
-    out = [f"{f['what']}: {f['fix']}" for f in director.template_check(s, lang, planned=True)]
+    out = [f"{f['what']}: {f['fix']}" for f in director.template_check(s, lang, planned=True, words=(variety.own(plan) or {}).get("words"))]
     rep = R.Report(ep)
     R.RUN["story"](ep, rep)
     if not out and s.get("lines"):
