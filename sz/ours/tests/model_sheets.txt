@@ -1,0 +1,9 @@
+grocery_part props/grocery_part 0,1,2 .5
+corner_grocery props/corner_grocery 0,1 .5 check
+grocery_front_door props/grocery_front_door 0 .35 check
+grocery_rear_door props/grocery_rear_door 0 .35 check
+grocery_stock_room_door props/grocery_stock_room_door 0 .35 check
+grocery_shop_window props/grocery_shop_window 0 .35 check
+grocery_shop_sign props/grocery_shop_sign 0 .35 check
+grocery_awning props/grocery_awning 0 .35 check
+grocery_a_board props/grocery_a_board 0 .35 check
