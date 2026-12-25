@@ -1,7 +1,7 @@
 {
  "id": "ward_bed",
  "stage": "mid",
- "module_sha": "35f11fd2c79aa76f",
+ "module_sha": "e85b684216ff52df",
  "film_sha": "ab55680a9bfd6660",
  "opencheck": true,
  "walkcheck": true,
@@ -20,5 +20,5 @@
   "t08.50.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }

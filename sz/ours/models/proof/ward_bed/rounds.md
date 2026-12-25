@@ -58,3 +58,8 @@ Changed: blanket layers lie on one another with less taper and less noise (the r
 The bed is frozen after this round.
 
 After r4 (lead, 26 December): the film's stage check took the "lift link" for a loose thing that moves by itself. It is the push rod between the lift nut and the back rest, moved by the crank; it is called "lift rod" now. Shapes and motion unchanged.
+
+The director's model pass on r4 (26 December) refused the pillow: its flat sides and the seam lying on the sheet read as a slot torn into the back rest.
+
+## r5
+- defects: none new. The pillow swells above and below a seam at a quarter of its height, with round corners, and throws a shadow on the sheet. Left: the sheet's rounded edge is a little grainy close up; the blanket's layers are stiff.
