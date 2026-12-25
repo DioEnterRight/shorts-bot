@@ -11,7 +11,7 @@ S.reset()
 P = S.part
 X, Z, H, T, DADO = 3.0, 2.6, 3.3, .24, 1.36   # half width, half depth, height, wall thickness, height of the oil paint
 WIN = [(-1.95, -.80, .92, 2.50), (.80, 1.95, .92, 2.50)]   # in the far wall: x0, x1, sill, head
-DOOR = (-.15, 1.35, 0, 2.62)                               # in the left wall: z0, z1, floor, top of the fanlight
+DOOR = (-.15, 1.35, 0, 2.62)                               # in the right wall: z0, z1, floor, top of the fanlight
 
 
 def polys(u0, u1, v0, v1, holes):
@@ -53,24 +53,24 @@ def wall(name, u0, u1, holes, at, rot):
 # outline (u, v), thickness away from the room. Far wall: the plate's +z is the room side
 wall("far wall", -X - T, X + T, WIN, (0, 0, -Z - T), [])
 wall("near wall", -X - T, X + T, [], (0, 0, Z + T), [("Y", 180)])
-wall("left wall", -Z, Z, [(-DOOR[1], -DOOR[0], DOOR[2], DOOR[3])], (-X - T, 0, 0), [("Y", 90)])
-wall("right wall", -Z, Z, [], (X + T, 0, 0), [("Y", -90)])
+wall("left wall", -Z, Z, [], (-X - T, 0, 0), [("Y", 90)])
+wall("right wall", -Z, Z, [(DOOR[0], DOOR[1], DOOR[2], DOOR[3])], (X + T, 0, 0), [("Y", -90)])
 with P(name="paint line", longest=1.2):   # the dark line where the two paints meet
     B = lambda x0, x1, z0, z1: S.box(x1 - x0, .022, z1 - z0, ((x0 + x1) / 2, DADO, (z0 + z1) / 2), mat="line", bevel=.0004, seg=1)
     e = .0012
     for a, b in ((-X, WIN[0][0]), (WIN[0][1], WIN[1][0]), (WIN[1][1], X)):
         B(a, b, -Z - .01, -Z + e)
     B(-X, X, Z - e, Z + .01)
-    B(X - e, X + .01, -Z, Z)
-    B(-X - .01, -X + e, -Z, DOOR[0])
-    B(-X - .01, -X + e, DOOR[1], Z)
+    B(-X - .01, -X + e, -Z, Z)
+    B(X - e, X + .01, -Z, DOOR[0])
+    B(X - e, X + .01, DOOR[1], Z)
 with P(name="skirting", longest=.5):
     K = lambda w, d, x, z: S.box(w, .11, d, (x, .055, z), mat="skirt", bevel=.004, seg=2)
     K(2 * X, .014, 0, -Z + .007)
     K(2 * X, .014, 0, Z - .007)
-    K(.014, 2 * Z, X - .007, 0)
-    K(.014, DOOR[0] - .07 + Z, -X + .007, (DOOR[0] - .07 - Z) / 2)
-    K(.014, Z - DOOR[1] - .07, -X + .007, (DOOR[1] + .07 + Z) / 2)
+    K(.014, 2 * Z, -X + .007, 0)
+    K(.014, DOOR[0] - .07 + Z, X - .007, (DOOR[0] - .07 - Z) / 2)
+    K(.014, Z - DOOR[1] - .07, X - .007, (DOOR[1] + .07 + Z) / 2)
 with P(name="ceiling beam", longest=.5):
     S.box(2 * X, .30, .26, (0, H - .15, -.1), mat="whitewash", bevel=.012, seg=3)
 with P(name="ceiling", longest=.7):
@@ -118,15 +118,15 @@ for i, (a, b, lo, hi) in enumerate(WIN):
 
 # ── the ward door: frame, transom and fanlight; two leaves that swing into the room, glass above, steel kick plate below, push plates ──
 z0, z1, _, top = DOOR
-xf, tr = -X - .09, 2.12
+xf, tr = X + .09, 2.12   # the leaves hang towards the room (-x)
 with P(name="door frame", longest=.5):
     for z in (z0 + .035, z1 - .035):
         S.box(.12, top, .07, (xf, top / 2, z), mat="woodpaint", bevel=.004)
     for y in (top - .035, tr + .035):
         S.box(.12, .07, z1 - z0 - .138, (xf, y, (z0 + z1) / 2), mat="woodpaint", bevel=.004)
     for z in (z0 - .045, z1 + .045):
-        S.box(.018, top + .07, .10, (-X + .008, (top + .07) / 2, z), mat="woodpaint", bevel=.004)
-    S.box(.018, .10, z1 - z0 + .19, (-X + .008, top + .045, (z0 + z1) / 2), mat="woodpaint", bevel=.004)
+        S.box(.018, top + .07, .10, (X - .008, (top + .07) / 2, z), mat="woodpaint", bevel=.004)
+    S.box(.018, .10, z1 - z0 + .19, (X - .008, top + .045, (z0 + z1) / 2), mat="woodpaint", bevel=.004)
 with P(name="fanlight"):
     for k in range(1, 4):
         S.box(.03, top - tr - .138, .024, (xf, (top + tr) / 2, z0 + .07 + (z1 - z0 - .14) * k / 4), mat="woodpaint", bevel=.003)
@@ -134,9 +134,9 @@ with P(name="fanlight"):
 w = (z1 - z0 - .146) / 2
 for s in (-1, 1):
     hz = z0 + .072 if s < 0 else z1 - .072
-    N = S.node(f"ward door {'far' if s < 0 else 'near'} leaf", (xf + .069, .008, hz))
+    N = S.node(f"ward door {'far' if s < 0 else 'near'} leaf", (xf - .069, .008, hz))
     a, b = (hz + .001, hz + w) if s < 0 else (hz - w, hz - .001)
-    y0, y1, xc, mid = .010, tr - .004, xf + .0485, (hz + w / 2) if s < 0 else (hz - w / 2)
+    y0, y1, xc, mid = .010, tr - .004, xf - .0485, (hz + w / 2) if s < 0 else (hz - w / 2)
     for z in (a + .055, b - .055):
         S.box(.040, y1 - y0, .110, (xc, (y0 + y1) / 2, z), N, "woodpaint", .003, uv=("grain", 0, 0, 1))
     for y, h in ((y0 + .10, .20), (.92, .15), (y1 - .06, .12)):
@@ -147,7 +147,7 @@ for s in (-1, 1):
         S.box(.0018, .19, b - a - .03, (xc + d, y0 + .105, mid), N, "steel", .0006, seg=1)
         S.box(.0018, .26, .075, (xc + d, 1.12, (b - .055) if s < 0 else (a + .055)), N, "steel", .0006, seg=1)
     for y in (.28, 1.05, 1.86):
-        S.cyl(.008, .10, (xf + .069, y, hz), N, "iron", bevel=.002, seg=14)
+        S.cyl(.008, .10, (xf - .069, y, hz), N, "iron", bevel=.002, seg=14)
 
 # ── on the walls: tube light, conduit, switchboard, notice frame, number plates, curtain rail ──
 with P(name="tube light"):
@@ -179,9 +179,9 @@ for k in range(4):
             S.lathe([(0, 0), (.026, 0), (.026, .008), (.022, .012), (0, .012)], (x + .002, 1.61, -Z + .049), mat="bakelite", axis="Z", seg=32)
 with P(name="notice frame", longest=.4):
     for y in (1.62, 2.22):
-        S.box(.024, .035, .90, (X - .012, y, -.9), mat="boardwood", bevel=.004)
+        S.box(.024, .035, .90, (-X + .012, y, -.9), mat="boardwood", bevel=.004)
     for z in (-1.333, -.467):
-        S.box(.024, .565, .035, (X - .012, 1.92, z), mat="boardwood", bevel=.004)
+        S.box(.024, .565, .035, (-X + .012, 1.92, z), mat="boardwood", bevel=.004)
 with P(name="curtain rail"):
     S.cyl(.009, 2.0, (-1.375 + 0, 2.62, -Z + .075), mat="steel", axis="X", seg=14, bevel=.001)
     S.cyl(.009, 2.0, (1.375, 2.62, -Z + .075), mat="steel", axis="X", seg=14, bevel=.001)
