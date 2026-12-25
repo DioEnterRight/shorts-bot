@@ -54,3 +54,5 @@ Silhouette: square legs, deep apron, two low side stretchers. Richest details: t
 - defects: none new: five broken rings, each its own size and strength, show faintly and do not read as a mark. Both checks are run on this build.
 - repaired: nothing; the module stays as this round measured it.
 - still weak: of most rings a half shows more than the rest; from across the room they are only hints; chip specks sit in a row on the drawer's front; the drawer's floor shows loud knots of the wood scan.
+
+After the rounds (lead, 26 December): the film's stage check took the drawer for a loose thing in the air. It hangs in its runners: marked as part of the table (userData.szFixed). Nothing else changed.
