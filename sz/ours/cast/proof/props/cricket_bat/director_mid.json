@@ -1,51 +1,20 @@
 {
  "id": "cricket_bat",
  "stage": "mid",
- "round": 7,
- "sha": "d7ecc943d7a1eef5",
- "verdict": "fix",
+ "round": 8,
+ "sha": "77a3ad2af1ade24a",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:odd",
-   "what": "grip g08: a grip no real person would use",
-   "where": "5.33 s cricket bat (just after the contact, cricket_batter both hands)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "g08 grip is odd: the handle crosses the lower fist diagonally",
-   "where": "follow-through just after contact, t about 5.33 s",
-   "fix": "Re-pose the hands in the follow-through so both fists lie along the handle axis and wrap it."
-  },
-  {
-   "kind": "judge",
-   "what": "The ball leaves left after contact and passes through the bat line",
-   "where": "mid_strip frames 142-145, the ball path after the hit",
-   "fix": "Reverse the post-hit ball direction to the right, with its trail behind it on the left."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Just after contact the handle crosses the lower fist diagonally. The red grip shows in front of the palm, the fist axis does not match the handle, and the knob sticks out below the hand. It is a grip no person uses.",
-   "where": "5.33 s (g08)",
-   "fix": "Align both fists with the handle axis in the follow-through, with the fingers wrapped round it. Keep the handle behind the fingers and in front of the palm. Keep the hands together under the knob."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "After contact the ball keeps moving left. At frame 143 it is left of the bat with its trail still pointing right, so it reads as passing through the bat. The facts say it flies back to the right.",
-   "where": "frames 142-143 (about 4.73-4.77 s)",
-   "fix": "Flip the ball's velocity at the hit frame (142) so it leaves to the right, with the trail on the left behind it. Check that frames 143 to 145 show the ball clearly right of the bat."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "c9e86ddff2574f92",
-  "sight": "8655",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "4222140b9e0de9b8",
+  "sight": "9706",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "The rough views read at once as a boy in a back-to-front red cap with a street-cricket bat. The bat reads as a cricket bat: long handle, ribbed red grip, blue binding, sloping shoulders, flat blade with scuffs, taped toe. I saw no floating part and no hole. In the front view (bottom right) the raised bat and the hands sit right in front of the mouth and chin. That is taste, not a fault. In the strip, the bat at frames 142 to 145 lies across the front of the body without passing through it.",
-   "2": "Mostly yes. In the stance, tap, backlift, contact and follow-through crops (g02 to g07) both hands close round the handle, one above the other. The left hand is on top with the knob above it, and the right is right under it. That is correct for a right-hander, and each hand's cuff points to its own arm. The one weak grip is g08, just after contact. There the handle runs diagonally across the front of the lower fist instead of along the hand's axis, so the fingers do not wrap the handle. The red rubber also tears with a jagged edge where it shows between the hands (g02, g03, g04, g06). That looks like the handle mesh cutting into the hand outline. It is minor.",
-   "3": "Partly. Carry (frames 20 to 54), stance (82 to 112), taps, backlift (127 to 136) and the downswing (139 to 142 HIT) read as one stroke. Frame 142 shows the ball at the lower part of the blade, with its trail still on the right, and the bat is vertical in front of the legs. After the hit the stroke breaks. At frame 143 the ball is to the LEFT of the bat, further left than at contact, and its short trail still points right. So it keeps travelling left, through the bat's line, instead of flying back to the right as the facts say. Frames 144 to 152 (bat sweeping across, then up over the shoulder) and the finish at 186 are clean, with no clipping through the body. The step from frame 141 (bat low left) to frame 142 (bat vertical in front of the legs) is large for 1/30 s, but it is a hit acceleration, so I count it as a note."
+   "1": "Yes. All three angles in rough_views.jpg read as a boy in a back-to-front red cap with a bat. The bat is a cricket bat: long handle with a ribbed red grip and blue binding, sloping shoulders, a flat scuffed face and a taped toe, with no lettering. Front, side and back views are consistent. Nothing floats, shows a hole or passes through the body. In the finish view the blade rises beside the head and the hands stay clear of the face.",
+   "2": "Yes in every view. Both gloves close round the handle, the left on top and the right directly under it with the blue binding showing below. Stance (2.4-3.2 s), tap, backlift (4.3 s), contact (4.73 s) and follow-through all read as a right-hander's order. The one-handed carry (1.8 s) has the right fist round the handle with the grip end and the blade both visible. No hand clips into the bat or leaves a gap.",
+   "3": "Yes. The strip reads as one cricket drive. It shows the carry (frames 20 and 54), the stance (82-112), the backlift (127-136), the bat coming down (139-141) and the ball met by the face at frame 142 HIT. After that the ball flies back to the right (143-145) and the bat swings through to a high finish (147-186). There is no pop, the ball and its trail stay in sight, and the bat never passes through the body or legs. Taste note only: the bat goes from low-left at frame 141 to vertical in front of the feet at frame 142, which is a big step for 1/30 s. It reads as speed at phone size, not as a fault."
   },
   "hands": {
    "g01": "ok",
@@ -55,58 +24,17 @@
    "g05": "ok",
    "g06": "ok",
    "g07": "ok",
-   "g08": "odd"
+   "g08": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "frames 142-143 (about 4.73-4.77 s)",
-    "what": "After contact the ball keeps moving left. At frame 143 it is left of the bat with its trail still pointing right, so it reads as passing through the bat. The facts say it flies back to the right.",
-    "fix": "Flip the ball's velocity at the hit frame (142) so it leaves to the right, with the trail on the left behind it. Check that frames 143 to 145 show the ball clearly right of the bat."
-   },
-   {
-    "severity": "blocking",
-    "time": "5.33 s (g08)",
-    "what": "Just after contact the handle crosses the lower fist diagonally. The red grip shows in front of the palm, the fist axis does not match the handle, and the knob sticks out below the hand. It is a grip no person uses.",
-    "fix": "Align both fists with the handle axis in the follow-through, with the fingers wrapped round it. Keep the handle behind the fingers and in front of the palm. Keep the hands together under the knob."
-   },
-   {
     "severity": "note",
-    "time": "g02, g03, g04, g06",
-    "what": "The red grip and knob show jagged, torn edges where they meet the hand outlines.",
-    "fix": "Optional: inset the handle slightly into the hand, or clean the cut where the outline passes over it."
-   },
-   {
-    "severity": "note",
-    "time": "frames 141-142",
-    "what": "The bat moves a long way in one frame at the hit. It reads as a fast drive, not as a pop.",
-    "fix": "Optional: add an in-between frame, or ease the final approach slightly."
+    "time": "4.70 s (frames 141-142)",
+    "what": "The bat travels a long arc in one frame just before contact, so the swing looks very fast.",
+    "fix": "Optional: add one in-between pose at frame 141.5 if a softer swing is wanted. No change is required."
    }
   ],
-  "fixes": [
-   {
-    "what": "The ball leaves left after contact and passes through the bat line",
-    "where": "mid_strip frames 142-145, the ball path after the hit",
-    "fix": "Reverse the post-hit ball direction to the right, with its trail behind it on the left."
-   },
-   {
-    "what": "g08 grip is odd: the handle crosses the lower fist diagonally",
-    "where": "follow-through just after contact, t about 5.33 s",
-    "fix": "Re-pose the hands in the follow-through so both fists lie along the handle axis and wrap it."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "After contact the ball keeps moving left. At frame 143 it is left of the bat with its trail still pointing right, so it reads as passing through the bat. The facts say it flies back to the right.",
-    "where": "frames 142-143 (about 4.73-4.77 s)",
-    "fix": "Flip the ball's velocity at the hit frame (142) so it leaves to the right, with the trail on the left behind it. Check that frames 143 to 145 show the ball clearly right of the bat."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Just after contact the handle crosses the lower fist diagonally. The red grip shows in front of the palm, the fist axis does not match the handle, and the knob sticks out below the hand. It is a grip no person uses.",
-    "where": "5.33 s (g08)",
-    "fix": "Align both fists with the handle axis in the follow-through, with the fingers wrapped round it. Keep the handle behind the fingers and in front of the palm. Keep the hands together under the knob."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -165,6 +93,18 @@
     "Ball not seen met by the bat face; it vanishes",
     "The ball is never shown met by the bat face. It is on the ground at the foot in one frame and gone in the next, while the bat is still across the hip. The drive reads as the ball vanishing, not as a s",
     "The ball changes place between the tap frames: on the ground right of the foot, then hanging at the bat toe at knee height with no shadow, then on the ground again. It reads as floating or jumping."
+   ]
+  },
+  {
+   "round": 7,
+   "sha": "d7ecc943d7a1eef5",
+   "verdict": "fix",
+   "fixes": [
+    "grip g08: a grip no real person would use",
+    "g08 grip is odd: the handle crosses the lower fist diagonally",
+    "The ball leaves left after contact and passes through the bat line",
+    "Just after contact the handle crosses the lower fist diagonally. The red grip shows in front of the palm, the fist axis does not match the handle, and the knob sticks out below the hand. It is a grip ",
+    "After contact the ball keeps moving left. At frame 143 it is left of the bat with its trail still pointing right, so it reads as passing through the bat. The facts say it flies back to the right."
    ]
   }
  ]

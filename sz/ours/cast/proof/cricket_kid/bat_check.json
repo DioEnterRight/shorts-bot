@@ -7,11 +7,9 @@
   "follow-through": 5.333
  },
  "stagecheck": {
-  "ok": false,
+  "ok": true,
   "lines": [
-   "FAIL pop           4.73 s  hit burst: object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
-   "FAIL pop           4.73 s  hit burst: object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
-   "STAGECHECK: FAIL (pop 2)"
+   "STAGECHECK: pass (no findings)"
   ]
  },
  "hands": {
@@ -412,5 +410,5 @@
   "frames": 17,
   "lines": []
  },
- "ok": false
+ "ok": true
 }

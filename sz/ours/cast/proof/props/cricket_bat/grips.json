@@ -1,13 +1,11 @@
 {
  "who": "cricket_batter",
  "prop": "cricket_bat",
- "stagecheck_pass": false,
+ "stagecheck_pass": true,
  "stagecheck": [
-  "FAIL pop           4.73 s  hit burst: object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
-  "FAIL pop           4.73 s  hit burst: object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
-  "STAGECHECK: FAIL (pop 2)"
+  "STAGECHECK: pass (no findings)"
  ],
- "sha": "15a12578f8da4488",
+ "sha": "77a3ad2af1ade24a",
  "grips": [
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g00.jpg",
