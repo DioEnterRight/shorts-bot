@@ -1,0 +1,4 @@
+ward_part props/ward_part 0,1,2 .8
+ward_window props/ward_window 0,1 .5 check
+ward_swing_door props/ward_swing_door 0,1 .5 check
+ward_switchboard props/ward_switchboard 0,1 .5 check
