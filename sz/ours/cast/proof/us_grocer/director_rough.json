@@ -1,70 +1,45 @@
 {
  "id": "us_grocer",
  "stage": "rough",
- "round": 2,
- "sha": "14994c207de75ccf",
- "verdict": "fix",
+ "round": 3,
+ "sha": "105ec1de44ae38c8",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Back-of-head hair band floats mid-head",
-   "where": "cast/en_grocer.js, back view hair (and the shared side-patch shape)",
-   "fix": "Make the back hair wrap the lower skull from ear to ear with a curved lower edge that joins the side patches. Keep the crown bare."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The facts say the hair is at the sides and the back, with a shining crown.",
-   "where": "back views (views sheet, frames 4-5; side_by_side, last frame)",
-   "fix": "Redraw the back hair as a fringe that hugs the lower back and sides of the skull. It should start at the ear line, wrap the back, and curve up to meet the side patches. Leave only the crown bare. Give the lower edge a soft curved or tapered shape, not a straight cut."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "ac3250e5420f4df3",
-  "sight": "9569",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "1782f7334543d559",
+  "sight": "8670",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly the same cast. The grocer has the same round head, thick ink outline, stick limbs, mitten hands, boots and flat colours with a soft gradient as the pack characters. Two things differ. His back-of-head hair is a flat brown band with a hard straight lower edge, while the pack characters have hair that wraps the whole head. The side hair patches are blocky rectangles. The pack's bald and grey-haired figures have shaped hair masses.",
-   "2": "He reads at once as a friendly bald shopkeeper from the front and 3/4: round wire glasses, smile, red bow tie, green waistcoat with buttons, white apron with a pocket, dark trousers. From the side, the apron is a white panel on the front only and the dark trousers show behind it. That is readable. From the back there is no bow tie, as expected. The white apron strings make a stripe at the waist, so the apron is understood. The band of hair does not read as hair at the sides and back of a bald head. The thin shirt stripes are not visible at this size, because only the collar and tie area of the shirt shows.",
-   "3": "Back view (both back frames): the brown hair is a floating horizontal band across the middle of the head. White skin shows above it (the crown) and below it (the nape), so it reads as a headband or cap strap rather than hair. Its lower edge is a hard flat cut. Front and 3/4 views: the side hair is a square brown block that stops at the glasses line. Nothing else tears or crosses the outline. The waistcoat, apron and trousers stay on the body in every view.",
-   "4": "Respectful. He is an ordinary 1930s village grocer with a kind face, with no caricature, no brand, no lettering and no emblem. The apron pocket is plain.",
-   "5": "The feet are planted on the ground line in all eight walk frames, and the boots land flat. The knees bend forward in the side walk. In the front walk the legs cross and bend slightly, which is fine. The costume stays on the body in all eight frames: the apron, waistcoat and bow tie do not slip, and the apron pocket stays put. The hands swing in front of the apron in the front walk and stay clear of the body in the side walk."
+   "1": "Yes, same cast. The head is the same white ball with a thick ink outline. The limbs are black sticks, and the mitten hands with cuffs and the laced boots match the pack and the neighbor. The body is flat colour with the same inner rim shading, and the sleepy half-lidded eyes, pink cheeks and no nose are the house face. Only the content differs: round wire glasses, a bald crown, a bow tie and an apron. The body is the standard pack shape, so the man is not visibly rounder than the others. That is a note only.",
+   "2": "Yes, he reads as the friendly bald grocer from the front and the 3/4 view. The front shows a bald crown, side hair, round gold glasses, a smile, a red bow tie, a green waistcoat with buttons and a white apron with a pocket. The side shows the apron on the front only, dark trousers behind it and the white apron tie at the waist. The back shows a white bald crown over a brown band of hair, a green waistcoat, a white waist band and dark trousers. Two small gaps: the thin shirt stripes are not visible anywhere, because only a collar and placket show. The side hair patch is a hard-edged brown block, so it reads a little like a pasted sticker in the 3/4 view.",
+   "3": "No tears or floating parts. The costume stays inside the outline in front, 3/4, side, back and every walk frame. Hair and glasses stay on the head. The hair patch keeps the same shape between views, and the back hair band is consistent. In the 3/4 view a thin pale diagonal line runs from the shoulder to the bow tie. It reads as a shirt placket or collar edge and could be mistaken for an apron neck strap, but it is faint and does not break the outline.",
+   "4": "Yes. He is an ordinary, kind shopkeeper of the 1930s, with no caricature, no deity look, no brand and no real emblem. The apron pocket is only two plain panes, so there is no lettering. The costume matches the FACTS: bow tie, waistcoat, apron, dark trousers and shoes.",
+   "5": "Yes. In the 4-frame side walk and the 4-frame 3/4 walk the feet land flat on the ground line and the legs swing with a slight forward knee bend. The apron, waistcoat and trousers stay glued to the body in all eight frames. The bow tie, collar and hair do not shift. The hands swing and stay at the sides, and none clips into the body."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "back views (views sheet, frames 4-5; side_by_side, last frame)",
-    "what": "The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The facts say the hair is at the sides and the back, with a shining crown.",
-    "fix": "Redraw the back hair as a fringe that hugs the lower back and sides of the skull. It should start at the ear line, wrap the back, and curve up to meet the side patches. Leave only the crown bare. Give the lower edge a soft curved or tapered shape, not a straight cut."
+    "severity": "note",
+    "time": "3/4 view",
+    "what": "The side-hair patch is a hard-edged brown block that reads slightly like a sticker. The right side has less hair than the left in the front view.",
+    "fix": "Optional: soften the patch shape and give both sides similar hair over the ears."
    },
    {
     "severity": "note",
-    "time": "front and 3/4 views",
-    "what": "The side hair patch is a squared-off block. It would read better as a rounded, tapered tuft that follows the head curve.",
-    "fix": "Optional: round the patch's corners and taper it toward the ear."
+    "time": "front, 3/4",
+    "what": "The FACTS name thin stripes on the white shirt, but only the collar and placket show, so no stripes are visible.",
+    "fix": "Optional: add a thin stripe line on the placket or collar."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The thin shirt stripes from the facts are not visible at phone size.",
-    "fix": "Optional: make the stripes slightly stronger on the shirt visible at the collar. The facts do not require it."
+    "time": "3/4 view",
+    "what": "A faint diagonal strap from the shoulder to the bow tie could read as an apron neck strap, but the FACTS say the apron is from the waist down.",
+    "fix": "Optional: make the line read clearly as a collar or placket edge."
    }
   ],
-  "fixes": [
-   {
-    "what": "Back-of-head hair band floats mid-head",
-    "where": "cast/en_grocer.js, back view hair (and the shared side-patch shape)",
-    "fix": "Make the back hair wrap the lower skull from ear to ear with a curved lower edge that joins the side patches. Keep the crown bare."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The facts say the hair is at the sides and the back, with a shining crown.",
-    "where": "back views (views sheet, frames 4-5; side_by_side, last frame)",
-    "fix": "Redraw the back hair as a fringe that hugs the lower back and sides of the skull. It should start at the ear line, wrap the back, and curve up to meet the side patches. Leave only the crown bare. Give the lower edge a soft curved or tapered shape, not a straight cut."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "rough_views.jpg",
@@ -83,6 +58,15 @@
     "Stray foot fragment at the torso edge",
     "Hair and moustache read as a Hitler look: a short, square toothbrush moustache, a flat side-swept fringe over the forehead, and a stern stare. This is not respectful for an ordinary 1938 shopkeeper.",
     "A small shoe or foot fragment sticks out at the torso's lower-left edge. It reads as a stray piece."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "14994c207de75ccf",
+   "verdict": "fix",
+   "fixes": [
+    "Back-of-head hair band floats mid-head",
+    "The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The fact"
    ]
   }
  ]

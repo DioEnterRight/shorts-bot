@@ -1,0 +1,74 @@
+{
+ "id": "us_grocer",
+ "stage": "final",
+ "round": 1,
+ "sha": "57e334c0e35a1614",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Side hair is a one-sided flat patch painted on the face",
+   "where": "cast/en_grocer.js, head hair",
+   "fix": "Make symmetric side tufts over both ears that break the head outline, with a grey-brown colour. Keep the bald crown and the back hair with its strands."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the pack's hair. In the scene frames it looks like a smudge on the face.",
+   "where": "front, side and 3/4 scene views",
+   "fix": "Build the side hair as a real hair shape, a rim tuft over each ear on both sides, that breaks the head outline as the pack's cap and bun hair does. Keep the crown bald and shining, and join it to the back hair. Change the colour to a grey-brown, as the facts say."
+  }
+ ],
+ "answer": {
+  "film_sha": "bf8a687b2a843191",
+  "sight": "2072",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Ours is weaker than the pack cast in one place: the hair. The pack characters have hair with a silhouette. It is drawn outside the head outline, as caps, buns and beards. The grocer's hair is a flat dark patch painted inside the head circle. In the front view it appears on one side only (the viewer's left), and the other side of the head is bare. It reads as a smudge or a shadow, not as grey-brown hair over the ears. It is also a dark chocolate brown, where the facts say grey-brown. The strands on the back view look good. The glasses, the blush, the smile, the red bow tie, the green waistcoat and the white apron with its pocket match the facts. They match the pack's line weight and colour, and they have charm. The bald, shining crown reads well. The apron is a clear half-white shape in 3/4 view.",
+   "2": "Mostly yes. At phone size (final_phone.jpg), all three frames show the round glasses, the smile and the blush in half a second. The green waistcoat and the half-white apron read as a shopkeeper. The bow tie is too small to see in the scene frames, because the body is turned 3/4 and the arm covers the chest. It only reads in the front proof. The side hair patch reads as a dark blot, not as hair. In the scene the face is tinted lavender-grey, against cream in the proof. That is the scene light and fits the pack's look.",
+   "3": "No hole or flicker that I can point at. Only the legs and shoes are soft, in the mid-step frame at about the middle of final_scene. The hair patch is a render fault in the sense above: it is painted on the face, not shaped outside the outline. In the first and third scene frames the near leg and shoe are mostly hidden behind the milk can, so the figure looks short-legged. This is a note and not blocking. The lower body (trousers and apron) looks slightly lighter and bluer than the proof. That is scene light, and I see no background lines going through it. The hand sits on top of the can's handle with no clipping and no gap. No grip crops were supplied."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "front, side and 3/4 scene views",
+    "what": "The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the pack's hair. In the scene frames it looks like a smudge on the face.",
+    "fix": "Build the side hair as a real hair shape, a rim tuft over each ear on both sides, that breaks the head outline as the pack's cap and bun hair does. Keep the crown bald and shining, and join it to the back hair. Change the colour to a grey-brown, as the facts say."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The red bow tie and the shirt stripes do not show in the 3/4 scene pose, because the arm covers the chest. They read in the front proof.",
+    "fix": "Optional: when the film stages the grocer, put him at about 3/4 toward the camera with the near arm clear of the chest, so the bow tie shows."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The near leg and shoe are hidden behind the milk can. This is a staging matter and not a model fault.",
+    "fix": "None needed for the model."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Side hair is a one-sided flat patch painted on the face",
+    "where": "cast/en_grocer.js, head hair",
+    "fix": "Make symmetric side tufts over both ears that break the head outline, with a grey-brown colour. Keep the bald crown and the back hair with its strands."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the pack's hair. In the scene frames it looks like a smudge on the face.",
+    "where": "front, side and 3/4 scene views",
+    "fix": "Build the side hair as a real hair shape, a rim tuft over each ear on both sides, that breaks the head outline as the pack's cap and bun hair does. Keep the crown bald and shining, and join it to the back hair. Change the colour to a grey-brown, as the facts say."
+   }
+  ]
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

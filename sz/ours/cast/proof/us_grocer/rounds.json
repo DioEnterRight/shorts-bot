@@ -24,6 +24,36 @@
    "judge": "claude",
    "sha": "14994c207de75ccf",
    "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "105ec1de44ae38c8",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "57e334c0e35a1614",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The side hair is a flat dark patch inside the head circle and only on one side in the front view. It does not read as hair at the sides and back, and it has no silhouette outside the outline like the pack's hair. In the scene frames it looks like a smudge on the face."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "57e334c0e35a1614",
+   "director_round": 1
   }
  ]
 }

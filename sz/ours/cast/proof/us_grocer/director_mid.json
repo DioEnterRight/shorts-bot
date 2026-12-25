@@ -1,0 +1,49 @@
+{
+ "id": "us_grocer",
+ "stage": "mid",
+ "round": 1,
+ "sha": "57e334c0e35a1614",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "bd3164f10ecaabd0",
+  "sight": "9352",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the head reads pale with round wire glasses, a smile and blush. The brown hair patch shows on the side of the head at every angle, and the crown stays bald. The green waistcoat, the white apron half (right) and the dark trousers (left) separate cleanly from the cream and teal floor and the yellow curtain. Outlines hold everything. The bow tie, apron pocket and stripes only show in the last frame at 3.9 s, the front view. The earlier frames are side-on and 3/4, which the brief allows. The head has a slight lavender tint in the warm room, but it matches the pack cast. Nothing is lost against the background.",
+   "2": "Yes. 1.1 s: the right hand reaches the lamp on the first box and takes it by the bail handle, with no pop. 1.6-2.8 s: the grocer steps across with the lamp hanging at the hem, both boots moving and no sliding. The lamp is on the camera side, so it never goes through the body or the legs. 2.8-3.8 s: the lamp lowers onto the second box and the base lands on the top face. 3.9 s: the hand lets go, then relaxes and lifts in a small gesture. Nothing passes through the body.",
+   "3": "Yes. The side hair patch stays on the head in every frame. The apron stays attached to the lower body through the whole stride and turn. There is no other loose cloth."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.8-3.9 s",
+    "what": "The back boot behind the lamp looks soft and faded. It reads as depth-of-field blur, not a hole or a tear.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "2.8 s",
+    "what": "The lamp passes over the box's near corner while it is lowered. The motion is smooth and it settles onto the top face by 3.8 s.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
