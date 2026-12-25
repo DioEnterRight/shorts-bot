@@ -6,7 +6,7 @@ A shop's computing counter scale of the 1930s with a fan chart read from both si
 ## Measurements and sources (search summaries only; the pages were not opened)
 - Coffs Harbour regional museum M2021.27.2: white enamel Avery fan scale with chrome tray, H 60 x W 40 cm (no date given).
 - Science Museum Group co58022-type record: Avery self-indicating dial counter scale, 1951, 550 x 300 x 380 mm (estimate).
-- Ours: 45.6 wide, 57.6 high, 23 deep, pan 20 cm. Between the two in height; 5 cm wider than the fan scale.
+- Ours: 45.6 wide, 57.6 high, 25 deep with the door's catch, pan 20 cm. Between the two in height; 5 cm wider than the fan scale.
 
 ## [A] assumed
 The lever works and their layout, pan travel 15 mm, pointer sweep 60 degrees for 3 lb, the chart and its prices (price = rate x weight), the two lettered plates, the spirit level, foot size, every small size.
