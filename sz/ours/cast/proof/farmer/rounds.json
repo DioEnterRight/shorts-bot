@@ -29,6 +29,36 @@
    "judge": "claude",
    "sha": "9e7e86253bbe4eca",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "2a6124fcca302102",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "1b65a43caefb9d5c",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "1b65a43caefb9d5c",
+   "director_round": 2
   }
  ]
 }

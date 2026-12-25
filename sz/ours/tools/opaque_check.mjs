@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tools/opaque_check.mjs (Cons & Coins): is the drawn figure solid? A judge sees a window's sun, a shadow or a beam of light on pale cloth and reads it as glass; this measures it.
-// From the workspace root (sz/ws):  node ../ours/tools/opaque_check.mjs episodes/ex-cast-grip/index.html --q "s=1&nocap=1&who=uncle&prop=key_ring" --t 1.7,2.5,3.95 --json out.json [--dir pics] [--plant 1: a figure made 15 % see-through, which must fail]   (the pictures show what changed in red)
-// At every moment the film is drawn three times: as it is, without its figures (their pixels = the mask), and with every solid thing behind them painted dark magenta, then dark green (dark, so that no glow of theirs spills over him). Inside the
+// From the workspace root (sz/ws):  node ../ours/tools/opaque_check.mjs episodes/ex-cast-grip/index.html --q "s=1&nocap=1&who=uncle&prop=key_ring" --t 1.7,2.5,3.95 --json out.json [--dir pics] [--plant 1: a figure made 20 % see-through, which must fail]   (the pictures show what changed in red)
+// At every moment the film is drawn three times: as it is, without its figures (their pixels = the mask), and with every solid thing behind them painted magenta, then green, the glow (bloom) off so that no colour spills over him. Inside the
 // figure (ERODE pixels in from its edge) nothing may change between magenta and green: a see-through part would show the colour. Lights, beams and shadows stay as they are.
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -23,9 +23,10 @@ const rows = errors.length ? [] : await tab.evaluate(async (times, plant) => {
   const THREE = await import('three'), { ctx } = window.SZ, ERODE = 8, out = [], isFig = o => { for (let q = o; q; q = q.parent) if (/^figure/.test(q.name)) return true; return false; };
   const shot = async () => { const im = new Image(); im.src = window.grab(); await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
   const figs = [], solid = []; ctx.scene.traverse(o => { if (!o.isMesh || !o.material) return; if (isFig(o)) figs.push(o); else if (![].concat(o.material).some(m => m.transparent || m.blending > 1 || m.depthWrite === false || m.colorWrite === false)) solid.push([o, o.material]); });
-  const up = window.SZ.api.update; let hide = false, paint = null; window.SZ.api.update = (...a) => { const r = up.apply(window.SZ.api, a); for (const f of figs) { if (hide) f.visible = false; if (plant && f.material.opacity !== undefined) { f.material.transparent = true; f.material.opacity = .85; } } for (const [o, m] of solid) o.material = paint || m; return r; };
+  const up = window.SZ.api.update; let hide = false, paint = null; window.SZ.api.update = (...a) => { const r = up.apply(window.SZ.api, a); for (const f of figs) { if (hide) f.visible = false; if (plant) { const m = f.material; m.transparent = true; f.renderOrder = 50; m.blending = THREE.CustomBlending; m.blendSrc = THREE.ConstantAlphaFactor; m.blendDst = THREE.OneMinusConstantAlphaFactor; m.blendAlpha = .8; } } for (const [o, m] of solid) o.material = paint || m; return r; };
   for (const t of times) { hide = false; paint = null; window.render(t); const A = await shot(); hide = true; window.render(t); const B = await shot(); hide = false; for (const f of figs) f.visible = true;
-    paint = new THREE.MeshBasicMaterial({ color: '#4a004a' }); window.render(t); const M = await shot(); paint = new THREE.MeshBasicMaterial({ color: '#004a00' }); window.render(t); const G = await shot();
+    const PP = ctx.post && ctx.post.P, bloom = PP && PP.bloom; if (PP) PP.bloom = 0;
+    paint = new THREE.MeshBasicMaterial({ color: '#ff00ff' }); window.render(t); const M = await shot(); paint = new THREE.MeshBasicMaterial({ color: '#00ff00' }); window.render(t); const G = await shot(); if (PP) PP.bloom = bloom;
     const { width: w, height: h } = A, mask = new Uint8Array(w * h), d = (P, Q, i) => Math.max(Math.abs(P.data[i] - Q.data[i]), Math.abs(P.data[i + 1] - Q.data[i + 1]), Math.abs(P.data[i + 2] - Q.data[i + 2]));
     // the figure's own place: it stands still between magenta and green while the empty room there would change; found from A against B, closed by its outline
     for (let i = 0; i < w * h; i++) mask[i] = d(A, B, i * 4) > 30 ? 1 : 0;

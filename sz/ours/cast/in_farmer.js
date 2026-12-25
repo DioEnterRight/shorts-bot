@@ -9,7 +9,7 @@ const ear = (c, x, sg, w, lw, skin) => { c.beginPath(); c.ellipse(x, -.17, w, .2
   c.beginPath(); c.moveTo(x - sg * w * .35, -.02); c.quadraticCurveTo(x + sg * w * .5, -.12, x - sg * w * .1, -.31); c.lineWidth = lw * .55; c.strokeStyle = 'rgba(70,30,20,.6)'; c.stroke(); };
 function headHair(Hd) {
   const fx = Hd.fx, b = Hd.back, lw = LWH(Hd), bare = !Hd.def.hat, skin = Hd.def.skin;
-  if (b < .98) Hd.frame(c => { if (!bare) { c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.clip(); } c.globalAlpha = 1 - b; const x = fx * .3, yr = .36 + .22 * Math.max(0, fx) - .5 * Math.max(0, -fx), yl = .36 + .22 * Math.max(0, -fx) - .5 * Math.max(0, fx);
+  if (b < .98) Hd.frame(c => { if (!bare) { c.beginPath(); c.arc(0, 0, 1, 0, TAU); c.clip(); } c.globalAlpha = 1 - b; const x = fx * .3, yr = .24 - .06 * Math.max(0, fx) - .5 * Math.max(0, -fx), yl = .24 - .06 * Math.max(0, -fx) - .5 * Math.max(0, fx);
     c.beginPath(); c.moveTo(-.94, yl); c.bezierCurveTo(-1.12, .74, -.82, .98, -.62, 1.02);
     if (bare) for (const [ax, ay, tx, ty] of [[-.5, 1.2, -.34, 1.07], [-.16, 1.26, .02, 1.1], [.18, 1.24, .34, 1.06], [.52, 1.15, .64, .98]]) { c.quadraticCurveTo(ax, ay, tx, ty); } else c.quadraticCurveTo(0, 1.12, .64, .98);
     c.bezierCurveTo(.84, .96, 1.12, .74, .94, yr); c.bezierCurveTo(.86, .62, x + .7, .62, x + .56, .76); c.lineTo(x + .38, .66); c.lineTo(x + .24, .77); c.lineTo(x + .04, .65); c.lineTo(x - .12, .76); c.lineTo(x - .34, .64); c.lineTo(x - .46, .76); c.bezierCurveTo(x - .66, .66, -.86, .62, -.94, yl); c.closePath();

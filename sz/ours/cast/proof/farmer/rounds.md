@@ -5,3 +5,5 @@ r3 (lane acc, 23 Dec): back of head was one plain shape -> ragged nape, ears, sh
   prop of its own (props/farmer_hat.js).
 
 25 December, final (fix): from the raised camera of a room the brim hid his eyes: a smaller brim (1.42 head radii) that sits higher (.84).
+
+25 December, final r2 (fix): the head's cream rim light showed as a pale crescent between hat and temple: the hair comes down over it at both temples now.

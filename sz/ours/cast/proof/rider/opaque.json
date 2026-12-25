@@ -1,0 +1,49 @@
+{
+ "sha": "1f5f7ea16d7c0d8f",
+ "prop": "key_ring",
+ "q": "s=1&nocap=1&who=rider&prop=key_ring",
+ "ok": true,
+ "rows": [
+  {
+   "t": 1.7,
+   "inFront": [],
+   "inside": 252635,
+   "changed": 2,
+   "share": 0,
+   "box": [
+    77,
+    758,
+    80,
+    762
+   ],
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  {
+   "t": 2.5,
+   "inFront": [],
+   "inside": 267823,
+   "changed": 0,
+   "share": 0,
+   "box": null,
+   "size": [
+    1080,
+    1920
+   ]
+  },
+  {
+   "t": 3.95,
+   "inFront": [],
+   "inside": 266992,
+   "changed": 0,
+   "share": 0,
+   "box": null,
+   "size": [
+    1080,
+    1920
+   ]
+  }
+ ]
+}
