@@ -1,8 +1,8 @@
 {
  "id": "class40",
  "stage": "final",
- "module_sha": "8c8341a0739faaaf",
- "film_sha": "c1565517291f06a5",
+ "module_sha": "ee7930ff779029db",
+ "film_sha": "05a53747e9367185",
  "opencheck": true,
  "walkcheck": true,
  "files": [
@@ -93,7 +93,7 @@
   "seconds": 8.6,
   "expect": 8.6,
   "quality": "s=2&mb=6&mbmax=32&sh=.7",
-  "bytes": 13539373
+  "bytes": 13533116
  },
  "walk_files": [
   "walk_ends1.jpg",
@@ -138,7 +138,7 @@
   "seconds": 73.3,
   "expect": 73.28,
   "quality": "s=2&mb=1",
-  "bytes": 142766779
+  "bytes": 143041947
  },
  "stagecheck": true
 }

@@ -1487,7 +1487,8 @@ def model_pass(mid: str, claude=ask_claude, free=ask_free, quality=None) -> dict
     for gj in sorted((pf / "hands").glob("*/grips.json")):
         h = load_json(gj) or {}
         if h.get("stagecheck_pass"):
-            grips += [{**g, "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
+            # an id of its own per camera: "g02" of four cameras was one answer for four pictures
+            grips += [{**g, "id": f"{gj.parent.name}-{Path(g['file']).name.split('_')[0]}", "file": str((ROOT / g["file"]).resolve())} for g in h.get("grips") or []]
     hs, questions = hands_sha(mid), model_questions(e)
     if (pf / "side_by_side.jpg").exists():
         files.append(str((pf / "side_by_side.jpg").resolve()))

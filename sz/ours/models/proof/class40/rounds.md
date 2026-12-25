@@ -101,3 +101,10 @@ its noses were one mirrored extrusion with flipped faces, its wheel sizes and wh
 - the rough judge on the walk then blocked 50.38 s: the open cab door hid the isolator box, so the picture was cream ceiling behind a door edge and read as a
   void. Changed (class40_walk.js): the view takes in the box, the lamp, the pipe, the coat and the inner door, and the cab door opens after it. Same in both cabs.
   walkcheck: 104 of 104 parts at work in the picture, nothing within 5 cm.
+
+## r15 (the model judge on r14's hands and hatch; model_lib.py round with t0-t3, t10-t13, t20-t24)
+
+- defect (the model judge, t22): the open engine hatch showed a blank, burnt-out cream sheet, read as a missing face.
+- changed: the lining is dark green and carries five bows and a stringer along the free edge, as a stiffened sheet has. No other part moved.
+- defect (the model judge, hands): the hand on the cab door handle was behind the head in three of the four grip views, and four pictures shared one answer id.
+- changed (test film only): the fixed cameras stand above the gap between head and door while he turns the handle; every crop of the climb has the hand itself beside it; every picture has its own id.
