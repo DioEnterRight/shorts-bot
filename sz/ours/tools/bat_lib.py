@@ -42,7 +42,7 @@ JUDGE = cast_lib.PROOF / "props" / "cricket_bat"
 
 def sha() -> str:
     """The stamp of the bat's proof: the bat, how it is played, the fixture, the boy and the shared kit."""
-    p, c = OURS / "props", cast_lib.CAST
+    p, c = cast_lib.own_prop("cricket_bat").parent, cast_lib.CAST
     return cast_lib.bytes_sha(p / "cricket_bat.js", p / "cricket_bat_play.js", FIX / "film.js", FIX / "gully.js", FIX / "timeline.json", c / "in_cricket.js", c / "in_kit.js")
 
 
