@@ -67,12 +67,12 @@ export async function build(ctx) {
       if (t > T0 && t < T1) { const W = bow(R6.walk(G, path, s, { stride: st, lean: .05, amp: def.amp ?? .9 })), w = Math.min(ss(seg(t, T0, T0 + .22)), 1 - ss(seg(t, T1 - .25, T1))), hands = W.hands; S = R6.mixS({ ...S, hands: { L: A.REST, R: A.REST } }, W, w); S.hands = { L: { mix: [A.REST, hands.L, w] }, R: { mix: [A.REST, hands.R, w] } }; }
       const grip = p => hatHand(kind, p, yaw), off = (p, back, up) => grip(p.clone().addScaledVector(FWD, -back).add(V(0, up, 0)));
       let hand, holds = false, look = null;
-      if (t < 1.1) {   // from in front of the chest to behind the cap's back end, level with the grip, then straight forward onto it
-        const p = restPalm(p1); look = p; hand = t < .78 ? { mix: [near, off(p, .13, 0), ss(seg(t, .4, .76))] } : off(p, .13 * (1 - ss(seg(t, .78, .88))), 0); }
+      if (t < 1.1) {   // from in front of the chest to well behind the cap's back end (over 5 cm from it all the way), down level with the grip, then straight forward onto it by 0.88 s
+        const p = restPalm(p1); look = p; hand = t < .62 ? { mix: [near, off(p, .2, .05), ss(seg(t, .3, .6))] } : off(p, t < .78 ? .2 - .07 * ss(seg(t, .62, .78)) : .13 * (1 - ss(seg(t, .78, .88))), .05 * (1 - ss(seg(t, .62, .78)))); }
       else if (t < 4.0) {   // straight up off the stand, carried, straight down onto the other one
         const up = ss(seg(t, 1.15, 1.6)) * (1 - ss(seg(t, 3.45, 3.92))); hand = grip(carryAt(t < 1.85 ? p1 : t > 3.3 ? p2 : V(...here)).add(V(0, -LIFT * (1 - up), 0))); holds = true; if (t < 1.3 || t > 3.45) look = t < 1.3 ? restPalm(p1) : restPalm(p2); }
       else {   // the hand stays on the cap's end until it stands, draws back level, then comes in front of the chest, where it stays
-        const p = restPalm(p2); hand = t < 4.34 ? off(p, .13 * ss(seg(t, 4.22, 4.32)), 0) : { mix: [off(p, .13, 0), near, ss(seg(t, 4.34, 4.7))] }; if (t < 4.3) look = p; }
+        const p = restPalm(p2), up = .05 * ss(seg(t, 4.34, 4.5)); hand = t < 4.52 ? off(p, t < 4.34 ? .13 * ss(seg(t, 4.22, 4.32)) : .13 + .07 * ss(seg(t, 4.34, 4.5)), up) : { mix: [off(p, .2, .05), near, ss(seg(t, 4.52, 4.8))] }; if (t < 4.3) look = p; }
       S = A.over(S, { hands: { [side]: { mix: [null, hand, 1] } }, holds, hand: side, vessel: 0, ...(look ? { lookAt: look.clone().add(V(0, .7, 0)) } : {}) });
       if (t > 2.2 && t < 5.6) { const o = 'L', w = ss(seg(t, 2.2, 2.7)) * (1 - ss(seg(t, 5.0, 5.6))); S = { ...S, hands: { ...S.hands, [o]: { mix: [(S.hands && S.hands[o]) || A.REST, { a: [-.14, .2, -.98] }, w] } } }; }   // the idle hand stays behind the body, clear of the prop
       S.E = R6.expr({ ...exOf(def, t > 4.4 ? 'smile' : 'calm', R6.EX), blink: R6.blink(t, 3) });
