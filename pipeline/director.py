@@ -128,17 +128,18 @@ def known_kinds() -> set[str]:
 
 
 def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None,
-               variety_plan: dict | None = None) -> str:
+               variety_plan: dict | None = None, sound: str | None = None) -> str:
     """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
     mistakes log and the models the script needs. Free script work also gets ONE worked example, another one each time (1f4: one fixed
-    example made every free script and film alike; seed = the video, niche = its niche); plan = the film's LOOK PLAN (look.plan_episode)."""
+    example made every free script and film alike; seed = the video, niche = its niche); plan = the film's LOOK PLAN (look.plan_episode),
+    sound = its SOUND PLAN in words (sz_sound.brief)."""
     if step not in STEPS:
         raise ValueError(f"unknown step {step}")
     p = packets(brain_of(lang, claude))
     from pipeline import variety
 
     free_script = step == "script" and not claude and not variety.own(variety_plan)      # a structure with its own form brings its own whole script, no 12-line template
-    keys = ["sz_steps", "sz_script" if step == "script" else "sz_film"] + (["sz_templates"] if free_script else [])
+    keys = ["sz_steps", "sz_script" if step == "script" else "sz_film"] + (["sz_templates"] if free_script else []) + (["sz_sound"] if step in ("rough", "mid", "final") else [])
     parts = [p[k].strip() for k in keys if k in p]
     from pipeline import look, sz_gate  # the rules packet lives with the gate
 
@@ -153,6 +154,8 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
         from pipeline import model_keywords
 
         parts.append(model_keywords.maker_packet())
+    if sound and step != "script":
+        parts.append(sound)
     parts.append(sz_gate.rules_packet(lang))
     parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + mistakes_packet())
     if needs:
@@ -1145,7 +1148,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
     (the bot's writer) and may return who wrote the fix, so a backup swap carries its tag; runner(ep, stage) -> (ok, report) runs the machine
     rules (default sz_gate.run). Free work runs the machine rules with SZ_WORK=free (stagecheck's tighter hand limits). The look step of free
     work starts with its LOOK PLAN (1f4): three proven looks by code, pick(menu) -> a model's choice of one of them (none = the first)."""
-    from pipeline import look, variety
+    from pipeline import look, sz_sound, variety
 
     ep = Path(ep)
     worker = worker if worker in WORKERS else first("maker")
@@ -1163,6 +1166,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             look.plan_episode(ep, work, choose=pick)
         if step == "script" and work == "free" and variety.load_plan(ep) is None:   # normally made from the idea, before the script is written
             variety.plan_episode(ep, lang, work, choose=pick)
+        sound = sz_sound.ensure(ep, work, pick) if step != "script" else None   # the SOUND PLAN, once the voice is timed
         rows = []
         for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
             _, rep = _with_work(work, runner, ep, st)
@@ -1195,9 +1199,10 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         if step == "final" and result["verdict"] == "pass":   # a finished film's look: the next ten keep away from it
             look.remember_film(ep, plan, work, film_sha(ep))
             variety.remember(ep.name, lang, variety.load_plan(ep), variety.made_of(ep), work)
+            sz_sound.remember_film(ep)
         if result["verdict"] != "fix" or maker is None or rnd >= rounds_for(work):
             return result
-        who = maker(step, step_brief(step, lang, worker == "claude", ev.get("needs"), seed=ep.name, niche=meta.get("niche") if isinstance(meta, dict) else None, plan=plan, variety_plan=variety.load_plan(ep)), judge_rules.for_maker(result["fixes"], result.get("right")) or result["fixes"])
+        who = maker(step, step_brief(step, lang, worker == "claude", ev.get("needs"), seed=ep.name, niche=meta.get("niche") if isinstance(meta, dict) else None, plan=plan, variety_plan=variety.load_plan(ep), sound=sound), judge_rules.for_maker(result["fixes"], result.get("right")) or result["fixes"])
         earlier = judge_rules.earlier_rows(result["fixes"]) or earlier   # (a round that failed on machine rows keeps the list) asked again by name in the next round: gone, still or unsure (SZ07)
         if who in WORKERS:   # the side that wrote the fix (a backup swap) is now this step's worker
             worker = who

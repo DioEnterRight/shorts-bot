@@ -2,7 +2,7 @@
  "who": "collegian",
  "prop": "br_handlamp",
  "prop_module": "sz/ours/props/br_handlamp.js",
- "prop_sha": "c3c5f29e3c7700f1",
+ "prop_sha": "22fb6330c8f00dd9",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

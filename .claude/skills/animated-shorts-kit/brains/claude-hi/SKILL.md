@@ -70,3 +70,15 @@ is a copy of the closest catalog module. Indian places and things when the story
 ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never
 inside, no gap, no jump), ST.sitOn seats, openings open before things pass. Captions Roman, word by word with the voice.
 <!-- /packet -->
+
+<!-- packet:sz_sound -->
+SZ SOUND (voice, music, effects; as in English; Hindi voice rules as given):
+- Voice: `python -m pipeline.sz_voice <ep>` speaks lines.json line by line (Gemini only; when its daily quota ends, edge-tts goes on from that line) and writes audio/vo.wav + timeline.json. Optional
+  per film: "pauses" {line: s}, "say" on a line (how it is spoken). Never clone a real person.
+- Music and effects: `python -m pipeline.sz_sound plan <ep>` picks a track that fits the mood and that none of the last ten films used,
+  cuts it to the key word, the twist and the last word, and drafts audio/events.json from the words. lines.json "key_word" (word index),
+  "twist", a line's "place" (amb_night, amb_market ...) and "quiet": true steer it. Put the picture's events on those three moments.
+- Then correct events.json against the picture: {i: word, dt, sfx: a name in library/SOUND_INDEX.json, db, kind: hit|whoosh|riser|bed, event}.
+  Every visible contact has its sound, no sound without a visible cause, the effect's material is the prop's material.
+- `python -m pipeline.sz_sound mix <ep> --stage rough|mid|final [--hook] --hear` levels, masters and checks; fix what it names, never the limits.
+<!-- /packet -->

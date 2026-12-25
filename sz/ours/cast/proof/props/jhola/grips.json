@@ -2,7 +2,7 @@
  "who": "collegian",
  "prop": "jhola",
  "prop_module": "sz/ours/cast/in_props.js",
- "prop_sha": "21d7f9efd9946f89",
+ "prop_sha": "7d2d93f56d6e01b0",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

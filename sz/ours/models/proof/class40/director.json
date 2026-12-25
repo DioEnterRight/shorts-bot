@@ -1,11 +1,11 @@
 {
  "id": "class40",
- "module_sha": "206ac5d2d25a202c",
+ "module_sha": "0e21a5cdc728aa7d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "206ac5d2d25a202c",
+  "film_sha": "0e21a5cdc728aa7d",
   "sight": "9518",
   "verdict": "pass",
   "pass": true,

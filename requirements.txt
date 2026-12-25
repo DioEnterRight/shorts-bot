@@ -9,3 +9,4 @@ google-auth>=2.23
 edge-tts>=7.3
 skia-python>=87.6
 scipy>=1.11
+pystoi>=0.4.1

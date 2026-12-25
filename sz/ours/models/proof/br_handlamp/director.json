@@ -1,12 +1,12 @@
 {
  "id": "br_handlamp",
- "module_sha": "c3c5f29e3c7700f1",
+ "module_sha": "22fb6330c8f00dd9",
  "hands_sha": "d2577f31b306a3cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c3c5f29e3c7700f1+d2577f31b306a3cc",
+  "film_sha": "22fb6330c8f00dd9+d2577f31b306a3cc",
   "sight": "3803",
   "verdict": "pass",
   "pass": true,

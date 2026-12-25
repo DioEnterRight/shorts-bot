@@ -21,7 +21,7 @@ FILM (film.js, built from the pack engine; import './lib/staging.js' as ST)
 - Feet on surfaces; no body or prop through a wall, a closed door, a vehicle or a table.
 - api: subjects(t), contacts(t), cuts, noDof, staging { enters, pops, free, air } (each exception with why). Name every prop (obj.name).
 - Missing model: build it (moving/opening parts = a three.js module copied from the closest catalog module; complex static = Blender GLB); never fake an action without its object. Pick its keywords from sz/ours/MODEL_KEYWORDS.md: only the few it needs, noted in "models".
-SOUND: a real track cut to the story (music_plan.json: downbeat on the hook's key word, ~1.4 s hole under the twist, final hit on the last word); ~1 cue per second, >= 3 in the first 5 s; mix -14 LUFS, true peak <= -2 dBTP.
+SOUND: a real track cut to the story (music_plan.json: downbeat on the hook's key word, ~1.4 s hole under the twist, final hit on the last word); ~1 cue per second, >= 3 in the first 5 s; mix -14 LUFS, true peak <= -2 dBTP. Made and checked by `python -m pipeline.sz_sound` (plan, mix --hear): the gate wants its final report on the current voice with every check ok.
 ORDER: story -> voice -> look -> animatic -> hook (final quality, Gate B) -> full film -> sound -> final (Gate C) -> publish (thumbnail, UPLOAD.md, meta.json). Gates are written only by sz_rules.py.
 <!-- /packet:sz-rules -->
 
