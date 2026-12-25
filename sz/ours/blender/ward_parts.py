@@ -161,6 +161,16 @@ def rounded(hx, hy, r, cy=0.0, n=6, flat=1):
     return out
 
 
+SCREWS = [0]
+
+
+def screw(at, r=.004, node="", mat="steel", axis="Z", turn=20):
+    """a slotted screw with a name of its own: many slots under one name would read as one flat sheet"""
+    SCREWS[0] += 1
+    with S.part(name=f"screw {SCREWS[0]}"):
+        S.screw(at, r, node, mat, axis, turn)
+
+
 def bounds():
     """the box of everything built so far (engine frame)"""
     lo, hi = V((9, 9, 9)), V((-9, -9, -9))
