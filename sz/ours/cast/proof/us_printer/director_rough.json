@@ -1,0 +1,77 @@
+{
+ "id": "us_printer",
+ "stage": "rough",
+ "round": 1,
+ "sha": "c4b2c26d506d93f7",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Turn the blue cheek teardrop into an ink streak",
+   "where": "cast/en_printer.js, face and cheek mark",
+   "fix": "Make it an elongated slanted smear across the cheek, not a drop shape, and keep it off the tear position."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The facts name a streak of blue ink on the cheek. It is drawn as a single teardrop below the eye, in the position of a tear. On the deadpan front face, and on the shocked and worried faces, it reads as crying.",
+   "where": "all views, faces sheet",
+   "fix": "Draw it as an elongated, slightly slanted smear across the cheekbone, wider than a drop. It can be 2 short strokes. Keep it clearly away from the eye line and the tear position."
+  }
+ ],
+ "answer": {
+  "film_sha": "2a8e5b33f0f78845",
+  "sight": "1868",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, the printer belongs to the pack cast. The head, the thick ink outline, the stick arms and legs, the flat colour areas, the cuffed mitten hands and the laced boots all match the pack characters. The one difference is the blue ink mark on the cheek. It is drawn as a teardrop, which is not a pack device, and it reads as crying.",
+   "2": "Mostly readable. From the front you see the paper hat, the moustache, the rust shirt, the cream apron with red, blue and green spots, the dark trousers and the boots. The side view shows the apron as a thin front panel with a bib strap, which works. The back view shows the rust shirt, a cream hem line and dark trousers, with no apron. That is correct for an apron, but the back reads as a plain shirt. The dark grey hair shows only as a small sideburn patch at the front and as a flat dark disc at the back, and it reads nearly black. The blue cheek mark reads as a tear, not an ink streak.",
+   "3": "No tears and nothing floating. The apron and shirt stay on the body in every view and the hat stays on the head. Two small points: in the side view the red ink spot at the lower right edge of the apron sits on the outline, and the side-view apron panel is a hard rectangle. Neither jumps between views.",
+   "4": "Yes. He is an ordinary working pressman of 1938, with no caricature, no brand, no lettering and no emblem. The paper hat has only abstract printed lines.",
+   "5": "In all eight walk phases the feet stay planted, the boots land on the ground shadow, and the legs cross and swing without sliding. The knees bend forward in the side-on phases. The apron and shirt stay on the body, and nothing floats or clips. The hand swinging behind the body in phase 1 shows just a cuff and fist under the torso, the same as the pack figures."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "all views, faces sheet",
+    "what": "The facts name a streak of blue ink on the cheek. It is drawn as a single teardrop below the eye, in the position of a tear. On the deadpan front face, and on the shocked and worried faces, it reads as crying.",
+    "fix": "Draw it as an elongated, slightly slanted smear across the cheekbone, wider than a drop. It can be 2 short strokes. Keep it clearly away from the eye line and the tear position."
+   },
+   {
+    "severity": "note",
+    "time": "side view",
+    "what": "The red ink spot at the lower right edge of the apron touches the outline.",
+    "fix": "Move the spot about 1 cm inward from the edge."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The dark grey hair reads as near-black and as a flat disc.",
+    "fix": "Lighten it slightly toward grey, or add 1 or 2 hair lines like the pack's back-of-head hair."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Turn the blue cheek teardrop into an ink streak",
+    "where": "cast/en_printer.js, face and cheek mark",
+    "fix": "Make it an elongated slanted smear across the cheek, not a drop shape, and keep it off the tear position."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The facts name a streak of blue ink on the cheek. It is drawn as a single teardrop below the eye, in the position of a tear. On the deadpan front face, and on the shocked and worried faces, it reads as crying.",
+    "where": "all views, faces sheet",
+    "fix": "Draw it as an elongated, slightly slanted smear across the cheekbone, wider than a drop. It can be 2 short strokes. Keep it clearly away from the eye line and the tear position."
+   }
+  ]
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

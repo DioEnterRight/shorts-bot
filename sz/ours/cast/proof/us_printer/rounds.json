@@ -1,0 +1,16 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The facts name a streak of blue ink on the cheek. It is drawn as a single teardrop below the eye, in the position of a tear. On the deadpan front face, and on the shocked and worried faces, it reads as crying."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "c4b2c26d506d93f7",
+   "director_round": 1
+  }
+ ]
+}

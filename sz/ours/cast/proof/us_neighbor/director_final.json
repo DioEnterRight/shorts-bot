@@ -1,0 +1,86 @@
+{
+ "id": "us_neighbor",
+ "stage": "final",
+ "round": 1,
+ "sha": "4acc3190a05977e8",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The small brown bag at the left hip is missing",
+   "where": "cast/en_neighbor.js, all views",
+   "fix": "Build the bag on the strap at the left hip. Check it against the front, side and back views and the scene frames."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
+   "where": "sheet front, side and back views; all scene frames",
+   "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+  }
+ ],
+ "answer": {
+  "film_sha": "c984ad797403175e",
+  "sight": "8967",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Side by side, our neighbor is weaker than the pack cast in four ways. (a) The facts name a small brown bag at the left hip on a strap, and there is no bag in any view. In the sheet's front view the strap runs diagonally down the coat and stops at the hem with nothing on it. The scene shows neither strap nor bag. (b) The 'wide cream collar' is a small white wedge at the neck, and it is almost invisible in the scene frames. (c) The blond hair is only a small tan patch at the temple plus a brow line, so from the front she reads almost bald next to the pack's full hair shapes. The back view is a plain tan ball. (d) The cream hat band shows as a flat cream disc on top of the hat. From the camera's high angle it reads as a plate or a cream lid, not a band. The line weight, the colours of the coral coat and navy belt, the face, and the charm all match the pack. The shoes are navy, as the facts say.",
+   "2": "Mostly yes. At phone size (final_phone.jpg) the navy hat, the coral coat with the navy belt, and the smug face with pink cheeks read at once. The bag and the cream collar do not read, and the hair is barely there, so she looks like a generic coral-coated figure and not a well-dressed woman of 1938.",
+   "3": "I see no hole, tear or flicker in the three frames. The soft shoes and leg in the middle frame are the allowed mid-step blur. In the third frame a small dark shape pokes out at the coat hem, near the near hand. It is probably the shoe or leg and reads as part of the stride, so I do not count it as a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "sheet front, side and back views; all scene frames",
+    "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
+    "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The wide cream collar is only a small white wedge, so it barely reads.",
+    "fix": "Widen the collar so it shows as a cream shape on both shoulders, as the facts describe."
+   },
+   {
+    "severity": "note",
+    "time": "front and scene frames",
+    "what": "The blond hair reads as a small patch, not a hairstyle.",
+    "fix": "Give the hair more volume under the hat brim, with a side curl or a visible hair edge, so it reads as blond hair."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The cream hat band reads as a flat cream disc on top of the hat from the high camera angle.",
+    "fix": "Optional: move the cream to a band around the crown, or darken the crown top so it reads as a hat."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The hands are drawn as white gloves with navy cuffs. The facts do not mention gloves.",
+    "fix": "Optional: this is not sourced, so keep it or drop it as you prefer."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The small brown bag at the left hip is missing",
+    "where": "cast/en_neighbor.js, all views",
+    "fix": "Build the bag on the strap at the left hip. Check it against the front, side and back views and the scene frames."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
+    "where": "sheet front, side and back views; all scene frames",
+    "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+   }
+  ]
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

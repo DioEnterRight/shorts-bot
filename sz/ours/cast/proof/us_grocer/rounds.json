@@ -12,6 +12,18 @@
    "judge": "claude",
    "sha": "3c98f67382c84fcc",
    "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The facts say the hair is at the sides and the back, with a shining crown."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "14994c207de75ccf",
+   "director_round": 2
   }
  ]
 }

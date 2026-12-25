@@ -17,6 +17,18 @@
    "judge": "claude",
    "sha": "4acc3190a05977e8",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "4acc3190a05977e8",
+   "director_round": 1
   }
  ]
 }

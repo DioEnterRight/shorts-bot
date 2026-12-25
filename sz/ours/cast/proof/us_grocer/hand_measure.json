@@ -1,7 +1,7 @@
 {
  "who": "us_grocer",
  "prop": "br_handlamp",
- "sha": "26a4d12a05b755d8",
+ "sha": "7989f33a25337156",
  "times": [
   1.1,
   2.1,
@@ -41,18 +41,18 @@
    "part": "handlamp handle",
    "kind": "fist",
    "hold": "bail",
-   "gap_mm": 5.6,
+   "gap_mm": 5.7,
    "body_mm": 68.5,
-   "thick_mm": 40.2,
+   "thick_mm": 42,
    "wrap_deg": 360,
-   "axis_deg": 17.9,
+   "axis_deg": 16.2,
    "wrist_deg": 29.2,
    "along": 0.09,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.397,
-    0.571
+    0.392,
+    0.572
    ]
   },
   {
@@ -62,18 +62,18 @@
    "part": "handlamp handle",
    "kind": "fist",
    "hold": "bail",
-   "gap_mm": 5.6,
+   "gap_mm": 5.7,
    "body_mm": 68.7,
    "thick_mm": 41.4,
    "wrap_deg": 360,
-   "axis_deg": 10.7,
+   "axis_deg": 10.9,
    "wrist_deg": 29.2,
    "along": 0.08,
    "poke": 0,
    "sides": 2,
    "px": [
-    0.728,
-    0.567
+    0.73,
+    0.569
    ]
   },
   {
