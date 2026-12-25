@@ -1,7 +1,7 @@
 // tests/carrom_fixture/film.js (Cons & Coins tests, not a Short): the ward people of cast/in_ward_*.js at a stand-in carrom board, to try every hand of cast/ward_hands.js. The real board and the ward are session 4's.
 //   (default) 8.6 s: the hero slides his striker to its place, aims, flicks, a coin runs into the pocket; the old man sulks, is tempted, leans in, flicks and scores; nurse and a second patient clap, the neighbour holds a glass of juice
 //   ?act=more 5 s, no board: the old man rises from his seat, presses a powdered palm on the hero's coat (the print stays), the hero holds out the cuff with the pink tag
-//   ?view=film | top | hero | elder | clap | glass    ?bad=gap: every fingertip 4 cm too high (tests/carrom_fixture/touch.mjs must catch it)
+//   ?top=.66 another height of the playing surface   ?view=film | top | hero | elder | clap | glass    ?bad=gap: every fingertip 4 cm too high (tests/carrom_fixture/touch.mjs must catch it)
 // Everything is a pure function of the time. window.CARROM = what touch.mjs reads.
 import * as THREE from 'three';
 import * as L from './core/layout.js';
@@ -14,7 +14,7 @@ import { build as makeTag, onCuff } from './props/laundry_tag.js';
 import { WARD_HERO } from './cast/in_ward_hero.js';
 import * as M from './kit/mat.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, ALL = { ...CAST_IN, ...CAST_OPEN }, lerp = THREE.MathUtils.lerp;
-export const TOP = .72, FRAME = .03, HALF = .37, WOOD = .062, SR = .0205, CR = .0155, TH = .011;   // table top + board: playing surface, its frame's height, half its side, the frame's width, striker, coin, their thickness
+export const TOP = +new URLSearchParams(location.search).get('top') || .72, FRAME = .03, HALF = .37, WOOD = .062, SR = .0205, CR = .0155, TH = .011;   // table top + board: playing surface, its frame's height, half its side, the frame's width, striker, coin, their thickness
 export const K = { slide: [.7, 1.5], aim: 1.75, flick1: 2.75, in1: 3.35, tempt: 3.2, lean: 4.1, set2: [4.45, 5.0], aim2: 5.2, flick2: 6.0, in2: 6.6, clap: 6.75, end: 8.6 };
 const S1 = [V(-.265, 0, .12), V(-.265, 0, -.03)], P1 = V(.345, 0, -.345), S2 = [V(.265, 0, .05), V(.265, 0, .12)], P2 = V(-.345, 0, -.345), Y = TOP + TH / 2;
 const on = (p, y = Y) => p.clone().setY(y), shot = (a, b) => b.clone().sub(a).setY(0).normalize();
