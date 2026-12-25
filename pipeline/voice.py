@@ -75,6 +75,14 @@ def _phoneme_sizes(kokoro, words, lp):
 def synthesize(cfg, script, lp, workdir, allow_edge=True):
     """lp = language profile. Returns (wav path, timeline, seconds, engine name)."""
     engine = cfg["voice"].get("engine", "kokoro")
+    if allow_edge and (cfg["voice"].get("farm") or {}).get("enabled"):  # the cloned voice (voice_farm.py), off by default
+        from . import voice_farm
+
+        if voice_farm.enabled(cfg, lp):
+            try:
+                return voice_farm.synthesize(cfg, script, lp, workdir)
+            except Exception as e:  # noqa: BLE001 - any gap: the WHOLE script goes to the usual voice
+                log(f"voice farm failed ({str(e)[:300]}); using {engine} for the whole video", "WARN")
     if engine == "gemini" and allow_edge:  # test mode stays offline (Kokoro)
         try:
             return (*_synthesize_gemini(cfg, script, lp, workdir), "gemini")

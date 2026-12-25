@@ -90,14 +90,21 @@ def _frames_of(video):
     return int(res.stdout.strip())
 
 
-def _cancel(tag):
+def _bundle_filter(info):
+    """a private cloned voice (voice_farm.py) never goes into the public bundle release; the render is silent anyway"""
+    if os.environ.get("VOICE_PRIVATE") == "1" and info.name.lower().endswith((".wav", ".mp3", ".m4a", ".opus", ".ogg", ".flac")):
+        return None
+    return info
+
+
+def _cancel(tag, workflow=WORKFLOW):
     """stop this farm's chunk jobs (render-chunks.yml run-name carries the tag): a failed or timed-out farm must not keep
     holding runners while the fallback render needs them"""
     repo = os.environ.get("GITHUB_REPOSITORY")
     if not repo:
         return
     q = f'.workflow_runs[] | select(.status != "completed") | select(.display_title | endswith("{tag}")) | .id'
-    res = run(["gh", "api", f"repos/{repo}/actions/workflows/{WORKFLOW}/runs?per_page=30", "--jq", q], capture=True, check=False)
+    res = run(["gh", "api", f"repos/{repo}/actions/workflows/{workflow}/runs?per_page=30", "--jq", q], capture=True, check=False)
     for rid in (res.stdout or "").split():
         run(["gh", "api", "-X", "POST", f"repos/{repo}/actions/runs/{rid}/cancel"], check=False)
         log(f"farm: cancelled render run {rid}")
@@ -115,7 +122,7 @@ def render(vid, vdir, comp, out, chunks, timeout, renderer="remotion", samples=4
     work.mkdir(parents=True)
     bundle = work / "bundle.tgz"
     with tarfile.open(bundle, "w:gz") as t:
-        t.add(vdir, arcname=vid)
+        t.add(vdir, arcname=vid, filter=_bundle_filter)
     sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     branch = os.environ.get("GITHUB_REF_NAME") or "main"
     log(f"farm: {comp} {frames} frames in {len(ranges)} parallel jobs, renderer {renderer} (commit {sha[:7]})")

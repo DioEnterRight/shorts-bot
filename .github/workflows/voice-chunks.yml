@@ -1,0 +1,138 @@
+name: Voice chunks
+run-name: Voice chunks ${{ inputs.tag || 'test on push' }}   # voice_farm.py finds (and cancels) this run by its tag
+
+# The voice farm (pipeline/voice_farm.py). Each job speaks its share of a script's lines and puts them, encrypted when
+# VOICE_PART_KEY is set, on the temporary pre-release that the Make video job made and will delete.
+# The voice pack comes from secrets and stays in a temp folder: never cached, uploaded or printed.
+# Never add a pull_request trigger here: these jobs hold the secrets of the private voice.
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {description: "temporary release holding job.json", required: true, type: string}
+      sha: {description: "commit the Make job runs", required: true, type: string}
+      lang: {description: "hi or en", required: true, type: string}
+      parts: {description: "JSON list of part numbers", required: true, type: string}
+      round: {description: "1, or 2 for the second try", required: true, type: string}
+  push:
+    branches: [wip/voice-farm]   # TEST ONLY, remove before merge: a real farm run with the public voices
+
+concurrency:
+  group: voice-${{ inputs.tag || 'test' }}-${{ inputs.round || '0' }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # read job.json, upload the part to the same release (saves no data/)
+
+jobs:
+  say:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts || '[0]') }}
+    env:
+      TAG: ${{ inputs.tag }}
+      PART: ${{ matrix.part }}
+      ROUND: ${{ inputs.round }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:   # no pip cache: the repo's cache space belongs to the renders
+          python-version: ${{ inputs.lang == 'en' && '3.11' || '3.12' }}
+
+      - name: Install for VoxCPM2 (audio.cpp is a ready program)
+        if: inputs.lang == 'hi'
+        run: pip install -q "numpy>=1.26" "soundfile>=0.12" "requests>=2.31" "pyyaml>=6.0"
+
+      - name: Install for Chatterbox
+        if: inputs.lang == 'en'
+        run: |
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q chatterbox-tts==0.1.7 "setuptools<81" "pyyaml>=6.0"
+
+      - name: Cache of the public model file (VoxCPM2 Q8, 2.96 GB)
+        id: q8
+        if: inputs.lang == 'hi'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/voice/voxcpm2-q8_0.gguf
+          key: voxcpm2-q8-8df1faf274e1bdee
+
+      - name: The lines to speak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p job.json -D "$RUNNER_TEMP/job"
+
+      - name: Speak
+        timeout-minutes: 20
+        env:   # no GitHub token in this step: the model code runs here
+          VOICE_PACK_SOURCE: ${{ secrets.VOICE_PACK_SOURCE }}
+          VOICE_HF_TOKEN: ${{ secrets.VOICE_HF_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          VOICE_PART_KEY: ${{ secrets.VOICE_PART_KEY }}
+        run: python -m pipeline.voice_farm say --job "$RUNNER_TEMP/job/job.json" --part "$PART" --out "$RUNNER_TEMP/out"
+
+      - name: Upload this part
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$RUNNER_TEMP"/out/part_* --clobber
+
+      - name: Tell Make this part failed
+        if: failure() || cancelled()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo failed > "$RUNNER_TEMP/part_$PART.r$ROUND.failed"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "$RUNNER_TEMP/part_$PART.r$ROUND.failed" --clobber || true
+
+      - name: Keep the public model file for next time (one job, main only)
+        if: inputs.lang == 'hi' && github.ref_name == 'main' && matrix.part == 0 && steps.q8.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/voice/voxcpm2-q8_0.gguf
+          key: voxcpm2-q8-8df1faf274e1bdee
+
+  try:   # TEST ONLY, remove before merge: the whole path (release, dispatch, wait, join, delete) on eight fixed lines
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg + Python packages
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q "numpy>=1.26" "soundfile>=0.12" "requests>=2.31" "pyyaml>=6.0"
+
+      - name: Speak both test scripts on the farm
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOICE_PART_KEY: ${{ secrets.VOICE_PART_KEY }}
+        run: |
+          python -m pipeline.voice_farm try --lang hi
+          python -m pipeline.voice_farm try --lang en
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:   # public voice only: try_run deletes a private one
+          name: voice-try
+          path: out/voice_try/*/voice.wav
+          if-no-files-found: ignore
+          retention-days: 3

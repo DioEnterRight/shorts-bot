@@ -105,6 +105,15 @@ voice:
   edge_retries: 6         # tries per line (backing off 3-40 s) before the whole video switches to Kokoro
   edge_pause: 1.5         # seconds between lines: Microsoft throttles fast requests ("No audio was received")
   gap_seconds: 0.2        # short pause between sentences (each line is one sentence)
+  farm:                   # cloned voices on parallel GitHub jobs (pipeline/voice_farm.py, voice-chunks.yml)
+    enabled: false        # OFF: the engine above speaks. On: farm first, any gap = the engine above for the whole video
+    languages: [hi, en]   # hi = VoxCPM2 Q8 + sample + LoRA, en = Chatterbox + speaker file
+    machines: 5
+    timeout_minutes: 20   # per try; a missing or failed part gets one more
+    allow_public: false   # false = only the private voice pack may speak a video (never the public test voice)
+    seed: 1234            # one seed for every line, on every machine
+    hi: {steps: 10}
+    en: {exaggeration: 0.5, cfg_weight: 0.5, temperature: 0.8}
 
 # Which Claude writes ideas and scripts (Claude Code CLI, your subscription).
 claude:
