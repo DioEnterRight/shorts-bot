@@ -2,7 +2,7 @@
 //   const K = await goods(ctx);     every maker then returns at once a THREE.Group that stands on y = 0, middle at x = z = 0, front to +Z, metres. Geometry is shared: make as many as you like.
 //   K.tin(label = 'tomatoes', size = 'm')      K.TINS = names of the 16 labels; size 's' | 'm' | 'l' | 'xl' or [radius, height]
 //   K.carton_box(label = 'oats', w = .13, h = .2, d = .065)      a printed shelf packet; K.BOXES = names of the 16 labels
-//   K.jar(colour = 'red' | 'green' | 'yellow' | 'mixed' | '#hex')    a sweet jar, r .085, h .24; userData.set(k) lifts the lid
+//   K.jar(colour = 'red' | 'green' | 'yellow' | 'mixed' | '#hex')    a sweet jar, r .085, h .24; userData.set(k) lifts the lid; { light: true } = round sweets only, for shelves
 //   K.bottle_milk()  K.sack_flour(seed)  (.56 wide, .27 high, .38 deep, FLOUR on its front and ends)  K.pallet()  (1.2 x .8, .13 high)  K.stack_flour(cols, rows, seed): sacks on a pallet
 //   K.crate(w = .5, h = .3, d = .36, { fill })   fill: a fruit kind, or nothing     K.carton(w = .36, h = .26, d = .28)     K.can_oil('red' | 'green' | '#hex')  (r .1, h .36)
 //   K.crate_plants(seed)   K.plant_trailing(seed) (in a clay pot, hangs below y = 0: for a shelf's end or a bracket)   K.plant_bush(seed, size = .55)
@@ -75,8 +75,8 @@ async function make(ctx) {
   K.carton_box = (label = 'oats', w = .13, h = .2, d = .065) => thing('packet', T.packet, {}, boxGeo(label, w, h, d));
   // sweets lie as they fell: balls pushed apart and down in the jar until none overlaps; the ones no one can see (inside, under others) are left out
   const heap = M.memo('goods heap 3', () => { const R = Lt.rng(5), r = .0136, W = .0795 - r, P = Array.from({ length: 200 }, () => [(R() - .5) * .1, .03 + R() * .5, (R() - .5) * .1]); for (let k = 0; k < 300; k++) { for (const p of P) p[1] -= .003; for (let i = 0; i < P.length; i++) for (let j = 0; j < i; j++) { const a = P[i], b = P[j], d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], l = Math.hypot(...d) || 1e-6; if (l < 2 * r) for (let q = 0; q < 3; q++) { const s = d[q] / l * (2 * r - l) * .5; a[q] += s; b[q] -= s; } } for (const p of P) { const l = Math.hypot(p[0], p[2]); if (l > W) { p[0] *= W / l; p[2] *= W / l; } p[1] = Math.max(p[1], .0165 + r); } }
-    const top = Math.max(...P.map(p => p[1])); return P.filter(p => p[1] < .156 && (Math.hypot(p[0], p[2]) > W - .02 || p[1] > Math.min(top, .156) - .034)); });
-  K.jar = (colour = 'mixed') => { const o = thing('jar', T.jar), C = CANDY[colour] || [colour, '#efe6d2', '#c9b48a'], R = Lt.rng(String(colour).length + 3), Q = new THREE.Object3D(), c = new THREE.Color(), kinds = [['candy', heap.filter((_, i) => i % 3)], ['sweet', heap.filter((_, i) => !(i % 3))]];
+    const top = Math.max(...P.map(p => p[1])); return P.filter(p => p[1] < .156 && (Math.hypot(p[0], p[2]) > W - .016 || p[1] > Math.min(top, .156) - .034)); });
+  K.jar = (colour = 'mixed', { light = false } = {}) => { const o = thing('jar', T.jar), C = CANDY[colour] || [colour, '#efe6d2', '#c9b48a'], R = Lt.rng(String(colour).length + 3), Q = new THREE.Object3D(), c = new THREE.Color(), kinds = light ? [['sweet', heap]] : [['candy', heap.filter((_, i) => i % 3)], ['sweet', heap.filter((_, i) => !(i % 3))]];
     for (const [n, L] of kinds) for (const [k, g] of T[n]) { const I = new THREE.InstancedMesh(g, mats[k], L.length); L.forEach((p, i) => { const wrap = n === 'candy', a = Math.atan2(p[0], p[2]); Q.position.set(p[0] * (wrap ? .93 : 1), p[1], p[2] * (wrap ? .93 : 1)); Q.rotation.set((R() - .5) * .9, wrap ? a + (R() - .5) * .9 : R() * 6, (R() - .5) * 1.6, 'YXZ'); Q.updateMatrix(); I.setMatrixAt(i, Q.matrix); I.setColorAt(i, c.set(C[Math.floor(R() * C.length)])); }); I.name = 'sweets'; I.castShadow = I.receiveShadow = true; o.add(I); }
     const lid = thing('jar lid', T.jar_lid); o.add(lid); o.userData.set = k => { lid.position.y = .11 * k; }; return o; };
   K.bottle_milk = () => thing('milk bottle', T.bottle);
@@ -117,7 +117,7 @@ async function make(ctx) {
       else if (t === 'cans') { const c = R() < .5 ? 'red' : 'green'; w = .215; one = X => { put('can' + c, T.can, g => g, X, 0, -.125, (R() - .5) * .8, { canpaint: canPaint(c) }); put('cap', T.can_cap, g => g, X, 0, -.125, 0); }; }
       else if (t === 'cartons') { w = .26 + R() * .12; const h = Math.min(height - .02, .16 + R() * .1), d = Math.min(depth - .02, .24), q = [w, h, d]; one = X => put('ct' + q, T.carton, g => fit('carton', g, [.36, .263, .28], q, .03), X, 0, -d / 2 - .01 - R() * .02, (R() - .5) * .08); }
       else if (t === 'bottles') { w = .083; one = X => put('bt', T.bottle, g => g, X, 0, -.05 - R() * .01, R() * 6); }
-      else if (t === 'jars') { w = .178; const j = ['red', 'green', 'yellow', 'mixed']; one = X => { const J = K.jar(j[Math.floor(R() * 4)]); J.position.set(X, 0, -.1); o.add(J); }; }
+      else if (t === 'jars') { w = .178; const j = ['red', 'green', 'yellow', 'mixed']; one = X => { const J = K.jar(j[Math.floor(R() * 4)], { light: true }); J.position.set(X, 0, -.1); o.add(J); }; }
       else throw new Error(`shop_goods: no kind '${k}'`);
       const m = t === 'cartons' ? 1 : t === 'jars' ? 2 : n; let i = 0; for (; i < m && x + w < len - .01; i++) { if (!(m > 3 && R() < .07)) one(x + w / 2, i); x += w + .003 + R() * .006; } if (!i) { if (len - x < .1) break; x += .05; } x += R() < .2 ? .05 * R() : .008; }
     for (const [id, { g, m, at }] of bag) { const I = new THREE.InstancedMesh(g, m, at.length); at.forEach((q, i) => I.setMatrixAt(i, q)); I.name = 'shelf goods'; I.castShadow = !m.transparent; I.receiveShadow = true; I.computeBoundingSphere(); o.add(I); }

@@ -217,10 +217,10 @@ with S.part(longest=FINE):
     turned([(0, .1985), (.03, .1985), (.0565, .1965), (.0585, .197), (.0592, .2095), (.0705, .211), (.0735, .2145), (.0725, .2185), (.066, .222), (.045, .2275), (.024, .2315), (.0135, .235), (.0115, .239), (.0145, .244), (.0205, .2505), (.0225, .258), (.0205, .2655), (.014, .2715), (.006, .2738), (0, .274)], n, "glass_jar", 36)
     # sweets: a wrapped one (a barrel between two twisted, pleated ends) and a boiled one
     n = node("candy")
-    prof = [(0, -.0245), (.0085, -.024), (.0068, -.019), (.0022, -.0135), (.0078, -.0105), (.0105, -.005), (.0108, 0), (.0105, .005), (.0078, .0105), (.0022, .0135), (.0068, .019), (.0085, .024), (0, .0245)]
-    turned(prof, n, "candy", 10, rot=[("Z", 90)], bend=lambda p: Vector((p.x * (1 + (.35 if abs(p.y) > .015 else 0) * math.sin(5 * math.atan2(p.x, p.z))), p.y, p.z * (.45 if abs(p.y) > .017 else 1))))
+    prof = [(.0088, -.0235), (.0022, -.0135), (.0088, -.0095), (.0112, -.0025), (.0112, .0025), (.0088, .0095), (.0022, .0135), (.0088, .0235)]
+    turned(prof, n, "candy", 9, rot=[("Z", 90)], bend=lambda p: Vector((p.x * (1 + (.35 if abs(p.y) > .015 else 0) * math.sin(5 * math.atan2(p.x, p.z))), p.y, p.z * (.45 if abs(p.y) > .017 else 1))))
     n = node("sweet")
-    turned([(0, -.012), (.008, -.0095), (.0118, -.003), (.0118, .003), (.008, .0095), (0, .012)], n, "candy", 10)
+    turned([(0, -.012), (.008, -.0095), (.0118, -.003), (.0118, .003), (.008, .0095), (0, .012)], n, "candy", 9)
 
     # milk bottle: an embossed band, a bead under the lip; milk with its cream line; a waxed card cap with its pull tab
     n = node("bottle")
