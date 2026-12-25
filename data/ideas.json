@@ -5349,6 +5349,24 @@
       "video_id": "20261225-221343-en-the-house-money-effect",
       "status": "produced",
       "created": "2026-12-26T00:54+05:30"
+    },
+    {
+      "canonical_en": "Why the day after Christmas is called Boxing Day: the competing theories of alms boxes and servants' Christmas boxes",
+      "question": "What is actually in the box in Boxing Day?",
+      "hook": "Boxing Day has no boxing, and historians still argue about the box.",
+      "angle": "A seasonal short framed as a historical mystery with two rival theories, both about money in boxes.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-005635-en-why-boxing-day-is-called-box",
+      "status": "produced",
+      "created": "2026-12-26T03:35+05:30"
     }
   ],
   "backlog": [

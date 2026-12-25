@@ -10433,6 +10433,32 @@
       "yt_video_id": "hbpRinTCeZE",
       "yt_state": "posted",
       "published_at": "2026-12-26T02:26+05:30"
+    },
+    {
+      "id": "20261226-005635-en-why-boxing-day-is-called-box",
+      "title": "Boxing Day Has Nothing to Do With Boxing",
+      "topic": "Why Boxing Day is called Boxing Day",
+      "canonical_en": "Why the day after Christmas is called Boxing Day: the competing theories of alms boxes and servants' Christmas boxes",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "myth_busting",
+      "hook_line": "Boxing Day has no boxing in it. Historians still argue about the box.",
+      "duration": 62.71,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "open_question"
+      },
+      "tag": "vid-20261226-005635-en-why-boxing-day-is-called-box",
+      "status": "queued",
+      "created": "2026-12-26T03:35+05:30"
     }
   ],
   "version": 2,
