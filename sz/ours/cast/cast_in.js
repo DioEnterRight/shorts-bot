@@ -26,9 +26,14 @@ import { BARBER } from './in_barber.js';
 import { HALWAI } from './in_halwai.js';
 import { JUGAADU } from './in_jugaadu.js';
 import { SABZI_DIDI } from './in_sabzi_didi.js';
+import { WARD_HERO } from './in_ward_hero.js';
+import { WARD_ELDER } from './in_ward_elder.js';
+import { WARD_PATIENT } from './in_ward_patient.js';
+import { WARD_BOY } from './in_ward_boy.js';
+import { WARD_NURSE } from './in_ward_nurse.js';
 export { exOf };
 export const CAST_IN = { kurta: KURTA, saree: SAREE, police: POLICE, chaiwala: CHAIWALA, auto_driver: AUTO_DRIVER, dhoti: DHOTI, sherwani: SHERWANI, collegian: COLLEGIAN, kurti: KURTI, uncle: UNCLE, cricket_kid: CRICKET_KID, topi: TOPI, himachali: HIMACHALI, farmer: FARMER, ghagra: GHAGRA, rider: RIDER, banian_uncle: BANIAN_UNCLE, nightie_aunty: NIGHTIE_AUNTY, barber: BARBER, halwai: HALWAI, jugaadu: JUGAADU, sabzi_didi: SABZI_DIDI };
-export const CAST_OPEN = { hoodie_girl: HOODIE_GIRL };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
+export const CAST_OPEN = { hoodie_girl: HOODIE_GIRL, ward_hero: WARD_HERO, ward_elder: WARD_ELDER, ward_patient: WARD_PATIENT, ward_boy: WARD_BOY, ward_nurse: WARD_NURSE };   // built, not accepted by the director yet (proof/<id>/rounds.md): the test tools see them, a film does not use them
 // other forms of the same person, one costume file each: the boy with the bat off his back (it is in his hands), the hat off (the hat itself is a hand prop, props/in_hats.js). Not characters of their own: no proof, no verdict.
 export const FORMS = { cricket_batter: CRICKET_BATTER, topi_bare: TOPI_BARE, himachali_bare: HIMACHALI_BARE, farmer_bare: FARMER_BARE };
 export const GROUPS = { traditional: ['kurta', 'saree', 'dhoti', 'sherwani', 'topi', 'himachali', 'ghagra'], work: ['police', 'chaiwala', 'auto_driver', 'farmer', 'rider'], casual: ['collegian', 'kurti', 'uncle', 'cricket_kid', 'banian_uncle', 'nightie_aunty'], bazaar: ['barber', 'halwai', 'jugaadu', 'sabzi_didi'] };
