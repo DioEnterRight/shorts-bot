@@ -50,8 +50,9 @@ export async function demo(ctx) {
   // from inside, the shop windows look at soft trees across the street
   const trees = treesBehind(ctx, { at: [0, 2.55, 3.0], w: 20, h: 5, ry: PI, bright: 2.0, blur: 3, seed: 6, parent: ctx.scene }); trees.visible = false;
   // the four pictures of the target: outside, inside, the register on its counter, the stock room
-  let sky = null; const st0 = await stage(ctx, S, { kind: 'street', onView: (i, v) => { if (v.sky) sky(v.sky); S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 15.5], look: [-1.95, 3.0, .9], fov: 52, set: { ...st(), lights: 3.5 } },
-    { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, set: st({ 'stock room door': .85 }) },
+  let sky = null; const st0 = await stage(ctx, S, { kind: 'street', onView: (i, v) => { sky?.(7.4); S.room?.(v.room); trees.visible = !!v.room; }, views: [{ pos: [-8.6, 1.65, 15.5], look: [-1.95, 2.9, .9], fov: 50, set: { ...st(), lights: 3.5 } },
+    { room: 'sales floor', pos: [0, 1.65, -2], look: [-3.03, 1.1, -9], fov: 60, inside: true, focus: 4.8, blur: 1.1, set: st({ 'stock room door': .85 }) },
     { room: 'sales floor', pos: [-3.12, 1.8, -3.95], look: [-2.13, 1.36, -3.0], fov: 46, inside: true, half: 3, set: st({ 'register drawer': 1 }) },
-    { room: 'stock room', pos: [-.68, 1.5, -9.2], look: [-.62, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }, ...[2.7, 3.7, 5.9, 7.4, 8.2, 9.6].map(sky => ({ sky, pos: [-8.6, 1.65, 15.5], look: [-1.95, 3.0, .9], fov: 52, set: st() }))] }); sky = n => { st0.place.sky.U.uSeed.value = n; }; return st0;
+    { room: 'stock room', pos: [-.68, 1.5, -9.2], look: [-.62, 1.08, -12], fov: 76, inside: true, half: 3, set: st() }] }); sky = n => { st0.place.sky.U.uSeed.value = n; };   // the cloud layout: a heap over the roof, one in the upper corner
+  return st0;
 }

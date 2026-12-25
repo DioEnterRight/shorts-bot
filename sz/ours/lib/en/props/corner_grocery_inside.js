@@ -35,7 +35,7 @@ export async function inside(ctx, K) {
   const warm = (m, r, g, b) => { const c = m.clone(); c.color.multiply(new THREE.Color(r, g, b)); return c; }, W = { oak: warm(S.oak, 1.38, .98, .80), oak_dark: warm(S.oak_dark, 1.75, 1.12, .82), walnut: warm(S.walnut, 1.6, 1.08, .84), floor: warm(S.oak, 1.15, .74, .56) };
   const opal = new THREE.MeshStandardMaterial({ color: '#4a4238', emissive: '#ffcf98', emissiveIntensity: 1, roughness: .28 }), bulb = new THREE.MeshStandardMaterial({ color: '#fff4dc', emissive: '#ffd08a', emissiveIntensity: 6, roughness: .3 }); K.glow(opal, .04, .62); K.glow(bulb, .1, 2.4);
   const mats = { walnut: W.walnut, oak: W.oak, oak_dark: W.oak_dark, pine_raw: S.pine_raw, green, cream, satin: S.satin, nickel: S.nickel, iron: S.iron, cast_iron: S.cast_iron, black: S.enamel_black, white: S.enamel_white, rubber: S.rubber, slot: S.slot, glass: S.glass, kraft: S.kraft, tin: S.pressed_tin, coneenamel: S.paint('#234a3c', { wear: .3, gloss: .8 }), opal, bulb };
-  const mesh = (n, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.name = n; m.castShadow = !mat.transparent; m.receiveShadow = true; if (mat.transparent) m.renderOrder = 2; group.add(m); return m; };
+  const pine = warm(S.pine_raw, 1.2, .92, .70), mesh = (n, geo, mat) => { if (mat === S.pine_raw) mat = pine; const m = new THREE.Mesh(geo, mat); m.name = n; m.castShadow = !mat.transparent; m.receiveShadow = true; if (mat.transparent) m.renderOrder = 2; group.add(m); return m; };
 
   // ── the Blender pack: named parts stand where they belong; a 'proto' is taken out and set up as often as it is needed ──
   const pack = new THREE.Group(); pack.name = 'pack'; const { nodes } = unpack({ HEAD, DATA }, mats, pack), proto = {};
@@ -127,6 +127,7 @@ export async function inside(ctx, K) {
   // ── lamps ──
   const shop = [[-.72, -5.9], [-.72, -2.6], [2.0, -4.6]]; for (const [p, n] of [['lamp', 'lamp rods'], ['lamp shade', 'opal lamps'], ['lamp bulb', 'opal lamps']]) one(p, n, shop.map(([x, z]) => [x, C - .032, z]), { shift: false }); one('cone', 'stock room bulb', [[-.2, C - .002, -10.6]], { shift: false }); one('lamp bulb', 'stock room bulb', [[-.2, C + .245, -10.6]], { shift: false });
   for (const [x, z, y, p] of [...shop.map(([x, z]) => [x, z, C - .82, 7]), [-.2, -10.6, C - .62, 3.4]]) { const l = new THREE.PointLight(new THREE.Color(1, .77, .58), 0, 8, 1.9); l.position.set(x, y, z); group.add(l); K.lamp(l, p); }
+  { const l = new THREE.PointLight(new THREE.Color(1, .84, .68), 0, 7, 1.6); l.position.set(-1.35, 1.75, -6.2); group.add(l); K.lamp(l, 4.5); }   // the sunlit floor's light thrown back on the shelves behind the counter
 
   sections.push({ name: 'sales floor', box: [[-X, F, PART], [X, C, DIM.DOOR_Z]], eyes: [[-.95, 1.6, -3.2], [2.0, 1.7, -4.2]], parts: ['linoleum floor', 'tin ceiling', 'service counter', 'service counter front', 'cash register', 'counter scale', 'coffee mill', 'wall shelves', 'canned goods', 'packets', 'gondola', 'gondola goods', 'refrigerator', 'rolling ladder', 'opal lamps', 'price board', 'stock room door', 'candy jars'] },
     { name: 'stock room', box: [[-X, F, BACK], [X, C, PART - .1]], eye: [-.4, 1.6, -10.5], parts: ['stock room floor', 'stock room ceiling', 'stock room boarding', 'stock shelves', 'stock cartons', 'flour sacks', 'crates', 'barrels', 'hand truck', 'wall rack', 'oil cans', 'rear door', 'stock room bulb', 'partition'] });
@@ -139,7 +140,7 @@ const SUN = { 'sales floor': { dir: [.40, .36, .84], c: [-1.0, 1.2, -6], half: 5
 export function sunIn(ctx, K) {
   const g = {}, shell = /^(plaster walls|partition|tin ceiling|ceiling|floor bed|stock room ceiling|linoleum|stand-in|brick|roof)/;
   g['sales floor'] = sunThrough(ctx, { at: [-1.62, 1.75, PART], w: .95, h: 1.15, bars: [2, 2], bar: .05, leaves: .55, dir: SUN['sales floor'].dir, dist: 10.6, seed: 5, parent: K.group, also: [{ at: [-1.95, .8, -5.0], w: .7, h: 1.0, bars: [1, 2] }, { at: [-.75, F, -5.2], w: .8, h: 1.5, bars: [2, 3] }, { at: [-.2, F, -7.4], w: .7, h: .8, bars: [2, 2] }, { at: [-3.2, 1.9, -7.6], w: .7, h: .9, bars: [2, 2] }] });
-  g['stock room'] = sunThrough(ctx, { at: [-.02, 2.35, BACK], w: 1.1, h: 1.15, bars: [2, 2], bar: .13, leaves: .12, dir: SUN['stock room'].dir, dist: 5.2, seed: 9, parent: K.group, also: [{ at: [.05, F, -10.95], w: 1.2, h: .8, bars: [2, 1], bar: .1, leaves: .4 }, { at: [.75, .5, -11.4], w: .6, h: .5, bars: [2, 1], leaves: .5 }] });
+  g['stock room'] = sunThrough(ctx, { at: [-.02, 2.35, BACK], w: 1.1, h: 1.15, bars: [2, 2], bar: .13, leaves: .12, dir: SUN['stock room'].dir, dist: 5.2, seed: 9, parent: K.group, also: [{ at: [-.3, F, -10.75], w: 1.3, h: .8, bars: [2, 1], bar: .1, leaves: .4 }, { at: [.75, .5, -11.4], w: .6, h: .5, bars: [2, 1], leaves: .5 }] });
   const cast = new Map(), wide = new THREE.Box3(); for (const k in g) g[k].visible = false;
   return room => {
     for (const k in g) g[k].visible = k === room;
