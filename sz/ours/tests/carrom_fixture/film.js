@@ -1,5 +1,6 @@
 // tests/carrom_fixture/film.js (Cons & Coins tests, not a Short): the ward people of cast/in_ward_*.js at a stand-in carrom board, to try every hand of cast/ward_hands.js. The real board and the ward are session 4's.
-//   (default) 8.6 s: the hero slides his striker to its place, aims, flicks, a coin runs into the pocket; the old man sulks, is tempted, leans in, flicks and scores; nurse and ward boy clap, the neighbour holds a glass of juice
+//   (default) 8.6 s: the hero slides his striker to its place, aims, flicks, a coin runs into the pocket; the old man sulks, is tempted, leans in, flicks and scores; nurse and a second patient clap, the neighbour holds a glass of juice
+//   ?act=more 5 s, no board: the old man rises from his seat, presses a powdered palm on the hero's coat (the print stays), the hero holds out the cuff with the pink tag
 //   ?view=film | top | hero | elder | clap | glass    ?bad=gap: every fingertip 4 cm too high (tests/carrom_fixture/touch.mjs must catch it)
 // Everything is a pure function of the time. window.CARROM = what touch.mjs reads.
 import * as THREE from 'three';
@@ -9,6 +10,8 @@ import * as R6 from './cast/figure.js';
 import * as H from './cast/ward_hands.js';
 import { CAST_IN, CAST_OPEN, exOf } from './cast/cast_in.js';
 import { build as makeGlass } from './props/juice_glass.js';
+import { build as makeTag, onCuff } from './props/laundry_tag.js';
+import { WARD_HERO } from './cast/in_ward_hero.js';
 import * as M from './kit/mat.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, ALL = { ...CAST_IN, ...CAST_OPEN }, lerp = THREE.MathUtils.lerp;
 export const TOP = .72, FRAME = .03, HALF = .37, WOOD = .062, SR = .0205, CR = .0155, TH = .011;   // table top + board: playing surface, its frame's height, half its side, the frame's width, striker, coin, their thickness
@@ -18,9 +21,21 @@ const on = (p, y = Y) => p.clone().setY(y), shot = (a, b) => b.clone().sub(a).se
 const C1 = S1[1].clone().lerp(P1, .5), C2 = S2[1].clone().lerp(P2, .55), D1 = shot(S1[1], P1), D2 = shot(S2[1], P2);
 const run = (a, b, u) => a.clone().lerp(b, 1 - (1 - u) ** 1.7);
 export function build(ctx) { return make(ctx); }
+export const K2 = { rise: [.3, 1.6], reach: 2.2, press: 2.7, off: 3.15, cuff: 3.7 };
+function more(ctx) {
+  const hero = R6.make(ctx, ALL.ward_hero), elder = R6.make(ctx, ALL.ward_elder), tag = makeTag(ctx), seat = new THREE.Mesh(new THREE.CylinderGeometry(.2, .18, .44, 28), M.matte('#6f8f9a', .7)); seat.position.set(.86, .22, 0); seat.castShadow = seat.receiveShadow = true; ctx.scene.add(seat, tag.group);
+  const view = ctx.Q.get('view'), cam = view === 'cuff' ? [-.3, 1.3, 1.5, -.12, 1.1, .1, 30] : view === 'press' ? [.0, 1.25, 1.7, .0, 1.1, 0, 32] : [0, 1.5, 4.0, .1, .95, 0, 40], figs = { hero, elder }, face = (d, n, t, sd) => R6.expr({ ...exOf(d, n, R6.EX), blink: R6.blink(t, sd) }), mix = (a, b, u) => u <= 0 ? a : u >= 1 ? b : { mix: [a, b, u] }, REST = { a: [.06, .24, -.95] };
+  return { dur: 5, camAt: () => cam, cuts: [], noDof: [], staging: { establish: 1.5 }, contacts: () => [], subjects: () => Object.entries(figs).map(([k, p]) => ({ name: k, head: p.J ? p.J.Hc.toArray() : null, feet: p.J ? p.J.pos.toArray() : null, key: true })),
+    update(ts, tc) { const t = tc; place(ctx, cam); ctx.setFocus && ctx.setFocus(3, { max: 0 }); WARD_HERO.print = ALL.ward_hero.print = t >= K2.press ? 1 : 0;
+      const HS = R6.stand(hero.G, [-.34, 0, 0], .28, t, { seed: 3 }), chestY = R6.standY(hero.G) + hero.G.TL * .62, u = ss(seg(t, K2.cuff - .5, K2.cuff)), at = V(-.02, chestY + .06, .42), toCam = V(cam[0], cam[1], cam[2]);
+      hero.draw({ ...HS, hands: { L: REST, R: REST }, E: face(ALL.ward_hero, 'calm', t, 3) }, { t }); const { p: spot, n: outN } = H.coatPoint(hero, ALL.ward_hero, ...ALL.ward_hero.printAt); HS.hands = { L: REST, R: mix(REST, H.showCuff(hero.G, 'R', at, toCam), u) }; HS.lookAt = t < 3.4 ? [.6, 1.3, .3] : [.2, 1.4, 2]; HS.E = face(ALL.ward_hero, t < K2.press ? 'smile' : t < 3.4 ? 'hide' : 'smile', t, 3); hero.draw(HS, { t }); tag.group.visible = u > .02; onCuff(hero, 'R', tag, cam);
+      const ES = H.standUp(R6, elder.G, V(.86, 0, 0), Math.PI, .45, seg(t, ...K2.rise), { step: .36 }), w = ss(seg(t, K2.reach, K2.press)) * (1 - ss(seg(t, K2.off, K2.off + .45))), lap = { chest: [.24, .02, -.42], kind: 'fist', palmB: [-1, 0, 0], poleB: [-.1, .9, -.5] }, up1 = ss(seg(t, .5, 1.5));
+      ES.hands = { L: mix(mix(lap, REST, up1), H.press(elder.G, 'L', spot, outN.clone().negate()), w), R: mix(lap, REST, up1) }; ES.lookAt = [-.3, 1.3, .3]; ES.E = face(ALL.ward_elder, t < 1.7 ? 'cross' : 'delight', t, 5); elder.draw(ES, { t }); window.CARROM = { t, figs, H, K2, spot }; } };
+}
 async function make(ctx) {
   const Q = ctx.Q, view = Q.get('view') || 'film', lift = Q.get('bad') === 'gap' ? .04 : 0; ctx.setRange(.05, 200);
   await (await import('./world/studio.js')).build(ctx, { size: 3, color: '#cdc4b8' }); ctx.setState('studio'); ctx.scene.background = new THREE.Color('#dfe3da');
+  if (Q.get('act') === 'more') return more(ctx);
   const add = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; ctx.scene.add(o); return o; }, wood = M.wood({ col: '#7a4a28', boards: 2, tile: .8, worn: .2, seed: 3 }), ply = M.matte('#e3bd84', .6), ink = M.matte('#241a1c', .7);
   add(M.G.boxUV(M.G.rbox(2 * (HALF + WOOD), .03, 2 * (HALF + WOOD), .004)), wood, 0, TOP - .016, 0); add(new THREE.BoxGeometry(2 * HALF, .004, 2 * HALF), ply, 0, TOP - .002, 0);
   for (const s of [-1, 1]) { add(M.G.boxUV(M.G.rbox(WOOD, FRAME, 2 * (HALF + WOOD), .006)), wood, s * (HALF + WOOD / 2), TOP + FRAME / 2, 0); add(M.G.boxUV(M.G.rbox(2 * HALF, FRAME, WOOD, .006)), wood, 0, TOP + FRAME / 2, s * (HALF + WOOD / 2)); }
@@ -32,7 +47,7 @@ async function make(ctx) {
   const strikerA = disc(SR, '#f7f2e2', 0, 0), strikerB = disc(SR, '#f7f2e2', 0, 0), coin1 = disc(CR, '#2a2226', 0, 0), coin2 = disc(CR, '#c8323a', 0, 0);
   for (const [x, z, c] of [[.02, .03, '#e8cf9a'], [-.05, .1, '#2a2226'], [.1, .14, '#e8cf9a'], [-.12, .2, '#e8cf9a'], [.16, .22, '#2a2226']]) disc(CR, c, x, z);
   for (const x of [-.8, .8]) add(new THREE.CylinderGeometry(.19, .17, .44, 28), M.matte('#6f8f9a', .7), x, .22, 0);
-  const mk = id => { const p = R6.make(ctx, ALL[id]); p.id = id; return p; }, hero = mk('ward_hero'), elder = mk('ward_elder'), nurse = mk('ward_nurse'), boy = mk('ward_boy'), mate = mk('ward_patient'), g = makeGlass(ctx); ctx.scene.add(g.group); g.group.userData.szGrip = 'handle';
+  const mk = id => { const p = R6.make(ctx, ALL[id]); p.id = id; return p; }, hero = mk('ward_hero'), elder = mk('ward_elder'), nurse = mk('ward_nurse'), boy = mk('ward_patient2'), mate = mk('ward_patient'), g = makeGlass(ctx); ctx.scene.add(g.group); g.group.userData.szGrip = 'handle';
   const face = (p, n, t, sd) => R6.expr({ ...exOf(p.def || ALL[p.id], n, R6.EX), blink: R6.blink(t, sd) }), up = v => v.clone().add(V(0, lift, 0)), mix = (a, b, u) => u <= 0 ? a : u >= 1 ? b : { mix: [a, b, u] };
   const back = (s, d) => on(s).addScaledVector(d, -SR), EAST = V(1, 0, 0), WEST = V(-1, 0, 0);
   // where the discs are

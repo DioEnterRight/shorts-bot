@@ -1,6 +1,6 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
 ward-hero python sz/ours/tools/cast_lib.py rough ward_hero; python sz/ours/tools/cast_round.py measure ward_hero --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_hero
 ward-elder python sz/ours/tools/cast_lib.py rough ward_elder; python sz/ours/tools/cast_round.py measure ward_elder --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_elder
-ward-patient python sz/ours/tools/cast_lib.py rough ward_patient; python sz/ours/tools/cast_round.py measure ward_patient --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_patient
-ward-boy python sz/ours/tools/cast_lib.py rough ward_boy; python sz/ours/tools/cast_round.py measure ward_boy --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_boy
 ward-nurse python sz/ours/tools/cast_lib.py rough ward_nurse; python sz/ours/tools/cast_round.py measure ward_nurse --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_nurse
+ward-patient python sz/ours/tools/cast_lib.py rough ward_patient; python sz/ours/tools/cast_round.py measure ward_patient --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_patient
+ward-patient2 python sz/ours/tools/cast_lib.py rough ward_patient2; python sz/ours/tools/cast_round.py measure ward_patient2 --prop br_handlamp; python sz/ours/tools/cast_lib.py mid ward_patient2

@@ -1,7 +1,7 @@
 // cast/ward_kit.js (Cons & Coins): what the people of the hospital ward share: the doctor's coat, the ward's pyjamas, and the four faces of the board game. No lettering, no emblem.
 import { OUT, TAU, SILV, SILVD, area, edge, button, patchPocket, pocketPen } from './in_kit.js';
 const PI = Math.PI;
-export const LINEN = { w: '#f6f5ef', wd: '#b4b8c9', wf: '#dfe2ec' };
+export const LINEN = { w: '#dfe9f5', wl: '#ffffff', wd: '#93a5c2', wf: '#c3d2e6' };   // washed with laundry blue: white powder must still show on it
 // an open white coat over the clothes that are painted already: gap = half its opening at the front (radians), hem = where it ends (0 the bottom of the body)
 export function coat(B, { gap = .5, hem = .085 } = {}) {
   const a = gap, b = TAU - gap, L = LINEN;
@@ -11,6 +11,21 @@ export function coat(B, { gap = .5, hem = .085 } = {}) {
   for (const sg of [-1, 1]) { patchPocket(B, sg * 1.18, .37, .26, .15, L.w, L.wd); B.poly([[sg * .2, .995], [sg * .62, .995], [sg * .84, .83], [sg * .62, .8], [sg * .68, .74], [sg * a, .56], [sg * .3, .84]], L.w, OUT, .01); }   // hip pockets, lapels
   for (const v of [.46, .32, .18]) button(B, a + .1, v, .013, '#ffffff', L.wd);
 }
+// the coat of a much smaller man: it ends above the belt, gapes over the belly and hangs on one button that pulls the cloth into folds
+export function smallCoat(B) {
+  const L = LINEN, hem = .27, gap = v => .2 + .62 * Math.pow(Math.abs(v - .6) / .33, 1.25), N = 26, V = i => hem + (.985 - hem) * i / N;   // half the opening at the height v: closed at the button (v .6), wide below and above
+  for (const sg of [-1, 1]) { const P = []; for (let i = 0; i <= N; i++) P.push([sg * gap(V(i)), V(i)]); P.push([sg * 1.3, .985]); for (let i = N; i >= 0; i -= 2) P.push([sg * 1.3, V(i)]); B.poly(P, L.w); }
+  area(B, 1.25, TAU - 1.25, hem, .985, L.w, 60); edge(B, .82, TAU - .82, () => hem, .014, OUT, 80);
+  for (const sg of [-1, 1]) { const E = []; for (let i = 0; i <= N; i++) E.push([sg * gap(V(i)), V(i)]); B.curve(E, .014, OUT);
+    for (const [p, v] of [[.62, .7], [.74, .6], [.62, .5]]) B.curve([[sg * .24, .6 + (v - .6) * .25], [sg * p * .7, .6 + (v - .6) * .7], [sg * p, v]], .009, L.wd);   // the folds that run from the button
+    B.poly([[sg * .3, .995], [sg * .74, .995], [sg * .92, .86], [sg * .72, .83], [sg * .78, .78], [sg * .46, .7]], L.w, OUT, .01); }
+  B.vline(PI, hem, .5, .009, L.wd); for (const sg of [-1, 1]) { B.curve([[PI + sg * .25, .93], [PI + sg * .1, .8], [PI + sg * .3, .66]], .009, L.wd); patchPocket(B, sg * 1.12, .47, .24, .12, L.w, L.wd); }
+  B.poly([[-.24, .625], [.24, .625], [.24, .575], [-.24, .575]], L.w, OUT, .008); button(B, 0, .6, .017, '#ffffff', L.wd);
+}
+// an open right hand in white powder, pressed on the cloth at (ph, v): k 0 none .. 1 whole
+export function handPrint(B, ph, v, k = 1) { if (k <= 0) return; B.spot(ph, v, c => { c.save(); c.globalAlpha *= Math.min(1, k); c.rotate(.18); c.lineCap = 'round';
+  for (const [w, col] of [[.036, 'rgba(120,146,184,.55)'], [.024, '#ffffff']]) { c.strokeStyle = c.fillStyle = col; const e = (w - .024) / 2; c.beginPath(); c.ellipse(0, -.005, .038 + e, .043 + e, 0, 0, TAU); c.fill(); for (const [x, y, x1, y1] of [[-.028, .03, -.042, .092], [-.01, .038, -.014, .112], [.01, .037, .014, .107], [.028, .028, .04, .085], [.034, -.014, .07, .014]]) { c.beginPath(); c.moveTo(x, y); c.lineTo(x1, y1); c.lineWidth = w; c.stroke(); } }
+  c.fillStyle = 'rgba(255,255,255,.75)'; for (const [x, y, r] of [[-.075, .05, .006], [.085, .06, .005], [-.06, -.05, .007], [.06, -.055, .005], [.02, .14, .005], [-.03, .135, .004]]) { c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); } c.restore(); }); }
 export function chestPocket(B, ph = .98, v = .7) { patchPocket(B, ph, v, .19, .12, LINEN.w, LINEN.wd); pocketPen(B, ph - .07, v - .02); pocketPen(B, ph + .06, v - .02, '#c8372f'); }
 // a stethoscope hung round the neck: both tubes down the front, one ends in the ear pieces, the other in the disc
 export function stethoscope(B, col = '#2f7f86') {
