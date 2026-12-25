@@ -5956,7 +5956,7 @@
    ],
    "size_m": [
     0.88,
-    0.0795,
+    0.0805,
     0.88
    ],
    "poly": 78632,
@@ -5964,15 +5964,270 @@
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/carrom_board/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/carrom_board.glb",
    "facts": "All India Carrom Federation page: playing square 73.5 to 74 cm, ply 8 mm or more, frame 6.35 to 7.6 cm wide and 1.9 to 2.54 cm above the ply, pockets 4.45 cm, coins 3.02 to 3.18 cm and 7 to 9 mm, striker 4.13 cm at most. [A] base lines 47 cm long at 10.15 cm, 3.18 cm circles, 26.7 cm arrows, 17 cm middle circle (from memory of the Laws; the PDF could not be read), the rose, the inlay.",
    "opens": [
-    "queen",
-    "striker",
-    "white 1..9",
-    "black 1..9"
+    {
+     "name": "queen",
+     "part": "queen",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.21500000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 1",
+     "part": "white 1",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.085
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 1",
+     "part": "black 1",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.08500000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 2",
+     "part": "white 2",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.085
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 2",
+     "part": "black 2",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.085
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 3",
+     "part": "white 3",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.08499999999999999
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 3",
+     "part": "black 3",
+     "kind": "push",
+     "motion": "lifted over",
+     "limits": {
+      "m": [
+       0,
+       0.08500000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 4",
+     "part": "white 4",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 4",
+     "part": "black 4",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 5",
+     "part": "black 5",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.10000000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 5",
+     "part": "white 5",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 6",
+     "part": "white 6",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 6",
+     "part": "black 6",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 7",
+     "part": "black 7",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 7",
+     "part": "white 7",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.09999999999999999
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 8",
+     "part": "white 8",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 8",
+     "part": "black 8",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.1
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "black 9",
+     "part": "black 9",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.10000000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "white 9",
+     "part": "white 9",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.10000000000000002
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    },
+    {
+     "name": "striker",
+     "part": "striker",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.18
+      ]
+     },
+     "source": "the Laws of Carrom: the pieces slide on the powdered board"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "ward",
     "at": [
@@ -5993,7 +6248,8 @@
       "t3.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "carrom_powder",
@@ -6070,22 +6326,22 @@
    "replaces": [],
    "grips": [],
    "target_m": [
-    6.48,
-    3.3,
-    5.68
+    8.58,
+    3.594,
+    6.54
    ],
    "size_m": [
-    6.48,
-    3.3,
-    5.68
+    8.58,
+    3.594,
+    6.54
    ],
-   "poly": 67700,
-   "triangles": 67700,
+   "poly": 79292,
+   "triangles": 79292,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
    "glb": null,
-   "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards.",
+   "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
    "opens": [
     "window 1 leaf left",
     "window 1 leaf right",
@@ -6097,7 +6353,28 @@
     "switch 2",
     "switch 3"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+   "film": {
+    "set": "meadow",
+    "at": [
+     300,
+     0,
+     70
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "office_room",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_bed",
@@ -6151,7 +6428,28 @@
     "chart board",
     "castors"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+   "film": {
+    "set": "ward",
+    "at": [
+     -1.95,
+     0,
+     -0.35
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "office_desk",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_bin",
@@ -6491,11 +6789,11 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_stool/",
    "glb": null,
-   "triangles": 18196,
+   "triangles": 24644,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 18196,
+   "poly": 24644,
    "size_m": [
     0.354,
     0.45,
@@ -6505,7 +6803,28 @@
     "seat",
     "seat height"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.1,
+     0,
+     -0.3
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "office_chair",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_table",

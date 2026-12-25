@@ -1,0 +1,45 @@
+{
+ "id": "carrom_board",
+ "module_sha": "14f2c37ef3beb273",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "14f2c37ef3beb273",
+  "sight": "8786",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a tournament carrom board for India. It has a rosewood-veneer frame with brass inlay lines and brass corner pins, and mitred, rounded corners. The playing square is pale maple ply. It has the base lines with red end circles, the corner arrows with the curved arcs, the centre circle with the rose, and 19 coins (9 white, 9 black, 1 red) in the standard hexagon. The striker has a printed star and is a little larger than the coins. Nothing here belongs to another type, era or region. There are no legs and no electronics, which is right for a board played on a table.",
+   "2": "No part floats or clips through another. The corner mitre is clean. The pockets are real open design features. They are dark holes in the corner with a clean edge, and one has a mesh net, as on a real board. I found no missing face, tear or seam. The dark strip along the inside of the far frame in t2.00 is shadow on the frame's inner face. It is not a hole. A few coins sit close to the corner pockets in t2.00 and t3.00, but they rest on the ply and none hangs over a hole.",
+   "3": "The 0.88 m outer size with a roughly 0.74 m playing square matches the facts. No figure stands beside it, so I could only judge the size from the proportions. The 0.08 m height looks a little chunky next to the frame top in t3.00, because real boards are about 4-5 cm thick. That is a taste note, not a fault. The striker is about 1.3x the coin size, as the facts say.",
+   "4": "Yes. It has bevelled and rounded edges that catch the light, convincing PBR wood grain, a brass inlay with soft highlights, readable markings, and coins with a rim and a bevel. It sits well beside the look_pack's warm, soft-lit, clean 3D (train_sand). The warm light and the green wall behind match that world.",
+   "5": "PACK is only an empty sky-and-grass gradient. There is no model to compare against, so I can't judge against it. Ours looks well made, with nothing clearly worse: its shapes, bevels, materials and the inlay detail are all strong."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The side skirt looks tall at 8 cm. A real board is about 4-5 cm thick overall.",
+    "fix": "Optional: lower the body height to about 0.05 m, keeping the frame 1.9-2.54 cm above the ply."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00, t3.00",
+    "what": "Coins lie right beside the corner pockets. This is plausible for a game in progress.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}
