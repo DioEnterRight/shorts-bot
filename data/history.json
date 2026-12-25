@@ -10296,6 +10296,32 @@
       "yt_video_id": "l1SfFVQsk58",
       "yt_state": "posted",
       "published_at": "2026-12-25T12:37+05:30"
+    },
+    {
+      "id": "20261225-125533-en-why-the-dime-is-smaller-than",
+      "title": "Why Your Dime Is Smaller Than Your Nickel",
+      "topic": "Why the dime is smaller than the nickel",
+      "canonical_en": "Why is the US dime smaller than the nickel even though it is worth more?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "paradox",
+      "hook_line": "The ten-cent coin is smaller than the five-cent coin.",
+      "duration": 58.59,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "paradox_fact",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261225-125533-en-why-the-dime-is-smaller-than",
+      "status": "queued",
+      "created": "2026-12-25T16:02+05:30"
     }
   ],
   "version": 2,
