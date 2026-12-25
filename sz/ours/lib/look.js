@@ -19,10 +19,10 @@ import * as L from '../core/layout.js';
 
 // ── our own light states (never over a state of the same name), after Dio's Hindi reference video: blue-violet evening, pink horizon, warm lamps ──
 const N3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
-const VIOLET = { aoRad: .9, aoStr: .8, bloom: .85, rays: 0, fogH: .02, fogY: 0, fogMax: .5, sat: 1.38, contrast: .8, sharp: .5, expo: 1.28, split: 1, vig: .22, cs: 0, shTint: [.80, .76, 1.24], hiTint: [1.12, .95, .90] };
+const VIOLET = { aoRad: .9, aoStr: .8, bloom: .85, rays: 0, fogH: .02, fogY: 0, fogMax: .34, sat: 1.16, contrast: .74, sharp: .5, expo: 1.5, split: 1, vig: .22, cs: 0, shTint: [.84, .90, 1.20], hiTint: [1.10, .99, .88] };
 const OWN = {
-  town_violet: { sun: N3(-.9, .30, .22), col: [1.0, .60, .64], I: 3.0, env: .85, fog: ['#8a68b8', .0052, '#ff8fa8'], night: .8, lamps: 1, sky: ['#2c2a7c', '#f08aa6', '#3a2f52'], clouds: .4, post: VIOLET, shadow: { half: 45, cx: 0, cz: 0, near: 10, far: 220, bias: -.0003, normalBias: .03 },
-    puppet: { key: [1.0, .88, .86], amb: [.66, .62, 1.0] }, skyPreset: 'city_evening', hemi: ['#8f86ff', '#ff9a86', 1.0], label: 'violet evening: pink horizon, blue-violet shadows, warm lamps' },
+  town_violet: { sun: N3(-.9, .30, .22), col: [1.0, .76, .56], I: 3.4, env: .9, fog: ['#7f86c4', .0030, '#f0a8a8'], night: .8, lamps: 1, sky: ['#2c2a7c', '#f08aa6', '#3a2f52'], clouds: .4, post: VIOLET, shadow: { half: 45, cx: 0, cz: 0, near: 10, far: 220, bias: -.0003, normalBias: .03 },
+    puppet: { key: [1.0, .88, .86], amb: [.66, .62, 1.0] }, skyPreset: 'city_evening', hemi: ['#a9b6ff', '#c9a08c', 1.5], label: 'violet evening: pink horizon, blue-violet shadows, warm lamps' },
 };
 for (const k in OWN) if (!L.STATES[k]) L.STATES[k] = OWN[k];
 

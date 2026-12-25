@@ -506,7 +506,7 @@
    "p": {
     "near": {
      "kind": "post",
-     "side": 1
+     "side": -1
     },
     "keys": [
      [
