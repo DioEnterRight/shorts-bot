@@ -199,7 +199,7 @@ def grips(cid: str, prop: str, dst: Path) -> bool:
         f = dst / "grips" / Path(g["file"]).name
         shutil.copy2(g["file"], f)
         rows.append({**g, "file": f.relative_to(ROOT).as_posix()})
-    module = own_prop(prop)
+    module = OURS / "props" / f"{prop}.js"
     module = module if module.exists() else CAST / "in_props.js"
     (dst / "grips.json").write_text(json.dumps({"who": cid, "prop": prop, "prop_module": module.relative_to(ROOT).as_posix(), "prop_sha": hashlib.sha256(module.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:16],
                                                 "stagecheck_pass": ok, "stagecheck": [ln for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note"))], "grips": rows}, indent=1) + "\n", encoding="utf-8")
