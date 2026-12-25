@@ -127,7 +127,7 @@ def spoke(x, th, node, sx):
     us = np.linspace(0, 1, n)
 
     def at(u):
-        rad = .040 + (.213 - .040) * u
+        rad = .040 + (.222 - .040) * u   # both ends sunk in metal: the cap at the rim lies slanted, so it must end well inside it
         a = th + .42 * math.sin(math.pi * u) + .10 * u
         return np.array([rad * math.cos(a), rad * math.sin(a)])
     bm = bmesh.new()
@@ -202,8 +202,8 @@ for sx in (-1, 1):
     stripe(arc(x - sx * .0126, .2172, 0, 2 * math.pi * 63 / 64, 64), W, .0012, closed=True)
     for i in range(6):
         spoke(x, i * math.pi / 3 + .2, W, sx)
-    turned([(0, -.022), (.034, -.022), (.040, -.018), (.048, -.013), (.057, -.0095), (.058, -.004), (.058, .004), (.057, .0095), (.050, .012), (.047, .0165), (.040, .0150), (.032, .020), (.030, .026), (.022, .028), (0, .028)], (x, AY, 0), W, RED, "X", 40, flip=sx)
-    stripe(arc(x + sx * .0122, .0525, 0, 2 * math.pi * 31 / 32, 32), W, .0011, closed=True)
+    turned([(0, -.022), (.034, -.022), (.040, -.018), (.048, -.0135), (.0575, -.0124), (.060, -.0085), (.060, .0085), (.0575, .0124), (.050, .0126), (.047, .0165), (.040, .0150), (.032, .020), (.030, .026), (.022, .028), (0, .028)], (x, AY, 0), W, RED, "X", 40, flip=sx)
+    stripe(arc(x + sx * .0128, .0525, 0, 2 * math.pi * 31 / 32, 32), W, .0011, closed=True)
     turned([(0, .027), (.019, .027), (.020, .030), (.016, .032), (0, .032)], (x, AY, 0), W, "brass", "X", 24, flip=sx)
     S.cyl(.0125, .011, (x + sx * .0365, AY, 0), W, "brass", "X", 6, .0012)
     turned([(0, .040), (.0075, .041), (.0070, .045), (.0040, .048), (0, .049)], (x, AY, 0), W, "brass", "X", 16, flip=sx)
@@ -258,7 +258,7 @@ with S.part(name="pedestal", longest=.07):
     loft(PED)
     for sx in (-1, 1):   # the flowing ribs down both flanks
         for sz in (-1, 1):
-            S.tube([(sx * (a - r * .34), y, sz * (b - r * .34)) for y, a, b, r in PED[:-1]], [.0030, .0062, .0058, .0050, .0042, .0042, .0046, .0058, .0062], "", RED, seg=6, res=3)
+            S.tube([(sx * (a - r * .34), y, sz * (b - r * .34)) for y, a, b, r in [(.117, .094, .100, .032), *PED[1:]]], [.0062, .0064, .0058, .0050, .0042, .0042, .0046, .0056, .0046, .0014], "", RED, seg=6, res=3)
 for sx in (-1, 1):
     stripe([(sx * max(.006, a - r), y, b + .0004) for y, a, b, r in PED[2:8]], "", .0010, res=4)
 with S.part(name="medallion"):

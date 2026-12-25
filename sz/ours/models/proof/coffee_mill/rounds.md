@@ -31,8 +31,7 @@ Silhouette: two big open wheels, the brass hopper between them, the waisted pede
 5. Sheet run 3 (51789636644): OPENCHECK pass, WALKCHECK pass, 4 of 4 parts.
    Triangles 53,780, pack 2.33 MB: over the brief's "about 45,000 and 2 MB", spent on the round wheels, spokes and beans.
 
-Pedestal ribs: in the last drawer close-up (t3) they run down into the foot; one ends in a small sharp tip on the ledge.
+6. Own faults closed (local checks and stills, no GitHub run): spoke ends run on to radius .222, hub flange thicker; flank ribs rooted under the ledge, tapered out under the drum; dims = measured box. OPENCHECK pass, WALKCHECK pass 4 of 4. Triangles 53,924, pack 2.34 MB. The ribs meet the ledge at a slant and show a sharp corner there.
 
 ## Still below the register
-Spoke ends: each spoke stops 8 mm short of being buried in the rim, so a small flat stub shows inside it (clear in t3). Cause: the curve meets the rim at 56 degrees. Fix not made: end radius .213 -> .222 in spoke() of coffee_mill.py.
 The lid's underside is one broad dome with a few odd streaks. The red is flat and streaky in full sun, wear shows little on it. The gilt lines on the foot and pedestal are faint. In the three-quarter view the two wheels cross and read busy. The beans' crease hardly shows.
