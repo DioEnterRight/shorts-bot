@@ -1,0 +1,43 @@
+{
+ "id": "ward_hero",
+ "stage": "final",
+ "round": 1,
+ "sha": "985f8c83c7dc2774",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7ae8e92af0eedd13",
+  "sight": "6869",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up well against the pack character. The line weight, outline, flat colour with soft gradient, and the pocket-flap and collar detail all match. The curly hair with its tan highlight curls, the moustache, the wide eyes, the red check shirt and the belt buckle give more charm than the plainer pack figures. Slightly weaker: (a) the coat is pale blue-grey and flat, so it has less texture than the pack's vest dots or knit, and the straining-button gape lines are very faint; (b) in the scene frames the coat covers almost all of the red check shirt, so only a sliver at the collar shows; (c) the legs are as thin as the pack's, but under such a big body they read a little spindly. All three are taste, not faults.",
+   "2": "Yes. At phone size the dark curly hair, brown face and thick moustache read at once. So do the big round eyes and the pale blue coat with its pocket flap. In the scene frames the check shirt barely shows, but the figure still reads as a big man in a too-small coat.",
+   "3": "I found none that block. In the mid-step frame (middle) only the swinging leg and the shoes are soft, which is allowed. The outline is closed all round, and the hair, coat and cuff overlaps are clean. In the first and third scene frames the can overlaps the trousers and one shoe, which is a normal depth overlap. The hand sits on the can handle with no visible gap or clip. The grip list is empty, so there are no crops to rate."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The one straining button is not visible from the 3/4 view, and the coat nearly hides the red check shirt, so two of the cast traits show only in the turnaround.",
+    "fix": "Optional: when the film frames him, favour a more frontal angle on the button beat."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround front",
+    "what": "The facts say the coat ends above the belt. It ends at the belt line, with the shirt showing only in the gap between the coat fronts.",
+    "fix": "Optional: raise the coat hem a few cm."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}
