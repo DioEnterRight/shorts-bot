@@ -1,11 +1,14 @@
 {
  "who": "cricket_batter",
  "prop": "cricket_bat",
- "stagecheck_pass": true,
+ "stagecheck_pass": false,
  "stagecheck": [
-  "STAGECHECK: pass (no findings)"
+  "FAIL pop           4.73 s  hit burst: object appears in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
+  "FAIL self-moving   4.77 s  hit burst: moves 0.9 m/s with no hand on it (nearest hand 0.16 m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason (4.77\u20134.80 s)",
+  "FAIL pop            4.8 s  hit burst: object vanishes in the frame: it must come in (walk in, be carried in, come out of a door or a container that is open) or go out of the frame first",
+  "STAGECHECK: FAIL (pop 2, self-moving 1)"
  ],
- "sha": "d7ecc943d7a1eef5",
+ "sha": "51698da837d11cec",
  "grips": [
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g00.jpg",
@@ -53,14 +56,14 @@
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g06.jpg",
    "t": 4.83,
    "prop": "cricket bat",
-   "moment": "follow-through",
+   "moment": "just after the contact",
    "hands": "cricket_batter both hands"
   },
   {
    "file": "sz/ours/cast/proof/props/cricket_bat/grips/g07.jpg",
    "t": 5.33,
    "prop": "cricket bat",
-   "moment": "just after the contact",
+   "moment": "follow-through",
    "hands": "cricket_batter both hands"
   }
  ]

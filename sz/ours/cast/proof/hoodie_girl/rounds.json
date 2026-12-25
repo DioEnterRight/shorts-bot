@@ -31,6 +31,19 @@
    "judge": "claude",
    "sha": "c8302d0d41003cf6",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The hood lying on her back is drawn through the hoodie front. A lighter hood-shaped polygon with an outline shows on the upper-left torso and shoulder, so the torso looks see-through.",
+    "finding: The back of the head shows a web or diamond line pattern and a pale rim around the skull, which reads as a mesh artifact."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "c8302d0d41003cf6",
+   "director_round": 1
   }
  ]
 }

@@ -21,3 +21,5 @@ She stays in `CAST_OPEN`, no film uses her. What is left: let the braid start be
 Two braids instead of one, a parting in the middle: whichever way she turns, one hangs in sight.
 26 December, second try, judge r1 (fix): the braids started on the cheek and as lumps beside the head: they are painted under the head now and come out from behind the jaw. The white shoe showed its open top while it
 rolls off: teal shoes, whose inside is no pale ring.
+26 December, second try, judge r2 (final, fix): the hood on her back reached so far round her sides that a lighter patch showed in the three-quarter view: it is narrower now. The back of the head: no strand
+lines and no cream rim any more, solid hair with a short parting. Rough and mid are judged again, because her file changed.

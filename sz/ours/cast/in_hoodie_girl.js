@@ -8,7 +8,7 @@ const HP = Math.PI / 2, PI = Math.PI;
 const at = (B, lat, dep, v) => [B.bx(v) + B.W * (lat * B.X(HP) + dep * B.X(0)), v * B.L + B.W * (lat * B.Yb(HP) + dep * B.Yb(0)) * .9];
 // the hood lying flat on her back: a folded pouch that hangs from the collar, painted on the body like the costume, so it turns with her and stays inside her outline
 function hood(B) {
-  const w = .98, N = 24, line = (f, k, lw, col) => { const P = []; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; P.push([PI + w * k * u, f(u)]); } B.curve(P, lw, col); };
+  const w = .7, N = 24, line = (f, k, lw, col) => { const P = []; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; P.push([PI + w * k * u, f(u)]); } B.curve(P, lw, col); };
   const low = u => .84 - .2 * Math.sqrt(Math.max(0, 1 - u * u)), P = []; for (let i = 0; i <= N; i++) { const u = -1 + 2 * i / N; P.push([PI + w * u, low(u)]); } for (let i = N; i >= 0; i--) P.push([PI + w * (-1 + 2 * i / N), .995]);
   B.poly(P, C.ml, OUT, .015);
   line(u => .915 - .05 * (1 - u * u), .97, .026, C.mi); line(u => .94 - .05 * (1 - u * u), .97, .01, C.md);   // the mouth, closed: a dark fold under a rolled rim
@@ -59,12 +59,11 @@ function bottle(q) {
   q.beginPath(); q.moveTo(-.046, .04); q.lineTo(.046, .04); q.moveTo(-.046, -.07); q.lineTo(.046, -.07); q.lineWidth = .006; q.strokeStyle = '#8d96a2'; q.stroke();
   q.beginPath(); q.roundRect(-.028, .09, .056, .042, .008); q.fillStyle = '#2b2a33'; q.fill(); q.lineWidth = .011; q.strokeStyle = OUT; q.stroke();
 }
-// the back of her head: a centre parting and the hair drawn across to the braid on her left
+// the back of her head: solid hair with a short centre parting
 function backHead(Hd) {
   Hd.frame(c => { c.globalAlpha = Hd.back; c.beginPath(); c.moveTo(-1.2, 1.3); c.lineTo(1.2, 1.3); c.lineTo(1.2, -.34); c.bezierCurveTo(.88, -.66, .42, -.83, 0, -.83); c.bezierCurveTo(-.42, -.83, -.88, -.62, -1.2, -.3); c.closePath(); c.fillStyle = C.h; c.fill(); c.lineCap = 'round'; c.lineWidth = .045; c.strokeStyle = OUT; c.stroke();
-    // from the parting in the middle the strands run to both sides, to the start of each braid
-    for (const sg of [-1, 1]) for (const [x0, y0, cx, cy] of [[.1, .84, .5, .66], [.08, .5, .46, .34], [.06, .14, .42, .02], [.06, -.24, .4, -.24], [.08, -.58, .44, -.46]]) { c.beginPath(); c.moveTo(sg * x0, y0); c.quadraticCurveTo(sg * cx, cy, sg * .86, -.2); c.lineWidth = .032; c.strokeStyle = C.hd; c.stroke(); }
-    c.beginPath(); c.moveTo(.0, 1.0); c.quadraticCurveTo(.02, .3, .0, -.66); c.lineWidth = .05; c.strokeStyle = TONE.brown.skin; c.stroke(); c.globalAlpha = 1; });
+    c.beginPath(); c.moveTo(.0, 1.0); c.quadraticCurveTo(.015, .8, .0, .52); c.lineWidth = .035; c.strokeStyle = TONE.brown.skin; c.stroke();   // a short centre parting and one soft light, no strands: lines across a ball read as a net
+    c.beginPath(); c.moveTo(-.62, .42); c.quadraticCurveTo(-.5, .68, -.26, .78); c.lineWidth = .05; c.strokeStyle = C.hl; c.stroke(); c.globalAlpha = 1; });
 }
 // hair drawn back from a side parting into the braid; a few loose wisps at the forehead
 const TOP = c => { c.beginPath(); c.moveTo(-1.05, -.3); c.bezierCurveTo(-1.26, .72, -.64, 1.2, .06, 1.2); c.bezierCurveTo(.74, 1.2, 1.26, .72, 1.06, -.3); c.lineTo(.93, -.04); c.bezierCurveTo(.9, .36, .66, .62, .34, .72); c.quadraticCurveTo(.06, .8, -.3, .94); c.quadraticCurveTo(-.34, .74, -.56, .66); c.quadraticCurveTo(-.9, .46, -.92, .02); c.closePath(); };
@@ -75,6 +74,7 @@ const def = {
   hairTop(Hd) {
     if (Hd.back < .6) blob(Hd, TOP, C.h, [[-.32, .98, -.9, .2], [-.2, 1.06, .5, .98], [.3, .9, .96, .22]], C.hl);
     ears(Hd, stud, -.4);
+    if (Hd.back > .5) { Hd.frame(c => { c.beginPath(); c.arc(0, 0, .93, -.3, PI + .3); c.lineWidth = .16; c.strokeStyle = C.h; c.stroke(); }); Hd.ball(); Hd.c.lineWidth = Hd.wOut * 1.1; Hd.c.strokeStyle = OUT; Hd.c.stroke(); }   // the rig's cream rim lies on skin, not on hair
     if (Hd.back > .6) for (const sg of [-1, 1]) Hd.frame(c => { c.save(); c.translate(sg * 1.01, -.2); c.beginPath(); c.ellipse(sg * .03, 0, .12, .18, 0, 0, 7); c.fillStyle = TONE.brown.skin; c.fill(); c.lineWidth = .07; c.strokeStyle = OUT; c.stroke(); c.translate(sg * .04, -.2); stud(c); c.restore(); });
   },
   hairBack(Hd) {   // over the hoodie and under the head: a braid comes out from behind the ear and the jaw, never over the face

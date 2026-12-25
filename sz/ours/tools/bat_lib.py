@@ -86,6 +86,12 @@ def staged(q: str, tag: str) -> dict:
     return {"ok": rc == 0 and "STAGECHECK: pass" in log, "lines": [ln[:300] for ln in log.splitlines() if ln.startswith(("FAIL", "STAGECHECK", "note", "Page"))]}
 
 
+def fists_in_sight() -> dict:
+    """No handle in front of the fingers, seen from the film's camera (tests/bat_fixture/sight.mjs, no render)."""
+    _, out = cast_lib.run("node", "../ours/tests/bat_fixture/sight.mjs", f"episodes/{SLUG}")
+    return json.loads(out.strip().splitlines()[-1])
+
+
 def ball_in_front(*extra: str) -> dict:
     """The ball never inside or behind the blade, and no jump of the swing at the hit (tests/bat_fixture/ball.mjs, no render)."""
     _, out = cast_lib.run("node", "../ours/tests/bat_fixture/ball.mjs", f"episodes/{SLUG}", *extra)
@@ -101,14 +107,15 @@ def check() -> int:
     plants = {"gap": measure("act=drive&bad=gap", t, 2, "plant_gap"), "swap": measure("act=drive&bad=swap", t, 2, "plant_swap")}
     res["planted"] = {"gap": {"caught": not plants["gap"]["ok"], "lines": plants["gap"]["lines"]}, "swap": {"caught": bool(order(plants["swap"]["grips"])), "lines": order(plants["swap"]["grips"])}}
     res["ball"], slow = ball_in_front(), ball_in_front("--plant")
+    res["sight"] = fists_in_sight()
     res["planted"]["slow ball"] = {"caught": not slow["ok"], "lines": slow["lines"]}
-    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and res["ball"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
+    ok = res["stagecheck"]["ok"] and res["hands"]["ok"] and res["carry"]["ok"] and res["whole"]["ok"] and res["ball"]["ok"] and res["sight"]["ok"] and not res["order"] and all(p["caught"] for p in res["planted"].values())
     res["ok"] = ok
     res["whole"] = {**{k: max(g[k] for g in res["whole"]["grips"]) for k in ("gap_mm", "axis_deg", "wrist_deg", "poke")}, "ok": res["whole"]["ok"], "lines": [x for x in res["whole"]["lines"] if not x.startswith("ok")], "grips": len(res["whole"]["grips"])}
     PROOF.mkdir(parents=True, exist_ok=True)
     (PROOF / "bat_check.json").write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
     print(f"whole drive: {'ok' if res['whole']['ok'] else 'FAIL'}", *[x for x in res["whole"]["lines"] if not x.startswith("ok")], sep="\n  ")
-    for part in ("stagecheck", "hands", "carry", "ball"):
+    for part in ("stagecheck", "hands", "carry", "ball", "sight"):
         print(f"{part}: {'ok' if res[part]['ok'] else 'FAIL'}", *res[part]["lines"], sep="\n  ")
     print("order:", res["order"] or "left above right at every moment")
     for k, p in res["planted"].items():
