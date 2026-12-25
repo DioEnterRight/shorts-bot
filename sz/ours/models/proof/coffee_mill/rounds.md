@@ -35,3 +35,4 @@ Silhouette: two big open wheels, the brass hopper between them, the waisted pede
 
 ## Still below the register
 The lid's underside is one broad dome with a few odd streaks. The red is flat and streaky in full sun, wear shows little on it. The gilt lines on the foot and pedestal are faint. In the three-quarter view the two wheels cross and read busy. The beans' crease hardly shows.
+7. 25 and 26 December: 53,924 down to 45,244 triangles (budget about 45,000), pack 2.03 MB. The check then found the lid's rim inside its hinge knuckles (.4 mm, hidden before by the coarser sample): hinge axis 2 mm further back. opencheck and walkcheck pass.
