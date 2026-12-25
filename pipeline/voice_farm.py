@@ -12,7 +12,7 @@ THREATS (the repo, its logs, releases, caches and artifacts are public):
 - spoken lines are clean voice material: AES-256 (openssl, PBKDF2, key VOICE_PART_KEY = a long random string) between machines;
   a private voice without a key is refused. The render farm bundle leaves the voice track out (farm.py, VOICE_PRIVATE).
 - encryption hides, it does not sign: only someone with write access to the repo could swap a part.
-- third-party code (pip packages, audio.cpp) runs next to the voice pack: versions pinned, secrets taken out of the
+- third-party code (pip packages, audio.cpp) runs next to the voice pack: main packages and audio.cpp pinned, secrets taken out of the
   environment first, no GitHub token in that step. A hostile package could still read the pack on that runner.
 - the finished film carries the voice mixed with music and sound, and is public by design.
 
@@ -31,6 +31,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import traceback
 import zipfile
 from pathlib import Path
 from urllib.parse import quote
@@ -93,16 +94,6 @@ def share(lines, machines):
 # ------------------------------------------------------------------ one machine
 
 
-def _mask(*values):
-    """GitHub hides these in every later log line of the job (the command itself is not shown)"""
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        return
-    for value in values:
-        for line in str(value).splitlines():
-            if len(line.strip()) >= 4:
-                print(f"::add-mask::{line.strip()}", flush=True)
-
-
 def _download(url, dest, sha=None, headers=None, auth=None):
     """url -> dest. No message here ever holds the url or the headers (private addresses pass through)."""
     import requests
@@ -147,7 +138,6 @@ def _fetch_hf(kind, where, names, dest):
     repo, _, rev = where.partition("@")
     base = "https://huggingface.co/" + ("datasets/" if kind == "hfd" else "")
     token = os.environ.get("VOICE_HF_TOKEN", "").strip()
-    _mask(repo, rev, token)
     for name in names:
         _download(f"{base}{repo}/resolve/{quote(rev or 'main', safe='')}/{name}", dest / name,
                   headers={"Authorization": f"Bearer {token}"} if token else {})
@@ -155,7 +145,6 @@ def _fetch_hf(kind, where, names, dest):
 
 def _fetch_kaggle(where, names, dest):
     user, key, token = (os.environ.get(n, "").strip() for n in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN"))
-    _mask(where, *where.split("/"), user, key, token)
     if key.startswith("{") or not (token or (user and key)):
         raise VoiceError("voice pack: Kaggle needs KAGGLE_API_TOKEN, or KAGGLE_USERNAME and KAGGLE_KEY")
     packed = _download(f"https://www.kaggle.com/api/v1/datasets/download/{where}", dest / "dataset.zip",
@@ -181,7 +170,6 @@ def voice_pack(lang, dest):
         if lang == "hi":
             pack.update(sample=_download(TEST_SAMPLE, dest / "hi_sample.wav"), transcript=TEST_SAID)
         return pack
-    _mask(source)
     kind, _, where = source.partition(":")
     if kind not in ("hf", "hfd", "kaggle") or not re.fullmatch(r"[\w.-]+/[\w.-]+(@[\w./-]+)?", where):
         raise VoiceError("voice pack: VOICE_PACK_SOURCE is not hf:owner/repo, hfd:owner/repo or kaggle:owner/dataset")
@@ -195,7 +183,6 @@ def voice_pack(lang, dest):
             said = " ".join((dest / "hi_transcript.txt").read_text(encoding="utf-8-sig").split())
             if not said:
                 raise VoiceError("voice pack: the transcript is empty")
-            _mask(said)
             pack.update(sample=dest / "hi_sample.wav", transcript=said, lora=dest)
         else:
             pack["speaker"] = dest / "en_speaker.pt"
@@ -229,11 +216,13 @@ def _speak_hi(pack, texts, settings, work):
     clean = {k: v for k, v in os.environ.items() if k not in SECRETS}
     # not common.run (it logs the arguments, the transcript is one) and its output is never shown
     try:
-        code = subprocess.run(cmd, cwd=cli.parent, env=clean, capture_output=True, timeout=1500, check=False).returncode
+        res = subprocess.run(cmd, cwd=cli.parent, env=clean, capture_output=True, text=True, errors="replace", timeout=1500, check=False)
     except Exception:  # noqa: BLE001 - its text would hold the command
         raise VoiceError("audio.cpp did not finish") from None
-    if code:
-        raise VoiceError(f"audio.cpp ended with code {int(code)}")
+    if res.returncode:
+        if not pack["private"]:  # the public test voice only: its output may quote the transcript
+            print((str(res.stdout) + str(res.stderr))[-3000:], flush=True)
+        raise VoiceError(f"audio.cpp ended with code {int(res.returncode)}")
     return {i: out / f"line_{n}.wav" for n, i in enumerate(order, 1)}  # audio.cpp names them by line of the text file
 
 
@@ -292,7 +281,6 @@ def say(job_path, part, out_dir):
     settings = load_config()["voice"]["farm"]
     texts = {int(i): " ".join(job["lines"][i].split()) for i in job["parts"][part]}
     key = os.environ.get("VOICE_PART_KEY", "").strip()
-    _mask(key)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="voice-", dir=os.environ.get("RUNNER_TEMP") or None))  # outside every cached path
@@ -375,6 +363,7 @@ def _round(tag, rnd, waiting, parts, key, work, timeout):
                 except Exception as e:  # noqa: BLE001 - a broken download or part is spoken again
                     log(f"voice farm: part {k} unusable ({type(e).__name__}: {str(e)[:200]})", "WARN")
                     bad.append(k)
+                    run(["gh", "release", "delete-asset", tag, name, "--yes"], check=False)
                 waiting.remove(k)
             elif f"part_{k}.r{rnd}.failed" in have:
                 log(f"voice farm: part {k} failed on its machine", "WARN")
@@ -507,6 +496,8 @@ def main():
             try_run(a.lang)
     except BaseException as e:  # noqa: BLE001 - no traceback: it could quote a private path, address or text
         log(f"voice farm: {e if isinstance(e, VoiceError) else type(e).__name__}", "ERROR")
+        if not os.environ.get("VOICE_PACK_SOURCE", "").strip():  # public voice only: nothing private to quote
+            traceback.print_exc()
         sys.exit(1)
 
 

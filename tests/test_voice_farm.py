@@ -44,8 +44,8 @@ def _fake_speak(pack, texts, settings, work):
 class FakeGitHub:
     """gh release create/upload/download/delete + workflow run: the dispatched parts are spoken at once"""
 
-    def __init__(self, tmp, broken=()):
-        self.tmp, self.broken = tmp, set(broken)  # {(part, round)} that fail
+    def __init__(self, tmp, broken=(), garbage=()):
+        self.tmp, self.broken, self.garbage = tmp, set(broken), set(garbage)  # {(part, round)} that fail / arrive damaged
         self.release, self.dispatched, self.deleted, self.seen = None, [], 0, []
 
     def __call__(self, cmd, **kw):
@@ -76,13 +76,17 @@ class FakeGitHub:
                     (self.release / f"part_{k}.r{rnd}.failed").write_text("failed")
                 else:
                     voice_farm.say(self.release / "job.json", k, self.release)
+                    if (k, rnd) in self.garbage:
+                        (self.release / f"part_{k}.tgz.enc").write_bytes(b"not a part")
+        elif cmd[1:3] == ["release", "delete-asset"]:
+            (self.release / cmd[4]).unlink()
         return R
 
 
 @pytest.fixture
 def github(tmp_path, monkeypatch):
-    def make(broken=(), key=KEY):
-        gh = FakeGitHub(tmp_path, broken)
+    def make(broken=(), key=KEY, garbage=()):
+        gh = FakeGitHub(tmp_path, broken, garbage)
         monkeypatch.setattr(voice_farm, "run", gh)
         monkeypatch.setattr(farm, "run", gh)
         monkeypatch.setattr(farm, "POLL_SECONDS", 0)
@@ -148,6 +152,12 @@ def test_a_failed_part_is_spoken_once_more(github, tmp_path):
     gh = github(broken={(1, 1)})
     *_, engine = voice_farm.synthesize(_cfg(), SCRIPT, {"code": "en"}, tmp_path)
     assert engine == "chatterbox" and gh.dispatched == [(1, [0, 1, 2]), (2, [1])] and gh.deleted == 1
+
+
+def test_a_damaged_part_is_spoken_once_more(github, tmp_path):
+    gh = github(garbage={(2, 1)})
+    voice_farm.synthesize(_cfg(), SCRIPT, {"code": "en"}, tmp_path)
+    assert gh.dispatched == [(1, [0, 1, 2]), (2, [2])]
 
 
 @pytest.mark.parametrize("case", ["twice", "no key", "public only"])
@@ -245,11 +255,6 @@ def _private(monkeypatch, status=200, source=SOURCE):
     return store
 
 
-def _public_lines(text):
-    """what a log reader sees: the mask commands are swallowed by the runner"""
-    return "\n".join(x for x in text.splitlines() if not x.startswith("::add-mask::"))
-
-
 def test_private_pack_is_fetched_and_never_shown(monkeypatch, tmp_path, capsys):
     store = _private(monkeypatch)
     pack = voice_farm.voice_pack("hi", tmp_path / "p")
@@ -257,8 +262,7 @@ def test_private_pack_is_fetched_and_never_shown(monkeypatch, tmp_path, capsys):
     assert [u.rsplit("/", 1)[1] for u, _, _ in store.urls] == list(voice_farm.PACK_FILES["hi"])
     assert all(h == {"Authorization": "Bearer hf_secret_token_value"} for _, h, _ in store.urls)
     out = capsys.readouterr().out
-    assert f"::add-mask::{SAID}" in out
-    assert not any(s in _public_lines(out) for s in (SAID, "someone-private", "hidden-voice", "hf_secret"))
+    assert not any(s in out for s in (SAID, "someone-private", "hidden-voice", "hf_secret"))
 
 
 @pytest.mark.parametrize("status", [401, "boom"])
@@ -270,7 +274,7 @@ def test_a_store_error_names_no_address(monkeypatch, tmp_path, capsys, status):
     with pytest.raises(SystemExit):
         voice_farm.main()
     got = capsys.readouterr()
-    shown = _public_lines(got.out + got.err)
+    shown = got.out + got.err
     assert "voice farm: download" in shown
     assert not any(s in shown for s in ("someone-private", "hidden-voice", "hf_secret", KEY))
 
@@ -303,7 +307,7 @@ def test_private_run_the_model_gets_no_secrets_and_nothing_stays(github, monkeyp
         tarfile.open(made)
     meta, wavs = voice_farm._open_part(made, KEY, [0], tmp_path / "open")
     assert meta["private"] and list(wavs) == [0]
-    shown = _public_lines(capsys.readouterr().out)
+    shown = capsys.readouterr().out
     assert not any(s in shown for s in ("someone-private", "hidden-voice", "hf_secret", KEY))
 
 
@@ -330,7 +334,7 @@ def test_audio_cpp_output_and_transcript_stay_silent(monkeypatch, tmp_path, caps
     monkeypatch.setattr(voice_farm.subprocess, "run", program)
     monkeypatch.setenv("VOICE_PACK_SOURCE", SOURCE)
     (tmp_path / "work").mkdir()
-    pack = {"sample": tmp_path / "s.wav", "transcript": SAID, "lora": tmp_path / "lora"}
+    pack = {"private": True, "sample": tmp_path / "s.wav", "transcript": SAID, "lora": tmp_path / "lora"}
     settings = common.load_config()["voice"]["farm"]
     with pytest.raises(voice_farm.VoiceError, match="code 3"):
         voice_farm._speak_hi(pack, {4: "पहली", 1: "दूसरी"}, settings, tmp_path / "work")
