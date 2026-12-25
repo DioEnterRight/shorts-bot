@@ -9,7 +9,7 @@ An Indian government-hospital semi-Fowler ward bed, about 1990 to 2005: cream-wh
 - Ours: measured box in entry.json; mattress top .62 m, back rest 0 to 65 degrees.
 
 ## [A] assumed
-The crank's six turns, the screw, nut and link under the bed, the chart board swinging 35 degrees, every tube size, the woven flat-strip base, the chips and grime, the sheet, pillow and blanket colours.
+The crank's six turns, the screw, nut and link under the bed, the chart board swinging 35 degrees, every tube size, the woven flat-strip base, the chips and grime, the sheet, pillow and blanket colours, the coil springs and their eyes, the drain-bag hook.
 
 ## What makes it
 Silhouette: two bent-tube end frames with bars, the raised back, the thin side rails. Richest details: the chipped round side rail (a hand rests on it, seen very close), the crank with screw and link, the mattress that bends with the back rest under its sheet. Wear: joints, rails; grime: joints, rexine piping.
@@ -37,7 +37,22 @@ The side drape of the sheet is smooth with a regular wavy hem, not heavy cloth. 
 - Blanket edge: the fine noise on the fold is taken out. Sheet hem: folds of unequal depth and spacing.
 - Chart: Poppins ExtraBold carried in props/ward_font.js (OFL), the same letters on the runner and the PC.
 - Sheet run 51828954535: opencheck pass (24 of 24 rows), walkcheck pass (7 of 7).
+- The blanket-edge smear was repaired and the mesh rebuilt (commit 853e21d2).
 
-## Open, waits for the PC
-The blanket's thick edge smears one line of its picture across the thickness (streaks in the foot-rail macro, lower left). The script is repaired (ward_parts.surface rim, used by the blanket); the mesh is NOT rebuilt yet.
-When Blender may run: `bash sz/ours/blender/run.sh ward_bed "$(pwd -W)/sz/ours/lib/hi/props"`, then `bash sz/ours/ci/sheets.sh ward "ward_bed props/ward_bed 0,1,2,3,4 .7 check"`, commit the mesh.
+## r1
+Looked at the four full-size stills (sz/ws/qc/ex-models/ward_bed/r1).
+- defects: (t0, t1) the side drape of the sheet is a flat smooth band with an almost straight hem, not cloth; (t0) the top is lumpy with dimples instead of creases; (t1) curved grey pen-like strokes on the drape, painted in its picture; (t0) the folded blanket reads as three flat boards; (t0) blue dashes on the sheet beside the pillow: the pillow seam picks up the pillow's blue stripes; (t2) the thin bars of the end frames carry long dark smoky streaks; (t1, t3) under the sheet the flat strips of the woven base end in mid air, with no side bar and nothing that holds them, and read as loose black sticks; (t3) the close view of the side rail is one plain tube and nothing else; (t1, t2) the lift is two thin rods and the screw runs in a plain white ring like a curtain ring.
+
+## r2
+Changed: the sheet hangs deeper with pleats as geometry and its creases as a normal map; thick blanket layers with round folds; side bars, coil springs, eyes and a drain-bag hook on the woven base; flat eyed lift links, a square nut and bolted bearings; plain pillow seam; their own enamel for the thin bars.
+- defects: (t0, t1) the pleated part reads as a frill sewn on: a flat band and a hard line where it meets the top, with a dark crack along it (t1); the pleats are small and evenly spaced and the hem is scalloped; (t0, t2) the blanket is still three flat boards, its free edges cut square; (t0) the creases where somebody sat make a drawn star; (t1) the sheet stops short of the head end of the mattress; (t3) the sheet hangs so low that it fills the picture behind the rail and hides the springs and the lift, the one spring in view has a square wire, the hook is half out of the frame, and the new scratches on the rail all lie one way like rain.
+
+## r3
+Changed: the top's edge and the hanging part are one piece; fewer, broader pleats and a shorter hang, so that the springs show; sheet to the head end; blanket layers with tapered round edges; fewer crease arms; square spring wire rounder, hook further into the frame, scratches in all directions.
+- defects: (t2, t0) the blanket is worse close up: sharp shards and wedge-shaped facets, where the upper layers were squeezed into each other at the sides and the wide middle columns cannot carry the narrow ridges; (t3) the wire of the hook ends in an open tube, a hole at its tip; (t1) a strip of the green mattress still shows past the sheet at the head end; (t0, t1) the pleats of the hanging sheet are soft and shallow.
+
+## r4
+Changed: blanket layers lie on one another with less taper and less noise (the run before this round still showed torn-looking ends at the foot); broader, lower ridges on its top; end caps on the hook wire and the side bars; sheet 17 mm further to the head; pleats a little deeper. Done on a GitHub runner (run 51840332038), where opencheck and walkcheck also pass.
+- defects: (t0, t1) the pleats of the hanging sheet are still soft and shallow and its rolled edge looks grainy at a low angle; (t1) a thin sliver of the green mattress shows past the sheet at the very head; (t2) the blanket reads as folded cloth but its layers are stiff and flat; (t3) the spring wire shows short straight pieces at this distance, and behind the rail the sheet is one plain out-of-focus surface; the rail itself is mostly smooth tube.
+
+The bed is frozen after this round.

@@ -14,7 +14,7 @@
   "region": "India",
   "scale": 1.0
  },
- "type": "semi-Fowler ward bed, about 1990 to 2005, back raised by a hand screw crank",
+ "type": "semi-Fowler ward bed of the kind made about 1990 to 2005 and still in use in government wards today, back raised by a hand screw crank",
  "copy_for": "sz/ours/lib/hi/props/ward_bed.js",
  "needs": [
   "sz/ours/lib/hi/props/ward_bed_mesh.js",
@@ -34,11 +34,11 @@
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/ward_bed/",
  "glb": null,
- "triangles": 76732,
+ "triangles": 98362,
  "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
- "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes, the coil springs under the base and the drain-bag hook. [A] in use to today: old furniture of this kind still stands in government wards.",
  "grips": [],
- "poly": 76732,
+ "poly": 98362,
  "size_m": [
   1.02,
   1.1,
