@@ -5331,6 +5331,24 @@
       "video_id": "20261225-191604-en-decoy-pricing-and-the-willia",
       "status": "produced",
       "created": "2026-12-25T22:11+05:30"
+    },
+    {
+      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
+      "question": "Why do we spend money we find more easily than money we earned?",
+      "hook": "If you find twenty dollars, you'll probably waste it.",
+      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-221343-en-the-house-money-effect",
+      "status": "produced",
+      "created": "2026-12-26T00:54+05:30"
     }
   ],
   "backlog": [
@@ -6544,43 +6562,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
-      "title": "Why Found Money Burns a Hole",
-      "question": "Why do we spend money we find more easily than money we earned?",
-      "hook": "If you find twenty dollars, you'll probably waste it.",
-      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
-      "why_care": "It explains a spending habit everyone has and is easy to catch in yourself.",
-      "payoff": "The twenty was the same, but the story you told about it wasn't.",
-      "visual_moments": [
-        "A bill on a 1930s sidewalk, then a worker handing over a pay envelope",
-        "Two wallets, one with a locked clasp and one open",
-        "A split screen showing the same bill spent two ways"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Why We Do That With Money",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "versus",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: Thaler and Johnson (1990) on the 'house money' effect and mental accounting. Replications show it is real but varies. No fresh search.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T16:02+05:30"
     }
   ]
 }
