@@ -12,6 +12,26 @@ import shapes as S
 
 OUT = Path(sys.argv[-1])
 S.reset()
+
+# a bean is round all over: shapes.py marks every bend over 40 degrees as a crease, which cuts a small ellipsoid into a faceted stone. For parts with uv "round" the limit is lifted.
+_finish = S._finish
+
+
+def finish(ob, uv, longest):
+    if uv != "round":
+        return _finish(ob, uv, longest)
+
+    class Soft:
+        log, pi = math.log, math.pi
+        radians = staticmethod(lambda d: math.radians(88 if d == 40 else d))
+    S.math = Soft
+    try:
+        return _finish(ob, "box", longest)
+    finally:
+        S.math = math
+
+
+S._finish = finish
 RAD = math.pi / 180
 rng = np.random.default_rng(7)
 
@@ -103,7 +123,7 @@ def arc(x, rad, a0, a1, n):
 
 def spoke(x, th, node, sx):
     """one curved, tapering spoke of oval section in the wheel's plane"""
-    n, m = 13, 10
+    n, m = 17, 12
     us = np.linspace(0, 1, n)
 
     def at(u):
@@ -136,10 +156,10 @@ def spoke(x, th, node, sx):
     stripe(face[2:-2:2], node, .0012)
 
 
-def beans(spots, node, mat, size=(.0086, .0048, .0062)):
+def beans(spots, node, mat, size=(.0084, .0052, .0060)):
     """coffee beans: half-round with the crease along the top, many in one mesh"""
     bm = bmesh.new()
-    nu, nv = 10, 5
+    nu, nv = 9, 5
     for p, yaw, tip, k in spots:
         M = Matrix.Translation(Vector(p)) @ Matrix.Rotation(yaw, 4, "Y") @ Matrix.Rotation(tip, 4, "X")
         rows = []
@@ -164,7 +184,7 @@ def beans(spots, node, mat, size=(.0086, .0048, .0062)):
     me = bpy.data.meshes.new("m")
     bm.to_mesh(me)
     bm.free()
-    return S._add(me, node, mat)
+    return S._add(me, node, mat, uv="round")
 
 
 # ── the two flywheels on their shaft ──
@@ -173,13 +193,13 @@ RIM = [(.2090, 0), (.2105, -.0090), (.2150, -.0125), (.2200, -.0110), (.2240, -.
 for sx in (-1, 1):
     x = sx * WX
     with S.part(longest=.1):
-        ring(RIM, (x, AY, 0), W, RED, seg=48)
+        ring(RIM, (x, AY, 0), W, RED, seg=80)
     # gilt lines on the rim, rubbed through here and there
     for rad, h, gaps in ((.2172, .0126, (.4, 2.9, 5.1)), (.2338, .0166, (1.3, 3.8))):
         e = [*gaps, gaps[0] + 2 * math.pi]
         for a0, a1 in zip(e, e[1:]):
-            stripe(arc(x + sx * h, rad, a0 + .045, a1 - .045, max(6, int((a1 - a0) * 6))), W, .0012)
-    stripe(arc(x - sx * .0126, .2172, 0, 2 * math.pi * 35 / 36, 36), W, .0012, closed=True)
+            stripe(arc(x + sx * h, rad, a0 + .045, a1 - .045, max(8, int((a1 - a0) * 11))), W, .0012)
+    stripe(arc(x - sx * .0126, .2172, 0, 2 * math.pi * 63 / 64, 64), W, .0012, closed=True)
     for i in range(6):
         spoke(x, i * math.pi / 3 + .2, W, sx)
     turned([(0, -.022), (.034, -.022), (.040, -.018), (.048, -.013), (.057, -.0095), (.058, -.004), (.058, .004), (.057, .0095), (.050, .012), (.047, .0165), (.040, .0150), (.032, .020), (.030, .026), (.022, .028), (0, .028)], (x, AY, 0), W, RED, "X", 40, flip=sx)
@@ -258,7 +278,7 @@ with S.part(name="hopper collar"):
 FOOT = [(.012, .128, .132, .034), (.018, .135, .139, .038), (.025, .131, .135, .034), (.0285, .119, .123, .022), (.0305, .118, .122, .020), (.1020, .118, .122, .020), (.1045, .123, .127, .026), (.1085, .129, .133, .034), (.1150, .128, .132, .034), (.1190, .118, .122, .030), (.1240, .112, .116, .032), (.1290, .100, .104, .032)]
 with S.part(name="foot", longest=.05):
     ob = loft(FOOT, k=7)
-    cut(ob, (-.089, .031, -.092), (.089, .099, .20))
+    cut(ob, (-.089, .034, -.092), (.089, .097, .20))
 with S.part(name="foot buttons"):
     for sx in (-1, 1):
         for sz in (-1, 1):
@@ -286,12 +306,12 @@ with S.part(name="foot bolts"):
 # ── the drawer ──
 D = S.node("mill drawer", (0, .065, .122), alone=True)
 with S.part(name="drawer front"):
-    S.box(.192, .076, .012, (0, .065, .1283), D, "walnut", .0045, uv=("grain", .3, .7, None))
+    S.box(.192, .0705, .012, (0, .06625, .1283), D, "walnut", .0045, uv=("grain", .3, .7, None))
 with S.part(name="drawer lines"):
-    for y in (.037, .093):
+    for y in (.037, .0955):
         S.tube([(-.082, y, .1345), (.082, y, .1345)], .0010, D, GILT, seg=4, res=1)
     for x in (-.084, .084):
-        S.tube([(x, .040, .1345), (x, .090, .1345)], .0010, D, GILT, seg=4, res=1)
+        S.tube([(x, .040, .1345), (x, .0925, .1345)], .0010, D, GILT, seg=4, res=1)
 with S.part(name="drawer knob"):
     turned([(0, .134), (.017, .134), (.0175, .137), (.012, .1385), (0, .139)], (0, .065, 0), D, "brass", "Z", 32)
     turned([(0, .137), (.007, .137), (.0065, .143), (.0135, .147), (.0158, .153), (.0135, .159), (.007, .1625), (0, .1632)], (0, .065, 0), D, "porcelain", "Z", 32)
@@ -300,12 +320,12 @@ with S.part(name="knob nut"):
     S.cyl(.0078, .006, (0, .065, .1194), D, "steel", "Z", 6, .0008)
     S.cyl(.0035, .012, (0, .065, .1162), D, "steel", "Z", 8, .0005)
 with S.part(name="drawer box", longest=.07):
-    S.box(.164, .007, .206, (0, .0355, .019), D, "pine_raw", .0008, uv=("grain", .1, .2, None))
+    S.box(.164, .007, .206, (0, .0385, .019), D, "pine_raw", .0008, uv=("grain", .1, .2, None))
     for sx in (-1, 1):
-        S.box(.008, .051, .206, (sx * .0780, .0640, .019), D, "pine_raw", .0014, uv=("grain", .4 + sx * .2, .1, None))
-    S.box(.148, .051, .008, (0, .0640, -.080), D, "pine_raw", .0014, uv=("grain", .7, .9, None))
+        S.box(.008, .048, .206, (sx * .0780, .0655, .019), D, "pine_raw", .0014, uv=("grain", .4 + sx * .2, .1, None))
+    S.box(.148, .048, .008, (0, .0655, -.080), D, "pine_raw", .0014, uv=("grain", .7, .9, None))
     for sx in (-1, 1):   # dovetail pins at the back corners
-        for y in (.046, .064, .082):
+        for y in (.049, .066, .083):
             S.box(.0022, .008, .0085, (sx * .0815, y, -.080), D, "walnut", .0005)
 
 # the ground coffee: a heap with a slip face, rough with grains
@@ -316,7 +336,7 @@ bm = bmesh.new()
 def heap(x, z):
     u, v = x / .074, (z - .020) / .096
     h = .040 + .024 * math.exp(-((x + .014) / .045) ** 2 - ((z - .004) / .055) ** 2) + .010 * math.exp(-((x - .03) / .03) ** 2 - ((z - .07) / .04) ** 2)
-    return h + .0022 * math.sin(x * 190 + z * 77) * math.sin(z * 160 - x * 40) + .002 * (max(abs(u), abs(v)) ** 6)
+    return h + .003 + .0022 * math.sin(x * 190 + z * 77) * math.sin(z * 160 - x * 40) + .002 * (max(abs(u), abs(v)) ** 6)
 
 
 top = [[bm.verts.new((x, heap(x, z) + float(rng.uniform(-.0009, .0009)), z)) for x in np.linspace(-.074, .074, nx)] for z in np.linspace(-.076, .116, nz)]
@@ -324,7 +344,7 @@ for j in range(nz - 1):
     for i in range(nx - 1):
         bm.faces.new([top[j][i], top[j + 1][i], top[j + 1][i + 1], top[j][i + 1]])
 edge = [*[top[0][i] for i in range(nx)], *[top[j][nx - 1] for j in range(1, nz)], *[top[nz - 1][i] for i in range(nx - 2, -1, -1)], *[top[j][0] for j in range(nz - 2, 0, -1)]]
-low = [bm.verts.new((v.co.x, .039, v.co.z)) for v in edge]
+low = [bm.verts.new((v.co.x, .042, v.co.z)) for v in edge]
 for i in range(len(edge)):
     j = (i + 1) % len(edge)
     bm.faces.new([edge[i], edge[j], low[j], low[i]])
@@ -337,7 +357,9 @@ with S.part(name="coffee scoop"):
     prof = [(.0030, -.0085), (.0150, -.0070), (.0205, -.0010), (.0215, .0085), (.0198, .0095), (.0188, .0010), (.0138, -.0045), (.0030, -.0060)]
     ring(prof, (cx, cy, cz), D, "brass", "Y", 18)
     turned([(0, -.0070), (.0034, -.0070), (.0034, -.0058), (0, -.0058)], (cx, cy, cz), D, "brass", "Y", 12)
-    S.tube([(cx - .019, cy + .006, cz - .004), (cx - .036, cy + .012, cz - .012), (cx - .054, cy + .012, cz - .022)], [.0042, .0036, .0048], D, "brass", seg=8, res=4)
+    S.tube([(cx - .019, cy + .006, cz - .004), (cx - .030, cy + .0105, cz - .009), (cx - .040, cy + .0125, cz - .0145), (cx - .048, cy + .0125, cz - .0186), (cx - .055, cy + .012, cz - .022)], [.0040, .0028, .0046, .0054, .0034], D, "brass", seg=14, res=5)
+    turned([(0, -.0058), (.0042, -.0042), (.0058, 0), (.0042, .0042), (0, .0058)], (cx - .0575, cy + .012, cz - .0233), D, "brass", "Y", 28)
+    turned([(0, -.0052), (.0048, -.0040), (.0056, 0), (.0046, .0030), (0, .0036)], (cx - .0205, cy + .0064, cz - .0047), D, "brass", "Y", 24)
 with S.part(name="stray beans"):
     spots = []
     for x, z in ((-.050, .070), (-.038, .094), (.052, -.020), (.022, .100), (-.055, -.040), (.046, .028), (-.020, .060), (.000, .088), (.058, .075), (-.062, .022)):
@@ -346,10 +368,10 @@ with S.part(name="stray beans"):
 
 # ── the brass hopper ──
 with S.part(name="hopper", longest=.06):
-    ring([(.0300, .466), (.0345, .474), (.0325, .480), (.0360, .486), (.0520, .505), (.0700, .532), (.0800, .560), (.0825, .576), (.0885, .582), (.0900, .589), (.0860, .593), (.0795, .5905), (.0775, .578), (.0745, .560), (.0645, .532), (.0465, .505), (.0300, .488), (.0240, .470)], (0, 0, 0), "", "brass", "Y", 40)
+    ring([(.0300, .466), (.0345, .474), (.0325, .480), (.0360, .486), (.0520, .505), (.0700, .532), (.0800, .560), (.0825, .576), (.0885, .582), (.0900, .589), (.0860, .593), (.0795, .5905), (.0775, .578), (.0745, .560), (.0645, .532), (.0465, .505), (.0300, .488), (.0240, .470)], (0, 0, 0), "", "brass", "Y", 64)
 for y, rad in ((.5045, .0522), (.5735, .0828)):
     with S.part(name="hopper bands"):
-        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, "", "brass", seg=4, closed=True, res=1)
+        S.tube([(rad * math.cos(t), y, rad * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 56, endpoint=False)], .0022, "", "brass", seg=4, closed=True, res=1)
 with S.part(name="hopper bands"):
     for i in range(8):   # rivets under the rim
         t = i * math.pi / 4 + .2
@@ -364,9 +386,9 @@ with S.part(name="beans", longest=.1):
     turned([(0, .500), (.040, .502), (.062, .530), (.0715, mound(.0715) - .004), (.050, mound(.05) - .006), (.025, mound(.025) - .006), (0, mound(0) - .006)], (0, 0, 0), "", "bean_dark", "Y", 28)
     spots = []
     i = 0
-    while len(spots) < 76:
+    while len(spots) < 82:
         i += 1
-        r, t = .071 * math.sqrt(i / 76.0), i * 2.399963
+        r, t = .071 * math.sqrt(i / 82.0), i * 2.399963
         r = min(r, .070) * float(rng.uniform(.93, 1.0))
         y = mound(r) - .0036 + float(rng.uniform(-.001, .0045))
         spots.append(((r * math.cos(t), y, r * math.sin(t)), float(rng.uniform(0, 6.3)), float(rng.uniform(-.7, .7)), float(rng.uniform(.9, 1.1))))
@@ -377,8 +399,8 @@ with S.part(name="beans", longest=.1):
 HY, HZ = .598, -.097
 L = S.node("hopper lid", (0, HY, HZ))
 with S.part(name="hopper lid", longest=.06):
-    turned([(0, .6105), (.030, .6080), (.060, .5990), (.078, .5952), (.090, .5950), (.0935, .5975), (.091, .6008), (.081, .6025), (.074, .6070), (.062, .6120), (.040, .6190), (.016, .6230), (0, .6235)], (0, 0, 0), L, "brass", "Y", 56)
-    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 32, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
+    turned([(0, .6105), (.030, .6080), (.060, .5990), (.078, .5952), (.090, .5950), (.0935, .5975), (.091, .6008), (.081, .6025), (.074, .6070), (.062, .6120), (.040, .6190), (.016, .6230), (0, .6235)], (0, 0, 0), L, "brass", "Y", 96)
+    S.tube([(.068 * math.cos(t), .6102, .068 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 56, endpoint=False)], .0022, L, "brass", seg=4, closed=True, res=1)
     turned([(0, .623), (.012, .6235), (.0125, .626), (.0065, .629), (.0060, .633), (.0115, .639), (.0120, .645), (.0075, .650), (0, .652)], (0, 0, 0), L, "brass", "Y", 24)
     S.cyl(.0046, .020, (0, HY, HZ), L, "brass", "X", 16, .0006)
     S.box(.018, .0026, .016, (0, .5992, -.089), L, "brass", .0006)

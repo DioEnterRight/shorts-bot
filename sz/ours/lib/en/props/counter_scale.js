@@ -14,24 +14,24 @@ import { unpack } from '../lib/meshpack.js';
 import * as MESH from './counter_scale_mesh.js';
 
 const RAD = Math.PI / 180;
-export const DIM = { W: .45, D: .23, H: .574, SINK: .015, SWEEP: 54, LB: 3, DOOR: 92 };
+export const DIM = { W: .45, D: .23, H: .574, SINK: .015, SWEEP: 50, LB: 3, DOOR: 92 };
 const FONT = `"${FACE.clarendon}", Georgia, serif`, INK = '#1d1915', RED = '#8e1c14';
 
 const paper = (c, W, H, seed) => { const R = Lt.rng(seed); c.fillStyle = '#efe7d2'; c.fillRect(0, 0, W, H); for (let k = 0; k < 150; k++) { c.fillStyle = `rgba(122,88,42,${R() * .055})`; c.beginPath(); c.ellipse(R() * W, R() * H, 3 + R() * R() * 90, 2 + R() * R() * 60, R() * 3, 0, 7); c.fill(); } };
 // the computing chart: ounces on the outer arc, pounds under them, then a row of prices for each rate per pound. side 1: the clerk's (zero at the left); -1: the customer reads it mirrored
 const chart = side => { const PX = 4000, W = .38 * PX, H = .25 * PX, cv = Lt.canvas(W, H), c = cv.getContext('2d'), cx = W / 2, cy = .29 * PX; paper(c, W, H, side > 0 ? 5 : 6);
-  const at = w => side * (-27 + 54 * w / DIM.LB) * RAD, P = (r, a) => [cx + r * PX * Math.sin(a), cy - r * PX * Math.cos(a)];
+  const at = w => side * (-25 + 50 * w / DIM.LB) * RAD, P = (r, a) => [cx + r * PX * Math.sin(a), cy - r * PX * Math.cos(a)];
   const word = (t, r, a, size, col = INK, max) => { c.save(); c.translate(...P(r, a)); c.rotate(a); c.fillStyle = col; c.font = `400 ${size}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 0, 0, max); c.restore(); };
   const bend = (t, r, size, col = INK) => { c.font = `400 ${size}px ${FONT}`; const L = [...t].map(ch => c.measureText(ch).width * 1.08), total = L.reduce((a, b) => a + b, 0); let x = -total / 2; [...t].forEach((ch, i) => { word(ch, r, (x + L[i] / 2) / (r * PX), size, col); x += L[i]; }); };
   const arc = (r, a0, a1, lw, col = INK) => { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.arc(cx, cy, r * PX, a0 - Math.PI / 2, a1 - Math.PI / 2); c.stroke(); };
-  const spread = 33 * RAD; arc(.272, -spread, spread, 7); arc(.2555, -spread, spread, 3);
+  const spread = 30 * RAD; arc(.272, -spread, spread, 7); arc(.2555, -spread, spread, 3);
   for (let oz = 0; oz <= 16 * DIM.LB; oz++) { const a = at(oz / 16), lb = oz % 16 === 0, half = oz % 8 === 0, q = oz % 4 === 0; c.strokeStyle = lb ? RED : INK; c.lineWidth = lb ? 9 : half ? 6 : q ? 5 : 3; c.beginPath(); c.moveTo(...P(.2715, a)); c.lineTo(...P(lb ? .252 : half ? .2575 : q ? .260 : .2635, a)); c.stroke(); }
   for (let oz = 0; oz <= 16 * DIM.LB; oz += 4) { const a = at(oz / 16); oz % 16 ? word(String(oz % 16), .2445, a, 34) : word(String(oz / 16), .241, a, 74, RED); }
   arc(.230, -spread, spread, 5);
   const RATES = [10, 20, 30, 40, 50, 60];
-  RATES.forEach((rate, i) => { const r = .214 - i * .0168; if (i % 2 === 0) arc(r, at(0), at(DIM.LB), 62, 'rgba(160,120,60,.14)'); word(`${rate}¢`, r, side * -31.4 * RAD, 34, RED, 76);
+  RATES.forEach((rate, i) => { const r = .214 - i * .0168; if (i % 2 === 0) arc(r, at(0), at(DIM.LB), 62, 'rgba(160,120,60,.14)'); word(`${rate}¢`, r, side * -28.6 * RAD, 30, RED, 66);
     for (let q = 1; q <= 2 * DIM.LB; q++) { const cents = rate * q / 2, t = cents < 100 ? String(cents) : (cents / 100).toFixed(2); word(t, r, at(q / 2), 42, INK, .019 * PX * r / .14); } });
-  arc(.118, -spread, spread, 4); bend('COMPUTING SCALE', .106, 34); bend('3 LB. CAPACITY', .0915, 24, RED);
+  arc(.118, -spread, spread, 4); bend('COMPUTING SCALE', .1055, 27); bend('3 LB. CAPACITY', .0915, 21, RED);
   return Lt.tex(cv); };
 const badge = () => { const W = 640, H = 280, cv = Lt.canvas(W, H), c = cv.getContext('2d'); paper(c, W, H, 9); c.textAlign = 'center'; c.textBaseline = 'middle'; c.strokeStyle = RED; c.lineWidth = 7; c.beginPath(); c.ellipse(W / 2, H / 2, W * .445, H * .40, 0, 0, 7); c.stroke(); c.fillStyle = INK; c.font = `400 76px ${FONT}`; c.fillText('HONEST', W / 2, H * .37, 440); c.fillText('WEIGHT', W / 2, H * .66, 460); return Lt.tex(cv); };
 const plaque = () => { const W = 832, H = 240, cv = Lt.canvas(W, H), c = cv.getContext('2d'); c.fillStyle = '#171b19'; c.fillRect(0, 0, W, H); c.strokeStyle = '#c9a352'; c.lineWidth = 6; c.strokeRect(22, 22, W - 44, H - 44); c.fillStyle = '#d8b566'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `400 72px ${FONT}`; c.fillText('NO SPRINGS', W / 2, H * .36, W - 110); c.font = `400 50px ${FONT}`; c.fillText('WATCH THE POINTER', W / 2, H * .68, W - 110); return Lt.tex(cv); };
@@ -74,7 +74,7 @@ export async function build(ctx, { scale = 1, load = 0, open = 0, parent = null 
 }
 
 // the full-model walk: the chart from the clerk's side as the pan takes a load, down to the feet, round past the pan to the customer's side, the rear door, the back feet. Keys [t, x, y, z, look x, y, z, fov].
-export const WALK = { legs: [{ name: 'round the scale', keys: [[0, .66, .56, 1.04, 0, .29, 0, 36], [2, .10, .48, 1.10, .01, .32, 0, 34], [4, -.56, .44, .80, -.03, .24, 0, 34], [5.5, -.44, .14, .72, -.02, .05, .02, 34], [7.5, -.90, .34, .06, -.04, .18, 0, 36], [9, -.30, .22, -.72, -.04, .08, -.08, 32], [10.5, -.16, .22, -.70, -.05, .07, -.08, 32], [11.4, -.32, .15, -.62, -.15, .03, -.07, 34], [14, .32, .15, -.62, .14, .03, -.07, 34]] }],
+export const WALK = { legs: [{ name: 'round the scale', keys: [[0, .66, .56, 1.04, 0, .29, 0, 36], [2, .10, .48, 1.10, .01, .32, 0, 34], [4, -.56, .44, .80, -.03, .24, 0, 34], [5.5, -.44, .14, .72, -.02, .05, .02, 34], [7.5, -.90, .34, .06, -.04, .18, 0, 36], [9, -.30, .22, -.72, -.04, .08, -.08, 32], [10.5, -.16, .22, -.70, -.05, .07, -.08, 32], [11.4, -.32, .15, -.62, -.15, .03, -.07, 34], [12.7, .32, .15, -.62, .16, .02, -.07, 34], [14, .36, .17, -.60, .16, .02, -.07, 34]] }],
   at: { 'scale pan': 1.6, 'levelling foot 1': 5.0, 'levelling foot 2': 5.9, 'rear door': 9.2, 'levelling foot 3': 10.8, 'levelling foot 4': 12.8 } };
 
 export async function demo(ctx) {

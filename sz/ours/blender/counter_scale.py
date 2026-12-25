@@ -167,7 +167,7 @@ for z, mat, m in ((.0017, "chart", 1), (-.0017, "chart_back", -1)):
 
 # the two pointers on their arbor, at rest on zero
 P = S.node("scale pointer", (PX, PY, 0))
-REST = -30.0
+REST = -25.0
 with S.part(name="pointer"):
     for z in (.0095, -.0115):
         shape = [(-.0045, -.034), (.0045, -.034), (.0052, -.012), (.0034, .040), (.0022, .200), (.0007, .264), (-.0007, .264), (-.0022, .200), (-.0034, .040), (-.0052, -.012)]
@@ -215,8 +215,8 @@ with S.part(name="base", longest=.06):
 with S.part(name="lining", longest=.06):
     S.box(.193, .036, .0026, (-.0375, .065, .0705), "", "japan", .0006)
     S.box(.193, .0026, .176, (-.0375, .0474, -.018), "", "japan", .0006)
-    for x in (-.1335, .0585):
-        S.box(.0026, .036, .176, (x, .065, -.018), "", "japan", .0006)
+    S.box(.0026, .036, .176, (.0585, .065, -.018), "", "japan", .0006)
+    S.box(.0026, .020, .176, (-.1335, .057, -.018), "", "japan", .0006)   # low on the pan's side: the stem comes down past it
 
 
 def band(y, grow, r, rad=.0034):
@@ -267,11 +267,11 @@ with S.part(name="chips", longest=.2):
 
 # ── the pan on its stem ──
 with S.part(name="pan boss"):
-    ring([(.0165, .100), (.036, .100), (.040, .106), (.031, .110), (.026, .122), (.029, .126), (.027, .130), (.0165, .130)], (PANX, 0, 0), "", "enamel", 32)
+    ring([(.0165, .100), (.036, .100), (.040, .106), (.031, .108), (.026, .117), (.029, .121), (.027, .124), (.0165, .124)], (PANX, 0, 0), "", "enamel", 32)
     ring([(.0300, .1095), (.0335, .1095), (.0335, .1135), (.0300, .1135)], (PANX, 0, 0), "", "nickel", 32)
 N = S.node("scale pan", (PANX, .175, 0))
 with S.part(name="pan stem"):
-    S.cyl(.0115, .070, (PANX, .120, 0), N, "steel", "Y", 16, .0008)
+    S.cyl(.0115, .064, (PANX, .117, 0), N, "steel", "Y", 16, .0008)
     S.lathe([(0, .1425), (.018, .1425), (.022, .1465), (.016, .1500), (0, .1500)], (PANX, 0, 0), N, "nickel", "Y", 24)
 with S.part(name="pan spider"):
     for i in range(4):
@@ -328,9 +328,9 @@ with S.part(name="rear door", longest=.05):
     for x in (-.112, .037):
         S.cyl(.0034, .030, (x, HY, HZ), R, "nickel", "X", 12, .0005)
 with S.part(name="hinge knuckles"):
-    for x in (-.134, -.090, .015, .059):
-        S.cyl(.0034, .016, (x, HY, HZ), "", "nickel", "X", 12, .0005)
-        S.box(.016, .0040, .0030, (x, HY - .0022, -BZ - .0017), "", "nickel", .0006)
+    for x in (-.136, -.088, .013, .061):
+        S.cyl(.0034, .012, (x, HY, HZ), "", "nickel", "X", 12, .0005)
+        S.box(.012, .0040, .0030, (x, HY - .0022, -BZ - .0017), "", "nickel", .0006)
 
 # ── four levelling feet ──
 for i, (x, z) in enumerate(((-.180, .072), (.180, .072), (-.180, -.072), (.180, -.072)), 1):
