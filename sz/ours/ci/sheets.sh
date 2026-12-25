@@ -10,7 +10,7 @@ if [ "$1" != fetch ]; then
   t=$T/a; mkdir -p "$t"; printf '%s\n' "$@" > "$t/list"; export GIT_INDEX_FILE=$t/index; git read-tree origin/main
   put(){ git update-index --add --cacheinfo "100644,$(git hash-object -w --path "$2" "$1"),$2"; }
   put sz/ours/ci/model-sheets.yml .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
-  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
+  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
   par=$(git ls-remote origin "refs/heads/$br" | cut -f1); [ -n "$par" ] && git fetch -q origin "$br" || par=$(git rev-parse origin/main)
   sha=$(git commit-tree "$(git write-tree)" -p "$par" -m "Model sheets: $lane
 
