@@ -46,3 +46,5 @@ Triangles: drawn about 40,400 with the module's own parts; over the 25,000 line 
 The film's rough stage (26 December): refused, the camera looked into the sun's mirror image on the tea. The glass now stands turned, the window behind the camera (film block, yaw 180); the model is unchanged.
 
 Still weak, seen after r4 and not repaired: the pale stripes on the glass of r1 are only partly gone (last still); the sunny side is pale peach; the bubbles are all alike.
+
+After saving (26 December, found by session 6's test run): the exported file had 29,406 of the 31,758 triangles, because the jet and the drops were switched invisible between splashes and the exporter leaves out what is invisible. They now stay visible, a hair's size, inside the tea; the picture is the same. Round 5 and all stages again.
