@@ -1,62 +1,31 @@
 {
  "id": "jugaadu",
  "stage": "final",
- "round": 1,
- "sha": "7c3af86f10f0d7bf",
- "verdict": "fix",
+ "round": 2,
+ "sha": "7d7fa3cd082aa2f8",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Legs missing or detached from the shoes in the scene poses",
-   "where": "cast/in_jugaadu.js, final_scene left and right frames",
-   "fix": "Make the legs draw between hem and shoes in every pose. Remove the dark stub under the hem. Re-render and check that the legs read at phone size."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=1655, y=485.",
-   "where": "final_scene left and right frames (stand and put-down poses)",
-   "fix": "Make the plum legs draw in the stand, carry and set-down poses. Check the leg and hip ordering against the jug and box, and make sure the legs are not culled or hidden behind the jug. Remove the stray dark stub under the hem. Re-render the final frames."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "887a14aa54c22015",
-  "sight": "4370",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "8cba78e46aa4b8bb",
+  "sight": "8442",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Our character is on par with the pack in line weight, outline and colour, and the curls, the green jacket with its cream hem and the red-striped tee have more detail and charm than most of the pack. Three things are weaker. (a) In the in-scene frames the legs and feet do not read. The shoes come loose from the body (see finding 1). (b) The face is a different language from the pack. Pack faces have small, heavy-lidded, deadpan eyes. Ours has big wide-open round eyes and a smile. That suits a hustler, but it is a house-style departure, so I treat it as a note. (c) The sneakers are small and pale, and the red laces nearly vanish at distance.",
-   "2": "Yes. At phone size the brown face, the big curl cloud, the green jacket and the yellow flash at the zip all read within half a second. The tee's red stripes and the plum jeans do not read in the scene, because the legs are mostly hidden.",
-   "3": "Yes. In the left frame (final_scene, 0 s) one white shoe with red laces sits beside the jug with no visible leg joining it to the hem. In the right frame (final_scene) there is a small dark stub under the jacket hem at about x=1655, y=485, and a shoe sits behind the jug at about x=1680, y=630, with no legs between hem and shoe. The middle frame is fine: the legs are visible and the soft swinging leg and shoes are allowed. The proof sheet also shows the hand on the jug handle resting on it with no clipping."
+   "1": "Yes, it matches the pack in line, colour and charm. The outline weight, flat shading with a soft gradient, cream-ribbed hem and cuffs, stick limbs and mitten fists all match the pack cast. It is slightly richer than the pack: the curly hair has a dark base with tan highlight curls, there are big round eyes, blush cheeks and a smile, and the jacket has a pocket slash and a silver zip. Two things are slightly weaker. (a) The curl cloud only leans a little to the right, so the 'leans to one side' trait is mild. (b) The red laces show on the sneakers in the turnaround but not in the scene frames, where the shoes read as plain white. Neither is a fault.",
+   "2": "Yes. At phone size the big dark curly hair, brown face with wide eyes and smile, leaf-green jacket and white sneakers read at once. In the 3/4 scene view the yellow tee with red stripes shrinks to a thin sliver at the zip. The green jacket still carries the costume, and the front turnaround shows the tee and stripes clearly.",
+   "3": "No render fault found. In the mid-step frame only the legs and shoes are soft, which is allowed. The hair, jacket and face edges are clean, and nothing lets the background through the torso or head. The card at the fist sits in front of the box top with no clipping, and the hem outline is clean."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "final_scene left and right frames (stand and put-down poses)",
-    "what": "The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=1655, y=485.",
-    "fix": "Make the plum legs draw in the stand, carry and set-down poses. Check the leg and hip ordering against the jug and box, and make sure the legs are not culled or hidden behind the jug. Remove the stray dark stub under the hem. Re-render the final frames."
-   },
-   {
     "severity": "note",
-    "time": "all",
-    "what": "The face has wide round eyes and a smile, unlike the pack's lidded deadpan faces. The sneaker laces are tiny.",
-    "fix": "Optional: slightly lower the lids or shrink the pupils to sit closer to the pack. Thicken the red laces a little."
+    "time": "scene frames 1-3",
+    "what": "The curl cloud leans to one side only slightly, so the one strong trait is weak. The shoes show no red laces in the 3/4 view.",
+    "fix": "Optional: push the curl mass 10-15% further to one side, and show the laces in the 3/4 view."
    }
   ],
-  "fixes": [
-   {
-    "what": "Legs missing or detached from the shoes in the scene poses",
-    "where": "cast/in_jugaadu.js, final_scene left and right frames",
-    "fix": "Make the legs draw between hem and shoes in every pose. Remove the dark stub under the hem. Re-render and check that the legs read at phone size."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=1655, y=485.",
-    "where": "final_scene left and right frames (stand and put-down poses)",
-    "fix": "Make the plum legs draw in the stand, carry and set-down poses. Check the leg and hip ordering against the jug and box, and make sure the legs are not culled or hidden behind the jug. Remove the stray dark stub under the hem. Re-render the final frames."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -64,5 +33,15 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "7c3af86f10f0d7bf",
+   "verdict": "fix",
+   "fixes": [
+    "Legs missing or detached from the shoes in the scene poses",
+    "The legs are missing or hidden between the jacket hem and the shoes. A white sneaker floats beside or behind the jug with no leg attached. The right frame shows a dark stub under the hem at about x=16"
+   ]
+  }
+ ]
 }

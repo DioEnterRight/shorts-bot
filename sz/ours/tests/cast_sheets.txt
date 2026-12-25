@@ -1,6 +1,1 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
-all-sabzi_didi python sz/ours/tools/cast_lib.py rough sabzi_didi; python sz/ours/tools/cast_round.py measure sabzi_didi --prop br_handlamp; python sz/ours/tools/cast_lib.py mid sabzi_didi; python sz/ours/tools/cast_lib.py final sabzi_didi
-final-barber python sz/ours/tools/cast_lib.py final barber
-final-halwai python sz/ours/tools/cast_lib.py final halwai
-final-jugaadu python sz/ours/tools/cast_lib.py final jugaadu
-prop-samosa_tongs python sz/ours/tools/cast_round.py measure-prop samosa_tongs --who halwai; python sz/ours/tools/cast_round.py prop-sheets samosa_tongs --who halwai

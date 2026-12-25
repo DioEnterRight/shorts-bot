@@ -1,36 +1,36 @@
 {
  "id": "jugaadu",
  "stage": "rough",
- "round": 1,
- "sha": "77d97ebc125d70f5",
+ "round": 2,
+ "sha": "114b4f732465e06b",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "db40260c45f1109d",
-  "sight": "7179",
+  "film_sha": "e2efa68da809d42d",
+  "sight": "5427",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast: the capsule jacket body, thick ink outline, thin stick arms and legs, flat colours with a soft gradient, mitten fists with cuffs, and simple shoes all match the pack. Differences are deliberate: brown skin, wide open eyes with a smile (the pack has half-lidded eyes), skin-coloured fists with cream cuffs (the pack has dark gloves), and a large hair cloud. None of these breaks the family.",
-   "2": "Yes, from all three views. Front: curly cloud, open leaf-green zip jacket with silver zip, yellow tee with two red stripes, cream ribbed hem and cuffs, plum legs, white sneakers with red laces. Side: the jacket, zip and cuff read clearly. Back: plain green jacket with the cream hem, hair covering the head, small ears, plum legs. The tee stripes are hidden in the side and back views, which is correct. The lean of the hair is the one weak point: the cloud sits only slightly off-centre, so the lean is mild in the front view.",
-   "3": "No tears, floating pieces or outline crossings. The jacket hem, cuffs and zip stay on the body in the front, 3/4, side and back views. The hair stays one mass in every view. The back-view hair covers the neck and the small ears show cleanly.",
-   "4": "Yes. This is an ordinary young person with a friendly face. There is no caricature, deity look, brand, lettering or emblem, and the zip carries no logo.",
-   "5": "Yes for all eight phases. Feet land on the ground line, the back foot lifts behind with the knee bending forward, and the jacket, hem, cuffs and hair stay on the body in every frame. Two small notes: the red laces are not visible on the side-walk shoes, and the far hand in walk frame 1 is darker than in the other frames."
+   "1": "Same cast. The head is a round disc with a thick ink outline. The body is a rounded block. The arms and legs are thin black or coloured sticks, and the mitten-style hands have cuffs. The shoes are plain white blocks, and the colours are flat with soft shading. The differences are intended: brown skin, big round eyes and a smile instead of the pack's half-lidded look, and a large curly cloud of hair where the pack has smooth hair shapes. The curl ink lines are a little busier than the pack's hair, but they still read as the same house style.",
+   "2": "Yes, from all three angles. Front and 3/4: dark curly cloud, open leaf-green zip jacket with silver zip and cream ribbed hem and cuffs, yellow tee with two red stripes, plum legs, white sneakers with red laces. Side: the jacket, the cuff and the laced sneaker read clearly. Back: all hair, plain green jacket back with a cream hem, white sneakers with no laces. The only weak piece is the lean of the curls, which the facts call the one strong trait. It is faint, with a slight bulge to the left in the front view and almost none in the back view (see the note).",
+   "3": "Nothing floats, tears or crosses the outline in any view. The jacket, cuffs, hem and hair keep a clean outline in all five views. The tee shows only at the open front. The jacket in the side view does not hide the tee. The back view shows the hair fully covering the head with no seam. In the walk strip, the lifted rear foot in the bottom-row frame 5 (left) shows a white rim at the sneaker's top. It is minor and reads as the shoe opening.",
+   "4": "Respectful. He is an ordinary young person of today, with natural brown skin and a friendly face. There is no caricature, deity look, brand, lettering or emblem. The zip is plain silver.",
+   "5": "Yes in all eight phases. The feet land on the ground line with a shadow under each. The legs are thin and bend gently at the knee, and the lead leg swings forward in the contact poses. The jacket, hem, cuffs and hair stay on the body in every phase. The tee and red stripes show correctly when the body turns in the bottom row. The hands swing naturally and stay on or near the hips without any odd jump."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "views, faces",
-    "what": "The hair lean is mild. It reads as a slightly asymmetric cloud rather than a clear lean to one side.",
-    "fix": "Optional: push the hair mass 5-8% further toward one side if the trait should read at phone size."
+    "time": "views, front and back",
+    "what": "The lean of the curl cloud, the one strong trait in the facts, is faint. It is nearly symmetric in the back view.",
+    "fix": "Optional: offset the hair mass 10-15% to one side, the same side in every view, so it reads at phone size."
    },
    {
     "severity": "note",
-    "time": "walk frames 1-4 (top row)",
-    "what": "Side-walk sneakers show no red laces, and the far hand in frame 1 looks dark.",
-    "fix": "Optional: add a lace mark on the side shoe and check the far-hand shading."
+    "time": "walk, bottom row frame 5",
+    "what": "The lifted back sneaker shows an open white rim at the top that looks like a hollow.",
+    "fix": "Optional: close the sneaker top with a cuff line or shade."
    }
   ],
   "fixes": []
@@ -42,5 +42,12 @@
   "rough_faces.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "77d97ebc125d70f5",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

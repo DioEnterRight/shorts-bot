@@ -40,7 +40,8 @@ OWN_PROP_FACTS: dict[str, str] = {   # hand props with a file of their own (sz/o
     "farmer_hat": "A wide field hat woven from bamboo strips, taken off the head and held in the hand by its rim, hollow. As big as the one the farmer wears. "
                   "In the first picture the same man stands twice: with the hat on, and bare-headed with the hat in his hand.",
     "barber_scissors": "A pair of barber's scissors: two slim steel blades a little open, a brass screw, two finger rings lined in red, a small finger rest behind one ring. "
-                       "Carried closed in the fist by the two shanks: the rings show behind the fist, the blades in front. Built 1.5x real size.",
+                       "Carried closed in the fist by the two shanks: the rings show behind the fist, the blades in front. Built 1.5x real size. "
+                       "(In the test room a patch of window sun lies on the edge of the second crate; the shadow of the fist falls in it.)",
     "samosa_tongs": "A sweet seller's long steel tongs with one hot samosa held between the tips: a fat three-cornered pastry of golden crust. "
                     "The fist closes round the two arms, the samosa is in front of it. Set down, the samosa's foot stands on the crate. Built 1.5x real size.",
     "note_fold": "A small stack of nine plain play-money notes in three colours, folded once in the middle: a frame, waves and empty ovals, no number, no picture, no lettering. "

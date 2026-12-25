@@ -1,20 +1,20 @@
 {
  "id": "jugaadu",
  "stage": "mid",
- "round": 1,
- "sha": "7c3af86f10f0d7bf",
+ "round": 2,
+ "sha": "7d7fa3cd082aa2f8",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1d8a07f496b1f836",
-  "sight": "7694",
+  "film_sha": "25efae94d14b79a6",
+  "sight": "9995",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the room's light the brown skin, the dark curl cloud with its lighter highlights, the leaf-green jacket with cream hem and cuffs, the plum legs and the white sneakers all read against the cream and teal tiles. The shoes keep their dark outline and are not lost on the cream tiles. The yellow tee with two red stripes shows only in the last frame, where the open jacket faces the camera. That matches the brief, since the front is out of view while he walks side-on. The hair lean is slight but readable.",
-   "2": "Yes. The strip shows him reach to the lamp, lift it by the handle and walk it to the second box. He sets it down and lets go, then waves. The lamp swings low beside his shin on the camera side. It stays in front of the leg and does not pass through the body. There is no slide and no pop at the take or the set-down. The lamp stands on the box top at 3.8-3.9 s.",
-   "3": "Yes. The curls stay one mass on the head in every frame, and the jacket hem and cuffs stay attached while he walks."
+   "1": "Yes. In the kitchen light the dark curls, brown skin, green jacket with its silver zip and cream hem and cuffs, plum legs and white sneakers all separate cleanly from the cream and teal room. The curls lean to one side and keep their light curl strokes. The yellow tee with red stripes only shows in the last frame, which faces the camera. In the side-on walking frames the jacket covers it, as the brief allows. The red laces show in the last frame. The jacket green is a little muted against the teal floor, but it still reads.",
+   "2": "Yes. About 0.0-1.0 s the arm reaches down to the lamp on the left box. At about 1.1 s the fist takes the handle, and the lamp lifts with the arm and swings slightly as the person walks. The feet step with no slide. At about 1.9-2.8 s the lamp is lowered onto the right box. At about 3.8-3.9 s the hand lets go and the lamp stands on the box top. The last frame shows a free hand and an open pose. Nothing passes through the body or the box.",
+   "3": "Yes. The curls stay attached to the head in every frame, with no gap or drift. The jacket hem and cuffs follow the body. No loose cloth detaches."
   },
   "hands": {
    "g00": "ok",
@@ -27,15 +27,9 @@
   "findings": [
    {
     "severity": "note",
-    "time": "1.6-2.8 s",
-    "what": "The lamp hangs very low, at shin height, because his arms are long stick arms. It reads as a carry, not a fault.",
+    "time": "all grips",
+    "what": "The fist sits on the arched handle, and the handle visibly wraps around the fist on both sides. The fist is close to the lamp cap, but it does not clip into it.",
     "fix": "None needed."
-   },
-   {
-    "severity": "note",
-    "time": "rough_views",
-    "what": "The curl cloud leans only slightly to one side. The lean is the character's one strong trait, so it could be pushed a little further. Taste only.",
-    "fix": "Optional: increase the lean a little."
    }
   ],
   "fixes": []
@@ -45,5 +39,12 @@
   "rough_views.jpg"
  ],
  "grips": 6,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "7c3af86f10f0d7bf",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

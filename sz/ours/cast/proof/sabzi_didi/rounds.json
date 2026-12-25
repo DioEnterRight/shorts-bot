@@ -17,6 +17,15 @@
    "judge": "claude",
    "sha": "31a493a8c11c85de",
    "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "31a493a8c11c85de",
+   "director_round": 1
   }
  ]
 }
