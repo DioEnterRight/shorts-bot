@@ -618,7 +618,7 @@ def test_every_judge_is_told_that_a_finding_names_a_fault(step, strict):
     blocking, as they must for a real note, and the script failed on praise. What blocks stays as it was; the judge is told what a finding is."""
     p = director.judge_prompt({"episode": "x", "step": step, "stage": None, "film_sha": "a", "lines": [], "work": "free"}, strict)
     assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p and "stays as asked above" in p     # a judge told to explain there wrote sentences, and only a bare yes counts
-    assert director.blocking({"severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}, step)
+    assert director.judge_rules.sort_finding({"about": "hand", "severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}) == "block"      # 1f5: the judge names the subject, no word search
 
 
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
