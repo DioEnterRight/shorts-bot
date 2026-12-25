@@ -100,11 +100,11 @@ with S.part(name="lift nut"):
     for sx in (-1, 1):
         S.cyl(.0052, .022, (sx * .031, SY, NZ), N, "steel", "X", 10, .0008)
         S.cyl(.0080, .005, (sx * .0385, SY, NZ), N, "steel", "X", 6, .001)
-L = S.node("lift link", (0, SY, NZ))
+L = S.node("lift rod", (0, SY, NZ))
 dy, dz = LY - SY, LZ - NZ
 k = LL / math.hypot(dy, dz)
 end = (SY + dy * k, NZ + dz * k)
-with S.part(name="lift link", longest=9):
+with S.part(name="lift rod", longest=9):
     for sx in (-1, 1):
         bar_plate((SY, NZ), end, sx * .030, .0085, .0135, .0085, .0060, L, "iron")
     mid_ = ((SY + end[0]) / 2, (NZ + end[1]) / 2)

@@ -164,8 +164,8 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
     node.crank.rotation.z = node['lift screw'].rotation.z = k * DIM.TURNS * 2 * Math.PI;
     const L = lift(a), rest = lift(0);
     node['lift nut'].position.z = home['lift nut'].z + L.zn - rest.zn;
-    node['lift link'].position.z = home['lift link'].z + L.zn - rest.zn;
-    node['lift link'].rotation.x = L.angle - rest.angle;
+    node['lift rod'].position.z = home['lift rod'].z + L.zn - rest.zn;
+    node['lift rod'].rotation.x = L.angle - rest.angle;
     if (bent !== a) { bend(a); bent = a; }
     node['chart board'].rotation.x = -35 * RAD * clamp(o['chart board'] ?? st.chart);
     for (const w of wheels) node[w].rotation.x = (st.roll + (o.castors || 0)) * 2 * Math.PI;
@@ -174,7 +174,7 @@ export async function build(ctx, { scale = 1, back = 0, parent = null } = {}) {
     if (p.open) { if ('crank' in p.open) delete st.open['back rest']; if ('back rest' in p.open) delete st.open.crank; Object.assign(st.open, p.open); } pose(); return api; };
   const add = o => opens.push({ source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
   add({ name: 'back rest', part: 'back rest', kind: 'turn', at: 'end', motion: 'lever', limits: { deg: [0, DIM.BACK] }, axis: [1, 0, 0], linked: ['crank'] });
-  add({ name: 'crank', part: 'crank', kind: 'turn', at: 'end', motion: 'wheel', limits: { deg: [0, DIM.TURNS * 360] }, axis: [0, 0, 1], linked: ['back rest', 'lift screw', 'lift nut', 'lift link'],
+  add({ name: 'crank', part: 'crank', kind: 'turn', at: 'end', motion: 'wheel', limits: { deg: [0, DIM.TURNS * 360] }, axis: [0, 0, 1], linked: ['back rest', 'lift screw', 'lift nut', 'lift rod'],
     facts: 'one travel: the screw turns with the crank (6 turns), the nut runs 14 cm towards the head, the link tilts 50 degrees, the back rest rises 65 degrees' });
   add({ name: 'chart board', part: 'chart board', kind: 'turn', at: 'end', motion: 'lever', limits: { deg: [0, 35] }, axis: [-1, 0, 0] });
   add({ name: 'castors', part: 'castor wheel 1', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [1, 0, 0], linked: wheels.slice(1) });

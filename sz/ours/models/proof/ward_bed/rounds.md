@@ -56,3 +56,5 @@ Changed: blanket layers lie on one another with less taper and less noise (the r
 - defects: (t0, t1) the pleats of the hanging sheet are still soft and shallow and its rolled edge looks grainy at a low angle; (t1) a thin sliver of the green mattress shows past the sheet at the very head; (t2) the blanket reads as folded cloth but its layers are stiff and flat; (t3) the spring wire shows short straight pieces at this distance, and behind the rail the sheet is one plain out-of-focus surface; the rail itself is mostly smooth tube.
 
 The bed is frozen after this round.
+
+After r4 (lead, 26 December): the film's stage check took the "lift link" for a loose thing that moves by itself. It is the push rod between the lift nut and the back rest, moved by the crank; it is called "lift rod" now. Shapes and motion unchanged.

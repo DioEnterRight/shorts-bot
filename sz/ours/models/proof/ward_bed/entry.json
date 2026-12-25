@@ -50,5 +50,26 @@
   "chart board",
   "castors"
  ],
- "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+ "film": {
+  "set": "ward",
+  "at": [
+   -1.95,
+   0,
+   -0.35
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "office_desk",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t2.00"
+   ]
+  }
+ }
 }
