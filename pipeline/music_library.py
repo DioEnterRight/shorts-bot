@@ -5,8 +5,8 @@ Off unless SHORTS_SOUND_DB names a catalogue or config.yaml has sz_music_library
 (sz/ours/sound/library_index.py) and keeps the measures under the sounds cache by the recording's sha256. The plan records the rows it took in
 audio/music_library.json, so the mix never searches again. Anything that fails leaves the film with the kit's tracks and a log line.
 
-Credits: SZ films have no posting path of their own, so a track that needs a credit line puts it into audio/sound_plan.json and audio/credits.txt
-(whoever posts the film must paste it into the description). A script with "credit": false takes CC0 and public domain tracks only.
+Credits: a track that needs a credit line puts it into audio/sound_plan.json and audio/credits.txt, and finish_episode.py ends the post's
+description and caption with it (publish.py sends those). A script with "credit": false takes CC0 and public domain tracks only.
 """
 
 from __future__ import annotations
@@ -185,6 +185,13 @@ def record(ep: Path, idx: dict, tracks: list[str]) -> list[str]:
     if lines:
         (audio / "credits.txt").write_text("".join(f"{x}\n" for x in lines), encoding="utf-8")
     return lines
+
+
+def credited(ep: Path, meta: dict) -> dict:
+    """The post's meta (sz/ours/tools/finish_episode.py) with the film's music credit lines at the end of its description."""
+    f = Path(ep) / "audio" / "credits.txt"
+    lines = f.read_text(encoding="utf-8").strip() if f.is_file() else ""
+    return dict(meta, description=f"{meta['description']}\n\nMusic: {lines}") if lines else meta
 
 
 def recorded(ep: Path, idx: dict) -> dict:

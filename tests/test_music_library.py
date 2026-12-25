@@ -1,9 +1,12 @@
 """The big library's music in SZ films (pipeline/music_library.py), offline: a tiny fake catalogue of made tones."""
-import json
+import copy
 import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
+sys.path.insert(0, str(Path(__file__).parent))
+from test_sz_sound import episode, lib  # noqa: E402, F401 - the made library and film
 
 from pipeline import music_library as ml
 from pipeline import sound_library as sl
@@ -74,17 +77,23 @@ def test_measured_once_recorded_and_credited(db, tmp_path, monkeypatch):
     assert ml.record(ep, got, ["lib_by"]) == ['"Song by" by by, CC BY 4.0']
     assert "CC BY 4.0" in (ep / "audio" / "credits.txt").read_text(encoding="utf-8")
     assert list(ml.recorded(ep, {"music": {}})["music"]) == ["lib_by"]
+    assert ml.credited(ep, {"description": "A story."})["description"] == 'A story.\n\nMusic: "Song by" by by, CC BY 4.0'
     ml.forget(ep)
     assert not list((ep / "audio").iterdir())
 
 
-def test_switched_off_the_library_is_never_loaded(monkeypatch):
+def test_switched_off_plan_and_mix_never_load_the_library(lib, tmp_path, monkeypatch):
+    """plan() and mix() the way the bot calls them (no index handed in) with the library's module unimportable."""
+    d, idx = lib
     monkeypatch.delenv("SHORTS_SOUND_DB", raising=False)
+    monkeypatch.setenv("SZ_SOUND_HISTORY", str(tmp_path / "history.json"))
     assert not S._library_on()
     monkeypatch.setitem(sys.modules, "pipeline.music_library", None)     # any import of it now raises
     import pipeline
 
     monkeypatch.delattr(pipeline, "music_library", raising=False)
-    idx = S.index(S.INDEX)
-    assert all("library" not in m for m in idx["music"].values())
-    assert json.dumps(S.shortlist({"lang": "en"}, "x", [], idx))
+    monkeypatch.setattr(S, "index", lambda path=None: copy.deepcopy(idx))
+    ep = episode(tmp_path)
+    S.plan(ep)
+    assert S.mix(ep, "final", base=d)["checks"]
+    assert not (ep / "audio" / "credits.txt").exists()
