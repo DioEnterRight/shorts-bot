@@ -2649,16 +2649,16 @@
     "sz/ours/lib/en/props/corner_grocery_goods.js (furnish: goods and machines; with it shop_goods.js, cash_register.js, counter_scale.js, coffee_mill.js)"
    ],
    "grips": [],
-   "poly": null,
+   "poly": 143540,
    "size_m": [
-    9.187,
+    9.1868,
     4.9,
     13.872
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/corner_grocery/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/corner_grocery.glb",
    "parts": "sz/ours/models/spares/corner_grocery.json",
    "replaces": [
     "grocery_inside",
@@ -2699,7 +2699,143 @@
     4.9,
     13.87
    ],
-   "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000)."
+   "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000).",
+   "sections": [
+    "sales floor",
+    "stock room"
+   ],
+   "opens": [
+    {
+     "name": "awning arms",
+     "part": "awning arms",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door",
+     "part": "rear door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "A-board rear leaf",
+     "part": "A-board rear leaf",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       19
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stock room door",
+     "part": "stock room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 1",
+     "part": "refrigerator door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 2",
+     "part": "refrigerator door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 3",
+     "part": "refrigerator door 3",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rolling ladder",
+     "part": "rolling ladder",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       2.5
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand truck wheels",
+     "part": "hand truck wheels",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "cash_register",
@@ -2924,7 +3060,7 @@
    "source": "built by sz/ours/blender/counter_scale.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/counter_scale/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/counter_scale.glb",
    "triangles": 46728,
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Coffs Harbour M2021.27.2 fan scale 60 x 40 cm; Science Museum Group dial counter scale 550 x 300 x 380 mm (search summaries). [A] pan travel 15 mm, sweep 60 degrees for 3 lb, lever layout, chart.",
@@ -2950,7 +3086,95 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.4559,
+    0.576,
+    0.2502
+   ],
+   "sections": [
+    "lever works"
+   ],
+   "opens": [
+    {
+     "name": "scale pan",
+     "part": "scale pan",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.015
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "levelling foot 1",
+     "part": "levelling foot 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "levelling foot 2",
+     "part": "levelling foot 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "levelling foot 3",
+     "part": "levelling foot 3",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "levelling foot 4",
+     "part": "levelling foot 4",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door",
+     "part": "rear door",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "grocery_candy_jar_red",
@@ -7662,15 +7886,48 @@
    "type": "Stalag Luft III perimeter fence",
    "copy_for": "sz/ours/lib/en/props/barbed_wire_fence.js",
    "target_m": [
-    5.14,
-    3.25,
-    0.52
+    5.49,
+    3.08,
+    0.73
    ],
-   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+   "source": "built by sz/ours/blender/barbed_wire_fence.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/barbed_wire_fence/",
    "glb": null,
-   "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries)."
+   "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries).",
+   "needs": [
+    "sz/ours/lib/en/props/barbed_wire_fence_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "czech_hedgehog",
@@ -7695,11 +7952,44 @@
     1.284,
     1.596
    ],
-   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+   "source": "built by sz/ours/blender/czech_hedgehog.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/czech_hedgehog/",
    "glb": null,
-   "facts": "Three equal-leg angles 140x140x13 mm, 1.8 m each, 198 kg; arms at right angles; gusset plates, rivets and bolts, third arm bolted on site with M20; square thick feet on every end with 40 mm holes; notch at each end for barbed wire; Major Frantisek Kasik (en.wikipedia.org/wiki/Czech_hedgehog, cs.wikipedia.org/wiki/Rozsochac, read 2026-12-23). [A] sizes of feet and gussets, rivet and bolt layout, notch shape, colour. No source gives the overall box: it is computed from the sourced 1.8 m arms and 140x13 section resting on three ends (arm/sqrt(3) = 1.04 m between end heels) plus the [A] 200x200x12 mm feet; 8 mm gussets [A]; arms (27.5 kg/m), feet and gussets then weigh 198 kg, the sourced figure."
+   "facts": "Three equal-leg angles 140x140x13 mm, 1.8 m each, 198 kg; arms at right angles; gusset plates, rivets and bolts, third arm bolted on site with M20; square thick feet on every end with 40 mm holes; notch at each end for barbed wire; Major Frantisek Kasik (en.wikipedia.org/wiki/Czech_hedgehog, cs.wikipedia.org/wiki/Rozsochac, read 2026-12-23). [A] sizes of feet and gussets, rivet and bolt layout, notch shape, colour. No source gives the overall box: it is computed from the sourced 1.8 m arms and 140x13 section resting on three ends (arm/sqrt(3) = 1.04 m between end heels) plus the [A] 200x200x12 mm feet; 8 mm gussets [A]; arms (27.5 kg/m), feet and gussets then weigh 198 kg, the sourced figure.",
+   "needs": [
+    "sz/ours/lib/en/props/czech_hedgehog_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "park_bench",
@@ -7724,11 +8014,44 @@
     0.985,
     0.62
    ],
-   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+   "source": "built by sz/ours/blender/park_bench.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/park_bench/",
    "glb": null,
-   "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours."
+   "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours.",
+   "needs": [
+    "sz/ours/lib/en/props/park_bench_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_tube_light",
@@ -9453,11 +9776,11 @@
    "source": "built by sz/ours/blender/domino.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/domino/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/domino.glb",
    "triangles": 14584,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: 50 x 25 x 10 mm, bone 5.8 mm on ebony, brass spinner. No source read.",
-   "poly": 14584,
+   "poly": 14588,
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -9479,7 +9802,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.025,
+    0.05,
+    0.0117
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "tile",
+     "part": "tile",
+     "kind": "turn",
+     "motion": "tips over its lower front edge and falls on its face",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "toaster",
@@ -9846,6 +10190,68 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: tray 30 x 21 cm with handles, house 10 x 7.6 x 9 cm. No source read.",
    "poly": 73120,
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "old_telephone",
+   "what": "Black bakelite desk telephone with rotary dial: handset lifts off and the plungers rise, finger wheel turns to its stop, cover lifts off the bells, coils and terminals; a cloth cord follows the handset (ours, real size)",
+   "module": "sz/ours/lib/en/props/old_telephone.js",
+   "episode_path": "props/old_telephone.js",
+   "demo": "m=props/old_telephone",
+   "tags": {
+    "kind": "telephone",
+    "power": "line current",
+    "era": [
+     1938,
+     1995
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "bakelite desk telephone with a rotary dial",
+   "copy_for": "sz/ours/lib/en/props/old_telephone.js",
+   "needs": [
+    "sz/ours/lib/en/props/old_telephone_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.36,
+    0.158,
+    0.23
+   ],
+   "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/old_telephone/",
+   "glb": null,
+   "triangles": 40150,
+   "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: size, dial of ten holes 28 degrees apart, stop at four o clock, works under the cover. No source read, no maker drawn.",
+   "poly": 40150,
    "grips": [],
    "film": {
     "set": "shop_counter",

@@ -11,7 +11,7 @@ import { kit, own, thing } from './hand_kit.js';
 
 export async function build(ctx, { parent = null, scale = 1, colour = 'green' } = {}) {
   const S = await kit(ctx), green = colour !== 'wood';
-  const wood = green ? own(S.paint_wood('#33553f', { wear: .5, gloss: .35 }), {}) : own(S.oak, { color: '#8d6c48' }), iron = own(S.paint(green ? '#1f3a2c' : '#17181a', { wear: .3, gloss: .55 }), {});
+  const wood = green ? own(S.paint_wood('#33553f', { wear: .38, gloss: .35 }), {}) : own(S.oak, { color: '#8d6c48' }), iron = own(S.paint(green ? '#1f3a2c' : '#17181a', { wear: .3, gloss: .55 }), {});
   const K = thing('park bench', { MESH, mats: { wood, iron, steel: own(S.iron, { color: '#4d4a48' }), slot: S.slot }, parent, scale, plain: 'a bench: no rooms', fixed: { 'seat slat': 'bolted to the iron', 'back slat': 'bolted to the iron' }, anchors: { seat: [0, .43, .03], back: [0, .90, -.21] },
     walk: { legs: [{ name: 'round the bench', keys: [[0, 1.6, 1.25, 3.2, 0, .5, 0, 38], [3, -.4, 1.2, 2.5, 0, .5, 0, 38], [5.5, -2.0, .9, 1.5, -.7, .45, 0, 36], [8, -2.4, 1.1, -1.2, -.3, .5, 0, 38], [10.5, 0, 1.3, -2.4, 0, .5, 0, 38], [13, 2.4, 1.2, -1.0, .3, .5, 0, 38]] }], at: {} } });
   K.group.traverse(m => { if (m.material === wood) { const u = m.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getY(i), u.getX(i)); u.needsUpdate = true; } });   // the grain runs along the slats
@@ -19,5 +19,5 @@ export async function build(ctx, { parent = null, scale = 1, colour = 'green' } 
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'field', views: [{ pos: [2.2, 1.35, 3.7], look: [0, .46, 0], fov: 38 }, { pos: [-1.75, .75, 1.35], look: [-.80, .45, -.02], fov: 36 }, { pos: [-2.6, 1.35, -2.6], look: [0, .5, 0], fov: 38 }] });
+  return stage(ctx, K, { kind: 'field', views: [{ pos: [-3.3, 1.5, 3.4], look: [0, .46, 0], fov: 38 }, { pos: [-1.75, .75, 1.35], look: [-.80, .45, -.02], fov: 36 }, { pos: [-4.0, 1.4, -1.6], look: [-.1, .5, 0], fov: 38 }] });
 }
