@@ -1,3 +1,2 @@
 # one job per line: <name> <command>   (.github/workflows/cast-sheets.yml, run from the repo root)
 us-grocer python sz/ours/tools/cast_lib.py rough us_grocer; python sz/ours/tools/cast_round.py measure us_grocer --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_grocer; python sz/ours/tools/cast_lib.py final us_grocer
-us-neighbor python sz/ours/tools/cast_lib.py rough us_neighbor; python sz/ours/tools/cast_round.py measure us_neighbor --prop br_handlamp; python sz/ours/tools/cast_lib.py mid us_neighbor; python sz/ours/tools/cast_lib.py final us_neighbor
