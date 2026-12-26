@@ -1,69 +1,44 @@
 {
  "id": "ward_bed",
- "module_sha": "1178011a7962e080",
+ "module_sha": "7fbce193cb79c8b1",
  "hands_sha": "none",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Floating springs and a cut-off deck edge",
-   "where": "under the bed frame, under the back rest (3.00 s, 1.00 s)",
-   "fix": "Build a closed deck with thickness. Connect the springs between the frame tubes and the deck. Make sure no spring end hangs free in any back-rest position (0 to 65 degrees)."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
-   "where": "3.00 s (also visible at 1.00 s)",
-   "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "1178011a7962e080",
-  "sight": "1000",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "7fbce193cb79c8b1",
+  "sight": "9681",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly right. It has a white enamelled tubular frame, four castors, a foot-end hand crank, a mattress top at about .62 m and a back rest that rises. The arched, spindled head and foot ends look like an older, European-style iron hospital bed. Indian semi-Fowler beds of 1990-2005 usually have flat tubular or ABS panel ends and often side rails. This one has no side rails. The wooden plank floor and wooden crate are set dressing, not the bed. I am recording the end style as a note, because the facts do not source it. The bed is still a believable old government-ward bed, with no steam, electric or other wrong traction.",
-   "2": "One problem, at 3.00 s (close-up under the raised back). The coil springs end in empty air, and their upper ends touch nothing. The grey deck or sheet edge above them is cut off in a hard straight diagonal, flat and thin, with the floor visible behind it. A viewer reads that as a torn or unattached deck and floating springs. The raised-back view at 1.00 s shows the same springs with no visible deck under the mattress. Elsewhere the frame joints, castors, crank housing and chart clip are solid and attached. The open spaces between the end spindles and under the frame are real open design with clean edges, so they are fine.",
-   "3": "Yes. It is drawn 1.02 x 2.20 m against the sourced 0.91 x 2.06 m, which is a little generous but within a held-prop-style tolerance. The mattress top at .62 m is right and the castors give a realistic height. No figure stands beside it.",
-   "4": "Yes. The look is clean PBR with bevelled, light-catching tubes, readable shapes, a worn enamel texture and a legible chart. It is not a stack of raw primitives and it fits the look_pack's warm, soft-lit world.",
-   "5": "Ours looks as well made as the PACK models, and the tubes, enamel wear, mattress, clipboard and crank are more detailed. The only clearly worse part is the under-bed spring and deck area at 3.00 s, which looks unfinished."
+   "1": "Yes, it reads as a semi-Fowler ward bed. It has a tube frame, castors, a back rest that raises (t1.00 shows it up), a bottom-end hand crank on a screw rod with a link and spring-mesh base (t2.00, t3.00), a green rexine mattress, and a hospital chart clipboard. There is no power or motor part. Nothing is blocking. Two notes. The arched, rounded head and foot boards with spindle bars look older and more British than the plain straight-tube boards of 1990-2005 Indian beds. Indian government wards do still have old iron beds like this, so it fits 1970-2030. The 'Government Hospital' chart and the wooden crate are [A] set dressing.",
+   "2": "Nothing floats, clips or shows a hole. The see-through areas are real open design: the spring and mesh base under the mattress, the gaps between the head and foot spindles, and the space under the frame. The wall and floor show through them cleanly. The mattress and sheet are closed. In t1.00 the pillow stands up against the raised back with one corner lifted, but it looks propped, not floating. The clipboard hooks sit over the foot rail and the crank mount sits behind the board. I found no tear or missing face.",
+   "3": "The size is right. It is drawn 1.02 x 2.20 m against a real 0.91 x 2.06 m, so slightly large and fine for a bed. The mattress top at 0.62 m and the castor height read correctly against the crate and wall panelling. No figure stands beside it. It is not a held prop.",
+   "4": "Yes. The look is clean PBR with bevelled tube ends and collars that catch the warm light. The green wainscot, warm wall and wood floor match the look_pack's warm, saturated palette. The shapes read at phone size. It is not a stack of raw primitives.",
+   "5": "Ours is as well made as the PACK models or better, with bevelled tubes, clamp collars, a crank with a knob, springs and a screw. The only difference is style. Ours is more photographic, with worn paint and a grainy sheet, while the pack objects are smoother and more cartoony. That is a note only. Nothing is clearly worse."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "3.00 s (also visible at 1.00 s)",
-    "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
-    "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The arched head and foot boards with spindles lean older and more British than a 1990-2005 Indian semi-Fowler, which usually has straight rectangular tube or panel boards.",
+    "fix": "Optional: use straight-tube boards for a closer match. It is not required."
    },
    {
     "severity": "note",
-    "time": "0.00 s",
-    "what": "The arched, spindled head and foot ends and the lack of side rails read as an older or European iron bed. The sources do not name an end style.",
-    "fix": "Optional: flatter tubular or panel ends and drop-down side rails would match a 1990-2005 Indian ward bed more closely."
+    "time": "t1.00",
+    "what": "The pillow stands against the raised back with one edge lifted, so it looks a little propped.",
+    "fix": "Optional polish: lay the pillow flatter against the back rest."
    },
    {
     "severity": "note",
-    "time": "0.00 s",
-    "what": "The plank floor and wooden crate belong to the demo set, not an Indian ward floor.",
-    "fix": "Optional: use a tile or cement floor in the demo."
+    "time": "all",
+    "what": "The look is more photoreal than the stylised pack props.",
+    "fix": "None needed. It is the same warm world."
    }
   ],
-  "fixes": [
-   {
-    "what": "Floating springs and a cut-off deck edge",
-    "where": "under the bed frame, under the back rest (3.00 s, 1.00 s)",
-    "fix": "Build a closed deck with thickness. Connect the springs between the frame tubes and the deck. Make sure no spring end hangs free in any back-rest position (0 to 65 degrees)."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.",
-    "where": "3.00 s (also visible at 1.00 s)",
-    "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

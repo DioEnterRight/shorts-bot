@@ -6,3 +6,7 @@
 {"key": "680344e04a2c89d0430c", "verdict": "pass", "fixes": []}
 {"key": "21bb5cc7bbee2b7976d9", "verdict": "pass", "fixes": []}
 {"key": "9187a3217ed702985f10", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Floating springs and a cut-off deck edge", "where": "under the bed frame, under the back rest (3.00 s, 1.00 s)", "fix": "Build a closed deck with thickness. Connect the springs between the frame tubes and the deck. Make sure no spring end hangs free in any back-rest position (0 to 65 degrees)."}, {"kind": "judge:blocking", "what": "The coil springs under the raised back end in mid-air. Their upper ends are not attached to anything. The deck or sheet edge above them is a flat, hard-cut diagonal with the floor showing through behind it. This reads as a missing face or tear in a solid part.", "where": "3.00 s (also visible at 1.00 s)", "fix": "Add the spring-mounted mesh or slat deck as a closed part. Give it a hem or thickness. Attach each spring at both ends, one end on the frame tube and the other on the deck edge. Check the 3.00 s angle again."}]}
+{"key": "947344bc9df8e72df67c", "verdict": "pass", "fixes": []}
+{"key": "18dda4815a54588168c5", "verdict": "pass", "fixes": []}
+{"key": "3e0ab1e53a1320ab8ebd", "verdict": "pass", "fixes": []}
+{"key": "9741cada20ab0ca7e6ba", "verdict": "pass", "fixes": []}

@@ -1,44 +1,38 @@
 {
  "id": "ward_bed",
  "stage": "final",
- "module_sha": "1178011a7962e080",
+ "module_sha": "7fbce193cb79c8b1",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1178011a7962e080+ab55680a9bfd6660+final",
-  "sight": "4117",
+  "film_sha": "7fbce193cb79c8b1+ab55680a9bfd6660+final",
+  "sight": "7852",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The back rest hinges at the mattress break. In strip1 it rises from flat at 0.5 s to about 65 degrees by 2.25 to 2.5 s. The prop rod swings with it, and the mattress and pillow rotate as one piece. It does not slide, shrink or vanish. The crank handle and the chart board also move on their own pivots in strip2.",
-   "2": "This is a bed, not a closed shell, and the open parts have real depth. Under the raised back rest I see the wire spring mesh, the black prop link, the threaded screw rod, and the crank on its bracket. Beyond those there are the cross rails and the castor forks. The mattress, folded red blanket and pillow stack above the frame. The crank screw rod and its nut are clear in t05.50 to t08.50.",
-   "3": "No hole, tear, missing face or clipping in any frame. The only see-through gaps are the open spring-mesh base, the gaps between the head and foot rail bars, and the gap between mattress and floor. All of these are real open parts of this bed type, with the green wall and floor visible through clean edges. The white sheet hanging at the right of the mattress in t06.50 to t08.50 is the raised back-rest cloth seen from the side. It is not a tear.",
-   "4": "Yes. The mechanism is lit and in focus. The back rest and its prop are clear at 1.5 to 3.75 s. The chart board, crank, screw rod and castor are sharp in the t04.50 to t08.50 close-ups. Nothing blocks them. The caption band is not at issue for a model proof.",
-   "5": "All four pairs are correct for the real type. The back rest is a hinge, with the head end tilting up about the mattress break. The crank turns the handle round its axis, and the screw rod stays put. The chart board swings on its hook, and its edge swings out in the right-hand cell. The castor wheel turns on its axle, shown by the moved hub and fork bolt. The castor pair is a subtle change, but it is right for a wheel turning in place. No part slides or passes through another.",
-   "6": "No. The mattress, blanket, pillow, frame, crank, chart board and castors are all solid and fixed in place. The chart board hangs from clips on the rail. The mid-frame castors and legs are attached to the frame. No flat picture stands in for a part, and nothing floats or clips.",
-   "7": "The PACK side is only an empty sky-and-grass gradient with no model, so there is nothing to compare against. Ours looks well made on its own. It has tube rails with bevelled joints and clamps, a leatherette mattress with a seam, a fabric blanket with stripes, a legible chart with graph and text, a threaded screw, a cast crank and rubber castors, all with chipped paint and wear. Nothing is clearly worse."
+   "1": "Yes. The back rest hinges at its lower end and rises smoothly from 0 to about 65 degrees between 1.0 s and 2.5 s. It doesn't slide, shrink or vanish, and the support strut follows it. At the end of its travel it sits against a diagonal prop. The crank turns about its shaft, and the chart board swings on its hooks. The castor wheel rotates in the motion pairs.",
+   "2": "The bed is a ward bed, so the real inside is the frame under the raised back rest. I can see a green mattress with a pillow, a folded red and blue blanket, a sprung wire base, side rails, a black diagonal prop under the back rest, and a threaded screw rod with a crank handle. They sit at different depths and all have their own shape. There's no empty shell and no black hole.",
+   "3": "I found no hole, missing face or tear. The bed rails and head-end bars are real open design with the green wall showing through cleanly. The gap under the raised back rest is also real and shows the prop. The sheet end hangs as a soft flap near the hinge in the 5.5-8.5 s frames. It's cloth, not a tear, and it doesn't clip through the frame. I saw no part passing through another.",
+   "4": "Yes. The raised back rest at 2.5-3.5 s is lit and in focus against the wall. The close-ups at 4.5-8.5 s show the chart board, crank, screw rod and castor sharp and unhidden. The floor glare is soft and doesn't hide anything.",
+   "5": "All four pairs are correct for a Fowler-type Indian ward bed. The back rest pivots up about 65 degrees on a hinge, with its prop rod swinging. The crank turns on its shaft, shown by the handle moving 30 degrees. The chart board swings on its hooks and the hooks stay put. The castor wheel rolls, with the spokes and axle showing a different angle. Nothing slides that should hinge, and no part moves where it can't.",
+   "6": "No hole, see-through wall, flat picture standing in for a part, floating part or pass-through. Everything is solid. The castors hang from real leg sockets, the chart board hangs from real hooks, and the crank rod runs to the base. The mattress sits on the frame.",
+   "7": "Ours looks as well made as the pack, and it's better in places. It has rounded tube bends, ring clamps, a leather-grain mattress, a printed chart with a graph, chipped paint spots, a real screw thread and castor forks. I couldn't name anything clearly worse. The pack props are simpler and more stylised."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0-8.5 s",
-    "what": "A semi-Fowler bed with crank, castors and chart board that fits an Indian government ward: 2.2 x 1.02 m, green leatherette mattress, wall-mounted Hindi/English signs. The type, traction (none), era and region all fit the facts.",
-    "fix": "none"
-   },
-   {
-    "severity": "note",
-    "time": "side_by_side",
-    "what": "The PACK reference render is blank, so the comparison cannot be made. Ours looks finished.",
-    "fix": "none (a tooling note, not a model fault)"
-   },
-   {
-    "severity": "note",
     "time": "5.5-8.5 s",
-    "what": "The red blanket's rolled end looks rounded in the close-up. This is perspective on a folded blanket and the shape is plausible.",
-    "fix": "none"
+    "what": "The sheet's loose end hangs as a flap near the back rest hinge. It reads as cloth.",
+    "fix": "None needed. If you want to polish it, tuck it in at the hinge."
+   },
+   {
+    "severity": "note",
+    "time": "0-2 s",
+    "what": "The wide shot is low and shows a lot of empty floor. The bed is small in the frame.",
+    "fix": "Taste only. For the film, frame closer."
    }
   ],
   "fixes": []
