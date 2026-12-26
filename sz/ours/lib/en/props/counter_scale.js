@@ -30,7 +30,7 @@ const chart = side => { const PX = 4000, W = .38 * PX, H = .25 * PX, cv = Lt.can
   arc(.230, -spread, spread, 5);
   const RATES = [10, 20, 30, 40, 50, 60];
   RATES.forEach((rate, i) => { const r = .214 - i * .0168; if (i % 2 === 0) arc(r, at(0), at(DIM.LB), 62, 'rgba(160,120,60,.14)'); word(`${rate}¢`, r, side * -28.6 * RAD, 30, RED, 66);
-    for (let q = 1; q <= 2 * DIM.LB; q++) { const cents = rate * q / 2, t = cents < 100 ? String(cents) : (cents / 100).toFixed(2); word(t, r, at(q / 2), 42, INK, .019 * PX * r / .14); } });
+    for (let q = 1; q <= 2 * DIM.LB; q++) { const cents = rate * q / 2, t = cents < 100 ? String(cents) : (cents / 100).toFixed(2); word(t, r, at(q / 2), 42 - 10 * i / 5, INK, .0158 * PX * r / .14); } });
   arc(.118, -spread, spread, 4); bend('COMPUTING SCALE', .106, side > 0 ? 27 : 21); bend('3 LB. CAPACITY', .0925, side > 0 ? 21 : 18, RED);
   return Lt.tex(cv); };
 const badge = () => { const W = 640, H = 280, cv = Lt.canvas(W, H), c = cv.getContext('2d'); paper(c, W, H, 9); c.textAlign = 'center'; c.textBaseline = 'middle'; c.strokeStyle = RED; c.lineWidth = 7; c.beginPath(); c.ellipse(W / 2, H / 2, W * .445, H * .40, 0, 0, 7); c.stroke(); c.fillStyle = INK; c.font = `400 76px ${FONT}`; c.fillText('HONEST', W / 2, H * .37, 440); c.fillText('WEIGHT', W / 2, H * .66, 460); return Lt.tex(cv); };
