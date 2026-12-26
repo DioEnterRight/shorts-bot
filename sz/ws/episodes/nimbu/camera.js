@@ -21,8 +21,8 @@ export function flight(K, L, lem, H) {                                          
     { t0: TL_(6) + .06, t1: K.kick - .15, in: .45, on: g, side: [232, 246], d: [2.1, 2.3], h: .10, up: .70, fov: 62 },                                // the lemon before the lens, the boy behind it
     { t0: K.kick + .48, t1: TL_(8), on: g, side: [184, 104], d: [2.0, 1.9], h: [.25, .32], up: .18, fov: 60, in: .60 },                        // along with it
     { t0: TL_(8) + .20, t1: lem.boots - .30, on: g, side: 92, d: [1.6, 1.15], h: .10, up: .60, fov: 66 },                                       // low behind it: he is huge
-    { t0: lem.boots + .15, t1: K.stop - 1.55, on: t => { const p = g(t), u = .22; return [-10 + (p[0] + 10) * u, .1, p[2] * u]; }, side: [94, 118], d: [2.0, 2.7], h: [.25, .55], up: .85, fov: 64, in: .5 },                 // it comes out between his boots, he turns after it
-    { t0: K.stop - 1.5, t1: K.stop + .10, on: g, side: [172, 166], d: [1.5, .95], h: [.28, .16], up: .0, fov: 48 },
+    { t0: lem.boots + .15, t1: K.stop - 1.55, on: t => { const p = g(t), u = .22 + .50 * Math.max(0, Math.min(1, (t - lem.boots) / (K.stop - 1.5 - lem.boots))) ** 2; return [-10 + (p[0] + 10) * u, .1, p[2] * u]; }, side: [94, 118], d: [2.0, 2.7], h: [.25, .55], up: .85, fov: 64, in: .5 },                 // it comes out between his boots, he turns after it
+    { t0: K.stop - 1.5, t1: K.stop + .10, on: g, side: [172, 166], d: [2.3, 1.12], h: [.30, .16], up: [.16, .10], fov: 53, in: .95 },
     { t0: K.stop + .75, t1: K.up - .05, on: H.chacha, side: [160, 170], d: 2.6, h: -.10, up: -.30, fov: 58, in: .65 },
     { t0: K.up + .25, t1: TLE(11) - .1, on: [-17.02, 1.30, 2.25], side: [172, 176], d: [3.0, 3.4], h: [.05, .25], up: -.10, fov: 64 },
     { t0: TL_(12) + .40, t1: K.cut, on: H.group, side: [106, 90], d: [4.6, 5.4], h: [.55, 1.5], up: .05, fov: 57 },
