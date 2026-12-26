@@ -1,0 +1,17 @@
+ward_cough_syrup props/ward_cough_syrup 0 .4 check
+ward_tonic props/ward_tonic 0 .4 check
+ward_antacid_gel props/ward_antacid_gel 0 .4 check
+ward_paracetamol_syrup props/ward_paracetamol_syrup 0 .4 check
+ward_linctus props/ward_linctus 0 .4 check
+ward_iodine props/ward_iodine 0 .4 check
+ward_spirit props/ward_spirit 0 .4 check
+ward_zinc_syrup props/ward_zinc_syrup 0 .4 check
+ward_kidney_dish props/ward_kidney_dish 0 .4 check
+ward_glass_syringe props/ward_glass_syringe 0 .4 check
+ward_artery_forceps props/ward_artery_forceps 0 .4 check
+ward_lotion_bottle_1 props/ward_lotion_bottle_1 0 .4 check
+ward_lotion_bottle_2 props/ward_lotion_bottle_2 0 .4 check
+ward_mattress props/ward_mattress 0 .4 check
+ward_pillow props/ward_pillow 0 .4 check
+ward_blanket props/ward_blanket 0 .4 check
+ward_chart_board props/ward_chart_board 0 .4 check
