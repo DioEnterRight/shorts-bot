@@ -44,6 +44,9 @@ ends with the director's check (`pipeline/director.py`): script and look frame: 
 3 rounds). ONE rough, ONE mid, ONE final (owner): each is drawn once and read once, all faults named in one go. Before the rough, find
 what can be found without drawing a film: script, staging, hands, code checks, a few stills. A fault of the rough is repaired in
 the mid, one of the mid in the final, and seen on stills of its moment; a real fault of the final costs only its own seconds.
+A strict film judge (`pipeline/film_judge.py`) watches every second in motion: turning heads, hands, contacts, edges, flicker, light,
+captions, a sound against its cause. It keeps ONE weak list per film. Final = that list is empty; "still weak" beside a finished film
+is not allowed. So look yourself at ten frames a second wherever a head turns or a hand works, before the stage is drawn.
 A failed final, or a named fault nobody has called gone, never posts.
 1. script (sz-story): true story with 2+ sources -> lines.json with "lang": "hi" (Devanagari lines with "shows", "plant",
    "payoff", "twist", "models") + design.md (needs) -> voice -> timeline.json (each line's "roman" = one Roman word per Devanagari word; film.js calls romanCaptions(L)). Gate A.

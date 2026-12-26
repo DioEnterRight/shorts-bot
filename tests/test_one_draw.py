@@ -227,3 +227,14 @@ def test_every_brain_hears_one_rough_one_mid_one_final():
     for who in ("claude-en", "claude-hi", "free-en", "free-hi"):
         assert "ONE rough, ONE mid, ONE final" in director.packets(who)["sz_steps"], who
     assert "ONE rough" in __import__("pipeline.sz_make", fromlist=["x"]).PICTURE["rough"] and "Read ONCE" in director.packets("director")["step_rough"]
+
+
+def test_the_watched_film_adds_its_faults_and_an_unwatched_one_is_not_read(film):
+    seen = {"kind": "judge:film-see-through", "where": "Chacha, upper right, 2.10-2.30 s", "what": "face through hair", "fix": "swap in one frame"}
+    res = step(film, "rough", judge([], {}), film=lambda *a, **k: 1 / 0)
+    assert res["verdict"] == "fix" and res["judge"] == "none" and "rough" not in director.done_steps(film)      # nobody watched it: not read
+    res = step(film, "rough", judge([], {}), film=lambda *a, **k: {"fixes": [seen], "gone": []})
+    assert res["verdict"] == "fix" and [one_draw.key(f) for f in director.open_faults(film)] == [one_draw.key(seen)]
+    (film / "film.js").write_text("2", encoding="utf-8")
+    res = step(film, "mid", judge([], {}), film=lambda *a, **k: {"fixes": [], "gone": [seen]})
+    assert res["verdict"] == "pass" and director.open_faults(film) == []

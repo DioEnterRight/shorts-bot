@@ -101,6 +101,8 @@ ONE rough, ONE mid, ONE final. Never draw a stage a second time. The judge reads
 - before the rough: run every check that draws no film, look at a few stills, repair.
 - a fault of the rough: repair it in the mid. A fault of the mid: repair it in the final. Look at a still of that second, not at a new film.
 - a real fault of the final: draw only those seconds again.
+- a film judge watches every second in motion: turning heads, hands, edges, flicker, light, captions, sound. One weak list per film.
+- final = the weak list is empty. "Still weak" beside a finished film is not allowed.
 A final that is not "pass", or a named fault that nobody has called gone, is never posted.
 <!-- /packet -->
 
