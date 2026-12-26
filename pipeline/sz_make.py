@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, judge_rules, look, sz_sound, variety
+from pipeline import director, free_story, judge_rules, look, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -265,6 +265,8 @@ class Film:
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
         got, who = answer_json(lambda p: director.write_step("script", p, self.lang, self.primary, self.claude, self.free, niche=self.story["niche"], variety_plan=plan), task)
+        if who == "free" and got.get("lines"):      # named lines only, the best version stays, a second reader checks every line against the facts
+            got, _, _ = free_story.improve(got, script_task(self.story, plan), self.story["facts"], self.lang, self.free, rounds=3, name=ep.name)
         got.update(lang=self.lang, niche=self.story["niche"], facts=self.story["facts"], sources=self.story["sources"])
         (ep / "lines.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
         self.do["voice"](ep)

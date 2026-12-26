@@ -114,7 +114,7 @@ def main(out: Path, only: list[str], free=None) -> int:
         os.environ[f"SZ_{k}_HISTORY"] = str((out / f"{k.lower()}_history.json").resolve())
     import look_live
 
-    from pipeline import brain, common, director, variety
+    from pipeline import brain, common, director, free_story, variety
 
     common.DATA = out / "data"          # the token ledger of a test run stays out of data/
     common.DATA.mkdir(exist_ok=True)
@@ -127,8 +127,10 @@ def main(out: Path, only: list[str], free=None) -> int:
         brain._FREE["budget"] = None    # one video's call budget per film
         plan = variety.plan_episode(ep, lang, "free", {k: st[k] for k in ("niche", "mood", "topic")}, choose=free)
         ask = SCRIPT.format(language="Hindi" if lang == "hi" else "English", lang=lang, topic=st["topic"], niche=st["niche"], facts="\n- ".join(st["facts"]), words=own_words(plan) or WORDS[lang], roman='"roman": "...", ' if lang == "hi" else "")
-        s, bad, n = rounds(ask, lambda t, lang=lang, st=st, plan=plan: director.write_step("script", t, lang, primary="free", claude=None, free=free, niche=st["niche"], variety_plan=plan)[0],
-                           lambda j, plan=plan, ep=ep: findings(j, plan, ep, R), director.MAX_ROUNDS_FREE, slug)
+        write = lambda t, lang=lang, st=st, plan=plan: director.write_step("script", t, lang, primary="free", claude=None, free=free, niche=st["niche"], variety_plan=plan)[0]
+        s, bad, n = rounds(ask, write, lambda j: [] if j.get("lines") else ["no lines"], 2, slug)      # any whole script first
+        if s and not bad:
+            s, bad, n = free_story.improve(s, ask, st["facts"], lang, lambda t: free(t), lambda j, plan=plan, ep=ep: findings(j, plan, ep, R), director.MAX_ROUNDS_FREE, slug)
         pack, pbad, pn = None, ["no script"], 0
         if s:
             ask = variety.brief(plan, "final", lang) + "\n\n" + PACK.format(topic=st["topic"], facts=" ".join(st["facts"]), sources=", ".join(x["name"] for x in st["sources"]),
