@@ -32,7 +32,10 @@ export function slab(pts, z0, z1, holes = [], b = 0, seg = 40) {
 }
 export const roll = (r, h, x, y, z, s = 20, r2 = r) => new THREE.CylinderGeometry(r2, r, h, s).rotateX(PI / 2).translate(x, y, z);
 // profile [radius, z], anticlockwise; turned whole (no seam) with its corners kept sharp
-export const turned = (profile, seg = 72, phi0 = 0, phi = PI * 2) => toCreasedNormals(new THREE.LatheGeometry(profile.map(([r, y]) => V2(Math.max(r, 1e-5), y)), seg, phi0, phi), .6);
+// (three's toCreasedNormals takes points closer than 1 cm for one: the shape is worked a thousand times its size, or a watch turns out in flats)
+export const turned = (profile, seg = 72, phi0 = 0, phi = PI * 2) => { const g = new THREE.LatheGeometry(profile.map(([r, y]) => V2(Math.max(r, 1e-5), y)), seg, phi0, phi).scale(1000, 1000, 1000); return toCreasedNormals(g, .6).scale(.001, .001, .001); };
+// the same for what is built flat or merged: round walls shaded round, corners over 34 degrees left sharp
+export const creased = g => toCreasedNormals(g.scale(1000, 1000, 1000), .6).scale(.001, .001, .001);
 export const ring = (profile, seg = 72) => turned(profile, seg).rotateX(PI / 2);
 
 // a clock wheel: toothed rim, spokes cut out, a boss in the middle

@@ -6118,7 +6118,8 @@
       "ig_state": "posted",
       "yt_video_id": "J7t6eskHnao",
       "yt_state": "posted",
-      "published_at": "2026-12-12T19:16+05:30"
+      "published_at": "2026-12-12T19:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-173530-en-check-posting-order-overdraf",
@@ -10662,8 +10663,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261226-150317-en-where-returned-gifts-go",
-      "status": "queued",
-      "created": "2026-12-26T16:07+05:30"
+      "status": "published",
+      "created": "2026-12-26T16:07+05:30",
+      "slot": "2026-12-26 19:12",
+      "ig_media_id": "17928435438224636",
+      "ig_link": "https://www.instagram.com/reel/Dhaft3hzSGD/",
+      "ig_state": "posted",
+      "yt_video_id": "VCUDnqRoDXk",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T19:19+05:30"
     },
     {
       "id": "20261226-160930-hi-selling-wedding-mandap-petal",
