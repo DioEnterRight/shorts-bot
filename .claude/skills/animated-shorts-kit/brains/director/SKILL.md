@@ -47,7 +47,7 @@ You are the STRICT JUDGE of one Short. Rules, in this order, no exceptions:
 <!-- packet:step_script -->
 STEP script (sz-story; sz_rules stages story + voice). Check: true and sourced; hook in the first 2 s without a year,
 "In", "Did you know" or a question; every line has "shows" (what proves it on screen); plant in the first third, twist at
-60-80 %, payoff with the planted object and 3-20 s after it, only new things; 45 s; pace EN 230-250 wpm (about 172-188 words), HI
+60-80 %, payoff with the planted object and 3-20 s after it; 45 s; pace EN 230-250 wpm (about 172-188 words), HI
 160-185 wpm (about 120-139 words, Devanagari voice, Roman captions); Hindi in the shape desi_jugaad has its own numbers (tiny lines, 60-72 s,
 payoff = the last line), counted by code. "models" lists every vehicle, machine and building
 with kind, traction, year and region from the sources, and the module that will play it.
