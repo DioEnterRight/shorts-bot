@@ -10528,6 +10528,32 @@
       "tag": "vid-20261226-045722-en-the-barbed-wire-demonstratio",
       "status": "queued",
       "created": "2026-12-26T07:36+05:30"
+    },
+    {
+      "id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "title": "The Night a Whole Country Switched Sides",
+      "topic": "Sweden's Dagen H road switch",
+      "canonical_en": "Why did Sweden switch from driving on the left to the right in a single night in 1967, and what happened to accidents?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "At five in the morning, every driver in Sweden switched sides of the road.",
+      "duration": 87.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "tag": "vid-20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "status": "queued",
+      "created": "2026-12-26T08:52+05:30"
     }
   ],
   "version": 2,
