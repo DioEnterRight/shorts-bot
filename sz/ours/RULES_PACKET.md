@@ -7,7 +7,7 @@ Paste this block into any prompt that writes an ORG episode (`lines.json`, `desi
 STORY (lines.json, design.md)
 - First words: never a year, "In", "Did you know" or a question. No years or personal names in the voice. No [tags].
 - Every line has "shows": the figure/object names that prove the sentence on screen on its words (the names you give obj.name or the cast).
-- Top level: "plant": {line, object} in the first third of the film, "payoff": {line, object} (same object), "twist": line at 60-80 %. At most 5 s after the payoff.
+- Top level: "plant": {line, object} in the first third of the film, "payoff": {line, object} (same object), "twist": line at 60-80 %. After the payoff only lines with something new (3-20 s).
 - design.md has a needs list: for every action the source, the OPENING it passes through (and when it opens), the surface it ends on, the seat under every sitting figure, the door of every entrance, the hand holding each prop.
 VOICE: 230-250 wpm (stock English), 160-185 wpm (private English narrator or Hindi); transcript of vo.wav must match lines.json at >= 0.99.
 FILM (film.js, built from the pack engine; import './lib/staging.js' as ST)

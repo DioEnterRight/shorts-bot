@@ -52,7 +52,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import judge_rules
+from pipeline import intended, judge_rules, story_craft
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools"))
 import one_draw  # noqa: E402
@@ -795,7 +795,7 @@ def _reply(text: str | None) -> dict | None:
     return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
 
 
-JUDGE_RULE = "2026-12-26d"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-26f"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
@@ -811,6 +811,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["notes"], core["questions"] = packet["notes"], packet.get("questions")
     if packet.get("step") == "model":   # a library model: the facts it is held against (size, sources, motions) are part of the input
         core["lines"] = [(x.get("id"), x.get("text")) for x in packet.get("lines") or []]
+    if packet.get("intended"):   # what the script wants although it looks broken: another list, another judging
+        core["intended"] = packet["intended"]
     core["files"] = [Path(f).name for f in packet.get("files") or []]
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
@@ -1231,7 +1233,7 @@ def repair_packet(packet: dict, ts: list[float]) -> dict:
     keep = {str(g.get("file")) for g in grips}
     every = {str(g.get("file")) for g in packet.get("grips") or []}
     files = [f for f in packet.get("files") or [] if (str(f) in keep if str(f) in every else at(f) is None or near(float(at(f)[1])))]
-    return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], sound=None)
+    return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], craft=[], sound=None)
 
 
 def stills(ep: Path, ts: list[float], out: str) -> list[Path]:
@@ -1339,6 +1341,10 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
         packet["story"]["form"] = ("This film's shape has its OWN numbers, they replace the usual word count and pace: " + ", ".join(f"{k} {form[k][0]}-{form[k][1]}" for k in ("words", "line_words", "wpm", "quiet"))
                                    + " (quiet = planned moments without words). Code has counted them: do not judge the number of words or the pace.")
     packet["variety"] = judge_rules.variety_rows(variety.load_plan(ep), step, str(j.get("lang", "en")) if isinstance(j, dict) else None)
+    if (wanted := intended.for_packet(ep, step)) or step == intended.SCRIPT_STEP:
+        packet["intended"] = wanted
+    if step in story_craft.QUESTIONS:
+        packet["craft"] = story_craft.rows(step)
     if step == "final":
         packet["sound"] = {k: load_json(ep / "audio" / f) for k, f in (("cues", "events.json"), ("music_plan", "music_plan.json")) if (ep / "audio" / f).exists()}
     if missing:
@@ -1417,6 +1423,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             result = judge(packet, machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl", primary)
             if only_unanswered(result):     # the same pictures, asked once more: nothing is drawn for a question somebody skipped
                 result = judge(packet, machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl", primary)
+            intended.keep(ep, step, packet.get("intended") or [], result.get("answer"))
         else:
             result = dict(machine, judge="machine")
         read = step in DRAWN and one_draw.read(result)

@@ -25,6 +25,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from pipeline import intended
+
 STAGES = ("rough", "mid", "final")
 FPS, COLS, ROWS = 10, 9, 2                # the motion sheets: one covers 1.8 seconds
 PART = 5.0                                # seconds one call reads: three motion sheets with the overlap
@@ -417,6 +419,53 @@ def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
         list(ex.map(one, faults))
 
 
+def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None:
+    """A fault that is nothing but what the script wants (intended.py) goes: kind and seconds are checked here, the person and the look by eye. No clear answer = it stays a fault."""
+    def one(f):
+        have = intended.for_fault(f, rows)
+        ser = at(film, moments(f, 6), 620) if have else []
+        if not ser:
+            return
+        p = sheet(ser, 3, tmp / f"{f['id']}_meant.jpg")
+        said = f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}\n  wanted: " + "\n  wanted: ".join(map(intended.row, have))
+        try:
+            v = asker(intended.ASK_MEANT.format(style=STYLE, rows=said), [p]).get(f["id"]) or {}
+        except Exception as e:  # noqa: BLE001 - no answer: it stays a fault
+            print(f"film judge: not asked whether it is meant ({str(e)[:120]})")
+            return
+        f["meant"] = str(v.get("says", "none")).lower()
+        if f["meant"] == "meant":
+            f.update(second_look="no", seen=f"wanted by the script: {v.get('what', '')}")
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        list(ex.map(one, faults))
+
+
+def not_shown(film, rows: list[dict], tmp: Path, asker) -> list[dict]:
+    """What the script wants and nobody can see, or what looks like a mistake, is a fault too."""
+    files, asked = [], []
+    for e in rows:
+        ser = at(film, [round(e["t0"] + (e["t1"] - e["t0"]) * (i + .5) / 8, 2) for i in range(8)], 460) if "t0" in e else []
+        if ser:
+            files.append(sheet(ser, 4, tmp / f"{e['id']}_wanted.jpg"))
+            asked.append((e, files[-1].name))
+    if not asked:
+        return []
+    try:
+        j = asker(intended.ASK_SHOWN.format(style=STYLE, rows="\n".join(f"{e['id']} ({n}): {intended.row(e)}" for e, n in asked)), files)
+    except Exception as x:  # noqa: BLE001 - nobody looked: listed below as a doubt
+        print(f"film judge: nobody looked for what the script wants ({str(x)[:120]})")
+        j = {}
+    out = []
+    for e, _ in asked:
+        v = j.get(e["id"]) if isinstance(j.get(e["id"]), dict) else {}
+        says = str(v.get("says", "none")).lower()
+        if says != "clear":
+            out.append({"from": e["t0"], "to": e["t1"], "kind": "story", "who": str(e["who"]), "where": "in the picture", "what": f"wanted by the script ({e['what']}): " + {"unclear": "looks like a mistake", "missing": "not to be seen"}.get(says, "nobody could say whether it is clear") + f". {v.get('what', '')}",
+                        "fix": f"make it clearly meant: {e.get('looks') or intended.WHAT[e['what']][0]}", "second_look": "real" if says in ("unclear", "missing") else "unsure", "noticed": "careful", "seen": str(v.get("what", "")),
+                        "status": "open" if says in ("unclear", "missing") else "small"})
+    return out
+
+
 def heavy(f: dict) -> bool:
     """A wrong head, hand or body, something see-through or cut off for a tenth of a second or longer is never small, whoever says that motion hides it."""
     return f["kind"] in ("see-through", "clipping", "hands", "body", "cut-off") and f["to"] - f["from"] >= .1 - 1e-6
@@ -605,6 +654,12 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f.update(id=f"F{i}", found=stage, status="open")
         look_again(pics, new, tmp, asker)
         look_closer(pics, [f for f in new if f["second_look"] == "unsure" and f["status"] == "open"], tmp, asker)
+        if wanted := intended.approved(ep):
+            excuse(pics, [f for f in new if f["second_look"] != "no"], wanted, tmp, asker)
+            for f in [] if again or film.is_dir() else not_shown(pics, wanted, tmp, asker):
+                f.update(id=f"F{top + len(new) + 1}", found=stage)
+                sheet(at(pics, moments(f, 6), 620), 3, tmp / f"{f['id']}.jpg")
+                new.append(f)
         have = [f for f in loud if not film.is_dir() and not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
         for i, f in enumerate(have, top + len(new) + 1):
             sure = "alone one hears" in f["what"]      # only measured, nobody listened: a hint, no block
@@ -623,7 +678,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f["before"] = f"{f['id']}.jpg"
             shutil.copy(tmp / f"{f['id']}.jpg", out / f["before"])
         w["faults"] += keep
-        w["stages"].append({"stage": stage, "read_by": "+".join(sorted(READ_BY)) or "claude", "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen")} for f in dropped]})
+        w["stages"].append({"stage": stage, "read_by": "+".join(sorted(READ_BY)) or "claude", "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen", "meant") if k in f} for f in dropped]})
         save(out, w)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
