@@ -28,14 +28,12 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' > films
           while read -r t; do id="${t#film-order-}"
             [[ "$id" =~ ^[a-z0-9-]+$ ]] || continue
-            grep -qx "film-$id" films || { echo "id=$id" >> "$GITHUB_OUTPUT"; echo "order $id"; exit 0; }
+            grep -qx "film-$id" films || { echo "id=$id" >> "$GITHUB_OUTPUT"; echo "ID=$id" >> "$GITHUB_ENV"; echo "order $id"; exit 0; }
           done < orders
           echo "nothing to draw"
       - &fetch
         name: The film
-        if: steps.find.outputs.id != '' || needs.plan.outputs.id != ''
-        env:
-          ID: ${{ steps.find.outputs.id || needs.plan.outputs.id }}
+        if: env.ID != ''
         run: |
           set -euo pipefail
           mkdir -p o && gh release download "film-order-$ID" --repo "$HOME_REPO" --dir o
@@ -43,14 +41,14 @@ jobs:
           tar -xzf o/film.tgz -C o && python3 o/render_account.py check o
       - &tools
         name: Pinned browser and renderer
-        if: steps.find.outputs.id != '' || needs.plan.outputs.id != ''
+        if: env.ID != ''
         run: |
           set -euo pipefail
           bash o/ours/ci/renderer_setup.sh lavapipe ubuntu-26.04
           cd o/ws && npm ci --no-audit --no-fund --ignore-scripts
       - id: plan
         name: Share the frames out
-        if: steps.find.outputs.id != ''
+        if: env.ID != ''
         run: |
           set -euo pipefail
           S=$(jq -r .slug o/order.json); Q=$(jq -r .q o/order.json)
@@ -62,6 +60,8 @@ jobs:
     if: needs.plan.outputs.id != ''
     runs-on: ubuntu-26.04
     timeout-minutes: 355
+    env:
+      ID: ${{ needs.plan.outputs.id }}
     strategy:
       fail-fast: false
       max-parallel: 15
@@ -89,6 +89,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+    env:
+      ID: ${{ needs.plan.outputs.id }}
     steps:
       - *fetch
       - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null
@@ -97,8 +99,6 @@ jobs:
           pattern: part-*
           path: o/parts
       - name: Join and hand over
-        env:
-          ID: ${{ needs.plan.outputs.id }}
         run: |
           set -euo pipefail
           mkdir -p o/parts && python3 o/render_account.py join o
