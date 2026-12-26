@@ -12,13 +12,14 @@
   "l11": 0.95,
   "l13": 0.5,
   "l21": 0.6,
-  "l6": 0.22
+  "l6": 0.22,
+  "l13b": 0.15
  },
  "plant": {
   "line": "l1",
   "object": "lemon"
  },
- "twist": "l13",
+ "twist": "l13b",
  "payoff": {
   "line": "l21",
   "object": "lemon"
@@ -64,13 +65,13 @@
   {
    "id": "l1",
    "who": "narr",
-   "text": "दीदी का नींबू आज फिर गिर गया।",
-   "roman": "Didi ka nimbu aaj phir gir gaya.",
+   "text": "दीदी का नींबू रोज़ गिरता है, पर आज तो भाग ही गया!",
+   "roman": "Didi ka nimbu roz girta hai, par aaj to bhaag hi gaya!",
    "shows": [
     "lemon",
     "didi"
    ],
-   "picture": "Macro, first frame: a lemon with a red dot lies on a slanting board at the edge of a cart, didi's finger beside it; it tips over the edge, drops, bounces and rolls off. We see the board, her hand and the ground, not where the cart stands."
+   "picture": "Didi's finger on the lemon with the red dot; it slips off the slanting board, falls, and this time it rolls away."
   },
   {
    "id": "l2",
@@ -86,12 +87,12 @@
   {
    "id": "l3",
    "who": "narr",
-   "text": "सीधा फाटक से बाहर, भरे बाज़ार में।",
-   "roman": "Seedha phaatak se baahar, bhare bazaar mein.",
+   "text": "सीधा फाटक से बाहर, बाज़ार में!",
+   "roman": "Seedha phaatak se baahar, bazaar mein!",
    "shows": [
     "lemon"
    ],
-   "picture": "With the lemon through a narrow old gate; the camera rises and the whole lit bazaar opens: far apart, each at their own work, the tea man, the boy, the policeman and, small, the old uncle."
+   "picture": "The lemon rolls out at the gate and away; the camera turns after it and the whole bazaar opens, lamps and shops."
   },
   {
    "id": "l4",
@@ -184,8 +185,8 @@
   {
    "id": "l12",
    "who": "narr",
-   "text": "चारों उसे लौटाने चल पड़े।",
-   "roman": "Chaaron use lautaane chal pade.",
+   "text": "चारों नींबू लौटाने चल दिए।",
+   "roman": "Chaaron nimbu lautane chal diye.",
    "shows": [
     "chacha",
     "chaiwala",
@@ -197,14 +198,25 @@
   {
    "id": "l13",
    "who": "narr",
-   "text": "फाटक के पीछे दीदी का छोटा सा ठेला खड़ा था।",
-   "roman": "Phaatak ke peeche didi ka chhota sa thela khada tha.",
+   "text": "फाटक के पीछे दीदी का ठेला खड़ा था।",
+   "roman": "Phaatak ke peeche didi ka thela khada tha.",
    "shows": [
     "vegetable cart",
     "didi",
     "gate"
    ],
-   "picture": "First only the empty slanting board with didi's finger on it, calm. Then the camera rises: a cart full of fresh vegetables under the big tree, in the corner behind the old wall that nobody sees from the street; and through the narrow gate the four come in."
+   "picture": "The camera rises over the gate: her cart, full of fresh vegetables, alone under the big tree."
+  },
+  {
+   "id": "l13b",
+   "who": "narr",
+   "text": "वहाँ कोई नहीं आता था।",
+   "roman": "Vahaan koi nahin aata tha.",
+   "shows": [
+    "vegetable cart",
+    "didi"
+   ],
+   "picture": "The empty lot round her cart; then the four walk in through the gate."
   },
   {
    "id": "l14",
@@ -217,7 +229,7 @@
     "lemon",
     "vegetable cart"
    ],
-   "picture": "To have both hands free for the tomatoes the uncle passes the lemon to the policeman beside him, without looking; his face over the cart, honestly surprised."
+   "picture": "At the cart: the uncle looks at the vegetables with wide eyes and passes the lemon into the policeman's hand."
   },
   {
    "id": "l15",
@@ -228,7 +240,7 @@
     "didi",
     "vegetable cart"
    ],
-   "picture": "Didi, dry as dust, already has a tomato in her hand; the policeman beside the uncle holds the lemon now."
+   "picture": "Didi takes a tomato from the top of the pile and holds it up: fresh, every day."
   },
   {
    "id": "l16",
@@ -255,15 +267,15 @@
   {
    "id": "l18",
    "who": "narr",
-   "text": "देखते-देखते वहाँ लाइन लग गई।",
-   "roman": "Dekhte-dekhte wahaan line lag gayi.",
+   "text": "देखते-देखते वहाँ पहली बार लाइन लग गई।",
+   "roman": "Dekhte-dekhte vahaan pehli baar line lag gayi.",
    "shows": [
     "chaiwala",
     "kid",
     "hawaldar",
     "vegetable cart"
    ],
-   "picture": "From high above the tree's edge: a line at the cart where nobody ever stood; didi puts a tomato on the scales."
+   "picture": "Tea man, boy, uncle and policeman stand side by side at the cart; didi lays the tomato back on the pile."
   },
   {
    "id": "l19",

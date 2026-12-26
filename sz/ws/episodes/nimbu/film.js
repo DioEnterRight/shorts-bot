@@ -7,7 +7,7 @@ import * as A from './cast/acting.js';
 import { CAST_IN, exOf } from './cast/cast_in.js';
 import * as ST from './lib/staging.js';
 import { captionStyle } from './lib/caption_style.js';
-import { clock, lemon as lemonWay, R, LOT, CART, BOARD, TILT, DIDI, TEA, COP, STOOL, KICK, GRAB, AT, LIE } from './clock.js';
+import { clock, endOf, lemon as lemonWay, R, LOT, CART, BOARD, TILT, DIDI, TEA, COP, STOOL, KICK, GRAB, AT, LIE } from './clock.js';
 import { build as lemonModel } from './lemon.js';
 import { flight } from './camera.js';
 
@@ -18,7 +18,7 @@ const HANG = { a: [.07, .17, -1.05] }, HOLD = p => ({ grip: p, kind: 'fist', pal
 
 export async function build(ctx) {
   for (const w of L.WORDS) w.w = w.w.replace(/[“”]/g, '');      // Hindi on the screen too, as Dio wants it (25 December): the voice's own Devanagari words
-  const { TL_, TLE, DUR } = L, K = clock(L);
+  const { TL_, DUR } = L, TLE = endOf(L), K = clock(L);
   // ── place and light: late violet evening, lamps on ──
   const SK = ctx.dry || await import('./world/skies.js'), sky = await SK.build(ctx, { preset: 'city_evening' }), st = sky.stateOf('city_evening'); sky.bake('city_evening'); { const S = L.STATES?.[st]; if (S) S.post = { ...S.post, sat: 1.14, contrast: .86, expo: 1.06 }; } ctx.setState(st, false, true); sky.set('city_evening');
   if (sky.U?.hor) { sky.U.zen.value.set('#3b3a9c'); sky.U.hor.value.set('#d3a3d4'); sky.U.sunCol.value.setRGB(.34, .17, .24); }
@@ -54,8 +54,8 @@ export async function build(ctx) {
   const mover = (G, pts, t0, t1, yaw0, yaw1, o = {}) => { const C = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'), len = C.getLength(), at = s => s <= 0 ? C.getPointAt(0).addScaledVector(C.getTangentAt(0), s) : s >= len ? C.getPointAt(1).addScaledVector(C.getTangentAt(1), s - len) : C.getPointAt(clamp(s / len)), W = o.walk ? A.walk : A.run;
     const sOf = t => { const u = clamp((t - t0) / (t1 - t0)), e = .16; return len * (u < e ? u * u / (2 * e * (1 - e)) : u > 1 - e ? 1 - (1 - u) ** 2 / (2 * e * (1 - e)) : (u - e / 2) / (1 - e)); };
     const still = (p, y, t, k) => ({ ...R6.stand(G, p, y, t, { seed: G.TL * k }), hands: { L: HANG, R: HANG } }), arms = (q, u0, u1) => Object.fromEntries(['L', 'R'].map(k => [k, mix(mix(HANG, q.hands[k], u0), HANG, u1)]));      // the arms blend in the figure's own solver: a number blend of two hand poses jumps
-    return t => { const a = C.getPointAt(0), b = C.getPointAt(1); const ta = C.getTangentAt(0), ya = Math.atan2(ta.z, ta.x), y0 = turnTo(yaw0, ya, ss(seg(t, t0 - .55, t0 + .05))); if (t <= t0) return still(a, y0, t, 9); if (t >= t1 + .45) return still(b, yaw1, t, 7); const q = W(G, at, sOf(t), { amp: o.walk ? .55 : 1, stride: o.walk ? .9 : Math.min(1.7, 2.2 * (G.th + G.sh) + .35) });
-      const k0 = ss(seg(t, t0, t0 + .22)), k1 = ss(seg(t, t1 - .10, t1 + .35)), hands = arms(q, ss(seg(t, t0, t0 + .40)), ss(seg(t, t1 - .15, t1 + .40))), yaw = turnTo(q.yaw, yaw1, k1); return { ...(k1 > 0 ? R6.mixS(q, still(b, yaw1, t, 7), k1) : k0 < 1 ? R6.mixS(still(a, y0, t, 9), q, k0) : q), yaw, hands }; }; };
+    return t => { const a = C.getPointAt(0), b = C.getPointAt(1); const ta = C.getTangentAt(0), ya = Math.atan2(ta.z, ta.x), y0 = turnTo(yaw0, ya, ss(seg(t, t0 - .55, t0 + .05))); if (t <= t0) return still(a, y0, t, 9); if (t >= t1 + .66) return still(b, yaw1, t, 7); const q = W(G, at, sOf(t), { amp: o.walk ? .55 : 1, stride: o.walk ? .9 : Math.min(1.7, 2.2 * (G.th + G.sh) + .35) });
+      const k0 = ss(seg(t, t0, t0 + .22)), k1 = ss(seg(t, t1 - .10, t1 + .35)), hands = arms(q, ss(seg(t, t0, t0 + .40)), ss(seg(t, t1 - .15, t1 + .65))), yaw = turnTo(q.yaw, yaw1, k1); return { ...(k1 > 0 ? R6.mixS(q, still(b, yaw1, t, 7), k1) : k0 < 1 ? R6.mixS(still(a, y0, t, 9), q, k0) : q), yaw, hands }; }; };
   const G = n => P[n].G, hand = (n, k = 'R') => P[n].J ? P[n].J['pa' + k].clone().addScaledVector(P[n].J['hn' + k], R * .75) : V();
 
   // meeting places round the uncle, then the way home, then the way in through the gate

@@ -8,9 +8,10 @@ const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u)
 export const boardAt = q => [BOARD[0], BOARD[1] - Math.sin(TILT) * q + R + .008, BOARD[2] + Math.cos(TILT) * q];    // q = metres down the board from its middle
 export const LIE = boardAt(-.09);
 
+export const endOf = L => n => n >= 21 ? L.WORDS[L.WORDS.length - 1].t1 : L.TLE(n);      // line 13 has a second half (l13b), so the number of lines is not the number of the last one
 export function clock(L) {
-  const { TL_, TLE, LINE, T, DUR } = L, K = { DUR }, w = (n, i) => T(LINE(n) + i);
-  K.go = Math.max(.55, w(1, 5) - .30); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
+  const { TL_, LINE, T, DUR } = L, TLE = endOf(L), K = { DUR }, w = (n, i) => T(LINE(n) + i);
+  K.go = Math.max(.55, TL_(2) - .85); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
   K.tea = w(4, 3) + .05; K.kick = w(7, 3) + .12; K.stop = TLE(10) - .12;
   K.grabs = K.tea - .55; K.kidRun = TL_(6) - .75; K.copStep = TL_(8) - .55; K.pick = K.stop + .12; K.up = TL_(11) + .30;
   K.leave = TLE(11) + .02; K.chase = TL_(5) + .30; K.cut = TL_(13) - .30;                                                                      // the one cut: they have walked the whole bazaar back
@@ -36,14 +37,16 @@ export function lemon(K, end) {
   // small hops: [start, length, height]
   const edge = (() => { let a = K.land, b = K.tea; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; W.at(sAt(m))[1] < -3.5 ? a = m : b = m; } return b; })();
   const HOPS = [[K.land, .34, .15], [K.land + .34, .20, .05], [edge + .16, .22, .06], [K.tea, .22, .05], [K.kick, .52, .36], [K.kick + .52, .26, .09]];
+  // until then it rocks under her finger: it wants to go
+  const rock = t => t <= .35 || t >= K.go ? 0 : .020 * Math.sin((t - .35) / .80 * 2 * Math.PI) * sm((t - .35) / .3) * sm((K.go - t) / .2);
   const pos = t => {
-    if (t <= K.go) return LIE;
+    if (t <= K.go) return t <= .35 ? LIE : boardAt(-.09 + rock(t));
     if (t < K.off) { const u = (t - K.go) / (K.off - K.go); return boardAt(-.09 + .33 * u * u); }
     const g = W.at(0), y0 = LOT + R;
     if (t < K.land) { const a = boardAt(.24), u = (t - K.off) / (K.land - K.off); return [lerp(a[0], g[0], u), lerp(a[1], y0, u * u * .86 + u * .14), lerp(a[2], g[1], u)]; }
     const p = W.at(sAt(t)); let y = groundY(p[0], p[1]); if (t > edge - .02 && t < edge + .16) y = lerp(PAVE, 0, clamp((t - edge) / .16) ** 2); let h = 0; for (const [a, l, k] of HOPS) if (t > a && t < a + l) { const u = (t - a) / l; h = Math.max(h, 4 * k * u * (1 - u)); }
     return [p[0], y + R + h, p[1]]; };
   const dir = t => { const s = sAt(t), a = W.at(s - .06), b = W.at(s + .06), l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; };
-  const spin = t => t <= K.go ? 0 : t < K.off ? .33 * ((t - K.go) / (K.off - K.go)) ** 2 / R : .33 / R + (t < K.land ? 9 * (t - K.off) : 9 * (K.land - K.off) + sAt(t) / R);
+  const spin = t => t <= K.go ? rock(t) / R : t < K.off ? .33 * ((t - K.go) / (K.off - K.go)) ** 2 / R : .33 / R + (t < K.land ? 9 * (t - K.off) : 9 * (K.land - K.off) + sAt(t) / R);
   return { pos, dir, spin, time, sAt, boots: time(sCop), len: W.len, sKick, edge, rest: pos(K.stop + 1) };
 }

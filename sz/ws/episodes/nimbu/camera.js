@@ -1,12 +1,12 @@
 // camera.js (nimbu): the camera belongs to the lemon, then to whoever fails at it, then to the four who carry it home. One cut (K.cut): they have walked the whole bazaar back.
 import { ride as rideTo } from './lib/camera_ride.js';
-import { CART, BOARD, LIE, AT, DIDI } from './clock.js';
+import { CART, BOARD, LIE, AT, DIDI, endOf } from './clock.js';
 const add = (p, d) => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
 export const FIRST = { on: LIE, side: 338, d: 1.15, h: .10, fov: 46, up: .08 };                                      // the first and the last picture are the same view
 // every beat lasts until the next one begins: the camera never drifts back to its base in between
 const ride = (base, b) => rideTo(base, b.map((q, i) => i < b.length - 1 ? { ...q, t1: b[i + 1].t0 } : q));
 export function flight(K, L, lem, H) {                                                                               // H = heads and hands as functions of t (film.js)
-  const { TL_, TLE, DUR } = L, l = t => lem.pos(t), g = t => { const p = lem.pos(t); return [p[0], Math.min(p[1], .2 + .6 * p[1]), p[2]]; };
+  const { TL_, DUR } = L, TLE = endOf(L), l = t => lem.pos(t), g = t => { const p = lem.pos(t); return [p[0], Math.min(p[1], .2 + .6 * p[1]), p[2]]; };
   const fixed = b => { const a = b.side * Math.PI / 180, q = add(b.on, [0, b.up || 0, 0]); return [q[0] + Math.sin(a) * b.d, q[1] + b.h, q[2] + Math.cos(a) * b.d, ...q, b.fov]; };
   // it rolls out under the lens and the camera turns on the spot after it: a turn round a point would lead through the wall
   const W0 = TLE(2) - .10, W1 = W0 + .72, A1 = ride(fixed(FIRST), [
