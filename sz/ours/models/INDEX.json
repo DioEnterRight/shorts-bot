@@ -8410,7 +8410,7 @@
    "source": "built by sz/ours/blender/park_bench.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/park_bench/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/park_bench.glb",
    "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours.",
    "needs": [
     "sz/ours/lib/en/props/park_bench_mesh.js",
@@ -8444,7 +8444,15 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 136664,
+   "size_m": [
+    2,
+    0.9931,
+    0.617
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ward_tube_light",
@@ -10562,11 +10570,11 @@
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wallet_card/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wallet_card.glb",
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
-   "poly": 61910,
+   "poly": 59296,
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -10588,7 +10596,80 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.1137,
+    0.0123,
+    0.098
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "cover",
+     "part": "cover",
+     "kind": "turn",
+     "motion": "folds open on the spine",
+     "limits": {
+      "deg": [
+       0,
+       176
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 1",
+     "part": "card 1",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 2",
+     "part": "card 2",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 3",
+     "part": "card 3",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "folded notes",
+     "part": "folded notes",
+     "kind": "push",
+     "motion": "drawn out of the note pocket",
+     "limits": {
+      "m": [
+       0,
+       0.045
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "thumb_ruler",
@@ -10885,11 +10966,11 @@
    "poly": null,
    "grips": [],
    "film": {
-    "set": "shop_street",
+    "set": "street",
     "at": [
+     8,
      0,
-     0,
-     0
+     8
     ],
     "yaw": 0,
     "beside": {
@@ -11269,7 +11350,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
-   "facts": "One gun of a pair (McBride: the two 6-pounders, nos 18 and 19, are the bow-chase guns). McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 7 degrees, rope, smoke.",
+   "facts": "One gun of a pair (McBride: the two 6-pounders, nos 18 and 19, are the bow-chase guns). McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 5 degrees, rope, smoke.",
    "poly": null,
    "grips": [],
    "film": {
@@ -11289,6 +11370,138 @@
       [
        "vault_door",
        "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "log_raft",
+   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "module": "sz/ours/lib/en/props/log_raft.js",
+   "episode_path": "props/log_raft.js",
+   "demo": "m=props/log_raft",
+   "tags": {
+    "kind": "raft",
+    "power": "paddle",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "copy_for": "sz/ours/lib/en/props/log_raft.js",
+   "needs": [
+    "sz/ours/lib/en/props/log_raft_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/raft_logs"
+   ],
+   "target_m": [
+    0.9,
+    0.6,
+    6.1
+   ],
+   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/log_raft/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Big thing: up to 150,000 triangles.",
+   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "clay_pots",
+   "what": "Set of Indian unglazed earthen pots: a stack of three and two water pots side by side on straw rings, a saucer lid that slides from one water pot to the other, water inside (ours, real size)",
+   "module": "sz/ours/lib/en/props/clay_pots.js",
+   "episode_path": "props/clay_pots.js",
+   "demo": "m=props/clay_pots",
+   "tags": {
+    "kind": "clay pots",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "set of five Indian unglazed earthen water and storage pots (one measured museum pot, the others of its family)",
+   "copy_for": "sz/ours/lib/en/props/clay_pots.js",
+   "needs": [
+    "sz/ours/lib/en/props/clay_pots_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/pots__clay"
+   ],
+   "target_m": [
+    0.784,
+    0.518,
+    0.293
+   ],
+   "source": "built by sz/ours/blender/clay_pots.py for Cons & Coins, 2026-12-26; size and shape: Asian Civilisations Museum pot C-1124",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/clay_pots/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Household things: up to 150,000 triangles.",
+   "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
       ]
      ],
      "ours": [
