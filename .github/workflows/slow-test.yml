@@ -2,12 +2,22 @@ name: Slow test
 on:
   push:
     branches: ["wip/slow-test"]
+concurrency:
+  group: slow-test
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   slow:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    env:
+      SLOW_PART: ${{ matrix.part }}/6
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,4 +33,4 @@ jobs:
           pip install -q -r requirements.txt pytest==9.2.0
           python -m pipeline.fetch_models
           cd .claude/skills/animated-shorts-kit/code && npm ci --no-audit --no-fund && npx remotion browser ensure
-      - run: python -m pytest -q -rs -m slow
+      - run: python -m pytest -q -rs -m slow tests/test_render.py

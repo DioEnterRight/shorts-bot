@@ -691,6 +691,15 @@ def off_plan(plan: dict | None, made: dict | None) -> list[dict]:
     return out
 
 
+SHAPE = ("structure", "hook", "tempo", "voice", "title", "caption")
+
+
+def advice(f: dict) -> bool:
+    """The form a film took against the form its plan proposed (how many lines, where the twist stands, the rhythm, how long the title is) is advice and never stops a film
+    (owner, 26 December 2026: "no compulsory everything ... there should be creativity"). A sum that does not add up, missing facts or no such upload time are faults."""
+    return f.get("where") in SHAPE and not str(f.get("what", "")).startswith("the sums:")
+
+
 def off_own(o: dict, j: dict, lines: list[dict]) -> list[dict]:
     """A structure with its own form: its numbers, counted on the script."""
     out: list[dict] = []
@@ -795,7 +804,9 @@ def evidence(ep: Path, step: str, work: str | None) -> dict | None:
         return None
     made = made_of(ep)
     out = novelty(plan, made, [f for f in history() if f.get("slug") != Path(ep).name], work or "claude", only)
-    out["fixes"] += [f for f in off_plan(plan, made) if f["where"] in only]
+    off = [f for f in off_plan(plan, made) if f["where"] in only]
+    out["fixes"] += [f for f in off if not advice(f)]
+    out["advice"] = [f for f in off if advice(f)]
     out["ok"] = not out["fixes"]
     return out
 

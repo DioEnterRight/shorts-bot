@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -64,6 +65,33 @@ def test_qc_rejects_wrong_format(tmp_path):
     assert "1080x1920" in str(e.value) and "frame rate" in str(e.value)
 
 
+def in_parts(monkeypatch, tmp_path, parts: int = 6):
+    """The final picture in parts, each inside the film's own drawing limit (one machine without a card needs longer than an hour for the whole; the daily films use the render farm).
+    SLOW_PART=2/6 in the environment: this machine draws only part 2 in full quality and fills the rest from the small preview, so six machines prove the whole film side by side."""
+    import os
+
+    from pipeline import farm
+
+    mine = int(os.environ["SLOW_PART"].split("/")[0]) if os.environ.get("SLOW_PART") else None
+    whole = studio.render_any
+
+    def draw(cfg, vid, vdir, comp, out, timeout, preview=None):
+        if comp != "Video":
+            return whole(cfg, vid, vdir, comp, out, timeout, preview=preview)
+        files = []
+        for k, (a, b) in enumerate(farm.split(farm.total_frames(vdir), parts), 1):
+            f = tmp_path / f"part{k}.mp4"
+            if mine in (None, k):
+                studio.render(vid, comp, f, timeout, frames=(a, b))
+            else:
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(preview), "-vf", f"trim=start_frame={a}:end_frame={b + 1},setpts=PTS-STARTPTS,scale=1080:1920", "-r", "30", "-pix_fmt", "yuv420p", "-an", str(f)], check=True)
+            files.append(f)
+        (tmp_path / "parts.txt").write_text("".join(f"file '{f.as_posix()}'\n" for f in files), encoding="utf-8")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp_path / "parts.txt"), "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-r", "30", str(out)], check=True)
+        return Path(out)
+    monkeypatch.setattr(studio, "render_any", draw)
+
+
 @pytest.mark.slow
 @pytest.mark.skipif(not models_present(), reason="Kokoro model not downloaded (python -m pipeline.fetch_models)")
 @pytest.mark.skipif(not (studio.CODE / "node_modules" / "remotion").exists(), reason="run npm ci in the kit's code/ first")
@@ -71,6 +99,7 @@ def test_offline_end_to_end(tmp_state, monkeypatch, tmp_path):
     from pipeline import produce
 
     monkeypatch.setattr(produce, "OUT", tmp_path / "out")
+    in_parts(monkeypatch, tmp_path)
     cfg = produce.load_config()
     work, meta, _script, _ = produce.produce_one(cfg, {"videos": []}, {"allocation": {}}, test=True, language="en", theme="story")
     final = work / "final.mp4"

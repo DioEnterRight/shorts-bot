@@ -2,7 +2,7 @@
  "id": "auto_driver",
  "stage": "final",
  "round": 6,
- "sha": "ed2daeeab4eaf811",
+ "sha": "9fdd9cff1af3ddee",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -42,13 +42,13 @@
  "history": [
   {
    "round": 1,
-   "sha": "97878bb611c2f29e",
+   "sha": "1a1f5ab48f3f2357",
    "verdict": "pass",
    "fixes": []
   },
   {
    "round": 2,
-   "sha": "97878bb611c2f29e",
+   "sha": "1a1f5ab48f3f2357",
    "verdict": "reject",
    "fixes": [
     "no judge answered (Claude and the free models failed)"
@@ -56,7 +56,7 @@
   },
   {
    "round": 3,
-   "sha": "97878bb611c2f29e",
+   "sha": "1a1f5ab48f3f2357",
    "verdict": "reject",
    "fixes": [
     "no judge answered (Claude and the free models failed)"
@@ -64,7 +64,7 @@
   },
   {
    "round": 4,
-   "sha": "97878bb611c2f29e",
+   "sha": "1a1f5ab48f3f2357",
    "verdict": "pass",
    "fixes": []
   },

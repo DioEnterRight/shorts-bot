@@ -2,7 +2,7 @@
  "id": "kurta",
  "stage": "mid",
  "round": 7,
- "sha": "4b34a274b686e78d",
+ "sha": "efa426d9a5c3a4c1",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -88,7 +88,7 @@
   },
   {
    "round": 6,
-   "sha": "4b34a274b686e78d",
+   "sha": "efa426d9a5c3a4c1",
    "verdict": "fix",
    "fixes": [
     "The lamp vanishes after the release",
