@@ -2724,7 +2724,7 @@
      ],
      "ours": [
       "t0.00",
-      "t1.00"
+      "t2.00"
      ]
     }
    }
@@ -2762,7 +2762,7 @@
    "source": "built by sz/ours/blender/coffee_mill.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/coffee_mill/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/coffee_mill.glb",
    "triangles": 45244,
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
@@ -2788,7 +2788,69 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.469,
+    0.652,
+    0.481
+   ],
+   "sections": [
+    "coffee drawer"
+   ],
+   "opens": [
+    {
+     "name": "mill wheels",
+     "part": "mill wheels",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "grind screw",
+     "part": "grind screw",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hopper lid",
+     "part": "hopper lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       115
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "mill drawer",
+     "part": "mill drawer",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.15
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "counter_scale",

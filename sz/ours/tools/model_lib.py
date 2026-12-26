@@ -244,13 +244,14 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path, slug: str = DOOR) ->
 
     part, best = director.WALK_PART.get(mid, director.DOOR_PART[mid]), {}
     degs = {o["name"]: max(abs(d) for d in (o.get("limits") or {}).get("deg") or [0]) for o in (director.load_json(proof(mid) / "open.json") or {}).get("opens") or []}
+    springs = {o["name"] for o in (director.load_json(proof(mid) / "open.json") or {}).get("opens") or [] if o.get("motion") in ("push", "pedal")}   # lib/walk.js: half way through its time a button is all the way in and must stand there (the film checks it): held shut or open on its way in instead
     for r in wk.get("rows") or []:
         if r.get("rule") == "works" and r.get("t") and r.get("box"):
             kind, area = re.sub(r"\s+\d?[RLab]?$", "", r["what"]), min(abs((b[2] - b[0]) * (b[3] - b[1])) for b in r["box"])
             area += 9 * (len(r["box"]) > 1 and area >= .03)   # in the picture both shut and open beats a larger one that leaves it at one end
             if kind not in best or area > best[kind][0]:
                 turn = degs.get(r["what"], 0)   # what turns full circles ends where it began: shown 30 degrees round
-                best[kind] = (area, {"name": r["what"], "t": round(sum(r["t"]) / 2, 3), **({"to": 30 / turn} if turn >= 350 else {})})
+                best[kind] = (area, {"name": r["what"], "t": round(r["t"][0] + (r["t"][1] - r["t"][0]) * (.2 if r["what"] in springs else .5), 3), **({"to": 30 / turn} if turn >= 350 else {})})
     qc = WS / "qc" / slug / part / f"{stage}_pairs"
     shutil.rmtree(qc, ignore_errors=True)
     qc.mkdir(parents=True)
