@@ -34,7 +34,7 @@ async function skyFill(ctx, st, center) {
 }
 export const PLACES = {
   kitchen: { mark: [0, 0], yaw: 0, maxH: 2.4, maxD: 6, async build(ctx) { const kit = await (await import('../sets/kitchen.js')).build(ctx); kit.state(); const o = kit.at(0, 0, 0); return { o: [o.x, o.y, o.z], flat: true }; } },
-  stone_office: { mark: [.33, 1.11], yaw: yawOf(-2.4, -1.95), open: 1.5, room: [4.4, 5], lintel: 2.4, maxH: 2.3, maxD: 5.6, async build(ctx) { const F = await import('../sets/fort_office.js'), b = await F.build(ctx); ctx.setState('fort_office'); return { o: [b.origin[0], b.origin[1], b.origin[2]], flat: true, update: t => b.update(t) }; } },
+  stone_office: { mark: [.33, 1.11], yaw: yawOf(-2.4, -1.95), open: 1.5, room: [4.4, 5], lintel: 2.4, blocks: true, maxH: 2.3, maxD: 5.6, async build(ctx) { const F = await import('../sets/fort_office.js'), b = await F.build(ctx); ctx.setState('fort_office'); return { o: [b.origin[0], b.origin[1], b.origin[2]], flat: true, update: t => b.update(t) }; } },
   field_lab: { mark: [-.95, .78], yaw: yawOf(-.15, -1), maxH: 2.6, maxD: 6, async build(ctx) { const b = await (await import('../sets/lab.js')).build(ctx); ctx.setState('lab', true); b.fitShadow(true); const K = await import('../sets/lab_kit.js'); return { o: K.ORIGIN, flat: true, update: t => b.update(t) }; } },
   barn_yard: { mark: [.1, -5.9], yaw: yawOf(6.1, 13.6), async build(ctx) { const b = await (await import('../sets/barn.js')).build(ctx); ctx.setState('fort_barn'); return { o: b.origin, update: t => b.update(t) }; } },
   snow_farm: { mark: [-.3, .2], yaw: yawOf(.89, 5.68), async build(ctx, st) { const F = await import('../sets/winter_farm.js'), b = await F.build(ctx); const sky = await skyFill(ctx, st, [F.FARM.x, F.FARM.z]);
@@ -51,13 +51,21 @@ export const PLACES = {
 };
 // a room smaller than the move: the wall behind the camera is taken away, as on a film stage: every triangle of the set on the camera's side of the plane goes (its shadow with it), only the ceiling
 // (above y) and the floor stay, and the floor is laid on toward the camera (room = [x, z] metres of the floor)
-function openWall(ctx, plane, y, room) {
+// blocks: a wall of single stones is cut between the stones. A stone goes or stays as a whole (its middle decides): cut through, its thin edges hung in the air like bent wires
+function wholeStones(g, m, stays) {
+  const P = g.attributes.position, I = g.index, n = I ? I.count : P.count, at = i => I ? I.getX(i) : i, up = new Int32Array(P.count).map((_, i) => i), top = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, seen = new Map(), v = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) { const k = `${Math.round(P.getX(i) * 2e3)},${Math.round(P.getY(i) * 2e3)},${Math.round(P.getZ(i) * 2e3)}`; if (seen.has(k)) up[top(i)] = top(seen.get(k)); else seen.set(k, i); }
+  for (let i = 0; i < n; i += 3) { up[top(at(i))] = top(at(i + 1)); up[top(at(i + 1))] = top(at(i + 2)); }
+  const B = new Map(); for (let i = 0; i < P.count; i++) { const r = top(i); if (!B.has(r)) B.set(r, new THREE.Box3()); B.get(r).expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(m.matrixWorld)); }
+  const W = new Map(); for (const [r, b] of B) W.set(r, b.getSize(v).length() < 1.5 ? stays(b.getCenter(v)) : null); return i => W.get(top(i));      // null = larger than a stone: cut by triangles
+}
+function openWall(ctx, plane, y, room, blocks) {
   ctx.scene.updateMatrixWorld(true); const v = new THREE.Vector3(), M = []; ctx.scene.traverse(m => { if (m.isMesh && m.geometry) M.push(m); });
   for (const m of M) {
     if (m.isInstancedMesh) { const A = new THREE.Matrix4(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, A); v.setFromMatrixPosition(A).applyMatrix4(m.matrixWorld); if (plane.distanceToPoint(v) < 0) m.setMatrixAt(i, A.makeScale(0, 0, 0)); } m.instanceMatrix.needsUpdate = true; continue; }
     if (m.name === 'floor') { for (const [x, z] of [[1, 0], [0, 1], [1, 1], [-1, 1], [1, -1]]) { const q = m.clone(); q.position.x += x * room[0]; q.position.z += z * room[1]; m.parent.add(q); } continue; }
-    const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, keep = [];
-    for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q); if (k.every(q => v.fromBufferAttribute(P, q).applyMatrix4(m.matrixWorld) && (v.y > y || plane.distanceToPoint(v) >= -.2))) keep.push(...k); }
+    const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, keep = [], whole = blocks ? wholeStones(g, m, p => p.y > y || plane.distanceToPoint(p) >= -.2) : () => null;
+    for (let i = 0; i < n; i += 3) { const k = [0, 1, 2].map(q => I ? I.getX(i + q) : i + q); if (whole(k[0]) ?? k.every(q => v.fromBufferAttribute(P, q).applyMatrix4(m.matrixWorld) && (v.y > y || plane.distanceToPoint(v) >= -.2))) keep.push(...k); }
     if (keep.length < n) { const h = g.clone(); h.setIndex(keep); h.clearGroups(); if (g.groups.length && Array.isArray(m.material)) continue; m.geometry = h; }
   }
 }
@@ -66,7 +74,7 @@ export async function place(ctx, light) {
   ctx.setRange(.1, light.far || 4000);
   const b = await D.build(ctx, light.state), c = Math.cos(D.yaw), s = Math.sin(D.yaw), o = new THREE.Vector3(b.o[0] + D.mark[0], b.o[1], b.o[2] + D.mark[1]);
   if (light.fill) ctx.scene.add(new THREE.HemisphereLight(...light.fill));   // a dark state: a weak fill until the picture reads on a phone (tools/lookcheck.mjs: median luma .2)
-  if (D.open) openWall(ctx, new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(c, 0, s), new THREE.Vector3(o.x + (1.15 - D.open) * c, 0, o.z + (1.15 - D.open) * s)), o.y + (D.lintel || 99), D.room);
+  if (D.open) openWall(ctx, new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(c, 0, s), new THREE.Vector3(o.x + (1.15 - D.open) * c, 0, o.z + (1.15 - D.open) * s)), o.y + (D.lintel || 99), D.room, D.blocks);
   ctx.scene.updateMatrixWorld(true);
   // the floor under a local point: the set's own ground, found once per point by a ray (a yard is not flat)
   const memo = new Map(), rc = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0);

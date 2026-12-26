@@ -214,6 +214,7 @@ async function pageInit() {
       row.F.push(F); });
     row.P = palms.map(q => [q.who, ...q.p.toArray().map(v => +v.toFixed(4)), q.hid && (() => { const n = q.p.clone().project(cam), [x0, x1, y0, y1] = q.rect; return n.x > x0 && n.x < x1 && n.y > y0 && n.y < y1; })() ? 1 : 0]);   // 'behind the body' = its arm is drawn behind the body AND the fist lies within the body's outline (held out beside it, the fist is seen)
       // every palm (the hand rules after the run; --rows dumps them)
+    row.PN = palms.map(q => { const p = q.p.clone().project(cam); return [+p.x.toFixed(3), +p.y.toFixed(3)]; });   // and where it is on screen
     // the surfaces under each palm in the frame (a ray down from 30 cm above it, every solid hit, nearest first): a palm whose centre is under or just
     // above a surface sinks into it (the mitten into the crate under the parcel it takes). Node drops the hits on the prop the hand holds.
     row.S = palms.map(q => { if (!inFramePt(q.p)) return null; rc.set(q.p.clone().add(V().set(0, .3, 0)), DOWN); rc.near = 0; rc.far = .9; rc.firstHitOnly = false;
@@ -526,6 +527,9 @@ for (const i of smallIdx) { if (!moved.has(i)) continue; const nm = info.items[i
     if (on !== prev) { if (on && !prev) { const c0 = I.c, mv = rows.slice(k + 1, k + 1 + Math.round(.6 / dt)).some(r2 => r2.I[i] && r2.I[i].c && sub3(r2.I[i].c, c0) > .02); at(k, mv ? 'take' : 'touch', on); } else if (on && prev) at(k, 'hands change', on); else if (!on && prev && k) at(k - 1, 'let go', prev); prev = on; }
     if (on && I.gap <= .03 && prevGap > .03 && k) at(k, 'set down', on); if (I && I.v) prevGap = I.gap ?? 99; });
   const ts = grips.filter(g => g.prop === nm); for (let j = 0; j + 1 < ts.length; j++) if (ts[j].ev === 'take' || ts[j].ev === 'hands change') { const m = rows.find(r => r.t >= (ts[j].t + ts[j + 1].t) / 2); const ii = m && rows.indexOf(m); if (m && m.I[i] && m.I[i].pr && ts[j + 1].t - ts[j].t > .6) grips.push({ t: +m.t.toFixed(3), prop: nm, ev: 'carry', hands: ts[j].hands, rect: m.I[i].pr }); } }
+// hands on a big thing that stands still (a ladder, a rail): the scene names the moments (api.staging().grips: { who, t, prop, ev }), both hands are cropped
+for (const g of ST.grips || []) { const k = rows.reduce((b, r, j) => Math.abs(r.t - g.t) < Math.abs(rows[b].t - g.t) ? j : b, 0), R0 = rows[k], ps = (R0.P || []).map((p, j) => [p[0], R0.PN[j]]).filter(([w]) => w.replace(/ [LR]$/, '') === g.who); if (!ps.length) continue;
+  const xs = ps.map(p => p[1][0]), ys = ps.map(p => p[1][1]); grips.push({ t: +R0.t.toFixed(3), prop: g.prop, ev: g.ev, hands: ps.map(p => p[0]).join(', '), rect: [Math.min(...xs) - .06, Math.max(...xs) + .06, Math.min(...ys) - .04, Math.max(...ys) + .04].map(v => +v.toFixed(3)) }); }
 grips.sort((a, b) => a.t - b.t);
 // hand-absent: at every touch, take and let go the hand is seen on the prop: in view (not behind the body; a let go of a prop already set down may be
 // behind it: the prop rests), arriving or leaving slowly, for more than one frame
