@@ -28,3 +28,7 @@ Assumed [A]: the red velvet cushion (the museum lists a carrying case only), the
 ## r5
 - defects: the movement plates' rims are still shaded in flats; hand test fails once (0.6 s, the hand passes under the counter top on its way to the far pendant).
 - changed after it: round normals on the works; the hand comes from above and the clerk's side.
+
+## r6
+- defects: a small bright patch on the rim; hand test still fails once (0.7 s, the hand passes under the cushion on its way to the far pendant). Open, walk and spec checks pass (130156 triangles).
+- every picture opened at full size.

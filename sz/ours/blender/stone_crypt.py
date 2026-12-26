@@ -29,7 +29,7 @@ def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name
     a0, a1, b0, b1 = u0 + j, u1 - j, v0 + j, v1 - j
     if a1 - a0 < .05 or b1 - b0 < .05:
         return
-    nu, nv = max(2, int((a1 - a0) / .13)), max(2, int((b1 - b0) / .12))
+    nu, nv = max(3, int((a1 - a0) / .13)), max(3, int((b1 - b0) / .12))
 
     def place(u, v, n):
         if face == "+z":
@@ -47,7 +47,7 @@ def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name
         for i in range(nu + 1):
             u = a0 + (a1 - a0) * i / nu
             edge = i in (0, nu) or k in (0, nv)
-            h = proud * (.30 if edge else 1.0 + rough * (1.05 * noise.noise(Vector((u * 5.5 + seed, v * 6.5, seed * .37))) + .55 * noise.noise(Vector((u * 14, v * 14, seed)))))
+            h = proud * (.34 if edge else max(.55, min(1.55, 1.0 + rough * (.62 * noise.noise(Vector((u * 5.5 + seed, v * 6.5, seed * .37))) + .42 * noise.noise(Vector((u * 14, v * 14, seed)))))))
             row.append(bm.verts.new(place(u, v, h)))
         front.append(row)
     for k in range(nv):
@@ -141,11 +141,10 @@ for name, y, h, out, sy in (("plinth", 0, .46, .12, 1), ("string course", EV - .
             e = min(half + .04, u + .7 + g.random() * .5)
             if half + .04 - e < .3:
                 e = half + .04
-            if name == "string course" and face == "+z" and e > -1.02 and u < 1.02:      # it stops against the arch
-                if u < -1.02:
-                    block(u, -1.02, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.08)
-                elif e > 1.02:
-                    block(1.02, e, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.08)
+            if name == "string course" and face == "+z":      # one stone each side of the arch, which it stops against
+                for a0_, a1_ in ((-half - .04, -1.02), (1.02, half + .04)):
+                    block(a0_, a1_, y + .002, y + h, face, at, 11 + a0_, out, name=name, rough=.08)
+                break
             elif not (name == "plinth" and face == "+z" and e > -.66 and u < .66):
                 block(u, e, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.25 if name == "plinth" else .08)
             elif u < -.66:

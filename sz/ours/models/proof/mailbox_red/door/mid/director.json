@@ -1,0 +1,81 @@
+{
+ "id": "mailbox_red",
+ "stage": "mid",
+ "module_sha": "a74212c7e3ed6922",
+ "film_sha": "9715f06661e23e37",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a74212c7e3ed6922+9715f06661e23e37+mid",
+  "sight": "7856",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Both parts open by rotating about a hinge. The letter lid (strips 4.0-7.0 s) tips out and down from its top edge. The gold 'PULL DOWN' text goes upside-down on the lid's inner face at 6.0-6.5 s, so it is a real swing, not a slide or shrink. The collection door (strip rows from 11.0 s, t12.72 still) swings outward on its left-side hinge. The two hinge knuckles are visible and the door keeps its thickness.",
+   "2": "The collection compartment has a real inside: a stack of envelopes (white and blue, with stamps and address lines) at different depths on a tray, a back wall and side walls. The letter chute is mostly a dark void with only its wall edges visible at 5-5.5 s. That is plausible for a hopper, but nothing named is inside it.",
+   "3": "I found no holes, torn faces or parts passing through each other. Open gaps are the letter slot (4.5-6.0 s) and the collection opening (9-11 s). Both have clean edges, a back wall behind them and real depth, as on the real type. The underside of the lid at t12.72 reads black but is closed geometry, so it counts as lighting, not a hole.",
+   "4": "Yes. The collection opening is well lit and in focus at 9-11 s (t08.86, t12.72), and the letters read clearly. The letter slot is darker but its edges, bar and text read at 4.5-5.5 s. The underside views (14.5-16.5 s) are very dark, which is a note, not a fault.",
+   "5": "Both pairs are right for the real type. The lid is hinged and tips down at the end of its travel, with the 'PULL DOWN' text inverted on the inside face. The collection door has its hinge on the left and opens outward, with a visible interior and an inside lock behind it. Nothing slides or vanishes.",
+   "6": "No hole, flat stand-in, floating part or clipping found. The pedestal post connects to the box, the bar and rivets sit on the lid, and the door hinges stay attached to the side wall. Only a note: the tray floor shows a faceted, crackled blue texture that looks slightly glassy.",
+   "7": "side_by_side.jpg was not among the files I could open, so I cannot compare. Judging only against the look pack, the shapes, bevels, rivets, wear marks, gold lettering and card plate look at least as finished as the pack frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9-11 s",
+    "what": "The tray floor has a crackled, glassy blue facet pattern and strong blue shadow, so it reads slightly like glass.",
+    "fix": "Optional: use a plainer matte metal texture on the tray floor."
+   },
+   {
+    "severity": "note",
+    "time": "14.5-16.5 s",
+    "what": "The underside views are nearly black, so detail is lost.",
+    "fix": "Optional: lift the fill light under the box in the door test."
+   },
+   {
+    "severity": "note",
+    "time": "5-5.5 s",
+    "what": "The letter chute interior is an unlit dark void with no named parts.",
+    "fix": "Optional: add a visible chute floor or slide."
+   },
+   {
+    "severity": "note",
+    "time": "-",
+    "what": "The facts mark the post, hinges, travels, inside floor and guard, lock and card words as [A] (assumed).",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.39.jpg",
+  "t01.16.jpg",
+  "t01.93.jpg",
+  "t02.70.jpg",
+  "t03.47.jpg",
+  "t04.24.jpg",
+  "t05.01.jpg",
+  "t05.78.jpg",
+  "t06.55.jpg",
+  "t07.32.jpg",
+  "t08.09.jpg",
+  "t08.86.jpg",
+  "t09.64.jpg",
+  "t10.41.jpg",
+  "t11.18.jpg",
+  "t11.95.jpg",
+  "t12.72.jpg",
+  "t13.49.jpg",
+  "t14.26.jpg",
+  "t15.03.jpg",
+  "t15.80.jpg",
+  "t16.57.jpg",
+  "t17.34.jpg",
+  "t18.11.jpg"
+ ]
+}

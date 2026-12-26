@@ -29,7 +29,7 @@ def height(x, z):
     h = h if h < top * .72 else top * .72 + (top * .28) * (1 - math.exp(-(h - top * .72) / (top * .20)))      # the crest is round, not a ridge
     hump = .11 * noise.noise(Vector((x * 1.7, z * 1.9, .5))) + .055 * noise.noise(Vector((x * 4.3, z * 4.6, 1.5))) + .026 * noise.noise(Vector((x * 11, z * 11, 3.0))) + .012 * noise.noise(Vector((x * 27, z * 27, 5.0)))
     run = .018 * noise.noise(Vector((a * 9, d * .8, 4.0)))      # small slides down the flanks
-    return h + (hump + run) * min(1, u * 1.6)
+    return (h + (hump + run) * min(1, u * 1.6)) * .955
 
 
 NX, NZ = 230, 150
@@ -44,12 +44,18 @@ for j in range(NZ + 1):
         h = height(x, z)
         jx = .007 * noise.noise(Vector((x * 31, z * 31, 9)))
         jz = .007 * noise.noise(Vector((x * 31, z * 31, 19)))
-        row.append((h, bm.verts.new((x + jx, max(-.012, h), z + jz))))
+        px, pz = x + jx, z + jz
+        if h < 0:      # outside the foot: drawn in to it, so the edge is the heap's own line and not the grid's stairs
+            cx = max(-HL, min(HL, x))
+            d = math.hypot(x - cx, z)
+            k = max(0, d + h / .3) / d if d > 1e-6 else 1
+            px, pz = cx + (x - cx) * k, z * k
+        row.append((h, bm.verts.new((px, max(-.004, h), pz))))
     grid.append(row)
 for j in range(NZ):
     for i in range(NX):
         c = (grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1])
-        if max(h for h, v in c) > -.006:
+        if max(h for h, v in c) > 0:
             bm.faces.new([v for h, v in c])
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 with S.part(name="heap", longest=.2):

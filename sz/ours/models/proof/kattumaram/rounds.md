@@ -38,3 +38,6 @@ The stem piece's length and rise, the dishing of the cross-section, rope 25 mm, 
 
 ## r4
 - defects: the first run under the new name; the fourth picture cuts the bow off at the left edge (camera moved back for r5). The sea is out of the demo. Open, walk and spec ok.
+
+## r5
+- defects: none that stops it; the fourth picture is taken against the light, the hull dark there. Open, walk and spec ok; 37,706 triangles.

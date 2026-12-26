@@ -71,12 +71,12 @@ def log(x0, x1, y, z, r, name, node="", seed=1, taper=.10, bumps=1.0):
                 for j in range(n):
                     k = (j + 1) % n
                     q = [a[j], a[k], b[k], b[j]]
-                    bm.faces.new(q if out > 0 else q[::-1])
+                    bm.faces.new(q if out < 0 else q[::-1])
             else:
                 mid = bm.verts.new(c + Vector((out * .006, 0, 0)))
                 for j in range(n):
                     t = [a[j], a[(j + 1) % n], mid]
-                    bm.faces.new(t if out > 0 else t[::-1])
+                    bm.faces.new(t if out < 0 else t[::-1])
             with S.part(name=f"{name} end" if mat == "endgrain" else f"{name} rim", longest=.3):
                 S._add(mesh(bm), node, mat, uv=("plane", 2, c.z - r * 1.1, c.z + r * 1.1, 1, c.y - r * 1.1, c.y + r * 1.1), smooth=False)
 
@@ -119,21 +119,21 @@ for k, x in enumerate((-.92, .04, .94)):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     with S.part(name=f"cross pole {k + 1}", longest=.3):
         S._add(mesh(bm), "", "bark", angle=65, uv="strip")
-    # the rope: two crossing turns over the pole down into the gaps beside every fixed log
+    # the rope: two crossing turns hugging the pole, their ends going down into the log under them
     for i in range(8):
         zc, r = Z[i], DIA[i] / 2
-        half = DIA[i] / 2 * .92
+        half = min(.050, r * .55)
+        top = r + .006 + math.sqrt(r * r - half * half)      # the log's skin where the rope leaves it
+        R = PR - .001 + RR
         with S.part(name=f"lashing {k + 1}", longest=.3):
             for s in (-1, 1):
-                pts = []
-                for q in range(17):
-                    t = q / 16
+                pts = [(x + R * 1.02, top - .030, zc - half * s), (x + R * 1.02, top - .004, zc - half * s)]
+                for q in range(13):
+                    t = q / 12
                     a = math.pi * t
-                    zz = zc - half * s * math.cos(a)
-                    xx = x + .050 * math.cos(a) * 1.15
-                    up = math.sin(a) ** .45
-                    yy = (r + .006 + math.sqrt(max(0, r * r - (zz - zc) ** 2)) * .8) * (1 - up) + (POLE_Y + PR - .002 + RR * .6 + (RR * 1.6 if s > 0 else 0) * math.exp(-((t - .5) / .12) ** 2)) * up
-                    pts.append((xx, yy, zz))
+                    lift = (RR * 1.7 if s > 0 else 0) * math.exp(-((t - .5) / .14) ** 2)      # the second turn rides over the first
+                    pts.append((x + R * math.cos(a), POLE_Y + (R + lift) * math.sin(a), zc - half * s * math.cos(a)))
+                pts += [(x - R * 1.02, top - .004, zc + half * s), (x - R * 1.02, top - .030, zc + half * s)]
                 P.sweep(pts, RR, "", "rope", 8, uv="strip")
 
 # the punting pole, laid along the raft on the cross poles

@@ -25,3 +25,7 @@ Assumed [A]: thickness 24 mm, the layout of the movement (fusee, chain, barrel, 
 ## r5
 - defects: the movement plates' rims are still shaded in flats (extruded walls); hand test passes but the grown hand covers the whole watch in its two crops.
 - changed after it: creased (round) normals on every merged part of the works.
+
+## r6
+- defects: a small bright patch on the rim; the hand test passes but the grown hand covers the whole watch in both crops. Open, walk and spec checks pass (87680 triangles).
+- every picture opened at full size.

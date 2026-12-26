@@ -23,3 +23,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. No p
 
 ## r1
 - defects: size 6.7 % over (grass and clods stand out past the heap); the turves are flat green boxes; the stones chalk white; the soil too orange. The heap, its humps and clods read as dug earth; open and walk pass.
+
+## r2
+- defects: height 4 % over; the clods sunk so deep that the flanks read as printed; the foot's edge in grid stairs; the turves' sides zigzag. Stones and turf colours good now. Open and walk pass.

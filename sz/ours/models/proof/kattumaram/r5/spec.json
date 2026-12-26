@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'kattumaram', 'power': 'paddle', 'era': [1900, 2026], 'region': 'IN', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.9112, 0.5886, 6.1] m vs target [0.9, 0.6, 6.1] (worst 1.9%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "37706 triangles (budget 150000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "2 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.9112,
+  0.5886,
+  6.1
+ ],
+ "triangles": 37706
+}

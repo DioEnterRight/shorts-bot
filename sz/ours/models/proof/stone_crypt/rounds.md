@@ -27,3 +27,7 @@ bier, lantern. No name is carved; a year stone only.
 ## r1
 - defects: the stone's picture one blotched yellow everywhere, the blocks' rock faces too flat to see; the string course runs through the arch head; the medallion an empty hoop; the door flat black; the slates a checkerboard; opencheck:
   the door's top met the lintel, and 34 % (35 wanted) of the rays through the doorway counted as inside parts (the walls' own names were missing from the list).
+
+## r2
+- defects: the stone reads as weathered sandstone now; narrow blocks stick out as little pyramids; a tiny end of the string course beside the arch; the x-ray picture is cut at the right; 171,472 triangles counted with the x-ray's
+  edge copies in (budget 150,000). Open and walk pass.
