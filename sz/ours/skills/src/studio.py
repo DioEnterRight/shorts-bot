@@ -487,6 +487,7 @@ def c_voice(a) -> int:
         V.make(ep, eng, st=st)
     else:
         stop("no such voice: python studio.py voices")
+    print("the voice is made; now it is heard once and compared with the script (a minute or two)", flush=True)
     run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ep / "audio" / "vo.wav", OUT / ep.name / "voice.wav")
