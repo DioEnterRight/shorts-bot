@@ -2,6 +2,7 @@
 // Every shape is built round (0, 0) in the plane XY, its back face on z = 0, so that a wheel turns about its own middle once it is placed.
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const G = M.G, PI = Math.PI, V2 = (x, y) => new THREE.Vector2(x, y);
 export const circle = (r, x = 0, y = 0, hole = false) => new (hole ? THREE.Path : THREE.Shape)().absarc(x, y, r, 0, PI * 2, hole);
@@ -23,7 +24,9 @@ export function slab(pts, z0, z1, holes = [], b = 0, seg = 40) {
   return new THREE.ExtrudeGeometry(shape(pts, holes), { depth: z1 - z0 - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: seg }).translate(0, 0, z0 + b);
 }
 export const roll = (r, h, x, y, z, s = 20, r2 = r) => new THREE.CylinderGeometry(r2, r, h, s).rotateX(PI / 2).translate(x, y, z);
-export const ring = (profile, seg = 72) => G.lathe(profile, seg).rotateX(PI / 2);   // profile [radius, z]
+// profile [radius, z], anticlockwise; turned whole (no seam) with its corners kept sharp
+export const turned = (profile, seg = 72, phi0 = 0, phi = PI * 2) => toCreasedNormals(new THREE.LatheGeometry(profile.map(([r, y]) => V2(Math.max(r, 1e-5), y)), seg, phi0, phi), .6);
+export const ring = (profile, seg = 72) => turned(profile, seg).rotateX(PI / 2);
 
 // a clock wheel: toothed rim, spokes cut out, a boss in the middle
 export function gear(r, teeth, t, spokes = 4) {

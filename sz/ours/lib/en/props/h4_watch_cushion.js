@@ -16,7 +16,7 @@ const { R, T, CUSHION: CW, HIGH } = DIM, SINK = .008, Y0 = HIGH - SINK, AT = .01
 
 export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'timekeeper on its cushion'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const velvet = new THREE.MeshPhysicalMaterial({ color: '#5e0f16', roughness: .92, sheen: 1, sheenRoughness: .42, sheenColor: new THREE.Color('#c4515a'), normalMap: S.cotton.normalMap, normalScale: new THREE.Vector2(.5, .5) }),
+  const velvet = new THREE.MeshPhysicalMaterial({ color: '#3c070d', roughness: .95, sheen: .8, sheenRoughness: .38, sheenColor: new THREE.Color('#8e2832'), envMapIntensity: .45, normalMap: S.cotton.normalMap, normalScale: new THREE.Vector2(1.1, 1.1) }),
     cord = own(S.brass, { color: '#a9813a', roughness: .62 });
 
   // ── the cushion: two stuffed faces sewn at the edge, the watch's hollow pressed into the upper one, a twisted cord round the seam, a tassel at each corner ──
