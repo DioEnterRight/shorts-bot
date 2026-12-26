@@ -71,7 +71,7 @@ def lang_of(ep: Path) -> str:
     return lang if lang in PROFILES else "en"
 SIMILARITY = 0.99           # sz-story timeline.md: transcript check
 LUFS, LUFS_TOL, TP_MAX = -14.0, 0.5, -2.0
-PAYOFF_TAIL = 5.0           # sz-story script.md: at most 3-5 s after the payoff
+PAYOFF_TAIL = 20.0          # strong films go on 10 to 20 s when every line brings something new (story_craft.py; the script judge names a line that does not)
 CUE_RATE = 0.8              # sz-sound: about one cue per second
 QUESTIONS = [               # the independent checker's fixed questions (sz-visual habit 9, notes-checklist.md, CONTINUITY.md)
     "Per shot: how many characters are visible at the start and at the end? Does anyone appear or vanish without walking in or out?",

@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, free_story, judge_rules, look, sz_sound, variety
+from pipeline import director, free_story, judge_rules, look, story_craft, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -194,6 +194,11 @@ def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | Non
            PICTURE[step].format(slug=ep.name), "FACTS OF THE STORY (nothing else is a fact):\n- " + "\n- ".join(story["facts"])]
     if step in ("look", "rough"):
         out.append("READY IN OUR LIBRARY (accepted; use one where the story's country, year and role fit it, else the pack's own cast and parts; never bend the story to them):\n- " + "\n- ".join(ready(story.get("lang", "en"))))
+    if step in ("look", "rough", "mid"):
+        out.append(story_craft.CAMERA + "\nThe script's own choices are in lines.json: craft, and feel, react and model_at of every line.")
+        before = director.ORDER[director.ORDER.index(step) - 1]
+        if said := story_craft.thoughts(director.record(ep, before), before):
+            out.append("WHAT THE JUDGE THOUGHT ABOUT THE STORY (no duty, use what makes the film stronger):\n- " + "\n- ".join(said))
     if step in ("rough", "mid") and (tips := camera_tips(ep, step)):
         out.append("ABOUT THE CAMERA (hints for a second look, no duty: keep what is quiet on purpose):\n- " + "\n- ".join(tips))
     if fixes:
@@ -285,7 +290,7 @@ class Film:
     def script(self, brief: str | None = None, fixes: list | None = None) -> str:
         """lines.json: the words, nothing spoken yet."""
         ep, plan = self.ep, variety.load_plan(self.ep)
-        task = script_task(self.story, plan) + DESIGN
+        task = script_task(self.story, plan) + DESIGN + "\n\n" + story_craft.SCRIPT + "\n" + story_craft.VOICE
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
         got, who = answer_json(lambda p: director.write_step("script", p, self.lang, self.primary, self.claude, self.free, niche=self.story["niche"], variety_plan=plan), task)

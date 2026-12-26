@@ -33,7 +33,7 @@
 //                never a finding; with --fist-cut it fails like every other rule
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
-//   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
+//   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 20 s after the payoff
 //   hook-growth            the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (the hook pushes in)
 //   same-place-cut         a hard cut inside one place and time: one continuous camera; cut only where the place or the time changes
 //   head-cut, foot-through   for the film judge, written as watch.json beside --json and printed as 'watch', never a finding: a head the frame edge cuts for > .5 s, a foot that goes through a solid thing
@@ -516,7 +516,7 @@ if (LJ && !opt['no-proofs']) {
   else if (LJ.lines) add('plant-late', 0, 'lines.json', 'no "plant": { line, object } in lines.json: the twist must be planted as an object in the first third');
   if (LJ.payoff) { const P = typeof LJ.payoff === 'string' ? { line: LJ.payoff } : LJ.payoff, sp = span0(P.line);
     if (sp && P.object) { const E = ents(P.object); if (!E.length || !rows.some((r, k) => r.t >= sp[0] - 1e-6 && E.some(e => seenE(k, e)))) add('payoff-not-shown', sp[0], P.object, `the payoff object "${P.object}" is not in the frame on or after the payoff sentence`); }
-    if (sp && filmEnd - sp[1] > 5) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–5 s after it`); }
+    if (sp && filmEnd - sp[1] > 20) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–20 s after it, every line with something new`); }
   // hook growth: the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (sz-publish final checks)
   const L0 = (LJ.lines || [])[0]; if (L0 && (L0.shows || []).length && t0 === 0) { const E = ents(L0.shows[0]); const hAt = tt => { const k = rows.findIndex(r => r.t >= tt - 1e-6); const e = E.find(e => seenE(k, e)); if (!e) return 0; const X = e[0] === 'F' ? rows[k].F[e[1]] : rows[k].I[e[1]]; return X.sh || 0; };
     const h0 = hAt(0), h1 = hAt(1); proofs.push({ hook: L0.shows[0], h0, h1 });
