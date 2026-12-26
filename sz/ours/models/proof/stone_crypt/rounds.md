@@ -31,3 +31,7 @@ bier, lantern. No name is carved; a year stone only.
 ## r2
 - defects: the stone reads as weathered sandstone now; narrow blocks stick out as little pyramids; a tiny end of the string course beside the arch; the x-ray picture is cut at the right; 171,472 triangles counted with the x-ray's
   edge copies in (budget 150,000). Open and walk pass.
+
+## r3
+- defects: none that stops it. The rock faces are rounder (cushions) than split sandstone; the side walls carry one more tone of stone than the old photograph. The fifth picture is the x-ray (roof, ceiling and one wall to glass, coffins
+  solid). Open, walk and spec ok; 140,504 triangles.

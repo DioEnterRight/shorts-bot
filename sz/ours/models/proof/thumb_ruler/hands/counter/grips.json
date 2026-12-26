@@ -1,20 +1,20 @@
 {
  "mode": "counter",
  "stagecheck_pass": false,
- "module_sha": "aba964030e553285",
+ "module_sha": "fc855f7ee746a5bc",
  "fixture": "hand-test ready",
  "grips": [
   {
    "file": "sz/ours/models/proof/thumb_ruler/hands/counter/g00_t2.10.jpg",
    "t": 2.1,
-   "prop": "thumb slide",
+   "prop": "boxwood rule",
    "moment": "grip",
    "hands": "hero R"
   },
   {
    "file": "sz/ours/models/proof/thumb_ruler/hands/counter/g01_t5.00.jpg",
    "t": 5.0,
-   "prop": "thumb slide",
+   "prop": "boxwood rule",
    "moment": "grip",
    "hands": "hero R"
   }

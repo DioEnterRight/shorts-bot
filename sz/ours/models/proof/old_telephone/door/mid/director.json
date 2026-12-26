@@ -1,0 +1,61 @@
+{
+ "id": "old_telephone",
+ "stage": "mid",
+ "module_sha": "06486191829e018a",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "06486191829e018a+2599cd160bb75448+mid",
+  "sight": "9704",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The cover (about 8.5-12 s) tips up about 30 deg on its rear edge. The hinge side stays on the base plate, the front lifts clear and the shell stays one solid piece. It does not slide, shrink or vanish. The handset (about 4.5-6.5 s) lifts off the horns as one piece with its cord and is not clipped by the horns. The dial (about 1.3-4 s) turns about its centre and the finger stop stays fixed.",
+   "2": "Yes. Under the cover I see two brass bells on posts, two copper-wound coils on a steel bracket, a black terminal block with brass screws, and red, green, blue and white wires, all at different depths on the base plate. The dial shows a sprung rim, finger holes with numerals on the fixed plate behind them, a hub card ('TELEPHONE 24 1987') and a finger stop. The cradle shows two horns with their hook switch buttons.",
+   "3": "No holes, back faces or pass-through. The gap under the lifted cover shows the base plate and the inside of the shell, which is right for the real type. The dark cover underside is a plain hollow bakelite shell with clean edges. The dial holes show the numeral plate behind them. The lifted handset and the cover do not touch anything.",
+   "4": "Yes. The bells, coils and wires are lit warmly and in focus from 9.5 to 12 s. The dial is readable and sharp from 0.67 to 3.33 s. The cover's own underside is dark, but that is natural shading.",
+   "5": "All three pairs are right for the type. The handset is lifted off the cradle, with its caps rising clear of the horns and the cord following. The dial is turned round to the stop, with the holes and numeral ring displaced while the finger stop stays fixed. The cover is hinged at the rear and tipped up, with the inside exposed. No sliding or impossible part.",
+   "6": "None found. Nothing is flat or floating. The dial is a real recessed ring with holes. The handset and cover are solid. The only gap is the open cover, where the base plate shows cleanly.",
+   "7": "Ours reads as well made, and better than the pack's coffee pot. The telephone has a bevelled, glossy bakelite body, chromed dial rings, turned numerals, a pressed horn rest and a modelled bell set with wiring. Only the base plate is clearly worse: its cracked, marble-like texture reads as stone, not as stamped metal. This is polish and not blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9-12 s",
+    "what": "The base plate under the cover has a grey cracked-veining texture that looks like marble or a tile, not painted or pressed steel.",
+    "fix": "Optional: use a plain painted-metal or enamel plate with a flat edge and a few screws."
+   },
+   {
+    "severity": "note",
+    "time": "4.67 s",
+    "what": "The chrome dial ring and hub blow out to white glare on the left, from a chrome glint under the sun. It is on a polished part and not a floor blob, so it is not the SZ43 mistake.",
+    "fix": "Optional: lower the dial ring's specular so it keeps its detail."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The hub card reads 'TELEPHONE 24 1987'. The facts mark the dial details [A], so this is not sourced.",
+    "fix": "None needed. Keep it as a note."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg",
+  "side_by_side.jpg"
+ ]
+}

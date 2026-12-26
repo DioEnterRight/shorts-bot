@@ -1,0 +1,81 @@
+{
+ "id": "bombay_taxi",
+ "stage": "mid",
+ "module_sha": "760792667aa0c386",
+ "film_sha": "a117e9fc7a03bb09",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "760792667aa0c386+a117e9fc7a03bb09+mid",
+  "sight": "1067",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. All four doors swing out about their hinge edge: the front doors hinge at the front, the rear doors at the front of the rear door, up to about 66 degrees (strip1 about 2.5-9 s and 14-18 s, strip2 18-19 s). The bonnet flips up at the cowl, about 22.5-23.5 s. The boot lid flips up at its top edge, about 10.5-11.5 s. The glove box drops down at about 31.9 s. Nothing slides, shrinks or vanishes. The windows wind down by a small amount, as listed.",
+   "2": "Yes. With the doors open you see a red ribbed bench seat front and rear, a floor, a dashboard, a cream steering wheel and a gear lever. With the bonnet open you see an engine block with a blue air cleaner, a silver rocker cover, hoses, a battery or box and a radiator with a fan. The glove box shows a hinged flap and a dark cavity. The boot is a dark, plain box: a note, not a fault.",
+   "3": "No hole, see-through wall or part passing through another. The see-through areas are glass panes with clean frames, and the open door and boot spaces show the background as on the real car. The wound-down glass stays inside its door frame.",
+   "4": "Yes. The doors, seats, engine bay and dashboard are lit and in focus. The pedals and the footwell at about 28.3 s are very dark and hard to read: a note.",
+   "5": "No motion is wrong for a Padmini. The doors swing, the bonnet and boot flip, the steering wheel turns, the gear lever tilts, the meter flag folds down, the wipers sweep, the windows drop, the glove box flips and the fan turns. The pedal pair is nearly unreadable because of the dark, so I cannot confirm it from the image. The fan pair shows a small turn at 30 degrees, which is fine.",
+   "6": "No. I saw no hole, no flat picture standing in for a part, no floating part and no clipping. The meter, mirror and number plate sit on the body. The bonnet and boot edges close cleanly.",
+   "7": "I cannot answer this one. side_by_side.jpg was not in the files I was given, so I cannot compare it with the PACK model. Judged alone, the car is well made: it has bevelled panel lines, chrome bumpers and hubcaps, a slatted grille, round headlamps, a yellow number plate with MRT 1987, and a detailed engine bay."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-3 s",
+    "what": "The body reads dark navy under this light, not black. The sources say black body, yellow top.",
+    "fix": "Optional: make the body paint slightly darker or less blue."
+   },
+   {
+    "severity": "note",
+    "time": "11-12 s",
+    "what": "The boot interior is almost all black, with no visible spare wheel or floor detail.",
+    "fix": "Optional: add a spare wheel or a boot mat."
+   },
+   {
+    "severity": "note",
+    "time": "28.3 s",
+    "what": "The pedals are in deep shadow and barely readable.",
+    "fix": "Optional: add a fill light for this shot."
+   },
+   {
+    "severity": "note",
+    "time": "32.5-33 s",
+    "what": "The camera ends inside the rear seat, showing only red fabric.",
+    "fix": "Optional: end the sweep on the glove box instead."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.49.jpg",
+  "t04.89.jpg",
+  "t06.28.jpg",
+  "t07.68.jpg",
+  "t09.07.jpg",
+  "t10.47.jpg",
+  "t11.86.jpg",
+  "t13.26.jpg",
+  "t14.66.jpg",
+  "t16.05.jpg",
+  "t17.45.jpg",
+  "t18.84.jpg",
+  "t20.24.jpg",
+  "t21.64.jpg",
+  "t23.03.jpg",
+  "t24.43.jpg",
+  "t25.82.jpg",
+  "t27.22.jpg",
+  "t28.61.jpg",
+  "t30.01.jpg",
+  "t31.41.jpg",
+  "t32.80.jpg"
+ ]
+}

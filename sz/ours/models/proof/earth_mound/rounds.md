@@ -26,3 +26,7 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. No p
 
 ## r2
 - defects: height 4 % over; the clods sunk so deep that the flanks read as printed; the foot's edge in grid stairs; the turves' sides zigzag. Stones and turf colours good now. Open and walk pass.
+
+## r3
+- defects: none that stops it. The foot is the heap's own line now, clods stand on the flanks; the cut turves' sides are smoother than torn sod would be; the pale root flecks in the soil's picture are even. Open, walk and spec ok;
+  50,692 triangles.

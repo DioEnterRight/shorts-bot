@@ -1,0 +1,514 @@
+{
+ "size": [
+  3.9,
+  3.42,
+  5.78
+ ],
+ "min": [
+  -1.95,
+  0,
+  -5.23
+ ],
+ "max": [
+  1.95,
+  3.42,
+  0.55
+ ],
+ "triangles": 135768,
+ "meshes": 160,
+ "names": [
+  "back wall",
+  "balance box",
+  "bundle of notes",
+  "calendar",
+  "clock face",
+  "counter foot",
+  "counter glass",
+  "counter tray 1",
+  "counter tray 2",
+  "counter tray 3",
+  "counter tray 4",
+  "counter velvet",
+  "display bust",
+  "door pane",
+  "door step",
+  "drawer 1",
+  "drawer 2",
+  "drawer 3",
+  "drawer 4",
+  "drawer 5",
+  "drawer 6",
+  "fan blade",
+  "founder picture",
+  "framed picture",
+  "front beam",
+  "front door",
+  "front pier",
+  "glass shelf",
+  "gold bangle",
+  "gold bar",
+  "gold bead",
+  "gold chain",
+  "gold earring",
+  "gold necklace",
+  "gold pendant",
+  "gold ring",
+  "green stone",
+  "jewel box",
+  "jeweller shop brass",
+  "jeweller shop enamel",
+  "jeweller shop iron",
+  "jeweller shop paper",
+  "jeweller shop red_cloth",
+  "jeweller shop safe",
+  "jeweller shop safe_in",
+  "jeweller shop steel",
+  "jeweller shop teak",
+  "jeweller shop teak_dark",
+  "jeweller shop tin_green",
+  "jeweller shop tube",
+  "marigold garland",
+  "mirror glass",
+  "parapet",
+  "rate board",
+  "red stone",
+  "safe door",
+  "savings book",
+  "shop ceiling",
+  "shop floor",
+  "shop window",
+  "showcase back",
+  "showcase cornice",
+  "showcase door 1",
+  "showcase door 2",
+  "showcase door 3",
+  "showcase door 4",
+  "showcase door 5",
+  "showcase door 6",
+  "showcase pane",
+  "showcase side",
+  "shutter box",
+  "shutter rail",
+  "side wall",
+  "signboard",
+  "stool seat 1",
+  "stool seat 2",
+  "stool seat 3",
+  "sun shade",
+  "transom pane",
+  "velvet steps",
+  "window back",
+  "window floor",
+  "window letters",
+  "window wall"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     86
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "shop floor",
+    "back wall",
+    "side wall",
+    "stool seat",
+    "counter foot",
+    "counter glass",
+    "safe door",
+    "jeweller shop safe",
+    "jeweller shop teak",
+    "jeweller shop steel",
+    "jeweller shop teak_dark",
+    "shop ceiling",
+    "mirror glass"
+   ]
+  },
+  {
+   "name": "counter tray 1",
+   "part": "counter tray 1",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "counter tray 2",
+   "part": "counter tray 2",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "counter tray 3",
+   "part": "counter tray 3",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "counter tray 4",
+   "part": "counter tray 4",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 1",
+   "part": "showcase door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 1",
+   "part": "drawer 1",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 2",
+   "part": "showcase door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 2",
+   "part": "drawer 2",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 3",
+   "part": "showcase door 3",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 3",
+   "part": "drawer 3",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 4",
+   "part": "showcase door 4",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 4",
+   "part": "drawer 4",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 5",
+   "part": "showcase door 5",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 5",
+   "part": "drawer 5",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "showcase door 6",
+   "part": "showcase door 6",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "showcase back",
+    "display bust",
+    "glass shelf",
+    "showcase side",
+    "jeweller shop teak",
+    "jeweller shop tube",
+    "gold necklace",
+    "gold pendant",
+    "red stone"
+   ]
+  },
+  {
+   "name": "drawer 6",
+   "part": "drawer 6",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.24
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "safe door",
+   "part": "safe door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     84
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "jeweller shop safe",
+    "jeweller shop safe_in",
+    "gold bar",
+    "jewel box",
+    "bundle of notes",
+    "savings book"
+   ]
+  },
+  {
+   "name": "safe wheel",
+   "part": "safe wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stool seat 1",
+   "part": "stool seat 1",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stool seat 2",
+   "part": "stool seat 2",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stool seat 3",
+   "part": "stool seat 3",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "balance beam",
+   "part": "balance beam",
+   "kind": "turn",
+   "motion": "tips to the heavier pan",
+   "limits": {
+    "deg": [
+     0,
+     9
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "ceiling fan",
+   "part": "ceiling fan",
+   "kind": "turn",
+   "motion": "fan",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "shop"
+ ],
+ "spec": null
+}

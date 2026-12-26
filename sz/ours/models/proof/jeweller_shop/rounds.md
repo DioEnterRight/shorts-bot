@@ -11,3 +11,9 @@
 ## r1
 - defects: the glass is milky and washes the velvet pale; the back wall is bare; the busts are cut in flats and their necklaces thin; the floor's edge flickers through the foot of the window wall; the ceiling is stained brown. Good: front, sign, counter, trays, stools, safe, floor.
 - added after it: rate board (figures about those of 1987 [A]), the founder's picture with a marigold garland, a shelf with a brass lamp, bead chokers and drops.
+
+## r2
+- defects: the bead chokers look black, the letters on the window run over the rate board behind them. Open, walk and size pass. Good: clear glass, rate board, founder's picture with garland, rounder busts.
+
+## r3
+- defects: (changed for it) bright beads, the letters larger and above the board.

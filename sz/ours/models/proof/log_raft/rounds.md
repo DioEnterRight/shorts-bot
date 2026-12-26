@@ -26,3 +26,6 @@ All sizes within the above, the number of logs and cross poles, the lashings' wi
 
 ## r1
 - defects: every sawn end an open black hole (faces turned in: walk check fails on them); the lashings stand off the poles like hoops and are too yellow; the fourth picture against the light; the raft touches the frame's edge. Open and spec ok.
+
+## r2
+- defects: ends and rings right now; the lashings still read as thin staples; the sawn faces too orange and new; the third picture cuts the loose log's tip; the fourth against the light. Open, walk and spec ok; 73,800 triangles.

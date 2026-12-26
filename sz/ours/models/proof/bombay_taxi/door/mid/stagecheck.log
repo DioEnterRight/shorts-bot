@@ -1,0 +1,40 @@
+the full-model test works 'front door right' by itself
+  free: /^bombay taxi$/ 6.8–7.7 · the full-model test works 'front window right' by itself
+  free: /^front window right \(in bombay taxi\)$/ 6.8–7.7 · the full-model test works 'front window right' by itself
+  free: /^bombay taxi$/ 4.6–5.5 · the full-model test works 'rear door right' by itself
+  free: /^rear door right \(in bombay taxi\)$/ 4.6–5.5 · the full-model test works 'rear door right' by itself
+  free: /^bombay taxi$/ 8.5–9.4 · the full-model test works 'rear window right' by itself
+  free: /^rear window right \(in bombay taxi\)$/ 8.5–9.4 · the full-model test works 'rear window right' by itself
+  free: /^bombay taxi$/ 17.4–18.299999999999997 · the full-model test works 'front door left' by itself
+  free: /^front door left \(in bombay taxi\)$/ 17.4–18.299999999999997 · the full-model test works 'front door left' by itself
+  free: /^bombay taxi$/ 18.6–19.5 · the full-model test works 'front window left' by itself
+  free: /^front window left \(in bombay taxi\)$/ 18.6–19.5 · the full-model test works 'front window left' by itself
+  free: /^bombay taxi$/ 15–15.9 · the full-model test works 'rear door left' by itself
+  free: /^rear door left \(in bombay taxi\)$/ 15–15.9 · the full-model test works 'rear door left' by itself
+  free: /^bombay taxi$/ 16.3–17.2 · the full-model test works 'rear window left' by itself
+  free: /^rear window left \(in bombay taxi\)$/ 16.3–17.2 · the full-model test works 'rear window left' by itself
+  free: /^bombay taxi$/ 22.4–23.299999999999997 · the full-model test works 'bonnet' by itself
+  free: /^bonnet \(in bombay taxi\)$/ 22.4–23.299999999999997 · the full-model test works 'bonnet' by itself
+  free: /^bombay taxi$/ 11–11.9 · the full-model test works 'boot lid' by itself
+  free: /^boot lid \(in bombay taxi\)$/ 11–11.9 · the full-model test works 'boot lid' by itself
+  free: /^bombay taxi$/ 28.15–29.049999999999997 · the full-model test works 'steering wheel' by itself
+  free: /^steering wheel \(in bombay taxi\)$/ 28.15–29.049999999999997 · the full-model test works 'steering wheel' by itself
+  free: /^bombay taxi$/ 28.15–29.049999999999997 · the full-model test works 'gear lever' by itself
+  free: /^gear lever \(in bombay taxi\)$/ 28.15–29.049999999999997 · the full-model test works 'gear lever' by itself
+  free: /^bombay taxi$/ 20–20.9 · the full-model test works 'meter flag' by itself
+  free: /^meter flag \(in bombay taxi\)$/ 20–20.9 · the full-model test works 'meter flag' by itself
+  free: /^bombay taxi$/ 31.45–32.35 · the full-model test works 'glove box' by itself
+  free: /^glove box \(in bombay taxi\)$/ 31.45–32.35 · the full-model test works 'glove box' by itself
+  free: /^bombay taxi$/ 21.2–22.099999999999998 · the full-model test works 'wiper 1' by itself
+  free: /^wiper 1 \(in bombay taxi\)$/ 21.2–22.099999999999998 · the full-model test works 'wiper 1' by itself
+  free: /^bombay taxi$/ 21.2–22.099999999999998 · the full-model test works 'wiper 2' by itself
+  free: /^wiper 2 \(in bombay taxi\)$/ 21.2–22.099999999999998 · the full-model test works 'wiper 2' by itself
+  free: /^bombay taxi$/ 28.15–29.049999999999997 · the full-model test works 'pedal 1' by itself
+  free: /^pedal 1 \(in bombay taxi\)$/ 28.15–29.049999999999997 · the full-model test works 'pedal 1' by itself
+  free: /^bombay taxi$/ 28.15–29.049999999999997 · the full-model test works 'pedal 2' by itself
+  free: /^pedal 2 \(in bombay taxi\)$/ 28.15–29.049999999999997 · the full-model test works 'pedal 2' by itself
+  free: /^bombay taxi$/ 28.15–29.049999999999997 · the full-model test works 'pedal 3' by itself
+  free: /^pedal 3 \(in bombay taxi\)$/ 28.15–29.049999999999997 · the full-model test works 'pedal 3' by itself
+  free: /^bombay taxi$/ 24.4–25.299999999999997 · the full-model test works 'engine fan' by itself
+  free: /^engine fan \(in bombay taxi\)$/ 24.4–25.299999999999997 · the full-model test works 'engine fan' by itself
+STAGECHECK: pass (no findings)

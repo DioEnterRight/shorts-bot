@@ -2,7 +2,7 @@
 # second_maker.sh: everything a second model maker (ChatGPT, a helper) needs beside the library session, in one command each. Run from the maker's OWN worktree. Rules: sz/ours/models/new/README.md
 #   entry <id>            puts sz/ours/models/new/<id>.json into this worktree's INDEX.json (never committed from here: the library session does that)
 #   shape <id> [en|hi]    headless Blender runs sz/ours/blender/<id>.py -> props/<id>_mesh.js beside the module (about 20 to 100 s)
-#   check <id>            open check and walk check on this PC, no picture (1 to 2 minutes); every FAIL line is printed
+#   check <id>            open check and walk check on this PC, no picture (2 to 5 minutes); every FAIL line is printed
 #   round <id> <n>        measured round n on GitHub (5 to 15 minutes): pictures, size, triangles, open and walk check
 #   look <id> <n>         joins the round's full-size pictures and prints the path: OPEN IT
 #   place <id>            is the film's place right? one still, through the card queue (about 1 minute)

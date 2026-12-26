@@ -100,7 +100,7 @@ The numbers in this example are only an example. `target_m` = width (x), height 
 1. **Claim and research.** Look the real thing up on the web: type, sizes, how each part moves. Write sources and sizes into `rounds.md` under `## Brief` and into the entry's `facts`. **Set `target_m` from the real size before you build.** Then `M share <id> "<id>: brief"`.
 2. **Shapes.** Write `<id>.py`. Every moving part is its own `S.node(name, pivot)`, every working part a mesh with its own name. `M shape <id>` (20 to 100 seconds).
 3. **Module.** Write `<id>.js`: surfaces, moves, walk, 3 to 5 demo views.
-4. **`M check <id>`** (1 to 2 minutes, no picture). Repeat until it prints `OPENCHECK: pass` and `WALKCHECK: pass`. Do this BEFORE every round on GitHub: it saves 10 minutes a time.
+4. **`M check <id>`** (2 to 5 minutes, no picture; it prints nothing until it is done, so give it 10 minutes). Repeat until it prints `OPENCHECK: pass` and `WALKCHECK: pass`. Do this BEFORE every round on GitHub: it saves 10 minutes a time.
 5. **`M round <id> 1`** (5 to 15 minutes on GitHub), then **`M look <id> 1`** and open that picture at full size. Write under `## r1` one line that starts exactly with `- defects:`. Repair. Round 2, round 3. **At least three rounds.** The last one must have spec, open and walk passed, and no defect you would be ashamed of.
 6. **`M place <id>`** (about 1 minute). It must say `ok`. Open its still: the front must stand in the light.
 7. **`M films <id>`** (5 to 20 minutes). Rough and mid of the test film. Both must say open, walk and stage check true. Open the pictures.
