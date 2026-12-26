@@ -258,7 +258,7 @@ jobs:
         with:
           node-version: "22"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q pyyaml
-      - run: npm install -g @anthropic-ai/claude-code@2.1.332   # pinned; update deliberately
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346   # pinned; update deliberately
       - name: Build the skill and set it up in an empty folder
         run: |
           python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-english
