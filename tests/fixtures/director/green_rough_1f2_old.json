@@ -18,7 +18,7 @@
    "stage": "story",
    "rule": "design.md",
    "ok": true,
-   "detail": "video design before the script (sz-story step 2)",
+   "detail": "video design before the script (org-story step 2)",
    "evidence": ""
   },
   {
@@ -81,14 +81,14 @@
    "stage": "voice",
    "rule": "pace",
    "ok": true,
-   "detail": "242 wpm (target 230-250 for en; sz-story tempo ~240)",
+   "detail": "242 wpm (target 230-250 for en; org-story tempo ~240)",
    "evidence": ""
   },
   {
    "stage": "voice",
    "rule": "transcript check",
    "ok": true,
-   "detail": "estimated timeline (picture only, sz-visual): the check runs when the voice arrives; sound/final need the real take",
+   "detail": "estimated timeline (picture only, org-visual): the check runs when the voice arrives; sound/final need the real take",
    "evidence": ""
   },
   {

@@ -6,7 +6,7 @@
    "what": "The line starts with he or she, already doing something odd with a thing in their hands.",
    "how": "Start with He or She (Hindi: वह). Name one strange act with one thing we can see. Add a second small act with and. Do not say who the person is or why they do it.",
    "not": "A job title and a life story first, or the reason inside the same line.",
-   "from": "pack sz-story/script.md Openings: strange deliberate act; kit hooks strange_action (en), ajeeb_kaam (hi)",
+   "from": "pack org-story/script.md Openings: strange deliberate act; kit hooks strange_action (en), ajeeb_kaam (hi)",
    "langs": [
     "en",
     "hi"
@@ -73,7 +73,7 @@
    "what": "First one of something odd; then it happens again, or far bigger.",
    "how": "Start with First (Hindi: पहले) and one small odd act with an object. Then a sentence that starts with Then (Hindi: फिर) and does the same act again or much bigger. Keep the same object in the picture.",
    "not": "The second sentence explains the first instead of repeating the act.",
-   "from": "pack sz-story/script.md Structure tools: escalation, First one then the whole; kit hook paradox_fact Twice",
+   "from": "pack org-story/script.md Structure tools: escalation, First one then the whole; kit hook paradox_fact Twice",
    "langs": [
     "en",
     "hi"
@@ -141,7 +141,7 @@
    "what": "A small object is the subject of the line and goes somewhere it has no business going.",
    "how": "Make one small object the first words and the subject. Give it a journey: it goes, falls, rides or sits somewhere unexpected. No person does the main verb.",
    "not": "A person is still the subject, or the object is too big or vague to draw.",
-   "from": "pack sz-story/script.md Openings: Always: drawable object first; kit perspective the_object / cheez_ki_kahani",
+   "from": "pack org-story/script.md Openings: Always: drawable object first; kit perspective the_object / cheez_ki_kahani",
    "langs": [
     "en",
     "hi"
@@ -276,7 +276,7 @@
    "what": "The line opens on a big spoken number of one thing, piled or placed where it does not fit.",
    "how": "Start with the number, written as words. Then the thing. Then where it sits or what it blocks, so the picture shows the pile. Use only a number from your facts.",
    "not": "A number about money or years with no objects to draw.",
-   "from": "pack sz-story/script.md Openings: Language (numbers get an object); kit hooks giant_number / bada_number",
+   "from": "pack org-story/script.md Openings: Language (numbers get an object); kit hooks giant_number / bada_number",
    "langs": [
     "en",
     "hi"
@@ -343,7 +343,7 @@
    "what": "The first line states a rule as a deal: do this small thing, and something big must follow.",
    "how": "State the rule as cause, comma, result. In Hindi use जो or जिस. The first part is a small action with an object. The second part is what has to happen. Say it flatly, like a fact. Do not say who used it.",
    "not": "The rule is explained with words like policy or system and nothing to hold.",
-   "from": "pack sz-story/script.md Openings: system paradox; kit hook secret_rule; kit perspective sarkari_niyam",
+   "from": "pack org-story/script.md Openings: system paradox; kit hook secret_rule; kit perspective sarkari_niyam",
    "langs": [
     "en",
     "hi"
@@ -410,7 +410,7 @@
    "what": "A bold claim with the most, the hardest or the weakest, attached to an everyday thing.",
    "how": "Open with The and a most-word (Hindi: सबसे). Make a claim that sounds wrong about one plain object or person. The story must prove it true. Do not give the proof.",
    "not": "An empty most amazing story ever, with no object in it.",
-   "from": "pack sz-story/script.md Openings: contrarian claim; kit hooks myth_flip / myth_ulta",
+   "from": "pack org-story/script.md Openings: contrarian claim; kit hooks myth_flip / myth_ulta",
    "langs": [
     "en",
     "hi"
@@ -546,7 +546,7 @@
    "what": "The line says that nobody at all saw something missing or wrong that is right in front of them.",
    "how": "Start with Not one (Hindi: एक भी or किसी ने). Name who did not notice, then the thing that was wrong or missing. Show the empty spot in the picture. Do not say who took it.",
    "not": "Saying something mysterious happened without naming the spot.",
-   "from": "pack sz-story/script.md Openings: Always: frame 0 shows the object; examples mona-lisa l7, one-olive l9",
+   "from": "pack org-story/script.md Openings: Always: frame 0 shows the object; examples mona-lisa l7, one-olive l9",
    "langs": [
     "en",
     "hi"
@@ -682,7 +682,7 @@
    "what": "The line opens on an exact hidden or lonely spot, and then shows the odd thing that is there.",
    "how": "Start with a spot, such as under, behind or on top of something small. Then a comma. Then the odd thing or act found there. Do not start with the word In, a city name or a year.",
    "not": "A wide country or city as the place, so there is nothing to show close up.",
-   "from": "pack sz-story/script.md Openings: first sentence holds a drawable object; one-spot opening",
+   "from": "pack org-story/script.md Openings: first sentence holds a drawable object; one-spot opening",
    "langs": [
     "en",
     "hi"
@@ -751,7 +751,7 @@
    "what": "The line is a warning sign to look out for: if this odd thing happens, that will follow.",
    "how": "Start with If (Hindi: अगर). Name an odd thing a stranger or a place does, with an object. Then what it means. Say someone or a stranger, not you. The story must show that the sign is true.",
    "not": "A vague life lesson, or a promise the story never proves.",
-   "from": "pack sz-story/script.md Openings: promise to the viewer; kit hook conditional_promise / agar_aap_hook",
+   "from": "pack org-story/script.md Openings: promise to the viewer; kit hook conditional_promise / agar_aap_hook",
    "langs": [
     "en",
     "hi"
@@ -887,7 +887,7 @@
    "what": "One person is named by a trusted or humble deed, and turns out to be the one doing something that clashes.",
    "how": "Start with The man who, The clerk who or the like (Hindi: जिस or जो). Say the trusted or humble thing they did. Then say the same person was the one who (Hindi: वही) does the clashing thing. No names.",
    "not": "Two facts about the same person that do not clash.",
-   "from": "pack sz-story/script.md Openings: role + odd act; kit perspective the_insider",
+   "from": "pack org-story/script.md Openings: role + odd act; kit perspective the_insider",
    "langs": [
     "en",
     "hi"
@@ -956,7 +956,7 @@
    "what": "The film opens in the middle of an action: the first word is the doing, and the person comes after.",
    "how": "Start with an -ing action on an object (Hindi: करते करते or उठाए). Then a comma. Then who is doing it and the second surprising thing that happens in the same moment. Frame 0 is already moving.",
    "not": "A calm setup before the action, or an -ing word about a feeling.",
-   "from": "pack sz-story/script.md Openings: crime in progress; opening in the middle of the act",
+   "from": "pack org-story/script.md Openings: crime in progress; opening in the middle of the act",
    "langs": [
     "en",
     "hi"

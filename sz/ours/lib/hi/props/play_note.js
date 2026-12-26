@@ -1,4 +1,4 @@
-// props/play_note.js (Cons & Coins, on the Segment Zero engine): one note of plain play money, a spare model of its own, lying with a soft wave and the crease of its fold (the same paper as props/note_fold.js):
+// props/play_note.js (Cons & Coins, on the ORG engine): one note of plain play money, a spare model of its own, lying with a soft wave and the crease of its fold (the same paper as props/note_fold.js):
 // a frame, waves and two empty ovals; no number, no picture, no lettering, no real design. 1.5x real size. Frame: metres, Y up, origin = the middle of its foot, the long side along X.
 //   build(ctx, { colour: 0 | 1 | 2 }) → { group, grips, opens, set }. demo(ctx): ?m=props/play_note.
 import * as M from '../kit/mat.js';

@@ -1,4 +1,4 @@
-// props/coffee_mill.js (Cons & Coins, on the Segment Zero engine): a shop's double-wheel COFFEE MILL of about 1900, whole: two spoked flywheels with rolled rims and gilt striping on one shaft,
+// props/coffee_mill.js (Cons & Coins, on the ORG engine): a shop's double-wheel COFFEE MILL of about 1900, whole: two spoked flywheels with rolled rims and gilt striping on one shaft,
 // a wooden crank handle on the right wheel, a bolted grinding drum with its grind screw, a waisted pedestal with a cast medallion on a moulded foot, a wooden drawer of ground coffee with its scoop,
 // and a brass hopper of beans under a lid on a hinge. Built to sz/ours/MODEL_STANDARD.md section 0.
 // Shapes: sz/ours/blender/coffee_mill.py. Facts and what is assumed: sz/ours/models/proof/coffee_mill/rounds.md. No maker's name is drawn.

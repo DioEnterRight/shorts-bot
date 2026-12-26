@@ -1,4 +1,4 @@
-// props/chalk_stick.js (Cons & Coins, on the Segment Zero engine): one stick of white chalk, worn slanted at its end (the one that hangs on props/shop_slate.js). 1.3x real size.
+// props/chalk_stick.js (Cons & Coins, on the ORG engine): one stick of white chalk, worn slanted at its end (the one that hangs on props/shop_slate.js). 1.3x real size.
 // Frame: metres, Y up, origin = its middle, the stick upright, the worn end down. build(ctx) → { group, grips, opens, set }. demo(ctx): ?m=props/chalk_stick.
 import * as M from '../kit/mat.js';
 import { part, loose } from './bazaar_bits.js';

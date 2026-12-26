@@ -239,12 +239,12 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     run(["gh", "release", "download", v["tag"], "-p", "final.mp4", "-p", "meta.json", "-D", work, "--clobber"])
     meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
-    ok, why = sz_gate.post_ok(meta)   # a Segment Zero video posts only with the director's passed final (a failed final never posts)
+    ok, why = sz_gate.post_ok(meta)   # an ORG video posts only with the director's passed final (a failed final never posts)
     if not ok:
         v["status"] = "blocked"
         v["blocked_why"] = why
         save_history(history)
-        open_issue_once(f"Segment Zero video {v['id']} not posted", f"The director has not passed its final: {why}")
+        open_issue_once(f"ORG video {v['id']} not posted", f"The director has not passed its final: {why}")
         sys.exit(f"Not posting {v['id']}: {why}")
     video = work / "final.mp4"
     p = cfg["publish"]

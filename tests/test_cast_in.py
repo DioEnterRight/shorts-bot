@@ -1,4 +1,4 @@
-"""The Indian cast and the people of the English films on the Segment Zero rig: every costume file passes the machine rows of sz/ours/tools/cast_lint.mjs (offline, plain Node)."""
+"""The Indian cast and the people of the English films on the ORG rig: every costume file passes the machine rows of sz/ours/tools/cast_lint.mjs (offline, plain Node)."""
 import json
 import shutil
 import subprocess

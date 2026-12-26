@@ -1,4 +1,4 @@
-// props/grocery_part.js (Cons & Coins, on the Segment Zero engine): every thing of the corner grocery on its own. No shape is made here: goods come from the makers of shop_goods.js (the shop's shelves are
+// props/grocery_part.js (Cons & Coins, on the ORG engine): every thing of the corner grocery on its own. No shape is made here: goods come from the makers of shop_goods.js (the shop's shelves are
 // filled by the same ones), fixtures are taken out of corner_grocery.js itself. A change to the shop's part is a change to the spare one, and the other way round.
 //   import { build } from './props/grocery_milk_bottle.js';   one small module per thing (written by sz/ours/tools/spares.mjs from the table PARTS below); or part(ctx, 'milk_bottle', { parent })
 //   → { group, dims, anchors { middle, top }, set, opens, sections, fixed, drawn, grips, walk }    metres, real size, y = 0 under it, x = z = 0 in its middle, front to +Z; what hangs has y = 0 at its top

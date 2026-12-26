@@ -13,7 +13,7 @@ from pipeline import variety
 
 ROOT = Path(__file__).parents[1]
 STYLE = ROOT / "sz/ours/lib/caption_style.js"
-PACK = ROOT / "sz/pack/plugin/skills/sz-visual/engine/core/captions.js"
+PACK = ROOT / "sz/pack/plugin/skills/org-visual/engine/core/captions.js"
 FONT = ROOT / "toon2d/fonts/Poppins-ExtraBold.ttf"      # the same letters on every computer
 CAPTION, THUMB = (variety.menu_file(s)["options"] for s in ("caption", "thumb"))
 

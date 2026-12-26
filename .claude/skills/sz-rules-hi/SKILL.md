@@ -1,9 +1,9 @@
 ---
 name: sz-rules-hi
-description: Cons & Coins rules gate for every HINDI Segment Zero style Short - use with the pack's sz-* skills whenever a Hindi Segment Zero episode is written, staged, built, checked, rendered or packaged. Same staging and continuity rules as the English sz-rules skill, plus the Hindi channel's language rules (Devanagari-only voice, Roman Hinglish screen text, Hindi pace and transcript check), all checked by sz/ours/tools/sz_rules.py with lines.json "lang": "hi".
+description: Cons & Coins rules gate for every HINDI ORG style Short - use with the pack's sz-* skills whenever a Hindi ORG episode is written, staged, built, checked, rendered or packaged. Same staging and continuity rules as the English sz-rules skill, plus the Hindi channel's language rules (Devanagari-only voice, Roman Hinglish screen text, Hindi pace and transcript check), all checked by sz/ours/tools/sz_rules.py with lines.json "lang": "hi".
 ---
 
-# sz-rules-hi: every Segment Zero rule, checked, for every Hindi video
+# sz-rules-hi: every ORG rule, checked, for every Hindi video
 
 This is the Hindi skill; `sz-rules` is the English one. They share the gate (`sz/ours/tools/sz_rules.py`) and the staging
 rules (`sz/ours/CONTINUITY.md`), and differ in the language rules below. Keep them separate: a Hindi rule goes here, an

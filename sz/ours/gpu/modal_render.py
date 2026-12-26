@@ -1,9 +1,9 @@
-"""Deployed Modal app that renders one chunk of a Segment Zero page on a T4 at FULL final settings.
+"""Deployed Modal app that renders one chunk of an ORG page on a T4 at FULL final settings.
 
 modal deploy sz/ours/gpu/modal_render.py      (once; pipeline/render_hosts.py calls render_chunk by name)
 
 The image holds Chrome, ffmpeg, Node 22 and the channel workspace built from sz/pack at a pinned commit (setup_ws.sh,
-the sz-setup way; a new commit in REF = a new image layer, the cached clone never goes stale). Each call gets the page's
+the org-setup way; a new commit in REF = a new image layer, the cached clone never goes stale). Each call gets the page's
 folder as a tar (an episode under sz/ws/episodes/<slug>, or nothing for the pack's engine demo), renders frames [a, b)
 with `procs` parallel render.mjs processes on the one GPU (ANGLE on Vulkan, proven NVIDIA in the 12 Dec probe; a
 SwiftShader renderer fails the call) and returns the joined MP4 bytes, the per-process s/frame lines and the

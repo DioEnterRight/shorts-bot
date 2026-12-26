@@ -6,7 +6,7 @@
    "name": "loco",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/loco.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/loco.js",
    "tags": {
     "kind": "locomotive",
     "power": "steam",
@@ -25,7 +25,7 @@
    "name": "old_loco",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/old_loco.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/old_loco.js",
    "tags": {
     "kind": "locomotive",
     "power": "steam",
@@ -44,7 +44,7 @@
    "name": "rival_loco",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/rival_loco.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/rival_loco.js",
    "tags": {
     "kind": "locomotive",
     "power": "steam",
@@ -63,7 +63,7 @@
    "name": "express",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/express.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/express.js",
    "tags": {
     "kind": "train",
     "power": "steam",
@@ -82,7 +82,7 @@
    "name": "freight",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/freight.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/freight.js",
    "tags": {
     "kind": "train",
     "power": "steam",
@@ -101,7 +101,7 @@
    "name": "train",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/train.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/train.js",
    "tags": {
     "kind": "train",
     "power": "steam",
@@ -120,7 +120,7 @@
    "name": "cab",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/cab.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/cab.js",
    "tags": {
     "kind": "train cab",
     "power": "steam",
@@ -139,7 +139,7 @@
    "name": "coach",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/coach.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/coach.js",
    "tags": {
     "kind": "passenger coach",
     "power": "none",
@@ -158,7 +158,7 @@
    "name": "car",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/car.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/car.js",
    "tags": {
     "kind": "boxcar",
     "power": "none",
@@ -195,7 +195,7 @@
    "name": "cars",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/cars.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/cars.js",
    "tags": {
     "kind": "car",
     "power": "petrol",
@@ -214,7 +214,7 @@
    "name": "road_vehicles",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/road_vehicles.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/road_vehicles.js",
    "tags": {
     "kind": "car",
     "power": "petrol",
@@ -233,7 +233,7 @@
    "name": "staff_car",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/staff_car.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/staff_car.js",
    "tags": {
     "kind": "car",
     "power": "petrol",
@@ -252,7 +252,7 @@
    "name": "bicycle",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/bicycle.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/bicycle.js",
    "tags": {
     "kind": "bicycle",
     "power": "human",
@@ -271,7 +271,7 @@
    "name": "crawler_tractor",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/crawler_tractor.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/crawler_tractor.js",
    "tags": {
     "kind": "tractor",
     "power": "engine",
@@ -290,7 +290,7 @@
    "name": "kv2",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/kv2.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/kv2.js",
    "tags": {
     "kind": "tank",
     "power": "diesel",
@@ -309,7 +309,7 @@
    "name": "t34",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/t34.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/t34.js",
    "tags": {
     "kind": "tank",
     "power": "diesel",
@@ -328,7 +328,7 @@
    "name": "panzer4",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/panzer4.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/panzer4.js",
    "tags": {
     "kind": "tank",
     "power": "petrol",
@@ -347,7 +347,7 @@
    "name": "tiger",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/tiger.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/tiger.js",
    "tags": {
     "kind": "tank",
     "power": "petrol",
@@ -366,7 +366,7 @@
    "name": "tiger_workshop",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/tiger_workshop.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/tiger_workshop.js",
    "tags": {
     "kind": "tank",
     "power": "petrol",
@@ -385,7 +385,7 @@
    "name": "bismarck",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/bismarck.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/bismarck.js",
    "tags": {
     "kind": "ship",
     "power": "steam",
@@ -404,7 +404,7 @@
    "name": "harbour_life",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/harbour_life.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/harbour_life.js",
    "tags": {
     "kind": "ship",
     "power": "steam",
@@ -423,7 +423,7 @@
    "name": "fleet",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/fleet.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/fleet.js",
    "tags": {
     "kind": "ship",
     "power": "steam",
@@ -442,7 +442,7 @@
    "name": "swordfish",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/swordfish.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/swordfish.js",
    "tags": {
     "kind": "aircraft",
     "power": "piston",
@@ -461,7 +461,7 @@
    "name": "soviet_kit",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/soviet_kit.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/soviet_kit.js",
    "tags": {
     "kind": "military kit",
     "power": "engine",
@@ -480,7 +480,7 @@
    "name": "winter_gear",
    "kind": "models",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/props/winter_gear.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/props/winter_gear.js",
    "tags": {
     "kind": "military kit",
     "power": "none",
@@ -499,7 +499,7 @@
    "name": "depot",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/depot.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/depot.js",
    "tags": {
     "kind": "railway depot",
     "power": "none",
@@ -518,7 +518,7 @@
    "name": "alpine_valley",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_valley_demo.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_valley_demo.js",
    "tags": {
     "kind": "railway line",
     "power": "none",
@@ -537,7 +537,7 @@
    "name": "town",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town.js",
    "tags": {
     "kind": "town",
     "power": "none",
@@ -556,7 +556,7 @@
    "name": "town_square",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_square.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town_square.js",
    "tags": {
     "kind": "town",
     "power": "none",
@@ -575,7 +575,7 @@
    "name": "desert_range",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range.js",
    "tags": {
     "kind": "test range",
     "power": "none",
@@ -594,7 +594,7 @@
    "name": "lab",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/lab.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/lab.js",
    "tags": {
     "kind": "laboratory",
     "power": "none",
@@ -613,7 +613,7 @@
    "name": "war_room",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/war_room.js",
    "tags": {
     "kind": "war room",
     "power": "none",
@@ -704,7 +704,7 @@
    "name": "costumes",
    "kind": "cast",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/cast/costumes.js",
    "uses": 0,
    "status": "ready"
   },
@@ -713,7 +713,7 @@
    "name": "costumes_civil",
    "kind": "cast",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes_civil.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/cast/costumes_civil.js",
    "uses": 0,
    "status": "ready"
   },
@@ -722,7 +722,7 @@
    "name": "costumes_military",
    "kind": "cast",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/cast/costumes_military.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/cast/costumes_military.js",
    "uses": 0,
    "status": "ready"
   },
@@ -731,7 +731,7 @@
    "name": "alpine_dress",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_dress.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_dress.js",
    "uses": 0,
    "status": "ready"
   },
@@ -740,7 +740,7 @@
    "name": "alpine_massif",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_massif.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_massif.js",
    "uses": 0,
    "status": "ready"
   },
@@ -749,7 +749,7 @@
    "name": "alpine_peak2",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_peak2.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_peak2.js",
    "uses": 0,
    "status": "ready"
   },
@@ -758,7 +758,7 @@
    "name": "alpine_peaks",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_peaks.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_peaks.js",
    "uses": 0,
    "status": "ready"
   },
@@ -767,7 +767,7 @@
    "name": "atrium",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/atrium.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/atrium.js",
    "uses": 0,
    "status": "ready"
   },
@@ -776,7 +776,7 @@
    "name": "barn",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/barn.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/barn.js",
    "uses": 0,
    "status": "ready"
   },
@@ -785,7 +785,7 @@
    "name": "boardroom",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/boardroom.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/boardroom.js",
    "uses": 0,
    "status": "ready"
   },
@@ -794,7 +794,7 @@
    "name": "datacenter",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/datacenter.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/datacenter.js",
    "uses": 0,
    "status": "ready"
   },
@@ -803,7 +803,7 @@
    "name": "desert_cave",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_cave.js",
    "uses": 0,
    "status": "ready"
   },
@@ -812,7 +812,7 @@
    "name": "desert_cave_rock",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave_rock.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_cave_rock.js",
    "uses": 0,
    "status": "ready"
   },
@@ -821,7 +821,7 @@
    "name": "desert_cave_shack",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_cave_shack.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_cave_shack.js",
    "uses": 0,
    "status": "ready"
   },
@@ -830,7 +830,7 @@
    "name": "desert_flora",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_flora.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_flora.js",
    "uses": 0,
    "status": "ready"
   },
@@ -839,7 +839,7 @@
    "name": "desert_range_base",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_base.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range_base.js",
    "uses": 0,
    "status": "ready"
   },
@@ -848,7 +848,7 @@
    "name": "desert_range_deck",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_deck.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range_deck.js",
    "uses": 0,
    "status": "ready"
   },
@@ -857,7 +857,7 @@
    "name": "desert_range_flora",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_flora.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range_flora.js",
    "uses": 0,
    "status": "ready"
   },
@@ -866,7 +866,7 @@
    "name": "desert_range_fx",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range_fx.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range_fx.js",
    "uses": 0,
    "status": "ready"
   },
@@ -875,7 +875,7 @@
    "name": "dock",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/dock.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/dock.js",
    "uses": 0,
    "status": "ready"
   },
@@ -884,7 +884,7 @@
    "name": "dugout",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/dugout.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/dugout.js",
    "uses": 0,
    "status": "ready"
   },
@@ -893,7 +893,7 @@
    "name": "explain_loops",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/explain_loops.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/explain_loops.js",
    "uses": 0,
    "status": "ready"
   },
@@ -902,7 +902,7 @@
    "name": "explain_wedges",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/explain_wedges.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/explain_wedges.js",
    "uses": 0,
    "status": "ready"
   },
@@ -911,7 +911,7 @@
    "name": "factory_yard",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/factory_yard.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/factory_yard.js",
    "uses": 0,
    "status": "ready"
   },
@@ -920,7 +920,7 @@
    "name": "fort_barracks",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_barracks.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_barracks.js",
    "uses": 0,
    "status": "ready"
   },
@@ -929,7 +929,7 @@
    "name": "fort_chamber",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_chamber.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_chamber.js",
    "uses": 0,
    "status": "ready"
   },
@@ -938,7 +938,7 @@
    "name": "fort_fortress",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_fortress.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_fortress.js",
    "uses": 0,
    "status": "ready"
   },
@@ -947,7 +947,7 @@
    "name": "fort_light",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_light.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_light.js",
    "uses": 0,
    "status": "ready"
   },
@@ -956,7 +956,7 @@
    "name": "fort_office",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_office.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_office.js",
    "uses": 1,
    "status": "ready"
   },
@@ -965,7 +965,7 @@
    "name": "fort_room",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_room.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_room.js",
    "uses": 0,
    "status": "ready"
   },
@@ -974,7 +974,7 @@
    "name": "fort_stone",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_stone.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_stone.js",
    "uses": 0,
    "status": "ready"
   },
@@ -983,7 +983,7 @@
    "name": "fort_tunnel",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/fort_tunnel.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/fort_tunnel.js",
    "uses": 0,
    "status": "ready"
   },
@@ -992,7 +992,7 @@
    "name": "harbour",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/harbour.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/harbour.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1001,7 +1001,7 @@
    "name": "hill_booth",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_booth.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_booth.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1010,7 +1010,7 @@
    "name": "hill_coaster",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_coaster.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_coaster.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1019,7 +1019,7 @@
    "name": "hill_dress",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_dress.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_dress.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1028,7 +1028,7 @@
    "name": "hill_line",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_line.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_line.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1037,7 +1037,7 @@
    "name": "hill_meadow",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_meadow.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_meadow.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1046,7 +1046,7 @@
    "name": "hill_race",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_race.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_race.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1055,7 +1055,7 @@
    "name": "hill_signs",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_signs.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_signs.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1064,7 +1064,7 @@
    "name": "hill_station",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_station.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_station.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1073,7 +1073,7 @@
    "name": "hill_town",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_town.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_town.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1082,7 +1082,7 @@
    "name": "hill_valley",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hill_valley.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hill_valley.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1091,7 +1091,7 @@
    "name": "hq",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/hq.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/hq.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1100,7 +1100,7 @@
    "name": "kitchen",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/kitchen.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/kitchen.js",
    "uses": 4,
    "status": "ready"
   },
@@ -1109,7 +1109,7 @@
    "name": "map_table",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/map_table.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/map_table.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1118,7 +1118,7 @@
    "name": "news",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1127,7 +1127,7 @@
    "name": "news_bldg",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_bldg.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news_bldg.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1136,7 +1136,7 @@
    "name": "news_press",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_press.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news_press.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1145,7 +1145,7 @@
    "name": "news_room",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_room.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news_room.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1154,7 +1154,7 @@
    "name": "news_street",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_street.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news_street.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1163,7 +1163,7 @@
    "name": "news_tex",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/news_tex.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/news_tex.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1172,7 +1172,7 @@
    "name": "outhouse",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/outhouse.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/outhouse.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1181,7 +1181,7 @@
    "name": "parking_lot",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/parking_lot.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/parking_lot.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1190,7 +1190,7 @@
    "name": "polder_ground",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_ground.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/polder_ground.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1199,7 +1199,7 @@
    "name": "polder_map",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_map.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/polder_map.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1208,7 +1208,7 @@
    "name": "polder_water",
    "kind": "terrain",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_water.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/polder_water.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1217,7 +1217,7 @@
    "name": "polder_world",
    "kind": "terrain",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/polder_world.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/polder_world.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1226,7 +1226,7 @@
    "name": "portal",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/portal.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/portal.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1235,7 +1235,7 @@
    "name": "sea",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/sea.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/sea.js",
    "uses": 14,
    "status": "ready"
   },
@@ -1244,7 +1244,7 @@
    "name": "skyline",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/skyline.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/skyline.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1253,7 +1253,7 @@
    "name": "steppe",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/steppe.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/steppe.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1262,7 +1262,7 @@
    "name": "town_crossing",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_crossing.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town_crossing.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1271,7 +1271,7 @@
    "name": "town_foliage",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_foliage.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town_foliage.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1280,7 +1280,7 @@
    "name": "town_office",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_office.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town_office.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1289,7 +1289,7 @@
    "name": "town_traffic",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/town_traffic.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/town_traffic.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1298,7 +1298,7 @@
    "name": "war_room_city",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_city.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/war_room_city.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1307,7 +1307,7 @@
    "name": "war_room_shell",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_shell.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/war_room_shell.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1316,7 +1316,7 @@
    "name": "war_room_table",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room_table.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/war_room_table.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1325,7 +1325,7 @@
    "name": "winter_farm",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/winter_farm.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/winter_farm.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1334,7 +1334,7 @@
    "name": "winter_front",
    "kind": "places",
    "source": "pack-part",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/winter_front.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/winter_front.js",
    "uses": 0,
    "status": "ready"
   },
@@ -1343,7 +1343,7 @@
    "name": "yard",
    "kind": "places",
    "source": "pack",
-   "path": "sz/pack/plugin/skills/sz-visual/engine/sets/yard.js",
+   "path": "sz/pack/plugin/skills/org-visual/engine/sets/yard.js",
    "uses": 1,
    "status": "ready"
   },

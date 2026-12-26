@@ -1,4 +1,4 @@
-// props/gpo_mailbag.js (Cons & Coins, on the Segment Zero engine): a 1960s British GENERAL POST OFFICE MAIL BAG: off-white canvas, a gathered neck tied
+// props/gpo_mailbag.js (Cons & Coins, on the ORG engine): a 1960s British GENERAL POST OFFICE MAIL BAG: off-white canvas, a gathered neck tied
 // with cord, a lead seal and a brass label tag on the tie, side seams, 'GPO' stencilled on both faces, and the packets inside it. The bags of the 1963
 // Glasgow–Euston TPO robbery (120 bags of banknotes passed up the bank). Built to sz/ours/MODEL_STANDARD.md: the mouth opens by its shape (set({ mouth })),
 // the cloth is drawn on both sides and the packets are really in there.

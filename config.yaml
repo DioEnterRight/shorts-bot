@@ -115,7 +115,7 @@ claude:
 claude_fallback_to_free: true   # Claude out of usage / down -> the same prompts go to FreeLLMAPI's free models
 free_fallback_to_claude: true   # free models out / down -> Claude does their work (owner 14 Dec: backups cross both ways)
 writer: claude                  # who writes the idea + script first: claude (free backs it up) or free (Claude backs it up)
-director:                       # Segment Zero director/judge (pipeline/director.py)
+director:                       # ORG director/judge (pipeline/director.py)
   judge: claude                 # who judges first: claude (the strict free judge backs it up) or free (Claude backs it up)
   maker: claude                 # who writes a step first (claude-en/hi brain); the other side's brain backs it up
 

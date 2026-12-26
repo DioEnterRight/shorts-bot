@@ -1,7 +1,7 @@
-"""Segment Zero rules gate for the bot: the pipeline's handle on sz/ours/tools/sz_rules.py.
+"""ORG rules gate for the bot: the pipeline's handle on sz/ours/tools/sz_rules.py.
 
 The bot's Claude calls never load the pack's skills (brain.BOT_ISOLATION), so the rules reach the bot two ways:
-- rules_packet(): the compact rules block for any prompt that writes a Segment Zero episode (lines.json, design.md, film.js);
+- rules_packet(): the compact rules block for any prompt that writes an ORG episode (lines.json, design.md, film.js);
 - run(episode, upto): every rule of the stages up to `upto` as machine checks; the Make stops on a failing stage.
 
     ok, report = sz_gate.run(ep_dir, "animatic")      # story, voice, look, animatic
@@ -68,7 +68,7 @@ def render_ok(episode: Path | str, script: Path | str = RULES, runner=subprocess
 
 
 def post_ok(meta: dict) -> tuple[bool, str]:
-    """Before posting (publish.py): a Segment Zero video posts only with the director's passed final for its film; any other
+    """Before posting (publish.py): an ORG video posts only with the director's passed final for its film; any other
     video is not this gate's business."""
     from pipeline import director
 

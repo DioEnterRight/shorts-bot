@@ -1,4 +1,4 @@
-"""Sound measures and small tools of the Segment Zero mixer (pipeline/sz_sound.py): loudness after ITU-R BS.1770, true peak, limiter, gain rides."""
+"""Sound measures and small tools of the ORG mixer (pipeline/sz_sound.py): loudness after ITU-R BS.1770, true peak, limiter, gain rides."""
 
 from __future__ import annotations
 

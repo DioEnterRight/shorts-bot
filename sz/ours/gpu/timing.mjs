@@ -25,12 +25,12 @@ const tab = await browser.newPage(); await tab.setViewport({ width: 1080, height
 const t0 = Date.now();
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page}?${opt.q || ''}`);
 await tab.waitForFunction('window.READY === true', { timeout: 300000 });
-const gpu = await tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
+const gpu = await tab.evaluate(() => { const gl = window.ORG.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); });
 console.log(`renderer: ${gpu}\npage load until READY: ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 const rows = [];
 for (const f of String(opt.frames || '0,30,60,90,120').split(',').map(Number)) {
   const t = f / 30;
-  const r = await tab.evaluate(t => { const gl = window.SZ.ctx.renderer.getContext(), a = performance.now(); window.MBN = 1; window.render(t); gl.finish(); const b = performance.now(); const u = window.grab(); const c = performance.now(); return { draw: b - a, grab: c - b, mbn: window.MBN, len: u.length }; }, t);
+  const r = await tab.evaluate(t => { const gl = window.ORG.ctx.renderer.getContext(), a = performance.now(); window.MBN = 1; window.render(t); gl.finish(); const b = performance.now(); const u = window.grab(); const c = performance.now(); return { draw: b - a, grab: c - b, mbn: window.MBN, len: u.length }; }, t);
   const a = Date.now(); await tab.evaluate(() => window.grab()); const xfer = (Date.now() - a) / 1000 - r.grab / 1000;
   rows.push({ f, ...r, xfer });
   console.log(`frame ${f}: draw ${(r.draw / 1000).toFixed(3)} s (${r.mbn} sub-frames, ${(r.draw / r.mbn).toFixed(1)} ms each), grab+jpeg ${(r.grab / 1000).toFixed(3)} s, transfer ~${Math.max(0, xfer).toFixed(3)} s`);

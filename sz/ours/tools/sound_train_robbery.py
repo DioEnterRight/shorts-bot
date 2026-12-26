@@ -1,4 +1,4 @@
-"""Sound for the SZ episode "train-robbery" (sz-sound rules with the bot's own tools): one narrator, the kit's music bed ducked under the
+"""Sound for the SZ episode "train-robbery" (org-sound rules with the bot's own tools): one narrator, the kit's music bed ducked under the
 voice (pipeline/sound.py duck_gain_db, 20-25 dB under while he speaks), an ambience under every place (night crickets and wind on the line,
 birds and hens by the barn), about one real sound per second (CC0 Kenney files of the kit library + synthesized train, steam, brakes, chirps),
 a downbeat on the hook's key word and a final hit on the last story word. Times come from the episode's timeline.json (word indices).

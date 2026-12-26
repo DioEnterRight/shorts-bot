@@ -1,7 +1,7 @@
 name: SZ demo render
 
-# The Segment Zero engine (sz/pack, as shipped) on a free runner: the channel workspace is built from sz/pack the same
-# way as on the PC (sz/ours/setup_ws.sh = the sz-setup skill), then 1 s of the engine's demo shot renders at preview
+# The ORG engine (sz/pack, as shipped) on a free runner: the channel workspace is built from sz/pack the same
+# way as on the PC (sz/ours/setup_ws.sh = the org-setup skill), then 1 s of the engine's demo shot renders at preview
 # quality (s=1). Seconds per frame go to the step summary, the MP4 to an artifact. Read-only: no video, queue or data/.
 # A pull_request job, because a new workflow_dispatch workflow only runs once it is on main.
 on:
@@ -34,9 +34,9 @@ jobs:
           google-chrome --version
           chmod +x sz/ours/ci/chrome.sh
           echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
-      - name: "Workspace from sz/pack (sz-setup: npm ci, install-engine --font, doctor)"
+      - name: "Workspace from sz/pack (org-setup: npm ci, install-engine --font, doctor)"
         run: bash sz/ours/setup_ws.sh
-      - name: GPU test (sz-setup 5a)
+      - name: GPU test (org-setup 5a)
         working-directory: sz/ws
         run: |
           mkdir -p qc/demo

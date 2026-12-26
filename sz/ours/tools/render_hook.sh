@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The hook first, in final quality (sz-visual step 9, before Gate B): renders the first <t1> seconds and records the render query.
+# The hook first, in final quality (org-visual step 9, before Gate B): renders the first <t1> seconds and records the render query.
 #   bash sz/ours/tools/render_hook.sh <slug> <t1 seconds>     -> sz/ws/episodes/<slug>/out/hook.mp4 + out/hook.json
 # Then: python sz/ours/tools/sz_rules.py sz/ws/episodes/<slug> review --for hook && python sz/ours/tools/sz_rules.py sz/ws/episodes/<slug> --upto hook
 set -euo pipefail

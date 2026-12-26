@@ -6,7 +6,7 @@
    "what": "The title asks why a small thing did more than a big one",
    "how": "Write 'Why', then the small thing from the story, then what it beat, with one comparing word such as more, better or than. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "A plain 'Why X did Y' with no small thing against a big thing.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -77,7 +77,7 @@
    "what": "'How' plus an impossible win, ending on the cheap thing that did it",
    "how": "Write 'How', then who, then the impossible thing they did, then 'With' and the one cheap tool from the story. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Ending on a vague word like 'trick' or 'plan' in place of the real thing.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -149,7 +149,7 @@
    "what": "Two short sentences: what someone did, then 'Then' and the bigger surprise",
    "how": "Write the first deed in one short sentence starting with who did it. Start the second with 'Then' and give the next, stranger move. Never name the final outcome. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "The second sentence only repeats the first, or gives away the ending.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -221,7 +221,7 @@
    "what": "Two hard numbers side by side, almost no other words",
    "how": "Write a number and its thing, a comma, then a second number and its thing. Both numbers must be said or shown in the video. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "A number the video never says, or two numbers about the same thing.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: key words first. Form only, numbers from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: key words first. Form only, numbers from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -293,7 +293,7 @@
    "what": "Opens on a sum of money and what it was paid for",
    "how": "Start with the money from the story, then 'for' or 'of' and the odd thing. Use only money the script says. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Inventing a sum, or a sum with no odd thing beside it.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the paradox. Form only, sums from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, sums from sz/ours/examples.",
    "langs": [
     "en"
    ],
@@ -347,7 +347,7 @@
    "what": "'When' plus one impossible-sounding moment you can picture",
    "how": "Start with 'When', then the thing from the story, then the unbelievable thing it did. One moment only. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Summing up the whole story, or starting with 'The day' or 'The story of'.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -419,7 +419,7 @@
    "what": "A contest in one line: this vs that, and who won",
    "how": "Write the big side, 'vs', the small side, a colon, then 'The', who won and 'Won'. Use it only when the story really has two sides. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Two sides the video never sets against each other, or no winner.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -491,7 +491,7 @@
    "what": "Talks to the viewer: your everyday thing has a strange start",
    "how": "Start with 'Your', then a thing viewers still use or see today, then where it really came from. Use it only if the thing is still around. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "'Your' on a thing the viewer never touches, or a claim about India that the story does not make.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the object. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -563,7 +563,7 @@
    "what": "Opens on a few words someone in the story says, then what they led to",
    "how": "Put a short line from the script in double quotes first. Add a colon and the thing it is about. Quote only words the story says someone said. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Making up a quote, or a quote that means nothing without the video.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the person. Form only, speech from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, speech from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -635,7 +635,7 @@
    "what": "'After' one event, the opposite of what you would expect",
    "how": "Start with 'After' and the event. Then a comma and the surprising thing that came next. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "A result anyone would guess, such as 'After the Theft, Police Searched'.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -707,7 +707,7 @@
    "what": "'To' reach a normal goal, someone did a strange thing",
    "how": "Write 'To' and what the person wanted. Then a comma and the strange thing they did to get it. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "A normal method, or a goal the story never gives.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the person. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -779,7 +779,7 @@
    "what": "Names one rule and the wild thing it led to",
    "how": "Write 'One', what kind of rule it is, then the word 'Rule'. After it give what the rule said or paid. Use only a rule or order the story shows. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "The word 'loophole' or 'law' with no result, or a law the story never names.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: shape 'Why [rule] Made [result]'. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: shape 'Why [rule] Made [result]'. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -851,7 +851,7 @@
    "what": "Starts at a place and shows the odd scene there",
    "how": "Start with 'At', 'In' or 'On' and a place from the story. Then a comma and the strange thing a viewer would see there. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Only the place and a year, or a place the video never shows.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: key words first. Form only, places from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: key words first. Form only, places from sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -923,7 +923,7 @@
    "what": "A thing everyone accepts is that way only because of something tiny",
    "how": "Name a thing people know, then how it is, then 'Only Because' and the small cause. The video must show that this is the cause. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Using 'only' for a cause the script calls one of many.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: shape 'Why Do [objects] Have [feature]'. Form only, sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: shape 'Why Do [objects] Have [feature]'. Form only, sz/ours/examples.",
    "langs": [
     "en",
     "hi"
@@ -995,7 +995,7 @@
    "what": "Ties two things that do not belong together and asks what links them",
    "how": "Write 'What', thing one, 'Has to Do With', thing two. Both things must be seen in the video and the video must join them. Keep the key words in the first 40 characters. No emoji, no all-capital words.",
    "not": "Two things that obviously belong together.",
-   "from": "sz-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
+   "from": "org-publish/references/packaging-and-seo.md, Title: the paradox. Form only, facts from sz/ours/examples.",
    "langs": [
     "en",
     "hi"

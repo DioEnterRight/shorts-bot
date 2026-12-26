@@ -1,4 +1,4 @@
-// props/in_bench.js (Cons & Coins, on the Segment Zero engine): the bench of the four Indian hand props of cast/in_props.js, one module per prop (props/in_tiffin.js, in_kettle.js, in_chai_rack.js,
+// props/in_bench.js (Cons & Coins, on the ORG engine): the bench of the four Indian hand props of cast/in_props.js, one module per prop (props/in_tiffin.js, in_kettle.js, in_chai_rack.js,
 // in_jhola.js), so that opencheck.mjs, walkcheck.mjs and model_probe.mjs can open each one alone: demo(ctx) returns { model, api }.
 //   build(ctx, name) → the prop as cast/in_props.js returns it: { group, set, anchors, dims, grips, opens, sections, fixed, drawn }, origin = the top of the handle (the grip)
 //   demo: ?m=props/in_tiffin — world/showcase.js sheet in studio light: four angles, then shut, half open and open through the prop's own look-in camera (anchors.look)

@@ -37,15 +37,15 @@ LIBRARY: `library/assets/LIBRARY.md` + every `thing/<kind>` and its variants. De
 thela, sweets_counter, rail coaches + engines, Dutch/colonial town hall, flag_saffron, bunting_india.
 <!-- /packet -->
 
-## Segment Zero steps (1f): the bot's Hindi SZ videos
+## ORG steps (1f): the bot's Hindi SZ videos
 <!-- packet:sz_steps -->
-SEGMENT ZERO STEPS (HINDI): every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step
+ORG STEPS (HINDI): every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step
 ends with the director's check (`pipeline/director.py`): script and look frame: repair exactly the named fixes (at most
 3 rounds). ONE rough, ONE mid, ONE final (owner): each is drawn once and read once, all faults named in one go. Before the rough, find
 what can be found without drawing a film: script, staging, hands, code checks, a few stills. A fault of the rough is repaired in
 the mid, one of the mid in the final, and seen on stills of its moment; a real fault of the final costs only its own seconds.
 A failed final, or a named fault nobody has called gone, never posts.
-1. script (sz-story): true story with 2+ sources -> lines.json with "lang": "hi" (Devanagari lines with "shows", "plant",
+1. script (org-story): true story with 2+ sources -> lines.json with "lang": "hi" (Devanagari lines with "shows", "plant",
    "payoff", "twist", "models") + design.md (needs) -> voice -> timeline.json (each line's "roman" = one Roman word per Devanagari word; film.js calls romanCaptions(L)). Gate A.
 2. look frame: house look from the pack's look_pack; Indian characters = the same rig and outline, Indian head tone,
    clothes, hair, moustache, jewellery, headwear.

@@ -1,12 +1,12 @@
-# Model standard: insides, opening parts, terrain (from the Segment Zero pack)
+# Model standard: insides, opening parts, terrain (from the ORG pack)
 
 Every model in `sz/ours/lib/en/props/` is built to this. The method (brief, rounds, judge, save) stays in `MODELS.md`; this file says
 **what a finished model is**. Each rule was read off the pack's own modules (named in brackets; paths under
-`sz/pack/plugin/skills/sz-visual/engine/`) and each ends with the check that enforces it. Written 2026-12-15.
+`sz/pack/plugin/skills/org-visual/engine/`) and each ends with the check that enforces it. Written 2026-12-15.
 
 ## 0. The hard rule: the whole model (owner, 15 December 2026)
 
-**Every model is built whole, as Segment Zero builds its own: never one room, never a shell.** It wins over every line below.
+**Every model is built whole, as ORG builds its own: never one room, never a shell.** It wins over every line below.
 
 1. **Every section has a whole inside.** A vehicle or a house is listed section by section (`sections`): each cab, the engine room, each
    nose, each store. A figure or a camera can go into each one and finds walls, floor, ceiling, its own light and at least six things.
@@ -154,7 +154,7 @@ python -m pipeline.director door <id> rough|mid|final         # the director's c
   because it names a hand or a gap (owner, 16 Dec); the hands of the lamp and the bag are judged on the stage
   fixture (`model_lib.py hands`).
 - **Open or broken** (owner, 16 Dec; on the judge's checklist): a see-through gap is right only when it is a real open part of the
-  design: the background shows through it, its edges are clean, and it matches Segment Zero or the real thing (the meadow seen through
+  design: the background shows through it, its edges are clean, and it matches ORG or the real thing (the meadow seen through
   a bogie frame). It is a failure when a solid part has a missing face, a hole or a tear, or when something clips through it.
 - A hand that lets go drops past the hip with its back outwards; it never bends to the small of the back with the palm to the camera
   (owner, 16 Dec). `hand_probe.mjs` gives the numbers of a hand that looks wrong: elbow and wrist bend, where the palm is and looks, and

@@ -6,7 +6,7 @@
    "what": "The camera never leaves one small room; the world comes in only through its door, window and things.",
    "how": "Build one room the story really has and stay in it. Show outside events by what enters: a letter under the door, a shadow on the window, a light that changes. Fill the room more with each line so the viewer sees time pass. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The room is two walls and a table, and it looks the same in the last shot as in the first.",
-   "from": "pack sz-visual/references/assets.md §6 set dressing; pack sz-visual CATALOG.md Places `kitchen`, `lab`",
+   "from": "pack org-visual/references/assets.md §6 set dressing; pack org-visual CATALOG.md Places `kitchen`, `lab`",
    "langs": [
     "en",
     "hi"
@@ -83,7 +83,7 @@
    "what": "A counter or window bar cuts the frame: the one who asks on one side, the one who has on the other.",
    "how": "Put a real counter, ticket window or desk across the frame and keep each side on its own side. Shoot from behind one, then behind the other, so the viewer swaps places. The thing that matters crosses the counter only at the big beats. Pick the real place the story names; never move a true story somewhere else.",
    "not": "Both people stand on the open floor, or the counter is a plain table they share as friends.",
-   "from": "pack sz-visual/references/camera.md §6 framing; channels/hindi profiles/variants.json dukaandaar, grahak",
+   "from": "pack org-visual/references/camera.md §6 framing; channels/hindi profiles/variants.json dukaandaar, grahak",
    "langs": [
     "en",
     "hi"
@@ -159,7 +159,7 @@
    "what": "One table top seen from above, where small things are moved like game pieces to explain the plan.",
    "how": "Look straight down on one table and lay the story out with real objects from it: cups, coins, buttons, stones. A hand moves one piece for each new step. At the twist, one piece is flicked away or turned over. Pick the real place the story names; never move a true story somewhere else.",
    "not": "A flat diagram or floating icons replace real objects, or nothing on the table ever moves.",
-   "from": "pack sz-visual/references/camera.md §9 explaining with the camera; pack sz-visual CATALOG.md Places `war_room`, `map_table`",
+   "from": "pack org-visual/references/camera.md §9 explaining with the camera; pack org-visual CATALOG.md Places `war_room`, `map_table`",
    "langs": [
     "en",
     "hi"
@@ -235,7 +235,7 @@
    "what": "One shut door or box lid sits in the middle of the place; everyone works around it until it opens.",
    "how": "Build a place with one door, lid or shutter the story really has, and put it centre frame. Show hands trying, waiting or listening at it. It opens only once, at the reveal, and the light from behind it changes the colour of the shot. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The door is open from the start, or it is painted on the wall and cannot move.",
-   "from": "pack sz-visual CATALOG.md Places `fort_tunnel`, `vault_door`; sz/ours/CONTINUITY.md §2 opening is a modelled part",
+   "from": "pack org-visual CATALOG.md Places `fort_tunnel`, `vault_door`; sz/ours/CONTINUITY.md §2 opening is a modelled part",
    "langs": [
     "en",
     "hi"
@@ -311,7 +311,7 @@
    "what": "An open street or square full of passing life; the doer is small inside it and others walk through the frame.",
    "how": "Set the story in a street the story could really stand in, with people and wheels crossing in front and behind. Find the doer by one strong colour. When the idea catches on, the passers-by stop, turn and gather around it. Pick the real place the story names; never move a true story somewhere else.",
    "not": "An empty street with two people standing in the middle of the road.",
-   "from": "pack sz-visual CATALOG.md Places `town_square`, `news_street`, `parking_lot`; pack sz-visual CATALOG.md Places crowd",
+   "from": "pack org-visual CATALOG.md Places `town_square`, `news_street`, `parking_lot`; pack org-visual CATALOG.md Places crowd",
    "langs": [
     "en",
     "hi"
@@ -380,7 +380,7 @@
    "what": "A fence or wall runs across the frame: something precious on one side, watching eyes on the other.",
    "how": "Draw one clear fence, wall or rope across the picture. Keep the guarded thing on the far side and the curious on the near side, peeking over, under and through. Crossing the line is the biggest move of the film. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The fence is far in the background and nobody ever looks over it or crosses it.",
-   "from": "pack sz-visual CATALOG.md Places `barn`, `factory_yard`; examples/en.json potato-guards",
+   "from": "pack org-visual CATALOG.md Places `barn`, `factory_yard`; examples/en.json potato-guards",
    "langs": [
     "en",
     "hi"
@@ -449,7 +449,7 @@
    "what": "A working yard where the thing is made in the open: heaps, tools, smoke and hands at work.",
    "how": "Show the making itself in a yard or courtyard the story has: raw heap on one side, finished rows on the other. Something moves in every shot: a wheel, a ladle, a cart. As the story goes on, the finished side grows. Pick the real place the story names; never move a true story somewhere else.",
    "not": "Workers stand with folded hands next to one finished item.",
-   "from": "pack sz-visual CATALOG.md Places `factory_yard`, `depot`; channels/hindi profiles/variants.json workshop_yard places",
+   "from": "pack org-visual CATALOG.md Places `factory_yard`, `depot`; channels/hindi profiles/variants.json workshop_yard places",
    "langs": [
     "en",
     "hi"
@@ -519,7 +519,7 @@
    "what": "Two places that could not look more different, and the film jumps between them.",
    "how": "Choose the two places the story really has, such as where the plan is made and where it lands. Give each its own main colour and camera height. Jump between them on the story's turns, and let one object show up in both. Pick the real place the story names; never move a true story somewhere else.",
    "not": "Both places are the same beige room, so the viewer cannot tell that we moved.",
-   "from": "pack sz-story/references/topics-and-design.md §4 one hub place and satellites; pack sz-visual/references/camera.md §11 continuity",
+   "from": "pack org-story/references/topics-and-design.md §4 one hub place and satellites; pack org-visual/references/camera.md §11 continuity",
    "langs": [
     "en",
     "hi"
@@ -589,7 +589,7 @@
    "what": "The first picture comes back at the end from the same camera spot, with one huge thing changed.",
    "how": "Choose one strong spot the story starts in and frame it simply. Return to the exact same view in the last line. Keep all else equal and change one big thing: what is full, who stands there, what grew. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The ending is a new place, or so much changes that the viewer cannot find the difference.",
-   "from": "pack sz-story/references/topics-and-design.md §4 ending returns to frame 0; sz/ours/CONTINUITY.md §2 establishing frame",
+   "from": "pack org-story/references/topics-and-design.md §4 ending returns to frame 0; sz/ours/CONTINUITY.md §2 establishing frame",
    "langs": [
     "en",
     "hi"
@@ -659,7 +659,7 @@
    "what": "The story happens on a journey: the road or rail keeps sliding past behind the people.",
    "how": "Keep the people in or beside a moving thing the story really uses and let the background run by. Mark each new step with a new landmark passing. Stop the movement dead at the twist. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The vehicle is parked and the people sit in it talking.",
-   "from": "pack sz-visual/references/camera.md §2 one camera idea; pack sz-visual CATALOG.md Places `hill_line`, `portal`",
+   "from": "pack org-visual/references/camera.md §2 one camera idea; pack org-visual CATALOG.md Places `hill_line`, `portal`",
    "langs": [
     "en",
     "hi"
@@ -729,7 +729,7 @@
    "what": "Water fills half the frame: boats, ropes, a jetty, and things that leave or arrive.",
    "how": "Set the story at a real harbour, jetty or bank from it, with the water always moving. Let arrivals and departures carry the turns. A reflection or a splash marks the reveal. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The water is a flat blue floor that nothing floats on.",
-   "from": "pack sz-visual CATALOG.md Places `sea`, `harbour`; pack sz-visual/references/light-and-grade.md §1 sun",
+   "from": "pack org-visual CATALOG.md Places `sea`, `harbour`; pack org-visual/references/light-and-grade.md §1 sun",
    "langs": [
     "en",
     "hi"
@@ -798,7 +798,7 @@
    "what": "Night outdoors with one lamp: what is lit matters, and the dark hides the rest.",
    "how": "Set the key moment at night if the story allows, with one lamp or lantern as the only strong light. Faces come into the light to speak and drop out to hide. At the reveal the lamp swings onto the answer. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The night is just a blue filter over a day scene and everything is equally visible.",
-   "from": "pack sz-visual/references/light-and-grade.md §2 key to ambient; pack sz-visual CATALOG.md Places `desert_cave` at night",
+   "from": "pack org-visual/references/light-and-grade.md §2 key to ambient; pack org-visual CATALOG.md Places `desert_cave` at night",
    "langs": [
     "en",
     "hi"
@@ -866,7 +866,7 @@
    "what": "We watch from outside through a window, door gap or shop glass, like a neighbour who should not be looking.",
    "how": "Put a window frame, curtain or door gap in the near foreground and act the scene beyond it. Let someone pass in front and block the view for a moment. Go inside only at the twist. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The frame edge is invisible and the shot is a normal room view.",
-   "from": "pack sz-visual/references/camera.md §6 framing; pack sz-visual/references/camera.md §5 the hook",
+   "from": "pack org-visual/references/camera.md §6 framing; pack org-visual/references/camera.md §5 the hook",
    "langs": [
     "en",
     "hi"
@@ -935,7 +935,7 @@
    "what": "Up high on a roof or terrace, with the town spread below and the sky behind.",
    "how": "Stage the doer on a roof, terrace or hill above the place the story lives in. Look down to show the problem as many tiny things, and up to show the person against the sky. Send something down or pull something up at the turn. Pick the real place the story names; never move a true story somewhere else.",
    "not": "The roof is a plain floor with a blue wall and no drop, so there is no height.",
-   "from": "pack sz-visual/references/camera.md §6 framing high and low; pack sz-visual CATALOG.md Places `skyline`, `town`",
+   "from": "pack org-visual/references/camera.md §6 framing high and low; pack org-visual CATALOG.md Places `skyline`, `town`",
    "langs": [
     "en",
     "hi"

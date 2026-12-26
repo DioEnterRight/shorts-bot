@@ -1,4 +1,4 @@
-// cast/in_kit.js (Cons & Coins, on the Segment Zero engine): drawing helpers for the channel's Indian cast (cast/in_*.js, collected in cast/cast_in.js).
+// cast/in_kit.js (Cons & Coins, on the ORG engine): drawing helpers for the channel's Indian cast (cast/in_*.js, collected in cast/cast_in.js).
 // Part 1 is copied from the pack's cast/costumes_civil.js, where these helpers are not exported (the pack copies them between its own costume files the same way);
 // keep it as shipped. Part 2 is ours: skin tones, bare hands and feet, turban, gamcha, jewellery, borders. The rig (cast/figure.js) is never touched.
 // Copied into an episode by: node ../ours/tools/add-ours.mjs <slug>. Rules for a costume: sz/ours/CHARACTER_STANDARD.md.

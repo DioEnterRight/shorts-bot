@@ -41,7 +41,7 @@ await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep)
 await tab.waitForFunction('window.READY === true', { timeout: 120000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async glb => {
   const THREE = await import('three');
-  const api = window.SZ && window.SZ.api, g = api && api.model;
+  const api = window.ORG && window.ORG.api, g = api && api.model;
   if (!g) return { error: 'the demo returned no model (return { model: group } from demo(ctx))' };
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(g, true), size = box.getSize(new THREE.Vector3());

@@ -48,7 +48,7 @@ await tab.setViewport({ width: 540, height: 960 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.25`);
 await tab.waitForFunction('window.READY === true', { timeout: 180000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async ({ plant, dir }) => {
-  const THREE = await import('three'), V = a => new THREE.Vector3(...a), api = window.SZ && window.SZ.api, g = api && api.model, A = api && api.api, rows = [], add = (what, rule, ok, detail) => rows.push({ what, rule, ok: !!ok, detail });
+  const THREE = await import('three'), V = a => new THREE.Vector3(...a), api = window.ORG && window.ORG.api, g = api && api.model, A = api && api.api, rows = [], add = (what, rule, ok, detail) => rows.push({ what, rule, ok: !!ok, detail });
   if (!g) return { error: 'the demo returned no model (return { model: group, api } from demo(ctx))' };
   if (!A || !A.walk) { add('-', 'walk', false, 'the model gives no walk (api.walk)'); return { model: g.name, rows }; }
   for (const o of A.opens) o.set(0); g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);

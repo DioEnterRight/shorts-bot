@@ -1,4 +1,4 @@
-// cast/cast_in.js (Cons & Coins): the channel's Indian characters on the Segment Zero rig (cast/figure.js), one file per costume, collected in CAST_IN (also the default export).
+// cast/cast_in.js (Cons & Coins): the channel's Indian characters on the ORG rig (cast/figure.js), one file per costume, collected in CAST_IN (also the default export).
 // Usage as for the pack cast: R6.make(ctx, CAST_IN.saree); expressions: R6.expr(exOf(CAST_IN.saree, 'calm', R6.EX)). Every def names the pack character it was copied from in `from`.
 // Loose cloth (pallu, dupatta, muffler, gamcha, turban tail) sways by itself; a film adds S.wind (0-1) when the figure runs or the wind blows.
 // The rules they follow and how each was checked: sz/ours/CHARACTER_STANDARD.md. Proof per character: sz/ours/cast/proof/<id>/. Hand props: cast/in_props.js.

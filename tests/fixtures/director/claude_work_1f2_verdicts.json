@@ -101,9 +101,9 @@
      "where": "sound"
     },
     {
-     "fix": "video design before the script (sz-story step 2)",
+     "fix": "video design before the script (org-story step 2)",
      "kind": "rule:design.md",
-     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "what": "[story] design.md: video design before the script (org-story step 2)",
      "where": "story"
     },
     {
@@ -167,9 +167,9 @@
      "where": "animatic"
     },
     {
-     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "fix": "211 wpm (target 230-250 for en; org-story tempo ~240)",
      "kind": "rule:pace",
-     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; org-story tempo ~240)",
      "where": "voice"
     },
     {
@@ -390,9 +390,9 @@
      "where": "sound"
     },
     {
-     "fix": "video design before the script (sz-story step 2)",
+     "fix": "video design before the script (org-story step 2)",
      "kind": "rule:design.md",
-     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "what": "[story] design.md: video design before the script (org-story step 2)",
      "where": "story"
     },
     {
@@ -456,9 +456,9 @@
      "where": "animatic"
     },
     {
-     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "fix": "211 wpm (target 230-250 for en; org-story tempo ~240)",
      "kind": "rule:pace",
-     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; org-story tempo ~240)",
      "where": "voice"
     },
     {
@@ -680,9 +680,9 @@
      "where": "sound"
     },
     {
-     "fix": "video design before the script (sz-story step 2)",
+     "fix": "video design before the script (org-story step 2)",
      "kind": "rule:design.md",
-     "what": "[story] design.md: video design before the script (sz-story step 2)",
+     "what": "[story] design.md: video design before the script (org-story step 2)",
      "where": "story"
     },
     {
@@ -746,9 +746,9 @@
      "where": "animatic"
     },
     {
-     "fix": "211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "fix": "211 wpm (target 230-250 for en; org-story tempo ~240)",
      "kind": "rule:pace",
-     "what": "[voice] pace: 211 wpm (target 230-250 for en; sz-story tempo ~240)",
+     "what": "[voice] pace: 211 wpm (target 230-250 for en; org-story tempo ~240)",
      "where": "voice"
     },
     {

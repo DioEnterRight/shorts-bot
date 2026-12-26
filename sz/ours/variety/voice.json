@@ -6,7 +6,7 @@
    "what": "A flat court report: who did what, in what order, without one word of praise or surprise",
    "how": "Report it like a court clerk. Past tense. Open most lines with the time or the order: 'At dawn', 'He then' (Hindi 'सुबह', 'इसके बाद'). One action in a sentence, 6 to 12 words. Name people by their job. Use no adjective that judges, no joke, no quotes and no word to the viewer.",
    "not": "It slips into 'incredible' or 'amazing', or every line starts with the same word.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
    "langs": [
     "en",
     "hi"
@@ -70,7 +70,7 @@
    "what": "Hot gossip over the wall: 'Now, get this', as if the viewer stands beside the teller",
    "how": "Tell it as fresh gossip to a neighbour. Open two or three lines with 'Now,', 'And get this,' or 'Honestly,' (Hindi 'अब सुनिए,', 'और मज़े की बात,'). Easy spoken words, 8 to 16 words a sentence. Say 'you' (आप) once or twice. Add one or two dry remarks about what people are like.",
    "not": "It becomes a shouting presenter ('Guys, listen!') or says 'you' in every line.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
    "langs": [
     "en",
     "hi"
@@ -135,7 +135,7 @@
    "what": "A proud guide who points at one exhibit after another: 'Look at these four pegs'",
    "how": "Speak like a guide who loves this exhibit. Open lines with 'Here is', 'Look at' or 'This little' (Hindi 'ये देखिए', 'ज़रा'). Name the thing before the person who touches it. Warm, full sentences of 10 to 16 words. Say 'you' (आप) once or twice. No quotes. Never mock anyone.",
    "not": "It turns into an advert full of 'world famous' and 'priceless', with nothing to look at.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi kahanikar",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi kahanikar",
    "langs": [
     "en",
     "hi"
@@ -200,7 +200,7 @@
    "what": "A partner in the job whispers 'we' and 'now' in short lines, right beside the hero",
    "how": "Speak as a partner inside the job. Present tense. Say 'we' and 'our' (Hindi 'हम', 'हमारा'). Short sentences of 2 to 9 words, several in one line. Open lines with 'Quiet.', 'Now' or 'Good.' (Hindi 'धीरे।', 'अब'). At most two words to the viewer. Show the next move; never explain a law.",
    "not": "It uses a [whisper] tag (banned) or slides back to 'he did this, then he did that'.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
    "langs": [
     "en",
     "hi"
@@ -264,7 +264,7 @@
    "what": "A huge event, then one tiny calm remark, as if it were a small nuisance",
    "how": "State each big event plainly. Two or three times, follow it with a short calm remark of 3 to 7 words that plays it down: 'This was awkward.' (Hindi 'चलिए, ठीक है।'). Make each remark different. No exclamation marks, quotes or words to the viewer, and never funny, crazy or amazing.",
    "not": "The remark is repeated, or it explains the joke.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone dark_funny",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone dark_funny",
    "langs": [
     "en",
     "hi"
@@ -328,7 +328,7 @@
    "what": "Live commentary: present tense, short bursts, each move called as it happens",
    "how": "Call it live like a match. Present tense only. Bursts of 2 to 8 words, several in one line. Say a big move twice: 'They lift. They lift it!' Open lines with 'And', 'Here' or 'Oh' (Hindi 'और', 'लीजिए'). At most one exclamation mark in a line. No quotes. Never stop to explain; never use past tense.",
    "not": "Every line shouts, or past tense creeps back in.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi mazedaar_desi (energy)",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi mazedaar_desi (energy)",
    "langs": [
     "en",
     "hi"
@@ -393,7 +393,7 @@
    "what": "A slow bedtime telling: long gentle sentences joined with 'and', nothing is rushed",
    "how": "Tell it softly, like a bedtime story. Past tense. Long smooth sentences of 14 to 22 words joined with 'and' (और). Open one or two lines with 'And so' (Hindi 'तो हुआ यूँ कि'). Call people by their job. Never write 'once upon a time'. No jokes, no quotes, no words to the viewer.",
    "not": "It turns into baby talk, or one sentence runs on past 25 words.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english narrator_tale",
    "langs": [
     "en",
     "hi"
@@ -458,7 +458,7 @@
    "what": "A bookkeeper adds it up aloud: a number, then 'Cost' or 'Gain', like lines in a ledger",
    "how": "Talk like a bookkeeper. Put a number from your facts into most lines. After a key move say what it cost or gained in a fragment: 'Cost: one olive.' Open those lines with 'Cost', 'Gain' or 'Total' (Hindi 'दाम', 'कमाई', 'कुल'). Use only numbers your facts give. No adjectives, no quotes.",
    "not": "Numbers are invented or rounded up to sound bigger.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit hindi style.md language (every number exact)",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit hindi style.md language (every number exact)",
    "langs": [
     "en",
     "hi"
@@ -523,7 +523,7 @@
    "what": "The people talk: short quoted lines carry the story and the narrator only links them",
    "how": "Put three or four short lines in double quotes into the mouths of people in the story. Your own part is tiny: 'He asks.' 'They frown.' Present tense. A quote only repeats what your facts say was said, ordered or offered. 'You' or आप inside a quote counts too: two at most. Never invent private thoughts.",
    "not": "Long speeches, or quotes that add a claim the facts do not have.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone and style.md language (dialogue quoted, short)",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english tone and style.md language (dialogue quoted, short)",
    "langs": [
     "en",
     "hi"
@@ -588,7 +588,7 @@
    "what": "A detective lays down clues one by one, each a thing the viewer can see",
    "how": "Tell it as a case being solved. Name a physical thing in a key line and call it a clue: 'Clue one: a can of hairspray.' (Hindi 'पहला सुराग़'). Count to three. Sentences of 4 to 12 words. Open lines with 'Clue', 'Notice' or 'Remember' (Hindi 'ग़ौर कीजिए'). No quotes. Keep the deciding clue for the twist.",
    "not": "Clues are vague ideas ('greed') and not things on screen.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english true_crime fit",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english true_crime fit",
    "langs": [
     "en",
     "hi"
@@ -653,7 +653,7 @@
    "what": "A wise elder at home: warm plain words and a homely saying after the big moment",
    "how": "Speak like an elder who has seen it all. Past tense, kitchen words. After a big moment add one homely saying of your own about people, under 12 words: 'Greed walks faster than sense.' (Hindi 'लालच बुरी बला है'-style, your own). One or two sayings in the film. Never credit a saying to a famous person.",
    "not": "Preaching at the viewer, or a moral after every line.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi tone mazedaar_desi; style.md language (moral in present tense)",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant hindi tone mazedaar_desi; style.md language (moral in present tense)",
    "langs": [
     "en",
     "hi"
@@ -718,7 +718,7 @@
    "what": "A breathless fan who cannot believe the nerve: 'And the cheek of it'",
    "how": "Sound like a fan of the clever one. Present tense. After a bold move add one short cheer about the nerve: 'The cheek of it.' (Hindi 'क्या जिगरा है!'). Open lines with 'And then' or 'Oh, and' (Hindi 'और हद देखिए,'). Sentences under 12 words. Cheer the idea, never harm done to anyone.",
    "not": "The cheer comes after every line, or it praises the crime.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_con_artist",
    "langs": [
     "en",
     "hi"
@@ -787,7 +787,7 @@
    "what": "A kind voice on the loser's side that sighs for whoever is fooled or left behind",
    "how": "Stand beside the one who is fooled or left behind. Past tense, gentle. Open a few lines with 'Poor', 'Think of' or 'And he' (Hindi 'बेचारा', 'ज़रा सोचिए'). Say only what your facts show that person did and paid. Sentences of 6 to 14 words. No quotes. One soft joke at most; never laugh at them.",
    "not": "It invents their family or feelings, or turns into a sad lecture.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_mark",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english the_mark",
    "langs": [
     "en",
     "hi"
@@ -856,7 +856,7 @@
    "what": "A patient mechanic: cause, 'so', effect, and one everyday comparison",
    "how": "Explain it like a patient mechanic. Every line says why the next thing happens. Open lines with 'So', 'Which means' or 'Because of that' (Hindi 'इसलिए', 'यानी'). Use one everyday comparison, such as a leak, a key or a latch. Sentences of 9 to 16 words. No jokes, no feelings, no quotes.",
    "not": "It becomes a textbook with hard words, or the chain of 'so' breaks.",
-   "from": "sz-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english why_mechanism; style.md story (mechanism plus one analogy)",
+   "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit variant english why_mechanism; style.md story (mechanism plus one analogy)",
    "langs": [
     "en",
     "hi"

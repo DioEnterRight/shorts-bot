@@ -1,4 +1,4 @@
-// props/samosa.js (Cons & Coins, on the Segment Zero engine): one hot samosa, a spare model of its own: a fat three-cornered pyramid of golden crust with blisters and a pinched seam. 1.5x real size
+// props/samosa.js (Cons & Coins, on the ORG engine): one hot samosa, a spare model of its own: a fat three-cornered pyramid of golden crust with blisters and a pinched seam. 1.5x real size
 // (SZ rule for held things). Frame: metres, Y up, origin = the middle of its foot. The tongs (samosa_tongs.js) and the plate (samosa_plate.js) carry this same model. No lettering.
 //   build(ctx, { seam: true }) → { group, grips, opens, set }
 // demo(ctx): ?m=props/samosa.

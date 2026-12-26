@@ -1,4 +1,4 @@
-"""1f: the Segment Zero director/judge. Golden fixtures (tests/fixtures/director/, built by sz/ours/tests/director_fixtures.py
+"""1f: the ORG director/judge. Golden fixtures (tests/fixtures/director/, built by sz/ours/tests/director_fixtures.py
 from real evidence):
 - train_robbery.json: the 2026-12-13 one-off (skipped SZ steps, 5 hard cuts, hands inside the round sacks, hands jumping, a
   steam 4-4-0 express in a 1963 story) = the BAD fixture: every judge must reject it with named fixes;
@@ -649,7 +649,7 @@ def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))
     ev = director.evidence(ep, "rough", [])
     pk = director.step_packet(ep, "rough", ev, director.machine_verdict(ev))
-    assert all("reel_ref" not in f and "segmentzerostories" not in f for f in pk["files"] + pk["style_refs"])
+    assert all("reel_ref" not in f and "reference_channel" not in f for f in pk["files"] + pk["style_refs"])
     assert all("look_pack" in f for f in pk["style_refs"])
 
 

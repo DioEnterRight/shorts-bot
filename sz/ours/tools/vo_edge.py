@@ -1,5 +1,5 @@
-"""Voice-over for a Segment Zero episode with the bot's own edge-tts voice (pipeline/voice.py), as the owner decided
-(Gemini first; edge-tts when Gemini is not available). Writes what sz-story's vo step writes:
+"""Voice-over for an ORG episode with the bot's own edge-tts voice (pipeline/voice.py), as the owner decided
+(Gemini first; edge-tts when Gemini is not available). Writes what org-story's vo step writes:
 
   python sz/ours/tools/vo_edge.py sz/ws/episodes/<slug> [--rate +10%] [--voice en-US-AndrewNeural]
 

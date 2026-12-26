@@ -1,4 +1,4 @@
-// props/in_hats.js (Cons & Coins, on the Segment Zero engine): the three hats of cast/in_topi.js, in_himachali.js and in_farmer.js as things of their own, so that a
+// props/in_hats.js (Cons & Coins, on the ORG engine): the three hats of cast/in_topi.js, in_himachali.js and in_farmer.js as things of their own, so that a
 // hat comes off and is held: a white cotton topi (a boat cap with its folded band and top crease), a flat wool Himachali cap with its woven band across the front,
 // a wide bamboo field hat. Each is hollow (a wall with a thickness, a darker lining), with an ink line round it as on the drawn cast, and the same size and colours
 // as the hat drawn on the head (the mkHat numbers times the head's radius). No lettering, no brand, no emblem.

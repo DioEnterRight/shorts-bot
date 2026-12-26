@@ -1,4 +1,4 @@
-// props/barber_comb.js (Cons & Coins, on the Segment Zero engine): the barber's cream comb, a spare model of its own (the one in the pocket of cast/in_barber.js is drawn): a rounded back, coarse teeth on one
+// props/barber_comb.js (Cons & Coins, on the ORG engine): the barber's cream comb, a spare model of its own (the one in the pocket of cast/in_barber.js is drawn): a rounded back, coarse teeth on one
 // half, fine teeth on the other. 1.5x real size (SZ rule for held things). Frame: metres, Y up, origin = the middle of the back, the comb along Z, teeth down. No lettering.
 //   build(ctx) → { group, grips, opens, set }. demo(ctx): ?m=props/barber_comb.
 import * as M from '../kit/mat.js';

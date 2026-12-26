@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// tools/stagecheck.mjs (Cons & Coins, on the Segment Zero engine): the staging / continuity check. Run from the workspace root (sz/ws):
+// tools/stagecheck.mjs (Cons & Coins, on the ORG engine): the staging / continuity check. Run from the workspace root (sz/ws):
 //   node ../ours/tools/stagecheck.mjs episodes/<slug>/index.html [--fps 10] [--q "s=.25"] [--t0 0 --t1 12] [--json qc/<slug>/stagecheck.json] [--stills qc/<slug>/stagecheck]
 // It plays the film at --fps (no video is written), reads the scene graph after every frame and fails (exit 1) on what a viewer reads as a mistake:
 //   pop          a character or a prop appears or vanishes while it is in the frame (not at a listed cut)
@@ -90,7 +90,7 @@ async function pageInit() {
   // three-mesh-bvh (MIT, sz/ws dependency): bounding-volume trees make the many raycasts per frame cheap on big terrains
   let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); THREE.Mesh.prototype.raycast = bvh.acceleratedRaycast; } catch (e) { console.warn('stagecheck: no three-mesh-bvh, slow raycasts'); }
   const built = new WeakSet(), tree = m => { const g = m.geometry; if (!bvh || !g || built.has(g) || !g.attributes?.position) return; built.add(g); try { g.boundsTree = new bvh.MeshBVH(g); } catch {} };
-  const { ctx, api } = window.SZ, sc = ctx.scene, cam = ctx.camera;
+  const { ctx, api } = window.ORG, sc = ctx.scene, cam = ctx.camera;
   const FX = /spark|smoke|steam|dust|puff|fx|flash|glow|ray|beam|fog|rain|snow|flake|leaf|leaves|cloud|sky|halo|flare|shadow|decal|caption|ember|fire|flame|bubble|splash/i;
   const SOFT = /grass|hay|straw|foliage|leaf|leaves|bush|reed|weed|flower|fern|card|billboard|fog|smoke|steam|dust|glow|beam|ray|light ?cone|halo|sky|cloud|water|shadow|decal|haze|mist/i;
   const V = () => new THREE.Vector3(), box = new THREE.Box3(), rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0);
@@ -293,7 +293,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, railGrips: api.railGrips || [], dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.ORG.L && window.ORG.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -511,7 +511,7 @@ if (LJ && !opt['no-proofs']) {
   if (LJ.payoff) { const P = typeof LJ.payoff === 'string' ? { line: LJ.payoff } : LJ.payoff, sp = span0(P.line);
     if (sp && P.object) { const E = ents(P.object); if (!E.length || !rows.some((r, k) => r.t >= sp[0] - 1e-6 && E.some(e => seenE(k, e)))) add('payoff-not-shown', sp[0], P.object, `the payoff object "${P.object}" is not in the frame on or after the payoff sentence`); }
     if (sp && filmEnd - sp[1] > 5) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–5 s after it`); }
-  // hook growth: the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (sz-publish final checks)
+  // hook growth: the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (org-publish final checks)
   const L0 = (LJ.lines || [])[0]; if (L0 && (L0.shows || []).length && t0 === 0) { const E = ents(L0.shows[0]); const hAt = tt => { const k = rows.findIndex(r => r.t >= tt - 1e-6); const e = E.find(e => seenE(k, e)); if (!e) return 0; const X = e[0] === 'F' ? rows[k].F[e[1]] : rows[k].I[e[1]]; return X.sh || 0; };
     const h0 = hAt(0), h1 = hAt(1); proofs.push({ hook: L0.shows[0], h0, h1 });
     if (!(h0 > 0 && h1 >= 1.15 * h0)) add('hook-growth', 0, L0.shows[0], h0 > 0 ? `grows ${(h1 / h0).toFixed(2)}× in the first second (needs ≥ 1.15×: push in)` : 'the subject of the first sentence is not in the first frame'); }

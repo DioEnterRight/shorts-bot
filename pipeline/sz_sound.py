@@ -1,11 +1,11 @@
-"""Sound of a Segment Zero film: the SOUND PLAN (which music, which places, which effects), the event list, the mix and its checks.
+"""Sound of an ORG film: the SOUND PLAN (which music, which places, which effects), the event list, the mix and its checks.
 
   python -m pipeline.sz_sound plan  <episode> [--work free] [--again]   audio/sound_plan.json, audio/music_plan.json and a draft audio/events.json
   python -m pipeline.sz_sound mix   <episode> [--stage rough|mid|final] [--hook] [--hear]   audio/mix.wav (mix_hook.wav), stems, audio/mix_report.json
   python -m pipeline.sz_sound check <episode> [--hook]                  prints the report again, exit 1 when a check failed
   python -m pipeline.sz_sound remember <episode>                        the film's sounds go into the history
 
-The rules are the pack's (sz-sound: mix.md, music.md, sfx.md), the numbers are in LIMITS. Like pipeline/look.py, variety is code's work: the plan lists
+The rules are the pack's (org-sound: mix.md, music.md, sfx.md), the numbers are in LIMITS. Like pipeline/look.py, variety is code's work: the plan lists
 three tracks that fit the script's mood and that none of the last ten films used; a model may choose one by its number. Effects are picked by tag,
 the least recently used file first, never one file twice in a film. Every file, its measures and its licence: library/SOUND_INDEX.json in the kit.
 Nobody here can listen: the checks measure, and the report says what was not measured.
@@ -112,7 +112,7 @@ def history(path: Path | None = None) -> list[dict]:
 def remember(slug: str, plan: dict, events: list[dict], path: Path | None = None) -> list[dict]:
     p = Path(path or history_path())
     films = [f for f in history(p) if f["slug"] != slug] + [{"slug": slug, "music": plan["music"]["id"], "tracks": plan.get("tracks", [plan["music"]["id"]]), "sfx": sorted({e["sfx"] for e in events if not e["event"].startswith("signature")})}]
-    dump(p, {"about": "The sounds of the last Segment Zero films, newest last (pipeline/sz_sound.py): a track rests ten films, an effect goes to the back of its queue.", "films": films[-KEEP:]})
+    dump(p, {"about": "The sounds of the last ORG films, newest last (pipeline/sz_sound.py): a track rests ten films, an effect goes to the back of its queue.", "films": films[-KEEP:]})
     return films[-KEEP:]
 
 

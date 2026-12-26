@@ -1,4 +1,4 @@
-// props/ward_tray.js (Cons & Coins, on the Segment Zero engine): a stainless-steel WARD TRAY of an Indian government hospital: one pressed sheet with a rolled rim, on it a kidney dish with cotton balls (lifts off),
+// props/ward_tray.js (Cons & Coins, on the ORG engine): a stainless-steel WARD TRAY of an Indian government hospital: one pressed sheet with a rolled rim, on it a kidney dish with cotton balls (lifts off),
 // an all-glass syringe (the plunger draws out), artery forceps (one arm opens on its screw joint) and two brown medicine bottles with paper labels and screw caps (lift off).
 // The front right of the floor stays clear (10 cm across) for a carrom striker: anchors.landing. Shapes: sz/ours/blender/ward_tray.py. Facts: sz/ours/models/proof/ward_tray/rounds.md. No real brand.
 // Units: metres, y = 0 underneath, +Z = the front. .36 x .26, rim .035 high, .071 to the caps.

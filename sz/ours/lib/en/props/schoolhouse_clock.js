@@ -1,4 +1,4 @@
-// props/schoolhouse_clock.js (Cons & Coins, on the Segment Zero engine): a long-drop octagon WALL CLOCK of the Ansonia "Regulator A" type (schools, offices, stations, shops), whole:
+// props/schoolhouse_clock.js (Cons & Coins, on the ORG engine): a long-drop octagon WALL CLOCK of the Ansonia "Regulator A" type (schools, offices, stations, shops), whole:
 // oak case with a hinged brass bezel, a painted tin dial, two hands that run together, a hinged glass door in the drop, and behind them the movement, the gong and the pendulum.
 // Built to sz/ours/MODEL_STANDARD.md section 0. Facts and what is assumed: sz/ours/models/proof/schoolhouse_clock/rounds.md. No maker's name is drawn.
 // Units: metres. The wall is the plane z = 0, +Z = into the room, the origin is the middle of the dial (hang it at about 2.1 m). Height .813, width .4445, depth .14.

@@ -1,4 +1,4 @@
-// props/ward_table.js (Cons & Coins, on the Segment Zero engine): a government-hospital WARD TABLE: square-tube legs in rubber shoes and a pressed apron in cream hammer paint, welded stretchers and gussets,
+// props/ward_table.js (Cons & Coins, on the ORG engine): a government-hospital WARD TABLE: square-tube legs in rubber shoes and a pressed apron in cream hammer paint, welded stretchers and gussets,
 // a top of seven worn teak boards (tea rings, scratches) in an aluminium edge trim, one shallow steel drawer with a bar handle; in it the score book, a pencil, chalk, a pack of cards, spare carrom coins, a matchbox, a chalk box, a wax tin, an ink bottle and a spare pocket net.
 // Shapes: sz/ours/blender/ward_table.py. Facts: sz/ours/models/proof/ward_table/rounds.md. No real brand.
 // Units: metres, y = 0 the floor, +Z = the drawer's side. Top 1.02 wide (x), 1.10 deep (z), its face at .742. The .88 m carrom board stands toward the back (anchors.board), so .2 m stays

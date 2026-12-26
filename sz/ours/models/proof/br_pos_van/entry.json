@@ -10,7 +10,7 @@
  "target_m": null,
  "film": { "set": "rail", "at": [450, 0, 0], "yaw": 0, "ends": true, "beside": { "pack": [["coach", "0,2"], ["car", "0,2"]], "ours": ["t0.00"] } },
  "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-24",
- "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "licence": "own work (Cons & Coins) on the ORG engine",
  "proof": "sz/ours/models/proof/br_pos_van/",
  "glb": null,
  "facts": "See proof/br_pos_van/rounds.md. Body 60 ft x 8 ft 8 in (imber.me.uk), 9 ft wheelbase bogies (LMS Society drawing D14/4763). [A] over buffers 63 ft 8 in, bogie centres, heights, the whole plan of the inside, most travels. target_m is left open: no source gives the height over the ventilators or the width over the foot boards."

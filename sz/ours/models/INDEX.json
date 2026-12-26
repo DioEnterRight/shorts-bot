@@ -11,7 +11,7 @@
   {
    "id": "loco",
    "what": "American 4-4-0 steam locomotive with tender",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/loco.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/loco.js",
    "episode_path": "props/loco.js",
    "demo": "m=props/loco",
    "tags": {
@@ -28,16 +28,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "old_loco",
    "what": "old sooty black American 4-4-0 with a lit cab",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/old_loco.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/old_loco.js",
    "episode_path": "props/old_loco.js",
    "demo": "m=props/old_loco",
    "tags": {
@@ -54,16 +54,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "rival_loco",
    "what": "American 2-8-0 Consolidation freight engine",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/rival_loco.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/rival_loco.js",
    "episode_path": "props/rival_loco.js",
    "demo": "m=props/rival_loco",
    "tags": {
@@ -80,16 +80,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "express",
    "what": "black and crimson American 4-4-0 express with coaches",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/express.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/express.js",
    "episode_path": "props/express.js",
    "demo": "m=props/express",
    "tags": {
@@ -106,16 +106,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "freight",
    "what": "mountain-line freight train, 4-4-0s at both ends",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/freight.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/freight.js",
    "episode_path": "props/freight.js",
    "demo": "m=props/freight",
    "tags": {
@@ -132,16 +132,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "train",
    "what": "consist helper: an engine and boxcars on a track",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/train.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/train.js",
    "episode_path": "props/train.js",
    "demo": "m=props/train",
    "tags": {
@@ -158,16 +158,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "cab",
    "what": "steam locomotive cab interior",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/cab.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/cab.js",
    "episode_path": "props/cab.js",
    "demo": "m=props/cab",
    "tags": {
@@ -184,16 +184,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "coach",
    "what": "1880s wooden passenger coach with passengers",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/coach.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/coach.js",
    "episode_path": "props/coach.js",
    "demo": "m=props/coach",
    "tags": {
@@ -210,16 +210,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "car",
    "what": "1880s American wooden boxcar",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/car.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/car.js",
    "episode_path": "props/car.js",
    "demo": "m=props/car",
    "tags": {
@@ -236,9 +236,9 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
@@ -263,7 +263,7 @@
    "poly": null,
    "size_m": null,
    "source": "ours (Cons & Coins), module header",
-   "licence": "own work on the Segment Zero engine",
+   "licence": "own work on the ORG engine",
    "proof": "sz/ours/lib/en/props/mail_van.js",
    "glb": null,
    "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
@@ -271,7 +271,7 @@
   {
    "id": "cars",
    "what": "modern town passenger cars (hatchbacks, compact, estate)",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/cars.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/cars.js",
    "episode_path": "props/cars.js",
    "demo": "m=props/cars",
    "tags": {
@@ -288,16 +288,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "road_vehicles",
    "what": "modern town traffic: cars, panel van, city bus, scooter, bicycles",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/road_vehicles.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/road_vehicles.js",
    "episode_path": "props/road_vehicles.js",
    "demo": "m=props/road_vehicles",
    "tags": {
@@ -314,16 +314,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "staff_car",
    "what": "1942 olive US army staff sedan",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/staff_car.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/staff_car.js",
    "episode_path": "props/staff_car.js",
    "demo": "m=props/staff_car",
    "tags": {
@@ -340,16 +340,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "bicycle",
    "what": "1905 safety bicycle",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/bicycle.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/bicycle.js",
    "episode_path": "props/bicycle.js",
    "demo": "m=props/bicycle",
    "tags": {
@@ -366,16 +366,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "crawler_tractor",
    "what": "1930s Soviet crawler tractor",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/crawler_tractor.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/crawler_tractor.js",
    "episode_path": "props/crawler_tractor.js",
    "demo": "m=props/crawler_tractor",
    "tags": {
@@ -392,16 +392,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "kv2",
    "what": "KV-2 heavy tank",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/kv2.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/kv2.js",
    "episode_path": "props/kv2.js",
    "demo": "m=props/kv2",
    "tags": {
@@ -418,16 +418,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "t34",
    "what": "T-34/76 model 1941, SU-85, SU-122",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/t34.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/t34.js",
    "episode_path": "props/t34.js",
    "demo": "m=props/t34",
    "tags": {
@@ -444,16 +444,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "panzer4",
    "what": "Panzer IV Ausf. F (short 75 mm gun)",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/panzer4.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/panzer4.js",
    "episode_path": "props/panzer4.js",
    "demo": "m=props/panzer4",
    "tags": {
@@ -470,16 +470,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "tiger",
    "what": "Tiger I heavy tank",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/tiger.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/tiger.js",
    "episode_path": "props/tiger.js",
    "demo": "m=props/tiger",
    "tags": {
@@ -496,16 +496,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "tiger_workshop",
    "what": "Tiger I being built in a factory",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/tiger_workshop.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/tiger_workshop.js",
    "episode_path": "props/tiger_workshop.js",
    "demo": "m=props/tiger_workshop",
    "tags": {
@@ -522,16 +522,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "bismarck",
    "what": "battleship Bismarck, May 1941",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/bismarck.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/bismarck.js",
    "episode_path": "props/bismarck.js",
    "demo": "m=props/bismarck",
    "tags": {
@@ -548,16 +548,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "harbour_life",
    "what": "steam harbour tug and gulls",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/harbour_life.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/harbour_life.js",
    "episode_path": "props/harbour_life.js",
    "demo": "m=props/harbour_life",
    "tags": {
@@ -574,16 +574,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "fleet",
    "what": "background warships and aircraft",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/fleet.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/fleet.js",
    "episode_path": "props/fleet.js",
    "demo": "m=props/fleet",
    "tags": {
@@ -600,16 +600,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "swordfish",
    "what": "Swordfish Mk I biplane torpedo bomber",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/swordfish.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/swordfish.js",
    "episode_path": "props/swordfish.js",
    "demo": "m=props/swordfish",
    "tags": {
@@ -626,16 +626,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "soviet_kit",
    "what": "Soviet winter-war field gun, vehicles, gear",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/soviet_kit.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/soviet_kit.js",
    "episode_path": "props/soviet_kit.js",
    "demo": "m=props/soviet_kit",
    "tags": {
@@ -652,16 +652,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "winter_gear",
    "what": "Finnish winter-war field kit",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/props/winter_gear.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/props/winter_gear.js",
    "episode_path": "props/winter_gear.js",
    "demo": "m=props/winter_gear",
    "tags": {
@@ -678,16 +678,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "depot",
    "what": "1905 mountain railway depot",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/depot.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/depot.js",
    "episode_path": "sets/depot.js",
    "demo": "m=sets/depot",
    "tags": {
@@ -704,16 +704,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "alpine_valley",
    "what": "snowy railway valley 1905",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/alpine_valley_demo.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/alpine_valley_demo.js",
    "episode_path": "sets/alpine_valley_demo.js",
    "demo": "m=sets/alpine_valley_demo",
    "tags": {
@@ -730,16 +730,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "town",
    "what": "small Dutch town around a crossroads",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/town.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/town.js",
    "episode_path": "sets/town.js",
    "demo": "m=sets/town",
    "tags": {
@@ -756,16 +756,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "town_square",
    "what": "Dutch town crossroads and brick square",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/town_square.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/town_square.js",
    "episode_path": "sets/town_square.js",
    "demo": "m=sets/town_square",
    "tags": {
@@ -782,16 +782,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "desert_range",
    "what": "1940s desert test range",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/desert_range.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/desert_range.js",
    "episode_path": "sets/desert_range.js",
    "demo": "m=sets/desert_range",
    "tags": {
@@ -808,16 +808,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "lab",
    "what": "1940s field laboratory",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/lab.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/lab.js",
    "episode_path": "sets/lab.js",
    "demo": "m=sets/lab",
    "tags": {
@@ -834,16 +834,16 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
    "id": "war_room",
    "what": "1940s war room with a city model",
-   "module": "sz/pack/plugin/skills/sz-visual/engine/sets/war_room.js",
+   "module": "sz/pack/plugin/skills/org-visual/engine/sets/war_room.js",
    "episode_path": "sets/war_room.js",
    "demo": "m=sets/war_room",
    "tags": {
@@ -860,9 +860,9 @@
    "grips": [],
    "poly": null,
    "size_m": null,
-   "source": "pack catalog (sz-visual CATALOG.md) and the module header",
-   "licence": "Segment Zero pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
-   "proof": "sz/pack/plugin/skills/sz-visual/CATALOG.md",
+   "source": "pack catalog (org-visual CATALOG.md) and the module header",
+   "licence": "ORG pack 1.2.0, public edition (bought by the owner for public use, sz/SOURCE.md)",
+   "proof": "sz/pack/plugin/skills/org-visual/CATALOG.md",
    "glb": null,
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
@@ -1030,7 +1030,7 @@
     2.92
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/class40/",
    "glb": "sz/ours/models/glb/class40.glb",
    "facts": "Wikipedia 'British Rail Class 40' (read 2026-12-14): 21.18 m long, 2.74 m wide, 3.91 m high, 1Co-Co1, wheels 1.143 m driving / 0.914 m idling, wheelbase 18.67 m, built 1958-1962, BR diesel green; D325-D344 split headcode boxes. 'Great Train Robbery (1963)': D326 hauled the TPO Up Special. cfps.co.uk (history): nose gangway doors on D210-D344. Class 40 simulator manual with photographs (armstrongpowerhouse.com APC40_Manual.pdf, pages 6-23, read 2026-12-15) = source M: which controls the cab has and how they are worked (power, reverser and the two brake levers, master key, push buttons, AWS reset and sunflower, horn lever, pedal, wiper valves, handbrake wheel, boiler switches), the radiator shutters, three-pane windscreen, a red buffer beam. [A] how far each part moves in degrees or centimetres, all of it; era 1960-1967 = BR green with the small yellow panel (the model's look); width 2.92 m over the grab rails (body 2.74); driven-axle spacing; the layout of the engine room, the cab doors swinging inwards, the side doors beside the engine room. Headcode 1M44: two railforums.co.uk posts name it for the West Coast Postal, no official source [A].",
@@ -2461,7 +2461,7 @@
     0.46
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/gpo_mailbag/",
    "glb": "sz/ours/models/glb/gpo_mailbag.glb",
    "facts": "[A] real size about 0.46 x 0.60 x 0.35 m full; 'GPO' until the Post Office became a corporation in 1969; 120 bags taken in the 1963 robbery (Wikipedia 'Great Train Robbery (1963)'). Lead bag seals from 1911, about 18 mm square (historydetector.com, read 2026-12-15): crimped on, so the seal itself does not open. [A] the gathered neck, the brass label on its cord, and how far they move. Carried by the gathered neck in one hand (a part named handle) with the other hand under the belly.",
@@ -2541,7 +2541,7 @@
     0.19
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-14",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/br_handlamp/",
    "glb": "sz/ours/models/glb/br_handlamp.glb",
    "facts": "[A] real size: drum 0.146 m across, 0.35 m to the top of the handle; British Railways from 1948; this pattern in use into the 1980s. A guard's lamp shows clear, green or red by turning coloured glass in front of the flame (S: Culham Ticket Office museum page, read as a search summary 2026-12-15). [A] the back door, the filler cap, the wick winder and the knob that turns the glass, and how far each moves.",
@@ -2656,7 +2656,7 @@
     13.872
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/corner_grocery/",
    "glb": null,
    "parts": "sz/ours/models/spares/corner_grocery.json",
@@ -2733,7 +2733,7 @@
     0.46
    ],
    "source": "built by sz/ours/blender/cash_register.py for Cons & Coins, 2026-12-24",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/cash_register/",
    "glb": null,
    "replaces": [],
@@ -2798,7 +2798,7 @@
     0.48
    ],
    "source": "built by sz/ours/blender/coffee_mill.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/coffee_mill/",
    "glb": "sz/ours/models/glb/coffee_mill.glb",
    "triangles": 45244,
@@ -2922,7 +2922,7 @@
     0.25
    ],
    "source": "built by sz/ours/blender/counter_scale.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/counter_scale/",
    "glb": null,
    "triangles": 46728,
@@ -2982,7 +2982,7 @@
     "jar lid"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3016,7 +3016,7 @@
     "jar lid"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3050,7 +3050,7 @@
     "jar lid"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3084,7 +3084,7 @@
     "jar lid"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3118,7 +3118,7 @@
     "oil can cap"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3152,7 +3152,7 @@
     "oil can cap"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3184,7 +3184,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3216,7 +3216,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3248,7 +3248,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3280,7 +3280,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3312,7 +3312,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3344,7 +3344,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3376,7 +3376,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3408,7 +3408,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3440,7 +3440,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3472,7 +3472,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3504,7 +3504,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3536,7 +3536,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3568,7 +3568,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3600,7 +3600,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3632,7 +3632,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3664,7 +3664,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3696,7 +3696,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3728,7 +3728,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3760,7 +3760,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3792,7 +3792,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3824,7 +3824,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3856,7 +3856,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3888,7 +3888,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3920,7 +3920,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3952,7 +3952,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -3984,7 +3984,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4016,7 +4016,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4048,7 +4048,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4080,7 +4080,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4114,7 +4114,7 @@
     "front door"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4148,7 +4148,7 @@
     "rear door"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4182,7 +4182,7 @@
     "stock room door"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4214,7 +4214,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4246,7 +4246,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4280,7 +4280,7 @@
     "awning arms"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4314,7 +4314,7 @@
     "A-board rear leaf"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4346,7 +4346,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4378,7 +4378,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4410,7 +4410,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4442,7 +4442,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4474,7 +4474,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4506,7 +4506,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4542,7 +4542,7 @@
     "refrigerator door 3"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4574,7 +4574,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4608,7 +4608,7 @@
     "rolling ladder"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4640,7 +4640,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4672,7 +4672,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4704,7 +4704,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4736,7 +4736,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4768,7 +4768,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4800,7 +4800,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4832,7 +4832,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4864,7 +4864,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4896,7 +4896,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4930,7 +4930,7 @@
     "hand truck wheels"
    ],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4962,7 +4962,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -4994,7 +4994,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5026,7 +5026,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5058,7 +5058,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5090,7 +5090,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5122,7 +5122,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5154,7 +5154,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5186,7 +5186,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5218,7 +5218,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5250,7 +5250,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5282,7 +5282,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5314,7 +5314,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5346,7 +5346,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5378,7 +5378,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5410,7 +5410,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5442,7 +5442,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5474,7 +5474,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5506,7 +5506,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5538,7 +5538,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5570,7 +5570,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5602,7 +5602,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5634,7 +5634,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5666,7 +5666,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5698,7 +5698,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5730,7 +5730,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5762,7 +5762,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5794,7 +5794,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5826,7 +5826,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5858,7 +5858,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5890,7 +5890,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5922,7 +5922,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5954,7 +5954,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -5986,7 +5986,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -6018,7 +6018,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -6050,7 +6050,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -6082,7 +6082,7 @@
    ],
    "opens": [],
    "source": "a thing of corner_grocery, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/corner_grocery.json",
    "glb": null
   },
@@ -6129,7 +6129,7 @@
     0.2603
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/tiffin/",
    "glb": null,
    "facts": "Real about 0.15 m across and 0.30 m tall. 'S': \"Tiffin carriers are opened by unlocking a small catch on either side of the handle\" (en.wikipedia.org/wiki/Tiffin_carrier, read 2026-12-23; it also gives the rice to the bottom tier). [A] every travel in degrees and metres. The handle falls back, the catches flip, then the lid and the tiers come off one by one and are set down beside it: open it while it stands. Held in one hand by the bail (a part named handle).",
@@ -6263,7 +6263,7 @@
     0.2758
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/kettle/",
    "glb": null,
    "facts": "[A] real about 0.20 m across and 0.29 m tall, and how far lid and bail move. The bail falls back away from the spout, then the lid lifts off and is set down: open it while it stands. Held in one hand by the bail (a group named handle).",
@@ -6343,7 +6343,7 @@
     0.2523
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/chai_rack/",
    "glb": null,
    "facts": "[A] real about 0.17 x 0.11 m and 0.24 m tall. An open wire frame: it has no room inside, so it lists no section (opencheck's row 'sections' stays red for it, not silenced; every other row passes). Each glass lifts out of its ring; the handle is one bent wire welded to the frame. Held in one hand by the handle.",
@@ -6473,7 +6473,7 @@
     0.336
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-23",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/jhola/",
    "glb": null,
    "facts": "[A] real about 0.34 m wide and 0.54 m with the strap, and how far the mouth is pulled apart. The strap falls back and the mouth opens by its shape. Carried in one hand by the strap (a part named handle).",
@@ -6552,7 +6552,7 @@
     0.154
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/key_ring/",
    "glb": null,
    "facts": "[A] all sizes. The keys swing on the ring. No lettering.",
@@ -6612,7 +6612,7 @@
     0.0618
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/cricket_bat/",
    "glb": null,
    "facts": "[A] sizes. Held in both hands, top hand at the free end. Nothing opens or moves. How it is played: props/cricket_bat_play.js. Passed the strict judge as a two-hand prop on 2026-12-26 in its second try (1 of 5 fix rounds; the first try used 5 of 5 on 2026-12-25); the machine checks pass.",
@@ -6661,7 +6661,7 @@
     0.0819
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/cricket_bat/",
    "glb": null,
    "facts": "[A] 41 mm radius, a tennis ball is about 33 mm. Built in props/cricket_bat.js. Seen with the bat, not judged alone.",
@@ -6711,7 +6711,7 @@
     0.4517
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/barber_scissors/",
    "glb": null,
    "facts": "Opens about the screw (set({ open })), held closed by the two shanks. [A] all sizes and travels.",
@@ -6788,7 +6788,7 @@
     0.2734
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/barber_comb/",
    "glb": null,
    "facts": "The model of the comb that is drawn in the pocket of cast/in_barber.js. Origin in the back of the comb; its grip was not run on the fixture. [A] all sizes and travels.",
@@ -6838,7 +6838,7 @@
     0.4071
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/steel_tongs/",
    "glb": null,
    "facts": "The same model as in samosa_tongs, without the samosa. [A] all sizes and travels.",
@@ -6888,7 +6888,7 @@
     0.1368
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/samosa/",
    "glb": null,
    "facts": "Origin in the middle of its foot. [A] all sizes and travels.",
@@ -6938,7 +6938,7 @@
     0.466
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/samosa_tongs/",
    "glb": null,
    "facts": "set({ samosa: false }) hides the samosa. Set down, the samosa's foot stands on the ground. [A] all sizes and travels.",
@@ -6988,7 +6988,7 @@
     0.4854
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/samosa_plate/",
    "glb": null,
    "facts": "set({ left: 0..9 }) = how many samosas are left, the top ones go first. [A] all sizes and travels.",
@@ -7038,7 +7038,7 @@
     0.1328
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/note_fold/",
    "glb": null,
    "facts": "No real design. Held over the fold; set down it stands like a tent. set({ spread }). [A] all sizes and travels.",
@@ -7088,7 +7088,7 @@
     0.128
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/play_note/",
    "glb": null,
    "facts": "No real design. build(ctx, { colour: 0 | 1 | 2 }). [A] all sizes and travels.",
@@ -7138,7 +7138,7 @@
     0.3163
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/shop_slate/",
    "glb": null,
    "facts": "No lettering: a film puts its own texture on K.face. The leg folds: set({ leg }). [A] all sizes and travels.",
@@ -7202,7 +7202,7 @@
     0.0182
    ],
    "source": "built for the bazaar people of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/chalk_stick/",
    "glb": null,
    "facts": "The full-length stick; a shorter worn one hangs on shop_slate. [A] all sizes and travels.",
@@ -7252,7 +7252,7 @@
     0.4761
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/topi_cap/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
@@ -7302,7 +7302,7 @@
     0.7754
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/farmer_hat/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow. Nothing opens.",
@@ -7352,7 +7352,7 @@
     0.503
    ],
    "source": "built for the Indian cast of Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/lib/hi/cast/proof/props/himachali_cap/",
    "glb": null,
    "facts": "[A] all sizes, set by the rig. Hollow, lined. Nothing opens.",
@@ -7399,7 +7399,7 @@
    "poly": 78632,
    "triangles": 78632,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": "sz/ours/models/glb/carrom_board.glb",
    "facts": "All India Carrom Federation page: playing square 73.5 to 74 cm, ply 8 mm or more, frame 6.35 to 7.6 cm wide and 1.9 to 2.54 cm above the ply, pockets 4.45 cm, coins 3.02 to 3.18 cm and 7 to 9 mm, striker 4.13 cm at most. [A] base lines 47 cm long at 10.15 cm, 3.18 cm circles, 26.7 cm arrows, 17 cm middle circle (from memory of the Laws; the PDF could not be read), the rose, the inlay.",
@@ -7730,7 +7730,7 @@
    "poly": 14500,
    "triangles": 14500,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_powder/",
    "glb": null,
    "facts": "Boric-acid powder is spread on the board (Wikipedia, Carrom). [A] the tin's size and label; the brand is made up.",
@@ -7779,7 +7779,7 @@
    "poly": 100892,
    "triangles": 79292,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
    "glb": "sz/ours/models/glb/hospital_ward.glb",
    "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
@@ -7964,7 +7964,7 @@
     2.2
    ],
    "source": "built by sz/ours/blender/ward_bed.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_bed/",
    "glb": "sz/ours/models/glb/ward_bed.glb",
    "triangles": 100298,
@@ -8097,7 +8097,7 @@
    "poly": 8200,
    "triangles": 8200,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_bin/",
    "glb": null,
    "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8146,7 +8146,7 @@
    "poly": 5500,
    "triangles": 5500,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_clock/",
    "glb": null,
    "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8190,7 +8190,7 @@
     0.56
    ],
    "source": "built by sz/ours/blender/ward_drip.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_drip/",
    "glb": null,
    "triangles": 25428,
@@ -8243,7 +8243,7 @@
     0.94
    ],
    "source": "built by sz/ours/blender/ward_fan.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_fan/",
    "glb": null,
    "triangles": 22284,
@@ -8293,7 +8293,7 @@
     0.44
    ],
    "source": "built by sz/ours/blender/ward_locker.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_locker/",
    "glb": null,
    "triangles": 71036,
@@ -8351,7 +8351,7 @@
    "poly": 30000,
    "triangles": 30000,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_screen/",
    "glb": null,
    "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8393,7 +8393,7 @@
     0.354
    ],
    "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_stool/",
    "glb": "sz/ours/models/glb/ward_stool.glb",
    "triangles": 24644,
@@ -8489,7 +8489,7 @@
     1.1
    ],
    "source": "built by sz/ours/blender/ward_table.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_table/",
    "glb": "sz/ours/models/glb/ward_table.glb",
    "triangles": 68942,
@@ -8572,7 +8572,7 @@
     0.055
    ],
    "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_tea/",
    "glb": "sz/ours/models/glb/ward_tea.glb",
    "triangles": 31758,
@@ -8641,7 +8641,7 @@
     0.26
    ],
    "source": "built by sz/ours/blender/ward_tray.py for Cons & Coins, 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_tray/",
    "glb": "sz/ours/models/glb/ward_tray.glb",
    "triangles": 27014,
@@ -8783,7 +8783,7 @@
    "poly": 15400,
    "triangles": 15400,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ward_water/",
    "glb": null,
    "facts": "[A] sizes and details: common things of Indian wards. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8819,7 +8819,7 @@
    "grips": [],
    "opens": [],
    "source": "a thing of carrom_board, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": null,
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
@@ -8850,7 +8850,7 @@
    "grips": [],
    "opens": [],
    "source": "a thing of carrom_board, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": null,
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
@@ -8881,7 +8881,7 @@
    "grips": [],
    "opens": [],
    "source": "a thing of carrom_board, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": null,
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
@@ -8912,7 +8912,7 @@
    "grips": [],
    "opens": [],
    "source": "a thing of carrom_board, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/carrom_board/",
    "glb": null,
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
@@ -8945,7 +8945,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -8981,7 +8981,7 @@
     "switch 3"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9013,7 +9013,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9045,7 +9045,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9077,7 +9077,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9109,7 +9109,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9144,7 +9144,7 @@
     "window 1 leaf right"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9179,7 +9179,7 @@
     "ward door near leaf"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9211,7 +9211,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9245,7 +9245,7 @@
     "syringe plunger"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9279,7 +9279,7 @@
     "forceps arm"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9313,7 +9313,7 @@
     "bottle cap 1"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9347,7 +9347,7 @@
     "bottle cap 2"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9379,7 +9379,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9411,7 +9411,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9443,7 +9443,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9475,7 +9475,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9507,7 +9507,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9539,7 +9539,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9571,7 +9571,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9603,7 +9603,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9635,7 +9635,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9667,7 +9667,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9699,7 +9699,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9731,7 +9731,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9763,7 +9763,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9795,7 +9795,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9827,7 +9827,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9859,7 +9859,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9891,7 +9891,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9923,7 +9923,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9955,7 +9955,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -9987,7 +9987,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10019,7 +10019,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10051,7 +10051,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10083,7 +10083,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10115,7 +10115,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10147,7 +10147,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10179,7 +10179,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10211,7 +10211,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10243,7 +10243,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10275,7 +10275,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10307,7 +10307,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10339,7 +10339,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10371,7 +10371,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10403,7 +10403,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10435,7 +10435,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10467,7 +10467,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10499,7 +10499,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10531,7 +10531,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10566,7 +10566,7 @@
     "tap key"
    ],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   },
@@ -10598,7 +10598,7 @@
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
   }

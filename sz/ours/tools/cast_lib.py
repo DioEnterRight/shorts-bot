@@ -34,7 +34,7 @@ EN_CAST = OURS / "lib" / "en" / "cast"   # the people of the English films: en_*
 BENCH, GRIP = "ex-cast", "ex-cast-grip"          # bench episodes (gitignored: episodes/ex-*)
 STAGES = ("rough", "mid", "final")
 MAX_ROUNDS = 5
-FULL = "s=2&mb=6&mbmax=32&sh=.7"                 # the engine's final settings (sz-visual SKILL.md)
+FULL = "s=2&mb=6&mbmax=32&sh=.7"                 # the engine's final settings (org-visual SKILL.md)
 PHASES = "0.60,1.15,1.70,2.20,2.50,2.80,3.10,3.60,3.95,4.25,4.60,6.20"   # the fixture: reach, take, carry, four walk phases, set down, let go, turned to the camera
 
 FINDINGS_RULE = "(FINDINGS are only for what must change: what a viewer would see wrong, and the change. A neutral remark, praise or 'none needed' belongs in the answers, not in findings.) "

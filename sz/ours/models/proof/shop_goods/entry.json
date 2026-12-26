@@ -8,7 +8,7 @@
  "type": "general grocery stock, no one real brand",
  "copy_for": "sz/ours/lib/en/props/shop_goods.js",
  "source": "built for Cons & Coins, 2026-12-24: shapes sz/ours/blender/shop_goods.py, labels sz/ours/lib/en/props/shop_goods_labels.js",
- "licence": "own work on the Segment Zero engine; letters: subsets of Google Fonts under the SIL Open Font License 1.1 (Alfa Slab One, Bevan, Limelight, Abril Fatface, Lobster, Fredericka the Great)",
+ "licence": "own work on the ORG engine; letters: subsets of Google Fonts under the SIL Open Font License 1.1 (Alfa Slab One, Bevan, Limelight, Abril Fatface, Lobster, Fredericka the Great)",
  "proof": "sz/ours/models/proof/shop_goods/",
  "glb": null,
  "facts": "[A] all sizes are the usual ones from general knowledge, not from a source: No. 2 tin about 87 x 115 mm, quart milk bottle about 240 mm, flour sack 98 lb. All brands, pictures and slogans on labels are invented here."

@@ -78,7 +78,7 @@ def main() -> int:
             idx = sz_sound.index(sz_sound.INDEX)      # the committed library: no download inside a measured stage
             t = time.perf_counter()
             sz_sound.plan(ep, idx=idx, last=[])
-            clock("Segment Zero: sound plan", time.perf_counter() - t, length)
+            clock("ORG: sound plan", time.perf_counter() - t, length)
             real, spent = sz_sound.report, []
 
             def timed(*x):
@@ -93,12 +93,12 @@ def main() -> int:
                 sz_sound.mix(ep, "final", idx=idx)
             finally:
                 sz_sound.report = real
-            clock("Segment Zero: mix", time.perf_counter() - t - spent[0], length)
-            clock("Segment Zero: checks without hearing", spent[0], length)
+            clock("ORG: mix", time.perf_counter() - t - spent[0], length)
+            clock("ORG: checks without hearing", spent[0], length)
             t = time.perf_counter()
             try:
                 sz_sound.words_heard(ep)
-                clock("Segment Zero: words heard (Whisper, twice every line)", time.perf_counter() - t, length)
+                clock("ORG: words heard (Whisper, twice every line)", time.perf_counter() - t, length)
             except Exception as e:  # noqa: BLE001
                 skipped["words heard"] = f"{type(e).__name__}: {str(e)[:200]}"
             ev = [(e["t"], "tick") for e in sz_sound.read(ep / "audio" / "events.json") if e["kind"] == "hit"]

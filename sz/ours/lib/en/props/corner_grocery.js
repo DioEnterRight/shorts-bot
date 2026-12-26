@@ -1,4 +1,4 @@
-// props/corner_grocery.js (Cons & Coins, on the Segment Zero engine): a one-storey brick AMERICAN NEIGHBOURHOOD GROCERY of the 1930s, whole: the shop front with its awning, the sales floor and
+// props/corner_grocery.js (Cons & Coins, on the ORG engine): a one-storey brick AMERICAN NEIGHBOURHOOD GROCERY of the 1930s, whole: the shop front with its awning, the sales floor and
 // the stock room behind it, with all their fittings. This file only puts the parts together: corner_grocery_front.js (outside), corner_grocery_inside.js (both rooms).
 // The library's model is the shop itself, bare. A film calls furnish next: goods on the shelves and in the windows, register, scale and mill on the counter (corner_grocery_goods.js; corner_grocery_stocked.js shows it).
 // Built to sz/ours/MODEL_STANDARD.md section 0. Facts and what is assumed: sz/ours/models/proof/corner_grocery/rounds.md. All names on signs and labels are fictional.

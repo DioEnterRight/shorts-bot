@@ -7,7 +7,7 @@ It takes ONE clean still of the film (rendered with nocap=1 and s=2) and the pla
   - 0-4 words, white with a thick dark outline, exactly one of them in the accent colour; one ring or arrow on the prop; the small channel mark.
 It refuses (exit 1, no file) what does not work in the feed: the words are measured on the finished picture at 120 px width (letter height and contrast
 against what is really around them), and words on a head or on the prop, a lost prop and a still too small for the zoom are refused too.
-Rules: sz/pack/plugin/skills/sz-publish/references/post-layer-and-thumbnail.md (110 px from the sides, nothing written in the bottom 22 %).
+Rules: sz/pack/plugin/skills/org-publish/references/post-layer-and-thumbnail.md (110 px from the sides, nothing written in the bottom 22 %).
 
   python sz/ours/tools/thumb.py <episode> --still qc/x/t5.20.jpg --hero .1,.3,.4,.5 --prop .5,.6,.2,.15 --words "SOLD *TWICE*"
       [--option face_left] [--accent "#FFC93C"] [--out file.png]     boxes = x,y,w,h as fractions of the still; *word* = the accent word (else the last one)

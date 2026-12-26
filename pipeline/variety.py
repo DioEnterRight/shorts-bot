@@ -208,7 +208,7 @@ def history(path: Path | None = None) -> list[dict]:
 def _write(d: dict, path: Path | None = None) -> None:
     p = Path(path or history_path())
     p.parent.mkdir(parents=True, exist_ok=True)
-    d = {"about": "What the last Segment Zero films chose at every step and what came out, newest last (pipeline/variety.py). shown = the worked examples shown last.",
+    d = {"about": "What the last ORG films chose at every step and what came out, newest last (pipeline/variety.py). shown = the worked examples shown last.",
          "films": d.get("films", [])[-KEEP:], "shown": d.get("shown", [])[-400:]}
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -803,7 +803,7 @@ def evidence(ep: Path, step: str, work: str | None) -> dict | None:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    ap = argparse.ArgumentParser(description="Choose, remember and compare every step of a Segment Zero film beyond its look.")
+    ap = argparse.ArgumentParser(description="Choose, remember and compare every step of an ORG film beyond its look.")
     ap.add_argument("cmd", choices=("check", "plan", "gate"))
     ap.add_argument("what", nargs="*", help="check: menu steps (none = all); plan and gate: the episode's folder")
     ap.add_argument("--lang", choices=LANGS)

@@ -1,4 +1,4 @@
-// props/carrom_board.js (Cons & Coins, on the Segment Zero engine): a full-size Indian CARROM BOARD, whole: birch ply playing square with the printed lines, circles, arrows and rose, dark rosewood frame with an
+// props/carrom_board.js (Cons & Coins, on the ORG engine): a full-size Indian CARROM BOARD, whole: birch ply playing square with the printed lines, circles, arrows and rose, dark rosewood frame with an
 // inlaid line and round inside corners, four pockets with cotton nets, battens and feet underneath; 9 white and 9 black coins, the red queen and the striker, every one a part of its own that slides and falls.
 // Built to sz/ours/MODEL_STANDARD.md section 0. Shapes: sz/ours/blender/carrom_board.py. The game's hits: lib/carrom_play.js. Facts and what is assumed: sz/ours/models/proof/carrom_board/rounds.md.
 // Units: metres, y = 0 is what the board lies on (bed, stool, table), the ply's top at y = .058. +Z = the near player. .88 x .88 x .08 m; the playing square is .74.

@@ -19,7 +19,7 @@ from pipeline.common import load_config
 ep = Path(sys.argv[1]).resolve()
 meta = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 RULES = [sys.executable, str(Path(__file__).with_name("sz_rules.py")), str(ep)]
-# the Segment Zero rules gate: nothing is finished without Gate B (hook passed and unchanged) and the sound stage (sz_rules.py)
+# the ORG rules gate: nothing is finished without Gate B (hook passed and unchanged) and the sound stage (sz_rules.py)
 for args in (["--assert", "gate-b"], ["--stage", "sound"]):
     if subprocess.run([*RULES, *args], check=False).returncode != 0:
         sys.exit(f"finish refused: sz_rules {' '.join(args)} failed (see above)")
@@ -76,7 +76,7 @@ caption = f"{meta['title']}\n\n{meta['description']}\n\n{' '.join(meta['hashtags
 print(f"final {final} {dur:.2f} s")
 # the director's final first (pipeline/director.py: the sound, final and publish rules + Claude, else the strict free judge, on the
 # final render's strips and the mute test): its verdict is the film's independent checker, so Gate C below can only pass after it.
-# Its record travels in meta.json; publish.py posts a Segment Zero video only with a passed final for this film (a failed final never posts).
+# Its record travels in meta.json; publish.py posts an ORG video only with a passed final for this film (a failed final never posts).
 from pipeline import director
 
 res = director.run_step(ep, "final")

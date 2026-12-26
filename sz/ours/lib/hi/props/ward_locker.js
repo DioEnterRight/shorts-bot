@@ -1,4 +1,4 @@
-// props/ward_locker.js (Cons & Coins, on the Segment Zero engine): the bedside STEEL CUPBOARD of a government-hospital ward, full of medicine: pale green hammer paint, a drawer that slides (strips, a thermometer,
+// props/ward_locker.js (Cons & Coins, on the ORG engine): the bedside STEEL CUPBOARD of a government-hospital ward, full of medicine: pale green hammer paint, a drawer that slides (strips, a thermometer,
 // a bandage, an ointment tin), a door hung on two pin hinges that opens on two shelves (own-brand cartons, foil strips, syrup bottles), tube legs in rubber shoes, a top with a bent gallery rail, a folded towel
 // and a steel tumbler. Shapes: sz/ours/blender/ward_locker.py. Facts: sz/ours/models/proof/ward_locker/rounds.md. No real brand.
 // Units: metres, y = 0 the floor, +Z = the front. .46 x .44, top face .792, with the towel and tumbler .90.

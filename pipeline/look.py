@@ -285,7 +285,7 @@ def remember(slug: str, plan: dict | None, sig: dict | None, work: str = "", pat
     films = [f for f in history(p) if f.get("slug") != slug] + [{"slug": slug, "work": work, "look": ids(plan), "sig": sig}]
     p.parent.mkdir(parents=True, exist_ok=True)
     d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    d = {"about": "The looks of the last Segment Zero films, newest last (pipeline/look.py): a new film never repeats the combination of the last 10 and must measure apart from them. examples = the worked examples shown last.",
+    d = {"about": "The looks of the last ORG films, newest last (pipeline/look.py): a new film never repeats the combination of the last 10 and must measure apart from them. examples = the worked examples shown last.",
          "films": films[-KEEP:], "examples": d.get("examples", [])}
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     return films[-KEEP:]
@@ -604,7 +604,7 @@ def reel_row(ep: Path) -> dict:
     """compare_ref.py on the episode's look frame: how near its light and colour numbers sit to the 15 reference reels (band score) and to the
     closest reel frame (match score). Recorded with the look step; skipped where the reels are not (they never leave the owner's PC)."""
     frames = sorted((Path(ep) / "look").glob("*.jpg"))   # the film's own frame; refs/ holds the anchor, which is not our picture
-    reels = Path(os.environ.get("REEL_REF_DIR", "C:/Users/Asus/shorts-bot-local/reel_ref/segmentzerostories"))
+    reels = Path(os.environ.get("REEL_REF_DIR", "C:/Users/Asus/shorts-bot-local/reel_ref/reference_channel"))
     if not frames or not reels.exists():
         return {"skipped": "no look frame" if not frames else "the reference reels are not on this machine"}
     import sys
@@ -667,7 +667,7 @@ def example_text(ex: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    ap = argparse.ArgumentParser(description="The look of a Segment Zero film: plan it, measure it, compare it with the last ten.")
+    ap = argparse.ArgumentParser(description="The look of an ORG film: plan it, measure it, compare it with the last ten.")
     ap.add_argument("cmd", choices=("plan", "measure", "check", "remember"))
     ap.add_argument("episode", type=Path)
     ap.add_argument("--work", default="free", choices=("claude", "free"))

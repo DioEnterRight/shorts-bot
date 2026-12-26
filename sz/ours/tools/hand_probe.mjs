@@ -30,7 +30,7 @@ await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(()
 const out = []; if (opt.dir) await mkdir(opt.dir, { recursive: true });
 if (!errors.length) for (const t of opt.t.split(',').map(Number)) {
   const r = await tab.evaluate(async ({ t, pic }) => {
-    const THREE = await import('three'), { api, ctx } = window.SZ; window.render(t); const J = window.HANDS, cam = ctx.camera; cam.updateMatrixWorld();
+    const THREE = await import('three'), { api, ctx } = window.ORG; window.render(t); const J = window.HANDS, cam = ctx.camera; cam.updateMatrixWorld();
     const deg = (a, b) => +(Math.acos(Math.max(-1, Math.min(1, a.clone().normalize().dot(b.clone().normalize())))) * 180 / Math.PI).toFixed(1), r3 = x => +x.toFixed(3);
     const px = p => { const n = p.clone().project(cam); return [r3((n.x + 1) / 2), r3((1 - n.y) / 2)]; }, hands = {};
     for (const k of ['L', 'R']) { const sh = J['sh' + k], el = J['el' + k], wr = J['ha' + k], pa = J['pa' + k], hx = J['hd' + k], pn = J['hn' + k], tb = J['ht' + k], sg = k === 'L' ? 1 : -1, rel = pa.clone().sub(sh), out = J.Lc.clone().multiplyScalar(sg);

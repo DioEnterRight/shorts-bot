@@ -1,4 +1,4 @@
-// props/mail_van.js (Cons & Coins, on the Segment Zero engine): a 1960s RAILWAY MAIL VAN with a SLIDING SIDE DOOR on each side and MAIL SACKS inside.
+// props/mail_van.js (Cons & Coins, on the ORG engine): a 1960s RAILWAY MAIL VAN with a SLIDING SIDE DOOR on each side and MAIL SACKS inside.
 // Made for the staging rule "a prop comes out of a vehicle through an opening that is open" (sz/ours/CONTINUITY.md §2): the doors are real parts that slide
 // open along their top rail, the doorway is a real hole in the side wall, the sacks sit on the floor and on racks inside and can be handed out one by one.
 // Steel body with a ribbed lower panel, a maroon livery with a cream line and 'ROYAL MAIL'-free fictional lettering ('MAIL'), arched roof with vents, sorting racks

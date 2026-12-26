@@ -1,4 +1,4 @@
-"""The Segment Zero rules gate for Cons & Coins: every rule of the pack's skills (sz-story, sz-visual, sz-sound, sz-publish) and our
+"""The ORG rules gate for Cons & Coins: every rule of the pack's skills (org-story, org-visual, org-sound, org-publish) and our
 CONTINUITY.md, as machine checks with an evidence file, in the pack's order. One entry point for the PC and for the bot pipeline.
 
     python sz/ours/tools/sz_rules.py <episode dir> --upto <stage> [--json report.json]   run every stage up to <stage>, stop at the first failing one
@@ -36,8 +36,8 @@ import one_draw  # noqa: E402
 
 STAGES = ["story", "voice", "look", "animatic", "hook", "sound", "final", "publish"]
 NARRATOR_WPM = (160, 185)  # Conversational English profile, including story pauses.
-WPM = (230, 250)            # sz-story timeline.md: tempo ~240 wpm
-# Language profiles: lines.json top-level "lang" ("en" default, "hi"). English = the pack (sz-story); Hindi = the Cons & Coins Hindi
+WPM = (230, 250)            # org-story timeline.md: tempo ~240 wpm
+# Language profiles: lines.json top-level "lang" ("en" default, "hi"). English = the pack (org-story); Hindi = the Cons & Coins Hindi
 # channel rules (.claude/skills/animated-shorts-kit/channels/hindi: Devanagari-only voice, Roman Hinglish screen text, 2.78-2.97 words/s).
 PROFILES = {
     "en": {"wpm": WPM, "whisper": "small.en", "asr_lang": "en", "openers": ("in", "did"), "openers_text": '"In", "Did you know"'},
@@ -69,11 +69,11 @@ def lang_of(ep: Path) -> str:
     _, meta = lines_of(ep)
     lang = str(meta.get("lang", "en")).lower()
     return lang if lang in PROFILES else "en"
-SIMILARITY = 0.99           # sz-story timeline.md: transcript check
+SIMILARITY = 0.99           # org-story timeline.md: transcript check
 LUFS, LUFS_TOL, TP_MAX = -14.0, 0.5, -2.0
-PAYOFF_TAIL = 5.0           # sz-story script.md: at most 3-5 s after the payoff
-CUE_RATE = 0.8              # sz-sound: about one cue per second
-QUESTIONS = [               # the independent checker's fixed questions (sz-visual habit 9, notes-checklist.md, CONTINUITY.md)
+PAYOFF_TAIL = 5.0           # org-story script.md: at most 3-5 s after the payoff
+CUE_RATE = 0.8              # org-sound: about one cue per second
+QUESTIONS = [               # the independent checker's fixed questions (org-visual habit 9, notes-checklist.md, CONTINUITY.md)
     "Per shot: how many characters are visible at the start and at the end? Does anyone appear or vanish without walking in or out?",
     "For every moving object: where does it come from (an open door, a container, a hand) and where does it go (a hand, a surface)? Does anything appear from the air, vanish from a hand or float?",
     "For every sitting figure: what is under the hips (chair, stool, bench, crate, sack)? For every opening something passes through: is it open?",
@@ -137,7 +137,7 @@ def _say(n: int) -> str:
 
 
 def norm_words(text: str, lang: str = "en") -> list[str]:
-    """Lower case, punctuation stripped, numbers spoken ("2.6" -> "two point six", "27" -> "twenty seven"): sz-story timeline.md alignment.
+    """Lower case, punctuation stripped, numbers spoken ("2.6" -> "two point six", "27" -> "twenty seven"): org-story timeline.md alignment.
     Hindi: Devanagari words kept as written (danda and punctuation dropped, Devanagari digits as ASCII digits)."""
     if lang == "hi":
         t = text.translate(str.maketrans("०१२३४५६७८९", "0123456789")).replace("।", " ").replace("॥", " ").lower()
@@ -278,13 +278,13 @@ def now() -> str:
     return _dt.datetime.now(_dt.UTC).strftime("%Y-%m-%d %H:%M UTC")
 
 
-# ───────────────────────── stage: story (sz-story script.md, Gate A) ─────────────────────────
+# ───────────────────────── stage: story (org-story script.md, Gate A) ─────────────────────────
 def stage_story(ep: Path, R: Report):
     S = "story"
     lines, meta = lines_of(ep)
     if not R.add(S, "lines.json", len(lines) >= 2, f"{len(lines)} lines", "lines.json"):
         return
-    R.add(S, "design.md", (ep / "design.md").exists(), "video design before the script (sz-story step 2)")
+    R.add(S, "design.md", (ep / "design.md").exists(), "video design before the script (org-story step 2)")
     text = " ".join(x.get("text", "") for x in lines)
     lang = lang_of(ep)
     P = PROFILES[lang]
@@ -314,7 +314,7 @@ def stage_story(ep: Path, R: Report):
         R.add(S, "plant object shown", any(pl["object"].lower() in s.lower() or s.lower() in pl["object"].lower() for s in shows), f'"{pl["object"]}" in the shows of {pl["line"]}')
 
 
-# ───────────────────────── stage: voice (sz-story voice.md + timeline.md) ─────────────────────────
+# ───────────────────────── stage: voice (org-story voice.md + timeline.md) ─────────────────────────
 def stage_voice(ep: Path, R: Report):
     S = "voice"
     tl = load(ep / "timeline.json", {})
@@ -338,7 +338,7 @@ def stage_voice(ep: Path, R: Report):
         R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")
     vo = ep / "audio" / "vo.wav"
     if tl.get("estimated") and not vo.exists():
-        R.add(S, "transcript check", True, "estimated timeline (picture only, sz-visual): the check runs when the voice arrives; sound/final need the real take")
+        R.add(S, "transcript check", True, "estimated timeline (picture only, org-visual): the check runs when the voice arrives; sound/final need the real take")
         tc = None
     else:
         tc = load(ep / "audio" / "transcript_check.json", None)
@@ -403,7 +403,7 @@ def transcribe(ep: Path) -> int:
     return 0 if res["similarity"] >= SIMILARITY else 1
 
 
-# ───────────────────────── stage: look (sz-visual Step 1) ─────────────────────────
+# ───────────────────────── stage: look (org-visual Step 1) ─────────────────────────
 def stage_look(ep: Path, R: Report):
     rc, out = node(ep, "tools/gate.mjs", ep.name)
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
@@ -440,7 +440,7 @@ def look_auto(ep: Path, anchor: str | None = None) -> int:
     return 0
 
 
-# ───────────────────────── stage: animatic (sz-visual checks + CONTINUITY.md) ─────────────────────────
+# ───────────────────────── stage: animatic (org-visual checks + CONTINUITY.md) ─────────────────────────
 def key_times(ep: Path) -> list[float]:
     tl = load(ep / "timeline.json", {})
     lines, _ = lines_of(ep)
@@ -558,7 +558,7 @@ def stage_animatic(ep: Path, R: Report):
             R.add(S, "lookcheck", False, "no style anchor or no key stills (look stage first)")
         rc, out = node(ep, "tools/grid.mjs", *stills)
         R.add(S, "grid stills", rc == 0, "3x3 grid drawn on the key stills for the checker", f"qc/{slug}/key")
-        # motion strip for the checker (sz-visual checks.md "motion": a strip of a caption-free render), 4 fps
+        # motion strip for the checker (org-visual checks.md "motion": a strip of a caption-free render), 4 fps
         dur = film_dur(load(ep / "timeline.json", {}))
         shutil.rmtree(qc / "strip", ignore_errors=True)
         ts = ",".join(f"{k / 4:.2f}" for k in range(int(dur * 4)))
@@ -665,7 +665,7 @@ def fmt_finding(f) -> str:
 
 def checker_prompt(packet: Path) -> str:
     """The checker's whole instruction: it gets the packet path and nothing about how the film was made."""
-    return ("You are the independent checker of a Segment Zero style Short (sz-visual habit 9). You did not make it. Open every image file listed in "
+    return ("You are the independent checker of an ORG style Short (org-visual habit 9). You did not make it. Open every image file listed in "
             f"{packet} with the Read tool (also read the packet's \"lines\", \"questions\" and \"grips\" entries; each grips entry names a cropped image, its time, "
             "the prop, the moment and the hands), read the sentences, then answer every question with specifics (times, names). "
             "A finding is anything a viewer would read as a mistake. Mark each finding blocking or note. BLOCKING = " + BLOCKING_CLASSES + ". "
@@ -704,7 +704,7 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
     packet = {"episode": slug, "stage": stage, "film_sha": shot, "files": files, "questions": qs,
               "lines": [{"id": x["id"], "text": x.get("text"), "shows": x.get("shows")} for x in lines],
               "grips": [{k: g[k] for k in ("file", "t", "prop", "moment", "hands")} for g in grips],   # answer question 6 on each of these crops
-              "checklist": str(root.parent / "pack" / "plugin" / "skills" / "sz-visual" / "references" / "notes-checklist.md")}
+              "checklist": str(root.parent / "pack" / "plugin" / "skills" / "org-visual" / "references" / "notes-checklist.md")}
     (pk / "packet.json").write_text(json.dumps(packet, indent=1), encoding="utf-8")
     return packet, ""
 
@@ -853,7 +853,7 @@ def gate_b_ok(ep: Path) -> tuple[bool, str]:
     return True, f"Gate B {rec}; hook lock stills SAME"
 
 
-# ───────────────────────── stage: sound (sz-sound) ─────────────────────────
+# ───────────────────────── stage: sound (org-sound) ─────────────────────────
 def stage_sound(ep: Path, R: Report):
     S = "sound"
     tl = load(ep / "timeline.json", {})
@@ -886,7 +886,7 @@ def stage_sound(ep: Path, R: Report):
     R.add(S, "cue density", dur > 0 and len(ev) / dur >= CUE_RATE and n5 >= 3, f"{len(ev)} cues in {dur:.1f} s ({len(ev) / dur if dur else 0:.2f}/s, target ≥ {CUE_RATE}); {n5} in the first 5 s")
 
 
-# ───────────────────────── stage: final (sz-publish final-checks, Gate C) ─────────────────────────
+# ───────────────────────── stage: final (org-publish final-checks, Gate C) ─────────────────────────
 def glitches(path: Path) -> list[float]:
     _, out = ff("-i", str(path), "-vf", "scale=96:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-")
     y = [float(v) for v in re.findall(r"YAVG=([\d.]+)", out)]
@@ -918,7 +918,7 @@ def stage_final(ep: Path, R: Report):
     checker(ep, S, R)
 
 
-# ───────────────────────── stage: publish (sz-publish packaging) ─────────────────────────
+# ───────────────────────── stage: publish (org-publish packaging) ─────────────────────────
 def stage_publish(ep: Path, R: Report):
     S, out = "publish", ep / "out"
     th = next((p for p in (out / "thumb.png", out / "thumb.jpg") if p.exists()), None)

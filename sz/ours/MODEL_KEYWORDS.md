@@ -10,7 +10,7 @@ It stands beside MODEL_STANDARD.md, whose section 0 stays above it: what moves o
 
 **Judge** (`python -m pipeline.model_keywords judge "<keyword>=<where>; ..." <still> ...`; pipeline/model_keywords.py)
 Checks only the picked keywords, each with its "refuse when". A keyword that was not picked is no fault. Something on the model that the real thing does not have is a fault. How well it is built
-is scored apart (pipeline/judge_quality.py). A good Segment Zero prop must pass; if it does not, the rule is wrong, not the prop. CAMERA AND PICTURE and SPEED are judged on the film, never on a bare model.
+is scored apart (pipeline/judge_quality.py). A good ORG prop must pass; if it does not, the rule is wrong, not the prop. CAMERA AND PICTURE and SPEED are judged on the film, never on a bare model.
 
 **The engine**: three 0.170.0 with WebGLRenderer (core/stage.js), its own post passes and exposure. None of that changes for a keyword. Node materials and TSL passes (`...Node`) do not run here.
 `method` = write it yourself, there is no such import. Films render on runners without a graphics card: measure one frame before a heavy effect.

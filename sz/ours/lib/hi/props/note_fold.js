@@ -1,4 +1,4 @@
-// props/note_fold.js (Cons & Coins, on the Segment Zero engine): a small stack of play money folded once in the middle, as a shopkeeper holds his takings: nine paper notes in three plain colours
+// props/note_fold.js (Cons & Coins, on the ORG engine): a small stack of play money folded once in the middle, as a shopkeeper holds his takings: nine paper notes in three plain colours
 // with a frame, waves and an empty oval, no number, no picture, no lettering, no real design. One flat note alone: props/play_note.js. 1.5x real size (SZ rule for held things).
 // Frame: metres, Y up, origin = the grip just under the fold, the fold along Z (across the closed fist). The fist closes over the fold, the two halves hang down under it. Set down, it stands like a tent.
 //   build(ctx) → { group, grips, opens, set({ spread: 0..1 }) }: how far the halves stand apart (.35 as built)

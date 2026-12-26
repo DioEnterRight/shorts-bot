@@ -1,4 +1,4 @@
-// props/counter_scale.js (Cons & Coins, on the Segment Zero engine): a shop's white enamelled fan-chart COUNTER SCALE of the 1930s, whole: a hollow moulded base on four levelling feet with a
+// props/counter_scale.js (Cons & Coins, on the ORG engine): a shop's white enamelled fan-chart COUNTER SCALE of the 1930s, whole: a hollow moulded base on four levelling feet with a
 // spirit level and a rear door on the levers (beam, poise weight, oil damper, spring, knife blocks), a waisted column, a fan-shaped casing glazed on both faces round a printed computing chart
 // with a red pointer each side, and a polished pan on its stem. Built to sz/ours/MODEL_STANDARD.md section 0.
 // Shapes: sz/ours/blender/counter_scale.py. Facts and what is assumed: sz/ours/models/proof/counter_scale/rounds.md. No maker's name is drawn.

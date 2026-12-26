@@ -6,7 +6,7 @@
    "what": "One bag or tin with a handle goes through every place of the story.",
    "how": "Pick one thing with a handle that the story already has and keep it in frame in most shots. It is in one hand, on the camera side, or standing on a surface. Show each new step by where it now is and how heavy it looks. Use an object the story already has.",
    "not": "The bag appears only in the line that names it, or it hangs in the air beside the body.",
-   "from": "pack sz-story/references/topics-and-design.md §4 carrier object; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
+   "from": "pack org-story/references/topics-and-design.md §4 carrier object; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
    "langs": [
     "en",
     "hi"
@@ -75,7 +75,7 @@
    "what": "A closed box that everyone wants to see inside; it opens only at the reveal.",
    "how": "Give the story's box, trunk or parcel the middle of the frame and keep its lid shut. Carry it in both hands, one on each side face. People shake it, listen to it and guard it. Open the lid once, on the reveal word, with light or colour coming out. Use an object the story already has.",
    "not": "The box is already open, or two people just stand with it on a table and nothing happens to it.",
-   "from": "sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides; pack sz-visual/references/characters.md §4 R7 props held from below or the side",
+   "from": "sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides; pack org-visual/references/characters.md §4 R7 props held from below or the side",
    "langs": [
     "en",
     "hi"
@@ -143,7 +143,7 @@
    "what": "One big sheet with a shape you can read at a glance: a letter, a rule, a map, a bill.",
    "how": "Make the story's paper large and simple: a big stamp, a red line, a picture, few or no words. It lies on a surface or is pinned up, and a finger points at the part the voice means. Change one mark on it at the twist. Use an object the story already has.",
    "not": "A tiny white rectangle full of unreadable lines, or a paper floating in the air.",
-   "from": "pack sz-visual CATALOG.md Props `train_order`, `newspaper`, `old_key`; pack sz-visual/references/characters.md §4 R7 props held from below or the side",
+   "from": "pack org-visual CATALOG.md Props `train_order`, `newspaper`, `old_key`; pack org-visual/references/characters.md §4 R7 props held from below or the side",
    "langs": [
     "en",
     "hi"
@@ -211,7 +211,7 @@
    "what": "One hand tool with a handle does the clever thing, and we watch it work up close.",
    "how": "Choose the tool that makes the trick happen and show it working at least twice, close up. It stays in one hand on the camera side and is put down on a surface when not used. The first use fails or looks silly; the last use works. Use an object the story already has.",
    "not": "A character holds the tool like a trophy and never touches anything with it.",
-   "from": "pack sz-visual/references/expressions-and-acting.md §3b actions with a tool; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
+   "from": "pack org-visual/references/expressions-and-acting.md §3b actions with a tool; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
    "langs": [
     "en",
     "hi"
@@ -279,7 +279,7 @@
    "what": "Something you can eat carries the story: it is bitten, counted, left over or missed.",
    "how": "Make the food big in close-up with its real shape and colour, on a plate, table or tray. Let it change: a bite, a missing piece, one more, none. It moves only with a tray or tin that a hand holds. End on the food. Use an object the story already has.",
    "not": "A heap of brown blobs on a table that nobody looks at or touches.",
-   "from": "examples/en.json antwerp-sandwich, one-olive, potato-guards; pack sz-visual/references/assets.md §7",
+   "from": "examples/en.json antwerp-sandwich, one-olive, potato-guards; pack org-visual/references/assets.md §7",
    "langs": [
     "en",
     "hi"
@@ -347,7 +347,7 @@
    "what": "One piece of clothing changes who someone is, and we watch it go on or come off.",
    "how": "Pick one worn thing from the story: a coat, a cap, a uniform, slippers. It hangs on a hook, lies on a chair or is worn, and never floats between them. Show the person's posture change when it is on. Bring it back alone at the end. Use an object the story already has.",
    "not": "The costume simply differs between two shots and nobody notices.",
-   "from": "pack sz-visual/references/characters.md §3 new costume; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 hidden only out of frame",
+   "from": "pack org-visual/references/characters.md §3 new costume; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 hidden only out of frame",
    "langs": [
     "en",
     "hi"
@@ -415,7 +415,7 @@
    "what": "A big machine you travel in or move with is the star, seen from low down and from far away.",
    "how": "Give the story's own vehicle a hero entrance from a low camera and keep its wheels turning when it moves. People enter it only through a door or step that is open on screen. Show it small in a wide shot once, so its size is felt. Use an object the story already has.",
    "not": "The vehicle stands still like a painted wall while people talk in front of it.",
-   "from": "pack sz-visual CATALOG.md Props loco, road_vehicles; sz/ours/models/INDEX.json exact type only",
+   "from": "pack org-visual CATALOG.md Props loco, road_vehicles; sz/ours/models/INDEX.json exact type only",
    "langs": [
     "en",
     "hi"
@@ -627,7 +627,7 @@
    "what": "A board or placard with a simple mark that is put up, changed or knocked down.",
    "how": "Use a board the story could really have, with a big shape or number, not a sentence. Hold it in both hands, one on each side, or fix it to a post or wall. Change it on screen: a stroke of paint, a new price, a flip. Each change marks a new chapter. Use an object the story already has.",
    "not": "A board full of small words that the voice reads out.",
-   "from": "pack sz-visual CATALOG.md Props `town_boards`, `hill_signs`; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides",
+   "from": "pack org-visual CATALOG.md Props `town_boards`, `hill_signs`; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides",
    "langs": [
     "en",
     "hi"
@@ -696,7 +696,7 @@
    "what": "The money is one round pot or bag whose weight we can feel.",
    "how": "Put the story's money in one round thing: a sack, a clay gullak, a cloth potli. Hold it with both hands at its widest part. Show it flat and light early, fat and heavy later, or the other way round. Coins move only when a hand tips it. Use an object the story already has.",
    "not": "Banknotes rain from nowhere, or a neat stack sits still on a table.",
-   "from": "pack sz-visual CATALOG.md Props `money_bag`; sz/ours/lib/staging.js grip round",
+   "from": "pack org-visual CATALOG.md Props `money_bag`; sz/ours/lib/staging.js grip round",
    "langs": [
     "en",
     "hi"
@@ -763,7 +763,7 @@
    "what": "A toy-sized copy of the big thing, so one hand can plan, break or sell it.",
    "how": "When the story's thing is too big to hold, put a small model of it on a table and keep it there. Hands point, circle, tip or take pieces off it. Cut from the model to the real one in the same angle at the big moment. The model only explains: never say it existed.",
    "not": "The model is an unrelated decoration, or the real thing is never shown next to it.",
-   "from": "pack sz-visual CATALOG.md `war_room` city model, `town_office`; camera.md §9 explaining",
+   "from": "pack org-visual CATALOG.md `war_room` city model, `town_office`; camera.md §9 explaining",
    "langs": [
     "en",
     "hi"
@@ -899,7 +899,7 @@
    "what": "A round breakable thing that must not fall, and the viewer holds their breath for it.",
    "how": "Choose a breakable round thing the story has: a jar, a matka, a bowl. Carry it with both hands at its widest part, slowly, past bumps and elbows. Let it wobble at the tense lines. It either survives to the last shot or breaks once, at the twist. Use an object the story already has.",
    "not": "The pot is set down at once and forgotten, or it breaks without anyone having cared for it.",
-   "from": "sz/ours/lib/staging.js grip round; pack sz-visual/references/expressions-and-acting.md §4",
+   "from": "sz/ours/lib/staging.js grip round; pack org-visual/references/expressions-and-acting.md §4",
    "langs": [
     "en",
     "hi"

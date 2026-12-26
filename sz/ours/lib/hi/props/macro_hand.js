@@ -1,4 +1,4 @@
-// props/macro_hand.js (Cons & Coins, on the Segment Zero engine): a whole hand with fingers that bend, for pictures so close that the rig's small drawn hand is not enough: the old finger on the armrest, the carrom flick, the powdered palm.
+// props/macro_hand.js (Cons & Coins, on the ORG engine): a whole hand with fingers that bend, for pictures so close that the rig's small drawn hand is not enough: the old finger on the armrest, the carrom flick, the powdered palm.
 // Same size as the hand of cast/figure.js (.13 m), same flat skin colour and ink line, so a cut from the figure to the close-up holds. No rings, no marks.
 // Frame: metres, Y up, origin = under the middle of the palm (on the wood), the fingers along +X, the palm down. side 'R': the thumb toward -Z; 'L': toward +Z.
 //   build(ctx, { side: 'R', skin: '#b97f54', cuff: '#ffffff', sleeve: '#dbe7f6', old: true }) → { group, POSES, set({ pose, to, u, lift, bend, powder }), tip(i) → world position of fingertip i (0 forefinger … 3 little finger, 4 thumb), grips, opens }

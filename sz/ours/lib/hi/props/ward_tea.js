@@ -1,4 +1,4 @@
-// props/ward_tea.js (Cons & Coins, on the Segment Zero engine): a small fluted "CUTTING CHAI" GLASS of milky tea: thick pressed glass with twelve flutes and a heavy base, the tea with its skin, the thin foam line
+// props/ward_tea.js (Cons & Coins, on the ORG engine): a small fluted "CUTTING CHAI" GLASS of milky tea: thick pressed glass with twelve flutes and a heavy base, the tea with its skin, the thin foam line
 // round the wall and a few bubbles. A coin dropping in sends a ring wave over it and throws up a small jet. Shapes: sz/ours/blender/ward_tea.py. Facts: sz/ours/models/proof/ward_tea/rounds.md.
 // Units: metres, y = 0 underneath. .055 across the lip, .085 high.
 //   const K = await build(ctx, { parent, level = .8, scale = 1 }) → { group, set, plain, dims, anchors, walk, surface() … }

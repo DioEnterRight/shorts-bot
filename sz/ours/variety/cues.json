@@ -6,7 +6,7 @@
    "what": "The film sounds like a desk: paper slides, a heavy stamp on the big moments, a scratching pen",
    "how": "Every letter, note, ticket or page gets paper; each decision gets a stamp with a low thump under it; signing and planning get pen writing. Put amb_room or the street under each place, a new recording per place. At the twist go nearly silent: room only, then one stamp. Never pop, ding or zap, and no whoosh on every cut.",
    "not": "Paper rustle under every line, also where no paper is seen",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags paper, stamp, writing",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags paper, stamp, writing",
    "langs": [
     "en",
     "hi"
@@ -66,7 +66,7 @@
    "what": "Money you can hear: coins, a shop till, and pockets and coats moving",
    "how": "A price or payment gets coins; a sale or shop gets the till; people handing over or hiding things get cloth. Use amb_market or amb_street under shops, amb_room indoors, one recording per place. At the twist stop all coins and leave the room alone. Never a slot-machine jingle, pop or ding, and never the same coin file twice.",
    "not": "Coins raining on every number, like a casino advert",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags coins, till, cloth",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags coins, till, cloth",
    "langs": [
     "en",
     "hi"
@@ -126,7 +126,7 @@
    "what": "Locks click, doors answer and metal gives small warnings: the sound of getting in",
    "how": "Every lock gets a lock sound, every entrance or exit a door, tools and boxes get metal; add a soft thump under the first door. Use amb_room inside and amb_night or amb_street outside. During the twist go nearly silent, then one far door. Never a cartoon creak on each step, never UI clicks, pops or dings.",
    "not": "A creaking door for every change of shot",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags lock, door, metal",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags lock, door, metal",
    "langs": [
     "en",
     "hi"
@@ -188,7 +188,7 @@
    "what": "Heavy, hand-made sounds: rope creaks, sacks and boxes land, cloth drags",
    "how": "Carried or dropped things get a thump with their weight; tying, pulling or hanging gets rope; clothes, bags and covers get cloth. Ambience: amb_birds or amb_wind outdoors, amb_room indoors, changed at every new place. Make the setup nearly silent so the first big thud hits, and keep the twist hole. Never electronic beeps, pops or dings.",
    "not": "The same dull thud on everything, big or small",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags rope, thump, cloth",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags rope, thump, cloth",
    "langs": [
     "en",
     "hi"
@@ -248,7 +248,7 @@
    "what": "The people carry the sound: single footsteps, a sigh, a gasp, a grunt of effort",
    "how": "Each person action gets a small body sound: a step when someone moves, a grunt when they lift, a sigh when they fail, a gasp when they see. Put quiet ambience under each place so breaths are heard. Make the payoff nearly silent: one sigh or one step before the last words. Never a gasp on every line, never laugh tracks, pops or dings.",
    "not": "Constant panting and gasping that sounds comic or ill",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags steps_one, sigh, gasp, grunt",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags steps_one, sigh, gasp, grunt",
    "langs": [
     "en",
     "hi"
@@ -309,7 +309,7 @@
    "what": "A crowd reacts to the story: murmurs, a gasp, a cheer and a laugh at the right beats",
    "how": "Under public places run murmur with amb_street or amb_market; a surprise gets one gasp, a win one cheer, a foolish moment one laugh. Keep every reaction short and far behind the voice. At the twist cut the whole crowd to near silence. Never use a laugh under a sad line, never a sitcom laugh track, pop or ding.",
    "not": "A crowd cheering over the narrator's words",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags murmur, gasp, cheer, laugh",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags murmur, gasp, cheer, laugh",
    "langs": [
     "en",
     "hi"
@@ -371,7 +371,7 @@
    "what": "A working workshop: machines hum, hammers strike and metal rings",
    "how": "Building, printing or fixing gets machine; each hard step gets one hammer blow with a thump; tools touching get metal. Use amb_factory or amb_room, a new recording when the place changes. At the twist stop every machine at once: that stop is the sound. Never phaser or digital sounds, never a machine louder than the voice.",
    "not": "One machine loop under the whole film",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags machine, hammer, metal",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags machine, hammer, metal",
    "langs": [
     "en"
    ],
@@ -420,7 +420,7 @@
    "what": "Time passing: a clock ticks, a bell marks each turn, a pen keeps the record",
    "how": "Days, hours and waiting get the clock; each new step of the story gets one bell; records and sums get pen writing. Keep amb_room or amb_night low so the tick is clear. Make the payoff nearly silent: the clock stops just before the last sentence. Never an alarm-clock ring, never ding, pop or notification sounds.",
    "not": "A tick that runs all the way and hides the other sounds",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags clock, bell, writing",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags clock, bell, writing",
    "langs": [
     "en"
    ],
@@ -466,7 +466,7 @@
    "what": "Fast machines and tills clatter like sums being counted",
    "how": "Each purchase or ticket gets the till; printers and engines get machine; deadlines get short clock ticks; put cues close together in the rise. Use amb_market in shops and amb_room at home. At the twist all counting stops and only the room stays. Never a slot-machine tune, pop or ding, and never the same file twice.",
    "not": "A wall of clatter that covers the numbers being spoken",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags till, machine, clock",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags till, machine, clock",
    "langs": [
     "en"
    ],
@@ -514,7 +514,7 @@
    "what": "Small wet and glass sounds: a pour, a clink, a plate set down, water moving",
    "how": "Drinks, meals, bottles and lenses get glass; rivers, rain, washing and pouring get water; set each with a soft thump only if it lands. Use amb_kitchen, amb_rain or amb_harbour where the place shows it. Make the setup nearly silent so the first clink is heard, and keep the twist hole. Never crashing glass unless it breaks, no pop or ding.",
    "not": "Water drips and clinks where nothing wet or glass is on screen",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags water, glass",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags water, glass",
    "langs": [
     "en"
    ],
@@ -559,7 +559,7 @@
    "what": "Digging for something: knives and hammers on rock, stones rolling, soft earth",
    "how": "Searching or digging gets stone; every strike gets hammer with a thump under it; finds get one small stone click. Outdoors use amb_wind or amb_birds, indoors amb_room. Make the rise nearly silent except single scrapes, so each find is heard, and keep the twist hole. Never gem sparkles, pops, dings or zaps.",
    "not": "Mining noise under scenes where nobody digs",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags stone, hammer, thump",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags stone, hammer, thump",
    "langs": [
     "en"
    ],
@@ -607,7 +607,7 @@
    "what": "Few sounds, each huge: a deep boom on the blows and a riser before the reveal",
    "how": "Put a boom only on the hook's key word and the last word; a riser into the twist; one thump for each real hit in between, with real object sounds under it. Ambience stays low and steady. Keep the setup nearly silent so the next boom feels large. Never more than three booms, never a whoosh-pop-ding chain.",
    "not": "A boom on every sentence until nothing feels big",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags boom, riser, thump",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags boom, riser, thump",
    "langs": [
     "en"
    ],
@@ -652,7 +652,7 @@
    "what": "The law closing in: a chain drags, metal shuts, a stamp lands on the file",
    "how": "Police, prison, court or investigators get chain or metal; every official act gets a stamp with a low thump; arrests get one door. Use amb_room or amb_street, one recording per place. Make the payoff nearly silent: the last metal sound ends before the final sentence. Never a modern police siren, never pop, ding or zap.",
    "not": "Chains rattling in a story where nobody is in danger of jail",
-   "from": "sz-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags chain, stamp, metal",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags chain, stamp, metal",
    "langs": [
     "en",
     "hi"

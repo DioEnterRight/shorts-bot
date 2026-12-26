@@ -1,4 +1,4 @@
-// props/ward_bed.js (Cons & Coins, on the Segment Zero engine): a government-hospital WARD BED of about 1990 to 2005, whole: head and foot frames of bent white-enamelled tube with rails and bars,
+// props/ward_bed.js (Cons & Coins, on the ORG engine): a government-hospital WARD BED of about 1990 to 2005, whole: head and foot frames of bent white-enamelled tube with rails and bars,
 // round side rails, a woven flat-strip base hung on coil springs, a back rest raised by a crank at the foot (screw, nut and link under the bed), four swivel castors, a rexine mattress that bends with the back rest,
 // a white sheet over its sides, a pillow in its cover, a folded red ward blanket and a chart board hanging on the foot rail. No hospital's name is drawn.
 // Shapes: sz/ours/blender/ward_bed.py. Facts and what is assumed: sz/ours/models/proof/ward_bed/rounds.md.

@@ -1,4 +1,4 @@
-// sets/hospital_ward.js (Cons & Coins, on the Segment Zero engine): the room of an INDIAN GOVERNMENT-HOSPITAL WARD of the 1990s and 2000s, empty of beds: thick walls in two colours (sea-green oil paint to the shoulder,
+// sets/hospital_ward.js (Cons & Coins, on the ORG engine): the room of an INDIAN GOVERNMENT-HOSPITAL WARD of the 1990s and 2000s, empty of beds: thick walls in two colours (sea-green oil paint to the shoulder,
 // cream distemper above, a dark line between), mosaic floor, two tall barred windows with leaves that open and faded curtains, a double ward door with steel kick plates under a fanlight, a corridor behind it,
 // tube light, switchboard, notices in Hindi and English. Built to sz/ours/MODEL_STANDARD.md section 0. Shapes: sz/ours/blender/hospital_ward.py. Facts, assumed things: sz/ours/models/proof/hospital_ward/rounds.md.
 // Units: metres, y = 0 the floor, room 6.0 (x) x 5.2 (z) x 3.3 high, x = z = 0 its middle. The windows are in the far wall (-Z), the ward door in the right wall (+X), the film camera's side is +Z.

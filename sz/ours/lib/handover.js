@@ -1,4 +1,4 @@
-// lib/handover.js (Cons & Coins, on the Segment Zero engine): the proven handover. A lifts a prop by its top handle off crate 1, passes it to B, B sets it down on crate 2,
+// lib/handover.js (Cons & Coins, on the ORG engine): the proven handover. A lifts a prop by its top handle off crate 1, passes it to B, B sets it down on crate 2,
 // with the hand paths of the stage fixture's `lamp` mode (they pass stagecheck --strict and the blind judge's hand questions; tests/stage_fixture.sh lamp). It works for
 // every prop whose origin is the top of a handle that one fist closes round (props/br_handlamp.js, a bucket, a cash box): build the prop so.
 //   const H = handover(ctx, W, { a, b, prop, mirror, carry })     W = lib/look.js place() (local frame: camera on -x); mirror = A stands on the right

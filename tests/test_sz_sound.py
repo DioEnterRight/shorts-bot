@@ -1,4 +1,4 @@
-"""The Segment Zero sound step (pipeline/sz_sound.py, sz_voice.py): variety, the mix and its checks, each check shown to catch its fault. Offline, on sounds made here."""
+"""The ORG sound step (pipeline/sz_sound.py, sz_voice.py): variety, the mix and its checks, each check shown to catch its fault. Offline, on sounds made here."""
 
 import hashlib
 import json

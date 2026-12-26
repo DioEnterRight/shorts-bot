@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Draws the judge's fixture pictures (scenes.js) into tests/fixtures/judge/: bash render_turn.sh node draw.mjs <folder with node_modules/three and puppeteer-core> [name ...]
-// The see-through pictures (gap_*) are real Segment Zero props: photograph.py takes them; from here come only their meshes.
+// The see-through pictures (gap_*) are real ORG props: photograph.py takes them; from here come only their meshes.
 // It also writes meshes.json: the triangles of the crate scenes for the hole check. Stills only, about ten seconds.
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';

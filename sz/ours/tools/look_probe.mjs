@@ -35,7 +35,7 @@ try {
   for (let i = 0; i < n; i++) { const t = i / FPS;
     const o = await tab.evaluate(t => { window.render(t); const c = document.createElement('canvas'); c.width = 216; c.height = 384; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
       for (const q of [...document.querySelectorAll('canvas')].sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0))) g.drawImage(q, 0, 0, 216, 384);
-      const a = window.SZ && window.SZ.api, C = a && a.camAt ? Array.from(a.camAt(t)) : null, Q = a && a.subjects ? a.subjects(t) : null; return { jpg: c.toDataURL('image/jpeg', .92), C, S: Q && Q.map(s => s.head), F: Q && Q.map(s => s.feet), N: Q && Q.map(s => s.name), H: a && a.holds ? a.holds(t) : null, G: a && a.ground }; }, t);
+      const a = window.ORG && window.ORG.api, C = a && a.camAt ? Array.from(a.camAt(t)) : null, Q = a && a.subjects ? a.subjects(t) : null; return { jpg: c.toDataURL('image/jpeg', .92), C, S: Q && Q.map(s => s.head), F: Q && Q.map(s => s.feet), N: Q && Q.map(s => s.name), H: a && a.holds ? a.holds(t) : null, G: a && a.ground }; }, t);
     await writeFile(path.join(DIR, `f_${String(i).padStart(4, '0')}.jpg`), Buffer.from(o.jpg.split(',')[1], 'base64')); rows.push({ t, C: o.C, S: o.S, F: o.F, N: o.N, H: o.H, G: o.G }); }
   const out = { fps: FPS, dur }, R = rows.filter(r => r.C && r.S && r.S.length);
   if (R.length > 4) {

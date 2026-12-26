@@ -1,4 +1,4 @@
-// props/shop_goods.js (Cons & Coins, on the Segment Zero engine): what fills an American grocery of the 1930s and its stock room, as a kit of makers.
+// props/shop_goods.js (Cons & Coins, on the ORG engine): what fills an American grocery of the 1930s and its stock room, as a kit of makers.
 //   const K = await goods(ctx);     every maker then returns at once a THREE.Group that stands on y = 0, middle at x = z = 0, front to +Z, metres. Geometry is shared: make as many as you like.
 //   K.tin(label = 'tomatoes', size = 'm')      K.TINS = names of the 16 labels; size 's' | 'm' | 'l' | 'xl' or [radius, height]
 //   K.carton_box(label = 'oats', w = .13, h = .2, d = .065)      a printed shelf packet; K.BOXES = names of the 16 labels

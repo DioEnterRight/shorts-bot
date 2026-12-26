@@ -168,7 +168,7 @@ jobs:
           pip install -q -r requirements.txt
           python -m pipeline.fetch_models
 
-      # The Segment Zero final render runs only on cloud GPUs (owner, 12 Dec: no PC in the daily loop):
+      # The ORG final render runs only on cloud GPUs (owner, 12 Dec: no PC in the daily loop):
       # pipeline/render_hosts.py renders on Modal (the only default host), splits the frames over containers, retries a lost
       # chunk, joins and charges the quota ledger. A test Make proves the path end to end with one chunk of the pack's
       # demo shot (30 frames, FULL final settings) on a Modal T4; its own ledger, so data/ never counts test credits.
