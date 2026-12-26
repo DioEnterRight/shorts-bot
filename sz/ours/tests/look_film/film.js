@@ -43,11 +43,11 @@ const inverse = (tau, dur) => v => { let lo = 0, hi = dur; for (let i = 0; i < 4
 
 async function staged(ctx, P, W, sc) {
   const S = await stage(ctx, W, P, sc), dur = L.DUR, tau = LOOK.clock(P, dur, S.beats), inv = inverse(tau, dur);
-  const camAt = LOOK.camera(P, W, { dur, centre: S.centre, wide: S.wide, follow: t => S.follow(tau(t)) }), FT = focusTrack([[0, t => S.focus(tau(t))]], 'wide');
+  const camAt = LOOK.camera(P, W, { dur, centre: S.centre, wide: S.wide, follow: t => S.follow(tau(t)) }), FT = focusTrack([[0, t => S.focus(tau(t))]], 'wide'), air = LOOK.finish(ctx, P, W, camAt, S.centre), seen = l => t => l(t).map(s => ({ ...s, key: s.key && t >= camAt.lands }));
   return {
-    dur, camAt, cuts: [], noDof: [], staging: { establish: 1.5, ...S.staging(inv) }, plan: P,
-    update(ts, tc) { setCam(ctx, camAt(ts)); W.update(tc); S.update(tau(tc), tc); focus(ctx, FT, tc, camAt(tc)); },
-    subjects(t) { this.update(t, t); return S.subjects(tau(t)); },
+    dur, camAt, cuts: [], noDof: [], staging: { establish: Math.max(1.5, camAt.lands + .4), ...S.staging(inv) }, plan: P,
+    update(ts, tc) { setCam(ctx, camAt(ts)); W.update(tc); air.update(tc); S.update(tau(tc), tc); focus(ctx, FT, tc, camAt(tc)); },
+    subjects(t) { this.update(t, t); return seen(x => S.subjects(tau(x)))(t); },     // no key figure while the camera is still on its way to the people
     contacts(t) { this.update(t, t); return S.contacts(tau(t)); },
     holds: t => S.holds(tau(t)),      // which person has the thing (the look probe counts how often it changes hands)
     ground: W.at(0, 0, 0).y,
@@ -75,11 +75,12 @@ export async function build(ctx) {
   const camAt = insert ? insert.camAt : detail && sc.compareWide !== true ? t => detail.camera(wide(t), t / dur, W, m) : wide;
   const FT = insert ? focusTrack([[0, insert.target]], 'close') : focusTrack([[0, () => prop.getWorldPosition(new THREE.Vector3())], [Math.max(.1, inv(1.6)), () => a.J ? a.J.Hc : H.spots.A, { pull: .5 }], [tPass, () => b.J ? b.J.Hc : H.spots.B, { pull: .5 }],
     ...(detail ? [[tDown - .18, () => prop.getWorldPosition(new THREE.Vector3()), { pull: .38 }]] : [])]);
+  const air = LOOK.finish(ctx, P, W, camAt);
   const free = { wait: [.15, inv(H.free.b[1])], after: [inv(H.free.a[0]) + .1, dur + .6] }, other = s => s === 'L' ? 'R' : 'L';
   const api = {
-    dur, camAt, cuts: [], noDof: [], staging: { establish: 1.5 }, plan: P,
+    dur, camAt, cuts: [], noDof: [], staging: { establish: Math.max(1.5, (camAt.lands || 0) + .4) }, plan: P,
     update(ts, tc) {
-      const t = tc, u = tau(t); setCam(ctx, camAt(ts)); W.update(t);
+      const t = tc, u = tau(t); setCam(ctx, camAt(ts)); W.update(t); air.update(t);
       let { SA, SB } = H.pose(u, t, { base: B.base });
       if (u < H.free.b[1]) SB = B.gesture('wait', SB, t, free.wait, { side: H.sides.b, target: prop.getWorldPosition(new THREE.Vector3()) });
       if (u >= H.free.a[0]) SA = B.gesture('after', SA, t, free.after, { side: H.sides.a, target: prop.getWorldPosition(new THREE.Vector3()) });
@@ -91,7 +92,7 @@ export async function build(ctx) {
       focus(ctx, FT, tc, camAt(tc));
     },
     subjects(t) { this.update(t, t); const s = (p, pos, key) => ({ name: p.def.name, head: p.J.Hc.toArray(), feet: pos.toArray(), key, face: p.J.F.toArray() });
-      return [s(a, H.spots.A, t < tPass), s(b, H.spots.B, t >= tPass)]; },
+      const on = t >= (camAt.lands || 0); return [s(a, H.spots.A, on && t < tPass), s(b, H.spots.B, on && t >= tPass)]; },
     contacts(t) { this.update(t, t); return H.contacts(tau(t)); },
     holds: t => t < tPass ? 0 : 1, ground: W.at(0, 0, 0).y,
   };

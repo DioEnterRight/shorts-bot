@@ -2,17 +2,17 @@
  "finds_first": {
   "people": 1,
   "animals": 1,
-  "spread": 1.051,
+  "spread": 1.004,
   "rise": 0,
-  "travel": 0.726,
+  "travel": 1.385,
   "passes": 0
  },
  "climb": {
   "people": 1,
   "animals": 0,
   "spread": 0,
-  "rise": 1.535,
-  "travel": 0.735,
+  "rise": 1.528,
+  "travel": 1.014,
   "passes": 0
  },
  "alone": {
@@ -26,17 +26,17 @@
  "chain": {
   "people": 3,
   "animals": 0,
-  "spread": 1.846,
+  "spread": 1.784,
   "rise": 0,
   "travel": 0,
   "passes": 2
  },
  "file": {
-  "people": 4.22,
+  "people": 4,
   "animals": 0,
-  "spread": 2.338,
+  "spread": 2.629,
   "rise": 0,
-  "travel": 2.425,
+  "travel": 2.407,
   "passes": 0
  },
  "handover.syrup": {

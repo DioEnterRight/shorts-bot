@@ -27,7 +27,7 @@ async function parts(ctx) {
 export async function demo(ctx) {
   if (ctx.Q.get('parts') === '1') return parts(ctx);
   const Q = ctx.Q, day = Q.get('sky') === 'day', o = Q.has('origin') ? Q.get('origin').split(',').map(Number) : [0, 0, 0];
-  const SK = await import('../world/skies.js'), name = day ? 'city_day' : 'city_evening', sky = await SK.build(ctx, { preset: name }), st = sky.stateOf(name); sky.bake(name); ctx.setState(st, false, true); sky.set(name);
+  const SK = await import('../world/skies.js'), name = day ? 'city_day' : 'city_evening', sky = await SK.build(ctx, { preset: name }), st = sky.stateOf(name); sky.bake(name); ctx.setState(st, false, true); sky.set(name); if (!day && sky.U?.hor) { sky.U.zen.value.set('#3b3a9c'); sky.U.hor.value.set('#d3a3d4'); sky.U.sunCol.value.setRGB(.34, .17, .24); }      // the evening sky's colours as they are meant: pink to violet, not red (lib/look.js town_violet)
   const h = day ? ['#ffe9cc', '#b89a78', 1.5] : ['#a9b6ff', '#c9a08c', 1.3]; if (Q.get('hemi') !== '0') ctx.scene.add(new THREE.HemisphereLight(...h));   // weak fill, as the town sets of the pack have it
   const B = await build(ctx, { origin: o }), lamps = Q.has('lamps') ? +Q.get('lamps') : day ? .35 : 1, windows = Q.has('windows') ? +Q.get('windows') : day ? 0 : 1;
   const F = B.flight, W = p => [p[0] + o[0], p[1] + o[1], p[2] + o[2]];
