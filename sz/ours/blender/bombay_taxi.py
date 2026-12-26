@@ -61,7 +61,7 @@ def skin(x, s):
     return Vector((x, lerp(y0 + .060, top, 1 - (1 - k) ** 2.2), z))
 
 
-def patch(outline, name, node="", mat="black", thick=.012, side=1, holes=(), step=.045, f=skin, bevel=.0022, longest=.09):
+def patch(outline, name, node="", mat="black", thick=.012, side=1, holes=(), step=.045, f=skin, bevel=.0022, longest=.09, out_=None):
     """a piece of the skin: its outline [(x, s)] is filled, cut into a grid, laid on the skin, thickened inwards; side -1 = the other side of the car"""
     cu = bpy.data.curves.new("p", "CURVE")
     cu.dimensions, cu.fill_mode = "2D", "BOTH"
@@ -95,7 +95,7 @@ def patch(outline, name, node="", mat="black", thick=.012, side=1, holes=(), ste
         front[v] = (p, n.normalized() if n.length > 1e-12 else Vector((0, 1, 0)))
     out = bmesh.new()
     mid = f(sum(xs) / len(xs), sum(ys) / len(ys))
-    want = Vector((0, mid.y - .55, mid.z)) if f is skin else None
+    want = Vector(out_) if out_ else Vector((0, mid.y - .55, mid.z)) if f is skin else None
     A, C = {}, {}
     for v, (p, n) in front.items():
         if want is not None and n.dot(want) < 0:
@@ -158,8 +158,8 @@ for sd, tag in ((1, "right"), (-1, "left")):
     P.sweep([(x, SILL - .012, sd * (W2 - .118)) for x in (D3 + .20, D3 + .5, 0, .4, D1 + .02)], .030, "", "black", 12)
     # the doors
     for nm, x0, x1 in (("front", D2 + GAP, D1 - GAP), ("rear", D3 + GAP, D2 - GAP)):
-        hinge = x1 if nm == "front" else x1
-        nd = S.node(f"{nm} door {tag}", (hinge, .60, sd * (W2 - .018)))
+        hinge = x1
+        nd = S.node(f"{nm} door {tag}", (hinge, .60, sd * (W2 + .003)))
         ol = rect(x0, x1, .012, SB) if nm == "front" else [(x0 + .16, .012), (x1, .012), (x1, SB), (x0, SB), (x0, .30), (x0 + .16, .10)]
         patch(ol, f"{nm} door {tag}", nd, side=sd)
         # its inner card, 5 cm in, with an arm rest, a handle and a winder
@@ -185,7 +185,7 @@ for sd, tag in ((1, "right"), (-1, "left")):
 
         def pane(x, k, d=0.0):
             """a point of the side window: k 0 = the belt, 1 = the roof's gutter; it leans inwards"""
-            return (x, lerp(yb, 1.372, k), sd * (lerp(W2 - .053, .565, k) - d))
+            return (x, lerp(yb, 1.316, k), sd * (lerp(W2 - .053, .586, k) - d))
         if nm == "front":
             xt0, xt1 = x0 + .012, x1 - .235
         else:
@@ -209,13 +209,13 @@ def both(name, x0, x1, s0, node, mat="black"):
     """a lid over the whole width: two halves of the skin, joined at the middle line"""
     f = lambda x, t: (lambda p: Vector((p.x, p.y, p.z if t >= 0 else -p.z)))(skin(x, 1 - abs(t) * (1 - s0)))
     ol = rect(x0, x1, -1, 1)
-    patch(ol, name, node, mat, .010, 1, f=f, step=.075, longest=.10)
+    patch(ol, name, node, mat, .010, 1, f=f, step=.075, longest=.10, out_=(0, 1, 0))
 
 
-BN = S.node("bonnet", (.640, .925, 0))
+BN = S.node("bonnet", (.638, .948, 0))
 both("bonnet", .640, NOSE - .035, .728, BN)
 both("scuttle", D1 + .004, .634, .728, "")
-BT = S.node("boot lid", (-1.150, .925, 0))
+BT = S.node("boot lid", (-1.148, .938, 0))
 both("boot lid", TAIL + .035, -1.150, .728, BT)
 both("rear deck", -1.144, D3 - .004, .728, "")
 for s in (1, -1):      # stiffening ribs under the bonnet and the lid
@@ -229,7 +229,7 @@ def face(xf, y0, y1, w0, w1, t, name, mat="black", holes=(), bow=.035, sgn=1):
     """a front or back panel in the plane (z, y), bowed a little"""
     ol = [(-w0, y0), (w0, y0), (w1, y1), (-w1, y1)]
     f = lambda z, y: Vector((xf + sgn * bow * (1 - (z / .66) ** 2), y, z))
-    patch(ol, name, "", mat, t, 1, holes=holes, f=f, step=.06, bevel=.0015)
+    patch(ol, name, "", mat, t, 1, holes=holes, f=f, step=.06, bevel=.0015, out_=(sgn, 0, 0))
 
 
 def circle(cx, cy, r, n=28):
@@ -254,13 +254,13 @@ for s in (1, -1):
     S.box(.030, .190, .062, (TAIL + .004, .690, s * .575), "", "lamp_red", .012)
     S.box(.032, .055, .064, (TAIL + .003, .565, s * .575), "", "amber", .012)
     P.sweep([(TAIL - .012, y, s * z) for y, z in ((.532, .542), (.532, .608), (.790, .608), (.790, .542))], .0050, "", "chrome", 8, closed=True)
-for x, sg in ((NOSE + .058, 1), (TAIL - .058, -1)):      # bumpers: a bowed blade with two over-riders
+for x, sg in ((NOSE + .024, 1), (TAIL - .024, -1)):      # bumpers: a bowed blade with two over-riders
     P.sweep([(x - sg * .115, .400, -.725), (x - sg * .045, .400, -.690), (x - sg * .008, .400, -.52), (x + sg * .004, .400, -.25), (x + sg * .008, .400, 0), (x + sg * .004, .400, .25), (x - sg * .008, .400, .52), (x - sg * .045, .400, .690), (x - sg * .115, .400, .725)], .030, "", "chrome", 16)
     for s in (1, -1):
-        S.box(.034, .125, .036, (x + sg * .022, .405, s * .270), "", "chrome", .012, seg=3)
+        S.box(.034, .125, .036, (x + sg * .014, .405, s * .270), "", "chrome", .012, seg=3)
         P.sweep([(x - sg * .012, .390, s * .30), (x - sg * .16, .380, s * .30)], .014, "", "iron", 8)
-S.box(.006, .110, .400, (NOSE + .062, .300, 0), "", "plate_front", .0015)      # number plates (painted in the module)
-S.box(.006, .110, .400, (TAIL - .040, .505, 0), "", "plate_back", .0015)
+S.box(.006, .110, .400, (NOSE + .034, .300, 0), "", "plate_front", .0015)      # number plates (painted in the module)
+S.box(.006, .110, .400, (TAIL - .030, .505, 0), "", "plate_back", .0015)
 
 # ── roof, pillars, screens ──
 
@@ -274,19 +274,26 @@ def roof(x, t):
     return Vector((x, y, z if t >= 0 else -z))
 
 
-patch(rect(-.830, .345, -1, 1), "roof", "", "yellow", .016, 1, f=roof, step=.075, longest=.10)
+patch(rect(-.830, .345, -1, 1), "roof", "", "yellow", .016, 1, f=roof, step=.075, longest=.10, out_=(0, 1, 0))
 patch(rect(-.800, .320, -.97, .97), "head lining", "", "lining", .004, 1, f=lambda x, t: roof(x, t) - Vector((0, .026, 0)), step=.15, bevel=0, longest=.2)
 for s in (1, -1):
     zg = .578
-    P.sweep([(.350, 1.366, s * zg), (0, 1.372, s * (zg + .004)), (-.45, 1.370, s * (zg + .004)), (-.835, 1.350, s * zg)], .0115, "", "yellow", 10, step=.10)      # gutter
+    P.sweep([(.350, 1.349, s * (zg + .006)), (0, 1.374, s * (zg + .006)), (-.45, 1.374, s * (zg + .006)), (-.835, 1.348, s * (zg + .006))], .0115, "", "yellow", 10, step=.10)      # gutter
     bar([(.350, 1.366, s * zg), (.46, 1.20, s * .605), (.575, .995, s * .632), (.632, .900, s * .640)], [.020, .019, .020, .024], "", "black", 12)      # screen pillar
     bar([(-.835, 1.350, s * zg), (-.93, 1.20, s * .600), (-1.03, 1.03, s * .628), (-1.115, .905, s * .640)], [.040, .046, .052, .058], "", "black", 14)      # rear pillar
-    bar([(D2, SILL, s * (W2 - .085)), (D2, .60, s * (W2 - .062)), (D2, .885, s * (W2 - .100)), (D2 - .004, 1.12, s * .612), (D2 - .008, 1.368, s * .560)], [.026, .026, .022, .019, .018], "", "black", 10)      # the post between the doors
+    P.sweep([(x, 1.350 - .012 * ((x + .24) / .6) ** 2, s * .548) for x in (.335, .1, -.24, -.55, -.82)], .017, "", "lining", 10, step=.12)      # the inner rail over the doors
+    bar([(D2, SILL, s * (W2 - .095)), (D2, .60, s * (W2 - .090)), (D2, .885, s * (W2 - .125)), (D2 - .004, 1.12, s * .575), (D2 - .008, 1.345, s * .545)], [.026, .026, .022, .018, .017], "", "black", 10)      # the post between the doors
+
+
+def crown(x, z):
+    """the roof's height over the point (x, z)"""
+    k, lx = min(1, abs(z) / .575), (x + .225) / .60
+    return 1.468 - .030 * lx * lx - .085 * k ** 4 - .012 * k * k
 
 
 def screen(x0, y0, z0, x1, y1, z1, bow, name, seal):
     """a curved screen between the sills below and the roof above, with its rubber"""
-    f = lambda z, k: Vector((lerp(x0, x1, k) + bow * (1 - (z) ** 2), lerp(y0, y1, k), z * lerp(z0, z1, k)))
+    f = lambda z, k: Vector((lerp(x0, x1, k) + bow * (1 - (z) ** 2) * (1 - .75 * k), lerp(y0, crown(x1, z * z1) - .026, k), z * lerp(z0, z1, k)))
     patch([(-1, 0), (1, 0), (1, 1), (-1, 1)], name, "", "glass", .005, 1, f=f, step=.12, bevel=0, longest=.3)
     edge = [f(-1 + 2 * i / 10, 0) for i in range(11)] + [f(1, i / 5) for i in range(1, 6)] + [f(1 - 2 * i / 10, 1) for i in range(1, 11)] + [f(-1, 1 - i / 5) for i in range(1, 5)]
     P.sweep([tuple(p) for p in edge], .0125, "", seal, 8, closed=True)
@@ -296,8 +303,8 @@ screen(.600, .945, .610, .335, 1.385, .545, .055, "windscreen", "rubber")
 screen(-1.085, .945, .600, -.815, 1.370, .535, -.055, "rear screen", "rubber")
 for i, z in enumerate((.32, -.16)):      # wipers, each on its spindle
     w = S.node(f"wiper {i + 1}", (.655, .948, z))
-    P.sweep([(.655, .948, z), (.655, .966, z - .02), (.628, .985, z - .18), (.610, .998, z - .30)], .0042, w, "steel", 8)
-    P.sweep([(.622, 1.000, z - .06), (.628, .992, z - .20), (.626, .990, z - .37)], .0052, w, "rubber", 6)
+    P.sweep([(.655, .948, z), (.668, .970, z - .02), (.650, .995, z - .18), (.632, 1.012, z - .30)], .0042, w, "steel", 8)
+    P.sweep([(.644, 1.012, z - .06), (.648, 1.006, z - .20), (.642, 1.004, z - .37)], .0052, w, "rubber", 6)
 
 # ── floor, tunnel, firewall, inner arches, engine room and boot ──
 S.box(3.40, .012, 1.16, (-.05, .232, 0), "", "iron", .002)
@@ -366,7 +373,7 @@ P.sweep([(AX[0], WR - .02, -.54), (AX[0], WR - .05, 0), (AX[0], WR - .02, .54)],
 with S.part(longest=.05):      # the spare lies flat in the boot
     c = (-1.520, .500, .10)
     P.ring([(.166, -.052), (.200, -.066), (.250, -.070), (.278, -.055), (.288, 0), (.278, .055), (.250, .070), (.200, .066), (.166, .052), (.160, 0)], c, "", "rubber", "Y", 48)
-    S.lathe([(.170, .040), (.160, .020), (.120, .010), (.070, .022), (.001, .022), (.001, .010), (.150, 0), (.166, -.030)], c, "", "wheel_grey", "Y", 40)
+    S.lathe([(.170, .040), (.160, .020), (.120, .010), (.070, .022), (.001, .022), (.001, .010), (.068, .010), (.118, -.002), (.158, .008), (.166, .030), (.170, .040)], c, "", "wheel_grey", "Y", 40)
 S.box(.300, .050, .090, (-1.500, .452, -.420), "", "iron", .008)
 S.lathe([(0, 0), (.030, 0), (.030, .200), (.018, .210), (.018, .250), (0, .250)], (-1.700, .440, -.330), "", "engine_blue", "Y", 18)
 
@@ -386,7 +393,7 @@ def bench(x, y, w, back, name):
 
 
 bench(.020, .470, 1.140, 14, "front seat")
-bench(-.780, .480, 1.120, 16, "rear seat")
+bench(-.665, .480, 1.120, 10, "rear seat")
 with S.part(name="dashboard", longest=.15):
     S.box(.150, .150, 1.180, (.600, .845, 0), "", "black", .040, seg=4)
 S.box(.300, .020, 1.140, (.580, .690, 0), "", "carpet", .008)      # parcel shelf
@@ -394,7 +401,7 @@ S.lathe([(.062, 0), (.070, .006), (.070, .016), (.060, .020), (.058, .010), (.00
 for z in (.180, .110):
     S.lathe([(0, 0), (.011, 0), (.012, .010), (.008, .018), (0, .020)], (.525, .820, z), "", "bakelite", "X", 14, rot=[("Y", 180)])
 G2 = S.node("glove box", (.524, .800, -.310))
-S.box(.012, .110, .340, (.520, .853, -.310), G2, "black", .004)
+S.box(.012, .110, .340, (.5165, .853, -.310), G2, "black", .004)
 S.lathe([(0, 0), (.010, 0), (.011, .008), (0, .012)], (.514, .890, -.310), G2, "chrome", "X", 14, rot=[("Y", 180)])
 # steering column: it slopes from the firewall up to the driver
 SW = (.300, .905, .330)
@@ -423,16 +430,16 @@ P.sweep([(.470, 1.330, 0), (.440, 1.300, 0)], .0060, "", "chrome", 8)      # mir
 S.box(.018, .055, .190, (.432, 1.285, 0), "", "bakelite", .010)
 S.box(.004, .045, .176, (.4215, 1.285, 0), "", "mirror", .001)
 # the fare meter: an iron box outside on the left of the screen, its flag stands up when the cab is free
-MB = (.760, 1.030, -.560)
-P.sweep([(.760, .900, -.560), (.760, .965, -.560)], .014, "", "iron", 10)
+MB = (.700, 1.035, -.635)
+P.sweep([(.700, .880, -.615), (.700, .970, -.630)], .014, "", "iron", 10)
 with S.part(name="fare meter", longest=.03):
-    S.box(.120, .150, .170, MB, "", "meter_grey", .014, seg=4)
-S.lathe([(0, 0), (.026, 0), (.028, .010), (.018, .016), (0, .016)], (MB[0], MB[1], MB[2] + .085), "", "chrome", "Z", 24)
-FL = S.node("meter flag", (MB[0], MB[1], MB[2] + .108))
-P.sweep([(MB[0], MB[1], MB[2] + .100), (MB[0], MB[1], MB[2] + .112), (MB[0], MB[1] + .050, MB[2] + .116), (MB[0], MB[1] + .120, MB[2] + .116)], .0060, FL, "chrome", 10)
-S.box(.100, .062, .006, (MB[0], MB[1] + .150, MB[2] + .116), FL, "flag_red", .002)
+    S.box(.120, .150, .130, MB, "", "meter_grey", .014, seg=4)
+S.lathe([(0, 0), (.026, 0), (.028, .010), (.018, .016), (0, .016)], (MB[0], MB[1], MB[2] + .064), "", "chrome", "Z", 24)
+FL = S.node("meter flag", (MB[0], MB[1], MB[2] + .084))
+P.sweep([(MB[0], MB[1], MB[2] + .070), (MB[0], MB[1], MB[2] + .084), (MB[0], MB[1] + .050, MB[2] + .088), (MB[0], MB[1] + .120, MB[2] + .088)], .0060, FL, "chrome", 10)
+S.box(.100, .062, .006, (MB[0], MB[1] + .150, MB[2] + .088), FL, "flag_red", .002)
 # door mirror on the driver's wing, aerial, garland and a small idol are the module's or a script's
-P.sweep([(.700, .895, .640), (.715, .990, .690), (.712, 1.010, .700)], .0060, "", "chrome", 8)
-S.lathe([(0, 0), (.048, 0), (.052, .006), (.040, .020), (0, .026)], (.700, 1.020, .705), "", "chrome", "X", 30)
-S.lathe([(0, 0), (.045, 0), (.045, -.0015), (0, -.0015)], (.699, 1.020, .705), "", "mirror", "X", 30)
+P.sweep([(.700, .895, .600), (.715, .985, .655), (.712, 1.005, .665)], .0060, "", "chrome", 8)
+S.lathe([(0, 0), (.048, 0), (.052, .006), (.040, .020), (0, .026)], (.700, 1.015, .670), "", "chrome", "X", 30)
+S.lathe([(0, 0), (.045, 0), (.045, -.0015), (0, -.0015)], (.699, 1.015, .670), "", "mirror", "X", 30)
 S.write(OUT / "bombay_taxi_mesh.js", longest=.16, reach=.12)

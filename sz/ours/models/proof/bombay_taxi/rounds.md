@@ -19,3 +19,6 @@ Silhouette: a small tall saloon with a rounded nose, a flat boot and a yellow ro
 - emissive lighting: lamps. Shadow mapping, contact shadows, depth of field: the stage.
 
 ## Rounds
+
+## r1
+- defects: four of five views cut the car off, two stand in its shade and show only black; the paint has a woven pattern; the leather is as coarse as crocodile; 7 cm too long over the bumpers, 5 cm too wide over the mirror; doors run through gutter, post and wing, bonnet and lid through what stands behind their hinges; the red rear bench looks out behind the boot lid; daylight between screens and roof; the meter's flag swings through the bonnet; the walk sees half of what works.
