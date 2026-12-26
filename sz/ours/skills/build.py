@@ -189,6 +189,8 @@ def brains(s: Skill) -> None:
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
+    for k in ("step_rough", "step_mid", "step_final"):
+        d[k] = d[k].strip() + "\n" + own["film_faults"].strip()
     s.text("studio/brain/director/RULES.md", clean("# Rules of the judge\n\n" + fmt(d)) + "\n")
 
 

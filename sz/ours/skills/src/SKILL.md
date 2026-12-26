@@ -1,6 +1,6 @@
 ---
 name: {{ID}}
-description: Makes finished {{LANG}} story Shorts and Reels (9:16, about 45 seconds, flat cartoon people in a 3D world, narrator, captions, music, sound) from an empty folder, by asking the user a few questions. For {{WHO}}. Use it when the user wants to make, continue or repair a {{LANG}} animated story video, or says "make a Short", "next video", "continue my video".
+description: Makes finished {{LANG}} story Shorts and Reels (9:16, about 45 seconds, flat cartoon people in a 3D world, narrator, captions, music, sound) from an empty folder, by asking the user a few questions. For {{WHO}}. Use it when the user wants to make, continue or repair an animated {{LANG}} story video, or says "make a Short", "next video", "continue my video".
 ---
 # {{LANG}} story videos, made with {{WHO}}
 
@@ -28,7 +28,7 @@ write whole files, do not explain them.
 
 ## 2. Ask (every video)
 Ask these four, one at a time, with your suggestion:
-1. **Topic.** An idea of theirs, or offer three. A true story needs two sources that you have really read; a story of their own is fine too and is told as made up.
+1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you have really read (open the page; if you cannot, ask the buyer to paste its text, or take another source). If the sources say something else than the buyer's idea, tell the buyer and use what is true. A story of their own is fine too and is told as made up.
 2. **Language.** This skill makes {{LANG}} videos only. Another language needs its own skill: say so.
 3. **Voice.** `python studio.py voices --samples` makes an mp3 of each free voice; let them listen. Their own recorded voice: guide/voice.md.
 4. **Style.** `python studio.py styles`: offer the two or three story styles and moods that fit, or "surprise me".
@@ -40,7 +40,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 2. Write `design.md` and `lines.json` into `org/ws/episodes/<video>/`.
 3. `python studio.py judge <video> script`. It first counts and measures, then asks for a fresh judge (see "The judge" below). Repair what is named.
 4. Show the buyer the numbered lines and the sources. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
-5. `python studio.py voice <video>`, let them listen.
+5. `python studio.py voice <video>`, let them listen, and go on. Nothing to approve here; another voice is `python studio.py voice <video> <the other voice>`.
 
 ## 4. Camera plan
 `python studio.py brief <video> camera`, write `camera.json` (guide/camera.md), `python studio.py judge <video> camera`.
@@ -51,7 +51,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 3. `python studio.py judge <video> look`, repair, then show the buyer `look/frame.jpg`. **Stop and wait.** `python studio.py approve <video> look "<their words>"`.
 
 ## 6. One rough, one mid, one final
-Each is drawn once. There is no second rough and no second mid.
+Each is drawn once. There is no second rough and no second mid. Every judge names all faults at once; they go on one list from stage to stage, and the final counts only when that list is empty.
 - **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; then `python studio.py draw <video> rough` and `judge <video> rough`.
 - **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the first seconds in final quality) and `judge <video> mid`.
 - **Final:** repair what the mid's judge named, `python studio.py repairs <video>`, then `draw <video> final` and `judge <video> final`. A fault here costs only its own seconds.
@@ -69,6 +69,7 @@ Start a new helper agent (general purpose, fresh context) and tell it only that 
 <!-- /only -->
 <!-- only:free -->
 Start a new helper, or a new chat, and give it only that sentence. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
+Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named lines new and simpler, and ask again.
 No helper and no second chat? Then ask the buyer to open one. Never answer it yourself.
 <!-- /only -->
 

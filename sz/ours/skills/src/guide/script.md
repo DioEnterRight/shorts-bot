@@ -8,7 +8,10 @@
  "pauses": {"l9": 0.3}, "cast": ["shopkeeper", "buyer"], "facts": ["..."], "sources": ["name, address", "name, address"], "models": [],
  "models_needed": [{"what": "the old lock", "kind": "padlock", "traction": "none", "year": 1920, "region": "India", "module": "build"}]}
 ```
-- `niche`: heist, scam, loophole, business, invention or trick.
+- `niche`: heist, scam, loophole, business, invention or trick: the nearest one, for any subject (it only picks examples).
+- `key_word`: the number of the hook's most important word, counted from 0; the music's first hit falls on it. `pauses`: extra seconds of silence before a line.
+- `place`: only for the background sound: amb_street amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.
+- A jump in time or place costs one of the film's two hard cuts. Plan them while writing: never more than two jumps in a story.
 - `shows`: English names of what proves the line on screen. `plant` and `payoff` name the same object, and it is in the `shows` of the plant's line.
 - `models_needed`: every vehicle, machine, building and special thing, as the sources describe it. When it is in the film (look, rough) move its row to `models` and
   put the file's name without .js into `module`: a thing of the library, or your own after `studio.py thing ... save`.

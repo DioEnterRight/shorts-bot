@@ -167,6 +167,8 @@ def passed(ep: Path, step: str) -> bool:
     r = load(qc(ep) / f"director_{step}.json", {}) or {}
     if step == "script" and r.get("lines_sha") != lines_sha(ep):
         return False
+    if step == "final" and desk().open_faults(ep):      # one list from stage to stage: a final counts only when it is empty
+        return False
     return r.get("verdict") == "pass" or (step in ("rough", "mid") and r.get("judge") in ("claude", "free-strict"))
 
 
@@ -292,6 +294,7 @@ def c_new(a) -> int:
 def for_step(step: str, text: str) -> str:
     """The brief without what belongs to other steps (a shorter read, the same rules): no FILM rules while writing, no STORY rules while drawing, never the old gate order."""
     story = step == "script"
+    text = re.sub(r"on\s+the channel ground \([^)]*\)", "on the buyer's topic", text)
     text = text.replace(" (camera.json = your own plan, if it helps)", "")
     text = re.sub(r"(?m)^- camera\.json \(if it helps you.*\n?", "- camera.json is the camera plan the judge has passed: film it. A better idea while building is welcome when the story gains.\n", text)
     text = re.sub(r"(?m)^ORDER: .*\n?", "", text)
@@ -312,6 +315,7 @@ def c_brief(a) -> int:
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
     elif a.step == "camera":
         t = p["org_film"].strip() + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8")
+        t += "\n\nSECONDS OF EACH LINE: " + (", ".join(f"{k} {v}" for k, v in line_seconds(ep).items()) or "make the voice first (python studio.py voice)")
     else:
         t = d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
     faults = d.open_faults(ep) if a.step in ("mid", "final") else []
@@ -348,6 +352,16 @@ def told(ep: Path, step: str, res: dict) -> int:
     return 0 if v == "pass" else 1
 
 
+def line_seconds(ep: Path) -> dict:
+    """{line id: seconds}, from the start of its first word to the start of the next line."""
+    t = load(ep / "timeline.json", {}) or {}
+    start = {}
+    for w in t.get("words", []):
+        start.setdefault(w["line"], w["t0"])
+    ids = list(start)
+    return {k: round((start[ids[i + 1]] if i + 1 < len(ids) else t["dur"]) - start[k], 1) for i, k in enumerate(ids)}
+
+
 def judge_camera(ep: Path, d) -> dict:
     import camera_plan
     from desk import look
@@ -365,10 +379,11 @@ def judge_camera(ep: Path, d) -> dict:
         machine = dict(machine, verdict=d.worst(machine["verdict"], "fix"), fixes=machine["fixes"] + [{"kind": "camera:plan", "what": t, "where": "camera.json", "fix": t} for t in broken])
     if machine["verdict"] != "pass":
         return dict(machine, judge="machine")
-    lp = look.load_plan(ep)
+    lp, was = look.load_plan(ep), load(qc(ep) / "director_camera.json", {}) or {}
     pk = {"episode": ep.name, "step": "camera", "stage": None, "film_sha": hashlib.sha256((json.dumps(plan) + lines_sha(ep)).encode()).hexdigest()[:16], "files": [], "grips": [], "style_refs": [],
           "lines": lines, "needs": ev.get("needs"), "questions": CAMERA_QUESTIONS, "machine": {"verdict": "pass", "fixes": []}, "ev": ev,
-          "story": {"camera_plan": plan, "hints_of_the_ruler": [t for t in tips if t not in broken], "look_plan": look.brief(lp) if lp else None}}
+          "story": {"camera_plan": plan, "hints_of_the_ruler": [t for t in tips if t not in broken], "look_plan": look.brief(lp) if lp else None,
+                    "seconds": line_seconds(ep), "judged_before": {k: [{x: f.get(x) for x in ("where", "what")} for f in was.get(k) or []] for k in ("fixes", "notes")}}}
     if WHO == "free":
         pk["work"] = "free"
     return d.judge(pk, machine, **judges(), store=qc(ep) / "director_camera_answers.jsonl", primary=WHO)

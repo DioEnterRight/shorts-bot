@@ -2,7 +2,7 @@ Texts that only the skills have (the bot's own versions live in brains/ and talk
 
 <!-- packet:steps_claude -->
 THE STEPS (none skipped): script -> camera plan -> look picture -> ONE rough -> ONE mid -> ONE final -> title, thumbnail, description.
-A fresh judge reads every step. Script, camera plan and look picture: repair exactly the named faults, at most three rounds. Rough, mid and final are each drawn once and
+A fresh judge reads every step. Script, camera plan and look picture: repair exactly the named faults, at most three repairs. Rough, mid and final are each drawn once and
 read once: a fault of the rough is repaired in the mid, one of the mid in the final, and seen on stills of its moment, never on a second film. A real fault of the final costs
 only its own seconds. Before the rough, find what can be found without drawing a film (`studio.py precheck`, `studio.py stills`).
 YOUR FREEDOM: everything that is not a fact, a hand, a hole or a number of the rules is yours. The camera, the staging, the light, the rhythm and the invention come from this
@@ -38,6 +38,8 @@ STEP camera plan (words only, no picture exists yet and none is missing). PACKET
 hints_of_the_ruler are measured hints, never faults by themselves: a quiet view with a reason is as good as a flight. Ask: would a viewer watch this to the end? Does the camera
 go with what happens, with a moment that is remembered? Can every line's thing be seen? Blocking: a line whose thing cannot be in the picture; people placed where nobody would
 be; a move that cannot be followed or that passes through a wall; the same safe view line after line without a reason. Style alone is a note.
+PACKET.story.seconds = how long each line lasts: a move that does not fit in it is a fault. PACKET.story.judged_before = what was named last time: see that it is repaired; what was only a
+note then stays a note now, and nothing old that nobody named becomes blocking, unless it breaks a rule above.
 <!-- /packet -->
 
 <!-- packet:hindi -->
@@ -50,4 +52,11 @@ HOW HINDI SOUNDS HERE
 - ROMAN (what the viewer reads: captions, title, description; never Devanagari there): the same words in the same order, one Roman word for each. Long vowels doubled where Indians type them
   (aadmi, khaali, poora). Fixed: mein, hai, hain, nahi, kya, kyun, aur, par, bhi, sirf, kuch, bahut, yeh, woh, unhe, usne, uska, unka, apna, raha, gaya, diya, liya, karo, tha, thi, the.
   English loan words keep their English spelling (machine, packet, order). No diacritics.
+<!-- /packet -->
+
+<!-- packet:film_faults -->
+STRICT. This stage is drawn once and read once: go through every picture and every second and name ALL faults now, each with its second. Real faults always block, however short they are:
+a head, hair or body that goes see-through or loses a part for a moment (look hardest at turning heads and at fast camera moves); odd, missing or sunk-in hands; a person or thing cut off
+that should be whole; something that floats, jumps, flickers or passes through something; captions that are wrong, cut off or hide a face; a sound that is missing, wrong or late.
+Taste never blocks: it is a note. EARLIER (if there) lists the faults of the stages before: say of each one if it is gone. A final passes only when that list is empty.
 <!-- /packet -->

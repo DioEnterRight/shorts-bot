@@ -40,7 +40,7 @@ def ask(prompt, files):
         shown.append(str((pics / f.name).resolve()))
     pic = ("\n\nPICTURES. Open every one of them and look, before you answer:\n" + "\n".join(shown)) if shown else ""
     question.write_text("You are the judge. You did not make this and you know nothing else about it. Read only this file" + (" and the pictures it lists" if shown else "")
-                        + f". Change no other file.\nWrite your answer, the JSON object alone, to: {answer.resolve()}\n\n{prompt}{pic}\n", encoding="utf-8")
+                        + f". Change no other file.\nWrite your answer, the JSON object alone, to: {answer.resolve()}\n" + ("" if shown else 'There are no pictures in this step: write "sight": "none".\n') + f"\n{prompt}{pic}\n", encoding="utf-8")
     raise Waiting(question.resolve(), answer.resolve())
 
 
