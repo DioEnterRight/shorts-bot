@@ -17,3 +17,6 @@ Checks before the first picture: opencheck and walkcheck, 4 repair passes (door 
 ## Look 1 (24 December, five views at .6 size, opened and looked at)
 Good: shopfront, awning, shelves of goods, tin ceiling, checked floor, light. Defects: flour sacks read as flattened balls; the stock room's back wall is bare; dark blotchy knots repeat over every board; counter and bulkhead panels are blank slabs; the cash register's sides are plain and its keys have no numbers.
 Changed: printed pillow-shaped sacks; boarding, a rack with oil cans and cartons, a broom; own board texture without knots; panels in raised mouldings with a brass line; frames and a rosette on the register, numbered keys.
+
+## r1
+- defects: 1,024,655 triangles against the library's limit of 150,000 (goods about 600,000, register, scale and mill 162,388, the building and its fittings about 185,000). The export is 64 MB. Not saved for that reason.

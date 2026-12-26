@@ -9,20 +9,21 @@ import * as THREE from 'three';
 import { DIM } from './corner_grocery_dims.js';
 import { kit, PLAN } from './corner_grocery_kit.js';
 import { front } from './corner_grocery_front.js';
+import * as inn from './corner_grocery_inside.js';
+import * as register from './cash_register.js';
+import * as scale from './counter_scale.js';
+import * as mill from './coffee_mill.js';
 const { X, WALL, D, F, C, TOP, DOOR_Z, DOOR_W, DOOR_H } = DIM, PI = Math.PI;
 export { DIM };
-// the parts of the other lanes; one that is not there yet is left out
-const part = async f => { try { return await import(f); } catch (e) { console.warn('corner grocery without', f, String(e)); return null; } };
-
-const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2], ['counter_scale', PLAN.SCALE, -PI / 2, { rename: { 'rear door': 'scale door' } }], ['coffee_mill', PLAN.MILL, -PI / 2]];
+const MACHINES = [['cash_register', PLAN.REGISTER, -PI / 2, {}, register], ['counter_scale', PLAN.SCALE, -PI / 2, { rename: { 'rear door': 'scale door' } }, scale], ['coffee_mill', PLAN.MILL, -PI / 2, {}, mill]];
 
 export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1, machines = true } = {}) {
   const K = await kit(ctx, { parent }); await front(ctx, K, { name });
-  const inn = await part('./corner_grocery_inside.js'); const rooms = inn ? await inn.inside(ctx, K) : null;
+  const rooms = await inn.inside(ctx, K);
   // the counter's machines: models of their own, the clerk's side towards -X
   // the scale and the mill bring their own walks: they follow the shop's, turned into its frame
   const walk = { ...WALK, legs: [...WALK.legs], at: { ...WALK.at } };
-  for (const [n, at, ry, o = {}] of machines ? MACHINES : []) { const m = await part(`./${n}.js`); if (!m) continue; const a = await m.build(ctx, {}); K.place(n.replace('_', ' '), a, at, ry, o); if (n === 'cash_register') continue;
+  for (const [n, at, ry, o, m] of machines ? MACHINES : []) { const a = await m.build(ctx, {}); K.place(n.replace('_', ' '), a, at, ry, o); if (n === 'cash_register') continue;
     a.group.updateMatrix(); const M4 = a.group.matrix, w = (x, y, z, eye) => { const q = new THREE.Vector3(x, y, z).applyMatrix4(M4); if (eye) q.x = Math.max(q.x, -3.1); return q.toArray(); }, t0 = walk.legs.at(-1).keys.at(-1)[0];
     for (const l of a.walk.legs) walk.legs.push({ ...l, keys: l.keys.map(k => [t0 + k[0], ...w(k[1], k[2], k[3], true), ...w(k[4], k[5], k[6]), k[7]]) }); for (const [k, t] of Object.entries(a.walk.at || {})) walk.at[o.rename?.[k] || k] = t0 + t; }
   K.flush();
@@ -33,7 +34,7 @@ export async function build(ctx, { name = 'GROCERY', parent = null, lights = 1, 
   set({ open: Object.fromEntries(Object.keys(K.movers).map(n => [n, 0])), lights });
   // the target's light: room('sales floor' | 'stock room') = low sun through a barred window into that room, the tiles mirror it; room(null) = the street's own light
   // (made at the first call: its window and leaves outside are no part of the shop, and the stage measures the shop before)
-  if (inn) { let sun = null; api.room = n => { if (n || sun) (sun ??= inn.sunIn(ctx, K))(n || null); rooms.mirror(n === 'sales floor'); }; }
+  let sun = null; api.room = n => { if (n || sun) (sun ??= inn.sunIn(ctx, K))(n || null); rooms.mirror(n === 'sales floor'); };
   return api;
 }
 
