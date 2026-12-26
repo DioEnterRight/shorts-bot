@@ -148,7 +148,7 @@ def arch(cx, r):
 
 
 GAP = .0035
-HZ = W2 - .160                   # the doors' hinge line lies behind the skin at every height (the side is barrelled): a hinge outside it swings the inner parts into post, wing and seat
+HZ = W2 + .003                   # the doors' hinge line stands just outside the widest place of the side: every point of a door then swings back from the wing ahead of it, none into it
 SB = .665                       # how high on the skin the doors reach (into the shoulder)
 D1, D2, D3 = .560, -.215, -.960     # the doors' cuts: front of the front door, between the doors, behind the rear door
 for sd, tag in ((1, "right"), (-1, "left")):
@@ -171,7 +171,7 @@ for sd, tag in ((1, "right"), (-1, "left")):
             for i in range(n):
                 p0, p1 = (skin(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)) for k in (i, i + 1))
                 cx, cs = (x0 + x1) / 2, .33
-                p0, p1 = (Vector((min(p.x + (cx - p.x) * .012, x1 - .028), p.y + (.6 - p.y) * .012, p.z - .030)) for p in (p0, p1))
+                p0, p1 = (Vector((max(x0 + .020, min(x1 - .028, p.x)), p.y + (.6 - p.y) * .012, p.z - .030)) for p in (p0, p1))
                 P.sweep([(p0.x, p0.y, sd * p0.z), (p1.x, p1.y, sd * p1.z)], .0135, nd, "black", 6)
         xm, zi = (x0 + x1) / 2, W2 - .100
         S.box(.26, .035, .045, (xm - .05, .665, sd * (zi - .012)), nd, "vinyl_red", .012)
@@ -190,8 +190,8 @@ for sd, tag in ((1, "right"), (-1, "left")):
         if nm == "front":
             xt0, xt1 = x0 + .012, x1 - .235
         else:
-            xt0, xt1 = x0 + .185, x1 - .030
-        xb1 = x1 - (.012 if nm == "front" else .030)
+            xt0, xt1 = x0 + .185, x1 - .012
+        xb1 = x1 - .012
         fr = [(x0 + .012, 0), (xt0, 1), (xt1, 1), (xb1, 0)]      # its top follows the gutter
         loop = [Vector(pane(lerp(a[0], b[0], i / 8), lerp(a[1], b[1], i / 8))) for a, b in zip(fr, fr[1:] + fr[:1]) for i in range(8)]
         P.sweep([tuple(p) for p in loop], .0125, nd, "black", 8, closed=True)
@@ -203,6 +203,21 @@ for sd, tag in ((1, "right"), (-1, "left")):
             P.sweep([pane(x1 - .215, 0), pane(xt1 - .035, 1)], .0075, nd, "chrome", 8)
         # the keeper strip in body colour under the glass
         P.sweep([pane(x0 + .006, -.01, -.006), pane(x1 - .006, -.01, -.006)], .0070, nd, "chrome", 8)
+
+    # the corners between the slanting window frames and the pillars: a sheet behind the frame, which shuts against it
+    for fx0, fx1, pil in ((D1 - GAP - .012, D1 - GAP - .235, [(1.366, .350, .578), (1.20, .460, .605), (.995, .575, .632), (.855, .650, .642)]), (D3 + GAP + .012, D3 + GAP + .185, [(1.350, -.835, .578), (1.20, -.930, .600), (1.03, -1.030, .628), (.855, -1.140, .642)])):
+        yb, inw, a, b = skin(fx0, SB).y, (-.008 if fx0 > 0 else .008), [], []
+        for i in range(9):
+            k = i / 8
+            y = lerp(yb - .012, 1.350 - .028 * ((lerp(fx0, fx1, k) + .24) / .6) ** 2 + .008, k)
+            a.append((lerp(fx0, fx1, k) + inw, y, lerp(W2 - .053, .586, k) - .024))
+            for (y1, xa, za), (y0, xb, zb) in zip(pil, pil[1:]):
+                if y >= y0 - 1e-6:
+                    q = min(1, (y - y0) / (y1 - y0))
+                    b.append((lerp(xb, xa, q), y, min(a[-1][2], lerp(zb, za, q))))
+                    break
+        ring_ = [*a, *b[::-1]]
+        P.shell([[(x, y, sd * z) for x, y, z in ring_], [(x, y, sd * (z - .006)) for x, y, z in ring_]], "", "black")
 
 # ── the top panels: bonnet, scuttle, boot lid ──
 
@@ -310,6 +325,7 @@ for i, z in enumerate((.32, -.16)):      # wipers, each on its spindle
 
 # ── floor, tunnel, firewall, inner arches, engine room and boot ──
 S.box(3.40, .012, 1.16, (-.05, .232, 0), "", "iron", .002)
+S.box(.36, .012, 1.24, (.680, .2325, 0), "", "iron", .002)      # wider ahead of the doors: the foot of the wings
 S.box(1.75, .100, .200, (-.18, .285, 0), "", "carpet", .040)
 S.box(1.60, .010, 1.09, (-.20, .244, 0), "", "carpet", .002)
 S.box(.014, .640, 1.22, (.690, .560, 0), "", "black", .002)      # firewall

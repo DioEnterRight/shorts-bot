@@ -4,6 +4,7 @@
 //   ?part=<model>   its API: grips [{ name, part, kind: 'bar' | 'pull' | 'knob' | 'edge', at, along?, palm?, from?, to? }]: part = the name of the moving group (an entry of opens with that part moves it), at = the middle of the
 //                   place in the model's frame, along = the bar's direction, palm = where the palm looks, from = the side the hand comes from (all in the model's frame), to = how far it is moved (0..1, default 1)
 //   ?bad=off        planted: the fist 9 cm beside the place: rail-grip must fail
+//   A thing taller than 1 m (a letter box) stands on the floor; else it stands on the counter.
 // Run: python sz/ours/tools/model_lib.py hands <id> counter      (writes proof/<id>/hands/counter/)
 import * as THREE from 'three';
 import * as L from './core/layout.js';
@@ -23,20 +24,21 @@ export async function build(ctx) {
   const counter = new THREE.Mesh(new THREE.BoxGeometry(2 * HX, TOP, 2 * HZ).translate(0, TOP / 2, 0), new THREE.MeshStandardMaterial({ color: '#6d4a2e', roughness: .7 })); counter.name = 'counter'; counter.castShadow = counter.receiveShadow = true;
   counter.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); counter.position.copy(W(0, 0, 0)); kit.group.updateMatrixWorld(true); kit.group.attach(counter);   // furniture of the room, no prop
   const K = await (await import(`./props/${part}.js`)).build(ctx, { parent: counter }); K.group.updateMatrixWorld(true);   // the thing is worked where it stands, never carried
-  const size = new THREE.Box3().setFromObject(K.group, true).getSize(V(0, 0, 0)), big = Math.max(size.x, size.y, size.z), depth = K.dims?.D || .1, small = big < .45; K.group.position.set(0, TOP, small ? Math.max(0, HZ - .05 - depth / 2) : 0);
+  const size = new THREE.Box3().setFromObject(K.group, true).getSize(V(0, 0, 0)), big = Math.max(size.x, size.y, size.z), depth = K.dims?.D || .1, small = big < .45, tall = size.y > 1; if (tall) counter.geometry = new THREE.BoxGeometry(2 * HX, .02, 2 * HZ).translate(0, .01, 0);   // what is as tall as a man's chest stands on the floor, on a plate
+  K.group.position.set(0, tall ? .02 : TOP, small ? Math.max(0, HZ - .05 - depth / 2) : 0);
   const node = n => { let o = null; K.group.traverse(q => { if (!o && q.name === n) o = q; }); return o; };
   const order = [...K.grips].sort((a, b) => (b.kind === 'bar') - (a.kind === 'bar')).slice(0, 2), list = order.length > 1 ? order : [order[0], order[0]];
-  const legs = list.map((g, i) => { const o = node(g.part), move = K.opens.find(q => q.part === g.part), how = { ...HOW[g.kind], ...g }, to = g.to ?? (g.kind === 'pull' ? .62 : 1); K.group.updateMatrixWorld(true);
+  const legs = list.map((g, i) => { const o = node(g.part), move = K.opens.find(q => q.part === g.part), how = { ...HOW[g.kind], ...(g.kind === 'knob' && Math.abs(move.axis?.[1] ?? 0) > .7 ? { palm: [0, -.25, -1] } : {}), ...g }, to = g.to ?? (g.kind === 'pull' ? .62 : 1); K.group.updateMatrixWorld(true);
     const w0 = K.group.localToWorld(V(g.at.x, g.at.y, g.at.z)), local = o.worldToLocal(w0.clone()); let m = null, best = 1e9; const b = new THREE.Box3();   // the piece the hand closes round: the smallest mesh of the part at that place
     o.traverse(q => { if (!q.isMesh) return; b.setFromObject(q); const s = b.getSize(V(0, 0, 0)).length() + 40 * b.distanceToPoint(w0); if (s < best) { best = s; m = q; } });
     const palm = D(how.palm), d = D(how.along), from = g.from ? D(g.from) : move.kind === 'turn' && g.kind === 'bar' ? X.clone() : palm.clone().negate();
     const hand = () => { K.group.updateMatrixWorld(true); const p = o.localToWorld(local.clone()).addScaledVector(X, off); return { bar: { a: p.clone().addScaledVector(d, -.05), b: p.clone().addScaledVector(d, .05) }, p, kind: 'grip', palm, pole: X.clone().multiplyScalar(.8).addScaledVector(Y, -.5).addScaledVector(Z, .3) }; };
     const back = () => { const h = hand(), w = h.p.clone().addScaledVector(from, g.kind === 'bar' && move.kind === 'turn' ? .10 : .18).addScaledVector(Y, .03); return { ...h, p: w, bar: undefined, grip: w, kind: 'open' }; };
     return { T: LEGS[i], hand, back, name: m && m.name && !m.name.startsWith(g.part) ? m.name : g.part, k: t => { const u = ss(seg(t, LEGS[i].on + .1, LEGS[i].done - .1)); return order.length > 1 ? to * u : i ? to * (1 - u) : to * u; }, set: v => move.set(v) }; });
-  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(small ? .06 : .14, 0, .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
-  const cam = small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
+  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(small ? .06 : .14, 0, tall ? .56 : .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
+  const cam = small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : tall ? [2.30, 1.72, 1.00, .05, 1.22, .28, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
   // a crank is seen from the front corner, so that its handle's end stands out of the fist; the drawer from the side
-  const cam0 = !small && order.length > 1 && order[0].kind === 'bar' ? [1.55, 1.66, -1.15, .22, 1.18, .12, 46] : cam, camAt = t => { const u = ss(seg(t, 2.9, 4.1)), q = cam.map((v, i) => cam0[i] + (v - cam0[i]) * u), bow = cam0 === cam ? 0 : .55 * Math.sin(Math.PI * u); return [...W(q[0] + bow, q[1], q[2]).toArray(), ...W(q[3], q[4], q[5]).toArray(), q[6]]; };
+  const cam0 = !small && !tall && order.length > 1 && order[0].kind === 'bar' ? [1.55, 1.66, -1.15, .22, 1.18, .12, 46] : cam, camAt = t => { const u = ss(seg(t, 2.9, 4.1)), q = cam.map((v, i) => cam0[i] + (v - cam0[i]) * u), bow = cam0 === cam ? 0 : .55 * Math.sin(Math.PI * u); return [...W(q[0] + bow, q[1], q[2]).toArray(), ...W(q[3], q[4], q[5]).toArray(), q[6]]; };
   return { dur: L.DUR, camAt, cuts: [], noDof: [], model: K,
     railGrips: legs.map(q => ({ who, hand: 'R', part: q.name, t0: q.T.on, t1: q.T.done })), staging: { establish: 1.5 },
     update(ts, t) { place(ctx, this.camAt(ts)); ctx.setFocus && ctx.setFocus(2.2, { max: 0 });

@@ -22,3 +22,9 @@ Silhouette: a small tall saloon with a rounded nose, a flat boot and a yellow ro
 
 ## r1
 - defects: four of five views cut the car off, two stand in its shade and show only black; the paint has a woven pattern; the leather is as coarse as crocodile; 7 cm too long over the bumpers, 5 cm too wide over the mirror; doors run through gutter, post and wing, bonnet and lid through what stands behind their hinges; the red rear bench looks out behind the boot lid; daylight between screens and roof; the meter's flag swings through the bonnet; the walk sees half of what works.
+
+## r2
+- defects: size right (3.93 x 1.47 x 1.50); doors swing through post, wing and seat; daylight over the side windows; the walk's second leg began at 0 s and hid the first; the bonnet ran over the screen's foot.
+
+## r3
+- defects: walk seen; doors swing forward through the wing (hinge line moved the wrong way, behind the skin); daylight in the corners between window frames and pillars; wipers hidden by the open bonnet, fan by the nose.

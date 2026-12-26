@@ -26,3 +26,9 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r3
 - defects: seen at full size: none that stops it; the caps meet the cups cleanly, the outline is round, the base has a turned-up rim.
+
+## r4
+- defects: film check: the cover, lifted straight up, hung in the air by itself. It now tips up on its rear edge (44 degrees) and rests on it; its cord follows.
+
+## r5
+- defects: film check of r4: the handset, lifted 10 cm, hung 9 cm over the cradle, and rode 17 cm up behind the tipped cover. Lift 7 cm, cover 30 degrees (the handset stays over it), both worked in 1.5 s.
