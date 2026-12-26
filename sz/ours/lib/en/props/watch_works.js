@@ -60,9 +60,9 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
   const inner = part('inner watch', 0, 0, 0, W);
   add('inner case', metal, [ring([[0, T * .08], [ri * .70, T * .082], [ri * .93, T * .14], [ri, T * .26], [ri, ZH - .0004 * k], [ri - .0002 * k, ZH], [ri - .0004 * k, ZH - .0006 * k], [ri - .0004 * k, T * .28], [ri * .90, T * .17], [ri * .68, T * .082 + .0012 * k], [0, T * .08 + .0012 * k]], 120)], inner);
   const yb = R + .0042 * k;
-  add('pendant', metal, [new THREE.CylinderGeometry(.0018 * k, .0022 * k, yb - ri - .0004 * k, 20).translate(0, (yb + ri) / 2 - .0010 * k, ZM), new THREE.SphereGeometry(.0024 * k, 24, 14).scale(1, .7, .9).translate(0, R + .0016 * k, ZM), roll(.0009 * k, .0075 * k, 0, 0, 0, 10).rotateY(PI / 2).translate(0, yb, ZM)], inner);
+  add('pendant', metal, [new THREE.CylinderGeometry(.0018 * k, .0022 * k, yb - ri - .0004 * k, 20).translate(0, (yb + ri) / 2 - .0006 * k, ZM), new THREE.SphereGeometry(.0024 * k, 24, 14).scale(1, .7, .9).translate(0, R + .0013 * k, ZM), roll(.0009 * k, .0075 * k, 0, 0, 0, 10).rotateY(PI / 2).translate(0, yb, ZM)], inner);
   const bow = part('bow', 0, yb, ZM, inner);
-  add('', metal, [new THREE.TorusGeometry(.0078 * k, .0013 * k, 12, 56, PI * 1.9).rotateZ(-PI / 2 + PI * .05).translate(0, .0088 * k, 0)], bow);
+  add('', metal, [new THREE.TorusGeometry(.0078 * k, .0013 * k, 12, 64).translate(0, .0088 * k, 0)], bow);
 
   // bezel and glass, hinged at nine
   const rb = ri + .0002 * k, hz = .0014 * k, bez = part('bezel', -rb, 0, ZH + hz, inner), zt = T - ZH;
@@ -133,7 +133,7 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
     bal.rotation.z = st.beat * 220 * RAD + q('balance') * 270 * RAD; spring.rotation.z = bal.rotation.z * .12;
     inner.position.z = zi + T * q('inner watch');
     bez.rotation.y = -Math.max(q('bezel'), Math.min(1, mvk * 4)) * 105 * RAD; mv.rotation.x = -mvk * 80 * RAD;
-    bow.rotation.x = q('bow') * 70 * RAD; wind.rotation.z = q('winding square') * 2 * PI; reg.rotation.z = -q('regulator') * 90 * RAD;
+    bow.rotation.x = q('bow') * 60 * RAD; wind.rotation.z = q('winding square') * 2 * PI; reg.rotation.z = -q('regulator') * 90 * RAD;
     if (st.dial && faces[st.dial]) disc.material = faces[st.dial];
   };
   const addDial = style => { faces[style] ||= face(style); };
@@ -142,7 +142,7 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
     works: [
       { name: 'inner watch', kind: 'push', motion: 'lifted out of the outer case', limits: { m: [0, T] }, axis: [0, 0, 1] },
       { name: 'movement', kind: 'turn', at: 'end', motion: 'swung out of the inner case on its hinge at twelve, after the bezel', limits: { deg: [0, 80] }, axis: [-1, 0, 0], linked: ['bezel'] },
-      { name: 'bow', kind: 'turn', at: 'end', motion: 'swivels on the pendant', limits: { deg: [0, 70] }, axis: [1, 0, 0] },
+      { name: 'bow', kind: 'turn', at: 'end', motion: 'swivels on the pendant', limits: { deg: [0, 60] }, axis: [1, 0, 0] },
       { name: 'minute hand', kind: 'turn', at: 'end', motion: 'set by a key on its square; the hour hand follows through the motion work', limits: { deg: [0, 360] }, axis: [0, 0, -1], linked: ['hour hand', 'great wheel', 'centre wheel', 'third wheel', 'contrate wheel'] },
       ...(sec ? [{ name: 'seconds hand', kind: 'turn', at: 'end', motion: 'sweeps once a minute', limits: { deg: [0, 360] }, axis: [0, 0, -1] }] : []),
       { name: 'balance', kind: 'turn', at: 'middle', motion: 'swings to and fro on its hairspring', limits: { deg: [0, 270] }, axis: [0, 0, 1], linked: ['hairspring'] },
