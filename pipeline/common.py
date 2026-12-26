@@ -118,13 +118,16 @@ def _run_bounded(args, capture, timeout, **kw):
     direct child: a Remotion render (npx -> node -> Chrome) kept rendering on, and on Windows the read of its output
     pipes then waited for the orphans, so a 60-minute render limit never fired. Raises subprocess.TimeoutExpired."""
     pipe = subprocess.PIPE if capture else None
+    data = kw.pop("input", None)   # the prompt by stdin (brain.call_claude with a timeout)
+    if data is not None:
+        kw["stdin"] = subprocess.PIPE
     if os.name == "nt":
         kw["creationflags"] = kw.get("creationflags", 0) | subprocess.CREATE_NEW_PROCESS_GROUP
     else:
         kw["start_new_session"] = True
     with subprocess.Popen(args, text=True, stdout=pipe, stderr=pipe, **kw) as p:
         try:
-            out, err = p.communicate(timeout=timeout)
+            out, err = p.communicate(input=data, timeout=timeout)
         except subprocess.TimeoutExpired:
             _kill_tree(p)
             try:
