@@ -1,2 +1,4 @@
-watch_home_c props/watch_home 0,1,2,3 .5 check
-h4_watch_cushion_c props/h4_watch_cushion 0,1,2,3 .5 check
+round watch_home 1 0,1,2,3
+watch_home_c props/watch_home 0 .5 check
+round h4_watch_cushion 1 0,1,2,3
+h4_watch_cushion_c props/h4_watch_cushion 0 .5 check
