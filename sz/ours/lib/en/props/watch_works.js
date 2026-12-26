@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 import { own, painted, used, clamp } from './hand_kit.js';
-import { slab, roll, ring, turned, smooth, clockGlass, gear, spiral, hand } from './clock_works.js';
+import { slab, roll, ring, turned, smooth, creased, clockGlass, gear, spiral, hand } from './clock_works.js';
 
 const G = M.G, PI = Math.PI, RAD = PI / 180;
 const INK = '#141318';
@@ -70,7 +70,7 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
     ruby = new THREE.MeshPhysicalMaterial({ color: '#8e1230', roughness: .1, clearcoat: 1 }), stone = new THREE.MeshPhysicalMaterial({ color: '#eef4ff', roughness: .03, clearcoat: 1, envMapIntensity: 2 });
   const W = new THREE.Group(); W.name = 'watch';
   const gravure = (seed, rim) => { const t = engraving(seed, rim); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return own(S.brass, { ...plain, roughness: .46 }, t); }, engraved = gravure(23, true), onCock = gravure(31, false);
-  const add = (n, mat, geos, par) => { const g = G.merge(geos.map(smooth)); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
+  const add = (n, mat, geos, par) => { const g = creased(G.merge(geos.map(smooth))); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const node = {}, part = (n, x, y, z, par) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); node[n] = g; return g; };
   const ri = R - .0032 * k, rm = ri - .0020 * k, ZH = T * .66, ZP = T * .38, ZM = T * .38;   // the inner case's bore, the movement's radius, the face of the dial, the back plate, the pendant's height
 

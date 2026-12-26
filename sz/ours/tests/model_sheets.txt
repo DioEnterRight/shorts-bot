@@ -1,2 +1,2 @@
-round clay_pots 3 0,1,2,3
-clay_pots_c props/clay_pots 0 .5 check
+round kattumaram 4 0,1,2,3
+kattumaram_c props/kattumaram 0 .5 check
