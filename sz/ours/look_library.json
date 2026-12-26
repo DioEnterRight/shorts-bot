@@ -1418,7 +1418,7 @@
    ]
   },
   "file": {
-   "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
+   "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
    "from": "the town hall of Koepenick, October 1906",
    "moods": [
     "grand",
@@ -1432,7 +1432,7 @@
    ],
    "words": "march marches soldiers orders captain command hall door exits",
    "p": {
-    "people": 3
+    "people": 4
    },
    "at": [
     "gold_square",

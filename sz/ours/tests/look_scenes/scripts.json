@@ -1754,10 +1754,12 @@
     "cast": [
      "officer_navy/boots",
      "soldier_tache/prussian",
-     "recruit/prussian"
+     "recruit/prussian",
+     "soldier_stout/prussian"
     ],
     "names": [
      "captain",
+     "soldier",
      "soldier",
      "soldier"
     ],
@@ -1788,7 +1790,7 @@
       "soldier"
      ]
     ],
-    "chosen": "Our staging: four of the ten soldiers are in the picture; the front of the town hall is a stand-in, not a model of the real one."
+    "chosen": "Our staging: three of the ten soldiers are in the picture; the front of the town hall is a stand-in, not a model of the real one."
    },
    "facts": [
     "Voigt bought parts of used Prussian Guards captain's uniforms from several shops and tested their effect on soldiers.",
@@ -1913,9 +1915,9 @@
    },
    "staging": {
     "id": "file",
-    "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
+    "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
     "p": {
-     "people": 3
+     "people": 4
     }
    },
    "moods": [
