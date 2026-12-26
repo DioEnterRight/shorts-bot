@@ -44,7 +44,7 @@ Every finding has these fields:
   held something. Not hand: an arm that hangs idle, a hand's colour or size, a hanging lamp, a model's handle.
   gap = you can see through something solid, a face is missing, or one solid thing is stuck in another. Not gap: empty space in the frame.
   model = a thing or person looks wrong (type, era, region, size, shape). story = the picture does not show the sentence, or the order is wrong.
-  light = light, colour, haze. camera = framing, cropping, cuts, movement. variety = the film's chosen option is not there.
+  light = light, colour, haze. camera = framing, cropping, cuts, movement. variety = the film's chosen option is not there: advice, it never blocks.
 - severity: blocking = a viewer would notice it as a mistake. note = your taste, or polish nobody would miss. ok = you looked and it is right.
   A hand finding always blocks, so write one only for a hand that is wrong. A good hand is the word ok in "hands", nothing more.
 - file: the name of the picture you see it in (script step: lines.json).  where: the time and the place in the picture (script step: the line id).
@@ -230,6 +230,8 @@ def sort_finding(f, packet: dict | None = None, asked: bool = False) -> str:
     about, sev = _word(f.get("about")), _word(f.get("severity"))
     if about == "hand":
         return "block"                       # always, whatever severity, whatever is missing (the owner's hands rule; SZ07)
+    if about == "variety":
+        return "ok" if sev == "ok" else "note"      # the form a plan proposed is advice, whatever severity (owner, 26 December 2026: nothing compulsory)
     if sev in ("note", "ok"):
         return sev if about in ABOUT else "again"      # unlabelled: it may be a hand called a note
     short = lacks(f, packet or {})
@@ -343,9 +345,11 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
         a = _word(said.get(f"o{i}"))
         if a == "no":
             story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
+            if not story:      # an option of the plan that did not come through: advice (the answer stays in the record), never a block
+                continue
             fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
-        elif a != "yes":
+        elif a != "yes" and (i == 1 or not q.startswith("Would a viewer notice this")):
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
     for e in packet.get("earlier") or []:

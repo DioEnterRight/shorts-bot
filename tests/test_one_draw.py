@@ -238,3 +238,11 @@ def test_the_watched_film_adds_its_faults_and_an_unwatched_one_is_not_read(film)
     (film / "film.js").write_text("2", encoding="utf-8")
     res = step(film, "mid", judge([], {}), film=lambda *a, **k: {"fixes": [], "gone": [seen]})
     assert res["verdict"] == "pass" and director.open_faults(film) == []
+
+
+def test_the_words_pass_alone_before_the_voice(film):
+    director.record_path(film, "script").unlink()
+    seen = []
+    reads = lambda prompt, files: json.dumps({"film_sha": None, "verdict": "pass", "findings": [], "answers": {str(i): "yes" for i in range(1, 9)}, "variety": {f"o{i}": "yes" for i in range(1, 9)}})
+    res = director.run_step(film, "script", claude=reads, free=None, runner=lambda e, st: seen.append(st) or ok(e, st), primary="claude", worker="claude", words=True)
+    assert res["verdict"] == "pass" and seen == ["story"] and "script" not in director.done_steps(film)      # no voice yet: the script step is still open

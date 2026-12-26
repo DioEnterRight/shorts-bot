@@ -52,7 +52,9 @@ captions, a sound against its cause. It keeps ONE weak list per film. Final = th
 is not allowed. So look yourself at ten frames a second wherever a head turns or a hand works, before the stage is drawn.
 A failed final, or a named fault nobody has called gone, never posts.
 1. script (sz-story): true story with 2+ sources -> lines.json (lines with "shows", "plant", "payoff", "twist", "models")
-   + design.md (needs: source, opening, surface, seat, door, hand) -> voice -> timeline.json. Gate A.
+   + design.md (needs: source, opening, surface, seat, door, hand) -> the words pass FIRST
+   (`python -m pipeline.director words <episode>`), only then the voice; the variety plan is chosen before the words and its form is
+   advice, only real faults block -> voice -> timeline.json. Gate A.
 2. look frame (sz-visual look-targets): house look from the pack's look_pack, light state, cast sheet, style anchor.
 3. rough (animatic s=.6): staging and camera with the real assets; stagecheck, camcheck, framecheck, holes, grid.
 4. mid (preview s=1 + the hook at final quality): lookcheck against the look frame. Gate B.

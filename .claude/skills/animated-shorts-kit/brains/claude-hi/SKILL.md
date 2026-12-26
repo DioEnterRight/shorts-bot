@@ -49,7 +49,9 @@ captions, a sound against its cause. It keeps ONE weak list per film. Final = th
 is not allowed. So look yourself at ten frames a second wherever a head turns or a hand works, before the stage is drawn.
 A failed final, or a named fault nobody has called gone, never posts.
 1. script (sz-story): true story with 2+ sources -> lines.json with "lang": "hi" (Devanagari lines with "shows", "plant",
-   "payoff", "twist", "models") + design.md (needs) -> voice -> timeline.json (each line's "roman" = one Roman word per Devanagari word; film.js calls romanCaptions(L)). Gate A.
+   "payoff", "twist", "models") + design.md (needs) -> the words pass FIRST
+   (`python -m pipeline.director words <episode>`), only then the voice; the variety plan is chosen before the words and its form is
+   advice, only real faults block -> voice -> timeline.json (each line's "roman" = one Roman word per Devanagari word; film.js calls romanCaptions(L)). Gate A.
 2. look frame: house look from the pack's look_pack; Indian characters = the same rig and outline, Indian head tone,
    clothes, hair, moustache, jewellery, headwear.
 3. rough (animatic s=.6): staging + camera; stagecheck, camcheck, framecheck, holes, grid.
