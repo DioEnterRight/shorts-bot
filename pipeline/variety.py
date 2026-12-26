@@ -475,6 +475,8 @@ def signature(made: dict) -> dict:
         out["music"] = {"track": str(mu["track"]).lower(), "bpm": mu.get("bpm"), "tags": sorted(map(str, mu.get("tags") or []))}
     if made.get("cues"):
         out["cues"] = {"sfx": sorted({str(c.get("sfx", c.get("name", ""))).lower() for c in made["cues"]}), "n": len(made["cues"])}
+    if made.get("effects"):      # for the next films' choice (pipeline/effects.py), no step of the plan
+        out["effects"] = made["effects"]
     if made.get("thumb"):
         th = thumb_signature(made["thumb"])
         if th:
@@ -769,6 +771,9 @@ def made_of(ep: Path) -> dict:
     out["cues"] = ev.get("events") if isinstance(ev, dict) else ev
     out["music"], out["caption"] = _json(ep / "audio" / "music_plan.json"), _json(ep / "variety" / "caption.json")
     out["thumb"] = next((str(p) for p in (ep / "out" / "thumb.png", ep / "out" / "thumb.jpg") if p.exists()), None)
+    from pipeline import effects
+
+    out["effects"] = effects.used(ep)
     tl = _json(ep / "timeline.json") or {}
     if tl.get("words"):
         out["dur"] = tl["words"][-1]["t1"]
