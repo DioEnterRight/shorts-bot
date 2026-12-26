@@ -2713,10 +2713,10 @@
      1890,
      1950
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:counter_scale",
@@ -2731,7 +2731,7 @@
      1925,
      1960
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
    "status": "to rebuild"
