@@ -6239,8 +6239,12 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
-       "0,1"
+       "news_board",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6335,25 +6339,132 @@
     3.594,
     6.54
    ],
-   "poly": 79292,
+   "poly": 100892,
    "triangles": 79292,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hospital_ward.glb",
    "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
    "opens": [
-    "window 1 leaf left",
-    "window 1 leaf right",
-    "window 2 leaf left",
-    "window 2 leaf right",
-    "ward door far leaf",
-    "ward door near leaf",
-    "switch 1",
-    "switch 2",
-    "switch 3"
+    {
+     "name": "window 1 leaf left",
+     "part": "window 1 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 1 leaf right",
+     "part": "window 1 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf left",
+     "part": "window 2 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf right",
+     "part": "window 2 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door far leaf",
+     "part": "ward door far leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door near leaf",
+     "part": "ward door near leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 1",
+     "part": "switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 2",
+     "part": "switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 3",
+     "part": "switch 3",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "courtyard",
     "at": [
@@ -6365,8 +6476,12 @@
     "beside": {
      "pack": [
       [
-       "office_room",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
       ]
      ],
      "ours": [
@@ -6374,7 +6489,10 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": [
+    "ward"
+   ]
   },
   {
    "id": "ward_bed",
@@ -6440,8 +6558,12 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6788,22 +6910,45 @@
    "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_stool/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_stool.glb",
    "triangles": 24644,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 24644,
    "size_m": [
-    0.354,
+    0.3543,
     0.45,
-    0.354
+    0.3544
    ],
    "opens": [
-    "seat",
-    "seat height"
+    {
+     "name": "seat",
+     "part": "seat swivel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seat height",
+     "part": "screw column",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -6815,7 +6960,7 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
+       "guard_post",
        "0,1"
       ]
      ],
@@ -6824,7 +6969,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_table",
@@ -6878,15 +7024,15 @@
    "film": {
     "set": "ward",
     "at": [
-     -0.5,
+     -0.3,
      0,
-     0.6
+     -0.35
     ],
     "yaw": 180,
     "beside": {
      "pack": [
       [
-       "office_demo",
+       "newspaper",
        "0,1"
       ]
      ],
@@ -6938,12 +7084,11 @@
    "grips": [],
    "poly": 31758,
    "size_m": [
-    0.055,
+    0.0553,
     0.085,
-    0.055
+    0.0553
    ],
    "opens": [],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -6964,7 +7109,9 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": [],
+   "status": "not saved: the export left out the hidden splash (29,406 of 31,758 triangles); repaired, its stages run again"
   },
   {
    "id": "ward_tray",
@@ -7001,11 +7148,11 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tray/",
    "glb": null,
-   "triangles": 42400,
-   "budget": "27,014 as the probe counts in round 5 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+   "triangles": 27014,
+   "budget": "27,014 as the probe counts in round 7 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
-   "poly": 42400,
+   "poly": 27014,
    "size_m": [
     0.36,
     0.071,
@@ -7018,7 +7165,28 @@
     "bottle cap 1",
     "bottle cap 2"
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+   "film": {
+    "set": "ward",
+    "at": [
+     -0.5,
+     0.742,
+     -0.9
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "ward_water",
@@ -7332,7 +7500,7 @@
    "type": "wooden switchboard with three switches and a socket",
    "copy_for": "sz/ours/lib/hi/props/ward_switchboard.js",
    "grips": [],
-   "poly": 2088,
+   "poly": 2472,
    "size_m": [
     0.3,
     0.22,
@@ -7464,11 +7632,11 @@
    "type": "faded cotton curtain, gathered",
    "copy_for": "sz/ours/lib/hi/props/ward_curtain.js",
    "grips": [],
-   "poly": 2520,
+   "poly": 7920,
    "size_m": [
-    0.265,
-    1.732,
-    0.096
+    0.247,
+    1.724,
+    0.087
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -7566,10 +7734,10 @@
    "type": "steel kidney dish with cotton balls",
    "copy_for": "sz/ours/lib/hi/props/ward_kidney_dish.js",
    "grips": [],
-   "poly": 22396,
+   "poly": 33556,
    "size_m": [
     0.16,
-    0.034,
+    0.039,
     0.074
    ],
    "opens": [],
@@ -8726,11 +8894,11 @@
    "type": "spare cotton net for a carrom pocket",
    "copy_for": "sz/ours/lib/hi/props/ward_spare_net.js",
    "grips": [],
-   "poly": 624,
+   "poly": 2644,
    "size_m": [
-    0.057,
+    0.065,
     0.013,
-    0.05
+    0.055
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -8758,11 +8926,11 @@
    "type": "ward pillow with a blue stripe",
    "copy_for": "sz/ours/lib/hi/props/ward_pillow.js",
    "grips": [],
-   "poly": 4944,
+   "poly": 6880,
    "size_m": [
     0.62,
-    0.124,
-    0.376
+    0.123,
+    0.375
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
@@ -8792,9 +8960,9 @@
    "grips": [],
    "poly": 7880,
    "size_m": [
-    0.72,
-    0.078,
-    0.419
+    0.71,
+    0.075,
+    0.415
    ],
    "opens": [],
    "source": "a thing of hospital_ward, the same shapes",
