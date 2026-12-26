@@ -10630,6 +10630,32 @@
       "tag": "vid-20261226-125510-en-pain-of-paying-tap-versus-ca",
       "status": "queued",
       "created": "2026-12-26T15:01+05:30"
+    },
+    {
+      "id": "20261226-150317-en-where-returned-gifts-go",
+      "title": "Where Your Returned Gift Really Goes",
+      "topic": "Where returned gifts go",
+      "canonical_en": "Why do many returned Christmas gifts never go back on the shelf, and what happens to them?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Dana the Shopper returned a sweater, and it never touched a shelf again.",
+      "duration": 71.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261226-150317-en-where-returned-gifts-go",
+      "status": "queued",
+      "created": "2026-12-26T16:07+05:30"
     }
   ],
   "version": 2,

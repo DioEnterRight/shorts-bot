@@ -5457,6 +5457,24 @@
       "video_id": "20261226-125510-en-pain-of-paying-tap-versus-ca",
       "status": "produced",
       "created": "2026-12-26T15:01+05:30"
+    },
+    {
+      "canonical_en": "Why do many returned Christmas gifts never go back on the shelf, and what happens to them?",
+      "question": "What really happens to the gift you take back after Christmas?",
+      "hook": "That sweater you returned never went back on the shelf.",
+      "angle": "We follow one returned item from the counter to the back warehouse and a liquidation pallet. The twist is that handling a return can cost more than the item is worth.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-150317-en-where-returned-gifts-go",
+      "status": "produced",
+      "created": "2026-12-26T16:07+05:30"
     }
   ],
   "backlog": [
@@ -6566,6 +6584,117 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
+    },
+    {
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "title": "The Tax Year That Lost Eleven Days",
+      "question": "Why does the British tax year start on a strange date like April 6?",
+      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
+      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
+      "why_care": "It is a funny bureaucratic fossil that affects millions of payslips today.",
+      "payoff": "Every April, the whole country files its taxes on a date the Treasury refused to give up.",
+      "visual_moments": [
+        "a calendar with eleven pages ripped out",
+        "a clerk guarding a tax chest",
+        "a crowd of puzzled people holding calendars"
+      ],
+      "fact_status": "documented",
+      "category": "weird_history",
+      "format": "explainer",
+      "series": "Strange Rules, Real Reasons",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "research_basis": "Documented by UK government and historical sources (1752 Calendar Act, 1800 adjustment). Frame the 'give us our eleven days' riots only as 'legend says'.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 8,
+        "visual": 6,
+        "clarity": 7,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-26T16:07+05:30"
+    },
+    {
+      "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
+      "title": "The Crossed-Out Price That Fooled You",
+      "question": "Why does a crossed-out price make a sale feel like a bargain even when it isn't?",
+      "hook": "The sign says half price. The shirt never cost double.",
+      "angle": "A shopper watches a clerk relabel a shirt twice. Anchoring explains how the old price is invented so that the new one feels cheap.",
+      "why_care": "It is the January sales season, and the viewer will see this tomorrow.",
+      "payoff": "The cheapest thing in the store was the pen that crossed out the price.",
+      "visual_moments": [
+        "a clerk crossing out a big price with a red marker",
+        "a split screen of a shirt at two prices",
+        "a crowd stampeding through the doors"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Why Your Brain Does That",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "research_basis": "Anchoring and reference-price research (Tversky and Kahneman) plus documented 'fake sale' enforcement cases. Pick one and verify its numbers.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 5,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-26T16:07+05:30"
+    },
+    {
+      "canonical_en": "Why do we start diets and savings plans on Mondays, birthdays and January 1 (the fresh start effect)?",
+      "title": "Why Your Resolutions Start on Mondays",
+      "question": "Why do you wait for a special date before changing anything?",
+      "hook": "You didn't start that diet last Thursday. You waited for Monday.",
+      "angle": "Follows one person who stalls on a goal until a calendar page flips. It uses the Dai, Milkman and Riis finding that new weeks, months and birthdays work as fresh starts, and that January 1 is not always the strongest.",
+      "why_care": "It is timely after Christmas, and the viewer has done this exact thing.",
+      "payoff": "You still have a Monday every single week.",
+      "visual_moments": [
+        "a calendar page flipping to a clean sheet",
+        "a man tearing up a messy ledger and starting a new one",
+        "a gym door with a queue that shrinks week by week"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "explainer",
+      "series": "Why Your Brain Does That",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "research_basis": "Wharton Knowledge and NN/g on Dai, Milkman and Riis (2014, Management Science): temporal landmarks raise goal-setting. A 2021 retirement-saving test found mixed results for January 1.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 6,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-26T16:07+05:30"
     }
   ]
 }
