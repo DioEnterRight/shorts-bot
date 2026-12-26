@@ -28,7 +28,7 @@ write whole files, do not explain them.
 
 ## 2. Ask (every video)
 Ask these four, one at a time, with your suggestion:
-1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you have really read (open the page; if you cannot, ask the buyer to paste its text, or take another source). If the sources say something else than the buyer's idea, tell the buyer and use what is true. A story of their own is fine too and is told as made up.
+1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you have really read (open the page; if you cannot, ask the buyer to paste its text, or take another source; if only search excerpts are left, use what two of them say alike and tell the buyer that the pages were not opened). If the sources say something else than the buyer's idea, tell the buyer and use what is true. A story of their own is fine too and is told as made up.
 2. **Language.** This skill makes {{LANG}} videos only. Another language needs its own skill: say so.
 3. **Voice.** `python studio.py voices --samples` makes an mp3 of each free voice; let them listen. Their own recorded voice: guide/voice.md.
 4. **Style.** `python studio.py styles`: offer the two or three story styles and moods that fit, or "surprise me".

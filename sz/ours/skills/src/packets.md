@@ -49,7 +49,7 @@ once: block it only for a wrong fact, a contradiction or a broken rule above; an
 
 <!-- packet:hindi -->
 HOW HINDI SOUNDS HERE
-- An Indian storyteller talking to friends: simple everyday Hindi, short clauses joined by "और", "लेकिन", "तभी", "पर", "यानी". The story in the past tense, unless the brief's VOICE says otherwise.
+- An Indian storyteller talking to friends: simple everyday Hindi, short clauses joined by "और", "लेकिन", "तभी", "पर", "यानी". The story in the past tense (what still happens today in the present), unless the brief's VOICE says otherwise.
 - Every number exact and in words ("इक्कीस दिन", "पाँच सौ रुपये"); never "बहुत सारे". Never a sign, a digit with a point, "%" or "/": say रुपये, प्रतिशत.
 - Quoted speech is short, in the speaker's own voice. Set phrases ("पासा पलटा", "दिल बैठ गया", "खेल बदल गया") are welcome, a new one every time.
 - Not: textbook words when a common one exists (पैसा, not धनराशि; मुनाफ़ा, not लाभांश), "दोस्तों", "आज हम", asking for likes or subscribers, goodbyes.
