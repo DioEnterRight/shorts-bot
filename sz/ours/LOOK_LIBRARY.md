@@ -29,14 +29,14 @@ in the first second) on the look film, so a model may take any of them without r
 
 | category | camera | framing | light | motion | pacing |
 |---|---|---|---|---|---|
-| heist | push_in, dolly_zoom, arc_left, track_side, pull_reveal, crane_down | eye_normal, high_view, long_lens, low_hero | candle_evening, lantern_night, grey_harbour, work_lamp, desert_dusk, low_snow_sun, gold_square, spring_yard | nervous_sly, calm_sure, stiff_proud, wide_eyed, weary_heavy | slow_burn, hold_then_go, quick_start, steady |
-| scam | arc_left, pull_reveal, push_in, dolly_zoom, track_side, crane_up | eye_normal, high_view, wide_close, long_lens | candle_evening, gold_square, desert_dusk, grey_harbour, day_kitchen, lantern_night, spring_yard | nervous_sly, stiff_proud, merry_bouncy, calm_sure, wide_eyed | hold_then_go, steady, quick_start, slow_burn |
-| loophole | arc_right, track_side, push_in, arc_left, crane_up, pull_reveal | eye_normal, wide_close, high_view, low_hero | day_kitchen, work_lamp, spring_yard, country_day, gold_square, sea_morning, amber_dawn | wide_eyed, nervous_sly, merry_bouncy, calm_sure, weary_heavy | quick_start, steady, hold_then_go, slow_burn |
-| business | track_side, arc_right, push_in, crane_down, crane_up, pull_reveal | eye_normal, wide_close, low_hero, long_lens | spring_yard, day_kitchen, sea_morning, gold_square, work_lamp, low_snow_sun, grey_harbour | weary_heavy, calm_sure, stiff_proud, wide_eyed, merry_bouncy | quick_start, steady, slow_burn, hold_then_go |
-| invention | arc_right, push_in, crane_up, arc_left, dolly_zoom, track_side | eye_normal, low_hero, wide_close, high_view | work_lamp, country_day, amber_dawn, spring_yard, day_kitchen, low_snow_sun, sea_morning | wide_eyed, calm_sure, merry_bouncy, weary_heavy, stiff_proud | steady, quick_start, slow_burn, hold_then_go |
-| trick | arc_left, crane_up, pull_reveal, track_side, arc_right, crane_down | wide_close, low_hero, eye_normal, high_view | country_day, gold_square, day_kitchen, desert_dusk, amber_dawn, lantern_night, sea_morning | merry_bouncy, wide_eyed, nervous_sly, stiff_proud, calm_sure | quick_start, hold_then_go, steady, slow_burn |
+| heist | push_in, dolly_zoom, arc_left, track_side, pull_reveal, crane_down, glide_past, whip_land | eye_normal, high_view, long_lens, low_hero | candle_evening, lantern_night, grey_harbour, work_lamp, desert_dusk, low_snow_sun, gold_square, spring_yard, violet_evening | nervous_sly, calm_sure, stiff_proud, wide_eyed, weary_heavy | slow_burn, hold_then_go, quick_start, steady |
+| scam | arc_left, pull_reveal, push_in, dolly_zoom, track_side, crane_up, glide_past, whip_land | eye_normal, high_view, wide_close, long_lens | candle_evening, gold_square, desert_dusk, grey_harbour, day_kitchen, lantern_night, spring_yard, violet_evening | nervous_sly, stiff_proud, merry_bouncy, calm_sure, wide_eyed | hold_then_go, steady, quick_start, slow_burn |
+| loophole | arc_right, track_side, push_in, arc_left, crane_up, pull_reveal, sky_fall | eye_normal, wide_close, high_view, low_hero | day_kitchen, work_lamp, spring_yard, country_day, gold_square, sea_morning, amber_dawn, sun_shafts | wide_eyed, nervous_sly, merry_bouncy, calm_sure, weary_heavy | quick_start, steady, hold_then_go, slow_burn |
+| business | track_side, arc_right, push_in, crane_down, crane_up, pull_reveal, sky_fall | eye_normal, wide_close, low_hero, long_lens | spring_yard, day_kitchen, sea_morning, gold_square, work_lamp, low_snow_sun, grey_harbour, sun_shafts, violet_evening | weary_heavy, calm_sure, stiff_proud, wide_eyed, merry_bouncy | quick_start, steady, slow_burn, hold_then_go |
+| invention | arc_right, push_in, crane_up, arc_left, dolly_zoom, track_side, glide_past | eye_normal, low_hero, wide_close, high_view | work_lamp, country_day, amber_dawn, spring_yard, day_kitchen, low_snow_sun, sea_morning, sun_shafts | wide_eyed, calm_sure, merry_bouncy, weary_heavy, stiff_proud | steady, quick_start, slow_burn, hold_then_go |
+| trick | arc_left, crane_up, pull_reveal, track_side, arc_right, crane_down, whip_land, sky_fall | wide_close, low_hero, eye_normal, high_view | country_day, gold_square, day_kitchen, desert_dusk, amber_dawn, lantern_night, sea_morning, violet_evening | merry_bouncy, wide_eyed, nervous_sly, stiff_proud, calm_sure | quick_start, hold_then_go, steady, slow_burn |
 
-Never together: framing long_lens/low_hero with light day_kitchen/candle_evening/work_lamp; camera crane_up/crane_down with framing low_hero; framing eye_normal/long_lens/low_hero with light grey_harbour; framing low_hero with light desert_dusk/lantern_night; staging climb/file with light day_kitchen/candle_evening/work_lamp/desert_dusk/lantern_night/amber_dawn; staging finds_first with light day_kitchen/candle_evening/work_lamp/desert_dusk/lantern_night/amber_dawn/low_snow_sun/sea_morning/grey_harbour (no room for that camera indoors; a low camera that cranes is no low camera).
+Never together: framing long_lens/low_hero with light day_kitchen/candle_evening/work_lamp/sun_shafts; camera crane_up/crane_down with framing low_hero; framing eye_normal/long_lens/low_hero with light grey_harbour; framing low_hero with light desert_dusk/lantern_night; staging climb/file with light day_kitchen/candle_evening/work_lamp/desert_dusk/lantern_night/amber_dawn/sun_shafts; staging finds_first with light day_kitchen/candle_evening/work_lamp/desert_dusk/lantern_night/amber_dawn/low_snow_sun/sea_morning/grey_harbour/sun_shafts (no room for that camera indoors; a low camera that cranes is no low camera).
 
 ## Camera moves
 
@@ -50,6 +50,9 @@ Never together: framing long_lens/low_hero with light day_kitchen/candle_evening
 | `pull_reveal` | in on the hands, then back until the whole place shows | pack camera.md: the pull-back reveal; Claude's train-robbery film | sly, grand, funny | camera=pull_reveal |
 | `track_side` | slides sideways with the object from one person to the other | pack camera.md: the tracking shot beside the train | busy, playful, curious | camera=track_side |
 | `dolly_zoom` | drives back while the lens closes in: the people stay, the place rushes up behind them | pack camera.md: lens changes on one idea | tense, shock, sly | camera=dolly_zoom |
+| `sky_fall` | starts high over the roofs with the evening sky on top and the people small below, falls to them in one curve | measured on Dio's Hindi reference video of 24 Dec 2026, own numbers | grand, hopeful, curious, playful | camera=sky_fall |
+| `whip_land` | begins in a fast turn with real motion blur, the people at the edge of the first picture, lands on them and pushes in | measured on Dio's Hindi reference video of 24 Dec 2026, own numbers | funny, shock, playful, tense | camera=whip_land |
+| `glide_past` | slides past a dark object close to the lens, then pushes in | measured on Dio's Hindi reference video of 24 Dec 2026, own numbers | sly, intimate, serious, curious | camera=glide_past |
 
 ## Lens and framing
 
@@ -77,6 +80,8 @@ Never together: framing long_lens/low_hero with light day_kitchen/candle_evening
 | `gold_square` | golden late afternoon in a town square | pack state town_gold (example town-square) | hopeful, funny, playful, grand | light=gold_square |
 | `lantern_night` | night in the desert, stars, one lantern by the hut | pack state desert_cave_night (sets/desert_cave) | tense, sly, shock, intimate | light=lantern_night |
 | `amber_dawn` | first sun over the desert, long shadows, clear air | pack state desert_cave_dawn (sets/desert_cave) | hopeful, grand, calm, sad | light=amber_dawn |
+| `violet_evening` | blue-violet evening in a town square, pink horizon, warm lamps, birds | measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set town_square, sky city_evening | hopeful, intimate, playful, grand | light=violet_evening |
+| `sun_shafts` | kitchen in the morning, sun beams through the window, dust in the light | measured on Dio's Hindi reference video of 24 Dec 2026, own numbers; pack set kitchen | calm, intimate, curious, hopeful | light=sun_shafts |
 
 ## How people move
 

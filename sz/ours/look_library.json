@@ -453,6 +453,17 @@
       }
      ]
     ]
+   },
+   "worked": {
+    "look": {
+     "camera": "sky_fall",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=sky_fall"
    }
   },
   "whip_land": {
@@ -492,6 +503,17 @@
       }
      ]
     ]
+   },
+   "worked": {
+    "look": {
+     "camera": "whip_land",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=whip_land"
    }
   },
   "glide_past": {
@@ -534,6 +556,17 @@
       }
      ]
     ]
+   },
+   "worked": {
+    "look": {
+     "camera": "glide_past",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo camera=glide_past"
    }
   }
  },
@@ -1022,6 +1055,17 @@
       "n": 6
      }
     }
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "violet_evening",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=violet_evening"
    }
   },
   "sun_shafts": {
@@ -1078,6 +1122,17 @@
     },
     "matt": true,
     "dim": 0.66
+   },
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "sun_shafts",
+     "motion": "calm_sure",
+     "pacing": "steady"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=sun_shafts"
    }
   }
  },
