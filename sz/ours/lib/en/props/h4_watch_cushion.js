@@ -35,10 +35,10 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
         const u = ax === 'x' ? (sg < 0 ? t : -t) : (sg > 0 ? 1 : -1), v = ax === 'x' ? sg : (sg > 0 ? t : -t), [a, b] = pinch(u, v); pts.push(new THREE.Vector3(a * H2, SEAM, -b * H2)); }
     const path = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
     for (const ph of [0, PI]) { const tw = []; for (let i = 0; i <= 900; i++) { const u = i / 900, c = path.getPointAt(u % 1), tg = path.getTangentAt(u % 1), side = new THREE.Vector3(-tg.z, 0, tg.x), a = u * 150 * PI + ph; tw.push(c.addScaledVector(side, Math.cos(a) * .0017).add(new THREE.Vector3(0, Math.sin(a) * .0017, 0))); }
-      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 800, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 600, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
   { const g = []; for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = sx * H2 * .995, z = sz * H2 * .995, a = Math.atan2(sz, sx);
       g.push(new THREE.SphereGeometry(.0085, 20, 14).translate(x, SEAM, z), new THREE.TorusGeometry(.0056, .0016, 8, 20).rotateY(-a + PI / 2).translate(x + sx * .0055, SEAM - .001, z + sz * .0055));
-      for (let i = 0; i < 26; i++) { const q = i * 2.399963, r = .0013 + .0062 * Math.sqrt((i + .5) / 26), c = [new THREE.Vector3(x + sx * .006, SEAM - .001, z + sz * .006), new THREE.Vector3(x + sx * .019 + Math.cos(q) * r * .7, SEAM - .007 + Math.sin(q) * r * .5, z + sz * .019 + Math.sin(q) * r * .7), new THREE.Vector3(x + sx * .032 + Math.cos(q) * r, .0016 + Math.abs(Math.sin(q)) * r * .6, z + sz * .032 + Math.sin(q) * r)];
+      for (let i = 0; i < 18; i++) { const q = i * 2.399963, r = .0013 + .0062 * Math.sqrt((i + .5) / 18), c = [new THREE.Vector3(x + sx * .006, SEAM - .001, z + sz * .006), new THREE.Vector3(x + sx * .019 + Math.cos(q) * r * .7, SEAM - .007 + Math.sin(q) * r * .5, z + sz * .019 + Math.sin(q) * r * .7), new THREE.Vector3(x + sx * .032 + Math.cos(q) * r, .0016 + Math.abs(Math.sin(q)) * r * .6, z + sz * .032 + Math.sin(q) * r)];
         g.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 10, .00075, 5)); } }
     const m = new THREE.Mesh(M.G.merge(g.map(x => worn(x))), cord); m.name = 'tassels'; m.castShadow = true; cushion.add(m); }
 
