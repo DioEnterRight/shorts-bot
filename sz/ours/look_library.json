@@ -427,15 +427,15 @@
       {
        "d": 3.5,
        "h": 8.5,
-       "pitch": 24
+       "pitch": 22
       }
      ],
      [
       0,
       {
-       "d": 2.7,
-       "h": 5.4,
-       "pitch": 8
+       "d": 2.3,
+       "h": 4.4,
+       "pitch": 7
       }
      ],
      [
@@ -473,7 +473,7 @@
      [
       -1,
       {
-       "d": 1.72,
+       "d": 1.98,
        "az": -6
       }
      ],
@@ -2022,7 +2022,8 @@
    "light": [
     "day_kitchen",
     "candle_evening",
-    "work_lamp"
+    "work_lamp",
+    "sun_shafts"
    ]
   },
   {
@@ -2064,7 +2065,8 @@
     "work_lamp",
     "desert_dusk",
     "lantern_night",
-    "amber_dawn"
+    "amber_dawn",
+    "sun_shafts"
    ]
   },
   {
@@ -2080,7 +2082,8 @@
     "amber_dawn",
     "low_snow_sun",
     "sea_morning",
-    "grey_harbour"
+    "grey_harbour",
+    "sun_shafts"
    ]
   }
  ]
