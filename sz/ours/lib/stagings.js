@@ -87,6 +87,13 @@ function style(P, S, t, i = 0) {
 
 // ═══ climb: a wall of barrels, a ladder, one person; the top barrel is empty and rocks ═══
 const DRUM = { r: .28, h: .72 };
+function grain(k) {      // weathered boards: long dark lines, a knot or two, nail heads at both ends
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 128; const x = c.getContext('2d'), rnd = i => { const q = Math.sin(i * 91.7 + k * 37.3) * 4375.5; return q - Math.floor(q); }; x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 128);
+  for (let i = 0; i < 26; i++) { const y = rnd(i) * 128, l = 200 + 700 * rnd(i + 40), x0 = rnd(i + 80) * 900 - 100; x.strokeStyle = `rgba(40,24,12,${.18 + .3 * rnd(i + 120)})`; x.lineWidth = 1 + 2.5 * rnd(i + 160); x.beginPath(); x.moveTo(x0, y); x.bezierCurveTo(x0 + l * .3, y + 8 * (rnd(i + 200) - .5), x0 + l * .7, y + 8 * (rnd(i + 240) - .5), x0 + l, y); x.stroke(); }
+  for (let i = 0; i < 2; i++) { const px = 150 + 700 * rnd(i + 300), py = 30 + 70 * rnd(i + 310); for (const [r, a] of [[16, .2], [10, .35], [5, .6]]) { x.fillStyle = `rgba(40,24,12,${a})`; x.beginPath(); x.ellipse(px, py, r * 1.7, r, 0, 0, TAU); x.fill(); } }
+  x.fillStyle = '#2a2420'; for (const px of [22, 1002]) for (const py of [34, 94]) { x.beginPath(); x.ellipse(px, py, 4, 7, 0, 0, TAU); x.fill(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 function drum(col, label) {
   const g = group('barrel'), m = mat(col, { metalness: .35, roughness: .5 }), d = mat('#2b3640', { metalness: .5, roughness: .45 }), { r, h } = DRUM;
   add(g, 'barrel', cyl(r, r, h, 32), m, 0, h / 2);
@@ -100,7 +107,7 @@ async function climb(ctx, W, P, sc) {
   const put = (g, x, y, z) => { g.position.copy(W.at(x, y, z)); g.rotation.y = -W.yaw; return g; }, wall = group('barrels');       // the reserve: a wall of barrels behind, and the stack that is climbed
   for (let row = 0; row < 2; row++) for (let i = -4; i <= 4; i++) wall.add(put(drum(cols[(row * 5 + i + 9) % 3], (row + i) % 2 ? null : label), X + .95, row * h, .1 + i * (2 * r + .03)));
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
-  { const y = .07, wd = ['#a87c4a', '#98703f', '#b58a56'].map(c => mat(c, { roughness: .92 })), dk = mat('#6d4c2a', { roughness: .95 }), yd = group('yard boards');      // boards laid over the mud up to the stack, an empty barrel on its side, a pallet with spare lids: the near half of the yard is not bare
+  { const y = .07, wd = [0, 1, 2].map(k => mat(['#6b5139', '#5c4530', '#775b40'][k], { map: grain(k), roughness: .95 })), dk = mat('#3f2d1c', { roughness: .95 }), yd = group('yard boards');      // boards laid over the mud up to the stack, an empty barrel on its side, a pallet with spare lids: the near half of the yard is not bare
     for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) { const L = 2.3, o = [0, -.7, -.25][i % 3]; const m = add(yd, 'board', box(L - .03, .035, .235), wd[(i * 2 + k) % 3], .72 - L / 2 - k * L + (k ? o : o / 2), y + .012 * ((i + k) % 2), -.72 + i * .25); m.rotation.y = .012 * Math.sin(i * 5 + k * 3); }
     for (let k = 0; k < 7; k++) add(yd, 'board', box(.1, .06, 1.6), dk, .4 - k * 1.05, y - .045, -.09);
     const lying = drum(cols[1], label); lying.rotation.set(Math.PI / 2, 0, 0); const lb = group('lying barrel'); lb.add(lying); lb.position.set(-1.35, r - .02, .86); lb.rotation.y = .5; yd.add(lb);
