@@ -1,6 +1,6 @@
 {
  "mode": "counter",
- "stagecheck_pass": false,
+ "stagecheck_pass": true,
  "module_sha": "4b1481053b354484",
  "fixture": "hand-test ready",
  "grips": [
@@ -14,7 +14,7 @@
   {
    "file": "sz/ours/models/proof/cash_register/hands/counter/g01_t4.90.jpg",
    "t": 4.9,
-   "prop": "register drawer",
+   "prop": "drawer pull",
    "moment": "grip",
    "hands": "hero R"
   }

@@ -20,7 +20,7 @@ chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.rando
 
 def thick(q, a=0.0):
     """half the thickness at a radius: a swelling round the hole, steps outwards, a blunt rim"""
-    t = .150 - .085 * max(0, min(1, (q - .16) / .74)) ** .8
+    t = .112 - .057 * max(0, min(1, (q - .16) / .74)) ** .8
     v = Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 2))
     for k, ring in enumerate((.36, .55, .73)):    # the cut steps, worn round: cut by hand, so no true circles, deep here and gone there
         ring += .030 * noise.noise(v * 1.1 + Vector((k * 5, 1, 3))) + .010 * noise.noise(v * 4 + Vector((k * 3, 7, 1)))

@@ -1,0 +1,5 @@
+stagecheck: 1 figures, 3 objects, 72 frames at 10 fps ...
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+FAIL hand-in-surface    1.3 s  hero R: the palm sinks into toaster bakelite (its centre 2 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface) (1.30–3.00 s)
+FAIL hand-in-surface    4.3 s  hero R: the palm sinks into toaster bakelite (its centre 1 cm over its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface) (4.30–5.70 s)
+STAGECHECK: FAIL (hand-in-surface 2)

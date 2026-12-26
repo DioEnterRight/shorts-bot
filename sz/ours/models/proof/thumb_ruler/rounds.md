@@ -30,3 +30,6 @@ A long yellow rule with brass ends and a brass rider; the engraved scales; the r
 
 ## After the rough or mid (26 December)
 The judge refused it: the brass flashed white where the walk passed behind the rule, against the sun; the slide left the picture twice. The walk now stays on the sun's side and wider, the brass is duller.
+
+## r4
+- defects: drawn before the real width and thickness were known (30 mm, 4.6 mm): the next round counts.

@@ -35,7 +35,9 @@ export async function build(ctx) {
     return { T: LEGS[i], hand, back, name: m && m.name && !m.name.startsWith(g.part) ? m.name : g.part, k: t => { const u = ss(seg(t, LEGS[i].on + .1, LEGS[i].done - .1)); return order.length > 1 ? to * u : i ? to * (1 - u) : to * u; }, set: v => move.set(v) }; });
   const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(small ? .06 : .14, 0, .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
   const cam = small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
-  return { dur: L.DUR, camAt: () => [...W(cam[0], cam[1], cam[2]).toArray(), ...W(cam[3], cam[4], cam[5]).toArray(), cam[6]], cuts: [], noDof: [], model: K,
+  // a crank is seen from the front corner, so that its handle's end stands out of the fist; the drawer from the side
+  const cam0 = !small && order.length > 1 && order[0].kind === 'bar' ? [1.55, 1.66, -1.15, .22, 1.18, .12, 46] : cam, camAt = t => { const u = ss(seg(t, 2.9, 4.1)), q = cam.map((v, i) => cam0[i] + (v - cam0[i]) * u), bow = cam0 === cam ? 0 : .55 * Math.sin(Math.PI * u); return [...W(q[0] + bow, q[1], q[2]).toArray(), ...W(q[3], q[4], q[5]).toArray(), q[6]]; };
+  return { dur: L.DUR, camAt, cuts: [], noDof: [], model: K,
     railGrips: legs.map(q => ({ who, hand: 'R', part: q.name, t0: q.T.on, t1: q.T.done })), staging: { establish: 1.5 },
     update(ts, t) { place(ctx, this.camAt(ts)); ctx.setFocus && ctx.setFocus(2.2, { max: 0 });
       if (order.length > 1) legs.forEach(q => q.set(q.k(t))); else legs[t < LEGS[1].go ? 0 : 1].set(legs[t < LEGS[1].go ? 0 : 1].k(t));

@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": false,
+ "module_sha": "99119467a859088b",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/wallet_card/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "cover",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/wallet_card/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "cover",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

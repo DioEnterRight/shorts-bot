@@ -20,3 +20,6 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r1
 - defects: the handset's cord starts inside the handset and runs through the cover's back; the base plate looks like striped wood; the first and third view cut the handset off; width and depth targets were my own guess without the cord.
+
+## r2
+- defects: seen at full size: a saw-tooth shadow where the fluted caps meet the cups, the cups' outline is cut in corners; the check counted the handset's own cord as a wall (declared as its seal). Else good.

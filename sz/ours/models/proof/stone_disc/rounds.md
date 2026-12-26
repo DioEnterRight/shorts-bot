@@ -26,3 +26,6 @@ A big pale disc with a hole and a pole through it; the step rings, tool pits, bl
 
 ## r3
 - defects: none that stops it: the steps run unevenly and fade in places, stains and green in the hollows; the pores are small and even.
+
+## r4
+- defects: drawn before it was made thinner after the real ones: the next round counts.

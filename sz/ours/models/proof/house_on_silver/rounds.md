@@ -30,3 +30,6 @@ A small gabled house on a bright oval-cornered tray; shingles, windows with bars
 
 ## After the rough or mid (26 December)
 The judge refused it: a white-gold glare on the tray before the house at the start and the end. The tray is duller silver, the walk starts and ends on the sun's side.
+
+## r4
+- defects: seen at full size: none that stops it; the tray reads as brushed silver without glare.

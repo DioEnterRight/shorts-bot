@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": false,
+ "module_sha": "74d0081678f0c50d",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/thumb_ruler/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "thumb slide",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/thumb_ruler/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "thumb slide",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

@@ -1,73 +1,76 @@
 {
  "id": "cash_register",
  "module_sha": "4b1481053b354484",
- "hands_sha": "none",
+ "hands_sha": "c503841b7cefe5db",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "model-rule:hands",
-   "what": "fixture modes that pass stagecheck with grip crops: []",
-   "where": "proof/cash_register",
-   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+   "kind": "hands:gap",
+   "what": "grip counter-g00: a gap between the hand and the prop",
+   "where": "2.1 s register crank (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
   },
   {
    "kind": "judge",
-   "what": "The hands row is missing grip proof.",
-   "where": "proof/cash_register",
-   "fix": "Make the 'hands' row pass (sz/ours/models/MODELS.md), using the crank-turn and key-press fixtures above."
+   "what": "The hero R hand is not on the crank",
+   "where": "counter grip g00, t=2.10, register crank",
+   "fix": "Retarget the grip to the crank handle knob so the palm rests on the handle, and route the arm clear of the keys. Then re-render the grip crop."
   },
   {
    "kind": "judge:blocking",
-   "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
-   "where": "proof",
-   "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+   "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
+   "where": "2.10",
+   "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
   }
  ],
  "answer": {
-  "film_sha": "4b1481053b354484",
-  "sight": "4854",
+  "film_sha": "4b1481053b354484+c503841b7cefe5db",
+  "sight": "5022",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes, it reads as a smooth brass amount-key register with a rising tablet window, US, about 1905-1915. The sloped key deck has one key per amount (1¢ to $5). The tablet window shows $0.25. There is a side crank, a drawer under the body, a key lock, an embossed rosette and smooth panelled brass sides. I see no steam, electric or other-region feature. Two small points are notes only. The wooden plinth with a drawer knob is a stylised drawer base. The window box shows glazing on one side and an open frame on the other.",
-   "2": "I found no floating part, no pass-through and no hole. The one see-through area is the tablet window. In t5.00 the back and side frame is open and the wall shows through it. Its edges are clean, and the tablets sit inside the frame and are readable. That is a real open part of the design, so it is OK. The t4.00 close-up shows no seam, tear or unfinished face. The notch in the side-panel outline at the upper left is a deliberate design line.",
-   "3": "The size is plausible. Ours is 46 x 61 x 43 cm, or 54 cm over the crank. The sources give 50-52 cm high and 41-46 cm deep. That is about 15% taller than the sources, and it is a hero prop, so the extra height is fine. No figure stands beside it, so I could not judge it against a person.",
-   "4": "Yes. The brass has a brushed PBR finish, the edges are bevelled and catch the light, and the keys, crank and rosette are readable. It is not a stack of raw primitives. It is a little more realistic than the flat-shaded look_pack frames, but it fits the 3D props there, such as the train in film_02.",
-   "5": "Ours looks at least as well made as the PACK vault_door. The bevels, materials, key detail and crank are better. I see nothing clearly worse."
+   "1": "Yes. It reads as a US amount-key brass register of about 1905-1915. It has a sloped keyboard of 20 round-capped amount keys, a pop-up tablet window showing $0.25, a side crank, a rosette plate, a key lock, a wooden base with a drawer, and a brass finish with beaded edges. I see no feature from another type, era or region. The key faces use $ and ¢ values, which suits a US register.",
+   "2": "No part floats and I see no hole or seam. The tablet box is open at the back and its glass is visible on the side. The background shows through it with clean frame edges, as on a real register, so I count that as a real open part and it is fine. The drawer is a clean open void.",
+   "3": "The size is right. It is about 54 cm over the crank, in line with the source figures of 50-52 cm. Beside the figure it reads as a counter-top machine.",
+   "4": "Yes. It has clean PBR brass, bevelled edges that catch the light, readable shapes and a brushed finish. It is not a stack of raw primitives, and it fits the look_pack's world.",
+   "5": "Ours looks at least as well made as the PACK vault door. The bevels, the keys with their stems and printed labels, the engraved panels and the wood base all hold up. Nothing is clearly worse. The drawer interior and the tablet window interior are plain, which I note as taste only."
   },
-  "hands": {},
+  "hands": {
+   "counter-g00": "gap",
+   "counter-g01": "ok"
+  },
   "findings": [
    {
     "severity": "blocking",
-    "time": "proof",
-    "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
-    "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+    "time": "2.10",
+    "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
+    "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
    },
    {
     "severity": "note",
-    "time": "t2.00",
-    "what": "The wooden plinth with a drawer knob is a stylised drawer base. The window box has a glass pane on one side and an open frame on the other.",
-    "fix": "None needed. The facts do not source this."
+    "time": "4.90",
+    "what": "On the drawer pull (counter-g01) the mitt rests on the drawer front, and the drawer's wood end edge overlaps the mitt tip. This is the known box-edge fist notch (SZ3J). It reads as fingers over the front edge.",
+    "fix": "None required."
    },
    {
     "severity": "note",
-    "time": "t0.00",
-    "what": "The key layout is a 5 x 4 grid of mixed amounts. The facts mark the key values as [A].",
-    "fix": "None needed."
+    "time": "0-5",
+    "what": "The drawer pull knob, the key values and the note designs are marked [A] (assumed) in the facts. The tablet window interior is plain.",
+    "fix": "None required."
    }
   ],
   "fixes": [
    {
-    "what": "The hands row is missing grip proof.",
-    "where": "proof/cash_register",
-    "fix": "Make the 'hands' row pass (sz/ours/models/MODELS.md), using the crank-turn and key-press fixtures above."
+    "what": "The hero R hand is not on the crank",
+    "where": "counter grip g00, t=2.10, register crank",
+    "fix": "Retarget the grip to the crank handle knob so the palm rests on the handle, and route the arm clear of the keys. Then re-render the grip crop."
    },
    {
     "kind": "judge:blocking",
-    "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
-    "where": "proof",
-    "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+    "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
+    "where": "2.10",
+    "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
    }
   ]
  },
@@ -78,5 +81,5 @@
   "t5.00.jpg",
   "side_by_side.jpg"
  ],
- "grips": 0
+ "grips": 2
 }

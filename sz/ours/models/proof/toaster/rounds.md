@@ -31,3 +31,6 @@ A rounded chrome loaf on a black foot, two black end caps, a round lever knob; t
 
 ## r4
 - defects: none that stops it.
+
+## r5
+- defects: seen at full size: the broad light band on the shoulder still burns out in the view from above (chrome a little duller now); faint stripes along the rounded shoulder. No more waves beside the pressed lines, the top has a real edge.

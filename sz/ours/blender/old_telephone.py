@@ -79,9 +79,9 @@ for s, nm in ((1, "mouth"), (-1, "ear")):
     k = 1.06 if s > 0 else 1
     at = (s * .0960, .1350, ZC)
     with S.part(longest=.012):
-        S.lathe([(0, .0215), (.0100, .0205), (.0190, .0150), (.0245, .0060), (.0268 * k, -.0060), (.0272 * k, -.0095), (0, -.0095)], at, HS, "bakelite", "Y", 48, rot=r)
-    P.shell([[(at[0] + (q * k * (1 - (.018 if i % 2 else 0)) * math.cos(math.pi * i / 36)) * math.cos(s * 14 * RAD) - y * math.sin(s * 14 * RAD), at[1] + (q * k * (1 - (.018 if i % 2 else 0)) * math.cos(math.pi * i / 36)) * math.sin(s * 14 * RAD) + y * math.cos(s * 14 * RAD), at[2] + q * k * (1 - (.018 if i % 2 else 0)) * math.sin(math.pi * i / 36)) for i in range(72)]
-             for q, y in ((.0262, -.0098), (.0290, -.0102), (.0296, -.0125), (.0292, -.0195), (.0270, -.0225), (.0225, -.0230), (.0185, -.0205), (.0080, -.0190))], HS, "bakelite")      # the screwed cap, dished to the ear
+        S.lathe([(.0268 * k * math.sin(q * RAD), -.0060 + .0275 * math.cos(q * RAD)) for q in range(0, 91, 6)] + [(.0272 * k, -.0095), (0, -.0095)], at, HS, "bakelite", "Y", 48, rot=r)
+    P.shell([[(at[0] + (q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.cos(math.pi * i / 36)) * math.cos(s * 14 * RAD) - y * math.sin(s * 14 * RAD), at[1] + (q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.cos(math.pi * i / 36)) * math.sin(s * 14 * RAD) + y * math.cos(s * 14 * RAD), at[2] + q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.sin(math.pi * i / 36)) for i in range(72)]
+             for q, y in ((.0262, -.0098), (.0286, -.0100), (.0294, -.0108), (.0296, -.0125), (.0296, -.0190), (.0290, -.0208), (.0270, -.0225), (.0225, -.0230), (.0185, -.0205), (.0080, -.0190))], HS, "bakelite")      # the screwed cap, dished to the ear
     c, sn = math.cos(s * 14 * RAD), math.sin(s * 14 * RAD)
     for rr, m in ((0, 1), (.0062, 6), (.0118, 12)):      # the sound holes
         for i in range(m):
