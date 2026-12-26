@@ -18,6 +18,8 @@ const rings = () => painted(512, 320, (c, w, h, R) => { c.fillStyle = '#8c7456';
   for (let i = 0; i < 9; i++) { const a = R() * 6.3; c.strokeStyle = 'rgba(36,24,14,.75)'; c.lineWidth = 2 + R() * 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * (80 + R() * 220), cy + Math.sin(a) * (60 + R() * 160)); c.stroke(); } used(c, w, h, R, { stains: 20, stain: '60,44,28', a: .2, scratches: 60 }); }, { seed: 4 });
 const coir = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#6e4a2c'; c.fillRect(0, 0, w, h); for (let k = -8; k < 16; k++) { c.strokeStyle = 'rgba(44,28,14,.8)'; c.lineWidth = 8; c.beginPath(); c.moveTo(k * 32, 0); c.lineTo(k * 32 + 256, 256); c.stroke(); c.strokeStyle = 'rgba(176,134,86,.55)'; c.lineWidth = 5; c.beginPath(); c.moveTo(k * 32 + 13, 0); c.lineTo(k * 32 + 269, 256); c.stroke(); }
   for (let i = 0; i < 2600; i++) { c.fillStyle = `rgba(${R() < .5 ? '30,20,10' : '204,166,116'},${.2 + R() * .5})`; c.fillRect(R() * w, R() * h, 2, 2 + R() * 7); } }, { repeat: [24, 24], seed: 6 });
+// the sea patch runs out softly at its edges
+const soft = () => painted(256, 256, (c, w, h) => { c.fillStyle = '#000000'; c.fillRect(0, 0, w, h); const g = c.createRadialGradient(w / 2, h / 2, w * .30, w / 2, h / 2, w * .5); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#000000'); c.fillStyle = g; c.fillRect(0, 0, w, h); }, { data: true });
 const ripples = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { const x = R() * w, y = R() * h, r = 10 + R() * 46, up = R() < .5; for (const dx of [0, w, -w]) for (const dy of [0, h, -h]) { c.save(); c.translate(x + dx, y + dy); c.scale(2.2, 1); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, up ? 'rgba(255,255,255,.22)' : 'rgba(0,0,0,.22)'); g.addColorStop(1, 'rgba(128,128,128,0)'); c.fillStyle = g; c.fillRect(-r, -r, 2 * r, 2 * r); c.restore(); } } }, { repeat: [5, 8], data: true, seed: 8 });
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
@@ -26,7 +28,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const mats = { timber: timber('#8f7a5e', 21), stem: timber('#80684c', 33), paddlewood: timber('#77603f', 45), endgrain: own(S.pine_raw, { normalMap: null, emissive: '#3a2a18', emissiveIntensity: .35, age: { uAgK: [.3, 0, 0, 1] } }, rings()), coir: new THREE.MeshStandardMaterial({ map: coir(), bumpMap: coir(), bumpScale: 2.5, roughness: .96, envMapIntensity: .5 }) };
   let box = null, sea = null, node_ = null;
   const water = v => { if (sea) { box.remove(sea); sea.geometry.dispose(); sea = null; } if (!(v > 0)) return; const bump = ripples(); bump.offset.set(v * .07, v * .11);
-    sea = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshPhysicalMaterial({ color: '#2e5c5a', roughness: .16, metalness: 0, clearcoat: .6, clearcoatRoughness: .2, transparent: true, opacity: .95, bumpMap: bump, bumpScale: 5, envMapIntensity: .9, depthWrite: false })); sea.rotation.x = -Math.PI / 2; sea.position.y = .118; sea.name = 'sea'; sea.receiveShadow = true; sea.renderOrder = 2; box.add(sea); };
+    sea = new THREE.Mesh(new THREE.PlaneGeometry(13, 19), new THREE.MeshPhysicalMaterial({ alphaMap: soft(), color: '#2e5c5a', roughness: .16, metalness: 0, clearcoat: .6, clearcoatRoughness: .2, transparent: true, opacity: .95, bumpMap: bump, bumpScale: 5, envMapIntensity: .9, depthWrite: false })); sea.rotation.x = -Math.PI / 2; sea.position.y = .118; sea.name = 'sea'; sea.receiveShadow = true; sea.renderOrder = 2; box.add(sea); };
   const K = thing('log raft', { MESH, mats, parent, scale, state: { loose: 0, paddle: true, water: 0 }, plain: 'logs and rope: no rooms', moves: [],
     after: (st, node, home) => { if (!box) return; const off = st.loose ? 1 : 0; node_ = node;
       node['port log'].position.set(home['port log'].x - .46 * off, home['port log'].y - .045 * off, home['port log'].z);
@@ -41,6 +43,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const rest = { loose: 0, paddle: true, water: 0 };
   return stage(ctx, K, { kind: 'yard', views: [
-    { pos: [-5.4, 3.6, 7.6], look: [0, .10, .1], fov: 44, set: rest }, { pos: [-3.0, 2.2, -6.4], look: [0, .10, -1.6], fov: 42, set: rest },
+    { pos: [-5.7, 3.9, 8.1], look: [0, .10, .1], fov: 45, set: rest }, { pos: [-3.3, 2.5, -7.2], look: [0, .10, -1.3], fov: 45, set: rest },
     { pos: [-4.6, 3.8, 3.0], look: [-.25, .10, -.4], fov: 46, set: { ...rest, loose: 1 } }, { pos: [4.6, 3.2, 8.2], look: [0, .12, .2], fov: 44, set: { ...rest, water: 1 } }] });
 }
