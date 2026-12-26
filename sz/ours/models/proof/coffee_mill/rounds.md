@@ -42,3 +42,6 @@ The lid's underside is one broad dome with a few odd streaks. The red is flat an
 
 ## r2
 - defects: none new: the lid is a smooth spun dome with fine marks. Left: the red is a little streaky in full sun, the medallion is small.
+
+## r3
+- defects: none new. Left: pale rubbed paint along the pedestal's flank looks a little like brushed paint.

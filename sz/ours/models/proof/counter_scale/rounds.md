@@ -40,3 +40,6 @@ The enamel is very clean and reads a little like cream plastic; the chips are sm
 
 ## r2
 - defects: none new: every price stands clear of its neighbour. Left: the pan's inner wall reflects in facets close up; the works are seen only through the low rear door.
+
+## r3
+- defects: none new: chart, rear door with the works, pan and feet seen from four sides. Left: the pan's brushed inner wall.

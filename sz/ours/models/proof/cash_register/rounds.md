@@ -27,3 +27,6 @@ The lid carries the amount window and is screwed down: only the lock in it turns
 
 ## r2
 - defects: none new: shut in the first picture, the box is the one in the entry (54 x 61 x 46 cm). Left: the dollar sign's tablet is half in the shade.
+
+## r3
+- defects: none new, also from behind and close on the cheek: the back panel, the amount readable from both sides, the scooped trim line whole. Left: the cheeks are large plain brass.
