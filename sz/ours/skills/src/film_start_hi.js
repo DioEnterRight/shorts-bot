@@ -23,16 +23,16 @@ export async function build(ctx) {
   // ── the people ──
   const seller = R6.make(ctx, CAST_IN.chaiwala), buyer = R6.make(ctx, CAST_IN.kurta);
   const E = (def, name, t, seed) => R6.expr({ ...exOf(def, name, R6.EX), blink: R6.blink(t, seed) });
-  const S0 = at(1.5, 0, -.55), B0 = at(1.0, 0, .75);                      // where they stand, apart from each other
+  const S0 = at(1.5, 0, -.5), B0 = at(1.15, 0, .52);                      // where they stand: apart from each other, both whole in the picture (the edges are asked for)
   // ── the camera ── keys at word times, one slow move, never standing still
-  const a = at(-2.5, 1.55, .25), b = at(-1.55, 1.5, .1), look = at(1.3, 1.15, .05);
-  const cam = spline([[0, a.x, a.y, a.z, look.x, look.y, look.z, 50], [L.DUR, b.x, b.y, b.z, look.x, look.y, look.z, 46]], true), camAt = t => cam(t);
+  const a = at(-3.0, 1.55, .3), b = at(-2.3, 1.5, .12), look = at(1.3, 1.12, .02);
+  const cam = spline([[0, a.x, a.y, a.z, look.x, look.y, look.z, 48], [L.DUR, b.x, b.y, b.z, look.x, look.y, look.z, 47]], true), camAt = t => cam(t);
   const FT = focusTrack([[0, S0.clone().add(new THREE.Vector3(0, 1.4, 0))]]);
   const face = (from, to) => Math.atan2(to.z - from.z, to.x - from.x);
   let H = null, F = null;
   const pose = t => {
     const eye = camAt(t), turn = ss(seg(t, L.DUR * .45, L.DUR * .7));
-    H = A.over(R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), A.wave(t, { side: 'R', hz: 1.8, k: 1 - turn }));
+    H = A.over(R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), A.wave(t, { side: 'L', hz: 1.8, k: 1 - turn }));
     F = R6.stand(buyer.G, B0.toArray(), face(B0, S0) + .9 * turn, t, { seed: 5 });
     seller.draw({ ...H, E: E(CAST_IN.chaiwala, 'smile', t, 3), lookAt: B0.clone().add(new THREE.Vector3(0, 1.5, 0)).toArray() }, { t });
     buyer.draw({ ...F, E: E(CAST_IN.kurta, turn > .5 ? 'surprise' : 'smile', t, 7), lookAt: turn > .5 ? eye.slice(0, 3) : S0.clone().add(new THREE.Vector3(0, 1.5, 0)).toArray() }, { t });
