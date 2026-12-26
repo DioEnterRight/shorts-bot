@@ -8477,7 +8477,7 @@
    "type": "brown medicine bottle: cough syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_cough_syrup.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.061,
     0.15,
@@ -8509,7 +8509,7 @@
    "type": "brown medicine bottle: tonic",
    "copy_for": "sz/ours/lib/hi/props/ward_tonic.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.061,
     0.15,
@@ -8541,7 +8541,7 @@
    "type": "brown medicine bottle: antacid gel",
    "copy_for": "sz/ours/lib/hi/props/ward_antacid_gel.js",
    "grips": [],
-   "poly": 1100,
+   "poly": 1308,
    "size_m": [
     0.053,
     0.122,
@@ -8573,7 +8573,7 @@
    "type": "brown medicine bottle: paracetamol syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
    "grips": [],
-   "poly": 1100,
+   "poly": 1308,
    "size_m": [
     0.053,
     0.122,
@@ -8605,7 +8605,7 @@
    "type": "brown medicine bottle: linctus",
    "copy_for": "sz/ours/lib/hi/props/ward_linctus.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.057,
     0.136,
@@ -8637,7 +8637,7 @@
    "type": "brown medicine bottle: iodine",
    "copy_for": "sz/ours/lib/hi/props/ward_iodine.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.049,
     0.105,
@@ -8669,7 +8669,7 @@
    "type": "brown medicine bottle: spirit",
    "copy_for": "sz/ours/lib/hi/props/ward_spirit.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.045,
     0.095,
@@ -8701,7 +8701,7 @@
    "type": "brown medicine bottle: zinc syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.045,
     0.1,
