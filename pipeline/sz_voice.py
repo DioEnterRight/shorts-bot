@@ -245,7 +245,7 @@ def speak_edge(lines: list[str], s: dict, lang: str, ear=None) -> list:
     for i, t in enumerate(lines):
         if i:
             time.sleep(1.2)     # spacing requests avoids Microsoft's throttling
-        raw, marks = kit.edge_line(t, s["voice"], s.get("rate", "+0%"), 6)
+        raw, marks = kit.edge_line(t, s["voice"], s.get("rate", "+0%"), 6, s.get("pitch", "+0Hz"))
         x = to_sr(raw, kit.SR)
         a0, b0 = span(x)
         if b0 - a0 < .2 * SR:

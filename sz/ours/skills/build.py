@@ -189,17 +189,20 @@ def brains(s: Skill) -> None:
     have = dict(PACKET.findall((KIT / "brains" / who / "SKILL.md").read_text(encoding="utf-8")))
     own = dict(PACKET.findall((SRC / "packets.md").read_text(encoding="utf-8")))
     use = {k: have[k] for k in ("sz_script", "sz_film", *(("sz_templates",) if s.who == "free" else ())) if k in have}
+    craft = dict(PACKET.findall((SRC / "craft.md").read_text(encoding="utf-8")))
+    use |= {f"sz_craft_{k}": craft[f"{s.who}_{k}"] for k in ("script", "camera", "film")}
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
     if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels
         use["sz_script"] += "\n" + own["hindi"].strip()
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
-    d["step_script"] = d["step_script"].strip() + "\n" + own["script_again"].strip()
+    d["step_script"] = "\n".join((d["step_script"].strip(), craft["judge_script"].strip(), own["script_again"].strip()))
+    d["step_camera"] = d["step_camera"].strip() + "\n" + craft["judge_camera"].strip()
     assert "thumbnail and UPLOAD.md ready" in d["step_final"]
     d["step_final"] = d["step_final"].replace("thumbnail and UPLOAD.md ready", "title and thumbnail come later and are not asked here")
     for k in ("step_rough", "step_mid", "step_final"):
-        d[k] = d[k].strip() + "\n" + own["film_faults"].strip()
+        d[k] = "\n".join((d[k].strip(), craft["judge_film"].strip(), own["film_faults"].strip()))
     s.text("studio/brain/director/RULES.md", clean("# Rules of the judge\n\n" + fmt(d)) + "\n")
 
 
@@ -212,6 +215,11 @@ def library(s: Skill) -> None:
         s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
     for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
         s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
+    story = s.studio / "org/pack/plugin/skills/org-story/references/script.md"
+    t = story.read_text(encoding="utf-8")
+    near = "A lighthouse keeper switched off his own light on the stormiest night of the year."      # too near to a film that somebody else has made
+    assert t.count(near) == 1, "the pack's story guide has changed: look at its first example again"
+    story.write_text(t.replace(near, "A baker leaves his shop door wide open every single night."), encoding="utf-8", newline="\n")
     s.put(PACK / "LICENSE.txt", "LICENSE.txt")
     s.put(PACK / "CREDITS.txt", "CREDITS.txt")
     # ours: the helpers of the engine and this language's things only

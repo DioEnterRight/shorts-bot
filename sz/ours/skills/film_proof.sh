@@ -13,7 +13,7 @@ p.write_text(s.replace(a, 'must("node", "../ours/gpu/render_gpu.mjs", page(ep), 
 PY
 export CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 BASH_DEFAULT_TIMEOUT_MS=7000000 BASH_MAX_TIMEOUT_MS=14000000
 claude -p "Read $SKILL/SKILL.md and follow it to the end. The setup is done: you stand in the studio folder. I am the buyer; my answers in advance.
-Topic: my own made-up story: a lighthouse keeper's lost umbrella keeps coming back with the tide. Language English. Style: surprise me. Mood: funny, sly. Voice: the one you suggest. Pin nothing on me that I did not say.
+Topic: my own made-up story: a clock maker stops his own big clock every day at noon, and nobody in the small town knows why. Language English. Style: surprise me. Mood: funny, sly. Voice: the one you suggest. Pin nothing on me that I did not say.
 When you would show me the script, the look picture or the final and its judge has passed it, my answer is: \"yes, go on\". I cannot listen to anything here.
 This machine has no graphics card, so everything is drawn small and slowly: run every command in the foreground and wait, a draw can take two hours. Build with what the library has wherever you can.
 Go on until the package step is done. Use only this skill. Say little. At the end write PROOF_NOTES.md: every place where the skill was unclear, wrong or slow, one line each." \

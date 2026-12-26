@@ -246,10 +246,10 @@ def align_words(words, marks, dur):
     return [(float(a), float(b)) for a, b in times]
 
 
-async def _edge_stream(text, voice, rate):
+async def _edge_stream(text, voice, rate, pitch="+0Hz"):
     import edge_tts
 
-    com = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    com = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch, boundary="WordBoundary")
     audio, marks = bytearray(), []
     async for ch in com.stream():
         if ch["type"] == "audio":
@@ -268,13 +268,13 @@ def _decode_mp3(data):
     return np.frombuffer(out.stdout, dtype=np.float32).copy()
 
 
-def edge_line(text, voice, rate, retries):
+def edge_line(text, voice, rate, retries, pitch="+0Hz"):
     """One spoken line -> (samples at SR, marks). "No audio was received" is Microsoft throttling: back off longer
     each try (3, 6, 12, 20, 30 s...), then raises."""
     waits = [3, 6, 12, 20, 30, 40]
     for attempt in range(1, retries + 1):
         try:
-            data, marks = asyncio.run(_edge_stream(text, voice, rate))
+            data, marks = asyncio.run(_edge_stream(text, voice, rate, pitch))
             return _decode_mp3(data), marks
         except Exception as e:
             if attempt == retries:

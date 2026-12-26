@@ -3,7 +3,7 @@
 `org/ws/episodes/<video>/lines.json`
 ```json
 {"lang": "<!-- LANGCODE -->", "niche": "trick", "mood": ["curious", "sly"], "key_word": 4,
- "lines": [{"id": "l1", "text": "...", "shows": ["old_lock", "shopkeeper"], "place": "amb_market"}],
+ "lines": [{"id": "l1", "text": "...", "shows": ["old_lock", "shopkeeper"], "place": "amb_market", "feel": "plain"}],
  "plant": {"line": "l3", "object": "letter"}, "twist": "l9", "payoff": {"line": "l12", "object": "letter"},
  "pauses": {"l9": 0.3}, "cast": ["shopkeeper", "buyer"], "facts": ["..."], "sources": ["name, address", "name, address"], "models": [],
  "models_needed": [{"what": "the old lock", "kind": "padlock", "traction": "none", "year": 1920, "region": "India", "module": "build"}]}
@@ -15,6 +15,8 @@
 - An option of the brief that this story has no person or thing for: `python studio.py swap <video> <option>` (the prop may be the story's own main object). Never add a second story to please an option.
 - A true story: `python studio.py source <video> <address>` for two pages, read what it keeps, and take every fact from there. The judge gets the same text.
 - `key_word`: the number of the hook's most important word, counted from 0; the music's first hit falls on it. `pauses`: extra seconds of silence before a line.
+- `feel` on a line: how it is said: plain, fool, calm, danger, turn, count, wonder, sad, glad, last. Most lines are plain (left out = plain).
+- `opens` on a line that explains an inside or how a thing works: the name of the thing the picture opens there ("opens": "money box"). Most films have none, some one or two.
 - `place`: only for the background sound: amb_street amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.
 - A jump in time or place costs one of the film's two hard cuts. Plan them while writing: never more than two jumps in a story.
 - `shows`: English names of what proves the line on screen. `plant` and `payoff` name the same object, and it is in the `shows` of the plant's line.

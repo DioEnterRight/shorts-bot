@@ -200,7 +200,7 @@ jobs:
           - skill: org-free-hindi
             buyer: "Topic: my own made-up story: a chai seller finds a lost watch and the watch brings him customers. Language Hindi. Style: object_road. Mood: playful, warm-hearted (pick from the list)."
           - skill: org-free-english
-            buyer: "Topic: my own made-up story: a lighthouse keeper's lost umbrella keeps coming back with the tide. Language English. Style: surprise me. Mood: curious, playful."
+            buyer: "Topic: my own made-up story: a clock maker stops his own big clock every day at noon, and nobody in the small town knows why. Language English. Style: surprise me. Mood: curious, playful."
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

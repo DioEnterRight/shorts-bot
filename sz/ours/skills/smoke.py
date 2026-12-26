@@ -48,6 +48,20 @@ def tells_repair(ep):
         return f"told the repair of: {', '.join(c['check'] for c in bad)}"
 
 
+def opens_and_closes(ep):
+    """The x-ray band on a box with a glowing ball in it, three pictures: closed, open, closed. Measured: the middle one differs a lot, the last one is the first again."""
+    import numpy as np
+    from PIL import Image
+
+    d = S.qc(ep) / "inside"
+    S.must("node", "tools/render.mjs", S.page(ep), "--q", "m=props/test_open&s=1", "--stills", "1.0,2.0,3.0", "--dir", d.relative_to(S.WS).as_posix())
+    a, b, c = (np.asarray(Image.open(p).convert("RGB"), dtype=float) for p in sorted(d.glob("t*.jpg"))[:3])
+    opened, closed = np.abs(a - b).max(axis=2) > 40, np.abs(a - c).max(axis=2) > 40
+    warm = ((b[..., 0] > b[..., 2] + 60) & opened).mean()
+    assert opened.mean() > .004 and warm > .0003 and closed.mean() < opened.mean() / 20, f"changed {opened.mean():.4f}, glowing {warm:.5f}, not closed again {closed.mean():.4f}"
+    return f"changed {opened.mean():.1%} of the picture, {warm:.2%} glow inside, closed again"
+
+
 def small(ep, q, t0, t1, out):      # the same program, a small picture and four of the seconds
     out.parent.mkdir(parents=True, exist_ok=True)
     S.must("node", "../ours/gpu/render_gpu.mjs", S.page(ep), "--fps", "6", "--q", "s=.2", "--t0", f"{t0:.3f}", "--t1", f"{t1:.3f}", "--out", out.relative_to(S.WS).as_posix())
@@ -106,6 +120,10 @@ def main() -> int:
                    " new THREE.MeshStandardMaterial({ color: '#9a6a3a' })); m.castShadow = true; g.add(m); return g; }\n"
                    "export async function demo(ctx) { ctx.scene.add(build()); return { dur: 4, camAt: () => [1.2, .9, 1.4, 0, .15, 0, 40] , update() {} }; }\n", encoding="utf-8")
     step("a new thing: its pictures", lambda: S.c_thing(Namespace(video=NAME, do="shoot", module="props/test_box.js")))
+    (ep / "props" / "test_open.js").write_text("import * as THREE from 'three';\nimport * as XRAY from '../kit/xray.js';\nimport { build as box } from './test_box.js';\n"
+        "export async function demo(ctx) { const g = box(); ctx.scene.add(g); g.updateMatrixWorld(true); const X = XRAY.build(ctx); X.shell(g); X.solid(new THREE.SphereGeometry(.07, 24, 16), { pos: [0, .15, 0] });\n"
+        "  return { dur: 4, camAt: () => [.5, .55, 1.3, 0, .15, 0, 34], update(t) { X.set({ x: 0, hw: .16, k: t > 1.5 && t < 2.5 ? 1 : 0, gate: 0 }); } }; }\n", encoding="utf-8")
+    step("see inside: outside, open, closed again", lambda: opens_and_closes(ep))
     print("\nSMOKE " + json.dumps({"skill": S.CFG["skill"], "steps": len(DONE), "failed": [n for n, s, _ in DONE if s != "ok"]}))
     return int(any(s != "ok" for _, s, _ in DONE))
 

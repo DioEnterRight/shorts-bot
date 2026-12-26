@@ -31,6 +31,31 @@ def heard_by(name: str) -> None:
     print("LISTENER " + json.dumps({"name": name, "lang": hear.LANG, "named": len(named), "of": len(lines), "seconds": round(time.time() - t), "MB": mb, "what": named}, ensure_ascii=False), flush=True)
 
 
+def pitch(ep: Path, tl: dict, lines: list) -> dict:
+    """The middle pitch (Hz) of every line, by autocorrelation on its voiced moments: is a feeling really spoken?"""
+    import numpy as np
+    import org_rules as R
+    import soundfile as sf
+
+    x, sr = sf.read(str(ep / "audio/vo.wav"), dtype="float32", always_2d=True)
+    x, out = x.mean(1)[:: sr // 12000], {}
+    sr = sr / (sr // 12000)
+    for ln in lines:
+        t0, t1 = R.line_span(tl, ln["id"])
+        y, got, n = x[int(t0 * sr):int(t1 * sr)], [], int(.045 * sr)
+        for i in range(0, len(y) - n, n // 2):
+            w = y[i: i + n] * np.hanning(n)
+            if (w ** 2).mean() < .08 * (y ** 2).mean():
+                continue
+            c = np.correlate(w, w, "full")[n - 1:]
+            a, b = int(sr / 400), int(sr / 70)
+            k = a + int(c[a:b].argmax())
+            if c[k] > .45 * c[0]:
+                got.append(sr / k)
+        out[ln["id"]] = float(np.median(got)) if got else 0.
+    return out
+
+
 def main() -> int:
     if len(sys.argv) > 3:
         heard_by(sys.argv[3])
@@ -40,11 +65,26 @@ def main() -> int:
 
     ep = S.WS / "episodes/listen"
     ep.mkdir(parents=True, exist_ok=True)
-    (ep / "lines.json").write_text(SCRIPT.read_text(encoding="utf-8"), encoding="utf-8")
-    V.make(ep, "edge", st=V.settings(S.LANG))
-    for name in (("small", "medium", "large-v3-turbo", "large-v3") if S.LANG == "hi" else ("small.en", "medium.en", "large-v3-turbo", "large-v3")):
+    spec = json.loads(SCRIPT.read_text(encoding="utf-8"))
+    tones: dict = {}
+    for name in ("plain", "felt"):      # the same lines twice: everybody plain, then every line with a feeling
+        for i, x in enumerate(spec["lines"]):
+            x["feel"] = "plain" if name == "plain" else list(S.FEEL)[i % len(S.FEEL)]
+        (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+        V.make(ep, "edge", engines=S.with_feeling(ep, V), st=V.settings(S.LANG))
+        tones[name] = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
+    wrong = []
+    for x in spec["lines"]:
+        a, b, want = tones["plain"][x["id"]], tones["felt"][x["id"]], S.FEEL[x["feel"]][0]
+        print("FEELING " + json.dumps({"lang": S.LANG, "line": x["id"], "feel": x["feel"], "plain_hz": round(a), "felt_hz": round(b), "asked_hz": want}), flush=True)
+        if abs(want) >= 8 and a and b and (b - a) * want <= 0:
+            wrong.append(x["id"])
+    print(f"FEELINGS {S.LANG}: {len(wrong)} lines moved the wrong way {wrong}", flush=True)
+    from desk import hear
+
+    for name in (hear.FIRST, hear.BEST):
         subprocess.run([sys.executable, __file__, str(HOME), str(SCRIPT), name], check=False)      # each in its own process: the memory is its own
-    return 0
+    return int(len(wrong) > 1)
 
 
 if __name__ == "__main__":

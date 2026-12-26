@@ -488,6 +488,11 @@ def for_step(step: str, text: str) -> str:
     return text
 
 
+def craft(part: str) -> str:
+    """How strong films are told, for this maker: a menu (Claude) or steps with an example (free). The words stand in brain/<maker>/RULES.md."""
+    return desk().packets(f"{WHO}-{LANG}")[f"org_craft_{part}"].strip()
+
+
 def c_brief(a) -> int:
     from desk import look, variety
 
@@ -496,13 +501,15 @@ def c_brief(a) -> int:
     ans = load(ep / "answers.json")
     if a.step == "script":
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
+        t = craft("script") + "\n\n" + t
     elif a.step == "camera":
         sec = line_seconds(ep)
-        t = (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
-            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" for x in j.get("lines", []))
+        t = craft("camera") + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
+            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + (f"  feel: {x['feel']}" if x.get("feel") else "") + (f"  opens: {x['opens']}" if x.get("opens") else "")
+            for x in j.get("lines", []))
         t += f"\n\nPeople of the story: {', '.join(j.get('cast') or []) or 'see design.md'}" + ("" if sec else "\nThere is no voice yet: python studio.py voice first, it gives the seconds.")
     else:
-        t = d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+        t = craft("film") + "\n\n" + d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
     if WHO == "claude" and ans["style"] != "surprise" and a.step in ("script", "camera"):
         how = menus()[0][ans["style"]]
         t = f"THE STYLE THE BUYER CHOSE: {ans['style']}: {how['how']}\nTake its idea, not its numbers: where this story wants something else, the story wins.\n\n" + t
@@ -702,6 +709,32 @@ def own_voice(ep: Path):
     return speak
 
 
+FEEL = {"plain": (0, 0), "fool": (18, 9), "calm": (-6, -8), "danger": (-14, -10), "turn": (-10, -14), "count": (6, 4), "wonder": (9, -5), "sad": (-8, -12), "glad": (11, 5), "last": (0, -6)}      # a line's feeling: pitch in Hz, speed in %
+
+
+def with_feeling(ep: Path, V) -> dict:
+    """The free voices, line by line: every line is spoken with its own "feel" (lines.json). Online voices change pitch and speed, the offline ones only the speed."""
+    feels = [str(x.get("feel") or "plain") for x in load(ep / "lines.json")["lines"]]
+    if odd := sorted(set(feels) - set(FEEL)):
+        stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(FEEL)}")
+
+    def edge(lines, s, lang, ear=None):
+        out, base = [], int(re.match(r"([+-]?\d+)%", s.get("rate", "+0%"))[1])
+        for t, f in zip(lines, feels, strict=True):
+            time.sleep(1.2 if out else 0)
+            out += V.speak_edge([t], dict(s, rate=f"{base + FEEL[f][1]:+d}%", pitch=f"{FEEL[f][0]:+d}Hz"), lang)
+        return out
+
+    def kokoro(lines, s, lang, ear=None):
+        out: list = [None] * len(lines)
+        for f in dict.fromkeys(feels):      # the model is loaded once for each feeling, not for each line
+            at = [i for i, g in enumerate(feels) if g == f]
+            for i, got in zip(at, V.speak_kokoro([lines[i] for i in at], dict(s, speed=round(s.get("speed", 1.15) * (1 + FEEL[f][1] / 100), 3)), lang), strict=True):
+                out[i] = got
+        return out
+    return {"edge": edge, "kokoro": kokoro}
+
+
 def named(ep: Path, bad: int) -> None:
     if bad:
         print(f"""Every line named above is open. You never say yes to it yourself. One of these:
@@ -733,7 +766,7 @@ def c_voice(a) -> int:
                 print(f"{nm} is not in the list of tried voices; it is used all the same")
             st[eng]["voice"] = nm
         try:
-            V.make(ep, eng, st=st)
+            V.make(ep, eng, engines=with_feeling(ep, V), st=st)
         except Exception as e:  # noqa: BLE001 - a buyer needs the way out, not our error list
             stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, or take an offline voice: python setup.py --offline-voice, then "
                                                                     f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))

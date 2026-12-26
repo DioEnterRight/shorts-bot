@@ -38,7 +38,11 @@ def test_the_start_file_is_for_one_maker_and_one_language(sid, tmp_path):
     assert ("Your freedom is full" in t) == (s.who == "claude") and ("Your freedom is small" in t) == (s.who == "free")
     assert ("Devanagari" in (s.dir / "guide" / "script.md").read_text(encoding="utf-8")) == (s.lang == "hi")
     rules = (s.studio / "brain" / f"{s.who}-{s.lang}" / "RULES.md").read_text(encoding="utf-8")
-    assert {"org_steps", "org_script", "org_film", "org_sound"} <= set(re.findall(r"packet:(\w+)", rules)) and "packet:step_camera" in (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
+    judge = (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
+    assert ("STEP BY STEP" in rules) == (s.who == "free") and ("a menu, never a form" in rules) == (s.who == "claude")      # the craft: full freedom, or ready steps with an example
+    assert "Does every line after the answer bring something new?" in judge and "is the inside really seen" in judge
+    assert not re.search(r"(?i)lighthouse|bomber|straw|gravel|prisoner|ball and chain|\bfilm [A-E]\b", rules + judge + t + "".join(f.read_text(encoding="utf-8") for f in (s.dir / "guide").glob("*.md")))      # craft only, never the films it was learnt from
+    assert {"org_steps", "org_script", "org_film", "org_sound", "org_craft_script", "org_craft_camera", "org_craft_film"} <= set(re.findall(r"packet:(\w+)", rules)) and "packet:step_camera" in (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
     assert not B.leaks(s)
 
 
@@ -210,6 +214,14 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
         "marks.apply(Path('in.mp4'), Path('out.mp4').resolve(), '@tester', 'Would you have opened the umbrella?')\nprint('WRONG', marks.measure(Path('out.mp4')), marks.measure(Path('small.mp4')))\n", encoding="utf-8")
     for n, size in (("in", "1080x1920"), ("small", "270x480")):
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc=s={size}:r=30:d=8", "-f", "lavfi", "-i", "sine=r=48000:d=8", "-pix_fmt", "yuv420p", "-c:a", "aac", str(home / f"{n}.mp4")], check=True)
+    (home / "feel_test.py").write_text(
+        "import studio, types\nstudio.desk()\nep = studio.ep_of('ride')\nstudio.time.sleep = lambda s: None\n"
+        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a'}, {'id': 'l2', 'text': 'b', 'feel': 'fool'}, {'id': 'l3', 'text': 'c', 'feel': 'turn'}, {'id': 'l4', 'text': 'd'}]})\n"
+        "V = types.SimpleNamespace(speak_edge=lambda t, s, l: [(t[0], s['rate'], s['pitch'])], speak_kokoro=lambda t, s, l: [(x, s['speed']) for x in t])\n"
+        "f = studio.with_feeling(ep, V)\nprint(f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%'}, 'en'))\nprint(f['kokoro'](['a', 'b', 'c', 'd'], {'speed': 1.0}, 'en'))\n"
+        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.with_feeling(ep, V)\n", encoding="utf-8")
+    felt = go("feel_test.py", ok=1)
+    assert "[('a', '+18%', '+0Hz'), ('b', '+27%', '+18Hz'), ('c', '+4%', '-10Hz'), ('d', '+18%', '+0Hz')]" in felt and "[('a', 1.0), ('b', 1.09), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out
