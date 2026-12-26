@@ -10570,6 +10570,72 @@
      ]
     }
    }
+  },
+  {
+   "id": "bombay_taxi",
+   "what": "Black and yellow Bombay taxi: small four-door saloon with working doors, windows, bonnet over the engine, boot with spare wheel, steering, gear lever, pedals and a hand-worked fare meter outside (ours, real size)",
+   "module": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "episode_path": "props/bombay_taxi.js",
+   "demo": "m=props/bombay_taxi",
+   "tags": {
+    "kind": "taxi",
+    "power": "petrol",
+    "era": [
+     1964,
+     2010
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "four-door saloon of the 1960s as a Bombay taxi",
+   "copy_for": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "needs": [
+    "sz/ours/lib/hi/props/bombay_taxi_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    3.93,
+    1.468,
+    1.46
+   ],
+   "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bombay_taxi/",
+   "glb": null,
+   "triangles": 144564,
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn.",
+   "poly": 144564,
+   "grips": [],
+   "film": {
+    "set": "street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   }
  ]
 }

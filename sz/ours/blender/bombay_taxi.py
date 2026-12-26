@@ -185,7 +185,7 @@ for sd, tag in ((1, "right"), (-1, "left")):
 
         def pane(x, k, d=0.0):
             """a point of the side window: k 0 = the belt, 1 = the roof's gutter; it leans inwards"""
-            return (x, lerp(yb, 1.372, k), sd * (lerp(W2 - .085, .565, k) - d))
+            return (x, lerp(yb, 1.372, k), sd * (lerp(W2 - .053, .565, k) - d))
         if nm == "front":
             xt0, xt1 = x0 + .012, x1 - .235
         else:
@@ -345,9 +345,9 @@ for i in range(6):
 
 def wheel(node, x, z, s):
     with S.part(longest=.05):
-        P.ring([(.166, -.052), (.200, -.066), (.250, -.072), (.276, -.064), (.287, -.046), (.290, -.020), (.290, .020), (.287, .046), (.276, .064), (.250, .072), (.200, .066), (.166, .052), (.160, 0)], (x, WR, z), node, "rubber", "Z", 56)
-        for k in (-.030, -.010, .010, .030):      # tread grooves
-            P.ring([(.2885, k - .0022), (.2912, k - .0022), (.2912, k + .0022), (.2885, k + .0022)], (x, WR, z), node, "slot", "Z", 56)
+        P.ring([(.166, -.052), (.200, -.066), (.250, -.072), (.276, -.064), (.287, -.046), (.290, -.020), (.290, .020), (.287, .046), (.276, .064), (.250, .072), (.200, .066), (.166, .052), (.160, 0)], (x, WR, z), node, "rubber", "Z", 44)
+        for k in (-.022, .022):      # tread grooves
+            P.ring([(.2885, k - .0022), (.2912, k - .0022), (.2912, k + .0022), (.2885, k + .0022)], (x, WR, z), node, "slot", "Z", 44)
         r = [("Y", 180)] if s < 0 else []
         S.lathe([(.172, .058), (.176, .052), (.168, .040), (.166, -.040), (.160, -.040), (.158, .030), (.140, .040), (.118, .030), (.092, .034), (.070, .046), (0, .046)], (x, WR, z), node, "wheel_grey", "Z", 48, rot=r)
         S.lathe([(.086, .040), (.084, .054), (.070, .068), (.040, .078), (0, .081)], (x, WR, z), node, "chrome", "Z", 40, rot=r)
@@ -374,9 +374,9 @@ S.lathe([(0, 0), (.030, 0), (.030, .200), (.018, .210), (.018, .250), (0, .250)]
 
 
 def bench(x, y, w, back, name):
-    with S.part(name=name, longest=.07):
-        S.box(.480, .150, w, (x, y, 0), "", "vinyl_red", .050, seg=5)
-        S.box(.120, .520, w, (x - .270, y + .270, 0), "", "vinyl_red", .050, rot=[("Z", back)], seg=5)
+    with S.part(name=name, longest=.16):
+        S.box(.480, .150, w, (x, y, 0), "", "vinyl_red", .050, seg=4)
+        S.box(.120, .520, w, (x - .270, y + .270, 0), "", "vinyl_red", .050, rot=[("Z", back)], seg=4)
     n = 9
     for i in range(n):      # sewn flutes
         z = -w / 2 + .07 + (w - .14) * i / (n - 1)
@@ -387,7 +387,7 @@ def bench(x, y, w, back, name):
 
 bench(.020, .470, 1.140, 14, "front seat")
 bench(-.780, .480, 1.120, 16, "rear seat")
-with S.part(name="dashboard", longest=.06):
+with S.part(name="dashboard", longest=.15):
     S.box(.150, .150, 1.180, (.600, .845, 0), "", "black", .040, seg=4)
 S.box(.300, .020, 1.140, (.580, .690, 0), "", "carpet", .008)      # parcel shelf
 S.lathe([(.062, 0), (.070, .006), (.070, .016), (.060, .020), (.058, .010), (.001, .010), (.001, 0)], (.523, .860, .330), "", "chrome", "X", 40, rot=[("Y", 180)])      # speedometer (dial in the module)
@@ -435,4 +435,4 @@ S.box(.100, .062, .006, (MB[0], MB[1] + .150, MB[2] + .116), FL, "flag_red", .00
 P.sweep([(.700, .895, .640), (.715, .990, .690), (.712, 1.010, .700)], .0060, "", "chrome", 8)
 S.lathe([(0, 0), (.048, 0), (.052, .006), (.040, .020), (0, .026)], (.700, 1.020, .705), "", "chrome", "X", 30)
 S.lathe([(0, 0), (.045, 0), (.045, -.0015), (0, -.0015)], (.699, 1.020, .705), "", "mirror", "X", 30)
-S.write(OUT / "bombay_taxi_mesh.js", longest=.10, reach=.12)
+S.write(OUT / "bombay_taxi_mesh.js", longest=.16, reach=.12)
