@@ -38,7 +38,7 @@ CAMERA = """CAMERA AND ACTING CRAFT (a menu; pick one temper for the film and br
 - People: each main person changes once over the film. The cause first, the reaction 0.2 to 1 second later; a surprise is: sees, does not understand, understands, looks at the other. A smile goes in steps. The calm one does
   something ordinary. A crowd is one body with a small delay. Guilt shows before the deed.
 - SEE INSIDE, when a line explains an inside or how a thing works (never as decoration, seldom twice in a film): the side wall gone, clean edges with real thickness; an x-ray band that travels along the thing
-  (kit/xray.js: cover and glowing rims over the thing, solid contents in one warm colour, set({x, hw, k})); a cut through the middle; the parts float apart in their order and close again; the camera goes in through a real
+  (we have it: see EFFECTS); a cut through the middle; the parts float apart in their order and close again; the camera goes in through a real
   opening. The outside is known first, the same thing opens on its word, one glowing colour marks the part that matters, at most three helpers beside it, everything else goes darker; it closes or the camera leaves when the line
   ends. Enter it in "intended" of lines.json (what: see-inside) with the words of the line, now, at the look: later it counts for nothing.
 - One colour for the thing to follow. A change of light is an event of the story."""
@@ -68,4 +68,4 @@ def rows(step: str) -> list[str]:
 def thoughts(record: dict | None, step: str) -> list[str]:
     """The judge's answers of a step, for the maker of the next one."""
     said = ((record or {}).get("answer") or {}).get("craft")
-    return [f"{q} {said[f'c{i}']}" for i, q in enumerate(rows(step), 1) if str(said.get(f"c{i}") or "").strip()] if isinstance(said, dict) else []
+    return [f"{q} {said[f'c{i}']}" for i, q in enumerate([*rows(step), "The effects, do they fit and are they new?"], 1) if str(said.get(f"c{i}") or "").strip()] if isinstance(said, dict) else []

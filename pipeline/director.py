@@ -52,7 +52,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import intended, judge_rules, story_craft
+from pipeline import effects, intended, judge_rules, story_craft
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools"))
 import one_draw  # noqa: E402
@@ -1344,7 +1344,7 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     if (wanted := intended.for_packet(ep, step)) or step == intended.SCRIPT_STEP:
         packet["intended"] = wanted
     if step in story_craft.QUESTIONS:
-        packet["craft"] = story_craft.rows(step)
+        packet["craft"] = story_craft.rows(step) + effects.questions(ep, step)
     if step == "final":
         packet["sound"] = {k: load_json(ep / "audio" / f) for k, f in (("cues", "events.json"), ("music_plan", "music_plan.json")) if (ep / "audio" / f).exists()}
     if missing:

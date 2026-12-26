@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, free_story, intended, judge_rules, look, story_craft, sz_sound, variety
+from pipeline import director, effects, free_story, intended, judge_rules, look, story_craft, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -199,6 +199,8 @@ def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | Non
         before = director.ORDER[director.ORDER.index(step) - 1]
         if said := story_craft.thoughts(director.record(ep, before), before):
             out.append("WHAT THE JUDGE THOUGHT ABOUT THE STORY (no duty, use what makes the film stronger):\n- " + "\n- ".join(said))
+    if step in ("look", "rough"):
+        out.append(effects.menu(look.moods(director.load_json(ep / "lines.json")), ep.name))
     if step == "look":
         out.append(intended.MAKER + "\nThe entries of the script stay as they are; add yours. match: a part of the name the thing has in film.js.")
     elif wanted := intended.approved(ep):
