@@ -1,4 +1,4 @@
-round domino 1 0,1,2,3
-round toaster 1 0,1,2,3
+round domino 2 0,1,2,3
+round toaster 2 0,1,2,3
 domino_c props/domino 0 .5 check
 toaster_c props/toaster 0 .5 check
