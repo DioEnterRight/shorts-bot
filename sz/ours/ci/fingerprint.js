@@ -1,6 +1,6 @@
-// In-page fingerprint of everything that reaches the GPU in one Segment Zero sub-frame (prompt 1e2, frame cache).
+// In-page fingerprint of everything that reaches the GPU in one ORG sub-frame (prompt 1e2, frame cache).
 // Injected by sz/ours/ci/film_render.mjs before the page's own scripts (evaluateOnNewDocument), so the pack stays
-// unedited. It wraps ctx.render the moment main.js publishes window.SZ (before its first frame):
+// unedited. It wraps ctx.render the moment main.js publishes window.ORG (before its first frame):
 //   mode 'census': ctx.render is replaced by the fingerprint (nothing is drawn; a frame costs only its scene update)
 //   mode 'render': the fingerprint is taken, then the engine's own ctx.render draws the sub-frame
 // Per sub-frame it hashes: the arguments (time, i, n) and the state ctx.render sets (U.time, post.P.time, waterY), the
@@ -307,7 +307,7 @@
     beginFrame() { this.frame = []; noReuse.clear(); frameRT = new Map(); frameNo++; },
     // the frame's own extras after window.render(t): dissolve alphas and the 2D canvases (captions), in zIndex order
     endFrame(t) {
-      const SZ = window.SZ, extra = [];
+      const SZ = window.ORG, extra = [];
       reset();
       try { const ls = SZ.api.layers?.(t + (window.__SZT0 || 0)); tag('layers'); if (ls) { w(ls.length); for (const l of ls) num(l.alpha ?? 1); } else tag('none'); } catch (e) { noReuse.add('layers'); }
       const R = SZ.ctx.renderer.domElement;

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Shard renderer of the `github` render backend (prompt 1e2): renders whole Segment Zero films on free GitHub runners
+// Shard renderer of the `github` render backend (prompt 1e2): renders whole ORG films on free GitHub runners
 // with a CPU rasteriser, one frame range per job, frames written one by one so a cut job keeps what it finished.
 // Same page path as the pack's render.mjs (same static server, Chrome, 1080x1920 viewport, window.render(t) +
 // window.grab()), the pack unedited. Differences, all outside the pack:
@@ -204,7 +204,7 @@ const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
   const raw = new Uint8Array(await crypto.subtle.digest('SHA-256', g.getImageData(0, 0, 1080, 1920).data));
   let m = null;
   if (mask) {   // sky mask from the post's own depth (>= skyD = sky), probe pass into a small target, after the frame is grabbed
-    const THREE = await import('three'), ctx = window.SZ.ctx, R = ctx.renderer, dt = ctx.post.scene.depthTexture, W = 270, H = 480;
+    const THREE = await import('three'), ctx = window.ORG.ctx, R = ctx.renderer, dt = ctx.post.scene.depthTexture, W = 270, H = 480;
     const rt = new THREE.WebGLRenderTarget(W, H), sc = new THREE.Scene(), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     const mat = new THREE.ShaderMaterial({ uniforms: { tD: { value: dt }, skyD: { value: ctx.post.P.skyD } }, depthTest: false, depthWrite: false,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
@@ -230,7 +230,7 @@ const grabFrame = async (tab, mask) => tab.evaluate(async (mask) => {
 // frames drawn under another history rule are never reused. Bump both when the rule changes.
 const loadAt = f => (opt.load === 'prev' ? Math.max(0, f - 1) : 0);
 const replay = (tab, from, to) => (opt.load === 'prev' || to < from ? 0 : tab.evaluate((from, to) => {   // frames from..to, updates only
-  const a = performance.now(), ctx = window.SZ.ctx, own = ctx.render;
+  const a = performance.now(), ctx = window.ORG.ctx, own = ctx.render;
   ctx.render = function (t) {   // ctx.render's own steps up to the draw (core/stage.js)
     ctx.U.time.value = t; ctx.post.P.time = t; ctx.post.P.waterY = -1e3;
     ctx.camera.updateMatrixWorld(); for (const f of ctx.preRender) f(t); ctx.scene.updateMatrixWorld();
@@ -256,7 +256,7 @@ async function renderPass(frames, tag = '') {
       const op = open('render', loadAt(f) / FPS); op.catch(() => {});   // see loadAt; frame 0 is always the load frame itself
       o = await Promise.race([op, laneClosed]);
       if (o === 'lane') { o = null; shard.stopped = `lane: ${laneStop} (page load)`; break; }   // the browser ends with the process
-      const rend = await o.tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
+      const rend = await o.tab.evaluate(() => { const gl = window.ORG.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
       shard.glsl = await o.tab.evaluate(() => window.__SZGLSL || null);
       shard.renderer = rend; shard.chrome_version = await o.browser.version();
       shard.loads.push({ frame: loadAt(f), load_s: +o.load_s.toFixed(1), tag });
@@ -275,7 +275,7 @@ async function renderPass(frames, tag = '') {
     const job = o.tab.evaluate(async (f, atLoad, last) => {
       const FPx = window.__SZFP;
       let lead = 0;
-      if (!atLoad) { if (f > 0 && last !== f - 1) { const a = performance.now(); FPx.beginFrame(); window.render((f - 1) / 30); window.SZ.ctx.renderer.getContext().finish(); lead = (performance.now() - a) / 1000; } FPx.beginFrame(); window.render(f / 30); }
+      if (!atLoad) { if (f > 0 && last !== f - 1) { const a = performance.now(); FPx.beginFrame(); window.render((f - 1) / 30); window.ORG.ctx.renderer.getContext().finish(); lead = (performance.now() - a) / 1000; } FPx.beginFrame(); window.render(f / 30); }
       return { ...FPx.endFrame(f / 30), lead, dbg: window.__SZDEBUG ? FPx.debug.splice(0) : undefined };
     }, f, atLoad, loaded);
     const tm = new Promise(r => setTimeout(() => r('timeout'), Math.max(1000, Math.min(limitMs, deadline - Date.now() - 60_000))));

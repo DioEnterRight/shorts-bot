@@ -1,4 +1,4 @@
-// The render lane (prompt 1e3): Segment Zero shards and the kit farm share RENDER_CAP slots, and a shard gives its slot back as
+// The render lane (prompt 1e3): ORG shards and the kit farm share RENDER_CAP slots, and a shard gives its slot back as
 // soon as somebody with priority needs it.
 //   1. the kit farm (Render chunks: the daily posts' pictures) goes first: it takes as many of the CAP slots as it has unfinished
 //      jobs (a preview has 3, a final 24), the shards keep the rest. The newest shards stop, the oldest go on;
