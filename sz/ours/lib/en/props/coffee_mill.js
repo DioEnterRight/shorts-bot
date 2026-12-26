@@ -28,9 +28,10 @@ export async function build(ctx, { scale = 1, turns = 0, open = 0, parent = null
   // the casting: red japan, two coats and varnish; rubbed to the iron where hands and sacks have been
   const red = age(S.paint('#8c130e', { wear: .3, gloss: .7 }).clone(), .75, .55);
   const gilt = age(like(S.brass, '#e2b65a', { roughness: S.brass.roughness * .8 }), .45, .25);
+  const brass = S.brass.clone(); brass.normalScale?.multiplyScalar(.22);   // spun brass: the handling dents of the common brass read as cracks on the big lid
   const crumbMap = crumbs(), grounds = new THREE.MeshStandardMaterial({ map: crumbMap, bumpMap: crumbMap, bumpScale: 2.2, roughness: .86, metalness: 0, envMapIntensity: .5 });
   const roast = (color, rough) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: .35, clearcoatRoughness: .32, envMapIntensity: .8 });
-  const mats = { red, gilt, brass: S.brass, copper: S.copper, steel: S.steel, oak: S.oak, walnut: S.walnut, pine_raw: S.pine_raw, porcelain: S.enamel_white, slot: S.slot, grounds, bean: roast('#2a1308', .36), bean_light: roast('#40200e', .4), bean_dark: roast('#190b05', .55) };
+  const mats = { red, gilt, brass, copper: S.copper, steel: S.steel, oak: S.oak, walnut: S.walnut, pine_raw: S.pine_raw, porcelain: S.enamel_white, slot: S.slot, grounds, bean: roast('#2a1308', .36), bean_light: roast('#40200e', .4), bean_dark: roast('#190b05', .55) };
   const P = unpack(MESH, mats, inner), node = P.nodes, home = {}; for (const n in node) home[n] = node[n].position.clone();
 
   // ── what moves ──
@@ -66,6 +67,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const rest = { open: { 'hopper lid': 0, 'mill drawer': 0 } };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [.84, .76, 1.12], look: [0, .31, .03], fov: 36, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }, { pos: [-1.36, .60, .52], look: [0, .32, 0], fov: 34, set: rest },
+    { pos: [-1.36, .60, .52], look: [0, .32, 0], fov: 34, set: rest }, { pos: [.84, .76, 1.12], look: [0, .31, .03], fov: 36, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } },
     { pos: [.06, 1.12, .56], look: [0, .575, -.03], fov: 36, set: { open: { 'hopper lid': 1, 'mill drawer': 0 } } }, { pos: [.26, .46, .68], look: [0, .10, .13], fov: 34, set: { open: { 'hopper lid': 0, 'mill drawer': 1 } } }] });
 }
