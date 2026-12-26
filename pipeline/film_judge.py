@@ -31,8 +31,8 @@ LANES = 5
 MODEL = "opus"
 KINDS = {
     "see-through": "a head, body, cloth or thing that should be solid shows what is behind or inside it, or two faces or drawings of it at once, even in one single frame (look at every turn of a head)",
-    "clipping": "one solid thing goes through another: hair, hat, arm, cloth, furniture, a wall, the floor, the camera inside something",
-    "hands": "a hand of the wrong shape for what it does (a boot or a lump where fingers should hold, clap or point), a hand that holds nothing, misses the thing or has come off the arm",
+    "clipping": "one solid thing goes through another: hair, hat, arm, cloth, furniture, a wall, the floor, the camera inside something; a foot or hand that moves past a leg, rail or edge and is before it in one picture and behind it in the next",
+    "hands": "a hand of the wrong shape for what it does (a boot or a lump where fingers should hold, clap or point; count the fingers you see), a hand that holds nothing, misses the thing or has come off the arm",
     "body": "a broken or twisted body, a limb that jumps, is missing, doubled or much too long, a face that slides off its head, eyes looking away from what the person acts on",
     "cut-off": "the person or thing the line is about is cut by the edge of the picture or hidden, so that a viewer misses the action",
     "floating": "a thing or a foot hangs in the air, stands in nothing, slides on the ground, or has no contact with what carries it",
@@ -44,7 +44,8 @@ KINDS = {
     "unfinished": "a bare, blocky or placeholder thing, a missing texture, an empty hole in the set, a visible edge of the world",
 }
 STYLE = """What is NORMAL here and no fault: drawn dolls with big heads, dark outlines, thin black line arms and legs, small simple hands, no nose; motion blur while something moves fast; a hard cut from one
-picture to the next; captions that change word by word at one fixed height; now and then a look into the camera; a person leaving or entering at the edge while another one carries the line."""
+picture to the next; captions that change word by word at one fixed height; now and then a look into the camera; a blink or a quick change of the face; somebody or something
+in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a person leaving or entering at the edge while another one carries the line."""
 ROUGH = " This is the ROUGH: small picture, simple light, no motion blur. Do not name coarse pixels, missing blur or unpolished light; name everything else."
 ASK = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. You read only {span} of the {stage} now; others read the rest. This part is read once: what you do not
 name now stays in the film, so name every fault, small and short ones too, also one that is there for a single frame.{rough}
@@ -62,7 +63,8 @@ Name what is wrong for somebody who watches the film and knows nothing of its ma
 No fault at all = an empty list."""
 ASK_FILM = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. Here is the whole {stage}, one or more frames a second in order, the time in seconds stands on each. Others look
 at single frames; you look at the WHOLE:{rough} does each picture show what its line says; do people keep their dress, face, size and place from shot to shot; do things that were there vanish or change; does the light of one place
-stay; is the person who carries the line in the picture; does the end follow from the start.
+stay; is the person who carries the line in the picture; are the heads, hair and hands of those who matter cut by one of the four edges while the camera rests or talks about them (go through every picture, and above all
+the first and the very last one, which stay in the eye); does the end follow from the start.
 {style}
 {story}
 Reply with ONLY JSON in this form, and only real faults that a viewer would notice:
@@ -73,6 +75,7 @@ Per fault say
 says: real = it is there; no = the pictures clearly show that it is not there, or it is normal in this style, or only a wish for another staging; unsure = these pictures do not settle it.
 noticed: who sees it while the film runs at normal speed on a phone? anyone = a normal viewer at first sight; careful = somebody who watches closely or a second time (a head, face or hand that is wrong for three
 frames or more is at least this); frame = only in a stopped picture (a tiny detail, one frame of a small thing, something that motion hides).
+Clipping is a no only if one simply stands before the other in every picture; a limb that swings through the place where a leg, rail or edge stands is real.
 Be neither kind nor picky. Do not repeat a fault that you cannot see.
 {rows}
 Open every picture. Reply with ONLY JSON: {{"<id>": {{"says": "real|no|unsure", "noticed": "anyone|careful|frame", "what": "<what you see there, up to 20 words>"}}, ...}}"""
@@ -198,6 +201,29 @@ def story_of(ep: Path | None, a: float = 0, b: float = 1e9) -> str:
     return ("Code measured these places. Look there with care; it may be meant or harmless: " + "; ".join(seen) + "\n" if seen else "") + ("What is said (the plan is only there so that you understand the scene; another staging than planned is NO fault, viewers never see the plan):\n" + "\n".join(out) if out else "") + ("\nSounds placed at (second, name): " + "; ".join(heard) + ". Name a sound only when a viewer would hear it as wrong: a loud hit, step or snap with nothing in the picture that could make it, or more than .25 s beside it. Small rustles and foley of things just out of the picture are fine." if heard else "")
 
 
+def drowned(ep: Path | None) -> list[dict]:
+    """Words that a sound effect covers: in the finished stems the effect is louder than the voice for most of the word. -> faults, measured, no judge needed."""
+    st = Path(ep) / "audio" / "stems" if ep else None
+    if not st or not all((st / f"{n}.wav").exists() for n in ("voice", "sfx")):
+        return []
+    import numpy as np
+
+    wav = lambda n: np.frombuffer(run("ffmpeg", "-v", "error", "-i", st / f"{n}.wav", "-af", "highpass=f=300,lowpass=f=4000", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"), dtype=np.int16).astype(np.float32)
+    v, x = wav("voice"), wav("sfx")
+    level = lambda a, i, j: np.sqrt((a[i:j][: (j - i) // 400 * 400].reshape(-1, 400) ** 2).mean(axis=1))      # steps of .05 s, the band in which words live
+    out = []
+    for w in json.loads((Path(ep) / "timeline.json").read_text(encoding="utf-8")).get("words") or []:
+        i, j = int(w["t0"] * 8000), int(w["t1"] * 8000)
+        if j - i < 800 or j > min(len(v), len(x)):
+            continue
+        a, b = level(v, i, j), level(x, i, j)
+        loud = a > .25 * a.max()
+        if loud.sum() and (b[loud] > a[loud]).mean() >= .7:
+            out.append({"from": round(w["t0"], 2), "to": round(w["t1"], 2), "kind": "sound", "who": f"the word {w.get('w', '')}", "where": "in the mix", "what": "a sound effect is louder than most of this word: it is hard to understand",
+                        "fix": "lower the effect under the word or move it beside the word"})
+    return out
+
+
 def near(a: dict, b: dict) -> bool:
     words = lambda f: set(re.findall(r"[a-z]{4,}", f"{f['who']} {f['where']} {f['what']}".lower()))
     return a["kind"] == b["kind"] and a["from"] <= b["to"] + .4 and b["from"] <= a["to"] + .4 and (len(words(a) & words(b)) >= 2 or a["who"].lower() == b["who"].lower())
@@ -238,9 +264,9 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
     def one(group):
         files, rows = [], []
         for f in group:
-            ser = at(film, moments(f), 460)
+            ser = at(film, moments(f, 6), 620)
             if ser:
-                p = sheet(ser, 4, tmp / f"{f['id']}.jpg")
+                p = sheet(ser, 3, tmp / f"{f['id']}.jpg")
                 files.append(p)
                 rows.append(f"{f['id']} ({f['id']}.jpg, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}")
         try:
@@ -254,7 +280,7 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
             f["seen"] = str(v.get("what", ""))
             f["noticed"] = str(v.get("noticed", "")).lower()
             f["status"] = "small" if f["noticed"] == "frame" else "open"
-    groups = [faults[i: i + 5] for i in range(0, len(faults), 5)]
+    groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
     with cf.ThreadPoolExecutor(LANES) as ex:
         list(ex.map(one, groups))
 
@@ -283,7 +309,7 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
             files.append(sheet([(t, crop(pics[min(len(pics) - 1, round(t * RATE))], o["x"], o["y"])) for t in ser], 4, tmp / f"p{k:02d}_close{i}.jpg"))
         jobs.append((ASK.format(span=f"second {s:.1f} to {e:.1f}", stage=stage, rough=rough, style=STYLE, kinds="\n".join(f"{a}: {b}" for a, b in KINDS.items()), story=story_of(ep, s, e)), files))
     if only is None:
-        few = [(t, small(pics[x], 280)) for t, x in n30(0, dur, max(1, round(RATE * dur / 54)))]
+        few = [(t, small(pics[x], 280)) for t, x in n30(0, dur, max(1, round(RATE * dur / 53)))] + [(round(dur, 2), small(pics[-1], 280))]
         jobs.append((ASK_FILM.format(stage=stage, rough=rough, style=STYLE, story=story_of(ep)), [sheet(few[i: i + 27], 9, tmp / f"whole{i // 27 + 1}.jpg") for i in range(0, len(few), 27)]))
 
     def one(job):
@@ -332,7 +358,7 @@ def open_ones(w: dict) -> list[dict]:
     return [f for f in w["faults"] if f["status"] == "open"]
 
 
-def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp: Path, asker) -> None:
+def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp: Path, asker, loud: list) -> None:
     """Every open fault by name, the picture from before over the one from now. Only a clear "gone" closes it."""
     def one(group):
         files, rows = [], []
@@ -356,6 +382,8 @@ def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp
         for f in group:
             v = j.get(f["id"]) or {}
             says = str(v.get("says", "")).lower()
+            if f["where"] == "in the mix":      # measured, so measured again
+                says = "still" if any(d["from"] == f["from"] for d in loud) else "gone"
             f.setdefault("asked", []).append({"stage": stage, "says": says or "none", "what": str(v.get("what", ""))})
             if says == "gone":
                 f["status"] = "gone"
@@ -378,12 +406,18 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
         if not film.is_dir():
             new, ideas = read_film(film, pics, stage, ep, tmp, asker, [t for f in before for t in (f["from"], f["to"])] if again else None)
             w["ideas"] += ideas
-        ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker)
+        loud = drowned(ep)
+        ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker, loud)
         new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
         top = max([int(f["id"][1:]) for f in w["faults"]], default=0)
         for i, f in enumerate(new, top + 1):
             f.update(id=f"F{i}", found=stage, status="open")
         look_again(pics, new, tmp, asker)
+        have = [f for f in loud if not film.is_dir() and not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
+        for i, f in enumerate(have, top + len(new) + 1):
+            f.update(id=f"F{i}", found=stage, status="open", second_look="real", noticed="careful", seen="measured in the stems")
+            sheet(at(pics, moments(f, 6), 620), 3, tmp / f"F{i}.jpg")
+        new += have
         dropped = [f for f in new if f["second_look"] == "no"]
         for f in (keep := [f for f in new if f["second_look"] != "no"]):
             d = out / "before" / f["id"]
