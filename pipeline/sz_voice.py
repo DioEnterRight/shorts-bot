@@ -27,6 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
+from . import story_craft
 from . import voice as kit
 from .common import MODELS, ROOT, load_config, log
 
@@ -245,7 +246,7 @@ def speak_edge(lines: list[str], s: dict, lang: str, ear=None) -> list:
     for i, t in enumerate(lines):
         if i:
             time.sleep(1.2)     # spacing requests avoids Microsoft's throttling
-        raw, marks = kit.edge_line(t, s["voice"], s.get("rate", "+0%"), 6, **({"pitch": s["pitch"]} if s.get("pitch") else {}))
+        raw, marks = kit.edge_line(t, s["voice"], s.get("rate", "+0%"), 6)
         x = to_sr(raw, kit.SR)
         a0, b0 = span(x)
         if b0 - a0 < .2 * SR:
@@ -360,6 +361,22 @@ def speak(lines: list[str], lang: str, only: str | None = None, engines: dict | 
 
 
 # ───────────────────────── the episode ─────────────────────────
+def speed_of(ln: dict) -> float:
+    return story_craft.FEEL.get(str(ln.get("feel")), story_craft.FEEL["plain"])[0]
+
+
+def felt(x: np.ndarray, feel: str | None) -> np.ndarray:
+    """The line with its feeling (story_craft.FEEL): a little slower or quicker, lower or higher, quieter or louder."""
+    quick, pitch, db = story_craft.FEEL.get(str(feel), story_craft.FEEL["plain"])
+    if (quick, pitch, db) == (1.0, 1.0, 0.0):
+        return x
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f"asetrate={round(SR * pitch)},aresample={SR},atempo={quick / pitch:.4f},volume={db}dB",
+                        "-f", "f32le", "pipe:1"], input=np.asarray(x, np.float32).tobytes(), capture_output=True, check=True)
+    y = np.frombuffer(p.stdout, np.float32).copy()
+    n = round(len(x) / quick)
+    return y[:n] if len(y) >= n else np.pad(y, (0, n - len(y)))
+
+
 def pause_before(prev: str, ln: dict, spec: dict, st: dict) -> float:
     if ln["id"] in spec.get("pauses", {}):
         return float(spec["pauses"][ln["id"]])
@@ -416,6 +433,8 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
         segs, by = speak([x.get("say") or x["text"] for x in lines], lang, engine, engines, st)
     spoke = time.time() - t0
     segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
+    if not path:
+        segs = [(felt(x, ln.get("feel")), None if m is None else [(a / speed_of(ln), b / speed_of(ln), w) for a, b, w in m]) for (x, m), ln in zip(segs, lines, strict=True)]
     gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st) for i in range(1, len(lines))]
     words = sum(len(x["text"].split()) for x in lines)
     if path:
