@@ -178,3 +178,9 @@
 {"ts": "2026-12-25T11:03:01Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "globe_fuel_tank", "then": "made/globe_fuel_tank", "where": "beat 11 prop 2"}
 {"ts": "2026-12-25T11:03:08Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "fuel gauge", "then": "made/fuel_gauge", "where": "beat 4 prop 1"}
 {"ts": "2026-12-25T11:03:08Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "globe fuel tank", "then": "made/globe_fuel_tank", "where": "beat 11 prop 2"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire_pen", "then": "made/wire_pen", "where": "beat 1 prop 1"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "longhorn", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 2"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire_spool", "then": "made/wire_spool", "where": "beat 10 prop 2"}
+{"ts": "2026-12-25T23:29:27Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire pen", "then": "made/wire_pen", "where": "beat 1 prop 1"}
+{"ts": "2026-12-25T23:48:25Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire pen", "then": "made/wire_sag", "where": "beat 7 prop 1"}
+{"ts": "2026-12-25T23:48:25Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "pile of order letters", "then": "made/letter_pile", "where": "beat 11 prop 2"}

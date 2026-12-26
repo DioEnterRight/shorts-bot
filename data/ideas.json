@@ -5385,6 +5385,24 @@
       "video_id": "20261226-033715-en-airline-loyalty-programs-as",
       "status": "produced",
       "created": "2026-12-26T04:53+05:30"
+    },
+    {
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "question": "Could a thin wire really stop a wild longhorn?",
+      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
+      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-045722-en-the-barbed-wire-demonstratio",
+      "status": "produced",
+      "created": "2026-12-26T07:36+05:30"
     }
   ],
   "backlog": [
@@ -6487,43 +6505,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
-      "title": "The Fence That Cowboys Laughed At",
-      "question": "Could a thin wire really stop a wild longhorn?",
-      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
-      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
-      "why_care": "A small product changed who owned the land.",
-      "payoff": "They bet it would not hold one steer. By winter he had orders for every pen.",
-      "visual_moments": [
-        "A longhorn charges the wire pen in a plaza",
-        "Crowd leans in while a cow backs away",
-        "Orders pile up on a salesman's desk"
-      ],
-      "fact_status": "disputed",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "laughed_at_then_right",
-        "hook": "quote_open",
-        "tone": "absurd_deadpan",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "evergreen; the San Antonio demo is a popular tale and the details vary. Tell it as 'the story goes'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
     },
     {
       "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
