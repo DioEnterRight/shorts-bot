@@ -1,7 +1,7 @@
 // clock.js (nimbu): every moment of the film from the word times, and the way of the lemon. Pure numbers, no engine: camera, picture and sound cues read the same ones.
 // World = the bazaar's own metres: the street runs along x, the empty lot lies behind the wall at z = -6, its gate at x = 11.7. Lot y .08, pavement .16 (z -6 … -3.5), road 0.
 export const R = .045, LOT = .08, PAVE = .16;
-export const CART = [12.0, LOT, -8.2], BOARD = [10.92, 1.02, -8.2], TILT = .21;                                   // the slanting board: its middle; it falls toward the gate (+z)
+export const CART = [12.16, LOT, -8.2], BOARD = [10.92, 1.02, -8.2], TILT = .21;                                   // the slanting board: its middle; it falls toward the gate (+z)
 export const DIDI = [10.95, LOT, -9.1], TEA = [5.25, 0, -1.25], COP = [-10, 0, 0], STOOL = [-17.95, 0, 2.55], KICK = [-2.4, 0, .35], GRAB = [5.0, 0, -.35];
 export const AT = { hawaldar: [10.62, LOT, -7.35], chacha: [11.5, LOT, -7.12], chaiwala: [12.25, LOT, -7.16], kid: [12.95, LOT, -7.22] };   // the line at the cart
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -13,7 +13,7 @@ export function clock(L) {
   K.go = Math.max(.55, w(1, 5) - .30); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
   K.tea = w(4, 3) + .05; K.kick = w(7, 3) + .12; K.stop = TLE(10) - .12;
   K.grabs = K.tea - .55; K.kidRun = TL_(6) - .75; K.copStep = TL_(8) - .55; K.pick = K.stop + .12; K.up = TL_(11) + .30;
-  K.leave = TLE(11) + .02; K.cut = TL_(13) - .30;                                                                      // the one cut: they have walked the whole bazaar back
+  K.leave = TLE(11) + .02; K.chase = TL_(5) + .30; K.cut = TL_(13) - .30;                                                                      // the one cut: they have walked the whole bazaar back
   K.hand = lerp(TL_(14), TLE(14), .45); K.point = TL_(16); K.toe = TL_(17); K.find = TL_(19); K.take = TL_(20) + .15; K.lay = TLE(20) + .45; K.laid = TL_(21) - .10;
   return K;
 }

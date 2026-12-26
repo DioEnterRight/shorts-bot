@@ -2,7 +2,7 @@
 import { ride as rideTo } from './lib/camera_ride.js';
 import { CART, BOARD, LIE, AT, DIDI } from './clock.js';
 const add = (p, d) => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
-export const FIRST = { on: LIE, side: 318, d: .60, h: .16, fov: 40, up: .015 };                                      // the first and the last picture are the same view
+export const FIRST = { on: LIE, side: 338, d: .60, h: .16, fov: 40, up: .015 };                                      // the first and the last picture are the same view
 // every beat lasts until the next one begins: the camera never drifts back to its base in between
 const ride = (base, b) => rideTo(base, b.map((q, i) => i < b.length - 1 ? { ...q, t1: b[i + 1].t0 } : q));
 export function flight(K, L, lem, H) {                                                                               // H = heads and hands as functions of t (film.js)
@@ -11,28 +11,28 @@ export function flight(K, L, lem, H) {                                          
   // it rolls out under the lens and the camera turns on the spot after it: a turn round a point would lead through the wall
   const W0 = TLE(2) - .10, W1 = W0 + .72, A1 = ride(fixed(FIRST), [
     { t0: 0, t1: K.off - .05, ...FIRST, d: [.98, .60], h: [.28, .16], on: t => l(Math.min(t, K.off)) },
-    { t0: K.off + .12, t1: TLE(2), on: [11.15, .92, -8.5], side: [8, 10], d: [3.3, 3.85], h: [.22, .10], fov: 44, in: .55 },          // back out through the gate: it falls and rolls at us, didi calls behind it
+    { t0: K.off + .12, t1: TLE(2), on: [11.25, .80, -8.3], side: [7, 8], d: [4.8, 5.3], h: [1.05, 1.1], fov: 46, in: .6 },          // back out through the gate: it falls and rolls at us, didi calls behind it
   ]), A2 = ride(fixed(FIRST), [
     { t0: W1 - 1, t1: TLE(3), on: g, side: [172, 84], d: [1.0, 3.6], h: [.75, 1.9], up: [.30, .9], fov: 62 },                    // through the gate behind it, up: the whole bazaar
     { t0: K.grabs + .1, t1: K.tea + .35, on: t => g(Math.min(t, K.tea + .12)), side: [48, 34], d: [2.7, 2.6], h: .10, up: .72, fov: 60 },
-    { t0: TL_(5) - .12, t1: TLE(5) - .15, on: H.chaiwala, side: [322, 306], d: [2.8, 2.65], h: -.25, up: -.25, fov: 58 },
+    { t0: TL_(5) - .05, t1: TLE(5) - .15, on: t => { const p = g(t), q = H.chaiwala(Math.min(t, TLE(5) - .3)); return [p[0] * .8 + q[0] * .2, .72, p[2] * .8 + q[2] * .2]; }, side: [290, 276], d: [2.5, 2.6], h: .30, fov: 58 },
     { t0: TL_(6) + .16, t1: K.kick - .15, in: .6, on: g, side: [232, 246], d: [2.1, 2.3], h: .16, up: .50, fov: 62 },                                // the lemon before the lens, the boy behind it
     { t0: K.kick + .30, t1: TL_(8), on: g, side: [165, 104], d: [1.3, 1.9], h: [.25, .32], up: .18, fov: 60, in: .3 },                        // along with it
     { t0: TL_(8) + .20, t1: lem.boots - .30, on: g, side: 92, d: [1.6, 1.15], h: .10, up: .60, fov: 66 },                                       // low behind it: he is huge
-    { t0: lem.boots + .10, t1: lem.boots + .95, on: t => { const p = g(t), u = Math.max(0, .45 - .50 * (t - lem.boots)); return [p[0] * (1 - u) - 10 * u, p[1], p[2] * (1 - u)]; }, side: [215, 262], d: [1.5, 2.2], h: [.25, .15], up: .75, fov: 64, in: .4 },                 // it comes out between his boots, he turns after it
+    { t0: lem.boots + .15, t1: K.stop - 1.55, on: t => { const p = g(t), u = .22; return [-10 + (p[0] + 10) * u, .1, p[2] * u]; }, side: [94, 118], d: [2.0, 2.7], h: [.25, .55], up: .85, fov: 64, in: .5 },                 // it comes out between his boots, he turns after it
     { t0: K.stop - 1.5, t1: K.stop + .10, on: g, side: [140, 122], d: [1.4, .85], h: [.28, .16], up: .10, fov: 48 },
     { t0: K.stop + .75, t1: K.up - .05, on: H.chacha, side: [128, 140], d: 2.6, h: -.10, up: -.30, fov: 58, in: .65 },
     { t0: K.up + .25, t1: TLE(11) - .1, on: [-17.25, 1.30, 2.3], side: [158, 166], d: [3.0, 3.4], h: [.05, .25], up: -.10, fov: 64 },
     { t0: TL_(12) + .40, t1: K.cut, on: H.group, side: [112, 92], d: [3.8, 5.0], h: [.55, 1.5], up: .05, fov: 54 },
   ]);
   const mid = [CART[0] - .1, 1.05, CART[2]], B = ride(fixed({ ...FIRST, on: add(BOARD, [0, .05, 0]) }), [
-    { t0: K.cut - .10, t1: TLE(13) - .1, in: .1, on: [11.0, 1.0, -8.5], side: [-20, -8], d: [2.7, 4.8], h: [1.0, 3.3], fov: 60 },               // the cart, didi, the tree
+    { t0: K.cut - .10, t1: TLE(13) - .1, in: .1, on: [11.2, .95, -8.4], side: [-16, -6], d: [2.7, 4.8], h: [2.7, 3.3], fov: 60 },               // the cart, didi, the tree
     { t0: TL_(14) + .30, t1: TLE(14) + .02, on: [11.22, 1.14, -7.42], side: [122, 130], d: [2.85, 2.75], h: [.65, .55], up: .10, fov: 60, in: .9 },             // over the vegetables: the uncle, the lemon goes to the policeman
     { t0: TL_(15) + .30, t1: TLE(15), in: .6, on: H.didi, side: [66, 60], d: [2.5, 2.4], h: .30, up: -.20, fov: 62 },
     { t0: TL_(16) + .25, t1: TLE(16), on: H.chaiwala, side: [160, 166], d: [2.6, 2.5], h: .10, up: -.20, fov: 60 },
     { t0: TL_(17) + .15, t1: TLE(17) + .05, on: H.kid, side: [172, 168], d: [2.6, 2.45], h: .30, up: -.05, fov: 58, in: .5 },
     { t0: TL_(18) + .35, t1: TLE(18) - .1, on: [12.2, 1.05, -8.1], side: [158, 146], d: [2.7, 2.9], h: [1.9, 2.3], up: -.1, fov: 64, in: .8 },                       // high over the wall: a line where nobody ever stood
-    { t0: TL_(19) + .30, t1: TLE(19) - .55, on: H.dot, side: [196, 204], d: [1.05, .92], h: .06, up: .04, fov: 40, in: .9 },
+    { t0: TL_(19) + .30, t1: TLE(19) - .55, on: H.dot, side: [226, 217], d: [1.55, 1.35], h: .06, up: .12, fov: 46, in: .9 },
     { t0: K.take - .05, t1: TLE(20), on: [10.8, 1.22, -8.3], side: [76, 72], d: [2.65, 2.5], h: .85, fov: 72 },
     { t0: K.laid + .15, t1: DUR, ...FIRST, d: [.62, .98], h: [.17, .28], in: .9 },
   ]);
