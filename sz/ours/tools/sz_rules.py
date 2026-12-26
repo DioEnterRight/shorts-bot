@@ -405,8 +405,8 @@ def transcribe(ep: Path) -> int:
 def stage_look(ep: Path, R: Report):
     rc, out = node(ep, "tools/gate.mjs", ep.name)
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
-    ok, why = camera_plan.check(ep, lines_of(ep)[0])
-    R.add("look", "camera plan", ok, why, "camera.json")
+    tip = camera_plan.hints(ep, lines_of(ep)[0])   # hints, never a gate (owner: creativity, nothing compulsory)
+    R.add("look", "camera plan", True, "hints: " + "; ".join(tip) if tip else "nothing to say", "camera.json")
 
 
 OURS_FRAMES = Path(__file__).resolve().parents[1] / "look_frames"
@@ -490,8 +490,8 @@ def stage_animatic(ep: Path, R: Report):
     last = [x for x in out.splitlines() if x.startswith("STAGECHECK")]
     R.add(S, "staging + proofs", rc == 0, last[-1] if last else f"exit {rc}", f"qc/{slug}/stagecheck.log")
     sj = load(qc / "stagecheck.json", {}) or {}
-    warn = (load(qc / "camera_check.json", {}) or {}).get("warn", [])   # does the camera go with the action: told, not failed, until its limits are measured on finished films (camera_rules.mjs)
-    R.add(S, "camera goes with the action", True, "warned: " + "; ".join(f"{w['t']} s {w['msg']}" for w in warn[:4]) if warn else "no warning", f"qc/{slug}/camera_check.json")
+    warn = (load(qc / "camera_check.json", {}) or {}).get("warn", [])   # does the camera go with the action: told, never failed (owner: creativity, nothing compulsory); the director's eye decides
+    R.add(S, "camera goes with the action", True, "hints: " + "; ".join(f"{w['t']} s {w['msg']}" for w in warn[:4]) if warn else "nothing to say", f"qc/{slug}/camera_check.json")
     cuts = sj.get("cuts", [])
     R.add(S, "one continuous camera", not any(c.get("samePlace") for c in cuts) and len(cuts) <= 2,
           f"{len(cuts)} hard cuts ({sum(1 for c in cuts if c.get('samePlace'))} inside one place): one continuous camera; a cut only where place or time changes, at most 2")

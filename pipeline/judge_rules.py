@@ -181,6 +181,8 @@ def ask(packet: dict, strict: bool = False) -> str:
 def form(packet: dict, strict: bool = False) -> str:
     """The reply form. One list of findings: a fix lives inside its finding, so nothing is told twice."""
     parts = ['"film_sha": "<packet film_sha>"', '"sight": "<the number>"', '"verdict": "pass|fix|reject"', '"answers": {"<n>": "..."}']
+    if packet.get("work") == "free" and not strict:
+        parts[-1] = '"answers": {"<n>": "...", "w1": "yes|no|unsure: why", ... one for every W question}'
     if packet.get("grips"):
         parts.append('"hands": {"<grip id>": "' + "|".join(HAND_WORDS) + '"}')
     if packet.get("gaps") and views(packet, strict):

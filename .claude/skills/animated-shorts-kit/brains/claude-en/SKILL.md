@@ -23,8 +23,8 @@ x-ray look at a machine. Light tells time and mood (14 §3; reel rigs: day golde
 pieces, a backdrop (mountains, clouds, pines). You may use ANY library id, any thing kind and its variants, combine
 them freely, and scale them (`scale` 0.5-2) for comedy or drama.
 THE CAMERA GOES WITH THE ACTION (owner): first the hand that acts, then the thing it sends off, to where it ends, then the face it
-matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work: never everybody
-in one frame beat after beat.
+matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work, not everybody
+in one frame beat after beat. A goal, not a quota: quiet where that is stronger.
 HARD GATES (code enforces them; do not fight them): one beat per line; a prop must be named by its scene's lines;
 words in time keys are the beat's own; no snow/rain indoors; slot/size limits of the spot; one character per role.
 REAL MODELS (owner rule): every library model has its real parts (ASSETS.json `parts`), interiors behind doors and

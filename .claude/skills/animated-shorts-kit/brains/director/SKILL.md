@@ -63,8 +63,8 @@ as the people the lines name. People stand spread through the place, each where 
 STEP rough (the animatic). The staging must be right: everyone at a place
 from its first 1.5 s or walking in; props always in a hand or on a surface, out of containers through open openings;
 seats under every sitter; hands ON every prop (no clipping, no gap, a real grip, no jump); one continuous camera (a cut only for a new place or time, at most 2); every sentence
-shown on its words; MODELS right. THE CAMERA GOES WITH THE ACTION: what is struck,
-thrown or carried is followed to where it ends, from other sides and sizes; people spread as in life. Mostly everybody
+shown on its words; MODELS right. THE CAMERA GOES WITH THE ACTION: what is struck
+or thrown is followed to where it ends; people spread as in life; a quiet view with a reason is fine. Mostly everybody
 in one frame from one side = about camera, BLOCKING. stagecheck findings are already fixes.
 <!-- /packet -->
 

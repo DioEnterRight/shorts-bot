@@ -126,7 +126,7 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
 3. Everyone at a place is seen in the first 1.5 s of the place (one wide look, or the camera goes past them), or walks in. Never show people by a cut.
 4. One camera that TRAVELS, no cut inside a place. A hard cut only when the place or the time changes. At most 2 cuts in the film.
    The camera goes with the action: `camAt = ride(base, beats)` (lib/camera_ride.js). A hand strikes a thing: beat 1 on the hand, beat 2 on the thing
-   until it lands, beat 3 on the face that sees it. Never stand still in front of everybody. Each beat: another side, height or size, and a reason.
+   until it lands, beat 3 on the face that sees it. Do not stand in front of everybody for the whole film. Another side, height or size where the story turns; a quiet view where that is stronger.
    People stand spread through the room, each at their own work, some near, some far. Never in one row. Write it all into camera.json first.
 5. A thing leaves a container only through a door or hatch that opens first (ST.doorGate).
 6. The model on screen must match "models" (kind, traction, era, region). If it does not, build the right one.

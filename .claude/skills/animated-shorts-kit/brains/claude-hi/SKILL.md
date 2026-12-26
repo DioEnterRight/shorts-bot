@@ -21,8 +21,8 @@ LIBRARY ids by scene tag; the Indian things (thela, tempo, auto_rickshaw, charpa
 garland, rangoli, steel_rack, almirah, gas_stove, sweets_counter, kadhai) have Blender variants — pick them by colour
 word. Signs and labels in Roman Hinglish (≤ 18 characters). Free to combine and scale anything.
 THE CAMERA GOES WITH THE ACTION (owner): first the hand that acts, then the thing it sends off, to where it ends, then the face it
-matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work: never everybody
-in one frame beat after beat.
+matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work, not everybody
+in one frame beat after beat. A goal, not a quota: quiet where that is stronger.
 HARD GATES: one beat per line; props named by their scene's lines; time-key words are the beat's own Devanagari
 words; no weather indoors; spot limits; one character per role.
 REAL MODELS (owner rule): every library model has its real parts (ASSETS.json `parts`), interiors behind doors and

@@ -7,7 +7,7 @@
 //            the frame, had the camera stayed where it was)
 //   turning  degrees a second: over JERK the picture tears (a big move needs time; camera_ride.js gives it)
 //   flights  small things that fly (faster than FLY m/s, in nobody's hand) and were not followed
-// A WARNING until its limits are measured on finished films; --camera makes it a finding.
+// HINTS, never a gate (owner, the same day: "no compulsory everything like camera and all there should be creativity"): a quiet view with a reason is as good as a flight. The director's eye judges the film.
 export const SIDES = 60, ALL_IN = .5, SEEN = .8, GOES = .6, CROSS = .35, FLY = 1.5, JERK = 180;
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const unit = a => { const l = Math.hypot(...a) || 1; return a.map(v => v / l); }, r2 = v => Math.round(v * 100) / 100;
@@ -27,11 +27,11 @@ export function cameraReport(d) {
   for (const p of [...new Set(place)]) { const R = rows.filter((_, k) => place[k] === p), t = r2(R[0].t), crowd = R.filter(r => r.F.filter(f => f.ex).length >= 3);
     const o = { from: t, secs: r2(R.length * d.dt), turned: Math.round(arc(R.map(r => Math.atan2(r.cam[3], r.cam[5]) * 180 / Math.PI))), all_in: crowd.length ? r2(crowd.filter(r => r.F.every(f => !f.ex || (f.inF && !f.occ))).length / R.length) : null };
     places.push(o); if (o.secs < 6) continue;
-    if (o.turned < SIDES) warn.push({ rule: 'camera-one-side', t, who: 'camera', msg: `every view of this place lies within ${o.turned} degrees (${SIDES} or more wanted): the film is watched from one seat; give the beats places of their own round the action (lib/camera_ride.js, side)` });
-    if (o.all_in > ALL_IN) warn.push({ rule: 'camera-all-in-one', t, who: 'camera', msg: `everybody is in the picture for ${Math.round(o.all_in * 100)} % of this place (${ALL_IN * 100} % at most): place the people round the room where they would really be, and go to the one who acts` }); }
+    if (o.turned < SIDES) warn.push({ rule: 'camera-one-side', t, who: 'camera', msg: `every view of this place lies within ${o.turned} degrees (under ${SIDES}): the film is watched from one seat; give the beats places of their own round the action (lib/camera_ride.js, side)` });
+    if (o.all_in > ALL_IN) warn.push({ rule: 'camera-all-in-one', t, who: 'camera', msg: `everybody is in the picture for ${Math.round(o.all_in * 100)} % of this place (over ${ALL_IN * 100} %): place the people round the room where they would really be, and go to the one who acts` }); }
   const look = r => unit(r.cam.slice(3, 6)); let fast = null;
   for (let k = 1; k < rows.length; k++) { const c = dot(look(rows[k]), look(rows[k - 1])), w = Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI / d.dt; if (place[k] === place[k - 1] && !d.cutAt?.[k] && w > JERK && w > (fast?.w ?? 0)) fast = { w, t: r2(rows[k].t) }; }
-  if (fast) warn.push({ rule: 'camera-jerk', t: fast.t, who: 'camera', msg: `the camera turns ${Math.round(fast.w)} degrees a second (${JERK} at most): begin the turn earlier or give it more time` });
+  if (fast) warn.push({ rule: 'camera-jerk', t: fast.t, who: 'camera', msg: `the camera turns ${Math.round(fast.w)} degrees a second (over ${JERK} the picture tears): begin the turn earlier or give it more time` });
   const planned = [];
   for (const L of plan?.lines || []) { if (!L.follow) continue; const w = (d.words || []).filter(x => x[2] === L.line); if (!w.length) continue;
     const nm = String(L.follow).toLowerCase(), i = names.findIndex(n => n.toLowerCase().includes(nm)), K = rows.map((r, k) => k).filter(k => rows[k].t >= w[0][0] - 1e-6 && rows[k].t <= w[w.length - 1][1] + .6), there = K.filter(k => i >= 0 && posOf(rows[k], i));

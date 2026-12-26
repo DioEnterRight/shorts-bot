@@ -153,12 +153,22 @@ def ready(lang: str) -> list[str]:
     return out
 
 
+def camera_tips(ep: Path, step: str) -> list[str]:
+    """What the camera's helpers would look at again: before the rough the plan (camera.json), after it the film itself (qc/<slug>/camera_check.json)."""
+    if step == "rough":
+        return tool("camera_plan").hints(ep, json.loads((ep / "lines.json").read_text(encoding="utf-8")).get("lines", [])) if (ep / "lines.json").exists() else []
+    p = WS / "qc" / ep.name / "camera_check.json"
+    return [f"{w['t']} s: {w['msg']}" for w in json.loads(p.read_text(encoding="utf-8")).get("warn", [])[:5]] if p.exists() else []
+
+
 def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | None = None) -> str:
     out = [brief, f"TASK: you work on ONE film, in the folder episodes/{ep.name} (you stand in the workspace; change nothing outside that folder). Read lines.json, timeline.json and design.md there first. The words, "
            "facts and timing are approved: never change them (in lines.json you may only add to shows and models).",
            PICTURE[step].format(slug=ep.name), "FACTS OF THE STORY (nothing else is a fact):\n- " + "\n- ".join(story["facts"])]
     if step in ("look", "rough"):
         out.append("READY IN OUR LIBRARY (accepted; use one where the story's country, year and role fit it, else the pack's own cast and parts; never bend the story to them):\n- " + "\n- ".join(ready(story.get("lang", "en"))))
+    if step in ("rough", "mid") and (tips := camera_tips(ep, step)):
+        out.append("ABOUT THE CAMERA (hints for a second look, no duty: keep what is quiet on purpose):\n- " + "\n- ".join(tips))
     if fixes:
         out.append("FIX EXACTLY THESE, keep the rest:\n" + "\n".join("- " + (f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)) for f in fixes))
     out.append("You have no shell: write the files, the program runs and checks them.")

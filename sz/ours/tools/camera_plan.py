@@ -5,6 +5,9 @@ camera_rules.mjs (what the film then does). Owner, 26 Dec 2026, on the carrom re
 {"places": [{"lines": ["l1", "l2"], "people": {"elder": [0, 0], "nurse": [2.4, -1.8]}}],       where everybody really is, in metres on the floor [x, z]
  "lines": [{"line": "l1", "side": 200, "size": "close", "in_picture": ["elder"], "follow": "striker", "move": "from the hand along with the striker into the tray", "why": "the shot goes wrong"}]}
 
+HINTS, NEVER A GATE (owner, the same day: "no compulsory everything like camera and all there should be creativity"). The numbers below only say where a second look pays; a quiet view with a
+reason is as good as a flight. What is judged is the film, by the director's eye.
+
 side = where the camera stands, seen from the action, in degrees (0 = its +z side, 90 = its +x side), as in lib/camera_ride.js. follow = the thing or person the camera goes with, or null.
 """
 from __future__ import annotations
@@ -19,7 +22,6 @@ ALL_IN = 1 / 3        # share of a place's lines that may show everybody who is 
 APART = 3.0           # metres between the two people who are furthest apart, where three or more are
 ROW = .6              # metres the people stand off one straight line: a row before the camera is a stage, not a room
 SAME = 2              # lines in a row from the same side (10 degrees) at the same size
-DONE = ("train-robbery", "green-test", "carrom")     # films that were finished or approved before the rule
 
 
 def arc(deg: list[float]) -> float:
@@ -41,7 +43,7 @@ def off_row(pts: list) -> float:
 
 
 def problems(plan: dict | None, lines: list[dict]) -> list[str]:
-    """What the plan lacks, each with its cure; an empty list = the plan holds."""
+    """Where the plan deserves a second look, each with a way out; an empty list = nothing to say."""
     import math
 
     if not isinstance(plan, dict):
@@ -93,14 +95,10 @@ def problems(plan: dict | None, lines: list[dict]) -> list[str]:
     return out
 
 
-def check(ep: Path, lines: list[dict]) -> tuple[bool, str]:
-    """(holds, one line for the report)."""
-    if Path(ep).name in DONE:
-        return True, "a film from before the rule"
+def hints(ep: Path, lines: list[dict]) -> list[str]:
+    """The hints for the film in this folder."""
     p = Path(ep) / "camera.json"
     try:
-        plan = json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+        return problems(json.loads(p.read_text(encoding="utf-8")) if p.exists() else None, lines)
     except ValueError as e:
-        return False, f"camera.json is no JSON: {e}"
-    bad = problems(plan, lines)
-    return not bad, "; ".join(bad) if bad else f"{len(lines)} lines, the camera follows on {sum(1 for r in plan['lines'] if r.get('follow'))}"
+        return [f"camera.json is no JSON: {e}"]

@@ -1,4 +1,4 @@
-"""The camera goes with the action (owner, 26 Dec 2026): the plan of a film, the follow camera and the measurement, all without a browser."""
+"""The camera goes with the action (owner, 26 Dec 2026): the plan of a film, the follow camera and the measurement, all without a browser. Hints, never a gate."""
 from __future__ import annotations
 
 import copy
@@ -68,17 +68,30 @@ def test_two_people_and_a_short_place_are_free():
     assert camera_plan.problems(p, LINES) == []
 
 
-def test_the_look_stage_asks_for_the_plan(tmp_path):
+def test_the_hints_reach_the_maker_and_stop_nothing(tmp_path, monkeypatch):
     ep = tmp_path / "new-film"
     ep.mkdir()
-    assert camera_plan.check(ep, LINES)[0] is False
+    (ep / "lines.json").write_text(json.dumps({"lines": LINES}), encoding="utf-8")
+    assert "no camera.json" in sz_make.camera_tips(ep, "rough")[0]
     (ep / "camera.json").write_text(json.dumps(plan()), encoding="utf-8")
-    assert camera_plan.check(ep, LINES) == (True, "8 lines, the camera follows on 3")
+    story = {"facts": ["a fact"], "lang": "en"}
+    assert sz_make.camera_tips(ep, "rough") == [] and "ABOUT THE CAMERA" not in sz_make.picture_task(ep, "rough", story, "brief")
     (ep / "camera.json").write_text("{", encoding="utf-8")
-    assert "no JSON" in camera_plan.check(ep, LINES)[1]
-    assert camera_plan.check(tmp_path / "carrom", LINES)[0]          # approved before the rule: left alone
-    src = (TOOLS / "sz_rules.py").read_text(encoding="utf-8")
-    assert "camera_plan.check(ep, lines_of(ep)[0])" in src.split("def stage_look")[1].split("\ndef ")[0]
+    assert "no JSON" in sz_make.camera_tips(ep, "rough")[0]
+    monkeypatch.setattr(sz_make, "WS", tmp_path)
+    assert sz_make.camera_tips(ep, "mid") == []
+    (tmp_path / "qc" / "new-film").mkdir(parents=True)
+    (tmp_path / "qc" / "new-film" / "camera_check.json").write_text(json.dumps({"warn": [{"rule": "camera-jerk", "t": 3.2, "msg": "turns fast"}]}), encoding="utf-8")
+    task = sz_make.picture_task(ep, "mid", story, "brief")
+    assert "3.2 s: turns fast" in task and "no duty" in task
+    src = (TOOLS / "sz_rules.py").read_text(encoding="utf-8")                      # both rows of the gate are told, never failed
+    assert '"camera plan", True,' in src and '"camera goes with the action", True,' in src
+    assert "add(w.rule" not in (TOOLS / "stagecheck.mjs").read_text(encoding="utf-8")
+
+
+def test_nobody_is_given_a_quota():
+    assert "a goal, not a quota" in sz_gate.rules_packet() and "a quarter of the lines" not in sz_gate.rules_packet().lower()
+    assert "quiet" in director.QUESTIONS_FREE[-1] and "stillness" in director.QUESTIONS_SCRIPT[-1] and "a quiet view with a reason is fine" in director.packets("director")["step_rough"]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
@@ -106,7 +119,7 @@ def test_every_brain_hears_the_rule():
         assert "camera.json" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s
     assert "THE CAMERA GOES WITH THE ACTION" in sz_gate.rules_packet() and "camera.json" in sz_gate.rules_packet("hi")
     assert "camera.json" in sz_make.PICTURE["look"] and "camera_ride.js" in sz_make.PICTURE["rough"]
-    assert "from different sides" in director.QUESTIONS_FREE[-1] and "travels" in director.QUESTIONS_SCRIPT[-1] and "BLOCKING" in director.packets("director")["step_rough"]
+    assert "from different sides" in director.QUESTIONS_FREE[-1] and "BLOCKING" in director.packets("director")["step_rough"]
 
 
 def test_two_pictures_without_anything_in_common_are_no_move():
