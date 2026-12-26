@@ -1,0 +1,24 @@
+stagecheck: 0 figures, 4 objects, 130 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^timekeeper on its cushion$/ 11.6–12.5 · the full-model test works 'inner watch' by itself
+  free: /^inner watch \(in timekeeper on its cushion\)$/ 11.6–12.5 · the full-model test works 'inner watch' by itself
+  free: /^timekeeper on its cushion$/ 7.4–8.3 · the full-model test works 'movement' by itself
+  free: /^movement \(in timekeeper on its cushion\)$/ 7.4–8.3 · the full-model test works 'movement' by itself
+  free: /^timekeeper on its cushion$/ 2.6–3.5 · the full-model test works 'bow' by itself
+  free: /^bow \(in timekeeper on its cushion\)$/ 2.6–3.5 · the full-model test works 'bow' by itself
+  free: /^timekeeper on its cushion$/ 0.8–1.7000000000000002 · the full-model test works 'minute hand' by itself
+  free: /^minute hand \(in timekeeper on its cushion\)$/ 0.8–1.7000000000000002 · the full-model test works 'minute hand' by itself
+  free: /^timekeeper on its cushion$/ 1.6–2.5 · the full-model test works 'seconds hand' by itself
+  free: /^seconds hand \(in timekeeper on its cushion\)$/ 1.6–2.5 · the full-model test works 'seconds hand' by itself
+  free: /^timekeeper on its cushion$/ 8.8–9.700000000000001 · the full-model test works 'balance' by itself
+  free: /^balance \(in timekeeper on its cushion\)$/ 8.8–9.700000000000001 · the full-model test works 'balance' by itself
+  free: /^timekeeper on its cushion$/ 9.7–10.6 · the full-model test works 'winding square' by itself
+  free: /^winding square \(in timekeeper on its cushion\)$/ 9.7–10.6 · the full-model test works 'winding square' by itself
+  free: /^timekeeper on its cushion$/ 10.6–11.5 · the full-model test works 'regulator' by itself
+  free: /^regulator \(in timekeeper on its cushion\)$/ 10.6–11.5 · the full-model test works 'regulator' by itself
+  free: /^timekeeper on its cushion$/ 4–4.9 · the full-model test works 'bezel' by itself
+  free: /^bezel \(in timekeeper on its cushion\)$/ 4–4.9 · the full-model test works 'bezel' by itself
+  free: /^timekeeper on its cushion$/ 12.4–13.3 · the full-model test works 'watch' by itself
+  free: /^watch \(in timekeeper on its cushion\)$/ 12.4–13.3 · the full-model test works 'watch' by itself
+STAGECHECK: pass (no findings)
