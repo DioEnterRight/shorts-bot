@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sz_rules import FILM_SKIP, film_sha  # noqa: E402
 
 FPS = 5
+EDGE = .15            # seconds round a repaired moment that count as repaired too
 SAME = 3              # levels of 255 a pixel may differ (the graphics card rounds)
 
 
@@ -52,6 +54,15 @@ def changed_at(ep: Path) -> float:
     return max((p.stat().st_mtime for p in top + [p for p in ep.rglob("*.js") if p.relative_to(ep).parts[0] not in FILM_SKIP] if p.is_file()), default=0.0)
 
 
+def repaired(ep: Path, film: str) -> list[tuple[float, float]]:
+    """The seconds of the faults that were repaired in this film (qc/<slug>/mid_repaired.json): from the first to the last still of each. They are drawn again whatever the small
+    stills say: a repair of a few frames can lie between two of them."""
+    p = ep.parents[1] / "qc" / ep.name / "mid_repaired.json"
+    j = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    ts = [[float(m[1]) for s in f.get("stills") or [] if (m := re.search(r"t(\d+\.\d+)\.\w+$", str(s)))] for f in j.get("faults") or []] if j.get("film") == film else []
+    return [(min(x), max(x)) for x in ts if x]
+
+
 def sort_out(ep: Path, dur: float, ch: float, shot=shoot) -> list[int]:
     """Puts every chunk that no longer shows the film aside; -> the chunks that stay."""
     ep = Path(ep).resolve()
@@ -76,6 +87,8 @@ def sort_out(ep: Path, dur: float, ch: float, shot=shoot) -> list[int]:
         keep = []
     else:                        # another length: only the last chunk of the shorter film has other seconds, its stills lie elsewhere
         keep = [i for i in have if was["times"].get(str(i)) == ts[i] and all((small / f"{i:03d}_{j:02d}{p.suffix}").exists() and same(small / f"{i:03d}_{j:02d}{p.suffix}", p) for j, p in enumerate(now[i]))]
+    mended = repaired(ep, film)
+    keep = [i for i in keep if not any(a <= min(dur, (i + 1) * ch) + EDGE and b >= i * ch - EDGE for a, b in mended)]
     for p in [p for i, p in have.items() if i not in keep] + extra:
         old = d / "old"
         old.mkdir(exist_ok=True)

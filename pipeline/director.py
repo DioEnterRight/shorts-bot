@@ -1338,7 +1338,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         machine = machine_verdict(ev)
         if machine["verdict"] == "pass":   # numbers first: the model judges a film whose machine rows pass
             packet = dict(step_packet(ep, step, ev, machine), earlier=earlier)
-            if again_final:     # the whole film was read once: now only its repaired places
+            if again_final and len(one_draw.named(again_final[-1])) == len(again_final[-1]["fixes"]):     # the whole film was read and no question stayed open: now only its repaired places
                 packet = repair_packet(packet, [t for f in open_faults(ep, step) for t in fault_times(ep, f)])
             result = judge(packet, machine, claude, free, rnd, qc_dir(ep) / f"director_{step}_answers.jsonl", primary)
             if only_unanswered(result):     # the same pictures, asked once more: nothing is drawn for a question somebody skipped

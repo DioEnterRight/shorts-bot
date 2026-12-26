@@ -60,6 +60,23 @@ def test_only_the_seconds_that_changed_are_drawn_again(film):
     assert chunk_keep.sort_out(ep, 9, 3, shot) == [0, 1, 2]
 
 
+def test_the_seconds_of_a_named_fault_are_always_drawn_again(film):
+    """A repair of a few frames can lie between two small stills."""
+    import json
+
+    ep, _look, shot = film
+    chunk_keep.sort_out(ep, 9, 3, shot)
+    draw(ep)
+    change(ep)
+    qc = ep.parents[1] / "qc" / "x"
+    rec = {"film": chunk_keep.film_sha(ep), "faults": [{"where": "2.8 to 3.4 s", "stills": ["qc/x/repair/t2.80.jpg", "qc/x/repair/t3.40.jpg"]}]}
+    (qc / "mid_repaired.json").write_text(json.dumps(dict(rec, film="another")), encoding="utf-8")
+    assert chunk_keep.sort_out(ep, 9, 3, shot) == [0, 1, 2]
+    change(ep)
+    (qc / "mid_repaired.json").write_text(json.dumps(dict(rec, film=chunk_keep.film_sha(ep))), encoding="utf-8")
+    assert chunk_keep.sort_out(ep, 9, 3, shot) == [2]
+
+
 def test_another_length_or_chunk_size(film):
     ep, _look, shot = film
     chunk_keep.sort_out(ep, 9, 3, shot)

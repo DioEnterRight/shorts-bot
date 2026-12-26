@@ -19,6 +19,8 @@ def film(tmp_path, monkeypatch):
     (ep / "lines.json").write_text(json.dumps({"lines": [{"id": "l1", "text": "a", "shows": ["a"]}], "models": []}), encoding="utf-8")
     (ep / "timeline.json").write_text(json.dumps({"film_dur": 9, "words": [{"w": "a", "t0": 0, "t1": 4, "line": "l1"}, {"w": "b", "t0": 4, "t1": 8, "line": "l2"}]}), encoding="utf-8")
     (ep / "film.js").write_text("1", encoding="utf-8")
+    (ep / "audio").mkdir()
+    (ep / "audio" / "events.json").write_text(json.dumps([{"i": 0, "dt": 0, "sfx": "tap", "db": -12, "kind": "hit", "event": "a tap"}]), encoding="utf-8")
     still = tmp_path / "t3.00.jpg"
     Image.new("RGB", (108, 192), "grey").save(still)
     real = director._rules_mod()
@@ -119,11 +121,46 @@ def test_a_repaired_final_is_asked_only_about_its_repaired_places(film):
     for s in ("rough", "mid"):
         step(film, s, judge([], {}))
     asked = []
-    assert step(film, "final", judge(asked, {"findings": [FAULT]}))["verdict"] == "fix" and "REPAIR LOOK" not in asked[-1]
+    assert step(film, "final", judge(asked, {"findings": [FAULT]}))["verdict"] == "fix" and "REPAIR LOOK" not in asked[-1] and "SOUND (answers" in asked[-1]
     (film / "film.js").write_text("2", encoding="utf-8")
     res = step(film, "final", judge(asked, {}))
     assert res["verdict"] == "pass" and "REPAIR LOOK" in asked[-1] and "the fist floats" in asked[-1] and "SOUND (answers" not in asked[-1]
     assert len(one_draw.load(director.qc_dir(film) / "director_final_read.json")) == 1 and director.open_faults(film) == []
+
+
+def test_a_question_the_first_reading_left_open_is_asked_again_with_the_whole_film(film):
+    """Reading 1 names a fault and leaves a grip elsewhere without a word: the second reading may not look at the repaired place alone."""
+    for s in ("rough", "mid"):
+        step(film, s, judge([], {}))
+    assert step(film, "final", judge([], {"findings": [FAULT]}))["verdict"] == "fix"
+    p = director.record_path(film, "final")
+    rec = json.loads(p.read_text(encoding="utf-8"))
+    p.write_text(json.dumps(dict(rec, fixes=[*rec["fixes"], {"kind": "hands:unanswered", "what": "grip g07: no word", "where": "g07_t8.00.jpg"}])), encoding="utf-8")
+    (film / "film.js").write_text("2", encoding="utf-8")
+    asked = []
+    step(film, "final", judge(asked, {}))
+    assert "REPAIR LOOK" not in asked[-1] and "the fist floats" in asked[-1] and "SOUND (answers" in asked[-1]
+
+
+def test_gate_b_is_recorded_when_the_director_runs_one_stage_at_a_time(film, monkeypatch):
+    import sz_rules as z
+
+    monkeypatch.setattr(z, "film_sha", director.film_sha)
+    monkeypatch.setattr(z, "lock_stills", lambda ep, out: 0)
+    monkeypatch.setattr(z, "sha", lambda p: "s")
+    R = z.Report(film)
+    R.add("hook", "hook render", True, "")
+    z.gate_records(film, R, "hook")
+    assert z.status_get(film, "Gate B") is None                                            # nobody has measured this film
+    A = z.Report(film)
+    A.add("animatic", "x", True, "")
+    z.gate_records(film, A, "animatic")
+    z.gate_records(film, R, "hook")
+    assert "pass" in z.status_get(film, "Gate B")
+    (film / "film.js").write_text("2", encoding="utf-8")
+    z.status_line(film, "Gate B", "closed")
+    z.gate_records(film, R, "hook")
+    assert z.status_get(film, "Gate B") == "closed"                                        # measured, but another film
 
 
 def test_only_the_moments_near_a_repair_are_looked_at():
