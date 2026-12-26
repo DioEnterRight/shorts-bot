@@ -90,8 +90,11 @@ LEAN = ("id", "text", "roman", "who", "shows")
 
 def lean(ep: Path, to: Path) -> Path:
     """The film with what drawing needs and nothing else: an order is public. The story's facts, sources, notes and the plan of the film stay on the PC."""
+    reads = any(re.search(r"^(?!\s*(//|\*)).*lines\.json", p.read_text(encoding="utf-8", errors="replace"), re.M) for p in files_of(ep) if p.suffix in (".js", ".mjs", ".html"))
     for p in files_of(ep):
         rel = p.relative_to(ep)
+        if rel.as_posix() == "lines.json" and not reads:      # the captions come from timeline.json: a note, a fact or a "shows" in lines.json changes no picture
+            continue
         if rel.parts[0] == "variety" and p.name != "caption.json":
             continue
         (to / rel).parent.mkdir(parents=True, exist_ok=True)
@@ -103,6 +106,12 @@ def lean(ep: Path, to: Path) -> Path:
         else:
             shutil.copyfile(p, to / rel)
     return to
+
+
+def draw_sha(ep: Path) -> str:
+    """The fingerprint of what a picture reads. Only this decides whether drawn pieces still belong to the film (the gates go on counting everything: film_sha)."""
+    with tempfile.TemporaryDirectory() as td:
+        return film_sha(lean(Path(ep).resolve(), Path(td) / "film"))
 
 
 def bundle(ep: Path, chunks: list[int], out: Path, stage: str = "final", turn: int = 1, like: list | None = None) -> tuple[Path, dict]:
@@ -167,7 +176,7 @@ def stage_chunks(ep: Path, stage: str) -> list[int]:
     if (Path(ep) / "out" / f"{stage}.mp4").exists():
         raise Stopped(f"out/{stage}.mp4 is drawn already: repairs go into the next stage")
     old = last_order(ep, stage)
-    if old and old["film_sha"] != film_sha(ep):
+    if old and old["there_sha"] != draw_sha(ep):
         for p in d.glob("c*.mp4"):
             p.unlink()
         (d / "renderer.json").unlink(missing_ok=True)
@@ -185,7 +194,7 @@ def order(ep: Path, gate=None, keep=None, tell=gh, stage: str = "final") -> dict
         raise Stopped(f"no order: {why}")
     old = last_order(ep, stage)
     if old and not old.get("fetched"):
-        if old["film_sha"] == film_sha(ep):
+        if old["there_sha"] == draw_sha(ep):
             raise Stopped(f"{old['id']} is ordered already and not fetched yet: `status` tells how it stands, `drop` takes it back")
         try:      # an older version of this film still waits: nobody needs it
             tell("release", "delete", f"film-order-{old['id']}", "--repo", HOME, "--yes", "--cleanup-tag")
@@ -196,6 +205,10 @@ def order(ep: Path, gate=None, keep=None, tell=gh, stage: str = "final") -> dict
         raise Stopped("every chunk of this film is here: join them with render_chunks.sh")
     same = place(ep, stage) / "renderer.json"
     like = json.loads(same.read_text(encoding="utf-8")) if same.exists() and list(same.parent.glob("c*.mp4")) else None
+    pins = json.loads((Path(__file__).resolve().parents[1] / "sz" / "ours" / "ci" / "render_pins.json").read_text(encoding="utf-8"))
+    now = [str(pins["chrome"]), str(pins["images"][IMAGE]["mesa"])]
+    if like and not all(a in b or b in a for a, b in zip(like, now, strict=False)):
+        raise Stopped(f"THE RENDERER HAS CHANGED since this film's first pieces ({' / '.join(like)}, now {' / '.join(now)}): one film, one renderer. Put {same.parent} aside and order the whole film")
     with tempfile.TemporaryDirectory() as td:
         tgz, o = bundle(ep, chunks, Path(td), stage, old.get("try", 0) + 1, like)
         tell("release", "create", f"film-order-{o['id']}", str(tgz), str(Path(td) / "order.json"), "--repo", HOME, "--prerelease", "--title", f"Film order {o['id']}",
@@ -317,7 +330,7 @@ def fetch(ep: Path, take=get, tell=gh, stage: str = "final") -> dict:
     o = json.loads((d / "order.json").read_text(encoding="utf-8"))
     if o.get("fetched"):
         raise Stopped("this order was fetched already" + (f"; missing {o['fetched']['missing']}: order again" if o["fetched"]["missing"] else ""))
-    if film_sha(ep) != o["film_sha"]:
+    if draw_sha(ep) != o["there_sha"]:
         raise Stopped("the film has changed since it was ordered: order it again")
     with tempfile.TemporaryDirectory() as td:
         try:
@@ -393,6 +406,7 @@ def main(argv=None) -> int:
             print(f"ordered: {o['id']}, {len(o['chunks'])} chunks")
         elif a.cmd == "fetch":
             r = fetch(at, stage=a.stage)
+            print(f"drawn by Chrome and Mesa {' / '.join(r['renderer']) or 'nobody'}")
             print(f"{len(r['done'])} chunks are here" + (f", missing: {r['missing']}: order again" if r["missing"] else ": join them with render_chunks.sh" if a.stage == "final" else f": the film is out/{a.stage}.mp4"))
         elif a.cmd == "drop":
             print(f"taken back: {drop(at, stage=a.stage)}")
