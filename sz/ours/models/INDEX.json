@@ -8410,7 +8410,7 @@
    "source": "built by sz/ours/blender/park_bench.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/park_bench/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/park_bench.glb",
    "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours.",
    "needs": [
     "sz/ours/lib/en/props/park_bench_mesh.js",
@@ -8444,7 +8444,15 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 136664,
+   "size_m": [
+    2,
+    0.9931,
+    0.617
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ward_tube_light",
@@ -10460,7 +10468,7 @@
   },
   {
    "id": "stone_disc",
-   "what": "Rai stone of Yap: stepped, chipped limestone disc 1.8 m across on two prop stones, bamboo carrying pole drawn out of its hole (ours, real size)",
+   "what": "Rai stone of Yap: flat, hand-dressed limestone disc 1.8 m across with a raised lip round its hole and a chipped rim, on two prop stones, bamboo carrying pole drawn out of its hole (ours, real size)",
    "module": "sz/ours/lib/en/props/stone_disc.js",
    "episode_path": "props/stone_disc.js",
    "demo": "m=props/stone_disc",
@@ -10497,7 +10505,7 @@
    "glb": null,
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). Ours 1.8 m, 22 cm thick at the hole, hole 29 cm. [A] lean, steps, pole.",
+   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole.",
    "poly": 93160,
    "grips": [],
    "film": {
@@ -10562,11 +10570,11 @@
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wallet_card/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wallet_card.glb",
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
-   "poly": 61910,
+   "poly": 59296,
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -10588,7 +10596,80 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.1137,
+    0.0123,
+    0.098
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "cover",
+     "part": "cover",
+     "kind": "turn",
+     "motion": "folds open on the spine",
+     "limits": {
+      "deg": [
+       0,
+       176
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 1",
+     "part": "card 1",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 2",
+     "part": "card 2",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 3",
+     "part": "card 3",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "folded notes",
+     "part": "folded notes",
+     "kind": "push",
+     "motion": "drawn out of the note pocket",
+     "limits": {
+      "m": [
+       0,
+       0.045
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "thumb_ruler",
@@ -10888,10 +10969,10 @@
     "set": "street",
     "at": [
      8,
-     0,
+     0.12,
      8
     ],
-    "yaw": 0,
+    "yaw": 180,
     "beside": {
      "pack": [
       [
@@ -10946,7 +11027,7 @@
    "budget": "Big piece: up to 150,000 triangles.",
    "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
-    "set": "street",
+    "set": "shop_floor",
     "at": [
      0,
      0,
@@ -11098,7 +11179,7 @@
   },
   {
    "id": "stone_cross",
-   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size)",
+   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size: the stone 0.99 x 0.50 x 0.127 m, five inches thick; the earth round its foot makes the whole 0.24 m deep)",
    "module": "sz/ours/lib/en/props/stone_cross.js",
    "episode_path": "props/stone_cross.js",
    "demo": "m=props/stone_cross",
@@ -11135,7 +11216,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Outdoor thing: up to 150,000 triangles.",
-   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. [A] back face, earth collar, full height above ground; no initials carved.",
+   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. The stone itself is drawn 0.991 x 0.502 x 0.127 m, exactly that; the measured depth of 0.24 m is the trodden earth at its foot, not the stone. [A] back face, earth collar, full height above ground; no initials carved.",
    "poly": null,
    "grips": [],
    "film": {
@@ -11300,21 +11381,21 @@
   },
   {
    "id": "log_raft",
-   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "what": "Flat raft of nine round logs with bark, uneven sawn ends, roped to three cross poles, a punting pole lying on it, one edge log loose that can be drawn out (ours, real size)",
    "module": "sz/ours/lib/en/props/log_raft.js",
    "episode_path": "props/log_raft.js",
    "demo": "m=props/log_raft",
    "tags": {
     "kind": "raft",
-    "power": "paddle",
+    "power": "pole",
     "era": [
-     1900,
+     1500,
      2026
     ],
-    "region": "IN",
+    "region": "any",
     "scale": 1.0
    },
-   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "type": "flat lashed raft of round logs",
    "copy_for": "sz/ours/lib/en/props/log_raft.js",
    "needs": [
     "sz/ours/lib/en/props/log_raft_mesh.js",
@@ -11327,17 +11408,17 @@
     "made/raft_logs"
    ],
    "target_m": [
-    0.9,
-    0.6,
-    6.1
+    2.6,
+    0.355,
+    1.8
    ],
-   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; make-up after D. C. Beard's Crusoe raft (Wikisource)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/log_raft/",
    "glb": null,
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
-   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "facts": "Beard: a raft of straight logs under a foot thick held by cross strips. [A] size 2.6 x 1.8 m, nine logs, three poles, rope lashings, loose log.",
    "poly": null,
    "grips": [],
    "film": {
@@ -11426,6 +11507,270 @@
      "ours": [
       "t0.00",
       "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "earth_mound",
+   "what": "Spoil heap of one hand-dug grave: loose loam at its angle of repose with clods, stones, cut turves and grass at the foot; joins any ground (ours, real size)",
+   "module": "sz/ours/lib/en/props/earth_mound.js",
+   "episode_path": "props/earth_mound.js",
+   "demo": "m=props/earth_mound",
+   "tags": {
+    "kind": "earth mound",
+    "power": "none",
+    "era": [
+     1500,
+     2026
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "spoil heap of dug loam beside a grave",
+   "copy_for": "sz/ours/lib/en/props/earth_mound.js",
+   "needs": [
+    "sz/ours/lib/en/props/earth_mound_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/mound_dirt"
+   ],
+   "target_m": [
+    4.2,
+    0.95,
+    2.7
+   ],
+   "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/earth_mound/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Ground thing: up to 150,000 triangles.",
+   "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stone_crypt",
+   "what": "Small stone cemetery receiving vault of about 1879: rock-faced sandstone, stepped gables, slate roof, iron door that swings, steps, a chamber with coffin shelves and a lantern (ours, real size)",
+   "module": "sz/ours/lib/en/props/stone_crypt.js",
+   "episode_path": "props/stone_crypt.js",
+   "demo": "m=props/stone_crypt",
+   "tags": {
+    "kind": "crypt",
+    "power": "none",
+    "era": [
+     1850,
+     2026
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "19th century stone cemetery receiving vault, Ohio pattern",
+   "copy_for": "sz/ours/lib/en/props/stone_crypt.js",
+   "needs": [
+    "sz/ours/lib/en/props/stone_crypt_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "graveyard/crypt"
+   ],
+   "target_m": [
+    4.88,
+    5.55,
+    6.7
+   ],
+   "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/stone_crypt/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kattumaram",
+   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "module": "sz/ours/lib/en/props/kattumaram.js",
+   "episode_path": "props/kattumaram.js",
+   "demo": "m=props/kattumaram",
+   "tags": {
+    "kind": "kattumaram",
+    "power": "paddle",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "copy_for": "sz/ours/lib/en/props/kattumaram.js",
+   "needs": [
+    "sz/ours/lib/en/props/kattumaram_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.9,
+    0.6,
+    6.1
+   ],
+   "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/kattumaram/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Big thing: up to 150,000 triangles.",
+   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jeweller_shop",
+   "what": "small family jeweller's shop in Bombay in the 1980s: glass front under a painted signboard and a rolled-up shutter; glass counter with four trays, wall showcases with doors and drawers, a steel safe that opens, stools, gold balance, fan, jewellery (ours, real size, invented name)",
+   "module": "sz/ours/lib/hi/props/jeweller_shop.js",
+   "episode_path": "props/jeweller_shop.js",
+   "demo": "m=props/jeweller_shop",
+   "tags": {
+    "kind": "jeweller shop",
+    "power": "none",
+    "era": [
+     1960,
+     1999
+    ],
+    "region": "IN",
+    "scale": 1
+   },
+   "type": "small street-front jeweller's shop, one room",
+   "copy_for": "sz/ours/lib/hi/props/jeweller_shop.js",
+   "target_m": [
+    3.9,
+    3.42,
+    5.78
+   ],
+   "source": "built by sz/ours/blender/jeweller_shop.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/jeweller_shop/",
+   "glb": null,
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery.",
+   "needs": [
+    "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "street",
+    "at": [
+     8,
+     0.12,
+     8
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
      ]
     }
    }
