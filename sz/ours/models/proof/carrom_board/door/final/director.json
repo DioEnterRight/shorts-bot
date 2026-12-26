@@ -1,13 +1,13 @@
 {
  "id": "carrom_board",
  "stage": "final",
- "module_sha": "14f2c37ef3beb273",
+ "module_sha": "3129927935a087ee",
  "film_sha": "2c27225872192fa8",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "14f2c37ef3beb273+2c27225872192fa8+final",
+  "film_sha": "3129927935a087ee+2c27225872192fa8+final",
   "sight": "7627",
   "verdict": "pass",
   "pass": true,

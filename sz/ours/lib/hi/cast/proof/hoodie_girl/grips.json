@@ -2,7 +2,7 @@
  "who": "hoodie_girl",
  "prop": "key_ring",
  "prop_module": "sz/ours/props/key_ring.js",
- "prop_sha": "ee1551cdf34a8ee9",
+ "prop_sha": "84564ecdeebcc218",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

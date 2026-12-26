@@ -1,7 +1,7 @@
 {
  "mode": "mailbagin",
  "stagecheck_pass": false,
- "module_sha": "04e7e2a3085d1002",
+ "module_sha": "61f65b55839906d9",
  "fixture": "ok   mailbagin (expects hand-in-prop) \u00b7 findings:       1 grip-place       1 hand-in-prop       2 hidden-hand",
  "grips": [
   {

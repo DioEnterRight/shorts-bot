@@ -18,7 +18,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "d2b356f39ebe0cdc",
+   "sha": "13e0896a6b294061",
    "director_round": 2
   },
   {
@@ -27,7 +27,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "5bb6e0ddd390aeee",
+   "sha": "1b04dd17abdc0c84",
    "director_round": 1
   },
   {
@@ -36,7 +36,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "5bb6e0ddd390aeee",
+   "sha": "1b04dd17abdc0c84",
    "director_round": 1
   }
  ]

@@ -2,7 +2,7 @@
  "id": "sherwani",
  "stage": "final",
  "round": 4,
- "sha": "7b641f0bcf8f9270",
+ "sha": "59daf3804b969052",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -49,7 +49,7 @@
   },
   {
    "round": 2,
-   "sha": "2a13eadf1451a985",
+   "sha": "abf5875261d95308",
    "verdict": "pass",
    "fixes": []
   },

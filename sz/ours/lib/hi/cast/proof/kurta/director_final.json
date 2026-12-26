@@ -2,7 +2,7 @@
  "id": "kurta",
  "stage": "final",
  "round": 5,
- "sha": "efa426d9a5c3a4c1",
+ "sha": "4b34a274b686e78d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

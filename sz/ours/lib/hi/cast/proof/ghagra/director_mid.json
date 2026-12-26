@@ -2,7 +2,7 @@
  "id": "ghagra",
  "stage": "mid",
  "round": 1,
- "sha": "8a7ec761a4323ad3",
+ "sha": "c1b865c6f54b82e7",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

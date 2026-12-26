@@ -1,13 +1,13 @@
 {
  "id": "ward_bed",
  "stage": "final",
- "module_sha": "7fbce193cb79c8b1",
+ "module_sha": "c4ad3edcf308e4f3",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "7fbce193cb79c8b1+ab55680a9bfd6660+final",
+  "film_sha": "c4ad3edcf308e4f3+ab55680a9bfd6660+final",
   "sight": "7852",
   "verdict": "pass",
   "pass": true,

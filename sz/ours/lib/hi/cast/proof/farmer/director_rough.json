@@ -2,7 +2,7 @@
  "id": "farmer",
  "stage": "rough",
  "round": 3,
- "sha": "16506db4df54c87b",
+ "sha": "b6e989595f8fcab5",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

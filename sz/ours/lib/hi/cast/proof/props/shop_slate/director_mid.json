@@ -2,7 +2,7 @@
  "id": "shop_slate",
  "stage": "mid",
  "round": 1,
- "sha": "58f05a356c38bbae",
+ "sha": "0ff24a40d3ad3fbb",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
