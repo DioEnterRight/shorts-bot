@@ -8410,7 +8410,7 @@
    "source": "built by sz/ours/blender/park_bench.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/park_bench/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/park_bench.glb",
    "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours.",
    "needs": [
     "sz/ours/lib/en/props/park_bench_mesh.js",
@@ -8444,7 +8444,15 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 136664,
+   "size_m": [
+    2,
+    0.9931,
+    0.617
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ward_tube_light",
@@ -10460,7 +10468,7 @@
   },
   {
    "id": "stone_disc",
-   "what": "Rai stone of Yap: stepped, chipped limestone disc 1.8 m across on two prop stones, bamboo carrying pole drawn out of its hole (ours, real size)",
+   "what": "Rai stone of Yap: flat, hand-dressed limestone disc 1.8 m across with a raised lip round its hole and a chipped rim, on two prop stones, bamboo carrying pole drawn out of its hole (ours, real size)",
    "module": "sz/ours/lib/en/props/stone_disc.js",
    "episode_path": "props/stone_disc.js",
    "demo": "m=props/stone_disc",
@@ -10497,7 +10505,7 @@
    "glb": null,
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). Ours 1.8 m, 22 cm thick at the hole, hole 29 cm. [A] lean, steps, pole.",
+   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole.",
    "poly": 93160,
    "grips": [],
    "film": {
@@ -10562,11 +10570,11 @@
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wallet_card/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wallet_card.glb",
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
-   "poly": 61910,
+   "poly": 59296,
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -10588,7 +10596,80 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.1137,
+    0.0123,
+    0.098
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "cover",
+     "part": "cover",
+     "kind": "turn",
+     "motion": "folds open on the spine",
+     "limits": {
+      "deg": [
+       0,
+       176
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 1",
+     "part": "card 1",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 2",
+     "part": "card 2",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 3",
+     "part": "card 3",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "folded notes",
+     "part": "folded notes",
+     "kind": "push",
+     "motion": "drawn out of the note pocket",
+     "limits": {
+      "m": [
+       0,
+       0.045
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "thumb_ruler",
