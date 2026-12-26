@@ -1,0 +1,51 @@
+{
+ "id": "counter_scale",
+ "module_sha": "fbbab36a965a78f1",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fbbab36a965a78f1",
+  "sight": "4295",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a cream-enamelled US counter computing scale with a fan chart. The chart has a 0-3 lb arc, rows of price-per-lb columns (10c to 60c), a red pointer, a 3 LB. CAPACITY legend and an HONEST WEIGHT oval. It has a left-hand pan on a stepped column, a plaque reading NO SPRINGS / WATCH THE POINTER, a spirit level, screw feet and a bright-enamel body with dark pinstripe trim. In t2.00 the lever train is visible: a screw rod and brass weights. That fits the 'power weights and levers' brief. I found no feature from another type, era or region. Everything is in US customary units (lb, cents). The shelf and wainscot setting also fits 1930s US retail.",
+   "2": "Nothing floats, clips or shows a hole. The one see-through gap is the window in the base in t2.00. It has clean edges and a green-tinted glass look. The levers, brass weights and rod sit inside it, and the base's inner wall shows behind them, so it reads as a real inspection window and is right. The flat cream slab under that window in t2.00 reads a little ambiguously, as a hinged flap or tray. It is attached, has clean edges and is not a hole. Aged chips (orange spots on the base) read as deliberate wear. The pointer overlaps the chart text, as it would on the real thing.",
+   "3": "The size is right. It is drawn at 0.46 x 0.58 x 0.25 m. The cited real examples are 60 x 40 cm (fan scale) and 55 x 30 x 38 cm (dial scale), so it sits inside that range. The shelf tins behind it look about the right size against it. No figure stands beside it.",
+   "4": "Yes. It has clean PBR enamel with soft highlights and bevelled edges that catch the light, such as the fan bezel and base lip. It also has readable shapes, crisp chart typography and small hardware (screws, level, feet). It is not a stack of primitives. The warm light, shelf and timber counter match the look_pack's painterly-PBR world.",
+   "5": "Nothing in ours is worse than the PACK coffee_pot. Ours has finer bevels, better materials, readable printed detail and a modelled interior, while the pot is plain with blotchy speckle. No fix needed."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The flat slab under the mechanism window is ambiguous. It could be a tray or flap, and it juts slightly past the base on the right.",
+    "fix": "Optional: add a hinge or handle so it reads as a drawer or flap. The facts do not source it."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00, t3.00",
+    "what": "The bezel hides the left price-column labels at oblique angles. This is natural occlusion, not a fault.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The emblem text, the plaque slogan and the pan travel and sweep values are marked [A] in the facts. They fit the type and are not blocking.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}
