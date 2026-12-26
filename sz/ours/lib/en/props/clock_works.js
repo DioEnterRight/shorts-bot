@@ -2,6 +2,7 @@
 // Every shape is built round (0, 0) in the plane XY, its back face on z = 0, so that a wheel turns about its own middle once it is placed.
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const G = M.G, PI = Math.PI, V2 = (x, y) => new THREE.Vector2(x, y);
 export const circle = (r, x = 0, y = 0, hole = false) => new (hole ? THREE.Path : THREE.Shape)().absarc(x, y, r, 0, PI * 2, hole);
@@ -12,6 +13,13 @@ export function worn(geo, k = .5) {
   for (let i = 0; i < n.count; i++) { const m = Math.max(Math.abs(n.getX(i)), Math.abs(n.getY(i)), Math.abs(n.getZ(i))), e = Math.min(1, Math.max(0, (.998 - m) / .13)); a[2 * i] = 1; a[2 * i + 1] = e * k; }
   geo.setAttribute('aAge', new THREE.BufferAttribute(a, 2)); return geo;
 }
+// for what is turned and polished: its own UVs stay and no wear is laid on by the direction of its faces (both showed as flats and bands on round silver)
+export function smooth(geo) {
+  if (geo.index) geo = geo.toNonIndexed(); const n = geo.attributes.position.count, a = new Float32Array(n * 2); for (let i = 0; i < n; i++) a[2 * i] = 1;
+  geo.setAttribute('aAge', new THREE.BufferAttribute(a, 2)); return geo;
+}
+// clock and watch glass: clear, its far side not drawn a second time, the room soft in it
+export const clockGlass = ctx => M.memo('clock glass', () => ctx.keepAlpha(new THREE.MeshPhysicalMaterial({ color: '#e9f0f0', roughness: .16, transparent: true, opacity: .045, depthWrite: false, envMapIntensity: .55 })));
 const shape = (pts, holes) => {
   let s; if (typeof pts === 'number') s = circle(pts); else { const o = pts.map(p => V2(...p)); s = new THREE.Shape(THREE.ShapeUtils.isClockWise(o) ? o.reverse() : o); }   // counter-clockwise: only then does ExtrudeGeometry turn the holes the right way
   for (const h of holes) s.holes.push(h instanceof THREE.Path ? h : Array.isArray(h) ? new THREE.Path(h.map(p => V2(...p))) : circle(h, 0, 0, true));
@@ -23,7 +31,12 @@ export function slab(pts, z0, z1, holes = [], b = 0, seg = 40) {
   return new THREE.ExtrudeGeometry(shape(pts, holes), { depth: z1 - z0 - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: seg }).translate(0, 0, z0 + b);
 }
 export const roll = (r, h, x, y, z, s = 20, r2 = r) => new THREE.CylinderGeometry(r2, r, h, s).rotateX(PI / 2).translate(x, y, z);
-export const ring = (profile, seg = 72) => G.lathe(profile, seg).rotateX(PI / 2);   // profile [radius, z]
+// profile [radius, z], anticlockwise; turned whole (no seam) with its corners kept sharp
+// (three's toCreasedNormals takes points closer than 1 cm for one: the shape is worked a thousand times its size, or a watch turns out in flats)
+export const turned = (profile, seg = 72, phi0 = 0, phi = PI * 2) => { const g = new THREE.LatheGeometry(profile.map(([r, y]) => V2(Math.max(r, 1e-5), y)), seg, phi0, phi).scale(1000, 1000, 1000); return toCreasedNormals(g, .6).scale(.001, .001, .001); };
+// the same for what is built flat or merged: round walls shaded round, corners over 34 degrees left sharp
+export const creased = g => toCreasedNormals(g.scale(1000, 1000, 1000), .6).scale(.001, .001, .001);
+export const ring = (profile, seg = 72) => turned(profile, seg).rotateX(PI / 2);
 
 // a clock wheel: toothed rim, spokes cut out, a boss in the middle
 export function gear(r, teeth, t, spokes = 4) {
