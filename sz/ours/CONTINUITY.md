@@ -20,7 +20,8 @@ the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PAC
 | publish | `out/thumb.png`, `UPLOAD.md` filled, `meta.json` = the winner | package | built into `finish_episode.py` |
 
 Gate lines in `STATUS.md` are written **only** by `sz_rules.py`, as `auto-pass` with the hashes it checked. Never type
-"approved" to open a gate. A failing rule is fixed and the stage is run again, at most 3 rounds (sz-visual habit 3); what
+"approved" to open a gate. A failing machine rule is fixed and the rules run again, at most 3 rounds (sz-visual habit 3; they draw no film). The rough, the mid and
+the final are each drawn once and read once (`tools/one_draw.py`): what was named is repaired in the next stage and asked again there by name; what
 still fails is reported as open, never hidden.
 
 ## 2. Staging and continuity (the train-robbery notes, now `tools/stagecheck.mjs`)

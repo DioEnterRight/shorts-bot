@@ -99,6 +99,6 @@ def hints(ep: Path, lines: list[dict]) -> list[str]:
     """The hints for the film in this folder."""
     p = Path(ep) / "camera.json"
     try:
-        return problems(json.loads(p.read_text(encoding="utf-8")) if p.exists() else None, lines)
+        return problems(json.loads(p.read_text(encoding="utf-8")), lines) if p.exists() else []      # no plan written: nothing to say
     except ValueError as e:
         return [f"camera.json is no JSON: {e}"]

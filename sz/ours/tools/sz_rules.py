@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 import camera_plan  # noqa: E402
+import one_draw  # noqa: E402
 
 STAGES = ["story", "voice", "look", "animatic", "hook", "sound", "final", "publish"]
 NARRATOR_WPM = (160, 185)  # Conversational English profile, including story pauses.
@@ -464,6 +465,37 @@ def method_body(src: str, name: str) -> str | None:
     return src[i:]
 
 
+def framing(out: str, rc: int) -> tuple[bool, str]:
+    """framecheck.mjs, taste taken out (owner, 26 Dec: nothing compulsory about the camera): a big face and a figure seen from behind are choices, told as hints. A head cut by the
+    edge, somebody outside 10-90 % of the width, a face under the captions, a hand off its grip and a sliding foot are faults."""
+    if rc == 0:
+        return True, ""
+    taste, faults = 0, []
+    for row in (x for x in out.splitlines() if "FAIL" in x and not x.startswith("FRAMECHECK")):
+        for part in re.findall(r"FAIL(?:: ([^\u00b7]*))?", row):
+            why = [w.strip() for w in part.split(";") if w.strip()] or ["named in the log"]
+            real = [w for w in why if not re.match(r"head [\d.]+ % of the height|seen from behind", w)]
+            taste += len(why) - len(real)
+            faults += [f"{row.split(':')[0].strip()}: {w}" for w in real]
+    if faults or not taste:
+        return False, "; ".join(faults[:4]) or (out.strip().splitlines() or ["?"])[-1][:160]
+    return True, f"hints: {taste} moments with a big face or a back to the camera"
+
+
+def camera_faults(out: str, rc: int) -> tuple[bool, str]:
+    """render.mjs --camcheck, taste taken out: a camera that rests is a choice, told as a hint. A cut nobody listed, a frame without focus and a page error are faults."""
+    tip = "; ".join(x.split("\u2190")[0].strip()[:160] for x in out.splitlines() if x.startswith("frame barely changes") or (x.startswith("standing camera") and "none" not in x))
+    if rc:
+        m = re.search(r"ISSUES \((\d+)\): (\[.*\])", out)
+        try:
+            got = json.loads(m[2]) if m else []
+        except ValueError:
+            got = []
+        if not got or int(m[1]) != len(got) or any(not isinstance(x, dict) or x.get("camera") != "standing" for x in got):
+            return False, (out.strip().splitlines() or ["?"])[-1][:160]
+    return True, f"hints: {tip}" if tip else ""
+
+
 def stage_animatic(ep: Path, R: Report):
     S, slug, page = "animatic", ep.name, f"episodes/{ep.name}/index.html"
     qc = ws_root(ep) / "qc" / slug
@@ -498,10 +530,14 @@ def stage_animatic(ep: Path, R: Report):
           f"{len(cuts)} hard cuts ({sum(1 for c in cuts if c.get('samePlace'))} inside one place): one continuous camera; a cut only where place or time changes, at most 2")
     rc, out = node(ep, "tools/framecheck.mjs", page)
     (qc / "framecheck.log").write_text(out, encoding="utf-8")
-    R.add(S, "framecheck", rc == 0, "pass" if rc == 0 else (out.strip().splitlines() or ["?"])[-1][:160], f"qc/{slug}/framecheck.log")
+    ok, tip = framing(out, rc)
+    if ok and rc:
+        (qc / "framecheck.log").write_text(out + f"\nFRAMECHECK: pass ({tip})\n", encoding="utf-8")
+    R.add(S, "framecheck", ok, tip or "pass", f"qc/{slug}/framecheck.log")
     rc, out = node(ep, "tools/render.mjs", page, "--q", "s=.5", "--camcheck", "--strict")
     (qc / "camcheck.log").write_text(out, encoding="utf-8")
-    R.add(S, "camcheck", rc == 0 and "frame barely changes" not in out, "pass" if rc == 0 else (out.strip().splitlines() or ["?"])[-1][:160], f"qc/{slug}/camcheck.log")
+    ok, tip = camera_faults(out, rc)
+    R.add(S, "camcheck", ok, tip or "pass", f"qc/{slug}/camcheck.log")
     kt = ",".join(str(t) for t in key_times(ep))
     if kt:
         rc, out = node(ep, "tools/render.mjs", page, "--q", "s=1", "--holes", kt, "--dir", f"qc/{slug}/holes")
@@ -593,6 +629,10 @@ def checker(ep: Path, stage: str, R: Report):
     v = load(ws_root(ep) / "qc" / ep.name / f"checker_{stage}.json", None)
     fresh = bool(v and v.get("film_sha") == film_sha(ep))
     src = f" [checker: {v.get('source', 'unknown')}]" if v else ""
+    rec = load(ws_root(ep) / "qc" / ep.name / f"director_{dict(animatic='rough', hook='mid').get(stage)}.json", None)
+    if one_draw.read(rec):   # one rough, one mid: the stage was read once; what was named goes on to the next stage and is asked there by name
+        R.add(stage, "independent checker", True, f"read once ({rec['judge']}, film {rec.get('film_sha')}): {rec.get('verdict')}, {len(one_draw.named(rec))} named faults go on to the next stage", f"qc/{ep.name}/director_{dict(animatic='rough', hook='mid')[stage]}.json")
+        return
     bl, notes = (blocking(v), [f for f in v.get("findings", []) if not is_blocking(f)]) if v else ([], [])
     if v and not fresh:   # a verdict on an older film says nothing about this one: do not show its findings as if they were current
         R.add(stage, "independent checker", False, f"not run for this film (the last verdict is for film {v.get('film_sha', 'unknown')}): sz_rules.py <ep> review --for {stage}{src}",
@@ -751,8 +791,9 @@ def mid_repaired(ep: Path) -> tuple[bool, str]:
       {"judged_film": sha, "film": sha, "checks": {"stagecheck": file, "framecheck": file},
        "hook": {"same": [[old still, new still], ...]},
        "faults": [{"where": as the judge wrote it, "fix": what was changed, "stills": [files]} | {"where": ..., "answer": why it is no fault}]}
-    Holds only when the rough passed and the mid was judged on the same film, every fault the judge named has its line here, every repair is shown on stills made after
-    the last change of the film, the hand and framing checks pass on the film as it is now, and the hook's stills did not change."""
+    Holds only when a judge has read the rough and the mid, every fault that is still open (one_draw.open_faults: rough, mid, and a final that was read) has its line here, every repair is
+    shown on stills made after the last change of the film, the hand and framing checks pass on the film as it is now, and the hook's stills did not change, or a named fault of the
+    hook was repaired ("hook": {"same": [...], "repaired": ["where" of those faults]})."""
     root, qc = ws_root(ep), ws_root(ep) / "qc" / ep.name
     m = load(qc / "mid_repaired.json", None)
     if not m:
@@ -761,8 +802,8 @@ def mid_repaired(ep: Path) -> tuple[bool, str]:
     rough, mid, now_ = load(qc / "director_rough.json", {}) or {}, load(qc / "director_mid.json", {}) or {}, film_sha(ep)
     if mid.get("judge") not in ("claude", "free-strict"):
         return no("no judge has read the mid")
-    if not (m.get("judged_film") == mid.get("film_sha") == rough.get("film_sha")) or rough.get("verdict") != "pass":
-        return no("the rough did not pass on the film whose mid was judged")
+    if m.get("judged_film") != mid.get("film_sha") or not (rough.get("verdict") == "pass" or one_draw.read(rough)):
+        return no("the rough was not read, or the record is about another mid")
     if m.get("film") != now_:
         return no(f"it is written for film {m.get('film')}, the film is now {now_}")
     top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
@@ -772,22 +813,26 @@ def mid_repaired(ep: Path) -> tuple[bool, str]:
         f = (m.get("checks") or {}).get(name)
         if not f or not fresh(f) or word not in (root / f).read_text(encoding="utf-8", errors="replace"):
             return no(f"{name} has not passed on this film")
-    named = [x for x in mid.get("fixes") or [] if not str(x.get("kind", "")).endswith(":unanswered")]   # a question left open names no fault
+    named = one_draw.open_faults(qc)
     said = {str(x.get("where", "")).strip(): x for x in m.get("faults") or []}
     for x in named:
         a = said.get(str(x.get("where", "")).strip())
         if not a or not (a.get("answer") or (a.get("fix") and a.get("stills") and all(fresh(f) for f in a["stills"]))):
             return no(f"nothing on '{str(x.get('where'))[:90]}' (a repair with fresh stills, or why it is no fault)")
     pairs = (m.get("hook") or {}).get("same") or []
-    if not pairs or not all(fresh(b) and node(ep, "tools/diff.mjs", a, b)[1].find("SAME") >= 0 for a, b in pairs):
-        return no("the hook's stills are not shown to be the same as in the judged mid")
-    return True, f"mid judged on film {m['judged_film']}, {len(named)} named faults answered or repaired and seen on stills, checks pass on film {now_}, hook SAME (owner's rule 2026-12-26: one rough, one mid, one final)"
+    mended = [said.get(str(w).strip(), {}) for w in (m.get("hook") or {}).get("repaired") or []]
+    mended = bool(mended) and all(a.get("fix") and a.get("stills") and all(fresh(f) for f in a["stills"]) for a in mended)
+    if not pairs or not all(fresh(b) for _, b in pairs) or not (mended or all(node(ep, "tools/diff.mjs", a, b)[1].find("SAME") >= 0 for a, b in pairs)):
+        return no("the hook's stills are not shown to be the same as in the judged mid, and no named fault of the hook was repaired")
+    return True, f"mid judged on film {m['judged_film']}, {len(named)} named faults answered or repaired and seen on stills, checks pass on film {now_}, hook {'repaired' if mended else 'SAME'} (owner's rule 2026-12-26: one rough, one mid, one final)"
 
 
 def gate_b_ok(ep: Path) -> tuple[bool, str]:
     ok, why = mid_repaired(ep)
     if ok:
         return True, why
+    if left := one_draw.open_faults(ws_root(ep) / "qc" / ep.name):
+        return False, f"{len(left)} named faults are not shown repaired ({why}); the first: {one_draw.key(left[0])[:160]}"
     an = status_get(ep, "Animatic") or ""
     if f"film {film_sha(ep)}" not in an:
         return False, "the animatic stage has not passed for the current film (film.js and its modules) (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)"
@@ -905,7 +950,8 @@ def gate_records(ep: Path, R: Report, stage: str):
         status_line(ep, "Animatic", f"auto-pass {now()} (sz_rules animatic; film {film_sha(ep)}; checker: {v.get('source', 'unknown')})")
     if stage == "voice" and {"story", "voice"} <= ran and R.stage_ok("story") and R.stage_ok("voice"):
         status_line(ep, "Gate A", f"auto-pass {now()} (sz_rules story+voice; lines.json {sha(ep / 'lines.json')}, timeline.json {sha(ep / 'timeline.json')})")
-    if stage == "hook" and {"animatic", "hook"} <= ran and R.stage_ok("hook") and R.stage_ok("animatic") and lock_stills(ep, f"episodes/{ep.name}/out/hook_lock") == 0:
+    held = R.stage_ok("animatic") if "animatic" in ran else f"film {film_sha(ep)}" in (status_get(ep, "Animatic") or "")    # the director runs one stage at a time
+    if stage == "hook" and "hook" in ran and R.stage_ok("hook") and held and lock_stills(ep, f"episodes/{ep.name}/out/hook_lock") == 0:
         status_line(ep, "Gate B", f"auto-pass {now()} (sz_rules animatic+hook; film {film_sha(ep)}, hook.mp4 {sha(ep / 'out' / 'hook.mp4')})")
     if stage == "final" and "final" in ran and R.stage_ok("final"):
         status_line(ep, "Gate C", f"auto-pass {now()} (sz_rules final; final.mp4 {sha(ep / 'out' / 'final.mp4')})")

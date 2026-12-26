@@ -33,8 +33,7 @@ DIRECTOR (plan JSON, see template). HARD RULES:
 5. Camera: 2-3 keys per beat. First key of a new spot: size `WS` or `FS`, angle 20-45, height 6-10.
    Then `MS`/`MCU` on the speaker or `prop:<name>` on the named object. Use `"move": "arc"` on 1 key per beat and
    `"push": 1.04-1.08` on every key. Never `ECU`. Never angle beyond ±60.
-   The camera goes with the action: key 1 on the one who acts, key 2 on `prop:<name>` where the thing goes, next beat another angle and size.
-   Never the same full frame of everybody two beats running.
+   The camera goes with the action (a goal, not a quota): mix these ready keys for THIS story, bold where something happens, quiet where that is stronger.
 6. Edits: hard `cut` at most 6 times per video. Use `"edit": "through"` 2-3 times (into a screen, window or map).
 7. People: 1-3 per beat. Expressions only: happy smug shock angry sad tired proud worried grin. Every beat has at
    least one action that matches its verb (point, cheer, run=walk, shout=talk, think, present, eureka, lie).
@@ -95,8 +94,13 @@ SEGMENT ZERO STEPS (every video 45 s). Do them in this order. Never skip one. Ne
 3. rough: animatic at s=.6. Fix every stagecheck finding before anything else.
 4. mid: preview at s=1 and the hook at final quality. lookcheck must pass.
 5. final: full render, sound, thumbnail, UPLOAD.md, meta.json.
-After each step the director answers pass, fix or reject. "fix" = change ONLY the named things, then run the step
-again (at most 3 times). "reject" = make the step again from the start. A final that is not "pass" is never posted.
+After the script and the look frame the director answers pass, fix or reject. "fix" = change ONLY the named things, then ask
+again (at most 3 times).
+ONE rough, ONE mid, ONE final. Never draw a stage a second time. The judge reads each one once and names all faults.
+- before the rough: run every check that draws no film, look at a few stills, repair.
+- a fault of the rough: repair it in the mid. A fault of the mid: repair it in the final. Look at a still of that second, not at a new film.
+- a real fault of the final: draw only those seconds again.
+A final that is not "pass", or a named fault that nobody has called gone, is never posted.
 <!-- /packet -->
 
 <!-- packet:sz_script -->
@@ -125,9 +129,9 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
 2. Every sitter: ST.sitOn(G, seat, yaw) on a real chair, stool, bench, crate or sack. Never R6.sit.
 3. Everyone at a place is seen in the first 1.5 s of the place (one wide look, or the camera goes past them), or walks in. Never show people by a cut.
 4. One camera that TRAVELS, no cut inside a place. A hard cut only when the place or the time changes. At most 2 cuts in the film.
-   The camera goes with the action: `camAt = ride(base, beats)` (lib/camera_ride.js). A hand strikes a thing: beat 1 on the hand, beat 2 on the thing
-   until it lands, beat 3 on the face that sees it. Do not stand in front of everybody for the whole film. Another side, height or size where the story turns; a quiet view where that is stronger.
-   People stand spread through the room, each at their own work, some near, some far. Never in one row. Write it all into camera.json first.
+   The camera goes with the action. A goal, not a quota: mix the ready moves (the look plan, `ride(base, beats)` in lib/camera_ride.js), invent one
+   where the story needs it, stay quiet where that is stronger. A moment the owner loves (an example, no pattern): the hand, then along with
+   the struck piece to where it goes. People stand where they would really be, each at their own work. camera.json is your own plan, if it helps.
 5. A thing leaves a container only through a door or hatch that opens first (ST.doorGate).
 6. The model on screen must match "models" (kind, traction, era, region). If it does not, build the right one.
 7. Every line's "shows" objects are in frame on its words.

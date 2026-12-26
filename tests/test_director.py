@@ -419,6 +419,7 @@ def test_a_judged_step_is_the_films_independent_checker_and_records_the_gate(tmp
     v = json.loads(chk.read_text(encoding="utf-8"))
     assert v["pass"] and v["film_sha"] == "f1" and "pipeline.director" in v["source"]
     chk.unlink()
+    director.record_path(ep, "rough").unlink()     # (a rough is read once)
     res = director.run_step(ep, "rough", claude=claude, free=None, runner=lambda e, st: runner(e, st, later_ok=chk.exists() and False))
     assert res["verdict"] == "fix" and "rule:independent checker" in kinds(res) and not json.loads(chk.read_text(encoding="utf-8"))["pass"]
 

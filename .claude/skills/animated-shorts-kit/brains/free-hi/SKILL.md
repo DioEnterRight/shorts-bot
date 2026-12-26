@@ -35,8 +35,7 @@ DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi 
    Thing colour = a variant word from LIBRARY.md only (e.g. auto_rickshaw: green yellow black).
 5. Camera: 2-3 keys per beat; first key of a new spot `WS`/`FS`, angle 20-45, height 6-10; then `MS`/`MCU` on the
    speaker or `prop:<name>`; one `"move": "arc"` per beat; `"push": 1.04-1.08` on every key; never `ECU`, never angle > 60.
-   The camera goes with the action: key 1 on the one who acts, key 2 on `prop:<name>` where the thing goes, next beat another angle and size.
-   Never the same full frame of everybody two beats running.
+   The camera goes with the action (a goal, not a quota): mix these ready keys for THIS story, bold where something happens, quiet where that is stronger.
 6. Hard `cut` ≤ 6 per video; `"edit": "through"` 2-3 times.
 7. People 1-3 per beat; expressions only: happy smug shock angry sad tired proud worried grin; one action per verb.
 8. Screen labels / signs: Roman Hinglish, ≤ 14 characters ("CHAI SAMOSA", "PLATFORM 2"). Never Devanagari on screen.
@@ -96,8 +95,13 @@ SEGMENT ZERO STEPS (HINDI, every video 45 s). Do them in this order. Never skip 
 3. rough: animatic at s=.6. Fix every stagecheck finding before anything else.
 4. mid: preview at s=1 and the hook at final quality. lookcheck must pass.
 5. final: full render, sound, thumbnail, UPLOAD.md, meta.json.
-After each step the director answers pass, fix or reject. "fix" = change ONLY the named things, then run the step
-again (at most 3 times). "reject" = make the step again from the start. A final that is not "pass" is never posted.
+After the script and the look frame the director answers pass, fix or reject. "fix" = change ONLY the named things, then ask
+again (at most 3 times).
+ONE rough, ONE mid, ONE final. Never draw a stage a second time. The judge reads each one once and names all faults.
+- before the rough: run every check that draws no film, look at a few stills, repair.
+- a fault of the rough: repair it in the mid. A fault of the mid: repair it in the final. Look at a still of that second, not at a new film.
+- a real fault of the final: draw only those seconds again.
+A final that is not "pass", or a named fault that nobody has called gone, is never posted.
 <!-- /packet -->
 
 <!-- packet:sz_script -->
@@ -124,10 +128,9 @@ CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] eve
 SZ FILM, STRICT (look, rough, mid, final). Same rules as English: catalog modules or a copy of the closest one only;
 ST.track for every moving prop with a grip: 'sides' (box, both hands), 'round' (sack, both hands at
 its widest), 'handle' (one hand); the hand ON the prop: never inside, no gap, no jump to another face; hand on the camera side; ST.sitOn on a real seat, everyone in the place's first 1.5 s
-or walking in; then the camera TRAVELS (no cut inside a place, at most 2 cuts, only for a new place or time): `camAt = ride(base, beats)`
-(lib/camera_ride.js): first the hand, then along with the thing it sends off to where it lands, then the face that sees it; each beat another
-side, height or size, with a reason; people spread through the room at their own work, never one row, never all in one frame for long
-(camera.json first); things leave containers through
+or walking in; then the camera TRAVELS and goes with the action (no cut inside a place, at most 2 cuts, only for a new place or time). A goal,
+not a quota: mix the ready moves (the look plan, `ride(base, beats)` in lib/camera_ride.js), invent one where the story needs it, stay quiet
+where that is stronger; people stand where they would really be, each at their own work (camera.json = your own plan, if it helps); things leave containers through
 an opened door (ST.doorGate), the model on screen matches "models", every line's "shows" in frame on its words.
 Indian story = Indian places, clothes and things; screen text Roman Hinglish only.
 <!-- /packet -->

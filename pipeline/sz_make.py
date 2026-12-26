@@ -24,7 +24,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, look, sz_sound, variety
+from pipeline import director, judge_rules, look, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +33,7 @@ TOOLS = ROOT / "sz" / "ours" / "tools"
 STORIES = ROOT / "sz" / "ours" / "tests" / "variety_live" / "stories.json"
 NEED = ("slug", "niche", "topic", "facts", "sources")
 ANSWERS = 3          # tries for an answer that is JSON at all
-AGAIN = 2            # how often a repair at the final may send the changed picture back through rough and mid
+REPAIRS = 2          # how often a fault of the final may be repaired; each time only its own seconds are drawn again
 PICTURE_TOOLS = "Read,Write,Edit,Glob,Grep"
 PICTURE_TURNS = 150
 PICTURE_TIMEOUT = 5400
@@ -93,6 +93,10 @@ def hook(ep: Path) -> None:
     """The first seconds in final quality, with their sound."""
     script, tl = sz_sound.script_of(ep), json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
     sh("bash", TOOLS / "render_hook.sh", ep.name, f"{sz_sound.hook_end(script, tl):.2f}")
+    hook_sound(ep)
+
+
+def hook_sound(ep: Path) -> None:
     sz_sound.mix(ep, "mid", hook=True)
 
 
@@ -105,7 +109,7 @@ def film(ep: Path) -> None:
         raise Stopped("finish_episode.py made no final.mp4 (its message is above)")
 
 
-DO = {"voice": voice, "workspace": workspace, "style_target": style_target, "hook": hook, "film": film}
+DO = {"voice": voice, "workspace": workspace, "style_target": style_target, "hook": hook, "hook_sound": hook_sound, "film": film}
 
 
 # ───────────────────────── the picture maker ─────────────────────────
@@ -129,11 +133,10 @@ def draw(ep: Path, prompt: str) -> None:
 
 
 PICTURE = {
-    "look": """Write design.md (the visual plan: every sentence's place, people, things, light and camera), camera.json (the camera plan, form in the rules: people spread through the place where they would really be,
-the camera going with whatever is thrown, struck, carried or walks, first the hand, then the thing to where it ends) and film.js up to the FIRST FRAME of the film in its real light: place, people, key prop.
+    "look": """Write design.md (the visual plan: every sentence's place, people, things, light and camera), camera.json (your own camera plan, if it helps, form in the rules: this film's own camera, staging and rhythm, invented from its story) and film.js up to the FIRST FRAME of the film in its real light: place, people, key prop.
 Models and people come from the library the episode already holds (props/, cast/, sets/); build only what it lacks.""",
-    "rough": """Finish film.js: the whole film from the first to the last word, every sentence shown, people acting, the camera on the LOOK PLAN's move with the beats of camera.json riding on it (`ride(base, beats)`, lib/camera_ride.js), contacts(t) for everything a hand holds.""",
-    "mid": """The hook gets its last polish in film.js: hands, faces, light and small movements of the first seconds, and what the notes of the rough named. Check audio/events.json: every visible event of the hook has its sound.""",
+    "rough": """This is the ONE rough, it is drawn and read once: check everything you can before you write the last line. Finish film.js: the whole film from the first to the last word, every sentence shown, people acting, the camera on the LOOK PLAN's move with the beats of camera.json riding on it (`ride(base, beats)`, lib/camera_ride.js), contacts(t) for everything a hand holds.""",
+    "mid": """The hook is drawn once and read once. First repair, in film.js, whatever the rough's reading named (below, if anything). The hook gets its last polish in film.js: hands, faces, light and small movements of the first seconds, and what the notes of the rough named. Check audio/events.json: every visible event of the hook has its sound.""",
     "final": """The picture is finished: do not touch film.js unless a fix below names the picture. Write UPLOAD.md ("## Title", "## Description", at least three #hashtags, "## Pinned comment", no <placeholders>)
 and meta.json (title = the one in UPLOAD.md, description, hashtags as a list, comment_hook, language) in the TITLE and DESC options of the VARIETY PLAN, from the facts below only.
 Write thumb.json: {{"t": <second of a clean frame>, "hero": [x, y, w, h], "prop": [x, y, w, h], "words": "<up to four words, one in *stars*>"}}, boxes as fractions of that frame; look at the key stills in qc/{slug}/key first.""",
@@ -249,8 +252,9 @@ def told(ep: Path) -> list:
 
 
 class Film:
-    def __init__(self, ep: Path, story: dict, primary=None, claude=words, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None):
+    def __init__(self, ep: Path, story: dict, primary=None, claude=words, free=director._free_only, pictures=draw, do=None, run=director.run_step, judges=None, check=director.repairs):
         self.ep, self.story, self.claude, self.free, self.pictures, self.run = Path(ep), story, claude, free, pictures, run
+        self.check = check
         self.do, self.primary, self.judges = {**DO, **(do or {})}, primary or director.first("maker"), judges or {}
         self.lang = story["lang"]
 
@@ -281,53 +285,67 @@ class Film:
             self.do["style_target"](ep)
         return "claude"
 
-    def step(self, step: str, judge_only: bool = False) -> dict:
-        """Make the step, then the director: machine rules, judge, named fixes, at most its own number of rounds. judge_only: the picture is there already."""
+    def step(self, step: str) -> dict:
+        """Make the step, then the director. One rough, one mid, one final (owner, 26 Dec): the script, the look frame and the machine rules may take rounds, they draw no film;
+        the rough and the mid are drawn once and read once, and what was named goes on to the next stage."""
         ep = self.ep
-
-        def fix(s, brief, fixes):
-            who = self.script(brief, fixes) if s == "script" else self.picture(s, brief, fixes)
-            if s == "mid":
-                self.hook()
-            return who
-
-        worker = self.primary if judge_only else self.script() if step == "script" else self.picture(step)
-        if step == "mid":
-            self.hook()
-        return self.run(ep, step, maker=fix, worker=worker, primary=self.judges.get("primary"), **{k: v for k, v in self.judges.items() if k in ("claude", "free")})
-
-    def hook(self) -> None:
-        """The hook in final quality. The polish changed the picture, so the rough's verdict is for another film: the director looks again first."""
-        if not director.passed_upto(self.ep, "rough")[0]:
-            res = self.step("rough", judge_only=True)
+        if step == "mid":      # the faults of the rough are repaired with the hook's polish, the machine rules pass, then the hook is drawn, once
+            worker = self.picture("mid", None, judge_rules.for_maker(director.open_faults(ep, "mid")) or None)
+            res = self.hold("mid", look_at=False)
             if res["verdict"] != "pass":
-                raise Stopped(f"after the hook's polish the rough no longer passes ({res['verdict']}): {named(res)}")
-        self.do["hook"](self.ep)
+                return res
+            self.do["hook"](ep)
+
+            def mend(s, brief, fixes):     # only a machine rule asks here (the mix, say): the sound is made again, the hook is not drawn again
+                film0, who = director.film_sha(ep), self.picture("mid", brief, fixes)
+                if director.film_sha(ep) != film0 and (res := self.hold("mid", look_at=False))["verdict"] != "pass":
+                    raise Stopped(f"the hook's repair broke a machine rule: {named(res)}")
+                self.do["hook_sound"](ep)
+                return who
+
+            return self.run(ep, "mid", maker=mend, worker=worker, primary=self.judges.get("primary"), **self.asked())
+        worker = self.script() if step == "script" else self.picture(step)
+        return self.run(ep, step, maker=lambda s, brief, fixes: self.script(brief, fixes) if s == "script" else self.picture(s, brief, fixes), worker=worker,
+                        primary=self.judges.get("primary"), **self.asked())
+
+    def asked(self) -> dict:
+        return {k: v for k, v in self.judges.items() if k in ("claude", "free")}
+
+    def hold(self, step: str, look_at: bool = True) -> dict:
+        """The film as it is now passes the machine rules, and every named fault is gone on stills of its moment. Nothing is drawn as a film."""
+        for n in range(director.MAX_ROUNDS + 1):
+            res = self.check(self.ep, primary=self.judges.get("primary"), look_at=look_at, **self.asked())
+            log(f"{self.ep.name} {step}, repairs seen {n}: {res['verdict']}")
+            if res["verdict"] == "pass" or n == director.MAX_ROUNDS or res.get("judge") == "none":
+                return res
+            self.picture(step, None, judge_rules.for_maker(res.get("fixes")) or res.get("fixes"))
+        return res
 
     def final(self) -> dict:
-        """The upload text, the full render and the director's verdict. finish_episode.py asks the director itself, so the fix rounds are counted here."""
-        ep, fixes = self.ep, None
-        for n in range(director.MAX_ROUNDS + 1):
-            film0 = director.film_sha(ep)
-            self.picture("final", None, fixes)
-            if director.film_sha(ep) != film0:
-                return {"verdict": "again", "fixes": fixes or []}     # the picture changed: rough and mid judge it first
+        """The faults of the mid are repaired and seen on stills, then the film is drawn once and read once. A real fault of the final costs its own seconds only (render_chunks.sh keeps
+        every chunk that still shows the film), REPAIRS times at the most. finish_episode.py asks the director itself."""
+        ep, res = self.ep, {}
+        for n in range(REPAIRS + 1):
+            faults = director.open_faults(ep)
+            self.picture("final", None, judge_rules.for_maker(faults) or None)
+            if faults or not director.passed_upto(ep, "mid")[0]:
+                res = self.hold("final")
+                if res["verdict"] != "pass":
+                    return res
             self.do["thumb"](ep)
-            old = director.record_path(ep, "final")
-            old.unlink(missing_ok=True)                               # a verdict of an earlier render never counts for this one
+            director.shelve_final(ep)                               # a verdict of an earlier render never counts for this one
             self.do["film"](ep)
             res = director.record(ep, "final") or {"verdict": "reject", "fixes": [{"what": "the final render has no verdict of the director"}]}
-            log(f"{ep.name} final round {n}: {res['verdict']}")
-            if res["verdict"] != "fix":
+            log(f"{ep.name} final {n + 1}: {res['verdict']}")
+            if res["verdict"] == "pass" or not director.one_draw.read(res):
                 return res
-            fixes = res.get("fixes")
         return dict(res, verdict="reject")
 
     def open_steps(self, upto: str) -> list[str]:
-        """The steps still to make. A pass on a picture that has changed since is no pass."""
+        """The steps still to make. A final of a picture that has changed since is no final."""
         steps = list(director.ORDER[: director.ORDER.index(upto) + 1])
         for i, s in enumerate(steps):
-            ok = director.passed_upto(self.ep, s)[0] if s in ("rough", "mid", "final") else s in director.done_steps(self.ep)
+            ok = director.may_post(self.ep)[0] if s == "final" else s in director.done_steps(self.ep)
             if not ok:
                 return steps[i:]
         return []
@@ -340,28 +358,22 @@ class Film:
         choose = self.free if self.primary == "free" else None
         if variety.load_plan(ep) is None:
             variety.plan_episode(ep, self.lang, self.primary, {k: self.story[k] for k in ("niche", "mood", "topic")}, choose=choose)
-        said, again, todo = {}, 0, self.open_steps(upto)
+        said: dict = {}
         try:
-            return self.walk(said, again, todo, choose)
+            return self.walk(said, self.open_steps(upto), choose)
         except Stopped as e:
             return self.report(said, next((s for s in director.ORDER if s not in said or said[s] != "pass"), "final"), str(e))
 
-    def walk(self, said: dict, again: int, todo: list[str], choose) -> dict:
+    def walk(self, said: dict, todo: list[str], choose) -> dict:
         ep = self.ep
-        while todo:
-            step = todo[0]
+        for step in todo:
             if step == "look" and look.load_plan(ep) is None:
                 look.plan_episode(ep, self.primary, choose=choose)
-            res = self.final() if step == "final" else self.step(step, judge_only=again > 0)
+            res = self.final() if step == "final" else self.step(step)
             said[step] = res["verdict"]
             log(f"{ep.name}: {step} {res['verdict']}")
-            if res["verdict"] == "again" and again < AGAIN:
-                again += 1
-                todo = ["rough", "mid", "final"]
-                continue
-            if res["verdict"] != "pass":
+            if res["verdict"] != "pass" and (step == "final" or step not in director.done_steps(ep)):     # a rough or a mid that was read goes on with its faults
                 return self.report(said, step, named(res))
-            todo = todo[1:]
         return self.report(said, None, "")
 
     def report(self, said: dict, stopped: str | None, why: str) -> dict:

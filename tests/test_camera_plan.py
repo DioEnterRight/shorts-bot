@@ -72,7 +72,7 @@ def test_the_hints_reach_the_maker_and_stop_nothing(tmp_path, monkeypatch):
     ep = tmp_path / "new-film"
     ep.mkdir()
     (ep / "lines.json").write_text(json.dumps({"lines": LINES}), encoding="utf-8")
-    assert "no camera.json" in sz_make.camera_tips(ep, "rough")[0]
+    assert sz_make.camera_tips(ep, "rough") == []                       # no plan written: nobody asks for one
     (ep / "camera.json").write_text(json.dumps(plan()), encoding="utf-8")
     story = {"facts": ["a fact"], "lang": "en"}
     assert sz_make.camera_tips(ep, "rough") == [] and "ABOUT THE CAMERA" not in sz_make.picture_task(ep, "rough", story, "brief")
@@ -91,7 +91,24 @@ def test_the_hints_reach_the_maker_and_stop_nothing(tmp_path, monkeypatch):
 
 def test_nobody_is_given_a_quota():
     assert "a goal, not a quota" in sz_gate.rules_packet() and "a quarter of the lines" not in sz_gate.rules_packet().lower()
-    assert "quiet" in director.QUESTIONS_FREE[-1] and "stillness" in director.QUESTIONS_SCRIPT[-1] and "a quiet view with a reason is fine" in director.packets("director")["step_rough"]
+    assert not any("goes with the action" in q or "go with the action" in q for q in director.QUESTIONS_FREE + director.QUESTIONS_SCRIPT)      # a closed question would make taste a fault
+
+
+def test_taste_is_a_hint_and_a_fault_stays_a_fault():
+    import sz_rules as z
+
+    big = '1.20 s "tin": hero x 40 % head 31.0 %  \u2190 FAIL: head 31.0 % of the height (\u2264 ~18 %) \u00b7 nurse x 60 % head 9.0 %\nFRAMECHECK: FAIL (1)'
+    back = big.replace("head 31.0 % of the height (\u2264 ~18 %)", "seen from behind (130\u00b0 from the camera)")
+    assert z.framing(big, 1)[0] and z.framing(back, 1)[0] and z.framing("", 0) == (True, "")
+    for real in ("head cut by the frame edge", "at 95 % of the width (keep 10\u201390 %)", "face in the caption band (62\u201376 %)"):
+        ok, why = z.framing(big.replace("height (\u2264 ~18 %)", f"height (\u2264 ~18 %); {real}"), 1)
+        assert not ok and real[:12] in why
+    assert not z.framing("contact hand: max 40.0 mm at 2.00 s (limit 10 mm)  \u2190 FAIL\nFRAMECHECK: FAIL (1)", 1)[0]
+    assert not z.framing("foot slide hero L: max 9 mm  \u2190 FAIL (a supporting foot must not move)\n", 1)[0] and not z.framing("Page errors:\nx", 1)[0]
+    rest = 'standing camera (> 0.5 s): 3.1\u20134.2 s\nframe barely changes (focus subject < 3 %): 3.00\u20134.50 s  \u2190 WARN: x\nISSUES (1): [{"camera":"standing","spans":[[3.1,4.2]]}]'
+    assert z.camera_faults(rest, 1)[0] and "standing camera" in z.camera_faults(rest, 1)[1] and z.camera_faults("standing camera: none\nrender ok", 0) == (True, "")
+    assert not z.camera_faults(rest.replace("ISSUES (1)", "ISSUES (2)"), 1)[0]
+    assert not z.camera_faults('ISSUES (1): [{"camera":"hard cut not in the plan","at":[3]}]', 1)[0] and not z.camera_faults("Page errors:\nx", 1)[0]
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")
@@ -113,13 +130,14 @@ def test_every_brain_hears_the_rule():
     for who in ("claude-en", "claude-hi", "free-en", "free-hi"):
         t = (kit / "animated-shorts-kit" / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
         film, reel = (t.split(f"<!-- packet:{k} -->")[1].split("<!-- /packet -->")[0] for k in ("sz_film", "reel_director"))
-        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in reel.lower(), who
+        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in reel.lower() and "not a quota" in reel, who
         assert "one camera per place" not in t.lower(), who           # what made the films stand still
     for s in ("sz-rules", "sz-rules-hi"):
-        assert "camera.json" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s
+        assert "camera_ride.js" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s
     assert "THE CAMERA GOES WITH THE ACTION" in sz_gate.rules_packet() and "camera.json" in sz_gate.rules_packet("hi")
     assert "camera.json" in sz_make.PICTURE["look"] and "camera_ride.js" in sz_make.PICTURE["rough"]
-    assert "from different sides" in director.QUESTIONS_FREE[-1] and "BLOCKING" in director.packets("director")["step_rough"]
+    rough = director.packets("director")["step_rough"]
+    assert "never a blocking finding by style" in rough and "lazy default" in rough
 
 
 def test_two_pictures_without_anything_in_common_are_no_move():

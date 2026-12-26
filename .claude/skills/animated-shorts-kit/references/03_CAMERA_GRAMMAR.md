@@ -1,7 +1,8 @@
 # Ricks Clips camera grammar: measured
 
-**Owner's rule, 26 Dec 2026, for every video: the camera goes with the action.** First the hand, then the thing it sends off, followed to where it lands, then the face it matters to. People are spread
-through the place where they would really be; everybody in one frame, seen from one side, needs no camera and is sent back. Big moves, no jerks. It is a goal, not a quota: choose the moves this story deserves, quiet where that is stronger. Measured on the film that was sent back: it moved as fast as the
+**Owner's wish, 26 Dec 2026, for every video: the camera goes with the action.** A goal, not a quota, and nothing compulsory: every film invents its own camera, staging, light and rhythm from its
+story, bold where something happens, quiet where that is stronger; people stand where they would really be. A moment the owner loves, as an example and no pattern: first the hand, then along with the
+struck striker to where it goes. Measured on the film that note was about: it moved as fast as the
 15 reference reels, but its views lay within 37 degrees and it changed the kind of move 0.8 times a second against 1.2 in the reels.
 
 Study only. The frames in this folder are contact sheets made for analysis. None of them go into the project.
