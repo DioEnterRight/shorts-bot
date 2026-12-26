@@ -5813,7 +5813,8 @@
       "ig_state": "posted",
       "yt_video_id": "VqiR42xt6V8",
       "yt_state": "posted",
-      "published_at": "2026-12-12T14:26+05:30"
+      "published_at": "2026-12-12T14:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261211-174231-en-wrigley-s-free-gum-mailing",
@@ -10594,8 +10595,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261226-085410-hi-selling-free-pea-pods-to-dai",
-      "status": "queued",
-      "created": "2026-12-26T11:30+05:30"
+      "status": "published",
+      "created": "2026-12-26T11:30+05:30",
+      "slot": "2026-12-26 14:24",
+      "ig_media_id": "18126727850614663",
+      "ig_link": "https://www.instagram.com/reel/DhZ-ehLhNoZ/",
+      "ig_state": "posted",
+      "yt_video_id": "IikTodp-RKg",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T14:28+05:30"
     }
   ],
   "version": 2,
