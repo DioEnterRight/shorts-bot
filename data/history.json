@@ -6015,7 +6015,8 @@
       "ig_state": "posted",
       "yt_video_id": "e6xb4DnL40M",
       "yt_state": "posted",
-      "published_at": "2026-12-12T09:39+05:30"
+      "published_at": "2026-12-12T09:39+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-075523-en-the-rule-of-72",
@@ -10526,8 +10527,15 @@
         "ending": "what_happened_next"
       },
       "tag": "vid-20261226-045722-en-the-barbed-wire-demonstratio",
-      "status": "queued",
-      "created": "2026-12-26T07:36+05:30"
+      "status": "published",
+      "created": "2026-12-26T07:36+05:30",
+      "slot": "2026-12-26 09:36",
+      "ig_media_id": "17876949177648416",
+      "ig_link": "https://www.instagram.com/reel/DhZdXHDBy47/",
+      "ig_state": "posted",
+      "yt_video_id": "WiDxH5EInng",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T09:39+05:30"
     },
     {
       "id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
