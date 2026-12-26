@@ -29,7 +29,10 @@ def test_words_promote_nothing(about):
 
 def test_the_form_of_a_film_is_advice():
     """Owner, 26 December 2026: nothing compulsory, only real faults block."""
-    assert jr.read({"findings": [finding(about="variety")]}, PK)["fixes"] == [] and jr.sort_finding(finding(about="variety"), PK) == "note"
+    assert jr.read({"findings": [finding(about="variety")]}, PK)["fixes"] == [] and jr.sort_finding(finding(about="variety"), PK, asked=True) == "note"
+    assert jr.sort_finding(finding(about="variety"), PK) == "again"                                                 # called blocking: asked once which real fault it is
+    f = jr.complete({"findings": [finding(about="variety")]}, PK, lambda p, files: '{"1": {"about": "story"}}')
+    assert jr.read(f, PK)["fixes"]
 
 
 @pytest.mark.parametrize("severity", ["blocking", "note", "ok", "", None, "minor"])

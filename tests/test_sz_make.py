@@ -7,7 +7,7 @@ import pytest
 from pipeline import director, sz_make
 
 STORY = {"slug": "tin-key", "lang": "en", "niche": "heist", "mood": ["funny"], "topic": "a tin key", "facts": ["a key was made of tin", "it opened one door"], "sources": [{"name": "a"}, {"name": "b"}]}
-SCRIPT = json.dumps({"lines": [{"id": "l1", "text": "A tin key opened one door.", "shows": ["key"]}], "models": []})
+SCRIPT = json.dumps({"lines": [{"id": "l1", "text": "A tin key opened one door.", "shows": ["key"]}], "models": [], "design": ["l1: the key lies on the table by the lamp, an old hand takes it"]})
 
 
 class Studio:
@@ -79,7 +79,7 @@ def test_every_step_is_made_and_judged_in_order(tmp_path, monkeypatch):
     s = Studio(tmp_path, monkeypatch)
     out = s.make()
     assert out["stopped_at"] is None and out["may_post"] and out["passed"] == list(director.ORDER)
-    assert s.heard >= 1 and "design before the script" in s.design      # the script step's own rules ask for both
+    assert s.heard >= 1 and "an old hand takes it" in s.design and "design" not in json.loads((s.ep / "lines.json").read_text(encoding="utf-8"))      # the maker's own design, no stub
     assert s.diary == ["words:pass:claude", "voice", "script:pass:claude", "look plan", "workspace", "draw look", "style_target", "look:pass:claude", "draw rough", "rough:pass:claude",
                        "draw mid", "rules:pass", "hook", "mid:pass:claude", "draw final", "thumb", "film:pass"]
     assert (director.qc_dir(s.ep) / "director_start.json").exists()          # the mistakes were read before the first word

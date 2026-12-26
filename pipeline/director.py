@@ -91,6 +91,7 @@ TEMPLATE_LINES = 12
 TEMPLATE_WORDS = {"en": (172, 188), "hi": (120, 139)}
 YEAR_SLACK = 0                          # exact type (owner 13 Dec): the story year lies inside the model's era, no slack
 NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "models" need states (power may be written traction)
+# (at the script step a missing model goes back to the writer first: another true picture may tell the same; after the rounds it is a reject like every open fix)
 MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
@@ -135,6 +136,21 @@ def known_kinds() -> set[str]:
     return {k.strip() for ks in re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")) for k in ks.split(", ")}   # a line may name the judge's and the machine's kind
 
 
+def library_packet(lang: str = "en") -> str:
+    """The big models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
+    automatic maker could pass its script). Short, because a free model's brief has a cap: places, vehicles and machines of this language's stories; parts and small props are no models."""
+    rows: dict[tuple, list[str]] = {}
+    for e in library():
+        i, f = e["id"], facts().get(e["id"])
+        size = e.get("target_m") or []
+        if not f or "_" in i and i.split("_")[0] in ("grocery", "ward") or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
+            continue
+        rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
+    text = "\n".join(f"{k}|{p}|{e}|{r}|{', '.join(v[:3])}" for (k, p, e, r), v in sorted(rows.items()))
+    return ("MODELS THAT EXIST (kind|traction|years|region|module): use them where that is as true. A \"models\" row takes kind, traction, region word for word, ONE year as a number, the name as "
+            "\"module\". No people, props, ground, track in \"models\". Not here: \"module\": \"build\", the film waits.\n" + text)
+
+
 def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None,
                variety_plan: dict | None = None, sound: str | None = None) -> str:
     """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
@@ -158,6 +174,8 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if variety_plan:   # 1f5: the chosen options of this step, one worked example each
         parts.append(variety.brief(variety_plan, step, lang))
 
+    if step == "script":
+        parts.append(library_packet(lang))
     if step in ("look", "rough"):   # the steps in which models are built: the owner's keyword menu, for Claude and the free models
         from pipeline import model_keywords
 
@@ -377,10 +395,11 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
             mod = next((m for m in modules if m in table and not tag_diffs(n, table[m])), None) or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
         if not mod:
             hit = match(n, table, log=misses)
-            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
+            out.append({"kind": "model:in-library" if hit["hit"] else "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
                         "fix": f"use the library model {hit['hit']} ({table[hit['hit']].get('copy_for')})" if hit["hit"] else
                         f"build it (sz/ours/models/MODELS.md: brief, spec, blockout, 3 angles, 3 inspect-fix rounds, director pass; start by copying "
-                        f"{hit['build']['copy_from']}) and save it to the library with its tags"})
+                        f"{hit['build']['copy_from']}) and save it to the library with its tags. At the script step: plain track, ground, a sign or people are no models, take such a row out; else tell "
+                        "the sentence with a model that exists, if that is as true"})
             continue
         used.add(mod)
         bad = tag_diffs(n, table[mod])
@@ -483,7 +502,7 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         fixes += [{"kind": "doubt", "what": d, "where": "evidence", "fix": "produce the evidence, then judge again"} for d in doubts]
     fixes = _sorted(fixes)
     n = sum(int(f.get("count", 1)) for f in fixes)
-    reject = bool(skipped) or any(f["kind"] in MODEL_REJECT for f in fixes) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
+    reject = bool(skipped) or any(f["kind"] in MODEL_REJECT and not (step == "script" and f["kind"] == "model:missing") for f in fixes) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
     verdict = "pass" if not fixes else "reject" if reject else "fix"
     out = {"verdict": verdict, "fixes": fixes, "problems": n, "doubts": doubts, "skipped": skipped, "strict": strict}
     if tips := (ev.get("variety") or {}).get("advice"):

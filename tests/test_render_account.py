@@ -41,6 +41,9 @@ YES = lambda ep: (True, "ok")
 def test_no_sound_and_nothing_private_leaves_the_pc(ep, tmp_path):
     tgz, o = ra.bundle(ep, [0, 1, 2], tmp_path / "b")
     names = tarfile.open(tgz).getnames()
+    assert "ws/episodes/tin-key/lines.json" not in names                     # nothing in this film draws from it
+    (ep / "film.js").write_text("const L = await (await fetch('./lines.json')).json();", encoding="utf-8")
+    tgz, o = ra.bundle(ep, [0, 1, 2], tmp_path / "b")
     words = json.loads(tarfile.open(tgz).extractfile("ws/episodes/tin-key/lines.json").read())
     assert words == {"lang": "en", "lines": [{"id": "l1", "text": "a"}]} and "ws/episodes/tin-key/variety/plan.json" not in names        # an order is public: no facts, no notes, no plan
     assert {"ws/episodes/tin-key/film.js", "ws/episodes/tin-key/tex/a.jpg", "ws/package-lock.json", "ours/ci/film_render.mjs", "render_account.py"} <= set(names)
@@ -266,3 +269,21 @@ def test_what_did_not_come_is_ordered_again_and_nothing_is_called_finished_befor
 def test_the_lane_is_in_the_name(ep):
     ids = [ra.order(ep, gate=YES, keep=ALL, tell=lambda *a: None, stage=s)["id"] for s in ("final", "rough", "mid")]
     assert [i.rsplit("-", 2)[1] for i in ids] == ["final", "rough", "mid"] and "-(rough|mid)-t[0-9]+$" in FLOW.read_text(encoding="utf-8")
+
+
+def test_a_changed_note_redraws_nothing_and_a_changed_word_on_the_screen_does(ep):
+    o = ra.order(ep, gate=YES, keep=ALL, tell=lambda *a: None, stage="mid")
+    j = json.loads((ep / "lines.json").read_text(encoding="utf-8"))
+    (ep / "lines.json").write_text(json.dumps(dict(j, facts=["another fact"])), encoding="utf-8")
+    assert ra.draw_sha(ep) == o["there_sha"] and ra.film_sha(ep) != o["film_sha"]
+    (ep / "timeline.json").write_text(json.dumps({"film_dur": 6.1, "words": [{"w": "new", "t0": 0, "t1": 1}]}), encoding="utf-8")
+    assert ra.draw_sha(ep) != o["there_sha"]
+
+
+def test_one_film_one_renderer(ep):
+    d = ep / "out" / "chunks_mid"
+    d.mkdir(parents=True)
+    (d / "c000.mp4").write_bytes(b"x")
+    (d / "renderer.json").write_text(json.dumps(["1.2.3", "20.0"]), encoding="utf-8")
+    with pytest.raises(ra.Stopped, match="RENDERER HAS CHANGED"):
+        ra.order(ep, tell=lambda *a: None, stage="mid")

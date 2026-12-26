@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import importlib.util
 import json
 import os
 import re
@@ -80,16 +81,25 @@ def voice(ep: Path) -> None:
 
 def listen(ep: Path) -> None:
     """What a listener hears in the finished voice (audio/transcript_check.json, a machine rule of the script step). Without a speech model here the rule says so itself."""
-    r = subprocess.run([sys.executable, str(TOOLS / "sz_rules.py"), str(ep), "transcribe"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    here = importlib.util.find_spec("faster_whisper") is not None
+    ear = Path(os.environ.get("SZ_ASR_PYTHON", "D:/sz_sound1v/venv/Scripts/python.exe"))      # this PC's listener lives in an environment of its own
+    r = subprocess.run([sys.executable if here or not ear.exists() else str(ear), str(TOOLS / "sz_rules.py"), str(ep), "transcribe"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
     if r.returncode:
         log(f"{ep.name}: nobody listened to the voice ({(r.stdout + r.stderr).strip()[-160:]})")
 
 
-def first_design(ep: Path, story: dict, plan: dict | None) -> None:
-    """The film's design before its words (the pack's step 2): what the plan of this film chose. The look step writes the full one over it."""
-    p = ep / "design.md"
-    if not p.exists():
-        p.write_text(f"# {ep.name}: design before the script\n\nStory: {story['topic']}\n\n" + "\n".join(f"- {k}: {v.get('id')}" for k, v in (plan or {}).items() if isinstance(v, dict) and v.get("id")) + "\n", encoding="utf-8")
+DESIGN = """
+
+Think the pictures out BEFORE you write the words, and put them into one more key, "design": a list with one text for every sentence ("l1: ..."), 15 to 40 words each: the place, who is there, where every
+thing of that line's "shows" lies or stands (use the same names), what the hands do (from where they take a thing, on what surface it ends), the light, what the camera goes to."""
+
+
+def write_design(ep: Path, story: dict, plan: dict | None, said) -> None:
+    """The film's design (the pack's step 2) in the maker's own words. Nothing is made up here: without them sz_rules calls it a stub and the step goes back. The look step writes the full one over it."""
+    said = said if isinstance(said, list) else [said] if said else []
+    if said:
+        (ep / "design.md").write_text(f"# {ep.name}: design\n\nStory: {story['topic']}\n\n" + "\n".join(f"- {x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)}" for x in said)
+                                      + "\n\nPlan: " + ", ".join(f"{k} {v.get('id')}" for k, v in (plan or {}).items() if isinstance(v, dict) and v.get("id")) + "\n", encoding="utf-8")
 
 
 def workspace(ep: Path) -> None:
@@ -275,13 +285,13 @@ class Film:
     def script(self, brief: str | None = None, fixes: list | None = None) -> str:
         """lines.json: the words, nothing spoken yet."""
         ep, plan = self.ep, variety.load_plan(self.ep)
-        first_design(ep, self.story, plan)
-        task = script_task(self.story, plan)
+        task = script_task(self.story, plan) + DESIGN
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
         got, who = answer_json(lambda p: director.write_step("script", p, self.lang, self.primary, self.claude, self.free, niche=self.story["niche"], variety_plan=plan), task)
         if who == "free" and got.get("lines"):      # named lines only, the best version stays, a second reader checks every line against the facts
             got, _, _ = free_story.improve(got, script_task(self.story, plan), self.story["facts"], self.lang, self.free, rounds=3, name=ep.name)
+        write_design(ep, self.story, plan, got.pop("design", None))
         got.update(lang=self.lang, niche=self.story["niche"], facts=self.story["facts"], sources=self.story["sources"])
         (ep / "lines.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
         return who
