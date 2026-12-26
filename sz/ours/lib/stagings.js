@@ -40,22 +40,22 @@ function sign(lines, w, h, { bg = '#efe3c4', ink = '#2a2320', px = 512, size = .
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: .75 });
 }
 // a uniform of the time on a face of the cast: dark blue tunic, red collar, brass buttons, the spiked helmet (Prussian infantry, about 1906); the cast files stay as they are
-const DRESS = { prussian: d => ({ ...d, hairTop: undefined,
+const DRESS = { prussian: d => ({ ...d, hairTop: undefined, hair: { ...d.hair, col: '#4a3020', l: '#80604a' },
   hat: { e0: .56, h: .46, r0: 1.0, r1: .74, dome: .85, k: .2, tilt: .02, col: '#1b1b22', colD: '#08080c', colL: '#4a4a58', band: '#c9a24a', bandH: .07, deco(c, { C, R, ang, e1, Hd }) {
     const brass = '#d8b04e', put = (x, y, f) => { c.save(); c.translate(x, y); c.rotate(ang + Math.PI); f(); c.restore(); }, line = w => { c.lineWidth = Hd.wOut * w; c.strokeStyle = '#1d1722'; c.lineJoin = 'round'; c.stroke(); };
     const [tx, ty] = C(e1 + .6), [px, py] = C(.86); put(tx, ty, () => { c.beginPath(); c.moveTo(-R * .2, R * .02); c.lineTo(-R * .06, -R * .14); c.lineTo(0, -R * .62); c.lineTo(R * .06, -R * .14); c.lineTo(R * .2, R * .02); c.closePath(); c.fillStyle = brass; c.fill(); line(1.1); });
     if ((Hd.vis ?? 1) > .05 && Math.abs(Hd.fx || 0) < .95) put(px + (Hd.fx || 0) * R * .5, py, () => { c.beginPath(); c.moveTo(0, R * .2); for (const [x, y] of [[-.12, .02], [-.34, .1], [-.3, -.14], [-.1, -.1], [0, -.24], [.1, -.1], [.3, -.14], [.34, .1], [.12, .02]]) c.lineTo(x * R, y * R); c.closePath(); c.fillStyle = brass; c.fill(); line(.7); }); } },
   costume(B) { B.band(0, 1, '#27385e'); B.band(.9, 1, '#b3262c'); B.band(.3, .38, '#17171b'); B.vline(0, .02, .3, .012, 'rgba(0,0,0,.35)'); B.vline(.1, .38, .9, .012, '#b3262c');
     for (const v of [.82, .72, .62, .52, .44]) B.spot(0, v, c => { c.beginPath(); c.arc(0, 0, .017, 0, TAU); c.fillStyle = '#d8b04e'; c.fill(); c.lineWidth = .005; c.strokeStyle = '#4a3410'; c.stroke(); });
-    B.spot(0, .62, c => { c.rotate(.62); c.fillStyle = '#4b2a14'; c.fillRect(-.016, -.27, .032, .54); });      // the sling of the rifle across the chest, the rifle on the back
-    B.spot(.5, .56, c => { c.rotate(-.5); c.lineWidth = .008; c.strokeStyle = '#1d1722'; c.fillStyle = '#7a4a26'; c.fillRect(-.03, -.34, .06, .3); c.strokeRect(-.03, -.34, .06, .3); c.fillRect(-.02, -.05, .04, .26); c.strokeRect(-.02, -.05, .04, .26); c.fillStyle = '#3a3f47'; c.fillRect(-.01, .2, .02, .2); c.strokeRect(-.01, .2, .02, .2); });
+    B.vline(.75, .3, .97, .04, '#1d1722'); B.vline(.75, .3, .97, .026, '#8a5a30');      // the sling over the left shoulder (angles in radians, 0 = the chest), the rifle behind it
+    for (const [v0, v1, w, c] of [[.42, .97, .05, '#1d1722'], [.1, .5, .105, '#1d1722'], [.44, .95, .026, '#8b929c'], [.12, .48, .08, '#9a6234'], [.48, .72, .04, '#9a6234']]) B.vline(2.4, v0, v1, w, c);
     B.spot(0, .34, c => { c.fillStyle = '#d8b04e'; c.fillRect(-.035, -.026, .07, .052); c.lineWidth = .006; c.strokeStyle = '#1d1722'; c.strokeRect(-.035, -.026, .07, .052); }); },
   boot: { col: '#17171b', sole: '#050507', lace: null } }),
   courier: d => ({ ...d, costume(B) {      // a messenger: brown jacket, brass buttons, a leather satchel on a strap across the chest
     B.band(0, 1, '#8a5a34'); B.band(.93, 1, '#e8dcc0'); B.band(0, .05, '#6a4124'); B.vline(0, .05, .93, .01, 'rgba(40,20,8,.55)'); for (const v of [.8, .66, .52, .38]) B.spot(.03, v, c => { c.beginPath(); c.arc(0, 0, .015, 0, TAU); c.fillStyle = '#e0b04a'; c.fill(); c.lineWidth = .004; c.strokeStyle = '#4a3410'; c.stroke(); });
     B.spot(0, .58, c => { c.rotate(.62); c.fillStyle = '#4b2a14'; c.fillRect(-.024, -.3, .048, .6); }); B.spot(.13, .24, c => { c.fillStyle = '#5b3318'; c.strokeStyle = '#1d1722'; c.lineWidth = .009; c.fillRect(-.1, -.075, .2, .15); c.strokeRect(-.1, -.075, .2, .15); c.fillStyle = '#7a4826'; c.fillRect(-.1, -.075, .2, .07); c.fillStyle = '#e0b04a'; c.fillRect(-.014, -.02, .028, .03); }); } }),
   clerk: d => ({ ...d, costume(B) { d.costume(B);      // he counts: a clipboard with tally marks hangs on his coat
-    B.spot(-.14, .36, c => { c.rotate(-.1); c.strokeStyle = '#1d1722'; c.lineWidth = .009; c.fillStyle = '#a8703a'; c.fillRect(-.085, -.12, .17, .24); c.strokeRect(-.085, -.12, .17, .24); c.fillStyle = '#fbf7ea'; c.fillRect(-.068, -.1, .136, .19); c.fillStyle = '#c9ccd0'; c.fillRect(-.035, .08, .07, .04); c.strokeRect(-.035, .08, .07, .04);
+    B.spot(-.7, .36, c => { c.rotate(-.1); c.strokeStyle = '#1d1722'; c.lineWidth = .009; c.fillStyle = '#a8703a'; c.fillRect(-.085, -.12, .17, .24); c.strokeRect(-.085, -.12, .17, .24); c.fillStyle = '#fbf7ea'; c.fillRect(-.068, -.1, .136, .19); c.fillStyle = '#c9ccd0'; c.fillRect(-.035, .08, .07, .04); c.strokeRect(-.035, .08, .07, .04);
       c.lineWidth = .0075; c.lineCap = 'round'; for (const [x, y] of [[-.052, .02], [.012, .02], [-.052, -.065]]) { for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(x + i * .011, y); c.lineTo(x + i * .011, y + .045); c.stroke(); } c.beginPath(); c.moveTo(x - .006, y + .008); c.lineTo(x + .04, y + .038); c.stroke(); } }); } }),
   buyer: d => ({ ...d, hand: ['#f4efe2'], glove: { ...d.glove, col: '#f4efe2', cuff: '#e8b84a' } }),      // pale gloves: dark ones were lost on the desk behind her
   boots: d => ({ ...d, legCol: '#1c2a4c', boot: { col: '#17171b', sole: '#050507', lace: null }, hat: { ...d.hat, col: '#2c3d6b', colD: '#1a2546', colL: '#5a70a8', band: '#b3262c' },      // an army officer: blue cap with a red band, red collar, shoulder boards, a belt; trousers and closed boots
@@ -99,6 +99,13 @@ async function climb(ctx, W, P, sc) {
   const put = (g, x, y, z) => { g.position.copy(W.at(x, y, z)); g.rotation.y = -W.yaw; return g; }, wall = group('barrels');       // the reserve: a wall of barrels behind, and the stack that is climbed
   for (let row = 0; row < 2; row++) for (let i = -4; i <= 4; i++) wall.add(put(drum(cols[(row * 5 + i + 9) % 3], (row + i) % 2 ? null : label), X + .95, row * h, .1 + i * (2 * r + .03)));
   wall.add(put(drum(cols[0], label), X, 0, zs), put(drum(cols[2], label), X, 0, zs + 2 * r + .05), put(drum(cols[1]), X, 0, zs + 4 * r + .1)); ctx.scene.add(wall);
+  { const y = .07, wd = ['#a87c4a', '#98703f', '#b58a56'].map(c => mat(c, { roughness: .92 })), dk = mat('#6d4c2a', { roughness: .95 }), yd = group('yard boards');      // boards laid over the mud up to the stack, an empty barrel on its side, a pallet with spare lids: the near half of the yard is not bare
+    for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) { const L = 2.3, o = [0, -.7, -.25][i % 3]; const m = add(yd, 'board', box(L - .03, .035, .235), wd[(i * 2 + k) % 3], .72 - L / 2 - k * L + (k ? o : o / 2), y + .012 * ((i + k) % 2), -.72 + i * .25); m.rotation.y = .012 * Math.sin(i * 5 + k * 3); }
+    for (let k = 0; k < 7; k++) add(yd, 'board', box(.1, .06, 1.6), dk, .4 - k * 1.05, y - .045, -.09);
+    const lying = drum(cols[1], label); lying.rotation.set(Math.PI / 2, 0, 0); const lb = group('lying barrel'); lb.add(lying); lb.position.set(-1.35, r - .02, .86); lb.rotation.y = .5; yd.add(lb);
+    for (let i = 0; i < 5; i++) add(yd, 'pallet', box(.13, .03, .9), wd[i % 3], -1.75 + i * .19, .15, -1.35); for (const z of [-1.72, -1.35, -.98]) add(yd, 'pallet', box(.9, .1, .08), dk, -1.37, .085, z);
+    for (const [x, z, q] of [[-1.42, -1.42, 0], [-1.36, -1.36, 1], [-1.45, -1.33, 2]]) { add(yd, 'lid', cyl(r, r, .022, 32), mat(cols[q], { metalness: .35, roughness: .5 }), x, .178 + q * .026, z); add(yd, 'lid', new THREE.TorusGeometry(r, .013, 8, 36).rotateX(Math.PI / 2), mat('#2b3640', { metalness: .5, roughness: .45 }), x, .186 + q * .026, z); }
+    yd.position.copy(W.at(0, 0, 0)); yd.rotation.y = -W.yaw; ctx.scene.add(yd); }
   const empty = drum('#5d7889', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
   const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), lean = y => nrm.clone().multiplyScalar(.36 * Math.max(-.25, 1 - y / top)), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)).add(lean((i + 1) * sp)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
@@ -115,12 +122,12 @@ async function climb(ctx, W, P, sc) {
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.1, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
   // both hands go up the rails (a fist round an upright, as people climb a loft ladder; the pack's climb takes the rungs), the knees a little straighter than the pack's
-  const RAIL = {}, railHands = S => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, RAIL[f] ??= wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = Math.min(J['pa' + f].y - o0.y - .3, (n + .9) * sp), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
+  const RAIL = {}, CAP = (n + .9) * sp, handY = (f, v) => { const k = Math.floor(v), odd = k % 2, q = 2 * (k - odd) / 2, up = f === 'L' ? odd : 1 - odd, a = f === 'L' ? 6 + q : 5 + q + 2 * odd, y0 = i => Math.min(i * sp - .3, CAP); return lerp(y0(a), y0(a + 2 * up), up ? ss(seg(v - k, .02, .98)) : 0); }, railHands = (S, v = 9) => { const J = R6.solve(G, S), H = {}; for (const f of ['L', 'R']) { const p0 = foot.clone().addScaledVector(lat, RAIL[f] ??= wp(foot.clone().add(lat)).distanceTo(J['sh' + f]) < wp(foot.clone().sub(lat)).distanceTo(J['sh' + f]) ? .22 : -.22), y = handY(f, v), out = lat.clone().multiplyScalar(Math.sign(p0.clone().sub(foot).dot(lat)) * .026), q = d => wp(p0.clone().add(out).setY(y + d).add(lean(y + d)));      // the palm on the outer side of the rail
     H[f] = { bar: { a: q(-.2), b: q(.2) }, p: q(0), kind: 'grip', poleB: [-.5, .8, -.3] }; } return H; };
   const raise = (S, k) => { const p = V().copy(S.pos.isVector3 ? S.pos : V(...S.pos)); p.y += .1 * k; p.add(W.dir(nrm.x * .09 * k, 0, nrm.z * .09 * k)); return { ...S, pos: p }; }, topHands = railHands(raise(A.climb(G, L, yEnd + sp, { railW: .22 }), 1));
   const pose = (u, t) => {
     if (u < 1.35) { const st = yEnd / (sp), v0 = st * clamp(.18 + .82 * u / 1.35), n0 = Math.floor(v0), C = raise(A.climb(G, L, sp * Math.min(st, n0 + ss(seg(v0 - n0, .45, 1))), { railW: .22 }), 1);      // rung by rung: a moment with both boots down, then the next step
-      return { ...C, hands: railHands(C) }; }
+      return { ...C, hands: railHands(C, v0) }; }
     const v = seg(u, 1.35, 2.35), O = raise(A.stepOff(G, L, v, { face, railW: .22 }), 1 - ss(seg(u, 1.35, 1.85)) + 3 * R6.bump(u, 1.73, 2.35)), go = ss(seg(v, .7, .93)), rh = v <= .35 ? railHands(O) : topHands, S0 = { ...O, hands: { L: mix(rh.L, A.REST, go), R: mix(rh.R, A.REST, go) } }; if (u < 2.35) return S0;
     const S = style(P, R6.stand(G, stand.toArray(), face, t, { seed: 1, stagger: .02 }), t), q = tilt(u), k = ss(seg(u, 2.35, 2.55)), wob = ss(seg(u, 3.05, 3.3)) * (1 - ss(seg(u, 4.4, 4.9))), knock = ss(seg(u, 4.75, 5.2));
     S.pos = onTop(u, stand); for (const f of ['L', 'R']) S.feet[f] = { ...S.feet[f], p: onTop(u, S.feet[f].p.clone().setY(stand.y)) };
@@ -204,6 +211,19 @@ async function alone(ctx, W, P, sc) {
 }
 
 // ═══ file: one leader sends a file of people through a doorway ═══
+const SLING = { chest: [.24, .3, -.1], kind: 'fist', palmB: [-1, 0, 0], poleB: [-.4, -.6, -.5] };       // the left hand at the rifle's sling
+// a way of pale slabs to the door between low posts with chains, and flower tubs: the near half of the square is not bare paving
+function approach(W, x1, zc) {
+  const g = group('approach'), slab = [mat('#d8c7a4', { roughness: .95 }), mat('#cbb78f', { roughness: .95 }), mat('#e0d2b2', { roughness: .95 })], iron = mat('#2a2d38', { roughness: .5, metalness: .4 }), stone = mat('#cdbb98', { roughness: .9 }), hw = .72;
+  const base = add(g, 'approach', box(9.2, .012, 2 * hw), mat('#8f7a5c', { roughness: 1 }), x1 - 4.6, .008, zc); base.castShadow = false;
+  for (let r = 0; r < 15; r++) for (let i = 0; i < 3; i++) { const w = [.52, .4, .52][i], z = [-.46, .02, .48][i] + (r % 2 ? .03 : -.03); const m = add(g, 'approach', box(.575, .016, w - .02), slab[(r * 2 + i * 5) % 3], x1 - .3 - r * .6, .014, zc + z); m.castShadow = false; }
+  for (const s of [-1, 1]) { const z = zc + s * (hw + .2), X0 = [.35, -.65, -1.65, -2.65, -3.65];
+    X0.forEach((x, i) => { add(g, 'post', cyl(.045, .055, .5, 16), iron, x, .25, z); add(g, 'post', new THREE.SphereGeometry(.065, 18, 14), iron, x, .53, z); add(g, 'post', cyl(.085, .095, .05, 18), stone, x, .025, z);
+      if (i) add(g, 'chain', new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(x, .44, z), V(x + .5, .2, z), V(x + 1, .44, z)), 20, .013, 8), iron); });
+    for (const [x, c] of [[-.15, '#d8343c'], [-2.15, '#f0b02e']]) { const o = zc + s * (hw + .62); add(g, 'flower tub', cyl(.25, .2, .3, 24), stone, x, .15, o); add(g, 'flower tub', new THREE.TorusGeometry(.25, .025, 10, 30).rotateX(Math.PI / 2), stone, x, .3, o); add(g, 'flower tub', new THREE.SphereGeometry(.23, 20, 14).scale(1, .62, 1), mat('#3f7436', { roughness: .95 }), x, .33, o);
+      for (let k = 0; k < 13; k++) { const a = k * 2.4, q = .2 * Math.sqrt((k + .5) / 13); add(g, 'flower tub', new THREE.IcosahedronGeometry(.036, 1), mat(c, { roughness: .8 }), x + q * Math.cos(a), .335 + .142 * Math.sqrt(1 - (q / .235) ** 2), o + q * Math.sin(a)); } } }
+  g.position.copy(W.at(0, 0, 0)); g.rotation.y = -W.yaw; return g;
+}
 function townHall(sc, street) {      // the front of a brick town hall: a stone doorway, both leaves open inward, a hall behind it
   const g = group('town hall'), c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#c9ab8c'; x.fillRect(0, 0, 512, 512);
   for (let r = 0; r < 16; r++) for (let i = -1; i < 5; i++) { const k = Math.abs(Math.sin(r * 12.9 + i * 78.2)); x.fillStyle = `rgb(${140 + 26 * k | 0},${58 + 16 * k | 0},${42 + 12 * k | 0})`; x.fillRect(i * 112 + (r % 2) * 56 + 3, r * 32 + 3, 106, 26); }
@@ -228,7 +248,7 @@ function townHall(sc, street) {      // the front of a brick town hall: a stone 
   const l = new THREE.PointLight('#ffd08a', 5, 6, 1.6); l.position.set(th + 2.2, 2.1, 0); g.add(l); return { g, doors };
 }
 async function file(ctx, W, P, sc) {
-  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
+  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D, approach(W, X - .1, zc)); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
   // the way: along the wall from the right, a round turn, straight in through the door (s = metres). One pace length and one gap: they march in step
   const z0 = 4.2, xc = 1.42, R = .42, l1 = z0 - zc - R, la = R * Math.PI / 2, GAP = .72, NEXT = 3.6 * GAP, IN = 1.35, RI = .25, li = RI * Math.PI / 2, l2 = l1 + la + IN;      // inside they turn away behind the wall: two men behind each other in the doorway read as one with two helmets
   const path = s => { const f = (s - l1) / R, q = s < l1 ? [xc, z0 - s] : s < l1 + la ? [xc + R - R * Math.cos(f), zc + R - R * Math.sin(f)] : s < l2 ? [xc + R + s - l1 - la, zc] : s < l2 + li ? [xc + R + IN + RI * Math.sin((s - l2) / RI), zc - RI + RI * Math.cos((s - l2) / RI)] : [xc + R + RI + IN, zc - RI - (s - l2 - li)]; return W.at(q[0], 0, q[1]).toArray(); };
@@ -240,7 +260,7 @@ async function file(ctx, W, P, sc) {
     update(u, t) {
       const run = z0 + .33 + .5 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
-      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .03, crouch: .985 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look);      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
+      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .01, crouch: .985, amp: .7 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look); Z.hands.L = SLING;      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
         p.draw(Z, { t }); return Z; });
     },
     subjects: () => [sub(lead, pos, true), ...men.map((p, i) => sub(p, S[i].pos, false))], contacts: () => [], focus: () => lead.J.Hc.clone().lerp(W.at(1.5, 1.2, .35), .35), staging: () => ({}),
