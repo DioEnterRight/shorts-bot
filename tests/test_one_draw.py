@@ -31,6 +31,8 @@ def film(tmp_path, monkeypatch):
         lock_stills = staticmethod(lambda e, out: (e.parents[1] / out).mkdir(parents=True, exist_ok=True) or [(e.parents[1] / out / f"t{t}.jpg").write_bytes(b"x") for t in ("0.00", "1.50")] and 0)
         mid_repaired = staticmethod(real.mid_repaired)
     monkeypatch.setenv("SZ_FINDINGS_LOG", str(tmp_path / "findings.jsonl"))
+    for name in ("LOOK", "VARIETY", "SOUND"):                 # the channel's memories stay out of a stand-in film
+        monkeypatch.setenv(f"SZ_{name}_HISTORY", str(tmp_path / f"{name}.json"))
     monkeypatch.setattr(director, "_rules_mod", lambda: Rules)
     director.start_video(ep)
     for s in ("script", "look"):
