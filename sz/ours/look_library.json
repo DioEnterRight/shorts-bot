@@ -410,7 +410,7 @@
    }
   },
   "sky_fall": {
-   "what": "starts on the evening sky, tilts down over the roofs and flies to the people in one curve",
+   "what": "starts high over the roofs with the evening sky on top and the people small below, falls to them in one curve",
    "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
    "moods": [
     "grand",
@@ -427,15 +427,15 @@
       {
        "d": 3.5,
        "h": 8.5,
-       "pitch": 50
+       "pitch": 24
       }
      ],
      [
       0,
       {
-       "d": 2.9,
-       "h": 6.0,
-       "pitch": 16
+       "d": 2.7,
+       "h": 5.4,
+       "pitch": 8
       }
      ],
      [
@@ -456,7 +456,7 @@
    }
   },
   "whip_land": {
-   "what": "begins in a whip pan with real motion blur, lands on the people and pushes in",
+   "what": "begins in a fast turn with real motion blur, the people at the edge of the first picture, lands on them and pushes in",
    "from": "measured on Dio's Hindi reference video of 24 Dec 2026, own numbers",
    "moods": [
     "funny",
@@ -466,7 +466,7 @@
    ],
    "p": {
     "whip": {
-     "deg": 52,
+     "deg": 12,
      "secs": 0.7
     },
     "keys": [
