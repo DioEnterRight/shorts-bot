@@ -139,6 +139,7 @@ Indian story = Indian places, clothes and things; screen text Roman Hinglish onl
 
 <!-- packet:sz_sound -->
 SZ SOUND, STRICT. Do these in order. Do not invent file names or levels.
+0. The words pass first (`python -m pipeline.director words <ep>`). No voice line before that.
 1. `python -m pipeline.sz_voice <ep>` -> audio/vo.wav + timeline.json (Gemini only; when its daily quota ends, edge-tts goes on from that line). Never edit vo.wav. Never clone a real person.
 2. `python -m pipeline.sz_sound plan <ep> --work free` -> sound_plan.json, music_plan.json, a draft events.json. Keep the track it chose: it fits the
    mood and none of the last ten films had it. If it says no track fits, run it with --again.

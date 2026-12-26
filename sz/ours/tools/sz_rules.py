@@ -284,7 +284,7 @@ def stage_story(ep: Path, R: Report):
     lines, meta = lines_of(ep)
     if not R.add(S, "lines.json", len(lines) >= 2, f"{len(lines)} lines", "lines.json"):
         return
-    R.add(S, "design.md", (ep / "design.md").exists(), "video design before the script (org-story step 2)")
+    R.add(S, "design.md", *designed(ep, lines))
     text = " ".join(x.get("text", "") for x in lines)
     lang = lang_of(ep)
     P = PROFILES[lang]
@@ -361,6 +361,19 @@ def stage_voice(ep: Path, R: Report):
     if tw:
         sp3 = line_span(tl, tw if isinstance(tw, str) else tw.get("line"))
         R.add(S, "twist position", bool(sp3 and 0.5 <= sp3[0] / dur <= 0.85), f"twist at {sp3[0] / dur:.0%} of the film (story videos ~60-80 %)" if sp3 else "twist line not in timeline")
+
+
+def designed(ep: Path, lines: list) -> tuple[bool, str]:
+    """Is there a real video design (org-story step 2)? A stub is none: it says where the shown things are and what happens to them, not only that there is a file."""
+    p = ep / "design.md"
+    if not p.exists():
+        return False, "no design.md: the video design (place, people, things, hands, light of every sentence) comes with the script (org-story step 2)"
+    t = p.read_text(encoding="utf-8").lower().replace("_", " ")
+    shown = {str(s).lower().replace("_", " ") for x in lines if isinstance(x, dict) for s in x.get("shows") or []}
+    there = [s for s in shown if all(w in t for w in s.split())]
+    n = len(t.split())
+    ok = n >= 100 and len(there) * 2 >= len(shown)
+    return ok, f"{n} words, {len(there)} of {len(shown)} shown things have their place" + ("" if ok else ": a stub. Write for every sentence where it happens, who is there, where each shown thing lies, what the hands do, the light")
 
 
 def transcribe(ep: Path) -> int:

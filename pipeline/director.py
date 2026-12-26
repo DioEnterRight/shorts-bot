@@ -91,6 +91,7 @@ TEMPLATE_LINES = 12
 TEMPLATE_WORDS = {"en": (172, 188), "hi": (120, 139)}
 YEAR_SLACK = 0                          # exact type (owner 13 Dec): the story year lies inside the model's era, no slack
 NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "models" need states (power may be written traction)
+# (at the script step a missing model goes back to the writer first: another true picture may tell the same; after the rounds it is a reject like every open fix)
 MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
@@ -135,6 +136,21 @@ def known_kinds() -> set[str]:
     return {k.strip() for ks in re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")) for k in ks.split(", ")}   # a line may name the judge's and the machine's kind
 
 
+def library_packet(lang: str = "en") -> str:
+    """The big models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
+    automatic maker could pass its script). Short, because a free model's brief has a cap: places, vehicles and machines of this language's stories; parts and small props are no models."""
+    rows: dict[tuple, list[str]] = {}
+    for e in library():
+        i, f = e["id"], facts().get(e["id"])
+        size = e.get("target_m") or []
+        if not f or "_" in i and i.split("_")[0] in ("grocery", "ward") or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
+            continue
+        rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
+    text = "\n".join(f"{k}|{p}|{e}|{r}|{', '.join(v[:3])}" for (k, p, e, r), v in sorted(rows.items()))
+    return ("MODELS THAT EXIST (kind|traction|years|region|module): use them where that is as true. A \"models\" row takes kind, traction, region word for word, ONE year as a number, the name as "
+            "\"module\". No people, props, ground, track in \"models\". Not here: \"module\": \"build\", the film waits.\n" + text)
+
+
 def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None,
                variety_plan: dict | None = None, sound: str | None = None) -> str:
     """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
@@ -158,6 +174,8 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if variety_plan:   # 1f5: the chosen options of this step, one worked example each
         parts.append(variety.brief(variety_plan, step, lang))
 
+    if step == "script":
+        parts.append(library_packet(lang))
     if step in ("look", "rough"):   # the steps in which models are built: the owner's keyword menu, for Claude and the free models
         from pipeline import model_keywords
 
@@ -262,7 +280,10 @@ def _power(d: dict):
 
 def need_gaps(need: dict) -> list[str]:
     """The tags a need must state for an exact match (kind, power or traction, year, region): the ones it leaves out."""
-    return [f"states no {k}" for k in NEED_TAGS if (_power(need) if k == "power" else need.get(k)) in (None, "")]
+    out = [f"states no {k}" for k in NEED_TAGS if (_power(need) if k == "power" else need.get(k)) in (None, "")]
+    if (y := need.get("year")) not in (None, "") and not re.fullmatch(r"-?\d+", str(y).strip()):      # "before 2017 (the sources give no year)" stopped the whole film
+        out.append(f"year is no single number ({str(y)[:60]}): one year in digits, the likeliest one")
+    return out
 
 
 def tag_diffs(need: dict, have: dict) -> list[str]:
@@ -282,6 +303,8 @@ def tag_diffs(need: dict, have: dict) -> list[str]:
     if year not in (None, ""):
         if not era:
             bad.append(f"no era tag (needs {year})")
+        elif not re.fullmatch(r"-?\d+", str(year).strip()):
+            bad.append(f"era {era[0]}-{era[1]} (needs a year in digits, not {str(year)[:60]})")
         elif not (era[0] - YEAR_SLACK <= int(year) <= era[1] + YEAR_SLACK):
             bad.append(f"era {era[0]}-{era[1]} (needs {year})")
     if need.get("type") not in (None, "") and str(need["type"]).strip().lower() != str(have.get("type") or "").strip().lower():
@@ -372,10 +395,11 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
             mod = next((m for m in modules if m in table and not tag_diffs(n, table[m])), None) or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
         if not mod:
             hit = match(n, table, log=misses)
-            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
+            out.append({"kind": "model:in-library" if hit["hit"] else "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
                         "fix": f"use the library model {hit['hit']} ({table[hit['hit']].get('copy_for')})" if hit["hit"] else
                         f"build it (sz/ours/models/MODELS.md: brief, spec, blockout, 3 angles, 3 inspect-fix rounds, director pass; start by copying "
-                        f"{hit['build']['copy_from']}) and save it to the library with its tags"})
+                        f"{hit['build']['copy_from']}) and save it to the library with its tags. At the script step: plain track, ground, a sign or people are no models, take such a row out; else tell "
+                        "the sentence with a model that exists, if that is as true"})
             continue
         used.add(mod)
         bad = tag_diffs(n, table[mod])
@@ -478,9 +502,11 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         fixes += [{"kind": "doubt", "what": d, "where": "evidence", "fix": "produce the evidence, then judge again"} for d in doubts]
     fixes = _sorted(fixes)
     n = sum(int(f.get("count", 1)) for f in fixes)
-    reject = bool(skipped) or any(f["kind"] in MODEL_REJECT for f in fixes) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
+    reject = bool(skipped) or any(f["kind"] in MODEL_REJECT and not (step == "script" and f["kind"] == "model:missing") for f in fixes) or n > REJECT_AT["free" if tight else "claude"] or (tight and bool(doubts)) or (bool(fixes) and int(ev.get("round", 0)) >= rounds_for(ev.get("work")))
     verdict = "pass" if not fixes else "reject" if reject else "fix"
     out = {"verdict": verdict, "fixes": fixes, "problems": n, "doubts": doubts, "skipped": skipped, "strict": strict}
+    if tips := (ev.get("variety") or {}).get("advice"):
+        out["advice"] = tips
     if "work" in ev:
         out["work"] = ev["work"]
     return out
@@ -769,7 +795,7 @@ def _reply(text: str | None) -> dict | None:
     return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
 
 
-JUDGE_RULE = "2026-12-26c"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-26d"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
@@ -1336,15 +1362,19 @@ def write_checker(ep: Path, stage: str, result: dict) -> Path:
 
 
 # ───────────────────────── one step, with its fix rounds ─────────────────────────
-def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None, pick=None, film=None) -> dict:
+def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None, pick=None, film=None, words: bool = False) -> dict:
     """DIRECT -> MACHINE -> JUDGE -> VERDICT, at most MAX_ROUNDS fix rounds (MAX_ROUNDS_FREE for free-model work). worker: who made the
     step ("claude" | "free", write_step's second value; default the config's first maker); maker(step, brief, fixes) changes the episode
     (the bot's writer) and may return who wrote the fix, so a backup swap carries its tag; runner(ep, stage) -> (ok, report) runs the machine
     rules (default sz_gate.run). Free work runs the machine rules with SZ_WORK=free (stagecheck's tighter hand limits). The look step of free
     work starts with its LOOK PLAN (1f4): three proven looks by code, pick(menu) -> a model's choice of one of them (none = the first)."""
+    # words (script step only): the words alone, before a voice line is made. Its record is director_words.json: the script step itself passes only with its voice.
     from pipeline import look, sz_sound, variety
 
     ep = Path(ep)
+    if words and step != "script":
+        raise ValueError("only the script has words without a voice")
+    kept = "words" if words else step
     worker = worker if worker in WORKERS else first("maker")
     if runner is None:
         from pipeline import sz_gate
@@ -1373,7 +1403,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             from .sound_library import cue_sheet
             cue_sheet(ep, os.environ["SHORTS_SOUND_DB"])
         rows = []
-        for st in STEPS[step]:   # each stage of the step on its own: a stage that stopped or crashed is not a pass
+        for st in (("story",) if words else STEPS[step]):   # each stage of the step on its own: a stage that stopped or crashed is not a pass
             _, rep = _with_work(work, runner, ep, st)
             got = [r for r in rep.get("rows", []) if r.get("stage") == st]
             rows += got or [{"stage": st, "rule": "stage reported", "ok": False, "evidence": "sz_rules.py",
@@ -1404,7 +1434,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             words = (result.get("answer") or {}).get("earlier")
             result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
         result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
-        write_record(ep, step, result, film_sha(ep))
+        write_record(ep, kept, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):
             write_checker(ep, CHECKER_STAGE[step], result)
             if result["verdict"] == "pass" or (read and step in one_draw.ONCE):   # the stage once more, now with the director's verdict as its checker: this run records the gate
@@ -1416,7 +1446,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
                     result = dict(result, verdict="fix", fixes=result["fixes"] + [
                         {"kind": f"rule:{r.get('rule')}", "what": f"[{st}] {r.get('rule')}: {r.get('detail', '')}"[:300], "where": r.get("evidence") or st,
                          "fix": str(r.get("detail", ""))[:240]} for r in bad])
-                    write_record(ep, step, result, film_sha(ep))
+                    write_record(ep, kept, result, film_sha(ep))
                     write_checker(ep, st, result)
         note_findings(ep, step, result)
         plan = look.load_plan(ep)
@@ -1818,6 +1848,7 @@ def main(argv=None) -> int:
     """`python -m pipeline.director packet <packet.json>`: SZ_CHECKER_CMD for sz_rules review (Claude, then the strict free
     judge; prints the answer JSON). `... may-post <episode>`: exit 0 only when posting is allowed. `... run <episode> <step>`:
     one step with its machine rules and judge (no maker: the verdict and its named fixes are written to qc/); a rough and a mid are read once.
+    `... words <episode>`: the script's words alone, before any voice line is made (exit 0 = make the voice now, then `run <episode> script`).
     `... repairs <episode>`: the repaired film without drawing it: machine rules, then the named faults on stills; a pass opens Gate B. `... model <id>`: the
     director's pass on a library model (sz/ours/models/MODELS.md) -> sz/ours/models/proof/<id>/director.json. `... door <id> rough|mid|final`:
     the director's check of one stage of the model's door-open test film (evidence: model_lib.py door) -> proof/<id>/door/<stage>/director.json."""
@@ -1847,6 +1878,11 @@ def main(argv=None) -> int:
     if len(argv) == 2 and argv[0] == "repairs":
         res = repairs(Path(argv[1]))
         print(json.dumps({k: res.get(k) for k in ("verdict", "judge", "fixes")}, ensure_ascii=False, indent=1))
+        return 0 if res["verdict"] == "pass" else 1
+    if len(argv) == 2 and argv[0] == "words":
+        start_video(Path(argv[1]))
+        res = run_step(Path(argv[1]), "script", words=True)
+        print(json.dumps({k: res.get(k) for k in ("verdict", "judge", "fixes", "advice")}, ensure_ascii=False, indent=1))
         return 0 if res["verdict"] == "pass" else 1
     if len(argv) in (3, 4) and argv[0] == "run" and argv[2] in STEPS and (len(argv) == 3 or argv[3] in WORKERS):
         if argv[2] == "script":
