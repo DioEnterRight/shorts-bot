@@ -21,11 +21,13 @@ export async function build(ctx) {
   romanCaptions(L);
   const { TL_, TLE, DUR } = L, K = clock(L);
   // ── place and light: late violet evening, lamps on ──
-  const SK = ctx.dry || await import('./world/skies.js'), sky = await SK.build(ctx, { preset: 'city_evening' }), st = sky.stateOf('city_evening'); sky.bake('city_evening'); ctx.setState(st, false, true); sky.set('city_evening');
+  const SK = ctx.dry || await import('./world/skies.js'), sky = await SK.build(ctx, { preset: 'city_evening' }), st = sky.stateOf('city_evening'); sky.bake('city_evening'); { const S = L.STATES?.[st]; if (S) S.post = { ...S.post, sat: 1.14, contrast: .86, expo: 1.06 }; } ctx.setState(st, false, true); sky.set('city_evening');
   if (sky.U?.hor) { sky.U.zen.value.set('#3b3a9c'); sky.U.hor.value.set('#d3a3d4'); sky.U.sunCol.value.setRGB(.34, .17, .24); }
   ctx.scene.add(new THREE.HemisphereLight('#a9b6ff', '#c9a08c', 1.45));
   const BZ = await import('./sets/bazaar.js'), town = await BZ.build(ctx); town.group.name = 'bazaar';
   openGate(town.group);
+  // a lamp of her own in the dark corner: a bulb on a wire from the tree, creamy, not orange
+  { const p = new THREE.PointLight('#ffe9c8', 9, 9, 1.6); p.position.set(11.35, 2.75, -7.9); ctx.scene.add(p); const b = new THREE.Mesh(new THREE.SphereGeometry(.05, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff3d6' })), w = new THREE.Mesh(new THREE.CylinderGeometry(.006, .006, 1.9, 8), new THREE.MeshStandardMaterial({ color: '#1d1b1a' })); b.name = 'bulb'; w.name = 'bulb wire'; b.position.copy(p.position); w.position.set(11.35, 3.72, -7.9); ctx.scene.add(b, w); }
   const wood = new THREE.MeshStandardMaterial({ color: '#9a683c', roughness: .85 }), iron = new THREE.MeshStandardMaterial({ color: '#2f4a46', roughness: .6, metalness: .4 }), earth = new THREE.MeshStandardMaterial({ color: '#8a7456', roughness: 1 });
   const mesh = (n, geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.name = n; o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; }, grp = n => { const g = new THREE.Group(); g.name = n; ctx.scene.add(g); return g; };
   const cart = await BZ.PARTS.cart_vegetables_open(ctx); cart.name = 'vegetable cart'; cart.position.set(...CART); ctx.scene.add(cart);

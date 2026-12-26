@@ -10,7 +10,7 @@ export const LIE = boardAt(-.09);
 
 export function clock(L) {
   const { TL_, TLE, LINE, T, DUR } = L, K = { DUR }, w = (n, i) => T(LINE(n) + i);
-  K.go = Math.max(.55, w(1, 3) - .15); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
+  K.go = Math.max(.55, w(1, 5) - .30); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
   K.tea = w(4, 3) + .05; K.kick = w(7, 3) + .12; K.stop = TLE(10) - .12;
   K.grabs = K.tea - .55; K.kidRun = TL_(6) - .75; K.copStep = TL_(8) - .55; K.pick = K.stop + .12; K.up = TL_(11) + .30;
   K.leave = TLE(11) + .02; K.cut = TL_(13) - .30;                                                                      // the one cut: they have walked the whole bazaar back

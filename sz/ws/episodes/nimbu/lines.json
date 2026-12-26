@@ -151,8 +151,8 @@
   {
    "id": "l9",
    "who": "narr",
-   "text": "नींबू हवलदार के जूतों के बीच से निकल गया।",
-   "roman": "Nimbu hawaldar ke jooton ke beech se nikal gaya.",
+   "text": "नींबू हवलदार की टाँगों के बीच से निकल गया।",
+   "roman": "Nimbu hawaldar ki taangon ke beech se nikal gaya.",
    "shows": [
     "lemon",
     "hawaldar"
@@ -162,13 +162,13 @@
   {
    "id": "l10",
    "who": "narr",
-   "text": "रुका तो सीधे चाचा की चप्पल पर।",
-   "roman": "Ruka to seedhe chacha ki chappal par.",
+   "text": "रुका तो सीधे चाचा के जूते पर।",
+   "roman": "Ruka to seedhe chacha ke joote par.",
    "shows": [
     "lemon",
     "chacha"
    ],
-   "picture": "Far down the street, slower and slower, it bumps against a slipper and stops. Up along him: the old uncle looks down over his glasses."
+   "picture": "Far down the street, slower and slower, it bumps against an old boot and stops. Up along him: the old uncle looks down over his glasses."
   },
   {
    "id": "l11",

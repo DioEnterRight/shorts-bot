@@ -25,7 +25,7 @@ the old uncle on a stool by the road far down (-18, 2.6).
 | l7 | his shoe hits it, it shoots over the road | whip along with it | shoe, lemon |
 | l8 | the policeman steps in its way, hand up | low, he is huge | policeman |
 | l9 | between his boots and on | through between the boots, turn back to his face | lemon, policeman |
-| 0.5 s, l10 | slower; stops at a slipper; up the old uncle | creeps on the ground, then up along him | lemon, uncle |
+| 0.5 s, l10 | slower; stops at his boot; up the old uncle | creeps on the ground, then up along him | lemon, uncle |
 | l11 | he holds it up, the three come running | half round him, the runners grow behind him | lemon, uncle |
 | l12 | the four go back up the bazaar in a loose string | high from behind, the lamps, the street | the four |
 | 0.5 s, l13 | the empty board, then the cart, then the four come in | rises from the board over the wall's height | board, cart |
@@ -47,5 +47,5 @@ the old uncle on a stool by the road far down (-18, 2.6).
 - Tea stall: the street's snack cart (it is part of the set). The tea man stands before it with empty hands.
 - Uncle's stool: a stool of the set's kind by the road; he sits on it (sitOn).
 - People: exactly five. The first wide look down the street (l2) shows the three helpers and the uncle small at their places; didi is seen in l1 (hand) and l2 (at the gate).
-**Mute test.** Lemon falls, everybody misses it, a slipper stops it, they bring it back, a hidden cart, a line of buyers, the red dot, the board again. Reads without sound.
+**Mute test.** Lemon falls, everybody misses it, a boot stops it, they bring it back, a hidden cart, a line of buyers, the red dot, the board again. Reads without sound.
 **Made up.** Nobody in it is real; the description says so.
