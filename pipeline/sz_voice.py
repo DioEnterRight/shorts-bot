@@ -427,6 +427,14 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     else:
         band = band_of(lang)
     segs, wpm, f = fit_pace(segs, gaps, words, band, directed=bool(path))
+    if not path and wpm < band[0] + 1:      # the engine speaks slowly and its tempo is at the limit: the pauses between the lines give the rest, planned silences stay
+        short, given = words / (band[0] + 1) * 60, spec.get("pauses") or {}
+        free = [i for i, g in enumerate(gaps) if lines[i + 1]["id"] not in given]
+        over, room = sum(len(x) for x, _ in segs) / SR + sum(gaps) - short, sum(gaps[i] for i in free) * .45
+        if room:
+            k = 1 - .45 * min(1, over / room)
+            gaps = [g * k if i in free else g for i, g in enumerate(gaps)]
+            wpm = words / (sum(len(x) for x, _ in segs) / SR + sum(gaps)) * 60
     t, pieces, tw, kitl = .15, [np.zeros(int(.15 * SR), np.float32)], [], []
     for i, (ln, (x, m)) in enumerate(zip(lines, segs)):
         if i:
@@ -461,6 +469,10 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     rep = {"lang": lang, "engines": {x["id"]: b for x, b in zip(lines, by)}, "settings": {b: st[b] for b in dict.fromkeys(by)}, "wpm": round(wpm, 1), "tempo": round(f, 3),
            "dur": tl["dur"], "speak_seconds": round(spoke, 1), "clone": actor if path else CLONE_SLOT}
     (ep / "audio" / "voice.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+    if (first := "narrator" if path else engine or st["order"][0]) not in by or len(set(by)) > 1:      # never quietly another voice than the film was planned with
+        rep["fell_back"] = f"{first} -> {'/'.join(dict.fromkeys(by))}"
+        (ep / "audio" / "voice.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+        log(f"VOICE FELL BACK: wanted {first}, spoken by {'/'.join(dict.fromkeys(by))}. The film has ANOTHER VOICE than planned", "WARN")
     log(f"voice: {tl['dur']:.1f} s, {wpm:.0f} wpm, tempo x{f:.2f}, {'/'.join(dict.fromkeys(by))}, made in {spoke:.0f} s")
     return rep
 

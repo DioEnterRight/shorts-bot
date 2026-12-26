@@ -14,7 +14,7 @@ spec.loader.exec_module(R)
 def episode(tmp_path, lines, words_per_s=4.0, plant=None, payoff=None, twist=None, film_dur=None):
     ep = tmp_path / "ws" / "episodes" / "ep"
     ep.mkdir(parents=True)
-    (ep / "design.md").write_text("design", encoding="utf-8")
+    (ep / "design.md").write_text("The place, who is there, what lies on which surface, what the hands do and the light. " * 8 + " ".join(str(s) for x in lines for s in x.get("shows") or []), encoding="utf-8")
     meta = {"lines": lines}
     if plant:
         meta["plant"] = plant
@@ -317,3 +317,11 @@ def test_directed_english_has_its_own_pace_without_skipping_checks(tmp_path):
     data["words"][-1]["t1"] += 15
     p.write_text(json.dumps(data))
     assert not rows(ep, "voice")["pace"]["ok"]
+
+
+def test_a_stub_is_no_design(tmp_path):
+    lines = [{"id": "l1", "text": "a", "shows": ["tin_key", "old man"]}, {"id": "l2", "text": "b", "shows": ["door"]}]
+    assert not R.designed(tmp_path, lines)[0]
+    for text, ok in (("variety test", False), ("structure end_first, hook crowd " * 40, False), ("The tin key lies on the table, the old man takes it and turns it in the door by lamp light. " * 7, True)):
+        (tmp_path / "design.md").write_text(text, encoding="utf-8")
+        assert R.designed(tmp_path, lines)[0] is ok, text[:30]

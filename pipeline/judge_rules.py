@@ -231,6 +231,8 @@ def sort_finding(f, packet: dict | None = None, asked: bool = False) -> str:
     if about == "hand":
         return "block"                       # always, whatever severity, whatever is missing (the owner's hands rule; SZ07)
     if about == "variety":
+        if sev not in ("note", "ok") and not asked:
+            return "again"                          # called blocking: is it a real fault under a wrong name? asked once
         return "ok" if sev == "ok" else "note"      # the form a plan proposed is advice, whatever severity (owner, 26 December 2026: nothing compulsory)
     if sev in ("note", "ok"):
         return sev if about in ABOUT else "again"      # unlabelled: it may be a hand called a note
@@ -269,7 +271,7 @@ REPAIR = ("You judged a film and some of your findings miss a field. Do not judg
           "finding itself says.\n- about: hand | gap | model | story | light | camera | sound | variety | other. hand = how a hand holds, carries, touches, takes or lets go "
           "of a thing, a thing that should be held and is not, or a hand hovering as if it held something; not hand: an idle arm, a hand's colour or size, a hanging lamp, a "
           "model's handle. gap = you can see through something solid, a face is missing, or one solid thing is stuck in another.\n- file: one of FILES.  where: time and place in the "
-          "picture.  viewer: what a viewer would think is wrong.\nA field you cannot fill from the finding: leave it out.\n")
+          "picture.  A finding that says variety and blocking: which real fault does the viewer see (one of the other words)? Is there none, only another form than planned, answer variety.  viewer: what a viewer would think is wrong.\nA field you cannot fill from the finding: leave it out.\n")
 
 
 def repair_prompt(answer: dict, packet: dict) -> str | None:
@@ -277,7 +279,7 @@ def repair_prompt(answer: dict, packet: dict) -> str | None:
     rows = []
     for i, f in enumerate(_items(answer), 1):
         if isinstance(f, dict) and sort_finding(f, packet) == "again":
-            need = ["about"] if _word(f.get("severity")) in ("note", "ok") else lacks(f, packet)
+            need = ["about"] if _word(f.get("severity")) in ("note", "ok") or _word(f.get("about")) == "variety" else lacks(f, packet)
             rows.append({"n": i, "fill": need, **{k: f[k] for k in ("severity", "about", "file", "time", "where", "what", "viewer", "fix") if f.get(k)}})
     if not rows:
         return None
@@ -304,7 +306,7 @@ def complete(answer: dict, packet: dict, call) -> dict:
             continue
         for k in ("about", "file", "where", "viewer"):
             old = f.get(k) or (f.get("time") if k == "where" else None)
-            bad = not old or (k == "about" and _word(old) not in ABOUT) or (k == "file" and not _known(old, packet))
+            bad = not old or (k == "about" and (_word(old) not in ABOUT or (_word(old) == "variety" and _word(g.get(k)) in ABOUT))) or (k == "file" and not _known(old, packet))
             if bad and str(g.get(k) or "").strip():
                 f[k] = g[k]
     return {**answer, "findings": items, "fixes": []}

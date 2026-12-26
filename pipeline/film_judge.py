@@ -87,7 +87,67 @@ gone = the fault is not there any more and nothing new is broken at that place; 
 Open every picture. Reply with ONLY JSON: {{"<id>": {{"says": "gone|still|unsure", "what": "<what you see now, up to 20 words>"}}, ...}}"""
 
 
+CLOSED = (      # the free reader: one picture sheet, small questions
+    ("see-through", "Does any head, body or thing show another picture through it, or two faces at once?"), ("hands", "Is any hand a shapeless lump, missing, or away from the thing it should hold?"),
+    ("body", "Is any arm, leg, head or body broken, doubled, missing or much too long?"), ("clipping", "Does any solid thing go through another solid thing, or the camera through something?"),
+    ("cut-off", "Is the head or the hands of the main person cut off by the picture's edge for several frames in a row?"), ("floating", "Does any thing or foot hang in the air without support?"),
+    ("flicker", "Does anything pop in or out, or change its shape, colour or place from one frame to the next?"), ("caption", "Is any caption unreadable, cut, or in front of a face?"),
+    ("unfinished", "Is there an empty hole, a bare placeholder or a visible end of the world?"))
+
+
+def ask_free(prompt: str, files: list) -> dict:
+    """The stand-in when Claude cannot answer: a free vision model gets one picture at a time and closed questions, never the long page. It is weaker: every yes stays on the list until somebody
+    calls it gone, and a stage it read is marked "free"."""
+    from pipeline import director
+    from pipeline.judge_quality import _parse
+
+    def small_ask(text, f):
+        for turn in (0, 1):
+            j = _parse(director.ask_free(text + "\nReply with ONLY JSON.", [str(f)]))
+            if isinstance(j, dict) and j:
+                return j
+        raise RuntimeError("the free reader gave no answer that can be read")
+    head = "Frames of an animated film with drawn dolls (big heads, line arms, small simple hands are normal). The time in seconds stands above each frame.\n"
+    rows = dict(re.findall(r"^(F\d+) \((.*)$", prompt, re.M))
+    if rows:      # the second look, or gone / still: one fault, one picture
+        gone = "BEFORE" in prompt
+        out = {}
+        for i, row in rows.items():
+            f = next((x for x in files if Path(x).name.startswith(f"{i}.") or Path(x).name.startswith(f"{i}_")), None)
+            if f:
+                out[i] = small_ask(head + (f"Upper row BEFORE, lower row NOW. The fault was: {row}\nIs it gone in the lower row? {{\"says\": \"gone|still|unsure\", \"what\": \"<10 words>\"}}" if gone else
+                                           f"Somebody named this fault: {row}\nDo you see it? {{\"says\": \"real|no|unsure\", \"noticed\": \"anyone|careful|frame\", \"what\": \"<10 words>\"}}"), f)
+        return out
+    form = '{"<number>": {"answer": "yes|no", "from": <second>, "to": <second>, "who": "<person or thing>", "where": "<place in the picture>", "what": "<what is wrong, 15 words>"}}'
+    faults = []
+    for f in files:
+        j = small_ask(head + "\n".join(f"{n}. {q}" for n, (_, q) in enumerate(CLOSED, 1)) + f"\nAnswer every number, look at each frame: {form}", f)
+        if len(j) < len(CLOSED) - 1:
+            raise RuntimeError("the free reader left questions open")
+        for n, (kind, _) in enumerate(CLOSED, 1):
+            a = j.get(str(n)) or {}
+            if isinstance(a, dict) and str(a.get("answer", "")).strip().lower().startswith("y"):
+                faults.append({**a, "kind": kind})
+    return {"faults": faults, "ideas": []}
+
+
+READ_BY: set[str] = set()
+
+
 def ask(prompt: str, files: list) -> dict:
+    """Claude; when it cannot answer, the free reader with its small questions."""
+    try:
+        j = ask_claude(prompt, files)
+        READ_BY.add("claude")
+        return j
+    except Exception as e:  # noqa: BLE001
+        print(f"film judge: Claude gave no answer ({str(e)[:120]}), the free reader looks")
+        j = ask_free(prompt, files)
+        READ_BY.add("free")
+        return j
+
+
+def ask_claude(prompt: str, files: list) -> dict:
     """One Opus call that opens the pictures. No answer raises: silence is never a pass."""
     from pipeline import brain
     from pipeline.judge_quality import _parse
@@ -308,6 +368,11 @@ def clean(f: dict, dur: float) -> dict | None:
         return None
 
 
+def heavy(f: dict) -> bool:
+    """A wrong head, hand or body, something see-through or cut off for a tenth of a second or longer is never small, whoever says that motion hides it."""
+    return f["kind"] in ("see-through", "clipping", "hands", "body", "cut-off") and f["to"] - f["from"] >= .1 - 1e-6
+
+
 def moments(f: dict, n: int = 8) -> list[float]:
     """The times to look at for a fault: its whole span, a short one with a frame before and after."""
     a, b = f["from"], f["to"]
@@ -348,7 +413,7 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
             f["second_look"] = str(v.get("says", "none")).lower()
             f["seen"] = str(v.get("what", ""))
             f["noticed"] = str(v.get("noticed", "")).lower()
-            f["status"] = "small" if f["noticed"] == "frame" else "open"
+            f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) else "open"
     groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
     with cf.ThreadPoolExecutor(LANES) as ex:
         list(ex.map(one, groups))
@@ -467,6 +532,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
     if not again and any(s["stage"] == stage and not s.get("again") for s in w["stages"]):
         raise SystemExit(f"the {stage} was read once already: repair what is open, then `again` (no second full reading)")
     before = open_ones(w)
+    READ_BY.clear()
     out.mkdir(parents=True, exist_ok=True)
     tmp, pics = Path(tempfile.mkdtemp(prefix="film_judge_")), None
     try:
@@ -499,7 +565,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f["before"] = f"{f['id']}.jpg"
             shutil.copy(tmp / f"{f['id']}.jpg", out / f["before"])
         w["faults"] += keep
-        w["stages"].append({"stage": stage, "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen")} for f in dropped]})
+        w["stages"].append({"stage": stage, "read_by": "+".join(sorted(READ_BY)) or "claude", "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen")} for f in dropped]})
         save(out, w)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

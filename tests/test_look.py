@@ -265,7 +265,7 @@ def test_every_worked_example_passes_the_checks_free_scripts_are_judged_by(lang,
         ep = tmp_path / lang / "episodes" / e["id"]
         ep.mkdir(parents=True)
         (ep / "lines.json").write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
-        (ep / "design.md").write_text("design", encoding="utf-8")
+        (ep / "design.md").write_text("The place, who is there, what lies on which surface, what the hands do and the light. " * 8 + " ".join(str(x) for ln in s["lines"] for x in ln.get("shows") or []), encoding="utf-8")
         bad = [r for r in rows(ep, "story").values() if not r["ok"]]
         assert not bad, (e["id"], bad)
         if lang == "hi":
