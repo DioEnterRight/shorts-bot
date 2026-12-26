@@ -1076,7 +1076,8 @@
       }
      ]
     },
-    "matt": true, "dim": 0.66
+    "matt": true,
+    "dim": 0.66
    }
   }
  },
@@ -1701,7 +1702,9 @@
     "arc_left",
     "track_side",
     "pull_reveal",
-    "crane_down"
+    "crane_down",
+    "glide_past",
+    "whip_land"
    ],
    "framing": [
     "eye_normal",
@@ -1717,7 +1720,8 @@
     "desert_dusk",
     "low_snow_sun",
     "gold_square",
-    "spring_yard"
+    "spring_yard",
+    "violet_evening"
    ],
    "motion": [
     "nervous_sly",
@@ -1740,7 +1744,9 @@
     "push_in",
     "dolly_zoom",
     "track_side",
-    "crane_up"
+    "crane_up",
+    "glide_past",
+    "whip_land"
    ],
    "framing": [
     "eye_normal",
@@ -1755,7 +1761,8 @@
     "grey_harbour",
     "day_kitchen",
     "lantern_night",
-    "spring_yard"
+    "spring_yard",
+    "violet_evening"
    ],
    "motion": [
     "nervous_sly",
@@ -1778,7 +1785,8 @@
     "push_in",
     "arc_left",
     "crane_up",
-    "pull_reveal"
+    "pull_reveal",
+    "sky_fall"
    ],
    "framing": [
     "eye_normal",
@@ -1793,7 +1801,8 @@
     "country_day",
     "gold_square",
     "sea_morning",
-    "amber_dawn"
+    "amber_dawn",
+    "sun_shafts"
    ],
    "motion": [
     "wide_eyed",
@@ -1816,7 +1825,8 @@
     "push_in",
     "crane_down",
     "crane_up",
-    "pull_reveal"
+    "pull_reveal",
+    "sky_fall"
    ],
    "framing": [
     "eye_normal",
@@ -1831,7 +1841,9 @@
     "gold_square",
     "work_lamp",
     "low_snow_sun",
-    "grey_harbour"
+    "grey_harbour",
+    "sun_shafts",
+    "violet_evening"
    ],
    "motion": [
     "weary_heavy",
@@ -1854,7 +1866,8 @@
     "crane_up",
     "arc_left",
     "dolly_zoom",
-    "track_side"
+    "track_side",
+    "glide_past"
    ],
    "framing": [
     "eye_normal",
@@ -1869,7 +1882,8 @@
     "spring_yard",
     "day_kitchen",
     "low_snow_sun",
-    "sea_morning"
+    "sea_morning",
+    "sun_shafts"
    ],
    "motion": [
     "wide_eyed",
@@ -1892,7 +1906,9 @@
     "pull_reveal",
     "track_side",
     "arc_right",
-    "crane_down"
+    "crane_down",
+    "whip_land",
+    "sky_fall"
    ],
    "framing": [
     "wide_close",
@@ -1907,7 +1923,8 @@
     "desert_dusk",
     "amber_dawn",
     "lantern_night",
-    "sea_morning"
+    "sea_morning",
+    "violet_evening"
    ],
    "motion": [
     "merry_bouncy",
