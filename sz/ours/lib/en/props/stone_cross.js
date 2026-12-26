@@ -20,8 +20,8 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx);
   const stone = own(S.stone, { age: { uAgK: [.85, .5, .6, 1] }, normalScale: new THREE.Vector2(.8, .8) }, sand('#6e6455', 2600));
   const mats = { stone, moss: own(S.stone, { roughness: 1, age: { uAgK: [.6, 0, 0, 1] }, normalScale: new THREE.Vector2(1.6, 1.6) }, sand('#5d6434', 9000)),
-    cut: own(S.stone, { color: '#fff2cf', roughness: .9 }, sand('#c4b595', 500)), shade: own(S.stone, { color: '#8f877a' }, sand('#4a4438', 1800)),
-    pebble: own(S.stone, { color: '#9a9284', roughness: 1 }, sand('#6a6256', 4000)), earth: own(S.plaster, { color: '#4a3b28', roughness: 1.15, normalScale: new THREE.Vector2(1.6, 1.6) }) };
+    cut: own(S.stone, { color: '#ffffff', roughness: .9, age: { uAgK: [.2, 0, 0, 1] } }, sand('#e8dab8', 300)), shade: own(S.stone, { color: '#e4dccb' }, sand('#6c6352', 1800)),
+    pebble: own(S.stone, { color: '#9a9284', roughness: 1 }, sand('#6a6256', 4000)), earth: own(S.plaster, { color: '#66532f', roughness: 1.15, normalScale: new THREE.Vector2(1.6, 1.6) }) };
   return thing('grave cross', { MESH, mats, parent, scale, plain: 'a cut stone: no rooms', fixed: {}, anchors: { head: [0, .99, 0], letters: [0, .906, .064], foot: [0, 0, .12] },
     walk: { legs: [{ name: 'round the cross', keys: [[0, .70, .95, 2.0, 0, .52, 0, 36], [3, .25, 1.0, 1.15, 0, .70, 0, 34], [5, -.85, .95, 1.25, 0, .55, 0, 36], [7.5, -1.6, 1.0, .1, 0, .52, 0, 36], [10, -.7, 1.1, -1.5, 0, .55, 0, 36], [12, 1.2, 1.0, -1.1, 0, .52, 0, 36], [14, 1.5, .9, .9, 0, .52, 0, 36]] }], at: {} } });
 }
