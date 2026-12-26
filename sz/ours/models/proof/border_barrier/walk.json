@@ -1,0 +1,80 @@
+{
+ "id": "border_barrier",
+ "module_sha": "1e486b6e96170c93",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 14,
+ "worked": "2 of 2",
+ "starts": {
+  "locking pin": 5.7,
+  "boom": 10.15
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "14.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 9585 rays meet the back of a face"
+  },
+  {
+   "what": "locking pin",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.7,
+    6.6
+   ],
+   "box": [
+    [
+     0.497,
+     -0.425,
+     0.871,
+     -0.207
+    ],
+    [
+     -0.586,
+     -0.67,
+     0.125,
+     -0.277
+    ]
+   ]
+  },
+  {
+   "what": "boom",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.15,
+    11.05
+   ],
+   "box": [
+    [
+     -0.749,
+     -0.435,
+     0.865,
+     -0.299
+    ],
+    [
+     -0.451,
+     -0.629,
+     -0.221,
+     0.752
+    ]
+   ]
+  }
+ ]
+}
