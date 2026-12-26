@@ -1,0 +1,72 @@
+{
+ "id": "park_bench",
+ "stage": "rough",
+ "module_sha": "f0cebba96b83b32b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f0cebba96b83b32b+5363e5cede8af401+rough",
+  "sight": "8093",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A park bench has no opening part, and the packet's motions line is empty. I looked at all 26 stills of the orbit and nothing slides, shrinks or vanishes.",
+   "2": "Not applicable, since there is nothing to open. What does show under the seat is the cast-iron leg detail: scroll rings, an arched stretcher with a round boss, and foot plates with bolts. These sit at different depths and read as real parts (t04.06, t05.69, t06.23, t07.31).",
+   "3": "No hole, missing face, back of a face or part passing through another in any of the 26 stills. The gap between the two seat slats, the gap between seat and back, and the open scrollwork in the legs show the grass through clean edges. That matches the real open design of a Davioud bench. The seat slats rest against the uprights and do not pass through them (t04.60, t06.23, t07.31).",
+   "4": "Yes, on the whole. The front and three-quarter frames (t04.06 to t07.31, t12.73) show the legs, slats, bolts and foot plates lit and in focus. The rear frames t09.48 to t11.10 are near-black and heavily crossed by shadow, and t00.27 to t03.52 are tight crops of two slats over grass. Every part can be read in some other frame, so this is a note on the demo framing and not a fix.",
+   "5": "Not judged. The packet has no motions and no motion_pairs sheets. The bench is a fixed type with no moving parts, so this is a packet gap and not a model fault.",
+   "6": "No floating part, flat stand-in or tear. All four feet stand on the ground, including the far pair (t05.69, t06.23). The foot plates show bolt heads, which fits the sourced ground fixing. Two seat slats, one back slat with round-head bolts and moulded cast-iron legs all match the facts. The proportions look right against the 2 m length, with a seat about 0.43 m high and a back about 0.98 m. Colour is bottle green, which the sources allow.",
+   "7": "Not judged, because side_by_side.jpg was not supplied. Against the look_pack frames, the bench has real bevels, wood grain, worn slat edges, cast-iron relief and bolts, and it fits the 3D-prop look of the train frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27-3.52, 8.40-12.73",
+    "what": "About half the stills are tight crops of two slats over grass, or the shadowed rear side. The rear is nearly black (t09.48, t10.02, t10.56, t11.10). No single frame shows the whole bench at once. The proportions are judged from the angled frames t06.23, t07.31 and t07.85.",
+    "fix": "Optional: add one clean full-bench three-quarter still and lift the shadow side."
+   },
+   {
+    "severity": "note",
+    "time": "packet",
+    "what": "The packet has an empty motions line and no motion_pairs or side_by_side files. Questions 1, 2, 5 and 7 do not fit a fixed bench.",
+    "fix": "None for the model. Skip the door-test questions for fixed props."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the curve and thickness of the castings, side positions, feet and paint colours as [A], and the arms of Paris are left out. These are not sourced, so they are not blocking.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

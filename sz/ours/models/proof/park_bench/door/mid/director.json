@@ -1,0 +1,67 @@
+{
+ "id": "park_bench",
+ "stage": "mid",
+ "module_sha": "f0cebba96b83b32b",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f0cebba96b83b32b+5363e5cede8af401+mid",
+  "sight": "1054",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable: a Davioud park bench has no door or hinged part, and the motions list is empty. The test footage is an orbit and fly-by of the bench from 0 to 12.7 s. Nothing slides, shrinks or vanishes.",
+   "2": "It is a solid bench with no enclosed interior, so there is no inside to open. Open views show the real open structure: under the seat, a cast-iron scroll and ring bracket with a ball boss between the arched legs, and footplates with bolts (clear at 3.5-6.2 s). The background shows through cleanly between the legs and under the seat.",
+   "3": "No holes, torn faces or see-through walls. The seat slats, back slat, legs and brackets are all closed solids. The rear view at 12.73 s shows the back slat's end grain and a scroll hook with bolts at the top of the leg. The gap between the two seat slats is a real design gap and its edges are clean. Nothing passes through anything. The back slat's end clamps into the leg top without poking out.",
+   "4": "Yes for most of the orbit: the 6.2 s frame shows the slats, bolts and castings clearly, lit and in focus. One weak spot is the rear view from about 8.5 to 12.7 s. The frame is cast in shadow and the bench reads almost black against the grass, so the back detail is hard to see. The 0.27 s and 12.73 s frames are also very dark. The shape is still readable and this is a lighting choice, not a model fault.",
+   "5": "No motions are listed and none are expected. The motion_pairs sheets were not supplied, so nothing could be judged there. A fixed bench has no part that should move, and no part moves wrongly in the strip.",
+   "6": "No hole, floating part, flat stand-in or clipping in any angle. The legs sit on footplates on the ground. The slats are carried by the legs and fixed with round-head bolts, as the facts say. The back slat is carried by the rear leg extensions. The two seat slats and one back slat match the Davioud simple sheet. The arms-of-Paris ornament is left out as the facts state.",
+   "7": "side_by_side.jpg was not among the files, so I could not compare. Judged against the house look frames, the bench is well made. The cast-iron legs have bevelled edges and a highlight line. The oak slats have grain and worn edges. The scroll brackets, boss and footplates add real detail. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.5-12.7 s and 0.27 s",
+    "what": "The rear and low-angle views are underexposed. The dark green bench against dark grass shadow reads almost black.",
+    "fix": "Optional: lift the fill light, or aim the camera to catch the sun on the rear view if this footage is used in a film."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Colours and cast-iron curve and thickness are marked [A] in the facts. The look matches the sources' grey or bottle green and the oak colour.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

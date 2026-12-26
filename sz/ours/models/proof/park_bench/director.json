@@ -1,0 +1,44 @@
+{
+ "id": "park_bench",
+ "module_sha": "f0cebba96b83b32b",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f0cebba96b83b32b",
+  "sight": "3527",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It has two oak seat slats, one oak back slat, moulded cast-iron side frames with scroll ornament and ground-fixing foot plates, round-head bolts and bottle green paint. Nothing belongs to another type, era or region. It has no arms, no centre support and no modern steel or plastic, and the Paris arms are left out as the facts say.",
+   "2": "Nothing floats or clips, and I see no hole or seam. The slats sit on the frames, the bolts sit on the slat faces, and the back posts rise from the legs and carry the back slat. The gap between the two seat slats is a real design feature: the slats are separate, with clean edges. The open scroll in the leg frame shows the background through it and is also real to the type. Nothing is unfinished.",
+   "3": "Right size. It is drawn at 2.00 x 0.98 x 0.62 m against the sourced 2000 x 615 mm, seat 430 mm and back 980 mm. It looks right next to the trees and shrub, and no figure stands beside it. It is not a held prop, so no oversize is needed.",
+   "4": "Yes. It has clean PBR green paint, bevelled slat edges that catch the light (the pale edge lines), visible wood grain, bolt heads and moulded leg ribs. The shapes read at phone size and are not raw primitives. The grass and trees match the look_pack's soft, saturated world.",
+   "5": "Ours is as well made as the PACK models. The bevels, materials and ornament detail are comparable, and nothing is clearly worse. The bench has no inside to compare."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The seat slats end flush with the leg frames, and the casting curve and thickness are [A] assumptions. The real bench's seat may overhang a little.",
+    "fix": "Optional polish only: a small slat overhang. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The back slat is bolted to the top of the posts with one visible ring or boss. That looks plausible and has no gap.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}
