@@ -5511,6 +5511,24 @@
       "video_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
       "status": "produced",
       "created": "2026-12-26T20:11+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "status": "produced",
+      "created": "2026-12-26T23:04+05:30"
     }
   ],
   "backlog": [
@@ -6546,43 +6564,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
-      "title": "The Woman Who Invented the Wiper",
-      "question": "Why did companies reject an idea that is on every car?",
-      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
-      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
-      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
-      "payoff": "They said it would distract drivers. Now it is on every car.",
-      "visual_moments": [
-        "A streetcar driver wipes the glass by hand in sleet",
-        "A woman works the lever on a model",
-        "A row of cars with wipers in the rain"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "quote_open",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
     },
     {
       "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",

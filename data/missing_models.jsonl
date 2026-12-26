@@ -189,3 +189,5 @@
 {"ts": "2026-12-26T07:30:33Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
 {"ts": "2026-12-26T07:46:35Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub_drain", "then": "made/bathtub_drain", "where": "beat 9 prop 1"}
 {"ts": "2026-12-26T07:47:08Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub drain", "then": "made/bathtub_drain", "where": "beat 9 prop 1"}
+{"ts": "2026-12-26T14:52:21Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper_model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
+{"ts": "2026-12-26T14:52:30Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper model", "then": "made/wiper_model", "where": "beat 1 prop 1"}

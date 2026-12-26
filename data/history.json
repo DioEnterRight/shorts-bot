@@ -10732,6 +10732,32 @@
       "yt_video_id": "aJxwmh_zZcY",
       "yt_state": "posted",
       "published_at": "2026-12-26T21:40+05:30"
+    },
+    {
+      "id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "title": "The Woman Who Invented the Wiper",
+      "topic": "Mary Anderson and the windshield wiper",
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "A company once wrote that Mary Anderson's windshield wiper wasn't worth making.",
+      "duration": 68.01,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261226-202100-en-mary-anderson-and-the-windsh",
+      "status": "queued",
+      "created": "2026-12-26T23:04+05:30"
     }
   ],
   "version": 2,
