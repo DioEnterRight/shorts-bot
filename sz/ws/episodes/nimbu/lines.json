@@ -1,0 +1,301 @@
+{
+ "lang": "hi",
+ "niche": "trick",
+ "mood": [
+  "playful",
+  "funny",
+  "curious"
+ ],
+ "story": "own",
+ "pauses": {
+  "l10": 0.5,
+  "l13": 0.5,
+  "l21": 0.6
+ },
+ "plant": {
+  "line": "l1",
+  "object": "lemon"
+ },
+ "twist": "l13",
+ "payoff": {
+  "line": "l21",
+  "object": "lemon"
+ },
+ "facts": [
+  "Our own story, no real person or place."
+ ],
+ "models": [
+  {
+   "what": "bazaar street with shops, lamps and an empty lot with a big tree (sets/bazaar.js)",
+   "kind": "bazaar street",
+   "traction": "none",
+   "year": 2020,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "vegetable cart with roof, tomatoes and carrots, a slanting board on its edge",
+   "kind": "vegetable cart",
+   "traction": "none",
+   "year": 2020,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "tea and snack stall on wheels",
+   "kind": "tea stall",
+   "traction": "none",
+   "year": 2020,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "old wall with a narrow iron gate, two wings that stand open",
+   "kind": "gate",
+   "traction": "none",
+   "year": 2020,
+   "region": "India",
+   "module": "build"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narr",
+   "text": "दीदी का नींबू आज फिर गिर गया।",
+   "roman": "Didi ka nimbu aaj phir gir gaya.",
+   "shows": [
+    "lemon",
+    "didi"
+   ],
+   "picture": "Macro, first frame: a lemon with a red dot lies on a slanting board at the edge of a cart, didi's finger beside it; it tips over the edge, drops, bounces and rolls off. We see the board, her hand and the ground, not where the cart stands."
+  },
+  {
+   "id": "l2",
+   "who": "didi",
+   "text": "अरे, कोई पकड़ो!",
+   "roman": "Are, koi pakdo!",
+   "shows": [
+    "lemon",
+    "didi"
+   ],
+   "picture": "Low on the ground behind the lemon; didi leans over the board behind it, a hand at her mouth, calling."
+  },
+  {
+   "id": "l3",
+   "who": "narr",
+   "text": "सीधा फाटक से बाहर, भरे बाज़ार में।",
+   "roman": "Seedha phaatak se baahar, bhare bazaar mein.",
+   "shows": [
+    "lemon",
+    "gate"
+   ],
+   "picture": "With the lemon through a narrow old gate; the camera rises and the whole lit bazaar opens: far apart, each at their own work, the tea man, the boy, the policeman and, small, the old uncle."
+  },
+  {
+   "id": "l4",
+   "who": "narr",
+   "text": "चायवाला झपटा, पर नींबू उँगलियों से निकल गया।",
+   "roman": "Chaiwala jhapta, par nimbu ungliyon se nikal gaya.",
+   "shows": [
+    "chaiwala",
+    "lemon"
+   ],
+   "picture": "The lemon rolls past the tea stall. The tea man bends and grabs; his fingertips only push it on, faster."
+  },
+  {
+   "id": "l5",
+   "who": "chaiwala",
+   "text": "अरे, यह तो भाग रहा है!",
+   "roman": "Are, yah to bhaag raha hai!",
+   "shows": [
+    "chaiwala",
+    "lemon"
+   ],
+   "picture": "He looks after it with an open mouth, his empty hand still in the air, then runs."
+  },
+  {
+   "id": "l6",
+   "who": "kid",
+   "text": "हटो, मेरा कैच!",
+   "roman": "Hato, mera catch!",
+   "shows": [
+    "kid",
+    "lemon"
+   ],
+   "picture": "The lemon in front of the lens; behind it the cricket boy comes running from the other pavement, both hands low, ready for the catch of his life."
+  },
+  {
+   "id": "l7",
+   "who": "narr",
+   "text": "कैच छूटा, ऊपर से ठोकर लग गई।",
+   "roman": "Catch chhoota, oopar se thokar lag gayi.",
+   "shows": [
+    "kid",
+    "lemon"
+   ],
+   "picture": "His hands close on nothing and his shoe hits the lemon: it shoots over the road, the camera flies with it."
+  },
+  {
+   "id": "l8",
+   "who": "hawaldar",
+   "text": "रुक जा, पुलिस!",
+   "roman": "Ruk ja, police!",
+   "shows": [
+    "hawaldar",
+    "lemon"
+   ],
+   "picture": "The policeman steps in its way, one hand up as if it were a car."
+  },
+  {
+   "id": "l9",
+   "who": "narr",
+   "text": "नींबू हवलदार के जूतों के बीच से निकल गया।",
+   "roman": "Nimbu hawaldar ke jooton ke beech se nikal gaya.",
+   "shows": [
+    "lemon",
+    "hawaldar"
+   ],
+   "picture": "Between his boots, the camera right behind it; he turns round after it, his hand still up."
+  },
+  {
+   "id": "l10",
+   "who": "narr",
+   "text": "रुका तो सीधे चाचा की चप्पल पर।",
+   "roman": "Ruka to seedhe chacha ki chappal par.",
+   "shows": [
+    "lemon",
+    "chacha"
+   ],
+   "picture": "Far down the street, slower and slower, it bumps against a slipper and stops. Up along him: the old uncle looks down over his glasses."
+  },
+  {
+   "id": "l11",
+   "who": "chacha",
+   "text": "यह किसका नींबू है, भाई?",
+   "roman": "Yah kiska nimbu hai, bhai?",
+   "shows": [
+    "chacha",
+    "lemon"
+   ],
+   "picture": "He holds the lemon up, the red dot to us; behind him the three others come running up, out of breath."
+  },
+  {
+   "id": "l12",
+   "who": "narr",
+   "text": "चारों उसे लौटाने चल पड़े।",
+   "roman": "Chaaron use lautaane chal pade.",
+   "shows": [
+    "chacha",
+    "chaiwala",
+    "kid",
+    "hawaldar"
+   ],
+   "picture": "From behind and above: four people of four sizes walk back up the bazaar in a loose string, the uncle with the lemon in front."
+  },
+  {
+   "id": "l13",
+   "who": "narr",
+   "text": "फाटक के पीछे दीदी का छोटा सा ठेला खड़ा था।",
+   "roman": "Phaatak ke peeche didi ka chhota sa thela khada tha.",
+   "shows": [
+    "vegetable cart",
+    "didi",
+    "gate"
+   ],
+   "picture": "First only the empty slanting board with didi's finger on it, calm. Then the camera rises: a cart full of fresh vegetables under the big tree, in the corner behind the old wall that nobody sees from the street; and through the narrow gate the four come in."
+  },
+  {
+   "id": "l14",
+   "who": "chacha",
+   "text": "अरे, यहाँ भी सब्ज़ी मिलती है?",
+   "roman": "Are, yahaan bhi sabzi milti hai?",
+   "shows": [
+    "chacha",
+    "hawaldar",
+    "lemon",
+    "vegetable cart"
+   ],
+   "picture": "To have both hands free for the tomatoes the uncle passes the lemon to the policeman beside him, without looking; his face over the cart, honestly surprised."
+  },
+  {
+   "id": "l15",
+   "who": "didi",
+   "text": "रोज़ मिलती है, चाचा।",
+   "roman": "Roz milti hai, chacha.",
+   "shows": [
+    "didi",
+    "vegetable cart"
+   ],
+   "picture": "Didi, dry as dust, already has a tomato in her hand; the policeman beside the uncle holds the lemon now."
+  },
+  {
+   "id": "l16",
+   "who": "chaiwala",
+   "text": "दो किलो टमाटर देना!",
+   "roman": "Do kilo tamaatar dena!",
+   "shows": [
+    "chaiwala",
+    "vegetable cart"
+   ],
+   "picture": "The tea man points at the tomatoes."
+  },
+  {
+   "id": "l17",
+   "who": "kid",
+   "text": "मुझे गाजर!",
+   "roman": "Mujhe gaajar!",
+   "shows": [
+    "kid",
+    "vegetable cart"
+   ],
+   "picture": "The boy on his toes, only eyes and cap over the edge of the cart."
+  },
+  {
+   "id": "l18",
+   "who": "narr",
+   "text": "देखते-देखते वहाँ लाइन लग गई।",
+   "roman": "Dekhte-dekhte wahaan line lag gayi.",
+   "shows": [
+    "didi",
+    "chaiwala",
+    "kid",
+    "vegetable cart"
+   ],
+   "picture": "From high above the tree's edge: a line at the cart where nobody ever stood; didi puts a tomato on the scales."
+  },
+  {
+   "id": "l19",
+   "who": "hawaldar",
+   "text": "दीदी, नींबू पर यह लाल निशान क्यों?",
+   "roman": "Didi, nimbu par yah laal nishaan kyon?",
+   "shows": [
+    "hawaldar",
+    "lemon"
+   ],
+   "picture": "The policeman turns the lemon in his fingers and finds the red dot. Close."
+  },
+  {
+   "id": "l20",
+   "who": "didi",
+   "text": "पहचान के लिए, साहब।",
+   "roman": "Pehchaan ke liye, saahab.",
+   "shows": [
+    "didi",
+    "lemon"
+   ],
+   "picture": "Didi takes it from his hand with the calmest face in the bazaar and looks once along the line of customers."
+  },
+  {
+   "id": "l21",
+   "who": "didi",
+   "text": "कल फिर गिरेगा।",
+   "roman": "Kal phir girega.",
+   "shows": [
+    "lemon",
+    "didi"
+   ],
+   "picture": "She lays it on the slanting board, the same picture as the first frame, one finger holding it; a small smile. Hold. Nothing after it."
+  }
+ ]
+}
