@@ -6084,7 +6084,8 @@
       "ig_state": "posted",
       "yt_video_id": "dvPos9_2mOQ",
       "yt_state": "posted",
-      "published_at": "2026-12-12T16:52+05:30"
+      "published_at": "2026-12-12T16:52+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-161552-en-free-samples-and-reciprocity",
@@ -10628,8 +10629,41 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261226-125510-en-pain-of-paying-tap-versus-ca",
+      "status": "published",
+      "created": "2026-12-26T15:01+05:30",
+      "slot": "2026-12-26 16:48",
+      "ig_media_id": "17931824052448609",
+      "ig_link": "https://www.instagram.com/reel/DhaO4_vNAc0/",
+      "ig_state": "posted",
+      "yt_video_id": "ECGT3w_acbQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T16:52+05:30"
+    },
+    {
+      "id": "20261226-150317-en-where-returned-gifts-go",
+      "title": "Where Your Returned Gift Really Goes",
+      "topic": "Where returned gifts go",
+      "canonical_en": "Why do many returned Christmas gifts never go back on the shelf, and what happens to them?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Dana the Shopper returned a sweater, and it never touched a shelf again.",
+      "duration": 71.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261226-150317-en-where-returned-gifts-go",
       "status": "queued",
-      "created": "2026-12-26T15:01+05:30"
+      "created": "2026-12-26T16:07+05:30"
     }
   ],
   "version": 2,
