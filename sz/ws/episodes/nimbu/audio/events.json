@@ -5,10 +5,10 @@
   "db": -24,
   "kind": "bed",
   "event": "ambience: the evening bazaar",
-  "dur": 40.6,
+  "dur": 40.316,
   "fade": 0.4,
   "i": 0,
-  "dt": -0.47
+  "dt": -0.35
  },
  {
   "t": 0.12,
@@ -17,19 +17,19 @@
   "kind": "hit",
   "event": "her bangle and sleeve",
   "i": 0,
-  "dt": -0.35
+  "dt": -0.23
  },
  {
-  "t": 1.502,
+  "t": 1.65,
   "sfx": "rope_05",
   "db": -13,
   "kind": "hit",
   "event": "the lemon starts to roll on the board",
   "i": 3,
-  "dt": 0.16
+  "dt": 0.36
  },
  {
-  "t": 1.922,
+  "t": 2.07,
   "sfx": "whoosh_05",
   "db": -14,
   "kind": "hit",
@@ -38,61 +38,61 @@
   "dt": 0.12
  },
  {
-  "t": 2.342,
+  "t": 2.49,
   "sfx": "thump_03",
   "db": -9,
   "kind": "hit",
   "event": "it lands on the earth",
-  "i": 6,
-  "dt": 0.284
+  "i": 7,
+  "dt": 0.105
  },
  {
-  "t": 2.682,
+  "t": 2.83,
   "sfx": "thump_04",
   "db": -13,
   "kind": "hit",
   "event": "it bounces",
-  "i": 7,
-  "dt": 0.196
+  "i": 9,
+  "dt": 0.005
  },
  {
-  "t": 2.882,
+  "t": 3.03,
   "sfx": "thump_01",
   "db": -17,
   "kind": "hit",
   "event": "and once more",
-  "i": 8,
-  "dt": 0.088
+  "i": 9,
+  "dt": 0.205
  },
  {
-  "t": 3.562,
+  "t": 3.35,
   "sfx": "whoosh_02",
   "db": -16,
   "kind": "hit",
   "event": "the camera turns after it",
-  "i": 9,
-  "dt": 0.512
+  "i": 10,
+  "dt": 0.0
  },
  {
-  "t": 3.978,
+  "t": 4.258,
   "sfx": "stone_01",
   "db": -12,
   "kind": "hit",
   "event": "off the kerb",
-  "i": 11,
-  "dt": 0.088
+  "i": 12,
+  "dt": 0.148
  },
  {
-  "t": 6.386,
+  "t": 6.943,
   "sfx": "grunt_01",
   "db": -13,
   "kind": "hit",
   "event": "the tea man bends",
   "i": 18,
-  "dt": 0.064
+  "dt": 0.596
  },
  {
-  "t": 6.936,
+  "t": 7.493,
   "sfx": "cloth_06",
   "db": -10,
   "kind": "hit",
@@ -101,7 +101,7 @@
   "dt": 0.05
  },
  {
-  "t": 6.986,
+  "t": 7.543,
   "sfx": "whoosh_04",
   "db": -14,
   "kind": "hit",
@@ -110,61 +110,70 @@
   "dt": 0.1
  },
  {
-  "t": 9.556,
+  "t": 9.872,
   "sfx": "steps_one_04",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 28,
-  "dt": 0.138
+  "dt": 0.15
  },
  {
-  "t": 9.776,
+  "t": 10.092,
   "sfx": "steps_one_05",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 29,
-  "dt": 0.102
+  "dt": 0.13
  },
  {
-  "t": 9.996,
-  "sfx": "steps_one_06",
-  "db": -15,
-  "kind": "hit",
-  "event": "the boy runs",
-  "i": 30,
-  "dt": 0.066
- },
- {
-  "t": 10.086,
+  "t": 10.202,
   "sfx": "steps_one_01",
   "db": -15,
   "kind": "hit",
   "event": "the tea man runs",
   "i": 30,
-  "dt": 0.156
+  "dt": 0.02
  },
  {
-  "t": 10.216,
+  "t": 10.312,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 30,
+  "dt": 0.13
+ },
+ {
+  "t": 10.462,
+  "sfx": "steps_one_02",
+  "db": -15,
+  "kind": "hit",
+  "event": "the tea man runs",
+  "i": 30,
+  "dt": 0.28
+ },
+ {
+  "t": 10.532,
   "sfx": "steps_one_04",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 30,
-  "dt": 0.286
+  "dt": 0.35
  },
  {
-  "t": 10.346,
-  "sfx": "steps_one_02",
+  "t": 10.722,
+  "sfx": "steps_one_03",
   "db": -15,
   "kind": "hit",
   "event": "the tea man runs",
   "i": 31,
-  "dt": 0.04
+  "dt": 0.1
  },
  {
-  "t": 10.436,
+  "t": 10.752,
   "sfx": "steps_one_05",
   "db": -15,
   "kind": "hit",
@@ -173,71 +182,89 @@
   "dt": 0.13
  },
  {
-  "t": 10.606,
-  "sfx": "steps_one_03",
-  "db": -15,
-  "kind": "hit",
-  "event": "the tea man runs",
-  "i": 31,
-  "dt": 0.3
- },
- {
-  "t": 10.656,
+  "t": 10.972,
   "sfx": "steps_one_06",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
-  "i": 32,
-  "dt": 0.042
+  "i": 31,
+  "dt": 0.35
  },
  {
-  "t": 10.876,
+  "t": 10.982,
+  "sfx": "steps_one_01",
+  "db": -15,
+  "kind": "hit",
+  "event": "the tea man runs",
+  "i": 31,
+  "dt": 0.36
+ },
+ {
+  "t": 11.192,
   "sfx": "steps_one_04",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 32,
-  "dt": 0.262
+  "dt": 0.15
  },
  {
-  "t": 11.096,
+  "t": 11.412,
   "sfx": "steps_one_05",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 33,
-  "dt": 0.174
+  "dt": 0.15
  },
  {
-  "t": 11.316,
+  "t": 11.632,
   "sfx": "steps_one_06",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 33,
-  "dt": 0.394
+  "dt": 0.37
  },
  {
-  "t": 11.536,
+  "t": 11.852,
   "sfx": "steps_one_04",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
   "i": 34,
-  "dt": 0.186
+  "dt": 0.17
  },
  {
-  "t": 11.756,
+  "t": 12.072,
   "sfx": "steps_one_05",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
-  "i": 35,
-  "dt": 0.15
+  "i": 34,
+  "dt": 0.39
  },
  {
-  "t": 11.976,
+  "t": 12.292,
   "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 35,
+  "dt": 0.13
+ },
+ {
+  "t": 12.512,
+  "sfx": "steps_one_04",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 35,
+  "dt": 0.35
+ },
+ {
+  "t": 12.732,
+  "sfx": "steps_one_05",
   "db": -15,
   "kind": "hit",
   "event": "the boy runs",
@@ -245,7 +272,16 @@
   "dt": 0.01
  },
  {
-  "t": 12.342,
+  "t": 12.952,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 36,
+  "dt": 0.23
+ },
+ {
+  "t": 13.222,
   "sfx": "thump_05",
   "db": -6,
   "kind": "hit",
@@ -254,7 +290,7 @@
   "dt": 0.12
  },
  {
-  "t": 12.362,
+  "t": 13.242,
   "sfx": "whoosh_03",
   "db": -10,
   "kind": "hit",
@@ -263,205 +299,196 @@
   "dt": 0.14
  },
  {
-  "t": 12.764,
+  "t": 13.515,
   "sfx": "steps_one_07",
   "db": -9,
   "kind": "hit",
   "event": "the policeman's boot",
-  "i": 39,
-  "dt": 0.03
+  "i": 38,
+  "dt": 0.233
  },
  {
-  "t": 12.862,
+  "t": 13.742,
   "sfx": "thump_02",
   "db": -11,
   "kind": "hit",
   "event": "it hits the road",
   "i": 39,
-  "dt": 0.128
+  "dt": 0.14
  },
  {
-  "t": 13.164,
+  "t": 13.915,
   "sfx": "steps_one_08",
   "db": -8,
   "kind": "hit",
   "event": "the other boot",
   "i": 40,
-  "dt": 0.226
+  "dt": 0.153
  },
  {
-  "t": 14.325,
+  "t": 15.1,
   "sfx": "whoosh_02",
   "db": -13,
   "kind": "hit",
   "event": "between his boots",
   "i": 43,
-  "dt": 0.499
+  "dt": 0.195
  },
  {
-  "t": 14.625,
+  "t": 15.4,
   "sfx": "cloth_04",
   "db": -13,
   "kind": "hit",
   "event": "he spins round",
-  "i": 44,
-  "dt": 0.267
+  "i": 43,
+  "dt": 0.495
  },
  {
-  "t": 15.425,
+  "t": 16.2,
   "sfx": "steps_one_09",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
-  "i": 47,
-  "dt": 0.091
+  "i": 45,
+  "dt": 0.326
  },
  {
-  "t": 15.695,
+  "t": 16.47,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
-  "i": 47,
-  "dt": 0.361
+  "i": 46,
+  "dt": 0.136
  },
  {
-  "t": 15.965,
+  "t": 16.74,
   "sfx": "steps_one_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 47,
+  "dt": 0.226
+ },
+ {
+  "t": 17.01,
+  "sfx": "steps_one_09",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
   "i": 49,
-  "dt": 0.015
+  "dt": 0.016
  },
  {
-  "t": 16.235,
-  "sfx": "steps_one_09",
-  "db": -17,
-  "kind": "hit",
-  "event": "he runs after it",
-  "i": 50,
-  "dt": 0.029
- },
- {
-  "t": 16.505,
+  "t": 17.28,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
-  "i": 51,
-  "dt": 0.095
+  "i": 50,
+  "dt": 0.106
  },
  {
-  "t": 16.775,
+  "t": 17.55,
   "sfx": "steps_one_01",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
   "i": 52,
-  "dt": 0.057
+  "dt": 0.036
  },
  {
-  "t": 17.045,
+  "t": 17.82,
   "sfx": "steps_one_09",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
   "i": 52,
-  "dt": 0.327
+  "dt": 0.306
  },
  {
-  "t": 17.315,
+  "t": 18.09,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
-  "i": 52,
-  "dt": 0.597
+  "i": 53,
+  "dt": 0.077
  },
  {
-  "t": 17.585,
+  "t": 18.36,
   "sfx": "steps_one_01",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
   "i": 53,
-  "dt": 0.239
+  "dt": 0.347
  },
  {
-  "t": 17.855,
+  "t": 18.63,
   "sfx": "steps_one_09",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
-  "i": 54,
-  "dt": 0.201
+  "i": 55,
+  "dt": 0.097
  },
  {
-  "t": 18.125,
+  "t": 18.9,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "he runs after it",
   "i": 55,
-  "dt": 0.267
+  "dt": 0.367
  },
  {
-  "t": 18.395,
-  "sfx": "steps_one_01",
-  "db": -17,
-  "kind": "hit",
-  "event": "he runs after it",
-  "i": 56,
-  "dt": 0.229
- },
- {
-  "t": 19.122,
+  "t": 19.641,
   "sfx": "stone_02",
   "db": -8,
   "kind": "hit",
   "event": "it knocks against the old boot",
   "i": 59,
-  "dt": 0.136
+  "dt": 0.048
  },
  {
-  "t": 19.542,
+  "t": 20.061,
   "sfx": "cloth_03",
   "db": -13,
   "kind": "hit",
   "event": "he bends down",
   "i": 59,
-  "dt": 0.556
+  "dt": 0.468
  },
  {
-  "t": 19.912,
+  "t": 20.411,
   "sfx": "steps_one_02",
   "db": -14,
   "kind": "hit",
   "event": "three pairs of shoes stop",
   "i": 59,
-  "dt": 0.926
+  "dt": 0.818
  },
  {
-  "t": 20.072,
+  "t": 20.571,
   "sfx": "steps_one_04",
   "db": -14,
   "kind": "hit",
   "event": "three pairs of shoes stop",
   "i": 59,
-  "dt": 1.086
+  "dt": 0.978
  },
  {
-  "t": 20.232,
+  "t": 20.731,
   "sfx": "steps_one_06",
   "db": -14,
   "kind": "hit",
   "event": "three pairs of shoes stop",
   "i": 59,
-  "dt": 1.246
+  "dt": 1.138
  },
  {
-  "t": 20.392,
+  "t": 20.891,
   "sfx": "steps_one_02",
   "db": -14,
   "kind": "hit",
@@ -470,115 +497,106 @@
   "dt": 0.08
  },
  {
-  "t": 20.512,
+  "t": 21.011,
   "sfx": "sigh_01",
   "db": -15,
   "kind": "hit",
   "event": "he straightens up",
-  "i": 60,
-  "dt": 0.2
+  "i": 61,
+  "dt": 0.02
  },
  {
-  "t": 20.552,
+  "t": 21.051,
   "sfx": "steps_one_04",
   "db": -14,
   "kind": "hit",
   "event": "three pairs of shoes stop",
   "i": 61,
-  "dt": 0.036
+  "dt": 0.06
  },
  {
-  "t": 21.92,
+  "t": 22.054,
   "sfx": "steps_one_03",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 65,
-  "dt": 0.0
+  "dt": 0.02
  },
  {
-  "t": 22.16,
+  "t": 22.294,
   "sfx": "steps_one_05",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 65,
-  "dt": 0.24
+  "dt": 0.26
  },
  {
-  "t": 22.4,
+  "t": 22.534,
   "sfx": "steps_one_07",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 66,
-  "dt": 0.12
+  "dt": 0.1
  },
  {
-  "t": 22.64,
+  "t": 22.774,
   "sfx": "steps_one_09",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 67,
-  "dt": 0.104
+  "dt": 0.18
  },
  {
-  "t": 22.88,
+  "t": 23.014,
   "sfx": "steps_one_03",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 67,
-  "dt": 0.344
+  "dt": 0.42
  },
  {
-  "t": 23.12,
+  "t": 23.254,
   "sfx": "steps_one_05",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
-  "i": 68,
-  "dt": 0.172
+  "i": 69,
+  "dt": 0.04
  },
  {
-  "t": 23.36,
+  "t": 23.494,
   "sfx": "steps_one_07",
   "db": -13,
   "kind": "hit",
   "event": "four walk home",
   "i": 69,
-  "dt": 0.208
+  "dt": 0.28
  },
  {
-  "t": 23.6,
-  "sfx": "steps_one_09",
-  "db": -13,
-  "kind": "hit",
-  "event": "four walk home",
-  "i": 69,
-  "dt": 0.448
- },
- {
-  "t": 23.832,
+  "t": 23.686,
   "sfx": "bell_01",
   "db": -20,
   "kind": "hit",
   "event": "the quiet corner",
   "i": 69,
-  "dt": 0.68
+  "dt": 0.472
  },
  {
-  "t": 24.732,
+  "t": 24.586,
   "sfx": "steps_one_08",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
   "i": 72,
-  "dt": 0.088
+  "dt": 0.12
  },
  {
-  "t": 25.032,
+  "t": 24.886,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
@@ -587,79 +605,79 @@
   "dt": 0.08
  },
  {
-  "t": 25.332,
+  "t": 25.186,
   "sfx": "steps_one_08",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
-  "i": 74,
-  "dt": 0.072
+  "i": 73,
+  "dt": 0.38
  },
  {
-  "t": 25.632,
+  "t": 25.486,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
   "i": 75,
-  "dt": 0.168
+  "dt": 0.06
  },
  {
-  "t": 25.932,
+  "t": 25.786,
   "sfx": "steps_one_08",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
-  "i": 76,
-  "dt": 0.16
+  "i": 75,
+  "dt": 0.36
  },
  {
-  "t": 26.232,
+  "t": 26.086,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
   "i": 77,
-  "dt": 0.256
+  "dt": 0.1
  },
  {
-  "t": 26.532,
+  "t": 26.386,
   "sfx": "steps_one_08",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
   "i": 78,
-  "dt": 0.248
+  "dt": 0.12
  },
  {
-  "t": 26.832,
+  "t": 26.686,
   "sfx": "steps_one_10",
   "db": -17,
   "kind": "hit",
   "event": "they come in",
   "i": 79,
-  "dt": 0.24
+  "dt": 0.18
  },
  {
-  "t": 27.8,
+  "t": 27.485,
   "sfx": "cloth_05",
   "db": -13,
   "kind": "hit",
   "event": "the lemon changes hands",
-  "i": 83,
-  "dt": 0.012
+  "i": 81,
+  "dt": 0.18
  },
  {
-  "t": 28.086,
+  "t": 27.565,
   "sfx": "cloth_07",
   "db": -14,
   "kind": "hit",
   "event": "a tomato off the pile",
-  "i": 83,
-  "dt": 0.298
+  "i": 82,
+  "dt": 0.02
  },
  {
-  "t": 30.34,
+  "t": 30.005,
   "sfx": "cloth_01",
   "db": -16,
   "kind": "hit",
@@ -668,16 +686,16 @@
   "dt": 0.0
  },
  {
-  "t": 31.492,
+  "t": 30.936,
   "sfx": "steps_one_05",
   "db": -16,
   "kind": "hit",
   "event": "on tiptoe",
   "i": 93,
-  "dt": 0.28
+  "dt": 0.171
  },
  {
-  "t": 32.68,
+  "t": 32.006,
   "sfx": "coins_01",
   "db": -13,
   "kind": "hit",
@@ -686,25 +704,25 @@
   "dt": 0.2
  },
  {
-  "t": 33.18,
+  "t": 32.506,
   "sfx": "coins_03",
   "db": -14,
   "kind": "hit",
   "event": "more money",
-  "i": 97,
-  "dt": 0.028
+  "i": 96,
+  "dt": 0.7
  },
  {
-  "t": 34.228,
+  "t": 33.644,
   "sfx": "murmur_01",
   "db": -22,
   "kind": "hit",
   "event": "people at a stall",
   "i": 100,
-  "dt": 0.256
+  "dt": 0.278
  },
  {
-  "t": 34.548,
+  "t": 33.944,
   "sfx": "cloth_02",
   "db": -14,
   "kind": "hit",
@@ -713,7 +731,7 @@
   "dt": 0.2
  },
  {
-  "t": 36.774,
+  "t": 36.659,
   "sfx": "cloth_06",
   "db": -13,
   "kind": "hit",
@@ -722,12 +740,12 @@
   "dt": 0.15
  },
  {
-  "t": 38.476,
+  "t": 38.3,
   "sfx": "thump_01",
   "db": -9,
   "kind": "hit",
   "event": "back on the board",
   "i": 111,
-  "dt": 0.98
+  "dt": 0.931
  }
 ]
