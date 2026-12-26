@@ -5421,6 +5421,24 @@
       "video_id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
       "status": "produced",
       "created": "2026-12-26T08:52+05:30"
+    },
+    {
+      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
+      "question": "मटर के छिलकों का कौन ख़रीदार है?",
+      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
+      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261226-085410-hi-selling-free-pea-pods-to-dai",
+      "status": "produced",
+      "created": "2026-12-26T11:30+05:30"
     }
   ],
   "backlog": [
@@ -6308,73 +6326,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
-      "title": "Matar Chilka Wala 🫛",
-      "question": "मटर के छिलकों का कौन ख़रीदार है?",
-      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
-      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
-      "why_care": "Everybody has eaten matar, nobody asked where the pods go.",
-      "payoff": "जो छिलका फेंका जाता था, उसी से ₹21,000 बने।",
-      "visual_moments": [
-        "Women shelling peas in a heap of pods",
-        "Tempo loaded high with green pods",
-        "Buffaloes eating"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Kachre Se Kamayi",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 12000,
-            "unit": "kg",
-            "unit_price": 3,
-            "amount": 36000,
-            "seller": "hero",
-            "buyer": "dairy farmers"
-          },
-          {
-            "kind": "cost",
-            "amount": 11000,
-            "why": "tempo hire"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "labour"
-          }
-        ],
-        "net": 21000,
-        "context": [],
-        "stock": {
-          "unit": "kg",
-          "total": 13500,
-          "lost": 1500
-        }
-      },
-      "research_basis": "evergreen; winter pea season",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
     },
     {
       "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
