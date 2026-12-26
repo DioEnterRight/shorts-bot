@@ -244,7 +244,8 @@ async function alone(ctx, W, P, sc) {
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
       const thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeEye.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
-      grip = u < 3.1 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25; patch.position.copy(inPocket).add(W.dir(-.058, -.128, .024)); patch.rotation.y = B.g.rotation.y;
+      grip = u < 3.1 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25; { const flat1 = ss(seg(u, 3.2, 3.7)); patch.position.copy(inPocket).add(W.dir(-.058, -.128, lerp(.024, -.022, flat1))); patch.rotation.y = B.g.rotation.y; patch.scale.x = lerp(1, .7, flat1); }      // the bar stretches the pocket; empty it lies flat
+     
       B.set(1.5 * ss(seg(u, 3.4, 4.7)) + .05 * Math.sin(t * 5) * seg(u, 4, 4.6), .07 + .125 * ss(seg(u, 3.15, 3.7)), t); B.g.updateMatrixWorld(true);
     },
     subjects: () => [sub(a, pos, true)], focus: u => u < 2.2 ? a.J.Hc : grip, staging: inv => ({ free: [{ match: 'candy bar', t0: 0, t1: inv(3.1), why: 'it sticks out of the coat pocket until the hand takes it' }] }),
