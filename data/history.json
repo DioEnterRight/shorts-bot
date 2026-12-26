@@ -10664,6 +10664,32 @@
       "tag": "vid-20261226-150317-en-where-returned-gifts-go",
       "status": "queued",
       "created": "2026-12-26T16:07+05:30"
+    },
+    {
+      "id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "title": "Mandap Ke Phool Wala 🌹",
+      "topic": "Selling wedding mandap petals to incense and potpourri makers",
+      "canonical_en": "A 23-year-old collects flower petals from wedding mandap decorations after the night's ceremony and sells them to incense and potpourri makers, netting ₹25,000 in 45 days (R1)",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "तेईस साल का सोनू शादी के बाद फेंके गए फूल उठाता था।",
+      "duration": 58.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261226-160930-hi-selling-wedding-mandap-petal",
+      "status": "queued",
+      "created": "2026-12-26T17:47+05:30"
     }
   ],
   "version": 2,
