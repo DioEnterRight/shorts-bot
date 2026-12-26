@@ -61,3 +61,5 @@ Triangles: drawn about 42,400 with the module's own parts; over the 25,000 line 
 - defects: the door-open check still failed on round 6 with the same one point, so round 6's reason was wrong: the check reads the single hair's own shape without its instance's scale, and that shape was about a metre large.
 - repaired: the hair is modelled at its real size (3 mm) and scaled to each place; the picture is the same. The flat underside of the balls from round 6 stays.
 - still weak: from the far right view the labels' first letters are round the bottle; the cotton's hairs are fine lines under 20 cm; the tray floor stays a plain surface (marks show only in a low light).
+
+The director's model pass on r7 (26 December) refused the white cap: open, it hung in the air over its bottle. Repaired: a cap is taken off, carried over the shoulder and laid on the tray beside its bottle; the third view no longer shows the kidney dish half lifted.
