@@ -11,7 +11,7 @@ it needs the chase before it. (3) Four people stand in line behind a wall: gives
 **Place.** The bazaar street (sets/bazaar.js), late violet evening with warm lamps (light violet_evening). The street runs along x; the empty lot with the big tree lies behind
 the old wall on the left row (x 9.2 to 14.2, z -6 to -13.6); its narrow gate stands open. People are 25 metres apart, each at their own work:
 didi at her cart in the lot (12.9, -8.2) · tea man at his stall by the road (3, -2.6) · boy on the other pavement (-2.5, 3.8) · policeman in the middle of the crossing (-9, 0) ·
-the old uncle on a stool before a shop far down (-16.5, 3.9).
+the old uncle on a stool by the road far down (-18, 2.6).
 
 **Camera.** One flight without a cut; it belongs to the lemon. First with the lemon, then with whoever fails at it, then with the four who carry it home, over the wall.
 | line | picture | camera | sharp |
@@ -45,7 +45,7 @@ the old uncle on a stool before a shop far down (-16.5, 3.9).
 - Gate: two narrow iron wings, open against the wall before the film starts. Opening 1.1 m: they go in one after the other.
 - Cart: the bazaar's vegetable cart (cart_vegetables) on the lot's ground, tomatoes in front.
 - Tea stall: the street's snack cart (it is part of the set). The tea man stands before it with empty hands.
-- Uncle's stool: a stool of the set's kind, before the shop; he sits on it (sitOn), a folded newspaper lies on his knee and stays on the stool when he gets up.
+- Uncle's stool: a stool of the set's kind by the road; he sits on it (sitOn).
 - People: exactly five. The first wide look down the street (l2) shows the three helpers and the uncle small at their places; didi is seen in l1 (hand) and l2 (at the gate).
 **Mute test.** Lemon falls, everybody misses it, a slipper stops it, they bring it back, a hidden cart, a line of buyers, the red dot, the board again. Reads without sound.
 **Made up.** Nobody in it is real; the description says so.
