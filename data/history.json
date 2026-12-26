@@ -6118,7 +6118,8 @@
       "ig_state": "posted",
       "yt_video_id": "J7t6eskHnao",
       "yt_state": "posted",
-      "published_at": "2026-12-12T19:16+05:30"
+      "published_at": "2026-12-12T19:16+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-173530-en-check-posting-order-overdraf",
@@ -10662,8 +10663,67 @@
         "ending": "still_today"
       },
       "tag": "vid-20261226-150317-en-where-returned-gifts-go",
+      "status": "published",
+      "created": "2026-12-26T16:07+05:30",
+      "slot": "2026-12-26 19:12",
+      "ig_media_id": "17928435438224636",
+      "ig_link": "https://www.instagram.com/reel/Dhaft3hzSGD/",
+      "ig_state": "posted",
+      "yt_video_id": "VCUDnqRoDXk",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T19:19+05:30"
+    },
+    {
+      "id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "title": "Mandap Ke Phool Wala 🌹",
+      "topic": "Selling wedding mandap petals to incense and potpourri makers",
+      "canonical_en": "A 23-year-old collects flower petals from wedding mandap decorations after the night's ceremony and sells them to incense and potpourri makers, netting ₹25,000 in 45 days (R1)",
+      "language": "hi",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "तेईस साल का सोनू शादी के बाद फेंके गए फूल उठाता था।",
+      "duration": 58.85,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261226-160930-hi-selling-wedding-mandap-petal",
       "status": "queued",
-      "created": "2026-12-26T16:07+05:30"
+      "created": "2026-12-26T17:47+05:30"
+    },
+    {
+      "id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "title": "The Tax Year That Lost Eleven Days",
+      "topic": "Why the UK tax year starts on April 6",
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Britain's tax year starts on April 6, for no sensible reason.",
+      "duration": 67.57,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "status": "queued",
+      "created": "2026-12-26T20:11+05:30"
     }
   ],
   "version": 2,
