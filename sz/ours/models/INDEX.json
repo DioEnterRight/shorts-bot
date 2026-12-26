@@ -10346,7 +10346,21 @@
      },
      "source": "A"
     }
-   ]
+   ],
+   "inside": {
+    "shell": [
+     "chrome shell",
+     "chrome top",
+     "slot collar"
+    ],
+    "works": [
+     "heating wires",
+     "bread carriage",
+     "bread slice",
+     "lever",
+     "crumb tray"
+    ]
+   }
   },
   {
    "id": "wall_hooks",
@@ -10829,11 +10843,11 @@
    "source": "built by sz/ours/blender/house_on_silver.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/house_on_silver/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/house_on_silver.glb",
    "triangles": 73120,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "A plated 12-inch salver of 1862 is 30.5 cm across and 3.8 cm high (antiques-atlas.com); ours is oblong, 30 x 21 cm with handles [A]; the model house is ours.",
-   "poly": 73120,
+   "poly": 72736,
    "grips": [],
    "film": {
     "set": "shop_counter",
@@ -10855,7 +10869,54 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3549,
+    0.106,
+    0.2095
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "small house",
+     "part": "small house",
+     "kind": "push",
+     "motion": "lifted off the tray",
+     "limits": {
+      "m": [
+       0,
+       0.07
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "roof",
+     "part": "roof",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       78
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "old_telephone",
@@ -10894,7 +10955,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. [A] handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -10917,6 +10978,19 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "telephone cover"
+    ],
+    "works": [
+     "brass gong",
+     "old telephone copper",
+     "old telephone steel",
+     "old telephone brass",
+     "old telephone wire_red",
+     "old telephone tin"
+    ]
    }
   },
   {
@@ -10979,6 +11053,29 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "case walls",
+     "back board",
+     "octagon board",
+     "octagon moulding",
+     "drop front",
+     "pendulum door",
+     "dial",
+     "bezel"
+    ],
+    "works": [
+     "centre wheel",
+     "third wheel",
+     "escape wheel",
+     "anchor",
+     "mainsprings",
+     "winding square 1",
+     "winding square 2",
+     "gong",
+     "pendulum"
+    ]
    }
   },
   {
@@ -11108,6 +11205,30 @@
      0.3,
      0.35
     ]
+   },
+   "inside": {
+    "shell": [
+     "drum wall",
+     "back board",
+     "rear hatch",
+     "dial",
+     "front bezel"
+    ],
+    "works": [
+     "great wheel",
+     "return spring",
+     "motor",
+     "motor pinion",
+     "motor windings",
+     "brake disc",
+     "brake lever",
+     "magnets",
+     "bell",
+     "bell hammer",
+     "lot wheel 1",
+     "lot wheel 2",
+     "lot wheel 3"
+    ]
    }
   },
   {
@@ -11170,6 +11291,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11233,6 +11376,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11367,6 +11532,31 @@
       "t2.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "bonnet",
+     "boot lid",
+     "roof",
+     "front wing",
+     "rear wing",
+     "front panel",
+     "tail panel",
+     "scuttle",
+     "rear deck",
+     "front door",
+     "rear door"
+    ],
+    "works": [
+     "bombay taxi engine_grey",
+     "bombay taxi engine_blue",
+     "bombay taxi radiator",
+     "bombay taxi iron",
+     "engine fan",
+     "front seat",
+     "rear seat",
+     "steering wheel"
+    ]
    }
   },
   {
@@ -11435,6 +11625,14 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "barrel"
+    ],
+    "works": [
+     "vent"
+    ]
    }
   },
   {
@@ -11548,11 +11746,11 @@
    "poly": null,
    "grips": [],
    "film": {
-    "set": "shop_counter",
+    "set": "meadow",
     "at": [
      0,
      0,
-     0
+     14
     ],
     "yaw": 0,
     "beside": {
@@ -11703,6 +11901,18 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "slates",
+     "roof boards",
+     "roof ridge",
+     "ceiling",
+     "wall R"
+    ],
+    "works": [
+     "coffin"
+    ]
    }
   },
   {

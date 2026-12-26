@@ -1,1 +1,2 @@
-round jeweller_shop 1 0,1,2,3,4
+round jeweller_shop 2 0,1,2,3,4
+jeweller_shop_c props/jeweller_shop 0 .5 check
