@@ -761,6 +761,35 @@ def input_key(packet: dict, blind: bool = False) -> str:
     return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
 
 
+def complete(v: dict, packet: dict, ask) -> dict:
+    """An answer that leaves W questions out is asked again once (26 Dec: the judge passed a film and skipped all eight; doubt = reject, whatever the
+    film is like). Only the missing answers are taken over; findings and fixes of both count, the stricter verdict and the worse word on a hand stand.
+    An answer that is there ("no", "unsure") is never asked again; what is still missing stays missing = doubt."""
+    has = lambda d, k: str((d.get("answers") or {}).get(k) or "").strip()
+    miss = [f"w{i}" for i, _ in enumerate(questions_of(packet), 1) if not has(v, f"w{i}")]
+    if not miss:
+        return v
+    try:
+        w = ask(f"\n\nYOUR LAST ANSWER LEFT OUT {', '.join(m.upper() for m in miss)}. Give the whole answer again, with every W question answered yes, no or unsure.")
+    except Exception:  # noqa: BLE001 - no second answer: the first stays as it is, incomplete
+        return v
+    if not w or w.get("film_sha") not in (None, packet.get("film_sha")) or (packet.get("sight") and str(w.get("sight", "")).strip() != str(packet["sight"])):
+        return v
+    out = dict(v, answers={**(v.get("answers") or {}), **{k: w["answers"][k] for k in miss if has(w, k)}}, asked_again=miss)
+    for k in ("findings", "fixes"):
+        out[k] = list(v.get(k) or []) + [f for f in w.get(k) or [] if f not in (v.get(k) or [])]
+    words = [str(x.get("verdict", "")).lower() for x in (v, w)]
+    if all(x in VERDICTS for x in words):
+        out["verdict"] = worst(*words)
+    hands = dict(v.get("hands") or {})
+    for g, word in (w.get("hands") or {}).items():
+        if str(hands.get(g, "ok")).strip().lower() == "ok":
+            hands[g] = word
+    if hands:
+        out["hands"] = hands
+    return out
+
+
 def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_: int = 0, store: Path | dict | None = None, primary: str | None = None,
           blind: bool = False) -> dict:
     """primary "claude" (default: config director.judge): Claude first; when it cannot answer (error, no JSON, an answer for
@@ -810,6 +839,8 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             v, err = None, f"did not prove it saw the images (sight {v.get('sight')!r}, the image shows {packet['sight']})"
         elif v and strict and packet.get("step") in PICTURE_STEPS and not packet.get("sight"):
             v, err = None, "no sight check on a picture step: the free judge may not judge it blind"
+        if v and not strict and packet.get("work") == "free":
+            v = complete(v, packet, lambda more: _json(call(judge_prompt(shown, strict, blind) + more, files)))
         if v:
             v["_questions"] = questions_of(packet)
             if strict:

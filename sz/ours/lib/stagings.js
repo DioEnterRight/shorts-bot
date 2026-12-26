@@ -189,16 +189,16 @@ function wrapper() {      // red paper with a cream band and the word, silver fo
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function softBar() {
-  const L = .19, S = .105, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#7d3f1c', roughness: .14, clearcoat: 1, clearcoatRoughness: .1 });      // S = how far the firm chocolate goes; below it hangs what has melted
+  const L = .19, S = .122, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#a55c26', roughness: .08, clearcoat: 1, clearcoatRoughness: .06 });      // S = how far the firm chocolate goes; below it hangs what has melted
   const mk = (w, d, m, l0, l1) => { const geo = new THREE.BoxGeometry(w, 1, d, 24, 24, 4), q = add(g, 'candy bar', geo, m); q.frustumCulled = false; q.userData = { base: geo.attributes.position.array.slice(), l0, l1 }; return q; };
   const parts = [mk(.066, .024, choc.clone(), .03, S), mk(.072, .03, mat('#d9dde2', { metalness: .6, roughness: .3 }), .03, .058), mk(.073, .031, mat('#ffffff', { roughness: .45, map: wrapper() }), -.014, .042)];
   { const q = parts[0], b = q.userData.base, C = new Float32Array(b.length); for (let i = 0; i < b.length / 3; i++) { const l = lerp(S, .03, b[i * 3 + 1] + .5), line = Math.abs(b[i * 3]) < .0016 || Math.abs(((l + .003) % .034) - .017) < .0022; C.fill(line ? .5 : 1, i * 3, i * 3 + 3); } q.geometry.setAttribute('color', new THREE.BufferAttribute(C, 3)); q.material.vertexColors = true; }      // squares
   // the melted end: one round sagging lump and three thick drops of different length, all smooth and glossy
-  const lump = add(g, 'candy bar', new THREE.SphereGeometry(1, 32, 24), choc), drops = [[-.021, .0105, .045], [.003, .0135, .082], [.0225, .009, .03]].map(([x, r, l]) => ({ x, r, l, rod: add(g, 'candy bar', new THREE.CylinderGeometry(.62, 1, 1, 20, 1), choc), tip: add(g, 'candy bar', new THREE.SphereGeometry(1, 24, 18), choc) }));
+  const lump = add(g, 'candy bar', new THREE.SphereGeometry(1, 32, 24), choc), drops = [[-.021, .0078, .05], [.003, .0098, .098], [.0225, .0066, .034]].map(([x, r, l]) => ({ x, r, l, rod: add(g, 'candy bar', new THREE.CylinderGeometry(.62, 1, 1, 20, 1), choc), tip: add(g, 'candy bar', new THREE.SphereGeometry(1, 24, 18), choc) }));
   const put = (m, x, y, a, b, c) => { m.matrixAutoUpdate = false; m.matrix.makeScale(a, b, c).setPosition(x, y, .001); m.matrixWorldNeedsUpdate = true; };      // parts of one bar, not things of their own
   const set = (bend, out, t = 0) => { const k = clamp(bend / 1.5), sag = k * clamp((out - S) / (L - S)), y0 = -Math.min(S, out);
     for (const q of parts) { const { base, l0, l1 } = q.userData, p = q.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, base[i * 3], -Math.min(lerp(l1, l0, base[i * 3 + 1] + .5), out), base[i * 3 + 2]); p.needsUpdate = true; q.geometry.computeVertexNormals(); q.geometry.computeBoundingBox(); q.geometry.computeBoundingSphere(); }
-    const e = 1e-4, w = .004 * Math.sin(t * 2.1) * sag; put(lump, w * .4, y0 - .006 * sag, sag > .01 ? .0365 * (.9 + .12 * sag) : e, Math.max(e, .034 * sag), sag > .01 ? .0175 : e);
+    const e = 1e-4, w = .004 * Math.sin(t * 2.1) * sag; put(lump, w * .4, y0 - .006 * sag, sag > .01 ? .0365 * (.9 + .12 * sag) : e, Math.max(e, .021 * sag), sag > .01 ? .0165 : e);
     for (const { x, r, l, rod, tip } of drops) { const h = Math.max(e, (.016 + l) * sag), a = sag > .01 ? r * (.55 + .45 * sag) : e; put(rod, x + w * .6, y0 - .012 * sag - h / 2, a * .8, h, a * .72); put(tip, x + w, y0 - .012 * sag - h, a * 1.08, a * 1.45, a * .95); } };
   set(0, L); return { g, set };
 }
@@ -234,8 +234,8 @@ async function alone(ctx, W, P, sc) {
       const S = style(P, R6.stand(G, pos.toArray(), yaw, t, { seed: 1 }), t), k = ss(seg(u, 2.7, 3.1)) * (1 - ss(seg(u, 3.3, 4.0)));
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.dish.rotation.y = .5 * Math.sin(t * .8); M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
       S.lean += .01 + .1 * k; S.head = { ...S.head, tilt: S.head.tilt + .05 * k };
-      const inPocket = palmOf(S, INP).clone().add(W.dir(0, 0, .055)), POCKET = { ...pinch, grip: inPocket };
-      const h = u < 2.7 ? mix(BY, POCKET, ss(seg(u, .1, .85))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(POSE, CHIN, ss(seg(u, 4.95, 5.45))) };
+      const inPocket = palmOf(S, INP).clone().add(W.dir(0, 0, .055)), got = ss(seg(u, 2.6, 3.0)), inside = inPocket.clone().add(W.dir(0, -.05 * (1 - got) + .008 * Math.sin(u * 9) * (1 - got), -.062 * (1 - got))), POCKET = { ...pinch, grip: inside };      // the fingers go down into the pocket beside the bar, then close on it
+      const h = u < 2.7 ? mix(BY, POCKET, ss(seg(u, .1, .95))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(POSE, CHIN, ss(seg(u, 4.95, 5.45))) };
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
       const thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeEye.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
@@ -367,7 +367,7 @@ async function chain(ctx, W, P, sc) {
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
       SB.hands[sB] = u < 3.35 ? take(u - T1, m1, sB, carry(sB)) : give(u - T2, m2, carry(sB));
       const dip = .035 * Math.sin(TAU * (u - 5.25) / .75) * seg(u, 5.25, 5.45);       // up and down in the hot water, never quite out of it
-      SC.hands[sC === 'L' ? 'R' : 'L'] = LAP; SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC), LAP, 1) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
+      SC.hands[sC === 'L' ? 'R' : 'L'] = A.REST; SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC), A.REST, 1) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
       for (const [p, S, E] of [[a, SA, EA], [b, SB, EB], [c, SC, EC]]) { S.lookAt = u < .9 ? overTin : p === a ? (u < T2 ? b : c).J.Hc : u < T1 ? m1 : u < T2 ? m2 : inPot; p.draw(talk(S, E(u)), { t }); }
       const hand = [[a, sA], [b, sB], [c, sC]], w = (i, T) => palm(...hand[i]).lerp(palm(...hand[i + 1]), ss(seg(u, T - .08, T + .02))); at = u < T1 + .02 ? w(0, T1) : u < T2 + .02 ? w(1, T2) : palm(...hand[2]);
       bag.position.copy(at); bag.rotation.set(0, -W.yaw, 0); bag.updateMatrixWorld(true);
@@ -391,17 +391,17 @@ function dogModel() {       // a small black and white mongrel; +x = forward, or
   const bone = (q, p0, p1) => { const d = p1.clone().sub(p0); q.position.copy(p0).lerp(p1, .5); q.scale.set(1, d.length(), 1); q.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); };
   // s = metres walked (a paw on the ground stays where it stands), sniff 0-1 = nose down, wag = the tail's angle, look = the head turned to the side
   const set = (s, sniff, wag, look = 0) => { const PACE = .3, st = .6, half = .125, u = s / PACE; body.position.set(0, .255 - .012 * sniff + .006 * Math.cos(TAU * 2 * u), 0); body.rotation.z = -.1 * sniff; neck.rotation.z = -1.02 * sniff; head.rotation.set(0, look, .1 * sniff); tail.rotation.x = wag;
-    for (const l of legs) { const q = u + l.ph, f = q - Math.floor(q), w = clamp((f - st) / (1 - st)), fx = (f < st ? st / 2 - f : lerp(-st / 2, st / 2, ss(w))) * PACE, hip = V(l.x, .225 - (l.x > 0 ? .035 : 0) * sniff, .062 * l.s), paw = V(l.x + fx + .01, .02 + .045 * Math.sin(Math.PI * w), .062 * l.s);
+    for (const l of legs) { const q = u + l.ph, f = q - Math.floor(q), w = clamp((f - st) / (1 - st)), fx = (f < st ? st / 2 - f : lerp(-st / 2, st / 2, ss(w))) * PACE, hip = V(l.x, .225 - (l.x > 0 ? .035 : 0) * sniff, .062 * l.s), paw = V(l.x + fx + .01 + (l.x > 0 ? .085 * sniff : 0), .02 + .045 * Math.sin(Math.PI * w), .062 * l.s);
       const d = paw.clone().sub(hip), k = clamp(d.length() / (2 * half), 0, .999), knee = hip.clone().lerp(paw, .5).addScaledVector(V(d.y, -d.x, 0).normalize(), (l.x > 0 ? 1 : -1) * half * Math.sqrt(1 - k * k)); bone(l.up, hip, knee); bone(l.lo, knee, paw.clone().setY(paw.y + .008)); l.paw.position.copy(paw).add(V(.012, 0, 0)); } };
   return { g, set };
 }
 function parcel() {
   const g = group('parcel'), c = document.createElement('canvas'); c.width = 512; c.height = 1024; const x = c.getContext('2d'); x.fillStyle = '#eceae0'; x.fillRect(0, 0, 512, 1024);      // newsprint, printed along the parcel: a title, a rule, thin lines in columns, one grey picture
   x.save(); x.translate(0, 1024); x.rotate(-Math.PI / 2); x.fillStyle = '#26262a'; x.font = '900 150px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('DAILY NEWS', 512, 100, 960); x.fillRect(24, 186, 976, 8); x.fillStyle = '#8b8a86'; for (let col = 0; col < 5; col++) for (let r = 0; r < 14; r++) if (!(col === 2 && r < 9)) x.fillRect(26 + col * 198, 216 + r * 21, 150 + 26 * Math.sin(r * 7.1 + col * 3), 7); x.fillStyle = '#a9a7a0'; x.fillRect(422, 214, 176, 180); x.restore();
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const twine = mat('#b5532a', { roughness: .95 }), geo = new THREE.BoxGeometry(.25, .4, .2, 8, 12, 6), p = geo.attributes.position;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const twine = mat('#5a4024', { roughness: 1 }), geo = new THREE.BoxGeometry(.25, .4, .2, 8, 12, 6), p = geo.attributes.position;
   for (let i = 0; i < p.count; i++) { const f = 1 + .05 * Math.sin(p.getY(i) * 31 + p.getX(i) * 40); p.setX(i, p.getX(i) * f); p.setZ(i, p.getZ(i) * f); } geo.computeVertexNormals();
-  const b = group('parcel'); add(b, 'parcel', geo, mat('#ffffff', { map: t, roughness: .95 })); for (const y of [-.09, .09]) add(b, 'parcel', box(.276, .015, .222), twine, 0, y); add(b, 'parcel', box(.015, .422, .222), twine);      // string round it, crossed
-  b.rotation.set(Math.PI / 2, 0, .12); b.position.y = .112; g.add(b); for (const s of [-1, 1]) add(g, 'parcel', new THREE.TorusGeometry(.036, .0075, 8, 20).rotateX(Math.PI / 2).scale(1.3, 1, .8), twine, s * .03, .23); return g;
+  const b = group('parcel'); add(b, 'parcel', geo, mat('#ffffff', { map: t, roughness: .95 })); for (const y of [-.09, .09]) add(b, 'parcel', box(.274, .0105, .22), twine, 0, y); add(b, 'parcel', box(.0105, .42, .22), twine);      // string round it, crossed
+  b.rotation.set(Math.PI / 2, 0, .12); b.position.y = .112; g.add(b); for (const s of [-1, 1]) add(g, 'parcel', new THREE.TorusGeometry(.03, .0055, 8, 20).rotateX(Math.PI / 2).scale(1.3, 1, .8), twine, s * .03, .23); return g;
 }
 // a front lawn from local x = x0 toward the camera and under it: mown in stripes, a stone kerb, a flower border, tufts and daisies; nothing on it is higher than .3 m
 function lawn(W, x0) {
@@ -433,7 +433,7 @@ async function findsFirst(ctx, W, P, sc) {
       const s = len * ss(seg(u, T0, T1)), here = path(s), yaw = turn(turn(away, along, ss(seg(u, T0 - .55, T0 + .05))), front, ss(seg(u, T1 - .15, T1 + .4))), k = ss(seg(u, T0 - .1, T0 + .35)) * (1 - ss(seg(u, T1 - .4, T1 + .05)));
       const S = { ...style(P, R6.stand(G, here, yaw, t, { seed: 1, crouch: .994 }), t), hands: { L: HIP, R: HIP } }; cur = S; if (k > 0) { const Z = R6.walk(G, path, s, { stride: len / 1.5, lean: .1, amp: 1.2 }); cur = { ...R6.mixS(S, Z, k), yaw, pos: here, feet: Z.feet, hands: { L: mix(HIP, Z.hands.L, k), R: mix(HIP, Z.hands.R, k) } }; }
       const bend = ss(seg(u, 4.0, 4.7)) * (1 - .22 * ss(seg(u, 5.2, 5.7))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + 1.02 * bend; cur.crouch = (cur.crouch ?? .972) - .17 * bend; if (g > 0) { const f = ST.camSide(W.at(from.x, 0, from.z + len), front, W.at(-4, 1.5, 0)), o = f === 'L' ? 'R' : 'L', sh = R6.solve(G, cur)['sh' + f], to = sh.clone().add(it.clone().sub(sh).setLength(.55)); cur.hands = { [o]: mix(HIP, LAP, g), [f]: mix(HIP, { grip: to, kind: 'open', palmB: [0, -1, 0], poleB: [-.3, .8, -.7] }, g) }; }      // one hand down to it, one at his chest
-      const p = dogAt(u), sn = ss(seg(u, 1.1, 1.6)) * (1 - .75 * ss(seg(u, 4.9, 5.3))); dp = W.at(p.x, .3, p.z); cur.lookAt = u < T0 - .5 ? null : u < T1 - .6 ? dp : it; a.draw(talk(cur, E(u)), { t });
+      const p = dogAt(u), sn = ss(seg(u, 1.1, 1.6)) * (1 - .75 * ss(seg(u, 4.9, 5.3))); dp = W.at(p.x, .3, p.z); cur.lookAt = u < T0 - .5 ? W.at(from.x - .9, 1.45, from.z - 1.6) : u < T1 - .6 ? dp : it; a.draw(talk(cur, E(u)), { t });
       D.g.position.copy(W.at(p.x, 0, p.z)); D.g.rotation.y = -W.yaw - dogYaw(u); D.set(p.z + .42 + .5 * ss(seg(u, T0 + .1, T1 - .2)), clamp(sn * (1 + .06 * Math.sin(u * 13))), .55 * Math.sin(t * (u > 1.3 ? 17 : 9)), -.75 * ss(seg(u, 4.95, 5.3))); D.g.updateMatrixWorld(true);
     },
     subjects: u => [sub(a, cur.pos, u > 2.6), { name: 'dog', head: D.g.localToWorld(V(.3, lerp(.42, .2, ss(seg(u, 1.1, 1.6))), 0)).toArray(), feet: D.g.position.toArray(), key: u <= 2.6, r: .09 }], contacts: () => [],
