@@ -136,16 +136,19 @@ def known_kinds() -> set[str]:
     return {k.strip() for ks in re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")) for k in ks.split(", ")}   # a line may name the judge's and the machine's kind
 
 
-def library_packet() -> str:
-    """The models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
-    automatic maker could pass its script)."""
+def library_packet(lang: str = "en") -> str:
+    """The big models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
+    automatic maker could pass its script). Short, because a free model's brief has a cap: places, vehicles and machines of this language's stories; parts and small props are no models."""
     rows: dict[tuple, list[str]] = {}
-    for i, f in facts().items():
+    for e in library():
+        i, f = e["id"], facts().get(e["id"])
+        size = e.get("target_m") or []
+        if not f or "_" in i and i.split("_")[0] in ("grocery", "ward") or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
+            continue
         rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
-    text = "\n".join(f"{k} | {p} | {e} | {r} | {', '.join(v[:3])}{' ...' if len(v) > 3 else ''}" for (k, p, e, r), v in sorted(rows.items()))
-    return ("MODELS THAT EXIST (kind | traction | years | region | module). Think the pictures out of these where the facts allow it. A row of \"models\" for one of them takes its kind, traction and region word "
-            "for word, one year of the story inside its years as a number, and its name as \"module\". List only vehicles, machines and special buildings that a sentence really shows: people, small props and plain "
-            "ground are no models. What the story must show and this list lacks: \"module\": \"build\"; the film then waits until it is built, so do without it when another true picture tells the same.\n" + text)
+    text = "\n".join(f"{k}|{p}|{e}|{r}|{', '.join(v[:3])}" for (k, p, e, r), v in sorted(rows.items()))
+    return ("MODELS THAT EXIST (kind|traction|years|region|module): use them where that is as true. A \"models\" row takes kind, traction, region word for word, ONE year as a number, the name as "
+            "\"module\". No people, props, ground, track in \"models\". Not here: \"module\": \"build\", the film waits.\n" + text)
 
 
 def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None,
@@ -172,7 +175,7 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
         parts.append(variety.brief(variety_plan, step, lang))
 
     if step == "script":
-        parts.append(library_packet())
+        parts.append(library_packet(lang))
     if step in ("look", "rough"):   # the steps in which models are built: the owner's keyword menu, for Claude and the free models
         from pipeline import model_keywords
 

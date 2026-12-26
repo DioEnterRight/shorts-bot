@@ -27,7 +27,7 @@ class Judge:
 
     def __call__(self, prompt, files):
         assert files and all(Path(f).exists() for f in files)
-        kind = "gone" if "BEFORE" in prompt else "check" if "Someone named faults" in prompt else "whole" if "the WHOLE" in prompt else "part"
+        kind = "gone" if "BEFORE" in prompt else "check" if "Someone named faults" in prompt else "whole" if "the WHOLE" in prompt else "edges" if "You check ONE thing" in prompt else "part"
         self.asked.append((kind, prompt))
         if kind in ("gone", "check"):
             return {i: {"says": getattr(self, kind), "noticed": self.noticed, "what": "seen"} for i in re.findall(r"^(F\d+) \(", prompt, re.M)}
@@ -59,7 +59,8 @@ def test_a_stage_has_one_full_reading(film, tmp_path):
 
 def test_only_a_clear_no_takes_a_named_fault_off(film, tmp_path):
     assert fj.open_ones(fj.look(film, "rough", tmp_path / "a", None, Judge([HEAD], check="no"))) == []
-    assert len(fj.open_ones(fj.look(film, "rough", tmp_path / "b", None, Judge([HEAD], check="unsure")))) == 1
+    w = fj.look(film, "rough", tmp_path / "b", None, Judge([HEAD], check="unsure"))                 # looked at three times and never seen for sure: listed as doubted
+    assert fj.open_ones(w) == [] and w["faults"][0]["third_look"] == "unsure"
     assert "face shows" in str(fj.load(tmp_path / "a")["stages"][0]["dropped"])
     w = fj.look(film, "rough", tmp_path / "c", None, Judge([dict(HEAD, kind="light")], noticed="frame"))      # only in a stopped picture: listed, never a block
     assert fj.show(w) == 0 and w["faults"][0]["status"] == "small" and "(small)" in (tmp_path / "c" / "WEAK_LIST.md").read_text(encoding="utf-8")
