@@ -170,6 +170,7 @@ def test_a_staging_tells_its_own_story_and_never_one_that_the_script_does_not_te
     for seed in range(20):      # a script about a palace never gets a dog or a file of soldiers, however often the handover was used
         p = told("handover", seed=seed, last=[{"slug": "a", "look": {"staging": "handover"}}])
         assert p["staging"]["id"] == "handover" and p["staging"]["only"]
+        assert "THIS FILM'S OWN" in look.brief(p)      # nothing ready is fresh: the film invents its own
 
 
 def test_two_films_close_in_time_do_not_share_a_staging():

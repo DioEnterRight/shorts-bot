@@ -425,8 +425,12 @@ def menu(cands: list[dict], script: dict | None, lib: dict | None = None) -> str
 
 def brief(plan: dict) -> str:
     """The plan for the maker of the film (step_brief of the look and film steps)."""
-    rows = [f"- {ax}: {plan[ax]['id']} ({plan[ax]['what']}) {json.dumps(plan[ax]['p'], ensure_ascii=False)}" for ax in (*AXES, "staging") if plan.get(ax)]
-    return ("LOOK PLAN OF THIS FILM (look/plan.json, used by lib/look.js, the staging by lib/stagings.js; do not swap an option and do not change its numbers. Each has a worked run in "
+    rows = [f"- {ax}: {plan[ax]['id']} ({plan[ax]['what']}) {json.dumps(plan[ax]['p'], ensure_ascii=False)}" for ax in AXES if plan.get(ax)]
+    if s := plan.get("staging"):     # a ready staging that comes again is no idea: the film gets its own (owner, 26 Dec: creativity)
+        rows.append(f"- staging: THIS FILM'S OWN. No ready one tells this story fresh (the nearest is {s['id']}: {s['what']}). Invent from the story who is there, where each would really be and what they do"
+                    if s.get("only") else f"- staging: {s['id']} ({s['what']}) {json.dumps(s['p'], ensure_ascii=False)}; your own where the story has a better one")
+    return ("LOOK PLAN OF THIS FILM (look/plan.json, used by lib/look.js, the staging by lib/stagings.js; its options were picked so that this film is unlike the last ten: keep them as the base, with "
+            "their own numbers. On that base the film is yours: where the story asks for it the camera leaves the plan's move and comes back (ride() of lib/camera_ride.js), people do what this story needs. Each option has a worked run in "
             "sz/ours/look_library.json; the hands, staging and quality rules stay exactly as they are):\n" + "\n".join(rows)
             + f"\nStyle anchor: sz_rules.py <episode> look-auto --anchor {anchor(plan)}")
 
