@@ -5403,6 +5403,24 @@
       "video_id": "20261226-045722-en-the-barbed-wire-demonstratio",
       "status": "produced",
       "created": "2026-12-26T07:36+05:30"
+    },
+    {
+      "canonical_en": "Why did Sweden switch from driving on the left to the right in a single night in 1967, and what happened to accidents?",
+      "question": "What happened when Sweden changed which side of the road everyone drove on, overnight?",
+      "hook": "At 4:50 in the morning, every driver in Sweden switched sides.",
+      "angle": "The surprise is that accidents dropped at first because drivers were terrified and drove carefully. The effect faded over about two years.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "status": "produced",
+      "created": "2026-12-26T08:52+05:30"
     }
   ],
   "backlog": [
@@ -6579,43 +6597,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why did Sweden switch from driving on the left to the right in a single night in 1967, and what happened to accidents?",
-      "title": "The Night a Whole Country Switched Sides",
-      "question": "What happened when Sweden changed which side of the road everyone drove on, overnight?",
-      "hook": "At 4:50 in the morning, every driver in Sweden switched sides.",
-      "angle": "The surprise is that accidents dropped at first because drivers were terrified and drove carefully. The effect faded over about two years.",
-      "why_care": "It shows how fear can protect us better than habit.",
-      "payoff": "Sweden got safer by making everyone a nervous beginner.",
-      "visual_moments": [
-        "A town street where cars freeze, then slowly cross to the other lane",
-        "A giant road-sign crew pulling off old signs at night",
-        "A nervous driver gripping the wheel at 10 mph"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Weird Rules That Changed Everything",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_witness",
-        "structure": "before_after",
-        "hook": "countdown_tease",
-        "tone": "bittersweet",
-        "ending": "callback"
-      },
-      "research_basis": "Prior knowledge, not searched this run. 'Dagen H' was 3 September 1967, with the switch at 5:00 a.m. after traffic stopped at 4:50. The drop in accidents is documented, but the exact time and size of the drop should be checked before scripting. The 'countdown_tease' hook pick needs three real cases, so rewrite the hook or change the pick when scripting.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 7,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-26T04:53+05:30"
     }
   ]
 }
