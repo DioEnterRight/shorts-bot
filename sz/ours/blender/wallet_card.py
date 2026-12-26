@@ -35,7 +35,7 @@ def stitches(x0, x1, z0, z1, y, node, step=.0042):
 with S.part(name="lower half", longest=.008):
     slab(-HX, HX, -HZ, HZ, .0016, .0016, "", "leather", .0007)
     slab(-HX + .001, HX - .0008, -HZ + .0030, HZ - .0008, .0036, .0007, "", "lining", .0003)
-    for x in (-HX + .0024, HX - .0024):      # the seams that hold the note pocket shut at its sides
+    for x in (HX - .0024,):      # the seam that holds the note pocket shut; on the other side the spine's leather runs in between skin and lining
         S.box(.0030, .0016, .080, (x, .0023, .002), "", "leather", .0003)
     S.box(.100, .0016, .0030, (0, .0023, HZ - .0024), "", "leather", .0003)
 EDGE = (-.018, -.007, .004)

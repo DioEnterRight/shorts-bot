@@ -1,0 +1,22 @@
+{
+ "id": "wallet_card",
+ "stage": "rough",
+ "module_sha": "da755be2bde9a5e9",
+ "film_sha": "04acf6838a38b083",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

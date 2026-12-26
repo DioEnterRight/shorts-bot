@@ -27,3 +27,6 @@ A flat brown leather book, the stitches; stepped cards in three colours; dark ha
 
 ## r3
 - defects: none that stops it.
+
+## After the mid (26 December)
+The judge refused the mid: wood showed between the spine and both halves of the open wallet. The spine now runs 6 mm in between the leathers of the lower half and 2 mm under the cover's skin.

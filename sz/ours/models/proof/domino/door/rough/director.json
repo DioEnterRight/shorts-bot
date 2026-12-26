@@ -1,0 +1,58 @@
+{
+ "id": "domino",
+ "stage": "rough",
+ "module_sha": "190459badf457a8d",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "190459badf457a8d+04acf6838a38b083+rough",
+  "sight": "8455",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The tile has no door. Its one motion is tipping about its lower front edge. It stands at 0.64-4.47 s and is leaning at about 60 deg at 8.31 s, with its bottom edge on the table. It lies flat at 9.58 s and 10.86 s, back up. It turns about the edge and does not slide, shrink or vanish. The motion_pairs sheet (at rest, then at the end of travel) agrees: upright, then flat and forward.",
+   "2": "It is a solid tile with no cavity, as a domino should be. In the side views (4.47 s, 5.75 s) I see a bone face with a rim and inset panel, an ebony back layer, a brass spinner and a layered edge. On the face I see a tank icon, the word TANK, red rules and a centre band. At 8.31 s and 9.58 s the layers read at different depths.",
+   "3": "I see no hole, missing face or tear, and nothing passes through another part. The ebony back is opaque, with a brass spinner pin on it at 7.03 s and 9.58 s. At 5.75 s the ebony edge band looks slightly grey and glassy, with wavy edges. This is polish and not a hole.",
+   "4": "Mostly yes. The face, the edge layers and the flat tile are lit and in focus from 0.64 s to 5.75 s and from 8.31 s to 10.86 s. The exception is 7.03 s, a very close, dark and blurred frame of the tile edge. It reads as a smear and not as a hole. It is the test camera and not a fault in the model.",
+   "5": "Tipping about the lower front edge is right for a standing domino. The pair sheet shows it upright, then flat and forward. Nothing slides or is impossible.",
+   "6": "None found. No floating part, no flat picture standing in for a part, and no clipping. The tile touches the table at 8.31 s and 10.86 s, with a contact shadow.",
+   "7": "No side_by_side.jpg was in my file list, so I cannot compare. On its own, the bevelled rim, the inset panel, the brass spinner and the layered bone-on-ebony edge look as well made as the look-pack style frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.03",
+    "what": "The frame is almost black and blurred, with the camera very close to the tile edge. A viewer reads it as a dark void.",
+    "fix": "Pull the camera back or light the edge if this frame is shown."
+   },
+   {
+    "severity": "note",
+    "time": "5.75",
+    "what": "The side edge shows a wavy bone and ebony boundary and a greyish band that looks like glass.",
+    "fix": "Optional: straighten the edge profile and make the ebony band more opaque."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The 50 x 25 x 10 mm size and the brass spinner are [A] facts, with no source read.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

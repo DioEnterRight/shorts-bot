@@ -1,0 +1,52 @@
+{
+ "id": "wallet_card",
+ "stage": "rough",
+ "module_sha": "da755be2bde9a5e9",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "da755be2bde9a5e9+04acf6838a38b083+rough",
+  "sight": "7586",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 0.67 s the cover is lifting about the spine, with its edge visible at the left. By 2.00 s it lies open flat on the hinge, and the motion_pairs cover cell shows closed and fully open. It turns about the spine and does not slide, shrink or vanish.",
+   "2": "Yes. The open wallet has a real inside. The right half has three stacked card slots with stitched leather pocket lips, three cards (PAY CARD blue, SAVINGS CLUB red with chip, PUBLIC LIBRARY cream with barcode) at different depths, a tan linen lining behind them, and a sage-green folded-note pocket behind that. The left half is a plain leather panel with a pocket-edge line. It is not an empty shell or a black hole.",
+   "3": "No hole, missing face or clipping seen. The cards sit in their pockets at 2.00-3.33 s, and the pocket lips cover their lower edges. At 4.67-8.67 s the cards slide out cleanly, and the stack separates with no card passing through leather. The green note rises from behind the cards at 10.00-11.33 s without clipping. The slot mouths are real open parts, with clean edges and the linen or table visible behind them.",
+   "4": "Yes. The cards, pockets and lettering (PAY CARD, SAVINGS CLUB, PUBLIC LIBRARY, barcode, READER, MEMBER, CREDIT) are lit, sharp and readable at phone size. The left panel at 2.00 s is in dark shadow, but that is lighting and not a fault.",
+   "5": "No wrong motion. The cover folds on the spine. Card 3 slides out of its pocket along its length, with the other two staying put, which is how a wallet card moves. The folded notes are drawn up and out of the rear note pocket. The rest and moved cells in motion_pairs match these motions.",
+   "6": "None found. All faces are present: leather edges show layered stitching and a lining strip, card corners are rounded, and no part floats. The cards at 8.67 s lie on the leather in the rotated view and look supported. No flat picture stands in for a part.",
+   "7": "side_by_side.jpg was not among the images provided, so I cannot compare. Seen on its own, the wallet looks well made: grained leather with stitching, layered edges, linen lining, printed cards with a chip, barcode and fine guilloche lines, and a soft shadow. Nothing in it reads as clearly poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.00-3.33 s",
+    "what": "The left inner panel is a plain, darkly shadowed leather slab with only a thin pocket-edge line, so it has less depth than the right half.",
+    "fix": "Optional: add a visible pocket mouth or lining on the left half. Not required, since the facts name only the cards and notes."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Dimensions, emblems and card text are marked [A] (assumed) in the facts. The text and colours read as plausible generic cards.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

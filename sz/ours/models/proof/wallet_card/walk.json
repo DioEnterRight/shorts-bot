@@ -1,0 +1,155 @@
+{
+ "id": "wallet_card",
+ "module_sha": "da755be2bde9a5e9",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 12,
+ "worked": "5 of 5",
+ "starts": {
+  "cover": 1.2,
+  "card 1": 4.6,
+  "card 2": 5.8,
+  "card 3": 7,
+  "folded notes": 9
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "12.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8235 rays meet the back of a face"
+  },
+  {
+   "what": "cover",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.2,
+    2.1
+   ],
+   "box": [
+    [
+     -0.559,
+     -0.327,
+     0.89,
+     0.379
+    ],
+    [
+     -0.975,
+     -0.307,
+     -0.245,
+     0.377
+    ]
+   ]
+  },
+  {
+   "what": "card 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.6,
+    5.5
+   ],
+   "box": [
+    [
+     -0.827,
+     -0.558,
+     0.769,
+     0.245
+    ],
+    [
+     -0.739,
+     -0.181,
+     0.814,
+     0.503
+    ]
+   ]
+  },
+  {
+   "what": "card 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.8,
+    6.7
+   ],
+   "box": [
+    [
+     -0.844,
+     -0.904,
+     0.976,
+     0.034
+    ],
+    [
+     -0.953,
+     -0.364,
+     0.955,
+     0.341
+    ]
+   ]
+  },
+  {
+   "what": "card 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7,
+    7.9
+   ],
+   "box": [
+    [
+     -0.726,
+     -0.941,
+     0.951,
+     -0.096
+    ],
+    [
+     -0.949,
+     -0.495,
+     0.902,
+     0.251
+    ]
+   ]
+  },
+  {
+   "what": "folded notes",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9,
+    9.9
+   ],
+   "box": [
+    [
+     -0.946,
+     -0.828,
+     0.872,
+     0.981
+    ],
+    [
+     -0.837,
+     -0.991,
+     0.974,
+     0.151
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+.35–5.25 · the full-model test works 'register key 8' by itself
+  free: /^register key 8 \(in cash register\)$/ 4.35–5.25 · the full-model test works 'register key 8' by itself
+  free: /^cash register$/ 4.55–5.45 · the full-model test works 'register key 9' by itself
+  free: /^register key 9 \(in cash register\)$/ 4.55–5.45 · the full-model test works 'register key 9' by itself
+  free: /^cash register$/ 6.85–7.75 · the full-model test works 'register key 10' by itself
+  free: /^register key 10 \(in cash register\)$/ 6.85–7.75 · the full-model test works 'register key 10' by itself
+  free: /^cash register$/ 2.25–3.15 · the full-model test works 'register key 11' by itself
+  free: /^register key 11 \(in cash register\)$/ 2.25–3.15 · the full-model test works 'register key 11' by itself
+  free: /^cash register$/ 4.05–4.95 · the full-model test works 'register key 12' by itself
+  free: /^register key 12 \(in cash register\)$/ 4.05–4.95 · the full-model test works 'register key 12' by itself
+  free: /^cash register$/ 4.35–5.25 · the full-model test works 'register key 13' by itself
+  free: /^register key 13 \(in cash register\)$/ 4.35–5.25 · the full-model test works 'register key 13' by itself
+  free: /^cash register$/ 4.55–5.45 · the full-model test works 'register key 14' by itself
+  free: /^register key 14 \(in cash register\)$/ 4.55–5.45 · the full-model test works 'register key 14' by itself
+  free: /^cash register$/ 8.35–9.25 · the full-model test works 'register key 15' by itself
+  free: /^register key 15 \(in cash register\)$/ 8.35–9.25 · the full-model test works 'register key 15' by itself
+  free: /^cash register$/ 2.15–3.05 · the full-model test works 'register key 16' by itself
+  free: /^register key 16 \(in cash register\)$/ 2.15–3.05 · the full-model test works 'register key 16' by itself
+  free: /^cash register$/ 2.65–3.55 · the full-model test works 'register key 17' by itself
+  free: /^register key 17 \(in cash register\)$/ 2.65–3.55 · the full-model test works 'register key 17' by itself
+  free: /^cash register$/ 3.15–4.05 · the full-model test works 'register key 18' by itself
+  free: /^register key 18 \(in cash register\)$/ 3.15–4.05 · the full-model test works 'register key 18' by itself
+  free: /^cash register$/ 3.45–4.3500000000000005 · the full-model test works 'register key 19' by itself
+  free: /^register key 19 \(in cash register\)$/ 3.45–4.3500000000000005 · the full-model test works 'register key 19' by itself
+  free: /^cash register$/ 8.55–9.450000000000001 · the full-model test works 'register key 20' by itself
+  free: /^register key 20 \(in cash register\)$/ 8.55–9.450000000000001 · the full-model test works 'register key 20' by itself
+  free: /^cash register$/ 5.5–6.4 · the full-model test works 'amount tablet 1' by itself
+  free: /^amount tablet 1 \(in cash register\)$/ 5.5–6.4 · the full-model test works 'amount tablet 1' by itself
+  free: /^cash register$/ 5.8–6.7 · the full-model test works 'amount tablet 2' by itself
+  free: /^amount tablet 2 \(in cash register\)$/ 5.8–6.7 · the full-model test works 'amount tablet 2' by itself
+  free: /^cash register$/ 6.1–7 · the full-model test works 'amount tablet 3' by itself
+  free: /^amount tablet 3 \(in cash register\)$/ 6.1–7 · the full-model test works 'amount tablet 3' by itself
+  free: /^cash register$/ 6.4–7.300000000000001 · the full-model test works 'amount tablet 4' by itself
+  free: /^amount tablet 4 \(in cash register\)$/ 6.4–7.300000000000001 · the full-model test works 'amount tablet 4' by itself
+  free: /^cash register$/ 8.1–9 · the full-model test works 'register crank' by itself
+  free: /^register crank \(in cash register\)$/ 8.1–9 · the full-model test works 'register crank' by itself
+  free: /^cash register$/ 6.9–7.800000000000001 · the full-model test works 'register lock' by itself
+  free: /^register lock \(in cash register\)$/ 6.9–7.800000000000001 · the full-model test works 'register lock' by itself
+STAGECHECK: pass (no findings)

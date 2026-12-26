@@ -1,0 +1,249 @@
+{
+ "id": "wallet_card",
+ "module_sha": "da755be2bde9a5e9",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "cover",
+   "part": "cover",
+   "kind": "turn",
+   "motion": "folds open on the spine",
+   "limits": {
+    "deg": [
+     0,
+     176
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 1",
+   "part": "card 1",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 2",
+   "part": "card 2",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 3",
+   "part": "card 3",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "folded notes",
+   "part": "folded notes",
+   "kind": "push",
+   "motion": "drawn out of the note pocket",
+   "limits": {
+    "m": [
+     0,
+     0.045
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "5 openings: cover, card 1, card 2, card 3, folded notes"
+  },
+  {
+   "opening": "cover",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cover' is a group of its own"
+  },
+  {
+   "opening": "cover",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 5.8 cm from the part's middle (half its size 5.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cover",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 176\u00b0 (30 at least)"
+  },
+  {
+   "opening": "cover",
+   "rule": "limits",
+   "ok": true,
+   "detail": "folds open on the spine: moves 176.0\u00b0, the real part 176.0\u00b0 (source A)"
+  },
+  {
+   "opening": "cover",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "325 points move clear of every fixed part"
+  },
+  {
+   "opening": "card 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'card 1' is a group of its own"
+  },
+  {
+   "opening": "card 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "card 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 36.0 mm"
+  },
+  {
+   "opening": "card 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slides out of its pocket: moves 3.6 cm, the real part 3.6 cm (source A)"
+  },
+  {
+   "opening": "card 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "169 points move clear of every fixed part"
+  },
+  {
+   "opening": "card 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'card 2' is a group of its own"
+  },
+  {
+   "opening": "card 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "card 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 36.0 mm"
+  },
+  {
+   "opening": "card 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slides out of its pocket: moves 3.6 cm, the real part 3.6 cm (source A)"
+  },
+  {
+   "opening": "card 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "172 points move clear of every fixed part"
+  },
+  {
+   "opening": "card 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'card 3' is a group of its own"
+  },
+  {
+   "opening": "card 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "card 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 36.0 mm"
+  },
+  {
+   "opening": "card 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slides out of its pocket: moves 3.6 cm, the real part 3.6 cm (source A)"
+  },
+  {
+   "opening": "card 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "170 points move clear of every fixed part"
+  },
+  {
+   "opening": "folded notes",
+   "rule": "part",
+   "ok": true,
+   "detail": "'folded notes' is a group of its own"
+  },
+  {
+   "opening": "folded notes",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "folded notes",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 45.0 mm"
+  },
+  {
+   "opening": "folded notes",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of the note pocket: moves 4.5 cm, the real part 4.5 cm (source A)"
+  },
+  {
+   "opening": "folded notes",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "163 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one small thing: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 6 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "cash_register",
+ "module_sha": "4b1481053b354484",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/cash_register",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+  },
+  {
+   "kind": "judge",
+   "what": "The hands row is missing grip proof.",
+   "where": "proof/cash_register",
+   "fix": "Make the 'hands' row pass (sz/ours/models/MODELS.md), using the crank-turn and key-press fixtures above."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
+   "where": "proof",
+   "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+  }
+ ],
+ "answer": {
+  "film_sha": "4b1481053b354484",
+  "sight": "4854",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, it reads as a smooth brass amount-key register with a rising tablet window, US, about 1905-1915. The sloped key deck has one key per amount (1¢ to $5). The tablet window shows $0.25. There is a side crank, a drawer under the body, a key lock, an embossed rosette and smooth panelled brass sides. I see no steam, electric or other-region feature. Two small points are notes only. The wooden plinth with a drawer knob is a stylised drawer base. The window box shows glazing on one side and an open frame on the other.",
+   "2": "I found no floating part, no pass-through and no hole. The one see-through area is the tablet window. In t5.00 the back and side frame is open and the wall shows through it. Its edges are clean, and the tablets sit inside the frame and are readable. That is a real open part of the design, so it is OK. The t4.00 close-up shows no seam, tear or unfinished face. The notch in the side-panel outline at the upper left is a deliberate design line.",
+   "3": "The size is plausible. Ours is 46 x 61 x 43 cm, or 54 cm over the crank. The sources give 50-52 cm high and 41-46 cm deep. That is about 15% taller than the sources, and it is a hero prop, so the extra height is fine. No figure stands beside it, so I could not judge it against a person.",
+   "4": "Yes. The brass has a brushed PBR finish, the edges are bevelled and catch the light, and the keys, crank and rosette are readable. It is not a stack of raw primitives. It is a little more realistic than the flat-shaded look_pack frames, but it fits the 3D props there, such as the train in film_02.",
+   "5": "Ours looks at least as well made as the PACK vault_door. The bevels, materials, key detail and crank are better. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "proof",
+    "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
+    "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The wooden plinth with a drawer knob is a stylised drawer base. The window box has a glass pane on one side and an open frame on the other.",
+    "fix": "None needed. The facts do not source this."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The key layout is a 5 x 4 grid of mixed amounts. The facts mark the key values as [A].",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The hands row is missing grip proof.",
+    "where": "proof/cash_register",
+    "fix": "Make the 'hands' row pass (sz/ours/models/MODELS.md), using the crank-turn and key-press fixtures above."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The machine check found no grip crops (grips: []), so the 'hands' row has no evidence. The crank handle and the amount keys are the parts a hand would touch, and I could not judge any grip on them. I will not pass what I could not see.",
+    "where": "proof",
+    "fix": "Add fixture modes that pass stagecheck with grip crops. For example, a hand turns the crank and a finger presses a key. Then re-run the judge and answer each crop."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t2.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

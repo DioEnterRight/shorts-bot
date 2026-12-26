@@ -1,0 +1,54 @@
+{
+ "id": "domino",
+ "stage": "mid",
+ "module_sha": "190459badf457a8d",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "190459badf457a8d+04acf6838a38b083+mid",
+  "sight": "1567",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The tile has no door. Its only mechanism is the tip-over, and that works. It stands to about 4.0 s, rocks forward from 8.0 s, and by 8.5 s it leans over its lower front edge, so it turns about that edge and does not slide, shrink or vanish. At 10.0 s it lies flat, face down with the ebony back up, and it stays there through 11.5 s. The motion pair shows the same: upright at rest, face down at the end of its travel.",
+   "2": "No inside is expected or needed, because a domino is a solid tile. The side view at 5.75 s shows its real layers: a bone half and an ebony half with a thin brown rim between them. The bone face has a recessed panel, a brick-tank icon, red TANK text and a brass spinner. The ebony back carries the brass spinner. Nothing is hollow or flat.",
+   "3": "I found no hole, tear, missing face or see-through wall. The edges stay closed at every angle, including the end faces at 8.5 s and the underside edge at 10.86 s. Nothing passes through anything else. The tile rests on the table at the end with a contact shadow and no visible gap.",
+   "4": "The picture reads. The bone face and TANK text are lit and sharp at 0.64 s. The tipping tile is lit and clear at 8.5 s. The ebony back and spinner at 10.86 s are readable, though dark. Only the 8.0 s frame is a close-up that blurs the table, and that does not hide the tile.",
+   "5": "The motion is right for a domino. It tips over its lower front edge from 0 to 90 degrees and falls on its face, and nothing hinged slides. The rest and moved cells match the strips. In the moved cell the tile lies flat with the ebony back up and the spinner visible.",
+   "6": "No hole, flat stand-in, floating part or part passing through another. The brass spinner sits on its surface at every angle. The tile lies flush on the table after the fall.",
+   "7": "side_by_side.jpg was not in the files I was given, so I could not compare. Against the two look_pack frames, the tile fits the house look: warm light, glossy bevels, painted-style materials and a soft focus falloff. Its lighting and contrast are comparable to the train frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.5-7.5 s",
+    "what": "The ebony back looks slightly pixelated and streaky when seen large, and the side edges at 5.75 s show a faint wavy ripple.",
+    "fix": "Optional polish: raise the ebony texture resolution and smooth the side-edge normals."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts are all [A] (50x25x10 mm, bone on ebony, brass spinner) and no source was read, so the TANK icon and text are unsourced.",
+    "fix": "Optional: cite a source for the proportions and the spinner."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

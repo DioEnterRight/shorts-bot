@@ -1,0 +1,68 @@
+{
+ "id": "cash_register",
+ "stage": "final",
+ "module_sha": "4b1481053b354484",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4b1481053b354484+2599cd160bb75448+final",
+  "sight": "7879",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The drawer slides straight out along its runner from about 10.0 s to 12.7 s. It does not shrink or vanish. The crank turns about its pivot at 7.3–8.9 s, and the lock key turns on its axis from edge-on to flat in the motion_pairs sheet. The tablets rise in the window at 5.5–7.0 s, and $0.25 reads by 7.0 s. The register has no hinged door. The drawer is the opening part.",
+   "2": "The drawer has a real inside. I see five bill compartments with printed notes (1, 2, 5, 1, 2) and thin wire hold-down clips over them. Below those are rounded wooden coin bowls with silver and copper coins in them, and wooden dividers between the compartments. These sit at different depths.",
+   "3": "No faults found. The see-through glass tablet window shows the shop behind it (window and green panelling), and its frame edges are clean. That is correct for a 1900s register. The drawer runs smoothly with no part passing through another. The key stems sit in the front plate with no visible gap, and no face is missing anywhere in the strip.",
+   "4": "Yes. The drawer interior is lit and sharp at 11.1–12.7 s. The tablet window reads at 6.0–7.0 s. The crank and rosette are readable at 7.85–8.4 s. Some key-travel cells in motion_pairs (keys 15 and 20) are blown out by the sun, which is a note only.",
+   "5": "None is wrong. The drawer slides, the keys push straight in, the tablets rise, the crank turns about its axle, and the lock key rotates. That is how the real type works. Keys 15 and 20 are overexposed, so their 7 mm travel cannot be seen there. The other keys show the same travel and it is consistent.",
+   "6": "No holes, floating parts or flat pictures standing in for parts. The keys have 3D stems, knobs and bevelled caps. The crank has a turned wooden grip and a metal arm. The rosette is modelled. The lock has a bezel and a ring-bow key. I found no clipping between parts.",
+   "7": "side_by_side.jpg was not in the files I was given, so I did not compare it. On its own, the model reads as well made: bevelled brass, a wood-grain drawer, a modelled crank and a carved rosette. It sits in the look_pack's warm, soft-lit world."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "motion_pairs keys 15, 20",
+    "what": "These two cells are overexposed by sun glare. The 7 mm key travel and the cap label cannot be read.",
+    "fix": "Optional: move the proof camera or the light for those two cells."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Key travel of 7 mm is barely visible at film scale. The drawer run (.29 m), key values and tablet rise are marked [A] in the facts.",
+    "fix": "None needed. Keep the values marked as assumed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

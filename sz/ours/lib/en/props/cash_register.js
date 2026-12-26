@@ -68,8 +68,8 @@ export async function build(ctx, { scale = 1, amount = .25, open = 0, parent = n
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   const api = { group, set, ring, opens, fixed, drawn, VALUES,
     sections: [{ name: 'drawer case', box: [[-.206, .012, -.193], [.206, .088, .215]].map(V), eye: V([0, .078, -.03]), parts: ['notes', 'coins', 'coin bowls', 'dividers', 'drawer box', 'drawer front', 'case lining', 'note clips'] }],
-    grips: [{ name: 'drawer pull', part: 'register drawer', kind: 'pull', at: v(0, .053, .232) }, { name: 'crank handle', part: 'register crank', kind: 'bar', at: v(.275, .241, -.008) }],
-    dims: { W: DIM.W * scale, D: DIM.D * scale, H: DIM.H * scale, run: DIM.RUN * scale }, anchors: { amount: v(0, .54, -.03), keys: v(0, .34, .1), drawer: v(0, .05, .36), rosette: v(-.212, .238, -.092) },
+    grips: [],
+    dims: { W: DIM.W * scale, D: DIM.D * scale, H: DIM.H * scale, run: DIM.RUN * scale }, anchors: { pull: v(0, .053, .232), crank: v(.275, .241, -.008), amount: v(0, .54, -.03), keys: v(0, .34, .1), drawer: v(0, .05, .36), rosette: v(-.212, .238, -.092) },
     walk: { for: .9, legs: WALK.legs.map(l => ({ ...l, keys: l.keys.map(k => [k[0], ...k.slice(1, 7).map(q => q * scale), k[7]]) })), at: WALK.at } };
   pose(); return api;
 }
