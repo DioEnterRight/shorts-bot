@@ -1,0 +1,89 @@
+{
+ "id": "sherwani",
+ "stage": "mid",
+ "round": 6,
+ "sha": "59daf3804b969052",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "653516b2c37b9ba2",
+  "sight": "7825",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face (almond skin, moustache, short beard), the striped maroon safa with the plume and brooch, and the gold-cuffed hands and gold shoes all read clearly against the cream wall and the teal and white floor. The coat shows as a lavender-grey ivory in shade, but the gold buta pattern keeps it a patterned coat and it is not lost against the background. The stole and pearls show only in the last frame, which is the front view. In the side-on walking frames the stole is on the far shoulder, so that is expected. The safa tail is behind the body in the strip frames, and the rough_views back view shows it.",
+   "2": "Yes. The sherwani reaches down to the lamp on the box (0-1.1 s) and lifts it by the top handle. He walks it past the box (1.6-2.0 s, legs stepping, boots alternating) and puts it down on the near box, where it sits on the top face with its base on it. He lets go (3.9 s) with the fist still on the handle for a beat. I saw no slide, no pop and nothing through the body. The lamp passes in front of the box at 2.0 s and does not clip it.",
+   "3": "Yes. The safa, plume and beard stay fixed to the head in every frame. The stole stays on the shoulder in the last frame. The coat hem keeps its shape through the steps."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-3.9 s strip",
+    "what": "The coat reads a little grey-lavender in the room's shade. Pearls and buttons are small at phone size in every frame except the front-on last one.",
+    "fix": "Optional: warm the coat tint slightly or enlarge the pearl strings. Taste only, not required."
+   },
+   {
+    "severity": "note",
+    "time": "2.0 s",
+    "what": "The grip is on the handle apex, with the fist sitting on top of the arc. This is a plain, believable lamp carry.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "Stole missing",
+    "Eyes hidden by the safa brim",
+    "The facts name a maroon stole with a gold border over the shoulder, and it is missing. The coat is plain brocade from collar to hem with no maroon band anywhere on the shoulder or chest. The maroon st",
+    "The wound safa sits so low that its brim hides the eyes. The face reads as a moustache and mouth with no eyes, which a viewer sees as a faceless or flawed character.",
+    "At let-go the fingers open into a V or peace-sign shape above the handle.",
+    "The left hand and cuff sit against the lamp's left side behind the lamp body at 3.0 s, so it looks like a second partial grip or a clip. It is not listed as a grip."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand and cuff hang right behind the lamp's left edge during the set-down. It could read as touching the lamp, but the lamp is drawn in front of it and nothing clips."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "b74b936fa604a1a9",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "abf5875261d95308",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "9d670b27d4afbf9f",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "ward_tea",
+ "module_sha": "072e4c6953cb7937",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "one thing of the hospital ward: a glass of tea, no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing of the hospital ward: a glass of tea, no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

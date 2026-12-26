@@ -1,0 +1,52 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "rough",
+ "module_sha": "61f65b55839906d9",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "61f65b55839906d9+1047a85ae6ed0fac+rough",
+  "sight": "7037",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The gathered mouth opens by widening its cloth. From 0.2 s to 2.4 s the funnel neck flares into a wide rim. By 3.4 s it is a full round opening. It does not slide, shrink or vanish. The brass label swings on its cord loop. At 1.8 s it is a flat plate. At 2.4 s it is nearly edge-on. At 3.4 s it hangs flat again. That reads as a flap about its cord, not a slide.",
+   "2": "Yes, there is a real inside. Seen from 3.4 s to 7.2 s: a cloth lining with a visible seam, a drawstring cord around the rim, and six tied parcels at different depths. Three are white and three are brown-paper, with red wax seals and cross string. The parcels are separate boxes, and they sit on a bag floor that shows at 5.0 s to 7.2 s. It is not an empty shell or a black hole.",
+   "3": "No gap, hole or see-through wall found. At 2.4 s the cord ring and a few inner folds show through the cut rim of the flared neck. That is the inside of the cloth and reads as the bag interior. The orange post at the top of the 1.8, 2.4 and 3.4 frames is background scene geometry, not part of the bag. No part passes through another.",
+   "4": "Yes. The opening and the inside are lit and in focus from 3.4 s onward, with the parcels clearly readable. At 7.2 s the label and seal are partly over the floor, but the opening is unobstructed. The 1.8 s and 2.4 s frames are tight crops of the neck and are less readable, which is acceptable for a rough test.",
+   "5": "Both pairs read correctly. Mouth: the neck is gathered at rest and a wide open sack at the end of its travel, which is right for a drawstring bag. Brass label: it hangs against the bag at rest and swings out on its cord loop at the end of its travel. That is a hanging tag, not a slide. Both are plausible for a mail sack.",
+   "6": "No gap, hole, see-through wall, floating part or flat stand-in. The label hangs from the cord loop and touches the cord. The lead seal hangs at the cord end. The parcels rest on the floor inside the bag.",
+   "7": "Ours looks as well made as the PACK money_bag and is better in some ways: a stitched seam, a cord ring, a gathered neck, a woven-cloth texture and a lined interior with distinct parcels. Nothing is clearly worse. As a minor note, the PACK bag has a bolder silhouette and more saturated colour, while ours is paler and lower in contrast. That is a colour choice and not a defect."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.2 s",
+    "what": "The brass label is drawn about 3 cm wide and the seal about 1.5 cm. The sources give the seal as 18 mm square, so the proportions are plausible, and the label size is [A]. The label colour at rest looks darker than in the 1.8 s frame because of lighting.",
+    "fix": "None required. If the label size is ever sourced, update it."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "No MISTAKES-list item applies. This is a model step with no film, voice, captions or hands. The bag is a GPO mail sack with the GPO marking, the gathered neck, the label on a cord and the lead seal, as the facts list. There is no era or region mismatch.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "id": "police",
+ "stage": "mid",
+ "round": 7,
+ "sha": "7fb6c679b481cde0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5410ba7eb83fc273",
+  "sight": "9203",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face and brown skin read clearly against the cream wall and yellow curtains. The black moustache, the khaki cap with its round cockade, the shoulder boards with the blue cord and ribbon, the brown belt with brass buckle, and the brown boots all stay readable at phone size. The khaki coat is darker than the wall and the lamp sits against the tiles, so nothing is lost. The last frame (front view) shows the pockets, buttons and buckle. The pieces missing from the side-on frames are out of view only because of the pose.",
+   "2": "Yes. At about 0.5 to 1.1 s the right fist reaches the handlamp handle on the left box. From 1.6 s the lamp hangs from the fist and swings as the officer walks, with no slide or pop. At about 2.8 to 3.9 s the lamp goes down on the right box and the hand opens off the handle. The lamp passes in front of the thin legs but never through the body. The boots land on the floor tiles.",
+   "3": "Yes. The cap crown stays seated on the head in every frame. The cord and ribbon stay on the shoulder, and no cloth or hair detaches while he walks."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-2.8 s",
+    "what": "The fist sits on the handle apex and the handle arcs past both sides of it. This reads as a hand through the loop, which is how a person carries a lamp. It looks the same in every crop and the hand never jumps.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The free left arm is not visible in most frames, and the cap cockade and cord are as sourced, with no insignia. This is fine.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Let-go hand is a peace sign hovering above the lamp",
+    "Navy whistle cord missing",
+    "On let go the hand opens into a two-finger peace/scissor shape and hangs about a hand's height above the lamp handle, with air between hand and prop. No person lets go like that, and the pose is held ",
+    "The facts name a navy whistle cord (the one strong trait), but it is not visible on any angle."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "4eba66f2c37337ad",
+   "verdict": "fix",
+   "fixes": [
+    "See-through lower coat and trousers in the room render",
+    "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_view"
+   ]
+  }
+ ]
+}

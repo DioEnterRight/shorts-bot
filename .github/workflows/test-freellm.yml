@@ -2,20 +2,142 @@ name: Test FreeLLMAPI
 
 # Manual only. Starts FreeLLMAPI from your FREELLMAPI_KEYS secret, lists the models that are ready and sends ONE tiny
 # request through the same chain the video uses (freellm.models in config.yaml). Makes no video, posts nothing, saves nothing.
+# looks: a free model also writes five test scripts and chooses their looks (sz/ours/tools/look_live.py); kept as an artifact for 14 days.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      looks:
+        description: "also write five test scripts with a free model and let it choose each film's look"
+        type: boolean
+        default: false
+      replan:
+        description: "with looks: keep the recorded scripts (sz/ours/tests/look_scenes/scripts.json), only choose the looks again"
+        type: boolean
+        default: false
+
+      variety:
+        description: "also let a free model write ten true stories (5 English, 5 Hindi), each from its own variety plan, with title and description"
+        type: boolean
+        default: false
+
+      films:
+        description: "instead: film the look library's proof (library), the five test scenes (scenes) or both, or compare story stills (boards) or close-ups (inserts), no model call"
+        type: choice
+        options: ["", "library", "scenes", "both", "boards", "inserts"]
+        default: ""
 
 concurrency:
-  group: shorts-freellm-test
+  group: shorts-freellm-test${{ inputs.films }}
   cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  check:
+  plan:
+    if: inputs.films != ''
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.s.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: s
+        env:
+          FILMS: ${{ inputs.films }}
+        run: |
+          for f in sz/ours/lib/*.js sz/ours/tests/look_film/*.js sz/ours/tests/look_scenes/*.js; do cp "$f" /tmp/m.mjs; node --check /tmp/m.mjs; done      # before 24 machines find it out
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          lib, f, out = json.load(open("sz/ours/look_library.json")), os.environ["FILMS"], []
+          if f in ("library", "both"):
+              out += [{"name": x, "run": f"python sz/ours/tools/look_film.py frames {x}; python sz/ours/tools/look_film.py prove light:{x}"} for x in lib["light"]]
+              for ax in ("camera", "framing", "motion", "pacing", "staging"):
+                  o = [f"{ax}:{x}" for x in lib[ax]]
+                  out += [{"name": f"{ax}-{i // 4}", "run": "python sz/ours/tools/look_film.py prove " + " ".join(o[i:i + 4])} for i in range(0, len(o), 4)]
+          if f in ("scenes", "both"):
+              out[:0] = [{"name": "scene-" + r["slug"], "run": f"python sz/ours/tools/look_film.py frames {r['plan']['light']['id']}; python sz/ours/tools/look_scenes.py sz/ours/tests/look_scenes/scripts.json {r['slug']} --no-judge; cd sz/ws && node tools/render.mjs episodes/look-{r['slug']}/index.html --q s=1 --out qc/look-{r['slug']}/film.mp4"}
+                      for r in json.load(open("sz/ours/tests/look_scenes/scripts.json"))]
+          if f in ("boards", "inserts"):
+              import shlex
+              extra = " --insert" if f == "inserts" else ""
+              out = [{"name": f + "-" + r["slug"], "run": "python sz/ours/tools/look_boards.py " + shlex.quote(r["slug"]) + extra}
+                     for r in json.load(open("sz/ours/tests/look_scenes/handover_scenes.json"))]
+          print("shards=" + json.dumps(out))
+          PY
+
+  films:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 6      # the account's 20 runners also post and run the tickers: films never take them all
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml numpy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Lavapipe for story comparisons
+        if: inputs.films == 'boards' || inputs.films == 'inserts'
+        run: |
+          sudo apt-get install -y -qq mesa-vulkan-drivers
+          lvp=$(find /usr/share/vulkan/icd.d -name 'lvp_icd*.json' -print -quit)
+          test -f "$lvp"
+          echo "VK_ICD_FILENAMES=$lvp" >> "$GITHUB_ENV"
+          echo "LP_NUM_THREADS=$(nproc)" >> "$GITHUB_ENV"
+          echo 'exec google-chrome --no-sandbox --disable-gpu-sandbox --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan --disable-vulkan-surface "$@"' > "$RUNNER_TEMP/board-chrome"
+          sed -i '1i#!/bin/bash' "$RUNNER_TEMP/board-chrome"
+          chmod +x "$RUNNER_TEMP/board-chrome"
+          echo "CHROME_PATH=$RUNNER_TEMP/board-chrome" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          bash sz/ours/setup_ws.sh
+          # software WebGL is slow: more patience for a page and for one long measurement (this runner's copy only)
+          sed -i 's/puppeteer.launch({/puppeteer.launch({ protocolTimeout: 0,/; s/timeout: 120000/timeout: 900000/' sz/ws/tools/*.mjs sz/ours/tools/*.mjs
+      - name: Film
+        env:
+          RUN: ${{ matrix.shard.run }}
+        run: bash -c "$RUN"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.films == 'boards' || inputs.films == 'inserts'
+        with:
+          name: film-${{ matrix.shard.name }}
+          path: |
+            sz/ws/qc/look-*/boards/
+            sz/ws/qc/look-*/insert/
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && inputs.films != 'boards' && inputs.films != 'inserts'
+        with:
+          name: film-${{ matrix.shard.name }}
+          path: |
+            sz/ours/look_frames/
+            sz/ws/qc/
+            sz/ws/episodes/look-*/
+            !sz/ws/episodes/look-film/
+          retention-days: 14
+
+  check:
+    if: inputs.films == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -24,7 +146,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install pyyaml
+        run: pip install pyyaml numpy pillow
 
       - name: Start FreeLLMAPI inside this job
         env:
@@ -35,3 +157,29 @@ jobs:
 
       - name: Check the keys and the model chain
         run: python -m pipeline.freellm --check
+
+      - name: Five free scripts and their looks
+        if: inputs.looks
+        run: python sz/ours/tools/look_live.py out/look_live ${{ inputs.replan && 'sz/ours/tests/look_scenes/scripts.json' || '' }}
+
+      - name: Ten free films, each from its variety plan
+        if: inputs.variety
+        run: python sz/ours/tools/variety_live.py out/variety_live
+
+      - name: Keep the ten films
+        if: always() && inputs.variety
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: variety-live
+          path: out/variety_live/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Keep the scripts
+        if: always() && inputs.looks
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: look-live
+          path: out/look_live/
+          if-no-files-found: ignore
+          retention-days: 14

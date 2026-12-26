@@ -1,0 +1,248 @@
+{
+ "id": "coffee_mill",
+ "module_sha": "7c52de3bf88c70b7",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [
+  {
+   "name": "mill wheels",
+   "part": "mill wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grind screw",
+   "part": "grind screw",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hopper lid",
+   "part": "hopper lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     115
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "mill drawer",
+   "part": "mill drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.15
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "4 openings: mill wheels, grind screw, hopper lid, mill drawer"
+  },
+  {
+   "opening": "mill wheels",
+   "rule": "part",
+   "ok": true,
+   "detail": "'mill wheels' is a group of its own"
+  },
+  {
+   "opening": "mill wheels",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 24.1 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "mill wheels",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "mill wheels",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "mill wheels",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1486 points move clear of every fixed part"
+  },
+  {
+   "opening": "grind screw",
+   "rule": "part",
+   "ok": true,
+   "detail": "'grind screw' is a group of its own"
+  },
+  {
+   "opening": "grind screw",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 3.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "grind screw",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "grind screw",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "grind screw",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "459 points move clear of every fixed part"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hopper lid' is a group of its own"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.5 cm from the part's edge (3.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 115\u00b0 (60 at least)"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 115.0\u00b0, the real part 115.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 2 inside parts (hopper, beans), 2 depths"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hopper lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "166 points move clear of every fixed part"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'mill drawer' is a group of its own"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.15 m of a 0.17 m opening"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 15.0 cm, the real part 15.0 cm (source A)"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 3 inside parts (ground coffee, drawer box, stray beans), 6 depths"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "mill drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1856 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: coffee drawer"
+  },
+  {
+   "opening": "coffee drawer",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 7 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 3 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

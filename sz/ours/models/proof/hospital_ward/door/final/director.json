@@ -1,0 +1,68 @@
+{
+ "id": "hospital_ward",
+ "stage": "final",
+ "module_sha": "87573b51b28096a9",
+ "film_sha": "f9e0cfb26eb77802",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "87573b51b28096a9+f9e0cfb26eb77802+final",
+  "sight": "9414",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Both leaves of window 1 and window 2 swing about their side hinges, seen in the strip at 1.0-2.5 s, 3.5 s and 4.5-5.0 s. The leaves keep their size and the curtains stay put. The two ward door leaves also turn about their hinges, from 7.0 s to 8.5 s. The far leaf opens first and the near leaf follows. Nothing slides, shrinks or vanishes. The switches flip, but in the motion_pairs cell they are very dark and the lever change is hard to read (note).",
+   "2": "Window: behind the open leaf are fixed black iron bars, a sill ledge, a wall top and a blurred tree with sky. These sit at different depths. Door: behind the open leaves are the corridor's cream and green wall, a dark floor and the transom above the door. These are real, separate shapes, not a black hole or a flat picture.",
+   "3": "No holes, torn faces or parts passing through each other. The see-through areas are the glazed window panes with the grille, the open door and the transom glass. All have clean edges and the background shows through. That matches a real barred ward window and a glazed double door with a transom, so it counts as OPEN. The curtains hang clear of the leaves. The switch plate stands proud of the wall with its conduit entering the top, with no gap.",
+   "4": "Yes. The window openings are bright, in focus and unobstructed. The door opening at 7.0-8.5 s is well lit and readable. The only weak spot is the switch cell in motion_pairs, which is dark.",
+   "5": "No pair is wrong. All the window leaves and door leaves are hinged and swing 0-90 deg about their edge, as on a real Indian ward. The switch is a small toggle flip. I see no slide and no part that cannot move there.",
+   "6": "None found. Every part is solid and closed where it should be. The curtains, rod, conduit, number plaques and floor all sit on their surfaces and nothing floats. The only gaps are the real open window panes and the doorway.",
+   "7": "I could not judge this. side_by_side.jpg is not among the files provided, so I did not see it. Judging only from the stills, the model looks well made: it has wood-grain on the door, hinges and a kick plate, mosaic floor, oil-paint dado, curtain pleats, and a bakelite switch plate with a wood bevel. I found nothing clearly poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "12.25 s (switch pair)",
+    "what": "The switch cell in motion_pairs is very dark, so the 28 deg flip is hard to read. The lever does look tilted.",
+    "fix": "Optional: light the switch cell more, or use a closer angle, so the flip reads."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The wall number plaques, the conduit and the Hindi/English 'silence please' sign at 14.5 s are not named in the facts, apart from the [A] Indian government-building look.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.32.jpg",
+  "t00.95.jpg",
+  "t01.58.jpg",
+  "t02.22.jpg",
+  "t02.85.jpg",
+  "t03.48.jpg",
+  "t04.12.jpg",
+  "t04.75.jpg",
+  "t05.38.jpg",
+  "t06.02.jpg",
+  "t06.65.jpg",
+  "t07.28.jpg",
+  "t07.92.jpg",
+  "t08.55.jpg",
+  "t09.18.jpg",
+  "t09.82.jpg",
+  "t10.45.jpg",
+  "t11.08.jpg",
+  "t11.72.jpg",
+  "t12.35.jpg",
+  "t12.98.jpg",
+  "t13.62.jpg",
+  "t14.25.jpg",
+  "t14.88.jpg"
+ ]
+}

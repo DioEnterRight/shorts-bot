@@ -1,0 +1,57 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "1f443f825373f1fa",
+ "hands_sha": "e5d688ddc7687728",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1f443f825373f1fa+e5d688ddc7687728",
+  "sight": "8687",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a BR-style paraffin hand lamp: a cylindrical drum with a domed shoulder, a chimney with a cap, a bail handle, a coloured-glass lens in a brass bezel, a hinged back door, a wick winder and a burner with a flame. I see nothing from another type, era or region: no electric parts, no candle-lantern cage, no oil-lamp glass chimney. Note only: I cannot clearly see the separate knob that turns the glass. The small amber fitting by the chimney (t3.00, t4.00) is the filler cap, and the amber tab on the door is a latch. The knob is named in the facts but marked [A], so this is a note, not a fix.",
+   "2": "Nothing floats or passes through another part. The filler cap sits on the shoulder. The handle ends in black pivots on the drum. In the open-door views (t5.00, t6.00, t7.00) the door is curved, has thickness, and swings on two black hinges. The inside is finished: a ring guard, burner, wick winder and red and clear glass. There is a vertical seam on the drum, which looks like a real soldered seam. I see no holes and nothing unfinished.",
+   "3": "Drawn at 0.22 x 0.46 x 0.19 m, which is 1.3x the real 0.146 m drum and 0.35 m height. That is within the 1.3-1.5x range for a held hero prop. Beside the figures in the grip crops it reads as a hand-carried lamp: the mitten is about the width of the drum, and the lamp hangs at hip height.",
+   "4": "Yes. It has clean PBR metal, a soft rounded shoulder, a bevelled base rim, a glowing brass bezel and a warm flame. These match the look_pack's clean, readable shapes, and it does not look like a stack of raw primitives. Its muted olive-grey body is quieter than the saturated look_pack props, but the amber and red accents keep it in the same palette.",
+   "5": "Nothing is clearly worse. Ours has more detail than the PACK hand_lantern: a bevelled base, a lens with a bayonet ring, hinges, a latch, and a burner with a wick winder and flame. The PACK lantern's materials are flat and low-poly, and ours are better made."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00-t4.00",
+    "what": "The knob that turns the coloured glass, which the facts name as [A], is not clearly visible as a separate part. The small amber fitting by the chimney reads as the filler cap.",
+    "fix": "Optional: add a visible glass-turning knob or lever on the drum, at the lens, so the part named in the facts can be seen."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The grey-olive body colour is [A] and not sourced.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 7
+}

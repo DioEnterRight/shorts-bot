@@ -1,0 +1,51 @@
+{
+ "id": "ward_bed",
+ "module_sha": "c4ad3edcf308e4f3",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c4ad3edcf308e4f3",
+  "sight": "9681",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a semi-Fowler ward bed. It has a tube frame, castors, a back rest that raises (t1.00 shows it up), a bottom-end hand crank on a screw rod with a link and spring-mesh base (t2.00, t3.00), a green rexine mattress, and a hospital chart clipboard. There is no power or motor part. Nothing is blocking. Two notes. The arched, rounded head and foot boards with spindle bars look older and more British than the plain straight-tube boards of 1990-2005 Indian beds. Indian government wards do still have old iron beds like this, so it fits 1970-2030. The 'Government Hospital' chart and the wooden crate are [A] set dressing.",
+   "2": "Nothing floats, clips or shows a hole. The see-through areas are real open design: the spring and mesh base under the mattress, the gaps between the head and foot spindles, and the space under the frame. The wall and floor show through them cleanly. The mattress and sheet are closed. In t1.00 the pillow stands up against the raised back with one corner lifted, but it looks propped, not floating. The clipboard hooks sit over the foot rail and the crank mount sits behind the board. I found no tear or missing face.",
+   "3": "The size is right. It is drawn 1.02 x 2.20 m against a real 0.91 x 2.06 m, so slightly large and fine for a bed. The mattress top at 0.62 m and the castor height read correctly against the crate and wall panelling. No figure stands beside it. It is not a held prop.",
+   "4": "Yes. The look is clean PBR with bevelled tube ends and collars that catch the warm light. The green wainscot, warm wall and wood floor match the look_pack's warm, saturated palette. The shapes read at phone size. It is not a stack of raw primitives.",
+   "5": "Ours is as well made as the PACK models or better, with bevelled tubes, clamp collars, a crank with a knob, springs and a screw. The only difference is style. Ours is more photographic, with worn paint and a grainy sheet, while the pack objects are smoother and more cartoony. That is a note only. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The arched head and foot boards with spindles lean older and more British than a 1990-2005 Indian semi-Fowler, which usually has straight rectangular tube or panel boards.",
+    "fix": "Optional: use straight-tube boards for a closer match. It is not required."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The pillow stands against the raised back with one edge lifted, so it looks a little propped.",
+    "fix": "Optional polish: lay the pillow flatter against the back rest."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The look is more photoreal than the stylised pack props.",
+    "fix": "None needed. It is the same warm world."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

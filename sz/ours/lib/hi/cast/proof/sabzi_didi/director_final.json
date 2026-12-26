@@ -1,0 +1,43 @@
+{
+ "id": "sabzi_didi",
+ "stage": "final",
+ "round": 1,
+ "sha": "6dd8f1a0aef5764c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dc388606ce3854e9",
+  "sight": "2871",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack cast. The outline weight, flat colour and face style (heavy-lidded eyes, smile, blush) match. It has more detail than the pack: striped head ring, saree pleats and fan, border stripes, flower print, red pouch, green bangles, earrings, bindi, and a bun with a red cord that has a swirl in the back view. Two small weaknesses. In the side-by-side turnaround the ring looks like a flat striped disc, not twisted cloth, because it is seen edge-on. The face has a little less variety than the best pack characters, but it matches the pack's deadpan style. Neither is a fault.",
+   "2": "Yes. In final_phone.jpg the red-and-cream ring, the dark skin with the red bindi, the indigo blouse and the marigold saree with the flower print all read at once. The silhouette (ring on top, bun at the side) is clear in under half a second.",
+   "3": "No real fault. In the middle frame of final_scene.jpg only the stepping leg and shoe are soft, which is allowed. The body outline is solid, with no background lines inside it. The kitchen sun shadow on the saree is the engine's own. The ring's dark top opening is the real hollow of a ring seen from above, not a hole. The right hand rests on the slate handle in all three frames, with no clipping and no gap."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "final_side_by_side, side and back views",
+    "what": "Seen edge-on, the head ring reads as a flat striped disc, not twisted cloth.",
+    "fix": "Optional: add a slight twist or highlight band to the ring's edge. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "final_scene, middle frame",
+    "what": "The moving leg shows only a thin purple leg and shoe under the hem, and the petticoat looks slightly teal-tinted against the floor. This is mid-step motion blur and is acceptable.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

@@ -1,0 +1,38 @@
+{
+ "rounds": [
+  {
+   "stage": "mid",
+   "verdict": "fix",
+   "reasons": [
+    "grip g03: gap",
+    "grip: grip g03: a gap between the hand and the prop",
+    "raw verdict: fix",
+    "finding: The lower-left rim of the hat is cut off in a straight line, as if sliced. This is either a missing face on the brim or the hat passing through the slab or floor plane. A viewer reads it as a torn or missing hat edge.",
+    "finding: The 'touch' moment has a gap. The hand is at the hip and the hat is about 40 px away, so it touches nothing.",
+    "finding: After the hand lets go, the hat stays tilted upright on the slab with no support. The rim hovers just above or inside the slab top and the hat does not lean on anything."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "c81f7dce7c120b0f",
+   "director_round": 1
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "0ca6e3360679905b",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "202c29b9bde65122",
+   "director_round": 3
+  }
+ ]
+}

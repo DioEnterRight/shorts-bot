@@ -1,0 +1,49 @@
+{
+ "id": "topi",
+ "stage": "mid",
+ "round": 1,
+ "sha": "99a4cd3fcf4b1cfb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dd0f8a7bacf8d9cf",
+  "sight": "5336",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the white topi, grey hair at the temple, grey moustache, brown skin, sage kurta with a darker cuff, dark trousers and tan shoes all read on every strip frame. The dark outline keeps the cap, kurta and shoes separate from the cream wall and the teal/cream floor. The buttoned placket shows only in the last frame, where he faces front. That is expected for a side-on walk. The kurta looks a little greyer than in rough_views because of the room light, but it is still clearly green.",
+   "2": "Yes. He reaches down to the lamp on the left box, lifts it by the bail, and walks it over to the right box. The lamp hangs by his leg and swings with the walk, with no slide and no pop. It passes in front of the leg and does not go through the body. He lowers it onto the right box, lets go, and his free hand lifts in a small wave. He then walks off with the lamp staying on the box (the 3.8 s and 3.9 s crops show it).",
+   "3": "Yes. The topi stays seated on the head through the whole walk, and the grey hair stays at the temple. The kurta hem and side slits move with the stride and never detach or tear. There is no other loose cloth."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.1-3.9 s",
+    "what": "On the set-down the lamp rests on the box with the fist still on the bail, then the hand releases cleanly. Nothing clips and no gap shows.",
+    "fix": "none"
+   },
+   {
+    "severity": "note",
+    "time": "0-1.1 s",
+    "what": "The first frame shows the hand open and forward before the reach. It is a little unmotivated but not a fault.",
+    "fix": "none"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

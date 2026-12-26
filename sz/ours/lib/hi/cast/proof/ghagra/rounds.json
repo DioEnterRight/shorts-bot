@@ -1,0 +1,44 @@
+{
+ "rounds": [
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: A flat magenta shape pokes out past the skirt outline at the back hip with no ink line. It reads as a tear or a leaking layer of the skirt.",
+    "finding: The odhni covers the whole back as one yellow slab from the head to the skirt. It reads as a hooded cape. The choli, hair and a flowing-behind drape are not readable, and the facts name black hair and a choli."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "3b94f638b42797a1",
+   "director_round": 1
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "d9ae48130de577c1",
+   "director_round": 2
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "c1b865c6f54b82e7",
+   "director_round": 1
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "c1b865c6f54b82e7",
+   "director_round": 1
+  }
+ ]
+}

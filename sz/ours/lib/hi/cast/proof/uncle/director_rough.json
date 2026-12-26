@@ -1,0 +1,77 @@
+{
+ "id": "uncle",
+ "stage": "rough",
+ "round": 4,
+ "sha": "580e5e07f1c42b08",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2be378819e2ecb66",
+  "sight": "5089",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, he belongs to the pack cast. He has the same round head with a glossy highlight, the same thick dark outline, thin stick arms and legs, and a flat-colour body blob with a rim light. His hands are drawn the same way, with a white cuff and a small fist or mitt, and the lace-up brown boots match the pack's boots. His half-lidded eyes and blush dots match the pack faces. The small differences all come from the brief: his skin hands, the bald crown, the square glasses and the moustache. The pack's older characters have darker mitts and he has skin-coloured hands with white cuffs, but the Cashier/Gent in the side-by-side has the same white cuffs, so this isn't a mismatch.",
+   "2": "Yes, he reads as the middle-aged uncle in all three views. Front: bald crown with dark side tufts, square glasses, full moustache, a maroon muffler with one end hanging down the chest, a bottle-green sweater with a clear argyle diamond front, a blue pen at the chest pocket, and a key ring on the belt over dark grey trousers. Side: the muffler end hangs at the front edge, the key ring shows at the hip, and the sweater and trousers read clearly. Back: a dark hair band under the bald crown, and the second muffler end hangs down the back with cream stripes. Nothing is missing. The shirt shows only as white cuffs because the muffler hides the collar.",
+   "3": "No. I see no floating or tearing in any view. The muffler stays on the shoulders and the chest in front, side and back. The hair band at the back and the side tufts stay inside the head outline. The sweater hem, belt and trousers hold together in every view. The muffler ends are clear of the arms. Nothing crosses the outline.",
+   "4": "Yes. He is an ordinary man of today in a plain winter outfit. There is no caricature, deity look, brand, lettering or real emblem. His expressions in the face strip are friendly and neutral, and nothing in them is mocking.",
+   "5": "Yes in all eight frames. In the top row (side-on) the feet alternate, the planted foot stays flat on the ground, and the swinging leg bends at the knee toward the walking direction. In the bottom row (front-on) the feet are planted. The muffler, the sweater with its argyle, the keys and the pen stay on the body in every frame, and the arms swing opposite the legs. The scissor crossings in the 2nd and 4th side frames are short, and the knees still bend forward."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views",
+    "what": "The facts say brown shoes, but he wears brown lace-up boots, the same as the pack. This is taste and the colour matches.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "views",
+    "what": "The trousers read as slate blue-grey in the light rather than dark grey, and the white shirt shows only at the cuffs. It is minor and not worth a rebuild.",
+    "fix": "Optional: darken the trousers a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "0bd4a55c3d2ec30a",
+   "verdict": "fix",
+   "fixes": [
+    "Back-of-head hair band reads as a balaclava",
+    "Key ring is unreadable and missing in non-front views",
+    "Side hair block is too large and hard-edged; it jumps between views",
+    "The black hair is a hard-edged rectangle over the temple, cheek and ear. It reads as an eye patch or censor box, is far larger than in the front view, and does not match the pack's soft hair shapes.",
+    "The key ring, which the facts call the one strong trait, shows only as a tiny speck at the belt in the front view. It is not readable at phone size and is absent from the 3/4, side, back and walk view",
+    "The black ridged band with a wavy lower edge across the back of the head reads as a balaclava or hood, not dark hair around a bald crown."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "b380cc7fa3bc0a09",
+   "verdict": "fix",
+   "fixes": [
+    "Hair reads as a black band or block and changes between views",
+    "Scarf end flares out like a cape past the outline",
+    "A black band spans the full width of the back of the head, outline to outline, and reads as a blindfold, visor or strap. The same hair is a hard black rectangle at the side in the 3/4 and side views, ",
+    "The scarf's loose end flares out past the body outline and looks like a cape detached from the neck."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

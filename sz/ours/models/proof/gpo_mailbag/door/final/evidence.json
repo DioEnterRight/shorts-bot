@@ -1,0 +1,31 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "final",
+ "module_sha": "61f65b55839906d9",
+ "film_sha": "1047a85ae6ed0fac",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg"
+ ],
+ "film": {
+  "file": "bag.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 222,
+  "seconds": 7.4,
+  "expect": 7.4,
+  "bytes": 12215500
+ },
+ "stagecheck": true
+}

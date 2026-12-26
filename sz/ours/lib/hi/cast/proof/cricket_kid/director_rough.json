@@ -1,0 +1,99 @@
+{
+ "id": "cricket_kid",
+ "stage": "rough",
+ "round": 8,
+ "sha": "fe709698ada990f8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "75acb124f420d098",
+  "sight": "1088",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "He is the same cast as the pack. The head is round with the same heavy-lidded eyes, smirk and blush. The ink outline is the same weight. The limbs are thin black sticks, the colour areas are flat with the same soft shading, and the fists have cuffs like the pack's. The shoes are the same chunky white boot shape as the pack kid's. The skin is deeper and the hair is black, as the facts say. Nothing breaks the family.",
+   "2": "He reads as a boy off to street cricket in all three views. Front: sky-blue tee with orange edge panels, navy shorts, a red cap worn back to front with hair poking out of the strap opening, a white sling strap across the chest, and the red bracelet cuffs. Side: the bat sits upright on his back, with a red grip, a taped handle and a taped toe, and the orange side panel shows. Back: the cap peak sits at the nape and the bat blade is clear under the cloth loop. The white side stripe on the shorts is thin and only visible in profile.",
+   "3": "No view has a tear or a floating part. The bat stays on the back in every view and in the walk. The cap and hair keep the same shape from front, side and back. The sling strap stays on the body. The back and 3/4-back views show the blade overlapping the torso outline cleanly.",
+   "4": "He is respectful. He is an ordinary kid of today with no caricature, deity look, brand or real emblem. The only lettering-like thing is the small dust scuff marks on the shorts, which look a little like a scribbled 'ih'. That is a note, not a fault.",
+   "5": "All eight walk frames hold up. The feet land flat and are planted on the ground line. The knees bend forward on the lifted leg. The cap, bat, strap and shorts stay on the body in every frame. The near arm is drawn over the torso in some frames, which is the same as the pack's side views."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front and side views, shorts",
+    "what": "The dust scuff marks on the shorts look a bit like a scribbled letter pair.",
+    "fix": "Optional: make them plain dabs or flecks so they can't read as lettering."
+   },
+   {
+    "severity": "note",
+    "time": "side view",
+    "what": "The bat handle only reaches shoulder height. It could stick up a little higher to read more clearly as a bat on his back. The facts do not specify this.",
+    "fix": "Optional: raise the grip about 10 % if the builder wants it stronger."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "619ede3794a6f8ef",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "e7a3c74877ac5ea5",
+   "verdict": "fix",
+   "fixes": [
+    "Bat handle reads as a grey ribbed bar",
+    "Bat not visible in profile or side walk, and no loop",
+    "Bat angle inconsistent between back views",
+    "The bat blade angle differs between the two back views (vertical vs diagonal) and has no visible loop holding it.",
+    "The bat handle shows as a dark grey ribbed bar by the left shoulder. It reads as an odd strap or radio antenna, not a cricket bat.",
+    "The bat the facts name is missing in profile and in the side walk phases, and the cloth loop is missing there too. It is only on the back and front."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "15c0e10b38b02fbf",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "24cfe5aa413cf97f",
+   "verdict": "fix",
+   "fixes": [
+    "The hair lock on the cap reads as a logo glyph",
+    "The lock of hair through the cap's strap opening, the one strong trait, reads as a dark printed 'P' or mushroom logo with brown flecks on the cap crown. It does not read as hair. Viewers will see a br"
+   ]
+  },
+  {
+   "round": 6,
+   "sha": "04456551c75db9d1",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 7,
+   "sha": "85043a32f1b4f981",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

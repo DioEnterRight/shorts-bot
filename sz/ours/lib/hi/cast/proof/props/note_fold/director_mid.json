@@ -1,0 +1,49 @@
+{
+ "id": "note_fold",
+ "stage": "mid",
+ "round": 1,
+ "sha": "7259ff8dd184fc3f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "6da33becea94c2e3",
+  "sight": "7086",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the front, 3/4 and side views it reads at once as a small stack of play-money notes folded once and standing like a tent. The front face has the frame, the wave lines and the empty cream oval, with no number, picture or lettering. The side view shows the fold on top with the halves hanging in a clean inverted V. The edges show several colours (purple, green, orange, yellow), a little more than the 'three colours' in the facts. That is a note, not a fix. No part floats, passes through another part or shows a hole.",
+   "2": "Yes. In the rough_views figure shot and in every grip crop it is small and slightly oversized for the fist, about hand-width and a bit taller. That fits 'a held prop is a little over real size' and the 1.5x build.",
+   "3": "Yes. The fist takes it at 1.1 s, carries it at 1.5 s and lowers it onto the crate at 1.9 s. It stands on the crate top at 2.8-3.8 s and the hand lets go at 3.9 s, all without the arm or body passing through the crate. The note stays upright with its base on the crate top and does not sink in or float. The strip shows it dropping with the hand and then resting on the crate."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.8-3.9 s (g03-g05), also g02",
+    "what": "A thin black outline sliver stands slightly off the note's left edge, so the outline looks a little detached from the paper. It is not a hole.",
+    "fix": "Optional: tighten the left outline to the paper edge."
+   },
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "In the kitchen crops the fist is a plain brown blob over the note's front face and the oval is partly covered. In the rough sheet the same fist is a black-outlined glove. The grip still reads as a fist closed over the fold.",
+    "fix": "Optional: match the fist outline to the pack's cast style."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

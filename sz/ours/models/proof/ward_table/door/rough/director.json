@@ -1,0 +1,52 @@
+{
+ "id": "ward_table",
+ "stage": "rough",
+ "module_sha": "115b64379a213634",
+ "film_sha": "80581fe9a2c609b0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "115b64379a213634+80581fe9a2c609b0+rough",
+  "sight": "5993",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The drawer slides straight out toward the camera, from shut at 0.28 s to fully open at 3.06 s and 4.72 s. It keeps its front panel and handle, and its sides and floor stay solid. It does not shrink, vanish or turn. It is a slide, so no hinge applies. No hands appear, as expected.",
+   "2": "Yes, a real inside at several depths. I see a blue SCORE / CARROM - WARD 3 book, a dark blue ink bottle, a yellow block, a blue round tin, a white net or strainer, a red-and-white PLAYING CARDS box, and a cream and a black carrom piece. They sit on a plank floor between solid drawer sides.",
+   "3": "No hole, tear or pass-through. The only see-through gaps are the open frame under the table top and between the legs, where the floor shows through. That matches a real ward table with an apron and rails. At 1.39 s the drawer is just ajar, and the dark sliver and the blue book edge in the gap are the interior and look right.",
+   "4": "Yes. From 2.50 s to 4.72 s the opening is lit by the sun patch, in focus, and not hidden by the table top. At 1.94 s the camera is low and the top edge covers part of the interior, but that is camera angle only.",
+   "5": "The motion pair (table drawer, at rest | end of travel) is right for the real type. A drawer slides out on its runners, and the 0.3 m travel looks about right, with the front panel carried out and the sides and contents following. Nothing hinged slides, and nothing moves where it cannot.",
+   "6": "None found. There is no flat picture standing in for a part, nothing floats, and no part clips another. The drawer sides run into the apron cleanly, and the objects rest on the drawer floor. The far-leg foot seen under the table at 0.83 s is a real part.",
+   "7": "side_by_side.jpg was not among the files supplied, so I could not compare. On its own, the model is well made: it has a steel edge band, a panelled drawer front, a bar handle, a grained wood top and tidy contents. Nothing in the stills looks poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.28-0.83 s",
+    "what": "The faint round marks on the table top, and the painted DIST. HOS. text on the apron, are unsourced [A] detail. They look right for a government ward.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "4.72 s",
+    "what": "The back of the drawer runs under the table top and is hidden by the camera angle. It does not read as a fault.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.28.jpg",
+  "t00.83.jpg",
+  "t01.39.jpg",
+  "t01.94.jpg",
+  "t02.50.jpg",
+  "t03.06.jpg",
+  "t03.61.jpg",
+  "t04.17.jpg",
+  "t04.72.jpg"
+ ]
+}

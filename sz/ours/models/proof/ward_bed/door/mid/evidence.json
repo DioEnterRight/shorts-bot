@@ -1,0 +1,24 @@
+{
+ "id": "ward_bed",
+ "stage": "mid",
+ "module_sha": "c4ad3edcf308e4f3",
+ "film_sha": "ab55680a9bfd6660",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.50.jpg",
+  "t01.50.jpg",
+  "t02.50.jpg",
+  "t03.50.jpg",
+  "t04.50.jpg",
+  "t05.50.jpg",
+  "t06.50.jpg",
+  "t07.50.jpg",
+  "t08.50.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

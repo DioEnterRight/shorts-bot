@@ -1,0 +1,44 @@
+{
+ "id": "ward_stool",
+ "module_sha": "1ea6a31f2bff9387",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1ea6a31f2bff9387",
+  "sight": "8417",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a revolving screw-type patient stool with a round dished seat, a threaded column and four splayed cream-enamel tube legs. A ring brace ties the legs together with clamp collars, and the feet are black rubber. It has no motor, no backrest, no wheels and no hydraulic gas-lift. The chipped enamel fits old government ward furniture in India. I found no feature from another type, era or region. The only unsourced details are the brass-tinted seat top and the wooden underside. The facts do not cover them, so they are notes.",
+   "2": "Nothing floats or clips through another part. The legs meet the hub collar cleanly. The coil and thread run from the seat plate to the hub with no gap. The sleeve and spring below the hub sit on the column. The see-through spaces are between the legs, under the seat and inside the ring. They are real open design, with the floor and wall showing through clean edges. I saw no hole or tear in any solid face. The seat underside in t2.00 shows the plate and four bolts and looks finished.",
+   "3": "The size is right for a ward stool: about 0.34 m seat, 0.45 m low height, 0.35 m footprint. That matches the facts' seat of 300-330 mm and 450 mm minimum height. It is not a held hero prop, so no scale-up is needed. No figure stands beside it. It reads as stool-sized against the floorboards and skirting.",
+   "4": "Yes. It has clean PBR materials, rounded tube bends, a rolled seat rim that catches the light, readable chips, and a bevelled foot cap. It is not a stack of raw primitives. Its warm light and soft shadow match the 3D set pieces in film_02_train_sand.",
+   "5": "Ours looks as well made as the PACK stool, and better in places. The PACK stool is a plain wooden one with simple bevels. Ours adds the thread, collars, rubber feet and worn enamel. I found nothing clearly worse. The seat top is a bit dark and murky in the t1.00 close-up, which is a taste note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The seat top has a brass or copper tint. Its underside and rim show wood grain. Real Indian ward stools usually have a steel or painted-steel seat. The facts do not source this finish.",
+    "fix": "Optional: make the seat top steel or cream enamel to match the legs. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The seat top reads dark and slightly muddy in the close-up, with fine swirl scratches.",
+    "fix": "Optional: lift the seat's albedo a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

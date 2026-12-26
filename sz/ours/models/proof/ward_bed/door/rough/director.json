@@ -1,0 +1,53 @@
+{
+ "id": "ward_bed",
+ "stage": "rough",
+ "module_sha": "c4ad3edcf308e4f3",
+ "film_sha": "ab55680a9bfd6660",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c4ad3edcf308e4f3+ab55680a9bfd6660+rough",
+  "sight": "3331",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door. The part that opens is the back rest, and it does open. In the strip it is flat at 0.5 s, starts lifting by 1.5 s, and is fully up at 2.5 s and later. The mattress and pillow tilt with it, and the hinge sits at the seat end of the mattress. The back rest rotates about that hinge and does not slide, shrink or vanish.",
+   "2": "Under the bed you can see the sprung wire-mesh base, the steel side rails and the crank's threaded screw rod. A black link rod runs from the screw to the back rest, and you can see the crank bracket, the castor forks and the stand legs. The mattress is a thick green slab with red-and-blue striped folded blankets on it. There is a real inside and no empty shell or black hole.",
+   "3": "I found no hole, missing face or part passing through another. The wedge gap under the raised back rest is open, the wall shows through it, and its edges are clean. That is a real open part of the design. The head and foot rails, which are bars with gaps between them, are also a real open part of the design. At 7.5-8.5 s a white sheet flap hangs past the right end of the mattress beside the raised back rest. It looks like draped cloth and not a tear, so I list it as a note only.",
+   "4": "Yes. The chart board, crank, screw, castor and back rest are all lit and in focus in the close strips (3.5-8.5 s). Nothing hides the moving parts. The wide shots at 0.5-2.5 s show the back rest clearly against the green wall.",
+   "5": "All four pairs are right for a Indian ward semi-Fowler bed. The back rest tilts up about 65 degrees on a hinge at the seat. The crank turns on its axis, and the handle has moved between the two cells. The chart board hangs from two hooks and swings about them, with its lower edge kicking out. The castor wheel rotates in its fork, and the hub and spokes change between the two cells. Nothing slides that should hinge, and no part is moving where it can't.",
+   "6": "No hole, see-through wall, flat picture standing in for a part, or floating part. The chart board hangs from its hooks and the castors touch the floor. The mattress bends cleanly with the back rest, and no part clips through another. The open gaps (rail bars, the wedge under the back rest, the frame under the mattress) are real open parts of the design.",
+   "7": "Ours is as well made as the pack models. It has beveled tubing with joint collars, chipped enamel wear, a readable chart with a printed grid, a knurled crank handle, a threaded screw, a rubber tyre on the castor and a stitched mattress. Nothing is clearly worse. At close range the sheet and mattress edges are slightly plainer than the tubing, which I list as a note only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.5-8.5 s",
+    "what": "A white sheet flap hangs past the end of the mattress beside the raised back rest. It reads as draped cloth but is ambiguous.",
+    "fix": "Optional: tuck the sheet or give it a clearer fold."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the crank turns, screw and link, chart swing and tube sizes as [A]. They are plausible and match the Indian semi-Fowler type.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.50.jpg",
+  "t01.50.jpg",
+  "t02.50.jpg",
+  "t03.50.jpg",
+  "t04.50.jpg",
+  "t05.50.jpg",
+  "t06.50.jpg",
+  "t07.50.jpg",
+  "t08.50.jpg",
+  "side_by_side.jpg"
+ ]
+}

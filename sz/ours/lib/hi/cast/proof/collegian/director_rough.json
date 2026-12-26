@@ -1,0 +1,62 @@
+{
+ "id": "collegian",
+ "stage": "rough",
+ "round": 3,
+ "sha": "b882db53525f5e60",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "77ac20264a62c57d",
+  "sight": "8039",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head, the thick ink outline, the stick limbs, the flat colour areas and the heavy-lidded smirk match the pack, and the white sneakers with a few red lace marks fit the pack's simple boots. Small differences, all fine: the hands are skin-tone fists with a thumb, where the pack uses dark mitts, and the steel cuffs are plain grey, where the pack's cuffs are coloured. The curly hair is a bigger mass than any pack hair, but it uses the same flat black fill.",
+   "2": "Yes, from all three angles. Front: open red check shirt over a white tee, earphone cord hanging from the neck with a small plug, backpack straps on both shoulders, blue jeans, steel cuffs, stubble. Side: backpack on the back, shirt and jeans visible, sneakers pointing forward. Back: grey backpack with a zip pocket, hair as a solid dome. Nothing is missing. The earphones are thin and small, so on a phone the white cord could be mistaken for a shirt placket. Note only.",
+   "3": "No. The outlines hold in every view, and the shirt, straps and backpack stay on the torso. The only oddity is in the back views. The red shirt shows as a strip beside the backpack, and the strip changes side between the two back views (right in the 3/4 back, left in the full back). It reads as the shirt hem seen past the pack, so I treat it as a note.",
+   "4": "Yes. This is an ordinary student of today in everyday clothes. There is no logo, lettering, deity look or caricature. The skin is a plain almond tone and the hair is thick and curly, as the facts say. The red lace marks on the sneakers are not a brand mark.",
+   "5": "All eight phases hold. The sneakers stay on the floor line, and the lifted foot in each stride is a normal swing. The knees bend slightly forward in profile, as much as the stick legs of the pack allow. The shirt, backpack and straps stay on the body in every phase. The hands swing in front of and behind the hips without detaching from their cuffs."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views, back",
+    "what": "The red shirt strip beside the backpack changes side between the 3/4 back and the full back",
+    "fix": "Optional: keep the strip on one side in both back views"
+   },
+   {
+    "severity": "note",
+    "time": "views, front",
+    "what": "The earphone cord is thin and small at phone size",
+    "fix": "Optional: thicken the cord a little so it reads as earphones"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "18986100976d84c2",
+   "verdict": "fix",
+   "fixes": [
+    "Steel kada missing from the wrist",
+    "The steel kada named in the facts (the wrist cuff, the character's second accessory) is missing. Both wrists show white cuffs and no steel-grey band."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "70168703caf4a41b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

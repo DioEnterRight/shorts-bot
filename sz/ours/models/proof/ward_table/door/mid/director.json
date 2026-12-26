@@ -1,0 +1,59 @@
+{
+ "id": "ward_table",
+ "stage": "mid",
+ "module_sha": "115b64379a213634",
+ "film_sha": "80581fe9a2c609b0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "115b64379a213634+80581fe9a2c609b0+mid",
+  "sight": "9524",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The drawer starts shut at 0 to 1.4 s and starts to come out at 1.94 s. By 2.5 to 3.6 s it is fully out and it stays square to the table. It slides straight toward the camera, as a real drawer does, and keeps its size. It does not shrink, tilt or vanish. No hinge is expected for this part.",
+   "2": "There is a real inside. A wooden drawer floor with knots and grain holds, at different depths: a blue bottle with a black cap, a yellow block, a blue round tin, a blue 'SCORE CARROM - WARD 3' book, a pack of playing cards with a spade, a cream carrom coin and a black one, and a white mesh strainer. The drawer has its own side walls, back and front panel, and the handle is a bar on two posts.",
+   "3": "I found no hole, torn face or part passing through another, shut or moving. There are two see-through gaps and both are real design. One is the slot beside the drawer, which shows the apron and the bottom of the table-top. The other is the gap between the legs and stretchers, which shows the floor. Edges are clean. The small black item under the apron at 0.83 s and in the 1.5 s strip frame looks like the foot of a far leg, which is correct.",
+   "4": "Yes. From 2.5 s on, the opening and the contents are lit by the sun, in focus and clear. The table-top edge hides the drawer's rear part in the high-angle frames, but the contents stay readable. The drawer is lit and in focus from 3.06 to 3.61 s.",
+   "5": "The motion_pairs sheet shows one pair, the table drawer at rest (left) and at the end of its travel (right). It is a straight slide out of the front rail, which is right for the real type. The drawer stays parallel to the apron, and its front panel and handle move with it. Nothing is wrong. The travel looks like roughly 0.3 m, as the packet says.",
+   "6": "None. There is no flat picture standing in for a part, no floating part, and the contents rest on the drawer floor. The drawer's visible walls are solid. The gaps are real design as in answer 3.",
+   "7": "I could not answer this. side_by_side.jpg was not in the files I was given, so I cannot compare it with the PACK model. On its own, the model is well made: it has a rolled steel edge on the table-top, panelled drawer fronts with moulded borders, corner gussets and rivets, a stencilled 'DIST. HOS...' mark, and a worn timber top with stretchers and a terrazzo floor. This matches the look_pack's soft, warm, lit style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-2.5 s",
+    "what": "The table-top edge hides the drawer's back half in the higher camera angles. This is a camera effect, not a model fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The size, the drawer travel and the contents come from [A] facts. The Hindi ward text and the carrom score book are invented story detail.",
+    "fix": "None needed. Source them if the script requires it."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "side_by_side.jpg was not supplied, so question 7 is unanswered.",
+    "fix": "Supply the file if the comparison is required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.28.jpg",
+  "t00.83.jpg",
+  "t01.39.jpg",
+  "t01.94.jpg",
+  "t02.50.jpg",
+  "t03.06.jpg",
+  "t03.61.jpg",
+  "t04.17.jpg",
+  "t04.72.jpg"
+ ]
+}

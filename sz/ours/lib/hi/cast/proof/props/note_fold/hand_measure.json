@@ -1,0 +1,102 @@
+{
+ "who": "jugaadu",
+ "prop": "note_fold",
+ "sha": "3148eec56611a133",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=jugaadu&prop=note_fold",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "jugaadu",
+   "hand": "R",
+   "part": "note fold handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 17.7,
+   "body_mm": 34,
+   "thick_mm": 60.5,
+   "wrap_deg": 320.3,
+   "axis_deg": 13.9,
+   "wrist_deg": 7.4,
+   "along": 0.35,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.283,
+    0.584
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "jugaadu",
+   "hand": "R",
+   "part": "note fold handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 17.5,
+   "body_mm": 34.3,
+   "thick_mm": 60.3,
+   "wrap_deg": 321.3,
+   "axis_deg": 16.6,
+   "wrist_deg": 29.1,
+   "along": 0.34,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.392,
+    0.57
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "jugaadu",
+   "hand": "R",
+   "part": "note fold handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 17.6,
+   "body_mm": 34.5,
+   "thick_mm": 60.6,
+   "wrap_deg": 319.8,
+   "axis_deg": 10.6,
+   "wrist_deg": 29.1,
+   "along": 0.34,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.723,
+    0.566
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "jugaadu",
+   "hand": "R",
+   "part": "note fold handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 17.6,
+   "body_mm": 34.3,
+   "thick_mm": 60.5,
+   "wrap_deg": 320.3,
+   "axis_deg": 13.9,
+   "wrist_deg": 24.6,
+   "along": 0.34,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.729,
+    0.573
+   ]
+  }
+ ],
+ "missing": []
+}

@@ -1,0 +1,83 @@
+{
+ "size": [
+  0.2176,
+  0.4589,
+  0.1898
+ ],
+ "min": [
+  -0.0954,
+  -0.4511,
+  -0.0949
+ ],
+ "max": [
+  0.1222,
+  0.0078,
+  0.0949
+ ],
+ "triangles": 11632,
+ "meshes": 92,
+ "names": [
+  "aspect knob",
+  "clear pane",
+  "door catch",
+  "door hinge",
+  "door leaf",
+  "door panel",
+  "filler cap",
+  "flame",
+  "green pane",
+  "hand lamp lens",
+  "handle",
+  "lens tube",
+  "oil reservoir",
+  "red pane",
+  "wick",
+  "wick tube",
+  "wick winder"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0074,
+    -0.1716,
+    -0.0897
+   ],
+   "max": [
+    0.0074,
+    0.0078,
+    0.0897
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "note": "one hand closes round the top of the handle (the origin)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "back door",
+   "part": "hand lamp door",
+   "kind": "hinge",
+   "inside": [
+    "oil reservoir",
+    "wick tube",
+    "wick winder",
+    "wick",
+    "flame",
+    "hand lamp shade",
+    "filler cap"
+   ]
+  }
+ ],
+ "spec": null
+}

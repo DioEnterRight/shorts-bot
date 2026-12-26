@@ -1,0 +1,50 @@
+{
+ "id": "sabzi_didi",
+ "stage": "mid",
+ "round": 1,
+ "sha": "6dd8f1a0aef5764c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4c4f91a4aea6c4e2",
+  "sight": "8671",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light she still reads from the first frame to the last. The red and cream head ring, the dark hair with its bun, the red bindi, the gold earrings, the deep skin, the indigo blouse, the marigold saree with its indigo hem and the green bangles all stay clear. The dark outline separates the face and hair from the cream wall. The purple shoes stand out against the teal and cream tiles. The red money pouch and the tucked-up saree hip show only in the last, front-facing frame, which is allowed. The indigo petticoat shows at the hem in the side-on frames.",
+   "2": "Yes. The strip runs from the take at about 1.1 s to the carry at 1.6 s, the pass over the second box at 2.0 to 2.9 s, then the set-down at 3.1 to 3.8 s and the let-go at 3.9 s. She reaches, lifts the lamp by its handle, steps across and lowers it onto the second box. The lamp does not slide or pop. Its base meets the box top, and at the let-go (g06) it rests on the box. It swings past her boot at 2.9 to 3.1 s but does not go through her leg or body. Note: she carries it low, with her arm fully straight.",
+   "3": "Yes. The head ring stays seated on her head in every frame. The bun with its red cord stays on the head in the side-on frames. The saree hem and the pallu keep their shape and do not tear or float away. Note: the saree pleat lines show faintly through the skirt, which looks like a drawn overlay rather than a fault."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The lamp is carried with a straight arm, low, and the handle apex sits right under the fist. This reads as a person carrying a can by its bail handle and is not a fault.",
+    "fix": "None needed. Optionally bend the elbow slightly for more natural weight."
+   },
+   {
+    "severity": "note",
+    "time": "2.9 s",
+    "what": "For a moment the lamp base overhangs the left corner of the second box as she carries it in. It is still moving and then settles fully on the box top by 3.1 s.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 7,
+ "history": []
+}

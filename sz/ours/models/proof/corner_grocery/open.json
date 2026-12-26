@@ -1,0 +1,584 @@
+{
+ "id": "corner_grocery",
+ "module_sha": "41e3da55b3bc513d",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [
+  {
+   "name": "awning arms",
+   "part": "awning arms",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "A-board rear leaf",
+   "part": "A-board rear leaf",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     19
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stock room door",
+   "part": "stock room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "refrigerator door 1",
+   "part": "refrigerator door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "refrigerator door 2",
+   "part": "refrigerator door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "refrigerator door 3",
+   "part": "refrigerator door 3",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rolling ladder",
+   "part": "rolling ladder",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     2.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hand truck wheels",
+   "part": "hand truck wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "10 openings: awning arms, front door, rear door, A-board rear leaf, stock room door, refrigerator door 1, refrigerator door 2, refrigerator door 3, rolling ladder, hand truck wheels"
+  },
+  {
+   "opening": "awning arms",
+   "rule": "part",
+   "ok": true,
+   "detail": "'awning arms' is a group of its own"
+  },
+  {
+   "opening": "awning arms",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 65.1 cm from the part's middle (half its size 67.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "awning arms",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 72\u00b0 (60 at least)"
+  },
+  {
+   "opening": "awning arms",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 72.0\u00b0, the real part 72.0\u00b0 (source A)"
+  },
+  {
+   "opening": "awning arms",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "163 points move clear of every fixed part"
+  },
+  {
+   "opening": "front door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front door' is a group of its own"
+  },
+  {
+   "opening": "front door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.7 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (60 at least)"
+  },
+  {
+   "opening": "front door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "front door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 276 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "front door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 78 % of the rays land on 8 inside parts (linoleum floor, service counter front, service counter, wall shelves, partition, tin ceiling, stock room door, gondola), 55 depths"
+  },
+  {
+   "opening": "front door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "front door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "398 points move clear of every fixed part"
+  },
+  {
+   "opening": "rear door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear door' is a group of its own"
+  },
+  {
+   "opening": "rear door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rear door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (60 at least)"
+  },
+  {
+   "opening": "rear door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rear door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "rear door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 3 inside parts (stock room floor, stock room frame, partition), 30 depths"
+  },
+  {
+   "opening": "rear door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "rear door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "395 points move clear of every fixed part"
+  },
+  {
+   "opening": "A-board rear leaf",
+   "rule": "part",
+   "ok": true,
+   "detail": "'A-board rear leaf' is a group of its own"
+  },
+  {
+   "opening": "A-board rear leaf",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 57.3 cm from the part's middle (half its size 55.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "A-board rear leaf",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 19\u00b0 (15 at least)"
+  },
+  {
+   "opening": "A-board rear leaf",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 19.0\u00b0, the real part 19.0\u00b0 (source A)"
+  },
+  {
+   "opening": "A-board rear leaf",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "544 points move clear of every fixed part"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'stock room door' is a group of its own"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.5 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (60 at least)"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 95.0\u00b0, the real part 95.0\u00b0 (source A)"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 87 % of the rays land on 3 inside parts (stock room floor, plaster walls, stock room boarding), 20 depths"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "stock room door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "392 points move clear of every fixed part"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'refrigerator door 1' is a group of its own"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (60 at least)"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 95.0\u00b0, the real part 95.0\u00b0 (source A)"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 82 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, refrigerator shelves, drip tray, cooling unit), 7 depths"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "refrigerator door 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "369 points move clear of every fixed part"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'refrigerator door 2' is a group of its own"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (60 at least)"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 95.0\u00b0, the real part 95.0\u00b0 (source A)"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 82 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, drip tray, cooling unit, refrigerator shelves), 7 depths"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "refrigerator door 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "369 points move clear of every fixed part"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'refrigerator door 3' is a group of its own"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (60 at least)"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 95.0\u00b0, the real part 95.0\u00b0 (source A)"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 82 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, drip tray, cooling unit, refrigerator shelves), 7 depths"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "refrigerator door 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "369 points move clear of every fixed part"
+  },
+  {
+   "opening": "rolling ladder",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rolling ladder' is a group of its own"
+  },
+  {
+   "opening": "rolling ladder",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "rolling ladder",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 2500.0 mm"
+  },
+  {
+   "opening": "rolling ladder",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 250.0 cm, the real part 250.0 cm (source A)"
+  },
+  {
+   "opening": "rolling ladder",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "520 points move clear of every fixed part"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand truck wheels' is a group of its own"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 10.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "371 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "2 rooms: sales floor, stock room"
+  },
+  {
+   "opening": "sales floor",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 11 named things seen (6 at least)"
+  },
+  {
+   "opening": "stock room",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 9 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 8 fixed, 5 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

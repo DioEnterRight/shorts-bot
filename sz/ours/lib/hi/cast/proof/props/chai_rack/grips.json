@@ -1,0 +1,54 @@
+{
+ "who": "kurta",
+ "prop": "chai_rack",
+ "prop_module": "sz/ours/cast/in_props.js",
+ "prop_sha": "b28d8618f769144a",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "chai rack",
+   "moment": "take",
+   "hands": "kurta R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g01_t1.60.jpg",
+   "t": 1.6,
+   "prop": "chai rack",
+   "moment": "carry",
+   "hands": "kurta R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g02_t2.00.jpg",
+   "t": 2.0,
+   "prop": "chai rack",
+   "moment": "set down",
+   "hands": "kurta R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g03_t2.80.jpg",
+   "t": 2.8,
+   "prop": "chai rack",
+   "moment": "set down",
+   "hands": "kurta R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "chai rack",
+   "moment": "set down",
+   "hands": "kurta R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g05_t3.90.jpg",
+   "t": 3.9,
+   "prop": "chai rack",
+   "moment": "let go",
+   "hands": "kurta R"
+  }
+ ]
+}

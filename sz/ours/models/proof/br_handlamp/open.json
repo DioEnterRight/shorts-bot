@@ -1,0 +1,291 @@
+{
+ "id": "br_handlamp",
+ "module_sha": "1f443f825373f1fa",
+ "tool_sha": "59e4d0c195b646e6",
+ "ok": true,
+ "opens": [
+  {
+   "name": "back door",
+   "part": "hand lamp door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     111.7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "filler cap",
+   "part": "filler cap",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     111.7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wick winder",
+   "part": "wick winder",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "aspect knob",
+   "part": "aspect knob",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "shade",
+   "part": "hand lamp shade",
+   "kind": "turn",
+   "motion": "rotate",
+   "limits": {
+    "deg": [
+     0,
+     180
+    ]
+   },
+   "source": "S"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "5 openings: back door, filler cap, wick winder, aspect knob, shade"
+  },
+  {
+   "opening": "back door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand lamp door' is a group of its own"
+  },
+  {
+   "opening": "back door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.3 cm from the part's edge (1.2 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "back door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (90 at least)"
+  },
+  {
+   "opening": "back door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 111.7\u00b0, the real part 111.7\u00b0 (source A)"
+  },
+  {
+   "opening": "back door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "back door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 86 % of the rays land on 6 inside parts (filler cap, hand lamp shade, oil reservoir, wick tube, wick winder, wick), 8 depths"
+  },
+  {
+   "opening": "back door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "back door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "637 points move clear of every fixed part"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "part",
+   "ok": true,
+   "detail": "'filler cap' is a group of its own"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.1 cm from the part's edge (0.2 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 112\u00b0 (90 at least)"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 111.7\u00b0, the real part 111.7\u00b0 (source A)"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 2 inside parts (lamp oil, filler neck), 2 depths"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "filler cap",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "212 points move clear of every fixed part"
+  },
+  {
+   "opening": "wick winder",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wick winder' is a group of its own"
+  },
+  {
+   "opening": "wick winder",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 0.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wick winder",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (180 at least)"
+  },
+  {
+   "opening": "wick winder",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 270.0\u00b0, the real part 270.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wick winder",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "431 points move clear of every fixed part"
+  },
+  {
+   "opening": "aspect knob",
+   "rule": "part",
+   "ok": true,
+   "detail": "'aspect knob' is a group of its own"
+  },
+  {
+   "opening": "aspect knob",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.1 cm from the part's middle (half its size 0.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "aspect knob",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 180\u00b0 (90 at least)"
+  },
+  {
+   "opening": "aspect knob",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 180.0\u00b0, the real part 180.0\u00b0 (source A)"
+  },
+  {
+   "opening": "aspect knob",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "304 points move clear of every fixed part"
+  },
+  {
+   "opening": "shade",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand lamp shade' is a group of its own"
+  },
+  {
+   "opening": "shade",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 5.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "shade",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 180\u00b0 (90 at least)"
+  },
+  {
+   "opening": "shade",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rotate: moves 180.0\u00b0, the real part 180.0\u00b0 (source S)"
+  },
+  {
+   "opening": "shade",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1291 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: drum"
+  },
+  {
+   "opening": "drum",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 11 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 3 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

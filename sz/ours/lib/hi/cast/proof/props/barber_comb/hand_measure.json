@@ -1,0 +1,102 @@
+{
+ "who": "barber",
+ "prop": "barber_comb",
+ "sha": "098bb5db02e3fc4e",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=barber&prop=barber_comb",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "barber",
+   "hand": "R",
+   "part": "barber comb handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 7.3,
+   "body_mm": null,
+   "thick_mm": 69.8,
+   "wrap_deg": 288,
+   "axis_deg": 13.4,
+   "wrist_deg": 7.8,
+   "along": 0.5,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.282,
+    0.603
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "barber",
+   "hand": "R",
+   "part": "barber comb handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 6.9,
+   "body_mm": null,
+   "thick_mm": 62.3,
+   "wrap_deg": 323,
+   "axis_deg": 16.8,
+   "wrist_deg": 29.2,
+   "along": 0.51,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.401,
+    0.587
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "barber",
+   "hand": "R",
+   "part": "barber comb handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 7,
+   "body_mm": null,
+   "thick_mm": 62.1,
+   "wrap_deg": 323.8,
+   "axis_deg": 10.8,
+   "wrist_deg": 29.2,
+   "along": 0.5,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.731,
+    0.584
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "barber",
+   "hand": "R",
+   "part": "barber comb handle",
+   "kind": "fist",
+   "hold": "shaft",
+   "gap_mm": 7.1,
+   "body_mm": null,
+   "thick_mm": 62.2,
+   "wrap_deg": 323.3,
+   "axis_deg": 13.4,
+   "wrist_deg": 24.6,
+   "along": 0.5,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.591
+   ]
+  }
+ ],
+ "missing": []
+}

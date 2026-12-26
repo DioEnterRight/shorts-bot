@@ -1,0 +1,102 @@
+{
+ "who": "collegian",
+ "prop": "key_ring",
+ "sha": "8384808a241a628d",
+ "times": [
+  1.1,
+  2.1,
+  3.1,
+  3.7
+ ],
+ "page": "episodes/ex-cast-grip",
+ "q": "s=.25&who=collegian&prop=key_ring",
+ "part": "handle",
+ "plant": null,
+ "grips": [
+  {
+   "t": 1.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "key ring handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.7,
+   "body_mm": 63.1,
+   "thick_mm": 42.9,
+   "wrap_deg": 360,
+   "axis_deg": 13.6,
+   "wrist_deg": 7.8,
+   "along": 0.15,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.282,
+    0.583
+   ]
+  },
+  {
+   "t": 2.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "key ring handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.3,
+   "body_mm": 62.1,
+   "thick_mm": 42.9,
+   "wrap_deg": 360,
+   "axis_deg": 18,
+   "wrist_deg": 29.3,
+   "along": 0.15,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.399,
+    0.567
+   ]
+  },
+  {
+   "t": 3.1,
+   "who": "collegian",
+   "hand": "R",
+   "part": "key ring handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.3,
+   "body_mm": 63.6,
+   "thick_mm": 42.9,
+   "wrap_deg": 360,
+   "axis_deg": 10.7,
+   "wrist_deg": 29.3,
+   "along": 0.15,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.731,
+    0.563
+   ]
+  },
+  {
+   "t": 3.7,
+   "who": "collegian",
+   "hand": "R",
+   "part": "key ring handle",
+   "kind": "fist",
+   "hold": "bail",
+   "gap_mm": 5.4,
+   "body_mm": 63.4,
+   "thick_mm": 42.9,
+   "wrap_deg": 360,
+   "axis_deg": 13.6,
+   "wrist_deg": 24.7,
+   "along": 0.15,
+   "poke": 0,
+   "sides": 2,
+   "px": [
+    0.736,
+    0.57
+   ]
+  }
+ ],
+ "missing": []
+}

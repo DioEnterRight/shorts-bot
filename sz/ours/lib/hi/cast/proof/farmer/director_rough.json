@@ -1,0 +1,59 @@
+{
+ "id": "farmer",
+ "stage": "rough",
+ "round": 3,
+ "sha": "b6e989595f8fcab5",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "94a980ca5c79d827",
+  "sight": "2453",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, he belongs to the pack cast. The head is a round circle with the same heavy ink outline, the same half-lidded flat face and the same small mouth. The body is the same rounded capsule, the limbs are thin sticks, and the hands and boots are drawn mitten and boot shapes with the same outline weight. Three small differences are deliberate and fit the facts: the limbs are skin-brown instead of the pack's black, the head has a soft gradient with stubble dots, and the hat is more finely woven than the pack's beanie. None of the three reads as a different cast.",
+   "2": "Yes, from all three angles. The wide bamboo hat is the strongest trait and reads at once. Front: white vest, red check gamcha at the waist with its hanging knotted tail, cream dhoti with front pleat lines and a green border, tan shoes, stubble. Side and 3/4: the face with its black hair edge, and the gamcha band still reads. Back: black hair with texture marks under the hat, the ear, the plain cream dhoti with its green hem, and the gamcha band. The shoes read as short ankle boots, not slip-ons. That is the pack's shoe shape, so it is a note only.",
+   "3": "Nothing floats or tears. The hat sits on the head in every view and in the laugh face, and the hair stays under the brim. The gamcha tail shows only from the front, which is correct for a tail on one hip. Small things only. In some walk frames and the 3/4 view, the far arm's root shows as a small brown nub above the vest shoulder line. That is minor at phone size and not blocking. In the first walk frame the far fist peeks out dark at the dhoti hem.",
+   "4": "Yes. He is an ordinary working farmer of today in a hat, vest, dhoti and gamcha. The face is calm and a little tired, not caricatured. There is no lettering, no brand, no emblem and no deity look.",
+   "5": "Walk frames 1-8: the feet are planted on the ground shadow and the stride alternates. The legs cross and bend forward at the knee in the contact and passing frames. The vest, dhoti, gamcha band and hat stay on the body in all eight, with no tearing or drifting. The hands swing in front of and behind the dhoti without clipping its outline. The only blemish is the small shoulder nub on a few frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk frames 5 and 8, 3/4 view",
+    "what": "The far arm's root pokes slightly above the vest shoulder outline as a small brown nub.",
+    "fix": "Optional: start the far arm a few pixels lower, inside the vest outline."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The shoes are ankle-high boots, where the facts say slip-on shoes. Limbs are skin-brown where the pack's are black, which suits the bare-arms fact.",
+    "fix": "No change needed. The shoe shape matches the pack's."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "02929be1f93a611c",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "2a6124fcca302102",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

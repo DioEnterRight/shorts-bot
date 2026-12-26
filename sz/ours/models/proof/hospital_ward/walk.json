@@ -1,0 +1,261 @@
+{
+ "id": "hospital_ward",
+ "module_sha": "87573b51b28096a9",
+ "tool_sha": "8268bd6570849563",
+ "ok": true,
+ "seconds": 15.2,
+ "worked": "9 of 9",
+ "starts": {
+  "window 1 leaf left": 1,
+  "window 1 leaf right": 2,
+  "window 2 leaf left": 3.3,
+  "window 2 leaf right": 4.2,
+  "ward door far leaf": 6.6,
+  "ward door near leaf": 7.8,
+  "switch 1": 10.9,
+  "switch 2": 11.8,
+  "switch 3": 12.7
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "15.2 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "ward",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "15.4 s inside, 15 of 16 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 10395 rays meet the back of a face"
+  },
+  {
+   "what": "window 1 leaf left",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1,
+    1.9
+   ],
+   "box": [
+    [
+     -0.25,
+     -0.194,
+     -0.004,
+     0.315
+    ],
+    [
+     -0.438,
+     -0.236,
+     -0.195,
+     0.353
+    ]
+   ]
+  },
+  {
+   "what": "window 1 leaf right",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2,
+    2.9
+   ],
+   "box": [
+    [
+     0.009,
+     -0.279,
+     0.352,
+     0.375
+    ],
+    [
+     -0.987,
+     -0.298,
+     -0.869,
+     0.422
+    ]
+   ]
+  },
+  {
+   "what": "window 2 leaf left",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.3,
+    4.2
+   ],
+   "box": [
+    [
+     -0.444,
+     -0.315,
+     0.012,
+     0.421
+    ],
+    [
+     -0.57,
+     -0.368,
+     -0.503,
+     0.476
+    ]
+   ]
+  },
+  {
+   "what": "window 2 leaf right",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.2,
+    5.1
+   ],
+   "box": [
+    [
+     0.022,
+     -0.319,
+     0.463,
+     0.409
+    ],
+    [
+     0.538,
+     -0.347,
+     0.683,
+     0.467
+    ]
+   ]
+  },
+  {
+   "what": "ward door far leaf",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.6,
+    7.5
+   ],
+   "box": [
+    [
+     -0.902,
+     -0.604,
+     -0.273,
+     0.435
+    ],
+    [
+     -1,
+     -0.578,
+     -0.946,
+     0.31
+    ]
+   ]
+  },
+  {
+   "what": "ward door near leaf",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.8,
+    8.7
+   ],
+   "box": [
+    [
+     -0.371,
+     -0.535,
+     0.208,
+     0.447
+    ],
+    [
+     0.51,
+     -0.728,
+     0.635,
+     0.529
+    ]
+   ]
+  },
+  {
+   "what": "switch 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.9,
+    11.8
+   ],
+   "box": [
+    [
+     0.25,
+     -0.031,
+     0.273,
+     -0.007
+    ],
+    [
+     -0.079,
+     -0.029,
+     -0.052,
+     -0.002
+    ]
+   ]
+  },
+  {
+   "what": "switch 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.8,
+    12.7
+   ],
+   "box": [
+    [
+     -0.04,
+     -0.021,
+     -0.013,
+     0.006
+    ],
+    [
+     -0.234,
+     -0.006,
+     -0.206,
+     0.021
+    ]
+   ]
+  },
+  {
+   "what": "switch 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.7,
+    13.6
+   ],
+   "box": [
+    [
+     -0.093,
+     0.001,
+     -0.067,
+     0.026
+    ],
+    [
+     0.625,
+     -0.005,
+     0.649,
+     0.017
+    ]
+   ]
+  }
+ ]
+}

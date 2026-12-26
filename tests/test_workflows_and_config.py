@@ -1,3 +1,4 @@
+import json
 import pathlib
 
 import yaml
@@ -23,7 +24,7 @@ def test_workflows_parse_and_queue_apart():
         groups[f.name] = wf["concurrency"]["group"]
         assert wf["concurrency"]["cancel-in-progress"] is False, f
     # a long Make never blocks (or cancels) a Post; both save data/ through the JSON merge driver
-    assert groups["make-video.yml"] == "shorts-make" and groups["post-video.yml"] == "shorts-post"
+    assert groups["make-video.yml"] == "${{ inputs.story && 'story-film' || 'shorts-make' }}" and groups["post-video.yml"] == "shorts-post"
 
 
 def test_state_push_failures_are_not_swallowed():
@@ -139,3 +140,13 @@ def test_post_can_be_started_like_the_timer():
     assert "!inputs.scheduled && '--now'" in post
     chain = next(s for s in steps(load("make-video.yml")) if s.get("name") == "Chain the next Make while uploads still need videos")["run"]
     assert "gh workflow run post-video.yml" in chain and "-f scheduled=true" in chain
+
+
+def test_a_story_film_can_only_read_and_never_queues_or_posts():
+    wf = load("make-video.yml")
+    job = wf["jobs"]["story_film"]
+    assert wf[True]["workflow_dispatch"]["inputs"]["story"]["default"] == ""      # off unless somebody names a story
+    assert job["permissions"] == {"contents": "read"} and "inputs.story != ''" in job["if"]
+    text = json.dumps(job)
+    assert "--test" in text and not any(x in text for x in ("--release", "gh release", "save_state", "IG_", "YT_", "GH_TOKEN"))
+    assert "inputs.story == ''" in wf["jobs"]["gate"]["if"] and wf["jobs"]["make"]["needs"] == "gate"      # the daily video stays out of such a run

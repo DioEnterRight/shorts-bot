@@ -1,0 +1,99 @@
+{
+ "id": "kurta",
+ "stage": "mid",
+ "round": 7,
+ "sha": "4b34a274b686e78d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0dfc8086ec122663",
+  "sight": "5799",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face reads (almond skin, side-parted black hair, heavy-lidded eyes, blush). The maroon bandhgala waistcoat with buttons and the white handkerchief shows on the front view in the last strip frame. The mustard kurta with its side slit and hem stays clear against the cream and teal tiles. The wine churidar legs and tan shoes show against the floor. Nothing is lost against the background. The back view is a plain black hair mass, which is correct.",
+   "2": "Yes. The strip shows the take with the right hand at about 1.1 s, a carry at about 1.6 s with the tiffin hanging from the handle, and the set-down on the box at about 2.0 to 3.8 s. The let-go at 3.9 s leaves the tiffin standing on the box and the hand free. The tiffin does not slide or pop, and it clears the body and the legs. Between the feet during the walk it passes in front of the legs without cutting through them.",
+   "3": "Yes. The kurta hem and slit, the waistcoat and the hair stay attached throughout the walk and the set-down. There is no loose cloth, and there is no headwear in the design."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The mitten fist sits on the apex of the tiffin's wire handle in every crop. It touches the handle with no gap and no clipping, and it is the same spot in every crop, so there is no jump.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "2.8 s",
+    "what": "The tiffin lid catches a bright highlight. This is a lighting effect only and not a fault.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Kurta hem",
+    "Add the white handkerchief",
+    "Waistcoat details: buttons, collar, welt pocket",
+    "Let-go hand pose",
+    "At the let-go the hand opens into a V, like a peace sign, with two fingers spread, and floats above the handle. A viewer reads this as an odd gesture.",
+    "The kurta reads wrong. The facts say a mustard kurta to the knee with an ivory embroidered hem and side slits, worn under the waistcoat. Here the mustard shows only as a short band below the maroon, w",
+    "The waistcoat has no buttons and no welt pocket, and it reads as a plain maroon block. The facts say 'buttoned maroon bandhgala waistcoat with a welt pocket'.",
+    "The white folded handkerchief is missing. The facts call it the one strong trait of this character. The maroon waistcoat chest shows nothing in its place."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "8be887a6e7bd7168",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "20231b4dc677f4bb",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 6,
+   "sha": "4b34a274b686e78d",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp vanishes after the release",
+    "The handlamp disappears from the box after the let go (g05 at 3.9 s shows it standing on the box). It is missing for two strip frames while the hand is free, then it is back in the last frame. A viewe"
+   ]
+  }
+ ]
+}

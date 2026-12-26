@@ -1,0 +1,715 @@
+{
+ "step": "cues",
+ "about": "The sound cue plan: the cue families that give the film its own sound, cues per second, the beat that goes nearly silent.",
+ "options": {
+  "paper_and_stamps": {
+   "what": "The film sounds like a desk: paper slides, a heavy stamp on the big moments, a scratching pen",
+   "how": "Every letter, note, ticket or page gets paper; each decision gets a stamp with a low thump under it; signing and planning get pen writing. Put amb_room or the street under each place, a new recording per place. At the twist go nearly silent: room only, then one stamp. Never pop, ding or zap, and no whoosh on every cut.",
+   "not": "Paper rustle under every line, also where no paper is seen",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags paper, stamp, writing",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "serious",
+    "curious"
+   ],
+   "p": {
+    "signature": [
+     "paper",
+     "stamp",
+     "writing"
+    ],
+    "density": [
+     1.0,
+     1.3
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "'newspapers said': paper flap. 'forger print... stamp': two stamps plus thump. 'swore them all': pen scratch. Twist 'he waited for the police': room tone only. 'same letter paper': paper slide, then one stamp on 'five more dealers'.",
+      "bad": "Whoosh, pop, ding on every cut.",
+      "why": "The fraud is made of paper, so paper is what we hear."
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "'rented an office': pen on a lease, paper. 'camera in a pen': tiny click of the pen. 'torn vault envelopes, and the receipt': paper tear, then receipt crackle. Twist 'he called the police': silent room, then a stamp.",
+      "bad": "Laser zaps for the sensors.",
+      "why": "The clue is paper, and the ear learns that before the eye."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "'sarkari mohar wale nakli kaagaz': kaagaz, do baar mohar, neeche bhaari thump. 'sabse kaha chup': pen ki kharar. Twist 'police ka intezaar': sirf kamra. 'wahi nakli kaagaz': kaagaz khisakta, phir ek mohar.",
+      "bad": "Har cut par whoosh aur 'ding'.",
+      "why": "Thagi kaagaz se hui, to kaagaz hi sunai de."
+     },
+     {
+      "src": "examples/hi.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "'chhoti laal kitaab chhapi': mohar jaisa chhapne ka thap, panne. 'pate the': panna palta. 'laal kitaab par daam': ek bhaari mohar. Twist 'wahin ruk gaya': sannata, dukaan ki halki awaaz.",
+      "bad": "Har shabd par 'pop'.",
+      "why": "Kitaab ka wazan kaan tak pahunchta hai."
+     }
+    ]
+   }
+  },
+  "coins_and_till": {
+   "what": "Money you can hear: coins, a shop till, and pockets and coats moving",
+   "how": "A price or payment gets coins; a sale or shop gets the till; people handing over or hiding things get cloth. Use amb_market or amb_street under shops, amb_room indoors, one recording per place. At the twist stop all coins and leave the room alone. Never a slot-machine jingle, pop or ding, and never the same coin file twice.",
+   "not": "Coins raining on every number, like a casino advert",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags coins, till, cloth",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "sly",
+    "playful"
+   ],
+   "p": {
+    "signature": [
+     "coins",
+     "till",
+     "cloth"
+    ],
+    "density": [
+     1.2,
+     1.5
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "'twenty five cents': two coins. 'cleared out every shelf': till rings, cups knock, coat rustle. 'three thousand dollars': coins and till. Twist 'never peel... in time': market hum drops, nothing else.",
+      "bad": "Cash-register ka-ching on every sentence.",
+      "why": "Small coins make the cheap cup feel cheap."
+     },
+     {
+      "src": "examples/en.json salted-diamonds (story lines); sound sheet invented (form only)",
+      "good": "'leather bag': cloth and a heavy bag thud. 'rough diamond rolled out': one tiny click in a palm. 'half a million dollars': a long pour of coins. Twist 'gems lay only where the ground was scratched': wind only.",
+      "bad": "Magic sparkle sound for each diamond.",
+      "why": "Money sounds real, so losing it feels real."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "'sabse sasti cheez': do chhote sikke. 'har shelf khaali': till ki ghanti, cup takraate, kapde ki sarsarahat. 'tax mein chhoot': sikke aur till. Twist 'label nahi utaar sakta': sirf dukaan ki dheemi awaaz.",
+      "bad": "Har line par casino jaisi jhankaar.",
+      "why": "Sasta cup, halke sikke; kaan hisaab samajhta hai."
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "'paint ka paisa nahi': khaali jeb, kapda, ek sikka girta. 'poore tower ke paise, rishwat bhi': sikke, phir lifafe ki sarsar. Twist 'police ka intezaar': sirf kamra, ek bhi sikka nahi.",
+      "bad": "Jackpot wali siren.",
+      "why": "Paisa sunai de, aur uska rukna bhi."
+     }
+    ]
+   }
+  },
+  "keys_and_doors": {
+   "what": "Locks click, doors answer and metal gives small warnings: the sound of getting in",
+   "how": "Every lock gets a lock sound, every entrance or exit a door, tools and boxes get metal; add a soft thump under the first door. Use amb_room inside and amb_night or amb_street outside. During the twist go nearly silent, then one far door. Never a cartoon creak on each step, never UI clicks, pops or dings.",
+   "not": "A creaking door for every change of shot",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags lock, door, metal",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "trick",
+    "loophole"
+   ],
+   "moods": [
+    "tense",
+    "sly"
+   ],
+   "p": {
+    "signature": [
+     "lock",
+     "door",
+     "metal"
+    ],
+    "density": [
+     1.1,
+     1.4
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'walked out': heavy door shuts plus thump. 'knew every door': key ring, lock turn. 'four iron pegs': four metal clinks. 'locked door for him': lock, door. Twist 'printed her face': silence, then one distant door.",
+      "bad": "Horror-film creaks and a scream.",
+      "why": "The handyman's knowledge is heard as easy clicks."
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "'ten layers of locks': three fast lock clunks. 'On the night': soft door. 'more than a hundred steel boxes': metal pries in a row, no file twice. Twist 'hated litter': night air only, then a door.",
+      "bad": "One loud explosion to open the vault.",
+      "why": "Ten layers feel like work because each click is small."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'coat ke neeche... nikal gaya': bhaari darwaza, neeche thump. 'har darwaza jaanta tha': chaabi, taala. 'chaar lohe ki khoontiyon': chaar halki dhaatu ki khanak. Twist 'kuch ajeeb': sannata, phir door ek darwaza.",
+      "bad": "Har shot par charr-charr darwaza.",
+      "why": "Aasaani se khulte taale uski jaankari batate hain."
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "'bade hotel mein bulaye': darwaza, taala band. 'suitcase lekar train mein': suitcase ke do dhaatu khatke. 'vah lauta': wahi darwaza. Twist 'police ka intezaar': lagbhag chup.",
+      "bad": "Jail ka gate aur cheekh.",
+      "why": "Darwaze band hote hain to raaz mehsoos hota hai."
+     }
+    ]
+   }
+  },
+  "rope_and_sacks": {
+   "what": "Heavy, hand-made sounds: rope creaks, sacks and boxes land, cloth drags",
+   "how": "Carried or dropped things get a thump with their weight; tying, pulling or hanging gets rope; clothes, bags and covers get cloth. Ambience: amb_birds or amb_wind outdoors, amb_room indoors, changed at every new place. Make the setup nearly silent so the first big thud hits, and keep the twist hole. Never electronic beeps, pops or dings.",
+   "not": "The same dull thud on everything, big or small",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags rope, thump, cloth",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "hopeful",
+    "curious"
+   ],
+   "p": {
+    "signature": [
+     "rope",
+     "thump",
+     "cloth"
+    ],
+    "density": [
+     1.1,
+     1.4
+    ],
+    "quiet": "setup"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "'soldiers around them': boots thud. Setup: wind only. 'guards': cloth of uniforms. 'climbed the fence': rope creak and two thumps. 'stole as many as they could': sack drag, thud. 'planted': soft earth thump.",
+      "bad": "Drum rolls and a triumph fanfare.",
+      "why": "You can feel the weight of stolen potatoes."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (story lines); sound sheet invented (form only)",
+      "good": "'picked up a tank': cloth stretch, soft thump. Setup: wind only. 'came out of a bag': heavy bag drop, rope pulls. 'filled it': cloth swelling. 'had a leak': long cloth slide and a flop.",
+      "bad": "A real tank engine and cannon.",
+      "why": "Rubber and rope give away the trick to the ear."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "'sipahi lagakar': joote ki thap. Shuruaat mein sirf hawa. 'baad kood gaye': rassi ki charmar, do dhap. 'aalu chura le gaye': bora ghisatta, girta. 'bagh mein boye': narm mitti ki thap.",
+      "bad": "Nagade aur jeet ka bigul.",
+      "why": "Bore ka wazan sunai deta hai."
+     },
+     {
+      "src": "examples/hi.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "'barah hazaar cup': dibbon ki dhap. Shuruaat: dukaan ki halki awaaz. 'garage bhar gaya': ek ke upar ek dabbe, rassi kasti. 'daan kar di': dabbe utaarne ki thap, kapde ki sarsar.",
+      "bad": "Har dabbe par cartoon 'boing'.",
+      "why": "Dheron cup ka bojh mehsoos hota hai."
+     }
+    ]
+   }
+  },
+  "breath_and_footsteps": {
+   "what": "The people carry the sound: single footsteps, a sigh, a gasp, a grunt of effort",
+   "how": "Each person action gets a small body sound: a step when someone moves, a grunt when they lift, a sigh when they fail, a gasp when they see. Put quiet ambience under each place so breaths are heard. Make the payoff nearly silent: one sigh or one step before the last words. Never a gasp on every line, never laugh tracks, pops or dings.",
+   "not": "Constant panting and gasping that sounds comic or ill",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags steps_one, sigh, gasp, grunt",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "tense",
+    "curious"
+   ],
+   "p": {
+    "signature": [
+     "steps_one",
+     "sigh",
+     "gasp",
+     "grunt"
+    ],
+    "density": [
+     1.2,
+     1.5
+    ],
+    "quiet": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "'walk with a dog': two steps. 'covered from nose to tail': a tired sigh. 'pulled off a single burr': small grunt. 'under his microscope': quiet gasp. 'failed for years': sigh. Payoff: silence, then one soft step.",
+      "bad": "A boing for each burr.",
+      "why": "The inventor feels like a person, not a diagram."
+     },
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "'read the rules': in-breath. 'standing at two machines': shifting feet, grunt. 'ten hours a day': sigh. 'the investigators came': two steps. 'opened his barn': gasp. Payoff: room only, one step.",
+      "bad": "Crowd cheering at every win.",
+      "why": "Nine years of work is heard as tired bodies."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "'kutte ki sair': do kadam. 'kaanton se bhare': thaki aah. 'ek kaanta nikala': halki 'hunh'. 'microscope mein': dheemi chaunk. 'saalon tak haarta': lambi saans. Ant: sannata, ek kadam.",
+      "bad": "Har kaante par 'boing'.",
+      "why": "Aadmi ki thakan aur hairaani sunai deti hai."
+     },
+     {
+      "src": "examples/hi.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'chhoti kothri mein chhipa': ruki saans. 'tasveer utaari': zor ki 'hunh'. 'kisi ne dhyaan nahi diya': kadam paas se guzarte. 'khoontiyan dekhne': chaunk. Ant: sirf ek aah.",
+      "bad": "Peeche se hansi ka track.",
+      "why": "Saans rukti hai to darr mehsoos hota hai."
+     }
+    ]
+   }
+  },
+  "crowd_voices": {
+   "what": "A crowd reacts to the story: murmurs, a gasp, a cheer and a laugh at the right beats",
+   "how": "Under public places run murmur with amb_street or amb_market; a surprise gets one gasp, a win one cheer, a foolish moment one laugh. Keep every reaction short and far behind the voice. At the twist cut the whole crowd to near silence. Never use a laugh under a sad line, never a sitcom laugh track, pop or ding.",
+   "not": "A crowd cheering over the narrator's words",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags murmur, gasp, cheer, laugh",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "funny",
+    "grand",
+    "playful"
+   ],
+   "p": {
+    "signature": [
+     "murmur",
+     "gasp",
+     "cheer",
+     "laugh"
+    ],
+    "density": [
+     1.0,
+     1.3
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "Gallery murmur. 'empty wall': one gasp. 'every newspaper on Earth': far street voices rise. 'queued at the Louvre': long murmur. Twist line 'strange': all gone for a breath. Last line: one soft gasp.",
+      "bad": "Cheering when he steals the painting.",
+      "why": "The crowd is the twist, so we hear it arrive."
+     },
+     {
+      "src": "examples/en.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "'food for pigs': short laugh. 'villagers stood at the fence': low murmur. 'court went mad': one bright cheer. Twist 'guards... went home': crowd stops dead. 'You can let them steal one': one warm laugh.",
+      "bad": "Laugh track after every sentence.",
+      "why": "The village changes its mind out loud."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "'aalu to suar khaate': chhoti hansi. 'kaun sa khazana': khusar-phusar. 'raani ne phool lagaye': ek 'waah'. Twist 'ghar chale jaate': bheed ekdum chup. 'sabko meetha': ek garm hansi.",
+      "bad": "Har line par taaliyan.",
+      "why": "Gaon wale khud sunai dete hain."
+     },
+     {
+      "src": "examples/hi.json red-guide (story lines); sound sheet invented (form only)",
+      "good": "'sabse badi judge': halka 'arre'. 'log khaane nikle': sadak ki bheed. 'bees saal muft': khush awaazein. Twist 'wahin ruk gaya': chup. 'restaurant band': ek dheemi chaunk.",
+      "bad": "Udaas line par hansi.",
+      "why": "Bheed sahi jagah bolti hai, warna chup."
+     }
+    ]
+   }
+  },
+  "workshop_iron": {
+   "what": "A working workshop: machines hum, hammers strike and metal rings",
+   "how": "Building, printing or fixing gets machine; each hard step gets one hammer blow with a thump; tools touching get metal. Use amb_factory or amb_room, a new recording when the place changes. At the twist stop every machine at once: that stop is the sound. Never phaser or digital sounds, never a machine louder than the voice.",
+   "not": "One machine loop under the whole film",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags machine, hammer, metal",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "invention",
+    "business",
+    "loophole",
+    "trick",
+    "heist"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "serious"
+   ],
+   "p": {
+    "signature": [
+     "machine",
+     "hammer",
+     "metal"
+    ],
+    "density": [
+     1.3,
+     1.7
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook (story lines); sound sheet invented (form only)",
+      "good": "'gave him a small loom': loom clack. 'failed for years': machine starts, stops, hammer. 'cut the loops at just the right angle': metal snip, clean machine run. Twist 'found it ugly': all stops.",
+      "bad": "Sci-fi power-up sounds.",
+      "why": "Years of failing are heard as stop and start."
+     },
+     {
+      "src": "examples/en.json sticky-note (story lines); sound sheet invented (form only)",
+      "good": "'strongest glue in the world': lab machine whirr. 'made the weakest': machine winds down. 'brushed it': soft metal tap on glass bench. 'on every desk': press running. Twist 'could not sell it': dead stop.",
+      "bad": "Cartoon squelch for the glue.",
+      "why": "The lab and the factory are two different rooms to the ear."
+     }
+    ]
+   }
+  },
+  "clock_and_bell": {
+   "what": "Time passing: a clock ticks, a bell marks each turn, a pen keeps the record",
+   "how": "Days, hours and waiting get the clock; each new step of the story gets one bell; records and sums get pen writing. Keep amb_room or amb_night low so the tick is clear. Make the payoff nearly silent: the clock stops just before the last sentence. Never an alarm-clock ring, never ding, pop or notification sounds.",
+   "not": "A tick that runs all the way and hides the other sounds",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags clock, bell, writing",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "tense",
+    "calm",
+    "curious"
+   ],
+   "p": {
+    "signature": [
+     "clock",
+     "bell",
+     "writing"
+    ],
+    "density": [
+     1.0,
+     1.2
+    ],
+    "quiet": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'On Sunday night': slow tick. 'waited for Monday': ticks, one church bell far off. 'At dawn': bell. 'Police searched for two years': tick, pen on a file. Payoff: the tick stops, then the line alone.",
+      "bad": "A loud countdown beep.",
+      "why": "Waiting all night becomes something you hear."
+     },
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "'rules of a lottery': pen. 'ten hours a day': tick. 'For nine years': one bell per turn, tick. 'prove every single dollar': pen scratching sums. Payoff: clock stops before 'school maths'.",
+      "bad": "Game-show buzzer on each draw.",
+      "why": "Nine long years need a clock, not a jingle."
+     }
+    ]
+   }
+  },
+  "counting_machines": {
+   "what": "Fast machines and tills clatter like sums being counted",
+   "how": "Each purchase or ticket gets the till; printers and engines get machine; deadlines get short clock ticks; put cues close together in the rise. Use amb_market in shops and amb_room at home. At the twist all counting stops and only the room stays. Never a slot-machine tune, pop or ding, and never the same file twice.",
+   "not": "A wall of clatter that covers the numbers being spoken",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags till, machine, clock",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "loophole",
+    "business",
+    "scam",
+    "invention"
+   ],
+   "moods": [
+    "busy",
+    "playful",
+    "curious"
+   ],
+   "p": {
+    "signature": [
+     "till",
+     "machine",
+     "clock"
+    ],
+    "density": [
+     1.4,
+     1.8
+    ],
+    "quiet": "twist"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "'two thousand dollars of tickets': till. 'two machines, printing': machine chatter, clock. 'half of the little town': three tills in a row. Twist 'a reporter smelled a fraud': full stop, room only.",
+      "bad": "Casino jackpot bells.",
+      "why": "The rise sounds like the printing itself."
+     },
+     {
+      "src": "examples/en.json pudding-miles (story lines); sound sheet invented (form only)",
+      "good": "'supermarket': till far off. 'every ten labels': tick, tick, till. 'shop to shop': fast tills, each a new file. 'deadline': clock. Twist 'never peel... in time': everything stops.",
+      "bad": "Silent shelves and one whoosh.",
+      "why": "Counting speeds up, then the maths hits a wall."
+     }
+    ]
+   }
+  },
+  "water_and_glass": {
+   "what": "Small wet and glass sounds: a pour, a clink, a plate set down, water moving",
+   "how": "Drinks, meals, bottles and lenses get glass; rivers, rain, washing and pouring get water; set each with a soft thump only if it lands. Use amb_kitchen, amb_rain or amb_harbour where the place shows it. Make the setup nearly silent so the first clink is heard, and keep the twist hole. Never crashing glass unless it breaks, no pop or ding.",
+   "not": "Water drips and clinks where nothing wet or glass is on screen",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags water, glass",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "calm",
+    "intimate",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "signature": [
+     "water",
+     "glass"
+    ],
+    "density": [
+     1.0,
+     1.3
+    ],
+    "quiet": "setup"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive (story lines); sound sheet invented (form only)",
+      "good": "Setup: cabin hush only. 'On every salad': glass clink, plate set down. 'walked into the kitchen': water running. 'leave it out': one tiny glass tap. 'count its own olives, its lemons': quick clinks.",
+      "bad": "A boom under the olive.",
+      "why": "The olive story lives at table volume."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (story lines); sound sheet invented (form only)",
+      "good": "Setup: near silence. 'in the bars... talked loudly': glasses clink, a pour. 'at the river Rhine': water swelling. 'the real crossing': water moving, far off. Last line: one glass set down.",
+      "bad": "Explosions over the river.",
+      "why": "Water and glass place the viewer by the river and the bar."
+     }
+    ]
+   }
+  },
+  "dig_and_stone": {
+   "what": "Digging for something: knives and hammers on rock, stones rolling, soft earth",
+   "how": "Searching or digging gets stone; every strike gets hammer with a thump under it; finds get one small stone click. Outdoors use amb_wind or amb_birds, indoors amb_room. Make the rise nearly silent except single scrapes, so each find is heard, and keep the twist hole. Never gem sparkles, pops, dings or zaps.",
+   "not": "Mining noise under scenes where nobody digs",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags stone, hammer, thump",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "scam",
+    "invention",
+    "trick",
+    "heist"
+   ],
+   "moods": [
+    "curious",
+    "tense",
+    "hopeful"
+   ],
+   "p": {
+    "signature": [
+     "stone",
+     "hammer",
+     "thump"
+    ],
+    "density": [
+     1.2,
+     1.5
+    ],
+    "quiet": "rise"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (story lines); sound sheet invented (form only)",
+      "good": "'field full of diamonds': shovel thump. 'blindfolded for days': wind. 'dug with their knives': lone scrapes, stone click. 'wondered why': one hammer tap. 'turned over one last diamond': stone roll, silence.",
+      "bad": "A sparkle chime for each gem.",
+      "why": "A lonely scrape in the quiet makes the find suspicious."
+     },
+     {
+      "src": "examples/en.json potato-guards (story lines); sound sheet invented (form only)",
+      "good": "'poor, sandy field': stone and earth thump. 'marched up and down': thumps. 'stood at the fence': one stone under a foot. 'planted them': soft earth thumps, one stake tap.",
+      "bad": "Rock-quarry blasts.",
+      "why": "The soil is poor and stony, and we hear it."
+     }
+    ]
+   }
+  },
+  "big_blows_and_risers": {
+   "what": "Few sounds, each huge: a deep boom on the blows and a riser before the reveal",
+   "how": "Put a boom only on the hook's key word and the last word; a riser into the twist; one thump for each real hit in between, with real object sounds under it. Ambience stays low and steady. Keep the setup nearly silent so the next boom feels large. Never more than three booms, never a whoosh-pop-ding chain.",
+   "not": "A boom on every sentence until nothing feels big",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags boom, riser, thump",
+   "langs": [
+    "en"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "grand",
+    "tense"
+   ],
+   "p": {
+    "signature": [
+     "boom",
+     "riser",
+     "thump"
+    ],
+    "density": [
+     1.0,
+     1.1
+    ],
+    "quiet": "setup"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich (story lines); sound sheet invented (form only)",
+      "good": "Boom on 'emptied'. Setup: office hum only. 'blinded the heat sensor': thump. 'poured the stones': thump, stones. Riser into 'But the land belonged'. Last boom on 'never found'.",
+      "bad": "Trailer booms on every line.",
+      "why": "Silence before the blow is what makes it heavy."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (story lines); sound sheet invented (form only)",
+      "good": "Boom on 'tank'. Setup: quiet road. 'a pump filled it': two thumps. Riser while the fake army grows, into the Rhine. Twist: real silence after the riser. Boom only on 'fifty years'.",
+      "bad": "Gunfire that never happened in the story.",
+      "why": "Three blows in forty seconds are remembered."
+     }
+    ]
+   }
+  },
+  "chains_and_files": {
+   "what": "The law closing in: a chain drags, metal shuts, a stamp lands on the file",
+   "how": "Police, prison, court or investigators get chain or metal; every official act gets a stamp with a low thump; arrests get one door. Use amb_room or amb_street, one recording per place. Make the payoff nearly silent: the last metal sound ends before the final sentence. Never a modern police siren, never pop, ding or zap.",
+   "not": "Chains rattling in a story where nobody is in danger of jail",
+   "from": "org-sound/references/sfx.md Rules, mix.md; kit library SOUND_INDEX.json tags chain, stamp, metal",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "loophole",
+    "trick"
+   ],
+   "moods": [
+    "serious",
+    "tense",
+    "sad"
+   ],
+   "p": {
+    "signature": [
+     "chain",
+     "stamp",
+     "metal"
+    ],
+    "density": [
+     1.0,
+     1.3
+    ],
+    "quiet": "payoff"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets (story lines); sound sheet invented (form only)",
+      "good": "'saw that it was broken': metal latch. 'never hid': stamp. 'reporter smelled a fraud': chain drag, once. 'investigators came': two stamps on the file. Payoff: room tone, no metal at all.",
+      "bad": "Police sirens and a gun click.",
+      "why": "The threat is heard, then it lifts."
+     },
+     {
+      "src": "examples/en.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'glass cases that guarded': metal frame. 'Police searched for two years': stamp, pages, stamp. 'called the police to his hotel': chain, then a shut. Payoff: silence, then the voice alone.",
+      "bad": "A modern siren in an old story.",
+      "why": "Metal and stamps fit the period; a siren would not."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (story lines); sound sheet invented (form only)",
+      "good": "'do saal police dhoondhti rahi': file par do mohar. 'vyapari ko bechna chaha': dhaatu ki khanak. 'pakda gaya': zanjeer ek baar, darwaza. Ant: poora sannata, sirf awaaz.",
+      "bad": "Aaj-kal wali police siren.",
+      "why": "Purani kahani mein loha aur mohar sahi lagte hain."
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (story lines); sound sheet invented (form only)",
+      "good": "'sarkari mohar': bhaari thap. 'chup rehna': loha band hone ki halki awaaz. 'police ka intezaar': door ek zanjeer, phir ruki. Ant: koi dhaatu nahi.",
+      "bad": "Jail ke shor wala loop.",
+      "why": "Darr aata hai, par pakad nahi hoti; awaaz bhi ruk jaati hai."
+     }
+    ]
+   }
+  }
+ }
+}

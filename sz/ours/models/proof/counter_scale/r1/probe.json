@@ -1,0 +1,148 @@
+{
+ "size": [
+  0.4559,
+  0.576,
+  0.2502
+ ],
+ "min": [
+  -0.2267,
+  0,
+  -0.1342
+ ],
+ "max": [
+  0.2292,
+  0.576,
+  0.116
+ ],
+ "triangles": 46728,
+ "meshes": 68,
+ "names": [
+  "badge",
+  "base",
+  "base trim",
+  "beam",
+  "casing",
+  "casing screws",
+  "casing trim",
+  "chart",
+  "chart glass",
+  "chips",
+  "column",
+  "column trim",
+  "counter scale enamel",
+  "crown",
+  "hinge knuckles",
+  "knife blocks",
+  "lining",
+  "link rod",
+  "oil damper",
+  "pan",
+  "pan boss",
+  "pan spider",
+  "pan stem",
+  "plaque",
+  "pointer",
+  "poise weight",
+  "rear door",
+  "return spring",
+  "spirit level",
+  "tare screw"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "scale pan",
+   "part": "scale pan",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.015
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 1",
+   "part": "levelling foot 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 2",
+   "part": "levelling foot 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 3",
+   "part": "levelling foot 3",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "levelling foot 4",
+   "part": "levelling foot 4",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "beam",
+    "poise weight",
+    "oil damper",
+    "return spring",
+    "knife blocks",
+    "base",
+    "lining",
+    "tare screw",
+    "link rod"
+   ]
+  }
+ ],
+ "sections": [
+  "lever works"
+ ],
+ "spec": null
+}

@@ -1,0 +1,32 @@
+{
+ "about": "How far a film keeps from the same step of each of the last ten films (pipeline/variety.py, limits()). Measured by sz/ours/tools/variety_same.py --write; free work needs 1.25 times the number, at most 0.95. A step marked [A] has too little data: it is not in \"apart\" and keeps the starting value of variety.APART.",
+ "apart": {
+  "angle": 0.57,
+  "hook": 0.3,
+  "structure": 0.1,
+  "tempo": 0.29,
+  "voice": 0.14,
+  "prop": 0.95,
+  "place": 0.4,
+  "title": 0.3
+ },
+ "apart_hi": {
+  "hook": 0.26
+ },
+ "from": {
+  "angle": "10th percentile of the distance to the nearest of ten other films by Claude = 0.722, divided by 1.25 so that free work needs this level and not more (the story decides this step); scripts, English, n = 18 Claude, 12 of them worked examples and no posting order: weak",
+  "hook": "10th percentile of the distance to the nearest of ten other films by Claude = 0.304; scripts, English, n = 18 Claude, 12 of them worked examples and no posting order: weak; the 128 kit videos give 0.333",
+  "structure": "the menu decides: two different options of structure.json are at least 0.140 apart (n = 91 pairs), so at the free need every other order passes and the same one does not. Claude's 18 scripts are no yardstick: most share one order",
+  "tempo": "10th percentile of the distance to the nearest of ten other films by Claude = 0.295; scripts, English, n = 18 Claude, 12 of them worked examples and no posting order: weak",
+  "voice": "10th percentile of the distance to the nearest of ten other films by Claude = 0.145; scripts, English, n = 18 Claude, 12 of them worked examples and no posting order: weak",
+  "prop": "10th percentile of the distance to the nearest of ten other films by Claude = 0.966; scripts, English, n = 18 Claude, 12 of them worked examples and no posting order: weak",
+  "place": "10th percentile of the distance to the nearest of ten other films by Claude = 0.500, divided by 1.25 so that free work needs this level and not more (the story decides this step); scripts, English, n = 16 Claude, 12 of them worked examples and no posting order: weak",
+  "cast": "[A] starting value 0.2: no script on this PC has a cast list",
+  "music": "[A] starting value 0.1: one Claude film (train robbery) in versions",
+  "cues": "[A] starting value 0.35: one Claude film (train robbery) in versions",
+  "title": "10th percentile of the distance to the nearest of ten other films by Claude = 0.300; kit videos, English, n = 128 Claude, 4 to 23 December 2026, in posting order; no ORG title is among them",
+  "desc": "[A] starting value 0.15: one Claude description (train robbery); history.json keeps none",
+  "caption": "[A] starting value 0.15: no film has a caption.json yet",
+  "thumb": "[A] starting value 0.2: no thumbnail of a posted video or film on this PC"
+ }
+}

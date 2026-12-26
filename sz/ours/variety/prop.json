@@ -1,0 +1,967 @@
+{
+ "step": "prop",
+ "about": "The job the hero object does in the story, its size and how hands treat it.",
+ "options": {
+  "travelling_carrier": {
+   "what": "One bag or tin with a handle goes through every place of the story.",
+   "how": "Pick one thing with a handle that the story already has and keep it in frame in most shots. It is in one hand, on the camera side, or standing on a surface. Show each new step by where it now is and how heavy it looks. Use an object the story already has.",
+   "not": "The bag appears only in the line that names it, or it hangs in the air beside the body.",
+   "from": "pack org-story/references/topics-and-design.md §4 carrier object; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "tense",
+    "hopeful",
+    "sly"
+   ],
+   "p": {
+    "role": "carrier",
+    "size": "hand",
+    "grip": "handle",
+    "ideas": {
+     "en": [
+      "suitcase",
+      "leather bag",
+      "lunch tin",
+      "basket"
+     ],
+     "hi": [
+      "steel tiffin",
+      "cloth jhola",
+      "tea kettle",
+      "wire rack of chai glasses"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "The suitcase swings from his hand up the train step, rides on his knees by the window, and his fingers never leave the handle.",
+      "bad": "Con man and dealer with a suitcase on a table.",
+      "why": "the grip shows what he fears to lose"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The leather bag travels from cousin's fist to bank counter to the bankers' table, and it sags a little more heavily each time.",
+      "bad": "A bag sits on a desk while men talk.",
+      "why": "one bag stitches the places together"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "One steel tiffin leaves the kitchen, swings on a cycle handle, lands on an office desk and comes home. Each time the lid opens on something new.",
+      "bad": "Husband and wife talk over a tiffin on the table.",
+      "why": "the lid is the surprise"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The kettle never leaves the chai seller's hand: stall, police post, wedding tent. We know where we are by whose glass it fills.",
+      "bad": "He stands at his stall with a kettle.",
+      "why": "the kettle is our guide"
+     }
+    ]
+   }
+  },
+  "closed_box": {
+   "what": "A closed box that everyone wants to see inside; it opens only at the reveal.",
+   "how": "Give the story's box, trunk or parcel the middle of the frame and keep its lid shut. Carry it in both hands, one on each side face. People shake it, listen to it and guard it. Open the lid once, on the reveal word, with light or colour coming out. Use an object the story already has.",
+   "not": "The box is already open, or two people just stand with it on a table and nothing happens to it.",
+   "from": "sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides; pack org-visual/references/characters.md §4 R7 props held from below or the side",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "sly",
+    "shock"
+   ],
+   "p": {
+    "role": "container",
+    "size": "two_hands",
+    "grip": "sides",
+    "ideas": {
+     "en": [
+      "trunk",
+      "crate",
+      "strongbox",
+      "parcel"
+     ],
+     "hi": [
+      "iron trunk",
+      "wooden petti",
+      "sealed carton",
+      "sweet box"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "A plain trunk under the bed. Boots walk past it, papers pile on it. At last the lid and then a false bottom lift, and a face looks up.",
+      "bad": "Handyman and dealer with a box between them on a table.",
+      "why": "two lids make two breaths"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "One cardboard box on the barn floor; the investigator opens it, finds tickets, looks up, and the camera shows a wall of the same boxes.",
+      "bad": "He hands a box of papers to the investigator.",
+      "why": "one box opens into hundreds"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A sweet box tied with red thread passes from guest to host; everyone smiles at it. Only in the last shot the thread is cut and it holds keys.",
+      "bad": "The box is opened and explained at once.",
+      "why": "the sweet box lies to us"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The iron trunk is carried up three flights by two hands that never tilt it; on the roof it opens and saplings stand in rows inside.",
+      "bad": "A man shows plants in an open tray.",
+      "why": "care tells us it is precious"
+     }
+    ]
+   }
+  },
+  "the_paper": {
+   "what": "One big sheet with a shape you can read at a glance: a letter, a rule, a map, a bill.",
+   "how": "Make the story's paper large and simple: a big stamp, a red line, a picture, few or no words. It lies on a surface or is pinned up, and a finger points at the part the voice means. Change one mark on it at the twist. Use an object the story already has.",
+   "not": "A tiny white rectangle full of unreadable lines, or a paper floating in the air.",
+   "from": "pack org-visual CATALOG.md Props `train_order`, `newspaper`, `old_key`; pack org-visual/references/characters.md §4 R7 props held from below or the side",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "serious",
+    "funny"
+   ],
+   "p": {
+    "role": "paper",
+    "size": "hand",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "letter",
+      "rule leaflet",
+      "map",
+      "newspaper page"
+     ],
+     "hi": [
+      "electricity bill",
+      "ration card",
+      "bahi khata page",
+      "printed pamphlet"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "A sheet with a huge red ministry stamp on the hotel table; one dealer's thumb creeps over the stamp as if to feel it.",
+      "bad": "The con man talks while dealers hold papers.",
+      "why": "the stamp does the lying"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "The leaflet lies flat, one line circled thick in red; a finger taps it, and coins slide down the page toward the small prizes.",
+      "bad": "He reads a paper and nods.",
+      "why": "the rule becomes a picture"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The bill lies on the floor mat, the total ringed; the father's finger runs down it, stops at one row and taps twice.",
+      "bad": "Father and son look at a paper at the table.",
+      "why": "one row is the culprit"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A shop's bahi khata open on the counter: a column of red crosses that, page by page, turns into green ticks.",
+      "bad": "The shopkeeper says business improved.",
+      "why": "the page shows the change"
+     }
+    ]
+   }
+  },
+  "the_one_tool": {
+   "what": "One hand tool with a handle does the clever thing, and we watch it work up close.",
+   "how": "Choose the tool that makes the trick happen and show it working at least twice, close up. It stays in one hand on the camera side and is put down on a surface when not used. The first use fails or looks silly; the last use works. Use an object the story already has.",
+   "not": "A character holds the tool like a trophy and never touches anything with it.",
+   "from": "pack org-visual/references/expressions-and-acting.md §3b actions with a tool; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip handle",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "playful",
+    "hopeful"
+   ],
+   "p": {
+    "role": "tool",
+    "size": "hand",
+    "grip": "handle",
+    "ideas": {
+     "en": [
+      "hammer",
+      "brush",
+      "hand lamp",
+      "scissors"
+     ],
+     "hi": [
+      "ladle",
+      "jhadu broom",
+      "chai strainer",
+      "clothes iron"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "The little brush dabs glue along one edge of a slip; close up the slip is pressed on a page, peeled off, pressed again.",
+      "bad": "The chemist holds a jar and explains.",
+      "why": "the hand proves the glue"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "Scissors snip at the nylon loops, again and again, little cut ends piling up; the last snip is slower and the strip holds.",
+      "bad": "The engineer shows a finished strip.",
+      "why": "failure is heard and seen"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The long ladle scrapes the bottom of the big pan; first it brings up black crust, later the same stroke brings up golden sev.",
+      "bad": "The cook stands next to a plate of snacks.",
+      "why": "same stroke, better result"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The iron press hisses over a shirt collar; a secret fold shows each time the iron lifts.",
+      "bad": "The dhobi talks to a customer with folded clothes.",
+      "why": "the tool reveals the trick"
+     }
+    ]
+   }
+  },
+  "the_food": {
+   "what": "Something you can eat carries the story: it is bitten, counted, left over or missed.",
+   "how": "Make the food big in close-up with its real shape and colour, on a plate, table or tray. Let it change: a bite, a missing piece, one more, none. It moves only with a tray or tin that a hand holds. End on the food. Use an object the story already has.",
+   "not": "A heap of brown blobs on a table that nobody looks at or touches.",
+   "from": "examples/en.json antwerp-sandwich, one-olive, potato-guards; pack org-visual/references/assets.md §7",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "curious",
+    "hopeful"
+   ],
+   "p": {
+    "role": "food",
+    "size": "hand",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "sandwich",
+      "olive",
+      "pudding cup",
+      "potato"
+     ],
+     "hi": [
+      "samosa",
+      "laddoo",
+      "mango",
+      "roti"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Close on a sandwich in its paper with slices of salami. Later it lies in wet leaves with a half-moon bite missing.",
+      "bad": "Police talk about evidence around a box.",
+      "why": "the bite is the signature"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "One black olive rolls around an empty tray and stops. Then a whole row of trays, each with that lonely olive left behind.",
+      "bad": "A boss holds a salad and talks.",
+      "why": "the leftover makes the case"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A plate of four samosas; each time the voice moves on, one is gone, and the last shot is crumbs and a guilty moustache.",
+      "bad": "Friends sit and eat while talking.",
+      "why": "the plate keeps score"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "One mango with a chalk mark sits in the basket; hands pick all the others and leave it. At the end it is cut and everyone stares.",
+      "bad": "Seller shows mangoes to a buyer.",
+      "why": "the odd mango is the story"
+     }
+    ]
+   }
+  },
+  "the_costume_piece": {
+   "what": "One piece of clothing changes who someone is, and we watch it go on or come off.",
+   "how": "Pick one worn thing from the story: a coat, a cap, a uniform, slippers. It hangs on a hook, lies on a chair or is worn, and never floats between them. Show the person's posture change when it is on. Bring it back alone at the end. Use an object the story already has.",
+   "not": "The costume simply differs between two shots and nobody notices.",
+   "from": "pack org-visual/references/characters.md §3 new costume; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 hidden only out of frame",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "tense",
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "role": "costume",
+    "size": "hand",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "long coat",
+      "work smock",
+      "cap",
+      "uniform jacket"
+     ],
+     "hi": [
+      "gamcha",
+      "khaki cap",
+      "safa turban",
+      "old chappals"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "A white work smock that bulges at the front as he walks past the guard; at home it hangs on the door, flat again.",
+      "bad": "The man holds the painting and explains his plan.",
+      "why": "the bulge is the tension"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "A general's cap with gold on it goes on a young soldier's head; he stands straighter at once. Back in the tent the cap sits on a crate.",
+      "bad": "A soldier talks to a general.",
+      "why": "the cap alone does the acting"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The khaki cap is two sizes big; he pushes it up again and again while he orders people about, until it falls over his eyes at the wrong moment.",
+      "bad": "A fake officer stands and shouts.",
+      "why": "the fit gives him away"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Old broken chappals outside the office door all film; in the last shot new shoes stand there, and the chappals are under a glass lid.",
+      "bad": "He says he became rich.",
+      "why": "footwear measures the rise"
+     }
+    ]
+   }
+  },
+  "the_big_vehicle": {
+   "what": "A big machine you travel in or move with is the star, seen from low down and from far away.",
+   "how": "Give the story's own vehicle a hero entrance from a low camera and keep its wheels turning when it moves. People enter it only through a door or step that is open on screen. Show it small in a wide shot once, so its size is felt. Use an object the story already has.",
+   "not": "The vehicle stands still like a painted wall while people talk in front of it.",
+   "from": "pack org-visual CATALOG.md Props loco, road_vehicles; sz/ours/models/INDEX.json exact type only",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "tense",
+    "busy",
+    "curious"
+   ],
+   "p": {
+    "role": "vehicle",
+    "size": "big",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "locomotive",
+      "mail van",
+      "bicycle",
+      "delivery van"
+     ],
+     "hi": [
+      "auto rickshaw",
+      "cycle cart",
+      "old scooter",
+      "tractor trolley"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "His little van rocks from shop to shop, riding lower and lower as cups rise behind the windows.",
+      "bad": "He stands beside a parked van with one cup.",
+      "why": "the van's sag counts the load"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "Headlights swell out of the dawn mist and the car tears past the camera, bags bouncing on the back seat.",
+      "bad": "Thieves get into a car and talk.",
+      "why": "speed is the escape"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The auto rickshaw painted with marigolds squeezes through the lane; in the wide shot it is one yellow dot among a hundred stuck cars, the only one moving.",
+      "bad": "Driver and rider chat in the auto.",
+      "why": "small beats big on screen"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The old scooter is kicked, kicked, kicked; on the fourth kick it coughs and the whole family's heads turn.",
+      "bad": "A man sits on a scooter and talks.",
+      "why": "starting it is an event"
+     }
+    ]
+   },
+   "never": {
+    "place": [
+     "one_room_sealed",
+     "counter_between",
+     "table_as_map",
+     "the_shut_door"
+    ]
+   }
+  },
+  "the_twin_fake": {
+   "what": "A fake that looks just like the real thing, shown side by side until one gives itself away.",
+   "how": "Show the real thing and the fake in the same frame at the same angle. Carry the fake in both hands, one on each side, and let it be too light or too clean. Give the viewer one tiny difference to hunt, then point it out late. Use an object the story already has.",
+   "not": "Only the voice says it was fake; on screen there is one object and nothing to compare.",
+   "from": "examples/en.json rubber-tanks; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "playful",
+    "funny",
+    "curious"
+   ],
+   "p": {
+    "role": "decoy",
+    "size": "two_hands",
+    "grip": "sides",
+    "ideas": {
+     "en": [
+      "copied painting",
+      "empty crate",
+      "printed forgery in a frame",
+      "glass copy of a jewel box"
+     ],
+     "hi": [
+      "brick-filled carton",
+      "copied sweet box",
+      "dummy cylinder box",
+      "fake trophy"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "invented (form only)",
+      "good": "Two framed pictures lean on the same wall; a porter lifts one with a grunt and the other with two fingers, and frowns.",
+      "bad": "A dealer explains that one picture is a copy.",
+      "why": "the hands find the fake first"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The geologist holds a lumpy stone from the hill beside one more: the second has flat, polished faces. Only a jeweller could have made them.",
+      "bad": "A man holds a diamond and frowns.",
+      "why": "side by side, the viewer sees it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Two sweet boxes, same gold print; an older woman in a saree lifts both, one in each turn, and the lighter one rattles.",
+      "bad": "A shopkeeper says one box is a copy.",
+      "why": "weight tells before words do"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A carton stamped like a new television is hugged home by the family; on the floor it drops with the thud of bricks.",
+      "bad": "The man complains that he was cheated.",
+      "why": "the sound is the reveal"
+     }
+    ]
+   }
+  },
+  "the_tiny_clue": {
+   "what": "A very small left-behind mark or scrap that decides everything, seen huge.",
+   "how": "Plant the clue early, plainly, for half a second where the story has it. At the twist fill the whole frame with it and let nothing else move. It stays where it lies; a torch, finger or shadow comes to it. Cut from the clue to the face it damns. Use an object the story already has.",
+   "not": "The clue is shown for the first time at the twist, or it is so small that nobody can see it on a phone.",
+   "from": "examples/en.json antwerp-sandwich, salted-diamonds; sz/ours/CONTINUITY.md §4 twist object planted early",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "tense",
+    "sly",
+    "curious"
+   ],
+   "p": {
+    "role": "trace",
+    "size": "hand",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "receipt",
+      "tooth mark",
+      "button",
+      "footprint"
+     ],
+     "hi": [
+      "turmeric thumbprint",
+      "broken bangle",
+      "bus ticket",
+      "chalk mark"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "A crumpled grocery receipt on black soil; the torch circle tightens until the shop's mark fills the screen.",
+      "bad": "Police say they found a receipt.",
+      "why": "we see it before they act"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "One stone turns in his fingers, fills the frame, and shows a smooth polished face that no rock makes by itself.",
+      "bad": "The geologist tells the bankers it is fake.",
+      "why": "the viewer can judge it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A yellow haldi thumbprint on a white envelope: first a blur at a corner, later as wide as the screen, then a cook hiding their thumb.",
+      "bad": "A man says the cook opened the letter.",
+      "why": "planted small, paid big"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Half a green bangle glints under the shop counter in the second shot; at the end its other half turns on someone's wrist.",
+      "bad": "The owner accuses the helper.",
+      "why": "two halves meet"
+     }
+    ]
+   }
+  },
+  "the_sign_board": {
+   "what": "A board or placard with a simple mark that is put up, changed or knocked down.",
+   "how": "Use a board the story could really have, with a big shape or number, not a sentence. Hold it in both hands, one on each side, or fix it to a post or wall. Change it on screen: a stroke of paint, a new price, a flip. Each change marks a new chapter. Use an object the story already has.",
+   "not": "A board full of small words that the voice reads out.",
+   "from": "pack org-visual CATALOG.md Props `town_boards`, `hill_signs`; sz/ours/lib/staging.js track; sz/ours/CONTINUITY.md §2 grip sides",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "hopeful",
+    "busy",
+    "serious",
+    "playful"
+   ],
+   "p": {
+    "role": "sign",
+    "size": "two_hands",
+    "grip": "sides",
+    "ideas": {
+     "en": [
+      "painted shop board",
+      "warning notice",
+      "price card",
+      "protest placard"
+     ],
+     "hi": [
+      "chalk price board",
+      "tin shop board",
+      "no-entry board",
+      "cardboard poster"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "A nailed notice with a crossed-out potato at the town gate; later the same post, the notice torn and a potato plant growing under it.",
+      "bad": "A villager says potatoes were banned.",
+      "why": "the board ages with the story"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "A tiny price card is stood against the stack of red books; the passing hands stop, weigh, and then buy.",
+      "bad": "The brother says he will charge money.",
+      "why": "one card flips the value"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The chalk price on the board is rubbed out and raised three times, and each time the queue only gets longer.",
+      "bad": "The seller says demand went up.",
+      "why": "the chalk does the arithmetic"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The office board says shut with a painted lock; a young man hangs beside it a board with a drawn key, and people turn to him.",
+      "bad": "A man explains his service to a passer-by.",
+      "why": "board answers board"
+     }
+    ]
+   }
+  },
+  "the_money_pot": {
+   "what": "The money is one round pot or bag whose weight we can feel.",
+   "how": "Put the story's money in one round thing: a sack, a clay gullak, a cloth potli. Hold it with both hands at its widest part. Show it flat and light early, fat and heavy later, or the other way round. Coins move only when a hand tips it. Use an object the story already has.",
+   "not": "Banknotes rain from nowhere, or a neat stack sits still on a table.",
+   "from": "pack org-visual CATALOG.md Props `money_bag`; sz/ours/lib/staging.js grip round",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "sly",
+    "grand",
+    "funny",
+    "tense"
+   ],
+   "p": {
+    "role": "money",
+    "size": "two_hands",
+    "grip": "round",
+    "ideas": {
+     "en": [
+      "money bag",
+      "coin jar",
+      "cloth sack of coins"
+     ],
+     "hi": [
+      "clay gullak",
+      "cloth potli",
+      "coin tin dabba"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "A round glass coin jar on the kitchen table; neighbour after neighbour tips coins in, and it takes two hands to lift.",
+      "bad": "Neighbours hand him banknotes.",
+      "why": "weight shows the town joining"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The cousins hug one fat money bag between them as they back out of the room, knees bent with its weight.",
+      "bad": "They count the money at a desk.",
+      "why": "they carry off the joke"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The daughter's clay gullak gets a coin in every scene; in the last shot it breaks on the floor and the coins cover the father's feet.",
+      "bad": "The family talks about saving.",
+      "why": "the break is the payoff"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The moneylender's potli is so fat he rests it on his belly; by the end it hangs empty from one corner while he shakes it.",
+      "bad": "The lender says he lost money.",
+      "why": "the sag says loss"
+     }
+    ]
+   }
+  },
+  "the_small_model": {
+   "what": "A toy-sized copy of the big thing, so one hand can plan, break or sell it.",
+   "how": "When the story's thing is too big to hold, put a small model of it on a table and keep it there. Hands point, circle, tip or take pieces off it. Cut from the model to the real one in the same angle at the big moment. The model only explains: never say it existed.",
+   "not": "The model is an unrelated decoration, or the real thing is never shown next to it.",
+   "from": "pack org-visual CATALOG.md `war_room` city model, `town_office`; camera.md §9 explaining",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "sly",
+    "grand"
+   ],
+   "p": {
+    "role": "toy",
+    "size": "table",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "model tower",
+      "model tank",
+      "model aircraft",
+      "model town"
+     ],
+     "hi": [
+      "clay model of a house",
+      "toy auto rickshaw",
+      "cardboard model of a shop",
+      "toy train on the floor"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "invented (form only)",
+      "good": "A small clay bridge on the desk; a thumb presses one pillar and it leans. Cut: the real bridge from the same angle.",
+      "bad": "An engineer says one pillar is weak.",
+      "why": "the model shows the fault before the real one"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A paper boat with one hole in a tin tray sinks by a corner as the voice counts mistakes; then the real hull in the same shape.",
+      "bad": "A man points at a drawing of a ship.",
+      "why": "a small sinking stands for the big one"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A cardboard model of the lane on the floor, matchboxes as shops; the young woman slides her own matchbox to the front, then the real cart rolls there.",
+      "bad": "She tells her brother a plan.",
+      "why": "the move is shown twice"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The toy tempo on the father's desk loses a wheel as the voice counts costs, wheel by wheel, until it tips over.",
+      "bad": "The father reads expenses from a list.",
+      "why": "loss you can see"
+     }
+    ]
+   }
+  },
+  "the_growing_pile": {
+   "what": "One small thing multiplies until it is a mountain that pushes people out of the frame.",
+   "how": "Start with a single item close up, then more of the same item every few lines, stacked on floors, chairs and shelves. Keep the camera spot so the growth reads. New items arrive in hands, boxes or through a door, never out of the air. Use an object the story already has.",
+   "not": "The pile appears full size in one cut and never changes again.",
+   "from": "sz/ours/CONTINUITY.md §2 nothing appears from the air; examples/en.json pudding-miles, losing-tickets",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "busy",
+    "grand",
+    "playful"
+   ],
+   "p": {
+    "role": "container",
+    "size": "big",
+    "grip": "none",
+    "ideas": {
+     "en": [
+      "pudding cups",
+      "boxes of tickets",
+      "copies of a book",
+      "crates"
+     ],
+     "hi": [
+      "papad sheets",
+      "steel tiffins",
+      "cartons of bangles",
+      "stacks of notebooks"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "One cup on the counter. Then a trolley of them. Then the garage, shelf by shelf, until the door will not close.",
+      "bad": "He stands with a few cups and a receipt.",
+      "why": "quantity is the whole joke"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "One red book on a bench; then bales of them by the press; then a wall of red behind the two brothers.",
+      "bad": "The brothers hold one book each.",
+      "why": "the colour fills the frame"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "One notebook, then a chair's worth, then the whole room in blue covers, and the teacher's head barely peeping over them.",
+      "bad": "A teacher says she had many notebooks to check.",
+      "why": "the head sinking measures it"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A single glass bangle on a palm; boxes come in at the door one by one until the shop glows like coloured glass.",
+      "bad": "The seller shows a tray of bangles.",
+      "why": "one becomes a sea"
+     }
+    ]
+   }
+  },
+  "the_fragile_pot": {
+   "what": "A round breakable thing that must not fall, and the viewer holds their breath for it.",
+   "how": "Choose a breakable round thing the story has: a jar, a matka, a bowl. Carry it with both hands at its widest part, slowly, past bumps and elbows. Let it wobble at the tense lines. It either survives to the last shot or breaks once, at the twist. Use an object the story already has.",
+   "not": "The pot is set down at once and forgotten, or it breaks without anyone having cared for it.",
+   "from": "sz/ours/lib/staging.js grip round; pack org-visual/references/expressions-and-acting.md §4",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "intimate",
+    "shock",
+    "calm",
+    "funny"
+   ],
+   "p": {
+    "role": "container",
+    "size": "two_hands",
+    "grip": "round",
+    "ideas": {
+     "en": [
+      "glass jar",
+      "vase",
+      "fish bowl",
+      "clay jug"
+     ],
+     "hi": [
+      "clay matka",
+      "pickle jar",
+      "milk handi"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "He cradles the glue jar past desk after desk, lifting it to each colleague, who each shrug; the jar never gets put away.",
+      "bad": "A jar stands on a shelf while he talks.",
+      "why": "the care shows his belief"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A clerk crosses a polished hall hugging a huge glass jar while someone mops; one heel slides, the jar tips, and stops.",
+      "bad": "A jar sits on a table and the voice says it is rare.",
+      "why": "the slip makes it precious"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The bride's aunt walks the full milk handi through dancing guests, turning her shoulders at every elbow.",
+      "bad": "Women talk beside a pot in the kitchen.",
+      "why": "the crowd is the danger"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The pickle jar is carried up to the sun each morning and down each night; one evening the hands are empty, and there is glass on the step.",
+      "bad": "The old woman says the jar broke.",
+      "why": "habit first, then the break"
+     }
+    ]
+   }
+  }
+ }
+}

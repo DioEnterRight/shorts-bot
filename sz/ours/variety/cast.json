@@ -1,0 +1,1000 @@
+{
+ "step": "cast",
+ "about": "The shape of the people in the film: how many, how they stand to each other, which cast plays them.",
+ "options": {
+  "lone_doer": {
+   "what": "One person alone on screen for almost the whole film; everyone else is only a hand, a voice or a back.",
+   "how": "Give the story one full face: the doer. Show every other person as a hand at the frame edge, a shadow on a wall or a back that walks away. Let the doer react to each new line with one clear move and one clear face. Do not pick this when two people trade lines.",
+   "not": "A second full figure stands beside the doer and does nothing, or the doer stands still with one face while the voice tells everything.",
+   "from": "pack org-visual/references/characters.md §4 R10 big readable faces; pack org-story/references/topics-and-design.md §3 If you do X",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "curious",
+    "intimate",
+    "serious",
+    "sly"
+   ],
+   "p": {
+    "people": [
+     1,
+     2
+    ],
+    "shape": "one person alone against a thing or a rule",
+    "roles": {
+     "en": [
+      "handyman",
+      "engineer",
+      "chemist",
+      "shopper",
+      "old craftsman"
+     ],
+     "hi": [
+      "young man in a kurta",
+      "uncle in a sweater and muffler",
+      "college boy with a backpack",
+      "young woman in a kurti"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "Only the handyman has a face. The guard is a back far down the gallery, the plumber is a hand that turns a lock. All night the handyman sits alone on the storeroom floor.",
+      "bad": "Handyman and guard stand side by side at a table with the painting in a box between them.",
+      "why": "one face, the others are pieces of the world"
+     },
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "The engineer is alone with the burr for the middle of the film: he picks it, holds it to the light, bends over the microscope. The weavers are only hands pushing his drawing away.",
+      "bad": "Engineer and a friend talk at a desk while the voice explains hooks.",
+      "why": "the viewer watches one mind work"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Only the college boy has a face, waiting at night on an empty platform with his phone. The ticket checker is a torch beam and a sleeve.",
+      "bad": "Two men sit on a bench with a bag between them.",
+      "why": "one face carries the fear"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The uncle is alone in his closed shop, counting on his fingers under one bulb; his wife is only a voice and a shadow behind the curtain.",
+      "bad": "The whole family stands in a row and watches him.",
+      "why": "alone reads as a secret"
+     }
+    ]
+   }
+  },
+  "split_job_pair": {
+   "what": "Two partners with two different jobs: one talks in front, the other works behind.",
+   "how": "Give each partner one job and keep it in every shot: the talker stands in front and faces people, the worker stays low or behind with hands busy. Make them unlike in height, colour and body. In the payoff they stand together for the first time. Use only people the story already has.",
+   "not": "Two look-alike people do the same gesture, side by side, and the viewer cannot say who did what.",
+   "from": "pack org-story/references/topics-and-design.md §3 Trickster against power; pack org-visual/references/characters.md §2",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "funny",
+    "playful",
+    "busy",
+    "hopeful"
+   ],
+   "p": {
+    "people": [
+     2,
+     2
+    ],
+    "shape": "two partners who split the job",
+    "roles": {
+     "en": [
+      "tall talker in a long coat",
+      "small worker in shirt sleeves",
+      "husband",
+      "wife"
+     ],
+     "hi": [
+      "uncle in a sweater and muffler",
+      "woman in a saree",
+      "young man in a kurta",
+      "college boy with a backpack"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "One cousin does the talking at the bank counter; the other hugs the leather bag to his chest and looks at the floor, in every shot.",
+      "bad": "Both cousins stand in the same pose and hold the bag between them.",
+      "why": "the viewer sees who performs and who guards"
+     },
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "He feeds one lottery machine and she feeds the next; behind them two rolls of tickets grow at different speeds, and they swap a look without a word.",
+      "bad": "The couple sit at a table and count coins.",
+      "why": "two bodies doing one job"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The wife rolls laddoos at the back without looking up; the husband calls out at the front of the stall with a wide smile. Line “दोनों का काम अलग था।” lands on a shot with both in one frame.",
+      "bad": "Husband and wife stand holding one tray together.",
+      "why": "front and back tell the split"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "One friend reads numbers from a phone, sitting on a scooter; the other paints the boards on the ground with stained hands.",
+      "bad": "Two boys point at a laptop on a table.",
+      "why": "one talks, one gets dirty"
+     }
+    ]
+   }
+  },
+  "catcher_and_doer": {
+   "what": "Two against each other: the one who does it and the one who closes in, seen in turns and finally in one frame.",
+   "how": "Show the doer and the catcher in separate shots, facing opposite ways: the doer looks right, the catcher looks left. Each time the story cuts to the catcher, the catcher is closer to the doer's thing. Put them in one frame only at the twist or the payoff. Use only people the story already has.",
+   "not": "Both are on screen from the first second, so nothing can close in.",
+   "from": "pack org-story/references/topics-and-design.md §3 Cheat caught",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "sly",
+    "shock",
+    "serious"
+   ],
+   "p": {
+    "people": [
+     2,
+     3
+    ],
+    "shape": "duo against one: the doer against the one who catches",
+    "roles": {
+     "en": [
+      "thief in work clothes",
+      "police officer",
+      "old man in a flat cap",
+      "guard"
+     ],
+     "hi": [
+      "young man in a kurta",
+      "police officer in khaki",
+      "village elder in a dhoti",
+      "uncle in a sweater and muffler"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "The thieves are seen only at night, facing right. The old man is seen only by day in his woods, facing left, stooping over litter. The rubbish bag is the one thing that appears in both.",
+      "bad": "Thief and old man argue face to face across a table.",
+      "why": "two worlds that meet through one object"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "The handyman tucks the trunk away on the left side of the frame; in the next shot the police search on the right, a step nearer. They share a frame only in the hotel room.",
+      "bad": "A policeman stands behind the handyman from the start.",
+      "why": "the gap closes where the viewer can see it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The man hides the ledger in a rice tin, facing right. Cut: a woman officer in khaki, facing left, stops at his gate. Cut: she is at his door. Line “और दरवाज़े पर दस्तक हुई।”",
+      "bad": "The officer and the man sit at a desk with a file.",
+      "why": "each cut brings her one step closer"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The college boy plucks guavas high in the tree; the old gardener is a small shape at the far end of the orchard, and bigger each time we look back.",
+      "bad": "The gardener holds him by the collar from the first shot.",
+      "why": "the danger grows on screen"
+     }
+    ]
+   }
+  },
+  "one_against_crowd": {
+   "what": "One person on one side of the frame, a whole crowd on the other, and the crowd turns around by the end.",
+   "how": "Keep the single person on one side and a tight group on the other, with clear empty space between. The crowd moves as one body: all turn, all point, all lean. At the turn of the story the empty space closes or the crowd swings to the other side. Use the crowd helper, not six acted people.",
+   "not": "The single person is lost inside the crowd, or the crowd stands frozen like a painting.",
+   "from": "pack org-visual CATALOG.md Characters crowd (reactions); examples/en.json potato-guards",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "grand",
+    "playful",
+    "hopeful",
+    "serious"
+   ],
+   "p": {
+    "people": [
+     3,
+     6
+    ],
+    "shape": "one person and a crowd",
+    "roles": {
+     "en": [
+      "chemist",
+      "villagers in work clothes",
+      "speaker in a long coat",
+      "townspeople"
+     ],
+     "hi": [
+      "village elder in a dhoti",
+      "young woman in a kurti",
+      "men in kurtas",
+      "women in sarees"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards",
+      "good": "The chemist holds up one potato on the left; the villagers on the right lean away together. Later the same villagers lean over the fence toward his field.",
+      "bad": "The chemist and one villager sit at a table with a potato.",
+      "why": "the same crowd leans the other way"
+     },
+     {
+      "src": "examples/en.json mona-lisa",
+      "good": "A long queue shuffles forward, all craning at four bare iron pegs; one guard alone beside the wall looks back at them, lost.",
+      "bad": "Two visitors point at an empty frame.",
+      "why": "a crowd staring at nothing is the joke"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A woman in a saree holds one steel glass at the well; a bunch of neighbours cross their arms together. At the end they all hold out their own glasses to her.",
+      "bad": "Two women talk on a cot with a glass between them.",
+      "why": "the crowd's hands flip from closed to open"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The old man sits alone under the peepal tree with his seed tray while the whole chaupal laughs; months later the same men sit around the tray and he is in the middle.",
+      "bad": "The old man shows one friend a packet.",
+      "why": "same spot, turned crowd"
+     }
+    ]
+   }
+  },
+  "passing_chain": {
+   "what": "The thing moves from hand to hand down a line of people, and each new person shows up holding it.",
+   "how": "Follow the object, not a hero: each person enters, takes it and passes it on, always travelling the same way across the screen. Give each link one strong colour and one trait so a half-second is enough. In the payoff the chain ends somewhere the viewer did not expect. Use only people the story already has.",
+   "not": "The people stand in a group and the object stays on a table, so no chain is seen.",
+   "from": "pack org-story/references/topics-and-design.md §4 carrier object; sz/ours/CONTINUITY.md §2 handover rows",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "playful",
+    "sly"
+   ],
+   "p": {
+    "people": [
+     3,
+     6
+    ],
+    "shape": "a chain of helpers the thing passes through",
+    "roles": {
+     "en": [
+      "shop clerk",
+      "engineer",
+      "volunteers",
+      "police officer",
+      "old man"
+     ],
+     "hi": [
+      "shop uncle in a muffler",
+      "auto driver",
+      "young woman in a kurti",
+      "chai seller",
+      "police officer in khaki"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "The pudding cup goes shelf to clerk to engineer to volunteer, always left to right; the volunteer peels the label, and the label alone travels back to him.",
+      "bad": "The engineer stands alone among cups and waves a label.",
+      "why": "the viewer can trace who did what"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "The rubbish bag goes from the thief's hand to the grass, to the old man's hand, to a police table; each handler is a new colour.",
+      "bad": "The old man and a policeman look into one box.",
+      "why": "the evidence has a visible path"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "A tiffin goes from a mother at the door to a cyclist, from the cyclist to a porter, from the porter to an office desk; the lid carries the same red thread each time.",
+      "bad": "A man opens a tiffin at his desk.",
+      "why": "one thread, four people"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A letter passes from the chai seller to the auto driver to a young woman in a kurti, each reading the name and looking around for the next one.",
+      "bad": "Three people huddle over one letter.",
+      "why": "a chain has direction"
+     }
+    ]
+   }
+  },
+  "elder_and_youngster": {
+   "what": "An old hand and a young one; who teaches whom flips before the end.",
+   "how": "Show an elder with slow, exact moves and a youngster who copies them, always a head lower. Early on the elder's hands lead and the youngster watches. At the twist the youngster's hands lead and the elder leans in to see. Use only people the story already has.",
+   "not": "Two adults of the same height talk, and the age gap is only said in the voice.",
+   "from": "pack org-visual/references/characters.md §2 (proportions); pack org-story/references/topics-and-design.md §3 Mocked, then right",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "calm",
+    "intimate",
+    "curious"
+   ],
+   "p": {
+    "people": [
+     2,
+     3
+    ],
+    "shape": "master and apprentice",
+    "roles": {
+     "en": [
+      "old craftsman",
+      "young helper",
+      "grandmother",
+      "child"
+     ],
+     "hi": [
+      "village elder in a dhoti",
+      "young man in a kurta",
+      "woman in a saree",
+      "young woman in a kurti"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "invented (form only)",
+      "good": "An old clockmaker files a gear while a child on tiptoe copies the move with a spoon. Later the child points into the clock and the old hand stops.",
+      "bad": "An old man and a young man sit facing each other over a clock.",
+      "why": "height and hands show who leads"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A grandmother shapes dough, a young baker copies her thumbs. At the end she stands behind with folded arms and watches the young hands alone.",
+      "bad": "Two bakers stand behind a counter with a tray.",
+      "why": "the lead passes without a word"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "An older woman in a saree turns the big pickle jar in the sun; a young woman copies with a tiny one. Later the young one holds up her phone and the elder leans in.",
+      "bad": "Two women sit on a sofa and talk.",
+      "why": "each teaches the other with hands"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The old potter's foot spins the wheel while the young man's pot collapses; near the end the young man's pot stands and the old man lifts it to the light.",
+      "bad": "Master and student stand next to a finished pot.",
+      "why": "the failure comes before the flip"
+     }
+    ]
+   }
+  },
+  "the_doubter": {
+   "what": "One person laughs, refuses or folds their arms all film, and ends with no words.",
+   "how": "Put the doubter in the foreground, big, with one repeated pose: arms folded, head shaking or a laugh. The doer works small behind them. At the payoff show the same shot and the same pose breaking: the arms drop, the mouth stays open. Use only people the story already has.",
+   "not": "The doubter appears once, says no, and is never seen again.",
+   "from": "pack org-story/references/topics-and-design.md §3 Mocked, then right; channels/hindi profiles/variants.json taane_wala",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "hopeful",
+    "sly"
+   ],
+   "p": {
+    "people": [
+     2,
+     3
+    ],
+    "shape": "one person and the one who doubts",
+    "roles": {
+     "en": [
+      "engineer",
+      "boss in a suit",
+      "weaver",
+      "neighbour"
+     ],
+     "hi": [
+      "college boy with a backpack",
+      "uncle in a sweater and muffler",
+      "woman in a saree",
+      "chai seller"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook",
+      "good": "A weaver fills the near side of the frame, laughing with hands on hips; the engineer holds up his little strip far behind. Later the loom runs and the weaver's hands hang still.",
+      "bad": "Engineer and weaver shake hands over a drawing.",
+      "why": "the laugh has to be seen before it can stop"
+     },
+     {
+      "src": "examples/en.json sticky-note",
+      "good": "A boss shakes his head over the little glue jar; at the end the same boss pats his own desk drawer, hunting for one more yellow pad.",
+      "bad": "The chemist stands alone and smiles at a pad.",
+      "why": "the doubter's own hand admits it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The neighbour uncle leans on the wall in the foreground and smirks at the young man's cart. Last shot, same wall: he is standing in the queue for the cart.",
+      "bad": "The uncle says something and walks away for good.",
+      "why": "same place, opposite body"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The mother-in-law looks at the terrace pots and turns her face away. At the end she is up there alone, watering them when she thinks nobody sees.",
+      "bad": "The two women argue in the kitchen.",
+      "why": "she gives in without one line"
+     }
+    ]
+   }
+  },
+  "small_witness": {
+   "what": "A small side person watches everything, and their face is the viewer's face.",
+   "how": "Choose the least powerful person the story already has near the action: a clerk, a cook, a guard. Cut to their face after each big step, a little more surprised every time. Let them be the one who sees the payoff first. Use only people the story already has.",
+   "not": "The witness is invented and gets an opinion, or stands in every shot and steals it from the doer.",
+   "from": "pack org-visual/references/expressions-and-acting.md §4 acting on the words; pack org-story/references/topics-and-design.md §3 Cheat caught",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "shock",
+    "sly",
+    "funny",
+    "intimate"
+   ],
+   "p": {
+    "people": [
+     2,
+     3
+    ],
+    "shape": "seen through a bystander",
+    "roles": {
+     "en": [
+      "bank clerk",
+      "cook",
+      "young guard",
+      "cashier"
+     ],
+     "hi": [
+      "chai seller",
+      "auto driver",
+      "watchman in khaki",
+      "young woman in a kurti"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The clerk peeks into the bag, the diamond rolls into his palm, and his eyes go from the stone to the cousins and back. His face tells the city before the voice does.",
+      "bad": "The bankers and cousins stand around the open bag.",
+      "why": "one small face sells the find"
+     },
+     {
+      "src": "examples/en.json one-olive",
+      "good": "The cook holds his ladle and stares as the boss lifts one olive off a salad; he looks at the olive, then at the boss, then at the tray.",
+      "bad": "The boss talks to a room of managers.",
+      "why": "a plain worker makes the odd move odder"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The chai seller pours and pours while watching the man across the road paint the same shutter again; when the queue forms, the tea overflows.",
+      "bad": "The man explains his idea to the chai seller at length.",
+      "why": "he never speaks, he reacts"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The auto driver sees it all in his mirror: the passenger counting, then hiding, then laughing. We see his eyes in the mirror after each step.",
+      "bad": "Driver and passenger chat in the front view.",
+      "why": "a mirror gives a frame inside the frame"
+     }
+    ]
+   }
+  },
+  "growing_team": {
+   "what": "It starts with one person and every few lines one more joins, until the frame is full.",
+   "how": "Open on one person with much empty room around. Each time the story widens, add the next person and give them a task at once, keeping the earlier ones in place. The last wide shot shows the whole group working together. Use only people the story already has.",
+   "not": "Everyone is there from the first shot, so the growth the voice tells is never seen.",
+   "from": "examples/en.json losing-tickets, pudding-miles; sz/ours/CONTINUITY.md §2 everyone walks in on screen",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "hopeful",
+    "busy",
+    "grand",
+    "playful"
+   ],
+   "p": {
+    "people": [
+     3,
+     6
+    ],
+    "shape": "one becomes many",
+    "roles": {
+     "en": [
+      "shopkeeper",
+      "wife",
+      "neighbours",
+      "family",
+      "volunteers"
+     ],
+     "hi": [
+      "woman in a saree",
+      "uncle in a sweater and muffler",
+      "young man in a kurta",
+      "college boy with a backpack",
+      "village elder in a dhoti"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "First he sorts tickets alone at the kitchen table. Then she sits down across from him. Then neighbours come in at the door, one after another, each putting coins on the table.",
+      "bad": "A big group stands around him in the first shot.",
+      "why": "each arrival is an event"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "He peels one label alone among towers of cups; family hands join at the edges; then the charity kitchen fills with volunteers peeling in a row.",
+      "bad": "He and one volunteer look at a label.",
+      "why": "the frame fills as the problem is solved"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "One woman fries papad on the roof. Next shot a second stool, then a third woman with her own rolling pin, then the whole roof is white with drying papad.",
+      "bad": "Four women stand with one packet in the first shot.",
+      "why": "the stools count the growth"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The college boy sweeps one corner of the lane alone; an uncle comes with a bucket, a young woman with a sack; by the end every door in the lane is open with someone outside.",
+      "bad": "The mohalla gathers once and claps.",
+      "why": "help arrives one door at a time"
+     }
+    ]
+   }
+  },
+  "crew_one_job_each": {
+   "what": "A small crew where each member has one tool, one colour and one job, shown one by one.",
+   "how": "Introduce the members one at a time, each mid-action with the tool that is their job. Keep that tool and that colour on them for the whole film. When the plan runs, cut fast between their hands; when it breaks, show which one broke it. Use only people the story already has.",
+   "not": "A row of near-identical people stands still and looks at the camera.",
+   "from": "pack org-visual/references/characters.md §2 and §3 (one strong trait each); examples/en.json antwerp-sandwich",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "busy",
+    "sly",
+    "grand"
+   ],
+   "p": {
+    "people": [
+     3,
+     5
+    ],
+    "shape": "a crew with one job each",
+    "roles": {
+     "en": [
+      "painter with a brush",
+      "man with a camera",
+      "driver",
+      "leader with a pen"
+     ],
+     "hi": [
+      "young man in a kurta with a measuring tape",
+      "woman in a saree with a ladle",
+      "auto driver with keys",
+      "college boy with a phone"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "One thief lifts a can of hairspray to the sensor, one works the steel boxes, one holds the bags open and pulls a sandwich from his pocket. The sandwich man is the one in the odd colour.",
+      "bad": "Four men in black stand around a vault.",
+      "why": "each pair of hands has a name in the viewer's head"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "A painter brushes tracks in the mud, a sound man turns up a giant speaker, an actor buttons on a general's coat: three jobs in three quick shots.",
+      "bad": "Soldiers stand next to a rubber tank.",
+      "why": "the trick is visible as three jobs"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The cook stirs, the daughter packs, the father ties each box with string on his scooter: three colours, three tools, always in that order.",
+      "bad": "The family stands behind a table of boxes.",
+      "why": "order and colour make a machine"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "In the wedding band, the drummer signals with one eyebrow, the trumpet man fills the gap, the lamp carrier watches the road: we meet each by his one move.",
+      "bad": "The band stands in a line and plays.",
+      "why": "one move is one job"
+     }
+    ]
+   }
+  },
+  "row_of_marks": {
+   "what": "One talker, a row of buyers or believers, and the camera picks out the one who will fall.",
+   "how": "Line up the listeners side by side, each with a different face, and let the talker walk or look down the row. Slow on each face for a moment, then stop on one. From that line on, only that one and the talker are lit. Use it only when the story has several targets.",
+   "not": "The listeners are one copy repeated, so picking one of them means nothing.",
+   "from": "pack org-visual/references/camera.md §9 explaining with the camera; examples/en.json eiffel-tower",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "scam",
+    "business",
+    "trick",
+    "invention"
+   ],
+   "moods": [
+    "sly",
+    "funny",
+    "curious",
+    "tense"
+   ],
+   "p": {
+    "people": [
+     3,
+     6
+    ],
+    "shape": "one seller and a row of marks",
+    "roles": {
+     "en": [
+      "con man in a long coat",
+      "dealers in suits",
+      "bankers",
+      "shoppers"
+     ],
+     "hi": [
+      "man in a kurta and waistcoat",
+      "uncle in a sweater and muffler",
+      "men in kurtas",
+      "woman in a saree"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower",
+      "good": "Five dealers sit in a row. One smiles, one yawns, one folds his arms, and one keeps wiping his neck. The con man's eyes stop on the last one.",
+      "bad": "Con man and one dealer at a table with a suitcase.",
+      "why": "the choosing is the drama"
+     },
+     {
+      "src": "examples/en.json salted-diamonds",
+      "good": "The blindfolded bankers walk in a row behind the two cousins, hands on each other's shoulders, each stepping higher and more eagerly than the one before.",
+      "bad": "The bankers stand and look at a diamond.",
+      "why": "the row shows how they are led"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "Four shopkeepers on a bench hold the sample cloth; three hand it back, the fourth strokes it twice. The salesman's smile turns to him alone.",
+      "bad": "The salesman talks to one shopkeeper across a counter.",
+      "why": "the second stroke gives him away"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "Parents sit on plastic chairs before the coaching man; he walks along the row and crouches beside the one clutching a purse with both hands.",
+      "bad": "One parent and the man shake hands.",
+      "why": "body language chooses the target"
+     }
+    ]
+   }
+  },
+  "faceless_power": {
+   "what": "The big side never gets a face: it is a desk, a stamp, a poster, a machine or a shadow.",
+   "how": "Give only the doer a face. Show the company, office or rule as one object that looms over them and keeps the same spot: a tall counter, a giant stamp, a machine. When the doer wins, that object shrinks in the frame or does the thing it refused. Use only people the story already has.",
+   "not": "A boss with a friendly face stands next to the doer, and the power gap is gone.",
+   "from": "pack org-visual/references/camera.md §6 framing; examples/en.json pudding-miles, losing-tickets",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "curious",
+    "tense",
+    "sly"
+   ],
+   "p": {
+    "people": [
+     1,
+     2
+    ],
+    "shape": "one person against a thing that stands for an institution",
+    "roles": {
+     "en": [
+      "shopkeeper",
+      "engineer",
+      "retired man",
+      "shopper"
+     ],
+     "hi": [
+      "uncle in a sweater and muffler",
+      "village elder in a dhoti",
+      "young woman in a kurti",
+      "college boy with a backpack"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets",
+      "good": "The lottery is one tall machine that fills half the frame and hums. The shopkeeper reads the leaflet at its foot; later ticket rolls pour from it into his arms.",
+      "bad": "A lottery clerk and the shopkeeper chat at a counter.",
+      "why": "he beats a thing, not a person"
+     },
+     {
+      "src": "examples/en.json pudding-miles",
+      "good": "The company is only its giant poster about miles, high on the wall; the engineer stands under it with one tiny pudding cup.",
+      "bad": "A company man explains the rules to the engineer.",
+      "why": "small cup against huge poster"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The office is a shuttered window and one hand that pushes the form back. The old man returns with the form again and again; the last time the shutter stays up.",
+      "bad": "The clerk and the old man argue face to face.",
+      "why": "a hand and a shutter are the whole system"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The bill is a long paper strip that keeps curling out of a machine onto the woman's feet; at the end it stops short.",
+      "bad": "A manager apologises to her.",
+      "why": "the rule is something you can see"
+     }
+    ]
+   }
+  },
+  "boss_and_floor": {
+   "what": "A boss on a high place, a worker at floor level, and the answer comes from down there.",
+   "how": "Stage the gap with height: the boss stands or sits high and looks down, the workers are low among the real things. At the turn the boss comes down to their level, bends or sits, and the camera comes down with them. Use only people the story already has.",
+   "not": "Boss and worker sit at the same table at the same height.",
+   "from": "examples/en.json one-olive, red-guide; sz/ours/CONTINUITY.md §2 sitting and footing rows",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "curious",
+    "serious",
+    "funny"
+   ],
+   "p": {
+    "people": [
+     2,
+     4
+    ],
+    "shape": "high and low: the boss goes down to the floor",
+    "roles": {
+     "en": [
+      "boss in a suit",
+      "cook",
+      "workshop man",
+      "secretaries"
+     ],
+     "hi": [
+      "uncle in a sweater and muffler",
+      "woman in a saree",
+      "auto driver",
+      "chai seller"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive",
+      "good": "The boss starts high on the plane stairs, then crouches in the galley beside the cook to count what lies on one salad plate.",
+      "bad": "The boss reads a report at his desk while a cook stands by.",
+      "why": "getting down is what solves it"
+     },
+     {
+      "src": "examples/en.json red-guide",
+      "good": "The brother strides tall into the tyre shop, then stops, and bends down to floor level: his red books are under the workbench leg.",
+      "bad": "The brothers hold the red book up between them.",
+      "why": "the discovery is below eye level"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The seth sits on a raised gaddi with his ledger; the delivery boy squats by the sacks. At the end the seth is squatting by the sacks too, counting with the boy.",
+      "bad": "Seth and boy stand talking in the shop.",
+      "why": "who sits where is the story"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "The sweet shop owner watches from behind the high glass case; the answer is on the floor where the helper sweeps up the crumbs. He kneels to look.",
+      "bad": "Owner and helper discuss over the counter.",
+      "why": "the camera goes down with him"
+     }
+    ]
+   }
+  },
+  "change_of_disguise": {
+   "what": "The same person turns up again and again dressed as someone else.",
+   "how": "Keep one face and body and change only the clothes and posture for each role the story gives them. Make each change happen on screen or right at a cut, with the old coat still visible on a hook or chair. At the end show the plain clothes again. Use only people the story already has.",
+   "not": "A new character appears for each role, and the viewer does not know it is one person.",
+   "from": "pack org-visual/references/characters.md §3 copy a def and re-dress it; examples/en.json antwerp-sandwich, eiffel-tower",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "heist",
+    "scam",
+    "trick"
+   ],
+   "moods": [
+    "sly",
+    "tense",
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "people": [
+     1,
+     3
+    ],
+    "shape": "one person, several faces to the world",
+    "roles": {
+     "en": [
+      "thief as a diamond trader",
+      "con man as a ministry man",
+      "handyman",
+      "actor as a general"
+     ],
+     "hi": [
+      "young man in a kurta, later in a sherwani",
+      "young man in khaki like a police officer",
+      "uncle in a muffler as a clerk",
+      "woman in a saree as an officer"
+     ]
+    }
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich",
+      "good": "The leader in a soft trader's jacket pours coffee for a guard; at night the same face in dark work clothes, the trader's jacket hung over the office chair.",
+      "bad": "The leader wears the same black clothes in every shot.",
+      "why": "the coat on the chair proves it is him"
+     },
+     {
+      "src": "examples/en.json rubber-tanks",
+      "good": "One soldier pulls on a general's coat, puffs his chest, and talks too loudly at the bar table; outside, he drops the coat and his shoulders fall.",
+      "bad": "A real-looking general sits in a bar.",
+      "why": "we watch him put the lie on"
+     }
+    ],
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "The man ties a safa in a tea stall mirror and becomes a rich buyer; on the bus home the safa sits in his lap and he is just tired again.",
+      "bad": "A rich stranger arrives at the village.",
+      "why": "the mirror shows the switch"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "A young man buttons a khaki shirt, practises a stern face, then his mother calls and the face melts.",
+      "bad": "A police officer stands at the door.",
+      "why": "the slip tells the viewer it is fake"
+     }
+    ]
+   }
+  }
+ }
+}

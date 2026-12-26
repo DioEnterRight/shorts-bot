@@ -23,9 +23,19 @@ on:
         type: choice
         default: config
         options: [config, remotion, blender]
+      story:
+        description: "Story film instead of the daily video: a slug of sz/ours/tests/variety_live/stories.json (empty = off). Never queued, never posted"
+        type: string
+        default: ""
+      upto:
+        description: "Story film: the last step to make"
+        type: choice
+        default: rough
+        options: [script, look, rough, mid, final]
 
 concurrency:
-  group: shorts-make         # one Make at a time; posting has its own queue, so a long render never blocks a post
+  # one Make at a time; posting has its own queue, so a long render never blocks a post. A story film has a queue of its own: it never holds up the daily video
+  group: ${{ inputs.story && 'story-film' || 'shorts-make' }}
   cancel-in-progress: false
 
 permissions:
@@ -34,7 +44,58 @@ permissions:
   actions: write   # dispatches render-chunks.yml (the render farm, pipeline/farm.py)
 
 jobs:
+  story_film:   # pipeline/sz_make.py: script -> look -> rough -> mid -> final with the director after every step. It can only read the repository
+    if: github.event_name == 'workflow_dispatch' && inputs.story != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+      - run: pip install -q -r requirements.txt -r sz/ours/requirements-sz.txt
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - run: bash sz/ours/setup_ws.sh
+      - run: npm install -g @anthropic-ai/claude-code@2.1.332   # pinned; update deliberately
+      - name: Start FreeLLMAPI inside this job (the free side backs up Claude)
+        env:
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+        run: bash tools/start_freellmapi.sh
+      - name: Make the story film
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+          STORY: ${{ inputs.story }}
+          UPTO: ${{ inputs.upto }}
+        run: python -m pipeline.sz_make "$STORY" --upto "$UPTO" --test
+      - name: Verdicts, stills and the film (you are the final judge)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: story-film
+          path: |
+            sz/ws/qc/
+            sz/ws/episodes/${{ inputs.story }}/lines.json
+            sz/ws/episodes/${{ inputs.story }}/design.md
+            sz/ws/episodes/${{ inputs.story }}/film.js
+            sz/ws/episodes/${{ inputs.story }}/out/*.mp4
+          if-no-files-found: ignore
+          retention-days: 14
+
   gate:   # cheap: is a video needed for the next upload slots? (most hourly runs stop here in seconds)
+    if: inputs.story == '' || github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -106,6 +167,31 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           python -m pipeline.fetch_models
+
+      # The ORG final render runs only on cloud GPUs (owner, 12 Dec: no PC in the daily loop):
+      # pipeline/render_hosts.py renders on Modal (the only default host), splits the frames over containers, retries a lost
+      # chunk, joins and charges the quota ledger. A test Make proves the path end to end with one chunk of the pack's
+      # demo shot (30 frames, FULL final settings) on a Modal T4; its own ledger, so data/ never counts test credits.
+      # The credit guard (pipeline/modal_credits.py) reads Modal's own billing first and refuses at 80 % of the credit.
+      - name: Cloud GPU render check (one chunk on Modal, test mode)
+        if: env.TEST == 'true'
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          pip install -q modal==1.7.0
+          python -m pipeline.render_hosts render --page engine/index.html --class demo --frames 30 \
+            --out out/cloud_check/demo_30f.mp4 --ledger "$RUNNER_TEMP/render_hosts.json" --credits-ledger none
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames -of csv=p=0 out/cloud_check/demo_30f.mp4
+
+      - name: Show me the cloud render check
+        if: env.TEST == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cloud-render-check
+          path: out/cloud_check/demo_30f.mp4
+          if-no-files-found: ignore
+          retention-days: 3
 
       - name: Install the kit studio (Remotion + Three.js + Remotion's pinned Chrome Headless Shell)
         run: |

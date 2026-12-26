@@ -1,0 +1,29 @@
+{
+ "id": "barbed_wire_fence",
+ "what": "WW2 German prisoner of war camp barbed wire fence, Stalag Luft III type: timber posts, twisted wire with long barbs, upright wires, inward overhang (ours, real size, 5 m panel)",
+ "module": "sz/ours/lib/en/props/barbed_wire_fence.js",
+ "episode_path": "props/barbed_wire_fence.js",
+ "demo": "m=props/barbed_wire_fence",
+ "tags": {
+  "kind": "barbed wire fence",
+  "power": "none",
+  "era": [
+   1942,
+   1945
+  ],
+  "region": "Germany",
+  "scale": 1
+ },
+ "type": "Stalag Luft III perimeter fence",
+ "copy_for": "sz/ours/lib/en/props/barbed_wire_fence.js",
+ "target_m": [
+  5.14,
+  3.25,
+  0.52
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/barbed_wire_fence/",
+ "glb": null,
+ "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries)."
+}

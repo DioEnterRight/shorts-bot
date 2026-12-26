@@ -1,0 +1,62 @@
+{
+ "id": "saree",
+ "stage": "final",
+ "round": 4,
+ "sha": "542bca1a0fda2222",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "eedfd7fe662c1d35",
+  "sight": "7626",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "She is as good as the pack cast and has more detail. The line weight and black outline match the nurse. The skin is warm wheat where the pack faces are white, which the facts call for. Nothing is weaker. The saree border, the pleats, the pallu stripes with a gold edge, the jasmine ring, the jhumkas and the gold cuffs all hold up beside the nurse. The jasmine reads clearly in the 3/4 and back views.",
+   "2": "Yes. At phone size (final_phone.jpg) the bindi, the lidded eyes, the black hair with a parting, the red saree and the green blouse all read at once. The yellow jhumkas and the red pallu with its gold end are visible. The jasmine reads as a white blob at the back of the head in the 3/4 frames, which is fine. Frame 3 is front-on, so the jasmine is hidden there, as it should be.",
+   "3": "No blocking fault. The outlines are clean and there are no holes or flicker. The pallu overlap on the left shoulder is consistent from front to side to back, and the skirt hem and zari border are intact. In the middle scene frame the leg is a long curve and only one boot shows, which matches how the pack puppets stand in profile. The jug handle and hand are the only overlap, and there are no grip crops to check."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "final_scene frame 2",
+    "what": "The leg curves in a long arc and the second boot is hidden behind the jug. It reads as a walking pose and is not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "final_side_by_side",
+    "what": "The necklace shows only as a small pendant on the green blouse. The facts say a necklace, so this is enough. The pallu runs diagonally over the shoulder in front and falls loose down the back, as the facts say.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "ac971ab0af4ba391",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "gpo_mailbag",
+ "stage": "mid",
+ "module_sha": "61f65b55839906d9",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "61f65b55839906d9+1047a85ae6ed0fac+mid",
+  "sight": "7027",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The gathered neck widens by its own cloth from 0.5 s to 3.5 s: the funnel flares, the rim folds down, and by about 4 s it is a wide round mouth. It does not slide, shrink or vanish. The brass label swings on its cord loop from flat (0.2 s) to edge-on (2.0-2.4 s) and then hangs below the neck (4 s onward). In motion_pairs it turns about the cord ring and does not slide.",
+   "2": "Yes. Inside I see the sack's tan inner lining with a visible seam and drawcord ring, a lighter floor, and six wrapped parcels at different depths. Three are white with brown string crosses. Three are brown with string and red wax seals, one of them smaller. They are separate shapes at different heights and none is a flat picture. It is not an empty shell or a black hole.",
+   "3": "I see no gap, hole or see-through wall in the shut or open states. At 2.4-3.4 s the flared cloth rim looks jagged and faceted, but it is closed cloth with no hole. The cord ring stays on the neck and does not pass through the bag. The parcels sit inside the walls.",
+   "4": "Yes. From 4.0 s to 7.2 s the opening and the parcels are well lit, in focus and unobstructed. The label hangs in front of the lower rim, below the opening, and covers nothing. At 0.2-3.0 s the neck is lit and clear.",
+   "5": "Nothing is wrong for the real type. The mouth is cloth that gathers and widens, and the label flaps on its cord ring. The lead seal stays on the cord and does not move, as the facts say (crimped on). Both motions are plausible and the travel looks within the listed range.",
+   "6": "None found. There is no back of a face, no floating part and no flat stand-in for a part. The parcels are 3D boxes. The label is a thin plate on a cord, as it should be.",
+   "7": "Ours looks as well made as the pack bag: it has cloth weave, stitching, a cord with a toggle, lettering, a lit inside and varied contents. Small points, all notes: the neck flare edge is low-poly and jagged at rest, and the inner floor reads as a slightly flat lighter disc at 6-7 s. The pack bag has a more crinkled mouth and coins that spill out. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.0-3.4 s",
+    "what": "The flared mouth edge is faceted and jagged, and the seam line shows on the flare.",
+    "fix": "Optional: subdivide or smooth the mouth rim."
+   },
+   {
+    "severity": "note",
+    "time": "5.0-7.2 s",
+    "what": "The bag floor reads as a flat, lighter disc with a visible edge.",
+    "fix": "Optional: blend the floor into the wall with a darker rim or a curved base."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brass label is [A] and its colour shifts from dark brass to bright yellow with the lighting. The lead seal is shown as a grey square, which fits the sourced 18 mm square seal.",
+    "fix": "None needed. It is unsourced and only a note."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.20.jpg",
+  "t01.80.jpg",
+  "t02.40.jpg",
+  "t03.40.jpg",
+  "t04.00.jpg",
+  "t05.00.jpg",
+  "t06.00.jpg",
+  "t07.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

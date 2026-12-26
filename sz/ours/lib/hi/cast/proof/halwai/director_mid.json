@@ -1,0 +1,47 @@
+{
+ "id": "halwai",
+ "stage": "mid",
+ "round": 1,
+ "sha": "e9b142608475ebac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "730792b109a504d6",
+  "sight": "5513",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the striped cap, face, moustache, rosy cheeks, teal kurta, pocket with the cream cloth, dark trousers and red-brown shoes all read. The teal kurta is a little darker against the teal floor tiles, but the thick outline keeps the body separate. The gamcha and buttons only show in the last frame (0.0 s front view at the end of the strip). That is expected while he walks side-on and from above.",
+   "2": "Yes. He reaches to the lamp handle at the left board (about 1.1 s), lifts it clear, and carries it across the floor with it hanging under the fist (about 2.0 s). He steps over to the right board and lowers it (about 2.9 s), then releases at 3.9 s with the lamp resting on the board. After that he straightens up and waves. The lamp does not slide, pop or pass through his body. The lamp is drawn in front of his legs and the near foot, which is correct for a hanging lamp.",
+   "3": "Yes. The cap stays on the head in every frame, with its band and stripes unchanged. The pocket cloth stays in the pocket. The gamcha is attached to the left shoulder in the last frame, and in the back views of rough_views.jpg it stays put. No loose cloth or hair detaches."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-3.9 s",
+    "what": "The gamcha is out of view while he walks side-on and carries the lamp. It shows only in the last frame, and the back views show it correctly.",
+    "fix": "None needed. If the shot allows, a slightly more frontal walk would show the gamcha and buttons for longer."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The hand is a mitten-style fist with no fingers. The pack's cast has the same hands, so it matches the house look.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 4,
+ "history": []
+}

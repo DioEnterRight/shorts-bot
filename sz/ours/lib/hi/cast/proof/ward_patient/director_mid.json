@@ -1,0 +1,56 @@
+{
+ "id": "ward_patient",
+ "stage": "mid",
+ "round": 2,
+ "sha": "1dbd95a6edaf478a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8b750b1c20b2a928",
+  "sight": "5213",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the bald crown, dark side hair, square glasses, full moustache, wheat skin and the plaster on the forehead all read clearly against the cream wall and the teal and cream tiles. The check shirt turns a little blue-grey in the light, but the check, the cuffs, and the collar, buttons and pocket (shown in the last frame) are still there. Blue trouser legs and brown shoes stand out against the floor. The black outline keeps every part separate from the background. The pack's cast is built the same way.",
+   "2": "Yes. He walks in, reaches down, and the ring is on his fist at 1.1 s with the keys touching the box top. He carries it at the side while walking, and the keys swing near the shoe without going through the leg or shoe. At 2.0-2.8 s he steps beside the box and the keys hang in front of its edge. At 3.8-3.9 s they rest on the box top and the hand lifts away. The final frame shows him standing with the keys on the box and both hands free. There is no slide or pop. The ring stays on the fist until the keys touch down.",
+   "3": "Yes. There is no loose cloth, and the bald head has no hair or headwear to lose. The cuffs and collar stay on while he walks."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The ring is looped over the lower end of the fist, which reads as a hand holding it by the ring. It is a slightly unusual grip but believable, and the keys hang cleanly below it.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The shoes read as plain brown boots at this size. The lacing is only visible in the rough views.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "190bd9ed4504e667",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

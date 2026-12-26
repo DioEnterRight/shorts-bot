@@ -1,0 +1,49 @@
+{
+ "id": "ward_hero",
+ "stage": "mid",
+ "round": 1,
+ "sha": "78a0ffcfbc4febcd",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e691f22dcc0d3aa1",
+  "sight": "3824",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the curls, brown skin, moustache and wide eyes stay clear against the cream wall and yellow curtain. The pale blue-lilac coat stands out from the cream and teal floor, and its outline is strong. The red and cream checked shirt shows as a sliver while he walks side-on, and the last strip frame (about 3.9 s) shows it in full, with the belt and the gaping coat. The coat is a little see-through in the grip crops, so the belt and a faint panel show through it. That is the pack's glassy shading, as in rough_views.jpg, and it doesn't read as a hole. He fits the house look beside the pack_cast figures.",
+   "2": "Yes. In the strip he stands, bends the arm down and takes the lamp by its top handle. He lifts it, walks right with it hanging at knee height beside his leg, and sets it on the second box. His hand stays on the handle the whole way. The lamp doesn't slide or pop, it doesn't pass through his body, and his legs and boots pass cleanly behind it. At rest the lamp sits flat on the box top.",
+   "3": "Yes. The curls stay on the head through the walk, and the coat, cuffs and the gaping lapel stay attached with no tearing or floating pieces. The coat hem stays above the belt."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.8-3.9 s",
+    "what": "The coat is slightly see-through, so a ghost panel and the belt line show in the grip crops. It matches the pack's shading and the passed rough_views.jpg.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist is small next to his very big body. It rests on the handle apex, which reads as a natural grip for a lamp handle.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}

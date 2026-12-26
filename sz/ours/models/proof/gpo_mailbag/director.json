@@ -1,0 +1,57 @@
+{
+ "id": "gpo_mailbag",
+ "module_sha": "61f65b55839906d9",
+ "hands_sha": "624ede1653bd8fca",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "61f65b55839906d9+624ede1653bd8fca",
+  "sight": "5983",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a cream canvas mail bag with a gathered neck tied with cord, a stitched side seam, a brass label on a cord, a small grey lead seal about 18 mm square, and 'GPO' printed on it. That fits UK 1940-1969 (GPO, before the 1969 corporation). Nothing in it belongs to another type, era or region. There is no engine, no electronics and no modern logo. The parcels inside are plain string-tied paper packs. The 'GPO' lettering style and the brass label colour are [A] and unsourced, so those are notes only.",
+   "2": "Nothing floats, passes through another part, or shows a hole. The tie cord sits on the neck and the label and seal hang from the cord knot. In the open-mouth views (t4, t5, t6) the interior is closed, with parcels visible at the bottom and no see-through. The side seam is a dashed stitch line. Minor: at t4 the inner neck wall and rim show faint faceting, and the lead seal is a tiny grey block that is barely readable. Both are polish only.",
+   "3": "The size is right. It is drawn 0.59 x 0.78 x 0.47 m against a real 0.46 x 0.60 x 0.35 m, about 1.3 times, which matches the held-hero-prop range. Next to the figures in the grip crops it reads as a bag a person carries by the neck, with the belly at the hips of the fireman and the hero.",
+   "4": "Yes. It has soft rounded cloth with a woven texture, clean light and shadow, and a readable silhouette (neck, cord, label, GPO). The look is close to the clean PBR style of the look_pack frames. It is not a stack of raw primitives.",
+   "5": "Ours holds up well against the PACK money_bag. The folds, weave texture and cord detail are as good or better, and the interior with parcels is fuller. I see nothing clearly worse."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok",
+   "g06": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The lead seal is a tiny grey block, readable only in close-up. The 'GPO' lettering style and the brass label colour are [A] and unsourced.",
+    "fix": "Optional: enlarge the seal slightly or source the lettering. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "t4.00",
+    "what": "The inside of the neck and rim shows slight faceting and stepped bands.",
+    "fix": "Optional: smooth the neck-interior normals."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 21
+}

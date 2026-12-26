@@ -1,0 +1,66 @@
+{
+ "id": "kurta",
+ "stage": "rough",
+ "round": 4,
+ "sha": "8bfc05ab265ab898",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e2b078ee1803b1e7",
+  "sight": "7001",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The head is the same round shape with the same thick ink outline, heavy-lidded eyes, blush and small smile. The body is the same rounded barrel with the same stick arms, mitten hands and chunky boots. The colour areas are flat with the same fine texture, and the shadow matches. Two differences are intended by the facts: the skin is almond rather than white, and the legs are wine-red churidar instead of black sticks. Both read as part of the same cast.",
+   "2": "Yes, from every side. The front shows a maroon buttoned waistcoat with a white handkerchief over a mustard knee-length kurta. The hem has ivory zigzag embroidery and the side slits show wine-red underneath (clearest in the walk frames). The legs are wine-red, the shoes tan and the hair side-parted black. The side view shows the part and the slit. The back view is plain maroon over mustard, which is correct. The handkerchief is small and looks a bit like a pennant, but it sits at the chest pocket. The welt pocket is not clearly visible.",
+   "3": "Nothing floats, tears or crosses the outline in any view. The hair stays on the head in front, side and back. The back view is a solid black cap with no hairline, which is acceptable. The slit wedge and the hem stay inside the body outline in the 3/4 and walk views. The waistcoat/kurta split sits at the same height in all five views.",
+   "3b": "No jumps between views.",
+   "4": "Yes. He is an ordinary young man in everyday kurta-pyjama with a waistcoat. There is no caricature, deity look, lettering, brand or real emblem. The hem embroidery is a generic zigzag.",
+   "5": "Yes, in all eight frames. The feet are planted or lift in a normal step cycle, and the legs swing with a slight forward knee bend. The kurta, slits, hem and waistcoat stay on the body, and the arms swing opposite to the legs. The knee bend is subtle because the legs are thin sticks, which matches the pack."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The white handkerchief is small and reads somewhat like a badge. The welt pocket is barely visible.",
+    "fix": "Optional: make the handkerchief a little larger with a visible folded peak, and add a thin welt line under it."
+   },
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The hair is a plain black blob with no part or hairline.",
+    "fix": "Optional: none needed. It matches the pack's back-of-head style."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "43f1aafa0b5a7055",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "cd960010e3a371e5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

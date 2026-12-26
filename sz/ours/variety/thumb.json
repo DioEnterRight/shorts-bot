@@ -1,0 +1,1027 @@
+{
+ "step": "thumb",
+ "about": "The layout of the thumbnail. Drawn by sz/ours/tools/thumb.py from one clean still; hero, prop, text = x, y, w, h as fractions of 1080 x 1920. *word* = the accent word.",
+ "options": {
+  "face_and_ring": {
+   "what": "A big face at the left, the object below right in a ring, two or three words over the hat.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose the moment when the hero stands beside the object and shows one clear feeling. Leave air above the head.",
+   "not": "A hero who looks down or away: the face is the whole picture here.",
+   "from": "post-layer-and-thumbnail.md 1-3 (hero, key object, one marker)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "tense",
+    "funny"
+   ],
+   "p": {
+    "scale": "close",
+    "hero": [
+     0.02,
+     0.28,
+     0.7,
+     0.62
+    ],
+    "prop": [
+     0.5,
+     0.55,
+     0.36,
+     0.25
+    ],
+    "text": [
+     0.1,
+     0.14,
+     0.8,
+     0.12
+    ],
+    "words": [
+     2,
+     3
+    ],
+    "marker": "ring"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (thumbnail words invented)",
+      "good": "words: HE SOLD *IT* | hero: the con man, a thin smile | prop: the stack of stamped letter paper",
+      "bad": "the tower alone, no face",
+      "why": "a face and a paper ask: sold what?"
+     },
+     {
+      "src": "examples/en.json mona-lisa (thumbnail words invented)",
+      "good": "words: NOBODY *NOTICED* | hero: the handyman, eyes to the side | prop: the lump under his smock",
+      "bad": "MONA LISA STOLEN over a museum front",
+      "why": "the words give the feeling, the ring gives the clue"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (thumbnail words invented)",
+      "good": "words: PEHRA *AALOO* KA | hero: sipaahi, bilkul gambheer | prop: ek aaloo zameen par",
+      "bad": "sirf khet, koi chehra nahin",
+      "why": "gambheer chehra aur ek aaloo: yahi mazaak hai"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (thumbnail words invented)",
+      "good": "words: TOWER *BIKA* | hero: thag, halki muskaan | prop: mohar waala kaagaz",
+      "bad": "THAG NE TOWER BECH DIYA poora vaakya",
+      "why": "do shabd, ek chehra, ek kaagaz"
+     }
+    ]
+   }
+  },
+  "prop_giant": {
+   "what": "The object fills the picture like a monument; the people are only a hand or a sleeve.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose the moment when the object stands free and in the light. The tool needs a large, sharp still for this zoom.",
+   "not": "A tiny object that turns to mush when it is blown up: shoot the still nearer.",
+   "from": "post-layer-and-thumbnail.md 1 (key object readable at small size)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "serious",
+    "grand"
+   ],
+   "p": {
+    "scale": "detail",
+    "hero": [
+     0,
+     0,
+     1,
+     0.36
+    ],
+    "prop": [
+     0.14,
+     0.38,
+     0.72,
+     0.36
+    ],
+    "text": [
+     0.1,
+     0.14,
+     0.8,
+     0.2
+    ],
+    "words": [
+     1,
+     3
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive (thumbnail words invented)",
+      "good": "words: ONE *OLIVE* | hero: a waiter's sleeve at the edge | prop: one black olive on a plate",
+      "bad": "a whole aeroplane with a small plate",
+      "why": "the smallest thing is the largest"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (thumbnail words invented)",
+      "good": "words: HIS *LUNCH* | hero: a glove at the edge | prop: the half eaten sandwich",
+      "bad": "diamonds, vault and thieves in one picture",
+      "why": "a sandwich in a robbery film makes one ask why"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles (thumbnail words invented)",
+      "good": "words: EK *CUP* | hero: engineer ki baanh kinaare par | prop: chocolate pudding ka cup",
+      "bad": "hawaai jahaaz aur pudding ka dher ek saath",
+      "why": "ek cup se sawaal banta hai"
+     },
+     {
+      "src": "examples/hi.json burr-hook (thumbnail words invented)",
+      "good": "words: YEH *KAANTA* | hero: kutte ka kaan kinaare par | prop: ek kaanta, bahut bada",
+      "bad": "kutta, pahaad aur chaand sab ek saath",
+      "why": "chhoti cheez hi hero hai"
+     }
+    ]
+   }
+  },
+  "prop_on_top": {
+   "what": "The object high up with an arrow on it, big words below it like a museum label.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with the object on a table, a box or in a hand. What lies below it becomes the ground for the words.",
+   "not": "Important things below the object: the words lie on them.",
+   "from": "post-layer-and-thumbnail.md 2-3 (words, one arrow)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "playful",
+    "funny"
+   ],
+   "p": {
+    "scale": "detail",
+    "hero": [
+     0,
+     0.5,
+     1,
+     0.5
+    ],
+    "prop": [
+     0.18,
+     0.14,
+     0.64,
+     0.34
+    ],
+    "text": [
+     0.1,
+     0.56,
+     0.8,
+     0.2
+    ],
+    "words": [
+     2,
+     4
+    ],
+    "marker": "arrow"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note (thumbnail words invented)",
+      "good": "words: THE *WORST* GLUE | hero: the chemist's hands | prop: the pot of weak glue",
+      "bad": "a wall of yellow notes",
+      "why": "the notes are the ending, the bad glue is the question"
+     },
+     {
+      "src": "examples/en.json losing-tickets (thumbnail words invented)",
+      "good": "words: KEEP THE *LOSERS* | hero: the shopkeeper's fingers | prop: a box of losing tickets",
+      "bad": "a pile of banknotes",
+      "why": "losing tickets that someone keeps: odd"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (thumbnail words invented)",
+      "good": "words: YEH *MUFT* THI | hero: bhai ka haath | prop: chhoti laal kitaab",
+      "bad": "restaurant ke sitaare aur khaana",
+      "why": "muft kitaab, phir bhi khaas: kyon?"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (thumbnail words invented)",
+      "good": "words: NAKLI *MOHAR* | hero: thag ki ungliyan | prop: mohar waala kaagaz",
+      "bad": "tower ki photo aur teer",
+      "why": "teer jhooth par lagta hai, tower par nahin"
+     }
+    ]
+   }
+  },
+  "whole_scene": {
+   "what": "The whole place without a single word; one arrow on the small thing that does not belong there.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose the widest clean still. The odd thing must be visible without words. The picture is not zoomed.",
+   "not": "A normal scene where nothing is odd: then an arrow does not help.",
+   "from": "post-layer-and-thumbnail.md 1, 3 (surprising moment, one marker)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "grand",
+    "shock"
+   ],
+   "p": {
+    "scale": "wide",
+    "hero": [
+     0.05,
+     0.2,
+     0.5,
+     0.5
+    ],
+    "prop": [
+     0.5,
+     0.5,
+     0.2,
+     0.2
+    ],
+    "text": null,
+    "words": [
+     0,
+     0
+    ],
+    "marker": "arrow"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks (thumbnail words invented)",
+      "good": "words: none | hero: four soldiers in a field | prop: the tank they carry in the air",
+      "bad": "a real tank in battle",
+      "why": "a tank in four pairs of hands needs no word"
+     },
+     {
+      "src": "examples/en.json mona-lisa (thumbnail words invented)",
+      "good": "words: none | hero: visitors in front of a wall | prop: four empty iron pegs",
+      "bad": "the painting itself in the middle",
+      "why": "people stare at nothing"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (thumbnail words invented)",
+      "good": "words: none | hero: sipaahi khet ke chaaron taraf | prop: ek chhota aaloo",
+      "bad": "aaloo ki sabzi ki plate",
+      "why": "itne sipaahi, ek aaloo"
+     },
+     {
+      "src": "examples/hi.json red-guide (thumbnail words invented)",
+      "good": "words: none | hero: tyre ki dukaan, bhai darwaaze par | prop: laal kitaab mez ke paaye ke neeche",
+      "bad": "kitaab ka saaf cover",
+      "why": "kitaab galat jagah par hai"
+     }
+    ]
+   }
+  },
+  "scene_low_words": {
+   "what": "The scene plays in the upper half, two to four words stand on the floor in front of it.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with an empty floor or street in front. The people stand in the middle of the still, both faces visible.",
+   "not": "A busy floor full of props: the words fight with it.",
+   "from": "post-layer-and-thumbnail.md 5 (no text in the bottom 22 %)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "busy",
+    "playful"
+   ],
+   "p": {
+    "scale": "full",
+    "hero": [
+     0.1,
+     0.12,
+     0.42,
+     0.42
+    ],
+    "prop": [
+     0.3,
+     0.4,
+     0.3,
+     0.15
+    ],
+    "text": [
+     0.1,
+     0.6,
+     0.8,
+     0.14
+    ],
+    "words": [
+     2,
+     4
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (thumbnail words invented)",
+      "good": "words: THEY *PLANTED* THEM | hero: two dusty cousins | prop: the leather bag",
+      "bad": "SCAM in red letters",
+      "why": "they, planted, them: the picture says what"
+     },
+     {
+      "src": "examples/en.json losing-tickets (thumbnail words invented)",
+      "good": "words: THE LOTTERY WAS *BROKEN* | hero: the retired shopkeeper and his wife | prop: the ticket machine",
+      "bad": "a cheque with a sum",
+      "why": "a broken rule is more curious than a sum"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles (thumbnail words invented)",
+      "good": "words: PUDDING KA *DHER* | hero: engineer aur poora parivaar | prop: cup ka dher",
+      "bad": "sirf airport",
+      "why": "ghar mein dher: kisi ne aisa kyon kiya"
+     },
+     {
+      "src": "examples/hi.json burr-hook (thumbnail words invented)",
+      "good": "words: KUTTE KI *KHOJ* | hero: engineer aur kutta | prop: pant par kaante",
+      "bad": "scientist ki photo",
+      "why": "khoj kutte ne ki: mazedaar"
+     }
+    ]
+   }
+  },
+  "split_face_over": {
+   "what": "Two pictures: the face above, the object below, the words on the cut between them.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Hero and object may stand far apart in the still: each gets its own half. The face needs one clear feeling.",
+   "not": "The same view in both halves: then the cut has no reason.",
+   "from": "post-layer-and-thumbnail.md 1-2; kit comic panel",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "shock",
+    "serious"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0,
+     0,
+     1,
+     0.52
+    ],
+    "prop": [
+     0,
+     0.52,
+     1,
+     0.48
+    ],
+    "text": [
+     0.1,
+     0.44,
+     0.8,
+     0.13
+    ],
+    "words": [
+     2,
+     3
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (thumbnail words invented)",
+      "good": "words: TOO *ASHAMED* | hero: the cheated dealer, red ears | prop: the ministry letter in his hand",
+      "bad": "a dealer in front of the tower, all small",
+      "why": "face, cause, two words"
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (thumbnail words invented)",
+      "good": "words: HE *PANICKED* | hero: the thief with wide eyes | prop: the rubbish bag in the woods",
+      "bad": "four thieves in a row",
+      "why": "the feeling above, the mistake below"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (thumbnail words invented)",
+      "good": "words: DEEWAR *KHAALI* | hero: pahredaar, aankhein phati hui | prop: chaar khaali khoontiyan",
+      "bad": "museum ka gate",
+      "why": "upar jhatka, neeche wajah"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (thumbnail words invented)",
+      "good": "words: PAISA *GAYA* | hero: kabaadi, sar pakde hue | prop: nakli kaagaz",
+      "bad": "hansta hua thag",
+      "why": "jo lut gaya, uska chehra zyaada bolta hai"
+     }
+    ]
+   }
+  },
+  "split_prop_over": {
+   "what": "The ringed object in a band at the top, the hero below it as if it hung over the head.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still where the hero looks up or straight out. The object needs a clear outline.",
+   "not": "A wide, flat object: the band shows only a piece of it.",
+   "from": "post-layer-and-thumbnail.md 1, 3; kit comic panel",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "curious",
+    "playful"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0,
+     0.36,
+     1,
+     0.64
+    ],
+    "prop": [
+     0,
+     0,
+     1,
+     0.36
+    ],
+    "text": [
+     0.1,
+     0.655,
+     0.8,
+     0.12
+    ],
+    "words": [
+     1,
+     3
+    ],
+    "marker": "ring"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note (thumbnail words invented)",
+      "good": "words: HE *REMEMBERED* | hero: the singer in the middle of the sermon | prop: the useless glue",
+      "bad": "a church from outside",
+      "why": "the object hangs over him like a thought"
+     },
+     {
+      "src": "examples/en.json one-olive (thumbnail words invented)",
+      "good": "words: NUMBER *FIVE* | hero: the airline boss, one eyebrow up | prop: the olive on the salad",
+      "bad": "a plate and a plane side by side",
+      "why": "he looks, we see what he counts"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (thumbnail words invented)",
+      "good": "words: DOST YA *DUSHMAN* | hero: engineer, bhaunhein upar | prop: ek kaanta",
+      "bad": "poora jungle",
+      "why": "kaanta uske sar par sawaal jaisa"
+     },
+     {
+      "src": "examples/hi.json pudding-miles (thumbnail words invented)",
+      "good": "words: SABSE *SASTI* | hero: engineer dukaan mein | prop: pudding ka cup",
+      "bad": "poori shelf",
+      "why": "ek cup, ek soch"
+     }
+    ]
+   }
+  },
+  "split_side": {
+   "what": "A tall cut down the middle: person left, object right in full height, an arrow across the cut.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still in which the hero stands upright, seen from hat to knee. The object gets the other side.",
+   "not": "A hero who lies or sits wide: the narrow side cuts them off.",
+   "from": "post-layer-and-thumbnail.md 1-3; kit comic panel",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "sly",
+    "tense"
+   ],
+   "p": {
+    "scale": "full",
+    "hero": [
+     0,
+     0,
+     0.5,
+     1
+    ],
+    "prop": [
+     0.5,
+     0,
+     0.5,
+     1
+    ],
+    "text": [
+     0.1,
+     0.15,
+     0.8,
+     0.13
+    ],
+    "words": [
+     2,
+     4
+    ],
+    "marker": "arrow"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks (thumbnail words invented)",
+      "good": "words: FOUR MEN *ONE* TANK | hero: a painter in uniform | prop: the rubber tank out of its bag",
+      "bad": "a map with arrows",
+      "why": "man against tank, and the man wins"
+     },
+     {
+      "src": "examples/en.json red-guide (thumbnail words invented)",
+      "good": "words: TYRES MADE *THIS* | hero: one of the brothers in his apron | prop: the little red book",
+      "bad": "a plate of fine food",
+      "why": "two things that do not belong together"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (thumbnail words invented)",
+      "good": "words: RAAJA KA *AALOO* | hero: raaja, taaj pehne | prop: aaloo mitti mein",
+      "bad": "raani aur phool aur khet",
+      "why": "taaj aur aaloo aamne saamne"
+     },
+     {
+      "src": "examples/hi.json mona-lisa (thumbnail words invented)",
+      "good": "words: COAT MEIN *KYA* | hero: mazdoor lambe coat mein | prop: khaali frame",
+      "bad": "police ki gaadi",
+      "why": "aadmi idhar, khaali frame udhar"
+     }
+    ]
+   }
+  },
+  "split_prop_left": {
+   "what": "A narrow strip with the object at the left, the hero wide at the right, words low across both.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with a tall or round object that reads in a narrow strip. The hero faces the camera.",
+   "not": "A long object lying flat: the strip shows a third of it.",
+   "from": "post-layer-and-thumbnail.md 1-2; kit comic panel",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "serious",
+    "hopeful",
+    "sly"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0.4,
+     0,
+     0.6,
+     1
+    ],
+    "prop": [
+     0,
+     0,
+     0.4,
+     1
+    ],
+    "text": [
+     0.1,
+     0.63,
+     0.8,
+     0.145
+    ],
+    "words": [
+     1,
+     3
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets (thumbnail words invented)",
+      "good": "words: NINE *YEARS* | hero: the shopkeeper in his barn | prop: boxes of losing tickets to the roof",
+      "bad": "a lottery drum",
+      "why": "a man beside a tower of losing tickets"
+     },
+     {
+      "src": "examples/en.json burr-hook (thumbnail words invented)",
+      "good": "words: IT *GRABBED* HIM | hero: the engineer on his knees | prop: one burr on a trouser leg",
+      "bad": "a space suit",
+      "why": "the space suit is the ending, keep it"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (thumbnail words invented)",
+      "good": "words: KITAAB KA *DAR* | hero: rasoiya, paseena maathe par | prop: laal kitaab khadi hui",
+      "bad": "sitaaron ki list",
+      "why": "kitaab patli hai, dar bada"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (thumbnail words invented)",
+      "good": "words: PHIR *DOBAARA* | hero: thag, wahi topi | prop: wahi kaagaz",
+      "bad": "do tower ek saath",
+      "why": "wahi kaagaz dobaara: himmat dekho"
+     }
+    ]
+   }
+  },
+  "round_low": {
+   "what": "The people in the middle, the object large in a coloured round window at the lower right, words above.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. The object may be small in the still: it gets its own round picture. Leave air above the heads.",
+   "not": "A still where the hats touch the top: no room is left for the words.",
+   "from": "post-layer-and-thumbnail.md 1-3; the marker is the rim of the round window",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "intimate"
+   ],
+   "p": {
+    "scale": "close",
+    "hero": [
+     0.05,
+     0.27,
+     0.8,
+     0.24
+    ],
+    "prop": [
+     0.42,
+     0.52,
+     0.5,
+     0.26
+    ],
+    "text": [
+     0.1,
+     0.14,
+     0.8,
+     0.11
+    ],
+    "words": [
+     2,
+     3
+    ],
+    "marker": "ring"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich (thumbnail words invented)",
+      "good": "words: WHO *ATE* IT | hero: two policemen in the woods | prop: the sandwich with teeth marks",
+      "bad": "the thieves with masks",
+      "why": "a joke question over a crime"
+     },
+     {
+      "src": "examples/en.json salted-diamonds (thumbnail words invented)",
+      "good": "words: ALREADY *CUT* | hero: the young geologist on the hill | prop: the diamond in his fingers",
+      "bad": "a pile of gems",
+      "why": "the detail that breaks the story, large"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (thumbnail words invented)",
+      "good": "words: CHHOTE *HOOK* | hero: engineer microscope par | prop: kaante ke hook, paas se",
+      "bad": "chaand par aadmi",
+      "why": "jo woh dekhta hai, hum bhi dekhte hain"
+     },
+     {
+      "src": "examples/hi.json mona-lisa (thumbnail words invented)",
+      "good": "words: SANDOOK MEIN *KAUN* | hero: mazdoor apne kamre mein | prop: sandook ka jhootha tala",
+      "bad": "tasveer saaf dikhti hui",
+      "why": "raaz gol khidki mein, jawaab nahin"
+     }
+    ]
+   }
+  },
+  "round_high": {
+   "what": "No words: the hero below, the object above in a white round window like a thought bubble.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with a hero who thinks, waits or plans. The code sets the window at the upper left.",
+   "not": "A hero with a tall hat at the left edge: hat and window meet.",
+   "from": "post-layer-and-thumbnail.md 1 (hero and key object, no words)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "intimate",
+    "hopeful",
+    "sad"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0.2,
+     0.42,
+     0.75,
+     0.56
+    ],
+    "prop": [
+     0.1,
+     0.14,
+     0.44,
+     0.25
+    ],
+    "text": null,
+    "words": [
+     0,
+     0
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive (thumbnail words invented)",
+      "good": "words: none | hero: the boss at the window seat | prop: the olive",
+      "bad": "an aeroplane in the bubble",
+      "why": "a boss who dreams of an olive"
+     },
+     {
+      "src": "examples/en.json pudding-miles (thumbnail words invented)",
+      "good": "words: none | hero: the engineer in front of the shelf | prop: a cup of pudding",
+      "bad": "a beach in the bubble",
+      "why": "the pudding is stranger than the beach"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (thumbnail words invented)",
+      "good": "words: none | hero: raaja soch mein | prop: ek aaloo",
+      "bad": "sona aur heere",
+      "why": "raaja aaloo ka sapna dekhta hai"
+     },
+     {
+      "src": "examples/hi.json red-guide (thumbnail words invented)",
+      "good": "words: none | hero: bhai khaali sadak par | prop: laal kitaab",
+      "bad": "tyre ka dher",
+      "why": "soch mein kitaab hai, tyre nahin"
+     }
+    ]
+   }
+  },
+  "loupe": {
+   "what": "No words: a giant magnifying ring over the lower half shows the object, the faces look over it.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with both faces in the upper half. The object must be sharp: it is blown up.",
+   "not": "Something dull in the ring: it is the largest thing in the picture.",
+   "from": "post-layer-and-thumbnail.md 1, 3 (one ring on the key object)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "shock",
+    "busy"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0.1,
+     0.03,
+     0.8,
+     0.42
+    ],
+    "prop": [
+     0.16,
+     0.46,
+     0.68,
+     0.38
+    ],
+    "text": null,
+    "words": [
+     0,
+     0
+    ],
+    "marker": "ring"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (thumbnail words invented)",
+      "good": "words: none | hero: the bankers on the hill | prop: a diamond with a cut edge",
+      "bad": "a map of the west",
+      "why": "the ring shows what they do not see"
+     },
+     {
+      "src": "examples/en.json rubber-tanks (thumbnail words invented)",
+      "good": "words: none | hero: two Frenchmen on bicycles | prop: the valve on the tank",
+      "bad": "a row of tanks",
+      "why": "a valve on a tank: that is the secret"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (thumbnail words invented)",
+      "good": "words: none | hero: paanch kabaadi table par | prop: nakli mohar",
+      "bad": "tower ka naksha",
+      "why": "nakli mohar hum dekhte hain, ve nahin"
+     },
+     {
+      "src": "examples/hi.json burr-hook (thumbnail words invented)",
+      "good": "words: none | hero: engineer aur kutta | prop: kaante ke chhote hook",
+      "bad": "kutte ki photo",
+      "why": "asli baat aankh se chhoti hai"
+     }
+    ]
+   }
+  },
+  "chest_words": {
+   "what": "The hero stands tall and large words lie across the chest like a sign around the neck.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a frontal still of one hero, face free, hands low. The words name the person or the deed.",
+   "not": "Hands or the object in front of the chest: the words cover them.",
+   "from": "post-layer-and-thumbnail.md 1-2",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "funny",
+    "serious",
+    "sad"
+   ],
+   "p": {
+    "scale": "half",
+    "hero": [
+     0.12,
+     0.06,
+     0.76,
+     0.75
+    ],
+    "prop": [
+     0.4,
+     0.7,
+     0.3,
+     0.26
+    ],
+    "text": [
+     0.1,
+     0.56,
+     0.8,
+     0.2
+    ],
+    "words": [
+     2,
+     4
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (thumbnail words invented)",
+      "good": "words: SOLD IT *TWICE* | hero: the con man, hat straight | prop: the suitcase in his hand",
+      "bad": "a row of wanted posters",
+      "why": "the deed hangs on the man"
+     },
+     {
+      "src": "examples/en.json sticky-note (thumbnail words invented)",
+      "good": "words: MADE THE *WEAKEST* GLUE | hero: the chemist in his lab coat | prop: the glue pot",
+      "bad": "GENIUS over his head",
+      "why": "a proud man with a bad result"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (thumbnail words invented)",
+      "good": "words: SABSE BADA *CHOR* | hero: mazdoor kaam ke kapdon mein | prop: coat ka ubhaar",
+      "bad": "kaale kapdon waala chor",
+      "why": "chor aisa nahin dikhta: isi liye rukte hain"
+     },
+     {
+      "src": "examples/hi.json pudding-miles (thumbnail words invented)",
+      "good": "words: BAARAH HAZAAR *CUP* | hero: engineer thaka hua | prop: haath mein ek cup",
+      "bad": "ameer aadmi jahaaz mein",
+      "why": "number aur thaka chehra"
+     }
+    ]
+   }
+  },
+  "word_tower": {
+   "what": "Three or four huge words build a block over the hero, who stands small below it.",
+   "how": "Render a clean still (nocap=1&s=2), measure the boxes of hero and prop, run sz/ours/tools/thumb.py: it does the layout. Choose a still with much sky, wall or dark above the hero. Short words of four or five letters grow largest.",
+   "not": "Long words: one long word makes all of them small.",
+   "from": "post-layer-and-thumbnail.md 2 (at most 4 words)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "shock",
+    "busy"
+   ],
+   "p": {
+    "scale": "full",
+    "hero": [
+     0.2,
+     0.45,
+     0.6,
+     0.53
+    ],
+    "prop": [
+     0.4,
+     0.72,
+     0.4,
+     0.2
+    ],
+    "text": [
+     0.1,
+     0.14,
+     0.8,
+     0.26
+    ],
+    "words": [
+     3,
+     4
+    ],
+    "marker": "none"
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards (thumbnail words invented)",
+      "good": "words: PLEASE STEAL *THIS* FOOD | hero: a guard with a yawn | prop: the sandy potato field",
+      "bad": "a portrait of the king",
+      "why": "an order nobody would give"
+     },
+     {
+      "src": "examples/en.json mona-lisa (thumbnail words invented)",
+      "good": "words: NOBODY SAW HIM *LEAVE* | hero: the handyman at the back stairs | prop: the lump under the smock",
+      "bad": "the painting with a red cross",
+      "why": "the block of words is the empty museum"
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (thumbnail words invented)",
+      "good": "words: EK KITAAB KA *RAAZ* | hero: bhai kitaab ke saath | prop: laal kitaab",
+      "bad": "tyre ki factory",
+      "why": "chaar chhote shabd, bada block"
+     },
+     {
+      "src": "examples/hi.json potato-guards (thumbnail words invented)",
+      "good": "words: AALOO CHURA LO *NA* | hero: pahredaar jo ubaasi leta hai | prop: aaloo ka khet",
+      "bad": "chor bhaagte hue",
+      "why": "jo mana hai, wahi bulaava hai"
+     }
+    ]
+   }
+  }
+ }
+}

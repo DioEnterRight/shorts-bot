@@ -1,0 +1,59 @@
+{
+ "id": "br_handlamp",
+ "stage": "rough",
+ "module_sha": "1f443f825373f1fa",
+ "film_sha": "1047a85ae6ed0fac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "1f443f825373f1fa+1047a85ae6ed0fac+rough",
+  "sight": "9653",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In t03.00 and motion_pairs the back door swings on two dark hinge barrels at its edge and keeps its curved shape. It does not slide, shrink or vanish. t06.40, t08.20 and t08.60 show it at about 100 degrees open, still attached at the hinge.",
+   "2": "Yes, a real inside at several depths. I see an oil pot in gold, a tapered burner cone, a white wick block, a pointed teardrop flame, a toothed wick-winder wheel with its spindle, a dark filler cap on a short gold cylinder, a ring rail around the burner, a reflector band behind it, and a curved red/green/clear coloured-glass cylinder. All of it is lit and warm.",
+   "3": "No gap or see-through wall that reads as a fault. The clear glass strips show the room behind them (t06.40, t03.00), which suits clear glass. The door edge has thickness. The wheel and the filler cap sit behind the ring rail. In t05.20 and t06.40 the ring crosses the middle of the wick-winder wheel, so it may clip. At phone size it reads as the ring in front of it. I list it as a note, not a fix.",
+   "4": "Yes. The opening is bright from the flame glow and the colours are saturated. The burner, flame and glass are in focus at t03.00 to t06.40. The flame is hidden when the red glass is rotated across it, which is correct.",
+   "5": "All five pairs are plausible for a guard's hand lamp. The back door is hinged and swings. The filler cap tilts up about its hinge. The wick winder turns on its axis, and its mark dot moves. The aspect knob turns about its vertical axis, and its handle bar changes position. The shade rotates and swaps red, green and clear. Nothing slides that should hinge. The facts source the shade and the lamp type. Door, cap, winder and knob are marked [A].",
+   "6": "None blocking. There is no floating part and no flat picture standing in for a part. The wheel and the ring may touch, which is noted in answer 3.",
+   "7": "Ours looks as well made as the PACK lantern or better. Its silhouette, domed shoulder, chimney cowl, bail handle, brass lens ring, hinged door and detailed inside are richer. Clearly worse: the body is one flat matte grey with no seams, rivets or wear. The gold pot, filler cap and wheel have visible polygon facets. The red glass shows stepped banding. These are notes only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t05.20, t06.40",
+    "what": "The ring rail crosses the middle of the wick-winder wheel and the filler cap, so they may intersect or sit very close to it.",
+    "fix": "Optional: move the wheel and cap 1-2 cm further inside the ring, or lift the ring."
+   },
+   {
+    "severity": "note",
+    "time": "t03.00 to t06.40",
+    "what": "Faceting on the gold oil pot and filler cap, and stepped banding on the red glass.",
+    "fix": "Optional polish: more segments on those cylinders."
+   },
+   {
+    "severity": "note",
+    "time": "t00.20",
+    "what": "The body is one flat grey with no seam or rivet detail. The yellow aspect knob, brass lens ring and colours are marked [A] or unsourced.",
+    "fix": "Optional: add a seam and a worn-paint variation, and source the colours."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.20.jpg",
+  "t01.40.jpg",
+  "t03.00.jpg",
+  "t04.40.jpg",
+  "t05.20.jpg",
+  "t06.40.jpg",
+  "t08.20.jpg",
+  "t08.60.jpg",
+  "t09.40.jpg",
+  "side_by_side.jpg"
+ ]
+}

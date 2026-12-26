@@ -1,0 +1,49 @@
+{
+ "id": "halwai",
+ "stage": "final",
+ "round": 1,
+ "sha": "e9b142608475ebac",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e70361c39da938d6",
+  "sight": "7280",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up beside the pack cook. It has the same thick outline, flat colour and glassy sheen, and the same face-on head card. Its costume reads richer than the pack's: striped cap, turquoise kurta with three buttons, pocket with cloth, pink check gamcha and red-brown shoes. Two small things are weaker. (a) The eyes are big round white circles with thick rims, so it looks startled, while the pack characters have small half-lidded eyes with a calm, dry look. (b) The cap reads as a stiff peaked, banded cap, not the 'big soft puffed cloth cap' in the facts. Both are taste or polish, so they are notes and not blocking.",
+   "2": "Yes. On the phone strip the striped turquoise cap, the moustache and the round teal body read at once. The one weak spot is the turquoise kurta on the turquoise floor tiles, which lowers the body contrast a little. The cap, face and tongs still separate clearly.",
+   "3": "I found none. In the mid-step frame only the legs and shoes are soft, which is allowed. No background lines or colours show through the body, cap or face. The cap, cuff, pocket cloth and tongs overlap cleanly. The tongs sit over the fist with no clipping into the box top, and the shoes sit under the hem. The front, side and back turnarounds show the gamcha, pocket and buttons where the facts put them. The gamcha is hidden in the scene because the body is turned and it is on the far shoulder, which is consistent."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "turnaround and scene",
+    "what": "The wide round eyes read as startled and are less charming and dry than the pack's half-lidded eyes.",
+    "fix": "Optional: lower the upper lids or shrink the pupils and eye whites a little to match the pack's calm look."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The cap reads as a stiff peaked cap with a band. The facts say 'big soft puffed cloth cap'.",
+    "fix": "Optional: make the crown softer and puffier and soften the brim, keeping the cream and turquoise stripes."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The teal kurta has low contrast against the teal floor tiles.",
+    "fix": "Choose a cream-tile or warmer backdrop for the scene, or leave it as it is. This is not a model fault."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

@@ -8,6 +8,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from pipeline import common
+from sz.ours.tools import lib_film
+
+lib_film.install()   # the library models that take the generic test film: director.model_rows knows them in every test
 
 
 @pytest.fixture(autouse=True)
@@ -15,6 +18,13 @@ def _offline_github(monkeypatch):
     """CI runs the tests inside GitHub Actions: code that talks to the real repo only there (issues) stays quiet"""
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+
+
+@pytest.fixture(autouse=True)
+def _own_look_history(tmp_path, monkeypatch):
+    """The looks of the channel's last films (sz/ours/look_history.json) and their sounds (sz/ours/sound/history.json) are never written, or read, by a test."""
+    monkeypatch.setenv("SZ_LOOK_HISTORY", str(tmp_path / "look_history.json"))
+    monkeypatch.setenv("SZ_SOUND_HISTORY", str(tmp_path / "sound_history.json"))
 
 
 @pytest.fixture

@@ -1,0 +1,130 @@
+{
+ "id": "ward_bed",
+ "module_sha": "c4ad3edcf308e4f3",
+ "tool_sha": "8268bd6570849563",
+ "ok": true,
+ "seconds": 9,
+ "worked": "4 of 4",
+ "starts": {
+  "back rest": 1,
+  "crank": 1,
+  "chart board": 4.6,
+  "castors": 7
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "9.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 6210 rays meet the back of a face"
+  },
+  {
+   "what": "back rest",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1,
+    2.8
+   ],
+   "box": [
+    [
+     0.264,
+     -0.069,
+     0.857,
+     -0.011
+    ],
+    [
+     0.304,
+     -0.059,
+     0.725,
+     0.355
+    ]
+   ]
+  },
+  {
+   "what": "crank",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1,
+    2.8
+   ],
+   "box": [
+    [
+     -0.991,
+     -0.17,
+     -0.938,
+     -0.125
+    ],
+    [
+     -0.995,
+     -0.182,
+     -0.942,
+     -0.129
+    ]
+   ]
+  },
+  {
+   "what": "chart board",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.6,
+    6.4
+   ],
+   "box": [
+    [
+     -0.607,
+     -0.092,
+     -0.12,
+     0.463
+    ],
+    [
+     -0.949,
+     0.097,
+     -0.311,
+     0.601
+    ]
+   ]
+  },
+  {
+   "what": "castors",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7,
+    8.8
+   ],
+   "box": [
+    [
+     0.547,
+     -0.631,
+     0.735,
+     -0.434
+    ],
+    [
+     0.282,
+     -0.56,
+     0.548,
+     -0.368
+    ]
+   ]
+  }
+ ]
+}

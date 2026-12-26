@@ -1,0 +1,82 @@
+{
+ "id": "hospital_ward",
+ "what": "Room of an Indian government-hospital ward: two-colour walls, barred windows that open, double ward door, mosaic floor, curtains, tube light, notices; furnish() puts beds and things in place (ours, real size)",
+ "module": "sz/ours/lib/hi/sets/hospital_ward.js",
+ "episode_path": "sets/hospital_ward.js",
+ "demo": "m=sets/hospital_ward",
+ "tags": {
+  "kind": "hospital ward",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "single-storey ward room, brick, plastered",
+ "copy_for": "sz/ours/lib/hi/sets/hospital_ward.js",
+ "needs": [
+  "sz/ours/lib/hi/sets/hospital_ward_mesh.js",
+  "sz/ours/lib/hi/sets/hospital_ward_font.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js",
+  "sz/ours/lib/meshpack.js"
+ ],
+ "replaces": [],
+ "grips": [],
+ "target_m": [
+  8.58,
+  3.594,
+  6.54
+ ],
+ "size_m": [
+  8.58,
+  3.594,
+  6.54
+ ],
+ "poly": 79292,
+ "triangles": 79292,
+ "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/hospital_ward/",
+ "glb": null,
+ "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
+ "opens": [
+  "window 1 leaf left",
+  "window 1 leaf right",
+  "window 2 leaf left",
+  "window 2 leaf right",
+  "ward door far leaf",
+  "ward door near leaf",
+  "switch 1",
+  "switch 2",
+  "switch 3"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
+ "film": {
+  "set": "courtyard",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "guard_post",
+     "0"
+    ],
+    [
+     "vault_door",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t2.00"
+   ]
+  }
+ }
+}

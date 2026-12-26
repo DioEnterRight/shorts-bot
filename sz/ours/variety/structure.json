@@ -1,0 +1,1647 @@
+{
+ "step": "structure",
+ "about": "The order of the beats of a 45 s film: how many lines, where the object is planted, what stands before the twist.",
+ "options": {
+  "end_first": {
+   "what": "The film opens on the outcome, then rewinds; the last line snaps back to the opening picture.",
+   "how": "11 lines. 1: the final result, as one odd picture. 2: go back to the start. 3: plant the object. 4-6: three steps, each bigger. 7: the trap closes. 8: twist, one short sentence. 9: what it really meant. 10: payoff with the same object. 11: one line back to the picture of line 1, at most 16 words (Hindi 12).",
+   "not": "Line 1 gives the twist away, or line 2 retells line 1 instead of going back.",
+   "from": "org-story script.md, Structure tools: payoff returns to the hook (loop to frame 0)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "shock",
+    "curious",
+    "tense",
+    "sly"
+   ],
+   "p": {
+    "lines": [
+     11,
+     11
+    ],
+    "plant": [
+     3,
+     3
+    ],
+    "twist": [
+     0.7,
+     0.75
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "rewind",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "rise",
+      3
+     ],
+     [
+      "trap",
+      1
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "meaning",
+      1
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "loop",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json mona-lisa (same facts, re-beaten)",
+      "good": "1) A crowd queues to stare at four empty iron pegs. 2) Rewind to one museum handyman. 3) He lifts the painting off its iron pegs. 4) He had hidden all night in a storeroom. 5) He left the heavy frame on the back stairs. 6) A plumber even opened a door for him. 7) Two years on, he offers her to a dealer. 8) The dealer calls the police. 9) But every newspaper had already printed her face. 10) So the crowds came for the empty iron pegs. 11) That is why the queue began.",
+      "bad": "12 lines, usual order: 1 theft, 2 he knew the doors, 3 hides, 4 pegs, 5-7 escape, 8 police search, 9 caught, 10 newspapers, 11 crowd at the pegs, 12 moral.",
+      "why": "Starts at the end, so the viewer asks how; the usual order starts at the start."
+     },
+     {
+      "src": "examples/en.json antwerp-sandwich (same facts, re-beaten)",
+      "good": "1) A half eaten sandwich sinks a perfect diamond robbery. 2) Rewind two years, to a friendly trader upstairs. 3) For the long night, one thief packs a salami sandwich. 4) Hairspray blinds the heat sensor. 5) More than a hundred steel boxes break open. 6) By sunrise they are on the motorway. 7) One man panics and dumps their rubbish in the woods. 8) The land belongs to a man who hates litter. 9) He calls the police, who open the bag. 10) Inside lies the sandwich, with teeth marks in it. 11) One lunch undid ten layers of locks.",
+      "bad": "12 lines, usual order: 1 vault emptied, 2-3 office and camera, 4 sensor, 5 sandwich packed, 6-8 loot and rubbish, 9 litter man, 10 envelopes, 11 sandwich, 12 moral.",
+      "why": "Starts at the end, so the viewer asks how; the usual order starts at the start."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (same facts, re-beaten)",
+      "good": "1) भीड़ लाइन लगाकर खाली खूँटियाँ देख रही है। 2) कहानी पीछे चलती है, एक मज़दूर के पास। 3) वह तस्वीर को चार लोहे की खूँटियों से उतारता है। 4) रात भर वह छोटी कोठरी में छिपा था। 5) भारी फ्रेम सीढ़ियों पर छोड़ दिया। 6) पूरे दिन किसी ने खाली दीवार नहीं देखी। 7) दो साल बाद वह एक व्यापारी के पास गया। 8) और वहीं पकड़ा गया। 9) लेकिन तब तक अख़बार उसका चेहरा छाप चुके थे। 10) इसलिए लोग खाली खूँटियाँ देखने आने लगे। 11) वही लाइन, जहाँ से कहानी शुरू हुई।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 चोरी, 2-3 दरवाज़े और कोठरी, 4 खूँटियाँ, 5-8 भागना और पकड़, 9-10 अख़बार, 11 खूँटियाँ देखती भीड़, 12 सीख।",
+      "why": "अंत से शुरू, तो देखने वाला पूछता है कैसे; पुराना तरीका शुरू से शुरू करता है।"
+     },
+     {
+      "src": "examples/hi.json potato-guards (same facts, re-beaten)",
+      "good": "1) रात में गाँव वाले बाड़ कूदकर आलू चुरा रहे हैं। 2) पहले यही लोग आलू को सूअर का खाना कहते थे। 3) राजा के खेत पर पहरेदार बिठा दिए गए। 4) दिन भर कोई पास नहीं जा सकता था। 5) रानी ने बालों में आलू के फूल लगाए। 6) मेहमानों को आलू के बीस पकवान खिलाए गए। 7) गाँव वाले सोचने लगे, अंदर कौन सा ख़ज़ाना है। 8) पर हर शाम पहरेदार जान बूझकर घर चले जाते। 9) चोरी ही पूरी चाल थी। 10) और पहरेदार का हुक्म था, कुछ मत देखो। 11) आज रात की चोरी इसी चाल का नतीजा थी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 आलू पर सिपाही, 2-3 सूअर का खाना, 4 पहरेदार, 5-9 रानी और दावत, 10 रात की चोरी, 11 पहरेदार चुप, 12 सीख।",
+      "why": "अंत से शुरू, तो देखने वाला पूछता है कैसे; पुराना तरीका शुरू से शुरू करता है।"
+     }
+    ]
+   }
+  },
+  "two_tries": {
+   "what": "Try one fails on screen, a new idea arrives, try two works.",
+   "how": "13 lines. 1: hook. 2-3: the problem. 4: plant the object. 5-6: first try. 7: it fails, show how. 8: a new idea. 9: second try. 10: twist, it works in a way nobody planned. 11: the result. 12: payoff with the same object. 13: one closing fact, at most 16 words (Hindi 12).",
+   "not": "The first try is only mentioned, not shown failing; then the second try has no weight.",
+   "from": "org-story script.md, Structure tools: escalation in steps, mockery or threat before the twist",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "hopeful",
+    "busy",
+    "playful"
+   ],
+   "p": {
+    "lines": [
+     13,
+     13
+    ],
+    "plant": [
+     4,
+     4
+    ],
+    "twist": [
+     0.73,
+     0.77
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "setup",
+      2
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "first try",
+      2
+     ],
+     [
+      "fail",
+      1
+     ],
+     [
+      "new idea",
+      1
+     ],
+     [
+      "second try",
+      1
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "result",
+      1
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook (same facts, re-beaten)",
+      "good": "1) A dog walk gave us the thing that closes space suits. 2) An engineer comes home from the hills. 3) His dog and trousers are covered in burrs. 4) He picks off a single burr and stares. 5) He wants hooks on one side, loops on the other. 6) The weavers laugh, but one lends him a small loom. 7) For years he fails, again and again. 8) Then he tries nylon. 9) He cuts the loops at just the right angle. 10) The idea holds, but fashion finds it ugly. 11) Then a customer calls who does not care about beauty. 12) Astronauts use the copy of that burr on the Moon. 13) The dog had only delivered nature's patent.",
+      "bad": "12 lines, usual order: 1 dog walk and space suits, 2-3 dog covered, 4 one burr, 5-9 hooks and failures, 10 customer, 11 burr copy on the Moon, 12 moral.",
+      "why": "The viewer sees a failure first, so the win is earned."
+     },
+     {
+      "src": "examples/en.json pudding-miles (same facts, re-beaten)",
+      "good": "1) Pudding cups flew an engineer around the world for free. 2) He reads the small print in a supermarket. 3) Ten labels earn a thousand airline miles. 4) Then he finds a tiny cup of chocolate pudding. 5) He clears out shelf after shelf. 6) His garage fills, then his living room. 7) He cannot peel twelve thousand labels in time. 8) So he thinks of a charity kitchen. 9) He gives them all the pudding. 10) The volunteers peel the labels, so the deadline is beaten. 11) He gets more than a million miles. 12) The kitchen got the pudding cups, he got the sky. 13) Even the tax office gave him a break.",
+      "bad": "12 lines, usual order: 1 pudding and free flights, 2-3 label offer, 4 pudding cup, 5-9 buying and deadline, 10 charity, 11 cups and miles, 12 moral.",
+      "why": "The viewer sees a failure first, so the win is earned."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (same facts, re-beaten)",
+      "good": "1) एक कुत्ते की सैर ने हमें वह चीज़ दी, जो चाँद तक पहुँची। 2) एक इंजीनियर पहाड़ों से घर लौटा। 3) कुत्ता और पैंट, दोनों काँटों से भरे थे। 4) उसने एक काँटा निकाला और ध्यान से देखा। 5) उसने सोचा, एक तरफ़ हुक, दूसरी तरफ़ फंदे। 6) बुनकर हँसे, पर एक ने छोटी मशीन दे दी। 7) सालों तक वह हारता रहा। 8) फिर उसने नायलॉन आज़माया। 9) इस बार हुक और फंदे पकड़ गए। 10) पर फ़ैशन वालों ने उसे बदसूरत कहा। 11) फिर एक अनोखा ग्राहक आया। 12) अंतरिक्ष यात्रियों ने उसी काँटे की नक़ल चाँद पर बरती। 13) खोज कुदरत की थी, कुत्ता बस लाया था।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 कुत्ते की सैर, 2-3 काँटे, 4 एक काँटा, 5-9 हुक और हार, 10 ग्राहक, 11 चाँद पर काँटे की नक़ल, 12 सीख।",
+      "why": "पहले हार दिखती है, तो जीत का वज़न बढ़ता है।"
+     },
+     {
+      "src": "examples/hi.json pudding-miles (same facts, re-beaten)",
+      "good": "1) पुडिंग के कपों ने एक इंजीनियर को दुनिया घुमा दी। 2) वह दुकान में छोटी लिखावट पढ़ रहा था। 3) दस लेबल पर हज़ार मील मिलते थे। 4) फिर उसे चॉकलेट पुडिंग का एक कप मिला। 5) वह दुकान दुकान घूमकर शेल्फ़ ख़ाली करता रहा। 6) उसका गैराज भर गया। 7) पर इतने लेबल वह अकेले कभी नहीं उतार सकता था। 8) तब उसे दान का ख़याल आया। 9) उसने सारी पुडिंग दान कर दी। 10) बदले में लोगों ने लेबल उतार दिए, और तारीख़ बच गई। 11) उसे दस लाख से ज़्यादा मील मिले। 12) पुडिंग के कप रसोई में, मील उसकी जेब में। 13) ऊपर से टैक्स में छूट भी मिली।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 पुडिंग से मुफ़्त सफ़र, 2-3 ऑफ़र, 4 पुडिंग का कप, 5-9 ख़रीद और तारीख़, 10 दान, 11 कप और मील, 12 टैक्स।",
+      "why": "पहले हार दिखती है, तो जीत का वज़न बढ़ता है।"
+     }
+    ]
+   }
+  },
+  "three_steps": {
+   "what": "Three steps, each visibly bigger than the last (small, bigger, biggest), then the whole tower tips.",
+   "how": "14 lines. 1: hook. 2: plant the object. 3-4: step one, small. 5-6: step two, bigger. 7-8: step three, huge. 9: the peak, all looks won. 10: twist, one short sentence. 11-12: it unravels or pays out. 13: payoff with the same object. 14: one last line, at most 16 words (Hindi 12).",
+   "not": "All three steps are the same size, or the lines only say 'then he did more'.",
+   "from": "org-story script.md, Structure tools: escalation in steps and the rule of three",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "busy",
+    "playful",
+    "sly"
+   ],
+   "p": {
+    "lines": [
+     14,
+     14
+    ],
+    "plant": [
+     2,
+     2
+    ],
+    "twist": [
+     0.68,
+     0.74
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "step one",
+      2
+     ],
+     [
+      "step two",
+      2
+     ],
+     [
+      "step three",
+      2
+     ],
+     [
+      "peak",
+      1
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "unravel",
+      2
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json potato-guards (same facts, re-beaten)",
+      "good": "1) A chemist fed France potatoes by putting soldiers around them. 2) Armed guards march around one poor, sandy field. 3) People call the potato food for pigs. 4) Now they stare over the fence at it. 5) The queen puts potato flowers in her hair. 6) The whole court goes mad for them. 7) Rich guests sit down to dinner. 8) Every one of twenty dishes is potato. 9) The villagers wonder what is in that field. 10) But each evening the guards walk home, on purpose. 11) Villagers climb the fence in the dark. 12) They plant the stolen potatoes in their own gardens. 13) The guards are under orders to see nothing. 14) Let people steal it, and they will eat it.",
+      "bad": "12 lines, usual order: 1 soldiers round potatoes, 2-3 pig food, 4 guards, 5-9 court and dinner, 10 night theft, 11 guards see nothing, 12 moral.",
+      "why": "The viewer feels it grow three times before it turns."
+     },
+     {
+      "src": "examples/en.json salted-diamonds (same facts, re-beaten)",
+      "good": "1) Two dusty cousins sold a diamond field they had planted themselves. 2) One leather bag holds a rough diamond. 3) A clerk peeks inside the bag. 4) A stone rolls into his palm. 5) By evening the richest men want in. 6) The cousins lead them blindfolded to a lonely hill. 7) A famous jeweller checks the stones. 8) He calls them worth a fortune. 9) The cousins take over half a million dollars. 10) Then a young geologist finds a cut diamond. 11) The stones had been bought by the bag in London. 12) The gems lay only where the ground was scratched. 13) One cut diamond ended the whole game. 14) The field was worthless.",
+      "bad": "12 lines, usual order: 1 planted field, 2-3 poor cousins and bag, 4 diamond rolls out, 5-9 rush and money, 10 geologist, 11 cut diamond, 12 moral.",
+      "why": "The viewer feels it grow three times before it turns."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (same facts, re-beaten)",
+      "good": "1) सिपाहियों से घिरे एक खेत ने पूरे देश को आलू खिला दिया। 2) एक बंजर खेत के चारों तरफ़ पहरेदार खड़े हैं। 3) लोग कहते थे, आलू तो सूअर खाते हैं। 4) अब वही लोग बाड़ के पार झाँकते हैं। 5) रानी ने बालों में आलू के फूल लगाए। 6) पूरा दरबार उन फूलों का दीवाना हो गया। 7) फिर अमीर मेहमानों को दावत मिली। 8) बीसों पकवान आलू के थे। 9) हर कोई पूछने लगा, उस खेत में क्या है। 10) पर हर शाम पहरेदार जान बूझकर घर चले जाते। 11) रात को गाँव वाले बाड़ कूद पड़े। 12) उन्होंने चुराए आलू अपने बाग़ में बो दिए। 13) पहरेदार देखकर भी अनदेखा करते रहे। 14) ज़बरदस्ती नहीं, चोरी से आलू घर घर पहुँचा।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 आलू पर सिपाही, 2-3 सूअर का खाना, 4 पहरेदार, 5-9 रानी और दावत, 10 रात की चोरी, 11 पहरेदार चुप, 12 सीख।",
+      "why": "तीन बार बढ़ते देखकर पलटना ज़्यादा चौंकाता है।"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) एक ठग ने आइफ़िल टावर कबाड़ में बेच दिया। 2) उसने सरकारी मोहर वाले नकली काग़ज़ छपवाए। 3) पाँच कबाड़ी एक बड़े होटल में बुलाए गए। 4) सबसे कहा गया, बात किसी को मत बताना। 5) फिर उन्हें गाड़ी में टावर दिखाने ले गया। 6) लाइन छोड़कर सीधे अंदर, रौब पूरा। 7) उसने सबसे घबराए हुए आदमी को चुना। 8) उस आदमी ने पूरा पैसा और रिश्वत भी दी। 9) ठग सूटकेस लेकर ट्रेन में बैठ गया। 10) पर ठगा गया कबाड़ी शर्म से चुप रहा। 11) ठग लौट आया। 12) पाँच नए कबाड़ी होटल में बुलाए गए। 13) हाथ में वही नकली काग़ज़ थे। 14) शर्म ही ठग का सबसे पक्का ताला थी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टावर दो बार बिका, 2-3 ख़बर, 4 नकली काग़ज़, 5-8 कबाड़ी और पैसा, 9-10 ट्रेन और चुप्पी, 11 वही काग़ज़, 12 सीख।",
+      "why": "तीन बार बढ़ते देखकर पलटना ज़्यादा चौंकाता है।"
+     }
+    ]
+   }
+  },
+  "rule_then_hole": {
+   "what": "The rule is shown first as an object, then the one crack in it, then someone walks through.",
+   "how": "12 lines. 1: hook. 2: plant the rule as a drawn object (paper, label, sign). 3-4: why everyone follows it. 5-6: the crack in it. 7-8: someone uses the crack. 9: twist, one short sentence. 10: the rule keepers react. 11: how it ends. 12: payoff with the same object.",
+   "not": "The rule is explained in words only, so the crack means nothing.",
+   "from": "en.json losing-tickets and pudding-miles (loophole stories); org-story script.md, plant and pay off physically",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "sly",
+    "serious"
+   ],
+   "p": {
+    "lines": [
+     12,
+     12
+    ],
+    "plant": [
+     2,
+     2
+    ],
+    "twist": [
+     0.72,
+     0.78
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "why obeyed",
+      2
+     ],
+     [
+      "crack",
+      2
+     ],
+     [
+      "use",
+      2
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "reaction",
+      1
+     ],
+     [
+      "ending",
+      1
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json losing-tickets (same facts, re-beaten)",
+      "good": "1) A shopkeeper saw that a lottery was broken. 2) A pile of losing tickets covers his kitchen table. 3) Everyone knows a lottery ticket mostly loses. 4) On most days this game is hopeless too. 5) But an unwon jackpot rolls down to small winners. 6) He tests it with two thousand dollars. 7) Soon he and his wife print tickets all day. 8) Half the little town puts money in. 9) They never cheat and they never hide. 10) A reporter smells fraud, and investigators come. 11) They ask him to prove every dollar. 12) He opens his barn, full of nine years of losing tickets.",
+      "bad": "12 lines, usual order: 1 broken lottery, 2-3 roll down, 4 losing tickets, 5-9 nine years of wins, 10 investigators, 11 barn of tickets, 12 moral.",
+      "why": "The rule is a thing on screen in line 2, and the payoff is that same thing."
+     },
+     {
+      "src": "examples/en.json pudding-miles (same facts, re-beaten)",
+      "good": "1) An engineer flew around the world on pudding. 2) A small cup of chocolate pudding carries a label offer. 3) Ten labels get a thousand airline miles. 4) The offer hides in small print on a frozen dinner. 5) But one cup costs just twenty five cents. 6) Its label is worth far more than the pudding. 7) He clears out shelf after shelf. 8) His garage and living room fill up. 9) He cannot peel twelve thousand labels in time. 10) So he gives it to a charity kitchen. 11) The volunteers peel every label for him. 12) They get the pudding cups, he gets a million miles.",
+      "bad": "12 lines, usual order: 1 pudding and free flights, 2-3 label offer, 4 pudding cup, 5-9 buying and deadline, 10 charity, 11 cups and miles, 12 moral.",
+      "why": "The rule is a thing on screen in line 2, and the payoff is that same thing."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles (same facts, re-beaten)",
+      "good": "1) पुडिंग से एक इंजीनियर दुनिया मुफ़्त घूम आया। 2) चॉकलेट पुडिंग के एक छोटे कप पर ऑफ़र लिखा था। 3) दस लेबल भेजो, हज़ार मील पाओ। 4) यह ऑफ़र बारीक लिखावट में छिपा था। 5) पर कप का दाम बहुत कम था। 6) लेबल की क़ीमत पुडिंग से कहीं ज़्यादा थी। 7) वह दुकान दुकान घूमकर शेल्फ़ ख़ाली करने लगा। 8) घर और गैराज डिब्बों से भर गए। 9) इतने लेबल वह कभी नहीं उतार सकता था। 10) तो उसने सारी पुडिंग दान कर दी। 11) बदले में लोगों ने लेबल उतार दिए। 12) पुडिंग का कप दूसरों को, दस लाख मील उसे।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 पुडिंग से मुफ़्त सफ़र, 2-3 ऑफ़र, 4 पुडिंग का कप, 5-9 ख़रीद और तारीख़, 10 दान, 11 कप और मील, 12 टैक्स।",
+      "why": "नियम दूसरी लाइन में दिखता है, और आख़िर में वही चीज़ लौटती है।"
+     },
+     {
+      "src": "examples/hi.json potato-guards (same facts, re-beaten)",
+      "good": "1) एक आदमी ने सिपाही लगाकर देश को आलू खिलाया। 2) खेत पर एक पहरेदार खड़ा है, सख़्त चेहरा। 3) पहरा हो, तो अंदर ज़रूर कीमती चीज़ होगी। 4) इसलिए कोई पास जाने की हिम्मत नहीं करता। 5) पर लोग आलू को सूअर का खाना कहते थे। 6) अब वही लोग बाड़ के पार झाँकने लगे। 7) रानी ने आलू के फूल बालों में लगाए। 8) मेहमानों को आलू के बीस पकवान मिले। 9) पर हर शाम पहरेदार जान बूझकर घर चले जाते। 10) रात को गाँव वाले बाड़ कूदने लगे। 11) चुराए आलू उनके बाग़ों में उग आए। 12) और पहरेदार ने कुछ नहीं कहा, यही हुक्म था।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 आलू पर सिपाही, 2-3 सूअर का खाना, 4 पहरेदार, 5-9 रानी और दावत, 10 रात की चोरी, 11 पहरेदार चुप, 12 सीख।",
+      "why": "नियम दूसरी लाइन में दिखता है, और आख़िर में वही चीज़ लौटती है।"
+     }
+    ]
+   }
+  },
+  "hunt": {
+   "what": "Cross-cut: the doer's move, then the hunter's, back and forth until they meet.",
+   "how": "15 lines. 1: hook. 2-4: the doer prepares. 5: plant the object. 6-7: the deed. 8: the hunter arrives. 9: the doer, far away. 10: the hunter, closer. 11: twist, the object points to the doer. 12-13: caught or gone. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
+   "not": "Only one side is shown, so there is no chase; or the hunter appears out of nowhere at the end.",
+   "from": "org-story script.md, Structure tools: dramatic irony (the viewer knows what one side does not)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "serious",
+    "shock"
+   ],
+   "p": {
+    "lines": [
+     15,
+     15
+    ],
+    "plant": [
+     5,
+     5
+    ],
+    "twist": [
+     0.71,
+     0.76
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "doer prepares",
+      3
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "deed",
+      2
+     ],
+     [
+      "hunter arrives",
+      1
+     ],
+     [
+      "doer away",
+      1
+     ],
+     [
+      "hunter closer",
+      1
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "end",
+      2
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json antwerp-sandwich (same facts, re-beaten)",
+      "good": "1) Four thieves emptied a vault with ten layers of locks. 2) Their leader rented an office upstairs for two years. 3) He drank coffee with the guards. 4) He filmed the vault with a camera in a pen. 5) For the long job, one of them packs a salami sandwich. 6) Hairspray blinds the heat sensor. 7) They break open more than a hundred steel boxes. 8) One man panics and dumps their rubbish on a grumpy man's land. 9) The others are already on the motorway. 10) He calls the police about the litter. 11) In the bag, police find vault envelopes and a half eaten sandwich. 12) The teeth marks belong to a thief. 13) The perfect robbery falls to one lunch. 14) Beside the envelopes, the salami sandwich gave them away. 15) Most diamonds were never found.",
+      "bad": "12 lines, usual order: 1 vault emptied, 2-3 office and camera, 4 sensor, 5 sandwich packed, 6-8 loot and rubbish, 9 litter man, 10 envelopes, 11 sandwich, 12 moral.",
+      "why": "Two sides are on screen, so the viewer waits for them to meet."
+     },
+     {
+      "src": "examples/en.json mona-lisa (same facts, re-beaten)",
+      "good": "1) A handyman carried the Mona Lisa out under his smock. 2) He had built the glass cases there. 3) He knew every door. 4) On Sunday night he hid in a storeroom. 5) At dawn he lifted her off four iron pegs. 6) He left the frame on the back stairs. 7) A plumber opened a locked door for him. 8) A whole day later, guards find the empty wall. 9) He is already home, and the trunk has a false bottom. 10) Police search for two years. 11) Then he offers her to a dealer, who calls the police. 12) They take him at his hotel. 13) But every newspaper had printed her face. 14) Crowds queued to stare at four empty iron pegs. 15) The theft made the painting famous.",
+      "bad": "12 lines, usual order: 1 theft, 2 he knew the doors, 3 hides, 4 pegs, 5-7 escape, 8 police search, 9 caught, 10 newspapers, 11 crowd at the pegs, 12 moral.",
+      "why": "Two sides are on screen, so the viewer waits for them to meet."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json mona-lisa (same facts, re-beaten)",
+      "good": "1) एक मज़दूर मोना लीसा को कोट में छिपाकर निकल गया। 2) उसी ने वहाँ काँच के डिब्बे बनाए थे। 3) वह हर दरवाज़ा पहचानता था। 4) रविवार रात वह एक कोठरी में छिप गया। 5) सुबह उसने तस्वीर को चार लोहे की खूँटियों से उतारा। 6) फ्रेम पीछे की सीढ़ियों पर छोड़ा। 7) और चुपचाप बाहर निकल गया। 8) पूरा दिन बीता, तब खाली दीवार दिखी। 9) वह घर पर था, तस्वीर संदूक में। 10) पुलिस दो साल तक ढूँढती रही। 11) फिर उसने तस्वीर एक व्यापारी को दिखाई। 12) और वहीं धर लिया गया। 13) अख़बारों ने उसका चेहरा हर जगह छाप दिया। 14) लोग लाइन लगाकर खाली खूँटियाँ देखने आए। 15) चोरी ने तस्वीर को सबसे मशहूर बना दिया।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 चोरी, 2-3 दरवाज़े और कोठरी, 4 खूँटियाँ, 5-8 भागना और पकड़, 9-10 अख़बार, 11 खूँटियाँ देखती भीड़, 12 सीख।",
+      "why": "दोनों तरफ़ दिखती हैं, तो दर्शक टक्कर का इंतज़ार करता है।"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) एक ठग ने आइफ़िल टावर कबाड़ में बेच डाला। 2) ख़बर थी कि टावर पर ज़ंग लगी है। 3) पेंट के पैसे शहर के पास नहीं थे। 4) ठग ने होटल में यह पढ़ा और मुस्कुराया। 5) फिर उसने सरकारी मोहर वाले नकली काग़ज़ छपवाए। 6) पाँच कबाड़ी बड़े होटल में बुलाए। 7) एक को चुना और पूरा पैसा ले लिया। 8) कबाड़ी को ठगी का पता चला। 9) ठग सूटकेस लेकर ट्रेन में था। 10) पर कबाड़ी पुलिस के पास जाने से शरमाया। 11) ठग ने इंतज़ार किया, कोई नहीं आया। 12) तो वह पेरिस लौट आया। 13) पाँच नए कबाड़ी होटल में बुलाए गए। 14) हाथ में वही नकली काग़ज़ थे। 15) शर्म ने ठग को दोबारा मौक़ा दिया।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टावर दो बार बिका, 2-3 ख़बर, 4 नकली काग़ज़, 5-8 कबाड़ी और पैसा, 9-10 ट्रेन और चुप्पी, 11 वही काग़ज़, 12 सीख।",
+      "why": "दोनों तरफ़ दिखती हैं, तो दर्शक टक्कर का इंतज़ार करता है।"
+     }
+    ]
+   }
+  },
+  "object_road": {
+   "what": "The planted object is the hero: it passes from hand to hand and ends somewhere nobody expected.",
+   "how": "13 lines. 1: hook. 2: plant the object, big on screen. 3-4: first hand holds it. 5-6: second hand. 7-8: third hand. 9: twist, the object does something new. 10-12: what it changes. 13: payoff, the same object where it ends up. Every line names or shows the object.",
+   "not": "The people take over and the object disappears for four lines.",
+   "from": "org-story script.md, plant and pay off physically; en.json red-guide",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "intimate",
+    "grand",
+    "playful"
+   ],
+   "p": {
+    "lines": [
+     13,
+     13
+    ],
+    "plant": [
+     2,
+     2
+    ],
+    "twist": [
+     0.67,
+     0.72
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "first hand",
+      2
+     ],
+     [
+      "second hand",
+      2
+     ],
+     [
+      "third hand",
+      2
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "change",
+      3
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json red-guide (same facts, re-beaten)",
+      "good": "1) A little red book made a tyre company the judge of restaurants. 2) Two tyre-making brothers print the red book and give it away. 3) Drivers take the red book to find petrol. 4) It shows how to change a wheel. 5) It sends them to good food, far away. 6) They drive, and their tyres wear down. 7) Twenty years of free red books follow. 8) Then one brother walks into a tyre shop. 9) His red books are propping up a wobbly bench. 10) People respect only what they pay for, he says. 11) He puts a price on the red book. 12) Now it has secret tasters and stars. 13) Today one lost star on the red book can close a restaurant.",
+      "bad": "12 lines, usual order: 1 tyre firm judges food, 2-3 few cars, 4 red book, 5-9 free for years, 10 books prop a bench, 11 price on the red book, 12 stars.",
+      "why": "The eye follows one thing from hand to hand, so each place is new."
+     },
+     {
+      "src": "examples/en.json sticky-note (same facts, re-beaten)",
+      "good": "1) A failed glue and a yellow scrap ended up on every desk. 2) Yellow scraps lie in a drawer in the next lab. 3) A chemist nearby has a very weak glue. 4) He shows it to everyone, and nobody wants it. 5) A choir singer takes paper slips to mark his songs. 6) The slips fall out every Sunday. 7) In a sermon he remembers the weak glue. 8) He brushes it on one edge of a slip. 9) The slip stays, and peels off clean. 10) Bosses doubt it, and shops cannot sell it. 11) So secretaries get free pads. 12) Within days they are begging for more. 13) The yellow paper from next door is on every desk in the world.",
+      "bad": "12 lines, usual order: 1 weakest glue, 2-3 no use, 4 yellow scraps, 5-9 choir and bosses, 10 secretaries, 11 glue on yellow paper, 12 moral.",
+      "why": "The eye follows one thing from hand to hand, so each place is new."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (same facts, re-beaten)",
+      "good": "1) एक लाल किताब ने टायर कंपनी को खाने का जज बना दिया। 2) दो भाई एक छोटी लाल किताब छापते हैं, बिल्कुल मुफ़्त। 3) ड्राइवर उसमें पेट्रोल का पता ढूँढता है। 4) किताब पहिया बदलना और सोने की जगह भी बताती है। 5) वह अच्छे खाने की जगह भी बताती है। 6) वह जगह हमेशा दूर होती है। 7) लोग गाड़ी दौड़ाते हैं, टायर घिसते हैं। 8) बीस साल तक किताब मुफ़्त बँटती रही। 9) फिर एक भाई ने उसे टूटी मेज़ के नीचे देखा। 10) उसने कहा, मुफ़्त चीज़ की इज़्ज़त नहीं। 11) किताब पर दाम लग गया। 12) फिर उसमें सितारे जुड़े। 13) आज उस लाल किताब का एक सितारा रेस्टोरेंट बंद करा सकता है।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टायर कंपनी बनी जज, 2-3 कम गाड़ियाँ, 4 लाल किताब, 5-8 बीस साल मुफ़्त, 9-10 मेज़, 11 लाल किताब पर दाम, 12 सितारा।",
+      "why": "आँख एक ही चीज़ के पीछे चलती है, हर हाथ में जगह नई।"
+     },
+     {
+      "src": "examples/hi.json mona-lisa (same facts, re-beaten)",
+      "good": "1) एक तस्वीर चोरी होकर दुनिया में सबसे मशहूर हुई। 2) तस्वीर लोहे की चार खूँटियों पर टँगी है। 3) एक मज़दूर उसे खूँटियों से उतारता है। 4) वह उसे कोट के नीचे छिपा लेता है। 5) तस्वीर उसके कमरे के संदूक में जाती है। 6) दो साल तक वह वहीं पड़ी रहती है। 7) फिर एक व्यापारी के सामने आती है। 8) व्यापारी की वजह से चोर पकड़ा जाता है। 9) पर तब तक तस्वीर हर अख़बार में थी। 10) लोग म्यूज़ियम की तरफ़ दौड़ पड़े। 11) दीवार पर तस्वीर नहीं थी। 12) फिर भी लाइन लगी रही। 13) सब खाली खूँटियाँ देख रहे थे।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 चोरी, 2-3 दरवाज़े और कोठरी, 4 खूँटियाँ, 5-8 भागना और पकड़, 9-10 अख़बार, 11 खूँटियाँ देखती भीड़, 12 सीख।",
+      "why": "आँख एक ही चीज़ के पीछे चलती है, हर हाथ में जगह नई।"
+     }
+    ]
+   }
+  },
+  "laughed_at": {
+   "what": "Everyone laughs at the object, the doer carries on, and the laughers end up needing it.",
+   "how": "11 lines. 1: hook. 2: plant the odd object. 3-5: three mocks, each a different person or moment. 6-7: the doer keeps going alone. 8: twist, one short sentence. 9-10: the mockers turn. 11: payoff, the same object now in the mockers' hands.",
+   "not": "The mocking is one line, so the turn has nothing to answer.",
+   "from": "org-story script.md, Structure tools: mockery or threat early and once more before the twist",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "hopeful"
+   ],
+   "p": {
+    "lines": [
+     11,
+     11
+    ],
+    "plant": [
+     2,
+     2
+    ],
+    "twist": [
+     0.7,
+     0.75
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "mocked",
+      3
+     ],
+     [
+      "keeps going",
+      2
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "turn",
+      2
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json sticky-note (same facts, re-beaten)",
+      "good": "1) A chemist made the weakest glue in the world, and it won. 2) A yellow scrap of paper lies in a drawer. 3) The strong glue he wanted peels off even for a child. 4) He shows it at work, and nobody has a use for it. 5) For years they shrug at him. 6) A singing colleague keeps losing his paper slips. 7) In a sermon he remembers the silly glue, and brushes it on. 8) It stays, and it comes off clean. 9) The bosses doubt it, and the shops cannot sell it. 10) Then secretaries beg for more pads. 11) The yellow paper they laughed past is now on every desk.",
+      "bad": "12 lines, usual order: 1 weakest glue, 2-3 no use, 4 yellow scraps, 5-9 choir and bosses, 10 secretaries, 11 glue on yellow paper, 12 moral.",
+      "why": "The viewer takes the doer's side, so the win feels personal."
+     },
+     {
+      "src": "examples/en.json burr-hook (same facts, re-beaten)",
+      "good": "1) An annoying burr closed a space suit. 2) A burr clings to an engineer's trousers. 3) Weavers laugh when he asks them to copy it. 4) He cannot make the loops hold. 5) Year after year he fails. 6) One weaver in Lyon lends him a small loom. 7) He keeps cutting loops of nylon. 8) At last one angle works. 9) Designers call it ugly, but a new customer does not care. 10) Astronauts hang their tools and food with it. 11) The burr the weavers laughed at rode to the Moon.",
+      "bad": "12 lines, usual order: 1 dog walk and space suits, 2-3 dog covered, 4 one burr, 5-9 hooks and failures, 10 customer, 11 burr copy on the Moon, 12 moral.",
+      "why": "The viewer takes the doer's side, so the win feels personal."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (same facts, re-beaten)",
+      "good": "1) एक जिद्दी काँटे ने अंतरिक्ष यात्रियों का काम आसान कर दिया। 2) पैंट पर एक काँटा चिपका है। 3) इंजीनियर कहता है, इसकी नक़ल बनाऊँगा। 4) बुनकर उस पर हँसते हैं। 5) साल बीतते हैं, वह हारता रहता है। 6) पर एक बुनकर छोटी मशीन दे देता है। 7) वह नायलॉन के फंदे काटता रहता है। 8) आख़िर कोण सही बैठ जाता है। 9) फ़ैशन वाले ठुकराते हैं, तो एक अनोखा ग्राहक आता है। 10) अंतरिक्ष यात्री औज़ार इसी से चिपकाते हैं। 11) जिस काँटे पर सब हँसे, वह चाँद पर पहुँचा।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 कुत्ते की सैर, 2-3 काँटे, 4 एक काँटा, 5-9 हुक और हार, 10 ग्राहक, 11 चाँद पर काँटे की नक़ल, 12 सीख।",
+      "why": "दर्शक हँसे जाने वाले के साथ हो जाता है, तो जीत अपनी लगती है।"
+     },
+     {
+      "src": "examples/hi.json potato-guards (same facts, re-beaten)",
+      "good": "1) आलू से नफ़रत करने वाला देश रातों को आलू चुराने लगा। 2) एक मामूली आलू पूरे गाँव को गंदा लगता है। 3) कोई कहता है, यह सूअर का खाना है। 4) कोई कहता है, इससे कोढ़ होता है। 5) एक शहर ने तो आलू पर रोक लगा दी थी। 6) पर राजा उस आदमी को बंजर खेत देता है। 7) वह खेत पर पहरेदार बिठाता है। 8) पर रात को पहरेदार घर चले जाते हैं। 9) जो लोग हँसते थे, वही बाड़ कूदते हैं। 10) आलू उनके बाग़ में उग आते हैं। 11) हँसने वालों की थाली में अब वही आलू है।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 आलू पर सिपाही, 2-3 सूअर का खाना, 4 पहरेदार, 5-9 रानी और दावत, 10 रात की चोरी, 11 पहरेदार चुप, 12 सीख।",
+      "why": "दर्शक हँसे जाने वाले के साथ हो जाता है, तो जीत अपनी लगती है।"
+     }
+    ]
+   }
+  },
+  "early_twist": {
+   "what": "The turn comes early, at 60 %, and the second half is what it did to the world.",
+   "how": "15 lines. 1: hook. 2-3: setup. 4: plant the object. 5-8: the act, step by step. 9: twist, early, one short sentence. 10-13: four consequences, each bigger than the last. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
+   "not": "The consequences repeat the twist in new words. Each must be a new picture and bigger.",
+   "from": "org-story script.md, The twist: 60-80 %; escalation in steps",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "grand",
+    "curious",
+    "busy",
+    "serious"
+   ],
+   "p": {
+    "lines": [
+     15,
+     15
+    ],
+    "plant": [
+     4,
+     4
+    ],
+    "twist": [
+     0.6,
+     0.62
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "setup",
+      2
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "act",
+      4
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "consequence",
+      4
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json one-olive (same facts, re-beaten)",
+      "good": "1) An airline boss saved a fortune with a single olive. 2) Fuel is eating all his profit. 3) So on a flight he watches people eat. 4) Each salad carries exactly one black olive. 5) Most trays come back with it untouched. 6) He asks the cooks what a salad costs. 7) Price rises with the number of things on the plate. 8) He tells them to leave the olive out. 9) Not one passenger notices. 10) Across millions of salads, the saving reaches forty thousand a year. 11) Then other airlines count their olives. 12) They count lemons and magazines too. 13) Now your seat may have no pocket and no pillow. 14) All of it began with one olive left off a plate. 15) Look for it on your next flight.",
+      "bad": "12 lines, usual order: 1 one olive saved a fortune, 2-3 airline boss watches, 4 olive on the salad, 5-9 kitchen and cut, 10 the sum, 11 other airlines, 12 moral.",
+      "why": "The surprise arrives early, then the viewer stays for how far it goes."
+     },
+     {
+      "src": "examples/en.json mona-lisa (same facts, re-beaten)",
+      "good": "1) A handyman stole the Mona Lisa and made her famous. 2) He had built the glass cases there. 3) He knew every door in the building. 4) At dawn he lifts her off four iron pegs. 5) He leaves the frame on the stairs. 6) A plumber opens a locked door for him. 7) For a whole day nobody notices. 8) For two years she lies in his trunk. 9) Then a dealer calls the police to his hotel. 10) But by then her face was in every newspaper on Earth. 11) Crowds pour into the Louvre. 12) They queue to see an empty wall. 13) They stare at where she hung. 14) Four empty iron pegs became the show. 15) One painting among thousands became the one.",
+      "bad": "12 lines, usual order: 1 theft, 2 he knew the doors, 3 hides, 4 pegs, 5-7 escape, 8 police search, 9 caught, 10 newspapers, 11 crowd at the pegs, 12 moral.",
+      "why": "The surprise arrives early, then the viewer stays for how far it goes."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (same facts, re-beaten)",
+      "good": "1) एक टायर कंपनी खाने की सबसे बड़ी जज बन गई। 2) दो भाई फ़्रांस में टायर बनाते थे। 3) देश में गाड़ियाँ बहुत कम थीं। 4) भाइयों ने एक लाल किताब मुफ़्त बाँटी। 5) उसमें पेट्रोल के पते थे। 6) और गाड़ी ठीक करने के तरीके। 7) फिर अच्छे खाने की दूर वाली जगहें। 8) लोग निकले और टायर घिसने लगे। 9) फिर एक भाई ने किताब मेज़ के नीचे दबी देखी। 10) उसने कहा, मुफ़्त चीज़ की क़ीमत नहीं। 11) किताब पर दाम लगा दिया गया। 12) फिर गुप्त जाँचने वाले आए। 13) फिर रेस्टोरेंट को सितारे मिलने लगे। 14) आज वही लाल किताब एक सितारे से किस्मत बदलती है। 15) और शुरुआत टायर बेचने से हुई थी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टायर कंपनी बनी जज, 2-3 कम गाड़ियाँ, 4 लाल किताब, 5-8 बीस साल मुफ़्त, 9-10 मेज़, 11 लाल किताब पर दाम, 12 सितारा।",
+      "why": "चौंक जल्दी आती है, फिर दर्शक यह देखने रुकता है कि असर कहाँ तक गया।"
+     },
+     {
+      "src": "examples/hi.json mona-lisa (same facts, re-beaten)",
+      "good": "1) चोरी ने एक तस्वीर को दुनिया में सबसे मशहूर बना दिया। 2) एक मज़दूर ने वहाँ काँच के डिब्बे बनाए थे। 3) वह हर दरवाज़ा जानता था। 4) सुबह वह तस्वीर को चार लोहे की खूँटियों से उतारता है। 5) भारी फ्रेम सीढ़ियों पर छूट जाता है। 6) वह कोट के नीचे उसे बाहर ले जाता है। 7) दो साल वह उसके संदूक में पड़ी रहती है। 8) फिर वह व्यापारी के पास जाता है। 9) पर वहीं वह पकड़ा जाता है। 10) तब तक उसका चेहरा हर अख़बार में था। 11) लोग म्यूज़ियम की तरफ़ उमड़ पड़े। 12) लाइन लंबी होती गई। 13) दीवार पर कुछ नहीं था, फिर भी भीड़ थी। 14) सब खाली खूँटियाँ देख रहे थे। 15) पहले वह बस एक तस्वीर थी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 चोरी, 2-3 दरवाज़े और कोठरी, 4 खूँटियाँ, 5-8 भागना और पकड़, 9-10 अख़बार, 11 खूँटियाँ देखती भीड़, 12 सीख।",
+      "why": "चौंक जल्दी आती है, फिर दर्शक यह देखने रुकता है कि असर कहाँ तक गया।"
+     }
+    ]
+   },
+   "never": {
+    "tempo": [
+     "sprint_to_slow"
+    ]
+   }
+  },
+  "late_bomb": {
+   "what": "A long slow climb that looks like a simple story, then a turn near the end and a fast finish.",
+   "how": "14 lines. 1: hook. 2-4: setup. 5: plant the object, quietly. 6-10: the climb, all goes well. 11: twist, one short sentence. 12-13: the truth, fast. 14: payoff, the same object explains everything. Nothing in lines 1-10 may hint at the twist.",
+   "not": "Line 4 or 8 already shows the trick, so the turn at 11 surprises nobody.",
+   "from": "org-story script.md, Gate A: the twist cannot be guessed from the first sentence",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "shock",
+    "sly"
+   ],
+   "p": {
+    "lines": [
+     14,
+     14
+    ],
+    "plant": [
+     5,
+     5
+    ],
+    "twist": [
+     0.76,
+     0.8
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "setup",
+      3
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "climb",
+      5
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "truth",
+      2
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (same facts, re-beaten)",
+      "good": "1) Two dusty cousins sold a field of diamonds. 2) They walk into a San Francisco bank. 3) They look tired, scared and poor. 4) They want a leather bag locked away. 5) The clerk peeks, and a rough diamond rolls out. 6) By evening the richest men want in. 7) The cousins lead them blindfolded to a lonely hill. 8) The bankers dig with their knives. 9) They find rubies and diamonds between the rocks. 10) A famous jeweller calls them worth a fortune. 11) Then a geologist finds the gems only in scratched ground. 12) The cousins had planted them. 13) The stones were cheap scraps from London. 14) His last diamond had already been cut by a jeweller.",
+      "bad": "12 lines, usual order: 1 planted field, 2-3 poor cousins and bag, 4 diamond rolls out, 5-9 rush and money, 10 geologist, 11 cut diamond, 12 moral.",
+      "why": "A long calm climb makes the late turn hit hard and end quickly."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (same facts, re-beaten)",
+      "good": "1) Four soldiers picked up a tank and carried it. 2) Two Frenchmen on bicycles nearly fall off. 3) The four belong to a secret unit. 4) The unit is painters, actors and sound engineers. 5) Each rubber tank comes out of a bag. 6) A pump fills it in twenty minutes. 7) From a plane it looks like steel. 8) Speakers play the noise of an army. 9) Actors play generals in the bars. 10) At the Rhine a thousand men pose as thirty thousand. 11) The enemy moves to face them. 12) The real crossing happens miles away. 13) They kept quiet about it for fifty years. 14) Hundreds of rubber tanks saved thousands of lives, and one had a leak.",
+      "bad": "12 lines, usual order: 1 four men lift a tank, 2-3 secret unit, 4 rubber tank, 5-9 tricks at the river, 10 enemy moves, 11 tanks saved lives, 12 moral.",
+      "why": "A long calm climb makes the late turn hit hard and end quickly."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) एक ठग ने आइफ़िल टावर कबाड़ में बेच दिया। 2) टावर पर ज़ंग लगी थी। 3) शहर के पास पेंट का पैसा नहीं था। 4) ठग ने यह ख़बर होटल में पढ़ी। 5) उसने सरकारी मोहर वाले काग़ज़ छपवाए। 6) पाँच कबाड़ी बड़े होटल में आए। 7) गाड़ी उन्हें टावर तक ले गई। 8) लाइन छोड़कर वे अंदर गए। 9) एक घबराए हुए कबाड़ी को चुना गया। 10) उसने पूरा पैसा दिया, ऊपर से रिश्वत भी। 11) पर पुलिस आई ही नहीं, कबाड़ी शर्म से चुप रहा। 12) तो ठग लौट आया। 13) पाँच नए कबाड़ी बुलाए गए। 14) हाथ में वही काग़ज़ थे, जो नकली थे।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टावर दो बार बिका, 2-3 ख़बर, 4 नकली काग़ज़, 5-8 कबाड़ी और पैसा, 9-10 ट्रेन और चुप्पी, 11 वही काग़ज़, 12 सीख।",
+      "why": "लंबी शांत चढ़ाई के बाद आख़िर का झटका ज़ोर से लगता है।"
+     },
+     {
+      "src": "examples/hi.json red-guide (same facts, re-beaten)",
+      "good": "1) एक टायर कंपनी ने दुनिया को खाना खाने निकाला। 2) दो भाई फ़्रांस में टायर बनाते थे। 3) गाड़ियाँ कम थीं। 4) टायर घिसते ही नहीं थे। 5) भाइयों ने एक छोटी लाल किताब छापी। 6) उसमें पेट्रोल के पते थे। 7) गाड़ी ठीक करने के तरीके भी। 8) और खाने की जगहें, हमेशा दूर। 9) लोग निकले, सड़कें भर गईं। 10) बीस साल तक किताब मुफ़्त रही। 11) फिर एक भाई ने उसे मेज़ के नीचे पड़ा देखा। 12) मुफ़्त चीज़ की इज़्ज़त नहीं, उसने कहा। 13) अब किताब पर दाम था। 14) और वही लाल किताब आज रेस्टोरेंट को सितारे देती है।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टायर कंपनी बनी जज, 2-3 कम गाड़ियाँ, 4 लाल किताब, 5-8 बीस साल मुफ़्त, 9-10 मेज़, 11 लाल किताब पर दाम, 12 सितारा।",
+      "why": "लंबी शांत चढ़ाई के बाद आख़िर का झटका ज़ोर से लगता है।"
+     }
+    ]
+   }
+  },
+  "countdown": {
+   "what": "A deadline is set early and each step shows less time left.",
+   "how": "13 lines. 1: hook. 2: the deadline, as a clock, calendar or sunrise. 3: plant the object. 4-8: five moves, each ending with less time left. 9: twist, one short sentence. 10-11: the last minutes. 12: payoff with the same object. 13: what time did to it, at most 16 words (Hindi 12).",
+   "not": "The deadline is said once and then forgotten; no line shows it getting closer.",
+   "from": "org-story script.md, concrete numbers get an object on screen (counter, calendar)",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "tense",
+    "busy",
+    "serious"
+   ],
+   "p": {
+    "lines": [
+     13,
+     13
+    ],
+    "plant": [
+     3,
+     3
+    ],
+    "twist": [
+     0.67,
+     0.72
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "deadline",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "moves",
+      5
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "last minutes",
+      2
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "after",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json pudding-miles (same facts, re-beaten)",
+      "good": "1) An engineer raced a deadline with pudding cups. 2) The airline offer closes on a date on the calendar. 3) He finds a cheap little cup of chocolate pudding. 4) First he empties one shop shelf. 5) Then he drives to the next shop. 6) His garage fills, and days tick away. 7) His living room fills, and the date gets closer. 8) Twelve thousand labels wait, and hands are few. 9) So he gives it all to a charity kitchen. 10) The volunteers peel as the calendar runs out. 11) The last labels go in the post. 12) A pile of pudding cups turned into a million miles. 13) He even got a tax break.",
+      "bad": "12 lines, usual order: 1 pudding and free flights, 2-3 label offer, 4 pudding cup, 5-9 buying and deadline, 10 charity, 11 cups and miles, 12 moral.",
+      "why": "A visible clock makes each line a race."
+     },
+     {
+      "src": "examples/en.json mona-lisa (same facts, re-beaten)",
+      "good": "1) A handyman had one closed Monday to steal the Mona Lisa. 2) The museum is shut on Monday, so the clock starts. 3) Her place on the wall is four iron pegs. 4) On Sunday night he hides in a storeroom. 5) Dawn comes, and he lifts her off the pegs. 6) He strips the heavy frame. 7) He drops it on the back stairs. 8) A plumber opens a locked door just in time. 9) But the empty wall goes unnoticed for a whole day. 10) Police search for two years. 11) Then a dealer in Florence calls them. 12) The crowds now stare at the four iron pegs. 13) One closed Monday made her the most famous painting.",
+      "bad": "12 lines, usual order: 1 theft, 2 he knew the doors, 3 hides, 4 pegs, 5-7 escape, 8 police search, 9 caught, 10 newspapers, 11 crowd at the pegs, 12 moral.",
+      "why": "A visible clock makes each line a race."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json pudding-miles (same facts, re-beaten)",
+      "good": "1) तारीख़ निकलने से पहले एक इंजीनियर को मील जीतने थे। 2) कैलेंडर पर आख़िरी तारीख़ लाल घेरे में है। 3) उसे चॉकलेट पुडिंग का एक सस्ता कप मिला। 4) पहले उसने एक शेल्फ़ ख़ाली की। 5) फिर अगली दुकान की तरफ़ भागा। 6) गैराज भर गया, और दिन घटते गए। 7) घर भर गया, तारीख़ और पास आई। 8) बारह हज़ार लेबल, और हाथ बहुत कम। 9) तो उसने सारी पुडिंग दान कर दी। 10) लोगों ने कैलेंडर ख़त्म होने से पहले लेबल उतार दिए। 11) आख़िरी लिफ़ाफ़े डाक में चले गए। 12) पुडिंग के कप ढेर भर, और दस लाख मील उसके। 13) ऊपर से टैक्स में छूट भी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 पुडिंग से मुफ़्त सफ़र, 2-3 ऑफ़र, 4 पुडिंग का कप, 5-9 ख़रीद और तारीख़, 10 दान, 11 कप और मील, 12 टैक्स।",
+      "why": "घड़ी दिखती रहे, तो हर लाइन दौड़ बन जाती है।"
+     },
+     {
+      "src": "examples/hi.json mona-lisa (same facts, re-beaten)",
+      "good": "1) एक बंद सोमवार में चोर को तस्वीर निकालनी थी। 2) सोमवार को म्यूज़ियम बंद, घड़ी चालू। 3) तस्वीर चार लोहे की खूँटियों पर टँगी है। 4) रविवार रात वह कोठरी में छिप जाता है। 5) सुबह होते ही खूँटियों से तस्वीर उतारता है। 6) फ्रेम खोलता है, जल्दी में। 7) फ्रेम सीढ़ियों पर पड़ा रह जाता है। 8) वह दरवाज़े से बाहर निकल जाता है। 9) पर किसी ने पूरे दिन ध्यान नहीं दिया। 10) पुलिस दो साल तक पीछे पड़ी रही। 11) फिर एक व्यापारी की वजह से वह पकड़ा गया। 12) लोग खाली खूँटियाँ देखने आने लगे। 13) एक सोमवार ने तस्वीर को अमर कर दिया।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 चोरी, 2-3 दरवाज़े और कोठरी, 4 खूँटियाँ, 5-8 भागना और पकड़, 9-10 अख़बार, 11 खूँटियाँ देखती भीड़, 12 सीख।",
+      "why": "घड़ी दिखती रहे, तो हर लाइन दौड़ बन जाती है।"
+     }
+    ]
+   }
+  },
+  "how_to": {
+   "what": "A manual: the trick in three numbered steps, then the flaw.",
+   "how": "14 lines. 1: hook. 2: what the doer needs. 3: plant the key tool. 4-5: step one. 6-7: step two. 8-9: step three. 10: twist, the step that broke or paid. 11-13: what happened then. 14: payoff with the same tool. Name each step in the voice or with a number on screen.",
+   "not": "It reads like a recipe: give each step a person, a place and a reaction.",
+   "from": "org-story script.md, mechanism told after the hook; en.json eiffel-tower",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "sly",
+    "curious",
+    "serious"
+   ],
+   "p": {
+    "lines": [
+     14,
+     14
+    ],
+    "plant": [
+     3,
+     3
+    ],
+    "twist": [
+     0.68,
+     0.74
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "need",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "step one",
+      2
+     ],
+     [
+      "step two",
+      2
+     ],
+     [
+      "step three",
+      2
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "fallout",
+      3
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) A con man sold the Eiffel Tower for scrap. 2) First he needs a story the dealers will believe. 3) He has letter paper printed with a ministry stamp. 4) Step one, five dealers are invited to a grand hotel. 5) Each one swears to keep it secret. 6) Step two, a hired limousine takes them to the tower. 7) He waves them past the queue. 8) Step three, he watches their faces. 9) He picks the man who looks most unsure. 10) The man pays, and even adds a bribe. 11) The con man leaves by train with the suitcase. 12) The dealer is too ashamed to tell anyone. 13) So he comes back for five more. 14) In his hand is the same letter paper.",
+      "bad": "12 lines, usual order: 1 tower sold twice, 2-3 the news, 4 letter paper, 5-8 dealers and money, 9-10 train and silence, 11 same paper again, 12 moral.",
+      "why": "The viewer learns the trick as steps and waits for the one that fails."
+     },
+     {
+      "src": "examples/en.json rubber-tanks (same facts, re-beaten)",
+      "good": "1) Four soldiers carried a tank across a road. 2) Their secret unit needs painters, actors and sound men. 3) Their main tool is a rubber tank in a bag. 4) Step one, a pump fills the tank. 5) In twenty minutes it stands like steel. 6) Step two, shadows and tracks are painted in the mud. 7) Planes see a real tank. 8) Step three, speakers play a whole army. 9) Actors dressed as generals talk loudly in bars. 10) At the Rhine, a thousand pose as thirty thousand. 11) The enemy moves to face them. 12) The real army crosses miles away. 13) The secret held for fifty years. 14) Hundreds of rubber tanks had saved thousands of lives.",
+      "bad": "12 lines, usual order: 1 four men lift a tank, 2-3 secret unit, 4 rubber tank, 5-9 tricks at the river, 10 enemy moves, 11 tanks saved lives, 12 moral.",
+      "why": "The viewer learns the trick as steps and waits for the one that fails."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) एक ठग ने आइफ़िल टावर कबाड़ में बेचा, पूरे तीन क़दम में। 2) पहले उसे एक भरोसेमंद कहानी चाहिए। 3) उसने सरकारी मोहर वाले नकली काग़ज़ छपवाए। 4) पहला क़दम, पाँच कबाड़ी होटल में बुलाओ। 5) सबको चुप रहने की क़सम दो। 6) दूसरा क़दम, गाड़ी में टावर दिखाने ले जाओ। 7) लाइन के आगे से अंदर ले जाओ। 8) तीसरा क़दम, सबके चेहरे पढ़ो। 9) जो सबसे घबराया, वही शिकार। 10) उसने पैसे भी दिए, रिश्वत भी। 11) ठग सूटकेस लेकर ट्रेन में चढ़ गया। 12) पर शर्म के मारे कबाड़ी चुप रहा। 13) तो ठग दोबारा लौट आया। 14) हाथ में वही नकली काग़ज़ थे।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टावर दो बार बिका, 2-3 ख़बर, 4 नकली काग़ज़, 5-8 कबाड़ी और पैसा, 9-10 ट्रेन और चुप्पी, 11 वही काग़ज़, 12 सीख।",
+      "why": "दर्शक चाल को क़दम दर क़दम सीखता है और टूटने वाले क़दम का इंतज़ार करता है।"
+     },
+     {
+      "src": "examples/hi.json burr-hook (same facts, re-beaten)",
+      "good": "1) एक काँटे से एक इंजीनियर ने कमाल की चीज़ बनाई। 2) पहले चाहिए एक कुत्ता और एक पहाड़ी सैर। 3) घर लौटकर उसने पैंट से एक काँटा निकाला। 4) पहला क़दम, माइक्रोस्कोप में देखो। 5) सैकड़ों छोटे हुक दिखाई दिए। 6) दूसरा क़दम, एक तरफ़ हुक, दूसरी तरफ़ फंदे। 7) बुनकर हँसे, एक ने मशीन दी। 8) तीसरा क़दम, नायलॉन के फंदे काटो। 9) सही कोण मिलने में साल लग गए। 10) पर फ़ैशन वालों ने मुँह बना लिया। 11) फिर एक अनोखा ग्राहक आया। 12) अंतरिक्ष यात्रियों ने इसे चाँद पर इस्तेमाल किया। 13) औज़ार और खाना इससे चिपके रहे। 14) कुदरत का काँटा चाँद तक पहुँच गया।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 कुत्ते की सैर, 2-3 काँटे, 4 एक काँटा, 5-9 हुक और हार, 10 ग्राहक, 11 चाँद पर काँटे की नक़ल, 12 सीख।",
+      "why": "दर्शक चाल को क़दम दर क़दम सीखता है और टूटने वाले क़दम का इंतज़ार करता है।"
+     }
+    ]
+   }
+  },
+  "fooled_side": {
+   "what": "We stand with the people being fooled or steered; only later do we see who was pulling the strings.",
+   "how": "14 lines. 1: hook. 2-3: an ordinary day for them. 4: plant the object they see. 5-7: signs, each one stranger. 8: they commit. 9: twist, someone else arranged it. 10-12: rewind: how it was arranged. 13: payoff with the same object. 14: one last line, at most 16 words (Hindi 12).",
+   "not": "We see the trickster's plan from line 2, so there is nothing to discover.",
+   "from": "org-story script.md, dramatic irony turned around; en.json salted-diamonds",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "intimate",
+    "sad",
+    "sly"
+   ],
+   "p": {
+    "lines": [
+     14,
+     14
+    ],
+    "plant": [
+     4,
+     4
+    ],
+    "twist": [
+     0.62,
+     0.67
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "their day",
+      2
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "signs",
+      3
+     ],
+     [
+      "commit",
+      1
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "rewind",
+      3
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json salted-diamonds (same facts, re-beaten)",
+      "good": "1) Rich bankers paid a fortune for a field. 2) It was a normal day in a San Francisco bank. 3) Two tired, poor cousins walk in. 4) A leather bag holds one rough diamond. 5) By evening the richest men want in. 6) They ride blindfolded for days. 7) They dig with knives and find gems. 8) A famous jeweller calls the stones a fortune. 9) But the cousins had planted them all. 10) They had bought cheap scraps by the bag in London. 11) The ground was only scratched where the gems lay. 12) A young geologist saw it. 13) One cut diamond gave it all away. 14) The field was worthless.",
+      "bad": "12 lines, usual order: 1 planted field, 2-3 poor cousins and bag, 4 diamond rolls out, 5-9 rush and money, 10 geologist, 11 cut diamond, 12 moral.",
+      "why": "The viewer is fooled along with them, then sees the strings."
+     },
+     {
+      "src": "examples/en.json potato-guards (same facts, re-beaten)",
+      "good": "1) Villagers stole a food they had called pig food. 2) An ordinary village has nothing to eat. 3) Some swear potatoes give you leprosy. 4) Then armed guards appear around one field. 5) Nobody may come near. 6) The queen wears its purple flowers. 7) Rich guests eat twenty potato dishes. 8) At night the villagers climb the fence. 9) But the guards had left on purpose. 10) The man who set them there wanted this theft. 11) He needed people to want it, not to obey. 12) So they planted it in their own gardens. 13) The guards under his orders saw nothing. 14) They stole it and ate it.",
+      "bad": "12 lines, usual order: 1 soldiers round potatoes, 2-3 pig food, 4 guards, 5-9 court and dinner, 10 night theft, 11 guards see nothing, 12 moral.",
+      "why": "The viewer is fooled along with them, then sees the strings."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json potato-guards (same facts, re-beaten)",
+      "good": "1) गाँव वालों ने वही चीज़ चुराई जिसे वे गंदा कहते थे। 2) एक भूखा गाँव, खाने को कम। 3) लोग कहते हैं, आलू सूअर खाते हैं। 4) फिर एक खेत पर पहरेदार दिखते हैं। 5) कोई पास नहीं जा सकता। 6) रानी आलू के फूल पहनती है। 7) अमीर लोग आलू के पकवान खाते हैं। 8) रात को गाँव वाले बाड़ कूद जाते हैं। 9) पर पहरेदार जान बूझकर हटाए गए थे। 10) एक आदमी चाहता था कि चोरी हो। 11) उसे हुक्म नहीं, लालच काम आता था। 12) आलू हर आँगन में उग गया। 13) पहरेदार देखते रहे, चुपचाप। 14) चुराई हुई चीज़ सबको मीठी लगी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 आलू पर सिपाही, 2-3 सूअर का खाना, 4 पहरेदार, 5-9 रानी और दावत, 10 रात की चोरी, 11 पहरेदार चुप, 12 सीख।",
+      "why": "दर्शक भी उनके साथ ठगा जाता है, फिर डोर दिखती है।"
+     },
+     {
+      "src": "examples/hi.json eiffel-tower (same facts, re-beaten)",
+      "good": "1) एक कबाड़ी ने आइफ़िल टावर ख़रीद लिया। 2) कबाड़ी का धंधा रोज़ का था। 3) अख़बार में ख़बर थी कि टावर ज़ंग खा रहा है। 4) एक होटल में सरकारी मोहर वाला काग़ज़ मिलता है। 5) पाँच कबाड़ी बुलाए गए। 6) एक गाड़ी उन्हें टावर तक ले जाती है। 7) लाइन छोड़कर सब अंदर जाते हैं। 8) वह पूरा पैसा दे देता है। 9) पर कोई सरकारी अफ़सर था ही नहीं। 10) आदमी एक ठग था, काग़ज़ नकली। 11) उसने घबराया हुआ आदमी चुना था। 12) और उसकी शर्म पर भरोसा किया था। 13) वही नकली काग़ज़ लेकर वह फिर आया। 14) शर्म ने कबाड़ी का मुँह बंद रखा।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टावर दो बार बिका, 2-3 ख़बर, 4 नकली काग़ज़, 5-8 कबाड़ी और पैसा, 9-10 ट्रेन और चुप्पी, 11 वही काग़ज़, 12 सीख।",
+      "why": "दर्शक भी उनके साथ ठगा जाता है, फिर डोर दिखती है।"
+     }
+    ]
+   }
+  },
+  "snowball": {
+   "what": "Fix, then a new problem, again and again: 'but... so...' until the last fix changes everything.",
+   "how": "15 lines. 1: hook. 2: first problem. 3: plant the object. 4-11: ping-pong: a 'so' line, then a 'but' line, four times; each problem bigger. 12: twist, one short sentence, at 80 %. 13: result. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
+   "not": "Lines only list events with 'and then'. Every even step needs a 'but' or a 'so'.",
+   "from": "org-story script.md, two open questions and micro-hooks: the problem keeps the question open",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "busy",
+    "funny",
+    "hopeful",
+    "curious"
+   ],
+   "p": {
+    "lines": [
+     15,
+     15
+    ],
+    "plant": [
+     3,
+     3
+    ],
+    "twist": [
+     0.78,
+     0.8
+    ],
+    "payoff": 2,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "problem",
+      1
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "but and so",
+      8
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "result",
+      1
+     ],
+     [
+      "payoff",
+      1
+     ],
+     [
+      "close",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json burr-hook (same facts, re-beaten)",
+      "good": "1) A stubborn burr ended up on the Moon. 2) Burrs cover an engineer's dog and trousers. 3) He looks at one burr instead of swearing. 4) So he puts it under his microscope. 5) But the hooks are tiny, and there are hundreds. 6) So he asks weavers for help. 7) But the weavers laugh at him. 8) So one in Lyon lends him a small loom. 9) But the loops will not hold for years. 10) So he cuts loops of nylon at a new angle. 11) But fashion designers call it ugly. 12) Then a customer calls who only needs it to work. 13) Astronauts use it to hold tools and food. 14) The burr rides all the way to the Moon. 15) The dog had only delivered nature's patent.",
+      "bad": "12 lines, usual order: 1 dog walk and space suits, 2-3 dog covered, 4 one burr, 5-9 hooks and failures, 10 customer, 11 burr copy on the Moon, 12 moral.",
+      "why": "Each problem is a new question, so the viewer cannot leave."
+     },
+     {
+      "src": "examples/en.json losing-tickets (same facts, re-beaten)",
+      "good": "1) A retired shopkeeper spotted a broken lottery. 2) Most days the game is hopeless. 3) Losing tickets pile up on his kitchen table. 4) So he reads the rules again. 5) But an unwon jackpot rolls down to small winners. 6) So he tests with two thousand dollars. 7) But the profit is small. 8) So he buys far more, with his wife printing all day. 9) Then the neighbours want in. 10) So half the town puts money in. 11) But a reporter smells a fraud. 12) Investigators demand proof of every dollar. 13) So he opens his barn. 14) Nine years of losing tickets stand in box after box. 15) It was all legal.",
+      "bad": "12 lines, usual order: 1 broken lottery, 2-3 roll down, 4 losing tickets, 5-9 nine years of wins, 10 investigators, 11 barn of tickets, 12 moral.",
+      "why": "Each problem is a new question, so the viewer cannot leave."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json burr-hook (same facts, re-beaten)",
+      "good": "1) एक ढीठ काँटा चाँद तक पहुँच गया। 2) इंजीनियर और कुत्ता काँटों से भरे हैं। 3) वह एक काँटा ध्यान से देखता है। 4) तो वह उसे माइक्रोस्कोप में रखता है। 5) पर हुक बहुत ही बारीक हैं। 6) तो वह बुनकरों के पास जाता है। 7) पर वे हँस देते हैं। 8) तो एक बुनकर मशीन दे देता है। 9) पर सालों तक काम नहीं बनता। 10) तो वह नायलॉन पकड़ता है। 11) पर फ़ैशन वाले मुँह फेर लेते हैं। 12) फिर एक अलग ग्राहक फ़ोन करता है। 13) अंतरिक्ष यात्री इसे काम में लेते हैं। 14) काँटे की नक़ल चाँद पर पहुँचती है। 15) कुत्ते ने बस संदेश पहुँचाया था।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 कुत्ते की सैर, 2-3 काँटे, 4 एक काँटा, 5-9 हुक और हार, 10 ग्राहक, 11 चाँद पर काँटे की नक़ल, 12 सीख।",
+      "why": "हर दिक्कत एक नया सवाल है, तो दर्शक रुक जाता है।"
+     },
+     {
+      "src": "examples/hi.json red-guide (same facts, re-beaten)",
+      "good": "1) एक टायर कंपनी रेस्टोरेंट की जज कैसे बनी, सुनिए। 2) गाड़ियाँ कम थीं, तो टायर बिकते नहीं थे। 3) तो भाइयों ने एक लाल किताब छापी। 4) पर लोग कहीं जाते ही क्यों। 5) तो किताब में अच्छे खाने की जगहें लिखीं। 6) पर वे जगहें दूर थीं। 7) तो लोग गाड़ी लेकर निकले। 8) पर किताब मुफ़्त थी और कोई क़दर नहीं। 9) तो वह मेज़ के नीचे दब गई। 10) पर एक भाई ने वह देख लिया। 11) तो उसने किताब पर दाम लगा दिया। 12) और फिर उसमें सितारे जुड़े। 13) लोग उन्हीं सितारों के पीछे भागे। 14) आज वही लाल किताब रेस्टोरेंट की किस्मत लिखती है। 15) शुरुआत बस टायर बेचने से हुई थी।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टायर कंपनी बनी जज, 2-3 कम गाड़ियाँ, 4 लाल किताब, 5-8 बीस साल मुफ़्त, 9-10 मेज़, 11 लाल किताब पर दाम, 12 सितारा।",
+      "why": "हर दिक्कत एक नया सवाल है, तो दर्शक रुक जाता है।"
+     }
+    ]
+   }
+  },
+  "mirror": {
+   "what": "The last third replays three early pictures, and each one now means the opposite.",
+   "how": "12 lines. 1: hook. 2-3: two pictures. 4: plant the object. 5-7: the story runs. 8: twist, one short sentence. 9-11: replay lines 2, 3 and 4 as pictures, each with its new meaning. 12: payoff with the same object.",
+   "not": "The replay repeats the same words. Reuse the picture, say something new about it.",
+   "from": "org-story script.md: the payoff returns to the hook in a word or an image",
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "niches": [
+    "any"
+   ],
+   "moods": [
+    "curious",
+    "serious",
+    "sad",
+    "intimate"
+   ],
+   "p": {
+    "lines": [
+     12,
+     12
+    ],
+    "plant": [
+     4,
+     4
+    ],
+    "twist": [
+     0.65,
+     0.69
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "hook",
+      1
+     ],
+     [
+      "pictures",
+      2
+     ],
+     [
+      "plant",
+      1
+     ],
+     [
+      "story",
+      3
+     ],
+     [
+      "twist",
+      1
+     ],
+     [
+      "replay",
+      3
+     ],
+     [
+      "payoff",
+      1
+     ]
+    ]
+   },
+   "worked": {
+    "en": [
+     {
+      "src": "examples/en.json rubber-tanks (same facts, re-beaten)",
+      "good": "1) Four soldiers carried a tank across the road. 2) Two Frenchmen on bicycles stare. 3) A secret unit of painters and actors waits nearby. 4) A pump fills a rubber tank from a bag. 5) Planes see it as steel. 6) Speakers play an army that is not there. 7) A thousand men pose as thirty thousand. 8) The real crossing happens miles away. 9) The men on bicycles had seen rubber. 10) The painters had painted an army into the mud. 11) The bag had held a whole tank. 12) Hundreds of rubber tanks, one of them leaky, had saved thousands.",
+      "bad": "12 lines, usual order: 1 four men lift a tank, 2-3 secret unit, 4 rubber tank, 5-9 tricks at the river, 10 enemy moves, 11 tanks saved lives, 12 moral.",
+      "why": "Old pictures with a new meaning make the viewer rewatch."
+     },
+     {
+      "src": "examples/en.json one-olive (same facts, re-beaten)",
+      "good": "1) An airline boss stole one olive from every passenger. 2) He sits on a flight and watches. 3) Trays come back to the kitchen. 4) On each salad sits exactly one black olive. 5) He asks what the salad costs. 6) He tells the cooks to drop it. 7) Millions of salads add up. 8) Forty thousand dollars a year comes from one olive. 9) The boss was not just sitting, he was counting. 10) The full trays were money left behind. 11) The little olive was the fifth cost on the plate. 12) Next time your seat has no pillow, remember that olive.",
+      "bad": "12 lines, usual order: 1 one olive saved a fortune, 2-3 airline boss watches, 4 olive on the salad, 5-9 kitchen and cut, 10 the sum, 11 other airlines, 12 moral.",
+      "why": "Old pictures with a new meaning make the viewer rewatch."
+     }
+    ],
+    "hi": [
+     {
+      "src": "examples/hi.json red-guide (same facts, re-beaten)",
+      "good": "1) एक टायर कंपनी खाने की जज बन बैठी। 2) सूनी सड़क पर इक्का दुक्का गाड़ी। 3) एक टायर दुकान में बेकार पड़ा है। 4) भाई एक छोटी लाल किताब छापते हैं। 5) उसमें खाने की दूर वाली जगहें हैं। 6) लोग निकल पड़ते हैं। 7) बीस साल तक किताब मुफ़्त रहती है। 8) फिर एक भाई उसे मेज़ के नीचे देखता है। 9) सूनी सड़क अब भरी हुई है। 10) बेकार पड़ा टायर अब घिसता है। 11) मेज़ का सहारा अब एक महँगी किताब है। 12) और वही लाल किताब सितारे बाँटती है।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 टायर कंपनी बनी जज, 2-3 कम गाड़ियाँ, 4 लाल किताब, 5-8 बीस साल मुफ़्त, 9-10 मेज़, 11 लाल किताब पर दाम, 12 सितारा।",
+      "why": "पुरानी तस्वीर नया मतलब दे, तो दर्शक दोबारा देखता है।"
+     },
+     {
+      "src": "examples/hi.json pudding-miles (same facts, re-beaten)",
+      "good": "1) एक इंजीनियर पुडिंग से हवाई जहाज़ में घूमा। 2) एक आदमी दुकान में लिखावट पढ़ रहा है। 3) शेल्फ़ में सस्ती चीज़ें सजी हैं। 4) वह चॉकलेट पुडिंग का एक कप उठाता है। 5) वह दुकान दुकान घूमता है। 6) घर डिब्बों से भर जाता है। 7) इतने लेबल अकेले नहीं उतरेंगे। 8) तो वह सारी पुडिंग दान कर देता है। 9) वह बारीक लिखावट हज़ार मील का टिकट थी। 10) वह सस्ती शेल्फ़ सोने की खान थी। 11) दान की पेटी उसकी चाल थी। 12) पुडिंग का कप देकर, वह दस लाख मील ले गया।",
+      "bad": "12 लाइन, वही पुराना क्रम: 1 पुडिंग से मुफ़्त सफ़र, 2-3 ऑफ़र, 4 पुडिंग का कप, 5-9 ख़रीद और तारीख़, 10 दान, 11 कप और मील, 12 टैक्स।",
+      "why": "पुरानी तस्वीर नया मतलब दे, तो दर्शक दोबारा देखता है।"
+     }
+    ]
+   }
+  },
+  "desi_jugaad": {
+   "what": "A bazaar tale in many tiny lines: odd picture, back in time, small clever idea, proof, sums on a page, a joke as the last line.",
+   "how": "1. An odd picture; somebody in the story asks about it, nobody explains. 2. A picture without words, then back in time. 3. One small everyday moment gives the idea: show it, do not explain it. 4. The offer in spoken words: price and what you get; somebody doubts it. 5. It works in front of us: now the odd picture is clear (TWIST). 6. It grows; the sums on a page: in, out, left. 7. The last line is a joke with the planted object.",
+   "not": "The hook is explained at once, a line tells two things, or a moral or a goodbye follows the joke.",
+   "from": "measured on the Hindi reel that Dio named as the target (24 December): form and numbers only, never its story, names or lines",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "business",
+    "loophole",
+    "invention",
+    "trick"
+   ],
+   "moods": [
+    "playful",
+    "funny",
+    "sly",
+    "curious",
+    "busy"
+   ],
+   "p": {
+    "lines": [
+     26,
+     38
+    ],
+    "plant": [
+     1,
+     9
+    ],
+    "twist": [
+     0.6,
+     0.78
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "odd picture",
+      5
+     ],
+     [
+      "back in time",
+      4
+     ],
+     [
+      "small idea",
+      4
+     ],
+     [
+      "offer",
+      3
+     ],
+     [
+      "proof",
+      4
+     ],
+     [
+      "sums",
+      3
+     ],
+     [
+      "joke",
+      3
+     ]
+    ],
+    "own": {
+     "line_words": [
+      1,
+      8
+     ],
+     "mean": [
+      3.5,
+      6.5
+     ],
+     "words": [
+      130,
+      165
+     ],
+     "wpm": [
+      120,
+      158
+     ],
+     "spoken": [
+      5,
+      14
+     ],
+     "quiet": [
+      3,
+      7
+     ],
+     "sums": true,
+     "ask": [
+      "Is the first picture odd enough that a viewer wants it explained, and does it stay unexplained until the twist?",
+      "Does the idea come from one small everyday moment that we see, so that a viewer thinks: I could have had that idea?",
+      "Do the sums on the page fit the story, and can a viewer follow them at first hearing?",
+      "Is the very last line a real joke that turns the planted object round, with nothing after it?",
+      "Do the people talk in short lines that fit who they are, and not like the narrator?"
+     ]
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "examples/hi_kahani.json thaili-thali (true)",
+      "good": "उसने थाली के बदले कचरा दिया। / “अरे, पैसे तो लो!” / “पैसे? यहाँ कचरा चलता है।” … कुछ साल पहले शहर परेशान था। … “आधा किलो?” / “तो समोसा!” … “खाना थैली में पैक कर दो!” / “थैली?” / “वो तो यहाँ नोट है!”",
+      "bad": "छत्तीसगढ़ के एक शहर में एक अनोखा कैफ़े है जहाँ प्लास्टिक कचरे के बदले लोगों को भरपेट खाना दिया जाता है।",
+      "why": "पहले अजीब तस्वीर, वजह बाद में; एक लाइन में सब बता दिया तो देखने को कुछ नहीं बचा।"
+     },
+     {
+      "src": "examples/hi_kahani.json akele-joote (our own story)",
+      "good": "मंदिर के बाहर हर जूता अकेला था। / “अरे, मेरा दूसरा जूता?” … “एक जूता कौन पहनेगा?” / “तो जोड़ी ही तोड़ दो!” … घर जाकर देखा… / सिर्फ़ बायाँ! … “दीदी…” / “दूसरा वाला कितने का दोगी?”",
+      "bad": "एक लड़की ने मंदिर में जूते चोरी होने की समस्या देखकर जोड़ी अलग रखने का उपाय निकाला और ख़ूब पैसे कमाए।",
+      "why": "छोटी बातों में चोर ख़ुद मज़ाक़ बनता है; एक लंबी लाइन बस रिपोर्ट है।"
+     }
+    ]
+   }
+  },
+  "ek_kamra": {
+   "what": "One room, one joke: a stubborn silence, two clumsy tries, a burst of temper, a feat, and a soft last line.",
+   "how": "1. One still picture shows how stuck somebody is. 2. A visitor comes in with one odd thing. 3. A polite try fails. 4. Two silly tries on purpose; bystanders pay for them. 5. A long look without words, then the stuck one bursts out (TWIST). 6. They show what they can do; no words while it happens. 7. Who the visitor really is. 8. The last line asks the visitor back, with the planted object.",
+   "not": "The visitor explains the plan, the stuck one changes without a reason we saw, or a moral follows the last line.",
+   "from": "our own shape for one-room films under 45 seconds (25 December 2026, the carrom reel)",
+   "langs": [
+    "hi"
+   ],
+   "niches": [
+    "trick",
+    "business"
+   ],
+   "moods": [
+    "funny",
+    "playful",
+    "hopeful",
+    "intimate"
+   ],
+   "p": {
+    "lines": [
+     17,
+     21
+    ],
+    "plant": [
+     1,
+     6
+    ],
+    "twist": [
+     0.6,
+     0.7
+    ],
+    "payoff": 1,
+    "beats": [
+     [
+      "stuck",
+      3
+     ],
+     [
+      "visitor",
+      1
+     ],
+     [
+      "polite try",
+      2
+     ],
+     [
+      "silly tries",
+      4
+     ],
+     [
+      "outburst",
+      2
+     ],
+     [
+      "feat",
+      2
+     ],
+     [
+      "who",
+      1
+     ],
+     [
+      "ask back",
+      2
+     ]
+    ],
+    "own": {
+     "line_words": [
+      2,
+      9
+     ],
+     "mean": [
+      4.5,
+      6.5
+     ],
+     "words": [
+      100,
+      112
+     ],
+     "wpm": [
+      128,
+      168
+     ],
+     "spoken": [
+      8,
+      13
+     ],
+     "quiet": [
+      3,
+      5
+     ],
+     "sums": false,
+     "ask": [
+      "Can a viewer see in the first picture, without the voice, that this person has not moved for a long time?",
+      "Do we see for ourselves why the silent person finally speaks, before anybody says it?",
+      "Is the feat shown without words, long enough to follow every step of it?",
+      "Does the very last line ask the visitor back with the planted object, warm and funny at once, with nothing after it?"
+     ]
+    }
+   },
+   "worked": {
+    "hi": [
+     {
+      "src": "invented (form only)",
+      "good": "दादी ने तीन महीने से रसोई में पैर नहीं रखा था। / मैंने चाय में नमक डाल दिया। / “ये चाय है या समंदर?” / दादी ने चम्मच छीन लिया। … “कल दूध तू लाना!”",
+      "bad": "दादी उदास थीं, इसलिए मैंने उन्हें खुश करने का एक तरीका सोचा और वे फिर से खाना बनाने लगीं।",
+      "why": "नमक वाली चाय दिखती है और दादी का गुस्सा भी; दूसरी लाइन बस नतीजा बता देती है।"
+     },
+     {
+      "src": "invented (form only)",
+      "good": "मास्टर जी का हारमोनियम धूल खा रहा था। / मैंने जान-बूझकर बेसुरा गाया। / एक बार… दो बार… / “बंद कर! सा ऐसे लगता है!” … “और कल गला साफ़ करके आना।”",
+      "bad": "मास्टर जी ने संगीत छोड़ दिया था, लेकिन एक शिष्य की मेहनत देखकर उन्हें फिर से संगीत से प्यार हो गया।",
+      "why": "बेसुरा गाना सुनाई देता है और चिढ़ना सच्चा लगता है; दूसरी लाइन सीख देती है, तस्वीर नहीं।"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "id": "carrom_board",
+ "stage": "rough",
+ "module_sha": "3129927935a087ee",
+ "film_sha": "2c27225872192fa8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3129927935a087ee+2c27225872192fa8+rough",
+  "sight": "3874",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A carrom board has no door or hinged part, and the packet lists only sliding and lifted pieces. In the motion_pairs sheets the pieces slide or lift as the Laws describe. None turns, shrinks or vanishes: the queen, a white, a black and the striker each move cleanly.",
+   "2": "There is no opening. The solid inside parts are a framed, lacquered ply playing surface with a centre rose (red and black petals, dots and a ring), base lines with red circles, arrow lines with turn-arcs, 19 pieces and a striker with a star face. Each piece sits at its own depth with its own shadow. In the side-by-side the corner pocket shows a net or mesh. It is not an empty shell or a black hole.",
+   "3": "I found no hole, missing face, back face or clipping, shut or in motion. The frame is one piece with the grain turned at the corner and a brass inlay line. The pocket is a real opening with a net inside. The pieces rest on the board and cast shadows (t00.30, t09.97, t14.20). The queen sits among the others without clipping at 0.30 s and 1.4 s.",
+   "4": "Yes. The board, the rose and the pieces are lit, in focus where it matters and not hidden. The window-slat sun stripes (t00.30, t14.20) and the sun patch at t05.14 and t09.97 brighten the area locally and wash out some detail. The shadows are readable, not a fault.",
+   "5": "All four are right for a carrom board. The queen lifts over the ring pieces and settles back. The white and black pieces are lifted and slid across the powdered board. The striker slides along the base line (the 13.18 s pair). None is a hinged part that slides, and none passes through another piece.",
+   "6": "No hole, see-through wall, back of a face, flat picture standing in for a part, floating part or part passing through another. The rose is a printed decal on the playing surface, which is correct for the real type. The pieces have thickness, a rim and a dished centre. The brass studs on the frame corner are real small parts.",
+   "7": "I could not compare. The PACK half of side_by_side.jpg is only a blank sky-and-grass gradient labelled office_desk, so the engine's model is missing. Judged alone, ours looks well made. The frame has a rounded bevel and a wood grain with a lacquer sheen, plus a brass inlay and studs. The pieces are dished and rimmed, and the pocket has a net. I can name nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The PACK reference render is empty (sky/grass only), so there is no comparison model.",
+    "fix": "Optional: re-render the comparison with a valid pack model. It is not a fault of the carrom board."
+   },
+   {
+    "severity": "note",
+    "time": "t05.14, t09.97",
+    "what": "Some white pieces in the bright sun patch look washed out or faint. A piece sits close to the ring line near (245,400) at 5.14 s. This reads as sun glare and depth of field, not a missing face.",
+    "fix": "None needed. If it bothers the owner, move the sun patch off the moving pieces."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The red/black/brass colours and the base-line, arrow and rose layout come partly from memory, marked [A] in the facts.",
+    "fix": "None needed. It is not blocking."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "farmer",
+ "stage": "final",
+ "round": 3,
+ "sha": "bdee3b62ccf57f5d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "05f2a28262b0356e",
+  "sight": "9063",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The farmer matches the pack cast in line weight, outline, flat colour and charm. He is arguably richer than the pack figures: the woven bamboo hat with a crown ring and finial, the ribbed white vest, the red check gamcha, the cream dhoti with green border and pleats, and the stubble all read. Nothing is clearly weaker. A taste-level note: his heavy-lidded face is the same deadpan as the pack's, so it fits. His brown arm lines are thinner than the pack's black limbs, but this stays consistent with the pack style.",
+   "2": "Yes. On the phone strip the hat is read first, then the dark face and the white vest with the red-check band. A farmer in the sun reads in under half a second. The hat is the one strong trait, as the facts say.",
+   "3": "No blocking fault. In the middle scene frame the swinging leg and shoe are soft and the shoe sits off the body, which is allowed mid-step. Nothing else lets the background through. The sun shadow on the vest and the window square are the engine's own. The three scene stills show no flicker, no clipping and no holes. The canister handle sits in the fist in frames 1 and 3. In frame 1 the near shoe is half behind the canister, which is a normal overlap."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 1",
+    "what": "The back foot is mostly hidden behind the canister, so it reads as a small stub of shoe.",
+    "fix": "None required. If the owner wants it clearer, turn the stance a little toward the camera."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround, front and back",
+    "what": "A thin lighter skin strip shows at the vest's left edge at shoulder height, where the arm root meets the vest. It is small and reads as the shoulder.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "9e7e86253bbe4eca",
+   "verdict": "fix",
+   "fixes": [
+    "Eyes hidden under the hat brim at the scene's camera pitch",
+    "The hat brim and its shadow cover the eyes at the scene's camera pitch. The face shows only a smile and freckles, and the eyes appear in frame 3 but not in frames 1 and 2."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "1b65a43caefb9d5c",
+   "verdict": "fix",
+   "fixes": [
+    "Head has an unfilled pale patch at the right side in the 3/4-away pose",
+    "Pale grey-white crescent inside the head outline at the right side by the hat brim. It is neither skin nor hair, so the head looks partly unfilled or see-through."
+   ]
+  }
+ ]
+}

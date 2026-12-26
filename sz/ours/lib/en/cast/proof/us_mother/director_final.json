@@ -1,0 +1,43 @@
+{
+ "id": "us_mother",
+ "stage": "final",
+ "round": 1,
+ "sha": "9782e00a1a2b0084",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7734094c07b19dde",
+  "sight": "2725",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our mother is on par with the pack cast. The line weight and outline match, and so do the heavy-lidded face and pink cheeks, the cuffed mitten hands, the thin legs and the shoes. The costume is richer than most pack figures. It has the mustard dotted kerchief with two ears, the teal dotted dress, the cream apron with a pocket and a bib, the small white collar and the bow at the back. Small weaker points, all notes. The chestnut hair shows only as a small side patch, with no visible roll or bun in profile, so 'rolled up' is barely read. In the kitchen scene the kerchief goes darker and more ochre than on the sheet, which is the lighting. The apron is a pale cream next to a teal dress, so it is low in contrast at a distance.",
+   "2": "Yes. The mustard dotted kerchief with its ears, the teal dress and the sleepy-lidded face read at once in all three scene frames at phone size. The cream apron reads as a pale patch on the front. The collar is too small to see at that size, and that is fine.",
+   "3": "I see no blocking fault. Outlines are closed and clean, and nothing is torn or missing. The mid-step frame (centre) has soft legs and shoes, which is allowed. Her hand sits on the canister handle in all three frames, with no clipping and no air gap. The canister overlaps her foot in frames 1 and 3, and the leg passes behind it cleanly. One thing to check: in the centre frame the lower hem of the skirt looks slightly lighter against the floor tiles. I cannot tell whether that is motion blur or a see-through spot. The tile lines do not clearly continue inside the outline, so I do not count it as a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "Chestnut hair reads only as a small side patch. No roll or bun shows in profile, though the facts say rolled up under the kerchief.",
+    "fix": "Optional: show a small hair roll at the nape in profile and back views."
+   },
+   {
+    "severity": "note",
+    "time": "centre scene frame",
+    "what": "The skirt hem looks slightly lighter over the tiles in mid-step. It is probably blur and not clearly see-through.",
+    "fix": "None required. Glance at a sharp frame of the hem if you want to be sure."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

@@ -1,0 +1,77 @@
+{
+ "id": "jhola",
+ "stage": "mid",
+ "round": 5,
+ "sha": "dab7040ccde0cc8d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "62ab86ef7c699f31",
+  "sight": "7896",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a cotton jhola: a rounded, full cream bag with a red top band, a red and blue printed flower band and one flat red strap arching over the mouth from side to side. The front, three-quarter and side views show nothing missing, floating or passing through another part, and there are no holes. The style matches the pack's cast. Notes only: the print and the blue accents aren't in the facts, and the strap is a narrow V in the hand but a rounded arch at rest. The V is natural for a strap pulled taut.",
+   "2": "Yes. The bag is about three fist-widths across and hangs from the fist to roughly mid-shin. That is a little over real size and reads well on a phone.",
+   "3": "Yes. In the mid strip she reaches down, lifts the bag by the strap with her near hand, and walks with it hanging clear of her legs. Then she lowers it onto the box and lets the strap go. The bag never passes through her body, legs or the boxes. At 2.8 s the bag hangs just in front of the box and does not clip it. At 3.8 to 3.9 s it rests on the box top and the strap goes slack."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The strap is a narrow taut V in the grips and a rounded arch in the rough views. The red/blue print and the cream colour are not in the facts.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The tote-style thin double handles do not match the facts.",
+    "The body is too flat for 'full and soft'.",
+    "The mitten fist sits on top of the handle and the handle emerges from under it, so the grip reads fine. It will need rechecking after the strap becomes broad and flat.",
+    "The facts say 'carried by its broad red strap'. The model has two narrow round tube handles, like a tote, so the strap part is wrong.",
+    "The facts say 'full and soft'. In the side view the bag is a thin slab, narrow at the top and the bottom, so it reads as a flat tote rather than a full cotton bag."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "Strap shape and orientation do not match the facts",
+    "The strap does not match the facts, which call for one flat strap, broad from the side and edge-on from the front. The model has a loop in the front plane, broad from the front and a thin rod from the"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "b6641e645aeb2891",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

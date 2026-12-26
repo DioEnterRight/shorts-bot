@@ -1,0 +1,56 @@
+{
+ "id": "himachali_cap",
+ "stage": "mid",
+ "round": 3,
+ "sha": "9579029d7ebbba00",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f70a3914e97269d",
+  "sight": "9865",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, with one caveat. The worn cap on the man is a flat-topped wool cap with a diamond-patterned band across the front. The held cap is the same cap: hollow, with a grey lining and the band on its outer wall. I see no missing, floating or clipping part and no hole. The caveat is that in the carry shots (1.1-3.9 s) the open side faces the camera almost flat. That reads a little like a pan or drum, and the band shows only as a thin strip on the left edge. This is a note, not a blocker.",
+   "2": "Yes. The held cap is about 1.2x the width of the head in the rough views. That is a little over real size, which is allowed for a held prop, and it still reads as the same cap the man wears.",
+   "3": "Yes. The right hand takes it by the rim at 1.1 s, carries it at hip height at 1.6 s, and sets it on the box at 2.0-3.8 s. At 3.9 s the hand lets go and the cap rests on its rim on the box top. The boot and leg sit behind or beside the cap, and nothing passes through the body or the box. The cap sits on the box without sinking into it or hovering above it."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The cap is held with its open lining facing the camera, so it can read as a pan or drum. The band shows only as a thin strip on the left edge.",
+    "fix": "Optional: turn the cap about 20-30 degrees so more of the patterned band shows, or tip it so the rim reads more clearly."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "7ec7b67d4f5ad427",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "afdcbdafefada144",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

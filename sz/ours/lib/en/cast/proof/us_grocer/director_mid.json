@@ -1,0 +1,56 @@
+{
+ "id": "us_grocer",
+ "stage": "mid",
+ "round": 2,
+ "sha": "3bb465b0a15a97b8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e928dcca09d23feb",
+  "sight": "3390",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face stays clear against the cream wall and yellow curtains. The bald crown, grey-brown side hair, round wire glasses, blush and smile all read in every frame. The green waistcoat, white apron and dark trousers stay distinct from the teal and cream floor. The skin and apron are a little lavender in the shade, but both still hold against the background. The bow tie shows only in the last front frame. The side-on frames hide it, which the brief allows.",
+   "2": "Yes. At about 1.1 s the right hand reaches down to the lamp on the left box and takes the handle. It walks the lamp across the floor with a natural leg stride and the lamp swings clear of the body and legs. At about 2.8 to 3.9 s it lowers the lamp onto the right box and lets go. The lamp lands on the box top with no slide, no pop and no clipping into the body or box. The free left hand rests at the side.",
+   "3": "Yes. Both hair puffs stay on the head in every frame, front, side and back, and the apron stays attached to the body through the walk. Nothing detaches or flaps loose."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The bow tie and apron pocket are hidden in the side-on frames. They show in the last front frame, which is allowed.",
+    "fix": "none needed"
+   },
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist covers the top of the lamp's handle arch, so the handle looks like it runs up into the hand. The grip is consistent in every crop and reads as a real hold.",
+    "fix": "none needed"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "57e334c0e35a1614",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "id": "topi",
+ "stage": "final",
+ "round": 1,
+ "sha": "99a4cd3fcf4b1cfb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a4935acf3218921e",
+  "sight": "6405",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours holds up next to the pack cast. It has the same thick outline, the same flat face with heavy lids and a moustache, and the same rounded body. The ribbed sage kurta, buttoned placket, white topi and grey hair read as a distinct character. Small differences, none blocking: (a) the pack characters carry more costume detail (pockets, pen, collar, polka dots), while the kurta is mostly a ribbed surface with buttons only in the upper half, and the side slits from the facts are barely visible. (b) The trousers are a thin dark-olive leg that is easy to miss, where the pack's black legs read cleanly. (c) The back of the head shows white vertical stripes on grey hair, which look more like a knitted cap than hair.",
+   "2": "Yes. At phone size the white topi, the grey moustache with heavy-lidded face, and the green kurta read at once. The topi is the strongest cue, and the colours stand out against the teal and cream kitchen.",
+   "3": "No clear fault. In the middle frame of final_scene.jpg the swinging leg and shoe are soft from motion blur, which is allowed. In the middle and right frames the torso looks a little lighter and bluer than in the left frame. That is probably the arm's sun shadow and the lighting, not see-through, because no tile or background lines continue inside the outline. The fist rests on the can's bail handle in all three frames, with no clipping and no gap. The can sits on the box in the last frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "final_side_by_side back view",
+    "what": "White vertical stripes on the grey hair at the back of the head read as a knit cap.",
+    "fix": "Optional: soften or thin the stripes so they read as hair."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The kurta's side slits and the lower placket are barely visible, and the trousers are thin and dark.",
+    "fix": "Optional: add a visible slit line at the hem and a slightly lighter trouser tone."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

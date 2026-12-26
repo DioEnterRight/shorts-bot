@@ -1,0 +1,54 @@
+{
+ "id": "ward_drip",
+ "what": "Ward drip stand on five castors: sliding pole with four hooks, inverted saline bottle with level, drip chamber, line, roller clamp (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_drip.js",
+ "episode_path": "props/ward_drip.js",
+ "demo": "m=props/ward_drip",
+ "tags": {
+  "kind": "drip stand",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "saline stand with 500 ml soft bottle",
+ "copy_for": "sz/ours/lib/hi/props/ward_drip.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_drip_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/hi/props/ward_font.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.53,
+  1.65,
+  0.56
+ ],
+ "source": "built by sz/ours/blender/ward_drip.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/ward_drip/",
+ "glb": null,
+ "triangles": 25428,
+ "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
+ "facts": "[A] all sizes and travels: no source read. Pole out .30, roller .026, bottle label in our own wording. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 25428,
+ "size_m": [
+  0.53,
+  1.65,
+  0.56
+ ],
+ "opens": [
+  "height knob",
+  "drip pole",
+  "clamp roller",
+  "castors"
+ ],
+ "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
+}

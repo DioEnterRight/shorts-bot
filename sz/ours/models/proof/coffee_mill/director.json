@@ -1,0 +1,51 @@
+{
+ "id": "coffee_mill",
+ "module_sha": "7c52de3bf88c70b7",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7c52de3bf88c70b7",
+  "sight": "3963",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a US double-wheel cast-iron counter mill from about 1900. It has two spoked flywheels with S-curved spokes, a wooden-handled crank on the right wheel, a brass hopper with a hinged domed lid, an iron body with bolts and a brass grind-adjust star nut, and a wooden dovetailed drawer with a porcelain knob. I can't name any feature of another type, era or region. No electric motor, no wall bracket, no Turkish or European box form. The red paint with gold pinstripes fits the Enterprise or Landers Frary & Clark style.",
+   "2": "I found nothing floating, no holes and no seams. The wheel gaps between the spokes show the shop behind them, with clean edges, as on a real double-wheel mill. The open drawer shows grounds, a brass scoop and a few beans, with its inside faces closed. The lid hinge on the hopper (t2.00) is closed and solid, and the beans sit inside the bowl. The only small blemish is a bright orange dot on the front base panel at left, seen at t0.00 and in side_by_side. It looks like a stray glint or emissive speck, not a part.",
+   "3": "The size is right. It is drawn 0.65 m high with 48 cm wheels, against 61-62.5 cm high and 43 cm wheels in the listings. That is about 1.1x real, which suits a hero prop. The drawer, the hopper and the scoop are in proportion to the wheels. No figure stands beside it.",
+   "4": "Yes. It has clean PBR materials: glossy red enamel, brushed brass, and wood grain on the drawer. The edges are bevelled and catch the light. The shapes are readable, with a chunky silhouette, curved spokes and a rolled rim. It does not look like a stack of primitives. The warm lighting, green wainscot and shelf of tins match the look_pack's PBR props (the engine and the sand barrel in film_02). The cartoon characters in the look frames are a separate layer and don't apply to a prop.",
+   "5": "Ours looks at least as well made as the PACK coffee_pot. It has more detail, with bolts, pinstripes, a hinge, the interior of the drawer and the hopper with beans. The pot's splatter texture is flatter. Nothing in ours is clearly worse. The only weak point is the small paint-edge faceting on the wheel rims in close view, which is a note, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "A small bright orange dot sits on the front base panel, bottom left. A phone viewer may read it as a render speck.",
+    "fix": "Optional: find the emissive or specular source on the base panel and remove it, or move the light so it doesn't glint there."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The wheel diameter (48 cm) is larger than the source figure (43 cm). This is intended for a hero prop and the facts list it.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "Stray whole beans lie in the ground coffee in the drawer. This is plausible and unsourced.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

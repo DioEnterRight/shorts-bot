@@ -1,0 +1,84 @@
+{
+ "id": "dhoti",
+ "stage": "mid",
+ "round": 6,
+ "sha": "b581c13c2a9315b4",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ede39f8871e11e42",
+  "sight": "6703",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face stays dark brown against the cream wall. The white moustache and ear tufts, the saffron bandhani turban, the indigo shawl and the tan shoes all read from the front, side and back. The turban tail and the shawl ends hang on his left, as the facts say. The kurta is a slightly lilac-grey and the dhoti a warm cream, and both keep their outline against the cream and teal floor. The one weak spot is the red dhoti border. It is clear in rough_views, but in the strip it shrinks to a few red lines at the hem. The pleat fan is faint too. Both still read, so these are notes.",
+   "2": "Yes. He steps up to the left box and lowers his right hand to the lamp handle (about 1.1 s). He lifts it, and the lamp swings under the fist as he walks, clear of his legs and feet. He crosses to the right box and lowers the lamp onto it (about 3.8 s). He then opens the hand and turns away (about 3.9 s onward). The lamp stays on the box after he leaves. I saw no slide, no pop and no pass-through. The lamp rests flat on both boxes.",
+   "3": "Yes. The saffron turban tail and the indigo shawl stay attached from the front, side and back views in the strip. The turban tail sits behind the head in the first two frames, which are front-facing. After that it hangs steadily beside the face and does not float. The shawl sits on the shoulders, and its ends hang down his left and swing slightly in the last frame."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The red dhoti border and the pleat fan are faint in the room's warm light. The lower body reads nearly the same cream as the floor tiles, and only the outline separates them.",
+    "fix": "Optional: make the red border slightly more saturated, or darken the dhoti a little, so the village-elder trait holds on a phone."
+   },
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist sits on top of the lamp's wire handle, with the handle arc touching the bottom of the fist. It is a hang-by-the-top grip that works for this puppet style.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "73fe16b197e414f6",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp lens at the top blows out to a white glare blob in the carry crop. It reads as a lit lamp but is bright against the soft look."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "73fe16b197e414f6",
+   "verdict": "fix",
+   "fixes": [
+    "The lamp lens at the top blows out to a white glare blob in the carry crop. It reads as a lit lamp but is bright against the soft look."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 4,
+   "sha": "742968b213da4f3d",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "db36b9b69e4cac11",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

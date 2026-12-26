@@ -1,0 +1,33 @@
+{
+ "size": [
+  5.1599,
+  3.255,
+  0.528
+ ],
+ "min": [
+  -2.5717,
+  -0.2009,
+  -0.1137
+ ],
+ "max": [
+  2.5882,
+  3.0541,
+  0.4143
+ ],
+ "triangles": 63452,
+ "meshes": 7,
+ "names": [
+  "arm straps",
+  "barbs",
+  "fence posts",
+  "overhang arms",
+  "staples",
+  "upright wires",
+  "wire strands"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

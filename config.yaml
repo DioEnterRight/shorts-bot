@@ -113,6 +113,11 @@ claude:
   effort: medium              # high = more thinking tokens per script
 
 claude_fallback_to_free: true   # Claude out of usage / down -> the same prompts go to FreeLLMAPI's free models
+free_fallback_to_claude: true   # free models out / down -> Claude does their work (owner 14 Dec: backups cross both ways)
+writer: claude                  # who writes the idea + script first: claude (free backs it up) or free (Claude backs it up)
+director:                       # ORG director/judge (pipeline/director.py)
+  judge: claude                 # who judges first: claude (the strict free judge backs it up) or free (Claude backs it up)
+  maker: claude                 # who writes a step first (claude-en/hi brain); the other side's brain backs it up
 
 # The video engine: the animated-shorts-kit head skill (.claude/skills/animated-shorts-kit), see references/08_OUR_PIPELINE.md.
 studio:
@@ -128,7 +133,8 @@ studio:
   rescue_model: opus
   rescue_rounds: 2
   judge: true               # scores the preview's contact sheets (10_JUDGE.md) with a FreeLLMAPI vision model (free)
-  claude_judge: false       # true = Claude judges when FreeLLMAPI is not running (reads 8 images: many tokens)
+  claude_judge: false       # true = Claude judges when FreeLLMAPI is not running (reads 8 images: many tokens); when it runs
+                            # and its judge fails, Claude backs it up either way (owner 14 Dec: backups cross both ways)
   good_enough: 8            # judge overall score (1-10) at which the fix round is skipped
   sfx_db: -10               # sound effects vs voice (peaks capped under the voice)
   render_timeout_minutes: 60   # one render; the whole Make job stops at 120 min

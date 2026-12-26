@@ -1,0 +1,63 @@
+{
+ "id": "us_neighbor",
+ "stage": "final",
+ "round": 3,
+ "sha": "e7a70bd344452d91",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0de30270878f04c8",
+  "sight": "7169",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The neighbor holds up next to the pack cast. She has the same thick outline, flat fills with a soft gradient, rosy cheeks and a half-lidded look. Her hat is navy with a cream band, her waved blond bob shows on both sides of the face, and her coat is coral with dark red sleeves, a navy belt and navy buttons. Her shoes and cuffs are navy, so the palette is clear. The only weak spot is the cream collar. It is pale on a pale neck and shows mostly as a bib shape at the front. It is thinner than the pack's purple lace collar, and it hardly shows from the back. That is a taste point.",
+   "2": "Yes. At phone size the navy hat, the blond curls and the coral coat with its belt read at once. The face (heavy lids, smile, pink cheeks) is clear. Only the cream collar is faint.",
+   "3": "No fault found. The figure is solid, and the outline is clean on the hat, hair, coat and cuffs. In the middle frame the swinging shoes are soft from motion blur, which is allowed. The milk can handle sits in the fist at the end of the arm, and there is no clipping or gap. The darker patches on the coat are sun or shadow."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all frames",
+    "what": "The cream collar is low in contrast against the pale neck and shirt front, so it barely reads at phone size.",
+    "fix": "Optional: give the collar edge a slightly warmer cream or a thicker inner line. Not required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "4acc3190a05977e8",
+   "verdict": "fix",
+   "fixes": [
+    "The small brown bag at the left hip is missing",
+    "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "c85538557cd1fd0b",
+   "verdict": "fix",
+   "fixes": [
+    "Hat cream band opaque, warm cream, drawn as a band",
+    "Wide cream collar not reading",
+    "Blond hair too small",
+    "Coat, hem and legs ghosted or cut off while walking",
+    "The cream hat band/crown renders as a grey-lavender, semi-transparent oval, so it reads as a hole in the hat, not a cream band. It is also a large oval across the crown, not a band.",
+    "While the figure is mid-step, the lower coat and the leg look see-through: the floor and the can show through them. Only the leg and shoes may be soft.",
+    "A small dark stub under the coat hem (left of the hand) reads as a cut-off leg or shoe. The legs vanish behind the can, so the figure seems to have one foot.",
+    "The blond hair is only a tiny patch at the side of the head. The head reads bald, and the facts name blond hair. The pack characters show clear hair framing the face.",
+    "The cream collar is named 'wide' in the facts. It shows as a small white wedge on one shoulder, and in the scene it is nearly invisible."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "id": "ward_tea",
+ "what": "Small fluted cutting-chai glass of milky tea with a foam line; level and ripple settable (ours, real size)",
+ "module": "sz/ours/lib/hi/props/ward_tea.js",
+ "episode_path": "props/ward_tea.js",
+ "demo": "m=props/ward_tea",
+ "tags": {
+  "kind": "tea glass",
+  "power": "none",
+  "era": [
+   1970,
+   2030
+  ],
+  "region": "India",
+  "scale": 1.0
+ },
+ "type": "fluted Indian cutting-chai glass",
+ "copy_for": "sz/ours/lib/hi/props/ward_tea.js",
+ "needs": [
+  "sz/ours/lib/hi/props/ward_tea_mesh.js",
+  "sz/ours/lib/hi/props/ward_kit.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  0.055,
+  0.085,
+  0.055
+ ],
+ "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/ward_tea/",
+ "glb": null,
+ "triangles": 31758,
+ "budget": "31,758 as the probe counts in round 4 (instanced bubbles once; drawn about 41,000 with all 90). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
+ "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
+ "grips": [],
+ "poly": 31758,
+ "size_m": [
+  0.055,
+  0.085,
+  0.055
+ ],
+ "opens": [],
+ "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
+ "film": {
+  "set": "ward",
+  "at": [
+   -0.5,
+   0.742,
+   -0.9
+  ],
+  "yaw": 180,
+  "beside": {
+   "pack": [
+    [
+     "coffee_pot",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
+}

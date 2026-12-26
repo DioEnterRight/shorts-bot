@@ -1,0 +1,249 @@
+{
+ "id": "ward_tray",
+ "module_sha": "48107097f5e0f6e9",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [
+  {
+   "name": "kidney dish",
+   "part": "kidney dish",
+   "kind": "push",
+   "motion": "lifted off the tray",
+   "limits": {
+    "m": [
+     0,
+     0.08
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "syringe plunger",
+   "part": "syringe plunger",
+   "kind": "push",
+   "motion": "drawn out of the barrel",
+   "limits": {
+    "m": [
+     0,
+     0.034
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "forceps arm",
+   "part": "forceps arm",
+   "kind": "turn",
+   "motion": "opens on its screw joint",
+   "limits": {
+    "deg": [
+     0,
+     18
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bottle cap 1",
+   "part": "bottle cap 1",
+   "kind": "push",
+   "motion": "taken off and laid beside the bottle",
+   "limits": {
+    "m": [
+     0,
+     0.06725057620570994
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bottle cap 2",
+   "part": "bottle cap 2",
+   "kind": "push",
+   "motion": "taken off and laid beside the bottle",
+   "limits": {
+    "m": [
+     0,
+     0.06742877723939535
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "5 openings: kidney dish, syringe plunger, forceps arm, bottle cap 1, bottle cap 2"
+  },
+  {
+   "opening": "kidney dish",
+   "rule": "part",
+   "ok": true,
+   "detail": "'kidney dish' is a group of its own"
+  },
+  {
+   "opening": "kidney dish",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "kidney dish",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 80.0 mm"
+  },
+  {
+   "opening": "kidney dish",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted off the tray: moves 8.0 cm, the real part 8.0 cm (source A)"
+  },
+  {
+   "opening": "kidney dish",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "761 points move clear of every fixed part"
+  },
+  {
+   "opening": "syringe plunger",
+   "rule": "part",
+   "ok": true,
+   "detail": "'syringe plunger' is a group of its own"
+  },
+  {
+   "opening": "syringe plunger",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "syringe plunger",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 34.0 mm"
+  },
+  {
+   "opening": "syringe plunger",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of the barrel: moves 3.4 cm, the real part 3.4 cm (source A)"
+  },
+  {
+   "opening": "syringe plunger",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "209 points move clear of every fixed part"
+  },
+  {
+   "opening": "forceps arm",
+   "rule": "part",
+   "ok": true,
+   "detail": "'forceps arm' is a group of its own"
+  },
+  {
+   "opening": "forceps arm",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 3.4 cm from the part's middle (half its size 7.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "forceps arm",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 18\u00b0 (15 at least)"
+  },
+  {
+   "opening": "forceps arm",
+   "rule": "limits",
+   "ok": true,
+   "detail": "opens on its screw joint: moves 18.0\u00b0, the real part 18.0\u00b0 (source A)"
+  },
+  {
+   "opening": "forceps arm",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "201 points move clear of every fixed part"
+  },
+  {
+   "opening": "bottle cap 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bottle cap 1' is a group of its own"
+  },
+  {
+   "opening": "bottle cap 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "bottle cap 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 67.3 mm"
+  },
+  {
+   "opening": "bottle cap 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "taken off and laid beside the bottle: moves 6.7 cm, the real part 6.7 cm (source A)"
+  },
+  {
+   "opening": "bottle cap 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "169 points move clear of every fixed part"
+  },
+  {
+   "opening": "bottle cap 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bottle cap 2' is a group of its own"
+  },
+  {
+   "opening": "bottle cap 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "bottle cap 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 67.4 mm"
+  },
+  {
+   "opening": "bottle cap 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "taken off and laid beside the bottle: moves 6.7 cm, the real part 6.7 cm (source A)"
+  },
+  {
+   "opening": "bottle cap 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "171 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing of the hospital ward: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 2 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "banian_uncle",
+ "stage": "final",
+ "round": 1,
+ "sha": "53a8b5923a65b884",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c3a6906e04b983b7",
+  "sight": "8257",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our uncle holds up well next to the pack cast. The line weight, outline, colour blocking, stripe detail on the vest, check on the lungi, towel with its stripes, glasses, stubble and cheek blush are the same family as the pack. He is no weaker. Two small things, both notes: the smile is small, so the 'warm smile' fact reads a little cool under the heavy half-closed lids that the pack face also has, and the vest goes lavender in the kitchen light. I found no see-through on the head, torso or can in any of the three scene frames. Lines inside the outline match the flat sheet (vest stripes, lungi top edge, towel). Only the legs and shoes in the middle frame are soft, which is allowed for a mid-step.",
+   "2": "Yes. At phone size (final_phone.jpg) the grey hair with the glasses on the forehead, the green towel on the chest and the blue check lungi read at once, and the face reads as an older man. The vest turns lavender in the kitchen light but stays distinct from the lungi, so the two do not merge into one blue mass.",
+   "3": "I found no render fault. The fist rests on the bail of the can in frames 1 and 3. In frame 2 the can hangs under the hand during the step. The can sits on the box top without sinking into it. The legs and shoes sit behind the can and match the pack's own pose logic. The sheet's side and back views are clean. The dark rectangle low on the back of the lungi reads as the fold, not a stray patch. The free arm is hidden in the scene frames, as in the pack's side poses."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The vest turns lavender in the kitchen light, and the smile is small, so the 'warm smile' fact reads a little cool.",
+    "fix": "Optional: widen the smile slightly. Nothing needs to change."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

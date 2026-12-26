@@ -1,0 +1,61 @@
+{
+ "id": "ward_bed",
+ "stage": "mid",
+ "module_sha": "c4ad3edcf308e4f3",
+ "film_sha": "ab55680a9bfd6660",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c4ad3edcf308e4f3+ab55680a9bfd6660+mid",
+  "sight": "1478",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The back rest hinges at the mattress mid-point. It tilts from flat at 0.5 s to about 65 degrees at 2.5 s, and the sheet and pillow go with it. It does not slide, shrink or vanish. A prop rod swings out underneath, and the sheet bends over the hinge in a natural way. The crank turns about its shaft. The chart board swings on its hooks. The castor wheels turn.",
+   "2": "The frame is open by design. Inside it I can see the wire spring base with its springs, the screw rod with its thread, the crank, the prop rod and link, the side rails, the folded red-and-blue blanket, the green mattress with a white sheet, and the pillow. Everything has its own shape at its own depth. It is not an empty shell or a flat picture.",
+   "3": "No holes, no missing faces and nothing passing through anything else, shut or moving. The gap under the raised back rest is the real open spring frame. The background shows through it, the edges are clean, and a real hospital bed looks the same. The strip2 sheet is mostly black. That is an empty film-strip cell, not part of the model.",
+   "4": "Yes. The raised back rest, the crank, the screw rod and the chart are lit, in focus and clear of obstruction. The close-ups from 4.5 s on read well. The warm light is slightly dim under the bed, but I can still read everything.",
+   "5": "All four motion pairs are right for a semi-Fowler ward bed. The back rest hinges and rises, and the sheet follows without tearing. The crank turns in place. The chart board swings on its hooks. The castor wheel turns in its fork with a visible hub. Nothing slides that should hinge, and nothing moves that cannot move there.",
+   "6": "No hole, see-through solid, back of a face, flat stand-in or floating part. The chart hangs on its hooks from the rail. The crank sits on the screw rod. The prop rod meets the back rest frame. The blanket rests on the mattress. The castors meet the legs at their collars.",
+   "7": "Ours holds up well beside the PACK models. The tube bevels, collars and screws, the aged paint speckle, the leatherette mattress, the printed chart and the castors with hubs and forks are all as well made. Nothing is clearly worse. The look is slightly more realistic and less stylised than the pack's models. That is taste, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.5-8.5 s",
+    "what": "The bed matches the Indian government-ward semi-Fowler type: white-painted tube frame, green leatherette mattress, crank, castors, chart board. The Hindi and English wall posters fit the region.",
+    "fix": "none"
+   },
+   {
+    "severity": "note",
+    "time": "strip2",
+    "what": "strip2.jpg is one real frame followed by black cells. This looks like a strip-layout artefact, not a model fault.",
+    "fix": "optional: crop the unused cells from the strip"
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts mark the crank turns, screw and link, and chart swing as [A]. Their sizes and angles are assumed, not sourced.",
+    "fix": "none"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.50.jpg",
+  "t01.50.jpg",
+  "t02.50.jpg",
+  "t03.50.jpg",
+  "t04.50.jpg",
+  "t05.50.jpg",
+  "t06.50.jpg",
+  "t07.50.jpg",
+  "t08.50.jpg",
+  "side_by_side.jpg"
+ ]
+}

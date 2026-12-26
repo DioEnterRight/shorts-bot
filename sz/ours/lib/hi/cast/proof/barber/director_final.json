@@ -1,0 +1,43 @@
+{
+ "id": "barber",
+ "stage": "final",
+ "round": 1,
+ "sha": "e69087c33d0b9269",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e3ccbfe71307e0fc",
+  "sight": "3613",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our barber matches the pack cast in line weight, outline, flat colour and charm. His strong points are the henna curled moustache with its outlined tips, the grey temple strands, the plum apron and the lace-up boots. In the sheet the apron pocket holds a comb and scissors. Three things are slightly weaker. (a) In the scene frames the shirt reads as pale grey-white stripes. The sheet shows pale green, so the shirt tone drifts in the kitchen light. (b) The pocket with comb and scissors is hidden by the arm in the scene frames, and only a tan sliver shows in the middle frame. (c) The scissors in the fist are very thin and small next to the pack's chunky mittens. None of these is a fault. The sheet front, side and back all read as one consistent character.",
+   "2": "Yes. At phone size the head with the big orange curled moustache and the plum apron over light stripes reads in about half a second. The sleepy half-lidded eyes also read. The scissors in the hand are only a tiny white-and-red speck, but the barber reads without them.",
+   "3": "I found no hole, flicker or wrong overlap. In the middle (mid-step) frame only the legs and shoes are soft, which is allowed. The torso edge there is clean. The pale lower-left shirt area in the third frame has no floor tile lines going on inside the outline, so it is not see-through. It is just the striped shirt in light. The fist rests on top of the box with the scissors hanging from it, with no clipping and no gap. No grip crops were supplied, so I give no per-grip words."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene, all 3 frames",
+    "what": "The shirt reads grey-white in the scene but pale green in the sheet. The pocket with comb and scissors is mostly hidden by the arm, so the 'pocket holds comb and scissors' fact barely shows in the scene.",
+    "fix": "Optional: nudge the shirt green a little in the kitchen light, and keep the arm off the pocket in a beauty pose."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames 1 and 3",
+    "what": "The scissors in the fist are very thin and small, and nearly vanish at phone size.",
+    "fix": "Optional: make the blades a little larger or give the handles a stronger red."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

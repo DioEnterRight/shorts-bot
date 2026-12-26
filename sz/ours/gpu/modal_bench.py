@@ -1,4 +1,4 @@
-"""Segment Zero full-final render check on a Modal T4 (same scripts as every Linux GPU host).
+"""ORG full-final render check on a Modal T4 (same scripts as every Linux GPU host).
 
 python -m modal run sz/ours/gpu/modal_bench.py --plist "1 2" --out <local dir>
 

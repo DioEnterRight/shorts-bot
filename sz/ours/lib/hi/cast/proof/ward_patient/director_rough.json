@@ -1,0 +1,53 @@
+{
+ "id": "ward_patient",
+ "stage": "rough",
+ "round": 2,
+ "sha": "89fbf114e25612a9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "299325db898f68b5",
+  "sight": "1182",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It has the same round head, thick black outline, stick arms and legs, flat colour with soft shading, mitten fists with cuffs, and small boots as the pack cast. The body is rounder and bigger than the others, which fits the 'round patient'. The legs are dark blue instead of black, which the facts ask for. Nothing in the cast style differs.",
+   "2": "Yes. From the front you see a bald crown with dark side hair, square glasses, a full moustache, a crossed plaster on the forehead, and a mint check shirt with buttons, a collar and one chest pocket. You also see blue trouser legs and brown laced boots. From the side the buttons, collar flap and plaster still read. From the back the dark hair band with a bald top and the check body read clearly. The facts say 'two crossed plasters'; it is drawn as one X-shaped plaster, which is how a viewer reads two crossed strips (note only).",
+   "3": "No. The collar flap, pocket, cuffs and hair sit on the body in every view. The back hair cap has a clean scalloped edge. There is no seam jump between the front, 3/4, side and back views.",
+   "4": "Yes. He is an ordinary older man in hospital clothes, with no caricature, deity look, brand, lettering or emblem.",
+   "5": "The feet are planted at the ground line in all eight phases, and the boots point forward. The legs are thin sticks, so the knee bend is only faintly visible; in some phases the legs cross as they step through. The costume stays on the body in all eight phases. In two phases (bottom row, first and fourth) the near fist sits low at the front hem next to the thigh. It reads as a swing and is not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk phases 5 and 8",
+    "what": "The near fist passes over the front hem or thigh. It briefly looks like hands held low in front.",
+    "fix": "Optional: swing the arm a little further out from the body."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The brief says 'two crossed plasters', and one X plaster is drawn. It reads well.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ea2e2fcc35f2bcc8",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

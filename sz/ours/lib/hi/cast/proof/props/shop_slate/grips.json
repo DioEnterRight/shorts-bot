@@ -1,0 +1,61 @@
+{
+ "who": "sabzi_didi",
+ "prop": "shop_slate",
+ "prop_module": "sz/ours/props/shop_slate.js",
+ "prop_sha": "50d6c9dcea0bd6ae",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "shop slate",
+   "moment": "take",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g01_t1.60.jpg",
+   "t": 1.6,
+   "prop": "shop slate",
+   "moment": "carry",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g02_t2.00.jpg",
+   "t": 2.0,
+   "prop": "shop slate",
+   "moment": "set down",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g03_t2.90.jpg",
+   "t": 2.9,
+   "prop": "shop slate",
+   "moment": "set down",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g04_t3.10.jpg",
+   "t": 3.1,
+   "prop": "shop slate",
+   "moment": "set down",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g05_t3.80.jpg",
+   "t": 3.8,
+   "prop": "shop slate",
+   "moment": "set down",
+   "hands": "sabzi_didi R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/shop_slate/grips/g06_t3.90.jpg",
+   "t": 3.9,
+   "prop": "shop slate",
+   "moment": "let go",
+   "hands": "sabzi_didi R"
+  }
+ ]
+}

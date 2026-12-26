@@ -1,0 +1,75 @@
+{
+ "id": "carrom_board",
+ "stage": "mid",
+ "module_sha": "3129927935a087ee",
+ "film_sha": "2c27225872192fa8",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3129927935a087ee+2c27225872192fa8+mid",
+  "sight": "8009",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This model has no door or hinged part, so a door-open test doesn't apply. The packet lists only sliding and lifted coins and a striker, and the stage shows exactly that. The queen, coins and striker slide or lift over the powdered board, and nothing shrinks or vanishes. The queen leaves the centre ring around 1.5 s, and the coins scatter by 4 to 6 s. A coin jumps and casts its shadow at 3.5 to 4.0 s. By 8 to 13 s the pieces are spread over the board, and the striker stays near the baseline.",
+   "2": "There is no cavity to open, so I judged the inside as the board's solid construction. I see a thick rosewood frame with a brass inlay line and rounded corners. Inside it sit a pocket with a net or mesh at the corner (side_by_side, lower left), the maple-toned playing surface and the centre rose. Hard-edged coins sit on the board with real thickness, concentric rims and shadows. The pockets in t00.30 read as dark openings with a real rim. Nothing is an empty shell or a flat picture.",
+   "3": "I found no missing faces, holes or tears, and nothing passes through the board. The only see-through gaps are the corner pockets, which are real open parts of the design. Their edges are clean, and the net or mesh is visible in the side_by_side lower-left pocket. Pieces that overlap, such as the two white coins stacked at about 8 s and the queen ring at 1.5 s, rest on each other or on the board. None clip into the board.",
+   "4": "Yes. The sun and shadow bars are strong, but the rose, lines, coins and pockets all stay readable. The overexposed sun patch at 5 to 7 s (t05.74 to t06.34) washes out the upper board, but the coins and rose below it stay clear. The look is warm and soft-lit, not the flat cartoon of the look pack. That fits a library model and is not a fault.",
+   "5": "The pairs are right for a real carrom set. The queen goes from the packed centre ring (rest) to a loose, lifted-over position. The white and black coins slide across the board, and the striker slides along the baseline. Each moved cell shows the piece displaced along the surface, with the same size and shape. Nothing hinged slides, and nothing shrinks or vanishes. In the white cell the rest coin looks faded where the sun patch washes it out; it is only a lighting effect. In black, the lifted coin shows a clear shadow gap.",
+   "6": "I found no holes, back faces, flat stand-ins, floating parts or pass-throughs. The coins at 8 to 14 s sit on the board with contact shadows. The airborne coin at 3.5 to 4.0 s is deliberate, a lifted-over move, and has its shadow. The pockets are real openings. The striker with its star motif sits on the baseline.",
+   "7": "The PACK side (office_desk) is only a blank sky and grass gradient with no model, so there is nothing to compare against. On its own, ours looks well made. It has a rounded, bevelled rosewood frame with grain, a brass inlay and corner pockets with mesh. The board carries the rose, arrows, baseline circles and wear marks. The coins have turned rims and a worn finish. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "motion_pairs white cell, 8.22 s",
+    "what": "The resting white coin looks washed out and faint at the edge of a sun patch, almost ghostly against the grain. It reads as strong light on a pale coin, not a hole.",
+    "fix": "Optional: slightly lower the white coin's brightness or its specular response under direct sun so the rim stays clear."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The facts mark the base lines, circles, arrows, rose and inlay as [A], assumed from memory of the Laws. They look plausible, with the 47 cm base lines, arrows and middle circle.",
+    "fix": "None needed; keep the [A] marks in the packet."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "No closest-model comparison was possible, because the PACK image is only a sky and grass backdrop.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "ward_bed",
+ "module_sha": "c4ad3edcf308e4f3",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [
+  {
+   "name": "back rest",
+   "part": "back rest",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     65
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crank",
+   "part": "crank",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     2160
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "chart board",
+   "part": "chart board",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "castors",
+   "part": "castor wheel 1",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "4 openings: back rest, crank, chart board, castors"
+  },
+  {
+   "opening": "back rest",
+   "rule": "part",
+   "ok": true,
+   "detail": "'back rest' is a group of its own"
+  },
+  {
+   "opening": "back rest",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 35.8 cm from the part's middle (half its size 35.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "back rest",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 65\u00b0 (30 at least)"
+  },
+  {
+   "opening": "back rest",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 65.0\u00b0, the real part 65.0\u00b0 (source A)"
+  },
+  {
+   "opening": "back rest",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "898 points move clear of every fixed part"
+  },
+  {
+   "opening": "crank",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crank' is a group of its own"
+  },
+  {
+   "opening": "crank",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 5.5 cm from the part's middle (half its size 7.9 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "crank",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 2160\u00b0 (30 at least)"
+  },
+  {
+   "opening": "crank",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 2160.0\u00b0, the real part 2160.0\u00b0 (source A)"
+  },
+  {
+   "opening": "crank",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "522 points move clear of every fixed part"
+  },
+  {
+   "opening": "chart board",
+   "rule": "part",
+   "ok": true,
+   "detail": "'chart board' is a group of its own"
+  },
+  {
+   "opening": "chart board",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 16.7 cm from the part's middle (half its size 18.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "chart board",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "chart board",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "chart board",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "779 points move clear of every fixed part"
+  },
+  {
+   "opening": "castors",
+   "rule": "part",
+   "ok": true,
+   "detail": "'castor wheel 1' is a group of its own"
+  },
+  {
+   "opening": "castors",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 5.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "castors",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "castors",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "castors",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "611 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one thing of the hospital ward: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

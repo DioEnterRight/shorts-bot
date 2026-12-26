@@ -1,0 +1,62 @@
+{
+ "id": "farmer",
+ "stage": "mid",
+ "round": 3,
+ "sha": "bdee3b62ccf57f5d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "644f431e0f2d3cfa",
+  "sight": "2058",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the wide bamboo hat, brown face with stubble, short black hair, white vest, red check gamcha at the waist, and the cream dhoti with its green border all read against the cream wall and the teal and cream floor. The thick dark outline keeps the white vest and cream dhoti from merging with the pale wall. The dhoti reads a little grey in shade, which is fine. The tan shoes and the arms are clear. The gamcha tail seen in the front view is out of sight in the side-on walk, which the brief allows.",
+   "2": "Yes. He reaches down to the lamp on the left box at about 1.1 s and takes it by the handle. He carries it hanging at his side with a natural leg swing (2.0-2.8 s) and sets it on the right box (about 3.8 s). He lets go at 3.9 s and walks off, and the lamp stays on the box. I saw no slide, no pop, and no part passing through his body. The lamp swings in front of or beside his leg, not through it. The free arm gestures naturally.",
+   "3": "Yes. The hat stays on his head in every frame, including during the walk and the bend. The gamcha stays tied at the waist and the dhoti hem stays attached. His short hair does not move on its own."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-3.9 s",
+    "what": "The fist sits in the lamp's wire handle. The handle loop wraps the fist on both sides with no gap and no clipping, like a person carrying a lantern.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The lamp is the shared grey test prop, so its look is not judged for this character. The hat, which is the one strong trait, reads well even at phone size.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "9e7e86253bbe4eca",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "1b65a43caefb9d5c",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
