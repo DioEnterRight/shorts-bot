@@ -1,2 +1,2 @@
-round stone_crypt 1 0,1,2,3
+round stone_crypt 2 0,1,2,3,4
 stone_crypt_c props/stone_crypt 0 .5 check
