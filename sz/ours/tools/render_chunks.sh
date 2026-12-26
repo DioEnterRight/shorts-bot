@@ -8,6 +8,7 @@ EP=episodes/$SLUG; OUT=$EP/out/chunks; mkdir -p "$OUT"
 python ../ours/tools/sz_rules.py "$EP" --assert gate-b || { echo "full render refused: Gate B is closed (sz_rules.py $EP --upto hook)"; exit 1; }
 DUR=$(node -e "const t=require('./$EP/timeline.json'); console.log(t.film_dur ?? (t.words.at(-1).t1 + .2))")
 N=$(python -c "import math;print(math.ceil($DUR/$CH))")
+python ../ours/tools/chunk_keep.py "$EP" "$DUR" "$CH"   # a chunk drawn before the film was repaired is no chunk of this film: only the seconds that changed are drawn again
 LIST=()
 for ((i=0;i<N;i++)); do
   t0=$(python -c "print($i*$CH)"); t1=$(python -c "print(min($DUR,($i+1)*$CH))"); f=$(printf "%s/c%03d.mp4" "$OUT" $i)
