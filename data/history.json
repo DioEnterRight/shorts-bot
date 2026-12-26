@@ -10800,6 +10800,32 @@
       "yt_video_id": "2lbyekWsTv8",
       "yt_state": "posted",
       "published_at": "2026-12-27T02:27+05:30"
+    },
+    {
+      "id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "title": "The Crossed-Out Price That Fooled You",
+      "topic": "The crossed-out price and anchoring",
+      "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "The sign says half price. The shirt never cost double.",
+      "duration": 58.21,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261227-004615-en-the-crossed-out-price-and-an",
+      "status": "queued",
+      "created": "2026-12-27T03:01+05:30"
     }
   ],
   "version": 2,
