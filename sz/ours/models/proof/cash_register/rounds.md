@@ -32,4 +32,4 @@ The lid carries the amount window and is screwed down: only the lock in it turns
 - defects: none new, also from behind and close on the cheek: the back panel, the amount readable from both sides, the scooped trim line whole. Left: the cheeks are large plain brass.
 
 ## After the final (26 December)
-Final film passed; the model judge refused the save: the module offered two places for a hand (drawer pull, crank) and no film shows a hand on them. No hand has been filmed on this machine. The two places are now plain anchors, as on the coffee mill and the scale, so the table no longer says that a hand is proven here. A story in which a clerk turns the crank must prove that hand itself (stagecheck).
+Final film passed; the model judge refused the save: the module offers two places for a hand (drawer pull, crank) and no film shows a hand on them. The offer stays; a short hand film (tests/hand_test) has to prove both.

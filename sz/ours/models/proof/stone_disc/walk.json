@@ -1,0 +1,55 @@
+{
+ "id": "stone_disc",
+ "module_sha": "d93526dfcac164bb",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 14,
+ "worked": "1 of 1",
+ "starts": {
+  "carrying pole": 4.6
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "14.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 9585 rays meet the back of a face"
+  },
+  {
+   "what": "carrying pole",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.6,
+    5.5
+   ],
+   "box": [
+    [
+     -0.269,
+     -0.181,
+     0.89,
+     0.061
+    ],
+    [
+     -0.309,
+     -0.172,
+     0.99,
+     0.034
+    ]
+   ]
+  }
+ ]
+}

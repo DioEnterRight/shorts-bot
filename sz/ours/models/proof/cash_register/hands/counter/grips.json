@@ -1,0 +1,50 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": false,
+ "module_sha": "4b1481053b354484",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g00_t0.80.jpg",
+   "t": 0.8,
+   "prop": "cash register",
+   "moment": "touch",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g01_t1.90.jpg",
+   "t": 1.9,
+   "prop": "register crank",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g02_t3.70.jpg",
+   "t": 3.7,
+   "prop": "register drawer (in cash register)",
+   "moment": "take",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g03_t4.30.jpg",
+   "t": 4.3,
+   "prop": "register drawer",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g04_t4.40.jpg",
+   "t": 4.4,
+   "prop": "register drawer (in cash register)",
+   "moment": "carry",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/cash_register/hands/counter/g05_t5.00.jpg",
+   "t": 5.0,
+   "prop": "cash register",
+   "moment": "let go",
+   "hands": "hero R"
+  }
+ ]
+}
