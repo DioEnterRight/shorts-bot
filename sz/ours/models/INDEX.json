@@ -9458,7 +9458,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: 50 x 25 x 10 mm, bone 5.8 mm on ebony, brass spinner. No source read.",
    "poly": 14584,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "toaster",
@@ -9489,9 +9510,9 @@
     "made/toaster"
    ],
    "target_m": [
-    0.273,
-    0.198,
-    0.265
+    0.32,
+    0.197,
+    0.248
    ],
    "source": "built by sz/ours/blender/toaster.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -9501,7 +9522,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: size, lever run 48 mm, tray run 100 mm, wire layout. No source read, no maker drawn.",
    "poly": null,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "wall_hooks",
@@ -9544,7 +9586,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: board 72 x 13 cm, hook 12 cm. No source read.",
    "poly": null,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "stone_disc",
@@ -9587,7 +9650,32 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] 1.8 m across, 30 cm thick at the hole, 29 cm hole, step rings, pole 2.5 m. No source read.",
    "poly": 93160,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "wallet_card",
@@ -9630,7 +9718,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: 112 x 90 mm closed; cards 85.6 x 54 mm (the common card size, from memory).",
    "poly": 61910,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "thumb_ruler",
@@ -9673,7 +9782,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all but the length (12 in = 304.8 mm): width 30 mm, slide run 18 cm. No source read.",
    "poly": 17676,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "house_on_silver",
@@ -9716,7 +9846,28 @@
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "[A] all: tray 30 x 21 cm with handles, house 10 x 7.6 x 9 cm. No source read.",
    "poly": 73120,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   }
  ]
 }
