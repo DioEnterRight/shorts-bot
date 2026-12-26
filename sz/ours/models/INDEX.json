@@ -10885,11 +10885,11 @@
    "poly": null,
    "grips": [],
    "film": {
-    "set": "shop_street",
+    "set": "street",
     "at": [
+     8,
      0,
-     0,
-     0
+     8
     ],
     "yaw": 0,
     "beside": {

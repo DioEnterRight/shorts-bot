@@ -1,2 +1,2 @@
-round clay_pots 1 0,1,2,3
+round clay_pots 2 0,1,2,3
 clay_pots_c props/clay_pots 0 .5 check
