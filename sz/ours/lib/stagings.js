@@ -194,7 +194,7 @@ function wrapper() {      // red paper with a cream band and the word, silver fo
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function softBar() {
-  const L = .19, S = .122, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#a55c26', roughness: .08, clearcoat: 1, clearcoatRoughness: .06 });      // S = how far the firm chocolate goes; below it hangs what has melted
+  const L = .19, S = .122, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#8e4a1e', roughness: .08, clearcoat: 1, clearcoatRoughness: .06 });      // S = how far the firm chocolate goes; below it hangs what has melted
   const mk = (w, d, m, l0, l1) => { const geo = new THREE.BoxGeometry(w, 1, d, 24, 24, 4), q = add(g, 'candy bar', geo, m); q.frustumCulled = false; q.userData = { base: geo.attributes.position.array.slice(), l0, l1 }; return q; };
   const parts = [mk(.066, .024, choc.clone(), .03, S), mk(.072, .03, mat('#d9dde2', { metalness: .6, roughness: .3 }), .03, .058), mk(.073, .031, mat('#ffffff', { roughness: .45, map: wrapper() }), -.014, .042)];
   { const q = parts[0], b = q.userData.base, C = new Float32Array(b.length); for (let i = 0; i < b.length / 3; i++) { const l = lerp(S, .03, b[i * 3 + 1] + .5), line = Math.abs(b[i * 3]) < .0016 || Math.abs(((l + .003) % .034) - .017) < .0022; C.fill(line ? .5 : 1, i * 3, i * 3 + 3); } q.geometry.setAttribute('color', new THREE.BufferAttribute(C, 3)); q.material.vertexColors = true; }      // squares
@@ -227,7 +227,7 @@ function hutFloor(W) {
 async function alone(ctx, W, P, sc) {
   const a = await person(ctx, sc.cast[0], sc.names?.[0]), G = a.G, M = radarSet(), B = softBar(), pos = W.at(1.12, 0, -.46), yaw = yawTo(V(), W.dir(-.72, 0, .69)), side = ST.camSide(pos, yaw, W.at(-4, 1.5, 0)), far = side === 'L' ? 'R' : 'L';
   M.g.position.copy(W.at(1.42, 0, .38)); M.g.rotation.y = -W.yaw - .28; B.g.scale.setScalar(1.75); M.tube.scale.setScalar(1.3); M.tube.position.copy(M.g.position); M.tube.rotation.y = M.g.rotation.y; ctx.scene.add(M.g, M.tube, B.g, hutFloor(W)); ctx.scene.updateMatrixWorld(true);
-  const flat = c => new THREE.MeshBasicMaterial({ color: c }), patch = group('coat pocket'); add(patch, 'coat pocket', box(.158, .142, .004), flat('#1d1722')); add(patch, 'coat pocket', box(.142, .126, .008), flat(POCKET_COL)); add(patch, 'coat pocket', box(.142, .01, .0095), flat('#1d1722'), 0, .04); a.prox.add(patch);      // a patch pocket before the bar: the bar sticks out of it
+  const flat = c => new THREE.MeshBasicMaterial({ color: c }), patch = group('coat pocket'); add(patch, 'coat pocket', box(.212, .172, .004), flat('#1d1722')); add(patch, 'coat pocket', box(.196, .156, .008), flat(POCKET_COL)); add(patch, 'coat pocket', box(.196, .01, .0095), flat('#1d1722'), 0, .052); a.prox.add(patch);      // a patch pocket before the bar: the bar sticks out of it
   { const l = new THREE.PointLight('#ffe2b4', 3, 2.2, 1.5); l.position.copy(W.at(.6, 1.75, .35)); ctx.scene.add(l); const c = new THREE.PointLight('#bcd8ff', .8, 6, 1.5); c.position.copy(W.at(2.0, 1.9, -1.3)); ctx.scene.add(c); }      // a small work lamp over the set only: the hut keeps the light of its look (lookcheck: within a fifth of the look frame)
   const POSE = A.REST, BY = { chest: [.1, .26, -.35], kind: 'fist', palmB: [-.6, -.7, 0], poleB: [-.35, 1, .1] }, tubeY = M.g.position.y, tubeEye = W.at(.72, 1.25, .36), pinch = { kind: 'fist', palmB: [-.4, -1, 0], poleB: [-.5, .9, -.2] };
   const INP = { ...pinch, chest: [.215, .15, -.33] }, NEAR = { ...pinch, chest: [.27, .2, -.28] }, OUT = { ...pinch, chest: [.33, .2, -.16] }, UP = { ...pinch, chest: [.3, .64, -.22], poleB: [-.4, .8, -.5] }, CHIN = { ...LAP, chest: [.25, .02, -.02] };
@@ -244,7 +244,7 @@ async function alone(ctx, W, P, sc) {
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
       const thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeEye.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
-      grip = u < 3.1 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25; patch.position.copy(inPocket).add(W.dir(-.055, -.118, 0)); patch.rotation.y = B.g.rotation.y;
+      grip = u < 3.1 ? inPocket : a.J['pa' + side].clone(); B.g.position.copy(grip).addScaledVector(a.J.Fc, .02); B.g.rotation.y = -W.yaw - Math.PI / 2 - .25; patch.position.copy(inPocket).add(W.dir(-.058, -.128, .024)); patch.rotation.y = B.g.rotation.y;
       B.set(1.5 * ss(seg(u, 3.4, 4.7)) + .05 * Math.sin(t * 5) * seg(u, 4, 4.6), .07 + .125 * ss(seg(u, 3.15, 3.7)), t); B.g.updateMatrixWorld(true);
     },
     subjects: () => [sub(a, pos, true)], focus: u => u < 2.2 ? a.J.Hc : grip, staging: inv => ({ free: [{ match: 'candy bar', t0: 0, t1: inv(3.1), why: 'it sticks out of the coat pocket until the hand takes it' }] }),
