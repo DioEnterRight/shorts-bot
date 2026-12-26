@@ -1,16 +1,16 @@
 {
- "key_word": 6,
- "downbeat_t": 2.11,
+ "key_word": 12,
+ "downbeat_t": 4.07,
  "twist_hole": [
-  23.386,
-  24.886
+  30.206,
+  31.606
  ],
- "final_hit_t": 39.216,
+ "final_hit_t": 43.822,
  "track": "music/deliberate_concealment.opus",
  "parts": [
   {
    "t0": 0.0,
-   "t1": 24.886,
+   "t1": 31.606,
    "lines": [
     "l1",
     "l2",
@@ -23,7 +23,9 @@
     "l9",
     "l10",
     "l11",
-    "l12"
+    "l11b",
+    "l12",
+    "l13"
    ],
    "moods": [
     "tense",
@@ -37,14 +39,14 @@
     "sly",
     "tense"
    ],
-   "from": 57.358,
+   "from": 55.398,
    "hit": 59.468
   },
   {
-   "t0": 24.886,
-   "t1": 40.316,
+   "t0": 31.606,
+   "t1": 44.822,
    "lines": [
-    "l13",
+    "l13b",
     "l14",
     "l15",
     "l16",
@@ -66,7 +68,7 @@
     "playful",
     "curious"
    ],
-   "from": 18.712,
+   "from": 20.826,
    "hit": 33.042
   }
  ],

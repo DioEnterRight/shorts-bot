@@ -1,0 +1,19 @@
+// where the camera turns faster than 90 degrees a second, and how near it comes to each person. node fast.mjs
+import * as THREE from 'three'; import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const ctx2d = new Proxy(function () {}, { get: (t, k) => k === 'measureText' ? () => ({ width: 10, actualBoundingBoxAscent: 5, actualBoundingBoxDescent: 1 }) : k === 'getImageData' || k === 'createImageData' ? (x, y, w, h) => ({ data: new Uint8ClampedArray((w || x) * (h || y) * 4), width: w || x, height: h || y }) : k === 'canvas' ? { width: 1, height: 1 } : () => ({ addColorStop() {} }), set: () => true });
+const el = () => ({ width: 1, height: 1, style: {}, getContext: () => ctx2d, appendChild() {}, append() {} });
+globalThis.document = { createElement: el, createElementNS: el, body: el(), fonts: { add() {}, check: () => true, load: async () => [], ready: Promise.resolve() } }; globalThis.FontFace = class { async load() { return this; } }; globalThis.self = globalThis; globalThis.window = globalThis; globalThis.location = { search: '', href: 'http://x/' }; globalThis.Path2D = class { constructor() { return new Proxy(this, { get: () => () => {} }); } };
+globalThis.fetch = async u => !fs.existsSync(path.basename(String(u).split('?')[0])) ? { ok: false, status: 404, json: async () => null } : ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.basename(String(u).split('?')[0]), 'utf8')), arrayBuffer: async () => new ArrayBuffer(8), text: async () => '' });
+const U = new Proxy({}, { get: (t, k) => t[k] ??= { value: /Dir|Col|sun|zen|hor/i.test(String(k)) ? new THREE.Vector3(0, 1, 0) : 1 } }), scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(50, 9 / 16, .02, 400);
+const base = { scene, THREE, U, camera, W: 1080, H: 1920, Q: new URLSearchParams(), renderer: { capabilities: { getMaxAnisotropy: () => 8, maxTextureSize: 4096 }, initTexture() {}, getContext: () => ({}) }, onState: [], sun: new THREE.DirectionalLight(), sunDir: new THREE.Vector3(-.5, .7, .3).normalize(), post: { P: {} }, L: {}, pmrem: { fromScene: () => ({ texture: new THREE.Texture() }), fromEquirectangular: () => ({ texture: new THREE.Texture() }) },
+  setCam(p, q, f) { camera.position.set(...(p.isVector3 ? p.toArray() : p)); camera.lookAt(...(q.isVector3 ? q.toArray() : q)); if (f) { camera.fov = f; camera.updateProjectionMatrix(); } camera.updateMatrixWorld(true); } };
+base.dry = { build: async () => ({ stateOf: () => 'x', bake() {}, set() {}, U: null }) };
+const ctx = new Proxy(base, { get: (t, k) => k in t ? t[k] : k === 'then' ? undefined : () => ({}) });
+const L = await import(pathToFileURL(path.resolve('core/layout.js')).href); base.L = L;
+const skies = path.resolve('world/skies.js'); const api = await (await import(pathToFileURL(path.resolve('film.js')).href)).build(ctx);
+
+
+let p=null,R=[];const near={};const d=q=>new THREE.Vector3(q[3]-q[0],q[4]-q[1],q[5]-q[2]);for(let t=0;t<=api.dur;t+=1/30){const c=api.camAt(t);if(p&&Math.abs(t-api.cuts[0].t)>.05)R.push([t,d(c).angleTo(d(p))*57.3*30]);p=c}
+for(let t=0;t<api.dur;t+=.1){const c=api.camAt(t);for(const s of api.subjects(t)){const y=s.head[1]+s.r*1.4,q=Math.hypot(c[0]-s.head[0],c[2]-s.head[2],Math.max(0,c[1]-y));if(!(near[s.name]?.[0]<q))near[s.name]=[+q.toFixed(2),+t.toFixed(1)]}}
+let run=null;const o=[];for(const [t,a] of [...R,[99,0]]){if(a>90){run??=[t,t,0];run[1]=t;run[2]=Math.max(run[2],a)}else if(run){o.push(run[0].toFixed(1)+'-'+run[1].toFixed(1)+' '+(run[2]|0));run=null}}
+console.log('fast',o.join(' | '));console.log('nearest',JSON.stringify(near));process.exit(0)

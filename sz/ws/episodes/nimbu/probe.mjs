@@ -1,0 +1,11 @@
+import * as THREE from 'three'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const ctx2d = new Proxy(function () {}, { get: (t, k) => k === 'measureText' ? () => ({ width: 10 }) : k === 'getImageData' || k === 'createImageData' ? (x, y, w, h) => ({ data: new Uint8ClampedArray((w || x) * (h || y) * 4), width: w || x, height: h || y }) : k === 'canvas' ? { width: 1, height: 1 } : () => ({ addColorStop() {} }), set: () => true });
+globalThis.document = { createElement: () => ({ width: 1, height: 1, style: {}, getContext: () => ctx2d }), createElementNS: () => ({ style: {} }), fonts: { add() {}, check: () => true, load: async () => [] } };
+globalThis.FontFace = class { async load() { return this; } }; globalThis.self = globalThis; globalThis.window = globalThis; globalThis.location = { search: '' }; globalThis.Path2D = class { constructor() { return new Proxy(this, { get: () => () => {} }); } };
+import fs from 'node:fs'; globalThis.fetch = async u => ({ json: async () => JSON.parse(fs.readFileSync(String(u).split('?')[0], 'utf8')), arrayBuffer: async () => new ArrayBuffer(8), ok: true });
+const B = await import(pathToFileURL(path.resolve('sets/bazaar.js')).href);
+const U = new Proxy({}, { get: (t, k) => t[k] ??= { value: new THREE.Vector3(0, 1, 0) } }), scene = new THREE.Scene(), ctx = { scene, THREE, U, renderer: { capabilities: { getMaxAnisotropy: () => 8 }, initTexture() {} }, onState: [], Q: new URLSearchParams(), sun: new THREE.DirectionalLight(), sunDir: new THREE.Vector3(0, 1, 0) };
+const g = await B.PARTS.cart_vegetables_open(ctx); g.updateMatrixWorld(true); const bb = o => { const b = new THREE.Box3().setFromObject(o, true); return b.min.toArray().concat(b.max.toArray()).map(x => x.toFixed(2)).join(' '); };
+console.log('cart', bb(g)); g.traverse(o => { if (o.isMesh) console.log(' ', o.name, o.isInstancedMesh ? 'inst ' + o.count : '', o.isInstancedMesh ? '' : bb(o)); });
+// heights over the top face: highest triangle under a grid of points seen from above, below y 1.2
+const rc = new THREE.Raycaster(); for (let z = -1.0; z <= 1.0; z += .2) { let s = z.toFixed(1).padStart(5) + ' '; for (let x = -1.3; x <= 1.31; x += .2) { rc.set(new THREE.Vector3(x, 1.35, z), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObject(g, true)[0]; s += (h ? h.point.y.toFixed(2) : '  . ') + ' '; } console.log(s); }
