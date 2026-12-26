@@ -7077,7 +7077,7 @@
    "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tea/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_tea.glb",
    "triangles": 31758,
    "budget": "31,758 as the probe counts in round 4 (instanced bubbles once; drawn about 41,000 with all 90). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -7110,8 +7110,7 @@
      ]
     }
    },
-   "sections": [],
-   "status": "not saved: the export left out the hidden splash (29,406 of 31,758 triangles); repaired, its stages run again"
+   "sections": []
   },
   {
    "id": "ward_tray",
