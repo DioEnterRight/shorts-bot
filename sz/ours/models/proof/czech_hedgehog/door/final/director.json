@@ -1,0 +1,67 @@
+{
+ "id": "czech_hedgehog",
+ "stage": "final",
+ "module_sha": "71c3f6ef1b438cf8",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "71c3f6ef1b438cf8+5363e5cede8af401+final",
+  "sight": "6056",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable, and nothing is wrong. A Czech hedgehog has no door or other moving part, and the packet's 'motions' list is empty. The 12.7 s clip is a camera orbit of a rigid piece. It shows no sliding, shrinking, vanishing or flicker of any part.",
+   "2": "Not applicable, since there is no opening. The angle-section arms show their L profile and open channel at the ends and at the notches. The crossing shows gusset plates with 5-6 rivets or bolt heads at 4.6 s and 8.9 s. Every arm ends in a square foot plate with a hole, seen at 0.27 s, 8.9 s and 12.7 s.",
+   "3": "No holes, torn faces or parts passing through each other in any frame I opened. The only see-through areas are the open channel sides of the angle arms and the 40 mm holes in the foot plates. Both are real features of the type and have clean edges. The arms cross at the centre and stay solid and in contact.",
+   "4": "The picture reads well on a phone. The arms, rivet plate, feet and notches are clear at 0 to 8 s. From about 9.5 to 11.5 s the camera is on the shaded side and the arms go very dark navy. The silhouette still reads, but the rivets and notches are lost there (note).",
+   "5": "No part moves, so there are no motion_pairs to judge. A rigid welded and bolted hedgehog is correct for the real type.",
+   "6": "No hole, see-through wall, flat stand-in, floating part or clipping found. All three arms sit at right angles about one centre, and the feet rest on the ground with shadows that match. The model matches the facts: three equal-leg angles, a gusset with rivets and bolts, square feet with holes, and a notch at each end.",
+   "7": "I could not check this because side_by_side.jpg was not among the files given. Judged against the look_pack frames on its own, the model is well made. It has rust texture, bevelled plate edges and individual bolt heads, and it sits in a world that matches the look frames. The pack's soft, saturated stylised look is matched by the grass, trees and sky."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9.5-11.5 s",
+    "what": "The camera orbits to the side facing away from the sun. The steel turns almost black-navy and the rivets and notches are barely visible.",
+    "fix": "Optional: raise fill light or ambient on the shaded side so the detail stays readable."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Colour, gusset size and rivet layout are marked [A] in the facts. The rust brown reads right for the type.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

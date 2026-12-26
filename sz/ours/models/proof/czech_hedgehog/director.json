@@ -1,0 +1,44 @@
+{
+ "id": "czech_hedgehog",
+ "module_sha": "71c3f6ef1b438cf8",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "71c3f6ef1b438cf8",
+  "sight": "4161",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a Czechoslovak rozsochac. It has three equal-leg angle arms crossing at right angles, with a third arm standing up through the cross. Each arm end has a square foot plate (a 40 mm hole is visible on the upper plate in t0 and t2) and an end notch for wire (visible in t2). A gusset plate with hex rivets and two bolts sits at the join. The rust and steel finish fits 1935-45. Nothing in it belongs to another type, era or region, and no hands are involved.",
+   "2": "Nothing floats, clips or has a hole. The ends of the angles are open-V sections with clean edges, which is correct for an L-angle and not a missing face. The only blemish is a tiny dark crack at the arm junction near the gusset in t1 (about x300, y400). It is very small and not readable at phone size, so I treat it as a note.",
+   "3": "The size is right. The drawn 1.60 x 1.28 x 1.60 m matches the sourced 1.8 m arms resting on three ends. No figure stands beside it, so I checked this against the facts only. The hedgehog fills the frame in t0 and is plausible against the grass and bush.",
+   "4": "Yes. It has clean PBR rust and metal, bevelled edges that catch the light, and readable shapes, and it is lit and grassed like the look_pack scenes. It is a bit more realistic and less stylised than the pack frames, but the same world.",
+   "5": "Ours looks as well made. The angles have edge bevels, rivets and bolts are modelled with threads, and the rust texture is varied. Nothing is clearly worse. The pack items are more stylised and carry more decorative detail, but that is a different type."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "A small dark crack or seam shows at the gusset and arm junction.",
+    "fix": "Optional: close the small gap where the arm meets the gusset."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Gusset size, rivet layout, notch shape and colour are marked [A] in the facts, so they are not sourced.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}
