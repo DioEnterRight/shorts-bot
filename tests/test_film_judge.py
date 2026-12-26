@@ -82,7 +82,7 @@ def test_stills_prove_a_repair(film, tmp_path):
 
 def test_the_same_fault_named_twice_is_one():
     b = dict(HEAD, **{"from": 2.2, "to": 2.5, "what": "the face shows through grey hair"})
-    assert fj.near(HEAD, b) and not fj.near(HEAD, dict(b, kind="hands")) and not fj.near(HEAD, dict(b, **{"from": 4, "to": 5}))
+    assert fj.near(HEAD, b) and fj.near(HEAD, dict(b, kind="flicker")) and not fj.near(HEAD, dict(b, kind="hands", who="nurse", what="no fingers on the tray")) and not fj.near(HEAD, dict(b, **{"from": 4, "to": 5}))
 
 
 def test_a_jump_is_found_and_a_cut_is_none(tmp_path):

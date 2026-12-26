@@ -370,8 +370,12 @@ def drowned(ep: Path | None, listen=heard) -> list[dict]:
 
 
 def near(a: dict, b: dict) -> bool:
+    """The same fault, named twice: two readers often give it two kinds."""
+    if a["from"] > b["to"] + .4 or b["from"] > a["to"] + .4:
+        return False
     words = lambda f: set(re.findall(r"[a-z]{4,}", f"{f['who']} {f['where']} {f['what']}".lower()))
-    return a["kind"] == b["kind"] and a["from"] <= b["to"] + .4 and b["from"] <= a["to"] + .4 and (len(words(a) & words(b)) >= 2 or a["who"].lower() == b["who"].lower())
+    both = len(words(a) & words(b))
+    return both >= 5 or a["kind"] == b["kind"] and (both >= 2 or a["who"].lower() == b["who"].lower())
 
 
 def clean(f: dict, dur: float) -> dict | None:

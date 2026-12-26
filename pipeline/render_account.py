@@ -28,6 +28,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -300,8 +301,18 @@ def join(o: dict, parts: Path, out: Path, run=subprocess.run) -> dict:
 # ───────────────────────── the PC: fetch ─────────────────────────
 def get(name: str, tag: str, to: Path) -> Path:
     """A file of the render account's public release; no key is needed or sent."""
-    with urllib.request.urlopen(f"https://github.com/{AWAY}/releases/download/{tag}/{name}", timeout=120) as r, to.open("wb") as f:
-        shutil.copyfileobj(r, f)
+    for wait in (3, 10, 30, 60, 0):      # a weak connection drops often: ask again, only a clear "not there" ends it at once
+        try:
+            with urllib.request.urlopen(f"https://github.com/{AWAY}/releases/download/{tag}/{name}", timeout=60) as r, to.open("wb") as f:
+                shutil.copyfileobj(r, f)
+            return to
+        except urllib.error.HTTPError as e:
+            if e.code == 404 or not wait:
+                raise
+        except (OSError, urllib.error.URLError):
+            if not wait:
+                raise
+        time.sleep(wait)
     return to
 
 
@@ -341,17 +352,16 @@ def fetch(ep: Path, take=get, tell=gh, stage: str = "final") -> dict:
             raise
         if (res["id"], res["film_sha"], res["q"]) != (o["id"], o["film_sha"], o["q"]):
             raise Stopped("the result belongs to another film")
-        got = []
         for r in res["done"]:
             c = r["chunk"]
             if c not in o["chunks"]:
                 raise Stopped(f"chunk {c} was not ordered")
+            if (d / f"c{c:03d}.mp4").exists() and sha256(d / f"c{c:03d}.mp4") == r["sha256"]:
+                continue      # came before the connection broke
             p = take(f"c{c:03d}.mp4", f"film-{o['id']}", Path(td) / f"c{c:03d}.mp4")
             if sha256(p) != r["sha256"] or shape(p) != (1080, 1920, len(frames_of(c, o["dur"]))):
                 raise Stopped(f"chunk {c} came damaged: fetch again")
-            got.append((p, d / p.name))
-        for a, b in got:
-            shutil.move(str(a), b)
+            shutil.move(str(p), d / p.name)
     if res["done"]:
         (d / "renderer.json").write_text(json.dumps(res["renderer"]), encoding="utf-8")
     if stage != "final" and not res["missing"]:
