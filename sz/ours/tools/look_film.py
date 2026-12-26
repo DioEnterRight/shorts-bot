@@ -177,17 +177,19 @@ def frames(names: list[str]) -> int:
     return 1 if bad else 0
 
 
-def record() -> int:
-    """proof.json -> the library's `worked` runs (the worked example of every option) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
+def record(names: list[str]) -> int:
+    """proof.json -> the library's `worked` runs (the worked example of every option, or only of the named <axis>:<option>) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
     lib, proof = json.loads(LIB.read_text(encoding="utf-8")), json.loads((WS / "qc" / "look-film" / "proof.json").read_text(encoding="utf-8"))
-    bad = [f"{ax}:{o}" for ax in [*lib["axes"], "staging"] for o in lib[ax] if not proof.get(f"{ax}:{o}", {}).get("ok")]
+    bad = [f"{ax}:{o}" for ax in [*lib["axes"], "staging"] for o in lib[ax] if (not names or f"{ax}:{o}" in names) and not proof.get(f"{ax}:{o}", {}).get("ok")]
     if bad:
         print("not proven:", ", ".join(bad))
         return 1
     for ax in [*lib["axes"], "staging"]:
         for o, v in lib[ax].items():
+            if names and f"{ax}:{o}" not in names:
+                continue
             look = proof[f"{ax}:{o}"]["look"]
-            v["worked"] = {"look": look, "checks": "stagecheck --strict, framecheck, camcheck --strict", "run": "python sz/ours/tools/look_film.py run look-demo " + " ".join(f"{k}={x}" for k, x in look.items() if x != BASE[k])}
+            v["worked"] = {"look": look, "checks": "stagecheck --strict, framecheck, camcheck --strict", "run": "python sz/ours/tools/look_film.py run look-demo " + " ".join(f"{k}={x}" for k, x in look.items() if x != BASE.get(k))}
     LIB.write_text(json.dumps(lib, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OURS / "LOOK_LIBRARY.md").write_text(markdown(lib), encoding="utf-8")
     print(f"{sum(len(lib[ax]) for ax in lib['axes'])} options recorded")
@@ -222,7 +224,7 @@ def markdown(lib: dict) -> str:
     for ax, title in (("camera", "Camera moves"), ("framing", "Lens and framing"), ("light", "Light and place"), ("motion", "How people move"), ("pacing", "Pacing"), ("staging", "Staging")):
         out += ["", f"## {title}", "", "| option | what it is | taken from | moods | worked run |", "|---|---|---|---|---|"]
         for o, v in lib[ax].items():
-            w = {k: x for k, x in v["worked"]["look"].items() if x != BASE[k]}
+            w = {k: x for k, x in v["worked"]["look"].items() if x != BASE.get(k)}
             out.append(f"| `{o}`{' (off: ' + v['off'] + ')' if v.get('off') else ''} | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
     out += ["", "A staging needs these words in the script: " + "; ".join(f"`{o}` " + (" and ".join("one of " + "/".join(n.split()) for n in v["needs"]) or "nothing") for o, v in lib["staging"].items()) + "."]
     out += ["", "Base look of the worked runs: " + ", ".join(f"{k}={x}" for k, x in BASE.items()) + ". Re-run one: `python sz/ours/tools/look_film.py run look-demo <what is in the last column>`.", "",
@@ -248,7 +250,7 @@ if __name__ == "__main__":
     if a and a[0] == "frames":
         sys.exit(frames(a[1:]))
     if a and a[0] == "record":
-        sys.exit(record())
+        sys.exit(record(a[1:]))
     if a and a[0] == "prove":
         sys.exit(prove(a[1:]))
     if len(a) > 1 and a[0] == "run":
