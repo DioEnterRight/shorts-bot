@@ -1,4 +1,8 @@
-round schoolhouse_clock 2 0,1,2,3
+round schoolhouse_clock 3 0,1,2,3
 schoolhouse_clock_c props/schoolhouse_clock 0 .5 check
-round auction_clock 2 0,1,2,3
+round auction_clock 3 0,1,2,3
 auction_clock_c props/auction_clock 0 .5 check
+round watch_home 2 0,1,2,3
+watch_home_c props/watch_home 0 .5 check
+round h4_watch_cushion 2 0,1,2,3
+h4_watch_cushion_c props/h4_watch_cushion 0 .5 check

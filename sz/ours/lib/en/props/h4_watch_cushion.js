@@ -16,7 +16,7 @@ const { R, T, CUSHION: CW, HIGH } = DIM, SINK = .008, Y0 = HIGH - SINK, AT = .01
 
 export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'timekeeper on its cushion'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const velvet = new THREE.MeshPhysicalMaterial({ color: '#5e0f16', roughness: .92, sheen: 1, sheenRoughness: .42, sheenColor: new THREE.Color('#c4515a'), normalMap: S.cotton.normalMap, normalScale: new THREE.Vector2(.5, .5) }),
+  const velvet = new THREE.MeshPhysicalMaterial({ color: '#3c070d', roughness: .95, sheen: .8, sheenRoughness: .38, sheenColor: new THREE.Color('#8e2832'), envMapIntensity: .45, normalMap: S.cotton.normalMap, normalScale: new THREE.Vector2(1.1, 1.1) }),
     cord = own(S.brass, { color: '#a9813a', roughness: .62 });
 
   // ── the cushion: two stuffed faces sewn at the edge, the watch's hollow pressed into the upper one, a twisted cord round the seam, a tassel at each corner ──
@@ -24,7 +24,7 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   const H2 = CW / 2, SEAM = .020, pinch = (u, v) => [u * (1 - .045 * (1 - v * v)), v * (1 - .045 * (1 - u * u))];
   const hollow = (x, z) => { const d = Math.hypot(x, z - AT); return SINK * (1 - sst(R * .80, R * 1.30, d)); };
   for (const top of [true, false]) {
-    const n = 96, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position, uv = g.attributes.uv;
+    const n = 64, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i), [a, b] = pinch(u, v), x = a * H2, z = -b * H2, f = Math.sqrt(Math.max(0, 1 - u ** 4)) * Math.sqrt(Math.max(0, 1 - v ** 4)), crease = .0016 * Math.sin(u * 17 + v * 5) * Math.sin(v * 13) * f * (1 - f);
       const y = top ? SEAM + (HIGH - SEAM) * Math.pow(f, .55) + crease - hollow(x, z) : SEAM - SEAM * Math.pow(f, .4) + .0002;
       p.setXYZ(i, x, y, z); uv.setXY(i, x / .12, z / .12); }
@@ -35,7 +35,7 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
         const u = ax === 'x' ? (sg < 0 ? t : -t) : (sg > 0 ? 1 : -1), v = ax === 'x' ? sg : (sg > 0 ? t : -t), [a, b] = pinch(u, v); pts.push(new THREE.Vector3(a * H2, SEAM, -b * H2)); }
     const path = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
     for (const ph of [0, PI]) { const tw = []; for (let i = 0; i <= 900; i++) { const u = i / 900, c = path.getPointAt(u % 1), tg = path.getTangentAt(u % 1), side = new THREE.Vector3(-tg.z, 0, tg.x), a = u * 150 * PI + ph; tw.push(c.addScaledVector(side, Math.cos(a) * .0017).add(new THREE.Vector3(0, Math.sin(a) * .0017, 0))); }
-      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 1800, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 1200, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
   { const g = []; for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = sx * H2 * .995, z = sz * H2 * .995, a = Math.atan2(sz, sx);
       g.push(new THREE.SphereGeometry(.0085, 20, 14).translate(x, SEAM, z), new THREE.TorusGeometry(.0056, .0016, 8, 20).rotateY(-a + PI / 2).translate(x + sx * .0055, SEAM - .001, z + sz * .0055));
       for (let i = 0; i < 26; i++) { const q = i * 2.399963, r = .0013 + .0062 * Math.sqrt((i + .5) / 26), c = [new THREE.Vector3(x + sx * .006, SEAM - .001, z + sz * .006), new THREE.Vector3(x + sx * .019 + Math.cos(q) * r * .7, SEAM - .007 + Math.sin(q) * r * .5, z + sz * .019 + Math.sin(q) * r * .7), new THREE.Vector3(x + sx * .032 + Math.cos(q) * r, .0016 + Math.abs(Math.sin(q)) * r * .6, z + sz * .032 + Math.sin(q) * r)];
