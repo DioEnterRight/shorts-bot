@@ -27,3 +27,6 @@ A small gabled house on a bright oval-cornered tray; shingles, windows with bars
 
 ## r3
 - defects: none that stops it; the walls are very clean.
+
+## After the rough or mid (26 December)
+The judge refused it: a white-gold glare on the tray before the house at the start and the end. The tray is duller silver, the walk starts and ends on the sun's side.

@@ -1,0 +1,85 @@
+{
+ "id": "thumb_ruler",
+ "stage": "mid",
+ "module_sha": "2aaf994e5089e1ee",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Glare blob blows out the slide",
+   "where": "door test mid, 8.31-8.50 s close pass",
+   "fix": "Reposition the camera or sun to avoid the specular hot spot, then re-render the 8-9 s span."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "SZ43 glare blob. A white specular glare burns out the slide's left end at 8.31 s, and the top-left of the 8.50 s frame blows out to white. The opening and the slide are unreadable and it reads as a render fault.",
+   "where": "8.31-8.50 s",
+   "fix": "Move the camera off the line to the sun for the close pass, or lower the sun or the glint on the brass and varnished wood, so the slide stays lit and legible through 8.3-8.6 s."
+  }
+ ],
+ "answer": {
+  "film_sha": "2aaf994e5089e1ee+04acf6838a38b083+mid",
+  "sight": "3664",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "There is no hinged part. The only moving part is the brass thumb slide, and it translates along the rule as the facts say. The 4.47 s, 5.75 s and 7.03 s frames show the same rigid U-frame, window and ribbed thumb-piece at three positions along the rule. It does not shrink or vanish. It rides on the rule, with its legs wrapping the rule's edges.",
+   "2": "A boxwood rule has no real cavity, so 'inside' means the slide's frame. The slide has a window that shows the scale beneath it, with a hairline cursor and the numerals 24 and 25 under it. It has a raised, ribbed thumb-grip on a stem, a brass side bar, a round slotted screw head on the near side, and U-legs wrapping under the rule's edges. At 7.03 s these show at different depths and each has its own shape. It is not a flat picture or a black hole.",
+   "3": "There is no hole or tear. The slide's window is a real open part of the design: the scale shows through it, its edges are clean, and a vernier or cursor slide has one on the real type. A thin dark sliver at the top of the window at 7.03 s is just shadow. I found no clipping and no missing face between the slide and the rule at any position. The only fault is the glare at 8.31–8.50 s, listed in the findings.",
+   "4": "Mostly yes. At 7.03 s the slide is sharp and lit, and the ruling and the 'BOXWOOD · WARRANTED' lettering read well. At 8.31 s a hot specular glare covers the slide's left end. In the 8.50 s strip frame the top-left of the picture is blown out to white and the slide is washed out. Between about 8.3 and 8.6 s the opening is not readable.",
+   "5": "The thumb slide is correct for the type. It slides 0 to 0.18 m along the rule, and the motion_pairs cell shows it at rest at the near end and at the end of its travel at the far end. It stays a rigid body on the rule in both. Nothing hinged slides, and no part moves where it cannot on the real type.",
+   "6": "None found. There is no hole, no see-through wall and no floating or flat stand-in part. The slide's legs clasp the rule's edges cleanly (7.03 s, 8.31 s), and the screw head and thumb-piece are solid.",
+   "7": "side_by_side.jpg was not in the files given, so I could not compare it. On its own the model is well made. It has bevelled edges, a brass finish with ribbed grip detail, and a printed scale with inch and cm numerals and a 'BOXWOOD · WARRANTED' legend. It is consistent with the look_pack's glossy 3D props."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "8.31-8.50 s",
+    "what": "SZ43 glare blob. A white specular glare burns out the slide's left end at 8.31 s, and the top-left of the 8.50 s frame blows out to white. The opening and the slide are unreadable and it reads as a render fault.",
+    "fix": "Move the camera off the line to the sun for the close pass, or lower the sun or the glint on the brass and varnished wood, so the slide stays lit and legible through 8.3-8.6 s."
+   },
+   {
+    "severity": "note",
+    "time": "7.03 s",
+    "what": "The scale beside the slide shows a '0' next to 26 cm. It is probably the '1' of the 10-inch numeral hidden by the slide frame. It reads fine at phone size.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The 12 in length is sourced. The 30 mm width and 18 cm run are marked [A], and the brass colour is not sourced. They look plausible for a boxwood and brass slide rule.",
+    "fix": "None."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Glare blob blows out the slide",
+    "where": "door test mid, 8.31-8.50 s close pass",
+    "fix": "Reposition the camera or sun to avoid the specular hot spot, then re-render the 8-9 s span."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "SZ43 glare blob. A white specular glare burns out the slide's left end at 8.31 s, and the top-left of the 8.50 s frame blows out to white. The opening and the slide are unreadable and it reads as a render fault.",
+    "where": "8.31-8.50 s",
+    "fix": "Move the camera off the line to the sun for the close pass, or lower the sun or the glint on the brass and varnished wood, so the slide stays lit and legible through 8.3-8.6 s."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

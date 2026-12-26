@@ -27,3 +27,6 @@ A long yellow rule with brass ends and a brass rider; the engraved scales; the r
 
 ## r3
 - defects: none that stops it; the light bands on the rule are the wood's sheen.
+
+## After the rough or mid (26 December)
+The judge refused it: the brass flashed white where the walk passed behind the rule, against the sun; the slide left the picture twice. The walk now stays on the sun's side and wider, the brass is duller.

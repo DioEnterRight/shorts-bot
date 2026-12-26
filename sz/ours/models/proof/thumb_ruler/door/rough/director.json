@@ -1,0 +1,52 @@
+{
+ "id": "thumb_ruler",
+ "stage": "rough",
+ "module_sha": "2aaf994e5089e1ee",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2aaf994e5089e1ee+04acf6838a38b083+rough",
+  "sight": "2313",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The part is a thumb slide, not a hinged door, so nothing should turn about a hinge. It slides along the boxwood rule with no pivot, shrinking or vanishing. At 1.92 s it sits at the left edge. At 3.19 s it is near the 0 end. At 4.47 s and 5.75 s it is at the far end, around the 24 cm mark. At 7.03 s it is shown close up. The motion_pairs sheet shows the same thing: rest at the near end, moved at the far end, same size and same orientation. The motion reads as a real slide.",
+   "2": "There is a real inside, no empty shell. The slide is a brass frame with a window. Through the window you see the rule's own graduations (24, 25, 26 cm) and a centre hairline. Below the window the frame wraps the rule's edge with a clip leg. On top is a ribbed, curved thumb pad on its own stalk. At the front is a round thumbscrew knob with a slot. These parts sit at different depths and have their own shapes.",
+   "3": "No hole, tear or missing face found, and no part passes through another. The only see-through gap is the slide's window, which shows the rule's face. That is a real open part of a slider, its edges are clean, and it reads as designed. The wood table shows no gaps. The rule's edge is a solid bevel at 5.75 s, 8.31 s and 10.86 s.",
+   "4": "Yes. The slide window and its parts are lit and in focus at 5.75 s and 7.03 s. At 8.31 s the slide is seen from the side and still readable. At 0.64 s and 1.92 s the slide is mostly or fully out of frame, which is fine for a test film. The table wood is motion-blurred at 0.64 s, which is a camera move and not a fault.",
+   "5": "The only motion is the thumb slide, 0 to 0.18 m along the rule, marked A (assumed). That is correct for the type: a slide travels along the rule and does not hinge. In the pair sheet it moves along the rule's length and stays seated on the rule, with no sliding sideways, no shrinking and no floating. Nothing is wrong.",
+   "6": "No hole, see-through wall, flat stand-in picture, floating part or intersection found. The slide has a visible shadow on the rule and the table, so it sits on the rule and does not float. The pad overhangs the rule's far edge slightly at 5.75 s and 7.03 s. It rests on the frame's far wall, so it is a design overhang and not a clip. The window is open by design.",
+   "7": "side_by_side.jpg was not among the files, so I could not compare it. Judged against the look_pack frames, the model holds up. It has bevelled brass, readable engraved scale numerals in both cm and inches, 'BOXWOOD' and 'WARRANTED' lettering, a ribbed pad and a slotted screw head. That is on par with the PBR train model in film_02. The materials are richer and less flat than the cartoon film_01 buildings."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.03 s",
+    "what": "A small white specular glint or bloom sits on the slide's left frame corner in the extreme close-up. It is a tiny glare spot only, not a large blob on the floor.",
+    "fix": "Optional: nudge the camera or sun angle slightly so the corner does not flare."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts are [A] except for the length (12 in = 304.8 mm). The width, slide run and thumb pad shape are assumed and no source was read.",
+    "fix": "Optional: confirm the width, slide run and slide shape against a real 12 in boxwood slide rule."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

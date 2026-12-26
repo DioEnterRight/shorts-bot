@@ -1,0 +1,77 @@
+{
+ "id": "thumb_ruler",
+ "module_sha": "2aaf994e5089e1ee",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "thumb slide",
+   "part": "thumb slide",
+   "kind": "push",
+   "motion": "pushed along the rule with the thumb",
+   "limits": {
+    "m": [
+     0,
+     0.18
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: thumb slide"
+  },
+  {
+   "opening": "thumb slide",
+   "rule": "part",
+   "ok": true,
+   "detail": "'thumb slide' is a group of its own"
+  },
+  {
+   "opening": "thumb slide",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "thumb slide",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 180.0 mm"
+  },
+  {
+   "opening": "thumb slide",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pushed along the rule with the thumb: moves 18.0 cm, the real part 18.0 cm (source A)"
+  },
+  {
+   "opening": "thumb slide",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "288 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one small thing: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 1 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

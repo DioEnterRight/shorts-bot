@@ -1,0 +1,98 @@
+{
+ "id": "house_on_silver",
+ "stage": "rough",
+ "module_sha": "797204285c7a1b1c",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Glare blob and streaked gloss on the tray (SZ43)",
+   "where": "t00.28, t11.53, t13.22 (tray in front of the house)",
+   "fix": "Take the camera off the sun-glint line or roughen the tray material, then re-render the door test."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "MISTAKES SZ43: a large white-gold glare blob with brushed smear streaks sits on the glossy tray below the house. A viewer reads it as a render fault. At 0.28 s it also washes out the front threshold.",
+   "where": "0.28 s, 11.53 s, 13.22 s",
+   "fix": "Move the camera or sun off the line of the glint, or make the tray less glossy or rougher so there is no hotspot or streaking. Re-render."
+  }
+ ],
+ "answer": {
+  "film_sha": "797204285c7a1b1c+2599cd160bb75448+rough",
+  "sight": "6183",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The front door turns about its left-hand hinge (t03.66 half open, t07.59 and t11.53 wide, motion_pairs wide open). It does not slide, shrink or vanish. The roof flips up and back as one slab (t07.59). The whole house lifts off the tray (t11.53).",
+   "2": "Yes, a real inside seen from above at about 7-8 s: a black stove with a tall pipe, a wall shelf with three pots, a bed with a woven blanket, a chair and a table with a bowl, a wood floor and a window on the back wall. Each has its own shape at a different depth. Through the open door the floor and a window are visible.",
+   "3": "No hole, torn face or clipping found. The open gables and the lower back wall are a real open design with clean edges. The door sits in its frame and the roof hinges at the back eave without touching the walls. The roof underside is plain wood with no rafters, which is a taste note only.",
+   "4": "The inside is lit, in focus and readable at 7-8 s. The opening is not hidden. Two things hurt the read: a large white glare blob on the tray at t00.28 and t11.53, and the door's inner face going almost black at t11.53.",
+   "5": "No part is wrong. The door swings about its hinge, the roof flips about a back hinge, and the house lifts straight up 7 cm off the tray. The motion_pairs sheets match this: small house rest and lifted, roof closed and flipped to show the interior, door shut and open.",
+   "6": "No hole, flat picture, floating part or pass-through. The lifted house at t11.53 is meant to hover (0-0.07 m, motion listed). The roof slab at t07.59 hangs from its hinge and reads as open, not floating.",
+   "7": "side_by_side.jpg was not among the files, so I could not compare. Alone, the shingles, window frames, door panels, brass knob and interior props look well made, with no clearly worse part."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "0.28 s, 11.53 s, 13.22 s",
+    "what": "MISTAKES SZ43: a large white-gold glare blob with brushed smear streaks sits on the glossy tray below the house. A viewer reads it as a render fault. At 0.28 s it also washes out the front threshold.",
+    "fix": "Move the camera or sun off the line of the glint, or make the tray less glossy or rougher so there is no hotspot or streaking. Re-render."
+   },
+   {
+    "severity": "note",
+    "time": "11.53 s",
+    "what": "The door's inner face is nearly black against the lit exterior.",
+    "fix": "Optional: lift the door back colour or its fill light."
+   },
+   {
+    "severity": "note",
+    "time": "7.59 s",
+    "what": "The roof underside is a plain flat wood slab with no rafters. It is not sourced, since the facts are [A].",
+    "fix": "Optional detail only."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Glare blob and streaked gloss on the tray (SZ43)",
+    "where": "t00.28, t11.53, t13.22 (tray in front of the house)",
+    "fix": "Take the camera off the sun-glint line or roughen the tray material, then re-render the door test."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "MISTAKES SZ43: a large white-gold glare blob with brushed smear streaks sits on the glossy tray below the house. A viewer reads it as a render fault. At 0.28 s it also washes out the front threshold.",
+    "where": "0.28 s, 11.53 s, 13.22 s",
+    "fix": "Move the camera or sun off the line of the glint, or make the tray less glossy or rougher so there is no hotspot or streaking. Re-render."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.28.jpg",
+  "t00.84.jpg",
+  "t01.41.jpg",
+  "t01.97.jpg",
+  "t02.53.jpg",
+  "t03.09.jpg",
+  "t03.66.jpg",
+  "t04.22.jpg",
+  "t04.78.jpg",
+  "t05.34.jpg",
+  "t05.91.jpg",
+  "t06.47.jpg",
+  "t07.03.jpg",
+  "t07.59.jpg",
+  "t08.16.jpg",
+  "t08.72.jpg",
+  "t09.28.jpg",
+  "t09.84.jpg",
+  "t10.41.jpg",
+  "t10.97.jpg",
+  "t11.53.jpg",
+  "t12.09.jpg",
+  "t12.66.jpg",
+  "t13.22.jpg"
+ ]
+}

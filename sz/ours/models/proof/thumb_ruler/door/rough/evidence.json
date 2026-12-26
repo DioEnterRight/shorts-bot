@@ -1,0 +1,22 @@
+{
+ "id": "thumb_ruler",
+ "stage": "rough",
+ "module_sha": "2aaf994e5089e1ee",
+ "film_sha": "04acf6838a38b083",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}
