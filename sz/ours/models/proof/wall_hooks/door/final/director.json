@@ -1,0 +1,61 @@
+{
+ "id": "wall_hooks",
+ "stage": "final",
+ "module_sha": "dd7569c94e54be71",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dd7569c94e54be71+177b0e7dff1dae5a+final",
+  "sight": "7923",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The model has no door. Its only moving part is the screw, so the test turns the brass screw heads. In motion_pairs the slot goes from near-vertical at rest to horizontal at the end of travel. The head stays centred in its plate, so it turns about its own axis and does not slide, shrink or vanish. It is a clean rotation. The 0-270 deg range is assumed, which is a note and not a fault.",
+   "2": "There is no cavity, and a wall-hook rail should not have one. What shows is solid, with its own depth: an oak rail with a moulded top edge and lower bead, four double hooks, and on each hook a hammered backplate, a curved arm with a collar and ball finial, a lower short peg with its own ball, and two slotted brass screws. The wall behind has a wallpaper pattern. Nothing is an empty shell or a black hole.",
+   "3": "No hole, missing face or tear in any solid part. The backplates sit flat on the rail face, the arms leave the plate through a boss, and the screws sit in the plate. Nothing clips through anything, and the finials, collars and pegs do not float. The only see-through areas are the real gaps between the hook curve and the rail, and the wall shows cleanly through them, as on the real type. The dark shadows on the rail are cast shadows and not holes.",
+   "4": "Yes. The hook and screws are lit warmly from the side and in focus at t02.00, t06.00, t08.67 and t10.00. The brass screw slots read clearly in the close frames. Blur at t03.33 to t04.67 is camera pan blur only. Nothing hides the part.",
+   "5": "Only the screw is listed, and its pair is right for the type. A slotted wood screw turns about its axis in its plate and does not slide, so there is nothing wrong here. Real screws are fixed once driven, so the turn is a demo of the mechanism. That is a note and not a fault.",
+   "6": "None found. There is no flat picture standing in for a part. The hook arms, balls, plates and screws are real 3D shapes, and the shadows fall consistently on the rail and wall. The see-through gaps between hook and wall are the real open design and have clean edges.",
+   "7": "I could not check this. side_by_side.jpg is not in my image list, so I did not see it. On the stills alone, the hammered iron texture, the rolled plate edges, the brass screws and the oak grain look well made and match the look_pack's glossy, warm 3D style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.45 s",
+    "what": "The screw turns 0-270 deg, which is assumed (A). Real screws are static once fixed.",
+    "fix": "None needed. It is a demo of the mechanism."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The facts name a 4-hook rail of 72 x 13 cm. The hook is 12 cm against a real 14.6 cm, and the rest is assumed [A], including the finish and the brass screws.",
+    "fix": "None needed. It is a taste or sourcing note."
+   },
+   {
+    "severity": "note",
+    "time": "3.33-4.67 s",
+    "what": "Heavy pan blur between hooks. It reads as a fast pan and not as a fault.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ]
+}

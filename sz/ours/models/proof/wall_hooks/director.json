@@ -1,0 +1,44 @@
+{
+ "id": "wall_hooks",
+ "module_sha": "dd7569c94e54be71",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dd7569c94e54be71",
+  "sight": "8669",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a wooden hall rail with four double (hat-and-coat) cast-iron hooks. Each hook has a tall upper arm with a ball tip and a short lower arm with a smaller ball tip. Each sits on a hammered back plate with brass screws, and the board has a moulded top edge. Nothing in it belongs to another type, era or region: there are no electric, modern or plastic parts, and it fits 1880-2020 in any region.",
+   "2": "No floating parts, holes or seams. The back plates sit flat on the board, with contact shadows under them. The screw heads sit in their plates. The gap between the two hook arms is a real open part of the design, and the board shows through it with clean edges. The rail's left and right ends are cut off by the frame in t0.00 and t2.00, which is a framing choice and not a flaw in the model. The wallpaper and wainscot are demo scenery only.",
+   "3": "The size is right. The drawn size is 0.72 x 0.15 x 0.11 m, with 12 cm hooks and a 72 x 13 cm board for four hooks. This is close to the sourced 14.6 cm hook and 129.5 cm rail with an unknown hook count. The hooks look a believable 4-5 times smaller than the board length. No figure stands beside it, and none is needed.",
+   "4": "Yes. It has clean PBR materials: hammered dark iron, warm wood grain and brass screws. The board's top edge has a bevel that catches the light. The shapes read well on a phone, and the soft shadows match the house look. It is not a stack of raw primitives.",
+   "5": "Ours looks as well made as the PACK coffee pot. The shapes, bevels and materials are at least as rich, with the hammered metal texture and the moulded board edge. I see nothing clearly worse. The enamel speckle pattern on the coffee pot is a different type of detail."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The fourth hook sits close to the board's right end. This looks fine and is a plausible layout.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00-t2.00",
+    "what": "The hook count, finish and brass screws are not fully sourced ([A]). The result looks good.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

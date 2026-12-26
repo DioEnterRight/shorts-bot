@@ -102,3 +102,13 @@ answered in `rounds.md` with the reason, not built.
 without `sections`, `opens` with motion data and a walk: `mail_van`, and the pack's modules the library lists (the pack itself
 is never edited: a pack model that must open gets its own copy here). Each is rebuilt the next time a script needs it to open or to be
 entered; until then a script may show it from outside only.
+
+## Lessons of failed rounds (read before every new model; one line each)
+- A part that opens ends resting on something: tipped on its hinge edge, or laid down beside. A telephone cover lifted straight off hung in the air (stagecheck: floating; more than 8 cm).
+- The times of a walk run through all its legs: the second leg starts after the first has ended. The taxi's started at 0 s, and 13 of 14 parts were "out of the picture". `lib/thing.js` now refuses it.
+- A door's hinge line lies behind its skin at every height; its inner parts keep 3 to 5 cm from the hinge edge. Outside a barrelled side it swings the door through post, wing, seat and dash.
+- A lid ends in front of whatever stands behind it (the bonnet before the foot of the screen, with the scuttle between).
+- One of a real pair or set (one fence of two): say so in "what", "type" and "facts" of the entry, else the model judge blocks it.
+- Every round in rounds.md gets a line that starts "- defects:" at once; a round without it does not count, and a finished final cannot be saved.
+- The target is the real size from a source, set before building; loose ends (tassels, cords) are in it from the start.
+- Finals stay on the PC's card: a final is a whole film at full quality; the free runners have no card and no ffmpeg (tried 26 December with the domino).

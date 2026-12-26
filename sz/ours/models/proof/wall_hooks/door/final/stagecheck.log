@@ -1,0 +1,20 @@
+stagecheck: 0 figures, 4 objects, 120 frames at 10 fps .....
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^wall hooks$/ 1.4–2.3 · the full-model test works 'screw 1' by itself
+  free: /^screw 1 \(in wall hooks\)$/ 1.4–2.3 · the full-model test works 'screw 1' by itself
+  free: /^wall hooks$/ 2–2.9 · the full-model test works 'screw 2' by itself
+  free: /^screw 2 \(in wall hooks\)$/ 2–2.9 · the full-model test works 'screw 2' by itself
+  free: /^wall hooks$/ 3.2–4.1000000000000005 · the full-model test works 'screw 3' by itself
+  free: /^screw 3 \(in wall hooks\)$/ 3.2–4.1000000000000005 · the full-model test works 'screw 3' by itself
+  free: /^wall hooks$/ 3.9–4.8 · the full-model test works 'screw 4' by itself
+  free: /^screw 4 \(in wall hooks\)$/ 3.9–4.8 · the full-model test works 'screw 4' by itself
+  free: /^wall hooks$/ 5–5.9 · the full-model test works 'screw 5' by itself
+  free: /^screw 5 \(in wall hooks\)$/ 5–5.9 · the full-model test works 'screw 5' by itself
+  free: /^wall hooks$/ 5.7–6.6000000000000005 · the full-model test works 'screw 6' by itself
+  free: /^screw 6 \(in wall hooks\)$/ 5.7–6.6000000000000005 · the full-model test works 'screw 6' by itself
+  free: /^wall hooks$/ 6.9–7.800000000000001 · the full-model test works 'screw 7' by itself
+  free: /^screw 7 \(in wall hooks\)$/ 6.9–7.800000000000001 · the full-model test works 'screw 7' by itself
+  free: /^wall hooks$/ 7.6–8.5 · the full-model test works 'screw 8' by itself
+  free: /^screw 8 \(in wall hooks\)$/ 7.6–8.5 · the full-model test works 'screw 8' by itself
+STAGECHECK: pass (no findings)

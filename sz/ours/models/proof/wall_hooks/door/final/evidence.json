@@ -1,0 +1,35 @@
+{
+ "id": "wall_hooks",
+ "stage": "final",
+ "module_sha": "dd7569c94e54be71",
+ "film_sha": "177b0e7dff1dae5a",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.67.jpg",
+  "t02.00.jpg",
+  "t03.33.jpg",
+  "t04.67.jpg",
+  "t06.00.jpg",
+  "t07.33.jpg",
+  "t08.67.jpg",
+  "t10.00.jpg",
+  "t11.33.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "wall_hooks.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 360,
+  "seconds": 12.0,
+  "expect": 12.0,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 14394528
+ },
+ "stagecheck": true
+}
