@@ -17,6 +17,7 @@ SCRIPT = """STORY CRAFT (a menu, no template; choose what THIS true event needs 
 - The last line picks up a word, thing or number of the first third.
 - Two tempers in a scene, one calm, one loud. One acts, the others hold and react a moment later.
 - What only legend says is marked as legend inside the sentence.
+- When a line says what is inside a thing or how it works, let us see it: write the line so that the inside is the picture (and list it in "intended"). Only when the story needs it.
 - Over about 70 seconds a second, larger question is needed.
 Put your choices into two more keys. "craft": {"shape": "...", "odd_act": "...", "wrong_opinion": "<who and what>", "clue": {"thing": "...", "first_line": "<id>", "pretends_to_be": "...", "paid_line": "<id>"},
 "hero_object": ["<state 1>", "<state 2>", "<state 3>"], "change": {"<person>": "<from -> to>"}, "last_line_picks_up": "..."}. In every line: "feel" (one of plain, quiet, low, quick, loud), "react" (who answers
@@ -36,15 +37,21 @@ CAMERA = """CAMERA AND ACTING CRAFT (a menu; pick one temper for the film and br
   A thing comes on its word ("model_at") or a blink before it; the clue comes long before. What was added in a ladder stays.
 - People: each main person changes once over the film. The cause first, the reaction 0.2 to 1 second later; a surprise is: sees, does not understand, understands, looks at the other. A smile goes in steps. The calm one does
   something ordinary. A crowd is one body with a small delay. Guilt shows before the deed.
+- SEE INSIDE, when a line explains an inside or how a thing works (never as decoration, seldom twice in a film): the side wall gone, clean edges with real thickness; an x-ray band that travels along the thing
+  (kit/xray.js: cover and glowing rims over the thing, solid contents in one warm colour, set({x, hw, k})); a cut through the middle; the parts float apart in their order and close again; the camera goes in through a real
+  opening. The outside is known first, the same thing opens on its word, one glowing colour marks the part that matters, at most three helpers beside it, everything else goes darker; it closes or the camera leaves when the line
+  ends. Enter it in "intended" of lines.json (what: see-inside) with the words of the line, now, at the look: later it counts for nothing.
 - One colour for the thing to follow. A change of light is an event of the story."""
 
 QUESTIONS = {
     "script": ("Which act against the doer's own interest, or which broken rule, opens the film, and is the reason hidden?", "Who says the obvious wrong opinion?",
                "Where is the clue, and what does it pretend to be?", "Is the answer seen before it is explained?", "Which line after the answer brings nothing new?",
-               "Which early word, thing or number does the last line pick up?", "Would another shape tell this event better: which, and why?"),
-    "look": ("What is the one temper of the camera, and where is it broken on purpose?", "What is the hero object, and in which states will it be seen?", "Which colour does the eye follow?"),
+               "Which early word, thing or number does the last line pick up?", "Which line explains an inside or how a thing works, and could we see it there instead of only hearing it?",
+               "Would another shape tell this event better: which, and why?"),
+    "look": ("What is the one temper of the camera, and where is it broken on purpose?", "What is the hero object, and in which states will it be seen?", "Which colour does the eye follow?",
+             "Which line explains an inside: how will we see it?"),
     "rough": ("Which camera move has no reason, or lands on something that is not being named?", "Where is a rest missing after a fast move, or for a face?", "Where does an act get no reaction, or everybody acts at once?",
-              "Does each main person change once: how?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?"),
+              "Does each main person change once: how?", "Where a line explains an inside or how a thing works: do we see it, and is it clear at once?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?"),
     "final": ("Without sound: are act, wrong opinion, clue and answer clear?", "What makes one look at the beginning again after the end?", "What stands in the picture that is neither clue, mood nor joke?"),
 }
 ASK = """STORY CRAFT (answers in "craft"): thoughts for the maker of the next step. One short sentence each. They never change the verdict, and a film that does it another way on purpose is right.

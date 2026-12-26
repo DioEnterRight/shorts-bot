@@ -303,6 +303,16 @@ async function pageInit() {
 await tab.evaluate(pageInit);
 const info = await tab.evaluate(() => window.__SC.info());
 const D = info.decl, ST = D.staging || {}, DUR = D.dur;
+// what the script wants although it looks broken (pipeline/intended.py): only entries that the director's judge approved before the film was drawn, on their own thing, in the seconds of their lines
+const WANTED = { ghost: ['air', 'pops', 'enters'], 'see-inside': ['pops', 'free'], floating: ['air', 'free'], magic: ['pops', 'free', 'enters'], broken: ['pops', 'free'], 'upside-down': ['air'], 'missing-part': ['pops'] };
+const wanted = await (async () => { const dir = path.dirname(page), read = async f => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return {}; } };
+  const L = await read(opt.lines || path.join(dir, 'lines.json')), B = await read(path.join(dir, '..', '..', 'qc', path.basename(dir), 'intended.json')), F = ['what', 'who', 'line', 'to', 'proof', 'looks'];
+  const same = (a, b) => F.every(k => String(a[k] ?? '') === String(b[k] ?? '')), out = [];
+  for (const e of B.rows || []) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
+    const m = String(own?.match || e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
+    out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
+  return out; })();
+for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
 const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
 const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
 const SKIPRE = /\blater\b|\bdays?\b|\bweeks?\b|\bmonths?\b|\byears?\b|\bhours?\b|time pass|next (morning|day|night|week)|meanwhile|flash ?back|years? (ago|before)/i;

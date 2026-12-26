@@ -22,7 +22,7 @@ import re
 import struct
 from pathlib import Path
 
-from pipeline import story_craft
+from pipeline import intended, story_craft
 
 ABOUT = ("hand", "gap", "model", "story", "light", "camera", "sound", "variety", "other")
 SEVERITY = ("blocking", "note", "ok")
@@ -174,6 +174,8 @@ def ask(packet: dict, strict: bool = False) -> str:
         out.append(SOUND_ASK + "\n".join(f"s{i}. {q} (yes, no, unsure)" for i, q in enumerate(SOUND_QUESTIONS, 1)))
     if packet.get("variety"):
         out.append(VARIETY_ASK + "\n".join(f"o{i}. {q} (yes, no, unsure)" for i, q in enumerate(variety_questions(packet["variety"]), 1)))
+    if wanted := intended.ask(packet.get("intended") or [], packet.get("step")) if packet.get("intended") is not None else "":
+        out.append(wanted)
     if packet.get("craft"):
         out.append(story_craft.ASK + "\n".join(f"c{i}. {q}" for i, q in enumerate(packet["craft"], 1)))
     if packet.get("earlier"):
@@ -195,6 +197,8 @@ def form(packet: dict, strict: bool = False) -> str:
         parts.append('"sound": {"s1": "yes|no|unsure"}')
     if packet.get("variety"):
         parts.append('"variety": {"o1": "yes|no|unsure"}')
+    if packet.get("intended") is not None:
+        parts += intended.form(packet["intended"], packet.get("step"))
     if packet.get("craft"):
         parts.append('"craft": {"c1": "<one sentence>"}')
     if packet.get("earlier"):
@@ -260,6 +264,8 @@ def read(answer: dict, packet: dict, strict: bool = False) -> dict:
     out: dict = {"fixes": [], "notes": [], "again": [], "right": [str(r)[:200] for r in (answer.get("right") or []) if r][:5]}
     for f in _items(answer):
         how = sort_finding(f, packet, asked=True)
+        if how == "block" and isinstance(f, dict) and f.get("intended") and intended.excuses(f, answer, packet.get("intended") or [], packet.get("step")):
+            how = "note"                     # the script wants it, the judge says it is clear, and kind and second fit (intended.py)
         if how == "ok":
             continue
         g = f if isinstance(f, dict) else {"what": str(f)}
@@ -339,8 +345,9 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
         a = _word(said.get(v["id"], said.get(v["file"])))
         if a in GAP_SAYS:
             fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
-        elif a not in GAP_OK:
+        elif a not in GAP_OK and not intended.opening(a, answer, packet.get("intended") or [], v["file"]):
             doubt("gaps:unanswered", f"{v['file']}: the judge did not say whether a solid thing can be seen through", v["file"])
+    fixes += intended.fixes(answer, packet.get("intended") or [])
     said = answer.get("sound") if isinstance(answer.get("sound"), dict) else {}
     for i, q in enumerate(SOUND_QUESTIONS if packet.get("sound") else [], 1):
         a = _word(said.get(f"s{i}"))
