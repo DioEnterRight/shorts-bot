@@ -1,0 +1,66 @@
+name: Look drawings
+
+# Test pictures drawn on free runners (no judge, no secrets, nothing posted): only on a push to a wip/look-draw-* branch.
+# sz/ours/tests/look_draw/run.txt = one "<name> <command>" per line. What lands in out/ comes back as one artifact per line.
+on:
+  push:
+    branches: ["wip/look-draw-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      slugs: ${{ steps.p.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: p
+        run: |
+          python3 -c "import json; print('slugs=' + json.dumps([dict(zip(('name', 'run'), x.strip().split(None, 1))) for x in open('sz/ours/tests/look_draw/run.txt') if x.strip()]))" >> "$GITHUB_OUTPUT"
+  scene:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        slug: ${{ fromJSON(needs.plan.outputs.slugs) }}
+    name: ${{ matrix.slug.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt pyyaml numpy pillow
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          for k in 1 2 3 4 5; do bash sz/ours/setup_ws.sh > setup.log 2>&1 && break; tail -3 setup.log; [ $k = 5 ] && exit 1; sleep $((k * 20)); done
+          # software WebGL is slow: more patience for a page and for one long measurement (this runner's copy only)
+          sed -i 's/puppeteer.launch({/puppeteer.launch({ protocolTimeout: 0,/; s/timeout: 120000/timeout: 900000/' sz/ws/tools/*.mjs sz/ours/tools/*.mjs
+      - name: Draw
+        env:
+          RUN: ${{ matrix.slug.run }}
+        run: mkdir -p out && bash -c "$RUN"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: draw-${{ matrix.slug.name }}
+          path: out/
+          if-no-files-found: error
+          retention-days: 7

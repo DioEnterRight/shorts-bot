@@ -1,0 +1,6 @@
+stage bash sz/ours/tests/look_draw/nimbu_stills.sh stage
+frame bash sz/ours/tests/look_draw/nimbu_stills.sh frame
+cam bash sz/ours/tests/look_draw/nimbu_stills.sh cam
+a bash sz/ours/tests/look_draw/nimbu_stills.sh 2.9,4.3,4.7,5.1,5.5,5.9,6.3,6.7 .5 '&cap=1'
+b bash sz/ours/tests/look_draw/nimbu_stills.sh 7.2,22.6,23.4,23.7,24.2,25.0,33.0,34.3 .5 '&cap=1'
+c bash sz/ours/tests/look_draw/nimbu_stills.sh 35.0,35.6,36.2,36.8,37.4,37.9,39.0,41.0 .5 '&cap=1'
