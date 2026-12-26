@@ -1,0 +1,68 @@
+{
+ "id": "coffee_mill",
+ "stage": "final",
+ "module_sha": "4e079e729d65719f",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4e079e729d65719f+2599cd160bb75448+final",
+  "sight": "9107",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The brass lid swings up about its rear hinge (two knuckles and leaves are visible at 5.05 s), with the hinge edge fixed and the far edge rising to about 115 degrees. It does not slide, shrink or vanish. The drawer slides straight out of the base at 10.5-11 s. The wheels turn (30 degrees in the pair sheet) and the six-lobe grind screw turns.",
+   "2": "Hopper: a brass bowl with a rim and funnel throat, holding a mound of individual roasted beans at several depths. Drawer: a walnut-look box with brass edge strips, ground coffee, a few loose beans and a brass scoop with a curved handle. Neither is an empty shell, a flat picture or a black hole.",
+   "3": "No hole, missing face, back-face or clipping seen, shut or moving. The wheel spokes and the gap between the wheel and the body are open parts of the real design, with the background showing through and clean edges. The hinge leaves sit on the hopper rim, and the drawer sits in its carcass opening with no tear.",
+   "4": "Yes. At 5.05-6.5 s the open hopper and beans are lit and sharp, with a warm glint on the rim. At 10.5-12 s the open drawer, grounds and scoop are lit and in focus. At 5.47 s the lid fills the top of the frame, but that is the lid itself, not an obstruction.",
+   "5": "All four pairs match the real type. The wheels rotate about their axle. The grind screw rotates about its own axis. The lid hinges at the back. The drawer slides straight out. Nothing hinged slides and nothing is stuck. The 115 degree lid angle and the 0.15 m drawer run are marked [A], which is plausible.",
+   "6": "No hole, floating part, flat stand-in or pass-through seen. The lid, hinge, beans, drawer, knob, scoop and bolts all look solid and attached. The hopper, with its dome lid, brass funnel and screws, sits on the red body. The red double wheels carry a wooden grip on the near one, as a No 6/7 double-wheel mill does.",
+   "7": "side_by_side.jpg was not among the listed files, so I did not see it and cannot compare. Judged on its own against the look pack, the model is well made, with bevelled cast-iron edges, gold pin-striping, a star medallion, hex bolts, brass with specular highlights and a wood-grain drawer. I saw nothing clearly weak."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.05-6.5 s",
+    "what": "The open lid is large in frame because the camera is close. It reads as a lid and not as a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The model is 65 cm high with 48 cm wheels, a little larger than the 43 cm wheels in the sale listings. This is flagged in the facts and is a minor size difference.",
+    "fix": "Optionally scale the wheels toward 43-45 cm."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.78.jpg",
+  "t01.30.jpg",
+  "t01.82.jpg",
+  "t02.34.jpg",
+  "t02.86.jpg",
+  "t03.39.jpg",
+  "t03.91.jpg",
+  "t04.43.jpg",
+  "t04.95.jpg",
+  "t05.47.jpg",
+  "t05.99.jpg",
+  "t06.51.jpg",
+  "t07.03.jpg",
+  "t07.55.jpg",
+  "t08.07.jpg",
+  "t08.59.jpg",
+  "t09.11.jpg",
+  "t09.64.jpg",
+  "t10.16.jpg",
+  "t10.68.jpg",
+  "t11.20.jpg",
+  "t11.72.jpg",
+  "t12.24.jpg"
+ ]
+}

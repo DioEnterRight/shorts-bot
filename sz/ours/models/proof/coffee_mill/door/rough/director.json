@@ -1,0 +1,73 @@
+{
+ "id": "coffee_mill",
+ "stage": "rough",
+ "module_sha": "4e079e729d65719f",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4e079e729d65719f+2599cd160bb75448+rough",
+  "sight": "4944",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The hopper lid (about 5.05 s) swings up on a visible brass barrel hinge at the back of the rim, so it turns about the hinge and does not slide, shrink or vanish. The drawer (10.65 s) slides straight out along its run. The grind screw and the wheels rotate on their axes in the motion_pairs sheet.",
+   "2": "Open hopper: a brass bowl full of roasted beans, each bean a separate shape at a different depth. Open drawer: a wooden box with ground coffee, a few loose beans and a brass scoop lying in it. Both have real depth, with no empty shell or black hole.",
+   "3": "No hole, torn face or part clipping through another in any frame I opened. The open spaces in the wheels, between the spokes, are real design: the background shows through and the edges are clean, as on a double-wheel mill. The drawer cavity is a proper box with its own walls and floor. The lid underside is solid.",
+   "4": "Yes. The hopper at 5.47 s shows the beans lit by a warm sun with a bright glint on the rim. The drawer at 8.07-12.24 s is clearly lit with the scoop readable. A hotspot on the hopper rim at 5.47 s is a minor glare and does not hide anything.",
+   "5": "Nothing wrong for the real type. Wheels: both wheels turn about the axle, and the handle and spokes shift by 30 degrees. Grind screw: the six-point star knob turns about its own screw. Hopper lid: hinged flip to about 115 degrees. Drawer: straight slide of about 15 cm with the knob still on its front.",
+   "6": "Same as answer 3. I found no hole, no flat picture standing in for a part, no floating part and no part passing through another. The lid, hinge, drawer, scoop and beans all sit on real geometry.",
+   "7": "Ours looks well made. It has a bevelled brass hopper with rivets, rolled wheel rims, gilt pinstripes, hex bolts, a stamped sunburst medallion, a walnut drawer with a porcelain knob, and a real inside. Nothing is clearly worse than a typical PACK model. The look matches the house look (warm light, saturated colour, soft background) from the two look_pack frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.47 s",
+    "what": "The hopper shows only beans, with no visible grinding burr or throat. This is not sourced in the facts.",
+    "fix": "Optional: add a funnel hole in the bean pile."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The size, 48 cm wheels and 65 cm high, is slightly larger than the listings (43 cm wheels, 61-62.5 cm high). The module is drawn 0.47 x 0.65 x 0.48 m.",
+    "fix": "Optional: scale the wheels to 43 cm."
+   },
+   {
+    "severity": "note",
+    "time": "0.26 s",
+    "what": "The drawer travel, the lid angle and the spoke curve are assumed [A], not sourced.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.26.jpg",
+  "t00.78.jpg",
+  "t01.30.jpg",
+  "t01.82.jpg",
+  "t02.34.jpg",
+  "t02.86.jpg",
+  "t03.39.jpg",
+  "t03.91.jpg",
+  "t04.43.jpg",
+  "t04.95.jpg",
+  "t05.47.jpg",
+  "t05.99.jpg",
+  "t06.51.jpg",
+  "t07.03.jpg",
+  "t07.55.jpg",
+  "t08.07.jpg",
+  "t08.59.jpg",
+  "t09.11.jpg",
+  "t09.64.jpg",
+  "t10.16.jpg",
+  "t10.68.jpg",
+  "t11.20.jpg",
+  "t11.72.jpg",
+  "t12.24.jpg"
+ ]
+}

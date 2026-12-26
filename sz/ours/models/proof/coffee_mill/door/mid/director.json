@@ -1,0 +1,74 @@
+{
+ "id": "coffee_mill",
+ "stage": "mid",
+ "module_sha": "4e079e729d65719f",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4e079e729d65719f+2599cd160bb75448+mid",
+  "sight": "2079",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The hopper lid (5.05 s, strip t4.5 to t6.5) swings up about 115 degrees on a visible brass barrel hinge and keeps its size and shape. It does not slide, shrink or vanish. The drawer (10.65 s) slides straight out toward the camera, and its front, knob and sides stay rigid. The wheels turn 30 degrees, and the star grind screw turns on its own axis.",
+   "2": "Yes, there is a real inside. The hopper holds many individual dark roasted beans in a brass bowl with a rim and a lower funnel, and the throat leads down to the red grinder housing. The drawer holds a bed of ground coffee, a few loose beans, a brass scoop with a handle, and brass-edged wooden side walls. All of it sits at different depths.",
+   "3": "No holes, tears or back faces. The spaces between the wheel spokes show the background cleanly, which is right for a spoked cast-iron wheel. The lid does not pass through the bowl or the hinge while it moves. The drawer does not pass through the base. The scoop and beans sit on the ground coffee and do not clip into the drawer walls.",
+   "4": "Yes. At t5.47 the hopper opening is well lit and in focus, and the beans read clearly. A specular glint on the rim at the left is mild and reads as brass. At t10.68 and t12.24 the drawer interior is lit by sun and readable, and the spoon and grounds are visible. Nothing important is hidden.",
+   "5": "All four pairs are right for the real type. The wheels rotate on the axle with the spoke pattern turned and the handle moved round. The grind screw turns in place, with its star knob and slotted screw head rotated. The lid is a hinged flip that opens on a back hinge. The drawer is a straight slide with its knob staying on the front.",
+   "6": "None found. There is no hole, no see-through wall, no flat picture standing in for a part, and no floating part. The cast pedestal, wheels, hopper, hinge, knob and drawer are all solid 3D, with edges and bevels visible. The star medallions on the pedestal are small inlaid ornaments, not flat stand-ins for parts.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against the PACK model. On its own, the mill looks well made: bevelled rims, gold pinstripes, bolt heads, brushed brass, wood grain on the drawer and a ceramic knob. It matches the house look of film_02 (rich saturated colour, warm light) and is the same style as the pack stills. I have nothing to name as clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.05-7.0 s",
+    "what": "Strong specular glint on the left hopper rim while the lid is open",
+    "fix": "Optional: soften it. It reads as sun on brass, so it is not a fault."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Drawer travel (15 cm), lid swing (115 degrees), spoke curve and grind screw place are marked [A], so the facts do not source them. The 48 cm wheels and 65 cm height are slightly larger than the listings (43 cm wheels, 61 to 62.5 cm high).",
+    "fix": "No change needed. Optionally trim the wheels toward 43 to 45 cm."
+   },
+   {
+    "severity": "note",
+    "time": "10.65 s",
+    "what": "The drawer shows a few whole beans among the grounds. This is plausible, but a real mill would show mostly grounds.",
+    "fix": "Taste only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.78.jpg",
+  "t01.30.jpg",
+  "t01.82.jpg",
+  "t02.34.jpg",
+  "t02.86.jpg",
+  "t03.39.jpg",
+  "t03.91.jpg",
+  "t04.43.jpg",
+  "t04.95.jpg",
+  "t05.47.jpg",
+  "t05.99.jpg",
+  "t06.51.jpg",
+  "t07.03.jpg",
+  "t07.55.jpg",
+  "t08.07.jpg",
+  "t08.59.jpg",
+  "t09.11.jpg",
+  "t09.64.jpg",
+  "t10.16.jpg",
+  "t10.68.jpg",
+  "t11.20.jpg",
+  "t11.72.jpg",
+  "t12.24.jpg"
+ ]
+}
