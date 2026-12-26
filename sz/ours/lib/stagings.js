@@ -356,7 +356,7 @@ async function chain(ctx, W, P, sc) {
   // the giver's and the taker's hands of one pass, times from the moment it changes hands (the numbers of lib/handover.js, along this chain)
   const give = (q, m, from) => { const cl = open(m.clone().add(D(0, .07, -.2))), off = open(m.clone().add(D(-.02, .14, -.36)));
     return q < -.1 ? mix(from, fist(m), ss(seg(q, -.45, -.1))) : q < .02 ? fist(m) : q < .16 ? mix(fist(m), cl, ss(seg(q, .02, .16))) : q < .44 ? mix(cl, off, ss(seg(q, .16, .44))) : mix(off, HIP, ss(seg(q, .44, .85))); };
-  const at2 = m => m.clone().add(D(0, -.026, .05)), take = (q, m, k, to, rest = HIP) => { const p = at2(m), op = open(p.clone().add(D(0, .14, .07))), hi = open(p.clone().add(D(0, .17, .17)));
+  const at2 = m => m.clone().add(D(0, -.026, .05)), take = (q, m, k, to, rest = HIP, low = 0) => { const p = at2(m), op = open(p.clone().add(low ? D(0, .06, .13) : D(0, .14, .07))), hi = open(p.clone().add(low ? D(0, .08, .24) : D(0, .17, .17)));      // low = straight on, for a small person: from above the hand came past the string
     return q < -.75 ? mix(rest, READY(k), ss(seg(q, -1.4, -.95))) : q < -.4 ? mix(READY(k), hi, ss(seg(q, -.75, -.45))) : q < -.14 ? mix(hi, op, ss(seg(q, -.36, -.18))) : q < 0 ? mix(op, fist(p), ss(seg(q, -.13, -.01))) : q < .24 ? fist(p) : mix(fist(p), to, ss(seg(q, .24, .62))); };
   const EA = expr([[0, 'smile'], [2.8, 'proud'], [4.2, 'calm'], [5.1, 'surprise']], 1), EB = expr([[0, 'calm'], [2.4, 'smile'], [4.3, 'calm'], [5.2, 'surprise']], 2), EC = expr([[0, 'calm'], [3.2, 'smile'], [4.6, 'think'], [5.3, 'grin']], 3);
   const palm = (p, s) => p.J['pa' + s].clone().addScaledVector(p.J['hn' + s], .015), st = (p, q, y, t, s) => ({ ...style(P, R6.stand(p.G, q.toArray(), y, t, { seed: s }), t, s - 1), hands: { L: HIP, R: HIP } }); let at = inTin;
@@ -367,7 +367,7 @@ async function chain(ctx, W, P, sc) {
       SA.hands[sA] = u < .95 ? mix(fist(inTin), fist(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(fist(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1, carry(sA));
       SB.hands[sB] = u < 3.35 ? take(u - T1, m1, sB, carry(sB)) : give(u - T2, m2, carry(sB));
       const dip = .035 * Math.sin(TAU * (u - 5.25) / .75) * seg(u, 5.25, 5.45);       // up and down in the hot water, never quite out of it
-      SC.hands[sC === 'L' ? 'R' : 'L'] = LAP; SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC), LAP) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
+      SC.hands[sC === 'L' ? 'R' : 'L'] = LAP; SC.hands[sC] = u < T2 + .24 ? take(u - T2, m2, sC, carry(sC), LAP, 1) : u < 4.8 ? mix(fist(at2(m2)), fist(overPot), ss(seg(u, 4.24, 4.8))) : fist(overPot.clone().lerp(inPot, ss(seg(u, 4.85, 5.25))).add(V(0, dip, 0)));
       for (const [p, S, E] of [[a, SA, EA], [b, SB, EB], [c, SC, EC]]) { S.lookAt = u < .9 ? overTin : p === a ? (u < T2 ? b : c).J.Hc : u < T1 ? m1 : u < T2 ? m2 : inPot; p.draw(talk(S, E(u)), { t }); }
       const hand = [[a, sA], [b, sB], [c, sC]], w = (i, T) => palm(...hand[i]).lerp(palm(...hand[i + 1]), ss(seg(u, T - .08, T + .02))); at = u < T1 + .02 ? w(0, T1) : u < T2 + .02 ? w(1, T2) : palm(...hand[2]);
       bag.position.copy(at); bag.rotation.set(0, -W.yaw, 0); bag.updateMatrixWorld(true);
