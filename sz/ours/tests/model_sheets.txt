@@ -1,2 +1,2 @@
-round stone_cross 2 0,1,2,3
+round stone_cross 3 0,1,2,3
 stone_cross_c props/stone_cross 0 .5 check

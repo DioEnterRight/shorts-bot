@@ -10807,7 +10807,7 @@
     "made/auction_clock"
    ],
    "target_m": [
-    1.36,
+    1.65,
     2.53,
     0.68
    ],
@@ -10816,7 +10816,7 @@
    "proof": "sz/ours/models/proof/auction_clock/",
    "glb": null,
    "budget": "Big piece: up to 150,000 triangles.",
-   "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn.",
+   "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
     "set": "street",
     "at": [
@@ -11098,6 +11098,74 @@
      "ours": [
       "t0.00",
       "t2.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ship_cannon",
+   "what": "English iron 6-pounder of about 1690 on a wooden four-truck sea carriage: trunnions under cap squares, quoin under the breech, breeching rope, trucks that roll, elevation, recoil and muzzle smoke (ours, real size)",
+   "module": "sz/ours/lib/en/props/ship_cannon.js",
+   "episode_path": "props/ship_cannon.js",
+   "demo": "m=props/ship_cannon",
+   "tags": {
+    "kind": "cannon",
+    "power": "gunpowder",
+    "era": [
+     1660,
+     1720
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "iron 6-pounder of HMS Dartmouth (wrecked 1690) on a sea carriage",
+   "copy_for": "sz/ours/lib/en/props/ship_cannon.js",
+   "needs": [
+    "sz/ours/lib/en/props/ship_cannon_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "pirate/cannon"
+   ],
+   "target_m": [
+    0.72,
+    0.78,
+    2.29
+   ],
+   "source": "built by sz/ours/blender/ship_cannon.py for Cons & Coins, 2026-12-26; gun: McBride, IJNA 5.3 (1976); carriage parts: Falconer's marine dictionary",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ship_cannon/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Big thing: up to 150,000 triangles.",
+   "facts": "McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 7 degrees, rope, smoke.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
      ]
     }
    }

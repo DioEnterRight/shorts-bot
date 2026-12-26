@@ -36,12 +36,12 @@ export async function build(ctx, { parent = null, scale = 1, paint = 'red' } = {
   const K = thing('mailbox', { MESH, mats, parent, scale, state: { letters: true }, plain: 'one small box on a post: no rooms',
     moves: [
       { name: 'letter lid', key: 'lid', deg: DIM.LID, axis: [1, 0, 0], kind: 'hinge', min: 60, motion: 'pulled down by its bar', source: 'USPS Historian: a lid near the top that pulls down; travel A',
-        outline: [P(-.178, YS + .004, F), P(.178, YS + .004, F), P(.178, YS + R * Math.sin(a), ZC + R * Math.cos(a)), P(-.178, YS + R * Math.sin(a), ZC + R * Math.cos(a))], eye: P(0, YS + .36, .52), inside: inner },
+        outline: [P(-.1783, YS + .004, F), P(.1777, YS + .004, F), P(.1777, YS + R * Math.sin(a), ZC + R * Math.cos(a)), P(-.1783, YS + R * Math.sin(a), ZC + R * Math.cos(a))], eye: P(0, YS + .36, .52), inside: inner },
       { name: 'collection door', key: 'door', deg: DIM.DOOR, axis: [0, -1, 0], kind: 'hinge', min: 90, motion: 'swung open on its left side with the carrier\'s key', source: 'A (a collection door with an inside lock: USPS Historian)',
         outline: [P(-.150, Y0 + .035, F), P(.150, Y0 + .035, F), P(.150, Y0 + .270, F), P(-.150, Y0 + .270, F)], eye: P(0, Y0 + .36, .70), inside: inner }],
     after: st => { if (box) for (const i of [1, 2, 3]) box.traverse(m => { if (m.name === `letters ${i}`) m.visible = !!st.letters; }); },
     drawn: { 'collection card': 'a printed card behind the frame' }, fixed: { flange: 'bolted to the pavement' },
-    grips: [{ name: 'lid bar', part: 'letter lid', kind: 'bar', at: new THREE.Vector3(0, YS + (R + .017) * Math.sin(b), ZC + (R + .017) * Math.cos(b)) }, { name: 'door lock', part: 'collection door', kind: 'knob', at: new THREE.Vector3(0, Y0 + .228, F + .012) }],
+    grips: [{ name: 'lid bar', part: 'letter lid', kind: 'bar', at: new THREE.Vector3(0, YS + (R + .017) * Math.sin(b), ZC + (R + .017) * Math.cos(b)) }, { name: 'door lock', part: 'collection door', kind: 'knob', at: new THREE.Vector3(0, Y0 + .228, F + .013) }],
     anchors: { slot: [0, YS + .06, F], door: [0, Y0 + .15, F], top: [0, 1.52, ZC] },
     walk: { legs: [{ name: 'round the box', keys: [[0, .55, 1.62, 1.55, 0, 1.10, 0, 36], [2.5, .30, 1.80, .95, 0, 1.40, 0, 34], [5.5, .18, 1.86, .72, 0, 1.38, 0, 34], [7.5, .42, 1.42, .95, 0, 1.08, 0, 34], [10.5, .10, 1.30, .86, -.02, 1.05, 0, 34], [12.5, -1.05, 1.45, .55, 0, 1.15, 0, 36], [14.5, -.95, 1.55, -.85, 0, .95, 0, 40], [16.5, 1.05, 1.5, -.55, 0, .95, 0, 40], [18.5, 1.25, 1.55, 1.2, 0, .95, 0, 40]] }], at: { 'letter lid': 3.6, 'collection door': 8.4 } } });
   box = K.inner; K.set({});
