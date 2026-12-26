@@ -1,6 +1,6 @@
-round thumb_ruler 2 0,1,2
-round house_on_silver 2 0,1,2,3
+round thumb_ruler 3 0,1,2
+round house_on_silver 3 0,1,2,3
 thumb_ruler_c props/thumb_ruler 0 .5 check
 house_on_silver_c props/house_on_silver 0 .5 check
-round stone_disc 2 0,1,2
+round stone_disc 3 0,1,2
 stone_disc_c props/stone_disc 0 .5 check
