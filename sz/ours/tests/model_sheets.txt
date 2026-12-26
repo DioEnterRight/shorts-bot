@@ -1,4 +1,4 @@
-round wall_hooks 3 0,1,2
-round wallet_card 3 0,1,2,3
-wall_hooks_c props/wall_hooks 0 .5 check
+round wallet_card 4 0,1,2,3
+round cash_register 4 0,1,2
 wallet_card_c props/wallet_card 0 .5 check
+cash_register_c props/cash_register 0 .5 check
