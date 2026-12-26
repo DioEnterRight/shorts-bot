@@ -69,7 +69,7 @@ for s in (1, -1):
     S.lathe([(.0056, -.0012), (.0086, -.0010), (.0080, .0012), (.0056, .0016), (.0056, -.0012)], (s * .0230, .1096, ZC), CV, "chrome", "Y", 28)
 
 # ── the handset, across the cradle ──
-HS = S.node("handset", (0, .1360, ZC), parent=CV)
+HS = S.node("handset", (0, .1360, ZC))      # not a part of the cover: it lies on it, and stays in the hand when the cover tips
 with S.part(name="handset", longest=.012):
     n = 22
     pts = [(-.0900 + .180 * i / n, .1365 + .0150 * math.sin(math.pi * i / n), ZC) for i in range(n + 1)]

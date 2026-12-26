@@ -1,0 +1,14 @@
+stagecheck: 0 figures, 8 objects, 120 frames at 10 fps .....
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^wallet$/ 1.2–2.1 · the full-model test works 'cover' by itself
+  free: /^cover \(in wallet\)$/ 1.2–2.1 · the full-model test works 'cover' by itself
+  free: /^wallet$/ 4.6–5.5 · the full-model test works 'card 1' by itself
+  free: /^card 1 \(in wallet\)$/ 4.6–5.5 · the full-model test works 'card 1' by itself
+  free: /^wallet$/ 5.8–6.7 · the full-model test works 'card 2' by itself
+  free: /^card 2 \(in wallet\)$/ 5.8–6.7 · the full-model test works 'card 2' by itself
+  free: /^wallet$/ 7–7.9 · the full-model test works 'card 3' by itself
+  free: /^card 3 \(in wallet\)$/ 7–7.9 · the full-model test works 'card 3' by itself
+  free: /^wallet$/ 9–9.9 · the full-model test works 'folded notes' by itself
+  free: /^folded notes \(in wallet\)$/ 9–9.9 · the full-model test works 'folded notes' by itself
+STAGECHECK: pass (no findings)

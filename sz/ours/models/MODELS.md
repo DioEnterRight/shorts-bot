@@ -111,4 +111,4 @@ entered; until then a script may show it from outside only.
 - One of a real pair or set (one fence of two): say so in "what", "type" and "facts" of the entry, else the model judge blocks it.
 - Every round in rounds.md gets a line that starts "- defects:" at once; a round without it does not count, and a finished final cannot be saved.
 - The target is the real size from a source, set before building; loose ends (tassels, cords) are in it from the start.
-- Finals are drawn on the PC's card: one takes about 10 minutes there (a whole film at full quality). On the free runners not proven yet: the first try (26 December, domino) stopped at a missing ffmpeg.
+- Finals are drawn on the PC's card: one takes about 10 minutes there. Not on the free runners: tried twice on 26 December (domino); with ffmpeg in place one single frame at full quality took more than 3 minutes without a card, a film has about 300.

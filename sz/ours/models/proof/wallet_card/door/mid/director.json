@@ -1,72 +1,41 @@
 {
  "id": "wallet_card",
  "stage": "mid",
- "module_sha": "da755be2bde9a5e9",
+ "module_sha": "2fc91a01093e3241",
  "film_sha": "04acf6838a38b083",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Visible wood gap on both sides of the spine when the wallet is open",
-   "where": "sz/ours/lib/en/props/wallet_card_mesh.js, spine and cover hinge geometry",
-   "fix": "Join the spine to both halves with no visible gap at any opening angle, and re-render the door-open test to confirm no background shows through."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "When the wallet is open, the spine is a separate dark strip with wood showing between it and the right half, and a thin gap on its other side. The halves look unattached, like a tear in a solid part.",
-   "where": "2.00-4.67 s and strip1 from about 2 s on",
-   "fix": "Make the spine one continuous leather band that overlaps or butts flush to both halves. Remove the visible wood gaps. The spine should have no daylight on either side at any cover angle, including the 70-degree mid-fold."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "da755be2bde9a5e9+04acf6838a38b083+mid",
-  "sight": "5718",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "2fc91a01093e3241+04acf6838a38b083+mid",
+  "sight": "1620",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. In strip1 the cover lifts around the spine at the left edge, passes about 70 degrees at roughly 1.5 s, and lies flat open by about 2 s. It turns about the spine and does not slide, shrink or vanish. The cover's inner face is lit and readable throughout.",
-   "2": "Yes, a real inside. On the right half there are three stacked card pockets with leather lips. Three cards sit in them: a blue PAY CARD with a chip, a red SAVINGS CLUB and a cream PUBLIC LIBRARY with a barcode. A burlap-lined note pocket sits behind them, holding a folded green-grey note. The left half has its own inner pocket outline. Each part has its own depth and shape.",
-   "3": "One fault. When open (t02.00, t03.33, t04.67 in the 1 s-spaced stills, and strip1 from about 2 s), the spine strip does not join the halves. Bare wood shows between the spine and the right half, and in places between the spine and the left half. On a real bifold the spine leather is continuous, so this is a tear in a solid part, not an open part of the design. I saw no part passing through another. The cover clears the cards as it lifts. The cream card's top edge at t06.00 shows a slightly bumpy, scalloped line where it meets the red card. That is a note only.",
-   "4": "Yes. The opening and the inside are lit warmly, in focus and unobstructed. The left half is in soft shadow but still readable. The card faces and the barcode are sharp at phone size.",
-   "5": "Cover: it hinges on the spine, 0 to 176 degrees, as a real bifold does, and the motion pair matches. Card: it slides straight out of its pocket along its length, which is correct for a card. The pair shows it raised well clear of the wallet, so the travel is believable. Folded notes: the sheet draws out of the rear note pocket, the same way a real note does. The pair shows the notes lifted clear of the pocket. I found nothing that moves wrongly for the real type.",
-   "6": "No floating parts, flat pictures or pass-throughs. The cards and the note sit in their pockets. The only hole is the spine gap described in 3.",
-   "7": "I cannot answer: side_by_side.jpg was not among the files supplied. From the stills alone, the leather grain, stitching, layered edges and card prints are well made, and I would not call anything clearly worse."
+   "1": "Yes. At 1.5 s the cover lifts from its right edge and swings up on the spine at the left, standing almost upright at about 1.5 s (strip1, frame 4). It then lies open to the left of the base by 2.0 s. It turns about the hinge and does not slide, shrink or vanish. The spine fold is visible in the closed frames at 0.5 to 1.0 s. The folded notes are drawn up out of the note pocket at 9 to 11 s and sink back by 12 s.",
+   "2": "Yes, a real inside at several depths. The right half has a linen-lined pocket block with a stitched leather front and two thin slot edges. Three cards sit in it, stacked at different depths: blue PAY CARD, red SAVINGS CLUB and cream PUBLIC LIBRARY. A sage-green folded note stands behind them. The left half has a slip pocket panel with a gold edge line. The spine band between the halves is dark leather.",
+   "3": "No hole, see-through wall or clipping that I can see. The beige linen rim around the pockets is a real lining edge, and the cards come out of behind the leather pocket front cleanly. The cover swings without passing through the base. The dark left panel at 2.0 s is cast shadow, not a missing face.",
+   "4": "Yes. The pockets, the card faces and the printing (chip, number dots, barcode, READER/MEMBER) are lit and sharp at every still. The left panel is darker at 2.0 s but still readable, and it is lighter by 3.3 s. The look matches the warm, soft light of the two look_pack frames.",
+   "5": "The three pairs are right for a bifold wallet. The cover swings up on the spine, not slides. The card slides out of its slot, and the folded notes come up out of their pocket. Nothing is a hinged part that slides or a part that cannot move there.",
+   "6": "No hole, flat picture standing in for a part, floating part or pass-through. The card faces are thin solid slabs with rounded corners and visible edges. The notes have a folded sheet with a thick edge. The cards and notes at 8.7 to 10.0 s lie over the leather and do not sink into it.",
+   "7": "side_by_side.jpg was not among the files given, so I cannot compare it. I will not invent a finding."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.00-4.67 s and strip1 from about 2 s on",
-    "what": "When the wallet is open, the spine is a separate dark strip with wood showing between it and the right half, and a thin gap on its other side. The halves look unattached, like a tear in a solid part.",
-    "fix": "Make the spine one continuous leather band that overlaps or butts flush to both halves. Remove the visible wood gaps. The spine should have no daylight on either side at any cover angle, including the 70-degree mid-fold."
+    "severity": "note",
+    "time": "2.0 s",
+    "what": "The left slip-pocket panel is a plain flat panel with one edge line and little depth. It is also in shadow from the lifted cover. This is acceptable for a slip pocket.",
+    "fix": "Optional: add a visible pocket-mouth thickness."
    },
    {
     "severity": "note",
-    "time": "0.67 s",
-    "what": "Closed, the rolled spine pokes out past the top-left corner of the cover like a separate tube.",
-    "fix": "Optional: trim or round it to sit flush with the cover edge."
-   },
-   {
-    "severity": "note",
-    "time": "6.00 s",
-    "what": "The cream card's top edge shows a slightly scalloped line where it meets the red card.",
-    "fix": "Optional: smooth it."
+    "time": "whole",
+    "what": "Size is 11.6 x 9.8 cm with three cards and two notes, matching the facts. The inside contents are marked [A] in the facts, so the card names and colours are taste, not faults.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Visible wood gap on both sides of the spine when the wallet is open",
-    "where": "sz/ours/lib/en/props/wallet_card_mesh.js, spine and cover hinge geometry",
-    "fix": "Join the spine to both halves with no visible gap at any opening angle, and re-render the door-open test to confirm no background shows through."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "When the wallet is open, the spine is a separate dark strip with wood showing between it and the right half, and a thin gap on its other side. The halves look unattached, like a tear in a solid part.",
-    "where": "2.00-4.67 s and strip1 from about 2 s on",
-    "fix": "Make the spine one continuous leather band that overlaps or butts flush to both halves. Remove the visible wood gaps. The spine should have no daylight on either side at any cover angle, including the 70-degree mid-fold."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

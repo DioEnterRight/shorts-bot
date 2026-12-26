@@ -10570,11 +10570,11 @@
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wallet_card/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wallet_card.glb",
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
-   "poly": 61910,
+   "poly": 59296,
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -10596,7 +10596,80 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.1137,
+    0.0123,
+    0.098
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "cover",
+     "part": "cover",
+     "kind": "turn",
+     "motion": "folds open on the spine",
+     "limits": {
+      "deg": [
+       0,
+       176
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 1",
+     "part": "card 1",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 2",
+     "part": "card 2",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "card 3",
+     "part": "card 3",
+     "kind": "push",
+     "motion": "slides out of its pocket",
+     "limits": {
+      "m": [
+       0,
+       0.036
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "folded notes",
+     "part": "folded notes",
+     "kind": "push",
+     "motion": "drawn out of the note pocket",
+     "limits": {
+      "m": [
+       0,
+       0.045
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "thumb_ruler",
