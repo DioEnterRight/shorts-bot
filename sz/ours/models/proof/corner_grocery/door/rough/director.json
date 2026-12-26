@@ -1,0 +1,73 @@
+{
+ "id": "corner_grocery",
+ "stage": "rough",
+ "module_sha": "22ef36af924875f2",
+ "film_sha": "2857de3f1e2f8f35",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "22ef36af924875f2+2857de3f1e2f8f35+rough",
+  "sight": "4145",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (about 6 s) swings open on its hinge edge and shows the shop. The rear door (about 26 s) swings open and shows the lawn. The stock room door (about 21 s) is a hinged panel turned edge-on at the frame. The three fridge doors (about 16 s) hinge on their side hinges. The A-board rear leaf (0.55 s) opens like a real easel. The awning arms swing out and the scalloped canvas stretches with them. None of these slides, shrinks or vanishes.",
+   "2": "The shop has a real inside. At 6.10 s I see a black-and-white checker floor, a pressed-tin ceiling, two pendant lamps, a teal counter with a wood top, a 'FRESH EGGS / COFFEE GROUND' sign and a panelled back door. The fridge (16.07 s) holds wire shelves with a frame and crates on top. The ladder pair shows open wooden shelving. The stock room (21.61 s) holds only a wall shelf on brackets, beadboard wainscot and a plank floor. That is sparse but it is a real room, not a hole.",
+   "3": "I found no holes, torn faces or parts passing through each other. Three see-through areas are right for the type. (1) The shop windows show the interior, with clean frames and reflections. (2) The fridge glass doors show shelves behind them. (3) The open front door shows the interior. The wire shelves look hazy through the fridge glass. That is glass fogging, not a missing face.",
+   "4": "Yes. The front door opening (6.10 s), the fridge interior (16.07 s), the rear door opening and hand truck (26.05 s) and the A-board (0.55 s) are all lit, in focus and unobstructed. The stock room (21.61 s) is lit and readable.",
+   "5": "No pair is wrong. The awning arms swing from the wall bracket and the canvas follows. The front, rear and stock room doors turn about their hinges. The fridge doors swing on their side hinges. The ladder slides along the shelving rail, which is right for a library ladder. The hand truck wheels turn on their axle. The A-board leaf opens like an easel.",
+   "6": "No holes, flat pictures standing in for parts, or floating parts. The awning arm tips sit on the canvas edge. The hand truck stands on the floor with its shadow. The fridge hinges and handles are attached to the door and frame. The only see-through gaps are glass, the open doors and the open shelving, and all of them are real openings of the design.",
+   "7": "side_by_side.jpg was not in my image list, so I could not compare. On the stills alone the brick, beadboard, tile and wood textures, the bevelled door frames and the fridge hardware look well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "21.61 s",
+    "what": "The stock room is nearly bare (one shelf, wainscot, floor). The facts do not name its contents.",
+    "fix": "Optional: add a few crates or sacks when a film shows it."
+   },
+   {
+    "severity": "note",
+    "time": "16.07 s",
+    "what": "The fridge glass is hazy and slightly mesh-textured. It reads as frosted glass.",
+    "fix": "Optional: clearer glass."
+   },
+   {
+    "severity": "note",
+    "time": "0.55 s",
+    "what": "The plank board hinge and A-board back leaf look correct, and the chalk lettering is legible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.55.jpg",
+  "t01.66.jpg",
+  "t02.77.jpg",
+  "t03.88.jpg",
+  "t04.99.jpg",
+  "t06.10.jpg",
+  "t07.20.jpg",
+  "t08.31.jpg",
+  "t09.42.jpg",
+  "t10.53.jpg",
+  "t11.64.jpg",
+  "t12.75.jpg",
+  "t13.85.jpg",
+  "t14.96.jpg",
+  "t16.07.jpg",
+  "t17.18.jpg",
+  "t18.29.jpg",
+  "t19.40.jpg",
+  "t20.50.jpg",
+  "t21.61.jpg",
+  "t22.72.jpg",
+  "t23.83.jpg",
+  "t24.94.jpg",
+  "t26.05.jpg"
+ ]
+}

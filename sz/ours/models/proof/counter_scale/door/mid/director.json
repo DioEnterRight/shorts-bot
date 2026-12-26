@@ -1,0 +1,68 @@
+{
+ "id": "counter_scale",
+ "stage": "mid",
+ "module_sha": "fbbab36a965a78f1",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fbbab36a965a78f1+2599cd160bb75448+mid",
+  "sight": "1605",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The rear door is a drop-down flap hinged along its bottom edge, with visible knuckle hinges. It is shut at 9.04 s (flush panel with a brass knob). It is swinging down at 9.62 s, with the knob facing us and the opening growing from the top. It is fully open at 10.2-11.4 s, where the flap sits roughly horizontal under the opening. It turns about the hinge and does not slide, shrink or vanish. The scale pan and the levelling foot also move as listed, with no hand needed.",
+   "2": "There is a real inside. I see steel rods with brass pins, brass cylinder weights at different depths, a coil spring (9.62 s), a small linkage block, and a grey-green back panel. It reads as a mechanism, not an empty shell or a black hole.",
+   "3": "I found no hole, torn face or part passing through another. The only see-through gap is the door opening, and it is a real design opening: the interior shows through it, its edges are clean and bevelled, and the flap is a solid, closed-faced panel. The body end face beside the opening is solid. The glass-fronted dial shows a solid cream chart behind it, with no missing face.",
+   "4": "Yes. At 9.62 s and 11.38 s the opening is lit by the warm key light and in focus, with the flap below it and nothing in front. The interior is a little shadowed at the top edge but still readable. At the 0.29 s and 2.04 s views the dial, pointer, plate and 'HONEST WEIGHT' badge are crisp and legible.",
+   "5": "The three motion_pairs sheets are right for the real type. (a) The scale pan sinks slightly and stays level on its post: a push, correct for a pan-on-pillar scale. (b) The levelling foot turns its knurled knob, and the cell pair shows 30 deg of rotation with no travel: correct. (c) The rear door goes from a shut panel with a knob to an open flap hinged at the bottom, with the mechanism visible: correct, a hinge and not a slide. I see nothing wrong.",
+   "6": "Nothing is wrong. I see no floating part and no flat picture standing in for a part. The pan sits on its collar and post, the feet sit under the body, the pillar sits on the base, and the pointer lies in front of the chart. The flap's hinge is attached to the body. The door opening is the only see-through gap and it is a legitimate design opening.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot judge this question. The mid-stage stills on their own show good bevels, beading, enamel and brass materials, readable lettering, small chips and rust spots, and an inside that has depth. I see nothing clearly weak."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "11.38 s",
+    "what": "The open flap reads a little thin and flat as a plate. Taste only, and it is not a fault.",
+    "fix": "Optional: add a thin lip or chain/stay to the flap."
+   },
+   {
+    "severity": "note",
+    "time": "0.29-4.0 s",
+    "what": "Pointer and chart read well. The model is the correct type, a 1920s-30s American-style computing dial scale with a pan on a pillar and no springs. The facts' [A] items (pan travel, sweep, chart) are plausible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

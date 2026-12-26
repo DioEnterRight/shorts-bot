@@ -1,0 +1,75 @@
+{
+ "id": "corner_grocery",
+ "stage": "mid",
+ "module_sha": "22ef36af924875f2",
+ "film_sha": "2857de3f1e2f8f35",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "22ef36af924875f2+2857de3f1e2f8f35+mid",
+  "sight": "8841",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Every part turns about a visible hinge or pivot. Awning arms swing out from the wall (0.5–4 s) and the scalloped valance drops into a striped awning. The front door swings in (6.0–7.5 s). The refrigerator door swings on its side hinges (16.5–19.5 s). The stock room door swings in (20.5–22 s). The rear door swings out (24–26 s). The A-board's rear leaf opens (0–1.5 s). None of them slides, shrinks or vanishes.",
+   "2": "Yes, there is a real inside. Through the front door you see a checkerboard tile floor, a pressed-tin ceiling, pendant lamps, a 'Fresh Eggs 10c / Coffee Ground Here' sign, a panelled stock room door, a wooden counter with a paper roll holder, a shelf unit and a wall of wooden shelving. The refrigerator holds wire shelves, shelf lips, dark bottle crates, a vent grille and door hinges and handles. The rear door opens onto a lawn, trees and paving, with a hand truck and a ladder standing inside.",
+   "3": "No fault found. The see-through gaps are all real open parts: the glass in the front door and the refrigerator doors, the open rear doorway, and the window glass. Their edges are clean. The window glass shows a milky fog band at about 4–5 s. It reads as glass reflection or haze, not a tear. I saw no clipping while any door moved.",
+   "4": "Yes. The refrigerator, the front door opening and the rear doorway are all lit and in focus. The refrigerator interior is a little pale and low in contrast, but the shelves and crates can still be read. The camera at 12–13 s sits tight against the shelving and the shelves are empty, which is fine for a library model.",
+   "5": "All eight pairs are right for the real type. Awning arms: hinged at the wall, they lift the awning out and down. Front and rear doors: swing about their hinge edges. Stock room door: opens inward on its hinges. Refrigerator door: hinged on the outer edge. A-board: the rear leaf opens like a real sandwich board. Rolling ladder: slides along the shelf rail. Hand truck wheels: spin in place. None of them is wrong.",
+   "6": "No hole, back-of-face, flat picture or floating part found. The refrigerator door's glass is a real glass pane in a frame. The window fog is a haze effect, not a hole. The awning has a visible underside and arms that connect to the wall.",
+   "7": "I did not open side_by_side.jpg: it is not in the file list I was given, so this answer is not based on it. From the look_pack frames and our own stills, ours has bevelled mouldings, brass trim, worn brick, wood grain, tile gloss and a believable interior. It reads as at least as well made. I can name nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.0-5.5 s",
+    "what": "Milky fog band across the shop window glass, reading as a haze or reflection smear.",
+    "fix": "Optional: reduce the glass reflection or haze if it looks like a tear on a phone."
+   },
+   {
+    "severity": "note",
+    "time": "12-13 s",
+    "what": "Interior shelves and refrigerator are empty and the refrigerator interior is rather pale. Goods are added later by furnish().",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "Awning, door and refrigerator travels are marked [A] (assumed) in the sources.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.55.jpg",
+  "t01.66.jpg",
+  "t02.77.jpg",
+  "t03.88.jpg",
+  "t04.99.jpg",
+  "t06.10.jpg",
+  "t07.20.jpg",
+  "t08.31.jpg",
+  "t09.42.jpg",
+  "t10.53.jpg",
+  "t11.64.jpg",
+  "t12.75.jpg",
+  "t13.85.jpg",
+  "t14.96.jpg",
+  "t16.07.jpg",
+  "t17.18.jpg",
+  "t18.29.jpg",
+  "t19.40.jpg",
+  "t20.50.jpg",
+  "t21.61.jpg",
+  "t22.72.jpg",
+  "t23.83.jpg",
+  "t24.94.jpg",
+  "t26.05.jpg"
+ ]
+}

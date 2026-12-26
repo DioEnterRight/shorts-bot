@@ -1,0 +1,1219 @@
+{
+ "id": "cash_register",
+ "module_sha": "4b1481053b354484",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "register drawer",
+   "part": "register drawer",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.29
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 1",
+   "part": "register key 1",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 2",
+   "part": "register key 2",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 3",
+   "part": "register key 3",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 4",
+   "part": "register key 4",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 5",
+   "part": "register key 5",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 6",
+   "part": "register key 6",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 7",
+   "part": "register key 7",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 8",
+   "part": "register key 8",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 9",
+   "part": "register key 9",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 10",
+   "part": "register key 10",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 11",
+   "part": "register key 11",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 12",
+   "part": "register key 12",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 13",
+   "part": "register key 13",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 14",
+   "part": "register key 14",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 15",
+   "part": "register key 15",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 16",
+   "part": "register key 16",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 17",
+   "part": "register key 17",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 18",
+   "part": "register key 18",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 19",
+   "part": "register key 19",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register key 20",
+   "part": "register key 20",
+   "kind": "push",
+   "motion": "push",
+   "limits": {
+    "m": [
+     0,
+     0.007
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 1",
+   "part": "amount tablet 1",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 2",
+   "part": "amount tablet 2",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 3",
+   "part": "amount tablet 3",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "amount tablet 4",
+   "part": "amount tablet 4",
+   "kind": "push",
+   "motion": "rise",
+   "limits": {
+    "m": [
+     0,
+     0.082
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register crank",
+   "part": "register crank",
+   "kind": "turn",
+   "motion": "crank",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "register lock",
+   "part": "register lock",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "27 openings: register drawer, register key 1, register key 2, register key 3, register key 4, register key 5, register key 6, register key 7, register key 8, register key 9, register key 10, register key 11, register key 12, register key 13, register key 14, register key 15, register key 16, register key 17, register key 18, register key 19, register key 20, amount tablet 1, amount tablet 2, amount tablet 3, amount tablet 4, register crank, register lock"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register drawer' is a group of its own"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.29 m of a 0.39 m opening"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 29.0 cm, the real part 29.0 cm (source A)"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (notes, drawer box, note clips, dividers), 3 depths"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "register drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2075 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 1' is a group of its own"
+  },
+  {
+   "opening": "register key 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "562 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 2' is a group of its own"
+  },
+  {
+   "opening": "register key 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 3' is a group of its own"
+  },
+  {
+   "opening": "register key 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 4' is a group of its own"
+  },
+  {
+   "opening": "register key 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 5",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 5' is a group of its own"
+  },
+  {
+   "opening": "register key 5",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 5",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 5",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 5",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "562 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 6",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 6' is a group of its own"
+  },
+  {
+   "opening": "register key 6",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 6",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 6",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 6",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "562 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 7",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 7' is a group of its own"
+  },
+  {
+   "opening": "register key 7",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 7",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 7",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 7",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "560 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 8",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 8' is a group of its own"
+  },
+  {
+   "opening": "register key 8",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 8",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 8",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 8",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 9",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 9' is a group of its own"
+  },
+  {
+   "opening": "register key 9",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 9",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 9",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 9",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "559 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 10",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 10' is a group of its own"
+  },
+  {
+   "opening": "register key 10",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 10",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 10",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 10",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 11",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 11' is a group of its own"
+  },
+  {
+   "opening": "register key 11",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 11",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 11",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 11",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "559 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 12",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 12' is a group of its own"
+  },
+  {
+   "opening": "register key 12",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 12",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 12",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 12",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "560 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 13",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 13' is a group of its own"
+  },
+  {
+   "opening": "register key 13",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 13",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 13",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 13",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "560 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 14",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 14' is a group of its own"
+  },
+  {
+   "opening": "register key 14",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 14",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 14",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 14",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 15",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 15' is a group of its own"
+  },
+  {
+   "opening": "register key 15",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 15",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 15",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 15",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "561 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 16",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 16' is a group of its own"
+  },
+  {
+   "opening": "register key 16",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 16",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 16",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 16",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "557 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 17",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 17' is a group of its own"
+  },
+  {
+   "opening": "register key 17",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 17",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 17",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 17",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "560 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 18",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 18' is a group of its own"
+  },
+  {
+   "opening": "register key 18",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 18",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 18",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 18",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "557 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 19",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 19' is a group of its own"
+  },
+  {
+   "opening": "register key 19",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 19",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 19",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 19",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "560 points move clear of every fixed part"
+  },
+  {
+   "opening": "register key 20",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register key 20' is a group of its own"
+  },
+  {
+   "opening": "register key 20",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "register key 20",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 7.0 mm"
+  },
+  {
+   "opening": "register key 20",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 0.7 cm, the real part 0.7 cm (source A)"
+  },
+  {
+   "opening": "register key 20",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "559 points move clear of every fixed part"
+  },
+  {
+   "opening": "amount tablet 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'amount tablet 1' is a group of its own"
+  },
+  {
+   "opening": "amount tablet 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "amount tablet 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 82.0 mm"
+  },
+  {
+   "opening": "amount tablet 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rise: moves 8.2 cm, the real part 8.2 cm (source A)"
+  },
+  {
+   "opening": "amount tablet 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "36 points move clear of every fixed part"
+  },
+  {
+   "opening": "amount tablet 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'amount tablet 2' is a group of its own"
+  },
+  {
+   "opening": "amount tablet 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "amount tablet 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 82.0 mm"
+  },
+  {
+   "opening": "amount tablet 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rise: moves 8.2 cm, the real part 8.2 cm (source A)"
+  },
+  {
+   "opening": "amount tablet 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "36 points move clear of every fixed part"
+  },
+  {
+   "opening": "amount tablet 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'amount tablet 3' is a group of its own"
+  },
+  {
+   "opening": "amount tablet 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "amount tablet 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 82.0 mm"
+  },
+  {
+   "opening": "amount tablet 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rise: moves 8.2 cm, the real part 8.2 cm (source A)"
+  },
+  {
+   "opening": "amount tablet 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "36 points move clear of every fixed part"
+  },
+  {
+   "opening": "amount tablet 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'amount tablet 4' is a group of its own"
+  },
+  {
+   "opening": "amount tablet 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "amount tablet 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 82.0 mm"
+  },
+  {
+   "opening": "amount tablet 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rise: moves 8.2 cm, the real part 8.2 cm (source A)"
+  },
+  {
+   "opening": "amount tablet 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "36 points move clear of every fixed part"
+  },
+  {
+   "opening": "register crank",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register crank' is a group of its own"
+  },
+  {
+   "opening": "register crank",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 5.1 cm from the part's middle (half its size 6.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "register crank",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "register crank",
+   "rule": "limits",
+   "ok": true,
+   "detail": "crank: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "register crank",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "365 points move clear of every fixed part"
+  },
+  {
+   "opening": "register lock",
+   "rule": "part",
+   "ok": true,
+   "detail": "'register lock' is a group of its own"
+  },
+  {
+   "opening": "register lock",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.2 cm from the part's middle (half its size 1.2 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "register lock",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (30 at least)"
+  },
+  {
+   "opening": "register lock",
+   "rule": "limits",
+   "ok": true,
+   "detail": "key: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "register lock",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "329 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: drawer case"
+  },
+  {
+   "opening": "drawer case",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 7 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 8 fixed, 2 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

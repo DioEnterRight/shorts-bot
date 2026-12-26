@@ -27,3 +27,7 @@ What changed since r1: the shop is split like the hospital ward. build() makes t
 
 ## r3
 - defects: 141,956 triangles with the refrigerator's new cooling units and drip trays. A bright ragged line runs along the back of the gondola's steps: their hidden edges were drawn as rubbed wood; seen only now that no goods stand before them.
+
+## r4
+- defects: none that stops it. 143,540 triangles (limit 150,000). Left as it is: a pale band of reflected sky on the shop windows from outside (4 to 5 s of the film), a pale refrigerator inside, blurred bands in the gondola's wood seen from close by.
+What changed since r3: the gondola's hidden edges are plain wood, the refrigerator's shelves are framed wire racks. The film's street shows its sky and is lighter in the shade.

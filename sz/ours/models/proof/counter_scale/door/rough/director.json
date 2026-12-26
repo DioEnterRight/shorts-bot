@@ -1,0 +1,73 @@
+{
+ "id": "counter_scale",
+ "stage": "rough",
+ "module_sha": "fbbab36a965a78f1",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fbbab36a965a78f1+2599cd160bb75448+rough",
+  "sight": "8157",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. I opened the t06.12, t09.62 and t11.38 stills and the motion_pairs sheet, and saw the rear door as a flap hinged along its bottom edge. It swings down and out, with visible barrel hinges at the bottom. It does not slide, shrink or vanish. The pan moves down a few millimetres and the foot turns, as the motions list says. I did not open every frame of the sequence (t00.88, t01.46 and the others), so I cannot rule out a glitch between the frames I saw.",
+   "2": "Yes. Behind the open door I see a horizontal steel rod with a brass collar, brass drums or cylinders at different depths, and a dark teal back panel. These are separate shapes at different depths. It is not an empty shell or a black hole.",
+   "3": "No faults seen. The only see-through gap is the rear opening. It is a real open part of the design, with clean edges. The inside shows through it, not the background. The door flap sits clear of the body. I saw no clipping, tears or missing faces on the body, pedestal, dial, pan or feet.",
+   "4": "Yes. The open door and its mechanism are lit and in focus at about 9.6 s. At about 6.1 s the half-open door shows the mechanism behind a flap lip. The dial face, the HONEST WEIGHT oval and the NO SPRINGS plate are crisp and readable.",
+   "5": "All three pairs are right for the real type. The scale pan travels a small amount downward, as on a no-springs counter scale. The levelling foot turns on its screw: the knurled knob looks nearly the same at 30 degrees, which is correct for a round part. The rear door swings open about its bottom hinge, and the closed-to-open pair shows a real hinge motion, not a slide.",
+   "6": "No hole, floating part, flat picture standing in for a part, or part passing through another. The pan sits on its stem and boss. The feet sit under the base with a visible thread. The pedestal sits on the base with its trim ring. The rear opening is a real open part of the design.",
+   "7": "The side_by_side.jpg was not in my file list, so I could not make that comparison. On the stills alone, ours has bevelled and rounded edges, brass piping, rivets, a knurled foot, chipped paint, a lit dial with a working pointer and an open mechanism. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The scale is a lit, realistic-material 3D prop. The look_pack frames are flat cartoon art with outlines. The prop is well made, but it is more photoreal than the house pack.",
+    "fix": "None required. Match the grade in the film."
+   },
+   {
+    "severity": "note",
+    "time": "9.62",
+    "what": "The mechanism inside is dense but small. The pan-travel pair is subtle (a few millimetres) and hard to see at phone size.",
+    "fix": "Optional: show the pan push with a heavier load or a closer crop."
+   },
+   {
+    "severity": "note",
+    "time": "11.38",
+    "what": "The 'Honest Weight' emblem and the fan layout are not sourced (marked [A]).",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}
