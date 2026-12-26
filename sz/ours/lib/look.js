@@ -114,7 +114,8 @@ export async function place(ctx, light) {
 //     smooth: true   one eased curve through all keys instead of even runs (a long flight);  whip: { deg, secs }   the shot begins in a fast turn that lands softly (real motion blur: render with mb)
 //     lands: u       the share of the film after which the people are in the picture; camAt.lands = that time in seconds (the film declares it as its establishing time)
 //     near: { kind, side, u }   a dark object close to the lens that the camera passes (lib/air.js near)
-//   o.wide = a staging that needs more room stands the camera further back; o.follow(t) → { y, z } = the whole view goes along with the action (a climb, a walk), in metres
+//   o.wide = a staging that needs more room stands the camera further back; o.follow(t) → { x, y, z, zoom } = the whole view goes along with the action (a climb, a walk, a thing that goes from
+//   hand to hand), in metres; zoom = the lens closes in on it by this much
 export function camera(P, W, o) {
   const F = { ...P.framing.p }, K = P.camera.p.keys, T0 = o.hook ?? 1.0, dur = o.dur, c = o.centre || [1.15, -.05], mir = o.mirror ? -1 : 1, wide = o.wide ?? 1;
   const ease = { even: u => u, late: u => .9 * u + .1 * u * u, early: u => 1.1 * u - .1 * u * u }[P.pacing?.p?.camera || 'even'];
@@ -139,7 +140,7 @@ export function camera(P, W, o) {
   const at = t => { let q = new Array(N).fill(0); if (M.smooth) q = curve(t); else for (let i = -4; i <= 4; i++) raw(t + i * .1).forEach((v, c) => { q[c] += v / 9; });
     return C({ d: Math.exp(q[1]), az: q[2], h: q[3], ty: q[4], z: q[5], f: Math.exp(q[6]), yaw: q[7] + turn(t), pitch: q[8] }); };
   at.dur = dur; at.lands = Math.max(M.lands ? T0 + M.lands * (dur - T0) : 0, M.whip ? .45 * M.whip.secs : 0);
-  return !o.follow ? at : Object.assign(t => { const c = at(t), f = o.follow(t), m = W.dir(0, f.y || 0, f.z || 0); return [c[0] + m.x, c[1] + m.y, c[2] + m.z, c[3] + m.x, c[4] + m.y, c[5] + m.z, c[6]]; }, { lands: at.lands, dur });
+  return !o.follow ? at : Object.assign(t => { const c = at(t), f = o.follow(t), m = W.dir(f.x || 0, f.y || 0, f.z || 0); return [c[0] + m.x, c[1] + m.y, c[2] + m.z, c[3] + m.x, c[4] + m.y, c[5] + m.z, f.zoom ? 2 * Math.atan(Math.tan(c[6] * Math.PI / 360) / f.zoom) * 180 / Math.PI : c[6]]; }, { lands: at.lands, dur });
 }
 
 // ── pacing: where the action's beats fall in the film. beats = the action's own times (s), plan.pacing.p.at = the same beats as shares of the film ──
