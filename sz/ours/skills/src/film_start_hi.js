@@ -32,7 +32,7 @@ export async function build(ctx) {
   let H = null, F = null;
   const pose = t => {
     const eye = camAt(t), turn = ss(seg(t, L.DUR * .45, L.DUR * .7));
-    H = A.over(R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), A.wave(t, { side: 'L', hz: 1.8, k: 1 - turn }));
+    H = A.over(R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), A.wave(t, { side: 'L', low: true, hz: 1.8, k: 1 - turn }));
     F = R6.stand(buyer.G, B0.toArray(), face(B0, S0) + .9 * turn, t, { seed: 5 });
     seller.draw({ ...H, E: E(CAST_IN.chaiwala, 'smile', t, 3), lookAt: B0.clone().add(new THREE.Vector3(0, 1.5, 0)).toArray() }, { t });
     buyer.draw({ ...F, E: E(CAST_IN.kurta, turn > .5 ? 'surprise' : 'smile', t, 7), lookAt: turn > .5 ? eye.slice(0, 3) : S0.clone().add(new THREE.Vector3(0, 1.5, 0)).toArray() }, { t });
