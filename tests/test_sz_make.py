@@ -199,3 +199,12 @@ def test_an_episode_brings_every_place_a_look_plan_can_name(tmp_path, monkeypatc
     want = set(re.findall(r"import\('\.\./(sets/\w+\.js)'\)", (sz_make.ROOT / "sz" / "ours" / "lib" / "look.js").read_text(encoding="utf-8")))
     ours = {f"sets/{p.name}" for d in ("sets", "lib/en/sets", "lib/hi/sets") for p in (sz_make.ROOT / "sz" / "ours" / d).glob("*.js")}      # add-ours.mjs brings these
     assert want and want - ours <= set(calls[0][calls[0].index("--with") + 1].split(","))
+
+
+def test_the_picture_maker_is_told_the_accepted_people_and_saved_models_of_its_language_only():
+    en, hi = "\n".join(sz_make.ready("en")), "\n".join(sz_make.ready("hi"))
+    assert "person `us_grocer` (cast/cast_en.js): village shopkeeper" in en and "model props/class40.js: locomotive, UK, 1960-1967" in en
+    assert "`halwai` (cast/cast_in.js): the sweet seller" in hi and "model props/ward_bed.js" in hi
+    assert "halwai" not in en and "us_" not in hi and "ward_boy" not in hi   # ward_boy is built, not accepted
+    story = {"facts": ["a"], "lang": "en"}
+    assert all(("us_grocer" in sz_make.picture_task(sz_make.Path("x"), s, story, "b")) == (s in ("look", "rough")) for s in sz_make.PICTURE)

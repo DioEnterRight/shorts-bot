@@ -103,11 +103,11 @@ A new def starts as a copy of the closest pack def (its name goes in `from`). Ev
 | id | who | from | the one strong trait | rest |
 |---|---|---|---|---|
 | `us_girl` | mill village girl, USA 1938 | KID | two plaits with red ribbons | flower print dress, freckles, white collar |
-| `us_mother` | her mother | NURSE | mustard kerchief tied on top | teal housedress, cream bib apron with a bow behind |
-| `us_printer` | printer of the flour mill | STOKER | square hat folded from paper | rust shirt, apron with ink stains, ink on the cheek |
-| `us_father` | farm worker | ENGINEER | wide straw hat | denim overalls, red check shirt, stubble |
-| `us_grocer` | village shopkeeper | ENGINEER | bald crown with curls over the ears | round glasses, red bow tie, green waistcoat, white apron |
-| `us_neighbor` | well dressed townswoman | LADY_FLOWERS | navy hat over a waved blond bob | coral coat, dark red sleeves, cream collar |
+| `us_mother` | her mother, USA 1938 | NURSE | mustard kerchief tied on top | teal housedress, cream bib apron with a bow behind |
+| `us_printer` | printer of the flour mill, USA 1938 | STOKER | square hat folded from paper | rust shirt, apron with ink stains, ink on the cheek |
+| `us_father` | farm worker, USA 1938 | ENGINEER | wide straw hat | denim overalls, red check shirt, stubble |
+| `us_grocer` | village shopkeeper, USA 1938 | ENGINEER | bald crown with curls over the ears | round glasses, red bow tie, green waistcoat, white apron |
+| `us_neighbor` | well dressed townswoman, USA 1938 | LADY_FLOWERS | navy hat over a waved blond bob | coral coat, dark red sleeves, cream collar |
 
 `EN_FORMS.us_girl_sack` is the girl in plain sack cotton. Words on cloth (a mill's name) are painted by the film, never here. The grocer once had a flat black
 side fringe and a small moustache: refused, it read as Hitler. Never both on one man.

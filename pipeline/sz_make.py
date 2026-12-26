@@ -139,10 +139,25 @@ Write thumb.json: {{"t": <second of a clean frame>, "hero": [x, y, w, h], "prop"
 }
 
 
+def ready(lang: str) -> list[str]:
+    """What our own library holds for this language, finished and accepted: the people of cast_en.js / cast_in.js with their row of CHARACTER_STANDARD.md, then the saved models."""
+    ours, half, name = ROOT / "sz" / "ours", "hi" if lang == "hi" else "en", "in" if lang == "hi" else "en"
+    accepted = re.search(rf"export const CAST_{name.upper()} = \{{([^}}]*)\}}", (ours / "lib" / half / "cast" / f"cast_{name}.js").read_text(encoding="utf-8"))[1]
+    standard = (ours / "CHARACTER_STANDARD.md").read_text(encoding="utf-8")
+    who = {r[0]: f"{r[1].replace('*', '')}: {r[2]}" for r in re.findall(r"(?m)^\| `(\w+)` \| ([^|]+) \| [^|]+ \| ([^|]+) \|", standard)}
+    out = [f"person `{i}` (cast/cast_{name}.js): {who.get(i, i).strip()}" for i in re.findall(r"(\w+):", accepted)]
+    for e in json.loads((ours / "lib" / half / "INDEX.json").read_text(encoding="utf-8"))["entries"]:
+        if e["source"] == "ours" and e["status"] == "ready" and (g := e.get("tags")):
+            out.append(f"model {'/'.join(Path(e['path']).parts[-2:])}: {g['kind']}, {g['region']}, {'-'.join(map(str, g['era']))}")
+    return out
+
+
 def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | None = None) -> str:
     out = [brief, f"TASK: you work on ONE film, in the folder episodes/{ep.name} (you stand in the workspace; change nothing outside that folder). Read lines.json, timeline.json and design.md there first. The words, "
            "facts and timing are approved: never change them (in lines.json you may only add to shows and models).",
            PICTURE[step].format(slug=ep.name), "FACTS OF THE STORY (nothing else is a fact):\n- " + "\n- ".join(story["facts"])]
+    if step in ("look", "rough"):
+        out.append("READY IN OUR LIBRARY (accepted; use one where the story's country, year and role fit it, else the pack's own cast and parts; never bend the story to them):\n- " + "\n- ".join(ready(story.get("lang", "en"))))
     if fixes:
         out.append("FIX EXACTLY THESE, keep the rest:\n" + "\n".join("- " + (f if isinstance(f, str) else json.dumps(f, ensure_ascii=False)) for f in fixes))
     out.append("You have no shell: write the files, the program runs and checks them.")
