@@ -1,2 +1,2 @@
-round ship_cannon 4 0,1,2,3
-ship_cannon_c props/ship_cannon 0 .5 check
+round stone_crypt 1 0,1,2,3
+stone_crypt_c props/stone_crypt 0 .5 check
