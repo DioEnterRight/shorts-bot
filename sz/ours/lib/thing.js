@@ -44,5 +44,6 @@ export function thing(name, { MESH, mats, parent = null, scale = 1, moves = [], 
   const api = { group, inner, node, set, state: st, opens, sections: [], grips: [], plain, fixed: {}, drawn: {}, ...more,
     anchors: Object.fromEntries(Object.entries(anchors).map(([n, p]) => [n, new THREE.Vector3(...p).multiplyScalar(scale)])),
     walk: { for: .9, legs: walk.legs.map(l => ({ ...l, keys: l.keys.map(p => [p[0], ...p.slice(1, 7).map(v => v * scale), p[7]]) })), at: walk.at } };
+  walk.legs.forEach((l, i, L) => { if (i && l.keys[0][0] < L[i - 1].keys.at(-1)[0]) throw new Error(`${name}: walk leg '${l.name}' starts at ${l.keys[0][0]} s, before the leg ahead of it ends: the times run through the whole walk`); });
   pose(); api.dims = measure(group); return api;
 }

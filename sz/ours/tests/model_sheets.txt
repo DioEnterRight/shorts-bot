@@ -1,2 +1,2 @@
-round ship_cannon 1 0,1,2,3
-ship_cannon_c props/ship_cannon 0 .5 check
+round mailbox_red 3 0,1,2,3
+mailbox_red_c props/mailbox_red 0 .5 check
