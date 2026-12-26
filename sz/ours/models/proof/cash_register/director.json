@@ -1,78 +1,53 @@
 {
  "id": "cash_register",
  "module_sha": "4b1481053b354484",
- "hands_sha": "c503841b7cefe5db",
- "verdict": "fix",
+ "hands_sha": "862b9315d333eb26",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:gap",
-   "what": "grip counter-g00: a gap between the hand and the prop",
-   "where": "2.1 s register crank (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "The hero R hand is not on the crank",
-   "where": "counter grip g00, t=2.10, register crank",
-   "fix": "Retarget the grip to the crank handle knob so the palm rests on the handle, and route the arm clear of the keys. Then re-render the grip crop."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
-   "where": "2.10",
-   "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "4b1481053b354484+c503841b7cefe5db",
-  "sight": "5022",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "4b1481053b354484+862b9315d333eb26",
+  "sight": "8549",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. It reads as a US amount-key brass register of about 1905-1915. It has a sloped keyboard of 20 round-capped amount keys, a pop-up tablet window showing $0.25, a side crank, a rosette plate, a key lock, a wooden base with a drawer, and a brass finish with beaded edges. I see no feature from another type, era or region. The key faces use $ and ¢ values, which suits a US register.",
-   "2": "No part floats and I see no hole or seam. The tablet box is open at the back and its glass is visible on the side. The background shows through it with clean frame edges, as on a real register, so I count that as a real open part and it is fine. The drawer is a clean open void.",
-   "3": "The size is right. It is about 54 cm over the crank, in line with the source figures of 50-52 cm. Beside the figure it reads as a counter-top machine.",
-   "4": "Yes. It has clean PBR brass, bevelled edges that catch the light, readable shapes and a brushed finish. It is not a stack of raw primitives, and it fits the look_pack's world.",
-   "5": "Ours looks at least as well made as the PACK vault door. The bevels, the keys with their stems and printed labels, the engraved panels and the wood base all hold up. Nothing is clearly worse. The drawer interior and the tablet window interior are plain, which I note as taste only."
+   "1": "Yes. It reads as a smooth brass amount-key register of about 1905-1915 for the US. It has five columns of four keys in cent and dollar values (1c to 50c, 75c, $1, $2, $5) with chrome stems and cream caps. It has a pop-up tablet window with $0.25 showing, a side crank with a rosette on the plate, a key lock, a plain brass case with engraved panel lines, and a wood base with a drawer and brass knob. I see nothing from another type, era or region (no electric motor, no receipt printer, no plastic). Note: a '$' tablet in the window is slightly tidier than the real thing.",
+   "2": "Nothing floats, clips or shows a hole. The tablet window is open at the front and back with clean frame edges and the background visible through it. That matches a real register, so it is a real open part, not a tear. Seams are clean and the base planks join neatly. In the back view (t4.00) the right end of the '5' tablet tucks behind the frame wall. At that angle it reads as normal, so it is a note only.",
+   "3": "The size is right. Drawn 54 x 61 x 46 cm against the sources' 50-52 cm high, 46-51 cm wide and 41 cm deep. It is about 1.2x on depth at most, and it sits in sensible proportion to the pedestal and the puppet. Note: the sources do not back the 61 cm figure, so it could come down a little.",
+   "4": "Yes. It has clean PBR brushed brass, bevelled edges that catch the sun in a warm line, readable key rows and a crisp tablet, so it is not a stack of primitives. It matches the warm, saturated, soft-lit look of the two look_pack frames.",
+   "5": "Ours is as well made as the PACK vault door or better: it has bevels, an engraved rosette, key stems with shadows, wood grain and a glass window. Nothing is clearly worse. Note: the crank in the grip crop (t2.10) looks pale and glassy next to the chrome in t2.00, which is only a look difference at that angle."
   },
   "hands": {
-   "counter-g00": "gap",
+   "counter-g00": "ok",
    "counter-g01": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.10",
-    "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
-    "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
+    "severity": "note",
+    "time": "t2.10",
+    "what": "The crank stem looks pale and translucent in the close crop, unlike the chrome in the t2.00 still. The fist closes on the stem above the knob, which is acceptable for a crank.",
+    "fix": "Optional: check the crank material's roughness and tone when it is lit from behind."
    },
    {
     "severity": "note",
-    "time": "4.90",
-    "what": "On the drawer pull (counter-g01) the mitt rests on the drawer front, and the drawer's wood end edge overlaps the mitt tip. This is the known box-edge fist notch (SZ3J). It reads as fingers over the front edge.",
-    "fix": "None required."
+    "time": "t4.90",
+    "what": "The drawer front overlaps the fist's fingertips, the known notch effect (SZ3J). It reads as a hook on the drawer's top edge, with no clip.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "0-5",
-    "what": "The drawer pull knob, the key values and the note designs are marked [A] (assumed) in the facts. The tablet window interior is plain.",
-    "fix": "None required."
+    "time": "t4.00",
+    "what": "The right end of the '5' tablet is hidden behind the window's side wall in the back view.",
+    "fix": "Optional: move the tablet strip about 5 mm inward."
+   },
+   {
+    "severity": "note",
+    "time": "facts",
+    "what": "Depth of 61 cm is above the cited sources, which give about 41-46 cm.",
+    "fix": "Optional: reduce the depth, or mark it [A]."
    }
   ],
-  "fixes": [
-   {
-    "what": "The hero R hand is not on the crank",
-    "where": "counter grip g00, t=2.10, register crank",
-    "fix": "Retarget the grip to the crank handle knob so the palm rests on the handle, and route the arm clear of the keys. Then re-render the grip crop."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The grip on the crank (counter-g00). The mitt rests on the sloped key deck and the key stems, about one hand-height above the crank. The crank's lever and boss are visible below the mitt and are not touched. The arm also runs across the key field. A viewer reads this as a hand beside the crank, not on it.",
-    "where": "2.10",
-    "fix": "Move the hero R grip target onto the crank handle knob at the lower end of the lever. Reach from the side and above, with the palm on the handle and the fingers around it, and keep the forearm clear of the keys. Alternatively, put the mitt on the crank's top boss while the lever turns."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

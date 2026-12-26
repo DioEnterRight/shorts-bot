@@ -23,3 +23,6 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r2
 - defects: seen at full size: a saw-tooth shadow where the fluted caps meet the cups, the cups' outline is cut in corners; the check counted the handset's own cord as a wall (declared as its seal). Else good.
+
+## r3
+- defects: seen at full size: none that stops it; the caps meet the cups cleanly, the outline is round, the base has a turned-up rim.

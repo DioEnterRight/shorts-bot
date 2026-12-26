@@ -33,3 +33,6 @@ The lid carries the amount window and is screwed down: only the lock in it turns
 
 ## After the final (26 December)
 Final film passed; the model judge refused the save: the module offers two places for a hand (drawer pull, crank) and no film shows a hand on them. The offer stays; a short hand film (tests/hand_test) has to prove both.
+
+## Hand proof (26 December)
+A clerk turns the crank once and pulls the drawer out (tests/hand_test): stagecheck pass, two crops. The judge first read the crank grip from the side as a gap; seen from the front corner it passed.

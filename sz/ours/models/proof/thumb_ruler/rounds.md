@@ -33,3 +33,6 @@ The judge refused it: the brass flashed white where the walk passed behind the r
 
 ## r4
 - defects: drawn before the real width and thickness were known (30 mm, 4.6 mm): the next round counts.
+
+## r5
+- defects: seen at full size: none that stops it; 42 mm wide and 3.2 mm thick now, as the museum's; the wood is a little yellow in the low sun.

@@ -29,3 +29,6 @@ A big pale disc with a hole and a pole through it; the step rings, tool pits, bl
 
 ## r4
 - defects: drawn before it was made thinner after the real ones: the next round counts.
+
+## r5
+- defects: seen at full size: none that stops it; 22 cm thick at the hole, the pole is drawn out clear of the stone.
