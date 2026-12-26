@@ -1,0 +1,116 @@
+"""stone_disc.py: a rai stone of Yap: a limestone disc 1.8 m across, 30 cm thick near its hole and thinner at the rim, ringed with the shallow steps it was cut in, chipped, pitted and mossy, leaning back a little
+against two stones, a carrying pole of bamboo through its hole. Output stone_disc_mesh.js; module lib/en/props/stone_disc.js."""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import shapes as S
+import ward_parts as P
+import ward2_parts as Q
+from mathutils import Vector, noise
+
+OUT = Path(sys.argv[-1])
+S.reset()
+R, HOLE, TILT = .90, .145, 7     # radius, the hole's radius at its waist, degrees it leans back
+N = S.node("stone disc", (0, 0, 0))
+rnd = __import__("random").Random(11)
+chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.random() * .045, rnd.choice((1, -1))) for _ in range(26)]
+
+
+def thick(q):
+    """half the thickness at a radius: a swelling round the hole, steps outwards, a blunt rim"""
+    t = .150 - .085 * max(0, min(1, (q - .16) / .74)) ** .8
+    for ring in (.36, .55, .73):    # the cut steps, worn round
+        t += .0075 * (1 - 1 / (1 + math.exp(-(q - ring) / .008))) - .0035
+    return t
+
+
+def rock(p, a, q, side):
+    """the hand-dressed face: broad waves, tool pits, small pores, blows knocked out of the rim"""
+    v = Vector(p)
+    h = .016 * noise.noise(v * 2.1) + .0075 * noise.noise(v * 6.3 + Vector((3, 1, 7)))
+    pit = noise.noise(v * 23 + Vector((9, 2, 4)))
+    h += .0036 * noise.noise(v * 14) - .0070 * max(0, pit - .12) - .010 * max(0, noise.noise(v * 41) - .34)
+    for ca, w, deep, s in chips:
+        d = abs((a - ca + math.pi) % (2 * math.pi) - math.pi) * q
+        if s * side >= 0 and d < w and q > R - .16:
+            k = (1 - (d / w) ** 2) * max(0, min(1, (q - (R - w * 1.15)) / (w * 1.15)))
+            h -= deep * k * (.8 + .5 * noise.noise(v * 17))
+    return h
+
+
+nA = 288
+prof = []   # (radius, half thickness signed, normal r, normal z)
+nr = 46
+for i in range(nr + 1):
+    q = HOLE + .040 + (R - .050 - HOLE - .040) * i / nr
+    prof.append((q, thick(q), 0, 1))
+edge = thick(R - .05)
+for i in range(1, 12):
+    a = math.pi * i / 12
+    prof.append((R - .05 + .05 * math.sin(a), edge * math.cos(a), math.sin(a), math.cos(a)))
+for i in range(nr, -1, -1):
+    q = HOLE + .040 + (R - .050 - HOLE - .040) * i / nr
+    prof.append((q, -thick(q), 0, -1))
+ht = thick(HOLE + .04)
+for i in range(1, 14):
+    a = math.pi * i / 14
+    prof.append((HOLE + .040 * (1 - math.sin(a)), -ht * math.cos(a), -math.sin(a), -math.cos(a)))
+bm = bmesh.new()
+grid = []
+for q, z, nq, nz in prof:
+    row = []
+    for j in range(nA):
+        a = 2 * math.pi * j / nA
+        c, s = math.cos(a), math.sin(a)
+        out = 1 + .018 * noise.noise(Vector((c * 1.6, s * 1.6, 5))) * (q / R)      # not a true circle: cut by hand
+        p = (q * out * c, q * out * s, z)
+        h = rock(p, a, q, z)
+        row.append(bm.verts.new((p[0] + h * nq * c, p[1] + h * nq * s, p[2] + h * nz)))
+    grid.append(row)
+m = len(grid)
+for i in range(m):
+    for j in range(nA):
+        bm.faces.new([grid[i][j], grid[i][(j + 1) % nA], grid[(i + 1) % m][(j + 1) % nA], grid[(i + 1) % m][j]])
+low = min(v.co.y for v in bm.verts)
+S._add(S._from_bm(bm), N, "limestone", at=(0, -low * math.cos(math.radians(TILT)) + .004, 0), rot=[("X", -TILT)], angle=80)
+CY = -low * math.cos(math.radians(TILT)) + .004
+
+
+def boulder(at, r, sq, seed, mat="limestone"):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1)
+    off = Vector((seed * 3.7, seed * 1.9, seed * 5.3))
+    for v in bm.verts:
+        d = v.co.normalized()
+        k = 1 + .34 * noise.noise(d * 1.3 + off) + .13 * noise.noise(d * 3.4 + off) + .04 * noise.noise(d * 9 + off) + .015 * noise.noise(d * 24 + off)
+        v.co = Vector((d.x * r * k, max(d.y * r * k * sq, -.55 * r * sq), d.z * r * k))
+    S._add(S._from_bm(bm), "", mat, at=at, angle=80)
+
+
+zb = -(thick(R - .06)) - .02
+with S.part(name="prop stones"):
+    boulder((-.36, .115, -.265), .185, .82, 3)
+    boulder((.34, .105, -.275), .175, .80, 8)
+    boulder((-.17, .040, .155), .070, .80, 5)
+    boulder((.20, .036, .150), .062, .80, 9)
+
+# ── the carrying pole: a thick bamboo through the hole, resting on its lower edge ──
+PB = .048
+t = math.radians(TILT)
+py = CY - (HOLE - .012) + PB + .010
+PL = S.node("carrying pole", (0, py, 0))
+rings, zz, rr_ = [], [], []
+z = -1.15
+k = 0
+while z < 1.35:
+    zz.append(z)
+    d = abs(((z + 1.15) % .36) - .18)
+    rr_.append(PB * (1 + .11 * math.exp(-((d - .18) / .010) ** 2) - .05 * math.exp(-((d - .165) / .008) ** 2)) * (1 - .05 * (z + 1.15) / 2.5))
+    z += .012 if d > .14 else .045
+with S.part(name="bamboo pole", longest=.05):
+    P.sweep([(.010 * math.sin(q * 1.3), py + .006 * math.sin(q * 2.1), q) for q in zz], rr_, PL, "bamboo", 28)
+    for q, s in ((zz[0], -1), (zz[-1], 1)):
+        S.lathe([(PB * .62, 0), (PB * .62, .0004), (0, .0004)], (.010 * math.sin(q * 1.3), py + .006 * math.sin(q * 2.1), q), PL, "slot", "Z", 24, rot=[] if s > 0 else [("Y", 180)])
+S.write(OUT / "stone_disc_mesh.js", longest=.06, reach=.16)

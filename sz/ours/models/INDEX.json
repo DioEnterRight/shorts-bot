@@ -9327,6 +9327,309 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
+  },
+  {
+   "id": "domino",
+   "what": "Old bone-and-ebony domino tile with a brass pin, falls on its face; print as a setting: tank, broker, lender or pips (ours, real size)",
+   "module": "sz/ours/lib/en/props/domino.js",
+   "episode_path": "props/domino.js",
+   "demo": "m=props/domino",
+   "tags": {
+    "kind": "domino tile",
+    "power": "human",
+    "era": [
+     1850,
+     1960
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "bone and ebony domino tile",
+   "copy_for": "sz/ours/lib/en/props/domino.js",
+   "needs": [
+    "sz/ours/lib/en/props/domino_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/domino_tank",
+    "made/domino_broker",
+    "made/domino_lender"
+   ],
+   "target_m": [
+    0.025,
+    0.05,
+    0.011
+   ],
+   "source": "built by sz/ours/blender/domino.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/domino/",
+   "glb": null,
+   "triangles": 14584,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: 50 x 25 x 10 mm, bone 5.8 mm on ebony, brass spinner. No source read.",
+   "poly": 14584,
+   "grips": []
+  },
+  {
+   "id": "toaster",
+   "what": "Chromed two-slice pop-up toaster of about 1950: lever with bread carriage, glowing wires on mica cards, browning knob, crumb tray, flex with plug (ours, real size)",
+   "module": "sz/ours/lib/en/props/toaster.js",
+   "episode_path": "props/toaster.js",
+   "demo": "m=props/toaster",
+   "tags": {
+    "kind": "toaster",
+    "power": "electric",
+    "era": [
+     1948,
+     1970
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "two-slice automatic pop-up toaster, about 1950",
+   "copy_for": "sz/ours/lib/en/props/toaster.js",
+   "needs": [
+    "sz/ours/lib/en/props/toaster_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/toaster"
+   ],
+   "target_m": [
+    0.273,
+    0.198,
+    0.265
+   ],
+   "source": "built by sz/ours/blender/toaster.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/toaster/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: size, lever run 48 mm, tray run 100 mm, wire layout. No source read, no maker drawn.",
+   "poly": null,
+   "grips": []
+  },
+  {
+   "id": "wall_hooks",
+   "what": "Oak hall coat rail with four cast-iron double hooks on brass screws that turn (ours, real size)",
+   "module": "sz/ours/lib/en/props/wall_hooks.js",
+   "episode_path": "props/wall_hooks.js",
+   "demo": "m=props/wall_hooks",
+   "tags": {
+    "kind": "coat hooks",
+    "power": "none",
+    "era": [
+     1880,
+     2020
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "hall coat rail with double hooks",
+   "copy_for": "sz/ours/lib/en/props/wall_hooks.js",
+   "needs": [
+    "sz/ours/lib/en/props/wall_hooks_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/hook_wall"
+   ],
+   "target_m": [
+    0.72,
+    0.155,
+    0.11
+   ],
+   "source": "built by sz/ours/blender/wall_hooks.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/wall_hooks/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: board 72 x 13 cm, hook 12 cm. No source read.",
+   "poly": null,
+   "grips": []
+  },
+  {
+   "id": "stone_disc",
+   "what": "Rai stone of Yap: stepped, chipped limestone disc 1.8 m across on two prop stones, bamboo carrying pole drawn out of its hole (ours, real size)",
+   "module": "sz/ours/lib/en/props/stone_disc.js",
+   "episode_path": "props/stone_disc.js",
+   "demo": "m=props/stone_disc",
+   "tags": {
+    "kind": "stone money",
+    "power": "human",
+    "era": [
+     1000,
+     2030
+    ],
+    "region": "Micronesia",
+    "scale": 1.0
+   },
+   "type": "rai stone (limestone money of Yap)",
+   "copy_for": "sz/ours/lib/en/props/stone_disc.js",
+   "needs": [
+    "sz/ours/lib/en/props/stone_disc_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/stone_disc"
+   ],
+   "target_m": [
+    1.85,
+    1.8,
+    2.52
+   ],
+   "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/stone_disc/",
+   "glb": null,
+   "triangles": 93160,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] 1.8 m across, 30 cm thick at the hole, 29 cm hole, step rings, pole 2.5 m. No source read.",
+   "poly": 93160,
+   "grips": []
+  },
+  {
+   "id": "wallet_card",
+   "what": "Worn brown leather bifold wallet: cover folds open on its bending spine, three cards and two folded notes slide out (ours, real size)",
+   "module": "sz/ours/lib/en/props/wallet_card.js",
+   "episode_path": "props/wallet_card.js",
+   "demo": "m=props/wallet_card",
+   "tags": {
+    "kind": "wallet",
+    "power": "human",
+    "era": [
+     1975,
+     2030
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "bifold wallet with card pockets",
+   "copy_for": "sz/ours/lib/en/props/wallet_card.js",
+   "needs": [
+    "sz/ours/lib/en/props/wallet_card_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/wallet_card"
+   ],
+   "target_m": [
+    0.116,
+    0.0113,
+    0.099
+   ],
+   "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/wallet_card/",
+   "glb": null,
+   "triangles": 61910,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: 112 x 90 mm closed; cards 85.6 x 54 mm (the common card size, from memory).",
+   "poly": 61910,
+   "grips": []
+  },
+  {
+   "id": "thumb_ruler",
+   "what": "Joiner's 12-inch boxwood rule with bevelled edges, brass caps and a brass slide with a ribbed thumb rest (ours, real size)",
+   "module": "sz/ours/lib/en/props/thumb_ruler.js",
+   "episode_path": "props/thumb_ruler.js",
+   "demo": "m=props/thumb_ruler",
+   "tags": {
+    "kind": "ruler",
+    "power": "human",
+    "era": [
+     1850,
+     1960
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "boxwood rule with a thumb slide",
+   "copy_for": "sz/ours/lib/en/props/thumb_ruler.js",
+   "needs": [
+    "sz/ours/lib/en/props/thumb_ruler_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/thumb_ruler"
+   ],
+   "target_m": [
+    0.306,
+    0.0147,
+    0.0445
+   ],
+   "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/thumb_ruler/",
+   "glb": null,
+   "triangles": 17676,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all but the length (12 in = 304.8 mm): width 30 mm, slide run 18 cm. No source read.",
+   "poly": 17676,
+   "grips": []
+  },
+  {
+   "id": "house_on_silver",
+   "what": "Silver serving tray with a small painted wooden model house: house lifts off, roof hinged, door opens, furnished inside (ours, real size)",
+   "module": "sz/ours/lib/en/props/house_on_silver.js",
+   "episode_path": "props/house_on_silver.js",
+   "demo": "m=props/house_on_silver",
+   "tags": {
+    "kind": "model house on a tray",
+    "power": "human",
+    "era": [
+     1880,
+     2020
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "silver tray and a wooden model house",
+   "copy_for": "sz/ours/lib/en/props/house_on_silver.js",
+   "needs": [
+    "sz/ours/lib/en/props/house_on_silver_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/house_on_silver"
+   ],
+   "target_m": [
+    0.356,
+    0.108,
+    0.21
+   ],
+   "source": "built by sz/ours/blender/house_on_silver.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/house_on_silver/",
+   "glb": null,
+   "triangles": 73120,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: tray 30 x 21 cm with handles, house 10 x 7.6 x 9 cm. No source read.",
+   "poly": 73120,
+   "grips": []
   }
  ]
 }
