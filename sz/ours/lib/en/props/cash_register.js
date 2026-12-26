@@ -46,6 +46,9 @@ export async function build(ctx, { scale = 1, amount = .25, open = 0, parent = n
   const mats = { satin, brass, nickel: S.nickel, copper: S.copper, walnut: S.walnut, oak_dark: S.oak_dark, slot: S.slot, glass, keycard: print(keyCards(), .55), note0: print(note('ONE', '1', 3), .9), note1: print(note('TWO', '2', 5), .9), note2: print(note('FIVE', '5', 8), .9), ...Object.fromEntries(tab.map((T, i) => [`tablet${i + 1}`, print(T.t, .5)])) };
   const P = unpack(MESH, mats, inner, { names: { walnut: 'case floor' } }), node = P.nodes, home = {}; for (const n in node) home[n] = node[n].position.clone();
 
+  // the tablets ride on wires behind the glass and stay up: part of the machine, not things lying about
+  for (let i = 1; i <= 4; i++) node[`amount tablet ${i}`].userData.szFixed = true;
+
   // ── what moves ──
   const st = { up: 1, drawer: open, crank: 0, press: {}, open: {} }, opens = [], ax = new THREE.Vector3(...N), clamp = v => Math.max(0, Math.min(1, v));
   const pose = () => { const o = st.open, at = (n, x, y, z) => node[n].position.set(home[n].x + x, home[n].y + y, home[n].z + z);
@@ -79,6 +82,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = Object.fromEntries(K.opens.filter(o => !o.name.startsWith('amount')).map(o => [o.name, 0])), out = { open: { ...shut, 'register drawer': 1 } }, rest = { open: shut };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [-1.14, .84, 1.0], look: [-.03, .27, .08], fov: 39, set: out }, { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [1.34, .72, .36], look: [.04, .29, 0], fov: 37, set: rest },
+    { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [-1.14, .84, 1.0], look: [-.03, .27, .08], fov: 39, set: out }, { pos: [1.34, .72, .36], look: [.04, .29, 0], fov: 37, set: rest },
     { pos: [-.34, .92, 1.14], look: [-.01, .10, .31], fov: 40, set: out }, { pos: [-.80, .46, .42], look: [-.17, .30, 0], fov: 32, set: rest }, { pos: [-.92, .70, -1.08], look: [0, .29, -.02], fov: 38, set: rest }] });
 }

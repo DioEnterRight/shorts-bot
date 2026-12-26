@@ -393,7 +393,7 @@
     0.15,
     0.061
    ],
-   "triangles": 1228,
+   "triangles": 1436,
    "opens": [],
    "module": "ward_cough_syrup"
   },
@@ -406,7 +406,7 @@
     0.15,
     0.061
    ],
-   "triangles": 1228,
+   "triangles": 1436,
    "opens": [],
    "module": "ward_tonic"
   },
@@ -419,7 +419,7 @@
     0.122,
     0.053
    ],
-   "triangles": 1100,
+   "triangles": 1308,
    "opens": [],
    "module": "ward_antacid_gel"
   },
@@ -432,7 +432,7 @@
     0.122,
     0.053
    ],
-   "triangles": 1100,
+   "triangles": 1308,
    "opens": [],
    "module": "ward_paracetamol_syrup"
   },
@@ -445,7 +445,7 @@
     0.136,
     0.057
    ],
-   "triangles": 1228,
+   "triangles": 1436,
    "opens": [],
    "module": "ward_linctus"
   },
@@ -458,7 +458,7 @@
     0.105,
     0.049
    ],
-   "triangles": 996,
+   "triangles": 1204,
    "opens": [],
    "module": "ward_iodine"
   },
@@ -471,7 +471,7 @@
     0.095,
     0.045
    ],
-   "triangles": 996,
+   "triangles": 1204,
    "opens": [],
    "module": "ward_spirit"
   },
@@ -484,7 +484,7 @@
     0.1,
     0.045
    ],
-   "triangles": 996,
+   "triangles": 1204,
    "opens": [],
    "module": "ward_zinc_syrup"
   },

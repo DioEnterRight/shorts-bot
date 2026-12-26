@@ -4,17 +4,56 @@
  "module": "sz/ours/lib/en/props/cash_register.js",
  "episode_path": "props/cash_register.js",
  "demo": "m=props/cash_register",
- "tags": { "kind": "cash register", "power": "hand crank", "era": [1905, 1950], "region": "US, UK", "scale": 1.0 },
+ "tags": {
+  "kind": "cash register",
+  "power": "hand crank",
+  "era": [
+   1905,
+   1950
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
  "type": "smooth brass amount-key register with a rising tablet window (about 1905 to 1915)",
  "copy_for": "sz/ours/lib/en/props/cash_register.js",
- "needs": ["sz/ours/lib/en/props/cash_register_mesh.js", "sz/ours/lib/meshpack.js", "sz/ours/lib/aged.js", "sz/ours/lib/stage.js (demo only)"],
+ "needs": [
+  "sz/ours/lib/en/props/cash_register_mesh.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
  "replaces": [],
- "target_m": [0.46, 0.61, 0.43],
+ "target_m": [
+  0.54,
+  0.61,
+  0.46
+ ],
  "source": "built by sz/ours/blender/cash_register.py for Cons & Coins, 2026-12-24",
  "licence": "own work (Cons & Coins) on the Segment Zero engine",
  "proof": "sz/ours/models/proof/cash_register/",
  "glb": null,
  "triangles": 69502,
  "budget": "Hero prop seen very close. It stands on a counter and is never held, so the 25,000 limit of held props does not apply (brief of lane register: about 60,000).",
- "facts": "52.1 cm high, 50.8 cm wide: National Museums Scotland T.1964.49; 50 x 46 x 41 cm: Smithsonian NMAH 694236 (read as search summaries). Ours 46 x 61 x 43 cm, 54 cm over the crank. [A] drawer run .29 m, key travel 7 mm, tablet rise 82 mm, one crank turn per sale, key values, note designs."
+ "facts": "52.1 cm high, 50.8 cm wide: National Museums Scotland T.1964.49; 50 x 46 x 41 cm: Smithsonian NMAH 694236 (read as search summaries). Ours 46 x 61 x 43 cm, 54 cm over the crank. [A] drawer run .29 m, key travel 7 mm, tablet rise 82 mm, one crank turn per sale, key values, note designs.",
+ "film": {
+  "set": "shop_counter",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "vault_door",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t2.00"
+   ]
+  }
+ }
 }

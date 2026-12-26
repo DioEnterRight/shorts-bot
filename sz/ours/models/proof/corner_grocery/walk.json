@@ -1,0 +1,280 @@
+{
+ "id": "corner_grocery",
+ "module_sha": "41e3da55b3bc513d",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 26.6,
+ "worked": "10 of 10",
+ "starts": {
+  "awning arms": 2.2,
+  "front door": 5.5,
+  "rear door": 25.55,
+  "A-board rear leaf": 0.1,
+  "stock room door": 20.6,
+  "refrigerator door 1": 18.95,
+  "refrigerator door 2": 17.55,
+  "refrigerator door 3": 16.15,
+  "rolling ladder": 12.6,
+  "hand truck wheels": 25.55
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "26.6 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "sales floor",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "15.0 s inside, 11 of 11 named parts in the picture"
+  },
+  {
+   "what": "stock room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "4.4 s inside, 6 of 9 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 18090 rays meet the back of a face"
+  },
+  {
+   "what": "awning arms",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.2,
+    3.1
+   ],
+   "box": [
+    [
+     -0.198,
+     -0.352,
+     -0.103,
+     0.51
+    ],
+    [
+     -0.64,
+     -0.363,
+     0.347,
+     0.058
+    ]
+   ]
+  },
+  {
+   "what": "front door",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.5,
+    6.4
+   ],
+   "box": [
+    [
+     -0.382,
+     -0.73,
+     0.329,
+     0.284
+    ],
+    [
+     -0.751,
+     -0.924,
+     -0.366,
+     0.558
+    ]
+   ]
+  },
+  {
+   "what": "rear door",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.55,
+    26.45
+   ],
+   "box": [
+    [
+     -0.874,
+     -0.627,
+     -0.226,
+     0.973
+    ],
+    [
+     0.268,
+     -0.698,
+     0.997,
+     0.9
+    ]
+   ]
+  },
+  {
+   "what": "A-board rear leaf",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.1 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.1,
+    1
+   ],
+   "box": [
+    [
+     -0.332,
+     -0.842,
+     0.268,
+     0.309
+    ],
+    [
+     -0.203,
+     -0.326,
+     0.362,
+     -0.296
+    ]
+   ]
+  },
+  {
+   "what": "stock room door",
+   "rule": "works",
+   "ok": true,
+   "detail": "20.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    20.6,
+    21.5
+   ],
+   "box": [
+    [
+     -0.863,
+     -0.992,
+     0.761,
+     0.659
+    ],
+    [
+     -0.966,
+     -0.917,
+     -0.687,
+     0.64
+    ]
+   ]
+  },
+  {
+   "what": "refrigerator door 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "18.9 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    18.95,
+    19.85
+   ],
+   "box": [
+    [
+     -0.195,
+     -0.807,
+     0.933,
+     0.589
+    ],
+    [
+     -0.545,
+     -0.758,
+     0.133,
+     0.736
+    ]
+   ]
+  },
+  {
+   "what": "refrigerator door 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.6 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    17.55,
+    18.45
+   ],
+   "box": [
+    [
+     -0.114,
+     -0.852,
+     0.996,
+     0.576
+    ],
+    [
+     -0.181,
+     -0.87,
+     0.472,
+     0.673
+    ]
+   ]
+  },
+  {
+   "what": "refrigerator door 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.15,
+    17.05
+   ],
+   "box": [
+    [
+     -0.134,
+     -0.946,
+     0.992,
+     0.595
+    ],
+    [
+     -0.225,
+     -0.865,
+     0.441,
+     0.682
+    ]
+   ]
+  },
+  {
+   "what": "rolling ladder",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.6,
+    13.5
+   ],
+   "box": [
+    [
+     -0.29,
+     -0.997,
+     0.547,
+     0.747
+    ]
+   ]
+  },
+  {
+   "what": "hand truck wheels",
+   "rule": "works",
+   "ok": true,
+   "detail": "25.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    25.55,
+    26.45
+   ],
+   "box": [
+    [
+     0.156,
+     -0.419,
+     0.491,
+     -0.228
+    ]
+   ]
+  }
+ ]
+}

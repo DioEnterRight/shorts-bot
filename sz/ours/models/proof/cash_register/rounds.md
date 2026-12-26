@@ -21,3 +21,12 @@ The lid carries the amount window and is screwed down: only the lock in it turns
 ## Rounds
 1. First pack: 139,776 triangles, 8.2 MB, 48 s. Cause of the old blow-up: tubes with 8 steps between points that already lay 6 mm apart, faces cut to 22 mm with their bevel strips, all parts evaluated again for each part, the body's ray tree built again for every node.
 2. 69,502 triangles, 2.98 MB, 6 s of work: few tube points, long faces cut by their size, one part in the scene at a time, one ray tree per node, wear on bevels only.
+
+## r1
+- defects: measured with its drawer out (74.6 cm deep): the first picture must show it shut. The size in the entry was the case alone (46 x 43 cm); the box over all is 54 cm with the crank and 46 cm deep with the drawer's pull, so the entry says that now. The dollar sign's tablet stands half in the shade of the window's frame.
+
+## r2
+- defects: none new: shut in the first picture, the box is the one in the entry (54 x 61 x 46 cm). Left: the dollar sign's tablet is half in the shade.
+
+## r3
+- defects: none new, also from behind and close on the cheek: the back panel, the amount readable from both sides, the scooped trim line whole. Left: the cheeks are large plain brass.
