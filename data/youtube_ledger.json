@@ -1651,6 +1651,12 @@
       "video_id": "ECGT3w_acbQ",
       "local_id": "20261226-125510-en-pain-of-paying-tap-versus-ca",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T13:48:59+00:00",
+      "video_id": "VCUDnqRoDXk",
+      "local_id": "20261226-150317-en-where-returned-gifts-go",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2753,6 +2759,10 @@
     {
       "ts": "2026-12-26T11:21:57+00:00",
       "local_id": "20261226-125510-en-pain-of-paying-tap-versus-ca"
+    },
+    {
+      "ts": "2026-12-26T13:48:59+00:00",
+      "local_id": "20261226-150317-en-where-returned-gifts-go"
     }
   ],
   "attempts": [
@@ -4130,6 +4140,11 @@
       "ts": "2026-12-26T11:21:57+00:00",
       "local_id": "20261226-125510-en-pain-of-paying-tap-versus-ca",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T13:48:59+00:00",
+      "local_id": "20261226-150317-en-where-returned-gifts-go",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4424,5 +4439,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-26T11:21:57+00:00"
+  "last_reconcile": "2026-12-26T13:48:59+00:00"
 }

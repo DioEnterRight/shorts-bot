@@ -5475,6 +5475,24 @@
       "video_id": "20261226-150317-en-where-returned-gifts-go",
       "status": "produced",
       "created": "2026-12-26T16:07+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old collects flower petals from wedding mandap decorations after the night's ceremony and sells them to incense and potpourri makers, netting ₹25,000 in 45 days (R1)",
+      "question": "शादी के बाद फेंके गए फूलों से कमाई कैसे होती है?",
+      "hook": "इस लड़के ने शादी के फूलों से 45 दिन में ₹25,000 कमा लिए!",
+      "angle": "Every wedding-season morning, decorators throw away bags of petals; the hero finds buyers who need exactly that.",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "status": "produced",
+      "created": "2026-12-26T17:47+05:30"
     }
   ],
   "backlog": [
@@ -6695,6 +6713,413 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-26T16:07+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
+      "title": "Gunny Bori Wala 🌾",
+      "question": "पुरानी बोरी से कोई ₹18,000 कैसे कमा सकता है?",
+      "hook": "इस लड़के ने पुरानी बोरियों से 35 दिन में ₹18,000 कमा लिए!",
+      "angle": "Frost season kills nursery saplings every January, and the cheapest cover is sitting unseen behind every mandi shop. The hero sells protection from cold instead of sacks.",
+      "why_care": "A near-zero-capital idea tied to this exact cold wave.",
+      "payoff": "कबाड़ की बोरी नहीं, सर्दी का बीमा बेचा।",
+      "visual_moments": [
+        "Frosty morning nursery with wilted saplings next to a covered row that stays green",
+        "Mandi shopkeeper laughing as the boy loads 1,500 sacks onto a tempo",
+        "The ledger board building row by row"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "kahanikar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1500,
+            "unit": "sack",
+            "unit_price": 22,
+            "amount": 33000,
+            "seller": "hero",
+            "buyer": "nursery owners and farmers"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "1,500 used sacks at ₹8"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "tempo and washing"
+          }
+        ],
+        "net": 18000,
+        "context": [
+          {
+            "amount": 45,
+            "why": "price of a new sack"
+          }
+        ]
+      },
+      "research_basis": "evergreen; seasonal winter frost",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys sawmill offcuts by the kilo and sells 5 kg bonfire bundles to night guards, chai stalls and housing societies, netting ₹17,000 in 40 days (R2 evening)",
+      "title": "Aag Ki Lakdi Wala 🔥",
+      "question": "आरी की मिल का बुरादा और टुकड़े सर्दी में सोना कैसे बन गए?",
+      "hook": "इस लड़के ने लकड़ी के टुकड़ों से 40 दिन में ₹17,000 कमा लिए!",
+      "angle": "Sawmills pay to dump offcuts while every guard cabin burns whatever it finds on cold nights. The hero sells a ready, dry, tied bundle each evening.",
+      "why_care": "Feels like something you could start from your own street's workshop.",
+      "payoff": "लोग टुकड़े देखते थे, इसने गर्मी बेची।",
+      "visual_moments": [
+        "Sawmill pile of offcuts being weighed",
+        "Evening bike route: guards and chai stalls lining up",
+        "Bonfire glowing while the ledger builds"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "bundle",
+            "unit_price": 60,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "guards, chai stalls, societies"
+          },
+          {
+            "kind": "cost",
+            "amount": 10000,
+            "why": "2,500 kg offcuts at ₹4"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "ropes, bike fuel"
+          }
+        ],
+        "net": 17000,
+        "context": [
+          {
+            "amount": 12,
+            "why": "price per kg of firewood in the market"
+          }
+        ]
+      },
+      "research_basis": "evergreen; winter",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys unsold 2026 diaries cheap at year-end and sells them as rough hisaab registers to shops and coaching students, netting ₹20,000 in 30 days (R5 timing)",
+      "title": "Purani Diary Wala 📒",
+      "question": "साल बदलते ही बेकार हुई डायरी को किसने बेचा?",
+      "hook": "इस लड़के ने बेकार डायरियों से 30 दिन में ₹20,000 कमा लिए!",
+      "angle": "On Jan 1 nobody wants last year's diary, but kirana shops and students only need blank pages.",
+      "why_care": "It's the right week for this: unsold stock is being dumped now.",
+      "payoff": "तारीख़ पुरानी थी, पन्ने नहीं।",
+      "visual_moments": [
+        "Stationer's shelf of unsold diaries marked ₹12",
+        "Boy tearing out the date page and stamping 'हिसाब'",
+        "Shopkeepers at the counter with the new registers"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Ka Khel",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1000,
+            "unit": "register",
+            "unit_price": 35,
+            "amount": 35000,
+            "seller": "hero",
+            "buyer": "kirana shops and students"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "1,000 unsold diaries at ₹12"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "binding and stamp"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 120,
+            "why": "original price of the diary"
+          }
+        ]
+      },
+      "research_basis": "year-end timing; evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 19-year-old buys second-quality rejected kites in bulk in December and sells them in his town before Makar Sankranti on Jan 14, netting ₹16,000 in 30 days (R5 season)",
+      "title": "Patang Wala 🪁",
+      "question": "रिजेक्ट पतंग से Sankranti पर कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने रिजेक्ट पतंगों से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "Makers sell second-quality kites cheap in December. Buying early and selling at the festival rush is the whole trick.",
+      "why_care": "Timing the season is a business lesson, and Sankranti is 19 days away.",
+      "payoff": "माल सस्ता नहीं था, वक़्त सस्ता था।",
+      "visual_moments": [
+        "Sky full of kites over a rooftop",
+        "Kite maker laughing at the boy's bulk order",
+        "Customers queueing at a stall on Jan 13"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Ka Khel",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 3000,
+            "unit": "kite",
+            "unit_price": 10,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "kids and families near Sankranti"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "3,000 rejected kites at ₹4"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "transport and stall"
+          }
+        ],
+        "net": 16000,
+        "context": [
+          {
+            "amount": 20,
+            "why": "normal kite price on festival day in a big shop"
+          }
+        ]
+      },
+      "research_basis": "Makar Sankranti falls on Jan 14, seasonal; evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A youth takes radish leaves thrown away at the mandi and sells them to dhabas and street food stalls for saag and paratha filling, netting ₹16,800 in 30 days (R1)",
+      "title": "Mooli Patta Wala 🥬",
+      "question": "मंडी में फेंके जाने वाले मूली के पत्ते कितने के बिकते हैं?",
+      "hook": "इस लड़के ने मूली के पत्तों से 30 दिन में ₹16,800 कमा लिए!",
+      "angle": "Sellers snap the leaves off to make the radish look clean, but dhabas use them for winter parathas.",
+      "why_care": "A familiar winter food hiding a free supply.",
+      "payoff": "जो पत्ते फेंकते थे, उन्हीं से कमाई हुई।",
+      "visual_moments": [
+        "Mandi floor covered in green leaves",
+        "Boy bundling leaves with rope",
+        "Dhaba cook making hot parathas"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1600,
+            "unit": "kg",
+            "unit_price": 16,
+            "amount": 25600,
+            "seller": "hero",
+            "buyer": "dhabas and stalls"
+          },
+          {
+            "kind": "cost",
+            "amount": 4800,
+            "why": "1,600 kg of leaves at ₹3"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "tempo and sorting labour"
+          }
+        ],
+        "net": 16800,
+        "context": [
+          {
+            "amount": 40,
+            "why": "retail price of a bundle of saag in the market"
+          }
+        ]
+      },
+      "research_basis": "evergreen; winter",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys cheap broken jaggery crumbs and repacks them with sesame into Sankranti tilgul boxes, netting ₹20,000 in 25 days (R2 season)",
+      "title": "Tilgul Wala 🍬",
+      "question": "टूटे गुड़ से Sankranti पर कमाई कैसे हुई?",
+      "hook": "इस लड़के ने टूटे गुड़ से 25 दिन में ₹20,000 कमा लिए!",
+      "angle": "Broken jaggery gets sold at a discount because it looks bad, but it all gets mixed with til anyway.",
+      "why_care": "A real festival product and the margin is easy to see.",
+      "payoff": "गुड़ टूटा था, बाज़ार नहीं।",
+      "visual_moments": [
+        "Jaggery blocks cracking in the godown",
+        "Women hand-rolling ladoos on a long table",
+        "Gift boxes stacked before Sankranti"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Ka Khel",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "ghar_wale",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1000,
+            "unit": "pack",
+            "unit_price": 40,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "families and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 9500,
+            "why": "250 kg broken jaggery at ₹38"
+          },
+          {
+            "kind": "cost",
+            "amount": 7500,
+            "why": "50 kg sesame at ₹150"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "1,000 pouches at ₹3"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 60,
+            "why": "price of a branded tilgul pack"
+          }
+        ]
+      },
+      "research_basis": "Makar Sankranti/Lohri season; evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
     }
   ]
 }
