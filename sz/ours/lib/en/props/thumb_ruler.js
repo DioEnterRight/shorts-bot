@@ -18,7 +18,7 @@ function engraved() {
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx);
   const K = thing('thumb ruler', { MESH, mats: { box: own(S.oak, { color: '#8d7c5c', roughness: .55 }), brass: own(S.brass, { roughness: S.brass.roughness * 1.5, envMapIntensity: .85 }), slot: S.slot }, parent, scale, moves: [{ name: 'thumb slide', key: 'slide', m: RUN, axis: [1, 0, 0], motion: 'pushed along the rule with the thumb' }],
-    fixed: { 'brass cap': 'riveted to the ends of the rule' }, drawn: { 'engraved scale': 'engraving filled with ink' }, grips: [{ name: 'thumb rest', part: 'thumb slide', kind: 'knob', at: new THREE.Vector3(X0, .0128, -.0198) }], anchors: { thumb: [X0, .0128, -.0198], zero: [-L / 2, .005, .021] },
+    fixed: { 'brass cap': 'riveted to the ends of the rule' }, drawn: { 'engraved scale': 'engraving filled with ink' }, grips: [{ name: 'thumb rest', part: 'thumb slide', kind: 'knob', at: new THREE.Vector3(X0, .031, -.0198) }], anchors: { thumb: [X0, .0128, -.0198], zero: [-L / 2, .005, .021] },
     walk: { legs: [{ name: 'along the rule', keys: [[0, -.16, .20, .26, -.03, .004, 0, 38], [2.8, -.26, .16, .17, 0, .004, 0, 38], [5.2, -.26, .17, .18, .01, .004, 0, 38], [7.5, .15, .11, .15, .09, .006, 0, 36], [9.5, .25, .12, .11, .07, .005, 0, 36], [11.5, .10, .24, .30, .02, .004, 0, 40]] }], at: { 'thumb slide': 3.4 } } });
   const s = new THREE.Mesh(new THREE.PlaneGeometry(L - .024, .0325).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: engraved(), alphaTest: .4, roughness: .6, polygonOffset: true, polygonOffsetFactor: -2 }));
   { const u = s.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, .012 / L + u.getX(i) * (1 - .024 / L)); }

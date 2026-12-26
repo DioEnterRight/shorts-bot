@@ -16,7 +16,7 @@ const crumb = tone => painted(1024, 1024, (c, w, h, R) => { c.fillStyle = tone ?
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx), pores = crumb(false);
-  const chrome = own(S.nickel, { color: '#dfe0df', roughness: .40, roughnessMap: null, normalMap: null, envMapIntensity: 1.35, age: { uAgK: [.12, .06, .25, 1], uAgT: [.03, .10, .08, 0] } });
+  const chrome = own(S.nickel, { color: '#dfe0df', roughness: .46, roughnessMap: null, normalMap: null, envMapIntensity: 1.2, age: { uAgK: [.12, .06, .25, 1], uAgT: [.03, .10, .08, 0] } });
   const crumbM = new THREE.MeshStandardMaterial({ map: crumb(true), bumpMap: pores, bumpScale: 2.2, roughness: .95, envMapIntensity: .6 }), crust = new THREE.MeshStandardMaterial({ color: '#7d5230', bumpMap: pores, bumpScale: 1.0, roughness: .72, envMapIntensity: .7 });
   const wire = new THREE.MeshStandardMaterial({ color: '#6b625b', roughness: .5, metalness: .7, emissive: new THREE.Color('#ff4a12'), emissiveIntensity: 0 });
   const mica = new THREE.MeshPhysicalMaterial({ color: '#a89368', roughness: .35, clearcoat: .6, clearcoatRoughness: .3, metalness: .1 });
