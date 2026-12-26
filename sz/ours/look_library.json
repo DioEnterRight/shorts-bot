@@ -1581,7 +1581,19 @@
    "p": {
     "people": 2
    },
-   "at": []
+   "at": [],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "handover"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=handover"
+   }
   },
   "climb": {
    "off": "look passed, rough not (syrup, 26 Dec 2026)",
@@ -1603,7 +1615,19 @@
    "at": [
     "spring_yard",
     "country_day"
-   ]
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "climb"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=country_day staging=climb"
+   }
   },
   "alone": {
    "off": "look passed, rough not (microwave, 26 Dec 2026)",
@@ -1624,7 +1648,19 @@
    },
    "at": [
     "work_lamp"
-   ]
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "work_lamp",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "alone"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=work_lamp staging=alone"
+   }
   },
   "file": {
    "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
@@ -1646,7 +1682,19 @@
    "at": [
     "gold_square",
     "grey_harbour"
-   ]
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "file"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=file"
+   }
   },
   "chain": {
    "off": "look passed, rough not (tea-bag, 26 Dec 2026)",
@@ -1669,7 +1717,19 @@
    "at": [
     "day_kitchen",
     "country_day"
-   ]
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "chain"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=chain"
+   }
   },
   "finds_first": {
    "off": "look passed, rough not (world-cup, 26 Dec 2026)",
@@ -1691,7 +1751,19 @@
    "at": [
     "gold_square",
     "spring_yard"
-   ]
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "finds_first"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=finds_first"
+   }
   }
  },
  "categories": {
