@@ -1,8 +1,39 @@
 # Old models to redo at the grocery's level
 
-Prepared 26 December 2026 (night order, job 5). Nothing here is built yet; order = how often our scripts used it.
+Prepared 26 December 2026 (night order, job 5). Nothing here is built yet; the table is in the order of how often our scripts used them; the working order stands above it.
 
 Every one gets these keywords: PBR materials, weathering, ambient occlusion, real size, whole inside, all parts that move, every loose thing its own spare. The table names only what it needs beyond that.
+
+## Working order (sorted 26 December 2026; start 27 December, 19:30)
+
+Work package by package, top to bottom. Fast and worst first, big and slow last. Numbers are the rows of the table below.
+
+- **Worst** is measured, not looked at: how many plain shapes or triangles, pictures on the surface or not. The `made/` things are 3 to 5 plain coloured shapes; `graveyard/` and `pirate/` are toys of 158 to 252 triangles; every `blend/` model has flat colours without one texture.
+- **Needed next**: no list of coming videos exists (all 134 ideas are used). Taken instead: the ten test stories in `sz/ours/tests/variety_live/stories.json` (branch wip/film-maker). The two test videos (flour dress, bazaar) need nothing from here.
+- **GitHub**: rounds, checks, rough and mid of every one of them go there (4 at a time; 13 minutes for the scale, 32 for the shop). The final film has only been drawn on this PC's card; the GitHub helper takes no `final` line. So no model is free of the card, but only its last film needs it.
+- **B** = the shape should come from Blender on this PC first (a guess made before building). No mark = code only.
+
+| Package | Models (row) | Why here | Needed by |
+|---|---|---|---|
+| 1. Small hand things | thumb_ruler (41), wallet_card (44), toaster (42), hook_wall (33), stone_disc (40), house_on_silver (34), one domino with three prints (56 to 58) | worst, smallest, fastest | none of the ten |
+| 2. Begun already | barbed_wire_fence (1), park_bench (2, 52), czech_hedgehog (3), schoolhouse_clock, mail_van | module stands, only rounds and films | mailed-bank (van) |
+| 3. Bank and post | mailbox_red (19), then bank (5) | bank is big: split it like the grocery | mailed-bank, typist-paint, grass-shop |
+| 4. Watches and clocks | watch_home with two dials (45, 60), h4_watch_cushion (38), auction_clock (31) | one set of works for all | none of the ten |
+| 5. Stone, wood, earth | cross (30), crypt (37), cannon (47), raft_logs (39), pots (36), mound_dirt (20) | toys of a few hundred triangles or fewer; the last two small | dead-major (his grave) |
+| 6. Cloth and fur | flag (16, 53), umbrella B (43), striped_scarf B (35), deer_head B (32) | cloth and fur solved once | none of the ten |
+| 7. Sea | boat_row_white B (8), buoy_red (10), boat_fishing_blue B (7), pier (46) | one water line for all | dead-major (a fisherman found him) |
+| 8. Border and camp | border_barrier (9), sentry_box (25), watchtower (29), barracks (6, 51) | same wood, paint and stripes | none of the ten |
+| 9. Rail | rail_signal (23), coach_wood_red (15), station_wood_blue (27) | small to big | none (train-for-a-farmer is Indian: Hindi library) |
+| 10. Road | shopping_cart (26), car_hatch B (14), bus_red B (11) | one paint and glass for all | none of the ten |
+| 11. Air | biplane B (21), triplane B (22), helicopter B (18), hangar (17) | the two planes share most parts | none of the ten |
+| 12. Space | rocket (24), capsule B (13) | few stories | none of the ten |
+| 13. Big rooms | cabin (12), workshop (4), town_hall (28) | slowest; split like the grocery | none of the ten |
+
+Last, only a label or a combination: tin_sauce (50), basket of fruit (55), big wall clock (54).
+
+Every model: at least 3 measured rounds, open and walk check, rough and mid on GitHub, then one final on the card in our turn, judge, save. Write STATE_NOW.md after every saved one.
+
+## The table
 
 | # | Old model | Used | Extra keywords | Whole means |
 |---|---|---|---|---|
