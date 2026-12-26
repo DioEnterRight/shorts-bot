@@ -14,6 +14,7 @@ for ((i=0;i<N;i++)); do
   t0=$(python -c "print($i*$CH)"); t1=$(python -c "print(min($DUR,($i+1)*$CH))"); f=$(printf "%s/c%03d.mp4" "$OUT" $i)
   LIST+=("file '$(basename "$f")'")
   [ -s "$f" ] && { echo "skip $f"; continue; }
+  [ "$(cat "$OUT/drawn_by.txt" 2>/dev/null)" = account ] && { echo "chunk $i is still on the render account (python -m pipeline.render_account fetch $EP): two kinds of machine do not mix in one film"; exit 1; }
   node ../ours/gpu/render_gpu.mjs "$EP/index.html" --q "s=2&mb=6&mbmax=32&sh=.7" --t0 "$t0" --t1 "$t1" --out "$f.tmp.mp4" 2>&1 | grep -E "s/frame|rror"
   mv "$f.tmp.mp4" "$f"
 done

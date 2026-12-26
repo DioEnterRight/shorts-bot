@@ -1,0 +1,106 @@
+"""The strict film judge (pipeline/film_judge.py): one full reading per stage, one weak list, nothing closes without a clear "gone". Offline: a small film and a judge that says what it is told."""
+
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from pipeline import film_judge as fj
+
+pytestmark = pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+HEAD = {"from": 2.1, "to": 2.3, "kind": "see-through", "who": "Chacha", "where": "upper right", "what": "face shows through the hair while the head turns", "fix": "swap face and hair in one frame"}
+
+
+@pytest.fixture(scope="module")
+def film(tmp_path_factory):
+    f = tmp_path_factory.mktemp("film") / "f.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=108x192:r=30:d=6", "-pix_fmt", "yuv420p", str(f)], check=True)
+    return f
+
+
+class Judge:
+    def __init__(self, faults=(), check="real", gone="gone", noticed="careful"):
+        self.noticed = noticed
+        self.faults, self.check, self.gone, self.asked = list(faults), check, gone, []
+
+    def __call__(self, prompt, files):
+        assert files and all(Path(f).exists() for f in files)
+        kind = "gone" if "BEFORE" in prompt else "check" if "Someone named faults" in prompt else "whole" if "the WHOLE" in prompt else "part"
+        self.asked.append((kind, prompt))
+        if kind in ("gone", "check"):
+            return {i: {"says": getattr(self, kind), "noticed": self.noticed, "what": "seen"} for i in re.findall(r"^(F\d+) \(", prompt, re.M)}
+        a, b = map(float, re.search(r"second ([\d.]+) to ([\d.]+)", prompt).groups()) if kind == "part" else (99, 99)
+        return {"faults": [f for f in self.faults if a <= f["from"] < b], "ideas": ["closer"] if kind == "whole" else []}
+
+
+def test_every_second_is_read_and_a_fault_stays_until_it_is_called_gone(film, tmp_path):
+    j = Judge([HEAD])
+    w = fj.look(film, "rough", tmp_path, None, j)
+    spans = [tuple(map(float, re.search(r"second ([\d.]+) to ([\d.]+)", p).groups())) for k, p in j.asked if k == "part"]
+    assert spans == [(0, 3), (3, 6)] and sum(k == "whole" for k, _ in j.asked) == 1 and w["ideas"] == ["closer"]
+    f = fj.open_ones(w)[0]
+    assert (f["id"], f["found"]) == ("F1", "rough") and (tmp_path / f["before"]).exists() and len(f["frames"]) == 4 and "F1" in (tmp_path / "WEAK_LIST.md").read_text(encoding="utf-8")
+    w = fj.look(film, "mid", tmp_path, None, Judge(gone="still"))                     # the mid is asked about the rough's fault by name
+    assert len(fj.open_ones(w)) == 1 and (tmp_path / w["faults"][0]["pair"]).exists() and fj.show(w) == 1
+    w = fj.look(film, "final", tmp_path, None, Judge(gone="unsure"))
+    assert fj.show(w) == 1
+    again = Judge(gone="gone")
+    w = fj.look(film, "final", tmp_path, None, again, again=True)
+    assert fj.show(w) == 0 and [k for k, _ in again.asked] == ["part", "part", "gone"]  # near the repair (within a second of both halves), no reading of the whole
+
+
+def test_a_stage_has_one_full_reading(film, tmp_path):
+    fj.look(film, "mid", tmp_path, None, Judge())
+    with pytest.raises(SystemExit):
+        fj.look(film, "mid", tmp_path, None, Judge())
+
+
+def test_only_a_clear_no_takes_a_named_fault_off(film, tmp_path):
+    assert fj.open_ones(fj.look(film, "rough", tmp_path / "a", None, Judge([HEAD], check="no"))) == []
+    assert len(fj.open_ones(fj.look(film, "rough", tmp_path / "b", None, Judge([HEAD], check="unsure")))) == 1
+    assert "face shows" in str(fj.load(tmp_path / "a")["stages"][0]["dropped"])
+    w = fj.look(film, "rough", tmp_path / "c", None, Judge([HEAD], noticed="frame"))      # only in a stopped picture: listed, never a block
+    assert fj.show(w) == 0 and w["faults"][0]["status"] == "small" and "(small)" in (tmp_path / "c" / "WEAK_LIST.md").read_text(encoding="utf-8")
+
+
+def test_an_unread_part_is_never_a_pass(film, tmp_path):
+    with pytest.raises(RuntimeError):
+        fj.look(film, "final", tmp_path, None, lambda p, f: {"nothing": 1})
+    assert fj.load(tmp_path)["stages"] == []
+
+
+def test_stills_prove_a_repair(film, tmp_path):
+    w = fj.look(film, "mid", tmp_path / "o", None, Judge([HEAD]))
+    s = tmp_path / "stills"
+    s.mkdir()
+    for p in w["faults"][0]["frames"]:
+        shutil.copy(tmp_path / "o" / p, s)
+    assert fj.show(fj.look(s, "mid", tmp_path / "o", None, Judge(), again=True)) == 0
+
+
+def test_the_same_fault_named_twice_is_one():
+    b = dict(HEAD, **{"from": 2.2, "to": 2.5, "what": "the face shows through grey hair"})
+    assert fj.near(HEAD, b) and not fj.near(HEAD, dict(b, kind="hands")) and not fj.near(HEAD, dict(b, **{"from": 4, "to": 5}))
+
+
+def test_a_jump_is_found_and_a_cut_is_none(tmp_path):
+    f = tmp_path / "j.mp4"      # a grey film: one white box for three frames at 1 s, a cut to another grey at 2 s
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0x808080:s=108x192:r=30:d=2", "-f", "lavfi", "-i", "color=c=0x202020:s=108x192:r=30:d=1", "-filter_complex",
+                    "[0]drawbox=x=12:y=24:w=24:h=24:c=white:t=fill:enable='between(n,30,32)'[a];[a][1]concat=n=2:v=1", "-pix_fmt", "yuv420p", str(f)], check=True)
+    got = fj.jumps(f, 3, every=1)
+    assert got and all(abs(o["t"] - 1) < .2 and o["x"] < .4 and o["y"] < .4 for o in got), got
+
+
+def test_the_director_hears_it_in_its_own_words(film, tmp_path):
+    (tmp_path / "ep" / "out").mkdir(parents=True)
+    shutil.copy(film, tmp_path / "ep" / "out" / "rough.mp4")
+    shutil.copy(film, tmp_path / "ep" / "out" / "mid.mp4")
+    r = fj.for_director(tmp_path / "ep", "rough", tmp_path / "qc", asker=Judge([HEAD]))
+    from sz.ours.tools import one_draw
+
+    assert r["fixes"][0]["kind"] == "judge:film-see-through" and one_draw.times(r["fixes"][0], {}, 6) == [2.1, 2.2, 2.3] and r["gone"] == []
+    assert fj.for_director(tmp_path / "ep", "rough", tmp_path / "qc", asker=None)["fixes"] == r["fixes"]      # read once: not asked again
+    m = fj.for_director(tmp_path / "ep", "mid", tmp_path / "qc", asker=Judge())
+    assert m["fixes"] == [] and one_draw.key(m["gone"][0]) == one_draw.key(r["fixes"][0])

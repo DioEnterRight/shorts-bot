@@ -1336,7 +1336,7 @@ def write_checker(ep: Path, stage: str, result: dict) -> Path:
 
 
 # ───────────────────────── one step, with its fix rounds ─────────────────────────
-def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None, pick=None) -> dict:
+def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, worker: str | None = None, pick=None, film=None) -> dict:
     """DIRECT -> MACHINE -> JUDGE -> VERDICT, at most MAX_ROUNDS fix rounds (MAX_ROUNDS_FREE for free-model work). worker: who made the
     step ("claude" | "free", write_step's second value; default the config's first maker); maker(step, brief, fixes) changes the episode
     (the bot's writer) and may return who wrote the fix, so a backup swap carries its tag; runner(ep, stage) -> (ok, report) runs the machine
@@ -1390,9 +1390,19 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         else:
             result = dict(machine, judge="machine")
         read = step in DRAWN and one_draw.read(result)
+        seen = None
+        if read and (film or claude is ask_claude):      # the stills are read: now the whole film in motion (pipeline/film_judge.py). Its open faults block like any other
+            from pipeline import film_judge
+
+            try:
+                seen = (film or film_judge.for_director)(ep, step, qc_dir(ep) / "film_judge", again=bool(again_final) and any(s["stage"] == "final" for s in film_judge.load(qc_dir(ep) / "film_judge")["stages"]))
+                result = dict(result, fixes=result["fixes"] + seen["fixes"], verdict="fix" if seen["fixes"] and result["verdict"] == "pass" else result["verdict"])
+            except Exception as e:  # noqa: BLE001 - a film that nobody watched has not been read
+                result, read = dict(result, judge="none", verdict="fix", fixes=result["fixes"] + [{"kind": "judge:none", "about": "film", "what": f"nobody watched the film: {str(e)[:200]}", "where": f"out/{step}.mp4",
+                                                                                                 "fix": "ask the film judge again"}]), False
         if read:
             words = (result.get("answer") or {}).get("earlier")
-            result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"]
+            result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
         result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
         write_record(ep, step, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):

@@ -36,6 +36,7 @@
 //   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
 //   hook-growth            the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (the hook pushes in)
 //   same-place-cut         a hard cut inside one place and time: one continuous camera; cut only where the place or the time changes
+//   head-cut, foot-through   for the film judge, written as watch.json beside --json and printed as 'watch', never a finding: a head the frame edge cuts for > .5 s, a foot that goes through a solid thing
 //   camera-one-side, camera-all-in-one, camera-not-followed, camera-jerk   the camera stays on one side, shows everybody all the time, or does not go with what moves (camera_rules.mjs; printed as 'hint', never a finding)
 // A reveal by a continuous camera move (a pull-back on a crowd) is allowed and printed as a note; a reveal right after a cut fails.
 // The film (the object film.js build returns) may declare exceptions, each with a reason (they print in the report):
@@ -209,6 +210,8 @@ async function pageInit() {
         const dn = q => { const h = castRay(q.clone().add(V().set(0, .02, 0)), DOWN, 6, null); return h ? h.distance - .02 : 99; };
         F.dP = dn(pel); F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
         const fp = inFramePt(head) || inFramePt(pel); F.fr = fp; F.inF = !!fp;
+        { const R = c[0].scale.x, h0 = head.clone().project(cam), e = head.clone().add(V().setFromMatrixColumn(cam.matrixWorld, 0).normalize().multiplyScalar(R)).project(cam); if (dz(head) > .1) F.hd = [h0.x, h0.y, Math.abs(e.x - h0.x), Math.abs(e.x - h0.x) * cam.aspect].map(v => +v.toFixed(3)); }
+        F.an3 = [ankL.toArray(), ankR.toArray()]; { const p0 = prev && !cutBetween && prev.F[fi]; if (p0 && p0.ex && p0.an3) F.foot = through(new THREE.Vector3(...p0.an3[0]), ankL, null) || through(new THREE.Vector3(...p0.an3[1]), ankR, null) || null; }
         { const a = head.clone().add(V().set(0, .27, 0)).project(cam), b = V().set((ankL.x + ankR.x) / 2, Math.min(ankL.y, ankR.y) - .06, (ankL.z + ankR.z) / 2).project(cam); F.sh = +(Math.abs(a.y - b.y) / 2).toFixed(4); } F.occ = F.inF ? occluded(pel.clone().lerp(head, .5)) : false;
         const pf = prev && !cutBetween && prev.F[fi]; if (pf && pf.ex) F.thr = through(new THREE.Vector3(...pf.pel), pel, null) || through(new THREE.Vector3(...pf.head), head, null); }
       row.F.push(F); });
@@ -549,6 +552,14 @@ const holds = [];   // every declared hold with the palm's largest measured dist
   const seen = R2.filter(r => !r.hid); if (g.seen !== false && seen.length < .4 * R2.length) add('rail-grip', R2[0].t, label, `seen on ${seen.length} of ${R2.length} frames (${[...new Set(R2.map(r => r.hid).filter(Boolean))].join(', ')}): move the camera or use the other hand`);
   const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr, wide: true /* he climbs with both hands: the crop shows both */ }); });
 grips.sort((a, b) => a.t - b.t);
+// moments for the film judge (pipeline/film_judge.py): measured here, decided there
+{ const watch = [], runs = (i, test, gap, least, rule, msg) => { let s = -1, l = -1; const end = () => { if (s >= 0 && rows[l].t - rows[s].t >= least) watch.push({ rule, who: info.figs[i], t0: rows[s].t, t1: rows[l].t, msg: msg(l) }); s = -1; };
+    rows.forEach((r, k) => { const F = r.F[i]; if (F && F.ex && test(F)) { if (s >= 0 && r.t - rows[l].t > gap) end(); if (s < 0) s = k; l = k; } }); end(); };
+  info.figs.forEach((_, i) => {
+    runs(i, F => { if (!F.hd) return false; const [x, y, rx, ry] = F.hd.map(Math.abs); return (x < 1 + rx * .5 && x > 1 - rx * .8 && y < 1 + ry) || (y < 1 + ry * .5 && y > 1 - ry * .8 && x < 1 + rx); }, .25, .5, 'head-cut', () => 'the frame edge cuts this head: does the line need this person whole?');
+    runs(i, F => F.foot, .25, 0, 'foot-through', k => `a foot goes through ${typeof rows[k].F[i].foot === 'string' ? rows[k].F[i].foot : 'a solid thing'}`); });
+  for (const w of watch) console.log(`watch ${w.rule} ${w.t0.toFixed(2)}-${w.t1.toFixed(2)} s: ${w.who}: ${w.msg}`);
+  if (opt.json) await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }), await writeFile(path.join(path.dirname(opt.json), 'watch.json'), JSON.stringify(watch)); }
 // does the camera go with the action (camera_rules.mjs): hints, never a finding. Written beside --json as camera_check.json
 { const { cameraReport } = await import('./camera_rules.mjs'), pf = path.join(path.dirname(page), 'camera.json'); let plan = null; if (existsSync(pf)) try { plan = JSON.parse(await readFile(pf, 'utf8')); } catch (e) { console.log(`warn camera.json cannot be read: ${e.message}`); }
   const C = cameraReport({ rows, figs: info.figs, items: info.items.map(x => x.name), place, words: info.words, plan, cutAt, dt: 1 / FPS });

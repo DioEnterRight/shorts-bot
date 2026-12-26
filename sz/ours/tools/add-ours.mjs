@@ -22,4 +22,9 @@ const FIG = path.join(EP, 'cast', 'figure.js'), BOOT = /^( *if \(below\) drawSol
 if (existsSync(FIG)) { const s = readFileSync(FIG, 'utf8');
   if (!s.includes('boot_depth.js')) { if (!BOOT.test(s)) { console.error('cast/figure.js: the end of drawBoot is not where it was (tools/add-ours.mjs)'); process.exit(1); }
     writeFileSync(FIG, `import { bootDepth } from '../lib/boot_depth.js';\n` + s.replace(BOOT, '$1 bootDepth(D, shaft, foot, sole);$2')); done.push('cast/figure.js (boot depth)'); } }
+// ... and turns a head without a see-through moment (lib/head_turn.js)
+if (existsSync(FIG)) { const s = readFileSync(FIG, 'utf8'), HEAD = /function drawHead\(D\) \{/, BACK = /back = sst\(-\.3, -\.65, fz\);/, FACE = /h\.x \+ fx \* R \* \.2, h\.y \+ fy \* R \* \.12/;
+  if (!s.includes('head_turn.js')) { if (!HEAD.test(s) || !BACK.test(s) || !FACE.test(s)) { console.error('cast/figure.js: drawHead is not as it was (tools/add-ours.mjs)'); process.exit(1); }
+    writeFileSync(FIG, `import { headTurn } from '../lib/head_turn.js';\n` + s.replace(HEAD, 'function drawHead(D, side, push = [0, 0]) {').replace(FACE, 'h.x + push[0] + fx * R * .2, h.y + push[1] + fy * R * .12').replace(BACK, `back = side ?? sst(-.3, -.65, fz);
+  if (side === undefined && back > 0 && back < 1) { headTurn(c, h, R, fx, fy, back, (s, p) => drawHead(D, s, p)); return; }`)); done.push('cast/figure.js (head turn)'); } }
 console.log(`episodes/${slug}/: ${done.length ? done.join(', ') : 'nothing new (use --force to replace)'}`);

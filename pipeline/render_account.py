@@ -1,0 +1,306 @@
+"""Films drawn on the render account (another GitHub account; sz/ours/render_account/README.md). No key anywhere:
+
+  PC      order <episode>   Gate B and the director's passes first; then a bundle of the film (code, textures, models: never sound, never out/ or refs/) goes on a pre-release
+                            "film-order-<id>" of our own public repo
+  there   render-film.yml looks for orders every 15 minutes, counts the motion-blur steps of every frame, shares the frames out over 15 machines, draws them with the pinned software
+                            renderer (sz/ours/ci/film_render.mjs, each machine replays the film up to its first frame), and puts the 3 second chunks on its own public release "film-<id>"
+  PC      fetch <episode>   takes the chunks, checks film, frames, size and hash of each, and lays them where render_chunks.sh joins them. The voice and the mix never leave the PC
+
+A film is drawn by ONE kind of machine: chunks of the graphics card and of the render account are never mixed (their skies and metal differ a little). After a repair only the chunks
+that changed are ordered again (chunk_keep.py). What a machine did not finish is "missing" in the result: order again, only that is drawn.
+
+  python -m pipeline.render_account order|fetch|status <episode>
+This file also runs alone on the render account (plan, join), so it needs nothing but Python there.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+HOME = "DioEnterRight/shorts-bot"         # where orders are put
+AWAY = "outrichguy/shorts-render"         # where films are drawn
+MACHINES = 15                             # of the account's 20
+FPS, CHUNK_S = 30, 3
+QUERY = "s=2&mb=6&mbmax=32&sh=.7"         # the final settings, never reduced (render_chunks.sh has the same)
+BACKEND, IMAGE = "lavapipe", "ubuntu-26.04"
+SUBFRAME_S, SLOWEST = 9.55, 1.38          # seconds per motion-blur step on a GitHub machine, and the slowest processor seen against the mean (measured for prompt 1e2)
+SETUP_S, JOB_S = 900, 5.3 * 3600          # set-up and replay of a machine; a job is ended by GitHub after 6 h
+CI = ("film_render.mjs", "fingerprint.js", "glsl_sin.js", "lane.mjs", "renderer_setup.sh", "render_pins.json")
+KINDS = {".js", ".mjs", ".json", ".html", ".css", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ttf", ".woff2", ".glb", ".bin", ".hdr", ".ktx2"}      # an allow-list: no sound can slip in
+STAY = {"out", "audio", "refs", "node_modules", "qc"}
+ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", "-movflags", "+faststart"]      # as tools/render.mjs, so chunks join without a new encode
+
+
+class Stopped(RuntimeError):
+    """Said to the person at the keyboard, in one line."""
+
+
+def sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with Path(p).open("rb") as f:
+        while b := f.read(1 << 20):
+            h.update(b)
+    return h.hexdigest()
+
+
+def film_sha(ep: Path) -> str:
+    """sz_rules.film_sha, here once more because this file runs alone on the render account (a test holds the two together)."""
+    h, skip = hashlib.sha256(), {"out", "audio", "refs", "node_modules"}
+    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
+    mods = sorted(p for p in ep.rglob("*") if p.is_file() and p.suffix in (".js", ".mjs", ".json") and len(p.relative_to(ep).parts) > 1 and p.relative_to(ep).parts[0] not in skip)
+    for p in top + mods:
+        h.update(p.relative_to(ep).as_posix().encode() + b"\0" + (p.read_bytes() if p.is_file() else b"missing") + b"\0")
+    return h.hexdigest()[:16]
+
+
+def film_s(ep: Path) -> float:
+    tl = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+    return float(tl["film_dur"] if tl.get("film_dur") is not None else tl["words"][-1]["t1"] + .2)
+
+
+def frames_of(chunk: int, dur: float) -> range:
+    """The frames of a chunk, counted as render_chunks.sh and render.mjs do."""
+    a = chunk * CHUNK_S * FPS
+    return range(a, a + round((min(dur, (chunk + 1) * CHUNK_S) - chunk * CHUNK_S) * FPS))
+
+
+# ───────────────────────── the PC: order ─────────────────────────
+def files_of(ep: Path) -> list[Path]:
+    return [p for p in sorted(ep.rglob("*")) if p.is_file() and p.relative_to(ep).parts[0] not in STAY and (p.suffix.lower() in KINDS or p.name == "VERSION")]
+
+
+def bundle(ep: Path, chunks: list[int], out: Path) -> tuple[Path, dict]:
+    """film.tgz + order.json for these chunks of the film as it is now."""
+    ep, ours = Path(ep).resolve(), Path(__file__).resolve().parents[1] / "sz" / "ours"
+    ws, sha, dur = ep.parents[1], film_sha(ep), film_s(ep)
+    name = f"{re.sub(r'[^a-z0-9-]', '-', ep.name.lower())}-{sha[:10]}-{hashlib.sha256(json.dumps(chunks).encode()).hexdigest()[:6]}"
+    out.mkdir(parents=True, exist_ok=True)
+    tgz = out / "film.tgz"
+    with tarfile.open(tgz, "w:gz") as t:
+        for f in ("package.json", "package-lock.json"):
+            t.add(ws / f, f"ws/{f}")
+        for p in files_of(ep):
+            t.add(p, f"ws/episodes/{ep.name}/{p.relative_to(ep).as_posix()}")
+        for f in CI:
+            t.add(ours / "ci" / f, f"ours/ci/{f}")
+        t.add(Path(__file__), "render_account.py")
+    order = {"id": name, "slug": ep.name, "film_sha": sha, "dur": dur, "frames": round(dur * FPS), "chunks": chunks, "q": QUERY, "bundle_sha256": sha256(tgz)}
+    (out / "order.json").write_text(json.dumps(order, indent=1), encoding="utf-8")
+    return tgz, order
+
+
+def open_chunks(ep: Path, keep=None) -> list[int]:
+    """The chunks this film still needs. Refuses to mix two kinds of machine in one film."""
+    if keep is None:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools"))
+        from chunk_keep import sort_out as keep
+    dur, d = film_s(ep), ep / "out" / "chunks"
+    have = keep(ep, dur, CHUNK_S)
+    if have and drawn_by(ep) != "account":
+        raise Stopped(f"{len(have)} chunks of this film were drawn on this PC: finish it here (render_chunks.sh), or put {d} aside and order the whole film. The two do not mix")
+    return [i for i in range(math.ceil(dur / CHUNK_S)) if i not in have]
+
+
+def drawn_by(ep: Path) -> str:
+    p = ep / "out" / "chunks" / "drawn_by.txt"
+    return p.read_text(encoding="utf-8").strip() if p.exists() else "pc"
+
+
+def gh(*args: str, run=subprocess.run) -> str:
+    r = run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    if r.returncode:
+        raise Stopped(f"gh {' '.join(args[:3])}: {(r.stderr or r.stdout or '').strip()[-300:]}")
+    return r.stdout
+
+
+def order(ep: Path, gate=None, keep=None, tell=gh) -> dict:
+    ep = Path(ep).resolve()
+    if gate is None:
+        from pipeline.sz_gate import render_ok as gate
+    ok, why = gate(ep)
+    if not ok:
+        raise Stopped(f"no order: {why}")
+    chunks = open_chunks(ep, keep)
+    if not chunks:
+        raise Stopped("every chunk of this film is here: join them with render_chunks.sh")
+    with tempfile.TemporaryDirectory() as td:
+        tgz, o = bundle(ep, chunks, Path(td))
+        tell("release", "create", f"film-order-{o['id']}", str(tgz), str(Path(td) / "order.json"), "--repo", HOME, "--prerelease", "--title", f"Film order {o['id']}",
+             "--notes", "An order for the render account. Picture only. It is removed when the film is back.")
+    d = ep / "out" / "chunks"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "drawn_by.txt").write_text("account", encoding="utf-8")
+    (d / "order.json").write_text(json.dumps(o, indent=1), encoding="utf-8")
+    return o
+
+
+# ───────────────────────── the render account: plan and join ─────────────────────────
+def share_out(counts: dict[int, int], frames: list[int], machines: int = MACHINES, job_s: float = JOB_S) -> list[list[int]]:
+    """The frames in runs without a gap, as even as possible over the machines; more runs than machines when one would not end in time (the rest waits for a free machine)."""
+    step = SUBFRAME_S * SLOWEST
+    cost = {f: counts.get(f, 32) * step + step for f in frames}          # one step more: the picture is read back, hashed and written
+    room = job_s - SETUP_S
+
+    def cut(limit: float) -> list[list[int]]:
+        out: list[list[int]] = []
+        used = 0.0
+        for f in sorted(frames):
+            if not out or f != out[-1][-1] + 1 or used + cost[f] > limit:
+                out.append([])
+                used = 0.0
+            out[-1].append(f)
+            used += cost[f]
+        return out
+    if len(cut(room)) >= machines:
+        return cut(room)
+    lo, hi = max(cost.values()), room
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if len(cut(mid)) <= machines else (mid, hi)
+    return cut(hi)
+
+
+def plan(o: dict, counts_json: dict) -> list[dict]:
+    if counts_json["frames"] != o["frames"]:
+        raise Stopped(f"the film has {counts_json['frames']} frames here, the order says {o['frames']}")
+    counts = {r["frame"]: r["n"] for r in counts_json["rows"]}
+    want = [f for c in o["chunks"] for f in frames_of(c, o["dur"])]
+    return [{"n": i, "frames": f"{r[0]}-{r[-1]}"} for i, r in enumerate(share_out(counts, want))]
+
+
+def join(o: dict, parts: Path, out: Path, run=subprocess.run) -> dict:
+    """The machines' frames -> one mp4 per finished chunk + result.json. A chunk with a frame missing, broken or drawn by something else is left out and named."""
+    out.mkdir(parents=True, exist_ok=True)
+    good: dict[int, Path] = {}
+    seen: set = set()
+    bad: list[str] = []
+    for d in sorted(p.parent for p in Path(parts).rglob("shard.json")):
+        s = json.loads((d / "shard.json").read_text(encoding="utf-8"))
+        if "llvmpipe" not in str(s.get("renderer") or "") or s.get("q") != o["q"] or s.get("errors"):
+            bad.append(f"{d.name}: {s.get('renderer')}, {s.get('errors')}")
+            continue
+        seen.add((s["renderer"], s.get("chrome_version"), (s.get("host") or {}).get("mesa")))
+        man = d / "manifest.jsonl"
+        for row in (json.loads(x) for x in (man.read_text(encoding="utf-8").splitlines() if man.exists() else []) if x.strip()):
+            jpg = d / f"f{row['frame']:05d}.jpg"
+            if jpg.exists() and sha256(jpg) == row["jpg_sha"]:
+                good[row["frame"]] = jpg
+    if len({x[1:] for x in seen}) > 1:
+        raise Stopped(f"the machines used different renderers: {sorted(map(str, seen))}")
+    done, missing = [], []
+    for c in o["chunks"]:
+        fr = frames_of(c, o["dur"])
+        if any(f not in good for f in fr):
+            missing.append(c)
+            continue
+        mp4 = out / f"c{c:03d}.mp4"
+        with tempfile.TemporaryDirectory() as td:
+            for k, f in enumerate(fr):
+                shutil.copy(good[f], Path(td) / f"{k:05d}.jpg")
+            run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(Path(td) / "%05d.jpg"), *ENCODE, str(mp4)], check=True)
+        done.append({"chunk": c, "frames": len(fr), "sha256": sha256(mp4)})
+    res = {**{k: o[k] for k in ("id", "slug", "film_sha", "q")}, "done": done, "missing": missing, "renderer": sorted(map(list, seen), key=str), "bad": bad}
+    (out / "result.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    return res
+
+
+# ───────────────────────── the PC: fetch ─────────────────────────
+def get(name: str, tag: str, to: Path) -> Path:
+    """A file of the render account's public release; no key is needed or sent."""
+    with urllib.request.urlopen(f"https://github.com/{AWAY}/releases/download/{tag}/{name}", timeout=120) as r, to.open("wb") as f:
+        shutil.copyfileobj(r, f)
+    return to
+
+
+def shape(mp4: Path) -> tuple[int, int, int]:
+    r = subprocess.run(["ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0", "-show_entries", "stream=width,height,nb_read_frames", "-of", "json", str(mp4)],
+                       capture_output=True, text=True, check=False)
+    s = (json.loads(r.stdout or "{}").get("streams") or [{}])[0]
+    return int(s.get("width", 0)), int(s.get("height", 0)), int(s.get("nb_read_frames", 0))
+
+
+def fetch(ep: Path, take=get, tell=gh) -> dict:
+    """The drawn chunks into out/chunks, each checked. What is not right is not taken."""
+    ep = Path(ep).resolve()
+    d = ep / "out" / "chunks"
+    if not (d / "order.json").exists():
+        raise Stopped("this film was never ordered")
+    o = json.loads((d / "order.json").read_text(encoding="utf-8"))
+    if film_sha(ep) != o["film_sha"]:
+        raise Stopped("the film has changed since it was ordered: order it again")
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            res = json.loads(take("result.json", f"film-{o['id']}", Path(td) / "result.json").read_text(encoding="utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                raise Stopped("not finished yet") from None
+            raise
+        if (res["id"], res["film_sha"], res["q"]) != (o["id"], o["film_sha"], o["q"]):
+            raise Stopped("the result belongs to another film")
+        got = []
+        for r in res["done"]:
+            c = r["chunk"]
+            if c not in o["chunks"]:
+                raise Stopped(f"chunk {c} was not ordered")
+            p = take(f"c{c:03d}.mp4", f"film-{o['id']}", Path(td) / f"c{c:03d}.mp4")
+            if sha256(p) != r["sha256"] or shape(p) != (1080, 1920, len(frames_of(c, o["dur"]))):
+                raise Stopped(f"chunk {c} came damaged: fetch again")
+            got.append((p, d / p.name))
+        for a, b in got:
+            shutil.move(str(a), b)
+    if not res["missing"]:
+        tell("release", "delete", f"film-order-{o['id']}", "--repo", HOME, "--yes", "--cleanup-tag")      # our own order, answered in full
+    return res
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=("order", "fetch", "status", "plan", "join", "check"))
+    ap.add_argument("at", help="the episode (order, fetch, status); the unpacked order (plan, join, check)")
+    a = ap.parse_args(argv)
+    at = Path(a.at)
+    try:
+        if a.cmd == "order":
+            o = order(at)
+            print(f"ordered: {o['id']}, {len(o['chunks'])} chunks")
+        elif a.cmd == "fetch":
+            r = fetch(at)
+            print(f"{len(r['done'])} chunks are here" + (f", missing: {r['missing']}: order again" if r["missing"] else ": join them with render_chunks.sh"))
+        elif a.cmd == "status":
+            o = json.loads((at / "out" / "chunks" / "order.json").read_text(encoding="utf-8"))
+            try:
+                with tempfile.TemporaryDirectory() as td:
+                    get("result.json", f"film-{o['id']}", Path(td) / "r.json")
+                print(f"{o['id']}: finished, fetch it")
+            except urllib.error.HTTPError:
+                print(f"{o['id']}: not finished yet")
+        else:
+            o = json.loads((at / "order.json").read_text(encoding="utf-8"))
+            if a.cmd == "check":     # the machine draws the film that was ordered, or nothing
+                if (got := film_sha(at / "ws" / "episodes" / o["slug"])) != o["film_sha"]:
+                    raise Stopped(f"this is film {got}, ordered was {o['film_sha']}")
+                print("film ok")
+            elif a.cmd == "plan":
+                print(json.dumps(plan(o, json.loads((at / "counts.json").read_text(encoding="utf-8")))))
+            else:
+                r = join(o, at / "parts", at / "film")
+                print(f"{len(r['done'])} chunks, missing {r['missing']}")
+    except Stopped as e:
+        print(f"STOPPED: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

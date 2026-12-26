@@ -144,6 +144,58 @@ def reaches(ours, target, call=ask_opus, rounds: int = ROUNDS) -> dict:
     return {"ok": "target clear" not in says, "says": says, "gaps": gaps}
 
 
+ASK_BETTER = """Each picture shows TWO versions of the SAME kind of thing side by side, left and right, for an animated series. Leave out what it stands on, the framing, the light and small extras lying about.
+Which is BUILT with more care? Look at: does the outline look like the real thing; are edges rounded and joints made, or raw boxes and tubes pushed into each other; does each material read as itself, with grain, wear and the
+right gloss, or as one flat colour; are the parts there that the real thing has.
+clear = a viewer sees the difference in care at once on a phone. slight = you must look twice. equal = no real difference. Two pictures can be the same version: then say equal.
+Open every picture. Reply with ONLY JSON: {"<file>": {"better": "left|right|equal", "by": "clear|slight|equal", "why": "<up to 12 words about the weaker one>"}, ...}"""
+
+
+def beside(left, right, to: Path, h: int = 640, w: int = 520) -> None:
+    """Two pictures as one, equally high, nobody named."""
+    ims = []
+    for f in (left, right):
+        with Image.open(f) as im:
+            i = im.convert("RGB").resize((round(im.width * h / im.height), h))
+        ims.append(i if i.width <= w else i.crop(((i.width - w) // 2, 0, (i.width + w) // 2, h)))
+    s = Image.new("RGB", (ims[0].width + 24 + ims[1].width, h), "white")
+    s.paste(ims[0], (0, 0))
+    s.paste(ims[1], (ims[0].width + 24, 0))
+    s.save(to, quality=90)
+
+
+def better(pairs: list[tuple], call=ask_opus) -> dict:
+    """Is the new model clearly better built than the old one of the SAME thing? pairs = (new, old) pictures, two are enough; each is shown both ways round, in one call.
+    -> says "clear" = done; "slight" = better, but not at a glance: look yourself or build another round; "no" = equal or worse: not done; "" = no full answer (never a pass).
+    Tried on 26 December 2026 on ten sets of our models (proof 2026-12-26_old_new_judge): the direction was right in every picture, the same version was always called equal; "clear" is strict.
+    Different things (a stool against a bus) it cannot compare: a trial with good and with poor anchors did not separate them."""
+    with tempfile.TemporaryDirectory(prefix="better_") as td:
+        key, files = {}, []
+        for i, (new, old) in enumerate(pairs):
+            for left in ((True, False) if i % 2 else (False, True)):
+                f = Path(td) / f"p{len(files) + 1}.jpg"
+                beside(new if left else old, old if left else new, f)
+                key[f.name] = "left" if left else "right"
+                files.append(str(f))
+        try:
+            j = _parse(call(ASK_BETTER + "\n\nFILES: " + ", ".join(key), files))
+        except Exception as e:  # noqa: BLE001 - no answer is never a pass
+            print(f"quality: no comparison ({str(e)[:120]})")
+            j = {}
+    seen, why = [], []
+    for name, side in key.items():
+        v = j.get(name) or {}
+        b, by = str(v.get("better", "")).strip().lower(), str(v.get("by", "")).strip().lower()
+        if b not in ("left", "right", "equal") or by not in ("clear", "slight", "equal"):
+            return {"says": "", "why": "the judge did not compare every picture"}
+        seen.append("equal" if "equal" in (b, by) else f"{'new' if b == side else 'old'} {by}")
+        if v.get("why") and v["why"] not in why:
+            why.append(str(v["why"]))
+    n = sum(s.startswith("new") for s in seen)
+    says = "no" if n <= len(seen) / 2 or any(s.startswith("old") for s in seen) else "clear" if seen.count("new clear") > len(seen) / 2 else "slight"
+    return {"says": says, "pictures": seen, "weaker": why[:3]}
+
+
 def target_fixes(res: dict, picture: str) -> list[dict]:
     if res.get("ok"):
         return []
@@ -167,10 +219,15 @@ def fixes(res: dict) -> list[dict]:
 def main(argv: list[str]) -> int:
     """python -m pipeline.judge_quality place|prop <picture> [picture ...]      the pictures of ONE model (its angles; single stills, no sheets). Two Opus calls.
     python -m pipeline.judge_quality target <ours> <wanted> [<ours> <wanted> ...]   each picture against the owner's picture of the same view. Two Opus calls a pair.
-    Exit 0 = passes."""
-    if len(argv) < 2 or argv[0] not in ("place", "prop", "target") or (argv[0] == "target" and len(argv) % 2 == 0):
+    python -m pipeline.judge_quality better <new> <old> [<new> <old>]                 the new model beside its old version (old_model.py draws that one). One Opus call.
+    Exit 0 = passes (better: only "clear")."""
+    if len(argv) < 2 or argv[0] not in ("place", "prop", "target", "better") or (argv[0] in ("target", "better") and len(argv) % 2 == 0):
         print(main.__doc__)
         return 2
+    if argv[0] == "better":
+        res = better(list(zip(argv[1::2], argv[2::2], strict=True)))
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return int(res["says"] != "clear")
     if argv[0] == "target":
         pairs = [(a, b, reaches(a, b)) for a, b in zip(argv[1::2], argv[2::2], strict=True)]
         print(json.dumps([dict(r, ours=a, target=b, fixes=target_fixes(r, Path(a).name)) for a, b, r in pairs], ensure_ascii=False, indent=1))

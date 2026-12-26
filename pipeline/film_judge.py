@@ -1,0 +1,495 @@
+"""The strict film judge for rough, mid and final (owner, 26 December 2026: "a great judger who judges rough, mid, final very properly ... the final should have no problems").
+
+A stage is drawn once and read once, but whole: every second as MOTION (10 pictures a second), two big pictures of every second, and close series where something in the picture jumps
+(a turning head, a hand, a popping thing: found by code). All parts are read at the same time by separate calls, a second look checks every named fault on its own close series.
+What stays is ONE weak list per film, <out>/weak_list.json. It goes from stage to stage: every open fault is asked again by name, with a picture from before and one from now.
+A film is final only when nothing is open. Open = a viewer can notice it on a phone, at first sight or when watching closely. What shows only in a stopped frame is "small": it is listed, repaired
+when it is cheap, and does not block. Camera and taste are ideas and never block.
+
+  python -m pipeline.film_judge look  <film.mp4> --stage rough|mid|final --out <folder> [--ep <episode>]     the one full reading of a stage (exit 0 = weak list empty)
+  python -m pipeline.film_judge again <film.mp4 or folder of t<seconds>.jpg> --out <folder> [--ep <episode>]   after a repair: only the seconds round the open faults (stills: only the faults themselves)
+  python -m pipeline.film_judge list  --out <folder>                                                          what is open (exit 0 = nothing)
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import json
+import math
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+STAGES = ("rough", "mid", "final")
+FPS, COLS, ROWS = 10, 9, 2                # the motion sheets: one covers 1.8 seconds
+PART = 5.0                                # seconds one call reads: three motion sheets with the overlap
+LANES = 5
+MODEL = "opus"
+KINDS = {
+    "see-through": "a head, body, cloth or thing that should be solid shows what is behind or inside it, or two faces or drawings of it at once, even in one single frame (look at every turn of a head)",
+    "clipping": "one solid thing goes through another: hair, hat, arm, cloth, furniture, a wall, the floor, the camera inside something; a foot or hand that moves past a leg, rail or edge and is before it in one picture and behind it in the next",
+    "hands": "a hand of the wrong shape for what it does (a boot or a lump where fingers should hold, clap or point; count the fingers you see), a hand that holds nothing, misses the thing or has come off the arm",
+    "body": "a broken or twisted body, a limb that jumps, is missing, doubled or much too long, a face that slides off its head, eyes looking away from what the person acts on",
+    "cut-off": "the person or thing the line is about is cut by the edge of the picture or hidden, so that a viewer misses the action",
+    "floating": "a thing or a foot hangs in the air, stands in nothing, slides on the ground, or has no contact with what carries it",
+    "flicker": "something pops in or out, blinks, jumps or changes shape, size, colour or place without a reason",
+    "light": "light or shadow that is wrong for the place or changes without a reason, a face too dark to read, burnt-out white",
+    "caption": "a caption that cannot be read, is cut off, hides a face or hides the one thing the line is about while it happens, or shows other words than the line",
+    "sound": "a sound with no cause in the picture at that time, or a visible hit, step or fall whose sound comes clearly at another time",
+    "story": "the picture contradicts the spoken line, the thing the line is about never happens or is never seen, or a thing, dress, hand or place differs from the shot before without a reason",
+    "unfinished": "a bare, blocky or placeholder thing, a missing texture, an empty hole in the set, a visible edge of the world",
+}
+STYLE = """What is NORMAL here and no fault: drawn dolls with big heads, dark outlines, thin black line arms and legs, small simple hands, no nose; motion blur while something moves fast; a hard cut from one
+picture to the next; captions that change word by word at one fixed height; now and then a look into the camera; a blink or a quick change of the face; somebody or something
+in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a person leaving or entering at the edge while another one carries the line."""
+ROUGH = " This is the ROUGH: small picture, simple light, no motion blur. Do not name coarse pixels, missing blur or unpolished light; name everything else."
+ASK = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. You read only {span} of the {stage} now; others read the rest. This part is read once: what you do not
+name now stays in the film, so name every fault, small and short ones too, also one that is there for a single frame.{rough}
+The pictures: motion*.jpg = ten frames a second, read left to right, top to bottom, the time in seconds stands on each. Go through them frame by frame and compare each with the one before: heads (turning!), faces, hands,
+things that are held, feet, edges. big*.jpg = larger frames, three in two seconds: look at hands, contacts, materials, captions. close*.jpg = places where code saw something jump: say what happens there, if it is a fault.
+{style}
+Kinds of faults:
+{kinds}
+other: anything else that a viewer would notice as wrong. Think for yourself.
+{story}
+Open every picture. Reply with ONLY JSON:
+{{"faults": [{{"from": <second>, "to": <second>, "kind": "<kind>", "who": "<person or thing>", "where": "<place in the picture: upper left ...>", "what": "<what is wrong, up to 25 words>", "fix": "<the change that repairs it, up to 20 words>"}}],
+ "ideas": ["<camera, taste or a better idea, up to 15 words; never a fault>"]}}
+Name what is wrong for somebody who watches the film and knows nothing of its making. One fault = one entry, also when it lasts through the part; do not split it into several kinds. A place that is fine needs no word.
+No fault at all = an empty list."""
+ASK_FILM = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. Here is the whole {stage}, one or more frames a second in order, the time in seconds stands on each. Others look
+at single frames; you look at the WHOLE:{rough} does each picture show what its line says; do people keep their dress, face, size and place from shot to shot; do things that were there vanish or change; does the light of one place
+stay; is the person who carries the line in the picture; are the heads, hair and hands of those who matter cut by one of the four edges while the camera rests or talks about them (go through every picture, and above all
+the first and the very last one, which stay in the eye); does the end follow from the start.
+{style}
+{story}
+Reply with ONLY JSON in this form, and only real faults that a viewer would notice:
+{{"faults": [{{"from": <second>, "to": <second>, "kind": "story|light|cut-off|flicker|unfinished|other", "who": "<person or thing>", "where": "<place in the picture>", "what": "<up to 25 words>", "fix": "<up to 20 words>"}}], "ideas": ["<up to 15 words>"]}}"""
+ASK_CHECK = """Someone named faults in a short animated film. Look at each one again, on its own picture: the frames round the moment, the time in seconds stands on each, the last picture in the row is the largest view.
+{style}
+Per fault say
+says: real = it is there; no = the pictures clearly show that it is not there, or it is normal in this style, or only a wish for another staging; unsure = these pictures do not settle it.
+noticed: who sees it while the film runs at normal speed on a phone? anyone = a normal viewer at first sight; careful = somebody who watches closely or a second time (a head, face or hand that is wrong for three
+frames or more is at least this); frame = only in a stopped picture (a tiny detail, one frame of a small thing, something that motion hides).
+Clipping is a no only if one simply stands before the other in every picture; a limb that swings through the place where a leg, rail or edge stands is real.
+Be neither kind nor picky. Do not repeat a fault that you cannot see.
+{rows}
+Open every picture. Reply with ONLY JSON: {{"<id>": {{"says": "real|no|unsure", "noticed": "anyone|careful|frame", "what": "<what you see there, up to 20 words>"}}, ...}}"""
+ASK_GONE = """These faults were found in an earlier version of a short animated film and should be repaired now. Each picture shows BEFORE in the upper row and NOW in the lower row, at the same times.
+{style}
+gone = the fault is not there any more and nothing new is broken at that place; still = it is there, also if it is weaker; unsure = the pictures do not show the place or the moment.
+{rows}
+Open every picture. Reply with ONLY JSON: {{"<id>": {{"says": "gone|still|unsure", "what": "<what you see now, up to 20 words>"}}, ...}}"""
+
+
+def ask(prompt: str, files: list) -> dict:
+    """One Opus call that opens the pictures. No answer raises: silence is never a pass."""
+    from pipeline import brain
+    from pipeline.judge_quality import _parse
+
+    files = [str(f) for f in files]
+    raw = brain._call_claude(prompt + "\n\nOpen each with the Read tool, several in one turn:\n" + "\n".join(files), "Read", len(files) + 12, None, str(Path(files[0]).parent), 1500, MODEL, None)
+    j = _parse(raw)
+    if not isinstance(j, dict) or not j:
+        raise RuntimeError("the judge gave no answer that can be read")
+    return j
+
+
+def run(*cmd: str) -> bytes:
+    r = subprocess.run([str(c) for c in cmd], capture_output=True, check=False)
+    if r.returncode:
+        raise RuntimeError(f"{cmd[0]}: {r.stderr.decode('utf-8', 'replace')[-300:]}")
+    return r.stdout
+
+
+def length(film: Path) -> float:
+    return float(run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "format=duration", "-of", "csv=p=0", film).decode().strip())
+
+
+RATE = 30
+
+
+def frames(film: Path) -> list[Path]:
+    """Every picture of the film, taken out once (720 wide), into a folder of its own that look() removes."""
+    to = Path(tempfile.mkdtemp(prefix="film_frames_"))
+    run("ffmpeg", "-v", "error", "-y", "-i", film, "-vf", f"fps={RATE}:round=down,scale=720:-2", "-q:v", "3", to / "f%05d.jpg")
+    return sorted(to.glob("f*.jpg"))
+
+
+def small(p: Path, width: int) -> Image.Image:
+    with Image.open(p) as im:
+        im.draft("RGB", (width, round(im.height * width / im.width)))      # the decoder itself makes it smaller: fast
+        return im.convert("RGB").resize((width, round(im.height * width / im.width)))
+
+
+def sheet(pics: list[tuple[float, Image.Image]], cols: int, to: Path, names: tuple = ()) -> Path:
+    ims = list(pics)
+    w, h = max(i.width for _, i in ims), max(i.height for _, i in ims)
+    rows = -(-len(ims) // cols)
+    out, d = Image.new("RGB", (cols * (w + 4), rows * (h + 22)), "white"), None
+    d = ImageDraw.Draw(out)
+    font = ImageFont.load_default(16)
+    for k, (t, i) in enumerate(ims):
+        x, y = (k % cols) * (w + 4), (k // cols) * (h + 22)
+        out.paste(i, (x, y + 20))
+        d.text((x + 3, y + 1), (f"{names[k // cols]} " if names else "") + f"{t:.2f}", fill="black", font=font)
+    out.save(to, quality=88)
+    return to
+
+
+def jumps(film: Path, dur: float, every: float = 2.5) -> list[dict]:
+    """Where one place of the picture changes much more than just before and after: a turn, a pop, a flicker. -> [{t, box in parts of the picture}], the strongest first, a cut is none."""
+    import numpy as np
+
+    w, h, b = 90, 160, 10
+    raw = np.frombuffer(run("ffmpeg", "-v", "error", "-i", film, "-vf", f"fps=30,scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "gray", "-"), dtype=np.uint8)
+    f = raw[: len(raw) // (w * h) * w * h].reshape(-1, h, w).astype(np.float32)
+    if len(f) < 9:
+        return []
+    d = np.abs(np.diff(f, axis=0)).reshape(len(f) - 1, h // b, b, w // b, b).mean(axis=(2, 4))
+    whole = d.mean(axis=(1, 2))
+    pad = np.pad(d, ((6, 6), (0, 0), (0, 0)), mode="edge")
+    calm = np.median(np.stack([pad[i: i + len(d)] for i in range(13)]), axis=0)
+    s = d - calm - 1.5 * whole[:, None, None]          # a camera move changes everything: only what jumps more than the rest counts
+    s[:, 10:12] *= .4                                 # the captions change here at every word
+    near_ = np.median(np.stack([np.pad(whole, 6, mode="edge")[i: i + len(d)] for i in range(13)]), axis=0)
+    cut = whole > np.maximum(12, 3 * near_)
+    for i in np.flatnonzero(cut):
+        s[max(0, i - 1): i + 2] = 0
+    out: list[dict] = []
+    for k in np.argsort(s.max(axis=(1, 2)))[::-1]:
+        v = float(s[k].max())
+        if v < 5 or len(out) >= dur / every:
+            break
+        t = (k + 1) / 30
+        if any(abs(t - o["t"]) < .35 for o in out):
+            continue
+        y, x = np.unravel_index(int(s[k].argmax()), s[k].shape)
+        out.append({"t": round(float(t), 2), "x": round(float((x + .5) * b / w), 2), "y": round(float((y + .5) * b / h), 2), "size": round(v, 1)})
+    return sorted(out, key=lambda o: o["t"])
+
+
+def crop(p: Path, x: float, y: float, part: float = .5) -> Image.Image:
+    im = Image.open(p).convert("RGB")
+    w, h = int(im.width * part), int(im.height * part)
+    a, b = int(min(max(0, x * im.width - w / 2), im.width - w)), int(min(max(0, y * im.height - h / 2), im.height - h))
+    return im.crop((a, b, a + w, b + h))
+
+
+def story_of(ep: Path | None, a: float = 0, b: float = 1e9) -> str:
+    """What is said and heard between a and b, from the episode's own files."""
+    if not ep:
+        return ""
+    load = lambda f: json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    j, tl = load(Path(ep) / "lines.json"), load(Path(ep) / "timeline.json")
+    lines = j.get("lines", []) if isinstance(j, dict) else j
+    span: dict = {}
+    for w in tl.get("words") or []:
+        x, y = span.get(w.get("line"), (w.get("t0", 0), 0))
+        span[w.get("line")] = (min(x, w.get("t0", 0)), max(y, w.get("t1", 0)))
+    out = [f"{span[n['id']][0]:.1f}-{span[n['id']][1]:.1f} s: \"{n.get('text', '')}\"" + (f" (planned: {str(n['picture'])[:200]})" if n.get("picture") else "")
+           for n in lines if n.get("id") in span and span[n["id"]][1] >= a and span[n["id"]][0] <= b]
+    seen = load(Path(ep).resolve().parents[1] / "qc" / Path(ep).name / "watch.json") or []      # tools/stagecheck.mjs
+    seen = [f"{w['t0']:.1f}-{w['t1']:.1f} s {w['who']}: {w['msg']}" for w in seen if w["t1"] >= a and w["t0"] <= b]
+    ev = load(Path(ep) / "audio" / "events.json")
+    ev = ev.get("events", ev.get("cues", [])) if isinstance(ev, dict) else ev
+    heard = [f"{float(e.get('t', e.get('at', -1))):.2f} {e.get('event') or e.get('what') or e.get('sfx') or ''}" for e in ev if isinstance(e, dict) and e.get("kind") != "bed" and a <= float(e.get("t", e.get("at", -1))) <= b]
+    return ("Code measured these places. Look there with care; it may be meant or harmless: " + "; ".join(seen) + "\n" if seen else "") + ("What is said (the plan is only there so that you understand the scene; another staging than planned is NO fault, viewers never see the plan):\n" + "\n".join(out) if out else "") + ("\nSounds placed at (second, name): " + "; ".join(heard) + ". Name a sound only when a viewer would hear it as wrong: a loud hit, step or snap with nothing in the picture that could make it, or more than .25 s beside it. Small rustles and foley of things just out of the picture are fine." if heard else "")
+
+
+def drowned(ep: Path | None) -> list[dict]:
+    """Words that a sound effect covers: in the finished stems the effect is louder than the voice for most of the word. -> faults, measured, no judge needed."""
+    st = Path(ep) / "audio" / "stems" if ep else None
+    if not st or not all((st / f"{n}.wav").exists() for n in ("voice", "sfx")):
+        return []
+    import numpy as np
+
+    wav = lambda n: np.frombuffer(run("ffmpeg", "-v", "error", "-i", st / f"{n}.wav", "-af", "highpass=f=300,lowpass=f=4000", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"), dtype=np.int16).astype(np.float32)
+    v, x = wav("voice"), wav("sfx")
+    level = lambda a, i, j: np.sqrt((a[i:j][: (j - i) // 400 * 400].reshape(-1, 400) ** 2).mean(axis=1))      # steps of .05 s, the band in which words live
+    out = []
+    for w in json.loads((Path(ep) / "timeline.json").read_text(encoding="utf-8")).get("words") or []:
+        i, j = int(w["t0"] * 8000), int(w["t1"] * 8000)
+        if j - i < 800 or j > min(len(v), len(x)):
+            continue
+        a, b = level(v, i, j), level(x, i, j)
+        loud = a > .25 * a.max()
+        if loud.sum() and (b[loud] > a[loud]).mean() >= .7:
+            out.append({"from": round(w["t0"], 2), "to": round(w["t1"], 2), "kind": "sound", "who": f"the word {w.get('w', '')}", "where": "in the mix", "what": "a sound effect is louder than most of this word: it is hard to understand",
+                        "fix": "lower the effect under the word or move it beside the word"})
+    return out
+
+
+def near(a: dict, b: dict) -> bool:
+    words = lambda f: set(re.findall(r"[a-z]{4,}", f"{f['who']} {f['where']} {f['what']}".lower()))
+    return a["kind"] == b["kind"] and a["from"] <= b["to"] + .4 and b["from"] <= a["to"] + .4 and (len(words(a) & words(b)) >= 2 or a["who"].lower() == b["who"].lower())
+
+
+def clean(f: dict, dur: float) -> dict | None:
+    try:
+        a, b = sorted((float(f["from"]), float(f.get("to", f["from"]))))
+        if not str(f.get("what", "")).strip():
+            return None
+        return {"from": round(min(max(0, a), dur), 2), "to": round(min(max(0, b), dur), 2), "kind": str(f.get("kind", "other")).strip().lower(), **{k: str(f.get(k, "")).strip() for k in ("who", "where", "what", "fix")}}
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def moments(f: dict, n: int = 8) -> list[float]:
+    """The times to look at for a fault: its whole span, a short one with a frame before and after."""
+    a, b = f["from"], f["to"]
+    a, b = (a - .13, b + .13) if b - a < 1 else (a, b)
+    return [round(max(0, a + (b - a) * i / (n - 1)), 2) for i in range(n)]
+
+
+def at(source: Path | list, ts: list[float], width: int) -> list[tuple[float, Image.Image]]:
+    """The pictures at these times: from frames(), or from a folder of stills named t<seconds>.jpg (the nearest within .1 s, each once)."""
+    if isinstance(source, list):
+        return [(t, small(source[min(len(source) - 1, max(0, round(t * RATE)))], width)) for t in ts] if source else []
+    have = [(float(m[1]), p) for p in Path(source).glob("t*.jpg") if (m := re.fullmatch(r"t(\d+(?:\.\d+)?)", p.stem))]
+    out: list = []
+    for t in ts:
+        got = min(have, key=lambda h: abs(h[0] - t), default=None)
+        if got and abs(got[0] - t) <= .1 and got not in out:
+            out.append(got)
+    return [(t, small(p, width)) for t, p in out]
+
+
+def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
+    """Every named fault once more on its own close series. Only a clear no takes it off the list."""
+    def one(group):
+        files, rows = [], []
+        for f in group:
+            ser = at(film, moments(f, 6), 620)
+            if ser:
+                p = sheet(ser, 3, tmp / f"{f['id']}.jpg")
+                files.append(p)
+                rows.append(f"{f['id']} ({f['id']}.jpg, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}")
+        try:
+            j = asker(ASK_CHECK.format(style=STYLE, rows="\n".join(rows)), files) if files else {}
+        except Exception as e:  # noqa: BLE001 - no second look: the fault stays
+            print(f"film judge: no second look ({str(e)[:120]})")
+            j = {}
+        for f in group:
+            v = j.get(f["id"]) or {}
+            f["second_look"] = str(v.get("says", "none")).lower()
+            f["seen"] = str(v.get("what", ""))
+            f["noticed"] = str(v.get("noticed", "")).lower()
+            f["status"] = "small" if f["noticed"] == "frame" else "open"
+    groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        list(ex.map(one, groups))
+
+
+def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Path, asker=ask, only: list[float] | None = None) -> tuple[list[dict], list[str]]:
+    """Every part of the film (or only the parts near these seconds) -> faults, ideas. A part without an answer is asked once more, then it raises: an unread second is never a pass."""
+    dur = min(length(film), len(pics) / RATE)
+    jump = jumps(film, dur)
+    n30 = lambda a, b, step: [(round(i / RATE, 2), i) for i in range(0, len(pics), step) if a <= i / RATE < b]
+    rough = ROUGH if stage == "rough" else ""
+    jobs = []
+    n = max(1, math.ceil(dur / PART - .1))
+    for k in range(n):
+        s, e = k * dur / n, (k + 1) * dur / n
+        if only is not None and not any(s - 1 <= t <= e + 1 for t in only):
+            continue
+        s0, e0, files = max(0, s - .2), e, []
+        m = n30(s0, e0, RATE // FPS)
+        for i in range(0, len(m), COLS * ROWS):
+            files.append(sheet([(t, small(pics[x], 280)) for t, x in m[i: i + COLS * ROWS]], COLS, tmp / f"p{k:02d}_motion{i // (COLS * ROWS) + 1}.jpg"))
+        g = n30(s, e, RATE * 2 // 3)
+        for i in range(0, len(g), 4):
+            files.append(sheet([(t, small(pics[x], 600)) for t, x in g[i: i + 4]], 4, tmp / f"p{k:02d}_big{i // 4 + 1}.jpg"))
+        for i, o in enumerate(sorted((o for o in jump if s <= o["t"] < e), key=lambda o: -o["size"])[:2], 1):
+            ser = [round(max(0, o["t"] + d / 30), 2) for d in (-4, -2, -1, 0, 1, 2, 3, 5)]
+            files.append(sheet([(t, crop(pics[min(len(pics) - 1, round(t * RATE))], o["x"], o["y"])) for t in ser], 4, tmp / f"p{k:02d}_close{i}.jpg"))
+        jobs.append((ASK.format(span=f"second {s:.1f} to {e:.1f}", stage=stage, rough=rough, style=STYLE, kinds="\n".join(f"{a}: {b}" for a, b in KINDS.items()), story=story_of(ep, s, e)), files))
+    if only is None:
+        few = [(t, small(pics[x], 280)) for t, x in n30(0, dur, max(1, round(RATE * dur / 53)))] + [(round(dur, 2), small(pics[-1], 280))]
+        jobs.append((ASK_FILM.format(stage=stage, rough=rough, style=STYLE, story=story_of(ep)), [sheet(few[i: i + 27], 9, tmp / f"whole{i // 27 + 1}.jpg") for i in range(0, len(few), 27)]))
+
+    def one(job):
+        for turn in (0, 1):
+            try:
+                j = asker(*job)
+                if isinstance(j.get("faults"), list):
+                    return j
+                raise RuntimeError("no list of faults")
+            except Exception as e:  # noqa: BLE001
+                if turn:
+                    raise
+                print(f"film judge: asked again ({str(e)[:120]})")
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        got = list(ex.map(one, jobs))
+    faults: list[dict] = []
+    for j in got:
+        for f in (clean(x, dur) for x in j["faults"] if isinstance(x, dict)):
+            if f is None:
+                continue
+            twin = next((o for o in faults if near(o, f)), None)
+            if twin:
+                twin.update({"from": min(twin["from"], f["from"]), "to": max(twin["to"], f["to"])})
+            else:
+                faults.append(f)
+    return sorted(faults, key=lambda f: f["from"]), [str(i) for j in got for i in j.get("ideas") or []]
+
+
+def load(out: Path) -> dict:
+    p = Path(out) / "weak_list.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"faults": [], "stages": [], "ideas": []}
+
+
+def save(out: Path, w: dict) -> None:
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "weak_list.json").write_text(json.dumps(w, ensure_ascii=False, indent=1), encoding="utf-8")
+    rows = [f"# Weak list ({len(open_ones(w))} open of {len(w['faults'])})", "", "Stages read: " + ", ".join(f"{s['stage']} ({s['found']} found, {s.get('small', 0)} small)" for s in w["stages"]), ""]
+    rows += [f"- [{'x' if f['status'] == 'gone' else ' '}] {'(small) ' if f['status'] == 'small' else ''}**{f['id']}** {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}: {f['what']} -> {f['fix']}" + (f" (before and now: {f['pair']})" if f.get("pair") else f" ({f['before']})")
+             for f in sorted(w["faults"], key=lambda f: (("open", "small", "gone").index(f["status"]), f["from"]))]
+    rows += ["", "Ideas (never block):"] + [f"- {i}" for i in w["ideas"][-25:]]
+    (out / "WEAK_LIST.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+
+
+def open_ones(w: dict) -> list[dict]:
+    return [f for f in w["faults"] if f["status"] == "open"]
+
+
+def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp: Path, asker, loud: list) -> None:
+    """Every open fault by name, the picture from before over the one from now. Only a clear "gone" closes it."""
+    def one(group):
+        files, rows = [], []
+        for f in group:
+            old = at(out / "before" / f["id"], [float(Path(p).stem[1:]) for p in f["frames"]], 420)
+            now = at(source, [t for t, _ in old], 420)
+            if not now:
+                continue
+            times = [min(old, key=lambda o, t=t: abs(o[0] - t)) for t, _ in now]
+            p = out / f"{f['id']}_{stage}.jpg"
+            n = len(now)
+            sheet(times + now, n, p, ("BEFORE", "NOW"))
+            f["pair"] = p.name
+            files.append(p)
+            rows.append(f"{f['id']} ({p.name}, {f['kind']}, {f['who']}, {f['where']}): {f['what']}")
+        try:
+            j = asker(ASK_GONE.format(style=STYLE, rows="\n".join(rows)), files) if files else {}
+        except Exception as e:  # noqa: BLE001 - no answer closes nothing
+            print(f"film judge: open faults not answered ({str(e)[:120]})")
+            j = {}
+        for f in group:
+            v = j.get(f["id"]) or {}
+            says = str(v.get("says", "")).lower()
+            if f["where"] == "in the mix":      # measured, so measured again
+                says = "still" if any(d["from"] == f["from"] for d in loud) else "gone"
+            f.setdefault("asked", []).append({"stage": stage, "says": says or "none", "what": str(v.get("what", ""))})
+            if says == "gone":
+                f["status"] = "gone"
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        list(ex.map(one, [faults[i: i + 4] for i in range(0, len(faults), 4)]))
+
+
+def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, again: bool = False) -> dict:
+    """Read a stage (again: only the seconds round the open faults) -> the weak list, saved."""
+    film, out = Path(film), Path(out)
+    w = load(out)
+    if not again and any(s["stage"] == stage and not s.get("again") for s in w["stages"]):
+        raise SystemExit(f"the {stage} was read once already: repair what is open, then `again` (no second full reading)")
+    before = open_ones(w)
+    out.mkdir(parents=True, exist_ok=True)
+    tmp, pics = Path(tempfile.mkdtemp(prefix="film_judge_")), None
+    try:
+        new: list[dict] = []
+        pics = film if film.is_dir() else frames(film)
+        if not film.is_dir():
+            new, ideas = read_film(film, pics, stage, ep, tmp, asker, [t for f in before for t in (f["from"], f["to"])] if again else None)
+            w["ideas"] += ideas
+        loud = drowned(ep)
+        ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker, loud)
+        new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
+        top = max([int(f["id"][1:]) for f in w["faults"]], default=0)
+        for i, f in enumerate(new, top + 1):
+            f.update(id=f"F{i}", found=stage, status="open")
+        look_again(pics, new, tmp, asker)
+        have = [f for f in loud if not film.is_dir() and not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
+        for i, f in enumerate(have, top + len(new) + 1):
+            f.update(id=f"F{i}", found=stage, status="open", second_look="real", noticed="careful", seen="measured in the stems")
+            sheet(at(pics, moments(f, 6), 620), 3, tmp / f"F{i}.jpg")
+        new += have
+        dropped = [f for f in new if f["second_look"] == "no"]
+        for f in (keep := [f for f in new if f["second_look"] != "no"]):
+            d = out / "before" / f["id"]
+            shutil.rmtree(d, ignore_errors=True)
+            d.mkdir(parents=True)
+            f["frames"] = []
+            for t, im in at(pics, moments(f, 4), 420):
+                im.save(d / f"t{t:.2f}.jpg", quality=90)
+                f["frames"].append(f"before/{f['id']}/t{t:.2f}.jpg")
+            f["before"] = f"{f['id']}.jpg"
+            shutil.copy(tmp / f"{f['id']}.jpg", out / f["before"])
+        w["faults"] += keep
+        w["stages"].append({"stage": stage, "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen")} for f in dropped]})
+        save(out, w)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        if isinstance(pics, list) and pics:
+            shutil.rmtree(pics[0].parent, ignore_errors=True)
+    return w
+
+
+def fixes(w: dict) -> list[dict]:
+    """The open faults in the words of the director's record (the time in "where" is read by one_draw.times)."""
+    return [{"kind": f"judge:film-{f['kind']}", "about": "film", "film_id": f["id"], "where": f"{f['who']}, {f['where']}, {f['from']:.2f}-{f['to']:.2f} s", "what": f["what"], "fix": f["fix"] or f["what"]}
+            for f in sorted(open_ones(w), key=lambda f: f["from"])]
+
+
+def stage_film(ep: Path, stage: str) -> Path | None:
+    """The drawn film of a stage. Rough and mid are whole films too (out/rough.mp4 small, out/mid.mp4): drawn here once, if nobody has."""
+    p = Path(ep) / "out" / f"{stage}.mp4"
+    if not p.exists() and stage in ("rough", "mid"):
+        run("bash", (Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools" / "render_stage.sh").as_posix(), Path(ep).name, stage)
+    return p if p.exists() else None
+
+
+def for_director(ep: Path, stage: str, out: Path, again: bool = False, asker=ask) -> dict:
+    """The stage's film read (once) -> {"fixes": open faults, "gone": fixes of the ones closed now}."""
+    film = stage_film(ep, stage)
+    if film is None:
+        raise RuntimeError(f"there is no {stage} film to read (out/{stage}.mp4)")
+    was = {f["film_id"]: f for f in fixes(load(out))}
+    w = load(out) if not again and any(s["stage"] == stage for s in load(out)["stages"]) else look(film, stage, out, ep, asker, again=again)
+    now = fixes(w)
+    return {"fixes": now, "gone": [f for i, f in was.items() if i not in {n["film_id"] for n in now}]}
+
+
+def show(w: dict) -> int:
+    o = open_ones(w)
+    for f in sorted(o, key=lambda f: f["from"]):
+        print(f"{f['id']} {f['from']:.2f}-{f['to']:.2f} {f['kind']}, {f['who']}: {f['what']} -> {f['fix']}")
+    print(f"{len(o)} open: not final" if o else "weak list empty")
+    return int(bool(o))
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=("look", "again", "list"))
+    ap.add_argument("film", nargs="?", type=Path)
+    ap.add_argument("--stage", choices=STAGES, default=None)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--ep", type=Path)
+    a = ap.parse_args(argv)
+    if a.cmd == "list":
+        return show(load(a.out))
+    if a.film is None or not a.film.exists() or (a.cmd == "look" and not a.stage):
+        ap.error("look needs a film and --stage, again needs a film or a folder of stills")
+    done = load(a.out)["stages"]
+    return show(look(a.film, a.stage or (done[-1]["stage"] if done else "final"), a.out, a.ep, again=a.cmd == "again"))
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())
