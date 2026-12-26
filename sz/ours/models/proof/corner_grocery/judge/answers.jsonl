@@ -1,2 +1,5 @@
 {"key": "5389c9dac681a77ab312", "verdict": "pass", "fixes": []}
 {"key": "32b0d5101bdb02c4d88c", "verdict": "pass", "fixes": []}
+{"key": "680e3af075eb8c96cbb1", "verdict": "pass", "fixes": []}
+{"key": "840243a0ccba8ab850fa", "verdict": "fix", "fixes": [{"kind": "model-rule:opens", "what": "10 openings; opencheck pass on module 22ef36af924875f2 (now 762a2ea7bb28b2b7); the door-open test film passed at: no stage", "where": "proof/corner_grocery", "fix": "make the 'opens' row pass (sz/ours/models/MODELS.md)"}]}
+{"key": "60f0d6bd426ea4b6ee11", "verdict": "pass", "fixes": []}
