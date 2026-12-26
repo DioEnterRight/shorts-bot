@@ -10055,6 +10055,68 @@
      ]
     }
    }
+  },
+  {
+   "id": "old_telephone",
+   "what": "Black bakelite desk telephone with rotary dial: handset lifts off and the plungers rise, finger wheel turns to its stop, cover lifts off the bells, coils and terminals; a cloth cord follows the handset (ours, real size)",
+   "module": "sz/ours/lib/en/props/old_telephone.js",
+   "episode_path": "props/old_telephone.js",
+   "demo": "m=props/old_telephone",
+   "tags": {
+    "kind": "telephone",
+    "power": "line current",
+    "era": [
+     1938,
+     1995
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "bakelite desk telephone with a rotary dial",
+   "copy_for": "sz/ours/lib/en/props/old_telephone.js",
+   "needs": [
+    "sz/ours/lib/en/props/old_telephone_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.36,
+    0.158,
+    0.23
+   ],
+   "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/old_telephone/",
+   "glb": null,
+   "triangles": 40150,
+   "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
+   "facts": "[A] all: size, dial of ten holes 28 degrees apart, stop at four o clock, works under the cover. No source read, no maker drawn.",
+   "poly": 40150,
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   }
  ]
 }
