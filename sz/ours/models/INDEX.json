@@ -2619,7 +2619,7 @@
   },
   {
    "id": "corner_grocery",
-   "what": "American neighbourhood grocery of the 1930s: brick storefront with awning and recessed entry, sales floor, stock room (ours, real size)",
+   "what": "American neighbourhood grocery of the 1930s: brick storefront with awning and recessed entry, sales floor, stock room, all fittings; furnish() puts goods, register, scale and mill in place (ours, real size)",
    "module": "sz/ours/lib/en/props/corner_grocery.js",
    "episode_path": "props/corner_grocery.js",
    "demo": "m=props/corner_grocery",
@@ -2633,24 +2633,27 @@
     "region": "US",
     "scale": 1.0
    },
-   "type": "one-storey brick neighbourhood grocery, counter service",
+   "type": "one-storey brick neighbourhood grocery, counter service; the building with its fittings, not yet stocked",
    "copy_for": "sz/ours/lib/en/props/corner_grocery.js",
    "needs": [
     "sz/ours/lib/en/props/corner_grocery_front.js",
+    "sz/ours/lib/en/props/corner_grocery_front_mesh.js",
     "sz/ours/lib/en/props/corner_grocery_inside.js",
+    "sz/ours/lib/en/props/corner_grocery_inside_mesh.js",
     "sz/ours/lib/en/props/corner_grocery_kit.js",
     "sz/ours/lib/en/props/corner_grocery_dims.js",
-    "sz/ours/lib/en/props/shop_goods.js",
-    "sz/ours/lib/en/props/cash_register.js",
-    "sz/ours/lib/en/props/coffee_mill.js",
-    "sz/ours/lib/en/props/counter_scale.js"
+    "sz/ours/lib/en/props/corner_grocery_font.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/en/props/corner_grocery_goods.js (furnish: goods and machines; with it shop_goods.js, cash_register.js, counter_scale.js, coffee_mill.js)"
    ],
    "grips": [],
    "poly": null,
    "size_m": [
-    10.4,
+    9.187,
     4.9,
-    14
+    13.872
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -2661,7 +2664,38 @@
     "grocery_inside",
     "grocery_front"
    ],
-   "facts": "See proof/corner_grocery/rounds.md: about 600 sq ft sales floor and counter service (Effting Grocery nomination), 16 ft parapet, recessed entry, mid-1930s refrigerator (Grant Street Grocery nomination), bulkheads, transoms and movable awnings (NPS Preservation Brief 11). [A] plan, ceiling, fittings, all travels."
+   "facts": "See proof/corner_grocery/rounds.md: about 600 sq ft sales floor and counter service (Effting Grocery nomination), 16 ft parapet, recessed entry, mid-1930s refrigerator (Grant Street Grocery nomination), bulkheads, transoms and movable awnings (NPS Preservation Brief 11). [A] plan, ceiling, fittings, all travels.",
+   "film": {
+    "set": "shop_street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "target_m": [
+    9.19,
+    4.9,
+    13.87
+   ],
+   "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000)."
   },
   {
    "id": "cash_register",
@@ -2700,13 +2734,34 @@
    "glb": null,
    "replaces": [],
    "target_m": [
-    0.46,
+    0.54,
     0.61,
-    0.43
+    0.46
    ],
    "triangles": 69502,
    "budget": "Hero prop seen very close. It stands on a counter and is never held, so the 25,000 limit of held props does not apply (brief of lane register: about 60,000).",
-   "facts": "52.1 cm high, 50.8 cm wide: National Museums Scotland T.1964.49; 50 x 46 x 41 cm: Smithsonian NMAH 694236 (read as search summaries). Ours 46 x 61 x 43 cm, 54 cm over the crank. [A] drawer run .29 m, key travel 7 mm, tablet rise 82 mm, one crank turn per sale, key values, note designs."
+   "facts": "52.1 cm high, 50.8 cm wide: National Museums Scotland T.1964.49; 50 x 46 x 41 cm: Smithsonian NMAH 694236 (read as search summaries). Ours 46 x 61 x 43 cm, 54 cm over the crank. [A] drawer run .29 m, key travel 7 mm, tablet rise 82 mm, one crank turn per sale, key values, note designs.",
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   },
   {
    "id": "coffee_mill",
@@ -2721,7 +2776,7 @@
      1890,
      1950
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
    "type": "double-wheel cast-iron counter mill, about 1900",
@@ -2741,12 +2796,95 @@
    "source": "built by sz/ours/blender/coffee_mill.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/coffee_mill/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/coffee_mill.glb",
    "triangles": 45244,
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
    "poly": 45244,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "size_m": [
+    0.469,
+    0.652,
+    0.481
+   ],
+   "sections": [
+    "coffee drawer"
+   ],
+   "opens": [
+    {
+     "name": "mill wheels",
+     "part": "mill wheels",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "grind screw",
+     "part": "grind screw",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hopper lid",
+     "part": "hopper lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       115
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "mill drawer",
+     "part": "mill drawer",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.15
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "counter_scale",
@@ -2761,7 +2899,7 @@
      1925,
      1960
     ],
-    "region": "US, UK",
+    "region": "US",
     "scale": 1.0
    },
    "type": "enamelled fan-chart computing scale of the 1930s",
@@ -2787,7 +2925,28 @@
    "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
    "facts": "Coffs Harbour M2021.27.2 fan scale 60 x 40 cm; Science Museum Group dial counter scale 550 x 300 x 380 mm (search summaries). [A] pan travel 15 mm, sweep 60 degrees for 3 lb, lever layout, chart.",
    "poly": 46728,
-   "grips": []
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "grocery_candy_jar_red",
@@ -6529,24 +6688,71 @@
    "source": "built by sz/ours/blender/ward_bed.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_bed/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_bed.glb",
    "triangles": 100298,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 100298,
    "size_m": [
-    1.02,
-    1.1,
-    2.2
+    1.0176,
+    1.0989,
+    2.1952
    ],
    "opens": [
-    "back rest",
-    "crank",
-    "chart board",
-    "castors"
+    {
+     "name": "back rest",
+     "part": "back rest",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       65
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crank",
+     "part": "crank",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       2160
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "chart board",
+     "part": "chart board",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       35
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "castors",
+     "part": "castor wheel 1",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "ward",
     "at": [
@@ -6571,7 +6777,8 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_bin",
@@ -7158,25 +7365,84 @@
    "source": "built by sz/ours/blender/ward_tray.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tray/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_tray.glb",
    "triangles": 27014,
    "budget": "27,014 as the probe counts in round 7 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 27014,
    "size_m": [
-    0.36,
+    0.3601,
     0.071,
-    0.26
+    0.2601
    ],
    "opens": [
-    "kidney dish",
-    "syringe plunger",
-    "forceps arm",
-    "bottle cap 1",
-    "bottle cap 2"
+    {
+     "name": "kidney dish",
+     "part": "kidney dish",
+     "kind": "push",
+     "motion": "lifted off the tray",
+     "limits": {
+      "m": [
+       0,
+       0.08
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "syringe plunger",
+     "part": "syringe plunger",
+     "kind": "push",
+     "motion": "drawn out of the barrel",
+     "limits": {
+      "m": [
+       0,
+       0.034
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "forceps arm",
+     "part": "forceps arm",
+     "kind": "turn",
+     "motion": "opens on its screw joint",
+     "limits": {
+      "deg": [
+       0,
+       18
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bottle cap 1",
+     "part": "bottle cap 1",
+     "kind": "push",
+     "motion": "taken off and laid beside the bottle",
+     "limits": {
+      "m": [
+       0,
+       0.06725057620570994
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bottle cap 2",
+     "part": "bottle cap 2",
+     "kind": "push",
+     "motion": "taken off and laid beside the bottle",
+     "limits": {
+      "m": [
+       0,
+       0.06742877723939535
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -7197,7 +7463,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_water",
@@ -8393,7 +8660,7 @@
    "type": "brown medicine bottle: cough syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_cough_syrup.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.061,
     0.15,
@@ -8425,7 +8692,7 @@
    "type": "brown medicine bottle: tonic",
    "copy_for": "sz/ours/lib/hi/props/ward_tonic.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.061,
     0.15,
@@ -8457,7 +8724,7 @@
    "type": "brown medicine bottle: antacid gel",
    "copy_for": "sz/ours/lib/hi/props/ward_antacid_gel.js",
    "grips": [],
-   "poly": 1100,
+   "poly": 1308,
    "size_m": [
     0.053,
     0.122,
@@ -8489,7 +8756,7 @@
    "type": "brown medicine bottle: paracetamol syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
    "grips": [],
-   "poly": 1100,
+   "poly": 1308,
    "size_m": [
     0.053,
     0.122,
@@ -8521,7 +8788,7 @@
    "type": "brown medicine bottle: linctus",
    "copy_for": "sz/ours/lib/hi/props/ward_linctus.js",
    "grips": [],
-   "poly": 1228,
+   "poly": 1436,
    "size_m": [
     0.057,
     0.136,
@@ -8553,7 +8820,7 @@
    "type": "brown medicine bottle: iodine",
    "copy_for": "sz/ours/lib/hi/props/ward_iodine.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.049,
     0.105,
@@ -8585,7 +8852,7 @@
    "type": "brown medicine bottle: spirit",
    "copy_for": "sz/ours/lib/hi/props/ward_spirit.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.045,
     0.095,
@@ -8617,7 +8884,7 @@
    "type": "brown medicine bottle: zinc syrup",
    "copy_for": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
    "grips": [],
-   "poly": 996,
+   "poly": 1204,
    "size_m": [
     0.045,
     0.1,

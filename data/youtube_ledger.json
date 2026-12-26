@@ -27,18 +27,6 @@
       "source": "this-repo"
     },
     {
-      "ts": "2026-11-26T00:30:03+00:00",
-      "video_id": "wjaE3_JtPss",
-      "local_id": "20261126-043124-en-menus-without-dollar-signs",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-25T23:30:36+00:00",
-      "video_id": "kVpn1MF2JxE",
-      "local_id": "20261126-033146-en-the-grocer-who-staged-a-crow",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-26T19:03:11+00:00",
       "video_id": "f6U6yHApXf4",
       "local_id": "20261126-224737-en-the-town-that-taxed-its-own",
@@ -1657,6 +1645,12 @@
       "video_id": "LeLw0mGNUso",
       "local_id": "20261226-005635-en-why-boxing-day-is-called-box",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T01:44:19+00:00",
+      "video_id": "_ASNqiyF0so",
+      "local_id": "20261226-033715-en-airline-loyalty-programs-as",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2739,6 +2733,10 @@
     {
       "ts": "2026-12-25T23:21:11+00:00",
       "local_id": "20261226-005635-en-why-boxing-day-is-called-box"
+    },
+    {
+      "ts": "2026-12-26T01:44:19+00:00",
+      "local_id": "20261226-033715-en-airline-loyalty-programs-as"
     }
   ],
   "attempts": [
@@ -4091,6 +4089,11 @@
       "ts": "2026-12-25T23:21:11+00:00",
       "local_id": "20261226-005635-en-why-boxing-day-is-called-box",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T01:44:19+00:00",
+      "local_id": "20261226-033715-en-airline-loyalty-programs-as",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4385,5 +4388,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-25T23:21:11+00:00"
+  "last_reconcile": "2026-12-26T01:44:19+00:00"
 }

@@ -5947,7 +5947,8 @@
       "ig_state": "posted",
       "yt_video_id": "dcieoqL3BZE",
       "yt_state": "posted",
-      "published_at": "2026-12-12T05:03+05:30"
+      "published_at": "2026-12-12T05:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-025448-en-why-pins-have-four-digits",
@@ -5980,7 +5981,8 @@
       "ig_state": "posted",
       "yt_video_id": "GRG1fGfsQm4",
       "yt_state": "posted",
-      "published_at": "2026-12-12T07:14+05:30"
+      "published_at": "2026-12-12T07:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-045657-en-why-pawnshops-use-three-gold",
@@ -10491,8 +10493,67 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261226-033715-en-airline-loyalty-programs-as",
+      "status": "published",
+      "created": "2026-12-26T04:53+05:30",
+      "slot": "2026-12-26 07:12",
+      "ig_media_id": "17926096131464364",
+      "ig_link": "https://www.instagram.com/reel/DhZMyTaBCuf/",
+      "ig_state": "posted",
+      "yt_video_id": "_ASNqiyF0so",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T07:14+05:30"
+    },
+    {
+      "id": "20261226-045722-en-the-barbed-wire-demonstratio",
+      "title": "The Fence That Cowboys Laughed At",
+      "topic": "The barbed wire demonstration in San Antonio",
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "\"That thin wire won't hold one longhorn,\" a cowboy told him, grinning.",
+      "duration": 71.03,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261226-045722-en-the-barbed-wire-demonstratio",
       "status": "queued",
-      "created": "2026-12-26T04:53+05:30"
+      "created": "2026-12-26T07:36+05:30"
+    },
+    {
+      "id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "title": "The Night a Whole Country Switched Sides",
+      "topic": "Sweden's Dagen H road switch",
+      "canonical_en": "Why did Sweden switch from driving on the left to the right in a single night in 1967, and what happened to accidents?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "At five in the morning, every driver in Sweden switched sides of the road.",
+      "duration": 87.31,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "tag": "vid-20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "status": "queued",
+      "created": "2026-12-26T08:52+05:30"
     }
   ],
   "version": 2,
