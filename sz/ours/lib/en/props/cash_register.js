@@ -79,6 +79,6 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = Object.fromEntries(K.opens.filter(o => !o.name.startsWith('amount')).map(o => [o.name, 0])), out = { open: { ...shut, 'register drawer': 1 } }, rest = { open: shut };
   return stage(ctx, K, { kind: 'counter', views: [
-    { pos: [-1.14, .84, 1.0], look: [-.03, .27, .08], fov: 39, set: out }, { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [1.34, .72, .36], look: [.04, .29, 0], fov: 37, set: rest },
+    { pos: [-.22, .80, .98], look: [.0, .40, .05], fov: 34, set: rest }, { pos: [-1.14, .84, 1.0], look: [-.03, .27, .08], fov: 39, set: out }, { pos: [1.34, .72, .36], look: [.04, .29, 0], fov: 37, set: rest },
     { pos: [-.34, .92, 1.14], look: [-.01, .10, .31], fov: 40, set: out }, { pos: [-.80, .46, .42], look: [-.17, .30, 0], fov: 32, set: rest }, { pos: [-.92, .70, -1.08], look: [0, .29, -.02], fov: 38, set: rest }] });
 }

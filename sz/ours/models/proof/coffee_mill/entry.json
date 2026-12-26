@@ -11,7 +11,7 @@
    1890,
    1950
   ],
-  "region": "US, UK",
+  "region": "US",
   "scale": 1.0
  },
  "type": "double-wheel cast-iron counter mill, about 1900",
@@ -34,5 +34,26 @@
  "glb": null,
  "triangles": 45244,
  "budget": "Seen close, never held: brief of lane shopgear: up to about 45,000 triangles and 2 MB.",
- "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place."
+ "facts": "Sale listings: 61 to 62.5 cm high with 43 cm wheels (No 6 and No 7 double wheel mills). Ours 48 cm wheels, 65 cm high. [A] drawer run 15 cm, lid swing 115 degrees, spoke curve, grind screw place.",
+ "film": {
+  "set": "shop_counter",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "coffee_pot",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
 }

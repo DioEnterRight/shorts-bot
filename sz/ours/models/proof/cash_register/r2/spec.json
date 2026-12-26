@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'cash register', 'power': 'hand crank', 'era': [1905, 1950], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.5396, 0.61, 0.4557] m vs target [0.54, 0.61, 0.46] (worst 0.9%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "70416 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "27 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "2 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.5396,
+  0.61,
+  0.4557
+ ],
+ "triangles": 70416
+}

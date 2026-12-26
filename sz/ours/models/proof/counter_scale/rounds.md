@@ -34,3 +34,9 @@ Silhouette: the fan casing on a waisted neck, the pan standing clear on the left
 
 ## Still below the register
 The enamel is very clean and reads a little like cream plastic; the chips are small brown specks. The chart's row prices at the left are small and half under the frame, the two lowest rows are tight, the title on the customer's side is small. The works are seen only low down, through a narrow mouth, and are dim.
+
+## r1
+- defects: on the chart the prices of the lower rows run into each other at the right (1.00 1.25 1.50).
+
+## r2
+- defects: none new: every price stands clear of its neighbour. Left: the pan's inner wall reflects in facets close up; the works are seen only through the low rear door.
