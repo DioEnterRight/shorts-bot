@@ -1,1 +1,1 @@
-round ward_bed 6 0,1,2,3
+door ward_bed rough
