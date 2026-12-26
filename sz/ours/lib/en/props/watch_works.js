@@ -39,16 +39,16 @@ export function dialPicture(style, seed = 3) {
 // o: { R: the outer case's radius, T: its thickness to the top of the glass, rd: the dial's radius, dial: 'enamel' | 'silver' | 'harrison', seconds: true = a centre seconds hand,
 //      caseMat: a material for both cases }  → { watch (group, its back on z = 0), node, mats, pose(state), opens(toModel), parts }
 export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, caseMat = null } = {}) {
-  const k = R / .025, brass = own(S.brass), gilt = own(S.brass, { color: '#b9995c', roughness: .7 }), steel = S.steel, blued = own(S.blued, { color: '#1b2a4a' }), metal = caseMat || own(S.nickel, { color: '#c9c5bb' }), glass = own(S.glass, { opacity: .035, envMapIntensity: .8 }),
+  const k = R / .025, brass = own(S.brass), gilt = own(S.brass, { color: '#b9995c', roughness: .7 }), steel = S.steel, blued = own(S.blued, { color: '#1b2a4a' }), metal = caseMat || own(S.nickel, { color: '#b9b5ab', roughness: .78, envMapIntensity: 1 }), glass = own(S.glass, { opacity: .025, envMapIntensity: .45 }),
     ruby = new THREE.MeshPhysicalMaterial({ color: '#8e1230', roughness: .1, clearcoat: 1 }), stone = new THREE.MeshPhysicalMaterial({ color: '#eef4ff', roughness: .03, clearcoat: 1, envMapIntensity: 2 });
   const W = new THREE.Group(); W.name = 'watch';
   // the engraving of the back plate: scrolls and leaves cut all over, filled with the dark of old oil
-  const cut = painted(1024, 1024, (c, w, h, Rn) => { c.fillStyle = '#c4a263'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 30, a: .12, scratches: 90 }); c.lineCap = 'round';
-    for (let i = 0; i < 520; i++) { const x = Rn() * w, y = Rn() * h, r = 8 + Rn() * 26, a = Rn() * 6.3, d = Rn() < .5 ? 1 : -1; for (const [q, col] of [[2.6, 'rgba(70,48,18,.55)'], [1.1, 'rgba(255,238,190,.5)']]) { c.strokeStyle = col; c.lineWidth = q; c.beginPath(); for (let k = 0; k <= 20; k++) { const t = k / 20, ang = a + d * t * 5.2, rr = r * (1 - t * .7), px = x + Math.cos(ang) * rr + (q < 2 ? 1.5 : 0), py = y + Math.sin(ang) * rr; if (k) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); } } }, { seed: 23 });
+  const cut = painted(1024, 1024, (c, w, h, Rn) => { c.fillStyle = '#d9c796'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 30, a: .12, scratches: 90 }); c.lineCap = 'round';
+    for (let i = 0; i < 1500; i++) { const x = Rn() * w, y = Rn() * h, r = 14 + Rn() * 34, a = Rn() * 6.3, d = Rn() < .5 ? 1 : -1; for (const [q, col] of [[2.6, 'rgba(110,84,40,.55)'], [1.1, 'rgba(255,238,190,.5)']]) { c.strokeStyle = col; c.lineWidth = q; c.beginPath(); for (let k = 0; k <= 20; k++) { const t = k / 20, ang = a + d * t * 5.2, rr = r * (1 - t * .7), px = x + Math.cos(ang) * rr + (q < 2 ? 1.5 : 0), py = y + Math.sin(ang) * rr; if (k) c.lineTo(px, py); else c.moveTo(px, py); } c.stroke(); } } }, { seed: 23 });
   const engraved = own(S.brass, { color: '#ffffff', roughness: .66 }, cut); cut.repeat.set(1 / (.05 * k), 1 / (.05 * k));
   const add = (n, mat, geos, par) => { const g = G.merge(geos.map(x => { x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const node = {}, part = (n, x, y, z, par) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); node[n] = g; return g; };
-  const ri = R - .0032 * k, rm = ri - .0018 * k, ZH = T * .66, ZP = T * .38, ZM = T * .38;   // the inner case's bore, the movement's radius, the face of the dial, the back plate, the pendant's height
+  const ri = R - .0032 * k, rm = ri - .0020 * k, ZH = T * .66, ZP = T * .38, ZM = T * .38;   // the inner case's bore, the movement's radius, the face of the dial, the back plate, the pendant's height
 
   // the outer case: a hollow bowl with a notch for the pendant at twelve
   const gap = .19, lathe = (prof, phi0 = 0, phi = PI * 2) => turned(prof, 120, phi0, phi).rotateX(PI / 2);
@@ -58,18 +58,18 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
 
   // the inner watch: its case, pendant and bow; in it the bezel with its glass and the movement with the dial
   const inner = part('inner watch', 0, 0, 0, W);
-  add('inner case', metal, [ring([[0, T * .08], [ri * .70, T * .082], [ri * .93, T * .14], [ri, T * .26], [ri, ZH - .0004 * k], [ri - .0004 * k, ZH], [ri - .0008 * k, ZH - .0006 * k], [ri - .0008 * k, T * .28], [ri * .90, T * .17], [ri * .68, T * .082 + .0012 * k], [0, T * .08 + .0012 * k]], 120)], inner);
+  add('inner case', metal, [ring([[0, T * .08], [ri * .70, T * .082], [ri * .93, T * .14], [ri, T * .26], [ri, ZH - .0004 * k], [ri - .0002 * k, ZH], [ri - .0004 * k, ZH - .0006 * k], [ri - .0004 * k, T * .28], [ri * .90, T * .17], [ri * .68, T * .082 + .0012 * k], [0, T * .08 + .0012 * k]], 120)], inner);
   const yb = R + .0042 * k;
   add('pendant', metal, [new THREE.CylinderGeometry(.0018 * k, .0022 * k, yb - ri - .0004 * k, 20).translate(0, (yb + ri) / 2 - .0010 * k, ZM), new THREE.SphereGeometry(.0024 * k, 24, 14).scale(1, .7, .9).translate(0, R + .0016 * k, ZM), roll(.0009 * k, .0075 * k, 0, 0, 0, 10).rotateY(PI / 2).translate(0, yb, ZM)], inner);
   const bow = part('bow', 0, yb, ZM, inner);
-  add('', metal, [new THREE.TorusGeometry(.0078 * k, .0013 * k, 12, 56, PI * 1.8).rotateZ(-PI / 2 + PI * .10).translate(0, .0094 * k, 0)], bow);
+  add('', metal, [new THREE.TorusGeometry(.0078 * k, .0013 * k, 12, 56, PI * 1.9).rotateZ(-PI / 2 + PI * .05).translate(0, .0088 * k, 0)], bow);
 
   // bezel and glass, hinged at nine
-  const rb = ri + .0002 * k, bez = part('bezel', -rb, 0, ZH, inner), zt = T - ZH;
-  add('', metal, [ring([[rd + .0002 * k, .0016 * k], [rd + .0006 * k, .0009 * k], [ri - .0012 * k, .0001 * k], [ri - .0004 * k, .0002 * k], [rb, .0014 * k], [ri - .0010 * k, .0028 * k], [rd + .0006 * k, .0030 * k], [rd + .0002 * k, .0016 * k]], 120).translate(rb, 0, 0),
-    new THREE.CylinderGeometry(.00085 * k, .00085 * k, .007 * k, 14).translate(0, 0, .0006 * k), new THREE.BoxGeometry(.0016 * k, .0030 * k, .0010 * k).translate(2 * rb + .0004 * k, 0, .0014 * k)], bez);
+  const rb = ri + .0002 * k, hz = .0014 * k, bez = part('bezel', -rb, 0, ZH + hz, inner), zt = T - ZH;
+  add('', metal, [ring([[rd + .0002 * k, .0016 * k], [rd + .0006 * k, .0009 * k], [ri - .0012 * k, .0001 * k], [ri - .0004 * k, .0002 * k], [rb, .0014 * k], [ri - .0010 * k, .0028 * k], [rd + .0006 * k, .0030 * k], [rd + .0002 * k, .0016 * k]], 120).translate(rb, 0, -hz),
+    new THREE.CylinderGeometry(.0006 * k, .0006 * k, .007 * k, 14), new THREE.BoxGeometry(.0016 * k, .0030 * k, .0010 * k).translate(2 * rb + .0004 * k, 0, 0)], bez);
   { const a = rd + .0004 * k, h = zt - .0030 * k, prof = []; for (let i = 0; i <= 14; i++) { const q = i / 14; prof.push([a * Math.cos(q * PI / 2), .0026 * k + h * Math.sin(q * PI / 2) * (.75 + .25 * Math.sin(q * PI / 2))]); }
-    const out = prof.map(([r, z]) => [r, z]), ins = prof.slice().reverse().map(([r, z]) => [Math.max(0, r - .0005 * k), z - .0006 * k]); add('', glass, [ring([...out, ...ins, out[0]], 120).translate(rb, 0, 0)], bez); }
+    const out = prof.map(([r, z]) => [r, z]), ins = prof.slice().reverse().map(([r, z]) => [Math.max(0, r - .0005 * k), z - .0006 * k]); add('', glass, [ring([...out, ...ins, out[0]], 120).translate(rb, 0, -hz)], bez); }
 
   // the movement: dial plate, dial, hands, the two plates on their pillars, what is between them, the balance side
   const mv = part('movement', 0, rm, ZH, inner), Z = z => z - ZH, at = (x, y, z) => [x, y - rm, Z(z)];
