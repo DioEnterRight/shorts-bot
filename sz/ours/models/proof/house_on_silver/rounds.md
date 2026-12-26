@@ -21,3 +21,6 @@ A small gabled house on a bright oval-cornered tray; shingles, windows with bars
 
 ## r1
 - defects: the tray is flat grey with giant scratches, not silver; roof eave through the back wall, door through its casing and step, house 6 points in the tray.
+
+## r2
+- defects: none that stops it: the tray is bright and brushed now.

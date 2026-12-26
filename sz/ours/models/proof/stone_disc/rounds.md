@@ -20,3 +20,6 @@ A big pale disc with a hole and a pole through it; the step rings, tool pits, bl
 
 ## r1
 - defects: dead leaves and long scratches of the borrowed picture on the stone, no steps to be seen, the pole red like mahogany, the third view black in the shade; the width target was my own guess.
+
+## r2
+- defects: the steps are true circles like a dartboard; the pole is butter yellow.

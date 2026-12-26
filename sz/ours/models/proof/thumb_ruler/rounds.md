@@ -21,3 +21,6 @@ A long yellow rule with brass ends and a brass rider; the engraved scales; the r
 
 ## r1
 - defects: the wood is egg-yellow; the first view shows a third of the rule; the slide leaves the picture while it moves; the caps were not listed as fixed; height and depth targets were my own wrong sums.
+
+## r2
+- defects: the boxwood is still too yellow; else good.

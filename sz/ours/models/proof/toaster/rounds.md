@@ -22,3 +22,6 @@ A rounded chrome loaf on a black foot, two black end caps, a round lever knob; t
 
 ## r1
 - defects: no picture: the page stopped, the material of the screws' slots was missing.
+
+## r2
+- defects: the chrome shows the room in hard blocks with black scratches, it reads as grey plastic; crust and crumbs orange; lever button into the carrying grip and the knob, the tray slides through the foot; views cut it off.

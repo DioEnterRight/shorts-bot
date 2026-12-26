@@ -18,11 +18,14 @@ rnd = __import__("random").Random(11)
 chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.random() * .045, rnd.choice((1, -1))) for _ in range(26)]
 
 
-def thick(q):
+def thick(q, a=0.0):
     """half the thickness at a radius: a swelling round the hole, steps outwards, a blunt rim"""
     t = .150 - .085 * max(0, min(1, (q - .16) / .74)) ** .8
-    for ring in (.36, .55, .73):    # the cut steps, worn round
-        t += .0190 * (1 / (1 + math.exp((q - ring) / .007))) - .0095 - .006 * math.exp(-((q - ring - .012) / .011) ** 2)
+    v = Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 2))
+    for k, ring in enumerate((.36, .55, .73)):    # the cut steps, worn round: cut by hand, so no true circles, deep here and gone there
+        ring += .030 * noise.noise(v * 1.1 + Vector((k * 5, 1, 3))) + .010 * noise.noise(v * 4 + Vector((k * 3, 7, 1)))
+        deep = max(.15, min(1.15, .75 + 1.1 * noise.noise(v * 1.4 + Vector((9, k * 4, 2)))))
+        t += deep * (.0190 * (1 / (1 + math.exp((q - ring) / .007))) - .0095) - deep * .006 * math.exp(-((q - ring - .012) / .011) ** 2)
     return t
 
 
@@ -67,6 +70,8 @@ for q, z, nq, nz in prof:
         out = 1 + .018 * noise.noise(Vector((c * 1.6, s * 1.6, 5))) * (q / R)      # not a true circle: cut by hand
         p = (q * out * c, q * out * s, z)
         h = rock(p, a, q, z)
+        if q < R - .05 and nz and not nq:
+            h += thick(q, a) - thick(q)
         row.append(bm.verts.new((p[0] + h * nq * c, p[1] + h * nq * s, p[2] + h * nz)))
     grid.append(row)
 m = len(grid)

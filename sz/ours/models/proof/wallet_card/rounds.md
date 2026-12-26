@@ -21,3 +21,6 @@ A flat brown leather book, the stitches; stepped cards in three colours; dark ha
 
 ## r1
 - defects: the leather's grain is as coarse as a sofa's and too orange; the lowest card sticks out under the stitches as a white strip; cover through the spine, cards through the pocket under them; every view cuts the wallet off.
+
+## r2
+- defects: none that stops it: the inside of the cover is a little empty.

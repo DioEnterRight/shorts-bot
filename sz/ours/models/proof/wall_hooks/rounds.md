@@ -20,3 +20,6 @@ Four black hooks with ball ends on a brown board; the slotted brass screws; worn
 
 ## r1
 - defects: the balls and the back plates are cut in corners; the oak's grain runs up instead of along the board; the first view shows two of four hooks; the height target was my own wrong sum.
+
+## r2
+- defects: the oak shows a woven pattern: only its pictures were turned, not the fibres; else good.

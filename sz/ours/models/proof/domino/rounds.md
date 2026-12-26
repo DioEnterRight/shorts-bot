@@ -21,3 +21,6 @@ A slim two-colour tile with a brass dot in its middle; the engraving with ink in
 
 ## r1
 - defects: the third and fourth view cut the tile off; the bone frame is one smooth cream colour without its canals; the depth target was my own sum without the two pin heads (now counted: no source gives a size).
+
+## r2
+- defects: the bone frame is still one smooth yellow cream beside its stained panels; else good.

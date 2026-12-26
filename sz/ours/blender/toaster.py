@@ -43,7 +43,7 @@ for s in (1, -1):
 with S.part(longest=.02):
     Q.band(HX + .006, HZ + .006, .038, [(.004, .0060), (.0006, .0080), (0, .0110), (.0008, .0170), (.0040, .0218), (.0080, .0226), (.0120, .0218), (.0120, .0060)], mat="bakelite")
     for x in (-.094, .094):
-        for z in (-.052, .052):
+        for z in (-.058, .058):
             S.lathe([(0, 0), (.0085, 0), (.0095, .0016), (.0085, .0080), (0, .0080)], (x, 0, z), "", "rubber", "Y", 24)
 CAP = [(-.046, .034), (-.042, .026), (.042, .026), (.046, .034), (.041, .110), (.034, .126), (.020, .134), (-.020, .134), (-.034, .126), (-.041, .110)]
 
@@ -59,7 +59,7 @@ def smooth(pts, n=5):
 
 
 # the right cap has the lever's slot and is a frame; the left one carries a carrying grip
-LEVER = rr(.0042, .031, .0040, 0, .0850)
+LEVER = rr(.0042, .029, .0040, 0, .0790)
 S.plate(smooth(CAP), [LEVER], .0100, (HX - .0012, 0, 0), "", "bakelite", .0034, rot=[("Y", 90)], seg=4)
 S.plate(smooth(CAP), [], .0100, (-HX + .0012, 0, 0), "", "bakelite", .0034, rot=[("Y", -90)], seg=4)
 for s in (1, -1):   # finger grips moulded under the top of both caps
@@ -68,9 +68,9 @@ for s in (1, -1):   # finger grips moulded under the top of both caps
         P.screw((s * (HX + .0086), .040, z), .0036, "", "steel", "X" if s > 0 else "X", 30)
 
 # ── the works: a floor over the tray, end plates, three mica cards with their windings, guard wires ──
-S.box(.206, .0012, .126, (0, .0262, 0), "", "tin", .0003)
+S.plate(rr(.103, .063, .004), [rr(.082, .046, .006)], .0012, (0, .0268, 0), "", "tin", .0003, rot=[("X", 90)], seg=1)      # open in the middle: the crumbs fall through
 for s in (1, -1):
-    S.plate([(-.058, .027), (.058, .027), (.058, .160), (-.058, .160)], [] if s < 0 else [rr(.0052, .034, .004, 0, .0850)], .0010, (s * .0860, 0, 0), "", "tin", .0003, rot=[("Y", 90)], seg=1)
+    S.plate([(-.058, .027), (.058, .027), (.058, .160), (-.058, .160)], [] if s < 0 else [rr(.0052, .032, .004, 0, .0790)], .0010, (s * .0860, 0, 0), "", "tin", .0003, rot=[("Y", 90)], seg=1)
 for i, z in enumerate((.0500, 0, -.0500)):
     S.plate([(-.076, .034), (.076, .034), (.076, .150), (-.076, .150)], [], .0008, (0, 0, z - .0004), "", "mica", .0001, seg=1)
     with S.part(name=f"heating wires {i + 1}"):
@@ -85,10 +85,10 @@ for i, z in enumerate(ZS):
             P.sweep([(x, .030, z + s * .0128), (x, .1500, z + s * .0128), (x, .1640, z + s * .0150)], .0007, "", "steel", 6, step=.04)
 
 # ── what moves: the carriage with its two bread racks, the lever, the bread ──
-LV = S.node("lever", (HX + .0166, .1080, 0))
-P.sweep([(HX + .0166, .1080, 0), (HX - .020, .1080, 0), (.0890, .1080, 0)], .0022, LV, "steel", 10, step=.01)
+LV = S.node("lever", (HX + .0166, .1000, 0))
+P.sweep([(HX + .0166, .1000, 0), (HX - .020, .1000, 0), (.0890, .1000, 0)], .0022, LV, "steel", 10, step=.01)
 with S.part(longest=.006):
-    S.lathe([(0, -.0010), (.0065, -.0010), (.0090, .0006), (.0100, .0040), (.0092, .0072), (.0060, .0092), (0, .0098)], (HX + .0130, .1080, 0), LV, "bakelite", "X", 32)
+    S.lathe([(0, -.0010), (.0065, -.0010), (.0090, .0006), (.0100, .0040), (.0092, .0072), (.0060, .0092), (0, .0098)], (HX + .0130, .1000, 0), LV, "bakelite", "X", 32)
 CR = S.node("bread carriage", (0, .1000, 0))
 S.box(.0016, .020, .070, (.0800, .1040, 0), CR, "tin", .0003)
 for z in ZS:
@@ -112,21 +112,21 @@ def bread(z, node, seed):
 for i, z in enumerate(ZS):
     bread(z, S.node(f"bread slice {i + 1}", (0, .0972, z), parent=CR), i)
 
-KN = S.node("browning knob", (HX + .0088, .0430, 0))
+KN = S.node("browning knob", (HX + .0088, .0340, 0))
 with S.part(longest=.004):
-    S.plate([(.0108 * (1 - (.06 if i % 2 else 0)) * math.cos(math.pi * i / 24), .0108 * (1 - (.06 if i % 2 else 0)) * math.sin(math.pi * i / 24)) for i in range(48)], [], .0090, (HX + .0092, .0430, 0), KN, "bakelite", .0009, rot=[("Y", 90)], seg=2)
-    S.box(.0006, .0085, .0014, (HX + .0184, .0472, 0), KN, "ivory", .0002)
+    S.plate([(.0095 * (1 - (.06 if i % 2 else 0)) * math.cos(math.pi * i / 24), .0095 * (1 - (.06 if i % 2 else 0)) * math.sin(math.pi * i / 24)) for i in range(48)], [], .0090, (HX + .0092, .0340, 0), KN, "bakelite", .0009, rot=[("Y", 90)], seg=2)
+    S.box(.0006, .0075, .0014, (HX + .0184, .0375, 0), KN, "ivory", .0002)
 
-TR = S.node("crumb tray", (-HX - .004, .0160, 0))
-S.box(.224, .0010, .104, (-.004, .0145, 0), TR, "tin", .0003)
-for z in (-.0520, .0520):
-    S.box(.224, .0060, .0010, (-.004, .0170, z), TR, "tin", .0003)
-S.box(.0010, .0060, .104, (.1075, .0170, 0), TR, "tin", .0003)
-S.box(.0034, .0110, .1120, (-HX - .0068, .0160, 0), TR, "chrome", .0010)
-P.sweep([(-HX - .0085, .0160, -.018), (-HX - .0155, .0160, -.014), (-HX - .0155, .0160, .014), (-HX - .0085, .0160, .018)], .0018, TR, "chrome", 10, step=.004)
+TR = S.node("crumb tray", (-HX - .004, .0030, 0))
+S.box(.224, .0009, .088, (-.004, .0014, 0), TR, "tin", .0003)
+for z in (-.0440, .0440):
+    S.box(.224, .0040, .0010, (-.004, .0030, z), TR, "tin", .0003)
+S.box(.0010, .0040, .088, (.1075, .0030, 0), TR, "tin", .0003)
+S.box(.0030, .0046, .0900, (-HX - .0066, .0031, 0), TR, "chrome", .0008)
+P.sweep([(-HX - .0076, .0032, -.018), (-HX - .0150, .0032, -.014), (-HX - .0150, .0032, .014), (-HX - .0076, .0032, .018)], .0016, TR, "chrome", 10, step=.004)
 g = __import__("random").Random(4)
 for i in range(40):   # crumbs in the tray
-    S.box(.0012 + g.random() * .0022, .0010 + g.random() * .0014, .0012 + g.random() * .0020, (-.09 + g.random() * .18, .0157, -.045 + g.random() * .09), TR, "crust", .0002, rot=[("Y", g.random() * 90)], seg=1)
+    S.box(.0012 + g.random() * .0022, .0010 + g.random() * .0014, .0012 + g.random() * .0020, (-.09 + g.random() * .18, .0024, -.040 + g.random() * .08), TR, "crust", .0002, rot=[("Y", g.random() * 90)], seg=1)
 
 # ── the flex: cotton-covered, out at the back, round and away with its plug ──
 pts = [(-.070, .0150, -HZ - .004), (-.072, .0110, -HZ - .020), (-.060, .0036, -HZ - .040), (-.020, .0034, -HZ - .054), (.040, .0034, -HZ - .050), (.080, .0034, -HZ - .034), (.112, .0034, -HZ - .046), (.140, .0036, -HZ - .064)]
