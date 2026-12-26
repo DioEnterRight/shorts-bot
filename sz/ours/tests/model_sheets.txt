@@ -1,2 +1,2 @@
-round mailbox_red 3 0,1,2,3
-mailbox_red_c props/mailbox_red 0 .5 check
+round log_raft 1 0,1,2,3
+log_raft_c props/log_raft 0 .5 check
