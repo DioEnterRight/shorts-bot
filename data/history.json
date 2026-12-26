@@ -5947,8 +5947,7 @@
       "ig_state": "posted",
       "yt_video_id": "dcieoqL3BZE",
       "yt_state": "posted",
-      "published_at": "2026-12-12T05:03+05:30",
-      "release_deleted": true
+      "published_at": "2026-12-12T05:03+05:30"
     },
     {
       "id": "20261212-025448-en-why-pins-have-four-digits",
@@ -5981,8 +5980,7 @@
       "ig_state": "posted",
       "yt_video_id": "GRG1fGfsQm4",
       "yt_state": "posted",
-      "published_at": "2026-12-12T07:14+05:30",
-      "release_deleted": true
+      "published_at": "2026-12-12T07:14+05:30"
     },
     {
       "id": "20261212-045657-en-why-pawnshops-use-three-gold",
@@ -10493,15 +10491,8 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261226-033715-en-airline-loyalty-programs-as",
-      "status": "published",
-      "created": "2026-12-26T04:53+05:30",
-      "slot": "2026-12-26 07:12",
-      "ig_media_id": "17926096131464364",
-      "ig_link": "https://www.instagram.com/reel/DhZMyTaBCuf/",
-      "ig_state": "posted",
-      "yt_video_id": "_ASNqiyF0so",
-      "yt_state": "posted",
-      "published_at": "2026-12-26T07:14+05:30"
+      "status": "queued",
+      "created": "2026-12-26T04:53+05:30"
     }
   ],
   "version": 2,

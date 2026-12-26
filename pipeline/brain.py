@@ -81,6 +81,8 @@ def _limit_hit(msg):
     if USED["limit"]:
         return
     USED["limit"] = msg
+    if not os.environ.get("GITHUB_ACTIONS"):  # a run on the PC never opens issues on the real repo
+        return
     try:
         from .publish import open_issue_once
 
@@ -134,12 +136,48 @@ def call_claude(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, c
         return freellm.chat(cfg, msgs, _FREE["budget"])
 
 
+def bot_env():
+    """The CLI's environment for a bot call: no CLAUDE.md (user or project) and no auto-memory. On the PC the owner's global
+    ~/.claude/CLAUDE.md ("never ask", report lists ...) reached every bot call (seen 14 Dec); the bot's rules are in its prompt."""
+    return dict(os.environ, CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+
+
+def call_free(prompt, tools="WebSearch,WebFetch", max_turns=20, effort=None, cwd=None, timeout=None, model=None, system=None):
+    """The free models first (FreeLLMAPI); when they cannot answer (not configured, monthly cap, every model failed) Claude
+    backs them up with the SAME prompt (config `free_fallback_to_claude`). Owner rule 14 Dec: backups cross both ways, so
+    work the free models do is never lost to a free outage, as Claude's work is never lost to a Claude limit (call_claude)."""
+    cfg = load_config()
+    try:
+        if not freellm.configured(cfg):
+            raise RuntimeError("FreeLLMAPI is not configured")
+        if _FREE["budget"] is None:
+            _FREE["budget"] = freellm.Budget(cfg)
+        msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
+        out = freellm.chat(cfg, msgs, _FREE["budget"])
+        USED["free"] += 1
+        return out
+    except RuntimeError as e:
+        if not cfg.get("free_fallback_to_claude", True) or USED["limit"]:
+            raise
+        log(f"free models unavailable ({str(e)[:200]}); Claude answers instead", "WARN")
+        out = _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system)
+        USED["claude"] += 1
+        return out
+
+
+def writer(cfg):
+    """Who writes the idea and the script first (config `writer`): call_claude (the free models back it up) or call_free
+    (Claude backs it up)."""
+    return call_free if str(cfg.get("writer", "claude")).lower() == "free" else call_claude
+
+
 def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
     """prompt goes by stdin (no argv size cap). system = our own system prompt instead of Claude Code's big default one,
     with no tools: a plain one-shot answer, the cheapest call there is."""
-    if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
+    # on GitHub the token is the only login; on the PC the CLI's own /login session answers (no token in the env)
+    if os.environ.get("GITHUB_ACTIONS") and not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN", "").strip():
         raise RuntimeError("CLAUDE_CODE_OAUTH_TOKEN is not set")
-    extra = ["--system-prompt", system, "--tools", ""] if system else (["--allowedTools", tools] if tools else [])
+    extra = ["--system-prompt", system, "--tools", ""] if system else (["--tools", tools, "--allowedTools", tools] if tools else [])
     # BOT_ISOLATION: the repo's own .claude (session hooks, the owner's plugins and toolkit skills) is for people working on
     # the repo, not for the bot's one-shot calls: user settings only, no skills/commands (the kit text is in the prompt)
     res = run(
@@ -151,6 +189,7 @@ def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
             "--setting-sources",
             "user",
             "--disable-slash-commands",
+            "--strict-mcp-config",  # no MCP servers: on the PC the owner's servers added ~300k tokens a call (USD 1.25 -> 0.04)
             *claude_model_args(effort, model),
             *extra,
             "--max-turns",
@@ -161,6 +200,7 @@ def _call_claude(prompt, tools, max_turns, effort, cwd, timeout, model, system):
         cwd=cwd,
         timeout=timeout,
         input=prompt,
+        env=bot_env(),
     )
     if res.returncode != 0:
         print(res.stdout[-3000:], res.stderr[-3000:])
@@ -301,11 +341,12 @@ def sample_script(cfg, lp, theme="explainer"):
 
 def write_script(cfg, idea, lp, theme, performance):
     prompt = build_prompt(cfg, idea, lp, theme, performance)
+    write = writer(cfg)
     last_err = None
     for attempt in range(1, 4):
         try:
-            log(f"Asking Claude for the script (attempt {attempt})")
-            reply = call_claude(prompt if attempt == 1 else prompt + f"\n\nYour previous reply was invalid ({last_err}). Reply with ONLY the JSON object.")
+            log(f"Asking {'the free models' if write is call_free else 'Claude'} for the script (attempt {attempt})")
+            reply = write(prompt if attempt == 1 else prompt + f"\n\nYour previous reply was invalid ({last_err}). Reply with ONLY the JSON object.")
             script = validate(extract_json(reply), cfg, lp, theme)
             script["canonical_en"] = idea.get("canonical_en", script["canonical_en"])
             log(f"Topic: {script['topic']}  ({len(script['scenes'])} scenes)")
