@@ -1,1 +1,2 @@
+round ward_tray 8 0,1,2
 door ward_tray rough

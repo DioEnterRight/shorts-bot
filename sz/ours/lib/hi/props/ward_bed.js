@@ -96,8 +96,8 @@ function base(mats, into) {
       eyes.push(new THREE.TorusGeometry(.0056, .0021, 6, 12).translate(eye.x, eye.y, eye.z));
     }
   }
-  const hook = [], C = .0218; for (let i = 0; i <= 10; i++) { const a = (215 - i * 23.5) * RAD; hook.push(V(RAIL[0] + C * Math.cos(a), RAIL[1] + C * Math.sin(a), .062)); }
-  hook.push(V(.4995, .435, .062), V(.4995, .412, .062), V(.4945, .399, .062), V(.4855, .399, .062), V(.481, .412, .062));
+  const hook = [], C = .0218; for (let i = 0; i <= 10; i++) { const a = (215 - i * 23.5) * RAD; hook.push(V(RAIL[0] + C * Math.cos(a), RAIL[1] + C * Math.sin(a), .545)); }
+  hook.push(V(.4995, .435, .545), V(.4995, .412, .545), V(.4945, .399, .545), V(.4855, .399, .545), V(.481, .412, .545));
   for (const [name, geo, mat] of [['mesh side bars', joined(bars), mats.iron], ['base springs', joined(springs), mats.steel], ['spring eyes', joined(eyes), mats.enamel], ['bag hook', joined([rod(hook, .0029, 64, 10), ...[hook[0], hook.at(-1)].map(p => new THREE.SphereGeometry(.0029, 10, 8).translate(p.x, p.y, p.z))]), mats.steel]]) {
     const m = new THREE.Mesh(geo, mat); m.name = name; m.castShadow = m.receiveShadow = true; into.add(m); }
 }
@@ -198,5 +198,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const flat = { open: { 'back rest': 0, 'chart board': 0 } }, up = { open: { 'back rest': 1, 'chart board': 0 } };
   return stage(ctx, K, { kind: 'floor', views: [
-    { pos: [1.55, 1.95, 3.35], look: [0, .42, -.02], fov: 42, set: flat }, { pos: [2.6, 1.40, .55], look: [0, .60, -.10], fov: 40, set: up }, { pos: [.80, .74, 2.20], look: [.04, .43, .95], fov: 36, set: flat }, { pos: [.605, .585, .235], look: [.478, .468, .12], fov: 40, set: flat }, { pos: [.155, 1.045, 1.125], look: [.055, .945, 1.0], fov: 40, set: flat }] });
+    { pos: [1.55, 1.95, 3.35], look: [0, .42, -.02], fov: 42, set: flat }, { pos: [2.6, 1.40, .55], look: [0, .60, -.10], fov: 40, set: up }, { pos: [.80, .74, 2.20], look: [.04, .43, .95], fov: 36, set: flat }, { pos: [1.30, .60, .78], look: [.44, .485, .22], fov: 34, set: flat }, { pos: [.155, 1.045, 1.125], look: [.055, .945, 1.0], fov: 40, set: flat }] });
 }

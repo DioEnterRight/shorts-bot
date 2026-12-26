@@ -6239,8 +6239,12 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
-       "0,1"
+       "news_board",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6335,25 +6339,132 @@
     3.594,
     6.54
    ],
-   "poly": 79292,
+   "poly": 100892,
    "triangles": 79292,
    "source": "built for Cons & Coins from Blender shapes (sz/ours/blender/), 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hospital_ward/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hospital_ward.glb",
    "facts": "[A] all measures and details: the usual look of Indian government buildings (oil-paint dado, distemper, iron bars, mosaic floor). Lettering: Poppins ExtraBold, SIL OFL. [A] in use to today: old furniture of this kind still stands in government wards. Whole size: walls, slabs and the corridor behind the door; the room alone is 6.0 x 3.3 x 5.2 m inside.",
    "opens": [
-    "window 1 leaf left",
-    "window 1 leaf right",
-    "window 2 leaf left",
-    "window 2 leaf right",
-    "ward door far leaf",
-    "ward door near leaf",
-    "switch 1",
-    "switch 2",
-    "switch 3"
+    {
+     "name": "window 1 leaf left",
+     "part": "window 1 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 1 leaf right",
+     "part": "window 1 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf left",
+     "part": "window 2 leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window 2 leaf right",
+     "part": "window 2 leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door far leaf",
+     "part": "ward door far leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ward door near leaf",
+     "part": "ward door near leaf",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 1",
+     "part": "switch 1",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 2",
+     "part": "switch 2",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "switch 3",
+     "part": "switch 3",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       28
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "courtyard",
     "at": [
@@ -6365,8 +6476,12 @@
     "beside": {
      "pack": [
       [
-       "office_room",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
       ]
      ],
      "ours": [
@@ -6374,7 +6489,10 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": [
+    "ward"
+   ]
   },
   {
    "id": "ward_bed",
@@ -6440,8 +6558,12 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
-       "0,1"
+       "guard_post",
+       "0"
+      ],
+      [
+       "newspaper",
+       "0"
       ]
      ],
      "ours": [
@@ -6788,22 +6910,45 @@
    "source": "built by sz/ours/blender/ward_stool.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_stool/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_stool.glb",
    "triangles": 24644,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: seat 300 to 330 mm, 450 to 700 mm high by machine screw, four legs (search summaries). Ours seat .34, .45 to .57. [A] thread pitch, leg bend. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 24644,
    "size_m": [
-    0.354,
+    0.3543,
     0.45,
-    0.354
+    0.3544
    ],
    "opens": [
-    "seat",
-    "seat height"
+    {
+     "name": "seat",
+     "part": "seat swivel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seat height",
+     "part": "screw column",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -6815,7 +6960,7 @@
     "beside": {
      "pack": [
       [
-       "office_demo",
+       "guard_post",
        "0,1"
       ]
      ],
@@ -6824,7 +6969,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_table",
@@ -6878,15 +7024,15 @@
    "film": {
     "set": "ward",
     "at": [
-     -0.5,
+     -0.3,
      0,
-     0.6
+     -0.35
     ],
     "yaw": 180,
     "beside": {
      "pack": [
       [
-       "office_demo",
+       "newspaper",
        "0,1"
       ]
      ],
@@ -6938,12 +7084,11 @@
    "grips": [],
    "poly": 31758,
    "size_m": [
-    0.055,
+    0.0553,
     0.085,
-    0.055
+    0.0553
    ],
    "opens": [],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -6964,7 +7109,9 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": [],
+   "status": "not saved: the export left out the hidden splash (29,406 of 31,758 triangles); repaired, its stages run again"
   },
   {
    "id": "ward_tray",
