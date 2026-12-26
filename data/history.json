@@ -10826,6 +10826,32 @@
       "tag": "vid-20261227-004615-en-the-crossed-out-price-and-an",
       "status": "queued",
       "created": "2026-12-27T03:01+05:30"
+    },
+    {
+      "id": "20261227-030345-en-the-fresh-start-effect",
+      "title": "Why Your Resolutions Always Start on Monday",
+      "topic": "The fresh start effect",
+      "canonical_en": "Why do we start diets and savings plans on Mondays, birthdays and January 1 (the fresh start effect)?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "You didn't start that diet last Thursday. You waited for Monday.",
+      "duration": 77.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261227-030345-en-the-fresh-start-effect",
+      "status": "queued",
+      "created": "2026-12-27T04:05+05:30"
     }
   ],
   "version": 2,
