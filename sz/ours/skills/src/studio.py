@@ -333,7 +333,6 @@ def c_brief(a) -> int:
     ep, d = ep_of(a.video), desk()
     j = load(ep / "lines.json", {}) or {}
     ans = load(ep / "answers.json")
-    p = d.packets(f"{WHO}-{LANG}")
     if a.step == "script":
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
     elif a.step == "camera":
