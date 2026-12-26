@@ -6375,6 +6375,15 @@
 ],
 "sha256": "a1ed47374830004d2afbb9c229c56cfec20737a786350c321ea628980d9a6822",
 "peak": 0.0256
+},
+"roll_01": {
+"file": "sfx/sz/roll_01.opus",
+"seconds": 16.0,
+"tags": [
+"roll"
+],
+"sha256": "a63db4eac70d157d6da96740363f5ecfde58a29d1d96b06c5713945c7cd06a4c",
+"peak": 14.0251
 }
 },
 "signature": "coins_08"

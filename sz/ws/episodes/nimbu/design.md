@@ -49,3 +49,5 @@ the old uncle on a stool by the road far down (-18, 2.6).
 - People: exactly five. The first wide look down the street (l2) shows the three helpers and the uncle small at their places; didi is seen in l1 (hand) and l2 (at the gate).
 **Mute test.** Lemon falls, everybody misses it, a boot stops it, they bring it back, a hidden cart, a line of buyers, the red dot, the board again. Reads without sound.
 **Made up.** Nobody in it is real; the description says so.
+
+- **Story shape (advice, not a rule):** object_road: the planted lemon is the hero, it goes from hand to hand and ends where nobody expected. This film has 23 short spoken lines instead of 13 (Dio: under 45 s, nothing compulsory), so no `variety/plan.json` is given: the machine would count its 13 lines as a rule.
