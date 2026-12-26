@@ -42,6 +42,11 @@ PACKET.story.seconds = how long each line lasts: a move that does not fit in it 
 note then stays a note now, and nothing old that nobody named becomes blocking, unless it breaks a rule above.
 <!-- /packet -->
 
+<!-- packet:script_again -->
+PACKET.story.judged_before (if there): what the last reader named, and the lines that have not changed since. First see that the named faults are repaired. An unchanged line that nobody named passed
+once: block it only for a wrong fact, a contradiction or a broken rule above; another wording you would like better is a note. One clear good script is the aim, not the tenth polish.
+<!-- /packet -->
+
 <!-- packet:hindi -->
 HOW HINDI SOUNDS HERE
 - An Indian storyteller talking to friends: simple everyday Hindi, short clauses joined by "और", "लेकिन", "तभी", "पर", "यानी". The story in the past tense, unless the brief's VOICE says otherwise.

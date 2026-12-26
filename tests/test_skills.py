@@ -1,6 +1,10 @@
 """The four skills that work alone (sz/ours/skills/build.py): nothing of ours slips in, one language each, one start file."""
 import importlib.util
+import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -42,3 +46,40 @@ def test_the_start_file_is_for_one_maker_and_one_language(sid, tmp_path):
 def test_a_whole_skill_is_built_without_a_leak(tmp_path):
     s = B.build("org-free-hindi", tmp_path)
     assert not B.leaks(s) and (s.studio / "studio.py").exists() and not (s.studio / "org" / "ours" / "lib" / "en").exists()
+
+
+@pytest.mark.slow
+def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
+    """A judge's fix is repaired and read again; the next reader is told what the last one named; "unsure" about a style never blocks a script."""
+    home = B.build("org-claude-english", tmp_path).studio
+
+    def studio(*a, ok=(0,)):
+        r = subprocess.run([sys.executable, "studio.py", *a], check=False, cwd=home, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        assert r.returncode in ok, r.stdout[-1500:] + r.stderr[-1500:]
+        return r.stdout
+
+    def answer(**a):
+        q = next(f for f in (home / "org/ws/qc/ride/judge").glob("*.ask.md") if not f.with_name(f.name.replace(".ask.md", ".answer.json")).exists())
+        text = q.read_text(encoding="utf-8")
+        sha = re.search(r'"film_sha": "(\w{16})"', text)[1]
+        q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text(json.dumps({"film_sha": sha, "sight": "none", "answers": {}, **a}), encoding="utf-8")
+        return text
+
+    studio("new", "ride", "--topic", "the 1904 marathon", "--voice", "edge:en-GB-RyanNeural", "--style", "object_road", "--mood", "funny")
+    studio("brief", "ride", "script")
+    assert "Take its idea, not its numbers" in (home / "work/ride/brief_script.md").read_text(encoding="utf-8")
+    ep = home / "org/ws/episodes/ride"
+    ep.joinpath("design.md").write_text("The man in the car. Needs: a car.\n", encoding="utf-8")
+    lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
+    ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    studio("judge", "ride", "script", ok=(3,))
+    fault = {"about": "story", "severity": "blocking", "file": "lines.json", "where": "l12", "what": "nobody knows who he is", "viewer": "is lost", "fix": "say the winner"}
+    assert "judged_before" not in answer(verdict="fix", findings=[fault]).split("PACKET:")[1]
+    assert "Repair exactly these" in studio("judge", "ride", "script", ok=(1,))
+    lines["lines"][11]["text"] = "The winner has to be carried off on a stretcher."
+    ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    studio("judge", "ride", "script", ok=(3,))
+    asked = answer(verdict="pass", findings=[]).split("PACKET:")[1]
+    assert "nobody knows who he is" in asked and '"l11"' in asked.split("unchanged_lines")[1].split("]")[0] and '"l12"' not in asked.split("unchanged_lines")[1].split("]")[0]
+    assert "SCRIPT: PASS" in studio("judge", "ride", "script")
+    assert "approve" in studio("voice", "ride", ok=(1,)) and studio("approve", "ride", "script", "yes")

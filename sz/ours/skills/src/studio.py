@@ -125,11 +125,34 @@ def desk():
                 own, why = look.own_frames(ep, director.film_sha(ep))
                 pk = {k: v for k, v in pk.items() if k not in ("sight", "missing")} | {"files": [str(p) for p in own]} | ({"missing": why} if why else {})
                 pk = director.dress(pk, director.qc_dir(ep) / "judge_look")
+            if step == "script":       # words only: what only a picture can show (people, place, thing) is asked at the pictures
+                pk["variety"] = [r for r in pk.get("variety") or [] if not r.startswith(("cast", "place", "prop"))]
+                if "story" in pk and (was := judged_before(ep, pk["lines"])):
+                    pk["story"]["judged_before"] = was
             return pk
+
+        closed = judge_rules.closed_fixes
+
+        def closed_fixes(answer, packet, strict=False):
+            fixes, doubts = closed(answer, packet, strict)
+            if packet.get("step") == "script":      # "not sure a viewer notices the style" is no fault of a script that has no picture yet
+                doubts = [x for x in doubts if "Would a viewer notice this" not in str(x.get("what"))]
+            return fixes, doubts
+
+        judge_rules.closed_fixes = closed_fixes
 
         director.step_packet = step_packet
         variety.GATES = {"script": tuple(g for g in variety.GATES["script"] if g != "voice"), "mid": ("caption",), "final": ("music", "cues")}      # the buyer chooses the voice
     return director
+
+
+def judged_before(ep: Path, lines: list) -> dict | None:
+    """What the last reader named, and which lines are still word for word the same: so that every new reader does not start from nothing."""
+    was, old = load(qc(ep) / "director_script.json", {}) or {}, load(qc(ep) / "script_read.json", {}) or {}
+    if not was or not old:
+        return None
+    return {"named": [{k: f.get(k) for k in ("where", "what", "fix")} for f in was.get("fixes") or []],
+            "unchanged_lines": [x["id"] for x in lines if old.get("lines", {}).get(x["id"]) == x.get("text")]}
 
 
 def judges() -> dict:
@@ -285,7 +308,7 @@ def c_new(a) -> int:
     dump(ep / "answers.json", {"topic": a.topic, "voice": a.voice, "style": a.style, "mood": mood, "lang": LANG})
     d = desk()
     d.start_video(ep)
-    if WHO == "free" or a.style != "surprise":
+    if WHO == "free":      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)
         variety.plan_episode(ep, LANG, WHO, {"niche": a.niche, "mood": mood or ["curious"], "topic": a.topic}, structure=None if a.style == "surprise" else a.style)
     print(f"'{a.video}' is ready.")
     return c_next(a)
@@ -318,6 +341,9 @@ def c_brief(a) -> int:
         t += "\n\nSECONDS OF EACH LINE: " + (", ".join(f"{k} {v}" for k, v in line_seconds(ep).items()) or "make the voice first (python studio.py voice)")
     else:
         t = d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+    if WHO == "claude" and ans["style"] != "surprise" and a.step in ("script", "camera"):
+        how = menus()[0][ans["style"]]
+        t = f"THE STYLE THE BUYER CHOSE: {ans['style']}: {how['how']}\nTake its idea, not its numbers: where this story wants something else, the story wins.\n\n" + t
     faults = d.open_faults(ep) if a.step in ("mid", "final") else []
     head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
             "THE LAST TEN VIDEOS (make this one unlike them):\n" + ("\n".join("- " + x for x in last_videos()) or "- none yet")]
@@ -348,7 +374,11 @@ def told(ep: Path, step: str, res: dict) -> int:
     elif v == "pass":
         c_next(argparse.Namespace(video=ep.name))
     else:
-        print(f"Repair exactly these, keep the rest, then: python studio.py judge {ep.name} {step}")
+        n = (load(qc(ep) / "tries.json", {}) or {}).get(step, 0)
+        if n >= 3:
+            print(f"This was reading {n}. Stop polishing: the idea of the named part is wrong. Tell the buyer so in one sentence, write that part new and simpler, then: python studio.py judge {ep.name} {step}")
+        else:
+            print(f"Repair exactly these, keep the rest, then: python studio.py judge {ep.name} {step}")
     return 0 if v == "pass" else 1
 
 
@@ -409,6 +439,12 @@ def c_judge(a) -> int:
         if step == "script":
             r = load(qc(ep) / "director_script.json")
             dump(qc(ep) / "director_script.json", dict(r, lines_sha=lines_sha(ep)))
+            if res.get("judge") not in ("none", "machine"):
+                dump(qc(ep) / "script_read.json", {"lines": {x["id"]: x.get("text") for x in (load(ep / "lines.json") or {}).get("lines", [])}})
+        if step in ("script", "camera", "look") and res.get("judge") not in ("none", "machine"):
+            tries = load(qc(ep) / "tries.json", {}) or {}
+            tries[step] = 0 if res["verdict"] == "pass" else tries.get(step, 0) + 1
+            dump(qc(ep) / "tries.json", tries)
     except brain.Waiting as w:
         return waiting(w, f"python studio.py judge {ep.name} {step}")
     if step == "final" and res["verdict"] == "pass":
