@@ -21,7 +21,7 @@ DW, DT = .60, 2.55                                 # door: half width, head
 APEX = 5.05                                        # the gable's point
 
 
-def block(u0, u1, v0, v1, face, at, seed, proud=.045, mat="stone", node="", name="ashlar", rough=1.0):
+def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name="ashlar", rough=1.0):
     """a rock-faced stone on a wall: face '+z' | '-z' | '+x' | '-x', `at` = the wall core's face; u along the wall, v up; its back sinks 2 cm into the core, its face stands `proud`, the joint round it is 1 cm"""
     j = .006
     a0, a1, b0, b1 = u0 + j, u1 - j, v0 + j, v1 - j
@@ -45,7 +45,7 @@ def block(u0, u1, v0, v1, face, at, seed, proud=.045, mat="stone", node="", name
         for i in range(nu + 1):
             u = a0 + (a1 - a0) * i / nu
             edge = i in (0, nu) or k in (0, nv)
-            h = proud * (.45 if edge else 1.0 + rough * (.55 * noise.noise(Vector((u * 5.5 + seed, v * 6.5, seed * .37))) + .30 * noise.noise(Vector((u * 15, v * 15, seed)))))
+            h = proud * (.30 if edge else 1.0 + rough * (1.05 * noise.noise(Vector((u * 5.5 + seed, v * 6.5, seed * .37))) + .55 * noise.noise(Vector((u * 14, v * 14, seed)))))
             row.append(bm.verts.new(place(u, v, h)))
         front.append(row)
     for k in range(nv):
@@ -57,8 +57,10 @@ def block(u0, u1, v0, v1, face, at, seed, proud=.045, mat="stone", node="", name
     for i in range(m):
         bm.faces.new([ring[(i + 1) % m], ring[i], back[i], back[(i + 1) % m]])
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    if mat == "stone" and g.random() < .34:
+        mat = "stone2"      # a course is never one tone
     with S.part(name=name, longest=.6):
-        S._add(S._from_bm(bm), node, mat, angle=38, smooth=True)
+        S._add(S._from_bm(bm), node, mat, angle=24, smooth=True)
 
 
 def course_rows(y0, y1, h=.34):
@@ -136,7 +138,12 @@ for name, y, h, out, sy in (("plinth", 0, .46, .12, 1), ("string course", EV - .
             e = min(half + .04, u + .7 + g.random() * .5)
             if half + .04 - e < .3:
                 e = half + .04
-            if not (name == "plinth" and face == "+z" and e > -.66 and u < .66):
+            if name == "string course" and face == "+z" and e > -1.02 and u < 1.02:      # it stops against the arch
+                if u < -1.02:
+                    block(u, -1.02, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.08)
+                elif e > 1.02:
+                    block(1.02, e, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.08)
+            elif not (name == "plinth" and face == "+z" and e > -.66 and u < .66):
                 block(u, e, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.25 if name == "plinth" else .08)
             elif u < -.66:
                 block(u, -.66, y + .002, y + h, face, at, 11 + u, out, name=name, rough=.25)
@@ -233,6 +240,10 @@ with S.part(name="arch head", longest=.2):
     head = [(-.90, spring - .012)] + [(-.90 * (1 - (i / 12) ** 1.7), spring + rise * .96 * (i / 12)) for i in range(1, 13)] + [(.90 * (1 - (i / 12) ** 1.7), spring + rise * .96 * (i / 12)) for i in range(11, -1, -1)]
     S.plate(head, [], .06, (0, 0, OZ - .01), "", "lining", .006, seg=1)
     P.ring([(.17, 0), (.22, 0), (.205, .035), (.185, .035)], (0, spring + .28, OZ + .045), "", "coping", "Z", 36)
+    for i in range(4):      # a four-leaf rose cut in the medallion
+        a = math.pi / 4 + i * math.pi / 2
+        P.ring([(.045, 0), (.082, 0), (.070, .022), (.055, .022)], (.075 * math.cos(a), spring + .28 + .075 * math.sin(a), OZ + .046), "", "coping", "Z", 24)
+    S.lathe([(0, 0), (.040, 0), (.030, .030), (0, .036)], (0, spring + .28, OZ + .048), "", "coping", "Z", 20)
 with S.part(name="year stone", longest=.3):
     S.box(.56, .30, .08, (0, 4.18, OZ + .03), "", "coping", .02)
 text("1879", .17, (0, 4.18, OZ + .07), "", "coping", depth=.016, fat=.02)
@@ -261,7 +272,7 @@ for y in (FL + .25, FL + 1.85):
     for k in (-.13, .13):
         S.cyl(.014, .07, (HX, y + k, HZ), "", "iron", "Y", 14, .002)
     S.cyl(.007, .34, (HX, y, HZ), "", "iron", "Y", 10, 0)
-    S.box(.10, .34, .016, (HX - .06, y, OZ + .10), "", "iron", .003)
+    S.box(.07, .30, .010, (HX - .045, y, OZ + .075), "", "iron", .002)
 
 # ── inside: shelves on both walls, coffins on them, a bier with a coffin, a lantern on its chain, a stone on the back wall ──
 for s in (-1, 1):

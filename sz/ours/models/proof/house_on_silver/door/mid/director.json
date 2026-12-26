@@ -1,38 +1,38 @@
 {
  "id": "house_on_silver",
  "stage": "mid",
- "module_sha": "2986e464a60acbd0",
+ "module_sha": "8e57c117dadf48b7",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2986e464a60acbd0+2599cd160bb75448+mid",
-  "sight": "1357",
+  "film_sha": "8e57c117dadf48b7+2599cd160bb75448+mid",
+  "sight": "5358",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door turns about its left-hand hinge and swings outward toward the camera. It goes from shut at about 2.5 s to ajar at 3.66 s and wide at about 4.8-5.3 s, keeping its panels and knob and never sliding, shrinking or vanishing. The roof flips about a back-eave hinge from about 6.5 s and is held open at 7.25 s and later. It stays one solid slab with its tiles. At about 11.65 s the whole house lifts 7 cm off the tray as one piece, with a shadow below it.",
-   "2": "Yes, there is a real inside at several depths. Seen through the open door and roof (7.59 s) there is a dark wood plank floor, a black iron stove with a pipe standing against a wall, a wooden chair and a small table with a brass pot on it, a woven-top bed or cot, and a wall shelf with three pots under an inner window. Through the front windows a pot on a table shows. It is not an empty shell or a black hole.",
-   "3": "No faults. The see-through gaps are all real open parts of the design: the open door with its clean white frame, the glazed windows, and the roof-off top, which shows the gables and wall tops with clean edges. Nothing passes through anything while it moves. The red chimney stub on the underside of the flipped roof reads as the chimney base poking through, which is plausible for a toy house. The back and side walls are single thin faces, which is fine for a toy.",
-   "4": "Yes. At 3.66 s the door opening is lit and in focus, with the interior visible. At 7.59 s and in the strip the open roof lets sun reach the floor, stove and furniture, and the view is not blocked. Only the 11.5 s frame is a little dark inside, which is acceptable.",
-   "5": "All three pairs are right for the real type. The door is a hinged part that rotates on its hinge. The roof is a lift-off or hinged lid that flips back. The whole house is a loose model that lifts off its tray, and it does not tilt or distort. None slide or shrink, and the clone at rest and moved is the same size.",
-   "6": "No hole, missing face or floating part. The roof at 78 degrees is attached at its hinge edge behind the house. The house at 11.5-13.5 s hovers 7 cm over the tray with a matching shadow, which is the intended lift. The chimney block under the roof is attached to the roof. The window panes show the interior behind them rather than a hole.",
-   "7": "side_by_side.jpg was not among the images I was given, so I could not compare it and invent no finding. The proof stills alone show clean shingle rows, framed windows with sills, a panelled door with a brass knob and a furnished interior, which look well made."
+   "1": "Yes. The front door swings outward about its right-hand hinge, from shut at 3.1 s to wide open at about 5.9-6.5 s, in a smooth arc. It keeps its thickness and does not slide, shrink or vanish. The roof flips up and back on a rear hinge between 7.0 and 11.5 s, and the whole house lifts a little off the tray by 11.65 s.",
+   "2": "Yes, there is a real inside. In t07.59 I can see a black iron stove with a flue pipe, a shelf with three jars under a window, a woven-mat bed on a frame, a wooden chair, a small table with a pot on it, a plank floor and a side window. Through the open door at 4-6 s I see the floor and the bed. The things inside sit at different depths and have their own shapes.",
+   "3": "I found no hole, missing face or part passing through another. The see-through gaps are all real openings: the open door, the window panes (the pot shows through them), and the open top once the roof is lifted. Their edges are clean. The back wall sits lower than the two gables, which is correct for a roof-off cottage box. The stove flue rises past the wall top, and I read that as the flue going up to the chimney.",
+   "4": "Yes. The door opening and the room are lit by warm low sun and in focus in t03.66 and t07.59. The shadow from the roof falls across part of the back wall but hides nothing important. The tray and tabletop are motion-blurred at the camera moves, and that is fine.",
+   "5": "None is wrong. The door is hinged and swings outward. The roof flips back on its rear edge as a lid, and its underside is plain wood with the tile edge on top. The small house lifts off the tray by about 7 cm and the shadow follows it. The rest and moved cells in motion_pairs match these motions.",
+   "6": "None found. Windows are glazed, with the interior visible, and not painted on. The door is a solid panelled leaf with a brass knob. The roof underside is a closed wooden slab. Nothing floats except the house lifted on purpose (a shadow sits under it), and nothing clips through anything.",
+   "7": "side_by_side.jpg was not in my file list, so I could not compare against the PACK model. Judged alone, the model is well made: bevelled trim, raised door panels, tiled roof with a brick chimney, and an inside with varied materials. I see nothing clearly weak."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "7.25-11.5 s",
-    "what": "The underside of the flipped roof is plain wood with no rafters, and the chimney shows as a lone red block.",
-    "fix": "Optional polish: add a few rafters or a ridge beam under the roof. Not needed."
+    "time": "7.6-11.5 s",
+    "what": "The roof hinge is hard to see at its largest opening. The slab reads as a lid hovering above the back wall, and I could not confirm a visible hinge or edge contact there.",
+    "fix": "Optional: a small hinge strip or a roof edge that visibly meets the back wall top."
    },
    {
     "severity": "note",
-    "time": "11.5-13.5 s",
-    "what": "The house is shown lifted 7 cm clear of the tray, so it floats, but with a matching cast shadow. This is the intended motion, not a fault.",
-    "fix": "None."
+    "time": "all",
+    "what": "The model is realistic 3D, while the two look_pack frames are flat, outlined cartoon. The house is our own model and the world is wood, brass and sunlight, so I read this as taste, not a fault.",
+    "fix": "None required."
    }
   ],
   "fixes": []

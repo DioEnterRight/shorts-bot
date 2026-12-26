@@ -48,7 +48,10 @@ for i in range(64):
     a = 2 * math.pi * i / 64
     r = .056 + .020 * abs(math.cos(2 * a)) ** .6 + .010 * max(0, math.cos(4 * a)) ** 6
     quat.append((r * math.cos(a) * 1.04, AM + r * math.sin(a) * 1.10))
-cut1 = solid(quat, D / 2 - .014, D / 2 + .03)
+cut1 = solid(quat, D / 2 - .010, D / 2 + .03)
+for v in cut1.data.vertices:      # its walls slope: light lies on them, so it reads as cut into the stone, not as a plate laid on it
+    k = .88 if v.co.z < D / 2 else 1.36
+    v.co.x, v.co.y = v.co.x * k, AM + (v.co.y - AM) * k
 cu = bpy.data.curves.new("t", "FONT")
 cu.body, cu.size, cu.align_x, cu.align_y, cu.extrude, cu.resolution_u, cu.space_character = "R.I.P.", .058, "CENTER", "CENTER", .012, 4, 1.12
 tmp = bpy.data.objects.new("t", cu)
@@ -115,7 +118,7 @@ ids = {f.index for f in moss}
 deep = []   # the floor of the recess: it holds the dirt
 for f in bm.faces:
     c = f.calc_center_median()
-    if D / 2 - .019 < c.z < D / 2 - .008 and f.normal.z > .7 and abs(c.x) < .09 and abs(c.y - AM) < .10:
+    if D / 2 - .015 < c.z < D / 2 - .0062 and f.normal.z > .7 and abs(c.x) < .09 and abs(c.y - AM) < .10:
         deep.append(f)
 for f in deep:
     f.material_index = 1
@@ -138,7 +141,7 @@ with S.part(name="cut letters"):
     text("R.I.P.", .058, (0, H - .085, D / 2 - .0052), "", "cut", depth=.0034, fat=0, space=1.12)
 # the small raised cross in the recess
 with S.part(name="carved sign", longest=.02):
-    z = D / 2 - .014
+    z = D / 2 - .010
     S.box(.020, .118, .011, (0, AM - .004, z + .0052), "", "stone", .0035)
     S.box(.078, .020, .011, (0, AM + .016, z + .0054), "", "stone", .0035)
     P.ring([(.030, 0), (.038, 0), (.0365, .0055), (.0315, .0055)], (0, AM + .016, z), "", "stone", "Z", 40)

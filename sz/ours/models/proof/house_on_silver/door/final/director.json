@@ -1,72 +1,41 @@
 {
  "id": "house_on_silver",
  "stage": "final",
- "module_sha": "2986e464a60acbd0",
+ "module_sha": "8e57c117dadf48b7",
  "film_sha": "2599cd160bb75448",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The chimney passes through the roof and shows as a floating red block on the underside",
-   "where": "roof model in house_on_silver_mesh.js, seen at 10.41 s, 11.53 s, 13.22 s and in motion_pairs",
-   "fix": "End the chimney at the roof's upper plane, or give the underside a matching opening, so no chimney geometry shows through the underside face."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
-   "where": "10.41-13.22 s (flipped roof underside)",
-   "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "2986e464a60acbd0+2599cd160bb75448+final",
-  "sight": "6795",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "8e57c117dadf48b7+2599cd160bb75448+final",
+  "sight": "4297",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The front door swings outward about its left hinge, from shut at about 3 s to about 95 degrees open by 5 s, and it stays on its hinge and keeps its size. The roof flips up about its back edge between 7 s and 10.5 s as one rigid piece, and the whole house then lifts off the tray (11 to 13 s). Nothing slides, shrinks or vanishes.",
-   "2": "Yes, a real inside. In the open view I see a plank floor, a bed with a woven blanket, a wall shelf with three pots, an inner window, a black iron stove with a flue pipe, a chair, and a table with a brass pot. Through the open door at 5 to 6 s the room is visible at several depths.",
-   "3": "One fault. Seen from below on the flipped roof (10.41 s, 11.53 s, 13.22 s, and in motion_pairs), a red chimney block shows on the plain wood underside. It floats there with its own shading. The chimney base pokes through the roof, so a part passes through a solid face. The door gap, the window panes (glass, and the interior shows through them) and the open top once the roof is up are real open parts of the design and are fine. The black stove pipe ends in the air above the back wall once the roof is up. That is not a hole, but see the note.",
-   "4": "Yes. The doorway and the interior are lit and in focus in the 5 to 10 s frames, and the open house reads clearly at 10.41 s. The roof underside is large and dominates the top of the frame in 11.53 to 13.22 s, but the house stays readable.",
-   "5": "The roof flips about its back edge, the door swings about its hinge, and the house lifts straight up off the tray. These match what a model house with a lift-off roof and a hinged door would do. None slides or moves where it cannot. The 78 and 95 degree figures and the 0.07 m lift are assumed (A) and look reasonable.",
-   "6": "Same as answer 3. The chimney passes through the roof's underside and shows as a floating red block. I saw no other hole, torn wall, flat picture standing in for a part, or floating part. The house sits on the tray with a shadow during the lift.",
-   "7": "The salver shows as a plain brushed-metal tray with a rim, and the house sits on it. I do not have the side_by_side.jpg image, so I cannot compare ours with PACK. In the frames I did see, ours is well made: bevelled window frames with panes, tiled roof with overlapping tiles, a panelled door with a brass knob, and a furnished interior. Nothing is clearly worse."
+   "1": "Yes, all three parts work. The front door swings about its left hinge from about 3.1 s to 4.8 s, reaching about 95 degrees, and keeps its shape (t03.66, t04.22, the strip). The roof flips up about its hinge from about 6.5 s to 7.6 s and stands near-vertical by 11.5 s. The whole house then lifts off the tray (11.53 shows a shadow gap). Nothing slides, shrinks or vanishes.",
+   "2": "There is a real inside. A wood-plank floor. A black iron stove with a tall flue pipe in the back corner. A table with a brass pot and a wooden chair. A quilted bed on the left. A wall shelf with three pots under a window. A bedroom is visible through the open door (t04.22). Each item has its own shape at its own depth.",
+   "3": "No holes, torn faces or back-faces seen. The see-through windows show the interior and a pot, as on a real model house, so they are a real open design. The open gable tops at 11.53 are the intended cut-away with clean edges. The door at 3.66 meets the threshold step lightly but does not visibly clip it. Nothing passes through anything else.",
+   "4": "Yes. The door opening and the interior are lit and in focus from 4 s to 10 s, with a clear top-down view at 0.28 and 7.59. The doorway is dark at the first opening (t04.22) but the bedroom shows through it from 4.78 s on.",
+   "5": "Every pair matches the real type. The roof hinges up about its ridge line, the door hinges at its jamb, and the house lifts straight up off the tray. None of them slides, and none of them is a part that cannot move there.",
+   "6": "None found. The roof is a solid tiled slab with a wood underside, the walls are solid, the chimney and stove pipe are attached, and nothing floats except the house, which is lifted on purpose.",
+   "7": "side_by_side.jpg was not among the images provided, so I cannot compare against PACK. On the frames I did see, ours looks well made: bevelled tiles, window frames, a panelled door with a brass knob, and a furnished interior. It fits the 3D look of the train frame."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "10.41-13.22 s (flipped roof underside)",
-    "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
-    "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
+    "severity": "note",
+    "time": "3.66 s",
+    "what": "The door's bottom corner meets the threshold step as it swings. Clearance is tight but it does not read as clipping.",
+    "fix": "Optional: raise the door 1 mm or round the step."
    },
    {
     "severity": "note",
-    "time": "10.41-13.22 s",
-    "what": "The stove flue ends in the air above the back wall when the roof is up. It would normally run up to the roof or the chimney.",
-    "fix": "Optional: add a short flue collar or a matching opening in the roof underside to tie the stove to the chimney."
-   },
-   {
-    "severity": "note",
-    "time": "11.53-13.22 s",
-    "what": "The roof underside is a plain wood slab with no rafters or battens, and it fills a lot of the frame.",
-    "fix": "Optional: add simple rafters or battens. Not required by the facts."
+    "time": "11.53 s",
+    "what": "The roof stands as a single flipped panel, and its tile rows are shown edge-on as a thin line.",
+    "fix": "None needed. The facts do not source the roof's opening."
    }
   ],
-  "fixes": [
-   {
-    "what": "The chimney passes through the roof and shows as a floating red block on the underside",
-    "where": "roof model in house_on_silver_mesh.js, seen at 10.41 s, 11.53 s, 13.22 s and in motion_pairs",
-    "fix": "End the chimney at the roof's upper plane, or give the underside a matching opening, so no chimney geometry shows through the underside face."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
-    "where": "10.41-13.22 s (flipped roof underside)",
-    "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

@@ -1,4 +1,4 @@
 stagecheck: 1 figures, 3 objects, 72 frames at 10 fps ...
 places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
-FAIL hand-in-surface    0.6 s  hero R: the palm sinks into counter (its centre 30 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface) (0.60–0.70 s)
+FAIL hand-in-surface    0.7 s  hero R: the palm sinks into cushion face (its centre 16 cm under its surface, needs ≥ 1.5 cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface) (0.70–0.80 s)
 STAGECHECK: FAIL (hand-in-surface 1)

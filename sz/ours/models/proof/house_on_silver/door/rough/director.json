@@ -1,38 +1,44 @@
 {
  "id": "house_on_silver",
  "stage": "rough",
- "module_sha": "2986e464a60acbd0",
+ "module_sha": "8e57c117dadf48b7",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2986e464a60acbd0+2599cd160bb75448+rough",
-  "sight": "3301",
+  "film_sha": "8e57c117dadf48b7+2599cd160bb75448+rough",
+  "sight": "2936",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door swings about its left-hand hinge: about 20° ajar at 3.66 s, about 95° open at 5.34 s and 9.28 s. It does not slide, shrink or vanish. The roof flips up on a back hinge (7.03 s) and the whole small house lifts off the tray (11.53 s).",
-   "2": "Yes, a real inside at different depths. A bed or bench with a woven cover, a shelf with three jugs under a small window, a black stove with a pipe, a wooden chair, a table with a pot, a plank floor, and a door threshold. The door's open view also shows a bed and a floor beyond it.",
-   "3": "No fault. The open top after the roof flips is a real open part of the design (a lift-off roof), with clean wall tops and a lit interior. The doorway shows the dark interior with clean frame edges. The walls are solid, with no missing faces and nothing passing through them. The door stays within its frame as it moves.",
-   "4": "Yes. At 9.28 s and 11.53 s the interior is lit with sun patches and in focus. At 5.34 s the doorway shows the floor and table. At 7.03 s the view is mostly the roof underside with only the back wall visible, but 9.28 s and 11.53 s cover the inside.",
-   "5": "The motion pairs match a real lift-off-roof model house. The roof swings up on a back hinge, with its underside and the chimney moving with it. The front door is hinged and opens outward about 95°. The house lifts clear of the tray with its shadow beneath. None of them is wrong for the type.",
-   "6": "No holes, floating parts or flat pictures. The lifted house hovering about 7 cm above the tray is the intended lift (listed motion, shadow under it), not a fault. The red chimney block seen on the flipped roof's underside at 7.03 s reads as the chimney base, not a tear.",
-   "7": "side_by_side.jpg was not among the files given, so I could not compare it. On its own the model is well made: bevelled trim, overlapping tiles with shadows, panelled door with a brass knob, framed windows, and a furnished interior."
+   "1": "Yes. The front door (3.66-5.91 s) swings about its left-edge hinge from shut to about 95 deg. It stays a solid green panel with both knobs and a clean frame, and does not slide, shrink or vanish. The roof (about 5.9-7.0 s) flips up on a back hinge to about 78 deg and stays one solid tiled panel. At 11.65 s the whole house lifts off the tray and the door is open.",
+   "2": "Yes, a real inside, seen at 9.28 s and in the roof pair of motion_pairs. There is a wooden plank floor, a bed or couch with a woven cover, a wall shelf with three jars under a window, an iron stove with a pipe, and a wooden table with a pot and a chair. They sit at different depths and cast shadows. Through the open door (5.91 s) the inside is dark but shows its floor and a wall.",
+   "3": "No hole, tear or pass-through found. The see-through gaps are the open door, the removed-roof top, and the house lifted off the tray, with the tray showing under it. All have clean edges and match the design. The roof's underside is plain wood and solid. The gable ends and walls are solid.",
+   "4": "Yes. The door opening is lit and in focus at 3.66 s and 5.91 s. The interior is well lit and readable from the top view at 9.28 s. The through-door view at 5.91 s is dark, but that is natural for a doorway and not a fault.",
+   "5": "All three read right for a hinged model house. The roof lifts like a lid and the door swings on its hinge. The small house lifts 7 cm clear off the tray (pair 1, 11.65 s). It floats there with a shadow on the tray, which is intended for the lift. None of the parts slides or does something it could not do.",
+   "6": "No hole, back of a face, flat stand-in, floating part or clipping found. The roof, door, gables and chimney pipe are all solid. The house is lifted on purpose in the last pair and casts a shadow.",
+   "7": "side_by_side.jpg was not in the files given, so I could not compare. The shapes, the staggered tiles with shading, the trimmed windows with panes, the panelled door with a brass knob, and the furnished inside are well made and match the look_pack's soft, warm style. I found nothing clearly worse."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "7.03 s",
-    "what": "The chimney base shows as a small red block on the flat roof underside. It reads as a small stub.",
-    "fix": "Optional: sink it or give it a flue opening."
+    "what": "The opened roof is a plain brown wood underside with no rafters or ridge detail, and the ridge cap and chimney do not move with it. This is polish only, and nothing in the facts asks for it.",
+    "fix": "Optional: add rafters under the roof."
+   },
+   {
+    "severity": "note",
+    "time": "9.28 s",
+    "what": "A dark strip shows between the back wall top and the roof underside. It reads as shadow, not a gap.",
+    "fix": "None."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "side_by_side.jpg was not provided, so question 7 is unanswered.",
-    "fix": "Supply it if the comparison is needed."
+    "what": "No hand appears, as expected for a door-open test, and the packet lists no grips.",
+    "fix": "None."
    }
   ],
   "fixes": []

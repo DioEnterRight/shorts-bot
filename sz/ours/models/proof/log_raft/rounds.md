@@ -1,0 +1,25 @@
+# log_raft: rounds
+
+## The type
+A flat raft of nine round logs with their bark on, sawn to uneven lengths, lashed with rope to three cross poles, a punting pole lying on it; one edge log is left loose and can be drawn out. The plain raft a traveller or a castaway
+ties together.
+
+## Sources (read 2026-12-26)
+- D. C. Beard, The American Boy's Handy Book, chapter 12, the Crusoe raft: https://en.wikisource.org/wiki/The_American_Boy%27s_Handy_Book/Chapter_12 (opened): tolerably straight logs, none over a foot thick or sixteen feet long,
+  held by cross strips laid over them; long pole sweeps. Its joints are pegged; ours are lashed.
+- No measured original of this raft was found: the size is that of the old model (made/raft_logs, 2.6 x 1.8 m). [A]
+
+## Target (set before the build)
+- [A] 2.60 long, 1.80 broad; logs 18 to 22 cm thick; height with the cross poles and the punting pole 0.355.
+- target_m = [2.600, 0.355, 1.800]
+
+## [A] assumed
+All sizes within the above, the number of logs and cross poles, the lashings' winding, the bark, the loose log's run of 0.9 m.
+
+## Keywords this model needs, and where
+- procedural modeling: sz/ours/blender/log_raft.py.
+- normal mapping (bark): a bark relief picture on every log. ropes, loose log: the same file.
+- water interaction: not built (a film lays its own water).
+- PBR materials, weathering: lib/aged.js. ambient occlusion: baked per vertex.
+
+## Rounds

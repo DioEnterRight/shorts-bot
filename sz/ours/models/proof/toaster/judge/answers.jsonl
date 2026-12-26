@@ -7,3 +7,6 @@
 {"key": "c2133b8d9d168e2c4168", "verdict": "pass", "fixes": []}
 {"key": "c2133b8d9d168e2c4168", "verdict": "pass", "fixes": []}
 {"key": "c2133b8d9d168e2c4168", "verdict": "pass", "fixes": []}
+{"key": "f55503b7c7a5696e87c7", "verdict": "fix", "fixes": [{"kind": "hands:unanswered", "what": "grip counter-g00: the judge did not say whether this hand holds the prop like a person", "where": "2.1 s lever (grip, hero R)", "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"}, {"kind": "hands:unanswered", "what": "grip counter-g01: the judge did not say whether this hand holds the prop like a person", "where": "5.0 s lever (grip, hero R)", "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"}]}
+{"key": "c8aa60e095b972af7007", "verdict": "fix", "fixes": [{"kind": "hands:unanswered", "what": "grip counter-g00: the judge did not say whether this hand holds the prop like a person", "where": "2.1 s lever (grip, hero R)", "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"}, {"kind": "hands:unanswered", "what": "grip counter-g01: the judge did not say whether this hand holds the prop like a person", "where": "5.0 s lever (grip, hero R)", "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"}]}
+{"key": "273b3c79c433a98c321a", "verdict": "pass", "fixes": []}

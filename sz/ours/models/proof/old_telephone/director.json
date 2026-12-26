@@ -1,0 +1,85 @@
+{
+ "id": "old_telephone",
+ "module_sha": "0f03645b9554ad42",
+ "hands_sha": "35a2e180637b348a",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Handset orientation is reversed: the handle arches up and the caps face down",
+   "where": "sz/ours/lib/en/props/old_telephone_mesh.js (handset mesh and its rest pose on the cradle)",
+   "fix": "Flip the handset so the caps point up and the handle lies low between the horns. Re-seat it on the cradle and re-shoot the t0 and t2 stills and the grip crops."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
+   "where": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
+   "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+  }
+ ],
+ "answer": {
+  "film_sha": "0f03645b9554ad42+35a2e180637b348a",
+  "sight": "4636",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly right. It is a black bakelite desk telephone with a tapered body, a rotary dial with 10 holes, a finger stop and a 24 1987 centre card, and a push-button pair and horn cradle on top. The 1987 card is inside the 1938-1995 range. The dial order is correct and the t1 close-up shows the wheel mid-pull. One feature reads as wrong: the handset sits upside down. Its handle arches up over the horns and the ear and mouth caps hang below it with their rims and faces pointing down (t0, t2, grip crops). On a real GPO-style set the handle rests low in the cradle and the caps point up. The handset also rests on top of the horn tips instead of lying between them.",
+   "2": "No holes or torn faces. The open underside in t3 is a real, deliberate design: shell tilted up, tray with two gongs, coil and coloured wires, clean edges, background visible through it. Notes: the base tray in t3 has a veined marble-like texture, which is odd for a pressed-metal plate. The handset in t2 hovers about a hand's height above the horns with only the cord attached. That reads as a lift pose, not a fault.",
+   "3": "Plausible. It is drawn 0.33 x 0.16 x 0.23 m against the sourced 15 x 16 x 23 cm bell set, and the handset overhang is generous but within the 1.3-1.5x hero allowance. In the grip crops it sits right beside the figure's hand.",
+   "4": "Yes. The look is clean PBR with bevelled edges and a chrome dial ring that catch the light. The shapes read well and there are no raw primitives. It matches the film_02 look; the warm wood and green wall are in the same family. In the grip crops the phone renders grey rather than black, which comes from the film's lighting and is fine.",
+   "5": "Ours is at least as well made as the PACK coffee pot. Nothing is clearly worse. Notes only: the finger stop rod runs past the dial ring into the body (t1), and the cord is a stiff straight line in the grip crops."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
+    "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
+    "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+   },
+   {
+    "severity": "note",
+    "time": "3.00",
+    "what": "The base tray has marble-like veining and cracks. This is not sourced and is not typical of a pressed-metal plate.",
+    "fix": "Optional: use a plain satin metal or painted plate."
+   },
+   {
+    "severity": "note",
+    "time": "1.00",
+    "what": "The finger stop is a long rod that crosses the dial ring and ends over the body.",
+    "fix": "Optional: shorten it to a small hook at the rim."
+   },
+   {
+    "severity": "note",
+    "time": "2.00",
+    "what": "The handset hovers above the cradle with the cord hanging from the earpiece. This is fine if it is a lift pose.",
+    "fix": "None. Check it only if the handset is meant to be at rest here."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Handset orientation is reversed: the handle arches up and the caps face down",
+    "where": "sz/ours/lib/en/props/old_telephone_mesh.js (handset mesh and its rest pose on the cradle)",
+    "fix": "Flip the handset so the caps point up and the handle lies low between the horns. Re-seat it on the cradle and re-shoot the t0 and t2 stills and the grip crops."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
+    "where": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
+    "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

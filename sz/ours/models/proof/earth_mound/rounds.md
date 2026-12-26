@@ -20,3 +20,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. No p
 - PBR materials, weathering: lib/aged.js. ambient occlusion: baked per vertex.
 
 ## Rounds
+
+## r1
+- defects: size 6.7 % over (grass and clods stand out past the heap); the turves are flat green boxes; the stones chalk white; the soil too orange. The heap, its humps and clods read as dug earth; open and walk pass.

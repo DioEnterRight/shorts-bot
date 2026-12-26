@@ -6,22 +6,46 @@
  "judge": "claude",
  "fixes": [
   {
-   "kind": "model-rule:hands",
-   "what": "fixture modes that pass stagecheck with grip crops: []",
-   "where": "proof/ship_cannon",
-   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
-  },
-  {
    "kind": "judge",
    "what": "Hands proof missing (machine model-rule:hands)",
    "where": "proof/ship_cannon",
    "fix": "Produce grip crops for the fixture modes, have each pass stagecheck, and resubmit for judging."
   },
   {
+   "kind": "judge",
+   "what": "The hands proof has no grip crops, so the 'hands' row fails.",
+   "where": "proof/ship_cannon",
+   "fix": "Generate the grip fixtures (hand on the cascabel, handspike or ring bolt, and the trucks). Each grip must be ok, then pass the 'hands' row."
+  },
+  {
+   "kind": "judge",
+   "what": "The hands row has no grip crops",
+   "where": "proof/ship_cannon (fixture modes, MODELS.md hands row)",
+   "fix": "Add hand grips on the gun and re-run the proof until every grip crop answers ok."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "No grip crops were produced (grips: []). The machine's 'hands' row fails, so no hand contact with the gun could be judged. I cannot pass what I could not see.",
+   "where": "proof",
+   "fix": "Make the hands fixture produce grip crops: stage a hand on the breech rope or cascabel, and on the carriage cheek, from the hand_kit. Then re-run so each grip crop can be judged."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The machine row 'hands' fails: the fixture modes have no grip crops (grips: []). I could not see any hand on this gun, so no grip can be judged ok. The rule is that a step with nothing seen is not a pass.",
+   "where": "proof",
+   "fix": "Make the fixture produce grip crops: a hand on the cascabel or breech, on a carriage handspike or a ring bolt, and on the trucks. Then pass the 'hands' row in sz/ours/models/MODELS.md. Each grip must be ok."
+  },
+  {
    "kind": "judge:blocking",
    "what": "The machine verdict is fix: model-rule:hands. The proof has no grip crops (grips: []), so no hand fixture passes stagecheck and hands cannot be judged on this model.",
    "where": "proof",
    "fix": "Add the hand fixture modes (hand_kit.js) with grip crops for the gun and carriage, make the 'hands' row in MODELS.md pass, and re-run the proof."
+  },
+  {
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/ship_cannon",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
   }
  ],
  "answer": {
@@ -30,44 +54,44 @@
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "It reads as a 17th-century iron ship's gun on a wooden truck carriage with four solid trucks, a stepped bracket cheek, a quoin under the breech, trunnion caps, a cascabel, a breeching rope and reinforce rings. Nothing I can see belongs to another type, era or region. There is no field-carriage spoked wheel, no modern sight and no screw elevation. I cannot check the 6-pounder bore or the broad arrow from these stills. The broad arrow is not visible on any angle, so it is a note at most. The gun is not hand-held, so no grip applies.",
-   "2": "I see no floating part, no hole and no missing face. Barrel, trunnions, bracket sides, axles and trucks all sit on each other. The gap under the carriage between the trucks is a real open part of the design: the ground shows through it and the edges are clean. One oddity: the breeching rope runs from the cascabel to the side ring and then drops to a coiled loop lying on the ground (t1, t2). It looks like a loose rope end rather than rope belayed to a ring bolt. That is a note, not a fault. t2 is cropped, so the rear and far side are not fully checked.",
-   "3": "The size is plausible. It is drawn 0.72 x 0.78 x 2.29 m, with an 84 in (2.13 m) barrel and a low truck carriage, which is right for a 6-pounder. No figure stands beside it, so I cannot judge scale against a person. It is not a held prop.",
-   "4": "Yes, mostly. The barrel has a rusted PBR metal finish, the wood has grain, and the rings, bands and trucks have bevels that catch the light. The shapes read at phone size. It is more realistic and less stylised than the pack frames, but it fits the house world. It is not a stack of raw primitives.",
-   "5": "Ours is as well made as the PACK models, and the shapes, bevels and materials hold up. Nothing is clearly worse. The carriage cheeks are flat slabs with little profile detail, and there is no inside view. Both are polish notes only."
+   "1": "Yes, it reads as a 6-pounder iron muzzle-loader on a wooden four-truck sea carriage. It has a cascabel, a muzzle swell, reinforce rings, trunnions in capsquares, stepped bracket cheeks, a quoin at the breech and a breeching rope on ring bolts. I see no feature of another type or era: no steam, no field-carriage spoked wheels, no modern parts. The broad arrow is not readable at this size, which is a note only, since the facts name it.",
+   "2": "I see no floating part, hole or seam. The cheek and axletree undersides are dark and shadowed, and nothing is torn or missing. The only gap is the open space under the carriage between the trucks, which is a real open part of the design and has clean edges. The rope end lies as a loose coil on the ground at 0-1 s. The rope is [A], so this is a note: a real breeching is fastened to the ship's side ring bolts and does not dangle onto the deck.",
+   "3": "The size is right. It is drawn 0.72 x 0.78 x 2.29 m, which fits an 84 in barrel plus the cascabel. The carriage and trucks are in proportion to the barrel. No figure stands beside it, and it is not a held prop.",
+   "4": "Yes. It has PBR iron with rust variation, wood grain, bevelled cheek edges that catch light, iron-banded trucks with hub caps, and ring bolts. It reads as a finished model, not a stack of primitives. It is slightly more realistic and darker than the stylised look_pack, but it still fits the house world.",
+   "5": "Ours is not worse than the pack models in shapes, bevels or materials. Nothing is clearly worse. Ours is less stylised and less saturated than the pack's warm, painterly style, which is taste only."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
     "time": "proof",
-    "what": "The machine verdict is fix: model-rule:hands. The proof has no grip crops (grips: []), so no hand fixture passes stagecheck and hands cannot be judged on this model.",
-    "fix": "Add the hand fixture modes (hand_kit.js) with grip crops for the gun and carriage, make the 'hands' row in MODELS.md pass, and re-run the proof."
+    "what": "The machine row 'hands' fails: the fixture modes have no grip crops (grips: []). I could not see any hand on this gun, so no grip can be judged ok. The rule is that a step with nothing seen is not a pass.",
+    "fix": "Make the fixture produce grip crops: a hand on the cascabel or breech, on a carriage handspike or a ring bolt, and on the trucks. Then pass the 'hands' row in sz/ours/models/MODELS.md. Each grip must be ok."
    },
    {
     "severity": "note",
-    "time": "t1.00-t2.00",
-    "what": "The breeching rope end lies in a loose coil on the ground and looks unattached.",
-    "fix": "Optionally belay it to a side ring bolt, or shorten it so it hangs clear."
+    "time": "0-1 s",
+    "what": "The breeching rope's free end lies in a coil on the ground, beside the carriage.",
+    "fix": "Optional: loop the rope through both side ring bolts or end it at a bulkhead eye."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The broad arrow marking from McBride is not visible on any angle.",
-    "fix": "Optionally engrave it on the reinforce."
+    "time": "0-3 s",
+    "what": "The broad arrow marking on the barrel is not visible at this size.",
+    "fix": "Optional: make it a bit larger or put it on the reinforce."
    }
   ],
   "fixes": [
    {
-    "what": "Hands proof missing (machine model-rule:hands)",
+    "what": "The hands proof has no grip crops, so the 'hands' row fails.",
     "where": "proof/ship_cannon",
-    "fix": "Produce grip crops for the fixture modes, have each pass stagecheck, and resubmit for judging."
+    "fix": "Generate the grip fixtures (hand on the cascabel, handspike or ring bolt, and the trucks). Each grip must be ok, then pass the 'hands' row."
    },
    {
     "kind": "judge:blocking",
-    "what": "The machine verdict is fix: model-rule:hands. The proof has no grip crops (grips: []), so no hand fixture passes stagecheck and hands cannot be judged on this model.",
+    "what": "The machine row 'hands' fails: the fixture modes have no grip crops (grips: []). I could not see any hand on this gun, so no grip can be judged ok. The rule is that a step with nothing seen is not a pass.",
     "where": "proof",
-    "fix": "Add the hand fixture modes (hand_kit.js) with grip crops for the gun and carriage, make the 'hands' row in MODELS.md pass, and re-run the proof."
+    "fix": "Make the fixture produce grip crops: a hand on the cascabel or breech, on a carriage handspike or a ring bolt, and on the trucks. Then pass the 'hands' row in sz/ours/models/MODELS.md. Each grip must be ok."
    }
   ]
  },

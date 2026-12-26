@@ -1,44 +1,44 @@
 {
  "id": "stone_disc",
  "stage": "rough",
- "module_sha": "aba133bc020ccfd0",
+ "module_sha": "6928ee5dca106cf0",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "aba133bc020ccfd0+5363e5cede8af401+rough",
-  "sight": "5165",
+  "film_sha": "6928ee5dca106cf0+5363e5cede8af401+rough",
+  "sight": "9157",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "There is no door or hinge on this model. The only moving part is the loose carrying pole, and it slides out along the bore axis. It leaves the hole (t00.29, pole in the hole; t03.79, half out) and ends laid on the grass (t06.71, t13.71). It does not shrink or vanish, and sliding is correct for a loose pole. The motion_pairs sheet shows it at rest in the hole and then on the ground.",
-   "2": "The hole is a real bore through a thick stone. In t03.79 and t13.71 its wall shows the stone texture, with grass and sky visible through it. The pole, a bamboo-like cylinder with a dark hollow end, runs through it at rest. Around the hole the face is stepped in concentric rings, and small wedge rocks sit at the foot. It is not an empty shell or a flat picture.",
-   "3": "No faulty hole. The only see-through gap is the central bore, which is the real open part of a Rai stone. The background shows through it and its edges are clean. I saw no missing face, torn wall or back-face. The pole does not pierce the stone wall as it moves. The wedge rocks touch the rim cleanly, with no gap or clipping that reads as an error.",
-   "4": "Yes. The hole and the pole are in focus and lit in t00.29, t03.79 and t13.71. t06.71 is a darker, dusk-lit frame, but the hole and the stone still read. The bore interior is a little dark at t06.71 and t10.21, which is a lighting note only.",
-   "5": "The pole is the only moving part, and in the pairs sheet it goes from in-the-hole to laid on the ground. A loose pole drawn out of a Rai stone is correct. It has no hinge, so nothing wrong there. Its travel is about 1.8 m, which matches its length. It is sourced as A (assumed), and nothing in it reads wrong.",
-   "6": "No hole in a solid face, no back-face and no flat card standing in for a part. The stone stands upright on its wedge rocks. The pole lies on the ground at the end of the move and does not float or pass through the stone.",
-   "7": "I could not check this. side_by_side.jpg was not among the files supplied, so I could not compare it with the PACK model. On its own the stone is well made. The rim is irregular, the surface carries speckle and moss mottling, the rings are carved with soft shadow, and the bore has depth."
+   "1": "There is no door or hinge, only a carrying pole. Between 2.62 s and 5.05 s it slides out of the hole along its own axis and lies on the grass. It stays a solid tube with a visible open end, and it does not shrink or vanish. Sliding is the right motion for a pole, and the motion pair shows it at rest in the hole and then on the ground.",
+   "2": "The hole is a real bore through the 20 cm lip. In t02.62 and t10.21 you see a rounded inner wall, a raised lip ring around the opening, and grass through the far side. The pole's hollow end, with a dark bore and a gold rim, is visible at 2.62 s. It is not a black hole or a flat picture.",
+   "3": "I found no hole in a solid face, no back-face and no clipping. The only see-through gap is the central hole, which is the design of a Rai stone: grass shows through, the edges are clean, and the lip is modelled. The pole enters and leaves the bore without passing through the stone. The small chock rocks under the rim sit on the grass.",
+   "4": "Yes. The hole and the pole are lit and in focus in t02.62, t05.54 and t10.21. The two frames at 0.29 s and 12.54 s are dusk-tinted and dark, but the hole is still readable in them. I treat that as a demo lighting variation.",
+   "5": "The only part is the carrying pole, assumed [A] to be drawn out of the hole and laid down. The motion_pairs sheet shows it at rest inside the hole and then lying on the ground, which is plausible for a carried stone-money disc. Nothing slides that should hinge, and nothing that cannot move has been moved.",
+   "6": "I found no hole, back-face, floating part or pass-through. The stone is propped on small rocks. At 12.54 s it leans edge-on and the rocks keep it up. The rim has an irregular chipped edge, as Rai stones do, and it reads as intended. The see-through central hole is a real open part of the design.",
+   "7": "Ours is not clearly worse than PACK. It has a lumpy hand-shaped rim, concentric tool-mark rings, speckled chipped stone, a modelled lip, a bamboo-like jointed pole and a ground shadow. It is a plain stone rather than a stylized set piece, so it is less crisp than the PACK doors. That is taste, not a fault."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "all",
-    "what": "The concentric stepped rings on the face are marked [A] (assumed) in the facts. Real Rai stones are often plain or flat, but the facts only call the stone thicker at the hole, which the steps support.",
-    "fix": "None required. Keep it, or flatten the rings if the sources are later found to say plain."
+    "time": "0.29 s, 12.54 s",
+    "what": "The two frames are dusk-tinted and dark, which makes the stone near-monochrome blue.",
+    "fix": "None needed for the model. Keep the final film's light matched to the look frame."
    },
    {
     "severity": "note",
-    "time": "06.71-10.21",
-    "what": "The dusk-lit frames make the stone and the bore interior dark and low in contrast next to the bright look-pack frames.",
-    "fix": "Optional: lift the fill light in the demo for the dusk frames."
-   },
-   {
-    "severity": "note",
-    "time": "06.71, 13.71",
-    "what": "The wedge rocks sit at different sizes and sides. One large rock at lower left merges with the disc rim.",
+    "time": "side_by_side",
+    "what": "The finish is plainer than the PACK pieces. The stone is rougher and less stylized, and the pole's joints are subtle.",
     "fix": "Optional polish only."
+   },
+   {
+    "severity": "note",
+    "time": "facts",
+    "what": "The lean, the lip width, the tool marks and the pole are [A], assumed rather than sourced.",
+    "fix": "None."
    }
   ],
   "fixes": []
@@ -68,6 +68,7 @@
   "t11.96.jpg",
   "t12.54.jpg",
   "t13.12.jpg",
-  "t13.71.jpg"
+  "t13.71.jpg",
+  "side_by_side.jpg"
  ]
 }

@@ -1,0 +1,76 @@
+{
+ "id": "stone_cross",
+ "module_sha": "d8c11e267ec7403f",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Medallion lifts off the face and shows a curl and a gap",
+   "where": "quatrefoil on the front face (stone_cross_mesh.js)",
+   "fix": "Make it flush and solid, or carve it as a recess with clean edges."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The quatrefoil medallion's top edge curls out from the stone as a thin detached sliver, with a dark gap along its lower-left edge. It reads as a peeling plate that floats off the face.",
+   "where": "t1.00 (also t0.00 lower-left)",
+   "fix": "Seat the medallion flush on the face or make it a true carved recess. Give it a solid thickness, with no curled or gapped rim and no open seam."
+  }
+ ],
+ "answer": {
+  "film_sha": "d8c11e267ec7403f",
+  "sight": "8200",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly yes. It is a weathered sandstone Latin cross, 0.99 x 0.50 m, with R.I.P. at the top, an earth collar and a mossy top edge, and nothing in it is modern or from another region. Two things are not in the facts. The quatrefoil medallion with a raised cross reads as an applied ornament, where the facts say only 'R.I.P. over a recess'. The small cross inside it is a pale grey, almost metallic, which looks wrong on sandstone. Both are notes.",
+   "2": "One fault. In t1.00 the top of the quatrefoil medallion curls out past the stone face as a thin separate sliver, so it reads as a peeling plate rather than carved stone. In t0.00 and the side_by_side close-up the lower-left edge of the medallion shows a dark gap against the face. The arm ends are open to the grass behind, which is correct for a cross, with clean edges. In t2.00 the earth collar has two small dark round holes (about 315,712 and 380,683) that read as pits. That is a note. The small chip at the left arm's lower edge in t0.00 is fine as weathering.",
+   "3": "Yes. The stone is drawn 0.991 x 0.502 x 0.127 m, which matches the listing exactly, and its proportions are right against the grass and trees.",
+   "4": "Yes. The look is clean PBR with bevelled edges that catch the light, speckled weathering, moss on the top faces and soft grass. It sits in the look_pack world.",
+   "5": "Not clearly worse. The bevels, material and shape read as well made. The main cross is a plain slab with only a chamfer, so it is a little simpler than the pack's stonework. The medallion edge is the weak spot: the dark gap and the curl give a thin, unfinished look."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t1.00 (also t0.00 lower-left)",
+    "what": "The quatrefoil medallion's top edge curls out from the stone as a thin detached sliver, with a dark gap along its lower-left edge. It reads as a peeling plate that floats off the face.",
+    "fix": "Seat the medallion flush on the face or make it a true carved recess. Give it a solid thickness, with no curled or gapped rim and no open seam."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t1.00",
+    "what": "The cross inside the medallion looks like grey metal. The facts source only 'R.I.P. over a recess', so this detail is unsourced.",
+    "fix": "Optional: render it as the same sandstone, or as a carved recess."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "Two small dark holes in the earth collar read as pits.",
+    "fix": "Optional: fill them or turn them into pebbles."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Medallion lifts off the face and shows a curl and a gap",
+    "where": "quatrefoil on the front face (stone_cross_mesh.js)",
+    "fix": "Make it flush and solid, or carve it as a recess with clean edges."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The quatrefoil medallion's top edge curls out from the stone as a thin detached sliver, with a dark gap along its lower-left edge. It reads as a peeling plate that floats off the face.",
+    "where": "t1.00 (also t0.00 lower-left)",
+    "fix": "Seat the medallion flush on the face or make it a true carved recess. Give it a solid thickness, with no curled or gapped rim and no open seam."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

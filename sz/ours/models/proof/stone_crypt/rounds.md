@@ -23,3 +23,7 @@ bier, lantern. No name is carved; a year stone only.
 - volumetrics: the lantern's warm light; no fog is built.
 
 ## Rounds
+
+## r1
+- defects: the stone's picture one blotched yellow everywhere, the blocks' rock faces too flat to see; the string course runs through the arch head; the medallion an empty hoop; the door flat black; the slates a checkerboard; opencheck:
+  the door's top met the lintel, and 34 % (35 wanted) of the rays through the doorway counted as inside parts (the walls' own names were missing from the list).

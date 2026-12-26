@@ -1,0 +1,156 @@
+{
+ "id": "mailbox_red",
+ "module_sha": "a74212c7e3ed6922",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "letter lid",
+   "part": "letter lid",
+   "kind": "hinge",
+   "motion": "pulled down by its bar",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "USPS Historian: a lid near the top that pulls down; travel A"
+  },
+  {
+   "name": "collection door",
+   "part": "collection door",
+   "kind": "hinge",
+   "motion": "swung open on its left side with the carrier's key",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A (a collection door with an inside lock: USPS Historian)"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "2 openings: letter lid, collection door"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'letter lid' is a group of its own"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.1 cm from the part's edge (1.8 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 66\u00b0 (60 at least)"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pulled down by its bar: moves 66.0\u00b0, the real part 66.0\u00b0 (source USPS Historian: a lid near the top that pulls down; travel A)"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 67 % of the rays land on 3 inside parts (side plate L, back plate, side plate R), 4 depths"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "letter lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "741 points move clear of every fixed part"
+  },
+  {
+   "opening": "collection door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'collection door' is a group of its own"
+  },
+  {
+   "opening": "collection door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.4 cm from the part's edge (4.7 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "collection door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 110\u00b0 (90 at least)"
+  },
+  {
+   "opening": "collection door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung open on its left side with the carrier's key: moves 110.0\u00b0, the real part 110.0\u00b0 (source A (a collection door with an inside lock: USPS Historian))"
+  },
+  {
+   "opening": "collection door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "collection door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 5 inside parts (chute floor, back plate, letters 3, letters 2, letters 1), 3 depths"
+  },
+  {
+   "opening": "collection door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "collection door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1541 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one small box on a post: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 1 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

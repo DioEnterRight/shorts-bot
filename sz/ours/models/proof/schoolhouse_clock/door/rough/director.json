@@ -1,0 +1,36 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "rough",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "e6b952e425efd02e",
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:evidence",
+   "what": "the evidence is for None/None, now ae02bf2838ec13bb/e6b952e425efd02e",
+   "where": "proof/schoolhouse_clock/door/rough",
+   "fix": "model_lib.py door schoolhouse_clock rough"
+  },
+  {
+   "kind": "door:opencheck",
+   "what": "opencheck did not pass",
+   "where": "proof/schoolhouse_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:stagecheck",
+   "what": "stagecheck did not pass",
+   "where": "proof/schoolhouse_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:walkcheck",
+   "what": "walkcheck did not pass",
+   "where": "proof/schoolhouse_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  }
+ ],
+ "answer": null,
+ "files": []
+}

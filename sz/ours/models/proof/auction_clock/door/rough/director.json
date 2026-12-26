@@ -1,0 +1,36 @@
+{
+ "id": "auction_clock",
+ "stage": "rough",
+ "module_sha": "f6501d1670b26d14",
+ "film_sha": "be788d0f49e4462f",
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:evidence",
+   "what": "the evidence is for None/None, now f6501d1670b26d14/be788d0f49e4462f",
+   "where": "proof/auction_clock/door/rough",
+   "fix": "model_lib.py door auction_clock rough"
+  },
+  {
+   "kind": "door:opencheck",
+   "what": "opencheck did not pass",
+   "where": "proof/auction_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:stagecheck",
+   "what": "stagecheck did not pass",
+   "where": "proof/auction_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:walkcheck",
+   "what": "walkcheck did not pass",
+   "where": "proof/auction_clock/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  }
+ ],
+ "answer": null,
+ "files": []
+}

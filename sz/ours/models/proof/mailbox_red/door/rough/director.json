@@ -2,13 +2,13 @@
  "id": "mailbox_red",
  "stage": "rough",
  "module_sha": "a74212c7e3ed6922",
- "film_sha": "ad104adc4f6f90fe",
+ "film_sha": "63e0e90d51fe54ce",
  "verdict": "fix",
  "judge": "machine",
  "fixes": [
   {
    "kind": "door:evidence",
-   "what": "the evidence is for None/None, now a74212c7e3ed6922/ad104adc4f6f90fe",
+   "what": "the evidence is for None/None, now a74212c7e3ed6922/63e0e90d51fe54ce",
    "where": "proof/mailbox_red/door/rough",
    "fix": "model_lib.py door mailbox_red rough"
   },

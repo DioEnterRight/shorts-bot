@@ -1,6 +1,6 @@
 {
  "id": "house_on_silver",
- "module_sha": "2986e464a60acbd0",
+ "module_sha": "8e57c117dadf48b7",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -79,7 +79,7 @@
    "opening": "small house",
    "rule": "no clip",
    "ok": true,
-   "detail": "2501 points move clear of every fixed part"
+   "detail": "2565 points move clear of every fixed part"
   },
   {
    "opening": "roof",
@@ -109,7 +109,7 @@
    "opening": "roof",
    "rule": "no clip",
    "ok": true,
-   "detail": "646 points move clear of every fixed part"
+   "detail": "710 points move clear of every fixed part"
   },
   {
    "opening": "front door",

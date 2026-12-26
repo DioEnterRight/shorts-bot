@@ -1,44 +1,44 @@
 {
  "id": "stone_disc",
  "stage": "mid",
- "module_sha": "aba133bc020ccfd0",
+ "module_sha": "6928ee5dca106cf0",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "aba133bc020ccfd0+5363e5cede8af401+mid",
-  "sight": "5708",
+  "film_sha": "6928ee5dca106cf0+5363e5cede8af401+mid",
+  "sight": "1779",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "There is no hinged part. The only moving part is the carrying pole, and it moves correctly. It is in the hole at 0-3 s, is drawn through and out of it at about 3-5 s, and lies on the grass from 5.5 s. It keeps its length and thickness the whole way, so it does not shrink, vanish or slide through a wall. At 3.0-3.5 s it passes through the hole and does not clip the stone face. The motion_pairs sheet shows it at rest in the hole (left) and at the end of its travel on the ground (right).",
-   "2": "The stone has a real through-hole. Grass and sky show through it from the front. At 5.5 s and 13.5 s its inner wall is a lit, curved, textured bore. At 9-11 s the beige bore wall is visible from the dark back. Inside the hole at 0-3 s you see the pole and its shadow, and grass behind. The stone is not hollow, and it should not be: a Rai stone is a solid disc with a hole.",
-   "3": "I found no holes, tears or missing faces in the stone's body. The only see-through gap is the central hole, which is the real design. Its edges are clean and the background shows through it. The thin rim at 7.5-8.0 s is closed, and the back face (9-12 s) is solid. No part passes through another. The wedge stones at the foot touch the ground and the disc.",
-   "4": "Yes. The hole and the pole are lit and in focus at 0.3 s, 5.5 s and 13.7 s. At 9-12 s the back face is shadowed to dark blue, but the hole's inner wall is still readable. The pole is dark at 0-2 s because it is backlit and in shadow, and it turns golden once it leaves the shadow. That is a lighting effect and not a model change.",
-   "5": "The pole is the only moving part. The motion pair shows it at rest through the hole and then lying on the ground. A carrying pole that is drawn out and dropped is right for a Rai stone. Nothing there is wrong for the real type.",
-   "6": "None. I see no hole, flat stand-in picture, floating part or part clipping another. The pole's end at 5.5 s lies on the grass. The wedge stones rest on the ground.",
-   "7": "side_by_side.jpg was not among the files I was given, so I could not compare. By eye, ours is well made in the look-pack world: the stone has bumpy rims, speckled grain, moss tint and soft shading, the pole has bamboo-like segments, and the wedge stones have shape. I found nothing clearly worse."
+   "1": "There is no hinged part. The only moving part is the carrying pole, which slides out of the hole and ends up on the grass between about 4.5 s and 5.5 s (strip frames t4.50, t5.00, t5.50). That is right for a pole that is simply withdrawn. It stays whole and keeps its size, and it does not vanish. The disc stays put.",
+   "2": "A stone disc has no real inside, and a Rai stone is solid. The hole is a clean through-bore with a raised lip around it. Through it I see grass and background at t0 to t3, and the lit inner wall of the bore at t10 to t13.5. The pole passes through the bore at t0 to t5 and sits in it without clipping the rim.",
+   "3": "I see no hole, torn face or part passing through another. The only see-through gap is the central bore. It shows the background, has clean edges and a lip, and matches the sources (hole about a sixth of the diameter, with a central lip). Rocks at the foot are propped against the disc without clipping it. The back face at t9 to t12 is dark blue but fully closed, and the bore is visible from behind.",
+   "4": "Yes. The bore and the pole are in focus and lit in the 0.29 s and 5.54 s stills. The pole is dark at t0 to t2, where the disc shades it, and turns gold from about t2.5 once it is out of the shadow. The back view at t9 to t12 is in shade but still readable.",
+   "5": "The only pair is the carrying pole, at rest in the hole (left) and laid on the grass (right). Both cells are correct for the real type, since a pole is drawn out of a Rai stone's hole and laid down. The sheet is an assumed motion (A), and nothing is wrong with it.",
+   "6": "No hole, floating part or flat stand-in. The disc has real thickness, which shows at t7 to t8 when it is edge-on, and it has irregular chipped edges. The pole is a solid tube with an open end and rings. The two small rocks at its base are touching the ground and the disc.",
+   "7": "Ours is as well made as the pack models and in the same stylised, warm look. The stone has speckled mottled texture, an uneven edge and a lipped bore, and the pole has bamboo-like rings. Nothing is clearly worse. The side-by-side frame shows concentric ripple rings that the strip frames do not, and that looks more like a millstone. I mean only that as a note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0-14 s",
-    "what": "The concentric terrace rings on the face are not in the sources ([A] covers only lean, steps and pole). Real Rai stones are mostly plain discs.",
-    "fix": "Optional: soften the rings if the builder wants a plainer stone. Not required."
+    "time": "0-2 s",
+    "what": "The pole looks nearly black while it sits in the disc's shadow, then turns gold at about 2.5 s.",
+    "fix": "None needed. The shadow is correct, but a slightly lighter ambient on the pole would help it read."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The concentric ring relief on the face shows in the side_by_side render but not in the strip stills. It reads a little like a millstone, and the sources say cross-hatched or chipped.",
+    "fix": "Optional: keep the rings subtle, or use the cross-hatch or chip texture from the sources."
    },
    {
     "severity": "note",
     "time": "9-12 s",
-    "what": "The back face is shadowed to a very dark blue and looks heavy next to the front. This is lighting.",
-    "fix": "Optional: lift the shadow fill slightly."
-   },
-   {
-    "severity": "note",
-    "time": "0-2 s",
-    "what": "The pole reads almost black while backlit.",
-    "fix": "None needed."
+    "what": "The back face is dark blue in shade, with the rim lit.",
+    "fix": "None needed. It reads as a shadow side."
    }
   ],
   "fixes": []
@@ -69,6 +69,7 @@
   "t11.96.jpg",
   "t12.54.jpg",
   "t13.12.jpg",
-  "t13.71.jpg"
+  "t13.71.jpg",
+  "side_by_side.jpg"
  ]
 }
