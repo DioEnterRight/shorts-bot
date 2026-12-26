@@ -227,9 +227,15 @@ def align_words(words, marks, dur):
         lo = times[i - 1][1] if i > 0 else 0.0
         hi = times[j][0] if j < len(words) else dur
         hi = max(hi, lo)
-        sizes = [max(1, len(keys[x])) for x in range(i, j)]
+        first, last = i, j
+        if hi - lo < 0.04 * (j - i):  # no free gap: the missed words share the time of the word before (or after) them
+            if i > 0:
+                first, lo = i - 1, times[i - 1][0]
+            elif j < len(words):
+                last, hi = j + 1, times[j][1]
+        sizes = [max(1, len(keys[x])) for x in range(first, last)]
         edges = np.concatenate([[0], np.cumsum(sizes)]) / sum(sizes) * (hi - lo) + lo
-        for k, x in enumerate(range(i, j)):
+        for k, x in enumerate(range(first, last)):
             times[x] = [edges[k], edges[k + 1]]
         i = j
     prev = 0.0
