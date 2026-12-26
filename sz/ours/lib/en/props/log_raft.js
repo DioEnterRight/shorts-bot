@@ -35,5 +35,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = { 'loose log': 0 };
   return stage(ctx, K, { kind: 'yard', views: [{ pos: [-4.6, 3.9, 6.0], look: [0, .08, 0], fov: 40, set: { open: shut } }, { pos: [-2.2, 1.0, 1.9], look: [-.85, .14, .35], fov: 38, set: { open: shut } },
-    { pos: [-1.6, 4.9, 9.0], look: [.65, .08, .2], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [-6.4, 1.5, 1.5], look: [0, .14, 0], fov: 33, set: { open: shut } }] });
+    { pos: [-1.6, 4.9, 9.0], look: [.65, .08, .2], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [-7.2, 1.7, 1.7], look: [0, .14, 0], fov: 36, set: { open: shut } }] });
 }
