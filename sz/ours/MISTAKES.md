@@ -70,7 +70,7 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ41 | kind: rule:look targets gate | what: the look stage was skipped | where: train-robbery | fix: gate.mjs look targets before any build | check: rule:look targets gate
 - SZ42 | kind: look:below | what: stills below the look frame's light and contrast | where: (rule since 1f) | fix: match light, contrast, colour to the look frame | check: rule:lookcheck
 - SZ43 | kind: eye:glow blob, rule:glare blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: camera off the line to the sun (its glint on a glossy floor) | check: rule:glare blob
-- SZ44 | kind: look:no-plan, look:repeat, look:same | what: one safe look again | where: free films, 15 Dec | fix: follow look/plan.json; --again if it repeats | check: director:look
+- SZ44 | kind: look:no-plan, look:repeat, look:same, look:staging | what: one safe look again | where: free films, 15 Dec | fix: follow look/plan.json; --again if it repeats | check: director:look
 
 ## Sound, final, publish (step final)
 - SZ50 | kind: rule:music plan | what: a generic music bed, no music plan cut to the story | where: train-robbery | fix: music_plan.json: downbeat on the hook word, a hole under the twist, hit on the last word | check: rule:music plan

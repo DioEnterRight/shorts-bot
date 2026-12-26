@@ -1,5 +1,5 @@
 {
- "about": "The LOOK LIBRARY (1f4): what a Segment Zero film of this channel may look like. Five axes; every option is a choice, none is the default. The numbers are used by sz/ours/lib/look.js as they stand; every option has passed stagecheck --strict in the look film (tests/look_film, `worked` = that run: copy it). Read LOOK_LIBRARY.md. pipeline/look.py plan_look picks one option per axis per film.",
+ "about": "The LOOK LIBRARY (1f4): what a Segment Zero film of this channel may look like. Five axes and the staging (who stands where and does what: lib/stagings.js); every option is a choice, none is the default. The numbers are used by sz/ours/lib/look.js as they stand; every option has passed stagecheck --strict in the look film (tests/look_film, `worked` = that run: copy it). Read LOOK_LIBRARY.md. pipeline/look.py plan_look picks one option per axis per film.",
  "axes": [
   "camera",
   "framing",
@@ -1359,6 +1359,206 @@
    }
   }
  },
+ "staging": {
+  "handover": {
+   "what": "two people, two crates, one thing by its handle from one to the other",
+   "from": "stage fixture lamp; the look film",
+   "moods": [
+    "calm",
+    "busy",
+    "serious",
+    "sly"
+   ],
+   "needs": [],
+   "words": "hand hands pass passes gives give deal pay sells sell swap trade",
+   "p": {
+    "people": 2
+   },
+   "at": [],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "handover"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=handover"
+   }
+  },
+  "climb": {
+   "off": "look passed, rough not (syrup, 26 Dec 2026)",
+   "what": "one person climbs a ladder up a wall of barrels; the top one is empty and rocks",
+   "from": "the count of the maple syrup reserve, July 2012 (Borrell)",
+   "moods": [
+    "tense",
+    "shock",
+    "curious"
+   ],
+   "needs": [
+    "climb climbs climbed",
+    "barrel barrels"
+   ],
+   "words": "climb climbs ladder stack stacks barrel barrels top roof tower count counting",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "spring_yard",
+    "country_day"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "country_day",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "climb"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=country_day staging=climb"
+   }
+  },
+  "alone": {
+   "off": "look passed, rough not (microwave, 26 Dec 2026)",
+   "what": "one person at a running machine; a hand goes into the pocket and comes out with a melted sweet",
+   "from": "the candy bar beside the radar set (Spencer, as his grandson tells it)",
+   "moods": [
+    "curious",
+    "intimate",
+    "funny",
+    "playful"
+   ],
+   "needs": [
+    "pocket pockets"
+   ],
+   "words": "pocket machine radar tube engineer inventor notice melts alone",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "work_lamp"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "work_lamp",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "alone"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=work_lamp staging=alone"
+   }
+  },
+  "file": {
+   "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
+   "from": "the town hall of Koepenick, October 1906",
+   "moods": [
+    "grand",
+    "serious",
+    "sly",
+    "funny"
+   ],
+   "needs": [
+    "soldier soldiers guards policemen troops workers crew",
+    "march marches marched enter hall door gate"
+   ],
+   "words": "march marches soldiers orders captain command hall door exits",
+   "p": {
+    "people": 4
+   },
+   "at": [
+    "gold_square",
+    "grey_harbour"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "file"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=file"
+   }
+  },
+  "chain": {
+   "off": "look passed, rough not (tea-bag, 26 Dec 2026)",
+   "what": "three people in a row, each nearer to the lens; one small thing on a string goes from hand to hand and into a pot",
+   "from": "the merchant's sample, the buyer's pot (the tea bag legend)",
+   "moods": [
+    "playful",
+    "busy",
+    "hopeful",
+    "curious"
+   ],
+   "needs": [
+    "customer customers buyer buyers",
+    "tea coffee pot teapot cup"
+   ],
+   "words": "customer customers buyer buyers merchant sample samples shop tea pot",
+   "p": {
+    "people": 3
+   },
+   "at": [
+    "day_kitchen",
+    "country_day"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "day_kitchen",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "chain"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo staging=chain"
+   }
+  },
+  "finds_first": {
+   "off": "look passed, rough not (world-cup, 26 Dec 2026)",
+   "what": "an animal finds the thing on the ground first; its owner comes after",
+   "from": "Pickles the dog and the World Cup, March 1966",
+   "moods": [
+    "playful",
+    "funny",
+    "curious",
+    "shock"
+   ],
+   "needs": [
+    "dog dogs"
+   ],
+   "words": "dog dogs sniff sniffs finds found package parcel ground owner",
+   "p": {
+    "people": 1
+   },
+   "at": [
+    "gold_square",
+    "spring_yard"
+   ],
+   "worked": {
+    "look": {
+     "camera": "arc_right",
+     "framing": "high_view",
+     "light": "gold_square",
+     "motion": "calm_sure",
+     "pacing": "steady",
+     "staging": "finds_first"
+    },
+    "checks": "stagecheck --strict, framecheck, camcheck --strict",
+    "run": "python sz/ours/tools/look_film.py run look-demo light=gold_square staging=finds_first"
+   }
+  }
+ },
  "categories": {
   "heist": {
    "camera": [
@@ -1382,7 +1582,8 @@
     "work_lamp",
     "desert_dusk",
     "low_snow_sun",
-    "gold_square"
+    "gold_square",
+    "spring_yard"
    ],
    "motion": [
     "nervous_sly",
@@ -1627,6 +1828,36 @@
    "light": [
     "desert_dusk",
     "lantern_night"
+   ]
+  },
+  {
+   "staging": [
+    "climb",
+    "file"
+   ],
+   "light": [
+    "day_kitchen",
+    "candle_evening",
+    "work_lamp",
+    "desert_dusk",
+    "lantern_night",
+    "amber_dawn"
+   ]
+  },
+  {
+   "staging": [
+    "finds_first"
+   ],
+   "light": [
+    "day_kitchen",
+    "candle_evening",
+    "work_lamp",
+    "desert_dusk",
+    "lantern_night",
+    "amber_dawn",
+    "low_snow_sun",
+    "sea_morning",
+    "grey_harbour"
    ]
   }
  ]

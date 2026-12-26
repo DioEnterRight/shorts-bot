@@ -10,6 +10,7 @@ No model is called: the judges are injected. Every golden verdict is checked twi
 import json
 import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -568,6 +569,58 @@ def test_director_briefs_stay_under_the_cap(step, lang):
         assert "MISTAKES ALREADY MADE" in b and ("HINDI EPISODE" in b) == (lang == "hi")
 
 
+def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monkeypatch):
+    """22 Dec, koepenick: refs/ holds the style anchor (the proven frame of that light: another cast, another prop). The look judge got
+    it instead of look/frame.jpg and rejected the anchor's pail as this film's prop."""
+    from PIL import Image
+
+    ep = _episode(tmp_path, monkeypatch)
+    (ep / "refs").mkdir()
+    (ep / "look").mkdir()
+    for n in ("refs/grey_harbour.high.jpg", "refs/char_01_hero.jpg", "look/frame.jpg"):
+        Image.new("RGB", (8, 8)).save(ep / n)
+    (ep / "look" / "plan.json").write_text('{"light": {"id": "grey_harbour"}}', encoding="utf-8")
+    for n in ("film.js", "index.html"):
+        (ep / n).write_text("1", encoding="utf-8")
+    (ep / "look" / "frame.txt").write_text(director.film_sha(ep), encoding="utf-8")
+    ev, m = {"step": "look"}, {"verdict": "pass", "fixes": []}
+    sent = lambda: [Path(f).name for f in director.step_packet(ep, "look", ev, m)["files"] if not Path(f).name.startswith("sight_")]
+    shots = []
+
+    def shoot(args, **kw):
+        shots.append(args)
+        out = Path(args[args.index("--dir") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        Image.new("RGB", (8, 8), "red").save(out / "t1.30.jpg")
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    from pipeline import look
+
+    monkeypatch.setattr(look.subprocess, "run", shoot)
+    assert sent() == ["frame.jpg"] and not shots
+    (ep / "look" / "frame.txt").write_text("the film before", encoding="utf-8")     # a fix round changed the film: the old frame is another film's picture, a new one is shot
+    old = (ep / "look" / "frame.jpg").read_bytes()
+    assert sent() == ["frame.jpg"] and len(shots) == 1 and (ep / "look" / "frame.jpg").read_bytes() != old
+    assert sent() == ["frame.jpg"] and len(shots) == 1     # and only once
+    (ep / "look" / "frame.jpg").unlink()
+    monkeypatch.setattr(look.subprocess, "run", lambda *a, **k: SimpleNamespace(returncode=1, stdout="", stderr="no browser"))
+    assert sent() == []                                    # no frame of this film: nothing to judge, never the anchor, never a pass
+    res = director.judge(director.step_packet(ep, "look", ev, m), m, claude=answer("pass"), free=None)
+    assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res) and "no browser" in str(res["fixes"])
+    (ep / "look" / "plan.json").unlink()   # no look plan (the image-tool route): refs/ is this film's own look target, as before
+    assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
+
+
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("step", ["script", "look", "rough", "mid", "final"])
+def test_every_judge_is_told_that_a_finding_names_a_fault(step, strict):
+    """23 Dec, tea-bag: the judge passed the script and wrote praise as notes ("the claims are all backed ... the 'floating' detail"). The hand words in it made them
+    blocking, as they must for a real note, and the script failed on praise. What blocks stays as it was; the judge is told what a finding is."""
+    p = director.judge_prompt({"episode": "x", "step": step, "stage": None, "film_sha": "a", "lines": [], "work": "free"}, strict)
+    assert "A FINDING NAMES A FAULT" in p and "what is wrong, where, and the change that repairs it" in p and "No fault = an empty list" in p and "stays as asked above" in p     # a judge told to explain there wrote sentences, and only a bare yes counts
+    assert director.blocking({"severity": "note", "what": "a gap between the hand and the box", "fix": "close it"}, step)
+
+
 def test_reel_frames_never_reach_a_judge(tmp_path, monkeypatch):
     ep = _episode(tmp_path, monkeypatch)
     monkeypatch.setattr(director, "_rules_mod", lambda: type("R", (), {"build_packet": staticmethod(lambda ep, st: (None, "no key stills"))}))
@@ -597,3 +650,17 @@ def test_the_judge_brief_fits_before_the_slice(strict):
     for step in director.STEPS:
         fixed = "\n\n".join([d["judge_free" if strict else "judge_claude"].strip(), d.get(f"step_{step}", "").strip(), "MISTAKES (read first):\n" + director.mistakes_packet()])
         assert len(fixed) <= director.JUDGE_BRIEF_CAP - 5000, (step, len(fixed))
+
+
+def test_another_judge_rule_is_another_input(monkeypatch):
+    pk = {"film_sha": "f", "step": "rough"}
+    old = director.input_key(pk)
+    monkeypatch.setattr(director, "JUDGE_RULE", "next")
+    assert director.input_key(pk) != old
+
+
+def test_a_closed_answer_with_its_reason_is_an_answer():
+    """25 Dec: eight answers like "yes: the captain is in the frame" were counted as no answer, so every free look step was rejected."""
+    said = director.said
+    assert [said(x) for x in ("yes", "Yes: all three are there", "no: cut at the edge", "No.", "unsure: only one frame", "yes, both", "no - too dark")] == ["yes", "yes", "no", "no", "unsure", "yes", "no"]
+    assert [said(x) for x in ("no people sit here", "not sure", "yesterday", "", None, "maybe")] == [""] * 6

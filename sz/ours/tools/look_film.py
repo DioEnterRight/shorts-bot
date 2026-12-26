@@ -26,6 +26,16 @@ OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
 LIB = OURS / "look_library.json"
 FILM = OURS / "tests" / "look_film" / "film.js"
 BASE = {"camera": "arc_right", "framing": "high_view", "light": "day_kitchen", "motion": "calm_sure", "pacing": "steady"}
+# one scene per staging of lib/stagings.js, for its proof: the smallest cast it plays with (the handover plays the look film's own)
+STAGES = {
+    "climb": ({"thing": "empty barrel", "cast": ["engineer"]}, "country_day", [("l1", "A man climbs a ladder up the stacked barrels.", ["engineer", "barrels"]), ("l2", "Rung by rung he comes nearer to the top.", ["engineer", "ladder"]), ("l3", "The barrel under his feet begins to rock.", ["empty barrel", "engineer"]), ("l4", "A full one would never move: it is empty.", ["empty barrel", "engineer"])]),
+    "alone": ({"thing": "candy bar", "cast": ["engineer"]}, "work_lamp", [("l1", "A man stands and watches the radar set hum.", ["engineer", "radar set"]), ("l2", "He feels something soft inside his coat pocket.", ["engineer", "candy bar"]), ("l3", "The candy bar he brought has melted right through.", ["candy bar", "engineer"]), ("l4", "Only the radar tube beside him was warm.", ["radar tube", "engineer"])]),
+    "file": ({"thing": "captain", "cast": ["officer_navy", "soldier_tache/prussian", "recruit/prussian", "soldier_stout/prussian"], "names": ["captain", "soldier", "soldier", "soldier"]}, "gold_square",
+             [("l1", "The captain sends his soldiers through the door.", ["captain", "door"]), ("l2", "In step they march into the town hall.", ["soldier", "town hall"]),
+              ("l3", "One after another they file in past him.", ["soldier", "captain"]), ("l4", "Nobody asks the captain who he really is.", ["captain"])]),
+    "chain": ({"thing": "silk bag", "cast": ["tycoon", "driver_quiet", "granny"]}, "day_kitchen", [("l1", "The merchant lifts a silk bag from his tin.", ["tycoon", "tin"]), ("l2", "From hand to hand the silk bag travels on.", ["silk bag", "driver_quiet"]), ("l3", "The buyer takes it over to her own teapot.", ["granny", "silk bag"]), ("l4", "In goes the whole bag, and nobody opened it.", ["teapot", "silk bag"])]),
+    "finds_first": ({"thing": "parcel", "cast": ["gent_flatcap"]}, "gold_square", [("l1", "A small dog trots up to a parcel.", ["dog", "parcel"]), ("l2", "It sniffs while its owner looks the other way.", ["dog", "gent_flatcap"]), ("l3", "Only now the man comes over to see.", ["gent_flatcap", "parcel"]), ("l4", "He bends down and looks at the wrapped parcel.", ["parcel", "gent_flatcap"])]),
+}
 WPM = 245
 LINES = [("l1", "The porter lifted the hand lamp off the crate.", ["hero", "hand lamp"]), ("l2", "He passed it to the fireman beside him.", ["fireman", "hand lamp"]),
          ("l3", "The fireman stood it on the second crate.", ["crate 2", "hand lamp"]), ("l4", "Nobody had looked inside the hand lamp.", ["hand lamp", "fireman"])]
@@ -46,7 +56,7 @@ def timeline(lines: list, lead: float = .25, tail: float = .45, wpm: float = WPM
 def resolve(look: dict) -> dict:
     """{axis: option id} -> the plan the film reads (the library's own numbers)."""
     lib = json.loads(LIB.read_text(encoding="utf-8"))
-    return {ax: {"id": look[ax], "what": lib[ax][look[ax]]["what"], "p": lib[ax][look[ax]]["p"]} for ax in lib["axes"]}
+    return {ax: {"id": look[ax], "what": lib[ax][look[ax]]["what"], "p": lib[ax][look[ax]]["p"]} for ax in [*lib["axes"], "staging"] if look.get(ax)}
 
 
 MODULES = ["sets/kitchen.js", "sets/fort_office.js", "sets/lab.js", "sets/barn.js", "sets/winter_farm.js", "sets/factory_yard.js", "sets/harbour.js", "sets/sea.js", "sets/desert_cave.js", "sets/desert_flora.js",
@@ -63,9 +73,9 @@ def setup(slug: str, look: dict, scene: dict | None = None, lines: list | None =
     (ep / "look").mkdir(exist_ok=True)
     w = lambda p, d: p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     w(ep / "look" / "plan.json", resolve(look))
-    w(ep / "scene.json", scene or {"cast": ["hero", "fireman"], "prop": "lamp", "mirror": False})
+    w(ep / "lib" / "scene.json", scene or {"cast": ["hero", "fireman"], "prop": "lamp", "mirror": False})
     w(ep / "timeline.json", timeline(lines))
-    name = {"lamp": "hand lamp", "cashbox": "cash box"}.get((scene or {}).get("prop", "lamp"), (scene or {}).get("prop", "lamp"))
+    name = (scene or {}).get("thing") or {"lamp": "hand lamp", "cashbox": "cash box"}.get((scene or {}).get("prop", "lamp"), (scene or {}).get("prop", "lamp"))
     w(ep / "lines.json", {"lines": [{"id": i, "text": t, "shows": s} for i, t, s in lines], "plant": {"line": "l1", "object": name}, "payoff": {"line": lines[-1][0], "object": name}, "models": [], **(meta or {})})
     return ep
 
@@ -82,6 +92,7 @@ def check(slug: str, scale: str = ".25") -> dict:
     for cmd, bad in ((["tools/framecheck.mjs", f"episodes/{slug}/index.html"], "a frame is badly framed"), (["tools/render.mjs", f"episodes/{slug}/index.html", "--q", f"s={scale}", "--camcheck", "--strict"], "frame barely changes")):
         r = node(cmd)   # the two camera checks of the animatic stage
         out = r.stdout + r.stderr
+        (qc / f"{Path(cmd[0]).stem}.log").write_text(out, encoding="utf-8")   # the camera check runs in render.mjs: render.log
         hit = next((x for x in out.splitlines() if "barely changes" in x), None)
         if r.returncode or hit:
             fails.append(f"{cmd[0].split('/')[1]}{' camcheck' if '--camcheck' in cmd else ''}: {(hit or out.strip().splitlines()[-1] if out.strip() else bad)[:230]}")
@@ -106,7 +117,7 @@ def stills(slug: str, times: str, scale: str = ".5", sub: str = "look") -> None:
 
 def prove(names: list[str]) -> int:
     lib = json.loads(LIB.read_text(encoding="utf-8"))
-    todo = [(ax, o) for ax in lib["axes"] for o in lib[ax] if not names or ax in names or f"{ax}:{o}" in names]
+    todo = [(ax, o) for ax in [*lib["axes"], "staging"] for o in lib[ax] if not names or ax in names or f"{ax}:{o}" in names]
     pf = WS / "qc" / "look-film" / "proof.json"
     pf.parent.mkdir(parents=True, exist_ok=True)
     proof, bad = json.loads(pf.read_text(encoding="utf-8")) if pf.exists() else {}, 0
@@ -118,7 +129,10 @@ def prove(names: list[str]) -> int:
             look["framing"] = "eye_normal"         # a crane starts or ends at the eyes
         if o == "grey_harbour":
             look["framing"] = "high_view"          # at eye height the picture is mostly colourless sky (lookcheck): the library keeps this light above the eyes
-        setup("look-film", look)
+        scene, light, lines = STAGES.get(o, (None, None, None)) if ax == "staging" else (None, None, None)
+        if light:
+            look["light"] = light
+        setup("look-film", look, scene, lines)
         r = check("look-film")
         proof[f"{ax}:{o}"] = {"look": look, **r}
         pf.write_text(json.dumps(proof, indent=1), encoding="utf-8")
@@ -163,17 +177,19 @@ def frames(names: list[str]) -> int:
     return 1 if bad else 0
 
 
-def record() -> int:
-    """proof.json -> the library's `worked` runs (the worked example of every option) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
+def record(names: list[str]) -> int:
+    """proof.json -> the library's `worked` runs (the worked example of every option, or only of the named <axis>:<option>) and LOOK_LIBRARY.md. An option whose last run failed stops it."""
     lib, proof = json.loads(LIB.read_text(encoding="utf-8")), json.loads((WS / "qc" / "look-film" / "proof.json").read_text(encoding="utf-8"))
-    bad = [f"{ax}:{o}" for ax in lib["axes"] for o in lib[ax] if not proof.get(f"{ax}:{o}", {}).get("ok")]
+    bad = [f"{ax}:{o}" for ax in [*lib["axes"], "staging"] for o in lib[ax] if (not names or f"{ax}:{o}" in names) and not proof.get(f"{ax}:{o}", {}).get("ok")]
     if bad:
         print("not proven:", ", ".join(bad))
         return 1
-    for ax in lib["axes"]:
+    for ax in [*lib["axes"], "staging"]:
         for o, v in lib[ax].items():
+            if names and f"{ax}:{o}" not in names:
+                continue
             look = proof[f"{ax}:{o}"]["look"]
-            v["worked"] = {"look": look, "checks": "stagecheck --strict, framecheck, camcheck --strict", "run": "python sz/ours/tools/look_film.py run look-demo " + " ".join(f"{k}={x}" for k, x in look.items() if x != BASE[k])}
+            v["worked"] = {"look": look, "checks": "stagecheck --strict, framecheck, camcheck --strict", "run": "python sz/ours/tools/look_film.py run look-demo " + " ".join(f"{k}={x}" for k, x in look.items() if x != BASE.get(k))}
     LIB.write_text(json.dumps(lib, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OURS / "LOOK_LIBRARY.md").write_text(markdown(lib), encoding="utf-8")
     print(f"{sum(len(lib[ax]) for ax in lib['axes'])} options recorded")
@@ -192,20 +208,25 @@ def markdown(lib: dict) -> str:
            "   leaves out what the last 10 films used (`sz/ours/look_history.json`) and writes three looks. A model may choose one of the three by number; it never invents a number.",
            "   The plan is `<episode>/look/plan.json`. A free film shares at most 2 of the 5 axes with any of the last 10, a Claude film at most 3, and no film repeats a whole combination.",
            "   A light (with its place) rests for three films, a camera move for two.",
+           "   Its **staging** (who stands where, who moves, what the hands do: `sz/ours/lib/stagings.js`) comes from the script's own words: an option is offered only when the script says",
+           "   everything it needs, and it rests for three films. When nothing else tells the story, the plan says so (`only`) and the staging may come again.",
            "   Its style anchor is the proven look frame of that light and camera height: `sz_rules.py <episode> look-auto --anchor look_frames/<light>.<high|level|low>.jpg`.",
            "2. **Film it** with `sz/ours/lib/look.js`: `place(ctx, light)`, `camera(plan, place, …)`, `body(plan)`, `clock(plan, dur, beats)`. The look film",
            "   (`sz/ours/tests/look_film/film.js`) is the worked use of all four.",
            "3. **NOVELTY GATE** (`director.look_evidence`): at the look step the plan, at the rough step the measured film (camera path, light, motion, framing, pacing) is compared with the",
            "   last 10 films. Too close = a fix that names the axes to change (`plan --again`). It never loosens a hand, staging or quality rule. Free work must stay further apart.",
+           "   The staging is measured as well (people, animals, how far apart, how high, how far they go, how often the thing changes hands) and is a rule of its own: it is not part of the",
+           "   distance of the other axes, so a new staging never makes up for a light or a camera that is too close.",
            "4. A final that passes goes into the history.", "", "## What each category may take", "", "| category | camera | framing | light | motion | pacing |", "|---|---|---|---|---|---|"]
     for n, c in lib["categories"].items():
         out.append(f"| {n} | " + " | ".join(", ".join(c[ax]) for ax in lib["axes"]) + " |")
     out += ["", "Never together: " + "; ".join(" with ".join(f"{ax} {'/'.join(v)}" for ax, v in r.items()) for r in lib["never"]) + " (no room for that camera indoors; a low camera that cranes is no low camera)."]
-    for ax, title in (("camera", "Camera moves"), ("framing", "Lens and framing"), ("light", "Light and place"), ("motion", "How people move"), ("pacing", "Pacing")):
+    for ax, title in (("camera", "Camera moves"), ("framing", "Lens and framing"), ("light", "Light and place"), ("motion", "How people move"), ("pacing", "Pacing"), ("staging", "Staging")):
         out += ["", f"## {title}", "", "| option | what it is | taken from | moods | worked run |", "|---|---|---|---|---|"]
         for o, v in lib[ax].items():
-            w = {k: x for k, x in v["worked"]["look"].items() if x != BASE[k]}
-            out.append(f"| `{o}` | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
+            w = {k: x for k, x in v["worked"]["look"].items() if x != BASE.get(k)}
+            out.append(f"| `{o}`{' (off: ' + v['off'] + ')' if v.get('off') else ''} | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
+    out += ["", "A staging needs these words in the script: " + "; ".join(f"`{o}` " + (" and ".join("one of " + "/".join(n.split()) for n in v["needs"]) or "nothing") for o, v in lib["staging"].items()) + "."]
     out += ["", "Base look of the worked runs: " + ", ".join(f"{k}={x}" for k, x in BASE.items()) + ". Re-run one: `python sz/ours/tools/look_film.py run look-demo <what is in the last column>`.", "",
             "## Adding an option", "", "Add it to `look_library.json` with numbers (`p`), its source (`from`) and moods, name it in the categories, then `look_film.py prove <axis>:<option>` and `look_film.py record`.",
             "An option that fails one of the three checks does not go in: fix its numbers or leave it out. A new light also needs `look_film.py frames <light>`.", "",
@@ -229,12 +250,13 @@ if __name__ == "__main__":
     if a and a[0] == "frames":
         sys.exit(frames(a[1:]))
     if a and a[0] == "record":
-        sys.exit(record())
+        sys.exit(record(a[1:]))
     if a and a[0] == "prove":
         sys.exit(prove(a[1:]))
     if len(a) > 1 and a[0] == "run":
         pick = dict(x.split("=") for x in a[2:] if "=" in x and not x.startswith("--"))
-        setup(a[1], dict(BASE, **pick))
+        scene, _, lines = STAGES.get(pick.get("staging"), (None, None, None))
+        setup(a[1], dict(BASE, **pick), scene, lines)
         s = next((x.split("=")[1] for x in a[2:] if x.startswith("--still=")), None)
         if s:
             stills(a[1], s)

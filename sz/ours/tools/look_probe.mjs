@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // look_probe.mjs: the look of a film for pipeline/look.py: small frames without captions, and the camera's path and framing read from the scene.
 //   node ../ours/tools/look_probe.mjs episodes/<slug>/index.html --dir qc/<slug>/look_probe [--fps 6] [--s .2]      (from sz/ws)
-// Writes f_0000.jpg … and scene.json { fps, dur, path: { dolly, arc, crane, lens, slide, late }, framing: { dist, eye, fov, az, head } }: path = from the end of the hook (1 s) to the
+// Writes f_0000.jpg … and scene.json { fps, dur, path: { dolly, arc, crane, lens, slide, late }, framing: { dist, eye, fov, az, head }, staging: { people, animals, spread, rise, travel, passes } }: path = from the end of the hook (1 s) to the
 // last frame around the subjects (dolly = change of distance, 1 = doubled; arc in degrees; crane in m; lens in degrees; slide = the look point's sideways travel in m;
 // late = how much of the move lies in the second half, less .5), framing = the median over the film (distance m, camera height over the heads m, lens, side angle, head share of the frame).
 import http from 'node:http';
@@ -35,8 +35,8 @@ try {
   for (let i = 0; i < n; i++) { const t = i / FPS;
     const o = await tab.evaluate(t => { window.render(t); const c = document.createElement('canvas'); c.width = 216; c.height = 384; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
       for (const q of [...document.querySelectorAll('canvas')].sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0))) g.drawImage(q, 0, 0, 216, 384);
-      const a = window.SZ && window.SZ.api, C = a && a.camAt ? Array.from(a.camAt(t)) : null, S = a && a.subjects ? a.subjects(t).map(s => s.head) : null; return { jpg: c.toDataURL('image/jpeg', .92), C, S }; }, t);
-    await writeFile(path.join(DIR, `f_${String(i).padStart(4, '0')}.jpg`), Buffer.from(o.jpg.split(',')[1], 'base64')); rows.push({ t, C: o.C, S: o.S }); }
+      const a = window.SZ && window.SZ.api, C = a && a.camAt ? Array.from(a.camAt(t)) : null, Q = a && a.subjects ? a.subjects(t) : null; return { jpg: c.toDataURL('image/jpeg', .92), C, S: Q && Q.map(s => s.head), F: Q && Q.map(s => s.feet), N: Q && Q.map(s => s.name), H: a && a.holds ? a.holds(t) : null, G: a && a.ground }; }, t);
+    await writeFile(path.join(DIR, `f_${String(i).padStart(4, '0')}.jpg`), Buffer.from(o.jpg.split(',')[1], 'base64')); rows.push({ t, C: o.C, S: o.S, F: o.F, N: o.N, H: o.H, G: o.G }); }
   const out = { fps: FPS, dur }, R = rows.filter(r => r.C && r.S && r.S.length);
   if (R.length > 4) {
     const med = a => [...a].sort((x, y) => x - y)[a.length >> 1], R1 = R.filter(r => r.t >= 1), c0 = [0, 1, 2].map(k => med(R.map(r => r.S.reduce((s, h) => s + h[k], 0) / r.S.length)));   // the subjects' place over the film
@@ -48,8 +48,13 @@ try {
     const ux = Math.cos(line * Math.PI / 180), uz = Math.sin(line * Math.PI / 180);
     out.path = { dolly: Math.log2(B.full / A.full), arc: wrap(B.a - A.a), crane: B.y - A.y, lens: B.fov - A.fov, slide: (B.l[0] - A.l[0]) * ux + (B.l[1] - A.l[1]) * uz, late: g2 / Math.max(1e-6, g1 + g2) - .5 };
     out.framing = { dist: med(F.map(q => q.full)), eye: med(F.map(q => q.y)), fov: med(F.map(q => q.fov)), az: med(F.map(side)), head: med(F.map(q => .52 / (2 * q.full * Math.tan(q.fov * Math.PI / 360)))) };
-    for (const k of ['path', 'framing']) for (const j in out[k]) out[k][j] = Math.round(out[k][j] * 1000) / 1000;
+    // the staging: who is in the picture (heads in the frame), animals among them, how far apart, how high somebody gets, how far they go, how often the thing changes hands
+    const pr = (C, q) => { const f = [C[3] - C[0], C[4] - C[1], C[5] - C[2]], L = Math.hypot(...f), z = f.map(v => v / L), xl = Math.hypot(z[0], z[2]) || 1, x = [-z[2] / xl, 0, z[0] / xl], y = [x[1] * z[2] - x[2] * z[1], x[2] * z[0] - x[0] * z[2], x[0] * z[1] - x[1] * z[0]], d = [q[0] - C[0], q[1] - C[1], q[2] - C[2]], dt = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], w = dt(d, z), k = Math.tan(C[6] * Math.PI / 360) * w; return w > .1 && Math.abs(dt(d, x)) < k * 9 / 16 && Math.abs(dt(d, y)) < k; };
+    const animal = n => /dog|cat|horse|cow|goat|pig|bird|sheep/i.test(n), mean = a => a.reduce((s, v) => s + v, 0) / Math.max(1, a.length), seen = R.map(r => r.S.map((h, i) => pr(r.C, h) ? i : -1).filter(i => i >= 0)), dist = (p, q) => Math.hypot(p[0] - q[0], p[2] - q[2]), nS = R[0].S.length;
+    out.staging = { people: mean(R.map((r, k) => seen[k].filter(i => !animal(r.N[i])).length)), animals: mean(R.map((r, k) => seen[k].filter(i => animal(r.N[i])).length)), spread: mean(R.map((r, k) => Math.max(0, ...seen[k].flatMap(i => seen[k].map(j => dist(r.S[i], r.S[j])))))),
+      rise: R[0].G == null ? 0 : Math.max(0, ...R.flatMap(r => r.F.map(f => f[1] - r.G))), travel: mean(Array.from({ length: nS }, (_, i) => Math.max(...R.map(r => dist(r.F[i], R[0].F[i]))))), passes: R.reduce((n, r, k) => n + (k && r.H !== R[k - 1].H ? 1 : 0), 0) };
+    for (const k of ['path', 'framing', 'staging']) for (const j in out[k]) out[k][j] = Math.round(out[k][j] * 1000) / 1000;
   }
-  await writeFile(path.join(DIR, 'scene.json'), JSON.stringify(out, null, 1)); console.log(`look_probe: ${n} frames, ${JSON.stringify({ path: out.path, framing: out.framing })}`);
+  await writeFile(path.join(DIR, 'scene.json'), JSON.stringify(out, null, 1)); console.log(`look_probe: ${n} frames, ${JSON.stringify({ path: out.path, framing: out.framing, staging: out.staging })}`);
 } catch (e) { console.error(String(e.stack || e)); code = 1; }
 await browser.close(); server.close(); process.exit(code);
