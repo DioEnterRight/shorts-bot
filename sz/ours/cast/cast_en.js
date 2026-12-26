@@ -8,9 +8,9 @@ import { US_FATHER } from './en_father.js';
 import { US_GROCER } from './en_grocer.js';
 import { US_NEIGHBOR } from './en_neighbor.js';
 export { exOf };
-export const CAST_EN = { us_girl: US_GIRL, us_mother: US_MOTHER, us_printer: US_PRINTER, us_father: US_FATHER, us_grocer: US_GROCER };
-export const EN_OPEN = { us_neighbor: US_NEIGHBOR };
+export const CAST_EN = { us_girl: US_GIRL, us_mother: US_MOTHER, us_printer: US_PRINTER, us_father: US_FATHER, us_grocer: US_GROCER, us_neighbor: US_NEIGHBOR };
+export const EN_OPEN = {};
 // another dress of the same person: no proof, no verdict
 export const EN_FORMS = { us_girl_sack: US_GIRL_SACK };
-export const EN_GROUPS = { village_1938: ['us_girl', 'us_mother', 'us_printer', 'us_father', 'us_grocer'] };
+export const EN_GROUPS = { village_1938: ['us_girl', 'us_mother', 'us_printer', 'us_father', 'us_grocer', 'us_neighbor'] };
 export default CAST_EN;

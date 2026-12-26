@@ -1,20 +1,20 @@
 {
  "id": "us_neighbor",
  "stage": "mid",
- "round": 3,
- "sha": "c85538557cd1fd0b",
+ "round": 4,
+ "sha": "e7a70bd344452d91",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "783f45ed239c92ec",
-  "sight": "3673",
+  "film_sha": "7e31be0110bea22c",
+  "sight": "9794",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the kitchen light the navy hat with its cream band, the pale face with blush, the blond hair patch, the coral coat, the navy belt and the navy cuffs and shoes all read against the cream, teal and yellow room. Nothing is lost against the background. Three small points, none blocking. The coat goes a bit darker and redder than the coral in rough_views. The hat's cream band reads as a pale lilac disc on top. The cream collar and the buttons are small or hidden while she walks side-on, and the last frame shows them.",
-   "2": "Yes. At about 1.1 s she reaches down and takes the lamp from the first crate, and it lifts with her hand. She carries it across the floor (about 1.5 to 2.8 s) with the hand on the handle and no slide, pop or pass-through. She then sets it on the far crate (about 3.8 s), lets go (3.9 s) and ends in a front-facing idle with both hands free. The lamp hangs low during the carry, with its base near ankle height, but it clears her legs and shoes. Note only.",
-   "3": "Yes. The hat stays on the head in every frame and the blond hair stays at the temple. The coat hem and collar stay attached while she walks. Nothing floats or detaches."
+   "1": "Yes. In the kitchen light the navy hat with its cream band, the waved blond bob with side curls, the coral coat with dark red sleeves, the navy belt and the navy shoes all read against the teal and cream floor and the beige wall. On the front frame (last, about 3.9 s) the navy buttons and the cream collar show. Side-on, the collar is a small pale shape against the pale face and neck, so it reads weakly. The coat is slightly pinker than in the neutral rough_views, but it is still coral with dark red sleeves. That is a light effect, not a lost part. Nothing blends into the background.",
+   "2": "Yes. At about 0.5 s she reaches down to the lamp on the left crate. At 1.1 to 1.6 s she lifts it by the top handle and it hangs under her fist. From about 2 to 3 s she walks with it swinging low and clear of her legs. At about 3.3 s she lowers it onto the right crate. By 3.8 s the lamp stands on the crate top and her hand lets go of the handle. I saw no slide, pop or pass-through. The lamp never touches her legs or feet.",
+   "3": "Yes. Both side curls stay on the head through the turns and the walk. The hat stays seated on the head in every frame. The collar and sleeves stay on the coat. No part detaches or floats."
   },
   "hands": {
    "g00": "ok",
@@ -27,15 +27,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "1.5-2.8 s",
-    "what": "The lamp is carried very low, with its base near floor and shoe height, and the short arm makes it look close to dragging.",
-    "fix": "Optional: raise the carry a few cm, or bend the elbow slightly."
+    "time": "walk, side-on frames",
+    "what": "The cream collar is low contrast against the pale face and neck, so it reads only on the front frame.",
+    "fix": "Optional: a slightly warmer cream or a darker collar outline. It is not blocking, because the front view shows it clearly."
    },
    {
     "severity": "note",
     "time": "whole strip",
-    "what": "The coat reads darker and redder than the coral in the costume reference, because of the room light. The cream collar and buttons are barely visible side-on.",
-    "fix": "None needed. Costume pieces are confirmed in the last front frame."
+    "what": "The coat looks a little pink under the room light compared with the coral in rough_views.",
+    "fix": "None needed. It is a lighting effect and matches how the pack's other cast read in the same light."
    }
   ],
   "fixes": []
@@ -60,6 +60,12 @@
     "Translucent panel over the bag at the hip",
     "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear."
    ]
+  },
+  {
+   "round": 3,
+   "sha": "c85538557cd1fd0b",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }
