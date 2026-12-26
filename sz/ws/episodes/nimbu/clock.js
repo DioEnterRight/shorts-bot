@@ -11,8 +11,8 @@ export const LIE = boardAt(-.09);
 export const endOf = L => n => n >= 21 ? L.WORDS[L.WORDS.length - 1].t1 : L.TLE(n);      // line 13 has a second half (l13b), so the number of lines is not the number of the last one
 export function clock(L) {
   const { TL_, LINE, T, DUR } = L, TLE = endOf(L), K = { DUR }, w = (n, i) => T(LINE(n) + i);
-  K.go = Math.max(.55, TL_(2) - .85); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
-  K.tea = w(4, 3) + .05; K.kick = w(7, 3) + .12; K.stop = TLE(10) - .12;
+  K.go = Math.max(.55, w(1, 5) + .05); K.off = K.go + .42; K.land = K.off + .42;                                    // the finger lets go, over the edge, on the ground
+  K.tea = w(4, 3) + .05; K.gate = TL_(3) - .10; K.kick = w(7, 3) + .12; K.stop = TLE(10) - .12;
   K.grabs = K.tea - .55; K.kidRun = TL_(6) - .75; K.copStep = TL_(8) - .55; K.pick = K.stop + .12; K.up = TL_(11) + .30;
   K.leave = TLE(11) + .02; K.chase = TL_(5) + .30; K.yell = L.WORDS.find(w => w.line === 'l11b').t0; K.cut = TL_(13) - .30;                                                                      // the one cut: they have walked the whole bazaar back
   K.hand = lerp(TL_(14), TLE(14), .45); K.point = TL_(16); K.toe = TL_(17); K.find = TL_(19); K.take = TL_(20) + .15; K.lay = TLE(20) + .45; K.laid = TL_(21) - .10;
@@ -30,9 +30,9 @@ export function way(end = WAY[WAY.length - 1]) {
 }
 export const groundY = (x, z) => { const e = (a, b, v) => clamp((v - a) / (b - a)); return z < -6.9 ? LOT : z < -6.05 ? lerp(LOT, PAVE, e(-6.9, -6.05, z)) : z < -3.52 ? PAVE : 0; };   // a worn earth ramp leads up to the gate
 export function lemon(K, end) {
-  const W = way(end), sTea = W.s(7), sKick = W.s(10), sCop = W.s(12), D = [sTea, sKick - sTea, W.len - sKick], T = [[K.land, K.tea], [K.tea, K.kick], [K.kick, K.stop]], vEnd = [.72, .55, .02];   // a push, then slower and slower: constant braking between two pushes
+  const W = way(end), sGate = W.s(2) + .12, sTea = W.s(7), sKick = W.s(10), sCop = W.s(12), D = [sGate, sTea - sGate, sKick - sTea, W.len - sKick], T = [[K.land, K.gate], [K.gate, K.tea], [K.tea, K.kick], [K.kick, K.stop]], vEnd = [.10, 1.6, .55, .02];      // up the little ramp it grows slow, tips over the threshold and runs away   // a push, then slower and slower: constant braking between two pushes
   const run = (i, t) => { const [a, b] = T[i], h = b - a, d = D[i], v = d / h, v1 = v * vEnd[i], v0 = 2 * v - v1, u = clamp(t - a, 0, h); return v0 * u - (v0 - v1) * u * u / (2 * h); };
-  const sAt = t => t <= K.land ? 0 : t < K.tea ? run(0, t) : t < K.kick ? sTea + run(1, t) : sKick + run(2, t);
+  const sAt = t => t <= K.land ? 0 : t < K.gate ? run(0, t) : t < K.tea ? sGate + run(1, t) : t < K.kick ? sTea + run(2, t) : sKick + run(3, t);
   const time = s => { let a = K.land, b = K.stop; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; sAt(m) < s ? a = m : b = m; } return b; };
   // small hops: [start, length, height]
   const edge = (() => { let a = K.land, b = K.tea; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; W.at(sAt(m))[1] < -3.5 ? a = m : b = m; } return b; })();

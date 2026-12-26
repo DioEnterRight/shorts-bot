@@ -34,8 +34,8 @@ export function flight(K, L, lem, H) {                                          
     { t0: TL_(16) + .25, t1: TLE(16), on: H.chaiwala, in: .95, side: [152, 168], d: [2.8, 2.5], h: .10, up: -.20, fov: 60 },
     { t0: TL_(17) + .15, t1: TLE(17) + .05, on: H.kid, side: [180, 162], d: [2.9, 2.4], h: .62, up: -.05, fov: 58, in: .5 },
     { t0: TL_(18) + .35, t1: TLE(18) - .1, on: [11.85, 1.05, -8.1], side: [149, 143], d: [2.75, 2.95], h: [1.9, 2.2], up: -.1, fov: 74, in: .8 },                       // over didi's shoulder: a line where nobody ever stood
-    { t0: TL_(19) + .30, t1: TLE(19) - .55, on: [10.53, 1.36, -7.60], side: [142, 134], d: [1.75, 1.60], h: .08, fov: 48, in: .56 },
-    { t0: K.take - .05, t1: TLE(20) - .40, on: [10.8, 1.22, -8.3], side: [76, 72], d: [2.65, 2.5], h: .85, fov: 72 },
+    { t0: TL_(19) + .30, t1: TLE(19) - .55, on: [10.53, 1.36, -7.60], side: [124, 115], d: [1.85, 1.70], h: .32, fov: 48, in: .56 },
+    { t0: K.take - .05, t1: TLE(20) - .40, on: [10.8, 1.22, -8.45], side: [82, 78], d: [2.65, 2.5], h: .85, fov: 72 },
     { t0: TLE(20) + .10, t1: K.laid - .20, on: [10.95, 1.10, -8.30], side: [28, 14], d: [1.9, 1.8], h: [2.3, 2.2], fov: 52, in: .55 },                       // over their heads, not through them
     { t0: K.laid + .35, t1: DUR, ...FIRST, d: [1.30, 1.50], h: [.15, .20], in: .62 },
   ]);
