@@ -21,7 +21,7 @@ import * as L from '../core/layout.js';
 const N3 = (x, y, z) => new THREE.Vector3(x, y, z).normalize();
 const VIOLET = { aoRad: .9, aoStr: .8, bloom: .85, rays: 0, fogH: .02, fogY: 0, fogMax: .34, sat: 1.16, contrast: .74, sharp: .5, expo: 1.5, split: 1, vig: .22, cs: 0, shTint: [.84, .90, 1.20], hiTint: [1.10, .99, .88] };
 const OWN = {
-  town_violet: { sun: N3(-.9, .30, .22), col: [1.0, .76, .56], I: 3.4, env: .9, fog: ['#7f86c4', .0030, '#f0a8a8'], night: .8, lamps: 1, sky: ['#2c2a7c', '#f08aa6', '#3a2f52'], clouds: .4, post: VIOLET, shadow: { half: 45, cx: 0, cz: 0, near: 10, far: 220, bias: -.0003, normalBias: .03 },
+  town_violet: { sun: N3(-.9, .30, .22), col: [1.0, .76, .56], I: 3.4, env: .9, fog: ['#7f86c4', .0030, '#cfa0d2'], night: .8, lamps: 1, sky: ['#3b3a9c', '#d3a3d4', '#4a3f6a'], skySun: [.34, .17, .24], clouds: .4, post: VIOLET, shadow: { half: 45, cx: 0, cz: 0, near: 10, far: 220, bias: -.0003, normalBias: .03 },
     puppet: { key: [1.0, .88, .86], amb: [.66, .62, 1.0] }, skyPreset: 'city_evening', hemi: ['#a9b6ff', '#c9a08c', 1.5], label: 'violet evening: pink horizon, blue-violet shadows, warm lamps' },
 };
 for (const k in OWN) if (!L.STATES[k]) L.STATES[k] = OWN[k];
@@ -64,9 +64,8 @@ export const PLACES = {
     const fl = await (await import('../sets/desert_flora.js')).build(ctx, { cave: b, origin: O.toArray() }), S = await (await import('../world/skies.js')).build(ctx, { preset: SKY_OF[st], backdrop: true, center: [O.x, O.z] });
     ctx.setState(st, false, true); S.set(SKY_OF[st]); S.bake(st); b.fitShadow(0, 0); return { o: O.toArray(), update: t => { b.update(t); fl.update(t); S.update && S.update(t); } }; } },
   town_square: { mark: [15.2, 5.0], yaw: yawOf(-1, -.32), async build(ctx, st) { const TK = await import('../sets/town_kit.js'), sky = await TK.townSky(ctx, [st]), T = await (await import('../sets/town_square_demo.js')).assemble(ctx); T.set({ after: 1, t: 0 });
-    ctx.setState(st, false, true); const own = ctx.L.STATES[st].skyPreset, h = ctx.L.STATES[st].hemi;
-    if (own) { const S = await (await import('../world/skies.js')).build(ctx, { preset: own }); if (sky.dome) sky.dome.visible = false; S.set(own); S.bake(st, ctx.L.STATES[st].env); if (h) ctx.scene.add(new THREE.HemisphereLight(...h)); }      // the town's own sky knows no evening: it stayed red
-    else sky.set('gold');
+    const S = ctx.L.STATES[st], U = sky.U; ctx.setState(st, false, true); sky.set(S.skyPreset || 'gold');
+    if (S.skyPreset && U?.zen && U?.hor) { U.zen.value.set(S.sky[0]); U.hor.value.set(S.sky[1]); U.gnd.value.set(S.sky[2]); U.sunCol.value.setRGB(...(S.skySun || [.3, .16, .2])); }      // the state's own colours as they are written: the pack turns them linear twice, which made a pink horizon red
     ctx.setShadow({ cx: 8, cz: 4, half: 30, dist: 160 }); return { o: [0, 0, 0], update: () => {} }; } },
 };
 // a room smaller than the move: the wall behind the camera is taken away, as on a film stage: every triangle of the set on the camera's side of the plane goes (its shadow with it), only the ceiling
@@ -87,6 +86,7 @@ export async function place(ctx, light) {
   const b = await D.build(ctx, light.state), c = Math.cos(D.yaw), s = Math.sin(D.yaw), o = new THREE.Vector3(b.o[0] + D.mark[0], b.o[1], b.o[2] + D.mark[1]);
   if (light.fill) ctx.scene.add(new THREE.HemisphereLight(...light.fill));   // a dark state: a weak fill until the picture reads on a phone (tools/lookcheck.mjs: median luma .2)
   if (D.open) openWall(ctx, new THREE.Plane().setFromNormalAndCoplanarPoint(new THREE.Vector3(c, 0, s), new THREE.Vector3(o.x + (1.15 - D.open) * c, 0, o.z + (1.15 - D.open) * s)), o.y + (D.lintel || 99), D.room);
+  if (light.dim) { ctx.scene.environmentIntensity *= light.dim; ctx.scene.traverse(l => { if (l.isHemisphereLight || l.isAmbientLight) l.intensity *= light.dim; }); }      // a darker room lets the beams stand out
   if (light.matt) ctx.scene.traverse(m => { if (m.name === 'floor' && m.material?.roughnessMap) { m.material.roughnessMap = null; m.material.roughness = .78; m.material.envMapIntensity = .35; m.material.needsUpdate = true; } });      // no mirror image of the window on the tiles
   ctx.scene.updateMatrixWorld(true);
   // the floor under a local point: the set's own ground, found once per point by a ray (a yard is not flat)
