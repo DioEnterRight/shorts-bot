@@ -40,7 +40,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 2. Write `design.md` and `lines.json` into `org/ws/episodes/<video>/`.
 3. `python studio.py judge <video> script`. It first counts and measures, then asks for a fresh judge (see "The judge" below). Repair what is named.
 4. Show the buyer the numbered lines and the sources. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
-5. `python studio.py voice <video>`, let them listen, and go on. Nothing to approve here; another voice is `python studio.py voice <video> <the other voice>`.
+5. `python studio.py voice <video>`, let them listen, and go on. A line named by the listener: the buyer listens to it (guide/voice.md). Otherwise nothing to approve here; another voice is `python studio.py voice <video> <the other voice>`.
 
 ## 4. Camera plan
 `python studio.py brief <video> camera`, write `camera.json` (guide/camera.md), `python studio.py judge <video> camera`.

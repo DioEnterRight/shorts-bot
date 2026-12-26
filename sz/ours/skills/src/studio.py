@@ -337,8 +337,10 @@ def c_brief(a) -> int:
     if a.step == "script":
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
     elif a.step == "camera":
-        t = p["org_film"].strip() + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8")
-        t += "\n\nSECONDS OF EACH LINE: " + (", ".join(f"{k} {v}" for k, v in line_seconds(ep).items()) or "make the voice first (python studio.py voice)")
+        sec = line_seconds(ep)
+        t = (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
+            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" for x in j.get("lines", []))
+        t += f"\n\nPeople of the story: {', '.join(j.get('cast') or []) or 'see design.md'}" + ("" if sec else "\nThere is no voice yet: python studio.py voice first, it gives the seconds.")
     else:
         t = d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
     if WHO == "claude" and ans["style"] != "surprise" and a.step in ("script", "camera"):
@@ -547,10 +549,10 @@ def c_voice(a) -> int:
         V.make(ep, eng, st=st)
     else:
         stop("no such voice: python studio.py voices")
-    print("the voice is made; now it is heard once and compared with the script (a minute or two)", flush=True)
+    print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
     if LANG == "hi":
         if run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT):
-            print(f"The buyer listens to the named lines. Right? python studio.py voice {ep.name} --ok l4,l9   Wrong? Write that word another way in lines.json, judge the script again, make the voice again.")
+            print(f"The buyer listens to the lines named above. Right? python studio.py voice {ep.name} --ok <those lines, like l1,l2>   Wrong? Write that word another way in lines.json, judge the script again, make the voice again.")
     else:
         run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
@@ -765,7 +767,8 @@ def c_next(a) -> int:
     todo = [
         (judged("script"), f"SCRIPT. {py} brief {s} script, read it, write org/ws/episodes/{s}/design.md and lines.json, then {py} judge {s} script"),
         (approved(ep, "script"), f"SHOW THE BUYER THE SCRIPT (only the lines, numbered, and the sources). Wait. On their yes: {py} approve {s} script \"<their words>\""),
-        ((ep / "timeline.json").exists() and (ep / "audio" / "vo.wav").exists(), f"VOICE. {py} voice {s}"),
+        ((ep / "audio" / "vo.wav").exists() and (load(ep / "audio" / "transcript_check.json", {}) or {}).get("similarity", 0) >= .99,
+         f"VOICE. {py} voice {s} (it is not done before every line was heard as the script says it: guide/voice.md)"),
         (judged("camera"), f"CAMERA PLAN. {py} brief {s} camera, write org/ws/episodes/{s}/camera.json, then {py} judge {s} camera"),
         ((ep / "main.js").exists() and (ep / "refs").exists(), f"LOOK, part 1. {py} look {s}" + ("" if WHO == "free" else " --anchor look_frames/<the light you want> (python studio.py styles)")),
         (judged("look"), f"LOOK, part 2. Write film.js up to its first scene in its real light, then {py} judge {s} look"),

@@ -4,6 +4,7 @@ comparing letters fails every good voice. What sounds alike counts as heard and 
 """
 import difflib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -54,7 +55,7 @@ def main(argv: list[str]) -> int:
     else:
         from faster_whisper import WhisperModel
 
-        model = WhisperModel(R.PROFILES["hi"]["whisper"], device="cpu", compute_type="int8")
+        model = WhisperModel(R.PROFILES["hi"]["whisper"], device="cpu", compute_type="int8", cpu_threads=max(4, (os.cpu_count() or 4) - 2))
         a, sr = sf.read(str(vo), dtype="float32", always_2d=True)
         a, heard = resample_poly(a.mean(axis=1), 16000, sr).astype("float32"), {}
         for x in lines:
