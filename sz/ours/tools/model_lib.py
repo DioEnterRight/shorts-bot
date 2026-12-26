@@ -380,7 +380,10 @@ def door(mid: str, stage: str) -> int:
         ends(mid, stage, dst)
     stills = DOOR_STILLS[mid] if not reg else spread(secs, WALK_STILLS if secs > 12 else 9)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, stills, dst, CLIMB_SECONDS if two else secs, slug=slug)
-    ev["holds"] = json.loads((WS / "qc" / slug / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
+    sj = WS / "qc" / slug / director.DOOR_PART[mid] / stage / "stagecheck.json"
+    if not sj.exists():   # the page stopped before the check began: its own words stand above, this is no judgement of the model
+        raise SystemExit(f"{mid} {stage}: the film's page did not start, so stagecheck wrote nothing. Read 'Page errors' above and repair the place or the film block")
+    ev["holds"] = json.loads(sj.read_text(encoding="utf-8")).get("holds") or []
     if film:
         ev["film"] = film
     if two:
