@@ -279,7 +279,7 @@ async function pageInit() {
             rc.set(cpz, d.normalize()); rc.near = 0; rc.far = l - .002; rc.firstHitOnly = true; rc.camera = cam; if (rc.intersectObject(it.o, true).length) n++; }
           I.fc = I.fc || {}; I.fc[m.who] = [+(n / 17).toFixed(2), I.hf[m.who]]; });
         if (it.hdl) {   // a handled prop: no hand inside its body; a hand on it holds it at the handle (within 4 cm of the handle part)
-          const inB = near.map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
+          const inB = (it.obB ? near : []).map(q => meas(it.obB, q)).filter(m => m.sd < -.01); if (inB.length) I.hip = inB.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');
           const off = ms.filter((m, j) => m.sd <= .05 && hb.distanceToPoint(near[j].p) > .04); if (off.length) I.gpl = off.map(m => `${m.who} not at its handle`).join(', '); }
         const on = ms.filter(m => m.sd <= .05).map(m => m.who); if (on.length) { I.hon = on; I.pr = pr.map(v => +v.toFixed(3)); }   // hands on it, and where it is on screen (the grip sheet)
         if (!thin && !it.nested && !it.hdl) { const inP = ms.filter(m => m.sd < -.01); if (inP.length) I.hip = inP.map(m => `${m.who} ${Math.round(-m.sd * 100)} cm inside`).join(', ');

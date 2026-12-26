@@ -113,14 +113,16 @@ export async function build(ctx) {
     group: t => { const q = ['chacha', 'chaiwala', 'kid', 'hawaldar'].map(n => pathOf(home[n], t)); return [q.reduce((s, p) => s + p[0], 0) / 4, 1.0, q.reduce((s, p) => s + p[2], 0) / 4]; }, pass: () => [PASS.x, PASS.y, PASS.z], didi: () => at3(DIDI, headY('didi')), kid: () => at3(AT.kid, headY('kid')), dot: t => t < K.take - .4 ? [10.44, 1.30, -7.82] : [DOTP().x, DOTP().y, DOTP().z] };
   const camAt = flight(K, L, way, H);
   const near = t => { const c = camAt(t); return [c[3], c[4], c[5]]; };
+  // everybody in his place at second t. The checks ask subjects(t) and contacts(t) for seconds nobody has drawn, so these seat the people themselves
+  let seatT = NaN; const seat = t => { if (t === seatT) return; seatT = t; for (const n of ['chacha', 'hawaldar', 'chaiwala', 'kid', 'didi']) { const S = pose[n](t); if (S.lookAt === undefined || S.lookAt === null) delete S.lookAt; P[n].draw(S, { t }); } putLemon(t); };
   const api = {
     dur: DUR, camAt, noDof: [], cuts: [{ t: K.cut, why: 'they have walked the whole length of the bazaar back to the old wall' }],
     staging: { establish: Math.max(1.5, TLE(3)), enters: [], free: [{ match: 'lemon', t0: K.go, t1: K.pick + .5, why: 'a lemon that rolls away: the slope of the board, the tea man\'s fingers and the boy\'s shoe push it' }], pops: [{ match: 'lemon', t0: K.cut - .05, t1: K.cut + .05, why: 'the cut' }] },
-    subjects: t => { const k = t < TL_(2) ? 'lemon' : [[2, 'didi'], [3, 'lemon'], [4, 'chaiwala'], [6, 'kid'], [8, 'hawaldar'], [10, 'lemon'], [11, 'chacha'], [13, 'didi'], [14, 'chacha'], [15, 'didi'], [16, 'chaiwala'], [17, 'kid'], [18, 'didi'], [19, 'hawaldar'], [20, 'didi']].reduce((s, [n, w]) => t >= TL_(n) ? w : s, 'didi'); return Object.keys(P).filter(n => P[n].J).map(n => ({ name: n, head: P[n].J.Hc.toArray(), feet: P[n].J.pos.toArray(), key: n === k, face: P[n].J.F.toArray() })); },
-    contacts: t => { const h = holder(t); return h && P[h[0]].J ? [{ name: `${h[0]} ${h[1]} ↔ lemon`, a: P[h[0]].J['pa' + h[1]], b: lem.position, max: .05 }] : []; },
+    subjects: t => { seat(t); const k = [[0, 'lemon'], [TL_(2), 'didi'], [TL_(3), 'lemon'], [TL_(4), 'chaiwala'], [TL_(6), 'kid'], [K.kick + .05, 'lemon'], [TL_(8), 'hawaldar'], [TL_(9), 'lemon'], [TL_(11), 'chacha'], [K.cut, 'didi'], [TL_(14), 'chacha'], [TL_(15), 'didi'], [TL_(16), 'chaiwala'], [TL_(17), 'kid'], [TL_(18), 'chacha'], [TL_(19), 'lemon'], [K.take, 'didi'], [TL_(21) - .1, 'lemon']].reduce((s, [a, w]) => t >= a ? w : s, 'lemon');       // whom or what the camera is with
+      return Object.keys(P).filter(n => P[n].J).map(n => ({ name: n, head: P[n].J.Hc.toArray(), feet: P[n].J.pos.toArray(), key: n === k, r: P[n].G.R, face: P[n].J.F.toArray() })); },
+    contacts: t => { seat(t); const h = holder(t); return h && P[h[0]].J ? [{ name: `${h[0]} ${h[1]} ↔ lemon`, a: P[h[0]].J['pa' + h[1]], b: lem.position, max: .05 }] : []; },
     update(ts, tc) { const t = tc, C = camAt(ts); place(ctx, C); town.set({ t, lamps: 1, windows: 1 }); ctx.setShadow({ cx: C[3], cz: C[5], half: 14, dist: 110 });
-      for (const n of ['chacha', 'hawaldar', 'chaiwala', 'kid', 'didi']) { const S = pose[n](t); if (S.lookAt === undefined || S.lookAt === null) delete S.lookAt; P[n].draw(S, { t }); }
-      putLemon(ts); const f = near(t), d = Math.hypot(C[0] - f[0], C[1] - f[1], C[2] - f[2]); ctx.setFocus(d, { max: d < 1.2 ? 5 : 3 }); window.NIMBU = { K, P, way, t }; },
+      seatT = NaN; seat(t); putLemon(ts); const f = near(t), d = Math.hypot(C[0] - f[0], C[1] - f[1], C[2] - f[2]); ctx.setFocus(d, { max: d < 1.2 ? 5 : 3 }); window.NIMBU = { K, P, way, t }; },
     mbMin: t => (t > K.kick && t < K.kick + .8 ? 8 : 4),
   };
   const up = api.update; api.update = (ts, tc) => { try { return up(ts, tc); } catch (e) { throw new Error('film ' + tc.toFixed(2) + ' s: ' + String(e.stack).replace(/http\S*\/episodes\/[^/]+\//g, '').split('\n').slice(0, 5).join(' | ')); } };
