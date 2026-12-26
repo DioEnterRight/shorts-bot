@@ -18,6 +18,7 @@ import { seg, ss } from '../core/cam.js';
 import * as R6 from '../cast/figure.js';
 import * as A from '../cast/acting.js';
 import { CAST } from '../cast/costumes.js';
+import MIL from '../cast/costumes_military.js';
 import * as ST from './staging.js';
 import { crateY, shoulderY, HIP } from './handover.js';
 
@@ -40,7 +41,7 @@ function sign(lines, w, h, { bg = '#efe3c4', ink = '#2a2320', px = 512, size = .
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return new THREE.MeshStandardMaterial({ map: t, roughness: .75 });
 }
 // a uniform of the time on a face of the cast: dark blue tunic, red collar, brass buttons, the spiked helmet (Prussian infantry, about 1906); the cast files stay as they are
-const DRESS = { prussian: d => ({ ...d, hairTop: undefined, hair: { ...d.hair, col: '#4a3020', l: '#80604a' },
+const DRESS = { prussian: d => ({ ...d, hairTop: undefined, hair: MIL.soldier_tache.hair, hairCol: MIL.soldier_tache.hairCol, brow: MIL.soldier_tache.brow,
   hat: { e0: .56, h: .46, r0: 1.0, r1: .74, dome: .85, k: .2, tilt: .02, col: '#1b1b22', colD: '#08080c', colL: '#4a4a58', band: '#c9a24a', bandH: .07, deco(c, { C, R, ang, e1, Hd }) {
     const brass = '#d8b04e', put = (x, y, f) => { c.save(); c.translate(x, y); c.rotate(ang + Math.PI); f(); c.restore(); }, line = w => { c.lineWidth = Hd.wOut * w; c.strokeStyle = '#1d1722'; c.lineJoin = 'round'; c.stroke(); };
     const [tx, ty] = C(e1 + .6), [px, py] = C(.86); put(tx, ty, () => { c.beginPath(); c.moveTo(-R * .2, R * .02); c.lineTo(-R * .06, -R * .14); c.lineTo(0, -R * .62); c.lineTo(R * .06, -R * .14); c.lineTo(R * .2, R * .02); c.closePath(); c.fillStyle = brass; c.fill(); line(1.1); });
