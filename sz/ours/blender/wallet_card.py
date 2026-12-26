@@ -40,15 +40,15 @@ with S.part(name="lower half", longest=.008):
     S.box(.100, .0016, .0030, (0, .0023, HZ - .0024), "", "leather", .0003)
 EDGE = (-.018, -.007, .004)
 for j, z0 in enumerate(EDGE):
-    top = .0036 + .0014 * (j + 1)
+    top = .0036 + .0017 * (j + 1)
     with S.part(name=f"card pocket {j + 1}", longest=.008):
         slab(-HX + .0025, HX - .0012, z0, HZ - .0012, top, .0006, "", "leather", .00025, .003)
-        P.sweep([(-HX + .004, top + .0001, z0 + .0012), (HX - .003, top + .0001, z0 + .0012)], .0003, "", "thread", 6, step=.01)
-    c = S.node(f"card {j + 1}", (0, top - .0010, z0 + .015))
+        P.sweep([(-HX + .004, top - .0001, z0 + .0012), (HX - .003, top - .0001, z0 + .0012)], .00022, "", "thread", 6, step=.01)
+    c = S.node(f"card {j + 1}", (0, top - .0011, z0 + .0118))
     with S.part(longest=.012):
-        out = [(x, y) for x, y in P.rounded(.0428, .0270, .0032, z0 + .0150, 6)]
-        S.plate(out, [], .00066, (0, top - .0007, 0), c, f"card_{j + 1}", .0001, rot=FLAT, seg=1)
-stitches(-HX + .006, HX - .0030, -.012, HZ - .0032, .0080, "")
+        out = [(x, y) for x, y in P.rounded(.0428, .0270, .0032, z0 + .0118, 6)]
+        S.plate(out, [], .00066, (0, top - .00074, 0), c, f"card_{j + 1}", .0001, rot=FLAT, seg=1)
+stitches(-HX + .006, HX - .0030, -.012, HZ - .0032, .0088, "")
 
 # ── two notes folded once, in the note pocket ──
 N = S.node("folded notes", (0, .0023, -.010))
@@ -59,10 +59,10 @@ for i in (0, 2):
     P.sweep([(-.0465 + .0009 * i, .00200 + .00024 * i, z / 1000) for z in range(-52, 13, 8)], .00018, N, "notes", 8)
 
 # ── the cover ──
-C = S.node("cover", (-.0580, .0055, 0))
+C = S.node("cover", (-.0580, .0060, 0))
 with S.part(longest=.008):
-    slab(-HX, HX, -HZ, HZ, .0110, .0016, C, "leather", .0007)
-    slab(-HX + .0025, HX - .0012, -.026, HZ - .0012, .0092, .0006, C, "leather", .00025, .003)
-    P.sweep([(-HX + .004, .0085, -.0248), (HX - .003, .0085, -.0248)], .0003, C, "thread", 6, step=.01)
-stitches(-HX + .004, HX - .0030, -HZ + .004, HZ - .0032, .01102, C)
+    slab(-HX, HX, -HZ, HZ, .0120, .0016, C, "leather", .0007)
+    slab(-HX + .0025, HX - .0012, -.026, HZ - .0012, .0101, .0006, C, "leather", .00025, .003)
+    P.sweep([(-HX + .004, .0096, -.0248), (HX - .003, .0096, -.0248)], .00022, C, "thread", 6, step=.01)
+stitches(-HX + .004, HX - .0030, -HZ + .004, HZ - .0032, .01202, C)
 S.write(OUT / "wallet_card_mesh.js", longest=.012, reach=.010)

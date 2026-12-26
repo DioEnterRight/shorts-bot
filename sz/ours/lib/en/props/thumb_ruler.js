@@ -17,9 +17,9 @@ function engraved() {
 }
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx);
-  const K = thing('thumb ruler', { MESH, mats: { box: own(S.oak, { color: '#c39a52', roughness: .55 }), brass: S.brass, slot: S.slot }, parent, scale, moves: [{ name: 'thumb slide', key: 'slide', m: RUN, axis: [1, 0, 0], motion: 'pushed along the rule with the thumb' }],
-    drawn: { 'engraved scale': 'engraving filled with ink' }, anchors: { thumb: [X0, .0142, -.0138], zero: [-L / 2, .006, .015] },
-    walk: { legs: [{ name: 'along the rule', keys: [[0, .02, .20, .30, 0, .004, 0, 36], [3, -.14, .10, .13, -.09, .006, 0, 34], [5.5, .02, .10, .14, .03, .006, 0, 34], [7.5, .16, .09, .12, .10, .006, 0, 34], [9.5, .12, .10, -.15, .06, .006, 0, 34], [11.5, .04, .20, .28, 0, .004, 0, 36]] }], at: { 'thumb slide': 3.4 } } });
+  const K = thing('thumb ruler', { MESH, mats: { box: own(S.oak, { color: '#9c8458', roughness: .55 }), brass: S.brass, slot: S.slot }, parent, scale, moves: [{ name: 'thumb slide', key: 'slide', m: RUN, axis: [1, 0, 0], motion: 'pushed along the rule with the thumb' }],
+    fixed: { 'brass cap': 'riveted to the ends of the rule' }, drawn: { 'engraved scale': 'engraving filled with ink' }, anchors: { thumb: [X0, .0142, -.0138], zero: [-L / 2, .006, .015] },
+    walk: { legs: [{ name: 'along the rule', keys: [[0, .02, .20, .30, 0, .004, 0, 36], [2.8, -.25, .15, .16, -.02, .004, 0, 36], [5.2, -.25, .15, .16, -.02, .004, 0, 36], [7.5, .16, .09, .12, .10, .006, 0, 34], [9.5, .12, .10, -.15, .06, .006, 0, 34], [11.5, .04, .20, .28, 0, .004, 0, 36]] }], at: { 'thumb slide': 3.4 } } });
   const s = new THREE.Mesh(new THREE.PlaneGeometry(L - .024, .0202).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: engraved(), alphaTest: .4, roughness: .6, polygonOffset: true, polygonOffsetFactor: -2 }));
   { const u = s.geometry.attributes.uv; for (let i = 0; i < u.count; i++) u.setX(i, .012 / L + u.getX(i) * (1 - .024 / L)); }
   s.position.set(0, .00626, 0); s.name = 'engraved scale'; s.receiveShadow = true; K.inner.add(s);
@@ -27,5 +27,5 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'counter', views: [{ pos: [.05, .20, .30], look: [0, .004, 0], fov: 36, set: { slide: 0 } }, { pos: [-.12, .085, .105], look: [-.085, .006, 0], fov: 34, set: { slide: 0 } }, { pos: [.13, .10, -.14], look: [.06, .006, 0], fov: 34, set: { slide: .85 } }] });
+  return stage(ctx, K, { kind: 'counter', views: [{ pos: [-.27, .20, .20], look: [-.02, .002, 0], fov: 36, set: { slide: 0 } }, { pos: [-.135, .105, .130], look: [-.085, .006, 0], fov: 34, set: { slide: 0 } }, { pos: [.17, .125, -.17], look: [.06, .006, 0], fov: 34, set: { slide: .85 } }] });
 }

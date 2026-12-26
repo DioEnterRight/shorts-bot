@@ -1,0 +1,48 @@
+{
+ "size": [
+  0.3068,
+  0.0141,
+  0.0427
+ ],
+ "min": [
+  -0.1534,
+  0,
+  -0.02
+ ],
+ "max": [
+  0.1534,
+  0.0141,
+  0.0227
+ ],
+ "triangles": 17678,
+ "meshes": 14,
+ "names": [
+  "boxwood rule",
+  "brass cap 1",
+  "brass cap 2",
+  "engraved scale",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "thumb slide",
+   "part": "thumb slide",
+   "kind": "push",
+   "motion": "pushed along the rule with the thumb",
+   "limits": {
+    "m": [
+     0,
+     0.18
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

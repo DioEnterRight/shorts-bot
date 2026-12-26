@@ -1,0 +1,136 @@
+{
+ "size": [
+  0.72,
+  0.1456,
+  0.1118
+ ],
+ "min": [
+  -0.36,
+  0,
+  0
+ ],
+ "max": [
+  0.36,
+  0.1456,
+  0.1118
+ ],
+ "triangles": 69251,
+ "meshes": 21,
+ "names": [
+  "coat hook 1",
+  "coat hook 2",
+  "coat hook 3",
+  "coat hook 4",
+  "oak board"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "screw 1",
+   "part": "screw 1",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 2",
+   "part": "screw 2",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 3",
+   "part": "screw 3",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 4",
+   "part": "screw 4",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 5",
+   "part": "screw 5",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 6",
+   "part": "screw 6",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 7",
+   "part": "screw 7",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw 8",
+   "part": "screw 8",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

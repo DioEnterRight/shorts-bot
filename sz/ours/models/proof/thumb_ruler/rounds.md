@@ -1,0 +1,23 @@
+# thumb_ruler: rounds
+
+## The type
+A joiner's 12-inch boxwood rule with a brass slide moved by the thumb.
+
+## [A] assumed
+No source was read. Assumed: width 30 mm, thickness 4.6 mm, slide 30 mm long, run 18 cm; its length is 12 inches = 304.8 mm.
+
+## What makes it
+A long yellow rule with brass ends and a brass rider; the engraved scales; the ribbed thumb rest.
+
+## Keywords this model needs, and where
+- procedural modeling: sz/ours/blender/thumb_ruler.py.
+- PBR materials, weathering: lib/aged.js.
+- ambient occlusion: baked per vertex.
+- decals: the engraved scale.
+- metal reflections: brass.
+- shadow mapping, contact shadows, depth of field: the stage.
+
+## Rounds
+
+## r1
+- defects: the wood is egg-yellow; the first view shows a third of the rule; the slide leaves the picture while it moves; the caps were not listed as fixed; height and depth targets were my own wrong sums.

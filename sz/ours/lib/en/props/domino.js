@@ -35,13 +35,15 @@ function panel(draw, tone, seed) {
     draw(c, w, h, tone);
   }, { data: !tone, seed });
 }
+// the fine canals of bone, seen all over the tile (a height picture, 1 cm a repeat)
+const canals = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#a0a0a0'; c.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { const x = R() * w, y = R() * h, l = 8 + R() * 70; c.strokeStyle = `rgba(40,40,40,${.12 + R() * .5})`; c.lineWidth = .7 + R() * 1.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + (R() - .5) * 4, y + l); c.stroke(); } }, { repeat: [100, 100], data: true, seed: 5 });
 const pips = n => (c, w, h, tone) => { for (const [x, y] of PIPS[n]) { const X = w / 2 + x * w * .29, Y = h / 2 - y * h * .29, r = w * .085, g = c.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, tone ? '#0e0a07' : '#101010'); g.addColorStop(.75, tone ? '#17100b' : '#303030'); g.addColorStop(1, tone ? '#2c1f14' : '#a0a0a0'); c.fillStyle = g; c.beginPath(); c.arc(X, Y, r, 0, 7); c.fill(); } };
 const picture = name => (c, w, h, tone) => { const L = document.createElement('canvas'); L.width = w; L.height = h; const q = L.getContext('2d'); q.translate(w / 2, h * .51); q.scale(w * .42, w * .42); q.fillStyle = q.strokeStyle = tone ? INK : '#202020'; q.lineJoin = q.lineCap = 'round'; ART[name](q); c.drawImage(L, 0, 0); };
 const word = text => (c, w, h, tone) => { const k = tone ? RED : '#202020'; c.fillStyle = c.strokeStyle = k; c.textAlign = 'center'; c.textBaseline = 'middle'; let s = 330; c.font = `900 ${s}px Georgia, serif`; s = Math.min(330, s * w * .80 / c.measureText(text).width); c.font = `900 ${s}px Georgia, serif`; c.fillText(text, w / 2, h * .51); c.lineWidth = 9; for (const y of [.27, .75]) { c.beginPath(); c.moveTo(w * .14, h * y); c.lineTo(w * .43, h * y); c.moveTo(w * .57, h * y); c.lineTo(w * .86, h * y); c.stroke(); c.beginPath(); c.moveTo(w * .5, h * y - 17); c.lineTo(w * .5 + 17, h * y); c.lineTo(w * .5, h * y + 17); c.lineTo(w * .5 - 17, h * y); c.fill(); } };
 
 export async function build(ctx, { parent = null, scale = 1, print = 'tank' } = {}) {
   const S = await kit(ctx), named = typeof print === 'string';
-  const bone = own(S.celluloid, { color: '#d3c39c', roughness: .42, clearcoat: .35 }), ebony = own(S.walnut, { color: '#241a15', roughness: .55 });
+  const bone = own(S.celluloid, { color: '#cdbd98', roughness: .42, clearcoat: .35, bumpMap: canals(), bumpScale: .5 }), ebony = own(S.walnut, { color: '#241a15', roughness: .55 });
   const K = thing('domino', { MESH, mats: { bone, ebony, brass: S.brass }, parent, scale, plain: 'one tile: no rooms',
     moves: [{ name: 'tile', key: 'fall', deg: 90, axis: [1, 0, 0], motion: 'tips over its lower front edge and falls on its face' }],
     drawn: { 'engraved panel': 'engraving filled with ink' }, anchors: { top: [0, .050, 0], face: [0, .025, .005] },
@@ -55,5 +57,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   return stage(ctx, K, { kind: 'counter', views: [
     { pos: [.045, .060, .135], look: [0, .024, 0], fov: 30, set: { fall: 0 } }, { pos: [-.075, .060, -.100], look: [0, .024, 0], fov: 30, set: { fall: 0 } },
-    { pos: [.105, .055, .080], look: [0, .020, .015], fov: 32, set: { fall: .45 } }, { pos: [-.060, .075, .125], look: [0, .010, .022], fov: 32, set: { fall: 1 } }] });
+    { pos: [.135, .070, .100], look: [0, .020, .016], fov: 34, set: { fall: .45 } }, { pos: [-.075, .100, .150], look: [0, .006, .026], fov: 34, set: { fall: 1 } }] });
 }

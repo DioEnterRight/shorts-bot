@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "3 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'stone money', 'power': 'human', 'era': [1000, 2030], 'region': 'Micronesia', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [1.7881, 1.7998, 2.479] m vs target [1.85, 1.8, 2.52] (worst 3.3%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "93160 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "1 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 3,
+ "size": [
+  1.7881,
+  1.7998,
+  2.479
+ ],
+ "triangles": 93160
+}

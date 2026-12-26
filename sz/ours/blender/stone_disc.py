@@ -22,7 +22,7 @@ def thick(q):
     """half the thickness at a radius: a swelling round the hole, steps outwards, a blunt rim"""
     t = .150 - .085 * max(0, min(1, (q - .16) / .74)) ** .8
     for ring in (.36, .55, .73):    # the cut steps, worn round
-        t += .0075 * (1 - 1 / (1 + math.exp(-(q - ring) / .008))) - .0035
+        t += .0190 * (1 / (1 + math.exp((q - ring) / .007))) - .0095 - .006 * math.exp(-((q - ring - .012) / .011) ** 2)
     return t
 
 
@@ -42,7 +42,7 @@ def rock(p, a, q, side):
 
 nA = 288
 prof = []   # (radius, half thickness signed, normal r, normal z)
-nr = 46
+nr = 66
 for i in range(nr + 1):
     q = HOLE + .040 + (R - .050 - HOLE - .040) * i / nr
     prof.append((q, thick(q), 0, 1))

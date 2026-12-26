@@ -11,10 +11,12 @@ export MSYS_NO_PATHCONV=1; R=DioEnterRight/shorts-bot; cd "$(git rev-parse --sho
 if [ "$1" != fetch ]; then
   t=$T/a; mkdir -p "$t"; printf '%s\n' "$@" > "$t/list"; export GIT_INDEX_FILE=$t/index; git read-tree origin/main
   put(){ git update-index --add --cacheinfo "100644,$(git hash-object -w --path "$2" "$1"),$2"; }
+  # all at once: one git call for hundreds of files (one call a file took ten minutes, 26 December)
+  many(){ cat > "$t/names"; [ -s "$t/names" ] || return 0; git hash-object -w --stdin-paths < "$t/names" > "$t/shas"; paste -d ' ' "$t/shas" "$t/names" | sed 's/^\([0-9a-f]*\) /100644 \1\t/' | git update-index --add --index-info; }
   put sz/ours/ci/model-sheets.yml .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
-  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
+  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && echo "$f"; done | many
   # the full-model test needs its own tools, the director and the library table
-  if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && put "$f" "$f"; done; fi
+  if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && echo "$f"; done | many; fi
   par=$(git ls-remote origin "refs/heads/$br" | cut -f1); [ -n "$par" ] && git fetch -q origin "$br" || par=$(git rev-parse origin/main)
   sha=$(git commit-tree "$(git write-tree)" -p "$par" -m "Model sheets: $lane
 

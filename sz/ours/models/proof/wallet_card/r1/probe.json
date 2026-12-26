@@ -1,0 +1,99 @@
+{
+ "size": [
+  0.1135,
+  0.0113,
+  0.099
+ ],
+ "min": [
+  -0.0595,
+  0,
+  -0.053
+ ],
+ "max": [
+  0.054,
+  0.0113,
+  0.046
+ ],
+ "triangles": 62044,
+ "meshes": 19,
+ "names": [
+  "card face",
+  "card pocket 1",
+  "card pocket 2",
+  "card pocket 3",
+  "lower half",
+  "spine",
+  "wallet thread"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "cover",
+   "part": "cover",
+   "kind": "turn",
+   "motion": "folds open on the spine",
+   "limits": {
+    "deg": [
+     0,
+     176
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 1",
+   "part": "card 1",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 2",
+   "part": "card 2",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "card 3",
+   "part": "card 3",
+   "kind": "push",
+   "motion": "slides out of its pocket",
+   "limits": {
+    "m": [
+     0,
+     0.036
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "folded notes",
+   "part": "folded notes",
+   "kind": "push",
+   "motion": "drawn out of the note pocket",
+   "limits": {
+    "m": [
+     0,
+     0.045
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

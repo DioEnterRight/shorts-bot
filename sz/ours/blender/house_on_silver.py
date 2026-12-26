@@ -32,7 +32,7 @@ def rect(x0, x1, y0, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
-S.box(W + .010, .0030, D + .010, (0, F + .0015, 0), H, "stain", .0008)
+S.box(W + .010, .0029, D + .010, (0, F + .00165, 0), H, "stain", .0008)
 DOOR = rect(-.0095, .0095, .0012, .0330)
 WIN = [rect(s * .030 - .0090, s * .030 + .0090, .0150, .0330) for s in (1, -1)]
 with S.part(longest=.010):
@@ -67,17 +67,17 @@ window(0, .0160, .0330, .0100, (0, -D / 2 + T / 2), 180)
 for x in (-.0106, .0106):       # the door's casing
     S.box(.0022, .0340, .0046, (x, B + .0170, D / 2 - T / 2), H, "trim", .0002, seg=1)
 S.box(.0256, .0024, .0050, (0, B + .0342, D / 2 - T / 2), H, "trim", .0002, seg=1)
-S.box(.0220, .0022, .0070, (0, F + .0041, D / 2 + .0035), H, "stain", .0005)
+S.box(.0220, .0022, .0070, (0, F + .0028, D / 2 + .0035), H, "stain", .0005)
 for sx in (1, -1):              # corner boards
     for sz in (1, -1):
         S.box(.0034, WH, .0034, (sx * W / 2, B + WH / 2, sz * D / 2), H, "trim", .0004, seg=1)
 
-DR = S.node("front door", (-.0092, B + .0170, D / 2 - .0008), parent=H)
-S.box(.0180, .0312, .0016, (0, B + .0171, D / 2 - .0016), DR, "door", .0003)
+DR = S.node("front door", (-.0092, B + .0170, D / 2 + .0008), parent=H)
+S.box(.0180, .0312, .0016, (0, B + .0171, D / 2 - .0004), DR, "door", .0003)
 for y in (.0100, .0235):
-    S.box(.0120, .0092, .0008, (0, B + y, D / 2 - .0006), DR, "door", .0003)
-    S.box(.0120, .0092, .0008, (0, B + y, D / 2 - .0026), DR, "door", .0003)
-for z in (.0006, -.0038):
+    S.box(.0120, .0092, .0008, (0, B + y, D / 2 + .0006), DR, "door", .0003)
+    S.box(.0120, .0092, .0008, (0, B + y, D / 2 - .0014), DR, "door", .0003)
+for z in (.0018, -.0026):
     S.lathe([(0, -.0010), (.0010, -.0008), (.0013, 0), (.0010, .0008), (0, .0010)], (.0066, B + .0165, D / 2 + z), DR, "brass", "Y", 14)
 
 # ── what stands inside ──
@@ -108,7 +108,7 @@ for i in range(3):
 EV = .0070
 rise, half = GH - WH, D / 2
 ang = math.degrees(math.atan2(rise, half))
-R = S.node("roof", (0, B + WH + .0002, -D / 2 - .0015), parent=H)
+R = S.node("roof", (0, B + WH - .0068, -D / 2 - .0078), parent=H)
 ln = math.hypot(rise, half) + EV
 for s in (1, -1):
     c, sn = math.cos(ang * RAD), math.sin(ang * RAD)

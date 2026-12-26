@@ -1,0 +1,22 @@
+# stone_disc: rounds
+
+## The type
+A rai stone, the limestone money of Yap, leaning on two stones, with its carrying pole through the hole.
+
+## [A] assumed
+No source was read. Assumed: 1.8 m across, 30 cm thick at the hole, hole 29 cm, three cut steps, 7 degrees lean, pole 2.5 m of bamboo.
+
+## What makes it
+A big pale disc with a hole and a pole through it; the step rings, tool pits, blows knocked out of the rim; damp grime in the hollows.
+
+## Keywords this model needs, and where
+- procedural modeling: sz/ours/blender/stone_disc.py.
+- PBR materials, weathering: lib/aged.js.
+- ambient occlusion: baked per vertex.
+- displacement: waves, pits, chips in the geometry (noise).
+- shadow mapping, contact shadows, depth of field: the stage.
+
+## Rounds
+
+## r1
+- defects: dead leaves and long scratches of the borrowed picture on the stone, no steps to be seen, the pole red like mahogany, the third view black in the shade; the width target was my own guess.
