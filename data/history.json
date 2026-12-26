@@ -6084,7 +6084,8 @@
       "ig_state": "posted",
       "yt_video_id": "dvPos9_2mOQ",
       "yt_state": "posted",
-      "published_at": "2026-12-12T16:52+05:30"
+      "published_at": "2026-12-12T16:52+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-161552-en-free-samples-and-reciprocity",
@@ -10628,8 +10629,15 @@
         "ending": "you_lesson"
       },
       "tag": "vid-20261226-125510-en-pain-of-paying-tap-versus-ca",
-      "status": "queued",
-      "created": "2026-12-26T15:01+05:30"
+      "status": "published",
+      "created": "2026-12-26T15:01+05:30",
+      "slot": "2026-12-26 16:48",
+      "ig_media_id": "17931824052448609",
+      "ig_link": "https://www.instagram.com/reel/DhaO4_vNAc0/",
+      "ig_state": "posted",
+      "yt_video_id": "ECGT3w_acbQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T16:52+05:30"
     },
     {
       "id": "20261226-150317-en-where-returned-gifts-go",

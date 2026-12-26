@@ -39,6 +39,7 @@ WS = ROOT / "sz" / "ws"
 OURS = ROOT / "sz" / "ours"
 SLUG = "ex-models"                      # the bench episode (gitignored: episodes/ex-*)
 FIXTURE = "stage-fixture"
+COUNTER = "hand-test"   # tests/hand_test: a clerk turns a counter machine's crank and draws its drawer, by the places the model offers (api.grips)
 DOOR = "door-test"                      # the door-open test film (sz/ours/tests/door_test)
 DOOR_STILLS = {"class40": ",".join(map(str, (0.2, 1.4, 2.5, 3.4, *director.RAIL_RELEASE, 4.6, 6.2, 8.2))), "br_handlamp": "0.2,1.4,3,4.4,5.2,6.4,8.2,8.6,9.4", "gpo_mailbag": "0.2,1.8,2.4,3.4,4,5,6,7.2"}
 CLIMB_SECONDS, WALK_STILLS = 8.6, 24   # the climb film's length; stills spread over a walk film
@@ -379,7 +380,10 @@ def door(mid: str, stage: str) -> int:
         ends(mid, stage, dst)
     stills = DOOR_STILLS[mid] if not reg else spread(secs, WALK_STILLS if secs > 12 else 9)
     ok, film, ev["files"] = film_stage(director.DOOR_PART[mid], stage, stills, dst, CLIMB_SECONDS if two else secs, slug=slug)
-    ev["holds"] = json.loads((WS / "qc" / slug / director.DOOR_PART[mid] / stage / "stagecheck.json").read_text(encoding="utf-8")).get("holds") or []
+    sj = WS / "qc" / slug / director.DOOR_PART[mid] / stage / "stagecheck.json"
+    if not sj.exists():   # the page stopped before the check began: its own words stand above, this is no judgement of the model
+        raise SystemExit(f"{mid} {stage}: the film's page did not start, so stagecheck wrote nothing. Read 'Page errors' above and repair the place or the film block")
+    ev["holds"] = json.loads(sj.read_text(encoding="utf-8")).get("holds") or []
     if film:
         ev["film"] = film
     if two:
@@ -406,9 +410,10 @@ def hands(mid: str, modes: list[str]) -> int:
         climb = mode in CLIMB
         if climb and director.DOOR_PART.get(mid) != "class40":
             raise SystemExit(f"{mode}: only class40 has a climb film (tests/door_test/film.js)")
-        slug = DOOR if climb else FIXTURE
-        qs = f"part={director.DOOR_PART[mid]}&cam={CLIMB[mode]}" if climb else f"bad={mode}"
-        rc, out = run("bash", str(OURS / "tests" / "door_test.sh"), cwd=ROOT) if climb else run("bash", str(OURS / "tests" / "stage_fixture.sh"), mode, cwd=ROOT, timeout=3600)
+        counter = mode == "counter"
+        slug = DOOR if climb else COUNTER if counter else FIXTURE
+        qs = f"part={director.DOOR_PART[mid]}&cam={CLIMB[mode]}" if climb else f"part={mid}" if counter else f"bad={mode}"
+        rc, out = run("bash", str(OURS / "tests" / ("door_test.sh" if climb else "hand_test.sh")), cwd=ROOT) if climb or counter else run("bash", str(OURS / "tests" / "stage_fixture.sh"), mode, cwd=ROOT, timeout=3600)
         (out_dir / f"{mode}_fixture.txt").write_text(out, encoding="utf-8")
         ep = WS / "episodes" / slug
         sj_path = WS / "qc" / slug / f"{mode}_stagecheck.json"
@@ -417,7 +422,7 @@ def hands(mid: str, modes: list[str]) -> int:
         (out_dir / f"{mode}_stagecheck.log").write_text(log, encoding="utf-8")
         sj = json.loads(sj_path.read_text(encoding="utf-8"))
         R = sz_rules.Report(ep)
-        sz_rules.grip_sheet(ep, sj, R, q=f"s={2 if climb else 1}&nocap=1&{qs}", close=climb)   # a climb is filmed from far off: twice the size, and the hand itself beside the wide crop
+        sz_rules.grip_sheet(ep, sj, R, q=f"s={2 if climb or counter else 1}&nocap=1&{qs}", close=climb or counter)   # a climb is filmed from far off: twice the size, and the hand itself beside the wide crop
         gdir = WS / "qc" / slug / "grips"
         crops = json.loads((gdir / "grips.json").read_text(encoding="utf-8")) if (gdir / "grips.json").exists() else []
         dst = out_dir / mode
