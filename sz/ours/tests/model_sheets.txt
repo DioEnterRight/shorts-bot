@@ -1,2 +1,2 @@
-round thumb_ruler 4 0,1,2
+round thumb_ruler 5 0,1,2
 thumb_ruler_c props/thumb_ruler 0 .5 check
