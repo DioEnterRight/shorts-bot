@@ -117,7 +117,8 @@ async function climb(ctx, W, P, sc) {
     for (const [x, z, q] of [[-1.42, -1.42, 0], [-1.36, -1.36, 1], [-1.45, -1.33, 2]]) { add(yd, 'lid', cyl(r, r, .022, 32), mat(cols[q], { metalness: .35, roughness: .5 }), x, .178 + q * .026, z); add(yd, 'lid', new THREE.TorusGeometry(r, .013, 8, 36).rotateX(Math.PI / 2), mat('#2b3640', { metalness: .5, roughness: .45 }), x, .186 + q * .026, z); }
     yd.position.copy(W.at(0, 0, 0)); yd.rotation.y = -W.yaw; ctx.scene.add(yd); }
   const empty = drum('#5d7889', null); add(empty, 'barrel', new THREE.CylinderGeometry(r + .003, r + .003, h * .3, 24, 1, true, -.72, 1.44), sign(['EMPTY'], .42, .216, { bg: '#5d7889', ink: '#f4efe2', size: .72 }), 0, h * .5).rotation.y = -Math.PI / 2;
-  const paper = group('paper label'), pp = label.clone(); pp.side = THREE.DoubleSide; add(paper, 'paper label', new THREE.CylinderGeometry(r + .0085, r + .0085, h * .31, 24, 1, true, -.76, 1.52), pp, 0, 0).rotation.y = -Math.PI / 2; ctx.scene.add(paper);      // the paper label comes off as the barrel rocks: under it stands what is in it empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
+  const paper = group('paper label'), worn = group('label on it'), pp = label.clone(); pp.side = THREE.DoubleSide; add(paper, 'paper label', new THREE.CylinderGeometry(r + .0085, r + .0085, h * .31, 24, 1, true, -.76, 1.52), pp, 0, 0).rotation.y = -Math.PI / 2; for (const m of paper.children) { const q = m.clone(); q.position.y = h * .5; worn.add(q); } empty.add(worn); ctx.scene.add(paper);      // the paper label comes off as the barrel rocks: under it stands what is in it
+  empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
   const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), lean = y => nrm.clone().multiplyScalar(.36 * Math.max(-.25, 1 - y / top)), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)).add(lean((i + 1) * sp)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
@@ -152,9 +153,9 @@ async function climb(ctx, W, P, sc) {
   return {
     beats: BEATS, centre: [X - .15, -.08], wide: 1.3, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
     update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u));
-      { const v = Math.max(0, u - OFF), on = rock(OFF, V(X, h * 1.5, zs)), k = clamp(v / .62), y = lerp(on.y, .37, k * k); if (v <= 0) { paper.position.copy(wp(rock(u, V(X, h * 1.5, zs)))); paper.rotation.set(tilt(u), -W.yaw, 0, 'YXZ'); } else { paper.position.copy(wp(V(on.x - .1 * ss(clamp(v / .12)) - .42 * k, y, on.z - .1 * k))); paper.rotation.set(tilt(OFF) * (1 - k), -W.yaw, 1.45 * ss(k), 'YXZ'); } paper.updateMatrixWorld(true); } a.draw(cur, { t }); },
+      { const v = Math.max(0, u - OFF), on = rock(OFF, V(X, h * 1.5, zs)), k = clamp(v / .62), y = lerp(on.y, .37, k * k); paper.visible = v > 0; worn.scale.setScalar(v > 0 ? 1e-4 : 1); paper.position.copy(wp(V(on.x - .1 * ss(clamp(v / .12)) - .42 * k, y, on.z - .1 * k))); paper.rotation.set(tilt(OFF) * (1 - k), -W.yaw, 1.45 * ss(k), 'YXZ'); paper.updateMatrixWorld(true); } a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
-    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }, { match: 'paper label', t0: inv(2.9), t1: 99, why: 'a loose paper label rocks with the barrel, comes off and falls' }],
+    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }, { match: 'paper label', t0: inv(2.9), t1: 99, why: 'a loose paper label comes off the rocking barrel and falls' }], pops: [{ match: 'paper label', t0: inv(4.7), t1: inv(5.05), why: 'until then it is the label on the barrel' }],
       grips: [[.12, 'climbs'], [.6, 'hand over hand'], [1.15, 'hand over hand'], [1.6, 'steps off']].map(([u, ev]) => ({ who: a.def.name, t: inv(u), prop: 'ladder', ev })) }),
   };
 }
@@ -243,16 +244,18 @@ async function alone(ctx, W, P, sc) {
 
 // ═══ file: one leader sends a file of people through a doorway ═══
 // a way of pale slabs to the door between low posts with chains, and flower tubs: the near half of the square is not bare paving
-function approach(W, x1, zc) {
+function approach(W, x1, zc, turned = 0) {      // turned = the way comes a little from the right (rad), about the door
   const g = group('approach'), slab = [mat('#d8c7a4', { roughness: .95 }), mat('#cbb78f', { roughness: .95 }), mat('#e0d2b2', { roughness: .95 })], iron = mat('#2a2d38', { roughness: .5, metalness: .4 }), stone = mat('#cdbb98', { roughness: .9 }), hw = .72;
+  const tub = (k, c) => { const q = group('flower tub'), col = mat(['#d8343c', '#f0b02e'][c], { roughness: .8 }); add(q, 'flower tub', cyl(.25, .2, .3, 24), stone, 0, .15); add(q, 'flower tub', new THREE.TorusGeometry(.25, .025, 10, 30).rotateX(Math.PI / 2), stone, 0, .3); add(q, 'flower tub', new THREE.SphereGeometry(.23, 20, 14).scale(1, .62, 1), mat('#3f7436', { roughness: .95 }), 0, .33);
+    for (let i = 0; i < 13; i++) { const a = i * 2.4, r = .2 * Math.sqrt((i + .5) / 13); add(q, 'flower tub', new THREE.IcosahedronGeometry(.036, 1), col, r * Math.cos(a), .335 + .142 * Math.sqrt(1 - (r / .235) ** 2), r * Math.sin(a)); } q.scale.setScalar(k); return q; };
   const base = add(g, 'approach', box(9.2, .012, 2 * hw), mat('#8f7a5c', { roughness: 1 }), x1 - 4.6, .008, zc); base.castShadow = false;
   for (let r = 0; r < 15; r++) for (let i = 0; i < 3; i++) { const w = [.52, .4, .52][i], z = [-.46, .02, .48][i] + (r % 2 ? .03 : -.03); const m = add(g, 'approach', box(.575, .016, w - .02), slab[(r * 2 + i * 5) % 3], x1 - .3 - r * .6, .014, zc + z); m.castShadow = false; }
   for (const s of [-1, 1]) { const z = zc + s * (hw + .2), X0 = [.35, -.65, -1.65, -2.65, -3.65];
     X0.forEach((x, i) => { add(g, 'post', cyl(.045, .055, .5, 16), iron, x, .25, z); add(g, 'post', new THREE.SphereGeometry(.065, 18, 14), iron, x, .53, z); add(g, 'post', cyl(.085, .095, .05, 18), stone, x, .025, z);
       if (i) add(g, 'chain', new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(x, .44, z), V(x + .5, .2, z), V(x + 1, .44, z)), 20, .013, 8), iron); });
-    for (const [x, c] of [[-.15, '#d8343c'], [-2.15, '#f0b02e']]) { const o = zc + s * (hw + .62); add(g, 'flower tub', cyl(.25, .2, .3, 24), stone, x, .15, o); add(g, 'flower tub', new THREE.TorusGeometry(.25, .025, 10, 30).rotateX(Math.PI / 2), stone, x, .3, o); add(g, 'flower tub', new THREE.SphereGeometry(.23, 20, 14).scale(1, .62, 1), mat('#3f7436', { roughness: .95 }), x, .33, o);
-      for (let k = 0; k < 13; k++) { const a = k * 2.4, q = .2 * Math.sqrt((k + .5) / 13); add(g, 'flower tub', new THREE.IcosahedronGeometry(.036, 1), mat(c, { roughness: .8 }), x + q * Math.cos(a), .335 + .142 * Math.sqrt(1 - (q / .235) ** 2), o + q * Math.sin(a)); } } }
-  g.position.copy(W.at(0, 0, 0)); g.rotation.y = -W.yaw; return g;
+    if (s > 0 || !turned) for (const [x, c] of [[-.15, 0], [-2.15, 1]]) { const q = tub(1, c); q.position.set(x, 0, zc + s * (hw + .62)); g.add(q); } }
+  for (const [x, z, k, c] of [[-.35, -1.5, 1.25, 0], [-1.35, -1.22, 1.1, 1], [-2.2, -.78, 1, 0]]) { const y = x - x1, a = -turned, q = tub(k, c); q.position.set(x1 + y * Math.cos(a) + (z - zc) * Math.sin(a), 0, zc - y * Math.sin(a) + (z - zc) * Math.cos(a)); g.add(q); }      // tubs on the free side
+  const o = group('approach'); g.position.set(-x1, 0, -zc); o.add(g); o.position.copy(W.at(x1, 0, zc)); o.rotation.y = -W.yaw + turned; return o;
 }
 function townHall(sc, street) {      // the front of a brick town hall: a stone doorway, both leaves open inward, a hall behind it
   const g = group('town hall'), c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#c9ab8c'; x.fillRect(0, 0, 512, 512);
@@ -278,9 +281,9 @@ function townHall(sc, street) {      // the front of a brick town hall: a stone 
   const l = new THREE.PointLight('#ffd08a', 5, 6, 1.6); l.position.set(th + 2.2, 2.1, 0); g.add(l); return { g, doors };
 }
 async function file(ctx, W, P, sc) {
-  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D, approach(W, X - .1, zc)); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
+  const [lead, ...men] = await Promise.all(sc.cast.map((k, i) => person(ctx, k, sc.names?.[i]))), X = 2.35, zc = .12, { g: D, doors } = townHall(sc, W.id === 'town_square'); D.position.copy(W.at(X, 0, zc)); D.rotation.y = -W.yaw; ctx.scene.add(D, approach(W, X - .1, zc, Math.atan(.3))); D.updateMatrixWorld(true); for (const d of doors) { d.applyMatrix4(D.matrixWorld); ctx.scene.add(d); } ctx.scene.updateMatrixWorld(true);
   // the way: up the slabs from the square, a little from the right, straight in through the door and on into the hall (s = metres along local x). One pace length, two paces apart: they march in step
-  const GAP = .6, NEXT = 2 * GAP, x0 = -3, path = s => { const x = x0 + s; return W.at(x, 0, zc + .13 * Math.max(0, 2.1 - x)).toArray(); };
+  const GAP = .6, NEXT = 2 * GAP, x0 = -3, path = s => { const x = x0 + s; return W.at(x, 0, zc + .3 * Math.max(0, 2.0 - x)).toArray(); };
   const pos = W.at(1.12, 0, -.68), yaw = yawTo(V(), W.dir(-.86, 0, .5)), arm = ST.camSide(pos, yaw, W.at(1.12, 0, 4)), E = expr([[0, 'yell'], [.9, 'proud'], [2.6, 'yell'], [3.4, 'smug'], [4.6, 'proud']], 1);
   ctx.scene.add(new THREE.HemisphereLight('#fff3e0', '#e6b48c', 1.8));      // the front lies in the shade: light from the square, so the brick reads on a phone
   let S = [];
@@ -289,8 +292,8 @@ async function file(ctx, W, P, sc) {
     update(u, t) {
       const run = .95 - x0 + .53 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, beat = .1 * Math.sin(TAU * run / GAP);
       // the captain's orders: he waves them up the way, his arm sweeps to the door and beats the step, then both fists on the hips, chin up
-      const goal = W.at(-.1, 1.2, .5).lerp(W.at(2.3, 1.3 + beat, .02), ss(seg(u, 1.5, 2.4))), done = ss(seg(u, 4.3, 4.9));
-      const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) * (1 - done) }).hands }); Q.lean = (Q.lean || 0) - .05 * done; Q.lookAt = u > 4.4 ? null : W.at(-.2, 1.4, .6).lerp(W.at(1.5, 1.35, .5), ss(seg(u, 1.4, 2.6))); lead.draw(talk(Q, E(u)), { t });
+      const goal = W.at(-.1, 1.2, .95).lerp(W.at(2.3, 1.3 + beat, .02), ss(seg(u, 1.5, 2.4))), done = ss(seg(u, 4.3, 4.9));
+      const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) * (1 - done) }).hands }); Q.lean = (Q.lean || 0) - .05 * done; Q.lookAt = u > 4.4 ? null : W.at(-.2, 1.4, 1.0).lerp(W.at(1.5, 1.35, .5), ss(seg(u, 1.4, 2.6))); lead.draw(talk(Q, E(u)), { t });
       S = men.map((p, i) => { const s = run - i * NEXT, c = .16 * Math.cos(TAU * s / GAP), Z = { ...R6.walk(p.G, path, s, { stride: GAP, lean: .01, crouch: .985, amp: .8 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; Z.hands = { L: { a: [.07 - c, .17, -1.03] }, R: { a: [.07 + c, .17, -1.03] } };
         p.draw(Z, { t }); return Z; });
     },
@@ -424,7 +427,7 @@ async function findsFirst(ctx, W, P, sc) {
     update(u, t) {
       const s = len * ss(seg(u, T0, T1)), here = path(s), yaw = turn(turn(away, along, ss(seg(u, T0 - .55, T0 + .05))), front, ss(seg(u, T1 - .15, T1 + .4))), k = ss(seg(u, T0 - .1, T0 + .35)) * (1 - ss(seg(u, T1 - .4, T1 + .05)));
       const S = { ...style(P, R6.stand(G, here, yaw, t, { seed: 1 }), t), hands: { L: HIP, R: HIP } }; cur = S; if (k > 0) { const Z = R6.walk(G, path, s, { stride: len / 2, lean: .06 }); cur = { ...R6.mixS(S, Z, k), yaw, pos: here, feet: Z.feet, hands: { L: mix(HIP, Z.hands.L, k), R: mix(HIP, Z.hands.R, k) } }; }
-      const bend = ss(seg(u, 4.0, 4.7)) * (1 - .22 * ss(seg(u, 5.2, 5.7))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + 1.02 * bend; cur.crouch = (cur.crouch ?? .972) - .24 * bend; if (g > 0) { const f = ST.camSide(W.at(from.x, 0, from.z + len), front, W.at(-4, 1.5, 0)), o = f === 'L' ? 'R' : 'L', sh = R6.solve(G, cur)['sh' + f], to = sh.clone().add(it.clone().sub(sh).setLength(.55)); cur.hands = { [o]: mix(HIP, LAP, g), [f]: mix(HIP, { grip: to, kind: 'open', palmB: [0, -1, 0], poleB: [-.3, .8, -.7] }, g) }; }      // one hand down to it, one at his chest
+      const bend = ss(seg(u, 4.0, 4.7)) * (1 - .22 * ss(seg(u, 5.2, 5.7))), g = ss(seg(u, 4.3, 4.8)); cur.lean = (cur.lean || 0) + 1.02 * bend; cur.crouch = (cur.crouch ?? .972) - .17 * bend; if (g > 0) { const f = ST.camSide(W.at(from.x, 0, from.z + len), front, W.at(-4, 1.5, 0)), o = f === 'L' ? 'R' : 'L', sh = R6.solve(G, cur)['sh' + f], to = sh.clone().add(it.clone().sub(sh).setLength(.55)); cur.hands = { [o]: mix(HIP, LAP, g), [f]: mix(HIP, { grip: to, kind: 'open', palmB: [0, -1, 0], poleB: [-.3, .8, -.7] }, g) }; }      // one hand down to it, one at his chest
       const p = dogAt(u), sn = ss(seg(u, 1.1, 1.6)) * (1 - .75 * ss(seg(u, 4.9, 5.3))); dp = W.at(p.x, .3, p.z); cur.lookAt = u < T0 - .5 ? null : u < T1 - .6 ? dp : it; a.draw(talk(cur, E(u)), { t });
       D.g.position.copy(W.at(p.x, 0, p.z)); D.g.rotation.y = -W.yaw - dogYaw(u); D.set(p.z + .42 + .5 * ss(seg(u, T0 + .1, T1 - .2)), clamp(sn * (1 + .06 * Math.sin(u * 13))), .55 * Math.sin(t * (u > 1.3 ? 17 : 9)), -.75 * ss(seg(u, 4.95, 5.3))); D.g.updateMatrixWorld(true);
     },
