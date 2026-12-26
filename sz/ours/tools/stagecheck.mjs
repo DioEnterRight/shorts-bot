@@ -309,6 +309,9 @@ const cutFlags = ts.map((t, k) => k > 0 && !!cutIn(ts[k - 1], t));
 const rows = [];
 const CH = 25; process.stdout.write(`stagecheck: ${info.figs.length} figures, ${info.items.length} objects, ${ts.length} frames at ${FPS} fps `);
 for (let k = 0; k < ts.length; k += CH) { rows.push(...await tab.evaluate((a, b) => window.__SC.run(a, b), ts.slice(k, k + CH), cutFlags.slice(k, k + CH))); process.stdout.write('.'); }
+// the page lists only the hands of the people who are there: give every hand its own place in the list for the whole film (null while its owner is away), else one person's hand is compared with another's when somebody comes or goes
+const handKeys = r => { const n = {}; return (r.P || []).map(p => `${p[0]}#${n[p[0]] = (n[p[0]] || 0) + 1}`); }, HANDS = [...new Set(rows.flatMap(handKeys))];
+for (const r of rows) { if (!r.P) continue; const ix = new Map(handKeys(r).map((key, i) => [key, i])); for (const f of ['P', 'PN', 'S']) if (r[f]) r[f] = HANDS.map(key => ix.has(key) ? r[f][ix.get(key)] : null); }
 console.log('');
 if (errors.length) { console.error('Page errors while sampling:\n' + errors.join('\n')); await bye(1); }
 
@@ -447,7 +450,7 @@ for (const i of smallIdx) {
 const STRICT = !!opt.strict || process.env.SZ_WORK === 'free';
 const SURF = STRICT ? .025 : .015, TJ = STRICT ? .035 : .05, SNAP = STRICT ? 2.0 : 2.5, ABS = STRICT ? .6 : .9, FACE = STRICT ? .75 : .82, ON = STRICT ? .012 : .015;
 const two2 = ks => ks.filter((k, j, a) => a[j + 1] === k + 1 || a[j - 1] === k - 1);
-const hn = (rows[0]?.P || []).map(p => p[0]);
+const hn = HANDS.map(key => key.replace(/#\d+$/, ''));
 // a rail, a pull or a lever the hand closes round (declared in railGrips, rule rail-grip; a group's own parts carry its name: 'brake lever 1 knob') is what it holds, not a surface it sinks into: from .4 s before to .4 s after the grip
 const railOf = (nm, w, t) => (D.railGrips || []).some(g => (nm === g.part || nm.startsWith(g.part + ' ')) && `${g.who} ${g.hand}` === w && t >= g.t0 - .4 && t <= g.t1 + .4);
 const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
@@ -528,15 +531,16 @@ for (const i of smallIdx) { if (!moved.has(i)) continue; const nm = info.items[i
     if (on && I.gap <= .03 && prevGap > .03 && k) at(k, 'set down', on); if (I && I.v) prevGap = I.gap ?? 99; });
   const ts = grips.filter(g => g.prop === nm); for (let j = 0; j + 1 < ts.length; j++) if (ts[j].ev === 'take' || ts[j].ev === 'hands change') { const m = rows.find(r => r.t >= (ts[j].t + ts[j + 1].t) / 2); const ii = m && rows.indexOf(m); if (m && m.I[i] && m.I[i].pr && ts[j + 1].t - ts[j].t > .6) grips.push({ t: +m.t.toFixed(3), prop: nm, ev: 'carry', hands: ts[j].hands, rect: m.I[i].pr }); } }
 // hands on a big thing that stands still (a ladder, a rail): the scene names the moments (api.staging().grips: { who, t, prop, ev }), both hands are cropped
-for (const g of ST.grips || []) { const k = rows.reduce((b, r, j) => Math.abs(r.t - g.t) < Math.abs(rows[b].t - g.t) ? j : b, 0), R0 = rows[k], ps = (R0.P || []).map((p, j) => [p[0], R0.PN[j]]).filter(([w]) => w.replace(/ [LR]$/, '') === g.who); if (!ps.length) continue;
+for (const g of ST.grips || []) { const k = rows.reduce((b, r, j) => Math.abs(r.t - g.t) < Math.abs(rows[b].t - g.t) ? j : b, 0), R0 = rows[k], ps = (R0.P || []).map((p, j) => p && [p[0], R0.PN[j]]).filter(Boolean).filter(([w]) => w.replace(/ [LR]$/, '') === g.who); if (!ps.length) continue;
   const xs = ps.map(p => p[1][0]), ys = ps.map(p => p[1][1]); grips.push({ t: +R0.t.toFixed(3), prop: g.prop, ev: g.ev, hands: ps.map(p => p[0]).join(', '), rect: [Math.min(...xs) - .06, Math.max(...xs) + .06, Math.min(...ys) - .04, Math.max(...ys) + .04].map(v => +v.toFixed(3)) }); }
 grips.sort((a, b) => a.t - b.t);
 // hand-absent: at every touch, take and let go the hand is seen on the prop: in view (not behind the body; a let go of a prop already set down may be
 // behind it: the prop rests), arriving or leaving slowly, for more than one frame
 for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) continue; const i = info.items.findIndex(x => x.name === g.prop), k = rows.findIndex(r => Math.abs(r.t - g.t) < dt / 2); if (i < 0 || k < 0 || info.items[i].handle) continue;   // a handle prop rides the palm (A.take / A.give): grip-place checks its hand
   for (const w of String(g.hands).split(', ')) { const h = hn.indexOf(w); if (h < 0) continue; const why = [], k2 = g.ev === 'let go' ? k + 1 : k - 1, P = rows[k].P[h], Q = rows[k2]?.P[h], c = rows[k].I[i].c, c2 = rows[k2]?.I[i]?.c;
-    if (P[4] && !(g.ev === 'let go' && rows[k].I[i].gap <= .03) && !Object.keys(rows[k].I[i].hs || {}).some(o => o !== w && hn.indexOf(o) >= 0 && !rows[k].P[hn.indexOf(o)][4])) why.push('behind the body');   // another hand in view on it still shows it held
-    if (Q && c && c2 && !cutAt[Math.max(k, k2)]) { const v = Math.hypot(P[1] - Q[1] - (c[0] - c2[0]), P[2] - Q[2] - (c[1] - c2[1]), P[3] - Q[3] - (c[2] - c2[2])) / dt; if (v > ABS) why.push(`moving ${v.toFixed(1)} m/s against it`); }
+    if (!P) why.push('its owner is not there');
+    if (P?.[4] && !(g.ev === 'let go' && rows[k].I[i].gap <= .03) && !Object.keys(rows[k].I[i].hs || {}).some(o => o !== w && hn.indexOf(o) >= 0 && rows[k].P[hn.indexOf(o)] && !rows[k].P[hn.indexOf(o)][4])) why.push('behind the body');   // another hand in view on it still shows it held
+    if (P && Q && c && c2 && !cutAt[Math.max(k, k2)]) { const v = Math.hypot(P[1] - Q[1] - (c[0] - c2[0]), P[2] - Q[2] - (c[1] - c2[1]), P[3] - Q[3] - (c[2] - c2[2])) / dt; if (v > ABS) why.push(`moving ${v.toFixed(1)} m/s against it`); }
     if (g.ev === 'touch' && !(onAt(k + 1, i, w) || onAt(k - 1, i, w))) why.push('for one frame');
     { let a = k, b = k; while (onAt(a - 1, i, w)) a--; while (onAt(b + 1, i, w)) b++; const on0 = info.items[i].round ? .035 : ON, near0 = Math.min(...Array.from({ length: b - a + 1 }, (_, j) => rows[a + j].I[i].hs[w]));
       if (near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
