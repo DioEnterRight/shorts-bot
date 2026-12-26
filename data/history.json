@@ -10698,6 +10698,32 @@
       "tag": "vid-20261226-160930-hi-selling-wedding-mandap-petal",
       "status": "queued",
       "created": "2026-12-26T17:47+05:30"
+    },
+    {
+      "id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "title": "The Tax Year That Lost Eleven Days",
+      "topic": "Why the UK tax year starts on April 6",
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Britain's tax year starts on April 6, for no sensible reason.",
+      "duration": 67.57,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "status": "queued",
+      "created": "2026-12-26T20:11+05:30"
     }
   ],
   "version": 2,

@@ -1,2 +1,2 @@
-round kattumaram 4 0,1,2,3
+round kattumaram 5 0,1,2,3
 kattumaram_c props/kattumaram 0 .5 check
