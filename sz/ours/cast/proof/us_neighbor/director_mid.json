@@ -1,0 +1,71 @@
+{
+ "id": "us_neighbor",
+ "stage": "mid",
+ "round": 4,
+ "sha": "e7a70bd344452d91",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7e31be0110bea22c",
+  "sight": "9794",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the navy hat with its cream band, the waved blond bob with side curls, the coral coat with dark red sleeves, the navy belt and the navy shoes all read against the teal and cream floor and the beige wall. On the front frame (last, about 3.9 s) the navy buttons and the cream collar show. Side-on, the collar is a small pale shape against the pale face and neck, so it reads weakly. The coat is slightly pinker than in the neutral rough_views, but it is still coral with dark red sleeves. That is a light effect, not a lost part. Nothing blends into the background.",
+   "2": "Yes. At about 0.5 s she reaches down to the lamp on the left crate. At 1.1 to 1.6 s she lifts it by the top handle and it hangs under her fist. From about 2 to 3 s she walks with it swinging low and clear of her legs. At about 3.3 s she lowers it onto the right crate. By 3.8 s the lamp stands on the crate top and her hand lets go of the handle. I saw no slide, pop or pass-through. The lamp never touches her legs or feet.",
+   "3": "Yes. Both side curls stay on the head through the turns and the walk. The hat stays seated on the head in every frame. The collar and sleeves stay on the coat. No part detaches or floats."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "walk, side-on frames",
+    "what": "The cream collar is low contrast against the pale face and neck, so it reads only on the front frame.",
+    "fix": "Optional: a slightly warmer cream or a darker collar outline. It is not blocking, because the front view shows it clearly."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The coat looks a little pink under the room light compared with the coral in rough_views.",
+    "fix": "None needed. It is a lighting effect and matches how the pack's other cast read in the same light."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": [
+  {
+   "round": 1,
+   "sha": "4acc3190a05977e8",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "5ed39e2e0c8c01f8",
+   "verdict": "fix",
+   "fixes": [
+    "Translucent panel over the bag at the hip",
+    "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "c85538557cd1fd0b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

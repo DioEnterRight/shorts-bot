@@ -76,6 +76,9 @@ def bench(slug: str) -> None:
     if not (WS / "episodes" / slug / "main.js").exists():
         need(run("node", "tools/new-episode.mjs", slug, "--with", "sets/kitchen.js,cast/costumes_civil.js,cast/costumes_military.js"))
     need(run("node", "../ours/tools/add-ours.mjs", slug, "--force"))
+    # the bench films look a person up in cast_in.js: in this copy it also knows the people of the English films (the film itself is part of every stamp, so it stays as it is)
+    index = WS / "episodes" / slug / "cast" / "cast_in.js"
+    index.write_text(index.read_text(encoding="utf-8") + "\nimport { CAST_EN, EN_OPEN } from './cast_en.js';\nObject.assign(CAST_OPEN, CAST_EN, EN_OPEN);\n", encoding="utf-8")
     if slug == GRIP:
         for f in (OURS / "tests" / "cast_fixture").iterdir():
             shutil.copy2(f, WS / "episodes" / slug / f.name)
@@ -124,10 +127,15 @@ def bytes_sha(*files: Path) -> str:
 FIXTURE = (OURS / "tests" / "cast_fixture" / "film.js", OURS / "tests" / "cast_fixture" / "timeline.json")
 
 
+def kit_of(file: str) -> Path:
+    """The shared kit a costume file is built on: the Indian cast (in_*) or the people of the English films (en_*)."""
+    return CAST / ("en_kit.js" if file.startswith("en_") else "in_kit.js")
+
+
 def files_sha(cid: str, stage: str) -> str:
     """The costume's own file and the shared kit, for mid and final also the fixture they were filmed in: a verdict is for these bytes."""
     info = json.loads((WS / "qc" / "cast_lint.json").read_text(encoding="utf-8"))["cast"][cid]
-    return bytes_sha(CAST / info["file"], CAST / "in_kit.js", *(FIXTURE if stage != "rough" else ()))
+    return bytes_sha(CAST / info["file"], kit_of(info["file"]), *(FIXTURE if stage != "rough" else ()))
 
 
 def passed(cid: str, stage: str, v: dict | None) -> int:
@@ -274,6 +282,8 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
     for f in [*files, *(x["file"] for x in grip_rows)]:
         seen.update(Path(f).read_bytes())
     ask = [*(questions or QUESTIONS[stage])]
+    if questions is None and info["file"].startswith("en_"):   # the English films tell stories of other years
+        ask = [q.replace("an ordinary person of today", "an ordinary person of the time the FACTS name") for q in ask]
     ask[0] = FINDINGS_RULE + ask[0]
     solid = director.load_json(pf / "opaque.json") or {}
     if stage == "final" and questions is None and solid.get("sha") == sha:   # a measured fact, good or bad, only for the bytes it was measured on

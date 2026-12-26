@@ -1,0 +1,46 @@
+{
+ "id": "us_girl",
+ "stage": "rough",
+ "round": 1,
+ "sha": "bd3c5ffa1c95dabb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "71c5ea362784124d",
+  "sight": "8951",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a white ball with a thick ink outline and half-lidded eyes, the limbs are thin black sticks, the body is a flat-colour cone, and the hands are mitten-like with a cuff. The shoes are small boots like the pack's. Differences are small and fit a girl: the pack girl has a plain face, while this one has eyelashes, blush, tiny freckles and plaits. Her hands are cream rather than dark or coloured, which is fine.",
+   "2": "She reads at once as a 1930s village girl. Front, side and back all show the two brown plaits with red bows at the ends, the flower-print dress, the red waistband and the brown boots. Weak points: the round white collar is a tiny notch under the chin and almost vanishes in the side and walk views. The freckles are barely visible at phone size. The skirt reads as a cone, with only faint pleat lines for the gathering.",
+   "3": "Nothing floats or tears. The plaits hang beside the head, stay inside the outline and look the same in every view. The back view shows a flat brown hair disc, as the pack characters do. The hairline step on the forehead in the 3/4 and side views is the same house trick the pack boy uses, so it is not a fault. In the 3/4 back view the arm stick runs as one stiff line down the skirt. It is readable but a little rigid.",
+   "4": "Respectful. She is an ordinary child in a printed cotton dress and plain boots. There is no caricature, lettering, brand or emblem.",
+   "5": "Feet are planted on the ground line in all eight frames, and the lifted foot swings under the body. The knees are stick legs with a slight forward bend. The dress, plaits and bows stay on the body with no tearing or sliding. In the bottom row the hands rest clasped in front of the skirt, which looks a bit stiff but not wrong."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "front and walk views",
+    "what": "The round white collar is very small and nearly invisible at phone size. The facts name it as a feature.",
+    "fix": "Optional: widen the collar a little so it shows in front and 3/4 views."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The freckles are tiny dots and the skirt gathering is faint.",
+    "fix": "Optional: make the freckles a little bigger and the pleat lines a little stronger."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": []
+}

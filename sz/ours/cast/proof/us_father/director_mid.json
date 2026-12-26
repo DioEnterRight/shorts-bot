@@ -1,0 +1,49 @@
+{
+ "id": "us_father",
+ "stage": "mid",
+ "round": 1,
+ "sha": "c4ea7ebb79915d08",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "169aae687ae23de3",
+  "sight": "7262",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the warm kitchen light the straw hat with its brown band, the red check shirt, the blue bib overalls with the chest pocket and leg patch, and the laced brown boots all read clearly against the cream wall, yellow curtain and teal floor. Nothing is lost. The hat band is dark but still separate from the crown, and the black outlines hold the overalls apart from the blue-grey cupboards. The brass strap buttons show only as small gold dots in the front view. The sunburnt cheeks are pink blush on pale skin, and the chin stubble is faint dots that fade at phone size. Both match the pack's style and are only notes.",
+   "2": "Yes. At about 0-1 s the free hand hangs at the side. It then reaches down to the handle on the lamp on the left box (g00, 1.1 s). The lamp lifts with the arm hanging straight and swings slightly while he walks past the legs. It does not slide, pop, or pass through the body or legs. At about 3.8-3.9 s he lowers it onto the right box and lets go, and the lamp rests flat on the lid. The last frame shows the arms hanging free again. No pop or jump shows in either 12-frame strip.",
+   "3": "Yes. The hat brim stays on the head in every walking frame and does not drift, and the hair sideburn stays on the head. The overalls bib and the straps stay on the torso. No loose cloth separates."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok",
+   "g05": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "Sunburnt cheeks and chin stubble are light: pink blush and faint dots on pale skin. They read mostly as a style choice.",
+    "fix": "Optional: slightly stronger stubble dots or a warmer cheek tone if the facts call for a weathered look."
+   },
+   {
+    "severity": "note",
+    "time": "rough_views",
+    "what": "The brass buttons are tiny gold dots on the strap fronts and are hard to see at phone size.",
+    "fix": "Optional: enlarge them a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 6,
+ "history": []
+}
