@@ -18,7 +18,7 @@ const INK = '#14120f', RED = '#8f1d14';
 
 export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 147 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'auction clock'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: .72, color: '#9d8760' }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
+  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: .95, color: '#86734f', normalMap: null }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
     copper = S.copper, glass = S.glass, rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = own(S.steel, { color: '#6f6d68' }), red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
   const add = (n, mat, geos, par = inner) => { const g = G.merge(geos.map(x => { x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const part = (n, x, y, z, par = inner) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); return g; };
@@ -26,7 +26,7 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
 
   // ── the stand: two oak posts on long feet, braced, two rails between them, felt under the feet ──
   { const g = [], legs = [], pads = [];
-    for (const s of [-1, 1]) { const x = s * PX; g.push(BOX(.09, CY - .08, .08, x, (CY - .08) / 2 + .05, -.02)); legs.push(slab([[-.34, 0], [.34, 0], [.31, .05], [.08, .085], [-.08, .085], [-.31, .05]], -.052, .052, [], .008).rotateY(PI / 2).translate(x, .012, -.02));
+    for (const s of [-1, 1]) { const x = s * PX; g.push(BOX(.09, CY + .01, .08, x, (CY + .01) / 2 + .05, -.02)); legs.push(slab([[-.34, 0], [.34, 0], [.31, .05], [.08, .085], [-.08, .085], [-.31, .05]], -.052, .052, [], .008).rotateY(PI / 2).translate(x, .012, -.02));
       for (const z of [-.30, .26]) pads.push(BOX(.10, .012, .07, x, .006, z)); for (const e of [-1, 1]) legs.push(slab(rect(-.018, .018, 0, .36), -.022, .022, [], .004).rotateX(e * -36 * RAD).translate(x, .08, -.02 + e * .235)); }
     for (const y of [.34, .98]) g.push(BOX(2 * PX - .08, .07, .04, 0, y, -.02));
     add('stand posts', oak, [...g, ...legs]); add('felt pads', felt, pads);
