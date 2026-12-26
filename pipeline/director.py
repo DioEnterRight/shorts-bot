@@ -135,6 +135,18 @@ def known_kinds() -> set[str]:
     return {k.strip() for ks in re.findall(r"\| kind: ([^|]+?) \|", MISTAKES.read_text(encoding="utf-8")) for k in ks.split(", ")}   # a line may name the judge's and the machine's kind
 
 
+def library_packet() -> str:
+    """The models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
+    automatic maker could pass its script)."""
+    rows: dict[tuple, list[str]] = {}
+    for i, f in facts().items():
+        rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
+    text = "\n".join(f"{k} | {p} | {e} | {r} | {', '.join(v[:3])}{' ...' if len(v) > 3 else ''}" for (k, p, e, r), v in sorted(rows.items()))
+    return ("MODELS THAT EXIST (kind | traction | years | region | module). Think the pictures out of these where the facts allow it. A row of \"models\" for one of them takes its kind, traction and region word "
+            "for word, one year of the story inside its years as a number, and its name as \"module\". List only vehicles, machines and special buildings that a sentence really shows: people, small props and plain "
+            "ground are no models. What the story must show and this list lacks: \"module\": \"build\"; the film then waits until it is built, so do without it when another true picture tells the same.\n" + text)
+
+
 def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | None = None, seed: str | None = None, niche: str | None = None, plan: dict | None = None,
                variety_plan: dict | None = None, sound: str | None = None) -> str:
     """DIRECT: what the maker reads before it makes this step: the brain's SZ packets for the step, the rules packet, the
@@ -158,6 +170,8 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if variety_plan:   # 1f5: the chosen options of this step, one worked example each
         parts.append(variety.brief(variety_plan, step, lang))
 
+    if step == "script":
+        parts.append(library_packet())
     if step in ("look", "rough"):   # the steps in which models are built: the owner's keyword menu, for Claude and the free models
         from pipeline import model_keywords
 
@@ -377,7 +391,7 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
             mod = next((m for m in modules if m in table and not tag_diffs(n, table[m])), None) or next((m for m in modules if table.get(m, {}).get("kind") == n.get("kind")), None)
         if not mod:
             hit = match(n, table, log=misses)
-            out.append({"kind": "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
+            out.append({"kind": "model:in-library" if hit["hit"] else "model:missing", "what": f"no model in the film for {n.get('what')} ({n.get('kind')}, {_power(n)}, {n.get('year')}, {n.get('region')})", "where": "film.js",
                         "fix": f"use the library model {hit['hit']} ({table[hit['hit']].get('copy_for')})" if hit["hit"] else
                         f"build it (sz/ours/models/MODELS.md: brief, spec, blockout, 3 angles, 3 inspect-fix rounds, director pass; start by copying "
                         f"{hit['build']['copy_from']}) and save it to the library with its tags"})
