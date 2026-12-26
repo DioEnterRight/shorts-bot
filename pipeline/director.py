@@ -681,8 +681,8 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
         body["files"] = [Path(str(f)).name for f in body.get("files") or []]
         body["style_refs"] = [Path(str(f)).name for f in body.get("style_refs") or []]
         body["grips"] = [dict(g, file=Path(str(g.get("file") or "")).name) for g in body["grips"]]
-    work = ""
-    if packet.get("work") == "free" and not strict:   # Claude judging free-model work: the strict questions too, doubt = reject
+    work, work_w = "", packet.get("work") == "free" and not strict
+    if work_w:   # Claude judging free-model work: the strict questions too, doubt = reject
         work = ("\n\nFREE-MODEL WORK: a free model made this step, so it is judged by the stricter rules: answer each W question with yes, no or unsure "
                 "in \"answers\" as \"w1\", \"w2\" ...; any unsure, and any hand you cannot call ok, rejects the step.\n"
                 + "\n".join(f"W{i}. {q}" for i, q in enumerate(questions_of(packet), 1)))
@@ -696,7 +696,7 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
               "the same. What is right, what you checked and what this step cannot show yet is no finding: leave it out. No fault = an empty list. The form of \"answers\" stays as asked above.")
     tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
-            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
+            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"" + (", \"w1\": \"yes|no|unsure: why\", ... one for every W question" if work_w else "") + "}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"findings\": [{\"severity\": \"blocking|note\", \"time\": \"...\", \"what\": \"...\", \"fix\": \"...\"}], "
             "\"fixes\": [{\"what\": \"...\", \"where\": \"...\", \"fix\": \"...\"}]}")
     sight = ("\n\nSIGHT CHECK: the FIRST image shows a 4-digit number. Copy it into \"sight\". An answer without it is thrown away." if packet.get("sight") else "")
@@ -743,7 +743,7 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
-JUDGE_RULE = "2026-12-25"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-26"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
