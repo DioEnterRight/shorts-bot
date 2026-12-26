@@ -34,7 +34,7 @@ SZ SCRIPT (Hindi). Follow every rule exactly:
 6. "plant": {line, object} in lines 2-4. "twist": a line at 60-80 %. "payoff": {line, object} near the end, SAME object.
 7. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}
    from the sources; module = a library id if lib/hi/INDEX.json matches kind, traction, region and era; else "build".
-8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (vo_edge.py gives every
+8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (the voice step gives every
    timeline word its "roman"; the captions show it). film.js calls romanCaptions(L) (lib/roman.js) first in build.
 9. Spoken Hindi, not book Hindi. Wrong -> right:
    उसने दुकानदार को धनराशि प्रदान की। -> उसने पैसे पकड़ा दिए।  |  ग्राहकों द्वारा इसका उपयोग किया गया। -> लोग इसे माँगने लगे।

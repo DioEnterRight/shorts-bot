@@ -329,11 +329,58 @@ def audit(s: Skill, out=print) -> int:
     return len(new)
 
 
+NAMED = re.compile(r"(?<![\w<{*$])(?:\.{0,2}/)?(?:[\w.-]+/)*[A-Za-z_][\w-]*\.(?:py|mjs|sh|js|json|md|yml)\b")
+ANY = {"three.js", "node.js", "x.js", "name.js"}      # words, not files
+
+
+def there(s: Skill) -> tuple[set, str]:
+    """(the names of all files of the skill, all its code: a file that a program writes later is named there)."""
+    return ({p.name for p in s.dir.rglob("*") if p.is_file()}, "\n".join(p.read_text(encoding="utf-8", errors="replace") for d in ("desk", "org/ours/tools", "org/pack/plugin/skills/org-visual/tools")
+                                                                           for p in (s.studio / d).glob("*.*") if p.suffix in (".py", ".mjs")) + (s.studio / "studio.py").read_text(encoding="utf-8"))
+
+
+def ghosts(t: str, names: set, code: str) -> list[str]:
+    """What a text names and nobody can find: a file that is neither in the skill nor written by one of its programs."""
+    out = []
+    for m in NAMED.finditer(t):
+        n = m[0].rsplit("/", 1)[-1]
+        if n not in names and n not in ANY and not (n.endswith((".json", ".md")) and re.search(rf"[\"'/]{re.escape(n)}[\"']", code)):
+            out.append(m[0])
+    return out
+
+
+def books(s: Skill) -> list[Path]:
+    return [s.dir / "SKILL.md", *sorted((s.dir / "guide").glob("*.md")), *sorted(s.studio.glob("brain/*/RULES.md")), *sorted((s.studio / "org/ours").glob("*.md")), *sorted((s.studio / "org/ours/models").glob("*.md"))]
+
+
+def tidy(s: Skill) -> None:
+    """The workshop's own books speak of files that stay in the workshop: the sentence that names one goes out (in a list with columns only the name). SKILL.md, the guides and the briefs are never touched:
+    a ghost there is a mistake of ours and stops the build (--strict)."""
+    names, code = there(s)
+    for f in books(s):
+        if "org/ours" not in f.relative_to(s.dir).as_posix():
+            continue
+        out = []
+        for line in f.read_text(encoding="utf-8").split("\n"):
+            if ghosts(line, names, code):
+                if " | " in line:
+                    for g in sorted(set(ghosts(line, names, code)), key=len, reverse=True):
+                        line = line.replace(f"`{g}`", "the workshop's").replace(g, "the workshop's")
+                else:
+                    head = re.match(r"\s*(?:[-*>] |\d+\. |#+ )?", line)[0]
+                    kept = [x for x in re.split(r"(?<=[.;:!?)])\s+", line[len(head):]) if not ghosts(x, names, code)]
+                    if not kept:
+                        continue
+                    line = head + " ".join(kept)
+            out.append(line)
+        f.write_text("\n".join(out), encoding="utf-8", newline="\n")
+
+
 def build(sid: str, out: Path) -> Skill:
     s = Skill(sid, out)
     if s.dir.exists():
         shutil.rmtree(s.dir)      # only ever a folder this program made (out/<skill id>)
-    for step in (desk, brains, library, rules, sound, words):
+    for step in (desk, brains, library, rules, sound, words, tidy):
         step(s)
     return s
 
@@ -356,6 +403,11 @@ def one(job: tuple) -> tuple[str, int]:
     s = build(sid, out)
     told: list[str] = []
     new = audit(s, told.append)
+    names, code = there(s)
+    for f in books(s):
+        if lost := sorted(set(ghosts(f.read_text(encoding="utf-8"), names, code))):
+            told.append(f"  NAMES WHAT IS NOT THERE {f.relative_to(s.dir).as_posix()}: {', '.join(lost)[:200]}")
+            new += len(lost)
     files, found = [f for f in s.dir.rglob("*") if f.is_file()], leaks(s)
     if zipped and not found:
         shutil.make_archive(str(s.dir), "zip", s.dir.parent, s.dir.name)

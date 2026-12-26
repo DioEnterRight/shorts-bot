@@ -126,6 +126,18 @@ def test_the_leak_scan_knows_names_keys_places_and_voices(tmp_path):
     assert B.leaks(s)
 
 
+def test_a_book_never_names_what_the_skill_has_not(tmp_path):
+    s = B.Skill("org-free-english", tmp_path)
+    for f, t in (("SKILL.md", "Read guide/film.md."), ("guide/film.md", "Write camera.json; three.js draws."), ("studio/studio.py", "load('camera.json')"), ("studio/org/ours/tools/kept.py", ""),
+                 ("studio/org/ours/MODEL_STANDARD.md", "- A door opens. Run `org/ours/tools/gone.py` for it. It has a hinge.\n- a | b | see gone.py | c\nOnly gone.mjs knows.\nkept.py stays.")):
+        (s.dir / f).parent.mkdir(parents=True, exist_ok=True)
+        (s.dir / f).write_text(t, encoding="utf-8")
+    names, code = B.there(s)
+    assert B.ghosts("see camera.json, kept.py, three.js and nothing.json, `x/gone.py`", names, code) == ["nothing.json", "x/gone.py"]
+    B.tidy(s)
+    assert (s.dir / "studio/org/ours/MODEL_STANDARD.md").read_text(encoding="utf-8") == "- A door opens. It has a hinge.\n- a | b | see the workshop's | c\nkept.py stays."
+
+
 def test_an_english_voice_is_compared_word_for_word(tmp_path):
     H = listener(tmp_path, "en")
     assert H.compare("l1", "the bank notes are gone".split(), "the banknotes are gone".split())[1] == []
