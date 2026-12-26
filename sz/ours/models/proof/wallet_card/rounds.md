@@ -24,3 +24,6 @@ A flat brown leather book, the stitches; stepped cards in three colours; dark ha
 
 ## r2
 - defects: none that stops it: the inside of the cover is a little empty.
+
+## r3
+- defects: none that stops it.

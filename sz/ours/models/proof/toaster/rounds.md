@@ -25,3 +25,6 @@ A rounded chrome loaf on a black foot, two black end caps, a round lever knob; t
 
 ## r2
 - defects: the chrome shows the room in hard blocks with black scratches, it reads as grey plastic; crust and crumbs orange; lever button into the carrying grip and the knob, the tray slides through the foot; views cut it off.
+
+## r3
+- defects: the pressed lines dip into the shell and look wavy (moved out by .6 mm); else good: bright chrome, brown crusts, crumbs in the tray.

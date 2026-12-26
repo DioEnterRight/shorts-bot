@@ -37,7 +37,7 @@ for i, z in enumerate(ZS):   # a rolled collar round each slot, its throat reach
 for s in (1, -1):
     for j in range(3):
         y = .052 + j * .0105
-        P.sweep([(-.074 + j * .006, y, s * (HZ - .0002)), (.074 - j * .006, y, s * (HZ - .0002))], .0016, "", "chrome", 10, step=.02)
+        P.sweep([(-.074 + j * .006, y, s * (HZ + .0004)), (.074 - j * .006, y, s * (HZ + .0004))], .0016, "", "chrome", 10, step=.02)
 
 # ── the foot and the two end caps: black bakelite ──
 with S.part(longest=.02):

@@ -23,3 +23,6 @@ Four black hooks with ball ends on a brown board; the slotted brass screws; worn
 
 ## r2
 - defects: the oak shows a woven pattern: only its pictures were turned, not the fibres; else good.
+
+## r3
+- defects: none that stops it: the grain runs along the board now.

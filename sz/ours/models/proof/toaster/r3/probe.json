@@ -1,0 +1,85 @@
+{
+ "size": [
+  0.3199,
+  0.1974,
+  0.2482
+ ],
+ "min": [
+  -0.1417,
+  0,
+  -0.1672
+ ],
+ "max": [
+  0.1782,
+  0.1974,
+  0.081
+ ],
+ "triangles": 103800,
+ "meshes": 36,
+ "names": [
+  "chrome shell",
+  "chrome top",
+  "heating wires 1",
+  "heating wires 2",
+  "heating wires 3",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "slot collar 1",
+  "slot collar 2",
+  "toaster bakelite",
+  "toaster brass",
+  "toaster chrome",
+  "toaster flex",
+  "toaster mica",
+  "toaster rubber",
+  "toaster steel",
+  "toaster tin"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "lever",
+   "part": "lever",
+   "kind": "push",
+   "motion": "pressed down in its slot, springs up again",
+   "limits": {
+    "m": [
+     0,
+     0.042
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "browning knob",
+   "part": "browning knob",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crumb tray",
+   "part": "crumb tray",
+   "kind": "push",
+   "motion": "drawn out at the side",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

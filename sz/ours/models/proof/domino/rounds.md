@@ -24,3 +24,6 @@ A slim two-colour tile with a brass dot in its middle; the engraving with ink in
 
 ## r2
 - defects: the bone frame is still one smooth yellow cream beside its stained panels; else good.
+
+## r3
+- defects: none that stops it; the bone frame stays plainer than the stained panels.
