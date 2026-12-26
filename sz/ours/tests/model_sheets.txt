@@ -1,0 +1,2 @@
+round corner_grocery 2 0,1,2,3
+corner_grocery_stocked props/corner_grocery_stocked 0,1,2,3 .5 check
