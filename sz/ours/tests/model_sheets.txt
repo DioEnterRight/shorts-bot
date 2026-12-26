@@ -1,2 +1,2 @@
-round log_raft 3 0,1,2,3
-log_raft_c props/log_raft 0 .5 check
+round earth_mound 1 0,1,2,3
+earth_mound_c props/earth_mound 0 .5 check
