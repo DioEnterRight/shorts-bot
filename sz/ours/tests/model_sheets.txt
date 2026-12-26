@@ -1,0 +1,2 @@
+round log_raft 1 0,1,2,3
+log_raft_c props/log_raft 0 .5 check
