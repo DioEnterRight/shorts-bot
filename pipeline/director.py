@@ -262,7 +262,10 @@ def _power(d: dict):
 
 def need_gaps(need: dict) -> list[str]:
     """The tags a need must state for an exact match (kind, power or traction, year, region): the ones it leaves out."""
-    return [f"states no {k}" for k in NEED_TAGS if (_power(need) if k == "power" else need.get(k)) in (None, "")]
+    out = [f"states no {k}" for k in NEED_TAGS if (_power(need) if k == "power" else need.get(k)) in (None, "")]
+    if (y := need.get("year")) not in (None, "") and not re.fullmatch(r"-?\d+", str(y).strip()):      # "before 2017 (the sources give no year)" stopped the whole film
+        out.append(f"year is no single number ({str(y)[:60]}): one year in digits, the likeliest one")
+    return out
 
 
 def tag_diffs(need: dict, have: dict) -> list[str]:
@@ -282,6 +285,8 @@ def tag_diffs(need: dict, have: dict) -> list[str]:
     if year not in (None, ""):
         if not era:
             bad.append(f"no era tag (needs {year})")
+        elif not re.fullmatch(r"-?\d+", str(year).strip()):
+            bad.append(f"era {era[0]}-{era[1]} (needs a year in digits, not {str(year)[:60]})")
         elif not (era[0] - YEAR_SLACK <= int(year) <= era[1] + YEAR_SLACK):
             bad.append(f"era {era[0]}-{era[1]} (needs {year})")
     if need.get("type") not in (None, "") and str(need["type"]).strip().lower() != str(have.get("type") or "").strip().lower():
