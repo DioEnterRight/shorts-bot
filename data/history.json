@@ -10766,6 +10766,32 @@
       "yt_video_id": "3uW-ck0Lvls",
       "yt_state": "posted",
       "published_at": "2026-12-27T00:02+05:30"
+    },
+    {
+      "id": "20261226-231852-en-singer-s-installment-plan",
+      "title": "The Machine Nobody Could Afford",
+      "topic": "Singer's installment plan",
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "language": "en",
+      "theme": "story",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "A sewing machine once cost more than a family could save in a year.",
+      "duration": 74.87,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261226-231852-en-singer-s-installment-plan",
+      "status": "queued",
+      "created": "2026-12-27T00:44+05:30"
     }
   ],
   "version": 2,

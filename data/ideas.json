@@ -5529,6 +5529,24 @@
       "video_id": "20261226-202100-en-mary-anderson-and-the-windsh",
       "status": "produced",
       "created": "2026-12-26T23:04+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-231852-en-singer-s-installment-plan",
+      "status": "produced",
+      "created": "2026-12-27T00:44+05:30"
     }
   ],
   "backlog": [
@@ -6564,43 +6582,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
-      "title": "The Machine Nobody Could Afford",
-      "question": "How did a machine too pricey to buy sell by the million?",
-      "hook": "A sewing machine cost more than most families earned in months.",
-      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
-      "why_care": "It explains the roots of 'pay a little each month'.",
-      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
-      "visual_moments": [
-        "A family stares at a machine in a shop window",
-        "A clerk hands over a machine for a small coin down",
-        "Rows of identical machines in a hall"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Why It Works",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
     },
     {
       "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
