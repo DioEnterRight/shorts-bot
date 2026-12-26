@@ -3,7 +3,8 @@ CONTINUITY.md, as machine checks with an evidence file, in the pack's order. One
 
     python sz/ours/tools/sz_rules.py <episode dir> --upto <stage> [--json report.json]   run every stage up to <stage>, stop at the first failing one
     python sz/ours/tools/sz_rules.py <episode dir> --stage <stage>                        run one stage
-    python sz/ours/tools/sz_rules.py <episode dir> --assert gate-b                        exit 1 unless Gate B (hook) passed and the hook is unchanged
+    python sz/ours/tools/sz_rules.py <episode dir> --assert gate-b                        exit 1 unless Gate B (hook) passed and the hook is unchanged,
+                                                                                          or the judged mid was repaired (mid_repaired below)
     python sz/ours/tools/sz_rules.py <episode dir> transcribe                             re-transcribe audio/vo.wav (faster-whisper) -> audio/transcript_check.json
     python sz/ours/tools/sz_rules.py <episode dir> review --for animatic|hook|final        independent checker (fixed questions) -> qc/<slug>/checker_<stage>.json
     python sz/ours/tools/sz_rules.py <episode dir> look-auto                              look targets without an image tool: the pack-only route (honest record)
@@ -744,7 +745,49 @@ def lock_stills(ep: Path, out_dir: str) -> int:
     return rc
 
 
+def mid_repaired(ep: Path) -> tuple[bool, str]:
+    """The owner's rule of 26 December 2026: one rough, one mid, one final. A mid that a judge has READ and whose named faults are repaired may go to the final
+    without being drawn and read again. It is never a pass by silence. qc/<slug>/mid_repaired.json:
+      {"judged_film": sha, "film": sha, "checks": {"stagecheck": file, "framecheck": file},
+       "hook": {"same": [[old still, new still], ...]},
+       "faults": [{"where": as the judge wrote it, "fix": what was changed, "stills": [files]} | {"where": ..., "answer": why it is no fault}]}
+    Holds only when the rough passed and the mid was judged on the same film, every fault the judge named has its line here, every repair is shown on stills made after
+    the last change of the film, the hand and framing checks pass on the film as it is now, and the hook's stills did not change."""
+    root, qc = ws_root(ep), ws_root(ep) / "qc" / ep.name
+    m = load(qc / "mid_repaired.json", None)
+    if not m:
+        return False, "no qc/<slug>/mid_repaired.json"
+    no = lambda why: (False, f"mid_repaired.json does not count: {why}")
+    rough, mid, now_ = load(qc / "director_rough.json", {}) or {}, load(qc / "director_mid.json", {}) or {}, film_sha(ep)
+    if mid.get("judge") not in ("claude", "free-strict"):
+        return no("no judge has read the mid")
+    if not (m.get("judged_film") == mid.get("film_sha") == rough.get("film_sha")) or rough.get("verdict") != "pass":
+        return no("the rough did not pass on the film whose mid was judged")
+    if m.get("film") != now_:
+        return no(f"it is written for film {m.get('film')}, the film is now {now_}")
+    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
+    changed = max(p.stat().st_mtime for p in top + [p for p in ep.rglob("*.js") if p.relative_to(ep).parts[0] not in FILM_SKIP] if p.is_file())
+    fresh = lambda f: (root / f).is_file() and (root / f).stat().st_mtime >= changed
+    for name, word in (("stagecheck", "STAGECHECK: pass"), ("framecheck", "FRAMECHECK: pass")):
+        f = (m.get("checks") or {}).get(name)
+        if not f or not fresh(f) or word not in (root / f).read_text(encoding="utf-8", errors="replace"):
+            return no(f"{name} has not passed on this film")
+    named = [x for x in mid.get("fixes") or [] if not str(x.get("kind", "")).endswith(":unanswered")]   # a question left open names no fault
+    said = {str(x.get("where", "")).strip(): x for x in m.get("faults") or []}
+    for x in named:
+        a = said.get(str(x.get("where", "")).strip())
+        if not a or not (a.get("answer") or (a.get("fix") and a.get("stills") and all(fresh(f) for f in a["stills"]))):
+            return no(f"nothing on '{str(x.get('where'))[:90]}' (a repair with fresh stills, or why it is no fault)")
+    pairs = (m.get("hook") or {}).get("same") or []
+    if not pairs or not all(fresh(b) and node(ep, "tools/diff.mjs", a, b)[1].find("SAME") >= 0 for a, b in pairs):
+        return no("the hook's stills are not shown to be the same as in the judged mid")
+    return True, f"mid judged on film {m['judged_film']}, {len(named)} named faults answered or repaired and seen on stills, checks pass on film {now_}, hook SAME (owner's rule 2026-12-26: one rough, one mid, one final)"
+
+
 def gate_b_ok(ep: Path) -> tuple[bool, str]:
+    ok, why = mid_repaired(ep)
+    if ok:
+        return True, why
     an = status_get(ep, "Animatic") or ""
     if f"film {film_sha(ep)}" not in an:
         return False, "the animatic stage has not passed for the current film (film.js and its modules) (every change after Gate B is checked again: sz_rules.py <ep> --upto animatic)"
