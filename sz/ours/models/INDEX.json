@@ -10829,11 +10829,11 @@
    "source": "built by sz/ours/blender/house_on_silver.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/house_on_silver/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/house_on_silver.glb",
    "triangles": 73120,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "A plated 12-inch salver of 1862 is 30.5 cm across and 3.8 cm high (antiques-atlas.com); ours is oblong, 30 x 21 cm with handles [A]; the model house is ours.",
-   "poly": 73120,
+   "poly": 72736,
    "grips": [],
    "film": {
     "set": "shop_counter",
@@ -10855,7 +10855,54 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3549,
+    0.106,
+    0.2095
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "small house",
+     "part": "small house",
+     "kind": "push",
+     "motion": "lifted off the tray",
+     "limits": {
+      "m": [
+       0,
+       0.07
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "roof",
+     "part": "roof",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       78
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "old_telephone",
@@ -10894,7 +10941,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. [A] handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
