@@ -10502,6 +10502,32 @@
       "yt_video_id": "_ASNqiyF0so",
       "yt_state": "posted",
       "published_at": "2026-12-26T07:14+05:30"
+    },
+    {
+      "id": "20261226-045722-en-the-barbed-wire-demonstratio",
+      "title": "The Fence That Cowboys Laughed At",
+      "topic": "The barbed wire demonstration in San Antonio",
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "\"That thin wire won't hold one longhorn,\" a cowboy told him, grinning.",
+      "duration": 71.03,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "tag": "vid-20261226-045722-en-the-barbed-wire-demonstratio",
+      "status": "queued",
+      "created": "2026-12-26T07:36+05:30"
     }
   ],
   "version": 2,
