@@ -95,3 +95,33 @@ def test_a_hindi_voice_is_compared_by_sound_not_by_spelling():
         assert not H.alike(a, b), (a, b)
     good, bad = H.compare("l1", "घड़ी चार बजे बोली".split(), "गड़ी पाँच बजे बोली".split())
     assert bad and not good
+
+
+@pytest.mark.slow
+def test_a_film_is_read_whole_in_parts_by_fresh_readers(tmp_path):
+    home = B.build("org-free-english", tmp_path).studio
+    ep = home / "org/ws/episodes/ride"
+    (ep / "out").mkdir(parents=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=s=270x480:r=30:d=8", str(ep / "out" / "rough.mp4")], check=True)
+    (home / "run_test.py").write_text(
+        "import sys, json\nfrom pathlib import Path\nimport studio\nfrom desk import brain\nstudio.desk(); studio.judges()\nep = Path('org/ws/episodes/ride').resolve()\nbrain.HERE['folder'] = ep / 'judge'\n"
+        "try:\n    print(json.dumps(studio.watch(ep, 'rough', ep / 'weak')))\nexcept brain.Waiting as w:\n    sys.exit(studio.waiting(w, 'x'))\n", encoding="utf-8")
+
+    def go():
+        return subprocess.run([sys.executable, "run_test.py"], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+
+    r = go()
+    asks = sorted((ep / "judge").glob("*.ask.md"))
+    assert r.returncode == 3 and len(asks) == 3 and "3 FRESH JUDGES" in r.stdout, r.stdout + r.stderr      # two parts and the whole film
+    for q in asks:
+        assert 1 <= len(list((ep / "judge" / q.name.split(".")[0]).iterdir())) <= 8
+        t = q.read_text(encoding="utf-8")
+        mine = "second 0.0 to" in t
+        q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text(json.dumps({"faults": [{"from": 1.0, "to": 1.2, "kind": "see-through", "who": "the man", "where": "centre", "what": "head is glass", "fix": "close it"}] if mine else []}), encoding="utf-8")
+    r = go()
+    assert r.returncode == 3 and "FRESH JUDGE" in r.stdout, r.stdout + r.stderr      # the second look at the named fault
+    q = next(q for q in (ep / "judge").glob("*.ask.md") if q not in asks)
+    q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text(json.dumps({"F1": {"says": "yes", "what": "glass", "noticed": "anyone"}}), encoding="utf-8")
+    r = go()
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert [f["kind"] for f in json.loads(r.stdout.strip().splitlines()[-1])["fixes"]] == ["judge:film-see-through"]

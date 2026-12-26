@@ -9,6 +9,10 @@
  "models_needed": [{"what": "the old lock", "kind": "padlock", "traction": "none", "year": 1920, "region": "India", "module": "build"}]}
 ```
 - `niche`: heist, scam, loophole, business, invention or trick: the nearest one, for any subject (it only picks examples).
+- `facts`: every claim, number and event that a line says must stand here, for a made-up story too: the judge reads the lines against it.
+- A made-up story chooses its own time and country: write them into the rows of `models_needed` (they decide how things look).
+- A judge's note on a passed script needs no repair.
+- An option of the brief that this story has no person or thing for: take its nearest meaning (the prop may be the story's own main object). Never add a second story to please an option.
 - `key_word`: the number of the hook's most important word, counted from 0; the music's first hit falls on it. `pauses`: extra seconds of silence before a line.
 - `place`: only for the background sound: amb_street amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.
 - A jump in time or place costs one of the film's two hard cuts. Plan them while writing: never more than two jumps in a story.

@@ -435,7 +435,7 @@ def c_judge(a) -> int:
             res.update(round=0, worker=WHO, work=WHO)
             d.write_record(ep, step, res, d.film_sha(ep))
         else:
-            res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, **judges())
+            res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
         if step == "script":
             r = load(qc(ep) / "director_script.json")
             dump(qc(ep) / "director_script.json", dict(r, lines_sha=lines_sha(ep)))
@@ -452,8 +452,29 @@ def c_judge(a) -> int:
     return told(ep, step, res)
 
 
+def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
+    """The whole film in motion, every second, read in parts by fresh readers (desk/film_judge.py): one weak list that goes from stage to stage."""
+    from desk import brain, film_judge
+
+    film = ep / "out" / f"{stage}.mp4"
+    sha = hashlib.sha256(film.read_bytes()).hexdigest()[:12] if film.exists() else "none"
+
+    def asker(prompt, files):      # the film's own mark: an answer about an older drawing is never used again
+        t = brain.ask(f"(film {sha})\n{prompt}", files)
+        return json.loads(re.search(r"\{.*\}", t, re.DOTALL)[0])
+
+    return film_judge.for_director(ep, stage, out, again, asker=asker)
+
+
 def waiting(w, again: str) -> int:
-    print("A FRESH JUDGE IS NEEDED. " + ("Start a new helper that knows nothing of this work" if WHO == "claude" else "Start a new helper, or open a new chat that can see pictures")
+    from desk import brain
+
+    asks = sorted({str(q) for q in brain.HERE["open"]})
+    if len(asks) > 1:
+        print(f"{len(asks)} FRESH JUDGES ARE NEEDED, each for its own part of the film. Start one new helper for each file (several at the same time), and tell each only:\n\n"
+              + "\n".join(f"  Read {q} and do exactly what it says." for q in asks) + f"\n\nWhen every .answer.json is written, run again: {again}")
+        return 3
+    print("A FRESH JUDGE IS NEEDED. " + ("Start a new helper that knows nothing of this work" if WHO == "claude" else "Start a new helper, or open a new chat" + (" that can see pictures" if w.ask.with_name(w.ask.name.split(".")[0]).is_dir() else ""))
           + f", and tell it only this:\n\n  Read {w.ask} and do exactly what it says.\n\nWhen {w.answer.name} is written, run again: {again}")
     return 3
 
@@ -614,10 +635,12 @@ def c_draw(a) -> int:
         mux(ep, ep / "out" / "rough_picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "rough.mp4")
     elif st == "mid":
         t1 = S.hook_end(S.script_of(ep), load(ep / "timeline.json"))
+        draw(ep, "s=1&sh=.7", 0, dur, ep / "out" / "mid_picture.mp4")      # the whole film, so that every second is read once before the final
+        S.mix(ep, "mid")
+        mux(ep, ep / "out" / "mid_picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "mid.mp4")
         draw(ep, FULL, 0, t1, ep / "out" / "hook.mp4")
         (ep / "out" / "hook.json").write_text(json.dumps({"q": FULL, "t0": 0, "t1": round(t1, 2)}), encoding="utf-8")
         S.mix(ep, "mid", hook=True)
-        mux(ep, ep / "out" / "hook.mp4", ep / "audio" / "mix_hook.wav", ep / "out" / "mid.mp4")
     else:
         if run(sys.executable, TOOLS / "org_rules.py", ep, "--assert", "gate-b"):
             stop(f"the final waits for the repairs of the mid: python studio.py repairs {ep.name}")

@@ -14,7 +14,7 @@ Anything the library lacks may be built (guide/new_thing.md).
 THE STEPS. Do them in this order. Never skip one. Never start the next before `studio.py next` names it.
 1. script  2. camera plan  3. look picture  4. ONE rough  5. ONE mid  6. ONE final  7. title, thumbnail, description.
 RULES OF WORK
-- Read studio/org/ours/MISTAKES.md once, at the start of every video. Every line there is a mistake you must not make.
+- The mistakes at the end of your brief: every line there is a mistake you must not make.
 - Use only: the options in your brief, the people, places and things of `studio.py library`, the light and the moves of the LOOK PLAN. A normal video mixes ready choices.
 - Only when a line needs a thing that the library does not have: build that ONE thing (guide/new_thing.md), the judge looks at it, save it. Nothing else is invented.
 - A judge's "fix": change ONLY the named things, then ask again, at most 3 times. "reject": make the step again.

@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 
 USED = {"claude": 0, "free": 0, "limit": ""}
-HERE = {"folder": None, "most": None, "answers": []}      # studio.py sets the video's folder; most = pictures one reader can open
+HERE = {"folder": None, "most": None, "answers": [], "open": []}      # studio.py sets the video's folder; most = pictures one reader can open
 
 
 class Waiting(SystemExit):
@@ -41,6 +41,7 @@ def ask(prompt, files):
     pic = ("\n\nPICTURES. Open every one of them and look, before you answer:\n" + "\n".join(shown)) if shown else ""
     question.write_text("You are the judge. You did not make this and you know nothing else about it. Read only this file" + (" and the pictures it lists" if shown else "")
                         + f". Change no other file.\nWrite your answer, the JSON object alone, to: {answer.resolve()}\n" + ("" if shown else 'There are no pictures in this step: write "sight": "none".\n') + f"\n{prompt}{pic}\n", encoding="utf-8")
+    HERE["open"].append(question.resolve())      # a film is read in parts: every part that still needs a reader
     raise Waiting(question.resolve(), answer.resolve())
 
 

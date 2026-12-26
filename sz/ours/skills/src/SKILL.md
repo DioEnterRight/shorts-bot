@@ -53,7 +53,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 ## 6. One rough, one mid, one final
 Each is drawn once. There is no second rough and no second mid. Every judge names all faults at once; they go on one list from stage to stage, and the final counts only when that list is empty.
 - **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; then `python studio.py draw <video> rough` and `judge <video> rough`.
-- **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the first seconds in final quality) and `judge <video> mid`.
+- **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the whole film better, its first seconds in final quality) and `judge <video> mid`.
 - **Final:** repair what the mid's judge named, `python studio.py repairs <video>`, then `draw <video> final` and `judge <video> final`. A fault here costs only its own seconds.
 
 Say before every draw how long it will take: measure one still first (seconds per picture x 30 x length of the film). It can be stopped; the final goes on where it stopped.
@@ -68,7 +68,7 @@ A command that needs a judge stops and prints one sentence and a file.
 Start a new helper agent (general purpose, fresh context) and tell it only that sentence: nothing about the video, nothing of your opinion. When its answer file is there, run the same command again.
 <!-- /only -->
 <!-- only:free -->
-Start a new helper, or a new chat, and give it only that sentence. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
+Start a new helper, or a new chat, and give it only that sentence. A film is read in parts: then it prints several files, one new helper for each, several at the same time. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
 Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named lines new and simpler, and ask again.
 No helper and no second chat? Then ask the buyer to open one. Never answer it yourself.
 <!-- /only -->
@@ -80,7 +80,7 @@ No helper and no second chat? Then ask the buyer to open one. Never answer it yo
 | briefs, own recordings | `work/<video>/` |
 | finished things for the buyer | `OUTPUT/<video>/` |
 | people, places, things | `python studio.py library [word]` |
-| mistakes already made | `org/ours/MISTAKES.md` (read it once per video) |
+| mistakes already made | `org/ours/MISTAKES.md` (your brief carries it already) |
 | the 62 keywords for building things | `org/ours/MODEL_KEYWORDS.md` (pick only the few a thing needs) |
 | the engine's own books | `org/pack/plugin/skills/org-visual/references/` |
 | the last ten videos | in every brief: make the new one unlike them |
