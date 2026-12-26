@@ -24,7 +24,7 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   const H2 = CW / 2, SEAM = .020, pinch = (u, v) => [u * (1 - .045 * (1 - v * v)), v * (1 - .045 * (1 - u * u))];
   const hollow = (x, z) => { const d = Math.hypot(x, z - AT); return SINK * (1 - sst(R * .80, R * 1.30, d)); };
   for (const top of [true, false]) {
-    const n = 96, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position, uv = g.attributes.uv;
+    const n = 64, g = new THREE.PlaneGeometry(2, 2, n, n), p = g.attributes.position, uv = g.attributes.uv;
     for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i), [a, b] = pinch(u, v), x = a * H2, z = -b * H2, f = Math.sqrt(Math.max(0, 1 - u ** 4)) * Math.sqrt(Math.max(0, 1 - v ** 4)), crease = .0016 * Math.sin(u * 17 + v * 5) * Math.sin(v * 13) * f * (1 - f);
       const y = top ? SEAM + (HIGH - SEAM) * Math.pow(f, .55) + crease - hollow(x, z) : SEAM - SEAM * Math.pow(f, .4) + .0002;
       p.setXYZ(i, x, y, z); uv.setXY(i, x / .12, z / .12); }
@@ -35,7 +35,7 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
         const u = ax === 'x' ? (sg < 0 ? t : -t) : (sg > 0 ? 1 : -1), v = ax === 'x' ? sg : (sg > 0 ? t : -t), [a, b] = pinch(u, v); pts.push(new THREE.Vector3(a * H2, SEAM, -b * H2)); }
     const path = new THREE.CatmullRomCurve3(pts, true, 'centripetal');
     for (const ph of [0, PI]) { const tw = []; for (let i = 0; i <= 900; i++) { const u = i / 900, c = path.getPointAt(u % 1), tg = path.getTangentAt(u % 1), side = new THREE.Vector3(-tg.z, 0, tg.x), a = u * 150 * PI + ph; tw.push(c.addScaledVector(side, Math.cos(a) * .0017).add(new THREE.Vector3(0, Math.sin(a) * .0017, 0))); }
-      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 1800, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
+      const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(tw), 1200, .0019, 6), cord); m.name = 'seam cord'; m.castShadow = true; cushion.add(m); } }
   { const g = []; for (const [sx, sz] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const x = sx * H2 * .995, z = sz * H2 * .995, a = Math.atan2(sz, sx);
       g.push(new THREE.SphereGeometry(.0085, 20, 14).translate(x, SEAM, z), new THREE.TorusGeometry(.0056, .0016, 8, 20).rotateY(-a + PI / 2).translate(x + sx * .0055, SEAM - .001, z + sz * .0055));
       for (let i = 0; i < 26; i++) { const q = i * 2.399963, r = .0013 + .0062 * Math.sqrt((i + .5) / 26), c = [new THREE.Vector3(x + sx * .006, SEAM - .001, z + sz * .006), new THREE.Vector3(x + sx * .019 + Math.cos(q) * r * .7, SEAM - .007 + Math.sin(q) * r * .5, z + sz * .019 + Math.sin(q) * r * .7), new THREE.Vector3(x + sx * .032 + Math.cos(q) * r, .0016 + Math.abs(Math.sin(q)) * r * .6, z + sz * .032 + Math.sin(q) * r)];
@@ -48,10 +48,10 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   W.watch.name = 'watch body'; W.watch.rotation.x = -PI / 2; lift.add(W.watch);
   const L = p => new THREE.Vector3(p[0], p[2], -p[1]), v = (x, y, z) => new THREE.Vector3(x, z + Y0, -y + AT).multiplyScalar(scale), Sp = a => v(...a).toArray();
   const st = { time, seconds: 0, beat: 0, dial: 'harrison', open: {} };
-  const set = (p = {}) => { for (const [n, q] of Object.entries(p)) if (n === 'open') Object.assign(st.open, q); else st[n] = q; W.pose(st); lift.position.y = Y0 + .06 * clamp(st.open.watch ?? 0); return api; };
+  const set = (p = {}) => { for (const [n, q] of Object.entries(p)) if (n === 'open') Object.assign(st.open, q); else st[n] = q; W.pose(st); lift.position.y = Y0 + .012 * clamp(st.open.watch ?? 0); return api; };
   const opens = W.works.map(({ axis, limits, ...o }) => ({ source: 'A', part: o.name, axis: L(axis).toArray(), limits: limits.m ? { m: limits.m.map(x => x * scale) } : limits, set: q => set({ open: { [o.name]: q } }), ...o }));
   { const a = .034, z = T, eye = Sp([-.03, -.17, .30]); opens.push({ name: 'bezel', part: 'bezel', kind: 'hinge', source: 'A', motion: 'the glass in its ring swings open at nine', limits: { deg: [0, 105] }, axis: L([0, -1, 0]).toArray(), outline: [[-a, -a, z], [a, -a, z], [a, a, z], [-a, a, z]].map(Sp), eye, inside: ['dial', 'hour hand', 'minute hand', 'seconds hand'], set: q => set({ open: { bezel: q } }) }); }
-  opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'taken up off the cushion', limits: { m: [0, .06 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
+  opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'raised out of its hollow, to be taken up', limits: { m: [0, .012 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
   const grips = [{ name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R, 0, T * .4) }, { name: 'bow', part: 'bow', kind: 'bar', at: v(0, W.yb + .0149 * W.k, W.ZM) }, { name: 'glass catch', part: 'bezel', kind: 'knob', at: v(W.ri, 0, W.ZH + .004) }, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
   const walk = { for: .9, legs: [
     { name: 'round the cushion', keys: [[0, .18, .34, .40, 0, .06, 0, 34], [2.5, -.06, .34, .30, 0, .075, 0, 32], [4.5, -.22, .30, .22, 0, .085, -.005, 34], [6.5, -.17, .40, .22, 0, .10, -.01, 36]] },

@@ -8246,7 +8246,7 @@
   },
   {
    "id": "barbed_wire_fence",
-   "what": "WW2 German prisoner of war camp barbed wire fence, Stalag Luft III type: timber posts, twisted wire with long barbs, upright wires, inward overhang (ours, real size, 5 m panel)",
+   "what": "one row of a WW2 German prisoner of war camp barbed wire fence, Stalag Luft III type: timber posts, twisted wire with long barbs, upright wires, inward overhang (ours, real size, one 5 m panel of ONE fence; the camp's second row stands dims.rowGap = 1.52 m behind and is placed by the film, the coiled wire between is not part of this model)",
    "module": "sz/ours/lib/en/props/barbed_wire_fence.js",
    "episode_path": "props/barbed_wire_fence.js",
    "demo": "m=props/barbed_wire_fence",
@@ -8260,7 +8260,7 @@
     "region": "Germany",
     "scale": 1
    },
-   "type": "Stalag Luft III perimeter fence",
+   "type": "Stalag Luft III perimeter fence, one row, one panel",
    "copy_for": "sz/ours/lib/en/props/barbed_wire_fence.js",
    "target_m": [
     5.49,
@@ -8270,8 +8270,8 @@
    "source": "built by sz/ours/blender/barbed_wire_fence.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/barbed_wire_fence/",
-   "glb": null,
-   "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries).",
+   "glb": "sz/ours/models/glb/barbed_wire_fence.glb",
+   "facts": "This model is on purpose ONE of the two rows, without the coil. Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries).",
    "needs": [
     "sz/ours/lib/en/props/barbed_wire_fence_mesh.js",
     "sz/ours/lib/en/props/hand_kit.js",
@@ -8304,7 +8304,15 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 34144,
+   "size_m": [
+    5.4744,
+    3.0747,
+    0.7227
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "czech_hedgehog",
@@ -8332,7 +8340,7 @@
    "source": "built by sz/ours/blender/czech_hedgehog.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/czech_hedgehog/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/czech_hedgehog.glb",
    "facts": "Three equal-leg angles 140x140x13 mm, 1.8 m each, 198 kg; arms at right angles; gusset plates, rivets and bolts, third arm bolted on site with M20; square thick feet on every end with 40 mm holes; notch at each end for barbed wire; Major Frantisek Kasik (en.wikipedia.org/wiki/Czech_hedgehog, cs.wikipedia.org/wiki/Rozsochac, read 2026-12-23). [A] sizes of feet and gussets, rivet and bolt layout, notch shape, colour. No source gives the overall box: it is computed from the sourced 1.8 m arms and 140x13 section resting on three ends (arm/sqrt(3) = 1.04 m between end heels) plus the [A] 200x200x12 mm feet; 8 mm gussets [A]; arms (27.5 kg/m), feet and gussets then weigh 198 kg, the sourced figure.",
    "needs": [
     "sz/ours/lib/en/props/czech_hedgehog_mesh.js",
@@ -8366,7 +8374,15 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 70644,
+   "size_m": [
+    1.5928,
+    1.2786,
+    1.5929
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "park_bench",
@@ -10302,11 +10318,11 @@
    "source": "built by sz/ours/blender/wall_hooks.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wall_hooks/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wall_hooks.glb",
    "triangles": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Real ones: large hat-and-coat hook 14.6 x 3.2 x 11.4 cm (search summary), 1890s rail 129.5 x 11.4 x 10.2 cm with an unknown number of hooks (chairish.com). Ours: hook 12 cm, board 72 x 13 cm for four. [A] the rest.",
-   "poly": null,
+   "poly": 91165,
    "grips": [],
    "film": {
     "set": "shop_wall",
@@ -10328,7 +10344,119 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.72,
+    0.1494,
+    0.1113
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "screw 1",
+     "part": "screw 1",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 2",
+     "part": "screw 2",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 3",
+     "part": "screw 3",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 4",
+     "part": "screw 4",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 5",
+     "part": "screw 5",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 6",
+     "part": "screw 6",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 7",
+     "part": "screw 7",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw 8",
+     "part": "screw 8",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "stone_disc",
@@ -10873,16 +11001,16 @@
     "made/h4_watch_cushion"
    ],
    "target_m": [
-    0.22,
-    0.12,
-    0.22
+    0.298,
+    0.109,
+    0.298
    ],
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
    "glb": null,
    "budget": "Hand thing seen close: up to 150,000 triangles.",
-   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). [A] cushion, dial drawing, hand shapes, the works' layout. Signature left off.",
+   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11104,7 +11232,7 @@
   },
   {
    "id": "ship_cannon",
-   "what": "English iron 6-pounder of about 1690 on a wooden four-truck sea carriage: trunnions under cap squares, quoin under the breech, breeching rope, trucks that roll, elevation, recoil and muzzle smoke (ours, real size)",
+   "what": "English iron 6-pounder of about 1690, one of the two bow-chase guns of HMS Dartmouth (the other is not built), on a wooden four-truck sea carriage: trunnions under cap squares, quoin under the breech, breeching rope, trucks that roll, elevation, recoil and muzzle smoke (ours, real size)",
    "module": "sz/ours/lib/en/props/ship_cannon.js",
    "episode_path": "props/ship_cannon.js",
    "demo": "m=props/ship_cannon",
@@ -11118,7 +11246,7 @@
     "region": "UK",
     "scale": 1.0
    },
-   "type": "iron 6-pounder of HMS Dartmouth (wrecked 1690) on a sea carriage",
+   "type": "one iron 6-pounder of HMS Dartmouth (wrecked 1690), of a pair of bow chasers, on a sea carriage",
    "copy_for": "sz/ours/lib/en/props/ship_cannon.js",
    "needs": [
     "sz/ours/lib/en/props/ship_cannon_mesh.js",
@@ -11141,7 +11269,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
-   "facts": "McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 7 degrees, rope, smoke.",
+   "facts": "One gun of a pair (McBride: the two 6-pounders, nos 18 and 19, are the bow-chase guns). McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 7 degrees, rope, smoke.",
    "poly": null,
    "grips": [],
    "film": {
