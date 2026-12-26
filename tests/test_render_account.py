@@ -27,6 +27,7 @@ def ep(tmp_path):
     (ep.parents[1] / "package-lock.json").write_text("{}", encoding="utf-8")
     for n in ("film.js", "index.html", "lines.json", "props/sack.js", "tex/a.jpg", "VERSION", "variety/plan.json"):
         (ep / n).write_text(n, encoding="utf-8")
+    (ep / "lines.json").write_text(json.dumps({"lang": "en", "facts": ["a secret fact"], "sources": ["s"], "lines": [{"id": "l1", "text": "a", "picture": "a note"}]}), encoding="utf-8")
     (ep / "timeline.json").write_text(json.dumps({"film_dur": 6.1, "words": []}), encoding="utf-8")
     for n in ("audio/vo.wav", "out/hook.mp4", "refs/char.jpg", "props/voice.wav", "tex/dio.mp3", "design.md", "audio/timing.json"):
         (ep / n).write_text("private", encoding="utf-8")
@@ -40,6 +41,8 @@ YES = lambda ep: (True, "ok")
 def test_no_sound_and_nothing_private_leaves_the_pc(ep, tmp_path):
     tgz, o = ra.bundle(ep, [0, 1, 2], tmp_path / "b")
     names = tarfile.open(tgz).getnames()
+    words = json.loads(tarfile.open(tgz).extractfile("ws/episodes/tin-key/lines.json").read())
+    assert words == {"lang": "en", "lines": [{"id": "l1", "text": "a"}]} and "ws/episodes/tin-key/variety/plan.json" not in names        # an order is public: no facts, no notes, no plan
     assert {"ws/episodes/tin-key/film.js", "ws/episodes/tin-key/tex/a.jpg", "ws/package-lock.json", "ours/ci/film_render.mjs", "render_account.py"} <= set(names)
     assert not [n for n in names if n.endswith((".wav", ".mp3", ".mp4", ".md")) or "/audio/" in n or "/refs/" in n or "/out/" in n]
     assert o["frames"] == 183 and o["bundle_sha256"] == ra.sha256(tgz) and ra.film_sha(ep) == o["film_sha"]
@@ -93,7 +96,7 @@ def test_every_frame_is_drawn_once_and_every_machine_ends_in_time():
         hours = [(sum(counts[f] + 1 for f in r) * ra.SUBFRAME_S * ra.SLOWEST + ra.SETUP_S) / 3600 for r in runs]
         assert max(hours) <= 5.31
     even = ra.share_out({f: 11 for f in range(n)}, list(range(n)))
-    assert len(even) == 15 and max(map(len, even)) - min(map(len, even)) <= 6 and 50 < sum((11 + 1) * ra.SUBFRAME_S * ra.SLOWEST for _ in range(n)) / 3600 < 65
+    assert len(even) == ra.MACHINES["final"] and max(map(len, even)) - min(map(len, even)) <= 8 and 50 < sum((11 + 1) * ra.SUBFRAME_S * ra.SLOWEST for _ in range(n)) / 3600 < 65
     assert len(ra.share_out({f: 32 for f in range(n)}, list(range(n)))) > 15                 # too heavy for 15 runs: more runs, they wait their turn
     gap = ra.share_out({}, [*range(90), *range(180, 183)])
     assert all(r[-1] - r[0] == len(r) - 1 for r in gap)                                       # no run jumps over seconds that are not wanted
@@ -145,6 +148,9 @@ def test_there_and_back(ep, tmp_path):
     assert (ep / "out/chunks/c002.mp4").exists() and said[-1][:3] == ("release", "delete", f"film-order-{o['id']}")
     (away / "film/c002.mp4").write_bytes(b"damaged")
     (ep / "out/chunks/c002.mp4").unlink()
+    with pytest.raises(ra.Stopped, match="fetched already"):
+        ra.fetch(ep, take=take)
+    (ep / "out/chunks/order.json").write_text(json.dumps(o), encoding="utf-8")
     with pytest.raises(ra.Stopped, match="damaged"):
         ra.fetch(ep, take=take, tell=lambda *a: said.append(a))
     assert not (ep / "out/chunks/c002.mp4").exists()
@@ -162,8 +168,22 @@ def test_a_chunk_with_a_hole_is_named_not_joined(tmp_path):
     assert r["missing"] == [2] and "SwiftShader" in r["bad"][0]
     parts(tmp_path / "c/part-0", [180, 181])
     parts(tmp_path / "c/part-1", [182], chrome="159")
-    with pytest.raises(ra.Stopped, match="different renderers"):
-        ra.join(o, tmp_path / "c", tmp_path / "fc")
+    r = ra.join(o, tmp_path / "c", tmp_path / "fc")
+    assert r["missing"] == [2] and "1 frames by another renderer (159" in " ".join(r["bad"])
+
+
+@needs_ffmpeg
+def test_two_renderers_never_hold_a_film_up_and_never_mix(tmp_path):
+    """The largest group is joined, the rest is drawn again by the same kind; before, such a film was drawn for ever."""
+    o = {"id": "x", "slug": "x", "film_sha": "s", "q": ra.QUERY, "dur": 6.1, "chunks": [1, 2]}
+    parts(tmp_path / "p/part-0", range(90, 180))
+    parts(tmp_path / "p/part-1", range(180, 183), chrome="159")
+    r = ra.join(o, tmp_path / "p", tmp_path / "f")
+    assert [d["chunk"] for d in r["done"]] == [1] and r["missing"] == [2] and r["renderer"] == ["158", "26"]
+    r = ra.join(dict(o, like=["159", "26"]), tmp_path / "p", tmp_path / "g")      # pieces of that kind are on the PC already
+    assert [d["chunk"] for d in r["done"]] == [2] and r["missing"] == [1]
+    r = ra.join(o, tmp_path / "nothing", tmp_path / "h")
+    assert r["done"] == [] and not list((tmp_path / "h").glob("*.mp4"))
 
 
 def test_not_finished_is_no_error_of_the_film(ep):
@@ -180,7 +200,7 @@ def test_the_other_accounts_file():
     y = yaml.safe_load(t)
     assert "secrets." not in t and "github.token" in t                                      # no key anywhere
     assert y["permissions"] == {"contents": "read"} and [k for k, j in y["jobs"].items() if (j.get("permissions") or {}).get("contents") == "write"] == ["film"]
-    assert y["jobs"]["draw"]["strategy"]["max-parallel"] == ra.MACHINES and y["jobs"]["draw"]["timeout-minutes"] * 60 > ra.JOB_S
+    assert y["jobs"]["draw"]["strategy"]["max-parallel"].endswith(f"{ra.MACHINES['final']} }}}}") and ra.MACHINES["final"] + ra.MACHINES["mid"] <= 19 and y["jobs"]["draw"]["timeout-minutes"] * 60 > ra.JOB_S
     assert ra.HOME in t and f'renderer_setup.sh {ra.BACKEND} {ra.IMAGE}' in t and all(j["runs-on"] == ra.IMAGE for j in y["jobs"].values())
     assert not (ROOT / ".github/workflows/render-film.yml").exists()                        # here it would look for orders too
     assert ra.IMAGE in json.loads((ROOT / "sz/ours/ci/render_pins.json").read_text(encoding="utf-8"))["images"]
@@ -214,3 +234,35 @@ def test_orders_wait_in_line_and_can_be_taken_back(ep):
     assert ra.drop(ep, lambda *a: said.append(a), "mid") == o["id"] and said[-1][:3] == ("release", "delete", f"film-order-{o['id']}")
     with pytest.raises(ra.Stopped):
         ra.drop(ep, lambda *a: None, "mid")
+
+
+@needs_ffmpeg
+def test_what_did_not_come_is_ordered_again_and_nothing_is_called_finished_before(ep, tmp_path, capsys):
+    tells = []
+    tell = lambda *a: tells.append(a)
+    o = ra.order(ep, tell=tell, stage="mid")
+    with pytest.raises(ra.Stopped, match="ordered already"):
+        ra.order(ep, tell=tell, stage="mid")
+    film = tmp_path / "film"
+    take = lambda name, tag, to: Path(shutil.copy(film / name, to))
+    ra.join(o, tmp_path / "none", film)
+    assert ra.stands(o["id"], take).startswith("NOTHING DRAWN")
+    assert ra.fetch(ep, take, tell, "mid")["missing"] == [0, 1, 2] and not (ep / "out/mid.mp4").exists()
+    two = ra.order(ep, tell=tell, stage="mid")
+    assert two["try"] == 2 and two["id"] != o["id"] and two["chunks"] == [0, 1, 2]                       # the same pieces, but another order: it is drawn
+    parts(tmp_path / "p", range(180), q=two["q"])
+    ra.join(two, tmp_path / "p", film)
+    assert ra.stands(two["id"], take).startswith("PART, 2 of 3")
+    ra.fetch(ep, take, tell, "mid")
+    three = ra.order(ep, tell=tell, stage="mid")
+    assert three["chunks"] == [2] and three["like"] == ["158", "26"]
+    parts(tmp_path / "q", range(180, 183), q=three["q"])
+    ra.join(three, tmp_path / "q", film)
+    assert ra.stands(three["id"], take).startswith("COMPLETE")
+    ra.fetch(ep, take, tell, "mid")
+    assert ra.shape(ep / "out/mid.mp4")[2] == 183 and sum(t[:2] == ("release", "delete") for t in tells) == 3
+
+
+def test_the_lane_is_in_the_name(ep):
+    ids = [ra.order(ep, gate=YES, keep=ALL, tell=lambda *a: None, stage=s)["id"] for s in ("final", "rough", "mid")]
+    assert [i.rsplit("-", 2)[1] for i in ids] == ["final", "rough", "mid"] and "-(rough|mid)-t[0-9]+$" in FLOW.read_text(encoding="utf-8")

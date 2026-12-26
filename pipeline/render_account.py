@@ -10,7 +10,8 @@ A film is drawn by ONE kind of machine: chunks of the graphics card and of the r
 that changed are ordered again (chunk_keep.py). What a machine did not finish is "missing" in the result: order again, only that is drawn.
 
   python -m pipeline.render_account order|fetch|status|drop <episode> [--stage rough|mid|final]
-      Orders of several films wait in line: one film at a time, the oldest first. drop takes an order back (a film that cannot be drawn would hold up the others: `status` shows the line).
+      Two lanes, each one film at a time, the oldest order first: finals (14 machines) and roughs and mids (5 machines); `line` shows who waits, draws or is back, with the pieces that came and
+      that are missing. drop takes an order back. Every order has a try number; what did not come is ordered again (`order` once more), only that is drawn, by the same kind of renderer.
       final (the usual)   after Gate B, in final quality: chunks for render_chunks.sh
       rough, mid          the whole film once, small or full size without motion blur, no gate; fetch joins it to out/rough.mp4 or out/mid.mp4, which the film judge reads
 This file also runs alone on the render account (plan, join), so it needs nothing but Python there.
@@ -33,7 +34,7 @@ from pathlib import Path
 
 HOME = "DioEnterRight/shorts-bot"         # where orders are put
 AWAY = "outrichguy/shorts-render"         # where films are drawn
-MACHINES = 15                             # of the account's 20
+MACHINES = {"final": 14, "rough": 5, "mid": 5}      # the two lanes together stay under the account's 20
 FPS, CHUNK_S = 30, 3
 QUERY = "s=2&mb=6&mbmax=32&sh=.7"         # the final settings, never reduced (render_chunks.sh has the same)
 STAGE_Q = {"rough": "s=.5", "mid": "s=1&sh=.7", "final": QUERY}      # rough and mid as sz/ours/tools/render_stage.sh draws them on the PC
@@ -84,22 +85,44 @@ def files_of(ep: Path) -> list[Path]:
     return [p for p in sorted(ep.rglob("*")) if p.is_file() and p.relative_to(ep).parts[0] not in STAY and (p.suffix.lower() in KINDS or p.name == "VERSION")]
 
 
-def bundle(ep: Path, chunks: list[int], out: Path, stage: str = "final") -> tuple[Path, dict]:
-    """film.tgz + order.json for these chunks of the film as it is now."""
+LEAN = ("id", "text", "roman", "who", "shows")
+
+
+def lean(ep: Path, to: Path) -> Path:
+    """The film with what drawing needs and nothing else: an order is public. The story's facts, sources, notes and the plan of the film stay on the PC."""
+    for p in files_of(ep):
+        rel = p.relative_to(ep)
+        if rel.parts[0] == "variety" and p.name != "caption.json":
+            continue
+        (to / rel).parent.mkdir(parents=True, exist_ok=True)
+        if rel.as_posix() == "lines.json":
+            j = json.loads(p.read_text(encoding="utf-8"))
+            j = j if isinstance(j, dict) else {"lines": j}
+            small = {**{k: j[k] for k in ("lang", "pauses") if k in j}, "lines": [{k: x[k] for k in LEAN if k in x} for x in j.get("lines", [])]}
+            (to / rel).write_text(json.dumps(small, ensure_ascii=False), encoding="utf-8")
+        else:
+            shutil.copyfile(p, to / rel)
+    return to
+
+
+def bundle(ep: Path, chunks: list[int], out: Path, stage: str = "final", turn: int = 1, like: list | None = None) -> tuple[Path, dict]:
+    """film.tgz + order.json for these chunks of the film as it is now. turn: which try this is; like: the renderer that drew the pieces that are here already."""
     ep, ours = Path(ep).resolve(), Path(__file__).resolve().parents[1] / "sz" / "ours"
     ws, sha, dur = ep.parents[1], film_sha(ep), film_s(ep)
-    name = f"{re.sub(r'[^a-z0-9-]', '-', ep.name.lower())}-{sha[:10]}-{hashlib.sha256((json.dumps(chunks) + ("" if stage == "final" else stage)).encode()).hexdigest()[:6]}"
+    name = f"{re.sub(r'[^a-z0-9-]', '-', ep.name.lower())}-{sha[:10]}-{hashlib.sha256(json.dumps(chunks).encode()).hexdigest()[:6]}-{stage}-t{turn}"
     out.mkdir(parents=True, exist_ok=True)
     tgz = out / "film.tgz"
-    with tarfile.open(tgz, "w:gz") as t:
+    with tempfile.TemporaryDirectory() as td, tarfile.open(tgz, "w:gz") as t:
+        there = lean(ep, Path(td) / "film")
         for f in ("package.json", "package-lock.json"):
             t.add(ws / f, f"ws/{f}")
-        for p in files_of(ep):
-            t.add(p, f"ws/episodes/{ep.name}/{p.relative_to(ep).as_posix()}")
+        for p in files_of(there):
+            t.add(p, f"ws/episodes/{ep.name}/{p.relative_to(there).as_posix()}")
+        there_sha = film_sha(there)
         for f in CI:
             t.add(ours / "ci" / f, f"ours/ci/{f}")
         t.add(Path(__file__), "render_account.py")
-    order = {"id": name, "slug": ep.name, "film_sha": sha, "dur": dur, "frames": round(dur * FPS), "chunks": chunks, "stage": stage, "q": STAGE_Q[stage], "bundle_sha256": sha256(tgz)}
+    order = {"id": name, "slug": ep.name, "film_sha": sha, "there_sha": there_sha, "try": turn, "like": like, "dur": dur, "frames": round(dur * FPS), "chunks": chunks, "stage": stage, "q": STAGE_Q[stage], "bundle_sha256": sha256(tgz)}
     (out / "order.json").write_text(json.dumps(order, indent=1), encoding="utf-8")
     return tgz, order
 
@@ -133,14 +156,21 @@ def place(ep: Path, stage: str) -> Path:
     return Path(ep) / "out" / ("chunks" if stage == "final" else f"chunks_{stage}")
 
 
+def last_order(ep: Path, stage: str) -> dict:
+    p = place(ep, stage) / "order.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
 def stage_chunks(ep: Path, stage: str) -> list[int]:
     """The chunks a rough or mid still needs. One rough, one mid: a finished one is never ordered again; pieces of another version of the film do not count."""
     d = place(ep, stage)
     if (Path(ep) / "out" / f"{stage}.mp4").exists():
         raise Stopped(f"out/{stage}.mp4 is drawn already: repairs go into the next stage")
-    old = json.loads((d / "order.json").read_text(encoding="utf-8")) if (d / "order.json").exists() else {}
+    old = last_order(ep, stage)
     if old and old["film_sha"] != film_sha(ep):
-        shutil.rmtree(d)
+        for p in d.glob("c*.mp4"):
+            p.unlink()
+        (d / "renderer.json").unlink(missing_ok=True)
     return [i for i in range(math.ceil(film_s(ep) / CHUNK_S)) if not (d / f"c{i:03d}.mp4").exists()]
 
 
@@ -153,11 +183,21 @@ def order(ep: Path, gate=None, keep=None, tell=gh, stage: str = "final") -> dict
     ok, why = gate(ep)
     if not ok:
         raise Stopped(f"no order: {why}")
+    old = last_order(ep, stage)
+    if old and not old.get("fetched"):
+        if old["film_sha"] == film_sha(ep):
+            raise Stopped(f"{old['id']} is ordered already and not fetched yet: `status` tells how it stands, `drop` takes it back")
+        try:      # an older version of this film still waits: nobody needs it
+            tell("release", "delete", f"film-order-{old['id']}", "--repo", HOME, "--yes", "--cleanup-tag")
+        except Stopped:
+            pass
     chunks = open_chunks(ep, keep) if stage == "final" else stage_chunks(ep, stage)
     if not chunks:
         raise Stopped("every chunk of this film is here: join them with render_chunks.sh")
+    same = place(ep, stage) / "renderer.json"
+    like = json.loads(same.read_text(encoding="utf-8")) if same.exists() and list(same.parent.glob("c*.mp4")) else None
     with tempfile.TemporaryDirectory() as td:
-        tgz, o = bundle(ep, chunks, Path(td), stage)
+        tgz, o = bundle(ep, chunks, Path(td), stage, old.get("try", 0) + 1, like)
         tell("release", "create", f"film-order-{o['id']}", str(tgz), str(Path(td) / "order.json"), "--repo", HOME, "--prerelease", "--title", f"Film order {o['id']}",
              "--notes", "An order for the render account. Picture only. It is removed when the film is back.")
     d = place(ep, stage)
@@ -168,7 +208,7 @@ def order(ep: Path, gate=None, keep=None, tell=gh, stage: str = "final") -> dict
 
 
 # ───────────────────────── the render account: plan and join ─────────────────────────
-def share_out(counts: dict[int, int], frames: list[int], machines: int = MACHINES, job_s: float = JOB_S) -> list[list[int]]:
+def share_out(counts: dict[int, int], frames: list[int], machines: int = MACHINES["final"], job_s: float = JOB_S) -> list[list[int]]:
     """The frames in runs without a gap, as even as possible over the machines; more runs than machines when one would not end in time (the rest waits for a free machine)."""
     step = SUBFRAME_S * SLOWEST
     cost = {f: counts.get(f, 32) * step + step for f in frames}          # one step more: the picture is read back, hashed and written
@@ -198,28 +238,29 @@ def plan(o: dict, counts_json: dict) -> list[dict]:
         raise Stopped(f"the film has {counts_json['frames']} frames here, the order says {o['frames']}")
     counts = {r["frame"]: r["n"] for r in counts_json["rows"]}
     want = [f for c in o["chunks"] for f in frames_of(c, o["dur"])]
-    return [{"n": i, "frames": f"{r[0]}-{r[-1]}"} for i, r in enumerate(share_out(counts, want))]
+    return [{"n": i, "frames": f"{r[0]}-{r[-1]}"} for i, r in enumerate(share_out(counts, want, MACHINES[o.get("stage", "final")]))]
 
 
 def join(o: dict, parts: Path, out: Path, run=subprocess.run) -> dict:
     """The machines' frames -> one mp4 per finished chunk + result.json. A chunk with a frame missing, broken or drawn by something else is left out and named."""
     out.mkdir(parents=True, exist_ok=True)
-    good: dict[int, Path] = {}
-    seen: set = set()
+    groups: dict[tuple, dict[int, Path]] = {}      # pieces of one film come from one kind of renderer: (Chrome, Mesa) -> its frames
     bad: list[str] = []
     for d in sorted(p.parent for p in Path(parts).rglob("shard.json")):
         s = json.loads((d / "shard.json").read_text(encoding="utf-8"))
         if "llvmpipe" not in str(s.get("renderer") or "") or s.get("q") != o["q"] or s.get("errors"):
             bad.append(f"{d.name}: {s.get('renderer')}, {s.get('errors')}")
             continue
-        seen.add((s["renderer"], s.get("chrome_version"), (s.get("host") or {}).get("mesa")))
+        kind = (str(s.get("chrome_version")), str((s.get("host") or {}).get("mesa")))
         man = d / "manifest.jsonl"
         for row in (json.loads(x) for x in (man.read_text(encoding="utf-8").splitlines() if man.exists() else []) if x.strip()):
             jpg = d / f"f{row['frame']:05d}.jpg"
             if jpg.exists() and sha256(jpg) == row["jpg_sha"]:
-                good[row["frame"]] = jpg
-    if len({x[1:] for x in seen}) > 1:
-        raise Stopped(f"the machines used different renderers: {sorted(map(str, seen))}")
+                groups.setdefault(kind, {})[row["frame"]] = jpg
+    # the pieces that are on the PC already decide; else the largest group. The others are missing and drawn again, the film never waits for ever
+    kind = tuple(o["like"]) if o.get("like") else max(groups, key=lambda g: len(groups[g]), default=())
+    good = groups.get(kind, {})
+    bad += [f"{len(v)} frames by another renderer ({', '.join(g)}), not used" for g, v in groups.items() if g != kind]
     done, missing = [], []
     for c in o["chunks"]:
         fr = frames_of(c, o["dur"])
@@ -230,9 +271,15 @@ def join(o: dict, parts: Path, out: Path, run=subprocess.run) -> dict:
         with tempfile.TemporaryDirectory() as td:
             for k, f in enumerate(fr):
                 shutil.copy(good[f], Path(td) / f"{k:05d}.jpg")
-            run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(Path(td) / "%05d.jpg"), *ENCODE, str(mp4)], check=True)
+            try:
+                run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(Path(td) / "%05d.jpg"), *ENCODE, str(mp4)], check=True)
+            except (OSError, subprocess.SubprocessError) as e:
+                bad.append(f"chunk {c}: {str(e)[:120]}")
+                mp4.unlink(missing_ok=True)
+                missing.append(c)
+                continue
         done.append({"chunk": c, "frames": len(fr), "sha256": sha256(mp4)})
-    res = {**{k: o[k] for k in ("id", "slug", "film_sha", "q")}, "done": done, "missing": missing, "renderer": sorted(map(list, seen), key=str), "bad": bad}
+    res = {**{k: o[k] for k in ("id", "slug", "film_sha", "q")}, "done": done, "missing": missing, "renderer": list(kind), "bad": bad}
     (out / "result.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     return res
 
@@ -268,6 +315,8 @@ def fetch(ep: Path, take=get, tell=gh, stage: str = "final") -> dict:
     if not (d / "order.json").exists():
         raise Stopped("this film was never ordered")
     o = json.loads((d / "order.json").read_text(encoding="utf-8"))
+    if o.get("fetched"):
+        raise Stopped("this order was fetched already" + (f"; missing {o['fetched']['missing']}: order again" if o["fetched"]["missing"] else ""))
     if film_sha(ep) != o["film_sha"]:
         raise Stopped("the film has changed since it was ordered: order it again")
     with tempfile.TemporaryDirectory() as td:
@@ -290,10 +339,13 @@ def fetch(ep: Path, take=get, tell=gh, stage: str = "final") -> dict:
             got.append((p, d / p.name))
         for a, b in got:
             shutil.move(str(a), b)
+    if res["done"]:
+        (d / "renderer.json").write_text(json.dumps(res["renderer"]), encoding="utf-8")
     if stage != "final" and not res["missing"]:
         whole(ep, stage)
-    if not res["missing"]:
-        tell("release", "delete", f"film-order-{o['id']}", "--repo", HOME, "--yes", "--cleanup-tag")      # our own order, answered in full
+    (d / "order.json").write_text(json.dumps({**o, "fetched": {"done": [r["chunk"] for r in res["done"]], "missing": res["missing"], "bad": res.get("bad") or []}}, indent=1), encoding="utf-8")
+    # everything that came is safe here: the order goes, and with it (render-film.yml) the film's release over there
+    tell("release", "delete", f"film-order-{o['id']}", "--repo", HOME, "--yes", "--cleanup-tag")
     return res
 
 
@@ -314,10 +366,24 @@ def line(tell=gh) -> list[str]:
     return [r["tagName"].removeprefix("film-order-") for r in sorted(rows, key=lambda r: r["createdAt"]) if r["tagName"].startswith("film-order-")]
 
 
+def stands(name: str, take=get) -> str:
+    """How an order really stands, in words: nothing is "finished" while a piece of it is missing."""
+    with tempfile.TemporaryDirectory() as td:
+        try:
+            res = json.loads(take("result.json", f"film-{name}", Path(td) / "r.json").read_text(encoding="utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code != 404:
+                raise
+            return "waits or is being drawn"
+    d, m = len(res["done"]), len(res["missing"])
+    why = f" ({'; '.join(res['bad'])[:200]})" if res.get("bad") else ""
+    return f"COMPLETE, all {d} pieces: fetch it" if not m else f"NOTHING DRAWN, {m} pieces missing{why}: fetch, then order again" if not d else f"PART, {d} of {d + m} pieces, missing {res['missing']}{why}: fetch, then order again"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("order", "fetch", "status", "drop", "plan", "join", "check"))
-    ap.add_argument("at", help="the episode (order, fetch, status); the unpacked order (plan, join, check)")
+    ap.add_argument("cmd", choices=("order", "fetch", "status", "drop", "line", "plan", "join", "check"))
+    ap.add_argument("at", nargs="?", default=".", help="the episode (order, fetch, status); the unpacked order (plan, join, check)")
     ap.add_argument("--stage", choices=tuple(STAGE_Q), default="final")
     a = ap.parse_args(argv)
     at = Path(a.at)
@@ -330,19 +396,20 @@ def main(argv=None) -> int:
             print(f"{len(r['done'])} chunks are here" + (f", missing: {r['missing']}: order again" if r["missing"] else ": join them with render_chunks.sh" if a.stage == "final" else f": the film is out/{a.stage}.mp4"))
         elif a.cmd == "drop":
             print(f"taken back: {drop(at, stage=a.stage)}")
+        elif a.cmd == "line":
+            for name in line():
+                print(f"{name}: {stands(name)}")
         elif a.cmd == "status":
-            o = json.loads((place(at, a.stage) / "order.json").read_text(encoding="utf-8"))
-            try:
-                with tempfile.TemporaryDirectory() as td:
-                    get("result.json", f"film-{o['id']}", Path(td) / "r.json")
-                print(f"{o['id']}: finished, fetch it")
-            except urllib.error.HTTPError:
-                print(f"{o['id']}: not finished yet. In line: {', '.join(line()) or 'nothing'}")
+            o = last_order(at, a.stage)
+            if not o:
+                raise Stopped("this film was never ordered")
+            f = o.get("fetched")
+            print(f"{o['id']}: " + (stands(o["id"]) if not f else "fetched, all pieces are here" if not f["missing"] else f"fetched, missing {f['missing']}: order again"))
         else:
             o = json.loads((at / "order.json").read_text(encoding="utf-8"))
             if a.cmd == "check":     # the machine draws the film that was ordered, or nothing
-                if (got := film_sha(at / "ws" / "episodes" / o["slug"])) != o["film_sha"]:
-                    raise Stopped(f"this is film {got}, ordered was {o['film_sha']}")
+                if (got := film_sha(at / "ws" / "episodes" / o["slug"])) != o["there_sha"]:
+                    raise Stopped(f"this is film {got}, ordered was {o['there_sha']}")
                 print("film ok")
             elif a.cmd == "plan":
                 print(json.dumps(plan(o, json.loads((at / "counts.json").read_text(encoding="utf-8")))))

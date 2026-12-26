@@ -1,16 +1,23 @@
 name: Render film
 # Draws films that https://github.com/DioEnterRight/shorts-bot orders (a pre-release film-order-<id> there) and puts the picture on a release here. No key, no sound, no post.
 on:
-  schedule:
+  schedule:      # two lanes: finals, and roughs and mids; GitHub starts a timer late, so a finished film also starts the next one
     - cron: "7,22,37,52 * * * *"
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
+    inputs:
+      lane:
+        type: choice
+        options: [final, small]
+        default: final
 permissions:
   contents: read
 concurrency:
-  group: film
+  group: film-${{ inputs.lane || (github.event.schedule == '2,17,32,47 * * * *' && 'small' || 'final') }}
 env:
   HOME_REPO: DioEnterRight/shorts-bot
   GH_TOKEN: ${{ github.token }}
+  LANE: ${{ inputs.lane || (github.event.schedule == '2,17,32,47 * * * *' && 'small' || 'final') }}
 jobs:
   plan:
     runs-on: ubuntu-26.04
@@ -28,6 +35,8 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' > films
           while read -r t; do id="${t#film-order-}"
             [[ "$id" =~ ^[a-z0-9-]+$ ]] || continue
+            [[ "$id" =~ -(rough|mid)-t[0-9]+$ ]] && is=small || is=final
+            [ "$is" = "$LANE" ] || continue
             grep -qx "film-$id" films || { echo "id=$id" >> "$GITHUB_OUTPUT"; echo "ID=$id" >> "$GITHUB_ENV"; echo "order $id"; exit 0; }
           done < orders
           echo "nothing to draw"
@@ -64,7 +73,7 @@ jobs:
       ID: ${{ needs.plan.outputs.id }}
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: ${{ github.event.schedule == '2,17,32,47 * * * *' && 5 || inputs.lane == 'small' && 5 || 14 }}
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     steps:
@@ -89,6 +98,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: write
+      actions: write
     env:
       ID: ${{ needs.plan.outputs.id }}
     steps:
@@ -103,3 +113,14 @@ jobs:
           set -euo pipefail
           mkdir -p o/parts && python3 o/render_account.py join o
           gh release create "film-$ID" o/film/* --repo "$GITHUB_REPOSITORY" --title "Film $ID" --notes "Picture only. Fetched by shorts-bot."
+      - name: Clear what the PC has fetched, start the next one
+        if: always()
+        run: |
+          set -uo pipefail
+          gh api "repos/$HOME_REPO/releases?per_page=100" --jq '.[] | select((.tag_name | startswith("film-order-")) and .author.login == "DioEnterRight" and (.assets | length) == 2) | .tag_name' | sed 's/^film-order-//' > orders || exit 0
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' | grep '^film-' | sed 's/^film-//' > films || true
+          while read -r id; do grep -qxF "$id" orders || gh release delete "film-$id" --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag; done < films
+          while read -r id; do grep -qxF "$id" films && continue
+            [[ "$id" =~ -(rough|mid)-t[0-9]+$ ]] && is=small || is=final
+            [ "$is" = "$LANE" ] && { gh workflow run render-film.yml --repo "$GITHUB_REPOSITORY" -f lane="$LANE"; break; }
+          done < orders
