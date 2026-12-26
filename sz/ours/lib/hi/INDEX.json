@@ -2509,7 +2509,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_bin",
@@ -2653,7 +2653,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_tea",
@@ -2671,7 +2671,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_tray",
@@ -2689,7 +2689,7 @@
     "region": "India",
     "scale": 1.0
    },
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:ward_water",
