@@ -1,2 +1,2 @@
-round stone_disc 4 0,1,2
+round stone_disc 5 0,1,2
 stone_disc_c props/stone_disc 0 .5 check
