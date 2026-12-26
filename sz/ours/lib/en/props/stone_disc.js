@@ -1,4 +1,4 @@
-// props/stone_disc.js (Cons & Coins, on the Segment Zero engine): a RAI STONE, the limestone money of Yap: 1.8 m across, cut in steps, chipped and pitted, leaning on two stones, with the bamboo pole it was carried on through its
+// props/stone_disc.js (Cons & Coins, on the Segment Zero engine): a RAI STONE, the limestone money of Yap: 1.8 m across, flat with a raised lip round the hole, dressed by hand, chipped at the rim, leaning on two stones, with the bamboo pole it was carried on through its
 // hole. Shapes: sz/ours/blender/stone_disc.py. Facts: sz/ours/models/proof/stone_disc/rounds.md. Takes the place of made/stone_disc.
 // Units: metres, y = 0 the ground, +Z = the front. 1.8 x 1.8 x .9 (the pole sticks out 1.3 m).
 //   const K = await build(ctx, { parent, scale = 1, pole = true }) → { group, set, opens, dims, anchors, walk }     K.set({ pole: 0..1 })   the pole is drawn out of the hole towards the front
@@ -12,11 +12,11 @@ const cane = tone => painted(512, 1024, (c, w, h, R) => { c.fillStyle = tone ? '
   if (tone) for (let i = 0; i < 44; i++) { const x = R() * w, y = R() * h, r = 14 + R() * 90, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(74,58,28,.30)'); g.addColorStop(1, 'rgba(74,58,28,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); } }, { repeat: [3, 1.5], data: !tone, seed: 12 });
 
 // weathered coral limestone: pale grey-buff, dark pores, lichen and green where the rain stands, soft streaks; its edges run on (1.6 m a repeat)
-const lime = () => painted(2048, 2048, (c, w, h, R) => { c.fillStyle = '#a39c8a'; c.fillRect(0, 0, w, h);
+const lime = () => painted(2048, 2048, (c, w, h, R) => { c.fillStyle = '#a7a59b'; c.fillRect(0, 0, w, h);
   const each = (n, f) => { for (let i = 0; i < n; i++) { const x = R() * w, y = R() * h, a = R(), b = R(), q = R(); for (const dx of [0, w, -w]) for (const dy of [0, h, -h]) { const X = x + dx, Y = y + dy; if (X > -420 && X < w + 420 && Y > -420 && Y < h + 420) f(X, Y, a, b, q); } } };
   const blot = (x, y, r, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
   each(130, (x, y, a, b, q) => blot(x, y, 80 + a * 320, q < .4 ? '196,189,170' : q < .75 ? '104,98,84' : '134,112,78', .14 + b * .28)); each(120, (x, y, a, b, q) => blot(x, y, 16 + a * 90, q < .5 ? '84,94,58' : '62,60,52', .14 + b * .30));
-  each(1500, (x, y, a, b, q) => { c.fillStyle = q < .7 ? `rgba(52,46,38,${.12 + b * .4})` : `rgba(214,208,190,${.15 + b * .35})`; c.beginPath(); c.ellipse(x, y, 1 + a * a * 9, 1 + a * a * 5, b * 3, 0, 7); c.fill(); });
+  each(5200, (x, y, a, b, q) => { c.fillStyle = q < .55 ? `rgba(58,54,46,${.08 + b * .22})` : `rgba(236,233,222,${.12 + b * .40})`; c.beginPath(); const r = 1 + a * a * 5; c.moveTo(x + r, y); for (let k = 1; k < 5; k++) c.lineTo(x + Math.cos(k * 1.3 + b) * r * (.5 + ((a * 37 + k * .31) % 1) * .8), y + Math.sin(k * 1.3 + b) * r * (.5 + ((b * 53 + k * .47) % 1) * .8)); c.fill(); });   // crystals and pores
   each(60, (x, y, a, b) => { const r = 8 + a * 26; for (let k = 0; k < 16; k++) blot(x + Math.cos(k * 2.4) * r * (k / 16), y + Math.sin(k * 2.4) * r * (k / 16), r * .5, b < .5 ? '176,172,138' : '120,126,96', .20); }); }, { repeat: [1 / 1.6, 1 / 1.6], seed: 77 });
 
 export async function build(ctx, { parent = null, scale = 1, pole = true } = {}) {
@@ -30,5 +30,5 @@ export async function build(ctx, { parent = null, scale = 1, pole = true } = {})
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'field', views: [{ pos: [1.9, 1.5, 4.3], look: [0, .88, 0], fov: 38, set: { pole: 0 } }, { pos: [-.9, 1.35, 2.1], look: [.05, .95, 0], fov: 38, set: { pole: 0 } }, { pos: [-3.9, 1.6, .9], look: [0, .86, .1], fov: 38, set: { pole: .5 } }] });
+  return stage(ctx, K, { kind: 'field', views: [{ pos: [1.9, 1.5, 4.3], look: [0, .88, 0], fov: 38, set: { pole: 0 } }, { pos: [-.9, 1.35, 2.1], look: [.05, .95, 0], fov: 38, set: { pole: 0 } }, { pos: [-3.9, 1.6, .9], look: [0, .86, .1], fov: 38, set: { pole: 0 } }] });
 }
