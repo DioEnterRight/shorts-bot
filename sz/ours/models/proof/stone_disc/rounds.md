@@ -23,3 +23,6 @@ A big pale disc with a hole and a pole through it; the step rings, tool pits, bl
 
 ## r2
 - defects: the steps are true circles like a dartboard; the pole is butter yellow.
+
+## r3
+- defects: none that stops it: the steps run unevenly and fade in places, stains and green in the hollows; the pores are small and even.

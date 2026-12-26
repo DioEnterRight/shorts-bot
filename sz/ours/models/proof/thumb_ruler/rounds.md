@@ -24,3 +24,6 @@ A long yellow rule with brass ends and a brass rider; the engraved scales; the r
 
 ## r2
 - defects: the boxwood is still too yellow; else good.
+
+## r3
+- defects: none that stops it; the light bands on the rule are the wood's sheen.

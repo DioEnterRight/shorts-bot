@@ -24,3 +24,6 @@ A small gabled house on a bright oval-cornered tray; shingles, windows with bars
 
 ## r2
 - defects: none that stops it: the tray is bright and brushed now.
+
+## r3
+- defects: none that stops it; the walls are very clean.
