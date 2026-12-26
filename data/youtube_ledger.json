@@ -1657,6 +1657,12 @@
       "video_id": "2lbyekWsTv8",
       "local_id": "20261226-231852-en-singer-s-installment-plan",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "video_id": "2JEDBUgruGA",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-26T20:57:41+00:00",
       "local_id": "20261226-231852-en-singer-s-installment-plan"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-26T20:57:41+00:00",
       "local_id": "20261226-231852-en-singer-s-installment-plan",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4411,5 +4426,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-26T23:20:16+00:00"
+  "last_reconcile": "2026-12-26T23:31:29+00:00"
 }
