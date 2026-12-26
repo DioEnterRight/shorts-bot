@@ -1,103 +1,37 @@
 {
  "id": "us_printer",
  "stage": "final",
- "round": 1,
- "sha": "f666493f577e71ec",
- "verdict": "fix",
+ "round": 2,
+ "sha": "64fad5ae9324da7b",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Stray dark ring at the hem in the carry pose",
-   "where": "cast/en_printer.js far arm and hand in the carry pose",
-   "fix": "Pose the far hand so it reads as a hand or sits fully behind the body."
-  },
-  {
-   "kind": "judge",
-   "what": "Hair reads as a blotch from the front and a flat disc from the back",
-   "where": "cast/en_printer.js hair layer",
-   "fix": "Build a dark grey hair shape with an outline and strand lines. Show it at the temple and sideburn from the front, and as a full mass from the back, matching the pack hair style."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A dark ring shape (the far hand or glove) pokes out below the hem and reads as a stray scribble.",
-   "where": "scene frame 3, lower-left of the torso",
-   "fix": "Tuck the far arm and hand so they read as a hand, either hanging visibly at the side or fully hidden behind the body. Do not leave a loose ring."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "From behind, the head is a flat dark disc under the hat. It has no hair shape, no strand lines and no highlight. Pack back views all show a hair mass.",
-   "where": "side-by-side, back views",
-   "fix": "Give the back of the head a grey hair mass with an outline, strand lines and a highlight, so it matches the pack's back views. Keep the hat on top."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The dark grey hair shows only as a ragged black-and-white patch on the face's left side. It reads as a birthmark or cow spot, not as hair. The brief says 'dark grey hair'.",
-   "where": "side-by-side, front and 3/4 views, scene frames 1-3",
-   "fix": "Draw the hair as a clear shape with an outline under the hat brim: a dark grey tuft or sideburn at the temple and above the ear, with a few strand lines like the pack hair. Remove the white speckles inside the dark area."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "292d29cc2ec1c64a",
-  "sight": "1618",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "419702dba73c5dd2",
+  "sight": "3894",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Almost as good as the pack. The costume matches the facts: paper hat, rust shirt, cream bib apron with red, blue and green ink, moustache, blue cheek streak, dark trousers and work shoes. The line weight, colour and charm match the pack. The hair is weaker. The dark grey hair shows only as a ragged black-and-white patch on the left of the face, which looks like a cow-spot birthmark and not hair. From behind, the head is a flat dark disc under the hat, with no hair shape, strand lines or highlight. Every pack character has a readable hair shape from all angles. The torso also reads as two flat bands (shirt, then trousers) with only a half-height apron, so it is a little plainer than the pack's detailed jackets and dresses.",
-   "2": "The costume reads at once on a phone: the white paper hat, rust shirt and cream apron with ink dots. The face reads too, with the moustache, heavy-lidded eyes and blue streak. The one weak spot is the hair patch, which looks like a smudge on the face, not grey hair.",
-   "3": "No hole or see-through body. The soft legs and shoes in the middle frame are mid-step blur, which is allowed. In the right frame a dark ring (the far fist or glove) sticks out below the lower-left hem of the torso. It looks like a stray scribble, not a hand. The near hand rests on the canister handle in all three frames, with no clipping and no gap. The side-by-side back view shows the hair as a flat black disc."
+   "1": "Yes, it sits level with the pack cast. It has the same thick outline, flat shading and small face, plus a paper hat with print lines, black hair with strands, a moustache, rosy cheeks, a blue ink streak, a rust shirt, a cream apron with red, blue and green stains, dark trousers, boots and cuffs. Slightly weaker: the shirt's dark bands read a bit like brick or segments. The back view shows no apron ties. In the scene the dark trousers and apron edge are a little muddy next to the bright kitchen. All of these are notes only.",
+   "2": "Yes. At phone size the white square paper hat, the moustache with the half-lidded eyes, the blue cheek streak and the cream stained apron over the rust shirt all read at once. He reads as a printer or pressman.",
+   "3": "No blocking fault. The mid-step frame has a soft swinging leg and shoe, which is allowed. The hand rests on the canister handle in all three scene frames, with no clipping and no visible gap. There are no holes, flicker or wrong overlaps. The canister sits on the box, and the foot partly hidden behind it is just depth."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "side-by-side, front and 3/4 views, scene frames 1-3",
-    "what": "The dark grey hair shows only as a ragged black-and-white patch on the face's left side. It reads as a birthmark or cow spot, not as hair. The brief says 'dark grey hair'.",
-    "fix": "Draw the hair as a clear shape with an outline under the hat brim: a dark grey tuft or sideburn at the temple and above the ear, with a few strand lines like the pack hair. Remove the white speckles inside the dark area."
+    "severity": "note",
+    "time": "back view",
+    "what": "The back shows no apron neck loop or waist ties, so the apron looks missing from behind apart from a slight cream edge.",
+    "fix": "Optional: add a thin neck strap and a waist tie on the back."
    },
    {
-    "severity": "blocking",
-    "time": "side-by-side, back views",
-    "what": "From behind, the head is a flat dark disc under the hat. It has no hair shape, no strand lines and no highlight. Pack back views all show a hair mass.",
-    "fix": "Give the back of the head a grey hair mass with an outline, strand lines and a highlight, so it matches the pack's back views. Keep the hat on top."
-   },
-   {
-    "severity": "blocking",
-    "time": "scene frame 3, lower-left of the torso",
-    "what": "A dark ring shape (the far hand or glove) pokes out below the hem and reads as a stray scribble.",
-    "fix": "Tuck the far arm and hand so they read as a hand, either hanging visibly at the side or fully hidden behind the body. Do not leave a loose ring."
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The dark trousers and the apron's left edge blend into the dark outline, so the lower body is a little muddy against the kitchen.",
+    "fix": "Optional: lift the trouser value a touch."
    }
   ],
-  "fixes": [
-   {
-    "what": "Hair reads as a blotch from the front and a flat disc from the back",
-    "where": "cast/en_printer.js hair layer",
-    "fix": "Build a dark grey hair shape with an outline and strand lines. Show it at the temple and sideburn from the front, and as a full mass from the back, matching the pack hair style."
-   },
-   {
-    "what": "Stray dark ring at the hem in the carry pose",
-    "where": "cast/en_printer.js far arm and hand in the carry pose",
-    "fix": "Pose the far hand so it reads as a hand or sits fully behind the body."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The dark grey hair shows only as a ragged black-and-white patch on the face's left side. It reads as a birthmark or cow spot, not as hair. The brief says 'dark grey hair'.",
-    "where": "side-by-side, front and 3/4 views, scene frames 1-3",
-    "fix": "Draw the hair as a clear shape with an outline under the hat brim: a dark grey tuft or sideburn at the temple and above the ear, with a few strand lines like the pack hair. Remove the white speckles inside the dark area."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "From behind, the head is a flat dark disc under the hat. It has no hair shape, no strand lines and no highlight. Pack back views all show a hair mass.",
-    "where": "side-by-side, back views",
-    "fix": "Give the back of the head a grey hair mass with an outline, strand lines and a highlight, so it matches the pack's back views. Keep the hat on top."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A dark ring shape (the far hand or glove) pokes out below the hem and reads as a stray scribble.",
-    "where": "scene frame 3, lower-left of the torso",
-    "fix": "Tuck the far arm and hand so they read as a hand, either hanging visibly at the side or fully hidden behind the body. Do not leave a loose ring."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "final_side_by_side.jpg",
@@ -105,5 +39,18 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "f666493f577e71ec",
+   "verdict": "fix",
+   "fixes": [
+    "Stray dark ring at the hem in the carry pose",
+    "Hair reads as a blotch from the front and a flat disc from the back",
+    "A dark ring shape (the far hand or glove) pokes out below the hem and reads as a stray scribble.",
+    "From behind, the head is a flat dark disc under the hat. It has no hair shape, no strand lines and no highlight. Pack back views all show a hair mass.",
+    "The dark grey hair shows only as a ragged black-and-white patch on the face's left side. It reads as a birthmark or cow spot, not as hair. The brief says 'dark grey hair'."
+   ]
+  }
+ ]
 }

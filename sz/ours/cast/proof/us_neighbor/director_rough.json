@@ -1,45 +1,99 @@
 {
  "id": "us_neighbor",
  "stage": "rough",
- "round": 3,
- "sha": "927f698a9b834187",
- "verdict": "pass",
+ "round": 4,
+ "sha": "e9d796ca1bc80d87",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Diagonal strap or seam line across the torso",
+   "where": "3/4, side and back-3/4 views, walk frames 2-4",
+   "fix": "Remove it, or limit it to a short collar edge, and match it across all views."
+  },
+  {
+   "kind": "judge",
+   "what": "Cream collar missing at the back and almost gone at the side",
+   "where": "back, back-3/4 and side views",
+   "fix": "Draw the cream collar all round the neck, visible below the hair in the back views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The facts say 'a wide cream collar all round', but the back views show no cream collar. The hair meets bare coral coat, with at most a thin pale sliver. In the side view the collar is also almost gone.",
+   "where": "back and back-3/4 views",
+   "fix": "Carry the cream collar round the back of the neck, as a visible band under the hair. Show it as a flap at the side."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "A long diagonal line runs from the neck across the coat to the hip in the 3/4, side and back-3/4 views and in walk frames 2-4 (top row). It reads as a bag strap with no bag, or a stray seam crossing the outline. It is missing in the front and straight-back views, so it jumps between views.",
+   "where": "views 2-4, walk frames 2-4",
+   "fix": "Remove the strap or seam line. If it is meant as the collar's edge, draw it only as a short collar flap at the neck. Make it consistent in every view."
+  }
+ ],
  "answer": {
-  "film_sha": "7157a10ca41ac817",
-  "sight": "6406",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "2a5b9de82523ff20",
+  "sight": "4934",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes, she is the same cast. She has the same round head, the same heavy ink outline, stick arms and legs, flat colour fills with soft shading, small fists with coloured cuffs, and chunky boots. The face matches the pack's half-lidded smirk and pink cheeks. Her proportions match the pack and the other lady in the side-by-side. The only differences are by design: a smaller hat, and hair that shows only as small side patches at the front.",
-   "2": "Yes. From the front she reads as a well-dressed woman in a coral double-breasted coat with navy buttons, a navy belt, a wide cream collar and a small navy hat with a cream band. From the side the belt, collar edge and hat still read. From the back the head is a full blond dome under the hat, with the coral coat and navy belt below. Nothing is missing. The cream band reads a little like a cream crown top, because the oval is large and sits on top of the hat.",
-   "3": "Nothing floats or tears. The back 3/4 view (4th figure) shows a thin pale collar sliver at the shoulder, with the arm line crossing the coat. It is small and clean. In the side view the front hair patch sits right at the face edge, but it stays on the head in every view. Hair and hat do not jump between views.",
-   "4": "Yes. She is an ordinary 1930s small-town woman in a coat and hat. There is no caricature, deity look, brand, lettering or real emblem.",
-   "5": "Mostly yes. In all eight walk frames the feet land on the ground line, the swing-leg knee bends forward and the boots are planted. The coat, collar, belt and buttons stay on the body in every frame. In top frame 1 the far hand shows as a small navy cuff stub at the hem, which is cosmetic."
+   "1": "Mostly the same cast. The round white head, heavy ink outline, stick arms and legs, flat colour with soft shading, mitten hands with cuffs, boots, and the sleepy-lid face all match the pack. Two things differ. The side puffs of hair are bigger and rounder than any pack hair, and from the front they read a little like ear muffs. The coat is a heavier, more detailed garment (double buttons, panel seams, a long diagonal line) than the pack's plain tunics.",
+   "2": "Front and 3/4: a well dressed 1930s woman in a navy hat with a cream band, a blond bob, a coral coat with a navy belt and buttons, and navy shoes. This reads clearly. Side: the collar nearly disappears, and only the hat, hair and belt tell you who it is. Back: the 'wide cream collar all round' is not there. The neck shows hair and then bare coral coat, with at most a thin pale sliver. A long diagonal line crosses the torso in the 3/4, side and back-3/4 views and in the walk frames. It reads as a bag strap or a stray seam, and there is no bag.",
+   "3": "Yes. The diagonal line from the neck to the hip appears in the 3/4, side and back-3/4 views and in the walk frames 2-4 (top row). Its start and end shift between views, and it is not in the front or the straight-back view, so it jumps between views. It also runs over the coat's outline at the shoulder. The collar changes between views: a wide cream collar in front, a small wedge at 3/4, almost nothing at the side, and none at the back. The hair and hat stay put in all views. In walk frames 1 and 5 the far hand and its cuff poke out from behind the hem, or lie flat on the coat front, and look slightly clipped.",
+   "4": "Yes. She is an ordinary, well dressed woman of the 1930s. There is no caricature, no deity look, no brand, no lettering and no real emblem.",
+   "5": "The feet are planted and the boots land flat on the ground line. In all eight frames the knees and legs are thin sticks, and the shin crossing in frames 2, 4 and 5 reads as a walking step. The coat stays on the body, with no drape floating off it. The problem is the diagonal strap line, which appears in the profile frames. The near arm also hangs in front of the coat and the hand overlaps the hem in a few frames, which is acceptable."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "views, hat",
-    "what": "The cream hat band reads as a large cream oval on the crown. A viewer may take it for a cream hat top, not a band around the base.",
-    "fix": "Optional: make the cream band narrower and wrap it around the crown base."
+    "severity": "blocking",
+    "time": "views 2-4, walk frames 2-4",
+    "what": "A long diagonal line runs from the neck across the coat to the hip in the 3/4, side and back-3/4 views and in walk frames 2-4 (top row). It reads as a bag strap with no bag, or a stray seam crossing the outline. It is missing in the front and straight-back views, so it jumps between views.",
+    "fix": "Remove the strap or seam line. If it is meant as the collar's edge, draw it only as a short collar flap at the neck. Make it consistent in every view."
+   },
+   {
+    "severity": "blocking",
+    "time": "back and back-3/4 views",
+    "what": "The facts say 'a wide cream collar all round', but the back views show no cream collar. The hair meets bare coral coat, with at most a thin pale sliver. In the side view the collar is also almost gone.",
+    "fix": "Carry the cream collar round the back of the neck, as a visible band under the hair. Show it as a flap at the side."
    },
    {
     "severity": "note",
-    "time": "walk frame 1 (top left)",
-    "what": "The far hand shows only as a navy cuff stub at the coat hem.",
-    "fix": "Optional polish: show the fist, or tuck the cuff fully behind the coat."
+    "time": "all views",
+    "what": "The hair puffs at the sides look like ear muffs from the front. The pack's hair is plainer.",
+    "fix": "Optional: make the puffs a little smaller and flatter, so they read as waved bob ends."
    },
    {
     "severity": "note",
-    "time": "front view",
-    "what": "The blond hair shows only as small side patches, so it reads a little sparse from the front. The back view makes up for it.",
-    "fix": "Optional: add a small fringe or curl at the temples."
+    "time": "walk frames 1 and 5",
+    "what": "The far hand and its cuff sit flat on or just under the coat hem and look slightly clipped.",
+    "fix": "Optional: swing the arms a bit farther from the body."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Diagonal strap or seam line across the torso",
+    "where": "3/4, side and back-3/4 views, walk frames 2-4",
+    "fix": "Remove it, or limit it to a short collar edge, and match it across all views."
+   },
+   {
+    "what": "Cream collar missing at the back and almost gone at the side",
+    "where": "back, back-3/4 and side views",
+    "fix": "Draw the cream collar all round the neck, visible below the hair in the back views."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "A long diagonal line runs from the neck across the coat to the hip in the 3/4, side and back-3/4 views and in walk frames 2-4 (top row). It reads as a bag strap with no bag, or a stray seam crossing the outline. It is missing in the front and straight-back views, so it jumps between views.",
+    "where": "views 2-4, walk frames 2-4",
+    "fix": "Remove the strap or seam line. If it is meant as the collar's edge, draw it only as a short collar flap at the neck. Make it consistent in every view."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The facts say 'a wide cream collar all round', but the back views show no cream collar. The hair meets bare coral coat, with at most a thin pale sliver. In the side view the collar is also almost gone.",
+    "where": "back and back-3/4 views",
+    "fix": "Carry the cream collar round the back of the neck, as a visible band under the hair. Show it as a flap at the side."
+   }
+  ]
  },
  "files": [
   "rough_views.jpg",
@@ -58,6 +112,12 @@
   {
    "round": 2,
    "sha": "36c3f5204e161cf9",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "927f698a9b834187",
    "verdict": "pass",
    "fixes": []
   }

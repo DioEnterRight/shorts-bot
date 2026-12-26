@@ -1,20 +1,20 @@
 {
  "id": "us_grocer",
  "stage": "mid",
- "round": 1,
- "sha": "57e334c0e35a1614",
+ "round": 2,
+ "sha": "3bb465b0a15a97b8",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "bd3164f10ecaabd0",
-  "sight": "9352",
+  "film_sha": "e928dcca09d23feb",
+  "sight": "3390",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the room's light the head reads pale with round wire glasses, a smile and blush. The brown hair patch shows on the side of the head at every angle, and the crown stays bald. The green waistcoat, the white apron half (right) and the dark trousers (left) separate cleanly from the cream and teal floor and the yellow curtain. Outlines hold everything. The bow tie, apron pocket and stripes only show in the last frame at 3.9 s, the front view. The earlier frames are side-on and 3/4, which the brief allows. The head has a slight lavender tint in the warm room, but it matches the pack cast. Nothing is lost against the background.",
-   "2": "Yes. 1.1 s: the right hand reaches the lamp on the first box and takes it by the bail handle, with no pop. 1.6-2.8 s: the grocer steps across with the lamp hanging at the hem, both boots moving and no sliding. The lamp is on the camera side, so it never goes through the body or the legs. 2.8-3.8 s: the lamp lowers onto the second box and the base lands on the top face. 3.9 s: the hand lets go, then relaxes and lifts in a small gesture. Nothing passes through the body.",
-   "3": "Yes. The side hair patch stays on the head in every frame. The apron stays attached to the lower body through the whole stride and turn. There is no other loose cloth."
+   "1": "Yes. In the room's light the face stays clear against the cream wall and yellow curtains. The bald crown, grey-brown side hair, round wire glasses, blush and smile all read in every frame. The green waistcoat, white apron and dark trousers stay distinct from the teal and cream floor. The skin and apron are a little lavender in the shade, but both still hold against the background. The bow tie shows only in the last front frame. The side-on frames hide it, which the brief allows.",
+   "2": "Yes. At about 1.1 s the right hand reaches down to the lamp on the left box and takes the handle. It walks the lamp across the floor with a natural leg stride and the lamp swings clear of the body and legs. At about 2.8 to 3.9 s it lowers the lamp onto the right box and lets go. The lamp lands on the box top with no slide, no pop and no clipping into the body or box. The free left hand rests at the side.",
+   "3": "Yes. Both hair puffs stay on the head in every frame, front, side and back, and the apron stays attached to the body through the walk. Nothing detaches or flaps loose."
   },
   "hands": {
    "g00": "ok",
@@ -27,15 +27,15 @@
   "findings": [
    {
     "severity": "note",
-    "time": "3.8-3.9 s",
-    "what": "The back boot behind the lamp looks soft and faded. It reads as depth-of-field blur, not a hole or a tear.",
-    "fix": "None needed."
+    "time": "whole strip",
+    "what": "The bow tie and apron pocket are hidden in the side-on frames. They show in the last front frame, which is allowed.",
+    "fix": "none needed"
    },
    {
     "severity": "note",
-    "time": "2.8 s",
-    "what": "The lamp passes over the box's near corner while it is lowered. The motion is smooth and it settles onto the top face by 3.8 s.",
-    "fix": "None needed."
+    "time": "1.1-3.9 s",
+    "what": "The fist covers the top of the lamp's handle arch, so the handle looks like it runs up into the hand. The grip is consistent in every crop and reads as a real hold.",
+    "fix": "none needed"
    }
   ],
   "fixes": []
@@ -45,5 +45,12 @@
   "rough_views.jpg"
  ],
  "grips": 6,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "57e334c0e35a1614",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
 }

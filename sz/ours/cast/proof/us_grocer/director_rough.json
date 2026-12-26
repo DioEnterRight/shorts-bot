@@ -1,42 +1,36 @@
 {
  "id": "us_grocer",
  "stage": "rough",
- "round": 3,
- "sha": "105ec1de44ae38c8",
+ "round": 4,
+ "sha": "53ebc41c0d3f47df",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1782f7334543d559",
-  "sight": "8670",
+  "film_sha": "0afc1cb38ffd3e78",
+  "sight": "3782",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, same cast. The head is the same white ball with a thick ink outline. The limbs are black sticks, and the mitten hands with cuffs and the laced boots match the pack and the neighbor. The body is flat colour with the same inner rim shading, and the sleepy half-lidded eyes, pink cheeks and no nose are the house face. Only the content differs: round wire glasses, a bald crown, a bow tie and an apron. The body is the standard pack shape, so the man is not visibly rounder than the others. That is a note only.",
-   "2": "Yes, he reads as the friendly bald grocer from the front and the 3/4 view. The front shows a bald crown, side hair, round gold glasses, a smile, a red bow tie, a green waistcoat with buttons and a white apron with a pocket. The side shows the apron on the front only, dark trousers behind it and the white apron tie at the waist. The back shows a white bald crown over a brown band of hair, a green waistcoat, a white waist band and dark trousers. Two small gaps: the thin shirt stripes are not visible anywhere, because only a collar and placket show. The side hair patch is a hard-edged brown block, so it reads a little like a pasted sticker in the 3/4 view.",
-   "3": "No tears or floating parts. The costume stays inside the outline in front, 3/4, side, back and every walk frame. Hair and glasses stay on the head. The hair patch keeps the same shape between views, and the back hair band is consistent. In the 3/4 view a thin pale diagonal line runs from the shoulder to the bow tie. It reads as a shirt placket or collar edge and could be mistaken for an apron neck strap, but it is faint and does not break the outline.",
-   "4": "Yes. He is an ordinary, kind shopkeeper of the 1930s, with no caricature, no deity look, no brand and no real emblem. The apron pocket is only two plain panes, so there is no lettering. The costume matches the FACTS: bow tie, waistcoat, apron, dark trousers and shoes.",
-   "5": "Yes. In the 4-frame side walk and the 4-frame 3/4 walk the feet land flat on the ground line and the legs swing with a slight forward knee bend. The apron, waistcoat and trousers stay glued to the body in all eight frames. The bow tie, collar and hair do not shift. The hands swing and stay at the sides, and none clips into the body."
+   "1": "Same cast as the pack. The head is a round white ball, the outline is thick black, the limbs are thin sticks, the colour areas are flat, the hands are mitten fists with cuffs, and the shoes are dark laced boots like the pack's. The grocer's face has the pack's half-lidded eyes. Only small differences: pink cheeks, wire glasses and rolled curls over the ears. They are on character and fit a friendly shopkeeper.",
+   "2": "Yes, from all three angles. Front: bald crown, round wire glasses, smile, red bow tie, thin-striped white shirt collar, green waistcoat with gold buttons, white apron with a pocket, dark trousers and shoes. Side: the apron covers the front half and dark trousers show behind it. Back: grey-brown hair at the sides and back, a bare crown, a green waistcoat, a white apron-tie line across the waist and dark trousers. The shirt stripes are very faint at phone size (note). The body is the pack's standard shape, so 'round man' comes from the face and head, not the belly (note).",
+   "3": "Nothing floats, tears or crosses the outline. The apron, waistband, hair puffs and glasses stay on the body in the front, 3/4, side, back-3/4 and back views. The back hair band reads as hair under a bald crown. It looks a little like a headband from far away, but it is consistent across views (note).",
+   "4": "Respectful. He is an ordinary 1930s American shopkeeper with no caricature, no lettering, no brand, no emblem and no deity look. The apron pocket is blank.",
+   "5": "All eight walk phases keep the feet planted, with the heel and toe landing on the ground line. The knees bend slightly forward, and the stick legs cross cleanly in the front walk. The apron, waistcoat, bow tie and hair stay on the body in every phase. The arms swing as drawn fists with no clipping."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "3/4 view",
-    "what": "The side-hair patch is a hard-edged brown block that reads slightly like a sticker. The right side has less hair than the left in the front view.",
-    "fix": "Optional: soften the patch shape and give both sides similar hair over the ears."
+    "time": "back view",
+    "what": "The tan hair band at the back with the bare crown above it can read as a beanie or headband, and the side curls can read as earmuffs at small size.",
+    "fix": "Optional: soften the band's top edge so it fades into the crown."
    },
    {
     "severity": "note",
-    "time": "front, 3/4",
-    "what": "The FACTS name thin stripes on the white shirt, but only the collar and placket show, so no stripes are visible.",
-    "fix": "Optional: add a thin stripe line on the placket or collar."
-   },
-   {
-    "severity": "note",
-    "time": "3/4 view",
-    "what": "A faint diagonal strap from the shoulder to the bow tie could read as an apron neck strap, but the FACTS say the apron is from the waist down.",
-    "fix": "Optional: make the line read clearly as a collar or placket edge."
+    "time": "front view",
+    "what": "The thin shirt stripes are almost invisible.",
+    "fix": "Optional: darken the stripe lines slightly."
    }
   ],
   "fixes": []
@@ -68,6 +62,12 @@
     "Back-of-head hair band floats mid-head",
     "The back hair is a flat brown band across the middle of the head, with white skin above and below it. It reads as a headband or cap strap and not as hair at the sides and back of a bald head. The fact"
    ]
+  },
+  {
+   "round": 3,
+   "sha": "105ec1de44ae38c8",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

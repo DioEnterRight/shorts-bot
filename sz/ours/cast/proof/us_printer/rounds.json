@@ -52,6 +52,24 @@
    "judge": "claude",
    "sha": "e6e9b12dc8700d87",
    "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "64fad5ae9324da7b",
+   "director_round": 2
+  },
+  {
+   "stage": "final",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "64fad5ae9324da7b",
+   "director_round": 2
   }
  ]
 }

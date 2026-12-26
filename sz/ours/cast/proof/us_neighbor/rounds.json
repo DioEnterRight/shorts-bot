@@ -84,6 +84,19 @@
    "judge": "claude",
    "sha": "c85538557cd1fd0b",
    "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: A long diagonal line runs from the neck across the coat to the hip in the 3/4, side and back-3/4 views and in walk frames 2-4 (top row). It reads as a bag strap with no bag, or a stray seam crossing the outline. It is missing in the front and straight-back views, so it jumps between views.",
+    "finding: The facts say 'a wide cream collar all round', but the back views show no cream collar. The hair meets bare coral coat, with at most a thin pale sliver. In the side view the collar is also almost gone."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "e9d796ca1bc80d87",
+   "director_round": 4
   }
  ]
 }
