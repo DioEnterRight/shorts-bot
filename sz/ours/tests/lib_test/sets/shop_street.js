@@ -4,7 +4,7 @@
 export async function build(ctx, f) {
   ctx.setRange(.03, 1500); const THREE = await import('three'), { stage, shadowAt } = await import('../lib/stage.js'), { sunIn } = await import('../props/corner_grocery_inside.js'), { DIM } = await import('../props/corner_grocery_dims.js');
   const lo = [-5.12, 0, -12.47], hi = [4.07, 4.9, 1.4], stand = new THREE.Group(), box = new THREE.Mesh(new THREE.BoxGeometry(...hi.map((v, i) => v - lo[i])), new THREE.MeshBasicMaterial()); box.position.set(...hi.map((v, i) => (v + lo[i]) / 2)); stand.add(box); stand.position.set(...f.at); ctx.scene.add(stand);
-  const S = await stage(ctx, { group: stand }, { kind: 'street', sun: [-.34, .46, .82] }), P = S.place; ctx.scene.remove(stand); box.geometry.dispose(); ctx.defaultDome.visible = false; P.sky.U.uSeed.value = 7.4;
+  const S = await stage(ctx, { group: stand }, { kind: 'street', sun: [-.34, .46, .82] }), P = S.place; ctx.scene.remove(stand); box.geometry.dispose(); ctx.defaultDome.visible = false; P.on(true); P.sky.U.uSeed.value = 7.4;
   const street = () => { ctx.setState(P.state, false, true); if (mid) shadowAt(ctx, mid, P.half, { deep: P.deep }); P.inside(false); }; let mid = null, room = null, sun = null; street();
   // which room the camera is in
   const where = () => { const p = ctx.camera.position, x = p.x - f.at[0], z = p.z - f.at[2]; return Math.abs(x) > DIM.X || z > DIM.DOOR_Z || z < -DIM.D ? null : z > DIM.PART ? 'sales floor' : 'stock room'; };
