@@ -23,7 +23,7 @@ def on(px, py, pz=0):
 
 
 FLAT = [("X", -TILT)]
-CV = S.node("telephone cover", (0, .006, 0))
+CV = S.node("telephone cover", (0, .006, -.0890))      # it tips up on its rear edge
 
 
 def ring(hx, z0, z1, r, y, d=0.0):

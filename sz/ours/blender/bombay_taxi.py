@@ -148,6 +148,7 @@ def arch(cx, r):
 
 
 GAP = .0035
+HZ = W2 - .160                   # the doors' hinge line lies behind the skin at every height (the side is barrelled): a hinge outside it swings the inner parts into post, wing and seat
 SB = .665                       # how high on the skin the doors reach (into the shoulder)
 D1, D2, D3 = .560, -.215, -.960     # the doors' cuts: front of the front door, between the doors, behind the rear door
 for sd, tag in ((1, "right"), (-1, "left")):
@@ -155,22 +156,22 @@ for sd, tag in ((1, "right"), (-1, "left")):
     patch([(D1 + GAP, 0), *arch(AX[0], .335), (NOSE, .060), (NOSE, .725), (D1 + GAP, .725)], f"front wing {tag}", side=sd)
     patch([(TAIL, .060), *arch(AX[1], .325), (D3 - GAP + .16, 0), (D3 - GAP + .16, .10), (D3 - GAP, .30), (D3 - GAP, .725), (TAIL, .725)], f"rear wing {tag}", side=sd)
     # the sill under the doors
-    P.sweep([(x, SILL - .012, sd * (W2 - .118)) for x in (D3 + .20, D3 + .5, 0, .4, D1 + .02)], .030, "", "black", 12)
+    P.sweep([(x, SILL - .032, sd * (W2 - .130)) for x in (D3 + .20, D3 + .5, 0, .4, D1 + .02)], .026, "", "black", 12)
     # the doors
     for nm, x0, x1 in (("front", D2 + GAP, D1 - GAP), ("rear", D3 + GAP, D2 - GAP)):
         hinge = x1
-        nd = S.node(f"{nm} door {tag}", (hinge, .60, sd * (W2 + .003)))
+        nd = S.node(f"{nm} door {tag}", (hinge, .60, sd * HZ))
         ol = rect(x0, x1, .012, SB) if nm == "front" else [(x0 + .16, .012), (x1, .012), (x1, SB), (x0, SB), (x0, .30), (x0 + .16, .10)]
         patch(ol, f"{nm} door {tag}", nd, side=sd)
         # its inner card, 5 cm in, with an arm rest, a handle and a winder
-        inn = [(a + (.030 if a < (x0 + x1) / 2 else -.030), max(.05, min(.60, b))) for a, b in ol]
+        inn = [(a + (.030 if a < (x0 + x1) / 2 else -.045), max(.05, min(.60, b))) for a, b in ol]
         patch(inn, f"{nm} door card {tag}", nd, "vinyl_red", .010, sd, f=lambda x, s: skin(x, s) - Vector((0, 0, .052)), bevel=0)
         for a, b in zip(ol, ol[1:] + ol[:1]):      # the rim that closes the two skins
             n = max(1, math.ceil(math.hypot(b[0] - a[0], b[1] - a[1]) / .12))
             for i in range(n):
                 p0, p1 = (skin(lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)) for k in (i, i + 1))
                 cx, cs = (x0 + x1) / 2, .33
-                p0, p1 = (Vector((p.x + (cx - p.x) * .012, p.y + (.6 - p.y) * .012, p.z - .030)) for p in (p0, p1))
+                p0, p1 = (Vector((min(p.x + (cx - p.x) * .012, x1 - .028), p.y + (.6 - p.y) * .012, p.z - .030)) for p in (p0, p1))
                 P.sweep([(p0.x, p0.y, sd * p0.z), (p1.x, p1.y, sd * p1.z)], .0135, nd, "black", 6)
         xm, zi = (x0 + x1) / 2, W2 - .100
         S.box(.26, .035, .045, (xm - .05, .665, sd * (zi - .012)), nd, "vinyl_red", .012)
@@ -185,16 +186,17 @@ for sd, tag in ((1, "right"), (-1, "left")):
 
         def pane(x, k, d=0.0):
             """a point of the side window: k 0 = the belt, 1 = the roof's gutter; it leans inwards"""
-            return (x, lerp(yb, 1.316, k), sd * (lerp(W2 - .053, .586, k) - d))
+            return (x, lerp(yb, 1.350 - .028 * ((x + .24) / .6) ** 2, k), sd * (lerp(W2 - .053, .586, k) - d))
         if nm == "front":
             xt0, xt1 = x0 + .012, x1 - .235
         else:
-            xt0, xt1 = x0 + .185, x1 - .012
-        fr = [pane(x0 + .012, 0), pane(xt0, 1), pane(xt1, 1), pane(x1 - .012, 0)]
-        loop = [Vector(a).lerp(Vector(b), i / 8) for a, b in zip(fr, fr[1:] + fr[:1]) for i in range(8)]
+            xt0, xt1 = x0 + .185, x1 - .030
+        xb1 = x1 - (.012 if nm == "front" else .030)
+        fr = [(x0 + .012, 0), (xt0, 1), (xt1, 1), (xb1, 0)]      # its top follows the gutter
+        loop = [Vector(pane(lerp(a[0], b[0], i / 8), lerp(a[1], b[1], i / 8))) for a, b in zip(fr, fr[1:] + fr[:1]) for i in range(8)]
         P.sweep([tuple(p) for p in loop], .0125, nd, "black", 8, closed=True)
         gl = S.node(f"{nm} window {tag}", (xm, 1.05, sd * .62), parent=nd)
-        g = [pane(x0 + .016, 0, .002), pane(xt0 + .004, .985, .002), pane(xt1 - .004, .985, .002), pane(x1 - .016, 0, .002)]
+        g = [pane(x0 + .016, 0, .002), *[pane(lerp(xt0 + .004, xt1 - .004, i / 6), .985, .002) for i in range(7)], pane(xb1 - .004, 0, .002)]
         g2 = [(a, b, c - sd * .004) for a, b, c in g]
         P.shell([[*g], [*g2]], gl, "glass")
         if nm == "front":      # the quarter light's bar
@@ -212,9 +214,9 @@ def both(name, x0, x1, s0, node, mat="black"):
     patch(ol, name, node, mat, .010, 1, f=f, step=.075, longest=.10, out_=(0, 1, 0))
 
 
-BN = S.node("bonnet", (.638, .948, 0))
-both("bonnet", .640, NOSE - .035, .728, BN)
-both("scuttle", D1 + .004, .634, .728, "")
+BN = S.node("bonnet", (.698, .945, 0))      # behind it the scuttle with the wipers and the foot of the screen
+both("bonnet", .700, NOSE - .035, .728, BN)
+both("scuttle", D1 + .004, .694, .728, "")
 BT = S.node("boot lid", (-1.148, .938, 0))
 both("boot lid", TAIL + .035, -1.150, .728, BT)
 both("rear deck", -1.144, D3 - .004, .728, "")
@@ -282,7 +284,7 @@ for s in (1, -1):
     bar([(.350, 1.366, s * zg), (.46, 1.20, s * .605), (.575, .995, s * .632), (.632, .900, s * .640)], [.020, .019, .020, .024], "", "black", 12)      # screen pillar
     bar([(-.835, 1.350, s * zg), (-.93, 1.20, s * .600), (-1.03, 1.03, s * .628), (-1.115, .905, s * .640)], [.040, .046, .052, .058], "", "black", 14)      # rear pillar
     P.sweep([(x, 1.350 - .012 * ((x + .24) / .6) ** 2, s * .548) for x in (.335, .1, -.24, -.55, -.82)], .017, "", "lining", 10, step=.12)      # the inner rail over the doors
-    bar([(D2, SILL, s * (W2 - .095)), (D2, .60, s * (W2 - .090)), (D2, .885, s * (W2 - .125)), (D2 - .004, 1.12, s * .575), (D2 - .008, 1.345, s * .545)], [.026, .026, .022, .018, .017], "", "black", 10)      # the post between the doors
+    bar([*[(D2, skin(D2, k).y, s * (skin(D2, k).z - .078)) for k in (0, .12, .25, .40, .53)], (D2, .885, s * (W2 - .130)), (D2 - .004, 1.12, s * .575), (D2 - .008, 1.345, s * .545)], [.022, .022, .022, .022, .022, .021, .018, .017], "", "black", 10)      # the post between the doors
 
 
 def crown(x, z):
@@ -309,7 +311,7 @@ for i, z in enumerate((.32, -.16)):      # wipers, each on its spindle
 # ── floor, tunnel, firewall, inner arches, engine room and boot ──
 S.box(3.40, .012, 1.16, (-.05, .232, 0), "", "iron", .002)
 S.box(1.75, .100, .200, (-.18, .285, 0), "", "carpet", .040)
-S.box(1.60, .010, 1.14, (-.20, .244, 0), "", "carpet", .002)
+S.box(1.60, .010, 1.09, (-.20, .244, 0), "", "carpet", .002)
 S.box(.014, .640, 1.22, (.690, .560, 0), "", "black", .002)      # firewall
 S.box(.014, .600, 1.18, (-1.120, .560, 0), "", "carpet", .002)      # behind the rear seat
 S.box(.76, .012, 1.16, (-1.500, .420, 0), "", "carpet", .002)      # boot floor
@@ -392,11 +394,11 @@ def bench(x, y, w, back, name):
     S.box(.420, .110, w - .10, (x, y - .125, 0), "", "iron", .010)
 
 
-bench(.020, .470, 1.140, 14, "front seat")
-bench(-.665, .480, 1.120, 10, "rear seat")
+bench(.020, .470, 1.100, 14, "front seat")
+bench(-.665, .480, 1.100, 10, "rear seat")
 with S.part(name="dashboard", longest=.15):
-    S.box(.150, .150, 1.180, (.600, .845, 0), "", "black", .040, seg=4)
-S.box(.300, .020, 1.140, (.580, .690, 0), "", "carpet", .008)      # parcel shelf
+    S.box(.150, .150, 1.110, (.600, .845, 0), "", "black", .040, seg=4)
+S.box(.300, .020, 1.100, (.580, .690, 0), "", "carpet", .008)      # parcel shelf
 S.lathe([(.062, 0), (.070, .006), (.070, .016), (.060, .020), (.058, .010), (.001, .010), (.001, 0)], (.523, .860, .330), "", "chrome", "X", 40, rot=[("Y", 180)])      # speedometer (dial in the module)
 for z in (.180, .110):
     S.lathe([(0, 0), (.011, 0), (.012, .010), (.008, .018), (0, .020)], (.525, .820, z), "", "bakelite", "X", 14, rot=[("Y", 180)])

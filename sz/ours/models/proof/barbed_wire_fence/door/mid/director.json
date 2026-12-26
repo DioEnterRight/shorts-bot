@@ -1,0 +1,73 @@
+{
+ "id": "barbed_wire_fence",
+ "stage": "mid",
+ "module_sha": "fc973a344604b121",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc973a344604b121+5363e5cede8af401+mid",
+  "sight": "3539",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A fence has no opening part, and the packet lists no motions. Nothing slides, shrinks or vanishes in the strip. The camera orbit shows a static model from all sides.",
+   "2": "Not applicable, since it is not a closed shell. What I see: wood posts with grain and a rust-coloured base plate, a rust bracket band on each post top, and a slanted inward arm. Horizontal barbed strands with twisted cores and barbs sit at different depths. Thin vertical hairline uprights are visible. At 10.0-11.0 s the second parallel fence row appears behind the first.",
+   "3": "No holes, torn faces or clipping found. The strands run in front of or behind the posts and stop at them, and they do not pass through. The only see-through areas are between the strands, with sky, hills and field behind. Those are the real open design of a wire fence.",
+   "4": "Yes. Posts, wire and barbs are lit by hard sun and in focus, and the barbs read clearly at 0.8 s and 6.2 s. The thin uprights and distant strands become hairlines at phone size, which is fine.",
+   "5": "No motions are listed and no motion_pairs sheets were supplied. I have nothing to judge here and see nothing wrong.",
+   "6": "No floating part, hole or flat stand-in for a part. The posts stand on their base plates, the arms sit on the post tops with the bracket band, and the strands run unbroken along the row.",
+   "7": "No side_by_side.jpg was supplied, so I cannot compare. Against the look_pack, the wood grain, rust bracket and barb detail are as well made as the house look, and the scene colour and lighting match it."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27 s, 12.73 s",
+    "what": "The post foot is a flat rust disc lying on the grass, where the facts say a 0.2 m sunk post foot. It reads as a base plate, not a buried post. This is an assumed detail.",
+    "fix": "Optional: bury the foot or add a small earth mound. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "10-11 s",
+    "what": "The facts name coiled wire between the two fences. I could not clearly see coils in the strip, only the second fence row.",
+    "fix": "If the coil is meant to be in this model, check it is in frame in a close-up. Otherwise leave it."
+   },
+   {
+    "severity": "note",
+    "time": "6-8 s",
+    "what": "Strand heights are [A], and the vertical uprights are very thin. I saw no fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

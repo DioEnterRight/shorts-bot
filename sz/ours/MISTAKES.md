@@ -73,6 +73,11 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ44 | kind: look:no-plan, look:repeat, look:same | what: one safe look again | where: free films, 15 Dec | fix: follow look/plan.json; --again if it repeats | check: director:look
 - SZ45 | kind: model-rule:opens, door:walkcheck | what: a shell, a painted door, levers that do not work | where: class40 | fix: MODEL_STANDARD.md section 0 | check: director:door
 - SZ46 | kind: stagecheck:rail-grip | what: a hand beside the rail it should hold | where: class40 climb | fix: lib/boarding.js, rail ≤ 1.35 m up | check: stagecheck:rail-grip
+- SZ47 | kind: stagecheck:floating | what: a cover lifted straight off a telephone stayed hanging in the air when it had opened | where: old_telephone, 26 Dec | fix: a part ends resting on something: tipped on its hinge edge, or laid down beside | check: stagecheck:floating
+- SZ48 | kind: door:walkcheck | what: 13 of 14 parts 'out of the picture': the second leg of the walk began at 0 s and hid the first | where: bombay_taxi r1, r2 | fix: times run through the whole walk; lib/thing.js refuses legs out of order | check: door:walkcheck
+- SZ49 | kind: door:opencheck | what: doors swung through post, wing, seat and dash: the hinge line stood outside a barrelled side | where: bombay_taxi r1, r2 | fix: hinge line behind the skin at every height; inner parts 3 to 5 cm in from the hinge edge | check: door:opencheck
+- SZ4A | kind: judge:blocking | what: a model that is one of a real pair was judged as the whole (one fence of two) | where: barbed_wire_fence final | fix: say so in 'what', 'type' and 'facts' of its entry | check: director:model
+- SZ4B | kind: model-rule:rounds | what: a finished final waited for nothing: a round without a line '- defects:' does not count | where: czech_hedgehog, 26 Dec | fix: every round gets that line at once | check: model-rule:rounds
 
 ## Sound, final, publish (step final)
 - SZ50 | kind: rule:music plan | what: a generic music bed, no music plan cut to the story | where: train-robbery | fix: music_plan.json: downbeat on the hook word, a hole under the twist, hit on the last word | check: rule:music plan
