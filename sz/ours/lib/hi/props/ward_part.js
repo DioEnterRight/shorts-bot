@@ -1,4 +1,4 @@
-// props/ward_part.js (Cons & Coins, on the Segment Zero engine): every loose or fitted thing of the hospital ward on its own. No shape is made here: a thing is taken out of the ward's own modules, so a change there is a
+// props/ward_part.js (Cons & Coins, on the ORG engine): every loose or fitted thing of the hospital ward on its own. No shape is made here: a thing is taken out of the ward's own modules, so a change there is a
 // change here. (Bed, stool, table, tray, tea glass, cupboard, drip stand, fan, clock, screen, water pot and bin are models of their own already: props/ward_*.js; the board's pieces: props/carrom_*.js.)
 //   import { build } from './props/ward_kidney_dish.js';   one small module per thing (written by sz/ours/tools/spares.mjs from the table PARTS below); or part(ctx, 'kidney_dish', { parent })
 //   → { group, dims, anchors { middle, top }, set, opens, sections, fixed, drawn, grips, walk }    metres, real size, y = 0 under it, x = z = 0 in its middle, front to +Z; how the table is read: lib/spare_kit.js

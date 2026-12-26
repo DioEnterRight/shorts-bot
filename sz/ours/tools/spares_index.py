@@ -17,7 +17,7 @@ def entry(q: dict, src: dict) -> dict:
     base = f"sz/ours/lib/{src['lang']}/props"
     return {"id": q["module"], "what": q["what"] + " (ours, real size)", "module": f"{base}/{q['module']}.js", "episode_path": f"props/{q['module']}.js", "demo": f"m=props/{q['module']}",
             "tags": {"kind": q["kind"], "power": "none", "era": era, "region": region, "scale": 1.0, "part_of": src["from"]}, "type": q["what"], "copy_for": f"{base}/{q['module']}.js",
-            "grips": [], "poly": q["triangles"], "size_m": q["size_m"], "opens": q["opens"], "source": f"a thing of {src['from']}, the same shapes", "licence": "own work (Cons & Coins) on the Segment Zero engine",
+            "grips": [], "poly": q["triangles"], "size_m": q["size_m"], "opens": q["opens"], "source": f"a thing of {src['from']}, the same shapes", "licence": "own work (Cons & Coins) on the ORG engine",
             "proof": f"sz/ours/models/spares/{src['from']}.json", "glb": None}
 
 

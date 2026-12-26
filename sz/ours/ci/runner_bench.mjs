@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// GitHub-runner benchmark for the Segment Zero engine (prompt 1e): seconds per frame of one page at one render query on
+// GitHub-runner benchmark for the ORG engine (prompt 1e): seconds per frame of one page at one render query on
 // a GPU-less runner (Chrome on SwiftShader). Loads the page the way the pack's render.mjs does (same static server, same
 // Chrome launch and flags, CHROME_PATH honoured, 1080x1920 viewport) and draws frames with the engine's own
 // window.render(t) + window.grab(), so a frame costs what render.mjs pays for it (minus its ffmpeg pipe).
@@ -130,7 +130,7 @@ const server = http.createServer(async (q, r) => {
 });
 await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 
-// installed before the page's scripts: wraps ctx.render the moment main.js publishes window.SZ (before its first frame)
+// installed before the page's scripts: wraps ctx.render the moment main.js publishes window.ORG (before its first frame)
 const hook = mode => {
   let v;
   Object.defineProperty(window, 'SZ', { configurable: true, enumerable: true, get() { return v; }, set(x) {
@@ -189,7 +189,7 @@ const subTimes = (list, start) => list.map((s, k) => +(((s.at - (k ? list[k - 1]
 const res = { stage: opt.count ? 'count' : (opt.stage || 'frames'), page, q: opt.q || '', host, started: new Date().toISOString(), renderer: null, errors: [] };
 const save = async () => { res.mem_peak_used_gib = peakUsed(); await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify(res, null, 1)); };
 const done = async (code = 0) => { clearInterval(memTimer); await save(); server.close(); process.exit(code); };
-const rendererOf = tab => tab.evaluate(() => { const gl = window.SZ.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
+const rendererOf = tab => tab.evaluate(() => { const gl = window.ORG.ctx.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); }).catch(() => null);
 
 if (opt.count) {
   // sub-frames per frame with nothing drawn

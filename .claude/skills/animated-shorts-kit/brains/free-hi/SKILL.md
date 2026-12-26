@@ -85,9 +85,9 @@ CHECK before you answer:
  ]}
 ```
 
-## Segment Zero steps (1f): STRICT rules for the free models, Hindi
+## ORG steps (1f): STRICT rules for the free models, Hindi
 <!-- packet:sz_steps -->
-SEGMENT ZERO STEPS (HINDI, every video 45 s). Do them in this order. Never skip one. Never start the next step before the director says "pass".
+ORG STEPS (HINDI, every video 45 s). Do them in this order. Never skip one. Never start the next step before the director says "pass".
 0. Read `sz/ours/MISTAKES.md`. Every line there is a mistake you must not make.
 1. script: lines.json ("lang": "hi") + design.md + voice + timeline.json with "roman" on every word (rules: sz_script;
    copy a template from sz_templates).

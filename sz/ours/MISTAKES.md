@@ -1,4 +1,4 @@
-# Segment Zero mistakes log: read at the start of every video
+# ORG mistakes log: read at the start of every video
 
 Every finding becomes one line here: what went wrong, where it was seen, the fix, and the check that catches it now.
 The director (`pipeline/director.py`) reads this file at the start of every video (`start_video`, its hash is recorded)
@@ -66,7 +66,7 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ3F | kind: judge:grip-flip | what: the same grip judged ok in one live run and odd in the next | where: green-test golden 1f2 | fix: stable() keeps the stricter answer; a lone such grip can flip pass/fix | check: director:stable
 
 ## Look (steps look, mid)
-- SZ40 | kind: rule:lookcheck | what: no style anchor and no look frame, the look was never compared | where: train-robbery | fix: look targets first (sz-visual look-targets; pack-only route when no image tool) | check: rule:lookcheck
+- SZ40 | kind: rule:lookcheck | what: no style anchor and no look frame, the look was never compared | where: train-robbery | fix: look targets first (org-visual look-targets; pack-only route when no image tool) | check: rule:lookcheck
 - SZ41 | kind: rule:look targets gate | what: the look stage was skipped | where: train-robbery | fix: gate.mjs look targets before any build | check: rule:look targets gate
 - SZ42 | kind: look:below | what: stills below the look frame's light and contrast | where: (rule since 1f) | fix: match light, contrast, colour to the look frame | check: rule:lookcheck
 - SZ43 | kind: eye:glow blob, rule:glare blob | what: a white glare blob on the floor read as a render fault | where: green-test opening | fix: camera off the line to the sun (its glint on a glossy floor) | check: rule:glare blob
@@ -80,5 +80,5 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 - SZ52 | kind: rule:cue density | what: 2 cues in the first 5 s (needs >= 3) | where: train-robbery sound | fix: strong effects in the first 5 s | check: rule:cue density
 - SZ53 | kind: rule:hook unchanged | what: the film changed after Gate B without the animatic being checked again | where: train-robbery final | fix: every change after Gate B re-runs the animatic stage | check: rule:hook unchanged
 - SZ54 | kind: rule:thumbnail | what: no thumbnail | where: train-robbery publish | fix: out/thumb.png from a clean frame | check: rule:thumbnail
-- SZ55 | kind: rule:UPLOAD.md | what: no title, no hashtags in UPLOAD.md | where: train-robbery publish | fix: sz-publish packaging | check: rule:UPLOAD.md
+- SZ55 | kind: rule:UPLOAD.md | what: no title, no hashtags in UPLOAD.md | where: train-robbery publish | fix: org-publish packaging | check: rule:UPLOAD.md
 - SZ56 | kind: director:final | what: a final could post without a passed director verdict | where: (rule since 1f) | fix: director_final.json pass for the current film, every step passed; the release's meta.json carries it and publish.py refuses an SZ video without it | check: director:may_post

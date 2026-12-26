@@ -1,4 +1,4 @@
-// lib/look.js (Cons & Coins, on the Segment Zero engine): the LOOK PLAN of a film, applied. Copy into an episode with
+// lib/look.js (Cons & Coins, on the ORG engine): the LOOK PLAN of a film, applied. Copy into an episode with
 //   node ../ours/tools/add-ours.mjs <slug>          (puts it at episodes/<slug>/lib/look.js; import it as './lib/look.js')
 // The plan is episodes/<slug>/look/plan.json, written by the LOOK PLAN step (pipeline/look.py plan_look): one option per axis (camera move, framing and lens,
 // light, body language, pacing) with its numbers, picked from sz/ours/look_library.json by the script's mood and never the same combination as the last films.

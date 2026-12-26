@@ -1,4 +1,4 @@
-// props/key_ring.js (Cons & Coins, on the Segment Zero engine): the bunch of keys a man in India carries in his hand: a steel ring with five old keys, each a
+// props/key_ring.js (Cons & Coins, on the ORG engine): the bunch of keys a man in India carries in his hand: a steel ring with five old keys, each a
 // different make, and a plain brass tag (no lettering). Built 1.5x real size (SZ rule for held things). Frame as props/br_handlamp.js: metres, Y up, origin = the
 // top of the ring (the grip: the fist closes there), the ring across the closed fist (plane Z-Y), the keys hanging under the fist. No lettering, no brand.
 //   The keys [A, assumed from common Indian locks]: a brass lever-lock key with a round bow, a steel padlock key with a three-lobed bow, a black iron pipe

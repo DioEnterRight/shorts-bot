@@ -1,4 +1,4 @@
-// props/czech_hedgehog.js (Cons & Coins, on the Segment Zero engine): the Czechoslovak 'rozsochac', the steel anti-tank obstacle of the border fortifications of the
+// props/czech_hedgehog.js (Cons & Coins, on the ORG engine): the Czechoslovak 'rozsochac', the steel anti-tank obstacle of the border fortifications of the
 // late 1930s (the 'Czech hedgehog'): three equal angle irons crossed at right angles in their middles, joined by gusset plates, a thick square foot welded on every
 // end and a notch there to catch barbed wire. It stands on three feet. Replaces blend/czech_hedgehog (reel_border_road).
 // Facts (two sources, read 2026-12-23: en.wikipedia.org/wiki/Czech_hedgehog and cs.wikipedia.org/wiki/Rozsochac): three angles 140 x 140 x 13 mm, each 1.8 m long

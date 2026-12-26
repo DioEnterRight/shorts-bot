@@ -1,5 +1,5 @@
 {
- "about": "The LOOK LIBRARY (1f4): what a Segment Zero film of this channel may look like. Five axes and the staging (who stands where and does what: lib/stagings.js); every option is a choice, none is the default. The numbers are used by sz/ours/lib/look.js as they stand; every option has passed stagecheck --strict in the look film (tests/look_film, `worked` = that run: copy it). Read LOOK_LIBRARY.md. pipeline/look.py plan_look picks one option per axis per film.",
+ "about": "The LOOK LIBRARY (1f4): what an ORG film of this channel may look like. Five axes and the staging (who stands where and does what: lib/stagings.js); every option is a choice, none is the default. The numbers are used by sz/ours/lib/look.js as they stand; every option has passed stagecheck --strict in the look film (tests/look_film, `worked` = that run: copy it). Read LOOK_LIBRARY.md. pipeline/look.py plan_look picks one option per axis per film.",
  "axes": [
   "camera",
   "framing",

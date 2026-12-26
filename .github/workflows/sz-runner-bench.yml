@@ -1,9 +1,9 @@
 name: SZ runner bench
 
-# Prompt 1e: can free GitHub runners render the Segment Zero pipeline? One job per film on ubuntu-latest (no GPU,
+# Prompt 1e: can free GitHub runners render the ORG pipeline? One job per film on ubuntu-latest (no GPU,
 # Chrome on SwiftShader) measures seconds per frame with sz/ours/ci/runner_bench.mjs (the pack's render path, unedited):
 #   count  sub-frames per frame at FULL final for the whole film (nothing drawn) -> a light, a mean and a heavy frame
-#   rough  the animatic (sz-visual camera.md: s=.6&sm=2048), mean frame
+#   rough  the animatic (org-visual camera.md: s=.6&sm=2048), mean frame
 #   mid    preview quality (s=1), mean frame; mid2 the cheaper-path rest (s=1.5&mb=4&mbmax=16), mean frame
 #   final  FULL final (s=2&mb=6&mbmax=32&sh=.7): light, mean, heavy frame; a frame past 2 h is cut and logged "> 2 h"
 # train-robbery is read from PR #90's branch (that session owns it); unreachable -> logged as skipped.

@@ -1,4 +1,4 @@
-"""Segment Zero director/judge (1f): Claude directs and judges every SZ step of a video; a stricter free-model judge takes
+"""ORG director/judge (1f): Claude directs and judges every SZ step of a video; a stricter free-model judge takes
 over when Claude cannot answer.
 
 Steps (owner 13 Dec; none is ever skipped, one-offs included): script -> look -> rough -> mid -> final, each mapped to the
@@ -65,7 +65,7 @@ MODELS = OURS / "models"                  # the model library: INDEX.json (exact
 INDEX = MODELS / "INDEX.json"
 MISS_LOG = ROOT / "data" / "model_misses.jsonl"   # needs the library could not match (the CLI's default; tests pass their own path)
 MISTAKES = OURS / "MISTAKES.md"
-PACK_VISUAL = ROOT / "sz" / "pack" / "plugin" / "skills" / "sz-visual"
+PACK_VISUAL = ROOT / "sz" / "pack" / "plugin" / "skills" / "org-visual"
 CHECKLIST = PACK_VISUAL / "references" / "notes-checklist.md"
 LOOK_PACK = PACK_VISUAL / "look_pack"
 
@@ -684,7 +684,7 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
     fixed = "\n\n".join([head, d.get(f"step_{packet.get('step')}", "").strip(), judge_rules.rules(packet.get("step"), strict)] + ([] if blind else ["MISTAKES (read first):\n" + mistakes_packet()]))
     if not strict and CHECKLIST.exists():   # the checklist fills what is left of the cap
         room = JUDGE_BRIEF_CAP - len(fixed) - 60
-        fixed += "\n\nOWNER'S-EYE CHECKLIST (sz-visual notes-checklist.md):\n" + CHECKLIST.read_text(encoding="utf-8")[: max(0, room)]
+        fixed += "\n\nOWNER'S-EYE CHECKLIST (org-visual notes-checklist.md):\n" + CHECKLIST.read_text(encoding="utf-8")[: max(0, room)]
     fixed = fixed[:JUDGE_BRIEF_CAP]
     qs = questions_of(packet) if strict or packet.get("repair") else packet.get("questions") or []
     grips = grips_of(packet)
@@ -1078,9 +1078,9 @@ def stamp(ep: Path) -> dict:
 
 
 def post_allowed(meta: dict) -> tuple[bool, str]:
-    """publish.py: a Segment Zero video (meta engine 'sz') posts only with the director's passed final for its film."""
+    """publish.py: an ORG video (meta engine 'sz') posts only with the director's passed final for its film."""
     if meta.get("engine") != "sz":
-        return True, "not a Segment Zero video"
+        return True, "not an ORG video"
     d = meta.get("sz_director") or {}
     steps = d.get("steps") or {}
     bad = [s for s in ORDER if (steps.get(s) or {}).get("verdict") != "pass" and not (s in one_draw.ONCE and (steps.get(s) or {}).get("read") is True)]

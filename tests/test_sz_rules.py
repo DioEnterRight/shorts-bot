@@ -1,4 +1,4 @@
-"""Offline tests of the Segment Zero rules gate (sz/ours/tools/sz_rules.py): the story, voice, sound and publish rules that need no
+"""Offline tests of the ORG rules gate (sz/ours/tools/sz_rules.py): the story, voice, sound and publish rules that need no
 browser. The browser rules (staging, proofs, camera) are tested by sz/ours/tests/stage_fixture.sh."""
 
 import importlib.util

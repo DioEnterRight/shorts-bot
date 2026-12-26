@@ -58,7 +58,7 @@ await tab.setViewport({ width: 540, height: 960 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.25`);
 await tab.waitForFunction('window.READY === true', { timeout: 180000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) => {
-  const THREE = await import('three'), V = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(...a), api = window.SZ && window.SZ.api, g = api && api.model, A = api && api.api;
+  const THREE = await import('three'), V = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(...a), api = window.ORG && window.ORG.api, g = api && api.model, A = api && api.api;
   if (!g) return { error: 'the demo returned no model (return { model: group, api } from demo(ctx))' };
   const rows = [], add = (opening, rule, ok, detail) => rows.push({ opening, rule, ok: !!ok, detail });
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);

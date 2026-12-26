@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url)), OURS = path.join(HERE, '..'), PACK = path.join(OURS, '..', 'pack', 'plugin', 'skills', 'sz-visual', 'engine', 'cast');
+const HERE = path.dirname(fileURLToPath(import.meta.url)), OURS = path.join(HERE, '..'), PACK = path.join(OURS, '..', 'pack', 'plugin', 'skills', 'org-visual', 'engine', 'cast');
 const argv = process.argv.slice(2), jf = argv.includes('--json') ? argv[argv.indexOf('--json') + 1] : null, want = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--json');
 // the rig's defaults and locked widths, read from the pack's figure.js itself (it imports three, so it is read as text)
 const fig = readFileSync(path.join(PACK, 'figure.js'), 'utf8'), G0 = Function(`return (${fig.match(/export const G0 = (\{[\s\S]*?\});/)[1]})`)();

@@ -39,13 +39,13 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q modal==1.7.0 pyyaml
-      - name: "Episode from sz/pack (sz-setup install-engine, new-episode --example town-square); nothing renders here"
+      - name: "Episode from sz/pack (org-setup install-engine, new-episode --example town-square); nothing renders here"
         working-directory: sz/ws
         run: |
           npm ci --no-audit --no-fund
           mkdir -p tools
-          cp -R ../pack/plugin/skills/sz-setup/scripts/test-render tools/
-          node ../pack/plugin/skills/sz-setup/scripts/install-engine.mjs --font
+          cp -R ../pack/plugin/skills/org-setup/scripts/test-render tools/
+          node ../pack/plugin/skills/org-setup/scripts/install-engine.mjs --font
           node tools/new-episode.mjs town-square --example town-square
       - name: 30 frames on a Modal T4 through render_hosts and the credit guard
         env:

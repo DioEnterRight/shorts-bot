@@ -1,4 +1,4 @@
-"""Voice candidates for the Segment Zero narrator, each on the same scripts, with the time each took on this CPU (1v).
+"""Voice candidates for the ORG narrator, each on the same scripts, with the time each took on this CPU (1v).
 
   python sz/ours/sound/voice_bench.py en out/voice_bench zonos kokoro edge [chatterbox]      English stock voices
   python sz/ours/sound/voice_bench.py hi out/voice_bench gemini:Achird,Sulafat edge kokoro   Hindi (Gemini: one request per voice)

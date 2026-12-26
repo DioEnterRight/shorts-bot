@@ -1,6 +1,6 @@
-# Segment Zero rules packet (for the bot's own prompt: the bot's Claude never loads the skills)
+# ORG rules packet (for the bot's own prompt: the bot's Claude never loads the skills)
 
-Paste this block into any prompt that writes a Segment Zero episode (`lines.json`, `design.md`, `film.js`). The gate
+Paste this block into any prompt that writes an ORG episode (`lines.json`, `design.md`, `film.js`). The gate
 `sz/ours/tools/sz_rules.py` checks every line; a failing rule stops the video.
 
 <!-- packet:sz-rules -->

@@ -3,8 +3,8 @@
 useDefault = true
 
 [allowlist]
-description = "Segment Zero pack: engine-history.json maps engine file paths to their sha256 per release (no secrets); a file name like props/old_key.js trips generic-api-key"
-paths = ['''^sz/pack/plugin/skills/sz-setup/scripts/engine-history\.json$''']
+description = "ORG pack: engine-history.json maps engine file paths to their sha256 per release (no secrets); a file name like props/old_key.js trips generic-api-key"
+paths = ['''^sz/pack/plugin/skills/org-setup/scripts/engine-history\.json$''']
 
 # The judge's answer log (pipeline/director.py stable()) starts every line with "key": the first 20 hex digits of a
 # sha256 over what the judge was shown. Only that field, only in that shape, only in those files is let through; any

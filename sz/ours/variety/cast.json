@@ -6,7 +6,7 @@
    "what": "One person alone on screen for almost the whole film; everyone else is only a hand, a voice or a back.",
    "how": "Give the story one full face: the doer. Show every other person as a hand at the frame edge, a shadow on a wall or a back that walks away. Let the doer react to each new line with one clear move and one clear face. Do not pick this when two people trade lines.",
    "not": "A second full figure stands beside the doer and does nothing, or the doer stands still with one face while the voice tells everything.",
-   "from": "pack sz-visual/references/characters.md §4 R10 big readable faces; pack sz-story/references/topics-and-design.md §3 If you do X",
+   "from": "pack org-visual/references/characters.md §4 R10 big readable faces; pack org-story/references/topics-and-design.md §3 If you do X",
    "langs": [
     "en",
     "hi"
@@ -78,7 +78,7 @@
    "what": "Two partners with two different jobs: one talks in front, the other works behind.",
    "how": "Give each partner one job and keep it in every shot: the talker stands in front and faces people, the worker stays low or behind with hands busy. Make them unlike in height, colour and body. In the payoff they stand together for the first time. Use only people the story already has.",
    "not": "Two look-alike people do the same gesture, side by side, and the viewer cannot say who did what.",
-   "from": "pack sz-story/references/topics-and-design.md §3 Trickster against power; pack sz-visual/references/characters.md §2",
+   "from": "pack org-story/references/topics-and-design.md §3 Trickster against power; pack org-visual/references/characters.md §2",
    "langs": [
     "en",
     "hi"
@@ -149,7 +149,7 @@
    "what": "Two against each other: the one who does it and the one who closes in, seen in turns and finally in one frame.",
    "how": "Show the doer and the catcher in separate shots, facing opposite ways: the doer looks right, the catcher looks left. Each time the story cuts to the catcher, the catcher is closer to the doer's thing. Put them in one frame only at the twist or the payoff. Use only people the story already has.",
    "not": "Both are on screen from the first second, so nothing can close in.",
-   "from": "pack sz-story/references/topics-and-design.md §3 Cheat caught",
+   "from": "pack org-story/references/topics-and-design.md §3 Cheat caught",
    "langs": [
     "en",
     "hi"
@@ -219,7 +219,7 @@
    "what": "One person on one side of the frame, a whole crowd on the other, and the crowd turns around by the end.",
    "how": "Keep the single person on one side and a tight group on the other, with clear empty space between. The crowd moves as one body: all turn, all point, all lean. At the turn of the story the empty space closes or the crowd swings to the other side. Use the crowd helper, not six acted people.",
    "not": "The single person is lost inside the crowd, or the crowd stands frozen like a painting.",
-   "from": "pack sz-visual CATALOG.md Characters crowd (reactions); examples/en.json potato-guards",
+   "from": "pack org-visual CATALOG.md Characters crowd (reactions); examples/en.json potato-guards",
    "langs": [
     "en",
     "hi"
@@ -290,7 +290,7 @@
    "what": "The thing moves from hand to hand down a line of people, and each new person shows up holding it.",
    "how": "Follow the object, not a hero: each person enters, takes it and passes it on, always travelling the same way across the screen. Give each link one strong colour and one trait so a half-second is enough. In the payoff the chain ends somewhere the viewer did not expect. Use only people the story already has.",
    "not": "The people stand in a group and the object stays on a table, so no chain is seen.",
-   "from": "pack sz-story/references/topics-and-design.md §4 carrier object; sz/ours/CONTINUITY.md §2 handover rows",
+   "from": "pack org-story/references/topics-and-design.md §4 carrier object; sz/ours/CONTINUITY.md §2 handover rows",
    "langs": [
     "en",
     "hi"
@@ -362,7 +362,7 @@
    "what": "An old hand and a young one; who teaches whom flips before the end.",
    "how": "Show an elder with slow, exact moves and a youngster who copies them, always a head lower. Early on the elder's hands lead and the youngster watches. At the twist the youngster's hands lead and the elder leans in to see. Use only people the story already has.",
    "not": "Two adults of the same height talk, and the age gap is only said in the voice.",
-   "from": "pack sz-visual/references/characters.md §2 (proportions); pack sz-story/references/topics-and-design.md §3 Mocked, then right",
+   "from": "pack org-visual/references/characters.md §2 (proportions); pack org-story/references/topics-and-design.md §3 Mocked, then right",
    "langs": [
     "en",
     "hi"
@@ -432,7 +432,7 @@
    "what": "One person laughs, refuses or folds their arms all film, and ends with no words.",
    "how": "Put the doubter in the foreground, big, with one repeated pose: arms folded, head shaking or a laugh. The doer works small behind them. At the payoff show the same shot and the same pose breaking: the arms drop, the mouth stays open. Use only people the story already has.",
    "not": "The doubter appears once, says no, and is never seen again.",
-   "from": "pack sz-story/references/topics-and-design.md §3 Mocked, then right; channels/hindi profiles/variants.json taane_wala",
+   "from": "pack org-story/references/topics-and-design.md §3 Mocked, then right; channels/hindi profiles/variants.json taane_wala",
    "langs": [
     "en",
     "hi"
@@ -502,7 +502,7 @@
    "what": "A small side person watches everything, and their face is the viewer's face.",
    "how": "Choose the least powerful person the story already has near the action: a clerk, a cook, a guard. Cut to their face after each big step, a little more surprised every time. Let them be the one who sees the payoff first. Use only people the story already has.",
    "not": "The witness is invented and gets an opinion, or stands in every shot and steals it from the doer.",
-   "from": "pack sz-visual/references/expressions-and-acting.md §4 acting on the words; pack sz-story/references/topics-and-design.md §3 Cheat caught",
+   "from": "pack org-visual/references/expressions-and-acting.md §4 acting on the words; pack org-story/references/topics-and-design.md §3 Cheat caught",
    "langs": [
     "en",
     "hi"
@@ -645,7 +645,7 @@
    "what": "A small crew where each member has one tool, one colour and one job, shown one by one.",
    "how": "Introduce the members one at a time, each mid-action with the tool that is their job. Keep that tool and that colour on them for the whole film. When the plan runs, cut fast between their hands; when it breaks, show which one broke it. Use only people the story already has.",
    "not": "A row of near-identical people stands still and looks at the camera.",
-   "from": "pack sz-visual/references/characters.md §2 and §3 (one strong trait each); examples/en.json antwerp-sandwich",
+   "from": "pack org-visual/references/characters.md §2 and §3 (one strong trait each); examples/en.json antwerp-sandwich",
    "langs": [
     "en",
     "hi"
@@ -715,7 +715,7 @@
    "what": "One talker, a row of buyers or believers, and the camera picks out the one who will fall.",
    "how": "Line up the listeners side by side, each with a different face, and let the talker walk or look down the row. Slow on each face for a moment, then stop on one. From that line on, only that one and the talker are lit. Use it only when the story has several targets.",
    "not": "The listeners are one copy repeated, so picking one of them means nothing.",
-   "from": "pack sz-visual/references/camera.md §9 explaining with the camera; examples/en.json eiffel-tower",
+   "from": "pack org-visual/references/camera.md §9 explaining with the camera; examples/en.json eiffel-tower",
    "langs": [
     "en",
     "hi"
@@ -788,7 +788,7 @@
    "what": "The big side never gets a face: it is a desk, a stamp, a poster, a machine or a shadow.",
    "how": "Give only the doer a face. Show the company, office or rule as one object that looms over them and keeps the same spot: a tall counter, a giant stamp, a machine. When the doer wins, that object shrinks in the frame or does the thing it refused. Use only people the story already has.",
    "not": "A boss with a friendly face stands next to the doer, and the power gap is gone.",
-   "from": "pack sz-visual/references/camera.md §6 framing; examples/en.json pudding-miles, losing-tickets",
+   "from": "pack org-visual/references/camera.md §6 framing; examples/en.json pudding-miles, losing-tickets",
    "langs": [
     "en",
     "hi"
@@ -928,7 +928,7 @@
    "what": "The same person turns up again and again dressed as someone else.",
    "how": "Keep one face and body and change only the clothes and posture for each role the story gives them. Make each change happen on screen or right at a cut, with the old coat still visible on a hook or chair. At the end show the plain clothes again. Use only people the story already has.",
    "not": "A new character appears for each role, and the viewer does not know it is one person.",
-   "from": "pack sz-visual/references/characters.md §3 copy a def and re-dress it; examples/en.json antwerp-sandwich, eiffel-tower",
+   "from": "pack org-visual/references/characters.md §3 copy a def and re-dress it; examples/en.json antwerp-sandwich, eiffel-tower",
    "langs": [
     "en",
     "hi"

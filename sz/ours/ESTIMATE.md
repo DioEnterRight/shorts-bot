@@ -1,4 +1,4 @@
-# How long a Segment Zero Short takes when every rule is followed (2026-12-13)
+# How long an ORG Short takes when every rule is followed (2026-12-13)
 
 [M] = measured (source named) · [D] = derived from measured numbers · [A] = assumption (no measurement yet).
 
@@ -11,7 +11,7 @@
 | build `film.js` (Claude) | 1.5–3 h [A; the train-robbery session built 4 shots in ~4 h without the rules, M below] | 4–8 h [A] incl. 1–3 new models |
 | staging check (`stagecheck.mjs`) per run | 40 s for 12.5 s of film (town-square) [M], ~4.6 min for 38.7 s (train-robbery, 7 figures, 67 objects) [M] | ~2–3 min per 17 s with 19 figures (golden-spike) [M] → 6–10 min per 50 s [D] |
 | whole animatic stage (`sz_rules --stage animatic`: staging check, framecheck, camcheck, holes + key stills at 14 sentences, lookcheck, grid) | **12 min** for the 38.7 s train-robbery on the PC [M] | ~15–20 min per 50 s [D] |
-| fix rounds (≤ 3 per stage, sz-visual habit 3) | green test film (8 s, 2 figures): round 1 = 3 machine rounds + 8 checker notes; round 2 = ~10 film edits until stagecheck + framecheck + camcheck passed (one machine iteration = 6 + 10 + 10 s for 8 s of film) [M, 2026-12-13]. The edits, not the checks, take the time: 29 min wall clock from the round-1 sheet to all machine checks passing, including tool changes [M: qc file times 20:33 → 21:02 local] → expect ~1–2 h of fixing per 40 s light Short (5× the film, more figures) [D] | 2–4 h [D] |
+| fix rounds (≤ 3 per stage, org-visual habit 3) | green test film (8 s, 2 figures): round 1 = 3 machine rounds + 8 checker notes; round 2 = ~10 film edits until stagecheck + framecheck + camcheck passed (one machine iteration = 6 + 10 + 10 s for 8 s of film) [M, 2026-12-13]. The edits, not the checks, take the time: 29 min wall clock from the round-1 sheet to all machine checks passing, including tool changes [M: qc file times 20:33 → 21:02 local] → expect ~1–2 h of fixing per 40 s light Short (5× the film, more figures) [D] | 2–4 h [D] |
 | independent checker (3 calls: animatic, hook, final) | per call on an 8 s film: 14–28 min and ~540k–565k tokens (rounds 2–4, a separate agent reading the key stills, the strip and, from round 4, 9 grip crops) [M, 2026-12-13]; ~45–85 min per Short for 3 calls [D]; more stills for a 40 s film [A] | same |
 | hook render, final quality, ~3 s | PC GTX 1650: 1.8–6.1 s/frame → 3–9 min [M: LEDGER 2026-12-13 train-robbery] | same |
 | full final render | PC GTX 1650 ~1.5 h for 40 s [M]; Modal 4×T4 8.02 s/frame/T4 → ~40 min for 40 s [D: golden-spike 523 frames in 20.2 min on 4 T4, USD 1.00, M]; light 45 s on Modal USD 0.26–0.28 [M] | Modal 2×T4 1.53 h, USD 2.63 for a heavy 45 s [M]; PC Intel iGPU 8.74 s/frame → 4.4 h per 60 s [M: CHANNEL.md] |
@@ -30,11 +30,11 @@ Measured reference: the train-robbery session (no gates, several rules skipped) 
 
 ## What it means against 10 posts a day
 
-- 10 Segment Zero Shorts a day with every rule is **not reachable**: 10 × 3–5 h of Claude work is 30–50 h of agent
+- 10 ORG Shorts a day with every rule is **not reachable**: 10 × 3–5 h of Claude work is 30–50 h of agent
   time a day, and the bot's Claude already ran out of its weekly limit at ~4 kit videos a day (napkin, 2026-12-02) [M].
 - Render money: the free Modal credit (USD 30/month, 80 % cap) covers ~9 heavy or ~90 light Shorts a month [M/D].
-- Realistic with every rule: **1–2 Segment Zero Shorts a day** (mostly light, packs reused so later episodes in one world
-  get cheaper, sz-visual `assets.md` §9), the other slots from the existing kit pipeline, or fewer daily posts.
+- Realistic with every rule: **1–2 ORG Shorts a day** (mostly light, packs reused so later episodes in one world
+  get cheaper, org-visual `assets.md` §9), the other slots from the existing kit pipeline, or fewer daily posts.
 - The numbers marked [A] get measured on the first full gated episode; this file is updated then.
 - The checker is the bottleneck: on the green test film its blocking list went 8 notes → 2 → 1 over three rounds (round 3: the
   parcel reads unheld at the lift, a library bug: the palm inside the box). After the hands rebuild, round 4 passed with 0 blocking

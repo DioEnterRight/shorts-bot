@@ -1,8 +1,8 @@
-# Character standard: new people on the Segment Zero rig
+# Character standard: new people on the ORG rig
 
 How the pack builds its characters, why they look good, and what every character of ours must hold to. Written on 2026-12-15 from the
 pack's code and from renders of its cast (`cast/figure.js`, `costumes.js`, `costumes_civil.js`, `costumes_military.js`: 87 characters measured by
-`sz/ours/tools/cast_lint.mjs --table`). The pack's own words: `sz-visual/references/characters.md`, `sz-niche/references/character-style.md`.
+`sz/ours/tools/cast_lint.mjs --table`). The pack's own words: `org-visual/references/characters.md`, `org-niche/references/character-style.md`.
 
 Ours live in `sz/ours/lib/hi/cast/` (one file per costume, `cast_in.js` collects them). The old kit cast and the 38 Hindi cast are dropped: nothing is ported.
 

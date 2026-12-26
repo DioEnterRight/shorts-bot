@@ -1,5 +1,5 @@
 data/*.json merge=jsonstate
-# The Segment Zero pack (sz/pack) is kept byte for byte as shipped: no line-ending conversion.
+# The ORG pack (sz/pack) is kept byte for byte as shipped: no line-ending conversion.
 sz/pack/** -text
 # Shell scripts run on Linux hosts (Modal, CI): always LF, also in a Windows checkout.
 *.sh text eol=lf

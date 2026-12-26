@@ -38,7 +38,7 @@ await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep)
 await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(() => errors.push('timeout waiting for READY'));
 
 async function measure({ t, part, hands: want, plant, pic }) {
-  const THREE = await import('three'), { ctx } = window.SZ, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cam = ctx.camera, deg = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.clone().normalize().dot(b.clone().normalize())))) * 180 / Math.PI;
+  const THREE = await import('three'), { ctx } = window.ORG, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cam = ctx.camera, deg = (a, b) => Math.acos(Math.max(-1, Math.min(1, a.clone().normalize().dot(b.clone().normalize())))) * 180 / Math.PI;
   const top = o => { let q = o; while (q.parent && q.parent !== ctx.scene) q = q.parent; return q; }, shown = o => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
   const parts = () => { const L = []; ctx.scene.traverse(o => { if (o.name === part && shown(o)) L.push(o); }); return L; };
   const tris = (root, skip) => { const L = []; root.updateMatrixWorld(true); root.traverse(m => { if (!m.isMesh || !m.geometry?.attributes?.position || m.isInstancedMesh || !shown(m)) return; for (let q = m; q; q = q.parent) if (q === skip) return;
@@ -56,7 +56,7 @@ async function measure({ t, part, hands: want, plant, pic }) {
     const root = top(P), reach = H.map(h => ({ h, d: near(tris(P), h.pa).d })).sort((a, b) => a.d - b.d).filter(x => x.d < .16).slice(0, want);
     if (reach.length < want) { missing.push({ t, part }); continue; }
     if (['gap', 'sink', 'place', 'poke'].includes(plant)) { const bh = new THREE.Box3().setFromObject(P), w = bh.getSize(V()), by = { gap: V(0, -.08, 0), sink: V(0, w.y + .03, 0), place: V(w.x > w.z ? w.x / 2 : 0, w.y * .8, w.x > w.z ? 0 : w.z / 2), poke: fwd.clone().multiplyScalar(-.06) }[plant];
-      root.position.add(by); root.updateMatrixWorld(true); if (pic) { const up0 = window.SZ.api.update; window.SZ.api.update = (...a) => { const r = up0.apply(window.SZ.api, a); root.position.add(by); root.updateMatrixWorld(true); return r; }; window.render(t); window.SZ.api.update = up0; } }
+      root.position.add(by); root.updateMatrixWorld(true); if (pic) { const up0 = window.ORG.api.update; window.ORG.api.update = (...a) => { const r = up0.apply(window.ORG.api, a); root.position.add(by); root.updateMatrixWorld(true); return r; }; window.render(t); window.ORG.api.update = up0; } }
     const hold = { kind: 'bail', ...(P.userData.hold || {}) }, hs = tris(P), bs = tris(root, P), pts = []; for (const T of hs) pts.push(T.a, T.b, T.c, T.getMidpoint(V()));
     const bb = new THREE.Box3().setFromPoints(pts), size = bb.getSize(V()), mid = bb.getCenter(V());
     for (const { h } of reach) { const { api, J, k, pa } = h, G = api.G, L = G.handL, a = G.handW / 2, hx = J['hd' + k], tb = J['ht' + k], n = near(hs, pa), b = near(bs, pa);

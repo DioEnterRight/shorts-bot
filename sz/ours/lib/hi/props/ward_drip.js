@@ -1,4 +1,4 @@
-// props/ward_drip.js (Cons & Coins, on the Segment Zero engine): a ward DRIP STAND with its saline: five enamelled legs on swivel castors, a bored chrome tube with a clamp knob, a pole that
+// props/ward_drip.js (Cons & Coins, on the ORG engine): a ward DRIP STAND with its saline: five enamelled legs on swivel castors, a bored chrome tube with a clamp knob, a pole that
 // slides up with four hooks, an inverted soft bottle of normal saline with its printed label, the drip chamber, the clear line and its blue roller clamp. No maker's name.
 // Shapes: sz/ours/blender/ward_drip.py. Facts: sz/ours/models/proof/ward_drip/rounds.md.
 // Units: metres, y = 0 the floor, +Z front. 1.65 high, .30 more with the pole out.

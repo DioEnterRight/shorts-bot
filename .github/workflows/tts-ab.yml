@@ -16,7 +16,7 @@ on:
         default: false
 
       bench:
-        description: "Instead: the Segment Zero voice bench (sz/ours/sound/voice_bench.py): en, hi, film or several of them"
+        description: "Instead: the ORG voice bench (sz/ours/sound/voice_bench.py): en, hi, film or several of them"
         type: string
         default: ""
       bench_engines_en:

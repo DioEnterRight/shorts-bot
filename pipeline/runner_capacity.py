@@ -1,4 +1,4 @@
-"""CAPACITY OF FREE GITHUB RUNNERS for the Segment Zero pipeline (prompt 1e): how many 45 s videos a day the free
+"""CAPACITY OF FREE GITHUB RUNNERS for the ORG pipeline (prompt 1e): how many 45 s videos a day the free
 standard runners (public repo: 4 vCPU, 16 GB, no GPU, Chrome on SwiftShader; 20 concurrent jobs, 6 h per job) can
 render when every stage of the skill runs on them.
 

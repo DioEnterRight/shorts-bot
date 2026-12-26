@@ -1,4 +1,4 @@
-# Models for Segment Zero episodes: the exact type from the library, or build it
+# Models for ORG episodes: the exact type from the library, or build it
 
 What a finished model **is** (real insides, opening parts on their hinges, names, grips, terrain): `sz/ours/MODEL_STANDARD.md`. This
 file is the method.

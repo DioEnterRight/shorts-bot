@@ -38,10 +38,10 @@ if (errors.length) await end(errors.join('\n'), 1);
 await mkdir(opt.dir, { recursive: true });
 const jobs = JSON.parse(await readFile(opt.jobs, 'utf8')), out = [];
 // the film sets every opening through its own set(): the one being shown is held where it is wanted
-await tab.evaluate(() => { const A = window.SZ.api.model; window.HOLD = {}; window.FREE = {}; for (const o of A.opens) { const set = o.set.bind(o); window.FREE[o.name] = set; o.set = k => set(o.name in window.HOLD ? window.HOLD[o.name] : k); } });
+await tab.evaluate(() => { const A = window.ORG.api.model; window.HOLD = {}; window.FREE = {}; for (const o of A.opens) { const set = o.set.bind(o); window.FREE[o.name] = set; o.set = k => set(o.name in window.HOLD ? window.HOLD[o.name] : k); } });
 for (const [i, j] of jobs.entries()) {
   const r = await tab.evaluate(async ({ name, t, to = 1 }) => {
-    const THREE = await import('three'), { api, ctx } = window.SZ, A = api.model, o = A.opens.find(q => q.name === name); if (!o) return null;
+    const THREE = await import('three'), { api, ctx } = window.ORG, A = api.model, o = A.opens.find(q => q.name === name); if (!o) return null;
     let part = null; A.group.traverse(q => { if (!part && q.name === o.part) part = q; }); const box = [1, 1, 0, 0], v = new THREE.Vector3(), pics = []; if (!part) return null;
     window.HOLD = {}; window.render(t);
     for (const k of [0, to]) { window.HOLD = { [name]: k }; window.FREE[name](k); window.render(t); pics.push(window.grab()); ctx.camera.updateMatrixWorld(); part.updateWorldMatrix(true, true);

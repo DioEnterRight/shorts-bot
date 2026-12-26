@@ -1,4 +1,4 @@
-// props/park_bench.js (Cons & Coins, on the Segment Zero engine): the BANC DAVIOUD, single-sided: the public bench of Paris designed for Gabriel Davioud's street
+// props/park_bench.js (Cons & Coins, on the ORG engine): the BANC DAVIOUD, single-sided: the public bench of Paris designed for Gabriel Davioud's street
 // furniture of the 1850s-60s and still in use: two moulded cast-iron sides, oak slats (two for the seat, one for the back), held by round-headed bolts.
 // Replaces blend/bench_wood (colour 'wood') and blend/bench_green (colour 'green'): reel_dutch_square, reel_harbour, reel_rail_yard.
 // Facts: the supplier's sheet of the single bench as made for Paris (urban-services.fr/bancs-acier-bois/banc-type-davidoud-ville-de-paris---simple, read 2026-12-23):

@@ -1,4 +1,4 @@
-// lib/staging.js (Cons & Coins, on the Segment Zero engine): helpers that make staging mistakes hard to write. Copy into an episode with
+// lib/staging.js (Cons & Coins, on the ORG engine): helpers that make staging mistakes hard to write. Copy into an episode with
 //   node ../ours/tools/add-ours.mjs <slug>          (puts it at episodes/<slug>/lib/staging.js; import it as './lib/staging.js')
 // Every helper is a pure function of t (the renderer jumps in time and splits the film between machines). Rules: sz/ours/CONTINUITY.md.
 //   sitOn(G, seat, yaw)            sit ON a real object: seat = { top: [x, y, z] } or an Object3D (its top centre is used). No seat → throws. Never call R6.sit yourself.

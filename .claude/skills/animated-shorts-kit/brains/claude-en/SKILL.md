@@ -40,17 +40,17 @@ variants. Hero ideas: 4-4-0 engines in four liveries, tanks (grey, green, camo, 
 capsule + rocket, Dutch town hall, log cabin, watchtower, hangar, warships, buses, police car.
 <!-- /packet -->
 
-## Segment Zero steps (1f): the bot's SZ videos
+## ORG steps (1f): the bot's SZ videos
 <!-- packet:sz_steps -->
-SEGMENT ZERO STEPS: every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step ends with
+ORG STEPS: every video, none skipped (one-offs too), 45 s. Read `sz/ours/MISTAKES.md` first. Each step ends with
 the director's check (`pipeline/director.py`): script and look frame: repair exactly the named fixes (at most 3
 rounds). ONE rough, ONE mid, ONE final (owner): each is drawn once and read once, all faults named in one go. Before the rough, find
 what can be found without drawing a film: script, staging, hands, code checks, a few stills. A fault of the rough is repaired in
 the mid, one of the mid in the final, and seen on stills of its moment; a real fault of the final costs only its own seconds.
 A failed final, or a named fault nobody has called gone, never posts.
-1. script (sz-story): true story with 2+ sources -> lines.json (lines with "shows", "plant", "payoff", "twist", "models")
+1. script (org-story): true story with 2+ sources -> lines.json (lines with "shows", "plant", "payoff", "twist", "models")
    + design.md (needs: source, opening, surface, seat, door, hand) -> voice -> timeline.json. Gate A.
-2. look frame (sz-visual look-targets): house look from the pack's look_pack, light state, cast sheet, style anchor.
+2. look frame (org-visual look-targets): house look from the pack's look_pack, light state, cast sheet, style anchor.
 3. rough (animatic s=.6): staging and camera with the real assets; stagecheck, camcheck, framecheck, holes, grid.
 4. mid (preview s=1 + the hook at final quality): lookcheck against the look frame. Gate B.
 5. final (full render, sound, Gate C, thumbnail, UPLOAD.md, meta.json).

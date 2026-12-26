@@ -1,4 +1,4 @@
-"""The Segment Zero voice (1v): one narrator per language, spoken line by line, with real word times.
+"""The ORG voice (1v): one narrator per language, spoken line by line, with real word times.
 
   python -m pipeline.sz_voice sz/ws/episodes/<slug> [--engine zonos|gemini|edge|kokoro] [--voice NAME]
 
@@ -453,7 +453,7 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     (ep / "audio").mkdir(parents=True, exist_ok=True)
     sf.write(str(ep / "audio" / "vo.wav"), audio, SR, subtype="PCM_16")
     tl = {"dur": round(len(audio) / SR, 3), "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": tw,
-          "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (sz-sound mix.md): music tail, end card
+          "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (org-sound mix.md): music tail, end card
     if path:
         tl["delivery"] = "narrator"
     (ep / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")

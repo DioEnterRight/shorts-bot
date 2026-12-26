@@ -1,4 +1,4 @@
-// The judge's see-through pictures (1f5) with REAL Segment Zero props: the pack's engine crate (props/war_kit.js), oak barrel (props/cellar_dress.js) and bicycle, in the
+// The judge's see-through pictures (1f5) with REAL ORG props: the pack's engine crate (props/war_kit.js), oak barrel (props/cellar_dress.js) and bicycle, in the
 // pack's own light. One fault is made on purpose in three of them. photograph.py copies this file into a scratch episode and takes one still per view.
 import * as THREE from 'three';
 import * as WAR from './war_kit.js';

@@ -30,7 +30,7 @@ await tab.waitForFunction('window.READY === true', { timeout: 300000 });
 const dur = await tab.evaluate(() => window.DUR);
 const N = Math.round(dur * FPS);
 // the frame times render.mjs uses: frame i at i / FPS (relative to t0)
-const runs = await tab.evaluate(N => { const ctx = window.SZ.ctx; let c = 0; ctx.render = () => { c++; };
+const runs = await tab.evaluate(N => { const ctx = window.ORG.ctx; let c = 0; ctx.render = () => { c++; };
   const out = []; for (let i = 0; i < N; i++) { c = 0; const a = performance.now(); window.render(i / 30); out.push([c, performance.now() - a]); } return out; }, N);
 const counts = runs.map(r => r[0]), js = runs.map(r => r[1]);
 const hist = {}; for (const c of counts) hist[c] = (hist[c] || 0) + 1;

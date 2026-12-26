@@ -1,4 +1,4 @@
-// props/cash_register.js (Cons & Coins, on the Segment Zero engine): a counter CASH REGISTER of about 1905, whole: a smooth brushed-brass case with rounded shoulders and a bowed lid,
+// props/cash_register.js (Cons & Coins, on the ORG engine): a counter CASH REGISTER of about 1905, whole: a smooth brushed-brass case with rounded shoulders and a bowed lid,
 // a raised trim line and a cast rosette on each cheek, twenty keys with values under glass in nickel cups, a framed amount window with four tablets that rise, a crank, a lid lock with its key,
 // on a stained plank drawer case whose drawer runs out with five lanes, coin bowls, coins and notes under spring clips.
 // Built to sz/ours/MODEL_STANDARD.md section 0. Shapes: sz/ours/blender/cash_register.py. Facts and what is assumed: sz/ours/models/proof/cash_register/rounds.md. No maker's name is drawn.

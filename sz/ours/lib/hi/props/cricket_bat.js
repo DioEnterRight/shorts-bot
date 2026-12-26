@@ -1,4 +1,4 @@
-// props/cricket_bat.js (Cons & Coins, on the Segment Zero engine): a boy's STREET CRICKET BAT: a long cane handle in a ribbed red rubber sleeve (rolled up at its lower end, so the cane and the thread
+// props/cricket_bat.js (Cons & Coins, on the ORG engine): a boy's STREET CRICKET BAT: a long cane handle in a ribbed red rubber sleeve (rolled up at its lower end, so the cane and the thread
 // that binds it show), sloping shoulders, a flat willow face with the cane's V let into it, the spine's swell low down the back, cloth tape wound round a worn toe, dents and scuffs from the street.
 // No brand, no lettering, no stickers. And the ball that goes with it: a tennis ball wound with tape.
 // Sized for the cast's child (CRICKET_BATTER, 1.41 m, arm .47 m): .66 m long, so that both fists fit on the handle, the wrists stay straight and the toe reaches the ground in his stance. The blade is

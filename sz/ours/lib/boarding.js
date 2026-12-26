@@ -1,4 +1,4 @@
-// lib/boarding.js (Cons & Coins, on the Segment Zero engine): a figure climbs into a vehicle's cab: hands round the grab rails, feet on the steps, one hand pushes the
+// lib/boarding.js (Cons & Coins, on the ORG engine): a figure climbs into a vehicle's cab: hands round the grab rails, feet on the steps, one hand pushes the
 // door in by its pull, then up and through the doorway. Copy into an episode with add-ours.mjs, import as './lib/boarding.js'. Pure function of t.
 //   const B = boarding(G, cab, o)     cab = props/class40.js api.cab[0] (its steps, rails, floor: model frame)
 //     o.toW(Vector3) → Vector3        model frame → world (the vehicle's group.localToWorld)

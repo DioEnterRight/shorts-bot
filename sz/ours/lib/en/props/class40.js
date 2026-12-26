@@ -1,4 +1,4 @@
-// props/class40.js (Cons & Coins, on the Segment Zero engine): a British Railways English Electric Type 4 (later Class 40) DIESEL-ELECTRIC locomotive,
+// props/class40.js (Cons & Coins, on the ORG engine): a British Railways English Electric Type 4 (later Class 40) DIESEL-ELECTRIC locomotive,
 // the type that hauled the Glasgow–Euston TPO 'Up Special' stopped at Sears Crossing on 8 August 1963 (D326, later 40 126). Built for the model
 // library's exact-type rule (sz/ours/models/MODELS.md) and WHOLE, to sz/ours/MODEL_STANDARD.md section 0: five sections a camera can go through (nose 1, cab 1, engine room,
 // cab 2, nose 2), every door, hatch, lid, window that opens, wheel and lever on its own pivot. The engine room and the noses: props/class40_inside.js.

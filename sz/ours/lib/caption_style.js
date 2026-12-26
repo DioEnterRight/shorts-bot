@@ -76,7 +76,7 @@ export const activeAt = (G, t) => { let cur = null; for (const q of G) { if (t <
 export async function makeCaptions(W, H, L, p) {
   checkStyle(p);
   try { const f = new FontFace(FONT, 'url(core/Montserrat.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); }
-  catch (e) { console.warn('caption font core/Montserrat.ttf missing (sz-setup downloads it); using a fallback'); }
+  catch (e) { console.warn('caption font core/Montserrat.ttf missing (org-setup downloads it); using a fallback'); }
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.style.zIndex = 5; document.body.appendChild(c); const g = c.getContext('2d'), G = groupsOf(L.WORDS);
   return { groups: G, draw(t) { g.clearRect(0, 0, W, H); const q = activeAt(G, t); if (q) drawGroup(g, W, H, p, q, t); } };
 }

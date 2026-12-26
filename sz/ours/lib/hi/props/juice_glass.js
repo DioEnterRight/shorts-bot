@@ -1,4 +1,4 @@
-// props/juice_glass.js (Cons & Coins, on the Segment Zero engine): a tall ribbed tea-stall glass of orange juice with a green straw. 1.4x real size (SZ rule for held things). No lettering, no brand.
+// props/juice_glass.js (Cons & Coins, on the ORG engine): a tall ribbed tea-stall glass of orange juice with a green straw. 1.4x real size (SZ rule for held things). No lettering, no brand.
 // Frame: metres, Y up, origin = the grip, the middle of the glass (.082 over its foot). The fist closes round the upright glass.
 //   build(ctx, { full: .8 }) → { group, grips, opens, foot, set({ full: 0..1 }) } · demo(ctx): ?m=props/juice_glass
 import * as M from '../kit/mat.js';

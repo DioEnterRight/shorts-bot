@@ -1,4 +1,4 @@
-// props/br_handlamp.js (Cons & Coins, on the Segment Zero engine): a British Railways HAND LAMP of the 1950s-60s, the paraffin signal lamp guards,
+// props/br_handlamp.js (Cons & Coins, on the ORG engine): a British Railways HAND LAMP of the 1950s-60s, the paraffin signal lamp guards,
 // shunters and signalmen carried: a tinned-steel drum with a domed top and a vented chimney cap, a bullseye lens in a brass rim at the front, a knob on
 // the dome that turns the inner red / green / clear shade, a back door that opens on its hinge (inside: burner, wick, flame, shade), a winder that raises the wick, a filler cap on the oil
 // and a carrying handle riveted on, arched over the top. Built whole (sz/ours/MODEL_STANDARD.md section 0): every part that works on the real lamp works here.

@@ -1,4 +1,4 @@
-// props/samosa_plate.js (Cons & Coins, on the Segment Zero engine): a round steel plate with a heap of nine samosas (props/samosa.js), a small steel bowl of green chutney and two fried green chillies.
+// props/samosa_plate.js (Cons & Coins, on the ORG engine): a round steel plate with a heap of nine samosas (props/samosa.js), a small steel bowl of green chutney and two fried green chillies.
 // 1.5x real size like the samosa. Frame: metres, Y up, origin = the middle of the plate's foot (it stands on a counter or a cart). No lettering.
 //   build(ctx) → { group, grips, opens, set({ left: 0..9 }) }: how many samosas are left (the top ones go first)
 // demo(ctx): ?m=props/samosa_plate.

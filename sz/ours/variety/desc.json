@@ -6,7 +6,7 @@
    "what": "Opens on the strange act itself, then names, source, what is staged, channel and hashtags",
    "how": "Six paragraphs in this order: story, names with year and place, 'Source:' line, 'Dramatised:' line, Cons & Coins line, 3 hashtags. Start with the person's job and the strange act: 'A handyman walked out...'. Two story sentences, no twist. No year, 'fact' or 'source' in the story part. Under 600 characters.",
    "not": "The first sentence says what the video is about and not what happened.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description order 1-5",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description order 1-5",
    "langs": [
     "en",
     "hi"
@@ -70,7 +70,7 @@
    "what": "Opens like a film title card: the place and the year, then the story",
    "how": "Six paragraphs: first the stamp with place, year and real names ('Paris, 1925. ...'), then the story, the 'Source:' line, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. The stamp is one sentence: it goes on with a few words of this story. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
    "not": "The stamp grows into a second story, or the year is repeated in the story.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 2 (real names, year, place)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 2 (real names, year, place)",
    "langs": [
     "en",
     "hi"
@@ -134,7 +134,7 @@
    "what": "Puts the proof on top: the first words are the source, then the story",
    "how": "Six paragraphs: first 'Source first:' with the publisher and one checked detail that gives nothing away, then the story, the names with year and place, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. One or two story sentences. No year, 'fact' or 'source' in the story part.",
    "not": "The source line gives away the twist, or names a source the script never used.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Facts (keep sources in the description)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Facts (keep sources in the description)",
    "langs": [
     "en",
     "hi"
@@ -198,7 +198,7 @@
    "what": "The channel opens the door: it says what kind of case this is, then tells it",
    "how": "Six paragraphs: first 'On Cons & Coins:' and what kind of case it is in a few words, then the story, the names with year and place, the 'Source:' line, the 'Dramatised:' line, 3 hashtags. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
    "not": "The channel line becomes an advert or asks to subscribe.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 4 (channel line)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 4 (channel line)",
    "langs": [
     "en",
     "hi"
@@ -262,7 +262,7 @@
    "what": "Says up front what is staged, then tells the true story",
    "how": "Six paragraphs: first 'Dramatised' and in the same line what is staged and that the events are real, then the story, the names with year and place, the 'Source:' line, the Cons & Coins line, 3 hashtags. No word fact or source in the first line. One or two story sentences, with no year, 'fact' or 'source'.",
    "not": "The first line apologises, or calls real events made up.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 3 (what is dramatised); policies.md Altered content",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 3 (what is dramatised); policies.md Altered content",
    "langs": [
     "en",
     "hi"
@@ -326,7 +326,7 @@
    "what": "One very short story line about an object, then the source, with the channel line last",
    "how": "Six paragraphs: one story sentence of at most 12 words that starts with the object, then the 'Source:' line, the names with year and place, the 'Dramatised:' line, 3 hashtags, and the Cons & Coins line last. No year, 'fact' or 'source' in the story part.",
    "not": "The one sentence explains everything, or hides what the object is.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Title angle 'the object', used for the description",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Title angle 'the object', used for the description",
    "langs": [
     "en",
     "hi"
@@ -390,7 +390,7 @@
    "what": "Tells it as the object's own story: 'This is about one olive'",
    "how": "Six paragraphs: story, 'Source:' line, names with year and place, the Cons & Coins line, the 'Dramatised:' line, 3 hashtags. Start 'This is about one', the object, and where it was ('yeh kahani hai ek ...'). Two or three story sentences follow the object. No year, 'fact' or 'source' in the story part.",
    "not": "The object is named once and then the text forgets it.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english perspective (the object angle); packaging Title angle 'the object'",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english perspective (the object angle); packaging Title angle 'the object'",
    "langs": [
     "en",
     "hi"
@@ -454,7 +454,7 @@
    "what": "Opens on the rule or offer everyone could read, in plain words",
    "how": "Six paragraphs: story, names with year and place, the Cons & Coins line, 'Source:' line, 'Dramatised:' line, 3 hashtags. The first sentence starts 'The offer said:' or 'The rule said:' (Hindi 'niyam tha:') and repeats it in plain words. The second says who read it. No year, 'fact' or 'source' in the story part.",
    "not": "The rule is copied in legal words, or one is invented.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english why_mechanism; channels/hindi aap_ki_jagah (everyday rules)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english why_mechanism; channels/hindi aap_ki_jagah (everyday rules)",
    "langs": [
     "en",
     "hi"
@@ -521,7 +521,7 @@
    "what": "Opens like a bill: the small numbers first, then the story, channel line last",
    "how": "Six paragraphs: story, names with year and place, 'Source:' line, 3 hashtags, 'Dramatised:' line, and the Cons & Coins line last. Start with two short number fragments from your script: '25 cents a cup. 1,000 miles for ten labels.' Then one sentence on who noticed. No twist numbers, and no year, 'fact' or 'source' in the story part.",
    "not": "Numbers that the source does not give, or the final total that is the twist.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; channels/hindi/profiles/style.md language (every number exact)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; channels/hindi/profiles/style.md language (every number exact)",
    "langs": [
     "en",
     "hi"
@@ -585,7 +585,7 @@
    "what": "A quick card first: who, where, when, like a case sheet",
    "how": "Six paragraphs: first 'Who: ... Where: ... When: year.' (Hindi 'kaun: ... kahan: ... kab: ...'), then the 'Source:' line, the story, the 'Dramatised:' line, the Cons & Coins line, 3 hashtags. Go on after the name with a few words about them. Only names your sources give, else the job. No year, 'fact' or 'source' in the story part.",
    "not": "A made-up name fills an empty slot.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Real people (names in the description with sources)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; policies.md Real people (names in the description with sources)",
    "langs": [
     "en",
     "hi"
@@ -649,7 +649,7 @@
    "what": "Puts the reader inside one scene first: 'Picture a bank counter'",
    "how": "Six paragraphs: story, the Cons & Coins line, names with year and place, 'Source:' line, 'Dramatised:' line, 3 hashtags. The first sentence starts 'Picture' (Hindi 'zara sochiye,') and shows one scene with one object. The second says what happens there. No twist. No year, 'fact' or 'source' in the story part.",
    "not": "It asks a question, or the scene is one the video never shows.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english you_are_there",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english you_are_there",
    "langs": [
     "en",
     "hi"
@@ -713,7 +713,7 @@
    "what": "The first thing read is a few words in quotes that someone in the story said or ordered",
    "how": "Six paragraphs: story, 'Dramatised:' line, names with year and place, 'Source:' line, Cons & Coins line, 3 hashtags. The first sentence is a short line in quotes that your script reports as said or ordered. The second tells who and why. The 'Dramatised:' line says the wording is ours. No year, 'fact' or 'source' in the story part.",
    "not": "A famous person gets words nobody reported.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; style.md language (quoted speech short and punchy)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; style.md language (quoted speech short and punchy)",
    "langs": [
     "en",
     "hi"
@@ -777,7 +777,7 @@
    "what": "Gives the story a case name first, like a detective's folder",
    "how": "Six paragraphs: first 'Case:' with a case name about an object, the place and the year in one sentence (Hindi 'mamla:'), then the Cons & Coins line, the story, the 'Source:' line, the 'Dramatised:' line, 3 hashtags. Two story sentences, no twist. No year, 'fact' or 'source' in the story part.",
    "not": "The case name gives the ending away.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english true_crime fit",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; kit variant english true_crime fit",
    "langs": [
     "en",
     "hi"
@@ -844,7 +844,7 @@
    "what": "Opens with the tiny thing that started it all",
    "how": "Six paragraphs: story, 'Source:' line, 'Dramatised:' line, names with year and place, the Cons & Coins line, 3 hashtags. The first sentence starts 'It started with' (Hindi 'shuruaat hui') and names one small thing and what was wrong with it. Two or three story sentences, no twist. No year, 'fact' or 'source' in the story part.",
    "not": "It starts with a big claim, or says how it ended.",
-   "from": "sz-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 1 (story without the twist)",
+   "from": "org-publish/references/packaging-and-seo.md Description; policies.md Facts, Real people; packaging Description point 1 (story without the twist)",
    "langs": [
     "en",
     "hi"

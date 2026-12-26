@@ -6,7 +6,7 @@
    "what": "The film opens on the outcome, then rewinds; the last line snaps back to the opening picture.",
    "how": "11 lines. 1: the final result, as one odd picture. 2: go back to the start. 3: plant the object. 4-6: three steps, each bigger. 7: the trap closes. 8: twist, one short sentence. 9: what it really meant. 10: payoff with the same object. 11: one line back to the picture of line 1, at most 16 words (Hindi 12).",
    "not": "Line 1 gives the twist away, or line 2 retells line 1 instead of going back.",
-   "from": "sz-story script.md, Structure tools: payoff returns to the hook (loop to frame 0)",
+   "from": "org-story script.md, Structure tools: payoff returns to the hook (loop to frame 0)",
    "langs": [
     "en",
     "hi"
@@ -108,7 +108,7 @@
    "what": "Try one fails on screen, a new idea arrives, try two works.",
    "how": "13 lines. 1: hook. 2-3: the problem. 4: plant the object. 5-6: first try. 7: it fails, show how. 8: a new idea. 9: second try. 10: twist, it works in a way nobody planned. 11: the result. 12: payoff with the same object. 13: one closing fact, at most 16 words (Hindi 12).",
    "not": "The first try is only mentioned, not shown failing; then the second try has no weight.",
-   "from": "sz-story script.md, Structure tools: escalation in steps, mockery or threat before the twist",
+   "from": "org-story script.md, Structure tools: escalation in steps, mockery or threat before the twist",
    "langs": [
     "en",
     "hi"
@@ -218,7 +218,7 @@
    "what": "Three steps, each visibly bigger than the last (small, bigger, biggest), then the whole tower tips.",
    "how": "14 lines. 1: hook. 2: plant the object. 3-4: step one, small. 5-6: step two, bigger. 7-8: step three, huge. 9: the peak, all looks won. 10: twist, one short sentence. 11-12: it unravels or pays out. 13: payoff with the same object. 14: one last line, at most 16 words (Hindi 12).",
    "not": "All three steps are the same size, or the lines only say 'then he did more'.",
-   "from": "sz-story script.md, Structure tools: escalation in steps and the rule of three",
+   "from": "org-story script.md, Structure tools: escalation in steps and the rule of three",
    "langs": [
     "en",
     "hi"
@@ -324,7 +324,7 @@
    "what": "The rule is shown first as an object, then the one crack in it, then someone walks through.",
    "how": "12 lines. 1: hook. 2: plant the rule as a drawn object (paper, label, sign). 3-4: why everyone follows it. 5-6: the crack in it. 7-8: someone uses the crack. 9: twist, one short sentence. 10: the rule keepers react. 11: how it ends. 12: payoff with the same object.",
    "not": "The rule is explained in words only, so the crack means nothing.",
-   "from": "en.json losing-tickets and pudding-miles (loophole stories); sz-story script.md, plant and pay off physically",
+   "from": "en.json losing-tickets and pudding-miles (loophole stories); org-story script.md, plant and pay off physically",
    "langs": [
     "en",
     "hi"
@@ -425,7 +425,7 @@
    "what": "Cross-cut: the doer's move, then the hunter's, back and forth until they meet.",
    "how": "15 lines. 1: hook. 2-4: the doer prepares. 5: plant the object. 6-7: the deed. 8: the hunter arrives. 9: the doer, far away. 10: the hunter, closer. 11: twist, the object points to the doer. 12-13: caught or gone. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
    "not": "Only one side is shown, so there is no chase; or the hunter appears out of nowhere at the end.",
-   "from": "sz-story script.md, Structure tools: dramatic irony (the viewer knows what one side does not)",
+   "from": "org-story script.md, Structure tools: dramatic irony (the viewer knows what one side does not)",
    "langs": [
     "en",
     "hi"
@@ -534,7 +534,7 @@
    "what": "The planted object is the hero: it passes from hand to hand and ends somewhere nobody expected.",
    "how": "13 lines. 1: hook. 2: plant the object, big on screen. 3-4: first hand holds it. 5-6: second hand. 7-8: third hand. 9: twist, the object does something new. 10-12: what it changes. 13: payoff, the same object where it ends up. Every line names or shows the object.",
    "not": "The people take over and the object disappears for four lines.",
-   "from": "sz-story script.md, plant and pay off physically; en.json red-guide",
+   "from": "org-story script.md, plant and pay off physically; en.json red-guide",
    "langs": [
     "en",
     "hi"
@@ -632,7 +632,7 @@
    "what": "Everyone laughs at the object, the doer carries on, and the laughers end up needing it.",
    "how": "11 lines. 1: hook. 2: plant the odd object. 3-5: three mocks, each a different person or moment. 6-7: the doer keeps going alone. 8: twist, one short sentence. 9-10: the mockers turn. 11: payoff, the same object now in the mockers' hands.",
    "not": "The mocking is one line, so the turn has nothing to answer.",
-   "from": "sz-story script.md, Structure tools: mockery or threat early and once more before the twist",
+   "from": "org-story script.md, Structure tools: mockery or threat early and once more before the twist",
    "langs": [
     "en",
     "hi"
@@ -725,7 +725,7 @@
    "what": "The turn comes early, at 60 %, and the second half is what it did to the world.",
    "how": "15 lines. 1: hook. 2-3: setup. 4: plant the object. 5-8: the act, step by step. 9: twist, early, one short sentence. 10-13: four consequences, each bigger than the last. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
    "not": "The consequences repeat the twist in new words. Each must be a new picture and bigger.",
-   "from": "sz-story script.md, The twist: 60-80 %; escalation in steps",
+   "from": "org-story script.md, The twist: 60-80 %; escalation in steps",
    "langs": [
     "en",
     "hi"
@@ -828,7 +828,7 @@
    "what": "A long slow climb that looks like a simple story, then a turn near the end and a fast finish.",
    "how": "14 lines. 1: hook. 2-4: setup. 5: plant the object, quietly. 6-10: the climb, all goes well. 11: twist, one short sentence. 12-13: the truth, fast. 14: payoff, the same object explains everything. Nothing in lines 1-10 may hint at the twist.",
    "not": "Line 4 or 8 already shows the trick, so the turn at 11 surprises nobody.",
-   "from": "sz-story script.md, Gate A: the twist cannot be guessed from the first sentence",
+   "from": "org-story script.md, Gate A: the twist cannot be guessed from the first sentence",
    "langs": [
     "en",
     "hi"
@@ -921,7 +921,7 @@
    "what": "A deadline is set early and each step shows less time left.",
    "how": "13 lines. 1: hook. 2: the deadline, as a clock, calendar or sunrise. 3: plant the object. 4-8: five moves, each ending with less time left. 9: twist, one short sentence. 10-11: the last minutes. 12: payoff with the same object. 13: what time did to it, at most 16 words (Hindi 12).",
    "not": "The deadline is said once and then forgotten; no line shows it getting closer.",
-   "from": "sz-story script.md, concrete numbers get an object on screen (counter, calendar)",
+   "from": "org-story script.md, concrete numbers get an object on screen (counter, calendar)",
    "langs": [
     "en",
     "hi"
@@ -1018,7 +1018,7 @@
    "what": "A manual: the trick in three numbered steps, then the flaw.",
    "how": "14 lines. 1: hook. 2: what the doer needs. 3: plant the key tool. 4-5: step one. 6-7: step two. 8-9: step three. 10: twist, the step that broke or paid. 11-13: what happened then. 14: payoff with the same tool. Name each step in the voice or with a number on screen.",
    "not": "It reads like a recipe: give each step a person, a place and a reaction.",
-   "from": "sz-story script.md, mechanism told after the hook; en.json eiffel-tower",
+   "from": "org-story script.md, mechanism told after the hook; en.json eiffel-tower",
    "langs": [
     "en",
     "hi"
@@ -1119,7 +1119,7 @@
    "what": "We stand with the people being fooled or steered; only later do we see who was pulling the strings.",
    "how": "14 lines. 1: hook. 2-3: an ordinary day for them. 4: plant the object they see. 5-7: signs, each one stranger. 8: they commit. 9: twist, someone else arranged it. 10-12: rewind: how it was arranged. 13: payoff with the same object. 14: one last line, at most 16 words (Hindi 12).",
    "not": "We see the trickster's plan from line 2, so there is nothing to discover.",
-   "from": "sz-story script.md, dramatic irony turned around; en.json salted-diamonds",
+   "from": "org-story script.md, dramatic irony turned around; en.json salted-diamonds",
    "langs": [
     "en",
     "hi"
@@ -1221,7 +1221,7 @@
    "what": "Fix, then a new problem, again and again: 'but... so...' until the last fix changes everything.",
    "how": "15 lines. 1: hook. 2: first problem. 3: plant the object. 4-11: ping-pong: a 'so' line, then a 'but' line, four times; each problem bigger. 12: twist, one short sentence, at 80 %. 13: result. 14: payoff with the same object. 15: one last line, at most 16 words (Hindi 12).",
    "not": "Lines only list events with 'and then'. Every even step needs a 'but' or a 'so'.",
-   "from": "sz-story script.md, two open questions and micro-hooks: the problem keeps the question open",
+   "from": "org-story script.md, two open questions and micro-hooks: the problem keeps the question open",
    "langs": [
     "en",
     "hi"
@@ -1319,7 +1319,7 @@
    "what": "The last third replays three early pictures, and each one now means the opposite.",
    "how": "12 lines. 1: hook. 2-3: two pictures. 4: plant the object. 5-7: the story runs. 8: twist, one short sentence. 9-11: replay lines 2, 3 and 4 as pictures, each with its new meaning. 12: payoff with the same object.",
    "not": "The replay repeats the same words. Reuse the picture, say something new about it.",
-   "from": "sz-story script.md: the payoff returns to the hook in a word or an image",
+   "from": "org-story script.md: the payoff returns to the hook in a word or an image",
    "langs": [
     "en",
     "hi"

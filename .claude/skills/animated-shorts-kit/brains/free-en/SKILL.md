@@ -85,9 +85,9 @@ CHECK before you answer (fix, then answer):
  ]}
 ```
 
-## Segment Zero steps (1f): STRICT rules for the free models
+## ORG steps (1f): STRICT rules for the free models
 <!-- packet:sz_steps -->
-SEGMENT ZERO STEPS (every video 45 s). Do them in this order. Never skip one. Never start the next step before the director says "pass".
+ORG STEPS (every video 45 s). Do them in this order. Never skip one. Never start the next step before the director says "pass".
 0. Read `sz/ours/MISTAKES.md`. Every line there is a mistake you must not make.
 1. script: lines.json + design.md + voice + timeline.json (rules: packet sz_script; copy a template from sz_templates).
 2. look frame: copy the closest look_pack frame's light state and palette. Do not invent a new look.
@@ -121,7 +121,7 @@ CHECK before you answer: [ ] 172-188 words [ ] line 1 no year/"In"/question [ ] 
 <!-- /packet -->
 
 <!-- packet:sz_film -->
-SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual CATALOG.md) or a copy of the closest one.
+SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (org-visual CATALOG.md) or a copy of the closest one.
 1. Every prop that moves: ST.track(ctx, obj, keys, { grip }). grip 'sides' = a box or crate in both hands ({t, by: puppet};
    across 'short' when the taker stands at 90 deg to the giver); 'round' = a sack, ball or barrel, both hands at its widest;
    'handle' = one hand at a handle or neck ({t, hand: [puppet, side]}, origin at the handle). A hand is ON the prop: never a palm

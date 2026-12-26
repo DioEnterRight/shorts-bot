@@ -1,4 +1,4 @@
-// cast/in_props.js (Cons & Coins, on the Segment Zero engine): small things people in India carry in one hand, for the cast of cast/cast_in.js. Copied in build and frame from
+// cast/in_props.js (Cons & Coins, on the ORG engine): small things people in India carry in one hand, for the cast of cast/cast_in.js. Copied in build and frame from
 // props/br_handlamp.js (our library lamp): metres, Y up, origin = the top of the handle (the grip), the handle a part named 'handle', its arch across the closed fist.
 // Held props are 1.3-1.5 x real size (SZ rule). No lettering, no brands. lib/staging.js track grip 'handle'. Built to sz/ours/MODEL_STANDARD.md; checked alone through props/in_<name>.js.
 //   IN_PROPS.tiffin(ctx)    three-tier steel lunch carrier (dabba): rice, potato curry, rotis    real .15 m across, .30 m tall

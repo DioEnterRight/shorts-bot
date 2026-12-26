@@ -1,4 +1,4 @@
-// props/ward_fan.js (Cons & Coins, on the Segment Zero engine): an old Indian three-blade CEILING FAN of a ward, cream-white: canopy cup on the ceiling, down rod with its pin, the motor casing
+// props/ward_fan.js (Cons & Coins, on the ORG engine): an old Indian three-blade CEILING FAN of a ward, cream-white: canopy cup on the ceiling, down rod with its pin, the motor casing
 // with a brass trim ring that turns with three cupped, pitched blades on their irons; dust on the upper faces and the leading edges. Shapes: sz/ours/blender/ward_fan.py.
 // Facts: sz/ours/models/proof/ward_fan/rounds.md. Units: metres, y = 0 IS THE CEILING and the fan hangs below it, to -.49. Sweep 1.2.
 //   const K = await build(ctx, { scale = 1 }) → { group, set, opens, …, dims, anchors, walk, plain }

@@ -1,7 +1,7 @@
 # Render host decision: can free GitHub runners render 2 heavy 45 s videos a day? (prompt 1e, 2026-12-13/14)
 
 **Decision: No for the final, as the rules stand.** On SwiftShader (what Chrome uses on a runner) free GitHub runners
-cannot render 2 heavy 45 s Segment Zero videos a day at full final quality, not even one heavy video in the planning
+cannot render 2 heavy 45 s ORG videos a day at full final quality, not even one heavy video in the planning
 case. **They can do the cheap stages: the Gate B hook, rough and mid for every video** (46-64 runner-h and 9-10 h wall
 per heavy 45 s video, 5-7 such videos a day of room). No `github` final backend is built; `render_hosts` is left as it is.
 

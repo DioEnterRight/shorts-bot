@@ -1,4 +1,4 @@
-// props/carrom_powder.js (Cons & Coins, on the Segment Zero engine): the round TIN OF CARROM POWDER that stands by every board: seamed tin body with a printed label, a press-on lid with a milled rim, under it a sifter
+// props/carrom_powder.js (Cons & Coins, on the ORG engine): the round TIN OF CARROM POWDER that stands by every board: seamed tin body with a printed label, a press-on lid with a milled rim, under it a sifter
 // with holes and the white powder. Our own brand; no real one is shown. Shapes: sz/ours/blender/carrom_powder.py. Units: metres, y = 0 underneath, label to +Z. 7.4 cm across, 10.7 cm high.
 //   const K = await build(ctx, { parent, open = 0 }) → { group, set, opens, plain, dims, anchors, walk … }    K.set({ open: { 'powder lid': 0..1 } })   the lid is pulled straight off (6 cm)
 import * as THREE from 'three';

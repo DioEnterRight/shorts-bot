@@ -3,7 +3,7 @@
   python sz/ours/tools/variety_same.py            the table, about half a minute, reads only
   python sz/ours/tools/variety_same.py --write    also writes limits.json from the same numbers
 
-Two groups that are never mixed: the KIT videos (posted, history.json: only the first line, the title and the slot are kept there) and the Segment Zero
+Two groups that are never mixed: the KIT videos (posted, history.json: only the first line, the title and the slot are kept there) and the ORG
 SCRIPTS (whole lines.json). English and Hindi are never mixed either. A film is in a group once: other versions of the same story are the real repeats
 that the limits are tried on. Every distance is step_distance() of pipeline/variety.py.
 """
@@ -276,7 +276,7 @@ def measure() -> dict:
         apart[step] = v
         why[step] = (f"10th percentile of the distance to the nearest of ten other films by Claude = {level:.3f}" + (", divided by 1.25 so that free work needs this level and not more (the story decides this step)"
                      if step in STORY_BOUND else "") + f"; {r['group']}, English, n = {r['claude_n']} Claude"
-                     + (", 12 of them worked examples and no posting order: weak" if r["group"] == "scripts" else ", 4 to 23 December 2026, in posting order; no Segment Zero title is among them"))
+                     + (", 12 of them worked examples and no posting order: weak" if r["group"] == "scripts" else ", 4 to 23 December 2026, in posting order; no ORG title is among them"))
         if share(r["repeats"], need(v, "free")) < .5:
             why[step] += f". TOO LOOSE: Claude's own films hardly differ here, so it stops {share(r['repeats'], need(v, 'free')):.0%} of the obvious repeats at the free need; the distance needs work, not the number"
     if "hook" in apart and kits["hook"]["claude_n"] >= MIN_FILMS:

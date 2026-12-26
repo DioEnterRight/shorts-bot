@@ -1,4 +1,4 @@
-"""Photographs the judge's see-through fixtures (gap_props.js: real Segment Zero props, three of them broken on purpose) into tests/fixtures/judge/.
+"""Photographs the judge's see-through fixtures (gap_props.js: real ORG props, three of them broken on purpose) into tests/fixtures/judge/.
 
   bash C:/Users/Asus/shorts-bot-local/tools/render_turn.sh python sz/ours/tests/judge_fixtures/photograph.py        (needs sz/ws: bash sz/ours/setup_ws.sh)
 """

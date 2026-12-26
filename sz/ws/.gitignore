@@ -4,7 +4,7 @@ engine_*/
 tools/
 look_pack/
 packs/
-# Dependencies, renders, checks (sz-setup workspace.md)
+# Dependencies, renders, checks (org-setup workspace.md)
 node_modules/
 .venv/
 qc/

@@ -24,7 +24,7 @@
   "cast": "[A] starting value 0.2: no script on this PC has a cast list",
   "music": "[A] starting value 0.1: one Claude film (train robbery) in versions",
   "cues": "[A] starting value 0.35: one Claude film (train robbery) in versions",
-  "title": "10th percentile of the distance to the nearest of ten other films by Claude = 0.300; kit videos, English, n = 128 Claude, 4 to 23 December 2026, in posting order; no Segment Zero title is among them",
+  "title": "10th percentile of the distance to the nearest of ten other films by Claude = 0.300; kit videos, English, n = 128 Claude, 4 to 23 December 2026, in posting order; no ORG title is among them",
   "desc": "[A] starting value 0.15: one Claude description (train robbery); history.json keeps none",
   "caption": "[A] starting value 0.15: no film has a caption.json yet",
   "thumb": "[A] starting value 0.2: no thumbnail of a posted video or film on this PC"

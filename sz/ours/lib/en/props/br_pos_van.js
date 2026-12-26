@@ -1,4 +1,4 @@
-// props/br_pos_van.js (Cons & Coins, on the Segment Zero engine): the British Railways / LMS-design POST OFFICE SORTING VAN, diagram 2167 (lot 1559, Wolverton 1949/50), the type of
+// props/br_pos_van.js (Cons & Coins, on the ORG engine): the British Railways / LMS-design POST OFFICE SORTING VAN, diagram 2167 (lot 1559, Wolverton 1949/50), the type of
 // M30272M in the train robbed on 8 August 1963. WHOLE, to sz/ours/MODEL_STANDARD.md section 0: registered end, sorting saloon, exchange bay and lavatory; side doors, gangway doors, net,
 // traductor arms, seats, flaps, cupboards, oven and lavatory all work. It is NOT the High Value Packages coach (M30204M, another diagram).
 // Facts, sources, measurements and everything assumed: sz/ours/models/proof/br_pos_van/rounds.md. Letters used in opens.source: P photos of 30271 (1976) and 30272 (2017), R Railway Wonders

@@ -1,4 +1,4 @@
-// props/ward_stool.js (Cons & Coins, on the Segment Zero engine): a REVOLVING WARD STOOL: a round dished steel seat with a rolled rim on a threaded spindle, a bored hub on four bent
+// props/ward_stool.js (Cons & Coins, on the ORG engine): a REVOLVING WARD STOOL: a round dished steel seat with a rolled rim on a threaded spindle, a bored hub on four bent
 // enamelled tube legs in rubber shoes, a chrome foot ring. Turning the seat screws it up. Shapes: sz/ours/blender/ward_stool.py. Facts: sz/ours/models/proof/ward_stool/rounds.md.
 // Units: metres, y = 0 the floor, +Z front. Seat .34 across, its top .45 (screwed up .12 more).
 //   const K = await build(ctx, { scale = 1 }) → { group, set, opens, …, dims, anchors, walk, plain }

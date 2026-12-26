@@ -226,7 +226,7 @@ def summarise(specs):
 def index(specs):
     return {
         "_about": "15 reference reels (14_REEL_LOOK.md). Built by reel_spec.py; reel files live outside the repo "
-        "(shorts-bot-local/reel_ref/segmentzerostories/<id>.mp4), matched by sha256.",
+        "(shorts-bot-local/reel_ref/reference_channel/<id>.mp4), matched by sha256.",
         "reels": [
             {
                 "id": sp["id"],

@@ -1,4 +1,4 @@
-// props/shop_slate.js (Cons & Coins, on the Segment Zero engine): a shop's writing slate, blank: a dark slate with old chalk dust in a worn brick-red painted wooden frame with an arched top, a hand slot under the
+// props/shop_slate.js (Cons & Coins, on the ORG engine): a shop's writing slate, blank: a dark slate with old chalk dust in a worn brick-red painted wooden frame with an arched top, a hand slot under the
 // arch, a fold-out leg behind, and a stick of chalk on a string. No lettering, no picture. 1.3x real size (SZ rule for held things).
 // Frame: metres, Y up, origin = the grip on the bar over the hand slot, the board across the closed fist (plane Z-Y), its face toward -X (the viewer, when a person walks past). Set down, it stands on its lower rail and the leg.
 //   build(ctx) → { group, grips, opens, set({ leg: 0..1 }) }: the leg folded flat (0), standing (.5, as built), wide (1)

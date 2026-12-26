@@ -1,4 +1,4 @@
-// props/bazaar_bits.js (Cons & Coins, on the Segment Zero engine): what the four hand props of the bazaar people share: the ink line round a part (as on the drawn cast), a flat
+// props/bazaar_bits.js (Cons & Coins, on the ORG engine): what the four hand props of the bazaar people share: the ink line round a part (as on the drawn cast), a flat
 // strip of metal or paper along a curve, and the sheet of a held thing (alone from three sides, then in its owner's hand: whole figure and close).
 // Every single thing is a module of its own with a demo: barber_scissors, barber_comb, steel_tongs, samosa, samosa_tongs, samosa_plate, note_fold, play_note, shop_slate, chalk_stick. No lettering anywhere.
 import * as M from '../kit/mat.js';

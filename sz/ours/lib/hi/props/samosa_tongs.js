@@ -1,4 +1,4 @@
-// props/samosa_tongs.js (Cons & Coins, on the Segment Zero engine): a sweet seller's long steel tongs (chimta) with a hot samosa between the tips. 1.5x real size (SZ rule for held things).
+// props/samosa_tongs.js (Cons & Coins, on the ORG engine): a sweet seller's long steel tongs (chimta) with a hot samosa between the tips. 1.5x real size (SZ rule for held things).
 // Two flat springy arms joined by a bend at the back; the samosa is a fat three-cornered pyramid of golden crust with blisters and a pinched seam. No lettering.
 // Frame: metres, Y up, origin = the grip on the two arms, the tongs along Z (samosa toward +Z, the holder's way), rising 13 degrees to the front. Set down, they rest on the samosa's foot and the back bend.
 //   build(ctx, { samosa: true }) → { group, grips, opens, set({ samosa: true | false }) }; the empty tongs are props/steel_tongs.js, the samosa is props/samosa.js

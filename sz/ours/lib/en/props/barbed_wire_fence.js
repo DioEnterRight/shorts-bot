@@ -1,4 +1,4 @@
-// props/barbed_wire_fence.js (Cons & Coins, on the Segment Zero engine): the barbed wire fence of a German prisoner of war camp of the Second World War, the type
+// props/barbed_wire_fence.js (Cons & Coins, on the ORG engine): the barbed wire fence of a German prisoner of war camp of the Second World War, the type
 // round each compound of Stalag Luft III at Sagan (1942-45): tall timber posts, level strands of twisted wire with long barbs, a few upright wires tied across them,
 // and the top turned in over the prisoners' side. Replaces blend/fence_barbed (16 placements: reel_pow_camp, reel_border_road).
 // Facts: two such fences 10 ft (3.05 m) high and 5 ft (1.52 m) apart round each compound, coiled wire between them (US report of 1 November 1945, b24.net/powStalag3.htm,

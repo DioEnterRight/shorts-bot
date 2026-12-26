@@ -193,7 +193,7 @@ def side_by_side(mid: str) -> Path | None:
     theirs, mine = ORIGINAL[mid] if mid in ORIGINAL else (reg["film"]["beside"]["pack"], reg["film"]["beside"]["ours"])
     if reg:   # with everything they import
         lib_film.node("tools/new-episode.mjs", SLUG, "--add", ",".join(f"props/{m}.js" for m, _ in theirs))
-    eng, shots = ROOT / "sz" / "pack" / "plugin" / "skills" / "sz-visual" / "engine" / "props", []
+    eng, shots = ROOT / "sz" / "pack" / "plugin" / "skills" / "org-visual" / "engine" / "props", []
     for m, stills in theirs:
         shutil.copy2(eng / f"{m}.js", WS / "episodes" / SLUG / "props" / f"{m}.js")
         page = m

@@ -1,4 +1,4 @@
-// props/barber_scissors.js (Cons & Coins, on the Segment Zero engine): a pair of barber's scissors: two slim steel blades a little open, a brass screw, arched shanks, two finger rings with a
+// props/barber_scissors.js (Cons & Coins, on the ORG engine): a pair of barber's scissors: two slim steel blades a little open, a brass screw, arched shanks, two finger rings with a
 // red lining, the small finger rest behind one ring. 1.5x real size (SZ rule for held things). No lettering, no brand.
 // Frame: metres, Y up, origin = the grip: the middle of the two shanks, the scissors along Z (blades toward +Z, the holder's way). The fist closes round both shanks; the rings show behind it,
 // the blades in front. They stand on the flat of the blades and the back of the rings, so the shanks arch 4 cm over the table: room for the fingers.

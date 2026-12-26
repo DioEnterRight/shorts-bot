@@ -1,4 +1,4 @@
-// props/laundry_tag.js (Cons & Coins, on the Segment Zero engine): the pink cloth tag of a laundry with the figure 7, held by a small steel safety pin. 1.5x real size. The 7 is part of the story, there is no other sign on it.
+// props/laundry_tag.js (Cons & Coins, on the ORG engine): the pink cloth tag of a laundry with the figure 7, held by a small steel safety pin. 1.5x real size. The 7 is part of the story, there is no other sign on it.
 // Frame: metres, Y up, origin = the pin (where it is fastened), the tag hangs down under it, its face toward +Z.
 //   build(ctx) → { group, grips, opens, set({ swing: radians }) } · onCuff(puppet, side, tag, toCam, o): puts it on the back of a cuff of a figure that is already drawn, facing the camera, just in front of the drawn sleeve · demo(ctx): ?m=props/laundry_tag
 import * as M from '../kit/mat.js';

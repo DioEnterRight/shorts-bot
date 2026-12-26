@@ -1,4 +1,4 @@
-// lib/stagings.js (Cons & Coins, on the Segment Zero engine): THE STAGINGS of the look library: who stands where, who moves, and what the hands do. The sixth part of a LOOK PLAN
+// lib/stagings.js (Cons & Coins, on the ORG engine): THE STAGINGS of the look library: who stands where, who moves, and what the hands do. The sixth part of a LOOK PLAN
 // (look/plan.json "staging", chosen by pipeline/look.py from sz/ours/look_library.json: not one of the last three films' stagings when another one tells the story).
 //   handover     two people, two crates, one thing by its handle (lib/handover.js, the look film's own action: not in this file)
 //   climb        one person climbs a ladder up a wall of barrels; the top barrel is empty and rocks under the weight

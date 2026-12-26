@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 KIT = ".claude/skills/animated-shorts-kit"
-PACK = "sz/pack/plugin/skills/sz-visual/engine"
+PACK = "sz/pack/plugin/skills/org-visual/engine"
 KINDS = ("models", "props", "cast", "places", "terrain")
 TERRAIN_KINDS = {"railway line", "test range"}
 PLACE_KINDS = {"railway depot", "town", "laboratory", "war room"}

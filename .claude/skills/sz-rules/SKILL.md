@@ -1,9 +1,9 @@
 ---
 name: sz-rules
-description: Cons & Coins rules gate for every Segment Zero style Short - use together with the pack's sz-* skills whenever a Segment Zero episode is written, staged, built, checked, rendered or packaged (lines.json, film.js, animatic, hook, final, UPLOAD.md). It enforces staging continuity (no people revealed by a cut, no props from the air, no sitting on nothing, no props vanishing from hands, real open doors) and every pack rule as machine checks with sz/ours/tools/sz_rules.py.
+description: Cons & Coins rules gate for every ORG style Short - use together with the pack's sz-* skills whenever an ORG episode is written, staged, built, checked, rendered or packaged (lines.json, film.js, animatic, hook, final, UPLOAD.md). It enforces staging continuity (no people revealed by a cut, no props from the air, no sitting on nothing, no props vanishing from hands, real open doors) and every pack rule as machine checks with sz/ours/tools/sz_rules.py.
 ---
 
-# sz-rules: every Segment Zero rule, checked, for every video
+# sz-rules: every ORG rule, checked, for every video
 
 This is the English skill (`lines.json` `"lang": "en"`, the default). Hindi episodes use `sz-rules-hi`: same gate and staging rules,
 its own language rules. Keep the two separate.

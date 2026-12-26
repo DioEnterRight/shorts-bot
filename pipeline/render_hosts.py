@@ -1,4 +1,4 @@
-"""CLOUD GPU RENDER HOSTS: one Segment Zero final render (full settings, never reduced) sent to Modal, the only default
+"""CLOUD GPU RENDER HOSTS: one ORG final render (full settings, never reduced) sent to Modal, the only default
 host (owner, 13 Dec: cloud only, the laptop never renders; Modal free credits first, Vast.ai later in prompt 1d).
 Lightning, Kaggle and the PC stay in code but off: Lightning and Kaggle carry their blocker, the PC is a dev host only
 (SZ_RENDER_DEV_PC=1).
@@ -579,7 +579,7 @@ def set_secrets(repo="DioEnterRight/shorts-bot", sources=SECRETS, names=None, ru
     return done
 
 
-RULES_GATE = ROOT / "sz" / "ours" / "tools" / "sz_rules.py"   # Segment Zero rules gate (PR #90)
+RULES_GATE = ROOT / "sz" / "ours" / "tools" / "sz_rules.py"   # ORG rules gate (PR #90)
 
 
 def rules_gate(page, ws=None, script=RULES_GATE, runner=subprocess.run, director_ok=None):

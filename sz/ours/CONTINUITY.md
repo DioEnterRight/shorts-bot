@@ -1,4 +1,4 @@
-# Cons & Coins on the Segment Zero engine: every rule, every video
+# Cons & Coins on the ORG engine: every rule, every video
 
 The pack's skills (`sz/pack/plugin/skills/sz-*`) are the standard. This file adds what the first Short (train-robbery,
 2026-12-13) showed is needed on top, and the gate that makes every rule a machine check. **Nothing reaches a render,
@@ -20,7 +20,7 @@ the skills (`pipeline/brain.py` BOT_ISOLATION), so the code gates and `RULES_PAC
 | publish | `out/thumb.png`, `UPLOAD.md` filled, `meta.json` = the winner | package | built into `finish_episode.py` |
 
 Gate lines in `STATUS.md` are written **only** by `sz_rules.py`, as `auto-pass` with the hashes it checked. Never type
-"approved" to open a gate. A failing machine rule is fixed and the rules run again, at most 3 rounds (sz-visual habit 3; they draw no film). The rough, the mid and
+"approved" to open a gate. A failing machine rule is fixed and the rules run again, at most 3 rounds (org-visual habit 3; they draw no film). The rough, the mid and
 the final are each drawn once and read once (`tools/one_draw.py`): what was named is repaired in the next stage and asked again there by name; what
 still fails is reported as open, never hidden.
 
@@ -48,7 +48,7 @@ Declared exceptions (`staging: { enters, pops, free, air }`) need a `why` each; 
 For **every action** in the script, name the thing that makes it physically possible: the source (a container, a
 vehicle, a shelf), the **opening** it passes through (door, hatch, lid, window) and its open time, the **surface** it ends
 on, the **seat** under every sitting figure, the **door** every entrance uses, and the **hand** that holds each prop at
-every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. A missing one is **built, never faked**:
+every moment. Then check `sz/pack/plugin/skills/org-visual/CATALOG.md` for each. A missing one is **built, never faked**:
 
 - Anything that moves, opens or carries text: a three.js module copied from the closest catalog module, in the episode's
   `props/` or `sets/` (pack `assets.md` §8: code is the default). Built so far: `sz/ours/props/mail_van.js` (a mail van with

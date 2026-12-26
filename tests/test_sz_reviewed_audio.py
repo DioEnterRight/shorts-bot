@@ -1,4 +1,4 @@
-"""Reviewed library effects in the Segment Zero mix."""
+"""Reviewed library effects in the ORG mix."""
 import numpy as np
 import pytest
 import soundfile as sf
