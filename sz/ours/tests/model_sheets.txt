@@ -1,2 +1,1 @@
-round wallet_card 4 0,1,2,3
 wallet_card_c props/wallet_card 0 .5 check
