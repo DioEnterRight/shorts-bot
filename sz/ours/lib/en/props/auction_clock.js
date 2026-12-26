@@ -18,8 +18,8 @@ const INK = '#14120f', RED = '#8f1d14';
 
 export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 147 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'auction clock'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
-    copper = S.copper, glass = S.glass, rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = S.galvanized, red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
+  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: .72, color: '#9d8760' }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
+    copper = S.copper, glass = S.glass, rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = own(S.steel, { color: '#6f6d68' }), red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
   const add = (n, mat, geos, par = inner) => { const g = G.merge(geos.map(x => { x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const part = (n, x, y, z, par = inner) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); return g; };
   const paint = (n, geo, map, par, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: .34, clearcoat: .5, clearcoatRoughness: .12, transparent: true, alphaTest: .4, ...o })); m.name = n; m.receiveShadow = true; par.add(m); return m; };
@@ -36,7 +36,7 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
   const body = part('drum', 0, CY, 0);
   add('drum wall', oak, [ring([[R - .03, ZB], [R - .008, ZB], [R, ZB + .012], [R, -.04], [R + .008, -.03], [R + .008, -.01], [R, 0], [R, ZF - .03], [R - .006, ZF - .022], [R - .03, ZF - .022], [R - .03, ZB]], 120)], body);
   const HATCH = .36;
-  add('back board', oakIn, [slab(R - .026, ZB + .002, ZB + .022, [rect(-HATCH, HATCH, -HATCH, HATCH)], .002, 96)], body);
+  add('back board', oakIn, [slab(R - .026, ZB, ZB + .022, [rect(-HATCH, HATCH, -HATCH, HATCH)], .002, 96)], body);
   add('dial seat', oakIn, [slab(R - .026, ZD - .030, ZD - .012, [.545], .002, 96)], body);
 
   // ── the dial: enamelled sheet with three real windows and the hand's hole; a hundred cents, the price falls against the clock's way ──
@@ -150,6 +150,6 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
 
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = { 'front bezel': 0, 'rear hatch': 0, 'buyer button': 0 };
-  return stage(ctx, K, { kind: 'floor', views: [{ pos: [-1.5, 1.75, 3.5], look: [0, 1.32, 0], fov: 40, set: { price: 63, open: shut } }, { pos: [-.55, 1.55, 1.55], look: [.02, 1.55, 0], fov: 40, set: { price: 41, open: { ...shut, 'front bezel': .85 } } },
-    { pos: [1.50, 1.30, 1.25], look: [.60, 1.12, 0], fov: 28, set: { price: 41, open: { ...shut, 'buyer button': 1 } } }, { pos: [.55, 1.85, -1.35], look: [-.02, 1.65, -.05], fov: 38, set: { price: 12, open: { ...shut, 'rear hatch': 1 } } }] });
+  return stage(ctx, K, { kind: 'floor', views: [{ pos: [-1.75, 1.75, 4.1], look: [.04, 1.30, 0], fov: 40, set: { price: 63, open: shut } }, { pos: [-.55, 1.55, 1.55], look: [.02, 1.55, 0], fov: 40, set: { price: 41, open: { ...shut, 'front bezel': .85 } } },
+    { pos: [1.75, 1.32, 1.20], look: [.80, 1.11, 0], fov: 30, set: { price: 41, open: { ...shut, 'buyer button': 1 } } }, { pos: [.55, 1.85, -1.35], look: [-.02, 1.65, -.05], fov: 38, set: { price: 12, open: { ...shut, 'rear hatch': 1 } } }] });
 }
