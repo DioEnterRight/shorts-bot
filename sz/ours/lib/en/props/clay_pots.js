@@ -16,7 +16,7 @@ const clay = (base, seed, bloom = .5) => painted(2048, 1024, (c, w, h, R) => { c
   each(Math.round(60 * bloom), (x, y, a, b) => { c.save(); c.translate(x, y); c.scale(1.8, 1); blot(0, 0, 14 + a * 60, '238,226,206', .12 + b * .2); c.restore(); });
   each(7000, (x, y, a, b, q) => { c.fillStyle = q < .55 ? `rgba(62,38,28,${.2 + b * .4})` : `rgba(218,196,172,${.14 + b * .3})`; c.fillRect(x, y, 1 + a * a * 4, 1 + a * a * 3); }); }, { repeat: [1 / .72, 1 / .36], seed });
 const grain = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#808080'; c.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = R() < .5 ? 40 : 215; c.fillStyle = `rgba(${v},${v},${v},${.15 + R() * .5})`; c.beginPath(); c.arc(R() * w, R() * h, .5 + R() * R() * 3.4, 0, 7); c.fill(); } }, { repeat: [9, 9], data: true, seed: 3 });
-const straw = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#8d7348'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1600; i++) { c.strokeStyle = `rgba(${R() < .5 ? '80,60,34' : '196,172,122'},${.25 + R() * .5})`; c.lineWidth = .8 + R() * 2; const x = R() * w, y = R() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 30 + R() * 50, y + (R() - .5) * 8); c.stroke(); } }, { repeat: [14, 14], seed: 12 });
+const straw = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#776140'; c.fillRect(0, 0, w, h); for (let i = 0; i < 1600; i++) { c.strokeStyle = `rgba(${R() < .5 ? '66,50,28' : '170,148,104'},${.25 + R() * .5})`; c.lineWidth = .8 + R() * 2; const x = R() * w, y = R() * h; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 30 + R() * 50, y + (R() - .5) * 8); c.stroke(); } }, { repeat: [14, 14], seed: 12 });
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx), g = grain();

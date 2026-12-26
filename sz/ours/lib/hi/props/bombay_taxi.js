@@ -49,6 +49,6 @@ export async function build(ctx, { parent = null, scale = 1, number = 'MRT 1987'
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = Object.fromEntries(K.opens.map(o => [o.name, 0]));
-  return stage(ctx, K, { kind: 'street', views: [{ pos: [5.0, 1.7, 6.6], look: [.1, .72, 0], fov: 38, set: { open: shut, steer: 0 } }, { pos: [-.9, 1.6, 7.6], look: [-.05, .72, 0], fov: 38, set: { open: { ...shut, 'front door right': 1, 'rear door right': .8 }, steer: .6 } },
+  return stage(ctx, K, { kind: 'street', sun: [.55, .52, .66], views: [{ pos: [5.0, 1.7, 6.6], look: [.1, .72, 0], fov: 38, set: { open: shut, steer: 0 } }, { pos: [-.9, 1.6, 7.6], look: [-.05, .72, 0], fov: 38, set: { open: { ...shut, 'front door right': 1, 'rear door right': .8 }, steer: .6 } },
     { pos: [-6.6, 2.2, 5.0], look: [-.2, .76, 0], fov: 36, set: { open: { ...shut, 'boot lid': 1 }, steer: 0 } }, { pos: [4.3, 2.5, 2.9], look: [1.1, .78, 0], fov: 40, set: { open: { ...shut, bonnet: 1 } } }, { pos: [-.52, 1.17, -.05], look: [.6, .86, .12], fov: 62, inside: true, set: { open: shut } }] });
 }
