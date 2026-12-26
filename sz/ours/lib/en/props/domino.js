@@ -43,7 +43,7 @@ const word = text => (c, w, h, tone) => { const k = tone ? RED : '#202020'; c.fi
 
 export async function build(ctx, { parent = null, scale = 1, print = 'tank' } = {}) {
   const S = await kit(ctx), named = typeof print === 'string';
-  const bone = own(S.celluloid, { color: '#cdbd98', roughness: .42, clearcoat: .35, bumpMap: canals(), bumpScale: .5 }), ebony = own(S.walnut, { color: '#241a15', roughness: .55 });
+  const bone = own(S.celluloid, { color: '#bfb08c', roughness: .42, clearcoat: .35, age: { uAgK: [1, .35, .5, 5] }, bumpMap: canals(), bumpScale: .5 }), ebony = own(S.walnut, { color: '#241a15', roughness: .55 });
   const K = thing('domino', { MESH, mats: { bone, ebony, brass: S.brass }, parent, scale, plain: 'one tile: no rooms',
     moves: [{ name: 'tile', key: 'fall', deg: 90, axis: [1, 0, 0], motion: 'tips over its lower front edge and falls on its face' }],
     drawn: { 'engraved panel': 'engraving filled with ink' }, anchors: { top: [0, .050, 0], face: [0, .025, .005] },
