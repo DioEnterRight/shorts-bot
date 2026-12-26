@@ -234,7 +234,6 @@ async function alone(ctx, W, P, sc) {
 }
 
 // ═══ file: one leader sends a file of people through a doorway ═══
-const SLING = { chest: [.24, .3, -.1], kind: 'fist', palmB: [-1, 0, 0], poleB: [-.4, -.6, -.5] };       // the left hand at the rifle's sling
 // a way of pale slabs to the door between low posts with chains, and flower tubs: the near half of the square is not bare paving
 function approach(W, x1, zc) {
   const g = group('approach'), slab = [mat('#d8c7a4', { roughness: .95 }), mat('#cbb78f', { roughness: .95 }), mat('#e0d2b2', { roughness: .95 })], iron = mat('#2a2d38', { roughness: .5, metalness: .4 }), stone = mat('#cdbb98', { roughness: .9 }), hw = .72;
@@ -249,7 +248,7 @@ function approach(W, x1, zc) {
 }
 function townHall(sc, street) {      // the front of a brick town hall: a stone doorway, both leaves open inward, a hall behind it
   const g = group('town hall'), c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); x.fillStyle = '#c9ab8c'; x.fillRect(0, 0, 512, 512);
-  for (let r = 0; r < 16; r++) for (let i = -1; i < 5; i++) { const k = Math.abs(Math.sin(r * 12.9 + i * 78.2)); x.fillStyle = `rgb(${140 + 26 * k | 0},${58 + 16 * k | 0},${42 + 12 * k | 0})`; x.fillRect(i * 112 + (r % 2) * 56 + 3, r * 32 + 3, 106, 26); }
+  for (let r = 0; r < 16; r++) for (let i = -1; i < 5; i++) { const k = Math.abs(Math.sin(r * 12.9 + i * 78.2)); x.fillStyle = `rgb(${136 + 26 * k | 0},${72 + 16 * k | 0},${58 + 12 * k | 0})`; x.fillRect(i * 112 + (r % 2) * 56 + 3, r * 32 + 3, 106, 26); }
   const brick = (w, h) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(w / 1.1, h / 1.1); return mat('#ffffff', { map: t, roughness: .95 }); };
   const stone = mat('#d9c9a8', { roughness: .9 }), wood = mat('#5a3420', { roughness: .6 }), dk = mat('#3c2114', { roughness: .7 }), brass = metal('#c9a24d', .35), glass = mat('#2d3b4a', { metalness: .2, roughness: .15 }), inn = mat('#7c6242', { roughness: .9 }), doors = [], H = 3.7, w = 1.16, hh = 2.16, th = .24, side = 3.2 - w / 2;
   for (const s of [-1, 1]) {
@@ -259,7 +258,7 @@ function townHall(sc, street) {      // the front of a brick town hall: a stone 
   }
   add(g, 'wall', box(th, H - hh, w), brick(w, H - hh), th / 2, hh + (H - hh) / 2, 0); add(g, 'door frame', box(th + .14, .16, w + .42), stone, th / 2 - .06, hh + .08); add(g, 'cornice', box(.18, .12, 6.4), stone, -.05, 3.02); add(g, 'cornice', box(.34, .16, 6.7), stone, th / 2 - .1, H + .06);
   { const s = new THREE.Shape(); s.moveTo(-.3, 0); s.lineTo(1.9, 1.15); s.lineTo(4.1, 0); s.closePath(); add(g, 'roof', new THREE.ExtrudeGeometry(s, { depth: 6.7, bevelEnabled: false }).translate(0, 0, -3.35), mat('#6b5d57', { roughness: .95 }), 0, H + .14);      // a slate roof, the sky over it
-    const t = new THREE.Shape(); t.moveTo(-.95, 0); t.lineTo(0, .95); t.lineTo(.95, 0); t.closePath(); add(g, 'gable', new THREE.ExtrudeGeometry(t, { depth: .3, bevelEnabled: false }).rotateY(-Math.PI / 2), stone, .12, H + .14); add(g, 'clock', cyl(.24, .24, .05).rotateZ(Math.PI / 2), mat('#f6f0dc'), -.2, H + .52); add(g, 'clock', box(.02, .17, .025), dk, -.235, H + .6); add(g, 'clock', box(.02, .025, .13), dk, -.235, H + .52, .055); }
+    const t = new THREE.Shape(); t.moveTo(-.95, 0); t.lineTo(0, .95); t.lineTo(.95, 0); t.closePath(); add(g, 'gable', new THREE.ExtrudeGeometry(t, { depth: .3, bevelEnabled: false }).rotateY(-Math.PI / 2), stone, .12, H + .14); add(g, 'clock', cyl(.24, .24, .05).rotateZ(Math.PI / 2), mat('#f6f0dc'), -.2, H + .52); for (const [q, l, w, r0] of [[-.96, .115, .034, -.02], [1.05, .185, .022, -.02], ...Array.from({ length: 12 }, (_, k) => [k * TAU / 12, .035, k % 3 ? .012 : .02, .18])]) add(g, 'clock', box(.02, l, w), dk, -.235, H + .52 + Math.cos(q) * (r0 + l / 2), Math.sin(q) * (r0 + l / 2)).rotation.x = q; }      // ten past ten
   for (const s of [-1, 1]) { const z = s * 1.02; add(g, 'lantern', box(.26, .035, .035), dk, -.13, 2.0, z); add(g, 'lantern', box(.13, .2, .13), new THREE.MeshStandardMaterial({ color: '#ffdf9e', emissive: '#ffb347', emissiveIntensity: 1.5 }), -.25, 1.86, z); add(g, 'lantern', new THREE.ConeGeometry(.12, .1, 4).rotateY(Math.PI / 4), dk, -.25, 2.01, z); add(g, 'lantern', box(.15, .02, .15), dk, -.25, 1.75, z); }
   add(g, 'sign', box(.05, .36, 1.5), stone, -.03, hh + .46); add(g, 'sign', new THREE.PlaneGeometry(1.42, .29).rotateY(-Math.PI / 2), sign(sc.sign || ['RATHAUS'], 1.42, .29, { size: .66 }), -.058, hh + .46);
   // the pavement before it, of the town hall's own: worn grey setts, whatever the ground of the place is
@@ -279,11 +278,11 @@ async function file(ctx, W, P, sc) {
   ctx.scene.add(new THREE.HemisphereLight('#fff3e0', '#e6b48c', 1.8));      // the front lies in the shade: light from the square, so the brick reads on a phone
   let S = [];
   return {
-    beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.34, .5, ss(seg(u, 1, 5))), z: lerp(.28, .1, ss(seg(u, 1, 5))) }), holds: () => 0,
+    beats: BEATS, centre: [1.45, 0], wide: 1.5, follow: u => ({ y: lerp(.12, .24, ss(seg(u, 1, 5))), z: lerp(.28, .1, ss(seg(u, 1, 5))) }), holds: () => 0,
     update(u, t) {
       const run = z0 + .33 + .5 * u, C = { ...style(P, { ...R6.stand(lead.G, pos.toArray(), yaw, t, { seed: 1 }), lean: -.02 }, t), hands: { L: HIP, R: HIP } }, goal = W.at(2.3, 1.3 + .1 * Math.sin(TAU * 2 * run / GAP), .02);      // the arm shows the door and beats the step
       const Q = A.over(C, { hands: A.point(goal, { side: arm, k: ss(seg(u, .1, .6)) }).hands }); Q.lookAt = u > 4.7 ? null : W.at(1.42, 1.35, lerp(.95, .4, ss(seg(u, 2.4, 3.4)))); lead.draw(talk(Q, E(u)), { t });
-      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .01, crouch: .985, amp: .7 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look); Z.hands.L = SLING;      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
+      S = men.map((p, i) => { const Z = { ...R6.walk(p.G, path, run - i * NEXT, { stride: GAP, lean: .01, crouch: .985, amp: .7 }), E: R6.expr(['deadpan', 'calm', 'worry', 'deadpan'][i % 4]) }; const phi = clamp((run - i * NEXT - l1) / la), look = ss(seg(phi, .5, .58)); if (phi > 0 && phi < 1) Z.lookAt = lead.J.Hc.clone().lerp(W.at(X + 3, 1.4, zc), look); Z.hands = { L: { a: [.07 - .16 * Math.cos(TAU * (run - i * NEXT) / GAP), .17, -1.03] }, R: { a: [.07 + .16 * Math.cos(TAU * (run - i * NEXT) / GAP), .17, -1.03] } };      // round the turn he looks at the captain, then quickly in: a head half turned away is drawn half hair, half face
         p.draw(Z, { t }); return Z; });
     },
     subjects: () => [sub(lead, pos, true), ...men.map((p, i) => sub(p, S[i].pos, false))], contacts: () => [], focus: () => lead.J.Hc.clone().lerp(W.at(1.5, 1.2, .35), .35), staging: () => ({}),
