@@ -10240,9 +10240,9 @@
    ],
    "replaces": [],
    "target_m": [
-    0.36,
-    0.158,
-    0.23
+    0.333,
+    0.162,
+    0.229
    ],
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",

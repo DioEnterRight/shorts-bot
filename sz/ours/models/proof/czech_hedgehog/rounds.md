@@ -22,3 +22,6 @@ Below the pack as last seen (r1): flat painted-looking rust, no rivet or weld de
 
 ## r2
 - defects: the first view cuts two feet off, the side in the shade is black; else good: rolled angles, bolts, welds, rust with depth.
+
+## r3
+- defects: none that stops it.

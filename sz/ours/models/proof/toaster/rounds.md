@@ -28,3 +28,6 @@ A rounded chrome loaf on a black foot, two black end caps, a round lever knob; t
 
 ## r3
 - defects: the pressed lines dip into the shell and look wavy (moved out by .6 mm); else good: bright chrome, brown crusts, crumbs in the tray.
+
+## r4
+- defects: none that stops it.

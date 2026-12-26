@@ -1,0 +1,40 @@
+{
+ "size": [
+  1.5928,
+  1.2786,
+  1.5929
+ ],
+ "min": [
+  -0.8129,
+  -0.0033,
+  -0.78
+ ],
+ "max": [
+  0.78,
+  1.2753,
+  0.8129
+ ],
+ "triangles": 70644,
+ "meshes": 14,
+ "names": [
+  "angle iron 1",
+  "angle iron 2",
+  "angle iron 3",
+  "czech hedgehog bolt",
+  "foot plate 1",
+  "foot plate 2",
+  "foot plate 3",
+  "foot plate 4",
+  "foot plate 5",
+  "foot plate 6",
+  "gusset 1",
+  "gusset 2",
+  "gusset 3",
+  "weld"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

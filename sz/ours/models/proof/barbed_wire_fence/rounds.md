@@ -27,3 +27,6 @@ Still below the pack: the timber grain is smeared into long blurred streaks with
 
 ## r3
 - defects: the whole fence stands on its buried foot, 20 cm too high, with the earth collar in the air like a hat; the iron straps are thick as boards; the top barb only at 2.95 m; the length and depth targets were the old build's.
+
+## r4
+- defects: none that stops it: on the ground, thin strap and bolt, the top barb at 3.05 m; seen from far the lower strands are thin.

@@ -16,3 +16,6 @@ After it: cause of the black oak found by reading kit/mat.js woodTex: gap: 0 div
 
 ## r2
 - defects: two of three views cut the bench off; the paint is worn to one even pale line on every edge.
+
+## r3
+- defects: none that stops it; the pale line along worn edges is still very even.

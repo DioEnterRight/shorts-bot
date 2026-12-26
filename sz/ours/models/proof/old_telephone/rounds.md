@@ -17,3 +17,6 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 - shadow mapping, contact shadows, depth of field: the stage.
 
 ## Rounds
+
+## r1
+- defects: the handset's cord starts inside the handset and runs through the cover's back; the base plate looks like striped wood; the first and third view cut the handset off; width and depth targets were my own guess without the cord.
