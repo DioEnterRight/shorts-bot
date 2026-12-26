@@ -1,0 +1,26 @@
+name: Full tests
+on:
+  push:
+    branches: ["wip/full-test"]
+permissions:
+  contents: read
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1
+      - run: pip install -q -r requirements.txt pytest==9.2.0 pyflakes==4.1.0
+      - run: python -m pyflakes pipeline tools tests
+        if: matrix.n == 0
+      - run: python -m pytest -q -m "not slow" $(ls tests/test_*.py | awk 'NR%3==${{ matrix.n }}')

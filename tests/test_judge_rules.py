@@ -20,11 +20,19 @@ def finding(**k):   # HAND-WRITTEN
 
 
 # ───────────── 1 no words promote anything; a hand finding always blocks ─────────────
-@pytest.mark.parametrize("about", [a for a in jr.ABOUT if a != "hand"])
+@pytest.mark.parametrize("about", [a for a in jr.ABOUT if a not in ("hand", "variety")])
 def test_words_promote_nothing(about):
     note = finding(about=about, severity="note", what="the hanging lamp fills the gap; it holds the frame and its handle floats", fix="grip the clip")
     assert jr.sort_finding(note, PK) == "note" and jr.read({"findings": [note]}, PK)["fixes"] == []
     assert jr.sort_finding(finding(about=about), PK) == "block"
+
+
+def test_the_form_of_a_film_is_advice():
+    """Owner, 26 December 2026: nothing compulsory, only real faults block."""
+    assert jr.read({"findings": [finding(about="variety")]}, PK)["fixes"] == [] and jr.sort_finding(finding(about="variety"), PK, asked=True) == "note"
+    assert jr.sort_finding(finding(about="variety"), PK) == "again"                                                 # called blocking: asked once which real fault it is
+    f = jr.complete({"findings": [finding(about="variety")]}, PK, lambda p, files: '{"1": {"about": "story"}}')
+    assert jr.read(f, PK)["fixes"]
 
 
 @pytest.mark.parametrize("severity", ["blocking", "note", "ok", "", None, "minor"])
@@ -199,7 +207,7 @@ def test_variety_never_loosens_quality():
     yes = {"o1": "yes", "o2": "yes"}
     assert jr.settle({"verdict": "pass", "variety": yes}, pk)["verdict"] == "pass"                                   # HAND-WRITTEN
     off = jr.settle({"verdict": "pass", "variety": {"o1": "yes", "o2": "no"}}, pk)
-    assert off["verdict"] == "fix" and off["fixes"][0]["about"] == "variety"
+    assert off["verdict"] == "pass"                                                                                  # an option that did not come through is advice (owner, 26 Dec)
     dull = jr.settle({"verdict": "pass", "variety": {"o1": "no", "o2": "yes"}}, pk)
     assert dull["verdict"] == "fix" and dull["fixes"][0]["about"] == "story"                                         # the option is there, the film is not good
     bad = [finding(), finding(about="hand")]

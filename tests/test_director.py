@@ -712,3 +712,9 @@ def test_an_outage_is_not_a_verdict_that_sticks():
     real = {"verdict": "fix", "judge": "claude", "fixes": [{"kind": "judge:blocking", "what": "a gap", "where": "1 s", "fix": "close it"}]}
     director.stable(dict(real), "k", store)
     assert director.stable({"verdict": "pass", "judge": "claude", "fixes": []}, "k", store)["verdict"] == "fix"   # a real finding still sticks
+
+
+def test_a_year_in_words_is_a_gap_and_no_crash(tmp_path):
+    need = {"kind": "train", "power": "electric", "year": "before 2017 (no source gives it)", "region": "India"}
+    assert any("year is no single number" in g for g in director.need_gaps(need)) and not director.need_gaps(dict(need, year="2017"))
+    assert director.match(need, {"loco": {"kind": "train", "power": "electric", "era": [1990, 2020], "region": "India"}}, log=tmp_path / "m.jsonl")["hit"] is None

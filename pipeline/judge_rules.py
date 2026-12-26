@@ -44,7 +44,7 @@ Every finding has these fields:
   held something. Not hand: an arm that hangs idle, a hand's colour or size, a hanging lamp, a model's handle.
   gap = you can see through something solid, a face is missing, or one solid thing is stuck in another. Not gap: empty space in the frame.
   model = a thing or person looks wrong (type, era, region, size, shape). story = the picture does not show the sentence, or the order is wrong.
-  light = light, colour, haze. camera = framing, cropping, cuts, movement. variety = the film's chosen option is not there.
+  light = light, colour, haze. camera = framing, cropping, cuts, movement. variety = the film's chosen option is not there: advice, it never blocks.
 - severity: blocking = a viewer would notice it as a mistake. note = your taste, or polish nobody would miss. ok = you looked and it is right.
   A hand finding always blocks, so write one only for a hand that is wrong. A good hand is the word ok in "hands", nothing more.
 - file: the name of the picture you see it in (script step: lines.json).  where: the time and the place in the picture (script step: the line id).
@@ -230,6 +230,10 @@ def sort_finding(f, packet: dict | None = None, asked: bool = False) -> str:
     about, sev = _word(f.get("about")), _word(f.get("severity"))
     if about == "hand":
         return "block"                       # always, whatever severity, whatever is missing (the owner's hands rule; SZ07)
+    if about == "variety":
+        if sev not in ("note", "ok") and not asked:
+            return "again"                          # called blocking: is it a real fault under a wrong name? asked once
+        return "ok" if sev == "ok" else "note"      # the form a plan proposed is advice, whatever severity (owner, 26 December 2026: nothing compulsory)
     if sev in ("note", "ok"):
         return sev if about in ABOUT else "again"      # unlabelled: it may be a hand called a note
     short = lacks(f, packet or {})
@@ -267,7 +271,7 @@ REPAIR = ("You judged a film and some of your findings miss a field. Do not judg
           "finding itself says.\n- about: hand | gap | model | story | light | camera | sound | variety | other. hand = how a hand holds, carries, touches, takes or lets go "
           "of a thing, a thing that should be held and is not, or a hand hovering as if it held something; not hand: an idle arm, a hand's colour or size, a hanging lamp, a "
           "model's handle. gap = you can see through something solid, a face is missing, or one solid thing is stuck in another.\n- file: one of FILES.  where: time and place in the "
-          "picture.  viewer: what a viewer would think is wrong.\nA field you cannot fill from the finding: leave it out.\n")
+          "picture.  A finding that says variety and blocking: which real fault does the viewer see (one of the other words)? Is there none, only another form than planned, answer variety.  viewer: what a viewer would think is wrong.\nA field you cannot fill from the finding: leave it out.\n")
 
 
 def repair_prompt(answer: dict, packet: dict) -> str | None:
@@ -275,7 +279,7 @@ def repair_prompt(answer: dict, packet: dict) -> str | None:
     rows = []
     for i, f in enumerate(_items(answer), 1):
         if isinstance(f, dict) and sort_finding(f, packet) == "again":
-            need = ["about"] if _word(f.get("severity")) in ("note", "ok") else lacks(f, packet)
+            need = ["about"] if _word(f.get("severity")) in ("note", "ok") or _word(f.get("about")) == "variety" else lacks(f, packet)
             rows.append({"n": i, "fill": need, **{k: f[k] for k in ("severity", "about", "file", "time", "where", "what", "viewer", "fix") if f.get(k)}})
     if not rows:
         return None
@@ -302,7 +306,7 @@ def complete(answer: dict, packet: dict, call) -> dict:
             continue
         for k in ("about", "file", "where", "viewer"):
             old = f.get(k) or (f.get("time") if k == "where" else None)
-            bad = not old or (k == "about" and _word(old) not in ABOUT) or (k == "file" and not _known(old, packet))
+            bad = not old or (k == "about" and (_word(old) not in ABOUT or (_word(old) == "variety" and _word(g.get(k)) in ABOUT))) or (k == "file" and not _known(old, packet))
             if bad and str(g.get(k) or "").strip():
                 f[k] = g[k]
     return {**answer, "findings": items, "fixes": []}
@@ -343,9 +347,11 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
         a = _word(said.get(f"o{i}"))
         if a == "no":
             story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
+            if not story:      # an option of the plan that did not come through: advice (the answer stays in the record), never a block
+                continue
             fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
-        elif a != "yes":
+        elif a != "yes" and (i == 1 or not q.startswith("Would a viewer notice this")):
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
     for e in packet.get("earlier") or []:

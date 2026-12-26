@@ -38,7 +38,7 @@ class Judge:
 def test_every_second_is_read_and_a_fault_stays_until_it_is_called_gone(film, tmp_path):
     j = Judge([HEAD])
     w = fj.look(film, "rough", tmp_path, None, j)
-    spans = [tuple(map(float, re.search(r"second ([\d.]+) to ([\d.]+)", p).groups())) for k, p in j.asked if k == "part"]
+    spans = sorted(tuple(map(float, re.search(r"second ([\d.]+) to ([\d.]+)", p).groups())) for k, p in j.asked if k == "part")
     assert spans == [(0, 3), (3, 6)] and sum(k == "whole" for k, _ in j.asked) == 1 and w["ideas"] == ["closer"]
     f = fj.open_ones(w)[0]
     assert (f["id"], f["found"]) == ("F1", "rough") and (tmp_path / f["before"]).exists() and len(f["frames"]) == 4 and "F1" in (tmp_path / "WEAK_LIST.md").read_text(encoding="utf-8")
@@ -61,7 +61,7 @@ def test_only_a_clear_no_takes_a_named_fault_off(film, tmp_path):
     assert fj.open_ones(fj.look(film, "rough", tmp_path / "a", None, Judge([HEAD], check="no"))) == []
     assert len(fj.open_ones(fj.look(film, "rough", tmp_path / "b", None, Judge([HEAD], check="unsure")))) == 1
     assert "face shows" in str(fj.load(tmp_path / "a")["stages"][0]["dropped"])
-    w = fj.look(film, "rough", tmp_path / "c", None, Judge([HEAD], noticed="frame"))      # only in a stopped picture: listed, never a block
+    w = fj.look(film, "rough", tmp_path / "c", None, Judge([dict(HEAD, kind="light")], noticed="frame"))      # only in a stopped picture: listed, never a block
     assert fj.show(w) == 0 and w["faults"][0]["status"] == "small" and "(small)" in (tmp_path / "c" / "WEAK_LIST.md").read_text(encoding="utf-8")
 
 
@@ -104,3 +104,56 @@ def test_the_director_hears_it_in_its_own_words(film, tmp_path):
     assert fj.for_director(tmp_path / "ep", "rough", tmp_path / "qc", asker=None)["fixes"] == r["fixes"]      # read once: not asked again
     m = fj.for_director(tmp_path / "ep", "mid", tmp_path / "qc", asker=Judge())
     assert m["fixes"] == [] and one_draw.key(m["gone"][0]) == one_draw.key(r["fixes"][0])
+
+
+def test_a_ring_over_a_word_is_measured_and_then_heard(tmp_path):
+    import json
+    import wave
+
+    import numpy as np
+
+    rate, t = 16000, np.arange(3 * 16000) / 16000
+    noise = np.random.default_rng(1).standard_normal((2, len(t)))
+    speech = noise[0] * 1500 * ((t % 1) < .8)
+    ring = noise[1] * 2500 * ((t > 1) & (t < 2))
+    (tmp_path / "audio" / "stems").mkdir(parents=True)
+    for n, a in (("voice", speech), ("sfx", ring)):
+        with wave.open(str(tmp_path / "audio" / "stems" / f"{n}.wav"), "wb") as w:
+            w.setparams((1, 2, rate, 0, "NONE", ""))
+            w.writeframes(a.astype(np.int16).tobytes())
+    words = [{"w": x, "t0": i, "t1": i + .8, "line": f"l{i + 1}"} for i, x in enumerate(("my", "tray", "again"))]
+    (tmp_path / "timeline.json").write_text(json.dumps({"words": words}), encoding="utf-8")
+    (tmp_path / "lines.json").write_text(json.dumps({"lang": "en", "lines": []}), encoding="utf-8")
+    asked = []
+    got = fj.drowned(tmp_path, lambda lang, files: asked.append((lang, len(files))) or ["my tray", "my tea"])
+    assert asked == [("en", 2)] and [f["who"] for f in got] == ["the words tray"] and "my tea" in got[0]["what"]
+    assert fj.drowned(tmp_path, lambda *a: ["My tray!", "my tray"]) == []      # loud, but the word is heard: no fault
+    assert len(fj.drowned(tmp_path, lambda *a: None)) == 1                      # nobody can listen: the measure alone speaks
+
+
+def test_a_wrong_head_for_a_tenth_of_a_second_is_never_small(film, tmp_path):
+    flash = dict(HEAD, **{"from": 2.1, "to": 2.12})
+    for f, status in ((HEAD, "open"), (flash, "small"), (dict(HEAD, kind="light"), "small")):
+        w = fj.look(film, "rough", tmp_path / f"{f['kind']}{f['to']}", None, Judge([f], noticed="frame"))
+        assert w["faults"][0]["status"] == status, f
+
+
+def test_the_free_reader_gets_one_picture_and_closed_questions(film, tmp_path, monkeypatch):
+    import json
+
+    from pipeline import director
+
+    asked = []
+
+    def free(prompt, files):
+        asked.append((prompt, files))
+        if "Somebody named" in prompt:
+            return '{"says": "real", "noticed": "careful", "what": "yes"}'
+        no = {str(n): {"answer": "no"} for n in range(1, len(fj.CLOSED) + 1)}
+        return json.dumps({**no, "1": {"answer": "yes", "from": 1.0, "to": 1.3, "who": "man", "where": "left", "what": "two faces"}} if len(asked) == 1 else no)
+    monkeypatch.setattr(fj, "ask_claude", lambda p, f: 1 / 0)
+    monkeypatch.setattr(director, "ask_free", free)
+    monkeypatch.setattr(fj, "LANES", 1)
+    w = fj.look(film, "rough", tmp_path)
+    assert [f["kind"] for f in fj.open_ones(w)] == ["see-through"] and w["stages"][0]["read_by"] == "free"
+    assert all(len(f) == 1 and len(p) < 2500 for p, f in asked)

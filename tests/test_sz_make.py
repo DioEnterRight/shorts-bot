@@ -7,7 +7,7 @@ import pytest
 from pipeline import director, sz_make
 
 STORY = {"slug": "tin-key", "lang": "en", "niche": "heist", "mood": ["funny"], "topic": "a tin key", "facts": ["a key was made of tin", "it opened one door"], "sources": [{"name": "a"}, {"name": "b"}]}
-SCRIPT = json.dumps({"lines": [{"id": "l1", "text": "A tin key opened one door.", "shows": ["key"]}], "models": []})
+SCRIPT = json.dumps({"lines": [{"id": "l1", "text": "A tin key opened one door.", "shows": ["key"]}], "models": [], "design": ["l1: the key lies on the table by the lamp, an old hand takes it"]})
 
 
 class Studio:
@@ -21,7 +21,8 @@ class Studio:
         monkeypatch.setattr(director, "film_sha", lambda ep: (ep / "film.js").read_text() if (ep / "film.js").exists() else "none")
         monkeypatch.setattr(sz_make.look, "plan_episode", lambda ep, *a, **k: self.diary.append("look plan"))
         self.ep = tmp_path / "ws" / "episodes" / "tin-key"
-        self.do = {k: (lambda ep, k=k: self.diary.append(k)) for k in ("voice", "workspace", "style_target", "hook", "hook_sound", "thumb")} | {"film": self.film}
+        self.heard, self.design = 0, ""
+        self.do = {k: (lambda ep, k=k: self.diary.append(k)) for k in ("voice", "workspace", "style_target", "hook", "hook_sound", "thumb")} | {"film": self.film, "listen": self.listen}
 
     def say(self, step):
         row = self.left.get(step) or ["pass"]
@@ -40,11 +41,11 @@ class Studio:
             (director.qc_dir(ep) / "mid_repaired.json").write_text(json.dumps({"film": director.film_sha(ep)}), encoding="utf-8")
         return {"verdict": v, "judge": "claude", "fixes": [] if v == "pass" else [{"what": "still there"}]}
 
-    def run(self, ep, step, maker=None, worker=None, primary=None):      # director.run_step's rounds, without its rules and judges
+    def run(self, ep, step, maker=None, worker=None, primary=None, words=False):      # director.run_step's rounds, without its rules and judges
         for _ in range(director.MAX_ROUNDS + 1):
-            v = self.say(step)
-            self.diary.append(f"{step}:{v}:{worker}")
-            self.record(step, v, worker)
+            v = self.say("words" if words else step)
+            self.diary.append(f"{'words' if words else step}:{v}:{worker}")
+            self.record("words" if words else step, v, worker)
             if v == "machine":
                 v = "fix"
             elif v != "fix" or step in director.DRAWN:
@@ -53,6 +54,9 @@ class Studio:
         else:
             v = "reject"
         return {"verdict": v, "fixes": [] if v == "pass" else [{"what": f"{step} is wrong"}]}
+
+    def listen(self, ep):
+        self.heard, self.design = self.heard + 1, self.design or (ep / "design.md").read_text(encoding="utf-8")
 
     def film(self, ep):
         v = self.finals.pop(0) if len(self.finals) > 1 else self.finals[0]
@@ -75,7 +79,8 @@ def test_every_step_is_made_and_judged_in_order(tmp_path, monkeypatch):
     s = Studio(tmp_path, monkeypatch)
     out = s.make()
     assert out["stopped_at"] is None and out["may_post"] and out["passed"] == list(director.ORDER)
-    assert s.diary == ["voice", "script:pass:claude", "look plan", "workspace", "draw look", "style_target", "look:pass:claude", "draw rough", "rough:pass:claude",
+    assert s.heard >= 1 and "an old hand takes it" in s.design and "design" not in json.loads((s.ep / "lines.json").read_text(encoding="utf-8"))      # the maker's own design, no stub
+    assert s.diary == ["words:pass:claude", "voice", "script:pass:claude", "look plan", "workspace", "draw look", "style_target", "look:pass:claude", "draw rough", "rough:pass:claude",
                        "draw mid", "rules:pass", "hook", "mid:pass:claude", "draw final", "thumb", "film:pass"]
     assert (director.qc_dir(s.ep) / "director_start.json").exists()          # the mistakes were read before the first word
     j = json.loads((s.ep / "lines.json").read_text(encoding="utf-8"))
@@ -86,6 +91,13 @@ def test_named_fixes_go_back_to_the_maker(tmp_path, monkeypatch):
     s = Studio(tmp_path, monkeypatch, {"script": ["fix", "pass"], "rough": ["machine", "pass"]})
     assert s.make()["may_post"]
     assert s.diary.count("voice") == 2 and "draw rough again" in s.diary      # a changed script is read again; the machine rules draw no film
+
+
+def test_no_voice_line_before_the_words_have_passed(tmp_path, monkeypatch):
+    s = Studio(tmp_path, monkeypatch, {"words": ["fix", "fix", "pass"]})
+    assert s.make()["may_post"] and s.diary[:5] == ["words:fix:claude", "words:fix:claude", "words:pass:claude", "voice", "script:pass:claude"]
+    s = Studio(tmp_path / "b", monkeypatch, {"words": ["fix"]})
+    assert s.make()["stopped_at"] == "script" and "voice" not in s.diary
 
 
 def test_one_rough_one_mid_one_final(tmp_path, monkeypatch):

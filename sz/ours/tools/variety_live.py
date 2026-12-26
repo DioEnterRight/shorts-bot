@@ -65,7 +65,7 @@ def findings(s: dict, plan: dict, ep: Path, R) -> list[str]:
         (ep / "timeline.json").write_text(json.dumps(look_film.timeline([(x["id"], x["text"]) for x in s["lines"]]), ensure_ascii=False), encoding="utf-8")
         if lang == "en":            # the estimated timeline has English pace and no Roman words: the Hindi voice rules need the real voice
             R.RUN["voice"](ep, rep)
-    out += [f"{r['rule']}: {r['detail']}" for r in rep.rows if not r["ok"]]
+    out += [f"{r['rule']}: {r['detail']}" for r in rep.rows if not r["ok"] and r["rule"] != "design.md"]      # this test writes words only
     return out + [f"{f['what']}: {f['fix']}" for f in (variety.evidence(ep, "script", "free") or {}).get("fixes", [])]
 
 
