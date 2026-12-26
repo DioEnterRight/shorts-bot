@@ -1,10 +1,10 @@
-// props/log_raft.js (Cons & Coins, on the Segment Zero engine): a three-log raft KATTUMARAM of the Tamil Nadu coast (chinnamaram): squared, curved logs, two coir lashings, an upturned stem piece, a paddling oar.
-// Shapes: sz/ours/blender/log_raft.py. Facts: sz/ours/models/proof/log_raft/rounds.md. Takes the place of made/raft_logs.
+// props/kattumaram.js (Cons & Coins, on the Segment Zero engine): a three-log raft KATTUMARAM of the Tamil Nadu coast (chinnamaram): squared, curved logs, two coir lashings, an upturned stem piece, a paddling oar.
+// Shapes: sz/ours/blender/kattumaram.py. Facts: sz/ours/models/proof/kattumaram/rounds.md.
 // Units: metres, y = 0 the ground under the belly, +Z = the bow. .90 x .60 x 6.10. Waterline at y = .12.
 //   const K = await build(ctx, { parent, scale = 1 }) → { group, set, opens, dims, grips, anchors, walk }
 //   K.set({ loose: 0|1 (lashings cast off, the port log laid apart), paddle: true|false, water: 0..1 (a patch of sea; the value is the time of its ripples + 1) })
 import * as THREE from 'three';
-import * as MESH from './log_raft_mesh.js';
+import * as MESH from './kattumaram_mesh.js';
 import { kit, own, painted, used, thing } from './hand_kit.js';
 
 // adzed softwood that has been in the sea for years: pale grey-brown, long grain, dark checks, salt
@@ -29,7 +29,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   let box = null, sea = null, node_ = null;
   const water = v => { if (sea) { box.remove(sea); sea.geometry.dispose(); sea = null; } if (!(v > 0)) return; const bump = ripples(); bump.offset.set(v * .07, v * .11);
     sea = new THREE.Mesh(new THREE.PlaneGeometry(13, 19), new THREE.MeshPhysicalMaterial({ alphaMap: soft(), color: '#2e5c5a', roughness: .16, metalness: 0, clearcoat: .6, clearcoatRoughness: .2, transparent: true, opacity: .95, bumpMap: bump, bumpScale: 5, envMapIntensity: .9, depthWrite: false })); sea.rotation.x = -Math.PI / 2; sea.position.y = .118; sea.name = 'sea'; sea.receiveShadow = true; sea.renderOrder = 2; box.add(sea); };
-  const K = thing('log raft', { MESH, mats, parent, scale, state: { loose: 0, paddle: true, water: 0 }, plain: 'logs and rope: no rooms', moves: [],
+  const K = thing('kattumaram', { MESH, mats, parent, scale, state: { loose: 0, paddle: true, water: 0 }, plain: 'logs and rope: no rooms', moves: [],
     after: (st, node, home) => { if (!box) return; const off = st.loose ? 1 : 0; node_ = node;
       node['port log'].position.set(home['port log'].x - .46 * off, home['port log'].y - .045 * off, home['port log'].z);
       for (const n of ['aft lashing', 'forward lashing']) node[n].visible = !off; node['cast off rope'].visible = !!off; node.paddle.visible = !!st.paddle; water(st.water); },
@@ -44,5 +44,5 @@ export async function demo(ctx) {
   const rest = { loose: 0, paddle: true, water: 0 };
   return stage(ctx, K, { kind: 'yard', views: [
     { pos: [-5.7, 3.9, 8.1], look: [0, .10, .1], fov: 45, set: rest }, { pos: [-3.3, 2.5, -7.2], look: [0, .10, -1.3], fov: 45, set: rest },
-    { pos: [-4.6, 3.8, 3.0], look: [-.25, .10, -.4], fov: 46, set: { ...rest, loose: 1 } }, { pos: [4.6, 3.2, 8.2], look: [0, .12, .2], fov: 44, set: { ...rest, water: 1 } }] });
+    { pos: [-4.6, 3.8, 3.0], look: [-.25, .10, -.4], fov: 46, set: { ...rest, loose: 1 } }, { pos: [5.4, 3.0, 6.6], look: [0, .12, .2], fov: 45, set: rest }] });
 }

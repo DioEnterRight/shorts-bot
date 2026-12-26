@@ -10969,7 +10969,7 @@
     "set": "street",
     "at": [
      8,
-     0,
+     0.12,
      8
     ],
     "yaw": 0,
@@ -11502,6 +11502,142 @@
       [
        "coffee_pot",
        "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "earth_mound",
+   "what": "Spoil heap of one hand-dug grave: loose loam at its angle of repose with clods, stones, cut turves and grass at the foot; joins any ground (ours, real size)",
+   "module": "sz/ours/lib/en/props/earth_mound.js",
+   "episode_path": "props/earth_mound.js",
+   "demo": "m=props/earth_mound",
+   "tags": {
+    "kind": "earth mound",
+    "power": "none",
+    "era": [
+     1500,
+     2026
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "spoil heap of dug loam beside a grave",
+   "copy_for": "sz/ours/lib/en/props/earth_mound.js",
+   "needs": [
+    "sz/ours/lib/en/props/earth_mound_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/mound_dirt"
+   ],
+   "target_m": [
+    4.2,
+    0.95,
+    2.7
+   ],
+   "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/earth_mound/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Ground thing: up to 150,000 triangles.",
+   "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stone_crypt",
+   "what": "Small stone cemetery receiving vault of about 1879: rock-faced sandstone, stepped gables, slate roof, iron door that swings, steps, a chamber with coffin shelves and a lantern (ours, real size)",
+   "module": "sz/ours/lib/en/props/stone_crypt.js",
+   "episode_path": "props/stone_crypt.js",
+   "demo": "m=props/stone_crypt",
+   "tags": {
+    "kind": "crypt",
+    "power": "none",
+    "era": [
+     1850,
+     2026
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "19th century stone cemetery receiving vault, Ohio pattern",
+   "copy_for": "sz/ours/lib/en/props/stone_crypt.js",
+   "needs": [
+    "sz/ours/lib/en/props/stone_crypt_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "graveyard/crypt"
+   ],
+   "target_m": [
+    4.88,
+    5.55,
+    6.7
+   ],
+   "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/stone_crypt/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
       ]
      ],
      "ours": [
