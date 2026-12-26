@@ -2,7 +2,7 @@
  "who": "auto_driver",
  "prop": "br_handlamp",
  "prop_module": "sz/ours/props/br_handlamp.js",
- "prop_sha": "47dabe4228875ae2",
+ "prop_sha": "1f443f825373f1fa",
  "stagecheck_pass": true,
  "stagecheck": [
   "STAGECHECK: pass (no findings)"

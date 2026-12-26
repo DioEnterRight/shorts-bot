@@ -1,12 +1,12 @@
 {
  "id": "carrom_board",
- "module_sha": "14f2c37ef3beb273",
+ "module_sha": "3129927935a087ee",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "14f2c37ef3beb273",
+  "film_sha": "3129927935a087ee",
   "sight": "8786",
   "verdict": "pass",
   "pass": true,

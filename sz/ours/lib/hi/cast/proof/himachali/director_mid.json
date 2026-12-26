@@ -2,7 +2,7 @@
  "id": "himachali",
  "stage": "mid",
  "round": 1,
- "sha": "5bb6e0ddd390aeee",
+ "sha": "1b04dd17abdc0c84",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

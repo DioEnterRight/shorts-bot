@@ -1,12 +1,12 @@
 {
  "id": "ward_table",
- "module_sha": "30f7639600bf8d76",
+ "module_sha": "115b64379a213634",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "30f7639600bf8d76",
+  "film_sha": "115b64379a213634",
   "sight": "6123",
   "verdict": "pass",
   "pass": true,

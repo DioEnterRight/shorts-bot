@@ -1,12 +1,12 @@
 {
  "id": "class40",
- "module_sha": "ee7930ff779029db",
- "hands_sha": "528162dcefcef574",
+ "module_sha": "4a63023059e58fff",
+ "hands_sha": "d8a881a4a1df7c35",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ee7930ff779029db+528162dcefcef574",
+  "film_sha": "4a63023059e58fff+d8a881a4a1df7c35",
   "sight": "7025",
   "verdict": "pass",
   "pass": true,

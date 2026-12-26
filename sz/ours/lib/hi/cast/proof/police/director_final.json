@@ -2,7 +2,7 @@
  "id": "police",
  "stage": "final",
  "round": 4,
- "sha": "0a337a15003936db",
+ "sha": "7fb6c679b481cde0",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
