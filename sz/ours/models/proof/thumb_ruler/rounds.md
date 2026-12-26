@@ -36,3 +36,6 @@ The judge refused it: the brass flashed white where the walk passed behind the r
 
 ## r5
 - defects: seen at full size: none that stops it; 42 mm wide and 3.2 mm thick now, as the museum's; the wood is a little yellow in the low sun.
+
+## r6
+- defects: a mitten is three times as large as the slide: in three hand films it hid what it held. The hand place is now the end of the rule, where a person holds it; slide and scale stay in sight. Shape and surfaces as in r5.

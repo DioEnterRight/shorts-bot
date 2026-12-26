@@ -7,3 +7,7 @@
 - Real sizes: jewellery counters 90 to 106 cm high, 50 to 60 cm deep, 100 to 120 cm a unit (displaycentre.co.uk, hktdc, slimlinewarehouse, tjdc; search summaries). Ours: 95 cm high, 56 cm deep, 280 cm long in four parts. A small Bombay shop of the 1980s: no size found.
 - [A]: the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, fan, lamps, all travels, colours. The name on the sign is invented; it is not the shop of the story.
 - Moves: front door, four trays, six showcase doors, six drawers, safe door and its wheel, stool seats, balance, fan.
+
+## r1
+- defects: the glass is milky and washes the velvet pale; the back wall is bare; the busts are cut in flats and their necklaces thin; the floor's edge flickers through the foot of the window wall; the ceiling is stained brown. Good: front, sign, counter, trays, stools, safe, floor.
+- added after it: rate board (figures about those of 1987 [A]), the founder's picture with a marigold garland, a shelf with a brass lamp, bead chokers and drops.

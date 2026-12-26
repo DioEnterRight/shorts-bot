@@ -69,15 +69,15 @@ for s in (1, -1):
     S.lathe([(.0056, -.0012), (.0086, -.0010), (.0080, .0012), (.0056, .0016), (.0056, -.0012)], (s * .0230, .1096, ZC), CV, "chrome", "Y", 28)
 
 # ── the handset, across the cradle ──
-HS = S.node("handset", (0, .1360, ZC))      # not a part of the cover: it lies on it, and stays in the hand when the cover tips
+HS = S.node("handset", (0, .1220, ZC))      # not a part of the cover: it lies on it, and stays in the hand when the cover tips
 with S.part(name="handset", longest=.012):
     n = 22
-    pts = [(-.0900 + .180 * i / n, .1365 + .0150 * math.sin(math.pi * i / n), ZC) for i in range(n + 1)]
+    pts = [(-.0900 + .180 * i / n, .1225 + .0150 * math.sin(math.pi * i / n), ZC) for i in range(n + 1)]
     P.sweep(pts, [.0135 - .0028 * math.sin(math.pi * i / n) for i in range(n + 1)], HS, "bakelite", 24)
 for s, nm in ((1, "mouth"), (-1, "ear")):
     r = [("Z", s * 14)]
     k = 1.06 if s > 0 else 1
-    at = (s * .0960, .1350, ZC)
+    at = (s * .0960, .1210, ZC)
     with S.part(longest=.012):
         S.lathe([(.0268 * k * math.sin(q * RAD), -.0060 + .0275 * math.cos(q * RAD)) for q in range(0, 91, 6)] + [(.0272 * k, -.0095), (0, -.0095)], at, HS, "bakelite", "Y", 48, rot=r)
     P.shell([[(at[0] + (q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.cos(math.pi * i / 36)) * math.cos(s * 14 * RAD) - y * math.sin(s * 14 * RAD), at[1] + (q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.cos(math.pi * i / 36)) * math.sin(s * 14 * RAD) + y * math.cos(s * 14 * RAD), at[2] + q * k * (1 - (.018 if i % 2 and -.0195 < y < -.0120 else 0)) * math.sin(math.pi * i / 36)) for i in range(72)]
@@ -88,7 +88,7 @@ for s, nm in ((1, "mouth"), (-1, "ear")):
             a = 2 * math.pi * i / m
             x, z, y = rr * math.cos(a), rr * math.sin(a), -.0190 - .0016 * max(0, (rr - .008) / .01)
             S.lathe([(0, .0006), (.0011, .0006), (.0011, -.0006), (0, -.0006)], (at[0] + x * c - y * sn, at[1] + x * sn + y * c, at[2] + z), HS, "slot", "Y", 10, rot=r)
-S.lathe([(0, 0), (.0046, 0), (.0052, .0030), (.0040, .0110), (.0030, .0120), (0, .0120)], (.1130, .1310, ZC), HS, "bakelite", "X", 18, rot=[("Z", -20)])      # where the cord goes in
+S.lathe([(0, 0), (.0046, 0), (.0052, .0030), (.0040, .0110), (.0030, .0120), (0, .0120)], (.1130, .1170, ZC), HS, "bakelite", "X", 18, rot=[("Z", -20)])      # where the cord goes in
 
 # ── the base and the works under the cover ──
 with S.part(longest=.02):

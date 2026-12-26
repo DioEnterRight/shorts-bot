@@ -24,7 +24,7 @@ def flat(w, h, d, at, mat, node="", name=None, longest=.55, bevel=.004):
 
 
 # ── the shell: floor, walls, ceiling, front piers, beam ──
-flat(2 * X + 2 * W, F, D + W, (0, F / 2, -(D + W) / 2), "terrazzo", name="shop floor")
+flat(2 * X + 2 * W - .02, F, D + W - .03, (0, F / 2, -(D + W) / 2 - .015), "terrazzo", name="shop floor")
 flat(2 * X + 2 * W, .12, D + W, (0, C + .06, -(D + W) / 2), "ceiling", name="shop ceiling")
 for s in (1, -1):
     flat(W, C - F, D, (s * (X + W / 2), (C + F) / 2, -D / 2), "wall", name="side wall")
@@ -246,6 +246,13 @@ for (z, y, w, h) in ((-3.65, F + 1.72, .42, .54), (-1.35, F + 1.72, .36, .50)): 
         for q in (1, -1):
             S.box(.024, .026, w + .02, (X - .014, y + q * h / 2, z), "", "brass", .005)
             S.box(.024, h, .026, (X - .014, y, z + q * w / 2), "", "brass", .005)
+for (x, y, w, h) in ((-.62, F + 1.78, .98, .66), (1.34, F + 1.98, .46, .56)):      # the rate board and the founder's picture on the back wall: painted in the module, framed here
+    S.box(w, h, .014, (x, y, -D + .012), "", "teak_dark", .002, seg=1)
+    for q in (1, -1):
+        S.box(w + .05, .040, .030, (x, y + q * h / 2, -D + .018), "", "teak", .008)
+        S.box(.040, h, .030, (x + q * w / 2, y, -D + .018), "", "teak", .008)
+S.box(.60, .030, .16, (1.34, F + 1.62, -D + .085), "", "teak", .006)      # a shelf under it with a brass lamp
+S.lathe([(0, 0), (.036, 0), (.038, .005), (.016, .014), (.008, .030), (.008, .070), (.020, .080), (.040, .090), (.044, .100), (.036, .096), (0, .090)], (1.34, F + 1.635, -D + .085), "", "brass", "Y", 28)
 S.lathe([(0, 0), (.150, 0), (.156, .010), (.150, .036), (.138, .040), (.134, .024), (0, .024)], (.35, F + 2.15, -D + .001), "", "teak", "Z", 48)      # a wall clock over the safe's side
 
 # ── light and air: two tube lights, a ceiling fan ──
@@ -289,9 +296,14 @@ S.lathe([(0, .044), (.010, .043), (.024, .034), (.030, .018), (.032, .012), (.02
 def bust(at, k, turn, node=""):
     w = [("Y", turn)]
     with S.part(name="display bust", longest=.05):
-        rows = [(.060, 0, .050), (.064, .010, .052), (.052, .024, .044), (.086, .052, .042), (.094, .078, .036), (.074, .104, .030), (.036, .124, .027), (.027, .146, .025), (.027, .176, .025), (.012, .184, .011)]
+        key = [(.060, 0, .050), (.065, .008, .053), (.060, .018, .049), (.046, .030, .040), (.060, .044, .042), (.084, .062, .043), (.096, .082, .038), (.088, .102, .032), (.062, .118, .028), (.038, .130, .027), (.029, .146, .026), (.028, .164, .026), (.029, .180, .026), (.024, .187, .021), (.010, .190, .009)]
+        rows = []      # a smooth curve through the key rings
+        for m in range(len(key) - 1):
+            p0, p1, p2, p3 = key[max(0, m - 1)], key[m], key[m + 1], key[min(len(key) - 1, m + 2)]
+            for q in ((0, .5) if m < len(key) - 2 else (0, .5, 1)):
+                rows.append(tuple(.5 * (2 * b + (c_ - a) * q + (2 * a - 5 * b + 4 * c_ - d) * q * q + (3 * b - a - 3 * c_ + d) * q ** 3) for a, b, c_, d in zip(p0, p1, p2, p3)))
         c, s = math.cos(turn * RAD), math.sin(turn * RAD)
-        P.shell([[(at[0] + k * (rx * math.cos(2 * math.pi * i / 18) * c + rz * math.sin(2 * math.pi * i / 18) * s), at[1] + k * y, at[2] + k * (-rx * math.cos(2 * math.pi * i / 18) * s + rz * math.sin(2 * math.pi * i / 18) * c)) for i in range(18)] for rx, y, rz in rows], node, "velvet_cream")
+        P.shell([[(at[0] + k * (rx * math.cos(2 * math.pi * i / 26) * c + rz * math.sin(2 * math.pi * i / 26) * s), at[1] + k * y, at[2] + k * (-rx * math.cos(2 * math.pi * i / 26) * s + rz * math.sin(2 * math.pi * i / 26) * c)) for i in range(26)] for rx, y, rz in rows], node, "velvet_cream")
 
 
 for i, x in enumerate((-1.42, -1.00, -.58, -.16, .24)):

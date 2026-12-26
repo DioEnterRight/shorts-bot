@@ -28,8 +28,8 @@ export async function build(ctx) {
   K.group.position.set(0, tall ? .02 : TOP, small ? Math.max(0, HZ - .05 - depth / 2) : 0);
   if (low) { const back = K.grips[0].at.z < 0, z = Math.max(...K.grips.map(g => back ? -g.at.z : g.at.z)); K.group.rotation.y = back ? Math.PI : 0; K.group.position.z = .22 - z; }   // a long low thing (a gun) turns the end with the hand places to him; he kneels
   const node = n => { let o = null; K.group.traverse(q => { if (!o && q.name === n) o = q; }); return o; };
-  const bars = K.grips.filter(g => g.kind === 'bar'), near = low && bars.length ? bars.map(g => { // of a gun its rope: it runs round both sides, he takes it on the lens's side (the quoin lies under the breech, no hand from above)
-    const s = K.grips[0].at.z < 0 ? -1 : 1, b = new THREE.Box3().setFromObject(node(g.part)), both = Math.min(-(b.min.x - K.group.position.x), b.max.x - K.group.position.x) > Math.abs(g.at.x) - .03; return s * g.at.x < 0 && both ? { ...g, at: g.at.clone().setX(-g.at.x) } : g; }) : K.grips;
+  const bars = K.grips.filter(g => g.kind === 'bar'), side = K.grips[0].at.z < 0 ? -1 : 1;   // of a gun its rope: it runs round both sides, he takes it on the lens's side (rail-grip measures that it is there); the quoin lies under the breech, no hand from above
+  const near = low && bars.length ? bars.map(g => side * g.at.x < 0 ? { ...g, at: g.at.clone().setX(-g.at.x) } : g) : K.grips;
   const order = [...(near.length ? near : K.grips)].sort((a, b) => (b.kind === 'bar') - (a.kind === 'bar')).slice(0, 2), list = order.length > 1 ? order : [order[0], order[0]];
   const legs = list.map((g, i) => { const o = node(g.part), move = K.opens.find(q => q.part === g.part) ?? { kind: 'hold', set() {} }, how = { ...HOW[g.kind], ...(g.kind === 'knob' && Math.abs(move.axis?.[1] ?? 0) > .7 ? { palm: [0, -.25, -1] } : {}), ...g }, to = g.to ?? (g.kind === 'pull' ? .62 : 1); K.group.updateMatrixWorld(true);
     const w0 = K.group.localToWorld(V(g.at.x, g.at.y, g.at.z)), local = o.worldToLocal(w0.clone()); let m = null, best = 1e9; const b = new THREE.Box3();   // the piece the hand closes round: the smallest mesh of the part at that place

@@ -1,44 +1,38 @@
 {
  "id": "stone_disc",
  "stage": "final",
- "module_sha": "aba133bc020ccfd0",
+ "module_sha": "6928ee5dca106cf0",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "aba133bc020ccfd0+5363e5cede8af401+final",
-  "sight": "6022",
+  "film_sha": "6928ee5dca106cf0+5363e5cede8af401+final",
+  "sight": "1328",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "The stone itself has no door. The only moving part is the carrying pole, which is drawn out of the hole and laid on the ground. It slides along its own axis and stays whole and the same length, which is right for a pole through a Rai stone. It starts in the hole at 0-2 s, points at the camera at about 3 s, and lies on the grass from about 5 s. It does not shrink or vanish.",
-   "2": "The hole is a real through-bore. Grass and sky show through it, and its wall is lit stone (clearly at 10.2 s and 13.7 s). Inside it I see the pole (0-4.5 s) and the stone's thickness. There is nothing else inside, which is right for a solid disc.",
-   "3": "I found no missing faces or tears. The only see-through gap is the central hole, which is a real part of a Rai stone: the background shows through it and its rim is clean. The pole passes through the hole without clipping the rim. Two small base rocks wedge the disc and sit on the grass.",
-   "4": "Yes. The hole and pole are in focus and lit in the front views (0-5 s). In the back views (8.5-12 s) the stone face is a dark blue backlit silhouette, but the hole still reads with its lit wall and the grass behind it.",
-   "5": "The motion_pairs sheet shows one part, the carrying pole. At rest it sits in the hole, and at the end of its travel it lies on the ground, drawn out. A pole slides in and out like this, so it is correct for the real type.",
-   "6": "I found no holes, back faces or floating parts. Small flange-like folds sit at the bottom right rim of the disc (visible at 0.29 s and 13.7 s). They read as stone lip or wedge geometry and are not a tear. The wedge rocks and the pole rest on the ground.",
-   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare. On its own the stone is well made: lumpy rim, speckled sandstone texture, bevelled stepped rings and a lit bore. It sits within the house look, a lit 3D scene with a hill and railway behind."
+   "1": "There is no hinged part. The only moving part is the carrying pole. It is drawn out of the hole at about 2-4.5 s and laid on the grass by about 5.5 s. It slides out as a rigid pole and stays the same length and thickness, which is right for a loose pole. The motion_pairs sheet shows rest (through the hole) and moved (on the ground) with no shrinking or vanishing.",
+   "2": "The hole is a real bore through a 20 cm thick stone. You see a raised lip ring around the hole, then the bore wall, then the grass through the far side (t00.29, t05.54, t13.71). The bore wall is lit and has depth, and the lip ring has its own shape. It is not a black hole or a flat picture. Around the stone are small wedge rocks at the base and a tool-marked rim.",
+   "3": "No hole or tear in a solid face. The only see-through gap is the central hole, which is the real design of a Rai stone. Its edges are clean and the background shows through. The pole passes through the hole at the start and does not clip the stone, and nothing passes through another part while the pole moves. The wedge rocks sit under the rim and touch it.",
+   "4": "Yes. The hole and the pole are visible in every frame from 0 to 7 s. During about 8.5-11.5 s the camera is behind the stone and the face is dark blue (backlit), but the hole is still lit and readable. The pole is near-black at 0-2 s because it is backlit, which is minor. At t02.62 and t03.21 the pole end is clearly in the golden light.",
+   "5": "The one motion is the pole, which slides out and is laid down. That is correct for a loose carrying pole (A = assumed). Nothing hinged slides. The pair at rest (through the hole, shadow on the stone) and moved (on the grass) reads right.",
+   "6": "None. No floating part: the pole lies on the grass at 5.5-13 s and the wedge rocks touch the rim. No flat picture stands in for a part. No part passes through another. The hole is the real open part.",
+   "7": "Ours holds up. It has a rim with irregular bumps, speckled sparkle texture, a lip ring around the hole and soft shading, like the PACK models. Nothing is clearly worse. Only the pole is plain: bamboo-like with a few joints and no wear, which is a note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "0-2 s",
-    "what": "The pole reads almost black at the start, then turns gold from about 2.5 s. This comes from the lighting and camera angle and is not a geometry fault.",
-    "fix": "Optional: lift the pole's fill light so its colour stays steady."
+    "what": "The pole reads almost black while backlit, then turns golden at 3 s and later.",
+    "fix": "Optional: lift the fill light on the pole at the start."
    },
    {
     "severity": "note",
-    "time": "8.5-12 s",
-    "what": "The back face is a heavy dark blue backlit silhouette.",
-    "fix": "Optional: add some bounce or rim light."
-   },
-   {
-    "severity": "note",
-    "time": "whole",
-    "what": "The concentric stepped rings on the face and the lean are marked [A]. Real Rai stones are flatter, with a thicker centre.",
-    "fix": "None required, since the facts do not source them."
+    "time": "8-11.5 s",
+    "what": "The back face of the stone is a dark blue-grey in shadow, darker than the look frames.",
+    "fix": "Optional: add more fill if this angle is used in the film."
    }
   ],
   "fixes": []
@@ -69,6 +63,7 @@
   "t11.96.jpg",
   "t12.54.jpg",
   "t13.12.jpg",
-  "t13.71.jpg"
+  "t13.71.jpg",
+  "side_by_side.jpg"
  ]
 }

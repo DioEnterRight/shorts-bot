@@ -38,3 +38,6 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r7
 - defects: none that stops it. The film refused r6's way (the handset moved in the cover's time); the handset is now a part of its own, lying on the cover.
+
+## r8
+- defects: the model's judge called the handset upside down; photographs of cradle telephones (Western Electric 302 and 500, Wikipedia) show the handle on top and the caps facing down, as ours: now in the facts. It was right that the handset sat on the tips of the horns: it lies 14 mm lower now, between them.

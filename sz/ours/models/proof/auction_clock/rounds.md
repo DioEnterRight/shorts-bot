@@ -35,3 +35,6 @@ Assumed [A]: the oak drum and stand, the glass front, the motor, gears, brake an
 ## r7
 - defects: the matt brass ring reads brown more than brass; the lot digits are small in the wide view. Open, walk and spec checks pass (64380 triangles).
 - every picture opened at full size.
+
+## r8
+- defects: the same as r7: the four pictures are identical to r7 pixel for pixel (compared). Open, walk and spec checks pass.

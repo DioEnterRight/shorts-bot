@@ -37,3 +37,6 @@ Checks before the first picture: opencheck and walkcheck pass after one repair p
 ## r7
 - defects: the pendulum bob reads flat and dark; the oak grain is a little streaky; the running train is hidden behind the dial (as in the real clock). Open, walk and spec checks pass (53022 triangles).
 - every picture opened at full size.
+
+## r8
+- defects: the same as r7: the four pictures are identical to r7 pixel for pixel (compared). Open, walk and spec checks pass.

@@ -23,6 +23,8 @@ APEX = 5.05                                        # the gable's point
 
 def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name="ashlar", rough=1.0):
     """a rock-faced stone on a wall: face '+z' | '-z' | '+x' | '-x', `at` = the wall core's face; u along the wall, v up; its back sinks 2 cm into the core, its face stands `proud`, the joint round it is 1 cm"""
+    if face == "+x":
+        name = "wall R " + name      # one whole side wall has names of its own: a film takes it off (lib/see_inside.js)
     j = .006
     a0, a1, b0, b1 = u0 + j, u1 - j, v0 + j, v1 - j
     if a1 - a0 < .05 or b1 - b0 < .05:
@@ -104,8 +106,9 @@ def arch_half(v):
 
 
 # ── the core of the walls (their inner faces are the chamber's), floor and ceiling ──
-for s in (-1, 1):
-    S.box(OX - IX, EV - 0.02, 2 * OZ - .004, (s * (OX + IX) / 2, (EV - .02) / 2 + .001, 0), "", "lining", .004, uv="box")
+S.box(OX - IX, EV - 0.02, 2 * OZ - .004, (-(OX + IX) / 2, (EV - .02) / 2 + .001, 0), "", "lining", .004, uv="box")
+with S.part(name="wall R core", longest=.6):
+    S.box(OX - IX, EV - 0.02, 2 * OZ - .004, ((OX + IX) / 2, (EV - .02) / 2 + .001, 0), "", "lining", .004, uv="box")
 # the back wall with its gable, one plate
 S.plate([(-OX, .001), (OX, .001), (OX, EV), (0, APEX - .10), (-OX, EV)], [], OZ - IZ, (0, 0, -OZ), "", "lining", .004, seg=1)
 # the front wall with the doorway
@@ -155,7 +158,7 @@ def buttress(x, z, nx, nz, w=.36):
     for y0, y1, d in ((0, .95, .20), (.95, 2.05, .15), (2.05, 2.72, .10)):
         cx, cz = x + nx * d / 2, z + nz * d / 2
         sx, sz = (d, w) if nx else (w, d)
-        with S.part(name="buttress", longest=.45):
+        with S.part(name="wall R buttress" if nx > 0 else "buttress", longest=.45):
             S.box(sx, y1 - y0 - .09, sz, (cx, y0 + (y1 - y0 - .09) / 2 + .001, cz), "", "stone", .02)
             # its weathered slope
             bm = bmesh.new()
@@ -217,7 +220,8 @@ for s in (-1, 1):
             S.box(run / NS + .05, .028, 2 * OZ - .44, (x, y, 0), "", "slate", .003, rot=[("Z", -s * (math.degrees(slope) - 3.2))], uv="box", seg=1)
     with S.part(name="roof boards", longest=.8):
         S.box(run, .05, 2 * OZ - .46, (s * (OX + .16) / 2, (EV + RIDGE) / 2 - .012, 0), "", "lining", .004, rot=[("Z", -s * math.degrees(slope))])
-P.sweep([(0, RIDGE + .075, -OZ + .25), (0, RIDGE + .075, OZ - .25)], .065, "", "coping", 14, step=.3)
+with S.part(name="roof ridge", longest=.5):
+    P.sweep([(0, RIDGE + .075, -OZ + .25), (0, RIDGE + .075, OZ - .25)], .065, "", "coping", 14, step=.3)
 
 # ── the doorway: jambs, lintel, the pointed arch and its filled head, two colonettes, the year stone ──
 for s in (-1, 1):

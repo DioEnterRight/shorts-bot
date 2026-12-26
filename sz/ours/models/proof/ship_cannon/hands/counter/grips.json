@@ -3,20 +3,5 @@
  "stagecheck_pass": false,
  "module_sha": "949148f3cfd4ca8e",
  "fixture": "hand-test ready",
- "grips": [
-  {
-   "file": "sz/ours/models/proof/ship_cannon/hands/counter/g00_t2.10.jpg",
-   "t": 2.1,
-   "prop": "quoin",
-   "moment": "grip",
-   "hands": "hero R"
-  },
-  {
-   "file": "sz/ours/models/proof/ship_cannon/hands/counter/g01_t5.00.jpg",
-   "t": 5.0,
-   "prop": "quoin",
-   "moment": "grip",
-   "hands": "hero R"
-  }
- ]
+ "grips": []
 }

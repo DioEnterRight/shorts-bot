@@ -53,6 +53,9 @@ Order of work: start with the parts a script would open or look into, then the r
    never the other way (`references/assets.md` §2). The rig: 1.84 m to the top of the head, hips .76 m, arms .57 m, so a hand
    standing on the ground reaches a grip up to 1.35 m at arm's length, about 1.6 m leaning close; a step rises .37 m at most.
 
+7. **The working inside can be shown.** Where a real thing works by an inside worth showing (telephone, engine, gun, toaster; not a bench or a rule), every part that makes it work is a mesh with a name of its own, and
+   the library entry names both sides: `"inside": { "shell": [...], "works": [...] }`. A film then turns the shell to glass or cuts it open with `lib/see_inside.js`; the model's proof has one such picture (Dio, 26 December 2026).
+
 ## 2. Opening parts
 
 1. **Each moving part is its own named group whose origin is its hinge,** so turning it is one rotation. `props/vault_door.js`:

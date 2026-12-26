@@ -1,8 +1,8 @@
 {
  "id": "bombay_taxi",
- "module_sha": "4712d8d749d42379",
+ "module_sha": "760792667aa0c386",
  "tool_sha": "c5d8427a7d1eb4d1",
- "ok": false,
+ "ok": true,
  "opens": [
   {
    "name": "front door right",
@@ -306,19 +306,19 @@
    "opening": "front door right",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 84 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 17 depths"
+   "detail": "open, 81 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 17 depths"
   },
   {
    "opening": "front door right",
    "rule": "no shell",
-   "ok": false,
-   "detail": "2 rays leave through the model, 0 meet the back of a face first (): an empty shell, e.g. at [[0.46,0.71],[0.54,0.63]]"
+   "ok": true,
+   "detail": "every ray meets a real face"
   },
   {
    "opening": "front door right",
    "rule": "no clip",
-   "ok": false,
-   "detail": "8 points of it pass through side post right \u00d78"
+   "ok": true,
+   "detail": "1175 points move clear of every fixed part"
   },
   {
    "opening": "front window right",
@@ -395,8 +395,8 @@
   {
    "opening": "rear door right",
    "rule": "no clip",
-   "ok": false,
-   "detail": "17 points of it pass through corner sheet right \u00d711, side post right \u00d75, rear wing right \u00d71"
+   "ok": true,
+   "detail": "1182 points move clear of every fixed part"
   },
   {
    "opening": "rear window right",
@@ -462,19 +462,19 @@
    "opening": "front door left",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 87 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 16 depths"
+   "detail": "open, 84 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 16 depths"
   },
   {
    "opening": "front door left",
    "rule": "no shell",
-   "ok": false,
-   "detail": "1 rays leave through the model, 0 meet the back of a face first (): an empty shell, e.g. at [[0.46,0.71]]"
+   "ok": true,
+   "detail": "every ray meets a real face"
   },
   {
    "opening": "front door left",
    "rule": "no clip",
-   "ok": false,
-   "detail": "8 points of it pass through side post left \u00d78"
+   "ok": true,
+   "detail": "1178 points move clear of every fixed part"
   },
   {
    "opening": "front window left",
@@ -551,8 +551,8 @@
   {
    "opening": "rear door left",
    "rule": "no clip",
-   "ok": false,
-   "detail": "17 points of it pass through corner sheet left \u00d79, side post left \u00d75, rear wing left \u00d73"
+   "ok": true,
+   "detail": "1188 points move clear of every fixed part"
   },
   {
    "opening": "rear window left",

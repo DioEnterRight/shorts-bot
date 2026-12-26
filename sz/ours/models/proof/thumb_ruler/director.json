@@ -1,100 +1,73 @@
 {
  "id": "thumb_ruler",
  "module_sha": "aba964030e553285",
- "hands_sha": "6e1995af1ddd7b8a",
+ "hands_sha": "none",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "hands:unanswered",
-   "what": "grip counter-g00: the judge did not say whether this hand holds the prop like a person",
-   "where": "2.1 s thumb slide (grip, hero R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
-  },
-  {
-   "kind": "hands:unanswered",
-   "what": "grip counter-g01: the judge did not say whether this hand holds the prop like a person",
-   "where": "5.0 s thumb slide (grip, hero R)",
-   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/thumb_ruler",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
   },
   {
    "kind": "judge",
-   "what": "Both grips are unreadable. The mitten hides the thumb slide and I cannot confirm contact.",
-   "where": "hands/counter/g00_t2.10.jpg and g01_t5.00.jpg",
-   "fix": "Pose the hand so it rests on the slide's thumb rest with the slide still visible. Hold the same grip point at both times. Re-render the crops and show contact."
+   "what": "No hand grip crops, so the hands cannot be verified",
+   "where": "proof/thumb_ruler (fixture and stagecheck)",
+   "fix": "Add a hand-on-rule fixture with grip crops, then make the 'hands' row pass."
   },
   {
    "kind": "judge:blocking",
-   "what": "The mitten's black outline covers the thumb slide completely. The slide is not visible, and only the rule's end shows below the hand outline. I cannot see the palm resting on the slide. It may be a gap above the box top, or it may be touching.",
-   "where": "2.10 s (counter-g00)",
-   "fix": "Reach the hand onto the slide's thumb rest from above and the near side, so it rests on it with a visible contact. Keep the slide visible beside the fingers, or put the camera where contact reads."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Same as g00. The hand is posed slightly higher on screen than at 2.10 s, with its lower outline just touching the rule's end. The slide is hidden and contact is not readable. It may be a small gap, and the grip position cannot be confirmed as unchanged.",
-   "where": "5.00 s (counter-g01)",
-   "fix": "Same fix. Hold the same grip point on the slide at both times, press it on the slide's thumb rest, and make the contact readable on screen."
+   "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
+   "where": "whole proof",
+   "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
   }
  ],
  "answer": {
-  "film_sha": "aba964030e553285+6e1995af1ddd7b8a",
-  "sight": "8511",
+  "film_sha": "aba964030e553285",
+  "sight": "2279",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Nothing in the images belongs to another type, era or region. It reads as a 12-inch boxwood rule with a brass thumb slide. The slide is a U-frame with a vernier window, a ribbed thumb rest and a side set-screw. The scale carries the stamp 'BOXWOOD WARRANTED TRUE', with inch numbers 1-25 and fine sub-divisions. Both are plausible for 1850-1960 and for any region. The body has a strong golden, glossy look in r5/t0-t2, so it can read as brass rather than pale boxwood. Taste only: the facts do not source the colour.",
-   "2": "I see no floating part, no hole and no seam. The window in the slide shows the rule's scale through it, with clean edges. That is the real open part of a slide frame, so it is correct. The frame sits on the rule with a visible shadow, and the set-screw sits against the frame side. At t2.00 the rule's face shows a rippled, hammered-looking normal map. A planed boxwood face should be flat. It is subtle, so I note it only. The slide end at t0.00 is cropped by the frame edge, which is normal framing.",
-   "3": "The drawn size is 0.31 m against 0.305 m real, so it is true size, not enlarged. In the grip crops the ruler is very small beside the mitten, about the mitten's width, and the slide is mostly hidden behind it. The facts give the size as real. If it is a held hero prop, 1.3-1.5x would read better on a phone. This is a note.",
-   "4": "Yes. It has clean PBR, bevelled brass edges that catch the light, readable engraved numerals and a convincing slide and thumb rest. It is not a stack of raw primitives. It matches the house look of the look_pack frames, which have warm light and glossy gold trim like the loco in film_02. The table grain is streaky and smeared in the close shots, which is a note on the set, not on the model.",
-   "5": "Ours looks as well made as the PACK coffee_pot. It has bevels, engraved text, a vernier window and a screw detail, which is more detail than the pot has. It is not clearly worse in any respect. Nothing needs fixing."
+   "1": "The three stills show a 12-inch inch-scaled rule with a brass slide, a window, a ridged thumb rest and a side screw. This fits a boxwood rule of 1850-1960, power human, region any. The scale reads BOXWOOD / WARRANTED TRUE, which suits the era. I see no feature from another type, era or region. The slide is [A], as the facts say. Caveat: the ruler body reads gold more than pale boxwood (see Q4).",
+   "2": "Nothing floats or clips in the stills. The slide window is a real open part of the design: the scale shows through it, its edges are clean, and the hairline sits on the rule. The slide wraps the rule's edges, and the dark gap under it at t2.00 is shadow. The left bar of the slide at t0.00 is cut off by the frame, not by the model. I see no hole or seam. No still shows the whole rule, so I could not see either end or the underside.",
+   "3": "Proportions look right. The rule is about 7x as long as the slide is wide, and the slide is about 4 cm. The size matches the facts (30.5 x 4.2 x 0.32 cm). No figure stands beside it, so I could not check a held-prop size boost.",
+   "4": "It sits in the house look: clean bevelled edges that catch the light, a readable scale, and a warm key light. The slide's bevels read well. The rule's face has a rippled, metallic-looking specular, so it reads closer to brass or gold than boxwood. That is a taste note, not a fault.",
+   "5": "Ours looks at least as well made as the PACK coffee_pot. It has bevels, a screw slot, a ridged thumb rest and engraved numerals. Nothing is clearly worse. The coffee pot's speckle detail is richer, but that is a different type."
   },
-  "hands": {
-   "counter-g00": "unsure",
-   "counter-g01": "unsure"
-  },
+  "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "2.10 s (counter-g00)",
-    "what": "The mitten's black outline covers the thumb slide completely. The slide is not visible, and only the rule's end shows below the hand outline. I cannot see the palm resting on the slide. It may be a gap above the box top, or it may be touching.",
-    "fix": "Reach the hand onto the slide's thumb rest from above and the near side, so it rests on it with a visible contact. Keep the slide visible beside the fingers, or put the camera where contact reads."
-   },
-   {
-    "severity": "blocking",
-    "time": "5.00 s (counter-g01)",
-    "what": "Same as g00. The hand is posed slightly higher on screen than at 2.10 s, with its lower outline just touching the rule's end. The slide is hidden and contact is not readable. It may be a small gap, and the grip position cannot be confirmed as unchanged.",
-    "fix": "Same fix. Hold the same grip point on the slide at both times, press it on the slide's thumb rest, and make the contact readable on screen."
+    "time": "whole proof",
+    "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
+    "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
    },
    {
     "severity": "note",
-    "time": "r5/t2.00",
-    "what": "The golden sheen and rippled normal map on the rule face look like crinkled brass rather than flat boxwood. The colour is not sourced in the facts.",
-    "fix": "Optional: lighten the wood to pale boxwood, flatten the ripple, and keep the brass only on the slide."
+    "time": "t0.00-t2.00",
+    "what": "The rule's face has a rippled, glossy highlight that makes the wood read as metallic or gold, not pale boxwood.",
+    "fix": "Optional: raise the roughness and lower the saturation of the wood so it reads as boxwood. The slide stays brass."
    },
    {
     "severity": "note",
-    "time": "grip crops",
-    "what": "At true size the ruler is tiny beside the mitten, which makes the grip hard to read.",
-    "fix": "Optional: scale the hero prop to 1.3-1.5x when it is held."
+    "time": "all stills",
+    "what": "All three stills are close-ups. The whole rule, its ends and its underside are not shown.",
+    "fix": "Optional: add one full-length view in the proof."
    }
   ],
   "fixes": [
    {
-    "what": "Both grips are unreadable. The mitten hides the thumb slide and I cannot confirm contact.",
-    "where": "hands/counter/g00_t2.10.jpg and g01_t5.00.jpg",
-    "fix": "Pose the hand so it rests on the slide's thumb rest with the slide still visible. Hold the same grip point at both times. Re-render the crops and show contact."
+    "what": "No hand grip crops, so the hands cannot be verified",
+    "where": "proof/thumb_ruler (fixture and stagecheck)",
+    "fix": "Add a hand-on-rule fixture with grip crops, then make the 'hands' row pass."
    },
    {
     "kind": "judge:blocking",
-    "what": "The mitten's black outline covers the thumb slide completely. The slide is not visible, and only the rule's end shows below the hand outline. I cannot see the palm resting on the slide. It may be a gap above the box top, or it may be touching.",
-    "where": "2.10 s (counter-g00)",
-    "fix": "Reach the hand onto the slide's thumb rest from above and the near side, so it rests on it with a visible contact. Keep the slide visible beside the fingers, or put the camera where contact reads."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Same as g00. The hand is posed slightly higher on screen than at 2.10 s, with its lower outline just touching the rule's end. The slide is hidden and contact is not readable. It may be a small gap, and the grip position cannot be confirmed as unchanged.",
-    "where": "5.00 s (counter-g01)",
-    "fix": "Same fix. Hold the same grip point on the slide at both times, press it on the slide's thumb rest, and make the contact readable on screen."
+    "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
+    "where": "whole proof",
+    "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
    }
   ]
  },
@@ -104,5 +77,5 @@
   "t2.00.jpg",
   "side_by_side.jpg"
  ],
- "grips": 2
+ "grips": 0
 }

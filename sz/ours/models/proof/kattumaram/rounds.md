@@ -35,3 +35,6 @@ The stem piece's length and rise, the dishing of the cross-section, rope 25 mm, 
 
 ## r3
 - defects: none that stops it. The sea patch runs out softly and lies under the raft; the ground's tufts show through it from below; the sawn ends are dark where the sun does not reach them. Open, walk and spec ok; 37,706 triangles.
+
+## r4
+- defects: the first run under the new name; the fourth picture cuts the bow off at the left edge (camera moved back for r5). The sea is out of the demo. Open, walk and spec ok.
