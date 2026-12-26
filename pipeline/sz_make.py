@@ -78,6 +78,20 @@ def voice(ep: Path) -> None:
     sz_voice.make(ep)
 
 
+def listen(ep: Path) -> None:
+    """What a listener hears in the finished voice (audio/transcript_check.json, a machine rule of the script step). Without a speech model here the rule says so itself."""
+    r = subprocess.run([sys.executable, str(TOOLS / "sz_rules.py"), str(ep), "transcribe"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    if r.returncode:
+        log(f"{ep.name}: nobody listened to the voice ({(r.stdout + r.stderr).strip()[-160:]})")
+
+
+def first_design(ep: Path, story: dict, plan: dict | None) -> None:
+    """The film's design before its words (the pack's step 2): what the plan of this film chose. The look step writes the full one over it."""
+    p = ep / "design.md"
+    if not p.exists():
+        p.write_text(f"# {ep.name}: design before the script\n\nStory: {story['topic']}\n\n" + "\n".join(f"- {k}: {v.get('id')}" for k, v in (plan or {}).items() if isinstance(v, dict) and v.get("id")) + "\n", encoding="utf-8")
+
+
 def workspace(ep: Path) -> None:
     """The engine, and our library's models and people, go into the episode (nothing that is already there is overwritten)."""
     if not (ep / "main.js").exists():
@@ -109,7 +123,7 @@ def film(ep: Path) -> None:
         raise Stopped("finish_episode.py made no final.mp4 (its message is above)")
 
 
-DO = {"voice": voice, "workspace": workspace, "style_target": style_target, "hook": hook, "hook_sound": hook_sound, "film": film}
+DO = {"voice": voice, "listen": listen, "workspace": workspace, "style_target": style_target, "hook": hook, "hook_sound": hook_sound, "film": film}
 
 
 # ───────────────────────── the picture maker ─────────────────────────
@@ -261,6 +275,7 @@ class Film:
     def script(self, brief: str | None = None, fixes: list | None = None) -> str:
         """lines.json and the voice that reads it."""
         ep, plan = self.ep, variety.load_plan(self.ep)
+        first_design(ep, self.story, plan)
         task = script_task(self.story, plan)
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
@@ -270,6 +285,7 @@ class Film:
         got.update(lang=self.lang, niche=self.story["niche"], facts=self.story["facts"], sources=self.story["sources"])
         (ep / "lines.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
         self.do["voice"](ep)
+        self.do["listen"](ep)
         return who
 
     def picture(self, step: str, brief: str | None = None, fixes: list | None = None) -> str:

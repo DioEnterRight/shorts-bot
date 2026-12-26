@@ -21,7 +21,8 @@ class Studio:
         monkeypatch.setattr(director, "film_sha", lambda ep: (ep / "film.js").read_text() if (ep / "film.js").exists() else "none")
         monkeypatch.setattr(sz_make.look, "plan_episode", lambda ep, *a, **k: self.diary.append("look plan"))
         self.ep = tmp_path / "ws" / "episodes" / "tin-key"
-        self.do = {k: (lambda ep, k=k: self.diary.append(k)) for k in ("voice", "workspace", "style_target", "hook", "hook_sound", "thumb")} | {"film": self.film}
+        self.heard, self.design = 0, ""
+        self.do = {k: (lambda ep, k=k: self.diary.append(k)) for k in ("voice", "workspace", "style_target", "hook", "hook_sound", "thumb")} | {"film": self.film, "listen": self.listen}
 
     def say(self, step):
         row = self.left.get(step) or ["pass"]
@@ -54,6 +55,9 @@ class Studio:
             v = "reject"
         return {"verdict": v, "fixes": [] if v == "pass" else [{"what": f"{step} is wrong"}]}
 
+    def listen(self, ep):
+        self.heard, self.design = self.heard + 1, self.design or (ep / "design.md").read_text(encoding="utf-8")
+
     def film(self, ep):
         v = self.finals.pop(0) if len(self.finals) > 1 else self.finals[0]
         self.diary.append(f"film:{v}")
@@ -75,6 +79,7 @@ def test_every_step_is_made_and_judged_in_order(tmp_path, monkeypatch):
     s = Studio(tmp_path, monkeypatch)
     out = s.make()
     assert out["stopped_at"] is None and out["may_post"] and out["passed"] == list(director.ORDER)
+    assert s.heard >= 1 and "design before the script" in s.design      # the script step's own rules ask for both
     assert s.diary == ["voice", "script:pass:claude", "look plan", "workspace", "draw look", "style_target", "look:pass:claude", "draw rough", "rough:pass:claude",
                        "draw mid", "rules:pass", "hook", "mid:pass:claude", "draw final", "thumb", "film:pass"]
     assert (director.qc_dir(s.ep) / "director_start.json").exists()          # the mistakes were read before the first word
