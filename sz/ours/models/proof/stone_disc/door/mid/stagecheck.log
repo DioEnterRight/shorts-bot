@@ -1,0 +1,8 @@
+stagecheck: 0 figures, 14 objects, 140 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^stone disc$/ 4.6–5.5 · the full-model test works 'carrying pole' by itself
+  free: /^carrying pole \(in stone disc\)$/ 4.6–5.5 · the full-model test works 'carrying pole' by itself
+FAIL floating       5.6 s  carrying pole (in stone disc): rests 0.77 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (5.60–9.20 s)
+FAIL floating      12.1 s  carrying pole (in stone disc): rests 0.77 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (12.10–13.80 s)
+STAGECHECK: FAIL (floating 2)

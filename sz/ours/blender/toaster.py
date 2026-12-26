@@ -27,9 +27,9 @@ R0 = .030
 with S.part(name="chrome shell", longest=.018):
     outer = [(.0010, .0220), (-.0012, .0232), (-.0012, .0262), (.0004, .0278), (.0004, .060), (0, .110), *arc(R0, H - R0, R0, 0, 86, 9)]
     inner = [(d + .0012 if y < H - .02 else d + .0004, y - (.0012 if y > H - .02 else 0)) for d, y in reversed(outer[3:])]
-    Q.band(HX, HZ, .034, [*outer, *inner, (.0022, .0220)], mat="chrome", n=8)
+    Q.band(HX, HZ, .034, [*outer, *inner, (.0022, .0220)], mat="chrome", n=16)
 with S.part(name="chrome top", longest=.014):
-    S.plate(rr(HX - R0 + .0028, HZ - R0 + .0028, .010), [rr(SLOT[0] / 2, SLOT[1] / 2, .007, 0, z) for z in ZS], .0014, (0, H - .0002, 0), "", "chrome", .0005, rot=[("X", 90)], seg=2)
+    S.plate(rr(HX - R0 + .0028, HZ - R0 + .0028, .010), [rr(SLOT[0] / 2, SLOT[1] / 2, .007, 0, z) for z in ZS], .0026, (0, H - .0002, 0), "", "chrome", .0005, rot=[("X", 90)], seg=2)
 for i, z in enumerate(ZS):   # a rolled collar round each slot, its throat reaching down inside
     with S.part(name=f"slot collar {i + 1}", longest=.02):
         Q.band(SLOT[0] / 2 + .0006, SLOT[1] / 2 + .0006, .0076, [(.0000, H - .016), (-.0024, H - .0012), (-.0024, H + .0006), (-.0010, H + .0020), (.0008, H + .0014), (.0014, H - .0010), (.0010, H - .016)], at=(0, 0, z), mat="chrome")

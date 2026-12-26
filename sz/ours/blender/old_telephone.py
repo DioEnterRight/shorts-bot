@@ -6,6 +6,7 @@ from pathlib import Path
 
 import shapes as S
 import ward_parts as P
+import ward2_parts as Q
 
 OUT = Path(sys.argv[-1])
 S.reset()
@@ -91,7 +92,7 @@ S.lathe([(0, 0), (.0046, 0), (.0052, .0030), (.0040, .0110), (.0030, .0120), (0,
 
 # ── the base and the works under the cover ──
 with S.part(longest=.02):
-    S.plate([(x, z + .001) for x, z in P.rounded(.0745, .0845, .019, 0, 8)], [], .0014, (0, .0066, 0), "", "tin", .0004, rot=[("X", 90)], seg=1)
+    Q.rect_shell(.0742, .0842, .019, [(.0300, .0050), (.0022, .0050), (.0004, .0060), (0, .0078), (0, .0130), (.0014, .0130), (.0014, .0082), (.0028, .0066), (.0300, .0066)], at=(0, 0, .001), mat="tin", n=8)
 for x in (-.058, .058):
     for z in (-.066, .068):
         S.lathe([(0, 0), (.0075, 0), (.0082, .0012), (.0074, .0054), (0, .0054)], (x, 0, z), "", "rubber", "Y", 24)

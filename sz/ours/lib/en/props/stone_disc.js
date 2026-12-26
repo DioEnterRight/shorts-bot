@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import * as MESH from './stone_disc_mesh.js';
 import { kit, own, painted, thing } from './hand_kit.js';
 
+const OUT = 1.62, DOWN = .7755;   // the pole's way: out towards the front, then down onto the ground
 const cane = tone => painted(512, 1024, (c, w, h, R) => { c.fillStyle = tone ? '#8d7a4c' : '#909090'; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 1500; i++) { const x = R() * w, l = 60 + R() * 500, y = R() * h; c.strokeStyle = tone ? `rgba(${R() < .6 ? '104,80,34' : '176,156,104'},${.06 + R() * .2})` : `rgba(${R() < .5 ? 40 : 220},${R() < .5 ? 40 : 220},120,.25)`; c.lineWidth = .7 + R() * 1.8; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + l); c.stroke(); }
   if (tone) for (let i = 0; i < 44; i++) { const x = R() * w, y = R() * h, r = 14 + R() * 90, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(74,58,28,.30)'); g.addColorStop(1, 'rgba(74,58,28,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); } }, { repeat: [3, 1.5], data: !tone, seed: 12 });
@@ -21,12 +22,13 @@ const lime = () => painted(2048, 2048, (c, w, h, R) => { c.fillStyle = '#a39c8a'
 export async function build(ctx, { parent = null, scale = 1, pole = true } = {}) {
   const S = await kit(ctx);
   const K = thing('stone disc', { MESH, mats: { limestone: own(S.stone, { age: { uAgK: [1, .35, .45, 1] }, normalScale: new THREE.Vector2(.7, .7) }, lime()), bamboo: own(S.oak, { roughness: .55, bumpMap: cane(false), bumpScale: .8, normalMap: null }, cane(true)), slot: S.slot }, parent, scale, plain: 'a cut stone: no rooms',
-    moves: pole ? [{ name: 'carrying pole', key: 'pole', m: 1.2, axis: [0, 0, 1], motion: 'drawn out of the hole' }] : [], fixed: { 'stone disc': 'stands by its weight' }, anchors: { hole: [0, .9, 0], top: [0, 1.78, -.1] },
-    walk: { legs: [{ name: 'round the stone', keys: [[0, 1.9, 1.5, 3.6, 0, .9, 0, 38], [3, .4, 1.3, 3.0, 0, .9, 0, 38], [5, -2.0, 1.5, 2.8, 0, .85, .3, 40], [7.5, -2.9, 1.3, .3, 0, .85, 0, 38], [10, -1.6, 1.4, -2.7, 0, .8, 0, 38], [12, 2.2, 1.6, -2.2, 0, .8, 0, 38], [14, 2.6, 1.3, 2.2, 0, .9, 0, 38]] }], at: pole ? { 'carrying pole': 4.6 } : {} } });
+    moves: pole ? [{ name: 'carrying pole', key: 'pole', m: Math.hypot(OUT, DOWN), axis: [0, -DOWN, OUT], motion: 'drawn out of the hole and laid on the ground' }] : [],
+    after: (st, node, home, k) => { const v = k('carrying pole'), q = x => x * x * (3 - 2 * x), o = q(Math.min(1, v / .62)), d = q(Math.max(0, (v - .62) / .38)); node['carrying pole'].position.set(home['carrying pole'].x, home['carrying pole'].y - DOWN * d, home['carrying pole'].z + OUT * o); }, fixed: { 'stone disc': 'stands by its weight' }, anchors: { hole: [0, .9, 0], top: [0, 1.78, -.1] },
+    walk: { legs: [{ name: 'round the stone', keys: [[0, 1.9, 1.5, 3.6, 0, .9, 0, 38], [3, .4, 1.3, 3.0, 0, .9, 0, 38], [5, -2.6, 1.6, 3.4, 0, .75, .6, 42], [7.5, -2.9, 1.3, .3, 0, .85, 0, 38], [10, -1.6, 1.4, -2.7, 0, .8, 0, 38], [12, 2.2, 1.6, -2.2, 0, .8, 0, 38], [14, 2.6, 1.3, 2.2, 0, .9, 0, 38]] }], at: pole ? { 'carrying pole': 4.6 } : {} } });
   if (!pole) K.node['carrying pole'].visible = false;
   return K;
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'field', views: [{ pos: [1.9, 1.5, 4.3], look: [0, .88, 0], fov: 38, set: { pole: 0 } }, { pos: [-.9, 1.35, 2.1], look: [.05, .95, 0], fov: 38, set: { pole: 0 } }, { pos: [-3.9, 1.6, .9], look: [0, .86, .1], fov: 38, set: { pole: .4 } }] });
+  return stage(ctx, K, { kind: 'field', views: [{ pos: [1.9, 1.5, 4.3], look: [0, .88, 0], fov: 38, set: { pole: 0 } }, { pos: [-.9, 1.35, 2.1], look: [.05, .95, 0], fov: 38, set: { pole: 0 } }, { pos: [-3.9, 1.6, .9], look: [0, .86, .1], fov: 38, set: { pole: .5 } }] });
 }

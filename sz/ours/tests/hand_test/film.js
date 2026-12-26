@@ -1,7 +1,9 @@
-// film.js: HAND TEST (Cons & Coins tests, not a Short): a clerk behind a counter works a counter machine by the places it offers a hand (its api.grips): he closes his fist round the crank and turns it once, then
-// takes the drawer's pull and draws the drawer out. The film returns api.railGrips; tools/stagecheck.mjs measures the palm against the part at every frame (rule rail-grip) and gives the crops the judge looks at.
-//   ?part=cash_register   the model (its API: grips [{ name, part, kind, at }], set({ crank, drawer }))
-//   ?bad=off              planted: both fists 9 cm beside the parts: rail-grip must fail
+// film.js: HAND TEST (Cons & Coins tests, not a Short): a clerk behind a counter works a thing by the places it offers a hand (its api.grips): he closes his fist round the place, moves the part as far as it goes, lets go.
+// Two places: one after the other. One place: he opens it and brings it back. The film returns api.railGrips; tools/stagecheck.mjs measures the palm against the part at every frame (rule rail-grip) and gives the crops
+// the judge looks at.
+//   ?part=<model>   its API: grips [{ name, part, kind: 'bar' | 'pull' | 'knob' | 'edge', at, along?, palm?, from?, to? }]: part = the name of the moving group (an entry of opens with that part moves it), at = the middle of the
+//                   place in the model's frame, along = the bar's direction, palm = where the palm looks, from = the side the hand comes from (all in the model's frame), to = how far it is moved (0..1, default 1)
+//   ?bad=off        planted: the fist 9 cm beside the place: rail-grip must fail
 // Run: python sz/ours/tools/model_lib.py hands <id> counter      (writes proof/<id>/hands/counter/)
 import * as THREE from 'three';
 import * as L from './core/layout.js';
@@ -10,33 +12,37 @@ import * as R6 from './cast/figure.js';
 import * as A from './cast/acting.js';
 import { CAST } from './cast/costumes.js';
 
-const V = (x, y, z) => new THREE.Vector3(x, y, z), TOP = .94;
+const V = (x, y, z) => new THREE.Vector3(x, y, z), TOP = .94, HX = .40, HZ = .26;
+const LEGS = [{ go: .4, near: .95, on: 1.3, done: 2.9, off: 3.3 }, { go: 3.3, near: 4.0, on: 4.5, done: 5.6, off: 6.0, rest: 6.6 }];
+const HOW = { bar: { along: [1, 0, 0], palm: [0, -.35, -1] }, pull: { along: [1, 0, 0], palm: [0, -.25, -1] }, knob: { along: [1, 0, 0], palm: [0, -1, -.35] }, edge: { along: [0, 0, 1], palm: [-.3, -1, -.2] } };
 export async function build(ctx) {
   ctx.setRange(.1, 400); const off = ctx.Q.get('bad') === 'off' ? .09 : 0, part = ctx.Q.get('part') || 'cash_register';
   const kit = await (await import('./sets/kitchen.js')).build(ctx); kit.state(); const at = (x, y, z) => kit.at(x, y, z);
-  // the counter: a plain oak chest across the room, the machine on it, its crank side to the lens
-  const O = at(.55, 0, .25), X = at(-1, 0, 0).sub(at(0, 0, 0)).normalize(), Z = at(0, 0, -1).sub(at(0, 0, 0)).normalize(), Y = V(0, 1, 0), W = (x, y, z) => O.clone().addScaledVector(X, x).addScaledVector(Y, y).addScaledVector(Z, z);
-  const counter = new THREE.Mesh(new THREE.BoxGeometry(.80, TOP, .52).translate(0, TOP / 2, 0), new THREE.MeshStandardMaterial({ color: '#6d4a2e', roughness: .7 })); counter.name = 'counter'; counter.castShadow = counter.receiveShadow = true;
-  const B = new THREE.Matrix4().makeBasis(X, Y, Z); counter.quaternion.setFromRotationMatrix(B); counter.position.copy(W(0, 0, 0)); ctx.scene.add(counter);
-  const K = await (await import(`./props/${part}.js`)).build(ctx, { parent: counter }); K.group.position.set(0, TOP, 0);   // the machine belongs to its counter: it is worked, never carried
-  K.set({ amount: .25, drawer: 0, crank: 0 });
-  const node = n => { let o = null; K.group.traverse(q => { if (!o && q.name === n) o = q; }); return o; }, grip = kind => K.grips.find(g => g.kind === kind);
-  const hold = g => { const o = node(g.part); K.group.updateMatrixWorld(true); const local = o.worldToLocal(K.group.localToWorld(g.at.clone())); return () => { K.group.updateMatrixWorld(true); return o.localToWorld(local.clone()); }; };
-  const crank = hold(grip('bar')), pull = hold(grip('pull'));
-  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(.14, 0, .60), yaw = Math.atan2(-Z.z, -Z.x);   // he faces the keys, a little to the crank's side
-  const T = { reach: .5, on: 1.1, turned: 2.7, off: 3.1, pull: 3.8, out: 4.9, free: 5.2, rest: 5.7 };
-  const bar = (p, d, palm, pole) => ({ bar: { a: p.clone().addScaledVector(d, -.05), b: p.clone().addScaledVector(d, .05) }, p, kind: 'grip', palm, pole }), away = Z.clone().negate();
-  const onCrank = () => bar(crank().addScaledVector(X, off), X, away.clone().addScaledVector(Y, -.35), X.clone().multiplyScalar(.8).addScaledVector(Y, -.6)), onPull = () => bar(pull().addScaledVector(X, off), X, away.clone().addScaledVector(Y, -.25), X.clone().multiplyScalar(.7).addScaledVector(Y, .3).addScaledVector(Z, .5));
-  const camAt = t => { const k = ss(seg(t, 2.7, 3.9)); return [...W(2.35, 1.60 - .08 * k, .62).toArray(), ...W(.10, 1.14 - .06 * k, .34).toArray(), 50]; };
-  return { dur: L.DUR, camAt, cuts: [], noDof: [], model: K,
-    railGrips: [{ who, hand: 'R', part: grip('bar').part, t0: T.on, t1: T.turned }, { who, hand: 'R', part: grip('pull').part, t0: T.pull, t1: T.out }],
-    staging: { establish: 1.5 },
-    update(ts, t) { place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(2.2, { max: 0 });
-      K.set({ crank: ss(seg(t, T.on + .1, T.turned - .1)), up: 1, drawer: .62 * ss(seg(t, T.pull + .1, T.out - .05)) });
-      let S = R6.stand(m.G, stand.toArray(), yaw, t, { seed: 4 }); const lean = ss(seg(t, 3.0, 3.8)) * (1 - ss(seg(t, 5.0, 5.7))); if (lean) S = { ...S, lean: (S.lean || 0) + .16 * lean };
-      const c = { ...onCrank(), side: true }, p = onPull(), back = q => { const w = q.p.clone().addScaledVector(X, q.side ? .10 : .03).addScaledVector(Z, q.side ? .04 : .09).addScaledVector(Y, .03); return { ...q, p: w, bar: undefined, grip: w, kind: 'open' }; };
-      const R = t < T.reach ? null : t < T.on ? (t < .85 ? { mix: [A.REST, back(c), ss(seg(t, T.reach, .85))] } : { mix: [back(c), c, ss(seg(t, .85, T.on))] }) : t < T.turned ? c : t < T.off ? { mix: [c, back(c), ss(seg(t, T.turned, T.off))] }
-        : t < 3.5 ? { mix: [back(c), back(p), ss(seg(t, T.off, 3.5))] } : t < T.pull ? { mix: [back(p), p, ss(seg(t, 3.5, T.pull))] } : t < T.out ? p : t < T.free ? { mix: [p, back(p), ss(seg(t, T.out, T.free))] } : t < T.rest ? { mix: [back(p), A.REST, ss(seg(t, T.free, T.rest))] } : null;
-      if (R) S = A.over(S, { hands: { R }, lookAt: t < 3.1 ? c.p : p.p });
+  // the counter: a plain oak chest across the room, the thing on it, its +X side to the lens, its front to the clerk
+  const O = at(.55, 0, .25), X = at(-1, 0, 0).sub(at(0, 0, 0)).normalize(), Z = at(0, 0, -1).sub(at(0, 0, 0)).normalize(), Y = V(0, 1, 0), W = (x, y, z) => O.clone().addScaledVector(X, x).addScaledVector(Y, y).addScaledVector(Z, z), D = a => V(0, 0, 0).addScaledVector(X, a[0]).addScaledVector(Y, a[1]).addScaledVector(Z, a[2]).normalize();
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(2 * HX, TOP, 2 * HZ).translate(0, TOP / 2, 0), new THREE.MeshStandardMaterial({ color: '#6d4a2e', roughness: .7 })); counter.name = 'counter'; counter.castShadow = counter.receiveShadow = true;
+  counter.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, Y, Z)); counter.position.copy(W(0, 0, 0)); kit.group.updateMatrixWorld(true); kit.group.attach(counter);   // furniture of the room, no prop
+  const K = await (await import(`./props/${part}.js`)).build(ctx, { parent: counter }); K.group.updateMatrixWorld(true);   // the thing is worked where it stands, never carried
+  const size = new THREE.Box3().setFromObject(K.group, true).getSize(V(0, 0, 0)), big = Math.max(size.x, size.y, size.z), depth = K.dims?.D || .1, small = big < .45; K.group.position.set(0, TOP, small ? Math.max(0, HZ - .05 - depth / 2) : 0);
+  const node = n => { let o = null; K.group.traverse(q => { if (!o && q.name === n) o = q; }); return o; };
+  const order = [...K.grips].sort((a, b) => (b.kind === 'bar') - (a.kind === 'bar')).slice(0, 2), list = order.length > 1 ? order : [order[0], order[0]];
+  const legs = list.map((g, i) => { const o = node(g.part), move = K.opens.find(q => q.part === g.part), how = { ...HOW[g.kind], ...g }, to = g.to ?? (g.kind === 'pull' ? .62 : 1); K.group.updateMatrixWorld(true);
+    const w0 = K.group.localToWorld(V(g.at.x, g.at.y, g.at.z)), local = o.worldToLocal(w0.clone()); let m = null, best = 1e9; const b = new THREE.Box3();   // the piece the hand closes round: the smallest mesh of the part at that place
+    o.traverse(q => { if (!q.isMesh) return; b.setFromObject(q); const s = b.getSize(V(0, 0, 0)).length() + 40 * b.distanceToPoint(w0); if (s < best) { best = s; m = q; } });
+    const palm = D(how.palm), d = D(how.along), from = g.from ? D(g.from) : move.kind === 'turn' && g.kind === 'bar' ? X.clone() : palm.clone().negate();
+    const hand = () => { K.group.updateMatrixWorld(true); const p = o.localToWorld(local.clone()).addScaledVector(X, off); return { bar: { a: p.clone().addScaledVector(d, -.05), b: p.clone().addScaledVector(d, .05) }, p, kind: 'grip', palm, pole: X.clone().multiplyScalar(.8).addScaledVector(Y, -.5).addScaledVector(Z, .3) }; };
+    const back = () => { const h = hand(), w = h.p.clone().addScaledVector(from, g.kind === 'bar' && move.kind === 'turn' ? .10 : .18).addScaledVector(Y, .03); return { ...h, p: w, bar: undefined, grip: w, kind: 'open' }; };
+    return { T: LEGS[i], hand, back, name: m && m.name && !m.name.startsWith(g.part) ? m.name : g.part, k: t => { const u = ss(seg(t, LEGS[i].on + .1, LEGS[i].done - .1)); return order.length > 1 ? to * u : i ? to * (1 - u) : to * u; }, set: v => move.set(v) }; });
+  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(small ? .06 : .14, 0, .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
+  const cam = small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
+  return { dur: L.DUR, camAt: () => [...W(cam[0], cam[1], cam[2]).toArray(), ...W(cam[3], cam[4], cam[5]).toArray(), cam[6]], cuts: [], noDof: [], model: K,
+    railGrips: legs.map(q => ({ who, hand: 'R', part: q.name, t0: q.T.on, t1: q.T.done })), staging: { establish: 1.5 },
+    update(ts, t) { place(ctx, this.camAt(ts)); ctx.setFocus && ctx.setFocus(2.2, { max: 0 });
+      if (order.length > 1) legs.forEach(q => q.set(q.k(t))); else legs[t < LEGS[1].go ? 0 : 1].set(legs[t < LEGS[1].go ? 0 : 1].k(t));
+      let S = R6.stand(m.G, stand.toArray(), yaw, t, { seed: 4 }); const lean = ss(seg(t, 3.3, 4.4)) * (1 - ss(seg(t, 5.8, 6.6))); if (lean && !small) S = { ...S, lean: (S.lean || 0) + .16 * lean };
+      const [a, b] = legs, mix = (p, q, u0, u1) => ({ mix: [p, q, ss(seg(t, u0, u1))] }), A0 = a.T, B0 = b.T;
+      const R = t < A0.go ? null : t < A0.near ? mix(A.REST, a.back(), A0.go, A0.near) : t < A0.on ? mix(a.back(), a.hand(), A0.near, A0.on) : t < A0.done ? a.hand() : t < A0.off ? mix(a.hand(), a.back(), A0.done, A0.off)
+        : t < B0.near ? mix(a.back(), b.back(), A0.off, B0.near) : t < B0.on ? mix(b.back(), b.hand(), B0.near, B0.on) : t < B0.done ? b.hand() : t < B0.off ? mix(b.hand(), b.back(), B0.done, B0.off) : t < B0.rest ? mix(b.back(), A.REST, B0.off, B0.rest) : null;
+      if (R) S = A.over(S, { hands: { R }, lookAt: first });
       m.draw(S, { t }); } };
 }

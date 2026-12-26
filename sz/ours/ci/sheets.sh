@@ -22,8 +22,8 @@ if [ "$1" != fetch ]; then
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"); unset GIT_INDEX_FILE
   [ -n "${DRY:-}" ] && { echo "$sha"; exit 0; }
-  # this library has 4 of the shared GitHub slots (Dio, 24 Dec): wait while 4 of our runs are going
-  for _ in $(seq 1 30); do n=$(gh run list -R $R -w "Model sheets" -L 20 --json status -q '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 4); [ "$n" -lt 4 ] && break; sleep 15; done; [ "$n" -lt 4 ] || { echo "4 runs still going: start again later"; exit 3; }
+  # all sessions share 20 GitHub slots; ours wait only while 15 runs of any kind are going (Dio, 26 December: the old limit of 4 is over)
+  for _ in $(seq 1 30); do n=$(gh run list -R $R -L 60 --json status -q '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 15); [ "$n" -lt 15 ] && break; sleep 15; done; [ "$n" -lt 15 ] || { echo "15 runs still going: start again later"; exit 3; }
   git push -q origin "$sha:refs/heads/$br"; echo "$sha" > "$keep"; echo "pushed $br $sha"
 fi
 sha=$(cat "$keep"); id=""
