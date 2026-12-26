@@ -13,7 +13,8 @@
   "l13": 0.5,
   "l21": 0.6,
   "l6": 0.22,
-  "l13b": 0.15
+  "l13b": 0.15,
+  "l11b": 0.12
  },
  "plant": {
   "line": "l1",
@@ -65,8 +66,8 @@
   {
    "id": "l1",
    "who": "narr",
-   "text": "दीदी का नींबू रोज़ गिरता है, पर आज तो भाग ही गया!",
-   "roman": "Didi ka nimbu roz girta hai, par aaj to bhaag hi gaya!",
+   "text": "दीदी का नींबू आज फिर गिरा, और इस बार तो भाग ही गया!",
+   "roman": "Didi ka nimbu aaj phir gira, aur is baar to bhaag hi gaya!",
    "shows": [
     "lemon",
     "didi"
@@ -90,9 +91,10 @@
    "text": "सीधा फाटक से बाहर, बाज़ार में!",
    "roman": "Seedha phaatak se baahar, bazaar mein!",
    "shows": [
-    "lemon"
+    "lemon",
+    "gate"
    ],
-   "picture": "The lemon rolls out at the gate and away; the camera turns after it and the whole bazaar opens, lamps and shops."
+   "picture": "We stand out on the road and look at the old gate: the lemon rolls out of it, past us, and the camera swings after it into the lit bazaar."
   },
   {
    "id": "l4",
@@ -183,10 +185,21 @@
    "picture": "He holds the lemon up, the red dot to us; behind him the three others come running up, out of breath."
   },
   {
+   "id": "l11b",
+   "who": "kid",
+   "text": "दीदी का!",
+   "roman": "Didi ka!",
+   "shows": [
+    "kid",
+    "lemon"
+   ],
+   "picture": "The boy, out of breath, knows it at once and points back up the bazaar."
+  },
+  {
    "id": "l12",
    "who": "narr",
-   "text": "चारों नींबू लौटाने चल दिए।",
-   "roman": "Chaaron nimbu lautane chal diye.",
+   "text": "चारों उसे लौटाने चल दिए।",
+   "roman": "Chaaron use lautane chal diye.",
    "shows": [
     "chacha",
     "chaiwala",
@@ -262,20 +275,20 @@
     "kid",
     "vegetable cart"
    ],
-   "picture": "The boy on his toes, only eyes and cap over the edge of the cart."
+   "picture": "The boy on his toes at the carrots; didi comes along behind the cart to serve him."
   },
   {
    "id": "l18",
    "who": "narr",
-   "text": "देखते-देखते वहाँ पहली बार लाइन लग गई।",
-   "roman": "Dekhte-dekhte vahaan pehli baar line lag gayi.",
+   "text": "अब तो वहाँ लाइन लग गई!",
+   "roman": "Ab to vahaan line lag gayi!",
    "shows": [
+    "didi",
     "chaiwala",
     "kid",
-    "hawaldar",
     "vegetable cart"
    ],
-   "picture": "Tea man, boy, uncle and policeman stand side by side at the cart; didi lays the tomato back on the pile."
+   "picture": "Over didi's shoulder: she lays the tomato back, and across the cart the customers stand side by side."
   },
   {
    "id": "l19",
