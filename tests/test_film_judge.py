@@ -39,7 +39,7 @@ def test_every_second_is_read_and_a_fault_stays_until_it_is_called_gone(film, tm
     j = Judge([HEAD])
     w = fj.look(film, "rough", tmp_path, None, j)
     spans = sorted(tuple(map(float, re.search(r"second ([\d.]+) to ([\d.]+)", p).groups())) for k, p in j.asked if k == "part")
-    assert spans == [(0, 3), (3, 6)] and sum(k == "whole" for k, _ in j.asked) == 1 and w["ideas"] == ["closer"]
+    assert spans == [(0, 1.5), (0, 3), (1.5, 4.5), (3, 6), (4.5, 6)] and sum(k == "whole" for k, _ in j.asked) == 1 and w["ideas"] == ["closer"]
     f = fj.open_ones(w)[0]
     assert (f["id"], f["found"]) == ("F1", "rough") and (tmp_path / f["before"]).exists() and len(f["frames"]) == 4 and "F1" in (tmp_path / "WEAK_LIST.md").read_text(encoding="utf-8")
     w = fj.look(film, "mid", tmp_path, None, Judge(gone="still"))                     # the mid is asked about the rough's fault by name
@@ -82,7 +82,7 @@ def test_stills_prove_a_repair(film, tmp_path):
 
 def test_the_same_fault_named_twice_is_one():
     b = dict(HEAD, **{"from": 2.2, "to": 2.5, "what": "the face shows through grey hair"})
-    assert fj.near(HEAD, b) and not fj.near(HEAD, dict(b, kind="hands")) and not fj.near(HEAD, dict(b, **{"from": 4, "to": 5}))
+    assert fj.near(HEAD, b) and fj.near(HEAD, dict(b, kind="flicker")) and not fj.near(HEAD, dict(b, kind="hands", who="nurse", what="no fingers on the tray")) and not fj.near(HEAD, dict(b, **{"from": 4, "to": 5}))
 
 
 def test_a_jump_is_found_and_a_cut_is_none(tmp_path):

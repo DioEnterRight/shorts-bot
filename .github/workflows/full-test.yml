@@ -4,6 +4,9 @@ on:
     branches: ["wip/full-test"]
 permissions:
   contents: read
+concurrency:
+  group: full-tests-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   part:
     runs-on: ubuntu-latest

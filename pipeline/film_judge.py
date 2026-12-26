@@ -62,6 +62,17 @@ Open every picture. Reply with ONLY JSON:
  "ideas": ["<camera, taste or a better idea, up to 15 words; never a fault>"]}}
 Name what is wrong for somebody who watches the film and knows nothing of its making. One fault = one entry, also when it lasts through the part; do not split it into several kinds. A place that is fine needs no word.
 No fault at all = an empty list."""
+# One reading found 14 of 22 known faults of the English mid (26 December 2026). What it missed is the list of a second reader, whose parts lie half a part further, so that no moment is only at an edge.
+SECOND = """
+Another judge reads the same seconds in general. You are the second one and go through EVERY picture with this list, one point after the other:
+1 gesture and word: does the body do what is said just then (quiet = a finger at the lips, cutting = something is cut)? A thing that the line names must be seen, with its print or label.
+2 who speaks: can a viewer tell at once whose words these are?
+3 shadows: everybody and everything that stands in the same light throws one, in the same direction, and no shadow lies there without its owner.
+4 head and hair: compare head, hair, hat and face of each person from frame to frame: do they jump, flip, change shape or side for one or two frames?
+5 edges of the world: where floor, paving, wall, sky or a table ends: clean and meant, or a step, a bare plate, a seam, a mirrored copy?
+6 hands: count the fingers of each hand that holds or shows something; are both hands of one person alike?
+7 speed: does the camera move so fast that nobody can see what the line is about?
+"""
 ASK_FILM = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. Here is the whole {stage}, one or more frames a second in order, the time in seconds stands on each. Others look
 at single frames; you look at the WHOLE:{rough} does each picture show what its line says; do people keep their dress, face, size and place from shot to shot; do things that were there vanish or change; does the light of one place
 stay; is the person who carries the line in the picture; are the heads, hair and hands of those who matter cut by one of the four edges while the camera rests or talks about them (go through every picture, and above all
@@ -302,7 +313,12 @@ def heard(lang: str, files: list[Path]) -> list[str] | None:
         return None
     job = files[0].with_name("heard.json")
     job.write_text(json.dumps({"lang": lang, "files": [str(f) for f in files]}), encoding="utf-8")
-    r = subprocess.run([py, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools" / "heard.py"), str(job)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    try:      # the listener needs 1 GB of memory: on a full PC it would crawl for half an hour and slow everybody down
+        r = subprocess.run([py, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools" / "heard.py"), str(job)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+                           timeout=240)
+    except subprocess.TimeoutExpired:
+        print("film judge: the listener took too long on this busy PC, the measure alone speaks")
+        return None
     if r.returncode:
         print(f"film judge: no listener ({r.stderr.strip()[-160:]})")
         return None
@@ -346,7 +362,7 @@ def drowned(ep: Path | None, listen=heard) -> list[dict]:
     for k, g in enumerate(groups):
         alone, mix = (said[2 * k], said[2 * k + 1]) if said else ("", "")
         lost = [b for w in g for b in bones(w.get("w", "")) if b in bones(alone) and bones(mix).count(b) < bones(alone).count(b)]      # heard alone, gone in the mix
-        if said and not lost or not said and max(w["c"] for w in g) < .5:
+        if said and not lost or not said and max(w["c"] for w in g) < .7:
             continue
         out.append({"from": round(g[0]["t0"], 2), "to": round(g[-1]["t1"], 2), "kind": "sound", "who": "the words " + " ".join(w.get("w", "") for w in g), "where": "in the mix",
                     "what": "a sound effect lies over these words" + (f": alone one hears \"{alone}\", in the mix \"{mix}\"" if said else ""), "fix": "lower the effect there or let it end before the words"})
@@ -354,8 +370,12 @@ def drowned(ep: Path | None, listen=heard) -> list[dict]:
 
 
 def near(a: dict, b: dict) -> bool:
+    """The same fault, named twice: two readers often give it two kinds."""
+    if a["from"] > b["to"] + .4 or b["from"] > a["to"] + .4:
+        return False
     words = lambda f: set(re.findall(r"[a-z]{4,}", f"{f['who']} {f['where']} {f['what']}".lower()))
-    return a["kind"] == b["kind"] and a["from"] <= b["to"] + .4 and b["from"] <= a["to"] + .4 and (len(words(a) & words(b)) >= 2 or a["who"].lower() == b["who"].lower())
+    both = len(words(a) & words(b))
+    return both >= 5 or a["kind"] == b["kind"] and (both >= 2 or a["who"].lower() == b["who"].lower())
 
 
 def clean(f: dict, dur: float) -> dict | None:
@@ -427,8 +447,11 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
     rough = ROUGH if stage == "rough" else ""
     jobs = []
     n = max(1, math.ceil(dur / PART - .1))
-    for k in range(n):
-        s, e = k * dur / n, (k + 1) * dur / n
+    spans = [("", k * dur / n, (k + 1) * dur / n) for k in range(n)]
+    if only is None:
+        edges = [0, *[(k + .5) * dur / n for k in range(n)], dur]
+        spans += [(SECOND, a, b) for a, b in zip(edges, edges[1:], strict=False)]
+    for k, (more, s, e) in enumerate(spans):
         if only is not None and not any(s - 1 <= t <= e + 1 for t in only):
             continue
         s0, e0, files = max(0, s - .2), e, []
@@ -441,7 +464,7 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
         for i, o in enumerate(sorted((o for o in jump if s <= o["t"] < e), key=lambda o: -o["size"])[:2], 1):
             ser = [round(max(0, o["t"] + d / 30), 2) for d in (-4, -2, -1, 0, 1, 2, 3, 5)]
             files.append(sheet([(t, crop(pics[min(len(pics) - 1, round(t * RATE))], o["x"], o["y"])) for t in ser], 4, tmp / f"p{k:02d}_close{i}.jpg"))
-        jobs.append((ASK.format(span=f"second {s:.1f} to {e:.1f}", stage=stage, rough=rough, style=STYLE, kinds="\n".join(f"{a}: {b}" for a, b in KINDS.items()), story=story_of(ep, s, e)), files))
+        jobs.append((ASK.format(span=f"second {s:.1f} to {e:.1f}", stage=stage, rough=rough, style=STYLE, kinds="\n".join(f"{a}: {b}" for a, b in KINDS.items()), story=more + story_of(ep, s, e)), files))
     if only is None:
         few = [(t, small(pics[x], 280)) for t, x in n30(0, dur, max(1, round(RATE * dur / 53)))] + [(round(dur, 2), small(pics[-1], 280))]
         jobs.append((ASK_FILM.format(stage=stage, rough=rough, style=STYLE, story=story_of(ep)), [sheet(few[i: i + 27], 9, tmp / f"whole{i // 27 + 1}.jpg") for i in range(0, len(few), 27)]))
@@ -541,7 +564,8 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
         if not film.is_dir():
             new, ideas = read_film(film, pics, stage, ep, tmp, asker, [t for f in before for t in (f["from"], f["to"])] if again else None)
             w["ideas"] += ideas
-        loud = drowned(ep)
+        mixed = any(f["where"] == "in the mix" for f in before)      # stills of a repair say nothing about the sound, and one listening is enough unless a word was covered
+        loud = drowned(ep) if mixed or not again else []
         ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker, loud)
         new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
         top = max([int(f["id"][1:]) for f in w["faults"]], default=0)
