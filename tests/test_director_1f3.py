@@ -234,3 +234,36 @@ def test_the_script_step_is_judged_on_words_not_on_pictures():
     assert say() == "pass" and say(w6="no") == "fix" and say(w6="unsure") == "reject"
     rough = director.judge_prompt(dict(pk, step="rough"), False)
     assert all(q in rough for q in director.QUESTIONS_FREE) and not any(q in rough for q in director.QUESTIONS_SCRIPT)
+
+
+def test_left_out_w_questions_are_asked_once_more_and_nothing_gets_milder(tmp_path):
+    """26 Dec: the judge passed a film and skipped every W question. The missing answers are asked for once; a second answer can only add faults."""
+    pk = {"episode": "x", "step": "look", "film_sha": "f", "files": [str(tmp_path / "a.jpg")], "work": "free", "questions": ["ok?"], "lines": []}
+    machine = {"verdict": "pass", "fixes": [], "problems": 0}
+    n = len(director.questions_of(pk))
+    full = {f"w{i}": "yes" for i in range(1, n + 1)}
+
+    def run(*answers):
+        asked = []
+
+        def claude(prompt, files):
+            asked.append(prompt)
+            return json.dumps({"film_sha": "f", "verdict": "pass", "answers": {"1": "fine"}, "findings": [], "fixes": [], **answers[min(len(asked), len(answers)) - 1]})
+        r = director.judge(dict(pk), machine, claude=claude, free=None, primary="claude")
+        return r["verdict"], len(asked)
+
+    assert run({}, {"answers": full}) == ("pass", 2)
+    assert run({"answers": full}) == ("pass", 1)                                              # a whole answer is never asked again
+    assert run({"answers": {**full, "w1": "no"}}, {"answers": full})[1] == 1                    # nor is a "no"
+    assert run({}, {}) == ("reject", 2)                                                        # still missing = doubt = reject
+    assert run({}, {"answers": {**full, "w2": "no"}})[0] == "fix"
+    assert run({}, {"answers": full, "verdict": "reject"})[0] == "reject"                       # the stricter verdict stands
+    assert run({}, {"answers": full, "fixes": [{"what": "a hand floats", "where": "", "fix": ""}]})[0] == "fix"
+
+
+def test_a_yes_or_no_counts_wherever_the_judge_wrote_it():
+    """26 Dec, world-cup: eight "yes" one level too high were read as no answer. A "no" there counts just the same, and nothing inside is replaced."""
+    r = director._reply('{"verdict": "pass", "answers": {"1": "fine", "W2": "no"}, "w1": "yes: seen", "W2": "yes", "w3": "no: cut off"}')
+    assert r["answers"] == {"1": "fine", "w1": "yes: seen", "w2": "no", "w3": "no: cut off"} and set(r) == {"verdict", "answers"}
+    assert director._reply('{"verdict": "pass", "w1": "no"}')["answers"] == {"w1": "no"}
+    assert director._reply("no json") is None and director._reply('{"verdict": "pass"}') == {"verdict": "pass"}

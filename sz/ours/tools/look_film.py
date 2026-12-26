@@ -30,7 +30,7 @@ BASE = {"camera": "arc_right", "framing": "high_view", "light": "day_kitchen", "
 STAGES = {
     "climb": ({"thing": "empty barrel", "cast": ["engineer"]}, "country_day", [("l1", "A man climbs a ladder up the stacked barrels.", ["engineer", "barrels"]), ("l2", "Rung by rung he comes nearer to the top.", ["engineer", "ladder"]), ("l3", "The barrel under his feet begins to rock.", ["empty barrel", "engineer"]), ("l4", "A full one would never move: it is empty.", ["empty barrel", "engineer"])]),
     "alone": ({"thing": "candy bar", "cast": ["engineer"]}, "work_lamp", [("l1", "A man stands and watches the radar set hum.", ["engineer", "radar set"]), ("l2", "He feels something soft inside his coat pocket.", ["engineer", "candy bar"]), ("l3", "The candy bar he brought has melted right through.", ["candy bar", "engineer"]), ("l4", "Only the radar tube beside him was warm.", ["radar tube", "engineer"])]),
-    "file": ({"thing": "captain", "cast": ["officer_navy", "guard_30/prussian", "soldier_tache/prussian", "recruit/prussian", "soldier_stout/prussian"], "names": ["captain", "soldier", "soldier", "soldier", "soldier"]}, "gold_square",
+    "file": ({"thing": "captain", "cast": ["officer_navy", "soldier_tache/prussian", "recruit/prussian", "soldier_stout/prussian"], "names": ["captain", "soldier", "soldier", "soldier"]}, "gold_square",
              [("l1", "The captain sends his soldiers through the door.", ["captain", "door"]), ("l2", "In step they march into the town hall.", ["soldier", "town hall"]),
               ("l3", "One after another they file in past him.", ["soldier", "captain"]), ("l4", "Nobody asks the captain who he really is.", ["captain"])]),
     "chain": ({"thing": "silk bag", "cast": ["tycoon", "driver_quiet", "granny"]}, "day_kitchen", [("l1", "The merchant lifts a silk bag from his tin.", ["tycoon", "tin"]), ("l2", "From hand to hand the silk bag travels on.", ["silk bag", "driver_quiet"]), ("l3", "The buyer takes it over to her own teapot.", ["granny", "silk bag"]), ("l4", "In goes the whole bag, and nobody opened it.", ["teapot", "silk bag"])]),
@@ -223,7 +223,7 @@ def markdown(lib: dict) -> str:
         out += ["", f"## {title}", "", "| option | what it is | taken from | moods | worked run |", "|---|---|---|---|---|"]
         for o, v in lib[ax].items():
             w = {k: x for k, x in v["worked"]["look"].items() if x != BASE[k]}
-            out.append(f"| `{o}` | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
+            out.append(f"| `{o}`{' (off: ' + v['off'] + ')' if v.get('off') else ''} | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
     out += ["", "A staging needs these words in the script: " + "; ".join(f"`{o}` " + (" and ".join("one of " + "/".join(n.split()) for n in v["needs"]) or "nothing") for o, v in lib["staging"].items()) + "."]
     out += ["", "Base look of the worked runs: " + ", ".join(f"{k}={x}" for k, x in BASE.items()) + ". Re-run one: `python sz/ours/tools/look_film.py run look-demo <what is in the last column>`.", "",
             "## Adding an option", "", "Add it to `look_library.json` with numbers (`p`), its source (`from`) and moods, name it in the categories, then `look_film.py prove <axis>:<option>` and `look_film.py record`.",

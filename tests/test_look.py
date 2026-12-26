@@ -147,8 +147,19 @@ STORY = {"climb": "He climbs a stack of barrels and one rocks.", "alone": "A swe
          "chain": "The buyers dunk the bag of tea in the pot.", "finds_first": "The dog sniffs at a parcel.", "handover": "The thief hid in the palace all night."}
 
 
+ALL = dict(look.library(), staging={o: {k: x for k, x in v.items() if k != "off"} for o, v in look.library()["staging"].items()})       # with the ones that are switched off
+
+
 def told(o, **kw):
-    return look.plan_look(script(kw.pop("niche", "scam"), ("sly",), STORY[o]), kw.pop("seed", 1), kw.pop("last", []), "free", **kw)
+    return look.plan_look(script(kw.pop("niche", "scam"), ("sly",), STORY[o]), kw.pop("seed", 1), kw.pop("last", []), "free", **{"lib": ALL, **kw})
+
+
+def test_a_staging_that_the_judge_has_not_passed_is_never_planned():
+    """26 Dec: five stagings built, one passed look and rough. The others stay in the library with their reason and are not offered."""
+    off = {o for o, v in look.library()["staging"].items() if v.get("off")}
+    assert off == {"climb", "alone", "chain", "finds_first"}
+    for o in STORY:
+        assert {look.plan_look(script("scam", ("sly",), STORY[o]), s, [], "free")["staging"]["id"] for s in range(9)} == {"handover" if o in off else o}
 
 
 def test_a_staging_tells_its_own_story_and_never_one_that_the_script_does_not_tell():
@@ -165,7 +176,7 @@ def test_two_films_close_in_time_do_not_share_a_staging():
     both = STORY["finds_first"] + " " + STORY["file"]
     last = []
     for i in range(9):
-        plan = look.plan_look(script("heist", ("tense",), both), i, last, "free")
+        plan = look.plan_look(script("heist", ("tense",), both), i, last, "free", lib=ALL)
         assert plan["staging"]["id"] not in [f["look"]["staging"] for f in last[-2:]], i      # three stagings fit (dog, soldiers, handover): the third film back is the first that may share
         last.append({"slug": f"f{i}", "look": look.ids(plan)})
     assert {f["look"]["staging"] for f in last} == {"finds_first", "file", "handover"}
@@ -336,3 +347,10 @@ def test_a_look_that_is_planned_again_brings_its_own_anchor(tmp_path):
         assert anchor.split("/")[1] in R.status_get(ep, "Style anchor") and (ep / "refs" / anchor.split("/")[1]).exists()
     R.look_auto(ep)     # without a plan's anchor an approved one stays
     assert "spring_yard" in R.status_get(ep, "Style anchor")
+
+
+def test_the_look_judge_gets_a_frame_of_every_sentence(tmp_path):
+    words = [{"line": f"l{i}", "t0": t, "t1": t + 1.0} for i, t in enumerate((.8, 3.0, 6.0, 30.0))]
+    (tmp_path / "timeline.json").write_text(json.dumps({"words": words}), encoding="utf-8")
+    assert look.line_times(tmp_path) == ["3.50", "6.50"]     # 1.3 s is the look frame itself, 30 s is not built yet at this step
+    assert look.line_times(tmp_path / "none") == []

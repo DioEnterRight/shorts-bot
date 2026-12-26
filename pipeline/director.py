@@ -534,9 +534,9 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
     if free_work and not strict:   # Claude judging free work: the strict questions on top of its own, doubt = reject
         ans = model.get("answers") or {}
         qs = model.get("_questions") or QUESTIONS_FREE
-        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() not in ("yes", "no")]
+        unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) not in ("yes", "no")]
         extra += [{"kind": "judge:no", "what": q, "where": "judge (free work)", "fix": "fix what the question names"}
-                  for i, q in enumerate(qs, 1) if str(ans.get(f"w{i}", "")).strip().lower() == "no"]
+                  for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) == "no"]
         if unsure or doubt:
             extra.append({"kind": "doubt", "what": f"free-model work: judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)", "where": "judge",
                           "fix": "doubt = reject for free-model work: make the problem visible or remove it"})
@@ -544,8 +544,8 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
     if strict:
         ans = model.get("answers") or {}
         qs = model.get("_questions") or []
-        unsure = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() not in ("yes", "no")]
-        noes = [q for i, q in enumerate(qs, 1) if str(ans.get(str(i), "")).strip().lower() == "no"]
+        unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) not in ("yes", "no")]
+        noes = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
         extra += [{"kind": "judge:no", "what": q, "where": "free judge", "fix": "fix what the question names"} for q in noes]
         if unsure or doubt or mv not in VERDICTS:
             extra.append({"kind": "doubt", "what": f"free judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)" + (" and no verdict" if mv not in VERDICTS else ""),
@@ -567,6 +567,13 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         v = "reject"
     out["verdict"] = v
     return out
+
+
+def said(answer) -> str:
+    """The word of a closed answer: "yes", or "yes: the captain is in the frame" (a judge often adds its reason; on 25 Dec eight such answers were counted as no answer).
+    The word must stand alone or before a punctuation mark: "no people sit here" is no closed answer."""
+    m = re.match(r"\s*(yes|no|unsure)\s*(?:$|[:.,;(\u2013\u2014-])", str(answer or "").lower())
+    return m.group(1) if m else ""
 
 
 def stable(result: dict, key: str, store: Path | dict | None) -> dict:
@@ -674,8 +681,8 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
         body["files"] = [Path(str(f)).name for f in body.get("files") or []]
         body["style_refs"] = [Path(str(f)).name for f in body.get("style_refs") or []]
         body["grips"] = [dict(g, file=Path(str(g.get("file") or "")).name) for g in body["grips"]]
-    work = ""
-    if packet.get("work") == "free" and not strict:   # Claude judging free-model work: the strict questions too, doubt = reject
+    work, work_w = "", packet.get("work") == "free" and not strict
+    if work_w:   # Claude judging free-model work: the strict questions too, doubt = reject
         work = ("\n\nFREE-MODEL WORK: a free model made this step, so it is judged by the stricter rules: answer each W question with yes, no or unsure "
                 "in \"answers\" as \"w1\", \"w2\" ...; any unsure, and any hand you cannot call ok, rejects the step.\n"
                 + "\n".join(f"W{i}. {q}" for i, q in enumerate(questions_of(packet), 1)))
@@ -689,7 +696,7 @@ def judge_prompt(packet: dict, strict: bool, blind: bool = False) -> str:
               "the same. What is right, what you checked and what this step cannot show yet is no finding: leave it out. No fault = an empty list. The form of \"answers\" stays as asked above.")
     tail = ("\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"answers\": {\"1\": \"yes|no|unsure\", ...}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"fixes\": [{\"what\": \"...\", \"where\": \"<time or place>\", \"fix\": \"...\"}]}" if strict else
-            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"}, "
+            "\n\nReply with ONLY JSON: {\"film_sha\": \"<packet film_sha>\", \"sight\": \"<the number>\", \"verdict\": \"pass|fix|reject\", \"pass\": true|false, \"answers\": {\"<n>\": \"...\"" + (", \"w1\": \"yes|no|unsure: why\", ... one for every W question" if work_w else "") + "}, "
             "\"hands\": {\"g01\": \"ok|inside|gap|odd|jump|unsure\"}, \"findings\": [{\"severity\": \"blocking|note\", \"time\": \"...\", \"what\": \"...\", \"fix\": \"...\"}], "
             "\"fixes\": [{\"what\": \"...\", \"where\": \"...\", \"fix\": \"...\"}]}")
     sight = ("\n\nSIGHT CHECK: the FIRST image shows a 4-digit number. Copy it into \"sight\". An answer without it is thrown away." if packet.get("sight") else "")
@@ -736,7 +743,20 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
-JUDGE_RULE = "2026-12-23"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
+def _reply(text: str | None) -> dict | None:
+    """The judge's JSON. Its yes/no answers count wherever it wrote them: beside "answers" instead of inside, or as "W1"
+    (26 Dec: all eight answers of a rough lay one level too high, twice, and were read as "no answer"). An answer that lies inside is never replaced."""
+    v = _json(text)
+    if v is None:
+        return None
+    ans = {str(k).lower(): a for k, a in v["answers"].items()} if isinstance(v.get("answers"), dict) else {}
+    out = [k for k in v if re.fullmatch(r"[wW]\d+", str(k))]
+    for k in out:
+        ans.setdefault(k.lower(), v[k])
+    return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
+
+
+JUDGE_RULE = "2026-12-26"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
@@ -752,6 +772,35 @@ def input_key(packet: dict, blind: bool = False) -> str:
     core["grips"] = [(g.get("id"), g.get("t"), g.get("prop")) for g in grips_of(packet)]
     core["machine"] = [(f.get("kind"), f.get("what")) for f in (packet.get("machine") or {}).get("fixes", [])]
     return hashlib.sha256(json.dumps(core, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
+
+
+def complete(v: dict, packet: dict, ask) -> dict:
+    """An answer that leaves W questions out is asked again once (26 Dec: the judge passed a film and skipped all eight; doubt = reject, whatever the
+    film is like). Only the missing answers are taken over; findings and fixes of both count, the stricter verdict and the worse word on a hand stand.
+    An answer that is there ("no", "unsure") is never asked again; what is still missing stays missing = doubt."""
+    has = lambda d, k: str((d.get("answers") or {}).get(k) or "").strip()
+    miss = [f"w{i}" for i, _ in enumerate(questions_of(packet), 1) if not has(v, f"w{i}")]
+    if not miss:
+        return v
+    try:
+        w = ask(f"\n\nYOUR LAST ANSWER LEFT OUT {', '.join(m.upper() for m in miss)}. Give the whole answer again, with every W question answered yes, no or unsure, INSIDE \"answers\" as \"w1\", \"w2\" ...")
+    except Exception:  # noqa: BLE001 - no second answer: the first stays as it is, incomplete
+        return v
+    if not w or w.get("film_sha") not in (None, packet.get("film_sha")) or (packet.get("sight") and str(w.get("sight", "")).strip() != str(packet["sight"])):
+        return v
+    out = dict(v, answers={**(v.get("answers") or {}), **{k: w["answers"][k] for k in miss if has(w, k)}}, asked_again=miss)
+    for k in ("findings", "fixes"):
+        out[k] = list(v.get(k) or []) + [f for f in w.get(k) or [] if f not in (v.get(k) or [])]
+    words = [str(x.get("verdict", "")).lower() for x in (v, w)]
+    if all(x in VERDICTS for x in words):
+        out["verdict"] = worst(*words)
+    hands = dict(v.get("hands") or {})
+    for g, word in (w.get("hands") or {}).items():
+        if str(hands.get(g, "ok")).strip().lower() == "ok":
+            hands[g] = word
+    if hands:
+        out["hands"] = hands
+    return out
 
 
 def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_: int = 0, store: Path | dict | None = None, primary: str | None = None,
@@ -792,7 +841,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         if call is None:
             continue
         try:
-            v = _json(call(judge_prompt(shown, strict, blind), files))
+            v = _reply(call(judge_prompt(shown, strict, blind), files))
         except Exception as e:  # noqa: BLE001 - any failure of a judge hands over to the next one
             v, err = None, str(e)[:200]
         else:
@@ -803,6 +852,8 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
             v, err = None, f"did not prove it saw the images (sight {v.get('sight')!r}, the image shows {packet['sight']})"
         elif v and strict and packet.get("step") in PICTURE_STEPS and not packet.get("sight"):
             v, err = None, "no sight check on a picture step: the free judge may not judge it blind"
+        if v and not strict and packet.get("work") == "free":
+            v = complete(v, packet, lambda more: _reply(call(judge_prompt(shown, strict, blind) + more, files)))
         if v:
             v["_questions"] = questions_of(packet)
             if strict:

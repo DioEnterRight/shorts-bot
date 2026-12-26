@@ -314,7 +314,7 @@ def plan_staging(script: dict | None, seed: int | str, last: list[dict] | None =
     opts, text, want = (lib or library())["staging"], _text(script), moods(script)
     rnd = random.Random(f"{seed}|staging")
     last = [ids(f.get("look")).get("staging") for f in (history() if last is None else last)][-WINDOW:]
-    ok = [o for o, v in opts.items() if all(_words(text, w) for w in v["needs"])]
+    ok = [o for o, v in opts.items() if not v.get("off") and all(_words(text, w) for w in v["needs"])]      # off = a reason: built, not yet passed by the judge
     fresh = [o for o in ok if o not in last[-STAGING_RESTS:]]
     ago = lambda o: next((i for i, x in enumerate(reversed(last)) if x == o), WINDOW)
     score = {o: 3 * min(3, _words(text, opts[o]["words"])) + sum(4 - i for i, m in enumerate(want) if m in opts[o]["moods"]) + (2 if opts[o]["needs"] else 0) - max(0, 5 - ago(o)) + rnd.random() for o in ok}
@@ -552,30 +552,46 @@ def remember_film(ep: Path, plan: dict | None, work: str, film: str) -> None:
 FRAME_AT = "1.3"        # s: just after the hook, everybody of the place is in the picture
 
 
+def line_times(ep: Path) -> list[str]:
+    """The middle of every sentence in the first 10 s (the scene that exists at the look step): the judge is asked whether each sentence has its thing in the frame, and one
+    frame cannot answer that."""
+    try:
+        words = json.loads((Path(ep) / "timeline.json").read_text(encoding="utf-8")).get("words") or []
+    except (OSError, ValueError, AttributeError):
+        return []
+    by: dict = {}
+    for w in words:
+        by.setdefault(w.get("line"), []).append(w)
+    mid = [(v[0]["t0"] + v[-1]["t1"]) / 2 for v in by.values()]
+    return [f"{t:.2f}" for t in mid if t < 10 and abs(t - float(FRAME_AT)) > .25]
+
+
 def own_frames(ep: Path, film: str) -> tuple[list[Path], str | None]:
     """The look frame of a planned film, of the film as it is now: look/frame.jpg with look/frame.txt = the film it shows. Missing or of an
     older film: it is shot now (no captions). refs/ holds the style anchor, another film's picture, so it is never the answer.
     -> (frames, None) or ([], why)."""
     ep = Path(ep).resolve()
     jpg, txt = ep / "look" / "frame.jpg", ep / "look" / "frame.txt"       # .txt: a .json in here would change the film's hash
-    if jpg.exists() and txt.exists() and txt.read_text(encoding="utf-8").strip() == film:
-        return [jpg], None
+    out = _qc(ep).parent / "look_frame"
+    more = lambda: [p for p in sorted(out.glob("t*.jpg"), key=lambda p: float(p.stem[1:])) if float(p.stem[1:]) != float(FRAME_AT)]
+    times = line_times(ep)
+    if jpg.exists() and txt.exists() and txt.read_text(encoding="utf-8").strip() == film and len(more()) >= len(times):
+        return [jpg, *more()], None
     if not (ep / "index.html").exists() or not (ep / "film.js").exists():
         return [], "no film.js yet, so no frame of this film: build its first scene on the look plan, then judge the look"
-    out = _qc(ep).parent / "look_frame"
     for p in out.glob("t*.jpg"):
         p.unlink()
     try:
-        r = subprocess.run(["node", "tools/render.mjs", f"episodes/{ep.name}/index.html", "--q", "s=.5&nocap=1", "--stills", FRAME_AT, "--dir", str(out)], cwd=ep.parents[1],
+        r = subprocess.run(["node", "tools/render.mjs", f"episodes/{ep.name}/index.html", "--q", "s=.5&nocap=1", "--stills", ",".join([FRAME_AT, *times]), "--dir", str(out)], cwd=ep.parents[1],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", check=False, timeout=600)
-        got = sorted(out.glob("t*.jpg"))
+        got = sorted(out.glob("t*.jpg"), key=lambda p: abs(float(p.stem[1:]) - float(FRAME_AT)))
         if r.returncode or not got:
             return [], f"the look frame could not be shot: {(r.stdout + r.stderr)[-300:]}"
     except (OSError, subprocess.SubprocessError) as e:
         return [], f"the look frame could not be shot: {str(e)[:300]}"
     jpg.write_bytes(got[0].read_bytes())
     txt.write_text(film, encoding="utf-8")
-    return [jpg], None
+    return [jpg, *more()], None
 
 
 def reel_row(ep: Path) -> dict:

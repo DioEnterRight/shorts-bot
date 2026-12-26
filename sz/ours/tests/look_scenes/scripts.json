@@ -552,7 +552,7 @@
    ],
    "scene": {
     "cast": [
-     "engineer"
+     "engineer/clerk"
     ],
     "names": [
      "inspector"
@@ -1355,8 +1355,8 @@
    "scene": {
     "cast": [
      "tycoon",
-     "driver_quiet",
-     "granny"
+     "journalist/courier",
+     "granny/buyer"
     ],
     "names": [
      "merchant",
@@ -1458,12 +1458,12 @@
     }
    },
    "light": {
-    "id": "day_kitchen",
-    "what": "bright clean day through a window",
+    "what": "candles in a stone room, dusk in the window",
     "p": {
-     "place": "kitchen",
-     "state": "kitchen"
-    }
+     "place": "stone_office",
+     "state": "fort_office"
+    },
+    "id": "candle_evening"
    },
    "motion": {
     "id": "wide_eyed",
@@ -1752,15 +1752,13 @@
    ],
    "scene": {
     "cast": [
-     "officer_navy",
-     "guard_30/prussian",
+     "officer_navy/boots",
      "soldier_tache/prussian",
      "recruit/prussian",
      "soldier_stout/prussian"
     ],
     "names": [
      "captain",
-     "soldier",
      "soldier",
      "soldier",
      "soldier"
@@ -1792,7 +1790,7 @@
       "soldier"
      ]
     ],
-    "chosen": "Our staging: four of the ten soldiers are in the picture; the front of the town hall is a stand-in, not a model of the real one."
+    "chosen": "Our staging: three of the ten soldiers are in the picture; the front of the town hall is a stand-in, not a model of the real one."
    },
    "facts": [
     "Voigt bought parts of used Prussian Guards captain's uniforms from several shops and tested their effect on soldiers.",
@@ -1812,44 +1810,36 @@
   "writer": "recorded",
   "plan": {
    "camera": {
-    "id": "dolly_zoom",
-    "what": "drives back while the lens closes in: the people stay, the place rushes up behind them",
+    "what": "comes down from above to the eyes",
     "p": {
      "keys": [
       [
        -1,
        {
-        "d": 0.95,
-        "f": 1.45,
-        "ty": 0.2
+        "d": 1.82,
+        "h": 1.5,
+        "ty": 0
        }
       ],
       [
        0,
        {
-        "d": 0.86,
-        "f": 1.15,
-        "ty": 0.05
-       }
-      ],
-      [
-       0.15,
-       {
-        "d": 0.95,
-        "f": 1.06,
-        "ty": -0.12
+        "d": 1.43,
+        "h": 1.3,
+        "ty": 0
        }
       ],
       [
        1,
        {
-        "d": 1.6,
-        "f": 0.68,
-        "ty": -0.1
+        "d": 0.885,
+        "h": 0,
+        "ty": 0.02
        }
       ]
      ]
-    }
+    },
+    "id": "crane_down"
    },
    "framing": {
     "id": "wide_close",
@@ -1863,12 +1853,12 @@
     }
    },
    "light": {
-    "id": "grey_harbour",
-    "what": "flat grey day over the water",
+    "what": "golden late afternoon in a town square",
     "p": {
-     "place": "jetty",
-     "state": "sea_grey"
-    }
+     "place": "town_square",
+     "state": "town_gold"
+    },
+    "id": "gold_square"
    },
    "motion": {
     "id": "calm_sure",
@@ -1925,9 +1915,9 @@
    },
    "staging": {
     "id": "file",
-    "what": "one leader sends a file of people through a doorway; they march in step round the corner and in",
+    "what": "one leader sends a file of people through a doorway; they march up the way in step and in",
     "p": {
-     "people": 5
+     "people": 4
     }
    },
    "moods": [
