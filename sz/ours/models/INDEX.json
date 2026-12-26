@@ -2633,17 +2633,20 @@
     "region": "US",
     "scale": 1.0
    },
-   "type": "one-storey brick neighbourhood grocery, counter service",
+   "type": "one-storey brick neighbourhood grocery, counter service; the building with its fittings, not yet stocked",
    "copy_for": "sz/ours/lib/en/props/corner_grocery.js",
    "needs": [
     "sz/ours/lib/en/props/corner_grocery_front.js",
+    "sz/ours/lib/en/props/corner_grocery_front_mesh.js",
     "sz/ours/lib/en/props/corner_grocery_inside.js",
+    "sz/ours/lib/en/props/corner_grocery_inside_mesh.js",
     "sz/ours/lib/en/props/corner_grocery_kit.js",
     "sz/ours/lib/en/props/corner_grocery_dims.js",
-    "sz/ours/lib/en/props/shop_goods.js",
-    "sz/ours/lib/en/props/cash_register.js",
-    "sz/ours/lib/en/props/coffee_mill.js",
-    "sz/ours/lib/en/props/counter_scale.js"
+    "sz/ours/lib/en/props/corner_grocery_font.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/en/props/corner_grocery_goods.js (furnish: goods and machines; with it shop_goods.js, cash_register.js, counter_scale.js, coffee_mill.js)"
    ],
    "grips": [],
    "poly": null,
