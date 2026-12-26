@@ -1,2 +1,1 @@
-round old_telephone 4 0,1,2,3
-old_telephone_c props/old_telephone 0 .5 check
+door old_telephone rough
