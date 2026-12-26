@@ -73,6 +73,7 @@ def main() -> int:
         step("voice", lambda: S.c_voice(Namespace(video=NAME, voice="", ok=None, said=None, second=False)))
     S.pencil()
     step("look: engine and library into the video", lambda: S.c_look(Namespace(video=NAME, anchor=None, plan=True)))
+    step("the starting page draws as it is", lambda: S.c_stills(Namespace(video=NAME, times="1.0")))
     tl = S.load(ep / "timeline.json") if (ep / "timeline.json").exists() else None
     shutil.copyfile(fixture / "film.js", ep / "film.js")
     if tl is None or not (ep / "audio" / "vo.wav").exists():

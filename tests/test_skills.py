@@ -46,6 +46,11 @@ def test_the_start_file_is_for_one_maker_and_one_language(sid, tmp_path):
 def test_a_whole_skill_is_built_without_a_leak(tmp_path):
     s = B.build("org-free-hindi", tmp_path)
     assert not B.leaks(s) and (s.studio / "studio.py").exists() and not (s.studio / "org" / "ours" / "lib" / "en").exists()
+    engine = s.studio / "org/pack/plugin/skills/org-visual/engine"
+    start = (engine / "film.js").read_text(encoding="utf-8")      # without it no film folder can be made; the Hindi one starts with Roman captions and Indian people
+    assert start.index("romanCaptions(L)") < start.index("import('./sets/") and "CAST_IN" in start
+    for m in re.findall(r"(?:from |import\()'\./([^']+)'", start):
+        assert (engine / m).exists() or (s.studio / "org/ours" / m).exists() or (s.studio / "org/ours/lib/hi" / m).exists(), m
 
 
 @pytest.mark.slow

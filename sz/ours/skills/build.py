@@ -219,7 +219,8 @@ def library(s: Skill) -> None:
         s.put(f, f"studio/org/ours/lib/{f.name}")
     s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith("_demo.js"))
     s.tree(OURS / "lib" / "tex", "studio/org/ours/lib/tex")
-    if s.lang == "hi":
+    if s.lang == "hi":      # every film starts from the engine's film.js; the engine's own one is an English story
+        s.text("studio/org/pack/plugin/skills/org-visual/engine/film.js", (SRC / "film_start_hi.js").read_text(encoding="utf-8"))
         s.tree(OURS / "sets", "studio/org/ours/sets", lambda r: not r.endswith("_demo.js"))
     here = lambda p: (s.dir / "studio" / name(clean(p))).exists()
     s.text("studio/org/ours/lib/INDEX.json", json.dumps({"about": f"The only library of this skill ({s.lang}).", "entries": [dict(e, path=clean(e["path"])) for e in lib["entries"] if e["path"].startswith("sz/") and here(e["path"])]}, ensure_ascii=False, indent=1))
