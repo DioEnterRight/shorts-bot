@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""Builds the four skills that work alone (Claude or a free model, Hindi or English) from this repository's own sources.
+
+    python sz/ours/skills/build.py [--out DIR] [--only org-claude-hindi] [--zip]
+
+Every skill is one folder: SKILL.md (the AI reads it first), setup.py, guide/, licences and studio/ (judges, rules, engine, ONE language's library, sound).
+Nothing is kept twice in git: the built folders go outside the repository. What is ours alone (the bot, posting, keys, private voices, names, paths) stays
+out: clean() rewrites the words, leaks() stops the build when something slipped through.
+"""
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import re
+import shutil
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parent / "src"
+OURS, PACK = ROOT / "sz" / "ours", ROOT / "sz" / "pack"
+KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"
+ENGINE = PACK / "plugin" / "skills" / "org-visual" / "engine"
+SKILLS = {f"org-{w}-{n}": (w, lg) for w in ("claude", "free") for n, lg in (("hindi", "hi"), ("english", "en"))}
+TEXT = {".py", ".js", ".mjs", ".md", ".json", ".txt", ".html", ".sh", ".yaml", ".yml", ".css"}
+
+DESK = ("director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
+        "sound_approved", "sound_judge", "sz_key")
+TOOLS = ("sz_rules.py", "camera_plan.py", "one_draw.py", "chunk_keep.py", "thumb.py", "model_lib.py", "lib_film.py", "look_film.py", "camera_rules.mjs", "stagecheck.mjs",
+         "hand_rules.mjs", "hand_measure.mjs", "hand_probe.mjs", "motion_pairs.mjs", "opaque_check.mjs", "opencheck.mjs", "walkcheck.mjs", "patient.mjs", "model_probe.mjs",
+         "add-ours.mjs", "cast_lint.mjs", "look_probe.mjs")
+DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWORDS.md", "MODEL_STANDARD.md", "RULES_PACKET.md", "look_library.json")
+
+# ───────────────────────── words that are ours alone ─────────────────────────
+WORDS = [
+    (r"C:/Users/Asus/[^\s\"'`)\]]*", ""), (r"[A-Z]:/(?:s6|backup|tmp)[^\s\"'`)\]]*", ""),
+    (r"\s*\((?:owner|Dio)[^()\n]{0,80}\)", ""), (r"\bDio's own words\b", "the rule"), (r"\bDio's\b", "the maker's"), (r"\bDio\b", "the maker"),
+    (r"\bCONS & COINS\b", "MY CHANNEL"), (r"(?i)\bcons ?(?:&|and|-and-) ?coins(?:-sz)?\b", "the channel"), (r"(?i)segment ?zero\w*", "ORG"),
+    (r"\bSZ(?=[0-9])", "M"), (r"\bSZ_", "ORG_"), (r"\bSZ\b", "ORG"), (r"szjudge_", "judge_"),
+    (r"(?<![A-Za-z0-9])sz_(?=[a-z])", "org_"), (r"(?<![A-Za-z0-9_])sz/", "org/"), (r"([\"'])sz\1", r"\1org\1"), (r"\bsz-(?=[a-z*])", "org-"), (r"\bsz\.ours", "org.ours"), (r"sfx/sz\b", "sfx/org"),
+    (r"\bsz_\b", "org_"), (r"\bpipeline(?=[./])", "desk"), (r"\bfrom pipeline import", "from desk import"), (r"\bpython -m pipeline\b", "python -m desk"),
+    (r"\bshorts-bot(?:-local)?\b", "studio"), (r"GEMINI_API_KEY", "YOUR_OWN_KEY"),
+]
+WORDS = [(re.compile(a), b) for a, b in WORDS]
+LEAKS = re.compile(r"\bDio\b|Asus|(?i:cons ?& ?coins|consandcoins|segment ?zero|shorts-bot)|C:/Users|(?<![A-Za-z0-9_])(?:sz_[a-z]|sz/|SZ_|SZ\d)|\bpipeline[./]|GEMINI_API_KEY|FREELLM|OAUTH_TOKEN|gemini_tts|"
+                   r"YT_REFRESH|IG_PAGE|\bREEL (?:SPOTS|·)|reel_(?:script|director|menu|check)|\"style\": \"reel\"")
+
+
+def clean(t: str) -> str:
+    t = t.replace("\\n", "\\n\x01")      # a word after an escaped line break is a word too
+    for a, b in WORDS:
+        t = a.sub(b, t)
+    return t.replace("\x01", "")
+
+
+def name(p: str) -> str:
+    return re.sub(r"(^|/)sz_", r"\1org_", p).replace("sfx/sz/", "sfx/org/")
+
+
+class Skill:
+    def __init__(self, sid: str, out: Path):
+        self.id, (self.who, self.lang), self.dir = sid, SKILLS[sid], out / sid
+        self.studio = self.dir / "studio"
+        self.other = "en" if self.lang == "hi" else "hi"
+
+    # ── writing ──
+    def text(self, rel: str, t: str) -> None:
+        p = self.dir / name(rel)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(t, encoding="utf-8", newline="\n")
+
+    def put(self, src: Path, rel: str, edit=None) -> None:
+        p = self.dir / name(rel)
+        if src.suffix not in TEXT or src.name.endswith("package-lock.json"):
+            p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, p)
+            return
+        t = src.read_text(encoding="utf-8")
+        if edit:
+            t = edit(t)
+        if src.suffix == ".py":
+            t = ast.unparse(ast.parse(t)) + "\n"      # no comments: they tell our own history
+        self.text(rel, clean(t))
+
+    def tree(self, src: Path, rel: str, keep=lambda r: True) -> None:
+        for f in sorted(src.rglob("*")):
+            r = f.relative_to(src).as_posix()
+            if f.is_file() and "__pycache__" not in r and keep(r):
+                self.put(f, f"{rel}/{r}")
+
+
+GONE = {"voice": ("_synthesize_gemini", "_synthesize_edge", "_synthesize_kokoro", "synthesize", "kokoro_fit", "pace_wpm"), "sz_voice": ("zonos_ready", "zonos_line", "speak_zonos", "gemini_take", "speak_gemini", "_audio_in", "GEMINI_API", "ZONOS")}      # engines with a key or a build of their own
+
+
+def without(t: str, names: tuple) -> str:
+    tree = ast.parse(t)
+    tree.body = [n for n in tree.body if getattr(n, "name", None) not in names and not (isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) in names)]
+    return ast.unparse(tree)
+
+
+def swap(t: str, *pairs) -> str:
+    """Exact replacements that must be there: a changed source stops the build instead of shipping something half patched."""
+    for a, b in pairs:
+        if a not in t:
+            raise SystemExit(f"build: not found in the source any more: {a[:90]!r}")
+        t = t.replace(a, b)
+    return t
+
+
+# ───────────────────────── the engine files one language needs ─────────────────────────
+IMP = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"`])(\.{1,2}/[^'"`$?]+)""")
+
+
+def bare(t: str) -> str:
+    return re.sub(r"(^|[^:'\"\\])//.*$", r"\1", re.sub(r"/\*.*?\*/", "", t, flags=re.S), flags=re.M)
+
+
+def episode_files(lang: str) -> dict[str, Path]:
+    """What an episode can import, by its path in the episode."""
+    v = {p.relative_to(ENGINE).as_posix(): p for p in ENGINE.rglob("*") if p.is_file()}
+    for d, s in [("lib", "lib"), *((d, f"lib/{lang}/{d}") for d in ("props", "cast", "sets")), *([("sets", "sets")] if lang == "hi" else [])]:
+        if (OURS / s).exists():
+            v |= {f"{d}/{f.name}": f for f in (OURS / s).iterdir() if f.suffix == ".js"}
+    return v
+
+
+def engine_needed(lang: str) -> set[str]:
+    """English: the whole engine. Hindi: the engine's own parts and what our Hindi library and the light plans import, never the rest of the English library."""
+    v = episode_files(lang)
+    if lang == "en":
+        return {n for n in v if ENGINE in v[n].parents}
+    mods = ast.literal_eval(re.search(r"^MODULES = (\[.*?\])", (OURS / "tools" / "look_film.py").read_text(encoding="utf-8"), re.S | re.M)[1])
+    todo = [n for n in v if ENGINE not in v[n].parents or (n.startswith(("core/", "kit/", "world/", "materials/")) or "/" not in n and n != "film.js")] + mods + ["cast/figure.js", "cast/acting.js", "cast/costumes.js", "cast/crowd.js"]
+    seen: set[str] = set()
+    while todo:
+        n = todo.pop()
+        if n in seen or n not in v:
+            continue
+        seen.add(n)
+        if n.endswith(".js"):
+            here = Path("/" + n).parent
+            for m in IMP.finditer(bare(v[n].read_text(encoding="utf-8", errors="replace"))):
+                parts: list[str] = []
+                for x in (here / m[2]).as_posix().split("/"):
+                    parts = parts[:-1] if x == ".." else parts if x in ("", ".") else [*parts, x]
+                todo.append("/".join(parts))
+    return {n for n in seen if ENGINE in v[n].parents}
+
+
+# ───────────────────────── one skill ─────────────────────────
+def desk(s: Skill) -> None:
+    for m in DESK:
+        edit = None
+        if m == "director":
+            edit = lambda t: swap(t, ('KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"\nBRAINS = KIT / "brains"', 'BRAINS = ROOT / "brain"'), ('/ "SKILL.md").read_text', '/ "RULES.md").read_text'),
+                                  ('MISS_LOG = ROOT / "data" / "model_misses.jsonl"', 'MISS_LOG = ROOT / "model_misses.jsonl"'), ('os.getenv("SHORTS_SOUND_DB")', 'None'), ('os.environ["SHORTS_SOUND_DB"]', '""'),
+                                  ('"claude")).lower()', f'"{s.who}")).lower()'))
+        elif m == "sz_sound":
+            edit = lambda t: swap(t, ('LIB = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "library"', 'LIB = ROOT / "sound"'))
+        elif m == "look":
+            edit = lambda t: swap(t, ('"C:/Users/Asus/shorts-bot-local/reel_ref/reference_channel"', '"none"'))
+        elif m == "sz_voice":
+            edit = lambda t: without(swap(t, ('{"zonos": speak_zonos, "edge": speak_edge, "kokoro": speak_kokoro, "gemini": speak_gemini}', '{"edge": speak_edge, "kokoro": speak_kokoro}'),
+                                          (t.split('"""')[1], "The voice of a film, spoken line by line, with real word times. studio.py calls make().\n")), GONE["sz_voice"])
+        elif m == "voice":
+            edit = lambda t: without(t.replace(t.split('"""')[1], "Speaks a line with a free voice and finds its words. org_voice.py uses it."), GONE["voice"])
+        s.put(ROOT / "pipeline" / f"{m}.py", f"studio/desk/{m}.py", edit)
+    s.text("studio/desk/__init__.py", "")
+    for f in ("common.py", "brain.py", "narration.py"):
+        s.text(f"studio/desk/{f}", (SRC / f).read_text(encoding="utf-8"))
+    s.text("studio/studio.py", (SRC / "studio.py").read_text(encoding="utf-8"))
+    s.text("studio/requirements.txt", (SRC / "requirements.txt").read_text(encoding="utf-8"))
+    s.text("studio/config.yaml", f"# The only settings. Change the two names below.\nskill: {s.id}\nlang: {s.lang}\ndirector: {{judge: {s.who}, maker: {s.who}}}\nchannel: {{name: My Channel, handle: \"@mychannel\"}}\nvideo: {{fps: 30}}\n")
+
+
+PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.S)
+
+
+def brains(s: Skill) -> None:
+    who = f"{s.who}-{s.lang}"
+    have = dict(PACKET.findall((KIT / "brains" / who / "SKILL.md").read_text(encoding="utf-8")))
+    own = dict(PACKET.findall((SRC / "packets.md").read_text(encoding="utf-8")))
+    use = {k: have[k] for k in ("sz_script", "sz_film", *(("sz_templates",) if s.who == "free" else ())) if k in have}
+    use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
+    if s.lang == "hi":      # the Hindi words, which the bot reads from its channel folder
+        style = dict(PACKET.findall((KIT / "channels" / "hindi" / "profiles" / "style.md").read_text(encoding="utf-8")))
+        use["sz_script"] += "\nHOW HINDI SOUNDS HERE\n" + "\n".join(style[k].strip() for k in ("language", "tts_line", "roman_lock"))
+    fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
+    s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
+    d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
+    s.text("studio/brain/director/RULES.md", clean("# Rules of the judge\n\n" + fmt(d)) + "\n")
+
+
+def library(s: Skill) -> None:
+    lib, half = json.loads((OURS / "lib" / s.lang / "INDEX.json").read_text(encoding="utf-8")), OURS / "lib" / s.lang
+    need = engine_needed(s.lang)
+    vis = PACK / "plugin" / "skills" / "org-visual"
+    s.tree(vis / "engine", "studio/org/pack/plugin/skills/org-visual/engine", lambda r: r in need)
+    for d in ("look_pack", "references", "tools", *(("catalog", "templates", "stages") if s.lang == "en" else ("templates", "stages"))):
+        s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
+    for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
+        s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
+    s.put(PACK / "LICENSE.txt", "LICENSE.txt")
+    s.put(PACK / "CREDITS.txt", "CREDITS.txt")
+    # ours: the helpers of the engine and this language's things only
+    for f in sorted((OURS / "lib").glob("*.js")):
+        s.put(f, f"studio/org/ours/lib/{f.name}")
+    s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith("_demo.js"))
+    s.tree(OURS / "lib" / "tex", "studio/org/ours/lib/tex")
+    if s.lang == "hi":
+        s.tree(OURS / "sets", "studio/org/ours/sets", lambda r: not r.endswith("_demo.js"))
+    here = lambda p: (s.dir / "studio" / name(clean(p))).exists()
+    s.text("studio/org/ours/lib/INDEX.json", json.dumps({"about": f"The only library of this skill ({s.lang}).", "entries": [dict(e, path=clean(e["path"])) for e in lib["entries"] if e["path"].startswith("sz/") and here(e["path"])]}, ensure_ascii=False, indent=1))
+    m = json.loads((OURS / "models" / "INDEX.json").read_text(encoding="utf-8"))
+    m["entries"] = [e for e in m["entries"] if here(e["module"])]
+    for e in m["entries"]:      # our proof folders are not shipped; a saved model keeps its GLB
+        if e.get("glb"):
+            s.put(ROOT / e["glb"], f"studio/{clean(e['glb'])}")
+    s.text("studio/org/ours/models/INDEX.json", clean(json.dumps(m, ensure_ascii=False, indent=1)))
+    s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md")
+    s.tree(OURS / "models" / "quality_refs", "studio/org/ours/models/quality_refs")
+    s.tree(OURS / "look_frames", "studio/org/ours/look_frames")
+
+
+def rules(s: Skill) -> None:
+    for t in TOOLS:
+        edit = None
+        if t == "add-ours.mjs":
+            edit = lambda x: swap(x, ("path.join(OURS, '..', '..', ...'.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'.split('/'))", "path.join(OURS, 'fonts', 'Poppins-ExtraBold.ttf')"))
+        elif t == "sz_rules.py":
+            edit = lambda x: x.replace("sz/ours/requirements-sz.txt", "requirements.txt")
+        elif t == "thumb.py":
+            edit = lambda x: swap(x, ('"toon2d/fonts/Poppins-ExtraBold.ttf"', '"sz/ours/fonts/Poppins-ExtraBold.ttf"'), ('ROOT / "toon2d" / "fonts"', 'ROOT / "sz" / "ours" / "fonts"'))
+        s.put(OURS / "tools" / t, f"studio/org/ours/tools/{t}", edit)
+    for t in ("render_gpu.mjs",):
+        s.put(OURS / "gpu" / t, f"studio/org/ours/gpu/{t}")
+    for d in DOCS:
+        s.put(OURS / d, f"studio/org/ours/{d}", (lambda t: re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t)) if d == "MISTAKES.md" else None)      # how our own bot went wrong is no buyer's business
+    s.put(ROOT / "toon2d" / "fonts" / "Poppins-ExtraBold.ttf", "studio/org/ours/fonts/Poppins-ExtraBold.ttf")
+    s.put(ROOT / "toon2d" / "fonts" / "OFL-Poppins.txt", "studio/org/ours/fonts/OFL-Poppins.txt")
+    for f in sorted((OURS / "variety").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        if "options" in d:      # one language only: its options, its worked examples
+            d["options"] = {k: dict(o, worked={s.lang: o["worked"][s.lang]} if isinstance(o.get("worked"), dict) and s.lang in o["worked"] else o.get("worked")) for k, o in d["options"].items() if s.lang in (o.get("langs") or [s.lang])}
+        s.text(f"studio/org/ours/variety/{f.name}", clean(json.dumps(d, ensure_ascii=False, indent=1)))
+    for f in sorted((OURS / "examples").glob(f"{s.lang}*.json")):
+        s.put(f, f"studio/org/ours/examples/{f.name}")
+    for t in ("lib_test", "stage_fixture"):
+        s.tree(OURS / "tests" / t, f"studio/org/ours/tests/{t}")
+    s.put(ROOT / "sz" / "ws" / "package.json", "studio/org/ws/package.json")
+    s.put(ROOT / "sz" / "ws" / "package-lock.json", "studio/org/ws/package-lock.json")
+
+
+def sound(s: Skill) -> None:
+    lib = KIT / "library"
+    s.put(lib / "SOUND_INDEX.json", "studio/sound/SOUND_INDEX.json")
+    s.put(lib / "SOUND_LICENCES.md", "studio/sound/SOUND_LICENCES.md")
+    idx = json.loads((lib / "SOUND_INDEX.json").read_text(encoding="utf-8"))
+    for row in [*idx["music"].values(), *idx["sfx"].values()]:
+        s.put(lib / row["file"], f"studio/sound/{row['file']}")
+    for f in ("mixkit.json", "music_texture.json"):
+        s.put(OURS / "sound" / f, f"studio/org/ours/sound/{f}")
+    s.tree(OURS / "sound" / "approved", "studio/org/ours/sound/approved")
+    s.text("studio/org/ours/sound/voices.json", (SRC / "voices.json").read_text(encoding="utf-8"))
+
+
+def words(s: Skill) -> None:
+    """SKILL.md, setup.py and the guide, with the blocks of this skill: <!-- only:free --> ... <!-- /only -->."""
+    pick = lambda t: re.sub(r"<!-- only:([\w,]+) -->\n(.*?)<!-- /only -->\n?", lambda m: m[2] if {s.who, s.lang} >= set(m[1].split(",")) else "", t, flags=re.S)
+    v = {"LOOKARG": "" if s.who == "free" else " --anchor look_frames/<the light you want>", "ID": s.id, "LANG": "Hindi" if s.lang == "hi" else "English", "WHO": "Claude" if s.who == "claude" else "a free model"}
+    fill = lambda t: re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], pick(t)).replace("<!-- LANGCODE -->", s.lang)
+    s.text("SKILL.md", fill((SRC / "SKILL.md").read_text(encoding="utf-8")))
+    s.text("setup.py", (SRC / "setup.py").read_text(encoding="utf-8"))
+    for f in sorted((SRC / "guide").glob("*.md")):
+        s.text(f"guide/{f.name}", fill(f.read_text(encoding="utf-8")))
+
+
+def leaks(s: Skill) -> list[str]:
+    out = []
+    for f in s.dir.rglob("*"):
+        if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json":
+            t = f.read_text(encoding="utf-8", errors="replace")
+            out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t)]
+            if s.other in re.findall(r"ours/lib/(en|hi)/", t) and f.suffix in (".json", ".js"):
+                out.append(f"{f.relative_to(s.dir).as_posix()}: names the other language's library")
+    out += [f"other language's folder: {p}" for p in s.dir.rglob(s.other) if p.is_dir()]
+    return out
+
+
+def build(sid: str, out: Path) -> Skill:
+    s = Skill(sid, out)
+    if s.dir.exists():
+        shutil.rmtree(s.dir)      # only ever a folder this program made (out/<skill id>)
+    for step in (desk, brains, library, rules, sound, words):
+        step(s)
+    return s
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=ROOT / "out" / "skills")
+    ap.add_argument("--only", choices=tuple(SKILLS))
+    ap.add_argument("--zip", action="store_true")
+    a = ap.parse_args()
+    jobs = [(sid, a.out, a.zip) for sid in ([a.only] if a.only else SKILLS)]
+    with ProcessPoolExecutor(len(jobs)) as pool:
+        bad = [found for text, found in pool.map(one, jobs) if not print(text) and found]
+    return int(bool(bad))
+
+
+def one(job: tuple) -> tuple[str, int]:
+    sid, out, zipped = job
+    s = build(sid, out)
+    files, found = [f for f in s.dir.rglob("*") if f.is_file()], leaks(s)
+    if zipped and not found:
+        shutil.make_archive(str(s.dir), "zip", s.dir.parent, s.dir.name)
+    return "\n  ".join([f"{sid}: {sum(f.stat().st_size for f in files) / 1e6:.0f} MB, {len(files)} files, {len(found)} leaks", *found[:30]]), len(found)
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    raise SystemExit(main())

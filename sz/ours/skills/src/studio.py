@@ -1,0 +1,729 @@
+#!/usr/bin/env python3
+"""The studio: one command for every step of a video. The AI runs it, the buyer only answers questions.
+
+  python studio.py check                              is this computer ready?
+  python studio.py voices [--samples]                 the free voices (samples: one mp3 of each in OUTPUT/voice_samples)
+  python studio.py styles                             story styles, moods and lights to choose from
+  python studio.py library [word]                     the people, places and things that are ready
+  python studio.py new <video> --topic "..." [--voice edge:NAME|kokoro:NAME|own] [--style ID] [--mood a,b]
+  python studio.py next <video>                       what to do now
+  python studio.py brief <video> <step>               the rules of a step, written to work/<video>/brief_<step>.md
+  python studio.py judge <video> script|camera|look|rough|mid|final
+  python studio.py approve <video> script|look|final "<the buyer's own words>"
+  python studio.py voice <video> [edge:NAME|kokoro:NAME|own]
+  python studio.py look <video> [--anchor FILE] [--plan]    puts the engine and the library into the video, sets its light picture
+  python studio.py stills <video> 0.5,3.2             single pictures, any time
+  python studio.py precheck <video>                   hands, seats and framing, without drawing a film
+  python studio.py draw <video> rough|mid|final       each is drawn ONCE
+  python studio.py repairs <video>                    faults of the rough and mid, looked at on stills: opens the way to the final
+  python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2026 --region India --what "..."]
+  python studio.py package <video>                    thumbnail, title, description: checks them and fills OUTPUT/<video>/
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+VENV = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+if VENV.exists() and Path(sys.prefix).resolve() != (ROOT / ".venv").resolve():      # always the studio's own Python
+    raise SystemExit(subprocess.run([str(VENV), str(Path(__file__).resolve()), *sys.argv[1:]], check=False).returncode)
+sys.path[:0] = [str(ROOT), str(ROOT / "org" / "ours" / "tools")]
+for _s in (sys.stdout, sys.stderr):
+    _s.reconfigure(encoding="utf-8", errors="replace")
+os.environ["PYTHONUTF8"] = "1"
+
+OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
+TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
+CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
+LANG = CFG["lang"]
+WHO = "free" if "-free-" in CFG["skill"] else "claude"
+STEPS = ("script", "camera", "look", "rough", "mid", "final")
+APPROVED = ("script", "look", "final")
+FULL = "s=2&mb=6&mbmax=32&sh=.7"
+
+
+def stop(msg: str, code: int = 1):
+    print(msg)
+    raise SystemExit(code)
+
+
+def load(p: Path, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def dump(p: Path, d) -> None:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def ep_of(slug: str, there: bool = True) -> Path:
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        stop("a video's name has small letters, digits and hyphens only, for example lost-watch")
+    ep = WS / "episodes" / slug
+    if there and not (ep / "answers.json").exists():
+        stop(f"there is no video '{slug}' yet: python studio.py new {slug} --topic \"...\"")
+    return ep
+
+
+def qc(ep: Path) -> Path:
+    return WS / "qc" / ep.name
+
+
+def work(ep: Path) -> Path:
+    return ROOT / "work" / ep.name
+
+
+def run(*cmd, cwd: Path = WS, quiet: bool = False) -> int:
+    p = subprocess.run([str(c) for c in cmd], cwd=cwd, check=False, capture_output=quiet, text=True, encoding="utf-8", errors="replace")
+    if quiet and p.returncode:
+        print(((p.stdout or "") + (p.stderr or ""))[-1500:])
+    return p.returncode
+
+
+def must(*cmd, **k) -> None:
+    if rc := run(*cmd, **k):
+        stop(f"stopped: {' '.join(map(str, cmd))[:160]} (exit {rc})")
+
+
+# ───────────────────────── the judge, told about our steps ─────────────────────────
+CAMERA_QUESTIONS = [
+    "Does the camera tell THIS story: is it bold where something happens and quiet where that is stronger, and not one safe seat for the whole film?",
+    "Does the camera go with what travels (a hand, a thrown or carried thing, a person who leaves) to where it ends?",
+    "Do the people stand where they would really be, each at their own work, and not in one row or all in one picture line after line?",
+    "Is every line's thing (its shows) in the picture on that line?",
+    "Can a viewer always tell where they are: one place at a time, a hard cut only for a new place or time?",
+]
+
+
+def desk():
+    """The judges' code with this skill's order of steps: the script is judged and approved before a voice is made, the camera plan is judged by itself."""
+    from desk import director, judge_rules, look, variety
+
+    if "camera" not in director.STEPS:
+        director.STEPS = {"script": ("story",), "camera": ("voice",), "look": ("look",), "rough": ("animatic",), "mid": ("hook",), "final": ("sound", "final")}
+        director.ORDER = tuple(director.STEPS)
+        judge_rules.STEP_LINE["camera"] = "This step has words only: findings are about camera, story or other. file = camera.json, where = the line id."
+        asked = director.questions_of
+        director.questions_of = lambda pk: CAMERA_QUESTIONS if pk.get("step") == "camera" else asked(pk)
+        packet = director.step_packet
+
+        def step_packet(ep, step, ev, machine):
+            pk = packet(ep, step, ev, machine)
+            if step == "look" and look.load_plan(ep) is None:      # a film without a look plan is judged on its own frame too
+                own, why = look.own_frames(ep, director.film_sha(ep))
+                pk = {k: v for k, v in pk.items() if k not in ("sight", "missing")} | {"files": [str(p) for p in own]} | ({"missing": why} if why else {})
+                pk = director.dress(pk, director.qc_dir(ep) / "judge_look")
+            return pk
+
+        director.step_packet = step_packet
+        variety.GATES = {"script": tuple(g for g in variety.GATES["script"] if g != "voice"), "mid": ("caption",), "final": ("music", "cues")}      # the buyer chooses the voice
+    return director
+
+
+def judges() -> dict:
+    from desk import brain
+
+    brain.HERE["most"] = 8 if WHO == "free" else None
+    return {"claude": brain.ask if WHO == "claude" else None, "free": brain.ask if WHO == "free" else None}
+
+
+def rules(ep: Path, stage: str):
+    """The machine rules of a stage. The slow ones are kept for the same film, so that waiting for a judge never draws anything twice."""
+    from desk import org_gate as gate
+
+    if stage in ("story", "voice", "look"):
+        return gate.run(ep, stage, only=True)
+    d = desk()
+    h = hashlib.sha256((d.film_sha(ep) + stage).encode())
+    for f in (qc(ep) / f"checker_{stage}.json", *(ep / x for x in ("out/hook.mp4", "out/final.mp4", "audio/mix.wav", "audio/mix_hook.wav", "audio/events.json", "audio/music_plan.json"))):
+        h.update(f"{f.name}{f.stat().st_mtime_ns if f.exists() else 0}".encode())
+    keep, now = qc(ep) / f"rules_{stage}.json", h.hexdigest()
+    old = load(keep, {})
+    if old.get("key") == now:
+        return old["ok"], old["rep"]
+    ok, rep = gate.run(ep, stage, only=True)
+    dump(keep, {"key": now, "ok": ok, "rep": rep})
+    return ok, rep
+
+
+def lines_sha(ep: Path) -> str:
+    j = load(ep / "lines.json", {}) or {}
+    return hashlib.sha256(json.dumps([x.get("text") for x in j.get("lines", [])], ensure_ascii=False).encode()).hexdigest()[:12]
+
+
+def passed(ep: Path, step: str) -> bool:
+    r = load(qc(ep) / f"director_{step}.json", {}) or {}
+    if step == "script" and r.get("lines_sha") != lines_sha(ep):
+        return False
+    return r.get("verdict") == "pass" or (step in ("rough", "mid") and r.get("judge") in ("claude", "free-strict"))
+
+
+def approved(ep: Path, step: str) -> bool:
+    a = (load(ep / "approvals.json", {}) or {}).get(step)
+    return bool(a) and (step != "script" or a["lines_sha"] == lines_sha(ep))
+
+
+def settle_models(ep: Path, step: str) -> None:
+    """A thing that is not built yet waits in models_needed; in a finished film every one of them has its module."""
+    j = load(ep / "lines.json", {}) or {}
+    if step in ("script", "camera", "look"):
+        late = [m for m in j.get("models") or [] if m.get("module") in (None, "", "build")]
+        if late or "models" not in j:
+            j["models_needed"] = [*(j.get("models_needed") or []), *late]
+            j["models"] = [m for m in j.get("models") or [] if m not in late]
+            dump(ep / "lines.json", j)
+    elif left := j.get("models_needed"):
+        stop("these things still need their model (guide/new_thing.md), then move their rows to \"models\" in lines.json: " + ", ".join(str(m.get("what")) for m in left))
+
+
+def need(ep: Path, *what: str) -> None:
+    """what: "script" = judged, "script!" = judged and approved by the buyer."""
+    for w in what:
+        s = w.rstrip("!")
+        if not passed(ep, s):
+            stop(f"first: python studio.py judge {ep.name} {s}")
+        if w.endswith("!") and not approved(ep, s):
+            stop(f"first show the buyer the {s} and wait for their yes, then: python studio.py approve {ep.name} {s} \"<their words>\"")
+
+
+# ───────────────────────── commands ─────────────────────────
+def c_check(a) -> int:
+    return run(sys.executable, ROOT / "setup.py", "--check", cwd=ROOT)
+
+
+def c_voices(a) -> int:
+    v = load(OURS / "sound" / "voices.json")[LANG]["choices"]
+    for e, names in v.items():
+        print({"edge": "FREE, ONLINE (edge)", "kokoro": "FREE, OFFLINE (kokoro; once: python setup.py --offline-voice)"}[e])
+        for n, what in names.items():
+            print(f"  {e}:{n}   {what}")
+    print("YOUR OWN VOICE\n  own   put l1.wav, l2.wav ... (one file per line) into work/<video>/my_voice/ (guide/voice.md)")
+    if a.samples:
+        import asyncio
+
+        import edge_tts
+
+        line = "एक आदमी ने पुराना ताला ख़रीदा, और उसके अंदर एक चिट्ठी निकली।" if LANG == "hi" else "A man bought an old lock, and inside it he found a letter."
+        d = OUT / "voice_samples"
+        d.mkdir(parents=True, exist_ok=True)
+        for n in v["edge"]:
+            asyncio.run(edge_tts.Communicate(line, n).save(str(d / f"{n}.mp3")))
+        print(f"samples: {d}")
+    return 0
+
+
+def menus() -> tuple[dict, dict]:
+    return load(OURS / "variety" / "structure.json")["options"], load(OURS / "look_library.json")
+
+
+def c_styles(a) -> int:
+    shapes, looks = menus()
+    print("STORY STYLES (--style)\n  surprise   the story chooses (default)")
+    for k, o in shapes.items():
+        print(f"  {k}   {o['what']}")
+    print("MOODS (--mood, one to three)\n  calm serious tense sly shock sad grand hopeful curious intimate busy playful funny")
+    print("LIGHTS (ready light pictures; look --anchor look_frames/<file>)")
+    for k, o in looks["light"].items():
+        print(f"  {k}   {o['what']}   {', '.join(sorted(p.name for p in (OURS / 'look_frames').glob(k + '.*')))}")
+    return 0
+
+
+def c_library(a) -> int:
+    from collections import defaultdict
+
+    rows = defaultdict(list)
+    for e in load(OURS / "lib" / "INDEX.json")["entries"]:
+        t = e.get("tags") or {}
+        rows[f"{e['kind']}, {'ready' if e['status'] == 'ready' else 'simple (small or far away in the picture; for a close-up build it better, this one is the start to copy)'}"].append(
+            f"{'/'.join(Path(e['path']).parts[-2:])}  {t.get('kind', e['name'])}" + (f", {t.get('power')}, {t.get('region')}, {'-'.join(map(str, t.get('era', [])))}" if t else ""))
+    cast = next(iter((OURS / "lib" / LANG / "cast").glob(f"cast_{'in' if LANG == 'hi' else 'en'}.js")), None)
+    if cast:
+        m = re.search(r"export const CAST_\w+ = \{([^}]*)\}", cast.read_text(encoding="utf-8"))
+        rows[f"people of cast/{cast.name}"] = re.findall(r"(\w+):", m[1]) if m else []
+    for k in sorted(rows):
+        got = [r for r in rows[k] if not a.word or a.word.lower() in r.lower()]
+        if got:
+            print(f"{k.upper()} ({len(got)})\n  " + "\n  ".join(got))
+    if LANG == "en":
+        print("All pictures and 'use when' lines: org/pack/plugin/skills/org-visual/CATALOG.md")
+    return 0
+
+
+def last_videos() -> list[str]:
+    films = load(OURS / "variety_history.json", {}) or {}
+    names = load(ROOT / "last_videos.json", {}) or {}
+    return [f"{f['slug']}: {names.get(f['slug'], {}).get('topic', '')} | style {(f.get('plan') or {}).get('structure') or names.get(f['slug'], {}).get('style', '-')} | light {names.get(f['slug'], {}).get('light', '-')}"
+            for f in (films.get("films") or [])[-10:]]
+
+
+def c_new(a) -> int:
+    from desk import variety
+
+    ep = ep_of(a.video, there=False)
+    if (ep / "answers.json").exists():
+        stop(f"'{a.video}' is there already: python studio.py next {a.video}")
+    shapes, _ = menus()
+    if a.style != "surprise" and a.style not in shapes:
+        stop(f"no style '{a.style}': python studio.py styles")
+    ep.mkdir(parents=True)
+    work(ep).mkdir(parents=True, exist_ok=True)
+    mood = [m.strip() for m in (a.mood or "").split(",") if m.strip()]
+    dump(ep / "answers.json", {"topic": a.topic, "voice": a.voice, "style": a.style, "mood": mood, "lang": LANG})
+    d = desk()
+    d.start_video(ep)
+    if WHO == "free" or a.style != "surprise":
+        variety.plan_episode(ep, LANG, WHO, {"niche": a.niche, "mood": mood or ["curious"], "topic": a.topic}, structure=None if a.style == "surprise" else a.style)
+    print(f"'{a.video}' is ready.")
+    return c_next(a)
+
+
+def c_brief(a) -> int:
+    from desk import look, variety
+
+    ep, d = ep_of(a.video), desk()
+    j = load(ep / "lines.json", {}) or {}
+    ans = load(ep / "answers.json")
+    p = d.packets(f"{WHO}-{LANG}")
+    if a.step == "script":
+        t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
+    elif a.step == "camera":
+        t = p["org_film"].strip() + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8")
+    else:
+        t = d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+    faults = d.open_faults(ep) if a.step in ("mid", "final") else []
+    head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
+            "THE LAST TEN VIDEOS (make this one unlike them):\n" + ("\n".join("- " + x for x in last_videos()) or "- none yet")]
+    if faults:
+        head.append("NAMED BY THE JUDGE IN THE STAGE BEFORE, repair these first:\n" + "\n".join(f"- {f.get('where')}: {f.get('what')} -> {f.get('fix')}" for f in faults))
+    f = work(ep) / f"brief_{a.step}.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text("\n\n".join(head) + "\n\n" + t + "\n", encoding="utf-8")
+    print(f"read: {f}")
+    return 0
+
+
+def told(ep: Path, step: str, res: dict) -> int:
+    v = res["verdict"]
+    print(f"\n{step.upper()}: {v.upper()}  (judge: {res.get('judge')})")
+    for f in res.get("fixes") or []:
+        print(f"- {f.get('where') or f.get('kind')}: {f.get('what')}\n    fix: {f.get('fix')}")
+    for n in (res.get("notes") or [])[:6]:
+        print(f"  note: {n.get('where', '')}: {n.get('what', '')}")
+    if res.get("judge") == "none":
+        from desk import brain
+
+        brain.forget()
+        print("The answer could not be used. Run the same command again and give the question to another fresh reader.")
+    elif step in ("rough", "mid") and passed(ep, step):
+        print("Read once, never drawn again: every fault named here is repaired in the next stage." if res.get("fixes") else "")
+        c_next(argparse.Namespace(video=ep.name))
+    elif v == "pass":
+        c_next(argparse.Namespace(video=ep.name))
+    else:
+        print(f"Repair exactly these, keep the rest, then: python studio.py judge {ep.name} {step}")
+    return 0 if v == "pass" else 1
+
+
+def judge_camera(ep: Path, d) -> dict:
+    import camera_plan
+    from desk import look
+
+    lines = (load(ep / "lines.json") or {}).get("lines", [])
+    plan = load(ep / "camera.json")
+    _, r1 = rules(ep, "story")
+    _, r2 = rules(ep, "voice")
+    run(sys.executable, TOOLS / "org_rules.py", ep, "--upto", "voice", quiet=True)      # writes Gate A
+    ev = d.evidence(ep, "camera", [*r1["rows"], *r2["rows"]], 0, WHO)
+    machine = d.machine_verdict(ev)
+    tips = camera_plan.problems(plan, lines)
+    broken = [t for t in tips if plan is None or t.startswith("no camera row") or " lacks " in t or "belong to no place" in t or t.startswith("no places")]
+    if broken:
+        machine = dict(machine, verdict=d.worst(machine["verdict"], "fix"), fixes=machine["fixes"] + [{"kind": "camera:plan", "what": t, "where": "camera.json", "fix": t} for t in broken])
+    if machine["verdict"] != "pass":
+        return dict(machine, judge="machine")
+    lp = look.load_plan(ep)
+    pk = {"episode": ep.name, "step": "camera", "stage": None, "film_sha": hashlib.sha256((json.dumps(plan) + lines_sha(ep)).encode()).hexdigest()[:16], "files": [], "grips": [], "style_refs": [],
+          "lines": lines, "needs": ev.get("needs"), "questions": CAMERA_QUESTIONS, "machine": {"verdict": "pass", "fixes": []}, "ev": ev,
+          "story": {"camera_plan": plan, "hints_of_the_ruler": [t for t in tips if t not in broken], "look_plan": look.brief(lp) if lp else None}}
+    if WHO == "free":
+        pk["work"] = "free"
+    return d.judge(pk, machine, **judges(), store=qc(ep) / "director_camera_answers.jsonl", primary=WHO)
+
+
+def c_judge(a) -> int:
+    from desk import brain
+
+    ep, d, step = ep_of(a.video), desk(), a.step
+    brain.HERE["folder"] = qc(ep) / "judge"
+    before = {"camera": ("script!",), "look": ("camera",), "rough": ("look!",), "mid": ("rough",), "final": ("mid",)}
+    need(ep, *before.get(step, ()))
+    if step == "script" and not (ep / "lines.json").exists():
+        stop(f"write the script first (python studio.py brief {ep.name} script)")
+    settle_models(ep, step)
+    try:
+        if step == "camera":
+            res = judge_camera(ep, d)
+            res.update(round=0, worker=WHO, work=WHO)
+            d.write_record(ep, step, res, d.film_sha(ep))
+        else:
+            res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, **judges())
+        if step == "script":
+            r = load(qc(ep) / "director_script.json")
+            dump(qc(ep) / "director_script.json", dict(r, lines_sha=lines_sha(ep)))
+    except brain.Waiting as w:
+        return waiting(w, f"python studio.py judge {ep.name} {step}")
+    if step == "final" and res["verdict"] == "pass":
+        note_last(ep)
+    return told(ep, step, res)
+
+
+def waiting(w, again: str) -> int:
+    print("A FRESH JUDGE IS NEEDED. " + ("Start a new helper that knows nothing of this work" if WHO == "claude" else "Start a new helper, or open a new chat that can see pictures")
+          + f", and tell it only this:\n\n  Read {w.ask} and do exactly what it says.\n\nWhen {w.answer.name} is written, run again: {again}")
+    return 3
+
+
+def note_last(ep: Path) -> None:
+    from desk import look
+
+    p, ans = ROOT / "last_videos.json", load(ep / "answers.json")
+    d = load(p, {}) or {}
+    plan = look.load_plan(ep)
+    d[ep.name] = {"topic": ans["topic"], "style": ans["style"], "light": (plan or {}).get("light", {}).get("id") or ans.get("anchor", "-"), "voice": ans["voice"]}
+    dump(p, d)
+
+
+def c_approve(a) -> int:
+    ep = ep_of(a.video)
+    if not a.words.strip():
+        stop("write the buyer's own words, never your own")
+    if not passed(ep, a.step):
+        stop(f"the judge comes first: python studio.py judge {ep.name} {a.step}")
+    d = load(ep / "approvals.json", {}) or {}
+    d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)}
+    dump(ep / "approvals.json", d)
+    return c_next(a)
+
+
+def own_voice(ep: Path):
+    def speak(lines, s, lang, ear=None):
+        from desk import org_voice as V
+
+        ids = [x["id"] for x in load(ep / "lines.json")["lines"]]
+        out = []
+        for i in ids:
+            f = next((p for p in sorted((work(ep) / "my_voice").glob(f"{i}.*")) if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".flac", ".ogg", ".opus")), None)
+            if not f:
+                raise RuntimeError(f"your recording of line {i} is missing: work/{ep.name}/my_voice/{i}.wav")
+            tmp = qc(ep) / "my_voice" / f"{i}.wav"
+            tmp.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(f), "-ar", "48000", "-ac", "1", str(tmp)], check=True)
+            import soundfile as sf
+
+            x, sr = sf.read(str(tmp), dtype="float32")
+            out.append((V.trim(V.to_sr(x, sr)), None))
+        return out
+    return speak
+
+
+def c_voice(a) -> int:
+    from desk import org_voice as V
+
+    ep = ep_of(a.video)
+    need(ep, "script!")
+    ans = load(ep / "answers.json")
+    if a.voice:
+        ans["voice"] = a.voice
+        dump(ep / "answers.json", ans)
+    eng, _, nm = ans["voice"].partition(":")
+    st = V.settings(LANG)
+    if eng == "own":
+        st["own"] = {}
+        V.make(ep, "own", engines={"own": own_voice(ep)}, st=st)
+    elif eng in ("edge", "kokoro"):
+        if nm:
+            if nm not in st["choices"][eng]:
+                print(f"{nm} is not in the list of tried voices; it is used all the same")
+            st[eng]["voice"] = nm
+        V.make(ep, eng, st=st)
+    else:
+        stop("no such voice: python studio.py voices")
+    run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
+    OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ep / "audio" / "vo.wav", OUT / ep.name / "voice.wav")
+    print(f"voice: {OUT / ep.name / 'voice.wav'} (let the buyer listen)")
+    return c_next(a)
+
+
+def c_look(a) -> int:
+    from desk import look
+
+    ep = ep_of(a.video)
+    need(ep, "camera")
+    if not (ep / "main.js").exists():
+        import look_film
+
+        mods = [m for m in look_film.MODULES if (WS / "engine" / m).exists()]
+        must("node", "tools/new-episode.mjs", ep.name, "--with", ",".join(mods), quiet=True)
+        must("node", "../ours/tools/add-ours.mjs", ep.name, quiet=True)
+    anchor = a.anchor
+    if WHO == "free" or a.plan:
+        plan = look.load_plan(ep) or look.plan_episode(ep, WHO)
+        anchor = anchor or look.anchor(plan)
+        print(look.brief(plan))
+    must(sys.executable, TOOLS / "org_rules.py", ep, "look-auto", *(["--anchor", anchor] if anchor else []))
+    ans = load(ep / "answers.json")
+    dump(ep / "answers.json", dict(ans, anchor=anchor or "-"))
+    return c_brief(argparse.Namespace(video=ep.name, step="look"))
+
+
+def page(ep: Path) -> str:
+    return f"episodes/{ep.name}/index.html"
+
+
+def draw(ep: Path, q: str, t0: float, t1: float, out: Path) -> None:
+    tmp = out.with_suffix(".part.mp4")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    must("node", "../ours/gpu/render_gpu.mjs", page(ep), "--q", q, "--t0", f"{t0:.3f}", "--t1", f"{t1:.3f}", "--out", tmp.relative_to(WS).as_posix())
+    tmp.replace(out)
+
+
+def c_stills(a) -> int:
+    ep = ep_of(a.video)
+    d = f"qc/{ep.name}/stills_{time.strftime('%H%M%S')}"
+    must("node", "tools/render.mjs", page(ep), "--q", "s=1", "--stills", a.times, "--dir", d)
+    print(f"open them: {WS / d}")
+    return 0
+
+
+def c_precheck(a) -> int:
+    ep = ep_of(a.video)
+    r = run("node", "../ours/tools/stagecheck.mjs", page(ep), "--json", f"qc/{ep.name}/stagecheck.json", "--stills", f"qc/{ep.name}/stagecheck")
+    return run("node", "tools/framecheck.mjs", page(ep)) or r
+
+
+def seconds(ep: Path) -> float:
+    tl = load(ep / "timeline.json")
+    return float(tl.get("film_dur") or tl["words"][-1]["t1"] + .2)
+
+
+def mux(ep: Path, picture: Path, mix: Path, out: Path) -> None:
+    must("ffmpeg", "-v", "error", "-y", "-i", picture, "-i", mix, "-map", "0:v", "-map", "1:a", "-vf", "scale=1080:1920:in_range=full:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "15",
+         "-preset", "slow", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out)
+
+
+def c_draw(a) -> int:
+    from desk import org_sound as S
+
+    ep, st = ep_of(a.video), a.stage
+    need(ep, *{"rough": ("look!",), "mid": ("rough",), "final": ("mid",)}[st])
+    mark = qc(ep) / f"drawn_{st}.json"
+    if mark.exists() and st != "final":
+        stop(f"the {st} is drawn already, there is no second one: repair its faults in the next stage and look at them with `stills`")
+    settle_models(ep, st)
+    d, dur = desk(), seconds(ep)
+    S.ensure(ep, WHO)
+    if st == "rough":
+        if c_precheck(a):
+            stop("repair these first; the rough is drawn only once")
+        draw(ep, "s=.6", 0, dur, ep / "out" / "rough_picture.mp4")
+        S.mix(ep, "rough")
+        mux(ep, ep / "out" / "rough_picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "rough.mp4")
+    elif st == "mid":
+        t1 = S.hook_end(S.script_of(ep), load(ep / "timeline.json"))
+        draw(ep, FULL, 0, t1, ep / "out" / "hook.mp4")
+        (ep / "out" / "hook.json").write_text(json.dumps({"q": FULL, "t0": 0, "t1": round(t1, 2)}), encoding="utf-8")
+        S.mix(ep, "mid", hook=True)
+        mux(ep, ep / "out" / "hook.mp4", ep / "audio" / "mix_hook.wav", ep / "out" / "mid.mp4")
+    else:
+        if run(sys.executable, TOOLS / "org_rules.py", ep, "--assert", "gate-b"):
+            stop(f"the final waits for the repairs of the mid: python studio.py repairs {ep.name}")
+        ch, parts = 3, ep / "out" / "chunks"
+        parts.mkdir(parents=True, exist_ok=True)
+        must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
+        n = int(-(-dur // ch))
+        for i in range(n):
+            f = parts / f"c{i:03d}.mp4"
+            if not f.exists() or not f.stat().st_size:
+                draw(ep, FULL, i * ch, min(dur, (i + 1) * ch), f)
+        (parts / "list.txt").write_text("".join(f"file 'c{i:03d}.mp4'\n" for i in range(n)), encoding="utf-8")
+        must("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", parts / "list.txt", "-c", "copy", ep / "out" / "picture.mp4")
+        must(sys.executable, "-m", "desk.org_sound", "mix", ep, "--stage", "final", "--hear", cwd=ROOT)
+        mux(ep, ep / "out" / "picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "final.mp4")
+    dump(mark, {"film": d.film_sha(ep), "at": time.strftime("%Y-%m-%d %H:%M")})
+    OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ep / "out" / f"{st}.mp4", OUT / ep.name / f"{st}.mp4")
+    print(f"{st}: {OUT / ep.name / (st + '.mp4')}")
+    return c_next(a)
+
+
+def c_repairs(a) -> int:
+    from desk import brain
+
+    ep, d = ep_of(a.video), desk()
+    need(ep, "mid")
+    brain.HERE["folder"] = qc(ep) / "judge"
+    try:
+        res = d.repairs(ep, runner=rules, primary=WHO, **judges())
+    except brain.Waiting as w:
+        return waiting(w, f"python studio.py repairs {ep.name}")
+    for f in res.get("fixes") or []:
+        print(f"- {f.get('where')}: {f.get('what')}\n    fix: {f.get('fix')}")
+    print(f"REPAIRS: {res['verdict']}")
+    return 0 if res["verdict"] == "pass" else 1
+
+
+def c_thing(a) -> int:
+    """A thing the library lacks: built in the video, looked at by the judge, saved for the next videos."""
+    from desk import brain, judge_quality, model_keywords
+
+    ep, d = ep_of(a.video), desk()
+    src, mid = ep / a.module, Path(a.module).stem
+    if not src.exists() or Path(a.module).parts[0] not in ("props", "sets", "cast"):
+        stop(f"build it as episodes/{ep.name}/props/<name>.js (or sets/, cast/) first: guide/new_thing.md")
+    shots, rec = qc(ep) / "things" / mid, qc(ep) / "things" / mid / "record.json"
+    if a.do == "shoot":
+        must("node", "tools/render.mjs", page(ep), "--q", f"m={a.module.removesuffix('.js')}&s=1", "--stills", "0,1,2,3", "--dir", shots.relative_to(WS).as_posix())
+        print(f"open them and look: {shots}")
+        return 0
+    entry = load(rec, {}) or {}
+    if a.do == "judge":
+        if not a.kind:
+            stop("say what it is: --kind \"pressure cooker\" --power none --era 1960,2026 --region India --what \"...\"")
+        entry = {"id": mid, "what": a.what or a.kind, "type": a.what or a.kind, "module": f"org/ours/lib/{LANG}/{a.module}", "episode_path": a.module, "demo": f"m={a.module.removesuffix('.js')}",
+                 "tags": {"kind": a.kind, "power": a.power, "era": [int(x) for x in a.era.split(",")], "region": a.region, "scale": a.scale}, "copy_for": f"org/ours/lib/{LANG}/{a.module}", "grips": [], "opens": [],
+                 "facts": a.facts or "[A] = assumed", "source": f"own work, made for {ep.name}", "licence": "own work",
+                 "keywords": [dict(zip(("k", "where"), (x.strip() for x in (p + "=").split("=")[:2]), strict=True)) for p in a.keywords.split(";") if p.strip()]}
+        pics = [str(p) for p in sorted(shots.glob("t*.jpg"))]
+        if len(pics) < 3:
+            stop(f"first: python studio.py thing {ep.name} shoot {a.module}")
+        if bad := model_keywords.problems(entry) if entry["keywords"] else []:
+            stop("keywords: " + "; ".join(bad))
+        brain.HERE["folder"] = qc(ep) / "judge"
+        sha = hashlib.sha256(src.read_bytes()).hexdigest()[:16]
+        pk = {"episode": mid, "step": "model", "stage": None, "gaps": True, "film_sha": sha, "files": pics, "grips": [], "style_refs": [str(p) for p in sorted(d.LOOK_PACK.glob("film_*.jpg"))[:2]], "needs": None,
+              "lines": [{"id": "facts", "text": entry["facts"]}], "questions": d.model_questions(entry), "machine": {"verdict": "pass", "fixes": []}}
+        try:
+            res = d.judge(d.dress(pk, shots / "judge"), {"verdict": "pass", "fixes": [], "strict": False}, **judges(), store=shots / "answers.jsonl", primary=WHO)
+            if res["verdict"] == "pass" and a.quality:
+                print("built as well as the library? (advice, no gate)", json.dumps(judge_quality.check(pics, a.module.startswith("sets/"), call=brain.ask), ensure_ascii=False)[:900])
+        except brain.Waiting as w:
+            return waiting(w, "the same command")
+        dump(rec, {"entry": entry, "sha": sha, "verdict": res["verdict"]})
+        for f in res.get("fixes") or []:
+            print(f"- {f.get('where')}: {f.get('what')}\n    fix: {f.get('fix')}")
+        print(f"THING {mid}: {res['verdict']}" + (f"\nnow: python studio.py thing {ep.name} save {a.module}" if res["verdict"] == "pass" else ""))
+        return 0 if res["verdict"] == "pass" else 1
+    if entry.get("verdict") != "pass" or entry.get("sha") != hashlib.sha256(src.read_bytes()).hexdigest()[:16]:
+        stop("only a thing that the judge passed, unchanged since, goes into the library")
+    e, dst = entry["entry"], ROOT / entry["entry"]["module"]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.exists() and dst.read_bytes() != src.read_bytes():
+        stop(f"the library has another {a.module}: give yours a new name")
+    shutil.copyfile(src, dst)
+    for p, row in ((OURS / "models" / "INDEX.json", e), (OURS / "lib" / "INDEX.json", {"id": f"own:{mid}", "name": mid, "kind": "places" if a.module.startswith("sets/") else "cast" if a.module.startswith("cast/") else "props",
+                                                                                                                  "source": "ours", "path": e["module"], "tags": e["tags"], "status": "ready"})):
+        j = load(p)
+        j["entries"] = [x for x in j["entries"] if x["id"] != row["id"]] + [row]
+        dump(p, j)
+    print(f"saved: {a.module} is in the library for every next video")
+    return 0
+
+
+def c_package(a) -> int:
+    ep = ep_of(a.video)
+    need(ep, "final!")
+    j = load(ep / "thumb.json")
+    if not j or not (ep / "UPLOAD.md").exists() or not (ep / "meta.json").exists():
+        stop("write thumb.json, UPLOAD.md and meta.json first: guide/package.md")
+    d = f"qc/{ep.name}/thumb"
+    must("node", "tools/render.mjs", page(ep), "--q", "nocap=1&s=2", "--stills", f"{float(j['t']):.2f}", "--dir", d, quiet=True)
+    still = max((WS / d).glob("t*.*"), key=lambda p: p.stat().st_mtime)
+    opt = ["--option", j["option"]] if j.get("option") else []
+    must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], *opt)
+    if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
+        return 1
+    o = OUT / ep.name
+    for f, n in ((ep / "out" / "final.mp4", "final.mp4"), (ep / "out" / "thumb.png", "thumbnail.png"), (ep / "UPLOAD.md", "UPLOAD.md")):
+        shutil.copyfile(f, o / n)
+    print(f"READY: {o}\nfinal.mp4, thumbnail.png and UPLOAD.md (title, description, hashtags, pinned comment). Uploading is the buyer's.")
+    return 0
+
+
+def c_next(a) -> int:
+    ep = ep_of(a.video)
+    s = ep.name
+    py = "python studio.py"
+    judged = lambda x: passed(ep, x)
+    drawn = lambda x: (qc(ep) / f"drawn_{x}.json").exists()
+    todo = [
+        (judged("script"), f"SCRIPT. {py} brief {s} script, read it, write org/ws/episodes/{s}/design.md and lines.json, then {py} judge {s} script"),
+        (approved(ep, "script"), f"SHOW THE BUYER THE SCRIPT (only the lines, numbered, and the sources). Wait. On their yes: {py} approve {s} script \"<their words>\""),
+        ((ep / "timeline.json").exists() and (ep / "audio" / "vo.wav").exists(), f"VOICE. {py} voice {s}"),
+        (judged("camera"), f"CAMERA PLAN. {py} brief {s} camera, write org/ws/episodes/{s}/camera.json, then {py} judge {s} camera"),
+        ((ep / "main.js").exists() and (ep / "refs").exists(), f"LOOK, part 1. {py} look {s}" + ("" if WHO == "free" else " --anchor look_frames/<the light you want> (python studio.py styles)")),
+        (judged("look"), f"LOOK, part 2. Write film.js up to its first scene in its real light, then {py} judge {s} look"),
+        (approved(ep, "look"), f"SHOW THE BUYER THE LOOK PICTURE (org/ws/episodes/{s}/look/frame.jpg). On their yes: {py} approve {s} look \"<their words>\""),
+        (drawn("rough"), f"ROUGH, the only one. {py} brief {s} rough, finish film.js, {py} precheck {s}, look at stills, then {py} draw {s} rough"),
+        (judged("rough"), f"{py} judge {s} rough"),
+        (drawn("mid"), f"MID, the only one. {py} brief {s} mid, repair what the rough's judge named, look at stills, then {py} draw {s} mid"),
+        (judged("mid"), f"{py} judge {s} mid"),
+        (drawn("final"), f"FINAL. {py} brief {s} final, repair what the mid's judge named, {py} repairs {s}, then {py} draw {s} final"),
+        (judged("final"), f"{py} judge {s} final (a named fault: repair it, draw final again draws only its seconds)"),
+        (approved(ep, "final"), f"SHOW THE BUYER THE FINAL (OUTPUT/{s}/final.mp4). On their yes: {py} approve {s} final \"<their words>\""),
+        ((OUT / s / "thumbnail.png").exists(), f"TITLE, THUMBNAIL, DESCRIPTION. guide/package.md, then {py} package {s}"),
+    ]
+    print("NEXT: " + next((t for done, t in todo if not done), f"nothing: '{s}' is finished, see OUTPUT/{s}/"))
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def add(cmd, fn, *args, **opts):
+        p = sub.add_parser(cmd)
+        p.set_defaults(fn=fn)
+        for x in args:
+            p.add_argument(x[0], **x[1]) if isinstance(x, tuple) else p.add_argument(x)
+        for k, v in opts.items():
+            p.add_argument(f"--{k}", **v)
+
+    one = {"nargs": "?", "default": ""}
+    add("check", c_check)
+    add("voices", c_voices, samples={"action": "store_true"})
+    add("styles", c_styles)
+    add("library", c_library, ("word", one))
+    add("new", c_new, "video", topic={"required": True}, voice={"default": "edge:" + load(OURS / "sound" / "voices.json")[LANG]["edge"]["voice"]}, style={"default": "surprise"}, mood={"default": ""},
+        niche={"default": "trick", "choices": ["heist", "scam", "loophole", "business", "invention", "trick"]})
+    add("next", c_next, "video")
+    add("brief", c_brief, "video", ("step", {"choices": STEPS}))
+    add("judge", c_judge, "video", ("step", {"choices": STEPS}))
+    add("approve", c_approve, "video", ("step", {"choices": APPROVED}), "words")
+    add("voice", c_voice, "video", ("voice", one))
+    add("look", c_look, "video", anchor={"default": None}, plan={"action": "store_true"})
+    add("stills", c_stills, "video", "times")
+    add("precheck", c_precheck, "video")
+    add("draw", c_draw, "video", ("stage", {"choices": ("rough", "mid", "final")}))
+    add("repairs", c_repairs, "video")
+    add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
+        region={"default": "India" if LANG == "hi" else "any"}, what={"default": ""}, facts={"default": ""}, keywords={"default": ""}, scale={"type": float, "default": 1.0}, quality={"action": "store_true"})
+    add("package", c_package, "video")
+    a = ap.parse_args()
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -26,7 +26,7 @@ the measured reference numbers, the DO / DO NOT rules and the JSON templates for
 | `references/12_TOOLS.md` | Free tools and packs in use / worth trying | Upgrading the kit |
 | `references/13_REFERENCE_BLUEPRINT.md` | The 4 reference Shorts measured: 36 testable rules (R1-R36), gap table, asset list | Directing, judging, upgrading the look |
 | `references/14_REEL_LOOK.md` | The 2026-12 REEL look (15 reels): scene types + light, camera grammar, props, characters, VFX | Making a reel-style video |
-| `brains/` | The 4 reel skills: `free-en`, `free-hi` (strict: closed lists, numbers, template) and `claude-en`, `claude-hi` (principles + gates) | Writing / directing a reel video (free models vs Claude) |
+| `brains/` | The rules of the 4 skills for the bot: `free-en`, `free-hi` (small freedom, fixed steps) and `claude-en`, `claude-hi` (full freedom), + `director` (the judge). The skills that work alone are built from them: `sz/ours/skills/build.py` | An ORG video (free models vs Claude) |
 | `library/assets/` | The Blender library index (`LIBRARY.md` by scene type, `ASSETS.json`) | Building a reel set |
 | `blender/` | Blender generators of the library (headless or Blender MCP), register + QA | Adding / improving 3D models |
 | `library/characters/` | The cast | Casting |

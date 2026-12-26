@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -129,8 +130,8 @@ def test_every_brain_hears_the_rule():
     kit = ROOT / ".claude" / "skills"
     for who in ("claude-en", "claude-hi", "free-en", "free-hi"):
         t = (kit / "animated-shorts-kit" / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
-        film, reel = (t.split(f"<!-- packet:{k} -->")[1].split("<!-- /packet -->")[0] for k in ("sz_film", "reel_director"))
-        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in reel.lower() and "not a quota" in reel, who
+        film = t.split("<!-- packet:sz_film -->")[1].split("<!-- /packet -->")[0]
+        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in film.lower() and re.search(r"not a\s+quota|no duty", film), who
         assert "one camera per place" not in t.lower(), who           # what made the films stand still
     for s in ("sz-rules", "sz-rules-hi"):
         assert "camera_ride.js" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s

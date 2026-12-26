@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Sets the studio up in an empty folder and checks the computer.
+
+  python "<skill folder>/setup.py" --check             what is there, what is missing (installs nothing)
+  python "<skill folder>/setup.py" <empty folder>      copies the studio there, installs its own Python packages, the engine and the caption font
+  python "<skill folder>/setup.py" --install-tools     installs the missing programs (Windows: winget, macOS: brew). Ask the buyer first
+  python setup.py --offline-voice                      (in the studio) the offline voice, about 120 MB
+  add --words-only to a setup for a first script without the drawing engine
+"""
+import os
+import shutil
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+WIN, MAC = os.name == "nt", sys.platform == "darwin"
+PROGRAMS = {   # program: (what for, Windows, macOS, Linux)
+    "node": ("draws the film", "OpenJS.NodeJS.LTS", "node", "nodejs"),
+    "ffmpeg": ("joins picture and sound", "Gyan.FFmpeg", "ffmpeg", "ffmpeg"),
+    "chrome": ("the drawing window", "Google.Chrome", "--cask google-chrome", "google-chrome-stable"),
+}
+
+
+def chrome():
+    spots = [os.environ.get("CHROME_PATH", ""), *(str(Path(os.environ.get(v, "C:/")) / "Google/Chrome/Application/chrome.exe") for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")),
+             "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    return next((s for s in spots if s and Path(s).exists()), None) or shutil.which("google-chrome") or shutil.which("chromium")
+
+
+def missing(out=print):
+    rows, bad = [], []
+    rows.append(("Python 3.11 or newer", sys.version_info >= (3, 11), sys.version.split()[0]))
+    for p, (why, *_rest) in PROGRAMS.items():
+        at = chrome() if p == "chrome" else shutil.which(p)
+        ok = bool(at)
+        if p == "node" and ok:
+            v = subprocess.run([at, "--version"], capture_output=True, text=True, check=False).stdout.strip()
+            ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 18, v
+        rows.append((f"{p} ({why})", ok, at or "not found"))
+        bad += [] if ok else [p]
+    free = shutil.disk_usage(Path.cwd()).free / 1e9
+    rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
+    for n, ok, d in rows:
+        out(f"{'OK     ' if ok else 'MISSING'} {n}: {d}")
+    return bad, all(r[1] for r in rows)
+
+
+def install_tools(bad):
+    for p in bad:
+        _, w, m, lx = PROGRAMS[p]
+        if WIN:
+            subprocess.run(["winget", "install", "-e", "--id", w, "--accept-source-agreements", "--accept-package-agreements"], check=False)
+        elif MAC:
+            subprocess.run(["brew", "install", *m.split()], check=False)
+        else:
+            print(f"install it with your package manager: {lx}")
+    print("Close this window and open a new one, so that the new programs are found.")
+
+
+def studio(target: Path, words_only: bool):
+    target.mkdir(parents=True, exist_ok=True)
+    if (target / "studio.py").exists():
+        print("the studio is there already: only what is missing is added, videos and library stay as they are")
+    elif any(p.name not in (".claude", ".git") for p in target.iterdir()):
+        raise SystemExit(f"{target} is not empty: use a new empty folder")
+    for f in (HERE / "studio").rglob("*"):
+        d = target / f.relative_to(HERE / "studio")
+        if f.is_file() and not d.exists():
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, d)
+    for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt"):
+        s, d = HERE / n, target / n
+        if s.exists() and not d.exists():
+            shutil.copytree(s, d) if s.is_dir() else shutil.copyfile(s, d)
+    venv = target / ".venv"
+    py = venv / ("Scripts/python.exe" if WIN else "bin/python")
+    if not py.exists():
+        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+    print("Python packages (a few minutes the first time) ...")
+    subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "-r", str(target / "requirements.txt")], check=True)
+    if words_only:
+        print("words only: the engine is not installed yet. Run the setup again without --words-only before the look step.")
+    else:
+        ws, skills = target / "org" / "ws", target / "org" / "pack" / "plugin" / "skills"
+        npm = shutil.which("npm") or "npm"
+        subprocess.run([npm, "ci", "--no-audit", "--no-fund"], cwd=ws, check=True)
+        shutil.copytree(skills / "org-setup" / "scripts" / "test-render", ws / "tools" / "test-render", dirs_exist_ok=True)
+        subprocess.run(["node", str(skills / "org-setup" / "scripts" / "install-engine.mjs"), "--font"], cwd=ws, check=True)
+    print(f"\nREADY: {target}\nWork in that folder. First: python studio.py voices, python studio.py styles")
+
+
+def offline_voice():
+    d = HERE / "voice_models"
+    d.mkdir(exist_ok=True)
+    for local, remote in (("kokoro.onnx", "kokoro-v1.0.int8.onnx"), ("voices.bin", "voices-v1.0.bin")):
+        if not (d / local).exists():
+            urllib.request.urlretrieve("https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/" + remote, d / local)
+    py = HERE / ".venv" / ("Scripts/python.exe" if WIN else "bin/python")
+    subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "kokoro-onnx==0.6.1"], check=True)
+    print("offline voice ready: python studio.py voices")
+
+
+def main(argv):
+    if not argv:
+        print(__doc__)
+        return 2
+    if "--offline-voice" in argv:
+        offline_voice()
+        return 0
+    bad, ok = missing()
+    if "--check" in argv:
+        return 0 if ok else 1
+    if "--install-tools" in argv:
+        install_tools(bad)
+        return 0
+    words = "--words-only" in argv
+    if [b for b in bad if not (words and b in ("node", "chrome"))]:
+        print("First the missing programs: ask the buyer, then run setup.py --install-tools")
+        return 1
+    if not (HERE / "studio").exists():
+        print("run the setup from the skill's own folder")
+        return 1
+    studio(Path(next(a for a in argv if not a.startswith("--"))).resolve(), words)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
