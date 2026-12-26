@@ -12,7 +12,7 @@ import unicodedata
 from pathlib import Path
 
 LANG = "hi" if "lang: hi" in (Path(__file__).resolve().parents[1] / "config.yaml").read_text(encoding="utf-8") else "en"
-BEST = "large-v3"
+FIRST, BEST = {"hi": "large-v3-turbo", "en": "small.en"}[LANG], "large-v3"
 ALIKE, JOINED = .7, .8          # share of the sounds that must agree: one word against one word, a group of words against a group
 SOUNDS = {c: s for group, s in (("कख", "k"), ("गघ", "g"), ("चछ", "c"), ("जझ", "j"), ("सशष", "s"), ("टठतथ", "t"), ("डढदध", "d"), ("पफ", "p"), ("बभव", "b"), ("नणञङ", "n"), ("म", "m"), ("र", "r"), ("ल", "l"), ("ह", "h"),
                                  ("इईिीृ", "i"), ("उऊुू", "u"), ("यएऐेै", "e"), ("ओऔोौॉऑ", "o"), ("अआा", "a"), ("ं", "n")) for c in group}
@@ -86,7 +86,7 @@ def main(argv: list[str]) -> int:
     known = old if old.get("wav_sha") == R.sha(vo) and old.get("rule") == 2 else {}
     heard, best, buyer = known.get("heard") or {}, known.get("best") or {}, known.get("buyer") or {}
     if set(heard) != {x["id"] for x in lines}:
-        heard, best, buyer = listen(R.PROFILES[LANG]["whisper"], vo, tl, lines, R), {}, {}
+        heard, best, buyer = listen(FIRST, vo, tl, lines, R), {}, {}
     words = lambda t: R.norm_words(t, LANG)
 
     def read() -> tuple[list, list]:
@@ -114,7 +114,7 @@ def main(argv: list[str]) -> int:
     sim = max(0.0, round(1 - sum(max(len(r["script"].split()), len(r["heard"].split())) for r in bad) / max(1, total), 4))
     if bad:
         sim = min(sim, .98)      # one word that nobody heard right is one too many
-    res = {"rule": 2, "similarity": sim, "diffs": bad, "accepted": good, "wav_sha": R.sha(vo), "model": R.PROFILES[LANG]["whisper"], "lang": LANG, "at": R.now(), "heard": heard, "best": best, "buyer": buyer}
+    res = {"rule": 2, "similarity": sim, "diffs": bad, "accepted": good, "wav_sha": R.sha(vo), "model": FIRST, "lang": LANG, "at": R.now(), "heard": heard, "best": best, "buyer": buyer}
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     for r in bad:
         print(f"  {r['line']}: the script says '{r['script']}', heard '{r['heard']}'")

@@ -27,12 +27,25 @@ def step(name: str, fn, *a):
         r = fn(*a)
         DONE.append((name, "ok", r))
     except brain.Waiting as w:
-        DONE.append((name, "ok", f"waits for a reader: {len(set(brain.HERE['open']))} questions, the first {w.ask.stat().st_size // 1000} kB"))
+        asks = sorted(set(brain.HERE["open"]))
+        pics = [len(list(q.with_name(q.name.split(".")[0]).glob("*"))) for q in asks]
+        DONE.append((name, "ok" if asks and all(pics) else "FAILED", f"waits for a reader: {len(asks)} questions, pictures {pics}, the first {w.ask.stat().st_size // 1000} kB"))
     except BaseException as e:  # noqa: BLE001 - SystemExit too: every step is tried, the whole list is the result
         DONE.append((name, "FAILED", f"{type(e).__name__}: {str(e)[:300]}"))
         if not isinstance(e, SystemExit):
             traceback.print_exc()
     print(f"=== {DONE[-1][1]:6} {name} ({time.time() - t:.0f} s) {str(DONE[-1][2])[:200]}", flush=True)
+
+
+def tells_repair(ep):
+    """Five seconds of film are short for music: a check may fail. Then every failed check must say its repair."""
+    try:
+        S.final_sound(ep)
+        return "every check passed"
+    except SystemExit:
+        bad = [c for c in S.load(ep / "audio" / "mix_report.json")["checks"] if not c["ok"]]
+        assert bad and all(c["fix"] for c in bad)
+        return f"told the repair of: {', '.join(c['check'] for c in bad)}"
 
 
 def small(ep, q, t0, t1, out):      # the same program, a small picture and four of the seconds
@@ -67,20 +80,26 @@ def main() -> int:
     step("the film's things", lambda: S.must("node", "tools/new-episode.mjs", NAME, "--add", "sets/kitchen.js,props/guard_post.js"))
     step("stills", lambda: S.c_stills(Namespace(video=NAME, times="0.5,2.0")))
     step("precheck", lambda: S.c_precheck(Namespace(video=NAME)))
-    step("judge the look", lambda: S.c_judge(Namespace(video=NAME, step="look", anyway=False)))
-    S.draw = small
-    brain.HERE["folder"] = S.qc(ep) / "judge"
-    step("draw the rough", lambda: S.c_draw(Namespace(video=NAME, stage="rough")))
-    step("read the whole rough in parts", lambda: S.watch(ep, "rough", S.qc(ep) / "film_judge"))
-    step("judge the rough", lambda: S.c_judge(Namespace(video=NAME, step="rough", anyway=False)))
-    step("draw the mid", lambda: S.c_draw(Namespace(video=NAME, stage="mid")))
-    step("judge the mid", lambda: S.c_judge(Namespace(video=NAME, step="mid", anyway=False)))
-    step("the final's sound", lambda: S.must(sys.executable, "-m", "desk.org_sound", "mix", ep, "--stage", "final", cwd=S.ROOT))
-    step("the final's picture and sound together", lambda: S.mux(ep, ep / "out" / "mid_picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "final.mp4"))
+    # the fixture is no finished film, so the machine's rules name faults and no judge would ever be asked. From here on they count as passed: what is tested is whether every later step reaches its judge
+    S.c_precheck = lambda a: 0
+    d.machine_verdict = lambda ev, strict=False: {"verdict": "pass", "fixes": [], "problems": 0, "doubts": [], "skipped": [], "strict": strict, "work": S.WHO}
+    plain, S.draw = S.run, small
+    S.run = lambda *c, **k: 0 if "--assert" in c else plain(*c, **k)
+    judge = lambda name: lambda: S.c_judge(Namespace(video=NAME, step=name, anyway=False))
+    for stage in ("look", "rough", "mid", "final"):
+        if stage == "final":
+            step("the final's sound", tells_repair, ep)
+            S.final_sound = lambda ep: None
+        if stage != "look":
+            step(f"draw the {stage}", lambda stage=stage: S.c_draw(Namespace(video=NAME, stage=stage)))
+            brain.HERE["folder"], brain.HERE["open"] = S.qc(ep) / "judge", []
+            step(f"read the whole {stage} in parts", lambda stage=stage: S.watch(ep, stage, S.qc(ep) / f"film_judge_{stage}"))
+        brain.HERE["open"] = []
+        step(f"judge the {stage}", judge(stage))
     step("the buyer's channel and end card", lambda: marks.apply(ep / "out" / "final.mp4", ep / "out" / "final_channel.mp4", "@tester", "Would you have opened the parcel?"))
     step("the last measurement", lambda: marks.measure(ep / "out" / "final_channel.mp4", low=1))
     step("thumbnail", lambda: (S.must("node", "tools/render.mjs", S.page(ep), "--q", "nocap=1&s=2", "--stills", "2.00", "--dir", f"qc/{NAME}/thumb"),
-                               S.must(sys.executable, S.TOOLS / "thumb.py", ep, "--still", next((S.qc(ep) / "thumb").glob("t*.*")), "--hero", ".2,.3,.4,.5", "--prop", ".45,.5,.15,.12", "--words", "ONE *PARCEL*")))
+                               S.must(sys.executable, S.TOOLS / "thumb.py", ep, "--still", next((S.qc(ep) / "thumb").glob("t*.*")), "--hero", ".2,.3,.4,.5", "--prop", ".45,.5,.15,.12", "--words", "ONE *PARCEL*", "--option", next(iter(S.load(S.OURS / "variety" / "thumb.json")["options"])))))
     box = ep / "props" / "test_box.js"
     box.write_text("import * as THREE from 'three';\nexport function build() { const g = new THREE.Group(); g.name = 'test box'; const m = new THREE.Mesh(new THREE.BoxGeometry(.4, .3, .3).translate(0, .15, 0),"
                    " new THREE.MeshStandardMaterial({ color: '#9a6a3a' })); m.castShadow = true; g.add(m); return g; }\n"

@@ -61,7 +61,8 @@ OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
 TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
 CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
 LANG = CFG["lang"]
-os.environ.setdefault("ORG_ASR_MODEL", "small" if LANG == "hi" else "small.en")
+os.environ.setdefault("ORG_ASR_MODEL", "large-v3-turbo" if LANG == "hi" else "small.en")      # chosen by measuring four listeners on a right voice (6, 2, 1 and 2 of 13 Hindi lines wrongly named)
+os.environ.setdefault("ORG_WHISPER_WORDS", os.environ["ORG_ASR_MODEL"])      # the final's sound check hears with the same one, the setup has it
 WHO = "free" if "-free-" in CFG["skill"] else "claude"
 STEPS = ("script", "camera", "look", "rough", "mid", "final")
 APPROVED = ("script", "look", "final")
@@ -634,7 +635,9 @@ def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
     from desk import brain, film_judge
 
     film = ep / "out" / f"{stage}.mp4"
-    sha = hashlib.sha256(film.read_bytes()).hexdigest()[:12] if film.exists() else "none"
+    if not film.exists():
+        stop(f"there is no {stage} film yet: python studio.py draw {ep.name} {stage}")
+    sha = hashlib.sha256(film.read_bytes()).hexdigest()[:12]
 
     def asker(prompt, files):      # the film's own mark: an answer about an older drawing is never used again
         t = brain.ask(f"(film {sha})\n{prompt}", files)
@@ -801,6 +804,19 @@ def mux(ep: Path, picture: Path, mix: Path, out: Path) -> None:
          "-preset", "slow", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", out)
 
 
+def final_sound(ep: Path) -> None:
+    """The final's mix, before a single picture is drawn. A track that does not fit is changed by itself, up to three times; everything else is told with its repair."""
+    for turn in range(4):
+        if not run(sys.executable, "-m", "desk.org_sound", "mix", ep, "--stage", "final", "--hear", cwd=ROOT):
+            return
+        bad = [c for c in (load(ep / "audio" / "mix_report.json", {}) or {}).get("checks", []) if not c["ok"]]
+        if not bad or turn == 3 or not all("--again" in c["fix"] for c in bad):
+            break
+        print("another track is taken")
+        must(sys.executable, "-m", "desk.org_sound", "plan", ep, "--work", WHO, "--again", cwd=ROOT)
+    stop("the sound is not right yet. Repair this, then the same command again:\n" + "\n".join(f"- {c['check']}: {c['got']}, wanted {c['want']}\n    fix: {c['fix'].replace('(plan --again)', '(another key_word or mood in lines.json)')}" for c in bad))
+
+
 def c_draw(a) -> int:
     from desk import org_sound as S
 
@@ -829,6 +845,7 @@ def c_draw(a) -> int:
     else:
         if run(sys.executable, TOOLS / "org_rules.py", ep, "--assert", "gate-b"):
             stop(f"the final waits for the repairs of the mid: python studio.py repairs {ep.name}")
+        final_sound(ep)
         ch, parts = 3, ep / "out" / "chunks"
         parts.mkdir(parents=True, exist_ok=True)
         must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
@@ -839,7 +856,6 @@ def c_draw(a) -> int:
                 draw(ep, FULL, i * ch, min(dur, (i + 1) * ch), f)
         (parts / "list.txt").write_text("".join(f"file 'c{i:03d}.mp4'\n" for i in range(n)), encoding="utf-8")
         must("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", parts / "list.txt", "-c", "copy", ep / "out" / "picture.mp4")
-        must(sys.executable, "-m", "desk.org_sound", "mix", ep, "--stage", "final", "--hear", cwd=ROOT)
         mux(ep, ep / "out" / "picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "final.mp4")
     dump(mark, {"film": d.film_sha(ep), "at": time.strftime("%Y-%m-%d %H:%M")})
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
@@ -930,6 +946,9 @@ def c_package(a) -> int:
     d = f"qc/{ep.name}/thumb"
     must("node", "tools/render.mjs", page(ep), "--q", "nocap=1&s=2", "--stills", f"{float(j['t']):.2f}", "--dir", d, quiet=True)
     still = max((WS / d).glob("t*.*"), key=lambda p: p.stat().st_mtime)
+    kinds = load(OURS / "variety" / "thumb.json")["options"]
+    if j.get("option") not in kinds and (j.get("option") or not (ep / "variety" / "plan.json").exists()):
+        stop("choose the thumbnail's layout, \"option\" in thumb.json: " + "; ".join(f"{k} ({o['what']})" for k, o in kinds.items()))
     opt = ["--option", j["option"]] if j.get("option") else []
     must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], *opt)
     if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
