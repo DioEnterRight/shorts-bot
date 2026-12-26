@@ -24,6 +24,11 @@ export function used(c, w, h, R, { stains = 30, stain = '120,84,40', a = .10, sc
   for (let i = 0; i < stains; i++) { const x = R() * w, y = R() * h, r = w * (.02 + R() * .12), g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${stain},${a * (.3 + R())})`); g.addColorStop(1, `rgba(${stain},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
   for (let i = 0; i < scratches; i++) { const x = R() * w, y = R() * h, q = R() * 6.3, l = w * (.004 + R() * R() * .07); c.strokeStyle = `rgba(${R() < .6 ? dark : light},${.08 + R() * .28})`; c.lineWidth = .6 + R() * 1.2; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(q) * l, y + Math.sin(q) * l); c.stroke(); }
 }
+// the surface's own pictures k times finer, or turned by a quarter so that the grain runs the other way
+export function finer(m, k = 1, turn = false) {
+  for (const n of ['map', 'normalMap', 'roughnessMap', 'bumpMap', 'clearcoatNormalMap']) if (m[n]) { const t = m[n].clone(); t.repeat.multiplyScalar(k); if (turn) t.rotation = Math.PI / 2; t.needsUpdate = true; m[n] = t; }
+  m.needsUpdate = true; return m;
+}
 export function measure(o) { o.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(o, true).getSize(new THREE.Vector3()); return { W: +s.x.toFixed(4), H: +s.y.toFixed(4), D: +s.z.toFixed(4) }; }
 
 // one small thing out of its mesh pack.
