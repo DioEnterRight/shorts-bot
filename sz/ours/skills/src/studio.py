@@ -10,7 +10,7 @@
   python studio.py brief <video> <step>               the rules of a step, written to work/<video>/brief_<step>.md
   python studio.py judge <video> script|camera|look|rough|mid|final
   python studio.py approve <video> script|look|final "<the buyer's own words>"
-  python studio.py voice <video> [edge:NAME|kokoro:NAME|own]
+  python studio.py voice <video> [edge:NAME|kokoro:NAME|own] [--ok l4,l9]
   python studio.py look <video> [--anchor FILE] [--plan]    puts the engine and the library into the video, sets its light picture
   python studio.py stills <video> 0.5,3.2             single pictures, any time
   python studio.py precheck <video>                   hands, seats and framing, without drawing a film
@@ -507,6 +507,9 @@ def c_voice(a) -> int:
     ep = ep_of(a.video)
     need(ep, "script!")
     ans = load(ep / "answers.json")
+    if a.ok:      # the buyer has listened: nothing is made again
+        run(sys.executable, "-m", "desk.hear", ep, "--ok", a.ok, cwd=ROOT)
+        return c_next(a)
     if a.voice:
         ans["voice"] = a.voice
         dump(ep / "answers.json", ans)
@@ -524,7 +527,11 @@ def c_voice(a) -> int:
     else:
         stop("no such voice: python studio.py voices")
     print("the voice is made; now it is heard once and compared with the script (a minute or two)", flush=True)
-    run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
+    if LANG == "hi":
+        if run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT):
+            print(f"The buyer listens to the named lines. Right? python studio.py voice {ep.name} --ok l4,l9   Wrong? Write that word another way in lines.json, judge the script again, make the voice again.")
+    else:
+        run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ep / "audio" / "vo.wav", OUT / ep.name / "voice.wav")
     print(f"voice: {OUT / ep.name / 'voice.wav'} (let the buyer listen)")
@@ -776,7 +783,7 @@ def main() -> int:
     add("brief", c_brief, "video", ("step", {"choices": STEPS}))
     add("judge", c_judge, "video", ("step", {"choices": STEPS}))
     add("approve", c_approve, "video", ("step", {"choices": APPROVED}), "words")
-    add("voice", c_voice, "video", ("voice", one))
+    add("voice", c_voice, "video", ("voice", one), ok={"default": None})
     add("look", c_look, "video", anchor={"default": None}, plan={"action": "store_true"})
     add("stills", c_stills, "video", "times")
     add("precheck", c_precheck, "video")

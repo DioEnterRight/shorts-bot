@@ -168,7 +168,7 @@ def desk(s: Skill) -> None:
             edit = lambda t: without(t.replace(t.split('"""')[1], "Speaks a line with a free voice and finds its words. org_voice.py uses it."), GONE["voice"])
         s.put(ROOT / "pipeline" / f"{m}.py", f"studio/desk/{m}.py", edit)
     s.text("studio/desk/__init__.py", "")
-    for f in ("common.py", "brain.py", "narration.py"):
+    for f in ("common.py", "brain.py", "narration.py", *(("hear.py",) if s.lang == "hi" else ())):
         s.text(f"studio/desk/{f}", (SRC / f).read_text(encoding="utf-8"))
     s.text("studio/studio.py", (SRC / "studio.py").read_text(encoding="utf-8"))
     s.text("studio/requirements.txt", (SRC / "requirements.txt").read_text(encoding="utf-8"))

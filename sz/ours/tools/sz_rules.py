@@ -334,7 +334,7 @@ def stage_voice(ep: Path, R: Report):
     label = f"{lang}, the structure's own pace, pauses included" if own else "en narrator" if directed else lang
     R.add(S, "pace", lo <= wpm <= hi, f"{wpm:.0f} wpm (target {lo}-{hi} for {label})")
     if lang == "hi":   # channels/hindi rule 1+3: screen text is Roman Hinglish, the caption is the voice line word by word
-        roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’.,!?\- ]+", str(w.get("roman", "")) or "")]
+        roman = [w for w in words if not re.fullmatch(r"[A-Za-z0-9'’“”‘\".,!?;:…\- ]+", str(w.get("roman", "")) or "")]
         R.add(S, "Roman captions", not roman, f"{len(roman)} timeline words without a Roman Hinglish 'roman' spelling (captions are Roman, the voice Devanagari)" if roman else "every word has its Roman caption")
     vo = ep / "audio" / "vo.wav"
     if tl.get("estimated") and not vo.exists():

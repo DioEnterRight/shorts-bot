@@ -83,3 +83,15 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
     assert "nobody knows who he is" in asked and '"l11"' in asked.split("unchanged_lines")[1].split("]")[0] and '"l12"' not in asked.split("unchanged_lines")[1].split("]")[0]
     assert "SCRIPT: PASS" in studio("judge", "ride", "script")
     assert "approve" in studio("voice", "ride", ok=(1,)) and studio("approve", "ride", "script", "yes")
+
+
+def test_a_hindi_voice_is_compared_by_sound_not_by_spelling():
+    spec = importlib.util.spec_from_file_location("hear", ROOT / "sz/ours/skills/src/hear.py")
+    H = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(H)
+    for a, b in (("घड़ी", "गड़ी"), ("ज़्यादा चाय", "ज्यादा चाए"), ("टिन की नक़ली घड़ी", "टिंकी नकली गड़ी"), ("ठग", "ठख"), ("मुफ़्त", "मुझ्त"), ("मुस्कुराई भैया चाय दो", "मुस्कृराए बहया चाए डो")):
+        assert H.alike(a, b), (a, b)
+    for a, b in (("घड़ी", "चाय"), ("औरत", "आदमी"), ("चार", "पाँच"), ("असली", "नक़ली"), ("पहली", "दूसरी"), ("मुफ़्त", "महँगी"), ("दो", "तीन"), ("है", ""), ("और दूसरी बिल्कुल चुप औरत हँसकर बोली", "अरत")):
+        assert not H.alike(a, b), (a, b)
+    good, bad = H.compare("l1", "घड़ी चार बजे बोली".split(), "गड़ी पाँच बजे बोली".split())
+    assert bad and not good
