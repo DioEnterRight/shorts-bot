@@ -12,7 +12,7 @@
     python sz/ours/tools/lib_film.py model <id>                    the director's pass on the model
     python sz/ours/tools/lib_film.py smoke                         the test's own test, no pictures: the fixture model passes, planted faults fail
 
-The judging is pipeline/director.py's own: its functions, questions, limits and stage order run as they are. install() adds only two things in memory:
+The judging is pipeline/director.py's own: its functions, questions, limits and stage order run as they are. install() adds only three things in memory:
 the registered ids in director.DOOR_PART (which models may be judged), and their own film hash. The three models of the director's table keep theirs.
 A plain `python -m pipeline.director door <new id> ...` does not know the registered models and refuses: use the commands above.
 """
@@ -94,6 +94,14 @@ def install() -> list[str]:
 
         door_film_sha.__doc__ = director._table_film_sha.__doc__
         director.door_film_sha = door_film_sha
+    if not hasattr(director, "_ask_claude"):
+        # the director's question shows {"g01": ...}, but a hand film's grips are called "counter-g00": half the answers came back under the short name and counted as none (26 December)
+        director._ask_claude = ask = director.ask_claude
+
+        def named(prompt: str, files: list[str], cwd: str | None = None) -> str:
+            return ask(prompt + '\n\nIn "hands" use every grip\'s id exactly as PACKET.grips writes it, the whole id (for example "counter-g00", never "g00").', files, cwd)
+
+        director.model_pass.__defaults__ = tuple(named if d is ask else d for d in director.model_pass.__defaults__)
     ids = [e["id"] for e in director.library() if not problems(e)]
     for mid in ids:
         director.DOOR_PART[mid] = mid
