@@ -62,6 +62,20 @@ def opens_and_closes(ep):
     return f"changed {opened.mean():.1%} of the picture, {warm:.2%} glow inside, closed again"
 
 
+def shows_the_thing(ep):
+    """The four pictures are there, and the red box is really in every one of them."""
+    import numpy as np
+    from PIL import Image
+
+    S.c_thing(Namespace(video=NAME, do="shoot", module="props/test_box.js"))
+    red = []
+    for p in sorted((S.qc(ep) / "things" / "test_box").glob("t*.jpg")):
+        x = np.asarray(Image.open(p).convert("RGB"), dtype=float)
+        red.append(float(((x[..., 0] > 1.6 * x[..., 1]) & (x[..., 0] > 1.6 * x[..., 2]) & (x[..., 0] > 60)).mean()))
+    assert len(red) == 4 and min(red) > .02, f"the box is not in the picture: {red}"
+    return "the box fills " + ", ".join(f"{r:.0%}" for r in red) + " of its pictures"
+
+
 def small(ep, q, t0, t1, out):      # the same program, a small picture and four of the seconds
     out.parent.mkdir(parents=True, exist_ok=True)
     S.must("node", "../ours/gpu/render_gpu.mjs", S.page(ep), "--fps", "6", "--q", "s=.2", "--t0", f"{t0:.3f}", "--t1", f"{t1:.3f}", "--out", out.relative_to(S.WS).as_posix())
@@ -115,14 +129,18 @@ def main() -> int:
     step("the last measurement", lambda: marks.measure(ep / "out" / "final_channel.mp4", low=1))
     step("thumbnail", lambda: (S.must("node", "tools/render.mjs", S.page(ep), "--q", "nocap=1&s=2", "--stills", "2.00", "--dir", f"qc/{NAME}/thumb"),
                                S.must(sys.executable, S.TOOLS / "thumb.py", ep, "--still", next((S.qc(ep) / "thumb").glob("t*.*")), "--hero", ".2,.3,.4,.5", "--prop", ".45,.5,.15,.12", "--words", "ONE *PARCEL*", "--option", next(iter(S.load(S.OURS / "variety" / "thumb.json")["options"])))))
-    box = ep / "props" / "test_box.js"
-    box.write_text("import * as THREE from 'three';\nexport function build() { const g = new THREE.Group(); g.name = 'test box'; const m = new THREE.Mesh(new THREE.BoxGeometry(.4, .3, .3).translate(0, .15, 0),"
-                   " new THREE.MeshStandardMaterial({ color: '#9a6a3a' })); m.castShadow = true; g.add(m); return g; }\n"
-                   "export async function demo(ctx) { ctx.scene.add(build()); return { dur: 4, camAt: () => [1.2, .9, 1.4, 0, .15, 0, 40] , update() {} }; }\n", encoding="utf-8")
-    step("a new thing: its pictures", lambda: S.c_thing(Namespace(video=NAME, do="shoot", module="props/test_box.js")))
+    # a new thing and its show page exactly as guide/new_thing.md tells it
+    view = "{ pos: [.7, .55, 1.1], look: [0, .15, 0], fov: 36 }"
+    (ep / "props" / "test_box.js").write_text("import * as THREE from 'three';\nexport async function build(ctx, o = {}) { const group = new THREE.Group(); group.name = 'test box'; const m = new THREE.Mesh(new THREE.BoxGeometry(.4, .3, .3).translate(0, .15, 0),"
+        " new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: .8 })); m.castShadow = m.receiveShadow = true; group.add(m); o.parent?.add(group); return { group }; }\n"
+        "export async function demo(ctx) { const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });\n"
+        f"  return stage(ctx, K, {{ kind: 'counter', views: [{view}, {{ pos: [-.8, .5, 1], look: [0, .15, 0], fov: 36 }}, {{ pos: [0, .9, 1], look: [0, .15, 0], fov: 36 }}, {{ pos: [.3, .3, .6], look: [0, .15, 0], fov: 36 }}] }}); }}\n", encoding="utf-8")
+    step("a new thing: its pictures", lambda: shows_the_thing(ep))
     (ep / "props" / "test_open.js").write_text("import * as THREE from 'three';\nimport * as XRAY from '../kit/xray.js';\nimport { build as box } from './test_box.js';\n"
-        "export async function demo(ctx) { const g = box(); ctx.scene.add(g); g.updateMatrixWorld(true); const X = XRAY.build(ctx); X.shell(g); X.solid(new THREE.SphereGeometry(.07, 24, 16), { pos: [0, .15, 0] });\n"
-        "  return { dur: 4, camAt: () => [.5, .55, 1.3, 0, .15, 0, 34], update(t) { X.set({ x: 0, hw: .16, k: t > 1.5 && t < 2.5 ? 1 : 0, gate: 0 }); } }; }\n", encoding="utf-8")
+        "export async function demo(ctx) { const { stage } = await import('../lib/stage.js'), K = await box(ctx, { parent: ctx.scene }); K.group.updateMatrixWorld(true);\n"
+        "  const X = XRAY.build(ctx); X.shell(K.group); X.solid(new THREE.SphereGeometry(.07, 24, 16), { pos: [0, .15, 0] });\n"
+        f"  const v = {view}, P = await stage(ctx, K, {{ kind: 'counter', views: [v, v, v, v] }});\n"
+        "  return { ...P, update(ts, tc) { P.update(ts, tc); X.set({ x: 0, hw: .16, k: Math.round(ts) === 2 ? 1 : 0, gate: 0 }); } }; }\n", encoding="utf-8")
     step("see inside: outside, open, closed again", lambda: opens_and_closes(ep))
     print("\nSMOKE " + json.dumps({"skill": S.CFG["skill"], "steps": len(DONE), "failed": [n for n, s, _ in DONE if s != "ok"]}))
     return int(any(s != "ok" for _, s, _ in DONE))

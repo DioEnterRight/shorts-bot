@@ -222,7 +222,7 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
         "f = studio.with_feeling(ep, V)\ntry:\n    f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nexcept RuntimeError:\n    pass\ngot = f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nprint(asked, [m for _, m in got])\nprint(f['kokoro'](['a', 'b', 'c', 'd'], {'speed': 1.0}, 'en'))\n"
         "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.with_feeling(ep, V)\n", encoding="utf-8")
     felt = go("feel_test.py", ok=1)
-    assert "[('a', '+18%', None), ('b', '+27%', '+18Hz'), ('c', '+4%', '-10Hz'), ('c', '+4%', '-10Hz'), ('d', '+18%', None)]" in felt and "[(0.0, 0.5, 'd')]]" in felt and "[('a', 1.0), ('b', 1.09), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
+    assert "[('a', '+18%', None), ('b', '+28%', '+30Hz'), ('c', '+4%', '-16Hz'), ('c', '+4%', '-16Hz'), ('d', '+18%', None)]" in felt and "[(0.0, 0.5, 'd')]]" in felt and "[('a', 1.0), ('b', 1.1), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out

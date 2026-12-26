@@ -14,7 +14,7 @@ on:
     paths: ['sz/ours/skills/**', .github/workflows/skill-proof.yml]
 
 concurrency:
-  group: skill-proof
+  group: skill-proof-${{ github.sha }}      # a film of hours never holds up the quick proofs of the next push
   cancel-in-progress: false
 
 permissions:

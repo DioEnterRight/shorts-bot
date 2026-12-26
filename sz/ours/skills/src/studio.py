@@ -709,7 +709,7 @@ def own_voice(ep: Path):
     return speak
 
 
-FEEL = {"plain": (0, 0), "fool": (18, 9), "calm": (-6, -8), "danger": (-14, -10), "turn": (-10, -14), "count": (6, 4), "wonder": (9, -5), "sad": (-8, -12), "glad": (11, 5), "last": (0, -6)}      # a line's feeling: pitch in Hz, speed in %
+FEEL = {"plain": (0, 0), "fool": (30, 10), "calm": (-9, -8), "danger": (-20, -10), "turn": (-16, -14), "count": (8, 4), "wonder": (14, -5), "sad": (-12, -12), "glad": (18, 5), "last": (0, -6)}      # a line's feeling: pitch in Hz, speed in %
 
 
 def with_feeling(ep: Path, V) -> dict:
