@@ -1,1 +1,1 @@
-round cash_register 2 0,1,2,3
+door cash_register rough
