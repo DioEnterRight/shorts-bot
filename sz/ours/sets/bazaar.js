@@ -491,7 +491,7 @@ function city(z, near) { LOW = true; const R = rng(4711), warm = ['#d9a884', '#c
   // three rings of silhouette
   [[72, 96, 46, 9, 9, .30], [108, 150, 58, 13, 15, .48], [175, 235, 64, 20, 30, .66]].forEach(([r0, r1, n, h0, hv, k]) => { for (let i = 0; i < n; i++) { const a = (i + R() * .7) / n * TAU, r = r0 + R() * (r1 - r0), w = 8 + R() * 8 + r * .03, h = h0 + R() * R() * hv * 1.6; const c = mixc(warm[Math.floor(R() * 9)], hz, k), x = Math.cos(a) * r, zz = Math.sin(a) * r; blk(x, zz, w, 8 + R() * 6, h, c, r0 < 100 && R() < .5 ? 1 : 0); if (R() < .10) near.add('plain', revolve([[0, 0], [w * .3, 0], [w * .33, w * .14], [w * .2, w * .34], [0, w * .48]], 16, true), M(x, h, zz), mixc(c, '#ffffff', .1)); } }); LOW = false; }
 function ground(z, R, U) { const asph = col('#968f88');
-  z.box('road', 0, -.02, 0, 132, .04, ROAD * 2, asph);
+  for (let i = 0; i < 33; i++) z.box('road', -64 + i * 4, -.02, 0, 4, .04, ROAD * 2, asph);   // in pieces of 4 m: over one box of 132 m the drawn cracks jumped to another place for single pictures
   z.add('pave', new THREE.CircleGeometry(12.5, 40).rotateX(-PI / 2), M(43, .012, 0), '#b8a68c'); z.add('plain', new THREE.PlaneGeometry(700, 700).rotateX(-PI / 2), M(0, -.03, 0), '#8a7a6c');
   for (let i = 0; i < 96; i++) R();   // (keeps the scraps where they were) ruts, repairs, cracks, sand and drain grates are drawn by the road material: ROADFIX
   for (const [x, zz] of MANHOLE) { z.add('label', new THREE.CircleGeometry(.36, 32), M(x, .010, zz, -PI / 2, 0, 0), '#ffffff', null, U.man); z.add('plain', new THREE.TorusGeometry(.375, .024, 4, 32), M(x, .004, zz, PI / 2, 0, 0, 1, 1, .42), '#4a4642'); }

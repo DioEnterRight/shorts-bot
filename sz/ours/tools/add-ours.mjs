@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copy the channel's own engine modules into an episode, next to its engine copy: helpers sz/ours/lib/*.js → episodes/<slug>/lib/, props sz/ours/lib/en/props/*.js →
-// episodes/<slug>/props/ (mail_van.js …), the Indian cast sz/ours/lib/hi/cast/*.js → episodes/<slug>/cast/ (cast_in.js …). Run from the workspace root (sz/ws):
+// episodes/<slug>/props/ (mail_van.js …), the Indian cast sz/ours/lib/hi/cast/*.js and the people of the English films sz/ours/lib/en/cast/*.js → episodes/<slug>/cast/ (cast_in.js, cast_en.js …). Run from the workspace root (sz/ws):
 //   node ../ours/tools/add-ours.mjs <slug> [--force]      (import them in film.js as './lib/staging.js', './props/mail_van.js')
 // An existing file is kept unless --force (an episode keeps the helper version it was built with).
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ if (!slug) { console.error('usage: node ../ours/tools/add-ours.mjs <slug> [--for
 const EP = path.join(process.cwd(), 'episodes', slug), OURS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 if (!existsSync(path.join(EP, 'main.js'))) { console.error(`episodes/${slug}/ has no engine copy (node tools/new-episode.mjs ${slug} first)`); process.exit(1); }
 const done = [];
-for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast'], ['sets', 'lib/en/sets'], ['sets', 'lib/hi/sets'], ['sets', 'sets'], ['tex', 'lib/tex']]) { const src = path.join(OURS, from); if (!existsSync(src)) continue; mkdirSync(path.join(EP, dir), { recursive: true });
+for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast'], ['cast', 'lib/en/cast'], ['sets', 'lib/en/sets'], ['sets', 'lib/hi/sets'], ['sets', 'sets'], ['tex', 'lib/tex']]) { const src = path.join(OURS, from); if (!existsSync(src)) continue; mkdirSync(path.join(EP, dir), { recursive: true });
   for (const f of readdirSync(src).filter(f => f.endsWith(dir === 'tex' ? '.jpg' : '.js'))) { const d = path.join(EP, dir, f); if (existsSync(d) && !force) continue; cpSync(path.join(src, f), d); done.push(`${dir}/${f}`); } }
 // what sets/bazaar.js needs beside it: the pack's geometry collector and the Devanagari face of its signs
 for (const [f, from] of [['news_kit.js', path.join(process.cwd(), 'engine', 'sets', 'news_kit.js')], ['Poppins-ExtraBold.ttf', path.join(OURS, '..', '..', ...'.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'.split('/'))]]) {

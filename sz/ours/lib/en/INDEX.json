@@ -4578,6 +4578,78 @@
     "part_of": "corner_grocery"
    },
    "status": "to rebuild"
+  },
+  {
+   "id": "ours:cast_en",
+   "name": "cast_en",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/cast_en.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_father",
+   "name": "en_father",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_father.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_girl",
+   "name": "en_girl",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_girl.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_grocer",
+   "name": "en_grocer",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_grocer.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_kit",
+   "name": "en_kit",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_kit.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_mother",
+   "name": "en_mother",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_mother.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_neighbor",
+   "name": "en_neighbor",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_neighbor.js",
+   "uses": 0,
+   "status": "ready"
+  },
+  {
+   "id": "ours:en_printer",
+   "name": "en_printer",
+   "kind": "cast",
+   "source": "ours",
+   "path": "sz/ours/lib/en/cast/en_printer.js",
+   "uses": 0,
+   "status": "ready"
   }
  ]
 }

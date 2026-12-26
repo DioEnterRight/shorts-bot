@@ -75,7 +75,7 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          [ -f start.stamp ] && find sz/ours/lib/hi/cast/proof sz/ws/qc -type f -newer start.stamp -not -path '*/qc/ex-*' \( -name '*.jpg' -o -name '*.json' -o -name '*.md' \) -exec cp --parents {} out/ \;
+          [ -f start.stamp ] && find sz/ours/lib/hi/cast/proof sz/ours/lib/en/cast/proof sz/ws/qc -type f -newer start.stamp -not -path '*/qc/ex-*' \( -name '*.jpg' -o -name '*.json' -o -name '*.md' \) -exec cp --parents {} out/ \;
           cp draw.log out/ 2>/dev/null || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()

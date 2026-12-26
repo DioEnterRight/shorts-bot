@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -29,6 +30,7 @@ from pipeline import director  # (the judge, the sight check and the hands answe
 
 OURS, WS = ROOT / "sz" / "ours", ROOT / "sz" / "ws"
 CAST, PROOF = OURS / "lib" / "hi" / "cast", OURS / "lib" / "hi" / "cast" / "proof"
+EN_CAST = OURS / "lib" / "en" / "cast"   # the people of the English films: en_*.js, cast_en.js and their own proof/
 BENCH, GRIP = "ex-cast", "ex-cast-grip"          # bench episodes (gitignored: episodes/ex-*)
 STAGES = ("rough", "mid", "final")
 MAX_ROUNDS = 5
@@ -82,6 +84,9 @@ def bench(slug: str) -> None:
     if not (WS / "episodes" / slug / "main.js").exists():
         need(run("node", "tools/new-episode.mjs", slug, "--with", "sets/kitchen.js,cast/costumes_civil.js,cast/costumes_military.js"))
     need(run("node", "../ours/tools/add-ours.mjs", slug, "--force"))
+    # the bench films look a person up in cast_in.js: in this copy it also knows the people of the English films (the film itself is part of every stamp, so it stays as it is)
+    index = WS / "episodes" / slug / "cast" / "cast_in.js"
+    index.write_text(index.read_text(encoding="utf-8") + "\nimport { CAST_EN, EN_OPEN } from './cast_en.js';\nObject.assign(CAST_OPEN, CAST_EN, EN_OPEN);\n", encoding="utf-8")
     if slug == GRIP:
         for f in (OURS / "tests" / "cast_fixture").iterdir():
             shutil.copy2(f, WS / "episodes" / slug / f.name)
@@ -130,10 +135,26 @@ def bytes_sha(*files: Path) -> str:
 FIXTURE = (OURS / "tests" / "cast_fixture" / "film.js", OURS / "tests" / "cast_fixture" / "timeline.json")
 
 
+def source(file: str) -> Path:
+    """A costume file in its own half of the library: en_* = English films, the rest = the Indian cast."""
+    return (EN_CAST if file.startswith("en_") else CAST) / file
+
+
+def proof_of(cid: str) -> Path:
+    """The proof folder of a person, in the half of the library that lists them."""
+    english = re.search(rf"\b{re.escape(cid)}:", (EN_CAST / "cast_en.js").read_text(encoding="utf-8"))
+    return (EN_CAST / "proof" if english else PROOF) / cid
+
+
+def kit_of(file: str) -> Path:
+    """The shared kit a costume file is built on: the Indian cast (in_*) or the people of the English films (en_*)."""
+    return source("en_kit.js" if file.startswith("en_") else "in_kit.js")
+
+
 def files_sha(cid: str, stage: str) -> str:
     """The costume's own file and the shared kit, for mid and final also the fixture they were filmed in: a verdict is for these bytes."""
     info = json.loads((WS / "qc" / "cast_lint.json").read_text(encoding="utf-8"))["cast"][cid]
-    return bytes_sha(CAST / info["file"], CAST / "in_kit.js", *(FIXTURE if stage != "rough" else ()))
+    return bytes_sha(source(info["file"]), kit_of(info["file"]), *(FIXTURE if stage != "rough" else ()))
 
 
 def passed(cid: str, stage: str, v: dict | None) -> int:
@@ -146,7 +167,7 @@ def passed(cid: str, stage: str, v: dict | None) -> int:
 def facts(cid: str) -> str:
     info = lint_row(cid)
     head = []
-    for line in (CAST / info["file"]).read_text(encoding="utf-8").splitlines():
+    for line in source(info["file"]).read_text(encoding="utf-8").splitlines():
         if not line.startswith("//"):
             break
         head.append(line[2:].strip())
@@ -167,7 +188,7 @@ def rough(cid: str) -> Path:
     side = stills(BENCH, q + "&set=side", "0,1,2", qc / "side")
     walk = stills(BENCH, q + "&set=walk", "0,1", qc / "walk")
     face = stills(BENCH, q + "&set=face", "0,1,2,3,4,5", qc / "face")
-    pf = PROOF / cid
+    pf = proof_of(cid)
     tile([[(turn[0], (0, .34, 1, .645), 1620)]], pf / "rough_views.jpg")
     tile([[(f, (0, .22, 1, .79), 620) for f in side]], pf / "rough_side_by_side.jpg")
     tile([[(f, (0, .36, 1, .64), 1080)] for f in walk], pf / "rough_walk.jpg")
@@ -210,7 +231,7 @@ def grips(cid: str, prop: str, dst: Path) -> bool:
 
 
 def mid(cid: str, prop: str) -> bool:
-    pf = PROOF / cid
+    pf = proof_of(cid)
     ok = grips(cid, prop, pf)
     st = fixture(cid, prop, "s=1", PHASES, "strip")
     tile([[(f, (0, .12, 1, .86), 330) for f in st[:6]], [(f, (0, .12, 1, .86), 330) for f in st[6:]]], pf / "mid_strip.jpg")
@@ -219,7 +240,7 @@ def mid(cid: str, prop: str) -> bool:
 
 def final(cid: str, prop: str) -> None:
     bench(BENCH)
-    qc, pf = WS / "qc" / BENCH / cid, PROOF / cid
+    qc, pf = WS / "qc" / BENCH / cid, proof_of(cid)
     # the middle of each held view: on the second the demo changes view and the final settings' motion blur would mix two views
     side = stills(BENCH, f"m=cast/cast_in_demo&{FULL}&who={cid}&set=side", "0.5,1.5,2.5", qc / "side_final", timeout=3600)
     tile([[(f, (0, .22, 1, .79), 720) for f in side]], pf / "final_side_by_side.jpg", 92)
@@ -238,7 +259,7 @@ def opaque(cid: str, prop: str) -> bool:
     if not out.exists():
         raise SystemExit(f"{cid}: opaque_check wrote no result")
     data = {"sha": files_sha(cid, "final"), "prop": prop, **json.loads(out.read_text(encoding="utf-8"))}
-    (PROOF / cid / "opaque.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
+    (proof_of(cid) / "opaque.json").write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     return data["ok"]
 
 
@@ -254,7 +275,7 @@ def pack_reference() -> Path:
 
 def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None = None, text: str | None = None, sha: str | None = None) -> dict:
     """The director's judge on one stage (step "model": a note is promoted to a hand finding only when it points at a grip crop)."""
-    pf, rows = pf or PROOF / cid, []
+    pf, rows = pf or proof_of(cid), []
     if questions is None:
         info = lint([cid])["cast"][cid]
         rows += [{"kind": f"cast:{r['rule']}", "what": r["detail"], "where": info["file"], "fix": "sz/ours/CHARACTER_STANDARD.md"} for r in info["rows"] if not r["ok"]]
@@ -280,6 +301,8 @@ def judge(cid: str, stage: str, pf: Path | None = None, questions: list | None =
     for f in [*files, *(x["file"] for x in grip_rows)]:
         seen.update(Path(f).read_bytes())
     ask = [*(questions or QUESTIONS[stage])]
+    if questions is None and info["file"].startswith("en_"):   # the English films tell stories of other years
+        ask = [q.replace("an ordinary person of today", "an ordinary person of the time the FACTS name") for q in ask]
     ask[0] = FINDINGS_RULE + ask[0]
     solid = director.load_json(pf / "opaque.json") or {}
     if stage == "final" and questions is None and solid.get("sha") == sha:   # a measured fact, good or bad, only for the bytes it was measured on
@@ -332,7 +355,7 @@ def status() -> int:
     print(f"\n{'character':<14}{'from':<16}{'rough':<10}{'mid':<26}{'final':<26}{'passed once':<13}newest verdicts")
     bad = 0
     for cid, info in data["cast"].items():
-        v = [director.load_json(PROOF / cid / f"director_{s}.json") for s in STAGES]
+        v = [director.load_json(proof_of(cid) / f"director_{s}.json") for s in STAGES]
         ok = [passed(cid, s, x) for x, s in zip(v, STAGES, strict=True)]
         cell = ["-" if not x else f"pass r{n}" + (f", recheck {x['verdict']} r{x['round']}" if n != x["round"] else "") if n else f"{x['verdict']} r{x['round']}" for x, n in zip(v, ok, strict=True)]
         late = [s for x, s in zip(v, STAGES, strict=True) if (x or {}).get("verdict") != "pass"]

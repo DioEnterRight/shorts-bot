@@ -1,0 +1,56 @@
+{
+ "id": "us_printer",
+ "stage": "final",
+ "round": 2,
+ "sha": "64fad5ae9324da7b",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "419702dba73c5dd2",
+  "sight": "3894",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it sits level with the pack cast. It has the same thick outline, flat shading and small face, plus a paper hat with print lines, black hair with strands, a moustache, rosy cheeks, a blue ink streak, a rust shirt, a cream apron with red, blue and green stains, dark trousers, boots and cuffs. Slightly weaker: the shirt's dark bands read a bit like brick or segments. The back view shows no apron ties. In the scene the dark trousers and apron edge are a little muddy next to the bright kitchen. All of these are notes only.",
+   "2": "Yes. At phone size the white square paper hat, the moustache with the half-lidded eyes, the blue cheek streak and the cream stained apron over the rust shirt all read at once. He reads as a printer or pressman.",
+   "3": "No blocking fault. The mid-step frame has a soft swinging leg and shoe, which is allowed. The hand rests on the canister handle in all three scene frames, with no clipping and no visible gap. There are no holes, flicker or wrong overlaps. The canister sits on the box, and the foot partly hidden behind it is just depth."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "back view",
+    "what": "The back shows no apron neck loop or waist ties, so the apron looks missing from behind apart from a slight cream edge.",
+    "fix": "Optional: add a thin neck strap and a waist tie on the back."
+   },
+   {
+    "severity": "note",
+    "time": "scene frames",
+    "what": "The dark trousers and the apron's left edge blend into the dark outline, so the lower body is a little muddy against the kitchen.",
+    "fix": "Optional: lift the trouser value a touch."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "f666493f577e71ec",
+   "verdict": "fix",
+   "fixes": [
+    "Stray dark ring at the hem in the carry pose",
+    "Hair reads as a blotch from the front and a flat disc from the back",
+    "A dark ring shape (the far hand or glove) pokes out below the hem and reads as a stray scribble.",
+    "From behind, the head is a flat dark disc under the hat. It has no hair shape, no strand lines and no highlight. Pack back views all show a hair mass.",
+    "The dark grey hair shows only as a ragged black-and-white patch on the face's left side. It reads as a birthmark or cow spot, not as hair. The brief says 'dark grey hair'."
+   ]
+  }
+ ]
+}
