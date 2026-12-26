@@ -1,6 +1,6 @@
-round czech_hedgehog 2 0,1,2
-round park_bench 2 0,1,2
-round barbed_wire_fence 3 0,1,2
+round czech_hedgehog 3 0,1,2
+round park_bench 3 0,1,2
+round barbed_wire_fence 4 0,1,2
 czech_hedgehog_c props/czech_hedgehog 0 .5 check
 park_bench_c props/park_bench 0 .5 check
 barbed_wire_fence_c props/barbed_wire_fence 0 .5 check

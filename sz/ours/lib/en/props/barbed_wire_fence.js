@@ -12,7 +12,7 @@ import { kit, own, painted, thing } from './hand_kit.js';
 
 const BAY = 2.5, FRONT = .079, R = .0025, C45 = Math.SQRT1_2;
 // where the strands run: eight on the posts' face, three up the slanting arm (the last one 3.05 m over the ground with its barbs)
-const LEVEL = [.22, .52, .82, 1.12, 1.42, 1.74, 2.08, 2.42], ARM = [.16, .32, .475].map(q => [2.545 + q * C45 + .036, .058 + q * C45 + .040]);
+const LEVEL = [.22, .53, .85, 1.17, 1.49, 1.82, 2.16, 2.51], ARM = [.16, .32, .475].map(q => [2.645 + q * C45 + .036, .058 + q * C45 + .040]);
 const LINES = [...LEVEL.map(y => [y, FRONT]), ...ARM];
 
 function strand() {   // one bay: two wires twisted round each other, sagging a little, tight at both ends
@@ -44,5 +44,5 @@ export async function build(ctx, { parent = null, scale = 1, endPost = true } = 
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'field', views: [{ pos: [3.9, 1.7, 7.2], look: [0, 1.5, 0], fov: 42 }, { pos: [.75, 2.35, 1.55], look: [0, 2.45, .10], fov: 40 }, { pos: [-.55, 1.15, .75], look: [-.15, 1.05, .05], fov: 36 }] });
+  return stage(ctx, K, { kind: 'field', views: [{ pos: [6.6, 1.7, 5.0], look: [.2, 1.45, 0], fov: 42 }, { pos: [.95, 2.25, 1.85], look: [0, 2.60, .12], fov: 40 }, { pos: [-.55, 1.15, .75], look: [-.15, 1.05, .05], fov: 36 }] });
 }
