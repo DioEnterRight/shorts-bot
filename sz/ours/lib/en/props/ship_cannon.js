@@ -52,5 +52,5 @@ export async function demo(ctx) {
   const rest = { gun: 0 };
   return stage(ctx, K, { kind: 'yard', views: [
     { pos: [-3.2, 2.0, 3.4], look: [0, .42, .06], fov: 44, set: { open: rest, recoil: 0, fire: 0 } }, { pos: [-3.5, 1.9, -2.9], look: [0, .42, -.05], fov: 44, set: { open: rest, recoil: 0, fire: 0 } },
-    { pos: [-2.9, 1.15, -.85], look: [0, .46, -.55], fov: 38, set: { open: { gun: 1 }, recoil: 0, fire: 0 } }, { pos: [-4.6, 1.8, 2.9], look: [0, .48, .50], fov: 46, set: { open: rest, recoil: .5, fire: .12 } }] });
+    { pos: [-3.3, 1.25, -1.25], look: [0, .44, -.68], fov: 40, set: { open: { gun: 1 }, recoil: 0, fire: 0 } }, { pos: [-5.7, 2.1, 2.7], look: [0, .46, .25], fov: 46, set: { open: rest, recoil: .5, fire: .12 } }] });
 }

@@ -48,10 +48,10 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   W.watch.name = 'watch body'; W.watch.rotation.x = -PI / 2; lift.add(W.watch);
   const L = p => new THREE.Vector3(p[0], p[2], -p[1]), v = (x, y, z) => new THREE.Vector3(x, z + Y0, -y + AT).multiplyScalar(scale), Sp = a => v(...a).toArray();
   const st = { time, seconds: 0, beat: 0, dial: 'harrison', open: {} };
-  const set = (p = {}) => { for (const [n, q] of Object.entries(p)) if (n === 'open') Object.assign(st.open, q); else st[n] = q; W.pose(st); lift.position.y = Y0 + .06 * clamp(st.open.watch ?? 0); return api; };
+  const set = (p = {}) => { for (const [n, q] of Object.entries(p)) if (n === 'open') Object.assign(st.open, q); else st[n] = q; W.pose(st); lift.position.y = Y0 + .012 * clamp(st.open.watch ?? 0); return api; };
   const opens = W.works.map(({ axis, limits, ...o }) => ({ source: 'A', part: o.name, axis: L(axis).toArray(), limits: limits.m ? { m: limits.m.map(x => x * scale) } : limits, set: q => set({ open: { [o.name]: q } }), ...o }));
   { const a = .034, z = T, eye = Sp([-.03, -.17, .30]); opens.push({ name: 'bezel', part: 'bezel', kind: 'hinge', source: 'A', motion: 'the glass in its ring swings open at nine', limits: { deg: [0, 105] }, axis: L([0, -1, 0]).toArray(), outline: [[-a, -a, z], [a, -a, z], [a, a, z], [-a, a, z]].map(Sp), eye, inside: ['dial', 'hour hand', 'minute hand', 'seconds hand'], set: q => set({ open: { bezel: q } }) }); }
-  opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'taken up off the cushion', limits: { m: [0, .06 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
+  opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'raised out of its hollow, to be taken up', limits: { m: [0, .012 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
   const grips = [{ name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R, 0, T * .4) }, { name: 'bow', part: 'bow', kind: 'bar', at: v(0, W.yb + .0149 * W.k, W.ZM) }, { name: 'glass catch', part: 'bezel', kind: 'knob', at: v(W.ri, 0, W.ZH + .004) }, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
   const walk = { for: .9, legs: [
     { name: 'round the cushion', keys: [[0, .18, .34, .40, 0, .06, 0, 34], [2.5, -.06, .34, .30, 0, .075, 0, 32], [4.5, -.22, .30, .22, 0, .085, -.005, 34], [6.5, -.17, .40, .22, 0, .10, -.01, 36]] },
