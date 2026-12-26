@@ -2861,17 +2861,38 @@
     "sz/ours/lib/aged.js",
     "sz/ours/lib/stage.js (demo only)"
    ],
-   "grips": [],
+   "grips": [
+    {
+     "name": "drawer pull",
+     "part": "register drawer",
+     "kind": "pull",
+     "at": {
+      "x": 0,
+      "y": 0.053,
+      "z": 0.232
+     }
+    },
+    {
+     "name": "crank handle",
+     "part": "register crank",
+     "kind": "bar",
+     "at": {
+      "x": 0.275,
+      "y": 0.241,
+      "z": -0.008
+     }
+    }
+   ],
    "poly": 70416,
    "size_m": [
-    0.54,
+    0.5396,
     0.61,
-    0.46
+    0.4557
    ],
    "source": "built by sz/ours/blender/cash_register.py for Cons & Coins, 2026-12-24",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/cash_register/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/cash_register.glb",
    "replaces": [],
    "target_m": [
     0.54,
@@ -2901,7 +2922,363 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": [
+    "drawer case"
+   ],
+   "opens": [
+    {
+     "name": "register drawer",
+     "part": "register drawer",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.29
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 1",
+     "part": "register key 1",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 2",
+     "part": "register key 2",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 3",
+     "part": "register key 3",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 4",
+     "part": "register key 4",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 5",
+     "part": "register key 5",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 6",
+     "part": "register key 6",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 7",
+     "part": "register key 7",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 8",
+     "part": "register key 8",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 9",
+     "part": "register key 9",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 10",
+     "part": "register key 10",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 11",
+     "part": "register key 11",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 12",
+     "part": "register key 12",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 13",
+     "part": "register key 13",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 14",
+     "part": "register key 14",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 15",
+     "part": "register key 15",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 16",
+     "part": "register key 16",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 17",
+     "part": "register key 17",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 18",
+     "part": "register key 18",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 19",
+     "part": "register key 19",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register key 20",
+     "part": "register key 20",
+     "kind": "push",
+     "motion": "push",
+     "limits": {
+      "m": [
+       0,
+       0.007
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "amount tablet 1",
+     "part": "amount tablet 1",
+     "kind": "push",
+     "motion": "rise",
+     "limits": {
+      "m": [
+       0,
+       0.082
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "amount tablet 2",
+     "part": "amount tablet 2",
+     "kind": "push",
+     "motion": "rise",
+     "limits": {
+      "m": [
+       0,
+       0.082
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "amount tablet 3",
+     "part": "amount tablet 3",
+     "kind": "push",
+     "motion": "rise",
+     "limits": {
+      "m": [
+       0,
+       0.082
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "amount tablet 4",
+     "part": "amount tablet 4",
+     "kind": "push",
+     "motion": "rise",
+     "limits": {
+      "m": [
+       0,
+       0.082
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register crank",
+     "part": "register crank",
+     "kind": "turn",
+     "motion": "crank",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "register lock",
+     "part": "register lock",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "coffee_mill",
@@ -9779,7 +10156,7 @@
    "glb": "sz/ours/models/glb/domino.glb",
    "triangles": 14584,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: 50 x 25 x 10 mm, bone 5.8 mm on ebony, brass spinner. No source read.",
+   "facts": "Old bone-and-ebony tiles: 3.5 x 1.9 x 0.95 cm (about 1890, antiques-atlas.com), 4.5 x 2.0 x 1.0 (about 1880, search summary); ours 5.0 x 2.5 x 1.0 is up to 43 % larger. [A] print.",
    "poly": 14588,
    "grips": [],
    "film": {
@@ -9864,7 +10241,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: size, lever run 48 mm, tray run 100 mm, wire layout. No source read, no maker drawn.",
+   "facts": "Real one looked up (Sunbeam T9, thehenryford.org artifact 359616): 24.8 x 19.05 x 14.3 cm; ours 27 x 18.8 x 16.2 with its lever: up to 13 % larger. [A] works, travels.",
    "poly": null,
    "grips": [],
    "film": {
@@ -9928,7 +10305,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: board 72 x 13 cm, hook 12 cm. No source read.",
+   "facts": "Real ones: large hat-and-coat hook 14.6 x 3.2 x 11.4 cm (search summary), 1890s rail 129.5 x 11.4 x 10.2 cm with an unknown number of hooks (chairish.com). Ours: hook 12 cm, board 72 x 13 cm for four. [A] the rest.",
    "poly": null,
    "grips": [],
    "film": {
@@ -9992,7 +10369,7 @@
    "glb": null,
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] 1.8 m across, 30 cm thick at the hole, 29 cm hole, step rings, pole 2.5 m. No source read.",
+   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). Ours 1.8 m, 22 cm thick at the hole, hole 29 cm. [A] lean, steps, pole.",
    "poly": 93160,
    "grips": [],
    "film": {
@@ -10051,8 +10428,8 @@
    ],
    "target_m": [
     0.116,
-    0.0122,
-    0.099
+    0.0125,
+    0.098
    ],
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10060,7 +10437,7 @@
    "glb": null,
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: 112 x 90 mm closed; cards 85.6 x 54 mm (the common card size, from memory).",
+   "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
    "poly": 61910,
    "grips": [],
    "film": {
@@ -10115,8 +10492,8 @@
    ],
    "target_m": [
     0.3068,
-    0.0141,
-    0.0427
+    0.0128,
+    0.0547
    ],
    "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10124,7 +10501,7 @@
    "glb": null,
    "triangles": 17676,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all but the length (12 in = 304.8 mm): width 30 mm, slide run 18 cm. No source read.",
+   "facts": "12-inch boxwood rule of 1832-50: 30.48 x 4.2 x 0.3 cm (Winterthur 16535); ours 30.5 x 4.2 x 0.32, the brass slide with its thumb rest is ours [A].",
    "poly": 17676,
    "grips": [],
    "film": {
@@ -10188,7 +10565,7 @@
    "glb": null,
    "triangles": 73120,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: tray 30 x 21 cm with handles, house 10 x 7.6 x 9 cm. No source read.",
+   "facts": "A plated 12-inch salver of 1862 is 30.5 cm across and 3.8 cm high (antiques-atlas.com); ours is oblong, 30 x 21 cm with handles [A]; the model house is ours.",
    "poly": 73120,
    "grips": [],
    "film": {
@@ -10240,9 +10617,9 @@
    ],
    "replaces": [],
    "target_m": [
-    0.36,
-    0.158,
-    0.23
+    0.333,
+    0.162,
+    0.229
    ],
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10250,7 +10627,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: size, dial of ten holes 28 degrees apart, stop at four o clock, works under the cover. No source read, no maker drawn.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. [A] handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -10271,6 +10648,456 @@
      "ours": [
       "t0.00",
       "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "schoolhouse_clock",
+   "what": "Long-drop octagon school wall clock: oak case, hinged brass bezel, painted dial with real winding holes, glass door, pendulum, running train and escapement, wire gong, key on its hook (ours, real size)",
+   "module": "sz/ours/lib/en/props/schoolhouse_clock.js",
+   "episode_path": "props/schoolhouse_clock.js",
+   "demo": "m=props/schoolhouse_clock",
+   "tags": {
+    "kind": "wall clock",
+    "power": "spring",
+    "era": [
+     1885,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "long-drop octagon school regulator (Ansonia Regulator A type)",
+   "copy_for": "sz/ours/lib/en/props/schoolhouse_clock.js",
+   "needs": [
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/wall_clock",
+    "made/wall_clock_big"
+   ],
+   "target_m": [
+    0.4445,
+    0.813,
+    0.14
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/schoolhouse_clock/",
+   "glb": null,
+   "budget": "Wall piece seen close: up to about 150,000 triangles.",
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn.",
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0.591,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mailbox_red",
+   "what": "United States post-mounted round-top street letter box (Style B of 1912): pull-down lid, collection door with card frame, letters inside, iron post; coach red of spring 1913, green of 1905-1955 as a setting (ours, real size)",
+   "module": "sz/ours/lib/en/props/mailbox_red.js",
+   "episode_path": "props/mailbox_red.js",
+   "demo": "m=props/mailbox_red",
+   "tags": {
+    "kind": "mailbox",
+    "power": "none",
+    "era": [
+     1913,
+     1955
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "US post-mounted street letter box, Style B, medium (No. 2), 1912 pattern",
+   "copy_for": "sz/ours/lib/en/props/mailbox_red.js",
+   "needs": [
+    "sz/ours/lib/en/props/mailbox_red_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/mailbox_red"
+   ],
+   "target_m": [
+    0.394,
+    1.52,
+    0.241
+   ],
+   "source": "built by sz/ours/blender/mailbox_red.py for Cons & Coins, 2026-12-26; size and dates: USPS Historian, Mail Collection Boxes (2017)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/mailbox_red/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Street thing: up to 150,000 triangles.",
+   "facts": "USPS Historian 2017: Style B chosen 1912; No. 2 size 15.5 x 9.5 x 24 in (1923 supply list); coach red ordered 27 Feb 1913, rescinded 10 May 1913 (red is true for spring 1913 only); green 1905-1955 (paint: 'green'). [A] post, height on the post, hinges, travels, inside floor and guard, lock, card words.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "auction_clock",
+   "what": "Dutch auction clock of the flower halls on its oak stand: one hand falling from a hundred, glass front, hatch with motor, gears and brake, lot number drums, buyer's button, bell (ours)",
+   "module": "sz/ours/lib/en/props/auction_clock.js",
+   "episode_path": "props/auction_clock.js",
+   "demo": "m=props/auction_clock",
+   "tags": {
+    "kind": "auction clock",
+    "power": "electric",
+    "era": [
+     1903,
+     2000
+    ],
+    "region": "Netherlands",
+    "scale": 1.0
+   },
+   "type": "Dutch auction clock with one falling hand",
+   "copy_for": "sz/ours/lib/en/props/auction_clock.js",
+   "needs": [
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/auction_clock"
+   ],
+   "target_m": [
+    1.36,
+    2.53,
+    0.68
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/auction_clock/",
+   "glb": null,
+   "budget": "Big piece: up to 150,000 triangles.",
+   "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn.",
+   "film": {
+    "set": "street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    },
+    "fill": [
+     0.3,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "h4_watch_cushion",
+   "what": "Harrison's fourth marine timekeeper on a red velvet cushion: big silver pair-cased watch with scrolled white dial and centre seconds, lifts off, opens, movement swings out and runs (ours, real size)",
+   "module": "sz/ours/lib/en/props/h4_watch_cushion.js",
+   "episode_path": "props/h4_watch_cushion.js",
+   "demo": "m=props/h4_watch_cushion",
+   "tags": {
+    "kind": "marine timekeeper",
+    "power": "spring",
+    "era": [
+     1759,
+     1780
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "type": "Harrison H4 sea watch on a cushion",
+   "copy_for": "sz/ours/lib/en/props/h4_watch_cushion.js",
+   "needs": [
+    "sz/ours/lib/en/props/watch_works.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/h4_watch_cushion"
+   ],
+   "target_m": [
+    0.22,
+    0.12,
+    0.22
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/h4_watch_cushion/",
+   "glb": null,
+   "budget": "Hand thing seen close: up to 150,000 triangles.",
+   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). [A] cushion, dial drawing, hand shapes, the works' layout. Signature left off.",
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "watch_home",
+   "what": "Eighteenth-century pair-cased verge pocket watch, two dials as a setting (home time, local time): inner watch lifts out, glass opens, movement swings out, balance, fusee and train work (ours, real size)",
+   "module": "sz/ours/lib/en/props/watch_home.js",
+   "episode_path": "props/watch_home.js",
+   "demo": "m=props/watch_home",
+   "tags": {
+    "kind": "pocket watch",
+    "power": "spring",
+    "era": [
+     1700,
+     1850
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "type": "pair-cased verge pocket watch",
+   "copy_for": "sz/ours/lib/en/props/watch_home.js",
+   "needs": [
+    "sz/ours/lib/en/props/watch_works.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/watch_home",
+    "made/watch_local"
+   ],
+   "target_m": [
+    0.0505,
+    0.0237,
+    0.0714
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/watch_home/",
+   "glb": null,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn.",
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stone_cross",
+   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size)",
+   "module": "sz/ours/lib/en/props/stone_cross.js",
+   "episode_path": "props/stone_cross.js",
+   "demo": "m=props/stone_cross",
+   "tags": {
+    "kind": "grave marker",
+    "power": "none",
+    "era": [
+     1860,
+     2000
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "sandstone Latin cross grave marker, c.1860",
+   "copy_for": "sz/ours/lib/en/props/stone_cross.js",
+   "needs": [
+    "sz/ours/lib/en/props/stone_cross_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "graveyard/cross"
+   ],
+   "target_m": [
+    0.502,
+    0.991,
+    0.24
+   ],
+   "source": "built by sz/ours/blender/stone_cross.py for Cons & Coins, 2026-12-26; size and look: antiques-atlas.com listing as155a851",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/stone_cross/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Outdoor thing: up to 150,000 triangles.",
+   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. [A] back face, earth collar, full height above ground; no initials carved.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bombay_taxi",
+   "what": "Black and yellow Bombay taxi: small four-door saloon with working doors, windows, bonnet over the engine, boot with spare wheel, steering, gear lever, pedals and a hand-worked fare meter outside (ours, real size)",
+   "module": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "episode_path": "props/bombay_taxi.js",
+   "demo": "m=props/bombay_taxi",
+   "tags": {
+    "kind": "taxi",
+    "power": "petrol",
+    "era": [
+     1964,
+     2010
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "four-door saloon of the 1960s as a Bombay taxi",
+   "copy_for": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "needs": [
+    "sz/ours/lib/hi/props/bombay_taxi_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    3.93,
+    1.468,
+    1.46
+   ],
+   "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bombay_taxi/",
+   "glb": null,
+   "triangles": 144564,
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn.",
+   "poly": 144564,
+   "grips": [],
+   "film": {
+    "set": "street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
      ]
     }
    }
