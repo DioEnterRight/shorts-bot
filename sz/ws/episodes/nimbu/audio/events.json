@@ -1,0 +1,733 @@
+[
+ {
+  "t": 0,
+  "sfx": "amb_market_05",
+  "db": -24,
+  "kind": "bed",
+  "event": "ambience: the evening bazaar",
+  "dur": 40.6,
+  "fade": 0.4,
+  "i": 0,
+  "dt": -0.47
+ },
+ {
+  "t": 0.12,
+  "sfx": "cloth_02",
+  "db": -14,
+  "kind": "hit",
+  "event": "her bangle and sleeve",
+  "i": 0,
+  "dt": -0.35
+ },
+ {
+  "t": 1.502,
+  "sfx": "rope_05",
+  "db": -13,
+  "kind": "hit",
+  "event": "the lemon starts to roll on the board",
+  "i": 3,
+  "dt": 0.16
+ },
+ {
+  "t": 1.922,
+  "sfx": "whoosh_05",
+  "db": -14,
+  "kind": "hit",
+  "event": "over the edge",
+  "i": 5,
+  "dt": 0.12
+ },
+ {
+  "t": 2.342,
+  "sfx": "thump_03",
+  "db": -9,
+  "kind": "hit",
+  "event": "it lands on the earth",
+  "i": 6,
+  "dt": 0.284
+ },
+ {
+  "t": 2.682,
+  "sfx": "thump_04",
+  "db": -13,
+  "kind": "hit",
+  "event": "it bounces",
+  "i": 7,
+  "dt": 0.196
+ },
+ {
+  "t": 2.882,
+  "sfx": "thump_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "and once more",
+  "i": 8,
+  "dt": 0.088
+ },
+ {
+  "t": 3.562,
+  "sfx": "whoosh_02",
+  "db": -16,
+  "kind": "hit",
+  "event": "the camera turns after it",
+  "i": 9,
+  "dt": 0.512
+ },
+ {
+  "t": 3.978,
+  "sfx": "stone_01",
+  "db": -12,
+  "kind": "hit",
+  "event": "off the kerb",
+  "i": 11,
+  "dt": 0.088
+ },
+ {
+  "t": 6.386,
+  "sfx": "grunt_01",
+  "db": -13,
+  "kind": "hit",
+  "event": "the tea man bends",
+  "i": 18,
+  "dt": 0.064
+ },
+ {
+  "t": 6.936,
+  "sfx": "cloth_06",
+  "db": -10,
+  "kind": "hit",
+  "event": "his fingers push it on",
+  "i": 20,
+  "dt": 0.05
+ },
+ {
+  "t": 6.986,
+  "sfx": "whoosh_04",
+  "db": -14,
+  "kind": "hit",
+  "event": "off it goes",
+  "i": 20,
+  "dt": 0.1
+ },
+ {
+  "t": 9.556,
+  "sfx": "steps_one_04",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 28,
+  "dt": 0.138
+ },
+ {
+  "t": 9.776,
+  "sfx": "steps_one_05",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 29,
+  "dt": 0.102
+ },
+ {
+  "t": 9.996,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 30,
+  "dt": 0.066
+ },
+ {
+  "t": 10.086,
+  "sfx": "steps_one_01",
+  "db": -15,
+  "kind": "hit",
+  "event": "the tea man runs",
+  "i": 30,
+  "dt": 0.156
+ },
+ {
+  "t": 10.216,
+  "sfx": "steps_one_04",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 30,
+  "dt": 0.286
+ },
+ {
+  "t": 10.346,
+  "sfx": "steps_one_02",
+  "db": -15,
+  "kind": "hit",
+  "event": "the tea man runs",
+  "i": 31,
+  "dt": 0.04
+ },
+ {
+  "t": 10.436,
+  "sfx": "steps_one_05",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 31,
+  "dt": 0.13
+ },
+ {
+  "t": 10.606,
+  "sfx": "steps_one_03",
+  "db": -15,
+  "kind": "hit",
+  "event": "the tea man runs",
+  "i": 31,
+  "dt": 0.3
+ },
+ {
+  "t": 10.656,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 32,
+  "dt": 0.042
+ },
+ {
+  "t": 10.876,
+  "sfx": "steps_one_04",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 32,
+  "dt": 0.262
+ },
+ {
+  "t": 11.096,
+  "sfx": "steps_one_05",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 33,
+  "dt": 0.174
+ },
+ {
+  "t": 11.316,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 33,
+  "dt": 0.394
+ },
+ {
+  "t": 11.536,
+  "sfx": "steps_one_04",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 34,
+  "dt": 0.186
+ },
+ {
+  "t": 11.756,
+  "sfx": "steps_one_05",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 35,
+  "dt": 0.15
+ },
+ {
+  "t": 11.976,
+  "sfx": "steps_one_06",
+  "db": -15,
+  "kind": "hit",
+  "event": "the boy runs",
+  "i": 36,
+  "dt": 0.01
+ },
+ {
+  "t": 12.342,
+  "sfx": "thump_05",
+  "db": -6,
+  "kind": "hit",
+  "event": "his shoe hits it",
+  "i": 37,
+  "dt": 0.12
+ },
+ {
+  "t": 12.362,
+  "sfx": "whoosh_03",
+  "db": -10,
+  "kind": "hit",
+  "event": "it flies",
+  "i": 37,
+  "dt": 0.14
+ },
+ {
+  "t": 12.764,
+  "sfx": "steps_one_07",
+  "db": -9,
+  "kind": "hit",
+  "event": "the policeman's boot",
+  "i": 39,
+  "dt": 0.03
+ },
+ {
+  "t": 12.862,
+  "sfx": "thump_02",
+  "db": -11,
+  "kind": "hit",
+  "event": "it hits the road",
+  "i": 39,
+  "dt": 0.128
+ },
+ {
+  "t": 13.164,
+  "sfx": "steps_one_08",
+  "db": -8,
+  "kind": "hit",
+  "event": "the other boot",
+  "i": 40,
+  "dt": 0.226
+ },
+ {
+  "t": 14.325,
+  "sfx": "whoosh_02",
+  "db": -13,
+  "kind": "hit",
+  "event": "between his boots",
+  "i": 43,
+  "dt": 0.499
+ },
+ {
+  "t": 14.625,
+  "sfx": "cloth_04",
+  "db": -13,
+  "kind": "hit",
+  "event": "he spins round",
+  "i": 44,
+  "dt": 0.267
+ },
+ {
+  "t": 15.425,
+  "sfx": "steps_one_09",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 47,
+  "dt": 0.091
+ },
+ {
+  "t": 15.695,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 47,
+  "dt": 0.361
+ },
+ {
+  "t": 15.965,
+  "sfx": "steps_one_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 49,
+  "dt": 0.015
+ },
+ {
+  "t": 16.235,
+  "sfx": "steps_one_09",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 50,
+  "dt": 0.029
+ },
+ {
+  "t": 16.505,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 51,
+  "dt": 0.095
+ },
+ {
+  "t": 16.775,
+  "sfx": "steps_one_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 52,
+  "dt": 0.057
+ },
+ {
+  "t": 17.045,
+  "sfx": "steps_one_09",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 52,
+  "dt": 0.327
+ },
+ {
+  "t": 17.315,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 52,
+  "dt": 0.597
+ },
+ {
+  "t": 17.585,
+  "sfx": "steps_one_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 53,
+  "dt": 0.239
+ },
+ {
+  "t": 17.855,
+  "sfx": "steps_one_09",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 54,
+  "dt": 0.201
+ },
+ {
+  "t": 18.125,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 55,
+  "dt": 0.267
+ },
+ {
+  "t": 18.395,
+  "sfx": "steps_one_01",
+  "db": -17,
+  "kind": "hit",
+  "event": "he runs after it",
+  "i": 56,
+  "dt": 0.229
+ },
+ {
+  "t": 19.122,
+  "sfx": "stone_02",
+  "db": -8,
+  "kind": "hit",
+  "event": "it knocks against the old boot",
+  "i": 59,
+  "dt": 0.136
+ },
+ {
+  "t": 19.542,
+  "sfx": "cloth_03",
+  "db": -13,
+  "kind": "hit",
+  "event": "he bends down",
+  "i": 59,
+  "dt": 0.556
+ },
+ {
+  "t": 19.912,
+  "sfx": "steps_one_02",
+  "db": -14,
+  "kind": "hit",
+  "event": "three pairs of shoes stop",
+  "i": 59,
+  "dt": 0.926
+ },
+ {
+  "t": 20.072,
+  "sfx": "steps_one_04",
+  "db": -14,
+  "kind": "hit",
+  "event": "three pairs of shoes stop",
+  "i": 59,
+  "dt": 1.086
+ },
+ {
+  "t": 20.232,
+  "sfx": "steps_one_06",
+  "db": -14,
+  "kind": "hit",
+  "event": "three pairs of shoes stop",
+  "i": 59,
+  "dt": 1.246
+ },
+ {
+  "t": 20.392,
+  "sfx": "steps_one_02",
+  "db": -14,
+  "kind": "hit",
+  "event": "three pairs of shoes stop",
+  "i": 60,
+  "dt": 0.08
+ },
+ {
+  "t": 20.512,
+  "sfx": "sigh_01",
+  "db": -15,
+  "kind": "hit",
+  "event": "he straightens up",
+  "i": 60,
+  "dt": 0.2
+ },
+ {
+  "t": 20.552,
+  "sfx": "steps_one_04",
+  "db": -14,
+  "kind": "hit",
+  "event": "three pairs of shoes stop",
+  "i": 61,
+  "dt": 0.036
+ },
+ {
+  "t": 21.92,
+  "sfx": "steps_one_03",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 65,
+  "dt": 0.0
+ },
+ {
+  "t": 22.16,
+  "sfx": "steps_one_05",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 65,
+  "dt": 0.24
+ },
+ {
+  "t": 22.4,
+  "sfx": "steps_one_07",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 66,
+  "dt": 0.12
+ },
+ {
+  "t": 22.64,
+  "sfx": "steps_one_09",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 67,
+  "dt": 0.104
+ },
+ {
+  "t": 22.88,
+  "sfx": "steps_one_03",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 67,
+  "dt": 0.344
+ },
+ {
+  "t": 23.12,
+  "sfx": "steps_one_05",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 68,
+  "dt": 0.172
+ },
+ {
+  "t": 23.36,
+  "sfx": "steps_one_07",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 69,
+  "dt": 0.208
+ },
+ {
+  "t": 23.6,
+  "sfx": "steps_one_09",
+  "db": -13,
+  "kind": "hit",
+  "event": "four walk home",
+  "i": 69,
+  "dt": 0.448
+ },
+ {
+  "t": 23.832,
+  "sfx": "bell_01",
+  "db": -20,
+  "kind": "hit",
+  "event": "the quiet corner",
+  "i": 69,
+  "dt": 0.68
+ },
+ {
+  "t": 24.732,
+  "sfx": "steps_one_08",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 72,
+  "dt": 0.088
+ },
+ {
+  "t": 25.032,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 73,
+  "dt": 0.08
+ },
+ {
+  "t": 25.332,
+  "sfx": "steps_one_08",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 74,
+  "dt": 0.072
+ },
+ {
+  "t": 25.632,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 75,
+  "dt": 0.168
+ },
+ {
+  "t": 25.932,
+  "sfx": "steps_one_08",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 76,
+  "dt": 0.16
+ },
+ {
+  "t": 26.232,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 77,
+  "dt": 0.256
+ },
+ {
+  "t": 26.532,
+  "sfx": "steps_one_08",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 78,
+  "dt": 0.248
+ },
+ {
+  "t": 26.832,
+  "sfx": "steps_one_10",
+  "db": -17,
+  "kind": "hit",
+  "event": "they come in",
+  "i": 79,
+  "dt": 0.24
+ },
+ {
+  "t": 27.8,
+  "sfx": "cloth_05",
+  "db": -13,
+  "kind": "hit",
+  "event": "the lemon changes hands",
+  "i": 83,
+  "dt": 0.012
+ },
+ {
+  "t": 28.086,
+  "sfx": "cloth_07",
+  "db": -14,
+  "kind": "hit",
+  "event": "a tomato off the pile",
+  "i": 83,
+  "dt": 0.298
+ },
+ {
+  "t": 30.34,
+  "sfx": "cloth_01",
+  "db": -16,
+  "kind": "hit",
+  "event": "he points",
+  "i": 90,
+  "dt": 0.0
+ },
+ {
+  "t": 31.492,
+  "sfx": "steps_one_05",
+  "db": -16,
+  "kind": "hit",
+  "event": "on tiptoe",
+  "i": 93,
+  "dt": 0.28
+ },
+ {
+  "t": 32.68,
+  "sfx": "coins_01",
+  "db": -13,
+  "kind": "hit",
+  "event": "the first money",
+  "i": 96,
+  "dt": 0.2
+ },
+ {
+  "t": 33.18,
+  "sfx": "coins_03",
+  "db": -14,
+  "kind": "hit",
+  "event": "more money",
+  "i": 97,
+  "dt": 0.028
+ },
+ {
+  "t": 34.228,
+  "sfx": "murmur_01",
+  "db": -22,
+  "kind": "hit",
+  "event": "people at a stall",
+  "i": 100,
+  "dt": 0.256
+ },
+ {
+  "t": 34.548,
+  "sfx": "cloth_02",
+  "db": -14,
+  "kind": "hit",
+  "event": "he turns the lemon",
+  "i": 101,
+  "dt": 0.2
+ },
+ {
+  "t": 36.774,
+  "sfx": "cloth_06",
+  "db": -13,
+  "kind": "hit",
+  "event": "she takes it",
+  "i": 108,
+  "dt": 0.15
+ },
+ {
+  "t": 38.476,
+  "sfx": "thump_01",
+  "db": -9,
+  "kind": "hit",
+  "event": "back on the board",
+  "i": 111,
+  "dt": 0.98
+ }
+]
