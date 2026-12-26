@@ -1,5 +1,9 @@
 # Ricks Clips camera grammar: measured
 
+**Owner's rule, 26 Dec 2026, for every video: the camera goes with the action.** First the hand, then the thing it sends off, followed to where it lands, then the face it matters to. People are spread
+through the place where they would really be; everybody in one frame, seen from one side, needs no camera and is sent back. Big moves, no jerks. Measured on the film that was sent back: it moved as fast as the
+15 reference reels, but its views lay within 37 degrees and it changed the kind of move 0.8 times a second against 1.2 in the reels.
+
 Study only. The frames in this folder are contact sheets made for analysis. None of them go into the project.
 (1080x1920, 30 fps). Deep study of **01 (Ancient Jar, 64.9 s), 02 (Perfect Railroads, 65.2 s), 04 (Storm Oil, 64.6 s)**.
 For 03, 05 and 06 there are only automatic counts (see the end).

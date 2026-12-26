@@ -85,6 +85,8 @@ def _global(a: np.ndarray, b: np.ndarray) -> tuple[float, float, float, float]:
             gx, gy = gx * w, gy * w
             e = q2 - p
             m = keep * ins
+            if not m.any():                                   # the two pictures share nothing (a flash, a whip past its own frame): no move can be read
+                return 0.0, 0.0, 0.0, float(np.abs(b - a).mean() / 255)
             s = 1.5 * float(np.median(np.abs(e[m > 0]))) + 1.0
             wt = m / (1 + (e / s) ** 2) ** 2                  # what moves by itself loses its vote
             A = np.stack([gx * X + gy * Y, gx, gy])

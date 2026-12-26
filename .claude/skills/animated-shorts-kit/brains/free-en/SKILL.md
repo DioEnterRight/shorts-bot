@@ -33,6 +33,8 @@ DIRECTOR (plan JSON, see template). HARD RULES:
 5. Camera: 2-3 keys per beat. First key of a new spot: size `WS` or `FS`, angle 20-45, height 6-10.
    Then `MS`/`MCU` on the speaker or `prop:<name>` on the named object. Use `"move": "arc"` on 1 key per beat and
    `"push": 1.04-1.08` on every key. Never `ECU`. Never angle beyond ±60.
+   The camera goes with the action: key 1 on the one who acts, key 2 on `prop:<name>` where the thing goes, next beat another angle and size.
+   Never the same full frame of everybody two beats running.
 6. Edits: hard `cut` at most 6 times per video. Use `"edit": "through"` 2-3 times (into a screen, window or map).
 7. People: 1-3 per beat. Expressions only: happy smug shock angry sad tired proud worried grin. Every beat has at
    least one action that matches its verb (point, cheer, run=walk, shout=talk, think, present, eureka, lie).
@@ -121,8 +123,11 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
    'handle' = one hand at a handle or neck ({t, hand: [puppet, side]}, origin at the handle). A hand is ON the prop: never a palm
    inside it, never a gap, never a hand that jumps to another face. Never set a prop's position or visible in view. ST.camSide.
 2. Every sitter: ST.sitOn(G, seat, yaw) on a real chair, stool, bench, crate or sack. Never R6.sit.
-3. Everyone at a place is in frame in the first 1.5 s of the place, or walks in. Never show people by a cut.
-4. One camera per place. A hard cut only when the place or the time changes. At most 2 cuts in the film.
+3. Everyone at a place is seen in the first 1.5 s of the place (one wide look, or the camera goes past them), or walks in. Never show people by a cut.
+4. One camera that TRAVELS, no cut inside a place. A hard cut only when the place or the time changes. At most 2 cuts in the film.
+   The camera goes with the action: `camAt = ride(base, beats)` (lib/camera_ride.js). A hand strikes a thing: beat 1 on the hand, beat 2 on the thing
+   until it lands, beat 3 on the face that sees it. Never stand still in front of everybody. Each beat: another side, height or size, and a reason.
+   People stand spread through the room, each at their own work, some near, some far. Never in one row. Write it all into camera.json first.
 5. A thing leaves a container only through a door or hatch that opens first (ST.doorGate).
 6. The model on screen must match "models" (kind, traction, era, region). If it does not, build the right one.
 7. Every line's "shows" objects are in frame on its words.

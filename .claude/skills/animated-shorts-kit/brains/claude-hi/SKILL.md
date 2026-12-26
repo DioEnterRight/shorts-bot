@@ -20,6 +20,9 @@ cuts, 2-4 fly-through transitions, a 2-4 rig light story (reel rigs: day golden 
 LIBRARY ids by scene tag; the Indian things (thela, tempo, auto_rickshaw, charpai, matka, tandoor, chai_glass,
 garland, rangoli, steel_rack, almirah, gas_stove, sweets_counter, kadhai) have Blender variants — pick them by colour
 word. Signs and labels in Roman Hinglish (≤ 18 characters). Free to combine and scale anything.
+THE CAMERA GOES WITH THE ACTION (owner): first the hand that acts, then the thing it sends off, to where it ends, then the face it
+matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work: never everybody
+in one frame beat after beat.
 HARD GATES: one beat per line; props named by their scene's lines; time-key words are the beat's own Devanagari
 words; no weather indoors; spot limits; one character per role.
 REAL MODELS (owner rule): every library model has its real parts (ASSETS.json `parts`), interiors behind doors and
@@ -66,7 +69,9 @@ aunt would not say it, write it again.
 <!-- packet:sz_film -->
 SZ FILM (look, rough, mid, final): same engine and rules as English; drive the pack engine, never rebuild it; a new thing
 is a copy of the closest catalog module. Indian places and things when the story is in India. The world matches
-"models" (type, traction, era, region). One continuous camera, people in a place from its first 1.5 s, props in
+"models" (type, traction, era, region). One continuous camera that GOES WITH THE ACTION (camera.json, lib/camera_ride.js): first
+the hand, then along with what it sends off to where it lands; other sides, heights and sizes, each with a reason, big moves without
+a jerk. People stand spread through the room where they would really be, never all in one frame for long; all seen in the place's first 1.5 s. Props in
 ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never
 inside, no gap, no jump), ST.sitOn seats, openings open before things pass. Captions Roman, word by word with the voice.
 <!-- /packet -->

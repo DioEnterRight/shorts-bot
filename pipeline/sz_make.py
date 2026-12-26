@@ -129,9 +129,10 @@ def draw(ep: Path, prompt: str) -> None:
 
 
 PICTURE = {
-    "look": """Write design.md (the visual plan: every sentence's place, people, things, light and camera) and film.js up to the FIRST FRAME of the film in its real light: place, people, key prop.
+    "look": """Write design.md (the visual plan: every sentence's place, people, things, light and camera), camera.json (the camera plan, form in the rules: people spread through the place where they would really be,
+the camera going with whatever is thrown, struck, carried or walks, first the hand, then the thing to where it ends) and film.js up to the FIRST FRAME of the film in its real light: place, people, key prop.
 Models and people come from the library the episode already holds (props/, cast/, sets/); build only what it lacks.""",
-    "rough": """Finish film.js: the whole film from the first to the last word, every sentence shown, people acting, the camera moving as the LOOK PLAN says, contacts(t) for everything a hand holds.""",
+    "rough": """Finish film.js: the whole film from the first to the last word, every sentence shown, people acting, the camera on the LOOK PLAN's move with the beats of camera.json riding on it (`ride(base, beats)`, lib/camera_ride.js), contacts(t) for everything a hand holds.""",
     "mid": """The hook gets its last polish in film.js: hands, faces, light and small movements of the first seconds, and what the notes of the rough named. Check audio/events.json: every visible event of the hook has its sound.""",
     "final": """The picture is finished: do not touch film.js unless a fix below names the picture. Write UPLOAD.md ("## Title", "## Description", at least three #hashtags, "## Pinned comment", no <placeholders>)
 and meta.json (title = the one in UPLOAD.md, description, hashtags as a list, comment_hook, language) in the TITLE and DESC options of the VARIETY PLAN, from the facts below only.

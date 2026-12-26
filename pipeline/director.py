@@ -625,6 +625,7 @@ QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no o
     "Is everything important inside 10-90 % of the width and out of the caption band (62-76 % of the height)?",
     "Is the light and colour like the look frame (not flat, not milky, not burnt)?",
     "Does no body or prop pass through a wall, a closed door, a vehicle or a table?",
+    "Read in order, do the pictures go with the action (what is struck, thrown or carried is kept in view to where it ends, from different sides, heights or sizes), with the people spread through the place instead of all lined up in one frame (a single picture: only the people)?",
 ]
 
 
@@ -637,6 +638,7 @@ QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / un
     "Is every claim in the script covered by STORY.facts, with nothing invented and nothing stated stronger than the facts say?",
     "Does STORY.models list every vehicle, special machine and story building the sentences show, with kind, traction, year and region?",
     "Can a viewer who hears it once retell who did what, with what, and how it ended?",
+    "Do at least two sentences hold something that travels (a person who goes somewhere, a thing that is struck, thrown, carried, driven or handed on), so that the camera has something to follow?",
 ]
 
 
@@ -737,7 +739,7 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
-JUDGE_RULE = "2026-12-25b"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-26"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: the camera goes with the action); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:

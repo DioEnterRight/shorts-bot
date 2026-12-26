@@ -17,7 +17,8 @@ English rule goes into `sz-rules`, a staging rule into `CONTINUITY.md` (both use
    the voice, word by word (channels/hindi rules 1 and 3).
 5. Transcript check: `sz_rules.py <ep> transcribe` uses the multilingual Whisper model with language `hi` (an `.en` model is
    never used for Hindi). Accepted ASR differences go in `audio/transcript_accept.json`, each with a why.
-6. Everything else is the English skill's steps 1–5 (`.claude/skills/sz-rules/SKILL.md`): shows, plant and payoff, the needs
+6. Everything else is the English skill's steps 1–5 (`.claude/skills/sz-rules/SKILL.md`): the camera goes with the action and people
+   stand spread through the place (`camera.json`, `lib/camera_ride.js`), shows, plant and payoff, the needs
    list, `lib/staging.js` (`track` with grip `'sides'` or `'handle'`, `sitOn`, `doorGate`; For every hand that holds or touches something: no clipping into it, no gap, grip like a real person.), `--upto <stage>` before showing anything,
    the hook and Gate B first, then the full film, Gate C and publish (title and description in Roman Hinglish).
 7. Words and shape: the Hindi block of `sz/ours/RULES_PACKET.md` ("HOW PEOPLE TALK", "STORY SHAPE desi_jugaad"). Two whole scripts in that

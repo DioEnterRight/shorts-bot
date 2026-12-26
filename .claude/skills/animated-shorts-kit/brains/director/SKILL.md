@@ -56,14 +56,16 @@ with kind, traction, year and region from the sources, and the module that will 
 <!-- packet:step_look -->
 STEP look frame (sz-visual look-targets; stage look; lookcheck decides the numbers). Check: the look frame is in the house look (look_pack), the light
 state fits the story's time and weather, the place is dressed (3x3 test), the hero model matches MODELS, the cast reads
-as the people the lines name. Fix = name the difference (shape, colour, light) against the look frame.
+as the people the lines name. People stand spread through the place, each where they would really be, not in a row. Fix = name the difference (shape, colour, light) against the look frame.
 <!-- /packet -->
 
 <!-- packet:step_rough -->
-STEP rough (animatic at s=.6; stage animatic). The staging must be right before any quality render: everyone at a place
+STEP rough (the animatic). The staging must be right: everyone at a place
 from its first 1.5 s or walking in; props always in a hand or on a surface, out of containers through open openings;
-seats under every sitter; hands ON every prop (no clipping, no gap, a real grip, no jump); one continuous camera (a cut only where the place or time changes, at most 2); every sentence
-shown on its words; MODELS right. stagecheck findings are already fixes.
+seats under every sitter; hands ON every prop (no clipping, no gap, a real grip, no jump); one continuous camera (a cut only for a new place or time, at most 2); every sentence
+shown on its words; MODELS right. THE CAMERA GOES WITH THE ACTION: what is struck,
+thrown or carried is followed to where it ends, from other sides and sizes; people spread as in life. Mostly everybody
+in one frame from one side = about camera, BLOCKING. stagecheck findings are already fixes.
 <!-- /packet -->
 
 <!-- packet:step_mid -->

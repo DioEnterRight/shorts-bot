@@ -1,0 +1,117 @@
+"""The camera goes with the action (owner, 26 Dec 2026): the plan of a film, the follow camera and the measurement, all without a browser."""
+from __future__ import annotations
+
+import copy
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from pipeline import director, look, sz_gate, sz_make
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / "sz" / "ours" / "tools"
+sys.path.insert(0, str(TOOLS))
+import camera_plan  # noqa: E402
+
+LINES = [{"id": f"l{i}"} for i in range(1, 9)]
+WHO = {"elder": [0, 0], "nurse": [2.6, -1.9], "hero": [-1.2, -1.6]}
+
+
+def row(i, side, size, who, follow=None):
+    return {"line": f"l{i}", "side": side, "size": size, "in_picture": who, "follow": follow, "move": "from here to there", "why": "it shows what the words say"}
+
+
+def plan():
+    return {"places": [{"lines": [x["id"] for x in LINES], "people": copy.deepcopy(WHO)}],
+            "lines": [row(1, 60, "close", ["elder"]), row(2, 90, "medium", ["elder", "nurse"], "striker"), row(3, 150, "wide", list(WHO)), row(4, 150, "close", ["hero"]),
+                      row(5, 200, "medium", ["hero", "elder"], "hero"), row(6, 20, "close", ["elder"]), row(7, 20, "medium", ["nurse"], "tray"), row(8, 60, "wide", ["elder", "hero"])]}
+
+
+def told(change):
+    p = plan()
+    change(p)
+    return " | ".join(camera_plan.problems(p, LINES))
+
+
+def test_a_plan_that_goes_with_the_action_holds():
+    assert camera_plan.problems(plan(), LINES) == []
+
+
+def test_each_fault_of_the_film_that_was_sent_back_is_named():
+    def one_seat(p):          # as measured on that film: every view between -21 and 16 degrees
+        for r, s in zip(p["lines"], (5, 14, 9, 0, -21, 0, 5, 16)):
+            r["side"] = s
+    assert "within 37 degrees" in told(one_seat)
+    assert "everybody is in the picture on" in told(lambda p: [r.update(in_picture=list(WHO)) for r in p["lines"]])
+    assert "follows something on 0 of 8" in told(lambda p: [r.update(follow=None) for r in p["lines"]])
+    assert "in one row" in told(lambda p: p["places"][0].update(people={"a": [-2, 0], "b": [0, .1], "c": [2, 0]}))
+    assert "stand within" in told(lambda p: p["places"][0].update(people={"a": [-.6, 0], "b": [0, .8], "c": [.6, 0]}))
+    assert "same view" in told(lambda p: [p["lines"][k].update(side=20, size="medium", follow=None) for k in (2, 3, 4)])
+
+
+def test_a_gap_in_the_plan_is_named():
+    assert "no camera.json" in camera_plan.problems(None, LINES)[0]
+    assert "no camera row for l8" in told(lambda p: p["lines"].pop())
+    assert "l2 lacks why" in told(lambda p: p["lines"][1].update(why=" ")) and "l3 lacks side" in told(lambda p: p["lines"][2].update(side="left"))
+    assert "no places" in told(lambda p: p.pop("places")) and "l1 belong to no place" in told(lambda p: p["places"][0]["lines"].remove("l1"))
+    assert "need [x, z]" in told(lambda p: p["places"][0]["people"].update(elder="by the bed"))
+
+
+def test_two_people_and_a_short_place_are_free():
+    p = copy.deepcopy(plan())
+    p["places"][0]["people"] = {"elder": [0, 0], "hero": [.9, 0]}
+    assert camera_plan.problems(p, LINES) == []
+
+
+def test_the_look_stage_asks_for_the_plan(tmp_path):
+    ep = tmp_path / "new-film"
+    ep.mkdir()
+    assert camera_plan.check(ep, LINES)[0] is False
+    (ep / "camera.json").write_text(json.dumps(plan()), encoding="utf-8")
+    assert camera_plan.check(ep, LINES) == (True, "8 lines, the camera follows on 3")
+    (ep / "camera.json").write_text("{", encoding="utf-8")
+    assert "no JSON" in camera_plan.check(ep, LINES)[1]
+    assert camera_plan.check(tmp_path / "carrom", LINES)[0]          # approved before the rule: left alone
+    src = (TOOLS / "sz_rules.py").read_text(encoding="utf-8")
+    assert "camera_plan.check(ep, lines_of(ep)[0])" in src.split("def stage_look")[1].split("\ndef ")[0]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+def test_the_follow_camera_is_big_and_smooth_and_the_measurement_tells_the_films_apart():
+    r = subprocess.run(["node", str(ROOT / "sz/ours/tests/camera_ride.mjs")], capture_output=True, text=True, encoding="utf-8", check=False)
+    assert r.returncode == 0, r.stderr
+    d = json.loads(r.stdout)
+    assert d["rideSees"] < .6 < 1 < d["waitSees"]                       # the struck disc stays in the picture; the waiting camera loses it
+    assert d["wmax"] < 135 and d["wstep"] < 10 and d["vstep"] < 1       # degrees a second, and from one 60th to the next: no jerk
+    assert d["near"] > .5                                               # an arc round the action, never through the people
+    assert np.allclose(d["before"], d["base0"], atol=.01) and np.allclose(d["after"], d["base590"], atol=.01) and np.allclose(d["fixed"], d["base0"], atol=.01)
+    assert d["hand"] < .01 and "begins before beat 1 ends" in d["overlap"] and "before it begins" in d["empty"] and d["room"] >= -.5 and d["arc"] == [20, 180]
+    assert [w["rule"] for w in d["flat"]["warn"]] == ["camera-one-side", "camera-all-in-one", "camera-not-followed", "camera-not-followed"]
+    assert [w["who"] for w in d["good"]["warn"]] == ["l3"] and d["good"]["lines"][0]["ok"] and d["good"]["places"][0]["turned"] > 200   # only the ghost, which is in no film
+
+
+def test_every_brain_hears_the_rule():
+    kit = ROOT / ".claude" / "skills"
+    for who in ("claude-en", "claude-hi", "free-en", "free-hi"):
+        t = (kit / "animated-shorts-kit" / "brains" / who / "SKILL.md").read_text(encoding="utf-8")
+        film, reel = (t.split(f"<!-- packet:{k} -->")[1].split("<!-- /packet -->")[0] for k in ("sz_film", "reel_director"))
+        assert "camera_ride.js" in film and "camera.json" in film and "goes with the action" in reel.lower(), who
+        assert "one camera per place" not in t.lower(), who           # what made the films stand still
+    for s in ("sz-rules", "sz-rules-hi"):
+        assert "camera.json" in (kit / s / "SKILL.md").read_text(encoding="utf-8"), s
+    assert "THE CAMERA GOES WITH THE ACTION" in sz_gate.rules_packet() and "camera.json" in sz_gate.rules_packet("hi")
+    assert "camera.json" in sz_make.PICTURE["look"] and "camera_ride.js" in sz_make.PICTURE["rough"]
+    assert "from different sides" in director.QUESTIONS_FREE[-1] and "travels" in director.QUESTIONS_SCRIPT[-1] and "BLOCKING" in director.packets("director")["step_rough"]
+
+
+def test_two_pictures_without_anything_in_common_are_no_move():
+    a = np.zeros((look.H, look.W), np.float32)
+    a[:, ::2] = 255
+    rng = np.random.default_rng(4)
+    for b in (np.full_like(a, 255), rng.integers(0, 255, a.shape).astype(np.float32), np.roll(a, 53, 1)):
+        assert np.isfinite(look._global(a, b)).all()

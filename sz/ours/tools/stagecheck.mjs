@@ -36,6 +36,7 @@
 //   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
 //   hook-growth            the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (the hook pushes in)
 //   same-place-cut         a hard cut inside one place and time: one continuous camera; cut only where the place or the time changes
+//   camera-one-side, camera-all-in-one, camera-not-followed, camera-jerk   the camera stays on one side, shows everybody all the time, or does not go with what moves (camera_rules.mjs; warnings, --camera = findings)
 // A reveal by a continuous camera move (a pull-back on a crowd) is allowed and printed as a note; a reveal right after a cut fails.
 // The film (the object film.js build returns) may declare exceptions, each with a reason (they print in the report):
 //   staging: { establish: 1.5,                                   seconds after a place starts in which everyone there must be in the frame once
@@ -544,6 +545,12 @@ const holds = [];   // every declared hold with the palm's largest measured dist
   const seen = R2.filter(r => !r.hid); if (g.seen !== false && seen.length < .4 * R2.length) add('rail-grip', R2[0].t, label, `seen on ${seen.length} of ${R2.length} frames (${[...new Set(R2.map(r => r.hid).filter(Boolean))].join(', ')}): move the camera or use the other hand`);
   const mid = (R2[0].t + R2[R2.length - 1].t) / 2, at = seen.sort((a, b) => Math.abs(a.t - mid) - Math.abs(b.t - mid))[0]; if (at) grips.push({ t: +at.t.toFixed(3), prop: g.part, ev: 'grip', hands: `${g.who} ${g.hand}`, rect: at.pr, wide: true /* he climbs with both hands: the crop shows both */ }); });
 grips.sort((a, b) => a.t - b.t);
+// the camera goes with the action (camera_rules.mjs): warnings until the limits are measured on finished films; --camera makes them findings. Written beside --json as camera_check.json
+{ const { cameraReport } = await import('./camera_rules.mjs'), pf = path.join(path.dirname(page), 'camera.json'); let plan = null; if (existsSync(pf)) try { plan = JSON.parse(await readFile(pf, 'utf8')); } catch (e) { console.log(`warn camera.json cannot be read: ${e.message}`); }
+  const C = cameraReport({ rows, figs: info.figs, items: info.items.map(x => x.name), place, words: info.words, plan, cutAt, dt: 1 / FPS });
+  for (const w of C.warn) if (opt.camera) add(w.rule, w.t, w.who, w.msg); else console.log(`warn ${w.rule} ${w.t} s: ${w.msg}`);
+  console.log(`camera: ${C.places.map(p => `${p.from} s: ${p.secs} s, views over ${p.turned} degrees${p.all_in == null ? '' : `, everybody in the picture ${Math.round(p.all_in * 100)} %`}`).join(' · ')} · followed ${C.lines.filter(l => l.ok).length} of ${C.lines.length} planned · flights ${C.flights.length}`);
+  if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(path.join(path.dirname(path.resolve(opt.json)), 'camera_check.json'), JSON.stringify(C, null, 1)); } }
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;
 for (const n of info.notes || []) console.log('note: ' + n);

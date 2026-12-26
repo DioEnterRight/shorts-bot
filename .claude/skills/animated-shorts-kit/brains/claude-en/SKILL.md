@@ -22,6 +22,9 @@ x-ray look at a machine. Light tells time and mood (14 §3; reel rigs: day golde
 "by nightfall". Dress each place from LIBRARY ids that share the beat's scene tag: one hero model, a few dressing
 pieces, a backdrop (mountains, clouds, pines). You may use ANY library id, any thing kind and its variants, combine
 them freely, and scale them (`scale` 0.5-2) for comedy or drama.
+THE CAMERA GOES WITH THE ACTION (owner): first the hand that acts, then the thing it sends off, to where it ends, then the face it
+matters to; other angles and sizes on neighbouring beats, each with a reason. People stand apart, each at their own work: never everybody
+in one frame beat after beat.
 HARD GATES (code enforces them; do not fight them): one beat per line; a prop must be named by its scene's lines;
 words in time keys are the beat's own; no snow/rain indoors; slot/size limits of the spot; one character per role.
 REAL MODELS (owner rule): every library model has its real parts (ASSETS.json `parts`), interiors behind doors and
@@ -64,7 +67,9 @@ that plays it or "build". You may surprise; the gate and the director check the 
 <!-- packet:sz_film -->
 SZ FILM (look, rough, mid, final): drive the pack engine, never rebuild it; a new thing is a copy of the closest catalog
 module. Real metres; hand props 1.3-1.5x. The world matches "models" (type, traction, era, region): a wrong engine is a
-rebuild, not a note. One continuous camera, people in a place from its first 1.5 s, props in ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never inside,
+rebuild, not a note. One continuous camera that GOES WITH THE ACTION (camera.json, lib/camera_ride.js): first the hand, then along with
+what it sends off to where it lands; other sides, heights and sizes, each with a reason, big moves without a jerk. People stand spread
+through the room where they would really be, never all in one frame for long; all seen in the place's first 1.5 s. Props in ST.track with a real grip ('sides' box, 'round' sack at its widest, 'handle' one hand; hands on the prop, never inside,
 no gap, no jump), ST.sitOn seats,
 openings open before things pass. Every sentence shown on its words. Fix only what the director names, then re-run.
 <!-- /packet -->

@@ -35,6 +35,8 @@ DIRECTOR (plan JSON, see template). HARD RULES (same as English, plus the Hindi 
    Thing colour = a variant word from LIBRARY.md only (e.g. auto_rickshaw: green yellow black).
 5. Camera: 2-3 keys per beat; first key of a new spot `WS`/`FS`, angle 20-45, height 6-10; then `MS`/`MCU` on the
    speaker or `prop:<name>`; one `"move": "arc"` per beat; `"push": 1.04-1.08` on every key; never `ECU`, never angle > 60.
+   The camera goes with the action: key 1 on the one who acts, key 2 on `prop:<name>` where the thing goes, next beat another angle and size.
+   Never the same full frame of everybody two beats running.
 6. Hard `cut` ≤ 6 per video; `"edit": "through"` 2-3 times.
 7. People 1-3 per beat; expressions only: happy smug shock angry sad tired proud worried grin; one action per verb.
 8. Screen labels / signs: Roman Hinglish, ≤ 14 characters ("CHAI SAMOSA", "PLATFORM 2"). Never Devanagari on screen.
@@ -122,7 +124,10 @@ CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] eve
 SZ FILM, STRICT (look, rough, mid, final). Same rules as English: catalog modules or a copy of the closest one only;
 ST.track for every moving prop with a grip: 'sides' (box, both hands), 'round' (sack, both hands at
 its widest), 'handle' (one hand); the hand ON the prop: never inside, no gap, no jump to another face; hand on the camera side; ST.sitOn on a real seat, everyone in the place's first 1.5 s
-or walking in, one camera per place (at most 2 cuts, only for a new place or time), things leave containers through
+or walking in; then the camera TRAVELS (no cut inside a place, at most 2 cuts, only for a new place or time): `camAt = ride(base, beats)`
+(lib/camera_ride.js): first the hand, then along with the thing it sends off to where it lands, then the face that sees it; each beat another
+side, height or size, with a reason; people spread through the room at their own work, never one row, never all in one frame for long
+(camera.json first); things leave containers through
 an opened door (ST.doorGate), the model on screen matches "models", every line's "shows" in frame on its words.
 Indian story = Indian places, clothes and things; screen text Roman Hinglish only.
 <!-- /packet -->
