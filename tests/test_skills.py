@@ -72,9 +72,15 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
     ep.joinpath("design.md").write_text("The man in the car. Needs: a car.\n", encoding="utf-8")
     lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    assert "two sources" in studio("judge", "ride", "script", ok=(1,))
+    page = tmp_path / "page.txt"
+    page.write_text("A paragraph about the weather of that week and nothing else that matters here at all.\n" * 6 + "The runner Fred Lorz dropped out with cramps at about nine miles and rode in a car.\n", encoding="utf-8")
+    for n in (1, 2):
+        studio("source", "ride", f"https://example.org/{n}", "--file", str(page))
     studio("judge", "ride", "script", ok=(3,))
     fault = {"about": "story", "severity": "blocking", "file": "lines.json", "where": "l12", "what": "nobody knows who he is", "viewer": "is lost", "fix": "say the winner"}
-    assert "judged_before" not in answer(verdict="fix", findings=[fault]).split("PACKET:")[1]
+    first = answer(verdict="fix", findings=[fault]).split("PACKET:")[1]
+    assert "judged_before" not in first and first.count("Fred Lorz dropped out with cramps at about nine miles and rode in a car.") >= 2
     assert "Repair exactly these" in studio("judge", "ride", "script", ok=(1,))
     lines["lines"][11]["text"] = "The winner has to be carried off on a stretcher."
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
@@ -85,17 +91,45 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
     assert "approve" in studio("voice", "ride", ok=(1,)) and studio("approve", "ride", "script", "yes")
 
 
-def test_a_hindi_voice_is_compared_by_sound_not_by_spelling():
-    spec = importlib.util.spec_from_file_location("hear", ROOT / "sz/ours/skills/src/hear.py")
+def listener(tmp_path, lang):
+    (tmp_path / "desk").mkdir()
+    (tmp_path / "config.yaml").write_text(f"lang: {lang}\n", encoding="utf-8")
+    (tmp_path / "desk/hear.py").write_text((ROOT / "sz/ours/skills/src/hear.py").read_text(encoding="utf-8"), encoding="utf-8")
+    spec = importlib.util.spec_from_file_location("hear", tmp_path / "desk/hear.py")
     H = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(H)
-    for a, b in (("घड़ी", "गड़ी"), ("ज़्यादा चाय", "ज्यादा चाए"), ("टिन की नक़ली घड़ी", "टिंकी नकली गड़ी"), ("ठग", "ठख"), ("मुफ़्त", "मुझ्त"), ("मुस्कुराई भैया चाय दो", "मुस्कृराए बहया चाए डो")):
-        assert H.alike(a, b), (a, b)
-    for a, b in (("घड़ी", "चाय"), ("औरत", "आदमी"), ("चार", "पाँच"), ("असली", "नक़ली"), ("पहली", "दूसरी"), ("मुफ़्त", "महँगी"), ("दो", "तीन"), ("है", ""), ("और दूसरी बिल्कुल चुप औरत हँसकर बोली", "अरत")):
-        assert not H.alike(a, b), (a, b)
-    good, bad = H.compare("l1", "घड़ी चार बजे बोली".split(), "गड़ी पाँच बजे बोली".split())
+    return H
+
+
+def test_a_hindi_voice_is_compared_by_sound_and_another_word_is_never_the_same(tmp_path):
+    H = listener(tmp_path, "hi")
+    same = "घड़ी घडी, ज़्यादा ज्यादा, चाय चाए, हैं है, हिसाब हिसाप, बजते बचते, ठग ठख, रोज़ रोस, चालीस चालिस, मुँह मुह, डिब्बा डब्बा, यहीं यही, दीं दी"
+    other = ("नहीं हाँ, दिन रात, आया नहीं, घड़ी चाय, औरत आदमी, चार चोर, बोला बोली, गया गई, मेरा तेरा, है था, एक दो, घर कर, पानी नानी, आज कल, खोया पाया, बड़ा छोटा, राम श्याम, मेरा मेरी, में से, "
+             "काला ताला, घड़ी कड़ी, सोना रोना, पहले बाद, असली नक़ली, पहली दूसरी, चार पाँच")
+    assert [p for p in same.split(", ") if not H.alike(*p.split())] == []
+    assert [p for p in other.split(", ") if H.alike(*p.split())] == []
+    assert H.alike("टन टन", "टंटन") and H.alike("कौन सी", "कोनसी") and H.alike("रख लिया", "रख्लिया") and not H.alike("है", "") and not H.alike("और दूसरी बिल्कुल चुप", "अरत")
+    good, bad = H.compare("l1", "घड़ी चार बजे बोली".split(), "घडी पाँच बजे बोली".split())
     assert bad and not good
 
+
+def test_the_leak_scan_knows_names_keys_places_and_voices(tmp_path):
+    s = B.Skill("org-free-english", tmp_path)
+    (s.dir / "studio/work").mkdir(parents=True)
+    f = s.dir / "a.md"
+    for t in ("by DioEnterRight", "D:/s6_org/x", "write to a.b@gmail.com", "ghp_" + "a1" * 12, "hf_" + "a1" * 12, "AIza" + "a1" * 12):
+        f.write_text(t, encoding="utf-8")
+        assert B.leaks(s), t
+    f.write_text("audio, https://x.org/a, the dioptre, 45 s: see file", encoding="utf-8")
+    assert not B.leaks(s)
+    (s.dir / "studio/work/vo.wav").write_bytes(b"x")
+    assert B.leaks(s)
+
+
+def test_an_english_voice_is_compared_word_for_word(tmp_path):
+    H = listener(tmp_path, "en")
+    assert H.compare("l1", "the bank notes are gone".split(), "the banknotes are gone".split())[1] == []
+    assert H.compare("l1", "he quit".split(), "he hit".split())[1]
 
 @pytest.mark.slow
 def test_a_film_is_read_whole_in_parts_by_fresh_readers(tmp_path):
@@ -125,3 +159,40 @@ def test_a_film_is_read_whole_in_parts_by_fresh_readers(tmp_path):
     r = go()
     assert r.returncode == 0, r.stdout + r.stderr
     assert [f["kind"] for f in json.loads(r.stdout.strip().splitlines()[-1])["fixes"]] == ["judge:film-see-through"]
+
+
+@pytest.mark.slow
+def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(tmp_path):
+    home = B.build("org-free-english", tmp_path).studio
+
+    def go(*a, ok=0):
+        r = subprocess.run([sys.executable, *a], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        assert r.returncode == ok, r.stdout[-1500:] + r.stderr[-1500:]
+        return r.stdout
+
+    go("studio.py", "new", "ride", "--topic", "one keeper and a lost umbrella", "--voice", "edge:en-GB-RyanNeural", "--style", "object_road", "--mood", "playful")
+    brief = home / "work/ride/brief_script.md"
+    go("studio.py", "brief", "ride", "script")
+    assert "WORDS OF EACH LINE" in brief.read_text(encoding="utf-8")
+    assert "how many people" in go("studio.py", "swap", "ride", "cast", ok=1)
+    options = json.loads((home / "org/ours/variety/cast.json").read_text(encoding="utf-8"))["options"]
+    seen = {json.loads((home / "org/ws/episodes/ride/variety/plan.json").read_text(encoding="utf-8"))["cast"]["id"]}
+    for _ in range(3):      # a story with one person never gets a crowd, however often it is swapped
+        r = subprocess.run([sys.executable, "studio.py", "swap", "ride", "cast", "--people", "1"], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        if r.returncode:
+            assert "nearest meaning" in r.stdout + r.stderr
+            break
+        got = json.loads((home / "org/ws/episodes/ride/variety/plan.json").read_text(encoding="utf-8"))["cast"]["id"]
+        assert got not in seen and options[got]["p"]["people"][0] == 1
+        seen.add(got)
+    assert len(seen) >= 2
+    (home / "run_test.py").write_text(
+        "import json, sys\nfrom pathlib import Path\nimport studio\nfrom desk import marks\nstudio.desk()\nep = studio.ep_of('ride')\n"
+        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'new'}, {'id': 'l2', 'text': 'new'}]})\n"
+        "studio.dump(studio.qc(ep) / 'script_read.json', {'lines': {'l1': 'old', 'l2': 'old two'}})\nstudio.dump(studio.qc(ep) / 'script_named.json', [{'where': 'l1'}])\nprint(studio.kept_lines(ep))\n"
+        "marks.apply(Path('in.mp4'), Path('out.mp4').resolve(), '@tester', 'Would you have opened the umbrella?')\nprint('WRONG', marks.measure(Path('out.mp4')), marks.measure(Path('small.mp4')))\n", encoding="utf-8")
+    for n, size in (("in", "1080x1920"), ("small", "270x480")):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc=s={size}:r=30:d=8", "-f", "lavfi", "-i", "sine=r=48000:d=8", "-pix_fmt", "yuv420p", "-c:a", "aac", str(home / f"{n}.mp4")], check=True)
+    out = go("run_test.py")
+    assert "l2: old two" in out and "l1:" not in out
+    assert "WRONG [] [" in out and "270x480" in out

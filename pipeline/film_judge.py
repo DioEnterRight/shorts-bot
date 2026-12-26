@@ -16,6 +16,7 @@ import argparse
 import concurrent.futures as cf
 import json
 import math
+import os
 import re
 import shutil
 import subprocess
@@ -201,26 +202,94 @@ def story_of(ep: Path | None, a: float = 0, b: float = 1e9) -> str:
     return ("Code measured these places. Look there with care; it may be meant or harmless: " + "; ".join(seen) + "\n" if seen else "") + ("What is said (the plan is only there so that you understand the scene; another staging than planned is NO fault, viewers never see the plan):\n" + "\n".join(out) if out else "") + ("\nSounds placed at (second, name): " + "; ".join(heard) + ". Name a sound only when a viewer would hear it as wrong: a loud hit, step or snap with nothing in the picture that could make it, or more than .25 s beside it. Small rustles and foley of things just out of the picture are fine." if heard else "")
 
 
-def drowned(ep: Path | None) -> list[dict]:
-    """Words that a sound effect covers: in the finished stems the effect is louder than the voice for most of the word. -> faults, measured, no judge needed."""
+BANDS = (300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2000, 2320, 2700, 3150, 3700, 4400, 5300, 6400)      # the ear's bands in which words live
+
+
+def covered(voice, sfx, words: list[dict], rate: int = 16000) -> list[tuple[float, dict]]:
+    """How much of each word lies under a sound effect, band by band (a ring covers a word without being louder than the voice): 0..1."""
+    import numpy as np
+
+    n, hop = 512, rate // 100
+
+    def bands(a):
+        f = np.stack([a[i: i + n] * np.hanning(n) for i in range(0, max(1, len(a) - n), hop)])
+        p, hz = np.abs(np.fft.rfft(f, axis=1)) ** 2, np.fft.rfftfreq(n, 1 / rate)
+        return np.stack([p[:, (hz >= a) & (hz < b)].sum(axis=1) for a, b in zip(BANDS, BANDS[1:], strict=False)], axis=1)
+    v, x, out = bands(voice), bands(sfx), []
+    for w in words:
+        i, j = int(w["t0"] * 100), int(w["t1"] * 100)
+        a, b = v[i:j], x[i:j]
+        if len(a) < 8 or len(b) < len(a):
+            continue
+        need = a > .03 * a.max(axis=0)
+        out.append((float(np.mean([(b[:, k] > .5 * a[:, k])[need[:, k]].mean() if need[:, k].any() else 0 for k in range(a.shape[1])])), w))
+    return out
+
+
+SAME = str.maketrans("\u091f\u0920\u0921\u0922\u0923\u0925\u0927\u0916\u0918\u091b\u091d\u092b\u092d\u0936\u0937", "\u0924\u0924\u0926\u0926\u0928\u0924\u0926\u0915\u0917\u091a\u091c\u092a\u092c\u0938\u0938")
+
+
+def bones(text: str) -> list[str]:
+    """The consonants of each word: a small listener spells vowels, breath and hard sounds of Hindi as it likes; which word it was stays in the bones."""
+    out = [re.sub(r"[^b-df-hj-np-tv-z\u0915-\u0939]", "", w.lower().translate(SAME)) or w.lower() for w in re.findall(r"[\w\u0900-\u097f]+", text)]
+    return [w for w in out if w]
+
+
+def heard(lang: str, files: list[Path]) -> list[str] | None:
+    """The words a speech model on this PC hears in each file; None = there is no such model here."""
+    py = os.environ.get("SZ_ASR_PYTHON", "D:/sz_sound1v/venv/Scripts/python.exe")
+    if not Path(py).exists():
+        return None
+    job = files[0].with_name("heard.json")
+    job.write_text(json.dumps({"lang": lang, "files": [str(f) for f in files]}), encoding="utf-8")
+    r = subprocess.run([py, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools" / "heard.py"), str(job)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    if r.returncode:
+        print(f"film judge: no listener ({r.stderr.strip()[-160:]})")
+        return None
+    return json.loads(job.read_text(encoding="utf-8"))
+
+
+def drowned(ep: Path | None, listen=heard) -> list[dict]:
+    """Spoken words that a sound effect covers. Measured first (covered); then the same second is heard twice, the voice alone and the whole mix: a word that is there alone and gone in the mix = a fault."""
     st = Path(ep) / "audio" / "stems" if ep else None
     if not st or not all((st / f"{n}.wav").exists() for n in ("voice", "sfx")):
         return []
     import numpy as np
 
-    wav = lambda n: np.frombuffer(run("ffmpeg", "-v", "error", "-i", st / f"{n}.wav", "-af", "highpass=f=300,lowpass=f=4000", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"), dtype=np.int16).astype(np.float32)
-    v, x = wav("voice"), wav("sfx")
-    level = lambda a, i, j: np.sqrt((a[i:j][: (j - i) // 400 * 400].reshape(-1, 400) ** 2).mean(axis=1))      # steps of .05 s, the band in which words live
-    out = []
-    for w in json.loads((Path(ep) / "timeline.json").read_text(encoding="utf-8")).get("words") or []:
-        i, j = int(w["t0"] * 8000), int(w["t1"] * 8000)
-        if j - i < 800 or j > min(len(v), len(x)):
+    wav = lambda n: np.frombuffer(run("ffmpeg", "-v", "error", "-i", st / f"{n}.wav", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"), dtype=np.int16).astype(np.float32)
+    words = json.loads((Path(ep) / "timeline.json").read_text(encoding="utf-8")).get("words") or []
+    groups: list[list[dict]] = []
+    for c, w in covered(wav("voice"), wav("sfx"), words):
+        if c < .35:
             continue
-        a, b = level(v, i, j), level(x, i, j)
-        loud = a > .25 * a.max()
-        if loud.sum() and (b[loud] > a[loud]).mean() >= .7:
-            out.append({"from": round(w["t0"], 2), "to": round(w["t1"], 2), "kind": "sound", "who": f"the word {w.get('w', '')}", "where": "in the mix", "what": "a sound effect is louder than most of this word: it is hard to understand",
-                        "fix": "lower the effect under the word or move it beside the word"})
+        w = dict(w, c=c)
+        if groups and w["line"] == groups[-1][-1]["line"] and w["t0"] - groups[-1][-1]["t1"] < .3:
+            groups[-1].append(w)
+        else:
+            groups.append([w])
+    if not groups:
+        return []
+    said = None
+    parts = [st / f"{n}.wav" for n in ("voice", "sfx", "music") if (st / f"{n}.wav").exists()]
+    lang = json.loads((Path(ep) / "lines.json").read_text(encoding="utf-8")).get("lang", "en")
+    with tempfile.TemporaryDirectory(prefix="heard_") as td:
+        files = []
+        for k, g in enumerate(groups):
+            line = [w for w in words if w["line"] == g[0]["line"]]
+            a, b = max(0, line[0]["t0"] - .25), line[-1]["t1"] + .3      # the whole line: a listener has the rest of the sentence too
+            for name, use in (("voice", parts[:1]), ("mix", parts)):
+                f = Path(td) / f"{k}_{name}.wav"
+                run("ffmpeg", "-v", "error", "-y", *[x for p in use for x in ("-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", str(p))], "-filter_complex", f"amix=inputs={len(use)}:normalize=0", "-ac", "1", "-ar", "16000", f)
+                files.append(f)
+        said = listen(lang, files)
+    out = []
+    for k, g in enumerate(groups):
+        alone, mix = (said[2 * k], said[2 * k + 1]) if said else ("", "")
+        lost = [b for w in g for b in bones(w.get("w", "")) if b in bones(alone) and bones(mix).count(b) < bones(alone).count(b)]      # heard alone, gone in the mix
+        if said and not lost or not said and max(w["c"] for w in g) < .5:
+            continue
+        out.append({"from": round(g[0]["t0"], 2), "to": round(g[-1]["t1"], 2), "kind": "sound", "who": "the words " + " ".join(w.get("w", "") for w in g), "where": "in the mix",
+                    "what": "a sound effect lies over these words" + (f": alone one hears \"{alone}\", in the mix \"{mix}\"" if said else ""), "fix": "lower the effect there or let it end before the words"})
     return out
 
 

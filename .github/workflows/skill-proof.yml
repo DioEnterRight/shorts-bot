@@ -1,22 +1,137 @@
-name: Free skill proof
+name: Skill proof
 
-# A free model works through a free skill, from the skill's own files only: script, voice, camera plan (sz/ours/skills/free_proof.py).
-# Draws nothing, posts nothing, saves nothing. Starts when the proof itself changes on the skills' branch, or by hand.
+# The four skills on clean machines, from the skill's own files only (sz/ours/skills/proofs.json names what to run):
+#   setup  a fresh Windows machine for each language: check, install, full setup, offline voice, then every step after the camera plan once without a model (smoke.py)
+#   listen which free listener hears a right voice as right (listen_proof.py)
+#   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py)
+#   film   Claude makes one whole short with the Claude English skill; the processor draws, so the drawings are small (stated in the result)
+# Posts nothing, saves nothing. A change of the skills on their branch starts only the cheap proof (setup). The two that need a model cost hours and quota: they start only in a push that
+# changes proofs.json itself, which names them.
 on:
   workflow_dispatch:
   push:
     branches: [wip/four-skills]
-    paths: [sz/ours/skills/free_proof.py, .github/workflows/skill-proof.yml]
+    paths: ['sz/ours/skills/**', .github/workflows/skill-proof.yml]
 
 concurrency:
-  group: free-skill-proof
-  cancel-in-progress: true
+  group: skill-proof
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
 jobs:
-  proof:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.p.outputs.run }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - id: p
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, subprocess
+          want, before = json.load(open("sz/ours/skills/proofs.json"))["run"], os.environ.get("BEFORE") or ""
+          diff = subprocess.run(["git", "diff", "--name-only", before, "HEAD"], capture_output=True, text=True) if before.strip("0") else None
+          asked = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or diff is None or diff.returncode or "sz/ours/skills/proofs.json" in diff.stdout.split()
+          print("run=" + json.dumps(want if asked else ["setup"]))
+          PY
+
+  setup:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'setup')
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        skill: [org-free-hindi, org-free-english]
+    env:
+      PYTHONIOENCODING: utf-8
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Build the skill, then forget the repository
+        run: |
+          pip install -q pyyaml
+          python sz/ours/skills/build.py --out "$env:RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+      - name: Check, and install what is missing
+        working-directory: ${{ runner.temp }}
+        run: |
+          python "dist/${{ matrix.skill }}/setup.py" --check
+          python "dist/${{ matrix.skill }}/setup.py" --install-tools
+          $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") + ";$env:LOCALAPPDATA\Microsoft\WinGet\Links"
+          "PATH=$env:Path" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          python "dist/${{ matrix.skill }}/setup.py" --check
+      - name: Full setup and the offline voice
+        working-directory: ${{ runner.temp }}
+        run: |
+          python "dist/${{ matrix.skill }}/setup.py" "$env:RUNNER_TEMP/my videos"
+          if ($LASTEXITCODE) { exit 1 }
+          cd "$env:RUNNER_TEMP/my videos"
+          python setup.py --offline-voice
+          if ($LASTEXITCODE) { exit 1 }
+          python studio.py voices --samples
+          if ($LASTEXITCODE) { exit 1 }
+          python studio.py check
+          python studio.py new smoke --topic "a test"
+          python studio.py brief smoke script
+          exit $LASTEXITCODE
+      - name: Every step after the camera plan, without a model
+        run: |
+          & "$env:RUNNER_TEMP/my videos/.venv/Scripts/python.exe" sz/ours/skills/smoke.py "$env:RUNNER_TEMP/my videos"
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: setup-${{ matrix.skill }}
+          path: |
+            ${{ runner.temp }}/my videos/org/ws/qc/smoke/**
+            ${{ runner.temp }}/my videos/org/ws/episodes/smoke/out/*.mp4
+            ${{ runner.temp }}/my videos/OUTPUT/**
+          if-no-files-found: ignore
+          retention-days: 7
+
+  listen:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'listen')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {skill: org-free-hindi, script: tests/fixtures/skill_script_hi.json}
+          - {skill: org-free-english, script: tests/fixtures/skill_script.json}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q pyyaml
+      - run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
+          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio" --words-only
+          "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/listen_proof.py "$RUNNER_TEMP/studio" ${{ matrix.script }}
+
+  free:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'free')
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
@@ -39,12 +154,12 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "22"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils
       - run: pip install -q -r requirements.txt
       - name: Build the skill and set it up in an empty folder
         run: |
           python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
-          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio" --words-only
+          python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio"
       - name: Start FreeLLMAPI inside this job
         env:
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
@@ -63,6 +178,45 @@ jobs:
             ${{ runner.temp }}/studio/org/ws/episodes/**/*.json
             ${{ runner.temp }}/studio/org/ws/episodes/**/*.md
             ${{ runner.temp }}/studio/org/ws/episodes/**/vo.wav
+            ${{ runner.temp }}/studio/org/ws/episodes/**/film.js
+            ${{ runner.temp }}/studio/org/ws/episodes/**/frame.jpg
+            ${{ runner.temp }}/studio/org/ws/qc/**/*.json*
+          if-no-files-found: ignore
+          retention-days: 14
+
+  film:
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'film')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q pyyaml
+      - run: npm install -g @anthropic-ai/claude-code@2.1.332   # pinned; update deliberately
+      - name: Build the skill and set it up in an empty folder
+        run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-english
+          python "$RUNNER_TEMP/dist/org-claude-english/setup.py" "$RUNNER_TEMP/studio"
+      - name: One short, from the questions to the package
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: timeout 330m bash sz/ours/skills/film_proof.sh "$RUNNER_TEMP/dist/org-claude-english" "$RUNNER_TEMP/studio" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-film
+          path: |
+            ${{ runner.temp }}/result
+            ${{ runner.temp }}/studio/OUTPUT
+            ${{ runner.temp }}/studio/org/ws/episodes/**/film.js
             ${{ runner.temp }}/studio/org/ws/qc/**/*.json*
           if-no-files-found: ignore
           retention-days: 14

@@ -78,6 +78,20 @@ def voice(ep: Path) -> None:
     sz_voice.make(ep)
 
 
+def listen(ep: Path) -> None:
+    """What a listener hears in the finished voice (audio/transcript_check.json, a machine rule of the script step). Without a speech model here the rule says so itself."""
+    r = subprocess.run([sys.executable, str(TOOLS / "sz_rules.py"), str(ep), "transcribe"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
+    if r.returncode:
+        log(f"{ep.name}: nobody listened to the voice ({(r.stdout + r.stderr).strip()[-160:]})")
+
+
+def first_design(ep: Path, story: dict, plan: dict | None) -> None:
+    """The film's design before its words (the pack's step 2): what the plan of this film chose. The look step writes the full one over it."""
+    p = ep / "design.md"
+    if not p.exists():
+        p.write_text(f"# {ep.name}: design before the script\n\nStory: {story['topic']}\n\n" + "\n".join(f"- {k}: {v.get('id')}" for k, v in (plan or {}).items() if isinstance(v, dict) and v.get("id")) + "\n", encoding="utf-8")
+
+
 def workspace(ep: Path) -> None:
     """The engine, and our library's models and people, go into the episode (nothing that is already there is overwritten)."""
     if not (ep / "main.js").exists():
@@ -109,7 +123,7 @@ def film(ep: Path) -> None:
         raise Stopped("finish_episode.py made no final.mp4 (its message is above)")
 
 
-DO = {"voice": voice, "workspace": workspace, "style_target": style_target, "hook": hook, "hook_sound": hook_sound, "film": film}
+DO = {"voice": voice, "listen": listen, "workspace": workspace, "style_target": style_target, "hook": hook, "hook_sound": hook_sound, "film": film}
 
 
 # ───────────────────────── the picture maker ─────────────────────────
@@ -259,8 +273,9 @@ class Film:
         self.lang = story["lang"]
 
     def script(self, brief: str | None = None, fixes: list | None = None) -> str:
-        """lines.json and the voice that reads it."""
+        """lines.json: the words, nothing spoken yet."""
         ep, plan = self.ep, variety.load_plan(self.ep)
+        first_design(ep, self.story, plan)
         task = script_task(self.story, plan)
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
@@ -269,8 +284,26 @@ class Film:
             got, _, _ = free_story.improve(got, script_task(self.story, plan), self.story["facts"], self.lang, self.free, rounds=3, name=ep.name)
         got.update(lang=self.lang, niche=self.story["niche"], facts=self.story["facts"], sources=self.story["sources"])
         (ep / "lines.json").write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
-        self.do["voice"](ep)
         return who
+
+    def speak(self) -> None:
+        self.do["voice"](self.ep)
+        self.do["listen"](self.ep)
+
+    def words_then_voice(self) -> dict:
+        """The director passes the words first; only then a voice line is made (owner's order, 26 December 2026). After that the whole step, now with its voice."""
+        ep, primary = self.ep, self.judges.get("primary")
+        worker = self.script()
+        res = self.run(ep, "script", maker=lambda s, brief, fixes: self.script(brief, fixes), worker=worker, primary=primary, words=True, **self.asked())
+        if res["verdict"] != "pass":
+            return res
+        self.speak()
+
+        def again(s, brief, fixes):      # a voice rule asks for other words (pace, length)
+            who = self.script(brief, fixes)
+            self.speak()
+            return who
+        return self.run(ep, "script", maker=again, worker=worker, primary=primary, **self.asked())
 
     def picture(self, step: str, brief: str | None = None, fixes: list | None = None) -> str:
         ep = self.ep
@@ -291,6 +324,8 @@ class Film:
         """Make the step, then the director. One rough, one mid, one final (owner, 26 Dec): the script, the look frame and the machine rules may take rounds, they draw no film;
         the rough and the mid are drawn once and read once, and what was named goes on to the next stage."""
         ep = self.ep
+        if step == "script":
+            return self.words_then_voice()
         if step == "mid":      # the faults of the rough are repaired with the hook's polish, the machine rules pass, then the hook is drawn, once
             worker = self.picture("mid", None, judge_rules.for_maker(director.open_faults(ep, "mid")) or None)
             res = self.hold("mid", look_at=False)
@@ -306,8 +341,8 @@ class Film:
                 return who
 
             return self.run(ep, "mid", maker=mend, worker=worker, primary=self.judges.get("primary"), **self.asked())
-        worker = self.script() if step == "script" else self.picture(step)
-        return self.run(ep, step, maker=lambda s, brief, fixes: self.script(brief, fixes) if s == "script" else self.picture(s, brief, fixes), worker=worker,
+        worker = self.picture(step)
+        return self.run(ep, step, maker=self.picture, worker=worker,
                         primary=self.judges.get("primary"), **self.asked())
 
     def asked(self) -> dict:

@@ -26,9 +26,9 @@ ENGINE = PACK / "plugin" / "skills" / "org-visual" / "engine"
 SKILLS = {f"org-{w}-{n}": (w, lg) for w in ("claude", "free") for n, lg in (("hindi", "hi"), ("english", "en"))}
 TEXT = {".py", ".js", ".mjs", ".md", ".json", ".txt", ".html", ".sh", ".yaml", ".yml", ".css"}
 
-DESK = ("film_judge", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
+DESK = ("film_judge", "free_story", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
         "sound_approved", "sound_judge", "sz_key")
-TOOLS = ("sz_rules.py", "camera_plan.py", "one_draw.py", "chunk_keep.py", "thumb.py", "model_lib.py", "lib_film.py", "look_film.py", "camera_rules.mjs", "stagecheck.mjs",
+TOOLS = ("sz_rules.py", "heard.py", "camera_plan.py", "one_draw.py", "chunk_keep.py", "thumb.py", "model_lib.py", "lib_film.py", "look_film.py", "camera_rules.mjs", "stagecheck.mjs",
          "hand_rules.mjs", "hand_measure.mjs", "hand_probe.mjs", "motion_pairs.mjs", "opaque_check.mjs", "opencheck.mjs", "walkcheck.mjs", "patient.mjs", "model_probe.mjs",
          "add-ours.mjs", "cast_lint.mjs", "look_probe.mjs")
 DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWORDS.md", "MODEL_STANDARD.md", "RULES_PACKET.md", "look_library.json")
@@ -44,8 +44,12 @@ WORDS = [
     (r"\bshorts-bot(?:-local)?\b", "studio"), (r"GEMINI_API_KEY", "YOUR_OWN_KEY"),
 ]
 WORDS = [(re.compile(a), b) for a, b in WORDS]
-LEAKS = re.compile(r"\bDio\b|Asus|(?i:cons ?& ?coins|consandcoins|segment ?zero|shorts-bot)|C:/Users|(?<![A-Za-z0-9_])(?:sz_[a-z]|sz/|SZ_|SZ\d)|\bpipeline[./]|GEMINI_API_KEY|FREELLM|OAUTH_TOKEN|gemini_tts|"
+SOUND = (".wav", ".mp3", ".opus", ".ogg", ".m4a", ".flac")
+LEAKS = re.compile(r"\bDio(?![a-z])|Asus|(?i:outrichguy|DioEnterRight)|\b[D-Z]:[/\\](?!/|shorts\\my-channel)\w|(?i:\b[\w.+-]+@(?:gmail|googlemail|outlook|hotmail|yahoo|icloud|proton)\.\w+)|\b(?:ghp_|gho_|github_pat_|hf_|AIza|sk-ant-|xox[bp]-)\w{10,}|(?i:cons ?& ?coins|consandcoins|segment ?zero|shorts-bot)|C:/Users|(?<![A-Za-z0-9_])(?:sz_[a-z]|sz/|SZ_|SZ\d)|\bpipeline[./]|GEMINI_API_KEY|FREELLM|OAUTH_TOKEN|gemini_tts|"
                    r"YT_REFRESH|IG_PAGE|\bREEL (?:SPOTS|·)|reel_(?:script|director|menu|check)|\"style\": \"reel\"")
+
+OWN = Path.home() / "shorts-bot-local" / "private_names.txt"      # more names that must never go out, one a line; the file stays on the maker's PC and is never committed
+OWN_NAMES = re.compile("|".join(re.escape(x.strip()) for x in OWN.read_text(encoding="utf-8").splitlines() if x.strip()) or r"(?!)", re.IGNORECASE) if OWN.exists() else re.compile(r"(?!)")
 
 
 def clean(t: str) -> str:
@@ -157,6 +161,8 @@ def desk(s: Skill) -> None:
             edit = lambda t: swap(t, ('KIT = ROOT / ".claude" / "skills" / "animated-shorts-kit"\nBRAINS = KIT / "brains"', 'BRAINS = ROOT / "brain"'), ('/ "SKILL.md").read_text', '/ "RULES.md").read_text'),
                                   ('MISS_LOG = ROOT / "data" / "model_misses.jsonl"', 'MISS_LOG = ROOT / "model_misses.jsonl"'), ('os.getenv("SHORTS_SOUND_DB")', 'None'), ('os.environ["SHORTS_SOUND_DB"]', '""'),
                                   ('"claude")).lower()', f'"{s.who}")).lower()'))
+        elif m == "film_judge":
+            edit = lambda t: swap(t, ('"D:/sz_sound1v/venv/Scripts/python.exe"', '"python"'))
         elif m == "sz_sound":
             edit = lambda t: swap(t, ('LIB = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "library"', 'LIB = ROOT / "sound"'))
         elif m == "look":
@@ -168,7 +174,7 @@ def desk(s: Skill) -> None:
             edit = lambda t: without(t.replace(t.split('"""')[1], "Speaks a line with a free voice and finds its words. org_voice.py uses it."), GONE["voice"])
         s.put(ROOT / "pipeline" / f"{m}.py", f"studio/desk/{m}.py", edit)
     s.text("studio/desk/__init__.py", "")
-    for f in ("common.py", "brain.py", "narration.py", *(("hear.py",) if s.lang == "hi" else ())):
+    for f in ("common.py", "brain.py", "narration.py", "hear.py", "marks.py"):
         s.text(f"studio/desk/{f}", (SRC / f).read_text(encoding="utf-8"))
     s.text("studio/studio.py", (SRC / "studio.py").read_text(encoding="utf-8"))
     s.text("studio/requirements.txt", (SRC / "requirements.txt").read_text(encoding="utf-8"))
@@ -190,6 +196,8 @@ def brains(s: Skill) -> None:
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
     d["step_script"] = d["step_script"].strip() + "\n" + own["script_again"].strip()
+    assert "thumbnail and UPLOAD.md ready" in d["step_final"]
+    d["step_final"] = d["step_final"].replace("thumbnail and UPLOAD.md ready", "title and thumbnail come later and are not asked here")
     for k in ("step_rough", "step_mid", "step_final"):
         d[k] = d[k].strip() + "\n" + own["film_faults"].strip()
     s.text("studio/brain/director/RULES.md", clean("# Rules of the judge\n\n" + fmt(d)) + "\n")
@@ -221,9 +229,14 @@ def library(s: Skill) -> None:
         if e.get("glb"):
             s.put(ROOT / e["glb"], f"studio/{clean(e['glb'])}")
     s.text("studio/org/ours/models/INDEX.json", clean(json.dumps(m, ensure_ascii=False, indent=1)))
-    s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md")
+    s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md", lambda t: "> Building a thing goes by guide/new_thing.md: `python studio.py thing`.\n\n" + book(t))
     s.tree(OURS / "models" / "quality_refs", "studio/org/ours/models/quality_refs")
     s.tree(OURS / "look_frames", "studio/org/ours/look_frames")
+
+
+def book(t: str) -> str:
+    """The workshop's own programs are not in the skill: a buyer's AI that reads their commands would run them. One command does it here."""
+    return re.sub(r"(?:PYTHONUTF8=1 )?(?:python|node|bash) (?:-m (?:pipeline|desk)\.\w+|(?:sz|org)/ours/tools/[\w.]+|tools/(?:cast|bat|model|spares)\w*\.\w+)[^`\n|]*", "python studio.py thing ...", t)
 
 
 def rules(s: Skill) -> None:
@@ -236,10 +249,16 @@ def rules(s: Skill) -> None:
         elif t == "thumb.py":
             edit = lambda x: swap(x, ('"toon2d/fonts/Poppins-ExtraBold.ttf"', '"sz/ours/fonts/Poppins-ExtraBold.ttf"'), ('ROOT / "toon2d" / "fonts"', 'ROOT / "sz" / "ours" / "fonts"'))
         s.put(OURS / "tools" / t, f"studio/org/ours/tools/{t}", edit)
-    for t in ("render_gpu.mjs",):
+    for t in ("render_gpu.mjs", "soft.mjs"):
         s.put(OURS / "gpu" / t, f"studio/org/ours/gpu/{t}")
+    note = "> What things and people must look like. Building one goes by guide/new_thing.md: `python studio.py thing`.\n\n"
     for d in DOCS:
-        s.put(OURS / d, f"studio/org/ours/{d}", (lambda t: re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t)) if d == "MISTAKES.md" else None)      # how our own bot went wrong is no buyer's business
+        edit = None
+        if d == "MISTAKES.md":      # how our own bot went wrong is no buyer's business
+            edit = lambda t: re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t)
+        elif d in ("CHARACTER_STANDARD.md", "MODEL_STANDARD.md", "LOOK_LIBRARY.md"):
+            edit = lambda t: note + book(t)
+        s.put(OURS / d, f"studio/org/ours/{d}", edit)
     s.put(ROOT / "toon2d" / "fonts" / "Poppins-ExtraBold.ttf", "studio/org/ours/fonts/Poppins-ExtraBold.ttf")
     s.put(ROOT / "toon2d" / "fonts" / "OFL-Poppins.txt", "studio/org/ours/fonts/OFL-Poppins.txt")
     for f in sorted((OURS / "variety").glob("*.json")):
@@ -280,15 +299,34 @@ def words(s: Skill) -> None:
 
 
 def leaks(s: Skill) -> list[str]:
-    out = []
+    out = [f"a voice or sound that is not in the sound index: {f.relative_to(s.dir).as_posix()}" for f in s.dir.rglob("*") if f.suffix.lower() in SOUND and not f.relative_to(s.dir).as_posix().startswith(("studio/sound/", "studio/org/ours/sound/approved/"))]
+    out += [f"a file of a person's own voice: {f.relative_to(s.dir).as_posix()}" for f in s.dir.rglob("*") if f.suffix.lower() in SOUND and re.search(r"(?i)narrat|clone|my_voice|zonos|speaker|\bvo\b", f.stem)]
     for f in s.dir.rglob("*"):
-        if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json":
+        if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json" and not re.fullmatch(r"(?i)(?:LICENSE|CREDITS|.*\.license)\.txt", f.name):      # the licence texts name their owner and go in as they are
             t = f.read_text(encoding="utf-8", errors="replace")
-            out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t)]
+            out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t) if not ("outrichguy" in m[0].lower() and "OUTRICHGUY" in t.upper() and re.search(r"(?i)private \| one authorized|org/pack/", t[:200] + t[-900:] + f.as_posix()))]
+            out += [f"{f.relative_to(s.dir).as_posix()}: a private name" for _ in OWN_NAMES.finditer(t)][:3]
             if s.other in re.findall(r"ours/lib/(en|hi)/", t) and f.suffix in (".json", ".js"):
                 out.append(f"{f.relative_to(s.dir).as_posix()}: names the other language's library")
     out += [f"other language's folder: {p}" for p in s.dir.rglob(s.other) if p.is_dir()]
     return out
+
+
+def audit(s: Skill, out=print) -> int:
+    """What the automation has and this built skill has not -> how many files nobody has decided about. The library is compared by its index, code and tools by name."""
+    left = json.loads((SRC.parent / "left_out.json").read_text(encoding="utf-8"))
+    known = set(left["gap"]) | {d + n + ("" if "." in n else ".py") for g in ("ours", "bench") for d, names in left[g].items() for n in names}
+    shipped = lambda p: (s.dir / "studio" / name(clean(p))).exists()
+    demo = re.compile(r"_demo\.js$")      # test scenes of the library, never shipped
+    here = [p.as_posix() for d, k in (("pipeline", "*.py"), ("sz/ours/tools", "*.*"), ("sz/ours/lib", "*.js")) for p in sorted((ROOT / d).glob(k)) for p in [p.relative_to(ROOT)]]
+    new = [p for p in here if p not in known and not shipped(p) and not (p.startswith("pipeline/") and shipped(p.replace("pipeline/", "desk/")))]
+    lib = json.loads((OURS / "lib" / s.lang / "INDEX.json").read_text(encoding="utf-8"))["entries"]
+    new += [f"library: {e['path']}" for e in lib if e["path"].startswith("sz/") and not shipped(e["path"]) and not demo.search(e["path"])]
+    gone = [p for p in left["gap"] if not (ROOT / p).exists()]
+    out(f"{s.id}: {len(here)} programs and {len(lib)} library things looked at; {len(left['gap'])} gaps known; {len(new)} new, undecided" + (f"; {len(gone)} named gaps are gone from the repo" if gone else ""))
+    for p in new:
+        out(f"  UNDECIDED {p}")
+    return len(new)
 
 
 def build(sid: str, out: Path) -> Skill:
@@ -305,20 +343,23 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "out" / "skills")
     ap.add_argument("--only", choices=tuple(SKILLS))
     ap.add_argument("--zip", action="store_true")
+    ap.add_argument("--strict", action="store_true", help="the join after main: a program or thing of the automation that is neither shipped nor decided about (left_out.json) fails the build")
     a = ap.parse_args()
-    jobs = [(sid, a.out, a.zip) for sid in ([a.only] if a.only else SKILLS)]
+    jobs = [(sid, a.out, a.zip, a.strict) for sid in ([a.only] if a.only else SKILLS)]
     with ProcessPoolExecutor(len(jobs)) as pool:
         bad = [found for text, found in pool.map(one, jobs) if not print(text) and found]
     return int(bool(bad))
 
 
 def one(job: tuple) -> tuple[str, int]:
-    sid, out, zipped = job
+    sid, out, zipped, strict = job
     s = build(sid, out)
+    told: list[str] = []
+    new = audit(s, told.append)
     files, found = [f for f in s.dir.rglob("*") if f.is_file()], leaks(s)
     if zipped and not found:
         shutil.make_archive(str(s.dir), "zip", s.dir.parent, s.dir.name)
-    return "\n  ".join([f"{sid}: {sum(f.stat().st_size for f in files) / 1e6:.0f} MB, {len(files)} files, {len(found)} leaks", *found[:30]]), len(found)
+    return "\n  ".join([f"{sid}: {sum(f.stat().st_size for f in files) / 1e6:.0f} MB, {len(files)} files, {len(found)} leaks", *found[:30], *told[:40]]), len(found) + (new if strict else 0)
 
 
 if __name__ == "__main__":

@@ -456,7 +456,7 @@
   },
   "bookkeeper_tally": {
    "what": "A bookkeeper adds it up aloud: a number, then 'Cost' or 'Gain', like lines in a ledger",
-   "how": "Talk like a bookkeeper. Put a number from your facts into most lines. After a key move say what it cost or gained in a fragment: 'Cost: one olive.' Open those lines with 'Cost', 'Gain' or 'Total' (Hindi 'दाम', 'कमाई', 'कुल'). Use only numbers your facts give. No adjectives, no quotes.",
+   "how": "Talk like a bookkeeper. Put an exact number from your facts into three to five lines. After a key move say what it cost or gained in a fragment: 'Cost: one olive.' Open those lines with 'Cost', 'Gain' or 'Total' (Hindi 'दाम', 'कमाई', 'कुल'). Use only numbers your facts give. No adjectives, no quotes.",
    "not": "Numbers are invented or rounded up to sound bigger.",
    "from": "org-story/references/voice.md (plain text, no tags: the manner comes from words, punctuation, length); kit hindi style.md language (every number exact)",
    "langs": [

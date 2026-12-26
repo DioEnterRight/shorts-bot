@@ -34,8 +34,8 @@ SZ SCRIPT (English). Follow every rule exactly:
 6. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}.
    Take kind, traction, year and region from the sources, never from the catalog. module = a catalog id only if
    lib/en/INDEX.json has the same kind, traction and region and an era that holds the year; else "build".
-7. Facts: only what 2 sources say. Write the 2 source names in design.md.
-8. Forbidden: filler ("amazing", "incredible"), calls to action, [tags], numbers in more than 2 lines.
+7. Facts: only what 2 sources say; write the 2 source names in design.md. A made-up story: only what its own "facts" list says.
+8. Forbidden: filler ("amazing", "incredible"), calls to action, [tags], numbers in more than 2 lines (unless the VOICE of the plan counts).
 CHECK before you answer: [ ] 172-188 words [ ] line 1 no year/"In"/question [ ] every line has shows
 [ ] plant in lines 2-5, same object in payoff [ ] twist at 60-80 % [ ] every vehicle/machine/building in "models"
 <!-- /packet -->
@@ -59,6 +59,7 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (org-visual 
 
 <!-- packet:sz_sound -->
 SZ SOUND, STRICT. Do these in order. Do not invent file names or levels.
+0. The words pass first (`python -m pipeline.director words <ep>`). No voice line before that.
 1. `python -m pipeline.sz_voice <ep>` -> audio/vo.wav + timeline.json (Zonos3-Mini stock voice, then edge-tts, then Kokoro). Never edit vo.wav. Never clone a real person.
 2. `python -m pipeline.sz_sound plan <ep> --work free` -> sound_plan.json, music_plan.json, a draft events.json. Keep the track it chose: it fits the
    mood and none of the last ten films had it. If it says no track fits, run it with --again.

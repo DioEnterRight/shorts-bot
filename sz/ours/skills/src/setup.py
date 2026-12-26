@@ -29,6 +29,20 @@ def chrome():
     return next((s for s in spots if s and Path(s).exists()), None) or shutil.which("google-chrome") or shutil.which("chromium")
 
 
+def drawing_device():
+    """(what draws, is it a real graphics card: True, False, or None = this computer does not say). Without one everything works, only much slower."""
+    ask = ["powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_VideoController).Name"] if WIN else ["system_profiler", "SPDisplaysDataType"] if MAC else ["lspci"]
+    try:
+        t = subprocess.run(ask, capture_output=True, text=True, check=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return "this computer does not say", None
+    if not WIN and not MAC:
+        t = "\n".join(x for x in t.splitlines() if any(w in x.lower() for w in ("vga", "3d controller", "display controller")))
+    names = [x.split(":")[-1].strip() for x in t.splitlines() if x.strip() and (not MAC or "Chipset Model" in x)]
+    real = [n for n in names if not any(w in n.lower() for w in ("basic", "virtual", "hyper-v", "vmware", "parsec", "remote", "cirrus", "qxl", "llvmpipe"))]
+    return ", ".join(real or names) or "none found", bool(real)
+
+
 def missing(out=print):
     rows, bad = [], []
     rows.append(("Python 3.11 or newer", sys.version_info >= (3, 11), sys.version.split()[0]))
@@ -37,13 +51,18 @@ def missing(out=print):
         ok = bool(at)
         if p == "node" and ok:
             v = subprocess.run([at, "--version"], capture_output=True, text=True, check=False).stdout.strip()
-            ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 18, v
+            ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 20, v
         rows.append((f"{p} ({why})", ok, at or "not found"))
         bad += [] if ok else [p]
     free = shutil.disk_usage(Path.cwd()).free / 1e9
     rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
     for n, ok, d in rows:
         out(f"{'OK     ' if ok else 'MISSING'} {n}: {d}")
+    name, real = drawing_device()
+    out(f"{'SLOW   ' if real is False else 'OK     ' if real else 'UNSURE '} graphics card (draws the pictures): {name}")
+    if real is False:
+        out("        No graphics card: the processor draws. Script, voice, camera plan and single pictures are fine; a whole final can take many hours. What to do: use a computer with a"
+            " graphics card for the drawing steps (copy the whole studio folder there), update the graphics driver if the computer has a card, or let the final run overnight: it can be stopped and goes on.")
     return bad, all(r[1] for r in rows)
 
 

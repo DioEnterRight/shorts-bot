@@ -335,3 +335,14 @@ def test_the_rhythm_note_gives_words_per_line_that_really_make_the_rhythm():
     lines = [{"id": f"l{i}", "text": "w " * 15} for i in range(1, 13)]
     fix = next(f["fix"] for f in variety.off_plan({"tempo": {"id": "x", "p": {"pattern": "LSSSLSSSLSSS"}}}, {"script": {"lang": "en", "lines": lines}}) if "rhythm" in f["what"])
     assert "l1 15 -> " in fix and "l12 15 -> " in fix
+
+
+def test_another_shape_than_planned_is_advice_and_a_wrong_sum_is_a_fault():
+    from pipeline import director
+
+    row = lambda where, what: {"kind": f"variety:off-plan-{where}", "what": what, "where": where, "fix": "x"}
+    assert variety.advice(row("structure", "9 lines, the end_first structure has 11-11")) and variety.advice(row("tempo", "no rhythm"))
+    assert not variety.advice(row("structure", "the sums: 3 and 4 are not 8")) and not variety.advice(row("desc", "no facts block"))
+    ev = {"step": "script", "done_steps": [], "needs": [], "rules": [{"stage": "story", "rule": "x", "ok": True}], "variety": {"fixes": [], "advice": [row("structure", "9 lines")]}}
+    res = director.machine_verdict(ev)
+    assert res["verdict"] == "pass" and res["advice"]

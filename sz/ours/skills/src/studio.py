@@ -8,16 +8,18 @@
   python studio.py new <video> --topic "..." [--voice edge:NAME|kokoro:NAME|own] [--style ID] [--mood a,b]
   python studio.py next <video>                       what to do now
   python studio.py brief <video> <step>               the rules of a step, written to work/<video>/brief_<step>.md
+  python studio.py source <video> <https address> [--file pasted.txt]    keeps a page a true story rests on
+  python studio.py swap <video> cast                  an option of the brief does not fit the story: another one
   python studio.py judge <video> script|camera|look|rough|mid|final
   python studio.py approve <video> script|look|final "<the buyer's own words>"
-  python studio.py voice <video> [edge:NAME|kokoro:NAME|own] [--ok l4,l9]
+  python studio.py voice <video> [edge:NAME|kokoro:NAME|own] [--second] [--ok l4,l9 --said "..."]
   python studio.py look <video> [--anchor FILE] [--plan]    puts the engine and the library into the video, sets its light picture
   python studio.py stills <video> 0.5,3.2             single pictures, any time
   python studio.py precheck <video>                   hands, seats and framing, without drawing a film
   python studio.py draw <video> rough|mid|final       each is drawn ONCE
   python studio.py repairs <video>                    faults of the rough and mid, looked at on stills: opens the way to the final
   python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2026 --region India --what "..."]
-  python studio.py package <video>                    thumbnail, title, description: checks them and fills OUTPUT/<video>/
+  python studio.py package <video> [--channel @name]  thumbnail, title, description: checks them and fills OUTPUT/<video>/
 """
 from __future__ import annotations
 
@@ -40,11 +42,26 @@ sys.path[:0] = [str(ROOT), str(ROOT / "org" / "ours" / "tools")]
 for _s in (sys.stdout, sys.stderr):
     _s.reconfigure(encoding="utf-8", errors="replace")
 os.environ["PYTHONUTF8"] = "1"
+os.environ.setdefault("ORG_ASR_PYTHON", sys.executable)      # the listener of the film judge is the one the setup loaded
+
+
+def pencil() -> None:
+    """No graphics card: every drawing tool is told to use the processor. What this computer has is asked once and kept in card.txt (delete it after a change)."""
+    f = ROOT / "card.txt"
+    if not f.exists():
+        import setup
+
+        f.write_text("none" if setup.drawing_device()[1] is False else "card", encoding="utf-8")
+    if f.read_text(encoding="utf-8").strip() == "none" or os.environ.get("ORG_SOFT") == "1":
+        os.environ["NODE_OPTIONS"] = f"{os.environ.get('NODE_OPTIONS', '')} --import={(ROOT / 'org' / 'ours' / 'gpu' / 'soft.mjs').as_uri()}".strip()
+        os.environ["ORG_GPU_FLAGS"] = " "
+
 
 OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
 TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
 CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
 LANG = CFG["lang"]
+os.environ.setdefault("ORG_ASR_MODEL", "small" if LANG == "hi" else "small.en")
 WHO = "free" if "-free-" in CFG["skill"] else "claude"
 STEPS = ("script", "camera", "look", "rough", "mid", "final")
 APPROVED = ("script", "look", "final")
@@ -127,6 +144,8 @@ def desk():
                 pk = director.dress(pk, director.qc_dir(ep) / "judge_look")
             if step == "script":       # words only: what only a picture can show (people, place, thing) is asked at the pictures
                 pk["variety"] = [r for r in pk.get("variety") or [] if not r.startswith(("cast", "place", "prop"))]
+                if "story" in pk and (pages := said_there(ep, load(ep / "lines.json", {}) or {})):
+                    pk["story"]["source_texts"] = pages
                 if "story" in pk and (was := judged_before(ep, pk["lines"])):
                     pk["story"]["judged_before"] = was
             return pk
@@ -146,6 +165,59 @@ def desk():
     return director
 
 
+def page_text(html: str) -> str:
+    html = re.sub(r"(?is)<(script|style|nav|footer|noscript|svg)\b.*?</\1>", " ", html)
+    html = re.sub(r"(?i)</(p|div|li|h\d|tr)>|<br\s*/?>", "\n", html)
+    import html as h
+
+    return "\n".join(x for x in (re.sub(r"\s+", " ", t).strip() for t in h.unescape(re.sub(r"<[^>]+>", " ", html)).split("\n")) if len(x) > 40)
+
+
+def sources(ep: Path) -> list[dict]:
+    return [load(p) for p in sorted((work(ep) / "sources").glob("*.json"))]
+
+
+def c_source(a) -> int:
+    """Fetches and keeps the text of a page a true story rests on. A page that cannot be fetched: the buyer pastes its text into a file, --file."""
+    import urllib.request
+
+    ep = ep_of(a.video)
+    if not re.match(r"https?://", a.url):
+        stop("the address of the page, with https://")
+    if a.file:
+        text, how = Path(a.file).read_text(encoding="utf-8"), "pasted by the buyer"
+    else:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(a.url, headers={"User-Agent": "Mozilla/5.0 (story research)"}), timeout=40) as r:
+                text, how = page_text(r.read(6_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")), "fetched"
+        except (OSError, ValueError) as e:
+            stop(f"this page cannot be fetched ({str(e)[:120]}): take another source, or ask the buyer to paste its text into a file, then: python studio.py source {ep.name} {a.url} --file <file>")
+    if len(text) < 400:
+        stop("there is almost no text on this page: take another source")
+    d = work(ep) / "sources"
+    d.mkdir(parents=True, exist_ok=True)
+    f = d / f"{hashlib.sha256(a.url.encode()).hexdigest()[:8]}.json"
+    dump(f, {"url": a.url, "how": how, "text": text[:200000]})
+    f.with_suffix(".txt").write_text(text[:200000], encoding="utf-8")
+    print(f"kept: {f.with_suffix('.txt')} ({len(text)} letters). Read it: the facts of the script come from here.")
+    return 0
+
+
+def said_there(ep: Path, j: dict, room: int = 7000) -> list[dict]:
+    """For the judge: of every kept page the paragraphs that speak about the script's facts."""
+    want = {w for w in re.findall(r"\w{4,}", " ".join(map(str, j.get("facts") or [])).lower())}
+    out = []
+    for s in sources(ep):
+        paras = sorted(enumerate(s["text"].split("\n")), key=lambda p: -len(want & set(re.findall(r"\w{4,}", p[1].lower()))))
+        got, n = [], 0
+        for i, p in paras:
+            if n + len(p) > room:
+                break
+            got, n = [*got, (i, p)], n + len(p)
+        out.append({"url": s["url"], "how": s["how"], "text": "\n".join(p for _, p in sorted(got))})
+    return out
+
+
 def judged_before(ep: Path, lines: list) -> dict | None:
     """What the last reader named, and which lines are still word for word the same: so that every new reader does not start from nothing."""
     was, old = load(qc(ep) / "director_script.json", {}) or {}, load(qc(ep) / "script_read.json", {}) or {}
@@ -153,6 +225,36 @@ def judged_before(ep: Path, lines: list) -> dict | None:
         return None
     return {"named": [{k: f.get(k) for k in ("where", "what", "fix")} for f in was.get("fixes") or []],
             "unchanged_lines": [x["id"] for x in lines if old.get("lines", {}).get(x["id"]) == x.get("text")]}
+
+
+def c_swap(a) -> int:
+    """One option of the brief does not fit this story: another one for the same place of the plan, the others stay."""
+    from desk import variety
+
+    ep = ep_of(a.video)
+    plan, tried = variety.load_plan(ep), load(work(ep) / "swapped.json", {}) or {}
+    now = variety.ids(plan)
+    if a.slot not in now or a.slot == "structure":
+        stop("swap one of: " + ", ".join(k for k in now if k != "structure"))
+    if len(tried.get(a.slot, [])) >= 3:
+        stop("swapped three times already: take this one's nearest meaning")
+    gone = [*tried.get(a.slot, []), now[a.slot]]
+    ans = load(ep / "answers.json")
+    m = variety.menus()
+    people = a.people or len((load(ep / "lines.json", {}) or {}).get("cast") or [])
+    pool = [k for k, o in m[a.slot].items() if k not in gone and variety.fits(o, "any", LANG)]
+    if a.slot == "cast":
+        if not people:
+            stop(f"say how many people the story has: python studio.py swap {ep.name} cast --people 1")
+        pool = [k for k in pool if m["cast"][k]["p"]["people"][0] <= people]
+    pool.sort(key=lambda k: (-len(set(m[a.slot][k].get("moods", [])) & set(ans["mood"])), hashlib.sha256(f"{ep.name}{k}".encode()).hexdigest()))
+    if not pool:
+        stop("there is no other one: take its nearest meaning")
+    plan[a.slot] = {"id": pool[0], "p": m[a.slot][pool[0]]["p"]}
+    dump(ep / "variety" / "plan.json", plan)
+    dump(work(ep) / "swapped.json", tried | {a.slot: gone})
+    print(f"{a.slot} is now {pool[0]}: {m[a.slot][pool[0]]['what']}\nRead the brief again: python studio.py brief {ep.name} script")
+    return 0
 
 
 def judges() -> dict:
@@ -195,9 +297,23 @@ def passed(ep: Path, step: str) -> bool:
     return r.get("verdict") == "pass" or (step in ("rough", "mid") and r.get("judge") in ("claude", "free-strict"))
 
 
+def film_mark(ep: Path) -> str:
+    """The finished film itself: a yes to one film is no yes to the next one."""
+    f = ep / "out" / "final.mp4"
+    return hashlib.sha256(f.read_bytes()).hexdigest()[:16] if f.exists() else ""
+
+
+def voiced(ep: Path) -> bool:
+    """The voice speaks the words of the script as it is now, and every line was heard as written."""
+    said, now = {}, {x["id"]: x.get("text", "").split() for x in (load(ep / "lines.json", {}) or {}).get("lines", [])}
+    for w in (load(ep / "timeline.json", {}) or {}).get("words", []):
+        said.setdefault(w["line"], []).append(w["w"])
+    return (ep / "audio" / "vo.wav").exists() and bool(now) and said == now and (load(ep / "audio" / "transcript_check.json", {}) or {}).get("similarity", 0) >= .99
+
+
 def approved(ep: Path, step: str) -> bool:
     a = (load(ep / "approvals.json", {}) or {}).get(step)
-    return bool(a) and (step != "script" or a["lines_sha"] == lines_sha(ep))
+    return bool(a) and (step != "script" or a["lines_sha"] == lines_sha(ep)) and (step != "final" or a.get("film") == film_mark(ep))
 
 
 def settle_models(ep: Path, step: str) -> None:
@@ -302,6 +418,10 @@ def c_new(a) -> int:
     shapes, _ = menus()
     if a.style != "surprise" and a.style not in shapes:
         stop(f"no style '{a.style}': python studio.py styles")
+    eng, _, nm = a.voice.partition(":")
+    ready = load(OURS / "sound" / "voices.json")[LANG]["choices"]
+    if eng != "own" and nm not in ready.get(eng, {}):
+        stop(f"no voice '{a.voice}': python studio.py voices")
     ep.mkdir(parents=True)
     work(ep).mkdir(parents=True, exist_ok=True)
     mood = [m.strip() for m in (a.mood or "").split(",") if m.strip()]
@@ -314,6 +434,34 @@ def c_new(a) -> int:
     return c_next(a)
 
 
+def second_reader(ep: Path) -> list[dict]:
+    """A free model's words: one more fresh reader goes through every line against the facts, before the judge (the automation does the same, pipeline of the free stories)."""
+    from desk import brain, free_story
+
+    j = load(ep / "lines.json")
+    q = free_story.READ.format(facts="\n".join(f"{i}. {f}" for i, f in enumerate(j.get("facts") or [], 1)), language="spoken Hindi" if LANG == "hi" else "English", lines=free_story.shown(j))
+    got = json.loads(re.search(r"\{.*\}", brain.ask(q, []), re.DOTALL)[0])
+    out = []
+    for x in j["lines"]:
+        r = got.get(x["id"]) if isinstance(got.get(x["id"]), dict) else {}
+        bad = [w for k, v, w in (("clear", "no", "not a sentence people say, or nobody knows what is meant"), ("invents", "yes", "it says more than the facts")) if str(r.get(k, "")).lower().startswith(v)]
+        if bad:
+            out.append({"where": x["id"], "what": "; ".join(bad) + f": {r.get('why', '')}", "fix": "write this one line again, all others stay as they are"})
+    return out
+
+
+def kept_lines(ep: Path) -> str:
+    """After a judge's repair only the named lines may be different: a repair that writes everything again breaks what was right."""
+    was, named = load(qc(ep) / "script_read.json", {}) or {}, load(qc(ep) / "script_named.json", []) or []
+    ids = {i for f in named for i in re.findall(r"\bl\d+\b", f"{f.get('where')} {f.get('what')} {f.get('fix')}")}
+    if load(qc(ep) / "script_machine.json"):      # code has counted something since (words, rhythm): that may need any line
+        return ""
+    now = {x["id"]: x.get("text") for x in (load(ep / "lines.json") or {}).get("lines", [])}
+    if not ids or set(now) != set(was.get("lines", {})):
+        return ""
+    return "\n".join(f"  {i}: {was['lines'][i]}" for i in now if now[i] != was["lines"][i] and i not in ids)
+
+
 def for_step(step: str, text: str) -> str:
     """The brief without what belongs to other steps (a shorter read, the same rules): no FILM rules while writing, no STORY rules while drawing, never the old gate order."""
     story = step == "script"
@@ -321,6 +469,7 @@ def for_step(step: str, text: str) -> str:
     text = text.replace(" (camera.json = your own plan, if it helps)", "")
     text = re.sub(r"(?m)^- camera\.json \(if it helps you.*\n?", "- camera.json is the camera plan the judge has passed: film it. A better idea while building is welcome when the story gains.\n", text)
     text = re.sub(r"(?m)^ORDER: .*\n?", "", text)
+    text = re.sub(r"Made and checked by `python -m desk\.org_sound`[^.]*\.?", "`studio.py draw` makes and checks it.", text)
     text = re.sub(r"(?ms)^FILM \(film\.js.*?(?=^MISTAKES ALREADY)" if story else r"(?ms)^STORY \(lines\.json.*?(?=^FILM \(film\.js)", "", text)
     for head in ("Staging", "Look", "Sound") if story else ("Story",):
         text = re.sub(rf"(?ms)^## {head}\b.*?(?=^## |^[A-Z]{{4,}}|\Z)", "", text)
@@ -345,6 +494,11 @@ def c_brief(a) -> int:
     if WHO == "claude" and ans["style"] != "surprise" and a.step in ("script", "camera"):
         how = menus()[0][ans["style"]]
         t = f"THE STYLE THE BUYER CHOSE: {ans['style']}: {how['how']}\nTake its idea, not its numbers: where this story wants something else, the story wins.\n\n" + t
+    if a.step == "script" and (vp := variety.load_plan(ep)) and "tempo" in vp and "lines" in (vp.get("structure") or {}).get("p", {}):
+        n = vp["structure"]["p"]["lines"][0]
+        t += (f"\n\nWORDS OF EACH LINE ({n} lines, this is the TEMPO of the plan worked out; two words more or less are fine): "
+              + ", ".join(f"l{i} {w}" for i, w in enumerate(variety.beat_words(vp["tempo"]["p"]["pattern"], n, 130 if LANG == "hi" else 180), 1))
+              + f"\nAn option that this story has no person, rule or thing for: python studio.py swap {ep.name} angle|hook|tempo|voice|cast|place|prop gives another one. Never bend the story to an option.")
     faults = d.open_faults(ep) if a.step in ("mid", "final") else []
     head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
             "THE LAST TEN VIDEOS (make this one unlike them):\n" + ("\n".join("- " + x for x in last_videos()) or "- none yet")]
@@ -364,6 +518,8 @@ def told(ep: Path, step: str, res: dict) -> int:
         print(f"- {f.get('where') or f.get('kind')}: {f.get('what')}\n    fix: {f.get('fix')}")
     for n in (res.get("notes") or [])[:6]:
         print(f"  note: {n.get('where', '')}: {n.get('what', '')}")
+    for n in (res.get("advice") or [])[:4]:
+        print(f"  the plan's form, only advice: {n.get('what', '')}")
     if res.get("judge") == "none":
         from desk import brain
 
@@ -430,18 +586,27 @@ def c_judge(a) -> int:
     if step == "script" and not (ep / "lines.json").exists():
         stop(f"write the script first (python studio.py brief {ep.name} script)")
     settle_models(ep, step)
+    if step == "script" and WHO == "free" and not a.anyway and (old := kept_lines(ep)):
+        stop(f"You also changed lines that nobody named. Put these back word for word (or run it with --anyway when a named line needs it):\n{old}")
+    if step == "script" and (load(ep / "lines.json") or {}).get("story") != "own" and len(sources(ep)) < 2:
+        stop(f"a true story needs two sources that were really read: python studio.py source {ep.name} <https address of the page>, for each. (A made-up story says \"story\": \"own\" in lines.json.)")
     try:
         if step == "camera":
             res = judge_camera(ep, d)
             res.update(round=0, worker=WHO, work=WHO)
             d.write_record(ep, step, res, d.film_sha(ep))
+        elif step == "script" and WHO == "free" and rules(ep, "story")[0] and (weak := second_reader(ep)):
+            res = {"verdict": "fix", "judge": "second reader", "fixes": weak, "notes": []}
         else:
             res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
         if step == "script":
+            dump(qc(ep) / "script_machine.json", res.get("fixes") if res.get("judge") == "machine" else [])
+        if step == "script" and res.get("judge") not in ("none", "machine"):
+            dump(qc(ep) / "script_named.json", res.get("fixes") or [])
+            dump(qc(ep) / "script_read.json", {"lines": {x["id"]: x.get("text") for x in (load(ep / "lines.json") or {}).get("lines", [])}})
+        if step == "script" and res["judge"] != "second reader":
             r = load(qc(ep) / "director_script.json")
             dump(qc(ep) / "director_script.json", dict(r, lines_sha=lines_sha(ep)))
-            if res.get("judge") not in ("none", "machine"):
-                dump(qc(ep) / "script_read.json", {"lines": {x["id"]: x.get("text") for x in (load(ep / "lines.json") or {}).get("lines", [])}})
         if step in ("script", "camera", "look") and res.get("judge") not in ("none", "machine"):
             tries = load(qc(ep) / "tries.json", {}) or {}
             tries[step] = 0 if res["verdict"] == "pass" else tries.get(step, 0) + 1
@@ -497,7 +662,7 @@ def c_approve(a) -> int:
     if not passed(ep, a.step):
         stop(f"the judge comes first: python studio.py judge {ep.name} {a.step}")
     d = load(ep / "approvals.json", {}) or {}
-    d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)}
+    d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)} | ({"film": film_mark(ep)} if a.step == "final" else {})
     dump(ep / "approvals.json", d)
     return c_next(a)
 
@@ -523,14 +688,22 @@ def own_voice(ep: Path):
     return speak
 
 
+def named(ep: Path, bad: int) -> None:
+    if bad:
+        print(f"""Every line named above is open. You never say yes to it yourself. One of these:
+  python studio.py voice {ep.name} --second                                  a better listener hears these lines (3 GB, once)
+  python studio.py voice {ep.name} --ok <the lines, like l1,l2> --said "..."   the buyer has listened to them; his own words
+  or write that word another way in lines.json, judge the script again, make the voice again""")
+
+
 def c_voice(a) -> int:
     from desk import org_voice as V
 
     ep = ep_of(a.video)
     need(ep, "script!")
     ans = load(ep / "answers.json")
-    if a.ok:      # the buyer has listened: nothing is made again
-        run(sys.executable, "-m", "desk.hear", ep, "--ok", a.ok, cwd=ROOT)
+    if a.ok or a.second:      # the voice stays, only the listening goes on
+        named(ep, run(sys.executable, "-m", "desk.hear", ep, *(["--ok", a.ok, "--said", a.said or ""] if a.ok else ["--second"]), cwd=ROOT))
         return c_next(a)
     if a.voice:
         ans["voice"] = a.voice
@@ -549,11 +722,7 @@ def c_voice(a) -> int:
     else:
         stop("no such voice: python studio.py voices")
     print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
-    if LANG == "hi":
-        if run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT):
-            print(f"The buyer listens to the lines named above. Right? python studio.py voice {ep.name} --ok <those lines, like l1,l2>   Wrong? Write that word another way in lines.json, judge the script again, make the voice again.")
-    else:
-        run(sys.executable, TOOLS / "org_rules.py", ep, "transcribe")
+    named(ep, run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT))
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ep / "audio" / "vo.wav", OUT / ep.name / "voice.wav")
     print(f"voice: {OUT / ep.name / 'voice.wav'} (let the buyer listen)")
@@ -713,7 +882,7 @@ def c_thing(a) -> int:
         try:
             res = d.judge(d.dress(pk, shots / "judge"), {"verdict": "pass", "fixes": [], "strict": False}, **judges(), store=shots / "answers.jsonl", primary=WHO)
             if res["verdict"] == "pass" and a.quality:
-                print("built as well as the library? (advice, no gate)", json.dumps(judge_quality.check(pics, a.module.startswith("sets/"), call=brain.ask), ensure_ascii=False)[:900])
+                print("built as well as the library? (advice, no gate)", json.dumps(judge_quality.check(pics, a.module.startswith("sets/"), call=lambda q, f: brain.ask(f"(made as {sha})\n{q}", f)), ensure_ascii=False)[:900])
         except brain.Waiting as w:
             return waiting(w, "the same command")
         dump(rec, {"entry": entry, "sha": sha, "verdict": res["verdict"]})
@@ -750,8 +919,19 @@ def c_package(a) -> int:
     must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], *opt)
     if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
         return 1
-    o = OUT / ep.name
-    for f, n in ((ep / "out" / "final.mp4", "final.mp4"), (ep / "out" / "thumb.png", "thumbnail.png"), (ep / "UPLOAD.md", "UPLOAD.md")):
+    from desk import marks
+
+    o, film = OUT / ep.name, ep / "out" / "final.mp4"
+    if a.channel:
+        q = str((load(ep / "meta.json") or {}).get("comment_hook") or "").strip()
+        if not q:
+            stop('the end card asks the viewers something: write "comment_hook" (one short question about the story) into meta.json')
+        film = ep / "out" / "final_channel.mp4"
+        marks.apply(ep / "out" / "final.mp4", film, a.channel, q)
+        shutil.copyfile(ep / "out" / "final.mp4", o / "final_without_channel.mp4")
+    if bad := marks.measure(film):
+        stop("the finished file is not right: " + "; ".join(bad))
+    for f, n in ((film, "final.mp4"), (ep / "out" / "thumb.png", "thumbnail.png"), (ep / "UPLOAD.md", "UPLOAD.md")):
         shutil.copyfile(f, o / n)
     print(f"READY: {o}\nfinal.mp4, thumbnail.png and UPLOAD.md (title, description, hashtags, pinned comment). Uploading is the buyer's.")
     return 0
@@ -766,7 +946,7 @@ def c_next(a) -> int:
     todo = [
         (judged("script"), f"SCRIPT. {py} brief {s} script, read it, write org/ws/episodes/{s}/design.md and lines.json, then {py} judge {s} script"),
         (approved(ep, "script"), f"SHOW THE BUYER THE SCRIPT (only the lines, numbered, and the sources). Wait. On their yes: {py} approve {s} script \"<their words>\""),
-        ((ep / "audio" / "vo.wav").exists() and (load(ep / "audio" / "transcript_check.json", {}) or {}).get("similarity", 0) >= .99,
+        (voiced(ep),
          f"VOICE. {py} voice {s} (it is not done before every line was heard as the script says it: guide/voice.md)"),
         (judged("camera"), f"CAMERA PLAN. {py} brief {s} camera, write org/ws/episodes/{s}/camera.json, then {py} judge {s} camera"),
         ((ep / "main.js").exists() and (ep / "refs").exists(), f"LOOK, part 1. {py} look {s}" + ("" if WHO == "free" else " --anchor look_frames/<the light you want> (python studio.py styles)")),
@@ -806,9 +986,11 @@ def main() -> int:
         niche={"default": "trick", "choices": ["heist", "scam", "loophole", "business", "invention", "trick"]})
     add("next", c_next, "video")
     add("brief", c_brief, "video", ("step", {"choices": STEPS}))
-    add("judge", c_judge, "video", ("step", {"choices": STEPS}))
+    add("judge", c_judge, "video", ("step", {"choices": STEPS}), anyway={"action": "store_true"})
     add("approve", c_approve, "video", ("step", {"choices": APPROVED}), "words")
-    add("voice", c_voice, "video", ("voice", one), ok={"default": None})
+    add("source", c_source, "video", "url", file={"default": None})
+    add("swap", c_swap, "video", "slot", people={"type": int, "default": 0})
+    add("voice", c_voice, "video", ("voice", one), ok={"default": None}, said={"default": None}, second={"action": "store_true"})
     add("look", c_look, "video", anchor={"default": None}, plan={"action": "store_true"})
     add("stills", c_stills, "video", "times")
     add("precheck", c_precheck, "video")
@@ -816,8 +998,10 @@ def main() -> int:
     add("repairs", c_repairs, "video")
     add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
         region={"default": "India" if LANG == "hi" else "any"}, what={"default": ""}, facts={"default": ""}, keywords={"default": ""}, scale={"type": float, "default": 1.0}, quality={"action": "store_true"})
-    add("package", c_package, "video")
+    add("package", c_package, "video", channel={"default": ""})
     a = ap.parse_args()
+    if a.fn in (c_look, c_stills, c_precheck, c_draw, c_repairs, c_thing, c_package) or (a.fn is c_judge and a.step not in ("script", "camera")):
+        pencil()
     return a.fn(a)
 
 

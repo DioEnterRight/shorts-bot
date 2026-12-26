@@ -119,7 +119,14 @@ def test_preempted_chunk_retried_then_succeeds(tmp_path):
 def test_preempted_too_often_moves_to_next_host(tmp_path):
     led = rh.Ledger(tmp_path / "l.json")
 
+    import threading
+
+    both, met = threading.Barrier(2, timeout=60), set()
+
     def always(job, ch, h):
+        if ch not in met:      # on a busy PC the first chunk could give up before the second had begun: that one is then rightly not charged
+            met.add(ch)
+            both.wait()
         raise rh.Preempted("gone")
     hs = hosts(modal={"spf": {"a": 6.0}})
     _, name = rh.render_video({"id": "v", "frames": 1800, "out": "o"},

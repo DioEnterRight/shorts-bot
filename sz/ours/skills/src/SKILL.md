@@ -28,7 +28,7 @@ write whole files, do not explain them.
 
 ## 2. Ask (every video)
 Ask these four, one at a time, with your suggestion:
-1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you have really read (open the page; if you cannot, ask the buyer to paste its text, or take another source; if only search excerpts are left, use what two of them say alike and tell the buyer that the pages were not opened). If the sources say something else than the buyer's idea, tell the buyer and use what is true. A story of their own is fine too and is told as made up.
+1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you really read (step 3). A story of their own is fine too and is told as made up.
 2. **Language.** This skill makes {{LANG}} videos only. Another language needs its own skill: say so.
 3. **Voice.** `python studio.py voices --samples` makes an mp3 of each free voice; let them listen. Their own recorded voice: guide/voice.md.
 4. **Style.** `python studio.py styles`: offer the two or three story styles and moods that fit, or "surprise me".
@@ -36,10 +36,12 @@ Ask these four, one at a time, with your suggestion:
 Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... --mood ...` (video = a short name like lost-watch).
 
 ## 3. Script
+0. A true story only: `python studio.py source <video> <address>` for two pages; it keeps their text, read it, every fact comes from there. A page that cannot be fetched: take another one, or the buyer pastes its
+   text into a file (`--file`). The pages say something else than the buyer's idea? Tell the buyer and use what is true.
 1. `python studio.py brief <video> script`, read the file it names. The form of the files: guide/script.md.
 2. Write `design.md` and `lines.json` into `org/ws/episodes/<video>/`.
 3. `python studio.py judge <video> script`. It first counts and measures, then asks for a fresh judge (see "The judge" below). Repair what is named.
-4. Show the buyer the numbered lines and the sources. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
+4. Show the buyer the numbered lines and the sources. A wish of theirs: change those lines, judge again, show again. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
 5. `python studio.py voice <video>`, let them listen, and go on. A line named by the listener: the buyer listens to it (guide/voice.md). Otherwise nothing to approve here; another voice is `python studio.py voice <video> <the other voice>`.
 
 ## 4. Camera plan
@@ -65,13 +67,15 @@ Then guide/package.md and `python studio.py package <video>`. Everything lies in
 ## The judge
 A command that needs a judge stops and prints one sentence and a file. 
 <!-- only:claude -->
-Start a new helper agent (general purpose, fresh context) and tell it only that sentence: nothing about the video, nothing of your opinion. When its answer file is there, run the same command again.
+Start a new helper agent (general purpose, fresh context) and tell it only that sentence: nothing about the video, nothing of your opinion. A film is read in parts: then the command prints several files,
+one new helper for each, several at the same time. When every answer file is there, run the same command again.
 <!-- /only -->
 <!-- only:free -->
 Start a new helper, or a new chat, and give it only that sentence. A film is read in parts: then it prints several files, one new helper for each, several at the same time. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
-Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named lines new and simpler, and ask again.
 No helper and no second chat? Then ask the buyer to open one. Never answer it yourself.
 <!-- /only -->
+
+Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named part new and simpler, and ask again.
 
 ## Where things are
 | | |
