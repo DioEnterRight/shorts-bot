@@ -11,14 +11,14 @@ import { slab, roll, ring, worn, gear, spiral, rect } from './clock_works.js';
 
 const G = M.G, PI = Math.PI, RAD = PI / 180;
 export const DIM = { R: .68, DIAL: .60, D: .24, CY: 1.70 };
-const { R, CY } = DIM, ZB = -.12, ZF = .12, ZD = .062;   // the back and front faces of the drum, the dial
+const { R, CY } = DIM, PX = .735, ZB = -.12, ZF = .12, ZD = .062;   // the back and front faces of the drum, the dial
 const BOX = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), CYL = (r, h, x, y, z, s = 24, r2 = r) => new THREE.CylinderGeometry(r2, r, h, s).translate(x, y, z);
 const WIN = [-.085, 0, .085], WY = -.245, DR = .058;   // the three lot windows, their height under the hand's middle, the drums' radius
 const INK = '#14120f', RED = '#8f1d14';
 
 export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 147 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'auction clock'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#e6dfcb' }),
+  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
     copper = S.copper, glass = S.glass, rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = S.galvanized, red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
   const add = (n, mat, geos, par = inner) => { const g = G.merge(geos.map(x => { x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const part = (n, x, y, z, par = inner) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); return g; };
@@ -26,11 +26,11 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
 
   // ── the stand: two oak posts on long feet, braced, two rails between them, felt under the feet ──
   { const g = [], legs = [], pads = [];
-    for (const s of [-1, 1]) { const x = s * .60; g.push(BOX(.09, CY - .08, .08, x, (CY - .08) / 2 + .05, -.02)); legs.push(slab([[-.34, 0], [.34, 0], [.31, .05], [.08, .085], [-.08, .085], [-.31, .05]], -.052, .052, [], .008).rotateY(PI / 2).translate(x, .012, -.02));
+    for (const s of [-1, 1]) { const x = s * PX; g.push(BOX(.09, CY - .08, .08, x, (CY - .08) / 2 + .05, -.02)); legs.push(slab([[-.34, 0], [.34, 0], [.31, .05], [.08, .085], [-.08, .085], [-.31, .05]], -.052, .052, [], .008).rotateY(PI / 2).translate(x, .012, -.02));
       for (const z of [-.30, .26]) pads.push(BOX(.10, .012, .07, x, .006, z)); for (const e of [-1, 1]) legs.push(slab(rect(-.018, .018, 0, .36), -.022, .022, [], .004).rotateX(e * -36 * RAD).translate(x, .08, -.02 + e * .235)); }
-    for (const y of [.34, .98]) g.push(BOX(1.12, .07, .04, 0, y, -.02));
+    for (const y of [.34, .98]) g.push(BOX(2 * PX - .08, .07, .04, 0, y, -.02));
     add('stand posts', oak, [...g, ...legs]); add('felt pads', felt, pads);
-    add('hanging bolts', iron, [-1, 1].flatMap(s => [.02, .30].flatMap(dy => [roll(.012, .02, s * .60, CY - .42 + dy, .03, 10), roll(.02, .004, s * .60, CY - .42 + dy, .022, 20)]))); }
+    add('hanging bolts', iron, [-1, 1].flatMap(s => [[.022, .085, s * (PX - .045)], [.045, .014, s * (PX + .052)]].map(([r, l, x]) => new THREE.CylinderGeometry(r, r, l, 24).rotateZ(PI / 2).translate(x, CY, -.02)))); }
 
   // ── the drum: a turned oak wall of two skins, the back board with its square hatch hole, the front moulding ──
   const body = part('drum', 0, CY, 0);
@@ -42,7 +42,7 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
   // ── the dial: enamelled sheet with three real windows and the hand's hole; a hundred cents, the price falls against the clock's way ──
   const hole = (x, y, w, h) => new THREE.Path([new THREE.Vector2(x - w / 2, y - h / 2), new THREE.Vector2(x - w / 2, y + h / 2), new THREE.Vector2(x + w / 2, y + h / 2), new THREE.Vector2(x + w / 2, y - h / 2)]);
   add('dial plate', white, [slab(DIM.DIAL + .012, ZD - .012, ZD - .002, [...WIN.map(x => hole(x, WY, .068, .088)), new THREE.Path().absarc(0, 0, .022, 0, PI * 2, true)], .001, 128)], body);
-  const face = painted(2048, 2048, (c, w, h, Rn) => { const k = w / 2 / DIM.DIAL; c.fillStyle = '#ebe4d0'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 46, a: .12, scratches: 90 }); c.translate(w / 2, w / 2); c.strokeStyle = c.fillStyle = INK;
+  const face = painted(2048, 2048, (c, w, h, Rn) => { const k = w / 2 / DIM.DIAL; c.fillStyle = '#d9d0b8'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 46, a: .12, scratches: 90 }); c.translate(w / 2, w / 2); c.strokeStyle = c.fillStyle = INK;
     c.lineWidth = 5; for (const r of [.575, .525]) { c.beginPath(); c.arc(0, 0, r * k, 0, 2 * PI); c.stroke(); }
     for (let i = 0; i < 100; i++) { c.save(); c.rotate(i * PI / 50); const big = i % 5 === 0; c.fillStyle = INK; c.fillRect(big ? -6 : -2.5, -.575 * k, big ? 12 : 5, (big ? .075 : .050) * k); c.restore(); }
     c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -53,11 +53,11 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
   { const sh = new THREE.Shape().absarc(0, 0, DIM.DIAL, 0, PI * 2, false); sh.holes.push(...WIN.map(x => hole(x, WY, .068, .088)), new THREE.Path().absarc(0, 0, .022, 0, PI * 2, true));
     const g = new THREE.ShapeGeometry(sh, 160), p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / (2 * DIM.DIAL) + .5, p.getY(i) / (2 * DIM.DIAL) + .5);
     paint('dial', g.translate(0, 0, ZD - .0014), face, body); }
-  add('dial back', tin, [slab(DIM.DIAL + .004, ZD - .0135, ZD - .012, [...WIN.map(x => hole(x, WY, .068, .088)), new THREE.Path().absarc(0, 0, .022, 0, PI * 2, true)], 0, 128)], body);
+  add('dial back', own(S.cast_iron, { color: '#55584f' }), [slab(DIM.DIAL + .004, ZD - .0135, ZD - .012, [...WIN.map(x => hole(x, WY, .068, .088)), new THREE.Path().absarc(0, 0, .022, 0, PI * 2, true)], 0, 128)], body);
   add('dial bezel ring', brass, [ring([[DIM.DIAL - .004, ZD - .002], [DIM.DIAL + .022, ZD - .002], [DIM.DIAL + .018, ZD + .006], [DIM.DIAL + .008, ZD + .008], [DIM.DIAL - .004, ZD + .002], [DIM.DIAL - .004, ZD - .002]], 144)], body);
 
   // ── the lot number drums behind their windows ──
-  const digits = painted(1280, 128, (c, w, h, Rn) => { c.fillStyle = '#e9e1c9'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 20, a: .1, scratches: 30 }); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 92px Georgia, serif'; for (let k = 0; k < 10; k++) { c.save(); c.translate((k + .5) * 128, h / 2); c.rotate(PI / 2); c.fillText(String(k), 0, 4); c.restore(); } });
+  const digits = painted(1280, 128, (c, w, h, Rn) => { c.fillStyle = '#e9e1c9'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 20, a: .1, scratches: 30 }); c.fillStyle = INK; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 92px Georgia, serif'; for (let k = 0; k < 10; k++) { c.save(); c.translate((k + .5) * 128, h / 2); c.rotate(PI / 2); c.scale(.55, 1); c.fillText(String(k), 0, 4); c.restore(); } });
   const drums = WIN.map((x, i) => { const g = part(`lot wheel ${i + 1}`, x, WY, ZD - .020 - DR, body); paint('', new THREE.CylinderGeometry(DR, DR, .072, 64, 1, true).rotateZ(PI / 2), digits, g, { side: THREE.DoubleSide });
     add('', brass, [-1, 1].flatMap(s => [new THREE.CylinderGeometry(DR + .003, DR + .003, .003, 48).rotateZ(PI / 2).translate(s * .0375, 0, 0)]), g); add('', steel, [new THREE.CylinderGeometry(.004, .004, .082, 10).rotateZ(PI / 2)], g); return g; });
   add('drum bracket', tin, [-1.5, -.5, .5, 1.5].map(i => BOX(.004, .03, .09, i * .085, WY, ZD - .020 - DR - .035)).concat(BOX(.28, .03, .004, 0, WY, ZD - .020 - DR - .080)), body);
@@ -99,10 +99,10 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
     run('button wire', '#2a2320', [[.135, -.38, -.070], [.26, -.42, -.085], [.38, -.42, -.07], [.45, -.385, -.09], [.46, -.38, -.13]]); }
 
   // ── the buyer's button: a bakelite pear on a cloth cord from a gland in the back, hung on a brass hook on the post ──
-  const BP = [.69, 1.07, .0];
-  add('button cord', rubber, [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.46, CY - .38, -.128], [.58, CY - .50, -.18], [.70, 1.00, -.12], [.73, .90, -.02], [.71, 1.00, 0], [BP[0], BP[1] - .055, 0]].map(p => new THREE.Vector3(...p)), false, 'centripetal'), 90, .0055, 8), roll(.016, .02, .46, CY - .38, -.126, 16)]);
-  add('button body', bake, [new THREE.LatheGeometry([[0, -.062], [.010, -.060], [.013, -.045], [.030, -.020], [.032, .004], [.026, .022], [.017, .028], [0, .029]].map(p => new THREE.Vector2(...p)), 40).translate(...BP)]);
-  add('button hook', brass, [new THREE.TorusGeometry(.0165, .0035, 8, 28, PI * 1.6).rotateX(PI / 2).rotateY(PI * .8).translate(BP[0], BP[1] - .049, 0), BOX(.032, .007, .012, .660, BP[1] - .049, 0), BOX(.006, .05, .03, .648, BP[1] - .049, 0)]);
+  const BP = [.825, 1.07, .0];
+  add('button cord', rubber, [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.46, CY - .38, -.128], [.64, CY - .52, -.19], [.83, 1.06, -.14], [.865, .93, -.03], [.845, 1.00, 0], [BP[0], BP[1] - .055, 0]].map(p => new THREE.Vector3(...p)), false, 'centripetal'), 90, .0055, 8), roll(.016, .02, .46, CY - .38, -.126, 16)]);
+  add('button body', bake, [new THREE.LatheGeometry(new THREE.SplineCurve([[.0006, -.062], [.010, -.060], [.013, -.045], [.028, -.022], [.032, .000], [.027, .020], [.017, .028], [.0006, .029]].map(p => new THREE.Vector2(...p))).getPoints(48), 56).translate(...BP)]);
+  add('button hook', brass, [new THREE.TorusGeometry(.0165, .0035, 8, 28, PI * 1.6).rotateX(PI / 2).rotateY(PI * .8).translate(BP[0], BP[1] - .049, 0), BOX(.032, .007, .012, .795, BP[1] - .049, 0), BOX(.006, .05, .03, .783, BP[1] - .049, 0)]);
   const button = part('buyer button', BP[0], BP[1] + .029, BP[2]); add('', red, [CYL(.011, .018, 0, .008, 0, 24), new THREE.SphereGeometry(.011, 24, 8, 0, PI * 2, 0, PI / 2).scale(1, .45, 1).translate(0, .017, 0)], button); add('button collar', brass, [CYL(.0155, .006, BP[0], BP[1] + .031, BP[2], 28)]);
 
   // ── the bell on top, struck when the hand is stopped ──
