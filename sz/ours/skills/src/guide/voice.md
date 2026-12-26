@@ -8,7 +8,7 @@ Microsoft's terms first. The offline voices (Kokoro, Apache 2.0, free for paid w
 
 The studio trims, levels and times the voice, then listens to it and compares every word with the script.
 <!-- only:hi -->
-Hindi is compared by sound, because the listener spells the same word in many ways. A line it could not match is named: the buyer listens to it. Right: `python studio.py voice <video> --ok l4,l9`.
+Hindi is compared by sound, because the listener spells the same word in many ways. A line it could not match is named: the buyer listens to it (or a better listener does: `python -m desk.hear org/ws/episodes/<video> --model large-v3`, 3 GB once). Right: `python studio.py voice <video> --ok l4,l9`.
 Wrong: write that word another way, or record that line again.
 <!-- /only -->
 <!-- only:en -->
