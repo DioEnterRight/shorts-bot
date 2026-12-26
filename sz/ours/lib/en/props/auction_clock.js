@@ -18,7 +18,7 @@ const INK = '#14120f', RED = '#8f1d14';
 
 export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 147 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'auction clock'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: .95, color: '#86734f', normalMap: null }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
+  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: 1, color: '#6f5d3b', normalMap: null, roughnessMap: null, envMapIntensity: .45 }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
     copper = S.copper, glass = S.glass, rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = own(S.steel, { color: '#6f6d68' }), red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
   const add = (n, mat, geos, par = inner) => { const g = G.merge(geos.map(x => { x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const part = (n, x, y, z, par = inner) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); return g; };
