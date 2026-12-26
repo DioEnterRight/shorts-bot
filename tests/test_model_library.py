@@ -302,7 +302,7 @@ def test_every_camera_of_a_grip_is_an_answer_of_its_own(monkeypatch):
 
 def test_the_writer_sees_the_models_that_exist():
     text = director.step_brief("script", "en", True)
-    assert "locomotive | steam | 1870-1905 | US | loco" in text and "boxcar | none | 1875-1915 | US | car" in text and "MODELS THAT EXIST" not in director.step_brief("look", "en", True)
+    assert "locomotive|steam|1870-1905|US|loco" in text and "boxcar|none|1875-1915|US|car" in text and "MODELS THAT EXIST" not in director.step_brief("look", "en", True)
     need = {"what": "a green engine", "kind": "locomotive", "traction": "steam", "year": 1896, "region": "US", "module": "loco"}
     assert director.model_check([need], [], years=[1896]) == []                                     # the library's own words pass before a film exists
     assert "model:in-library" not in director.MODEL_REJECT                                          # a name that is only missing goes back to the writer

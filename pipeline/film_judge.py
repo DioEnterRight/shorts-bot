@@ -39,14 +39,15 @@ KINDS = {
     "floating": "a thing or a foot hangs in the air, stands in nothing, slides on the ground, or has no contact with what carries it",
     "flicker": "something pops in or out, blinks, jumps or changes shape, size, colour or place without a reason",
     "light": "light or shadow that is wrong for the place or changes without a reason, a face too dark to read, burnt-out white",
-    "caption": "a caption that cannot be read, is cut off, hides a face or hides the one thing the line is about while it happens, or shows other words than the line",
+    "caption": "a caption that cannot be read, is cut off, hides a face or hides the one thing the line is about while it happens (one of several labels or things of the same kind is fine), or shows other words than the line",
     "sound": "a sound with no cause in the picture at that time, or a visible hit, step or fall whose sound comes clearly at another time",
     "story": "the picture contradicts the spoken line, the thing the line is about never happens or is never seen, or a thing, dress, hand or place differs from the shot before without a reason",
     "unfinished": "a bare, blocky or placeholder thing, a missing texture, an empty hole in the set, a visible edge of the world",
 }
 STYLE = """What is NORMAL here and no fault: drawn dolls with big heads, dark outlines, thin black line arms and legs, small simple hands, no nose; motion blur while something moves fast; a hard cut from one
 picture to the next; captions that change word by word at one fixed height; now and then a look into the camera; a blink or a quick change of the face; somebody or something
-in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a person leaving or entering at the edge while another one carries the line."""
+in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a tag, print or
+mark that the story put on somebody; a mouth that moves a little while the narrator speaks; a person leaving or entering at the edge while another one carries the line."""
 ROUGH = " This is the ROUGH: small picture, simple light, no motion blur. Do not name coarse pixels, missing blur or unpolished light; name everything else."
 ASK = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. You read only {span} of the {stage} now; others read the rest. This part is read once: what you do not
 name now stays in the film, so name every fault, small and short ones too, also one that is there for a single frame.{rough}
@@ -66,8 +67,8 @@ No fault at all = an empty list."""
 SECOND = """
 Another judge reads the same seconds in general. You are the second one and go through EVERY picture with this list, one point after the other:
 1 gesture and word: does the body do what is said just then (quiet = a finger at the lips, cutting = something is cut)? A thing that the line names must be seen, with its print or label.
-2 who speaks: can a viewer tell at once whose words these are?
-3 shadows: everybody and everything that stands in the same light throws one, in the same direction, and no shadow lies there without its owner.
+2 who speaks: only for words in quotation marks (the rest is the narrator, whom nobody sees): is that person in the picture, and does nobody else move the mouth?
+3 shadows: if people or things in this very light throw one, the others do too, in the same direction; no shadow lies there without its owner. (A place where no person throws a shadow is a choice of style.)
 4 head and hair: compare head, hair, hat and face of each person from frame to frame: do they jump, flip, change shape or side for one or two frames?
 5 edges of the world: where floor, paving, wall, sky or a table ends: clean and meant, or a step, a bare plate, a seam, a mirrored copy?
 6 hands: count the fingers of each hand that holds or shows something; are both hands of one person alike?
@@ -81,6 +82,12 @@ the first and the very last one, which stay in the eye); does the end follow fro
 {story}
 Reply with ONLY JSON in this form, and only real faults that a viewer would notice:
 {{"faults": [{{"from": <second>, "to": <second>, "kind": "story|light|cut-off|flicker|unfinished|other", "who": "<person or thing>", "where": "<place in the picture>", "what": "<up to 25 words>", "fix": "<up to 20 words>"}}], "ideas": ["<up to 15 words>"]}}"""
+ASK_EDGES = """You check ONE thing in a short animated film, nothing else: the four edges of the picture. {n} pictures in order, the time in seconds stands on each.
+{style}
+{story}
+Go through every picture. Whose head or hair, face or acting hand is cut by an edge? Name it when it is somebody the line is about, who speaks, or who acts, and it lasts half a second or longer, or when it is
+the first or the very last picture. A person who walks in or out, somebody in the background and the feet are fine.
+Reply with ONLY JSON: {{"pictures": [{{"t": <second>, "cut": "<who and what, or nothing>"}} for EVERY picture], "faults": [{{"from": <second>, "to": <second>, "kind": "cut-off", "who": "<person>", "where": "<edge>", "what": "<up to 25 words>", "fix": "<up to 20 words>"}}]}}"""
 ASK_CHECK = """Someone named faults in a short animated film. Look at each one again, on its own picture: the frames round the moment, the time in seconds stands on each, the last picture in the row is the largest view.
 {style}
 Per fault say
@@ -315,7 +322,7 @@ def heard(lang: str, files: list[Path]) -> list[str] | None:
     job.write_text(json.dumps({"lang": lang, "files": [str(f) for f in files]}), encoding="utf-8")
     try:      # the listener needs 1 GB of memory: on a full PC it would crawl for half an hour and slow everybody down
         r = subprocess.run([py, str(Path(__file__).resolve().parents[1] / "sz" / "ours" / "tools" / "heard.py"), str(job)], capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
-                           timeout=240)
+                           timeout=480)
     except subprocess.TimeoutExpired:
         print("film judge: the listener took too long on this busy PC, the measure alone speaks")
         return None
@@ -388,6 +395,28 @@ def clean(f: dict, dur: float) -> dict | None:
         return None
 
 
+def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
+    """What the second look could not settle is looked at once more, alone and with twice as many pictures. Still not to be seen for sure = doubted: it is listed, it does not hold the film."""
+    def one(f):
+        ser = at(film, moments(f, 12), 460)
+        if not ser:
+            return
+        p = sheet(ser, 6, tmp / f"{f['id']}.jpg")
+        try:
+            v = asker(ASK_CHECK.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}"), [p]).get(f["id"]) or {}
+        except Exception as e:  # noqa: BLE001 - no answer: it stays open
+            print(f"film judge: no third look ({str(e)[:120]})")
+            return
+        f["third_look"] = str(v.get("says", "none")).lower()
+        f["seen"] = str(v.get("what", "")) or f["seen"]
+        if f["third_look"] == "no":
+            f["second_look"] = "no"
+        elif f["third_look"] == "unsure":
+            f["status"] = "small"
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        list(ex.map(one, faults))
+
+
 def heavy(f: dict) -> bool:
     """A wrong head, hand or body, something see-through or cut off for a tenth of a second or longer is never small, whoever says that motion hides it."""
     return f["kind"] in ("see-through", "clipping", "hands", "body", "cut-off") and f["to"] - f["from"] >= .1 - 1e-6
@@ -433,7 +462,7 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
             f["second_look"] = str(v.get("says", "none")).lower()
             f["seen"] = str(v.get("what", ""))
             f["noticed"] = str(v.get("noticed", "")).lower()
-            f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) else "open"
+            f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) or f["kind"] == "sound" else "open"      # nobody hears a picture: a sound named by eye is a hint
     groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
     with cf.ThreadPoolExecutor(LANES) as ex:
         list(ex.map(one, groups))
@@ -468,6 +497,9 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
     if only is None:
         few = [(t, small(pics[x], 280)) for t, x in n30(0, dur, max(1, round(RATE * dur / 53)))] + [(round(dur, 2), small(pics[-1], 280))]
         jobs.append((ASK_FILM.format(stage=stage, rough=rough, style=STYLE, story=story_of(ep)), [sheet(few[i: i + 27], 9, tmp / f"whole{i // 27 + 1}.jpg") for i in range(0, len(few), 27)]))
+
+        per = [(t, small(pics[x], 280)) for t, x in n30(0, dur, RATE * 3 // 4)] + [(round(dur, 2), small(pics[-1], 280))]
+        jobs.append((ASK_EDGES.format(n=len(per), style=STYLE, story=story_of(ep)), [sheet(per[i: i + 24], 8, tmp / f"edges{i // 24 + 1}.jpg") for i in range(0, len(per), 24)]))
 
     def one(job):
         for turn in (0, 1):
@@ -572,9 +604,11 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
         for i, f in enumerate(new, top + 1):
             f.update(id=f"F{i}", found=stage, status="open")
         look_again(pics, new, tmp, asker)
+        look_closer(pics, [f for f in new if f["second_look"] == "unsure" and f["status"] == "open"], tmp, asker)
         have = [f for f in loud if not film.is_dir() and not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
         for i, f in enumerate(have, top + len(new) + 1):
-            f.update(id=f"F{i}", found=stage, status="open", second_look="real", noticed="careful", seen="measured in the stems")
+            sure = "alone one hears" in f["what"]      # only measured, nobody listened: a hint, no block
+            f.update(id=f"F{i}", found=stage, status="open" if sure else "small", second_look="real" if sure else "unsure", noticed="careful", seen="heard in the mix" if sure else "measured in the stems")
             sheet(at(pics, moments(f, 6), 620), 3, tmp / f"F{i}.jpg")
         new += have
         dropped = [f for f in new if f["second_look"] == "no"]
