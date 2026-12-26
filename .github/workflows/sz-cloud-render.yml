@@ -45,7 +45,8 @@ jobs:
           npm ci --no-audit --no-fund
           mkdir -p tools
           cp -R ../pack/plugin/skills/sz-setup/scripts/test-render tools/
-          node ../pack/plugin/skills/sz-setup/scripts/install-engine.mjs --font
+          node ../pack/plugin/skills/sz-setup/scripts/install-engine.mjs
+          bash ../ours/ci/caption_font.sh
           node tools/new-episode.mjs town-square --example town-square
       - name: 30 frames on a Modal T4 through render_hosts and the credit guard
         env:
