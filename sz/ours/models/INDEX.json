@@ -9448,7 +9448,7 @@
    "target_m": [
     0.025,
     0.05,
-    0.011
+    0.0117
    ],
    "source": "built by sz/ours/blender/domino.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -9533,8 +9533,8 @@
    ],
    "target_m": [
     0.72,
-    0.155,
-    0.11
+    0.146,
+    0.112
    ],
    "source": "built by sz/ours/blender/wall_hooks.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -9575,9 +9575,9 @@
     "made/stone_disc"
    ],
    "target_m": [
-    1.85,
+    1.79,
     1.8,
-    2.52
+    2.48
    ],
    "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -9619,7 +9619,7 @@
    ],
    "target_m": [
     0.116,
-    0.0113,
+    0.0122,
     0.099
    ],
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
@@ -9661,9 +9661,9 @@
     "made/thumb_ruler"
    ],
    "target_m": [
-    0.306,
-    0.0147,
-    0.0445
+    0.3068,
+    0.0141,
+    0.0427
    ],
    "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",

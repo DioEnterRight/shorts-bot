@@ -5439,6 +5439,24 @@
       "video_id": "20261226-085410-hi-selling-free-pea-pods-to-dai",
       "status": "produced",
       "created": "2026-12-26T11:30+05:30"
+    },
+    {
+      "canonical_en": "Why do stores want you to pay with a tap or a card, and why do you notice the 'pain of paying' less?",
+      "question": "Why does paying with a tap feel like free money?",
+      "hook": "Handing over cash hurts. Tapping a card barely stings.",
+      "angle": "Pain of paying (Prelec and Loewenstein 1998), shown as a diner counting out cash coin by coin versus tapping once, where the wallet feels full either way. This is a different mechanism from the already-made card bidding video.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-125510-en-pain-of-paying-tap-versus-ca",
+      "status": "produced",
+      "created": "2026-12-26T15:01+05:30"
     }
   ],
   "backlog": [
