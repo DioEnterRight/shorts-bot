@@ -9,7 +9,8 @@
 A film is drawn by ONE kind of machine: chunks of the graphics card and of the render account are never mixed (their skies and metal differ a little). After a repair only the chunks
 that changed are ordered again (chunk_keep.py). What a machine did not finish is "missing" in the result: order again, only that is drawn.
 
-  python -m pipeline.render_account order|fetch|status <episode> [--stage rough|mid|final]
+  python -m pipeline.render_account order|fetch|status|drop <episode> [--stage rough|mid|final]
+      Orders of several films wait in line: one film at a time, the oldest first. drop takes an order back (a film that cannot be drawn would hold up the others: `status` shows the line).
       final (the usual)   after Gate B, in final quality: chunks for render_chunks.sh
       rough, mid          the whole film once, small or full size without motion blur, no gate; fetch joins it to out/rough.mp4 or out/mid.mp4, which the film judge reads
 This file also runs alone on the render account (plan, join), so it needs nothing but Python there.
@@ -296,9 +297,26 @@ def fetch(ep: Path, take=get, tell=gh, stage: str = "final") -> dict:
     return res
 
 
+def drop(ep: Path, tell=gh, stage: str = "final") -> str:
+    """Our own order out of the line. What was drawn already stays."""
+    p = place(ep, stage) / "order.json"
+    if not p.exists():
+        raise Stopped("this film was never ordered")
+    o = json.loads(p.read_text(encoding="utf-8"))
+    tell("release", "delete", f"film-order-{o['id']}", "--repo", HOME, "--yes", "--cleanup-tag")
+    p.unlink()
+    return o["id"]
+
+
+def line(tell=gh) -> list[str]:
+    """The orders that wait or are being drawn, the oldest (the next one) first."""
+    rows = json.loads(tell("release", "list", "--repo", HOME, "--limit", "100", "--json", "tagName,createdAt"))
+    return [r["tagName"].removeprefix("film-order-") for r in sorted(rows, key=lambda r: r["createdAt"]) if r["tagName"].startswith("film-order-")]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=("order", "fetch", "status", "plan", "join", "check"))
+    ap.add_argument("cmd", choices=("order", "fetch", "status", "drop", "plan", "join", "check"))
     ap.add_argument("at", help="the episode (order, fetch, status); the unpacked order (plan, join, check)")
     ap.add_argument("--stage", choices=tuple(STAGE_Q), default="final")
     a = ap.parse_args(argv)
@@ -310,6 +328,8 @@ def main(argv=None) -> int:
         elif a.cmd == "fetch":
             r = fetch(at, stage=a.stage)
             print(f"{len(r['done'])} chunks are here" + (f", missing: {r['missing']}: order again" if r["missing"] else ": join them with render_chunks.sh" if a.stage == "final" else f": the film is out/{a.stage}.mp4"))
+        elif a.cmd == "drop":
+            print(f"taken back: {drop(at, stage=a.stage)}")
         elif a.cmd == "status":
             o = json.loads((place(at, a.stage) / "order.json").read_text(encoding="utf-8"))
             try:
@@ -317,7 +337,7 @@ def main(argv=None) -> int:
                     get("result.json", f"film-{o['id']}", Path(td) / "r.json")
                 print(f"{o['id']}: finished, fetch it")
             except urllib.error.HTTPError:
-                print(f"{o['id']}: not finished yet")
+                print(f"{o['id']}: not finished yet. In line: {', '.join(line()) or 'nothing'}")
         else:
             o = json.loads((at / "order.json").read_text(encoding="utf-8"))
             if a.cmd == "check":     # the machine draws the film that was ordered, or nothing

@@ -204,3 +204,13 @@ def test_a_rough_goes_there_whole_and_comes_back_as_one_film(ep, tmp_path):
     assert ra.shape(ep / "out" / "rough.mp4") == (1080, 1920, o["frames"]) and said[-1][:2] == ("release", "delete")
     with pytest.raises(ra.Stopped, match="drawn already"):
         ra.order(ep, tell=lambda *a: None, stage="rough")
+
+
+def test_orders_wait_in_line_and_can_be_taken_back(ep):
+    said = []
+    o = ra.order(ep, tell=lambda *a: said.append(a), stage="mid")
+    rows = [{"tagName": f"film-order-{o['id']}", "createdAt": "2026-12-26T11:00:00Z"}, {"tagName": "vid-1", "createdAt": "2026-12-26T09:00:00Z"}, {"tagName": "film-order-a", "createdAt": "2026-12-26T10:00:00Z"}]
+    assert ra.line(lambda *a: json.dumps(rows)) == ["a", o["id"]]
+    assert ra.drop(ep, lambda *a: said.append(a), "mid") == o["id"] and said[-1][:3] == ("release", "delete", f"film-order-{o['id']}")
+    with pytest.raises(ra.Stopped):
+        ra.drop(ep, lambda *a: None, "mid")
