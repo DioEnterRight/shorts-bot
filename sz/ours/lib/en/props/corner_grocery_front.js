@@ -92,16 +92,6 @@ function awning(K, P) {
   K.open({ name: 'awning arms', kind: 'turn', at: 'end', motion: 'swing', limits: { deg: [0, 72] }, min: 60, axis: [1, 0, 0], linked: ['awning cloth', 'awning valance'], seal: ['awning cloth', 'awning valance'] });
 }
 
-// broad curled leaves round one plant's heart: [x, y, z], how many, how long
-function leaves(at, n, len, seed) {
-  const R = rng(seed), P = [], N = [], C0 = [], I = [], A = new THREE.Vector3(), B = new THREE.Vector3(), NN = new THREE.Vector3();
-  for (let i = 0; i < n; i++) { const a = i * 2.4 + R() * .5, up = .25 + 1.1 * (i / n) + R() * .15, l = len * (.7 + R() * .5) * (1 - .25 * i / n), wd = l * (.26 + R() * .1), base = P.length / 3, t = .55 + .5 * i / n + R() * .25;
-    let r = .01, y = 0, an = up; for (let j = 0; j <= 4; j++) { const v = j / 4, hw = wd * Math.sin(PI * Math.min(1, .12 + .88 * v)) ** .8 * (j === 4 ? 0 : 1), cx = at[0] + Math.cos(a) * r, cz = at[2] + Math.sin(a) * r, cy = at[1] + y; for (const s of [-1, 0, 1]) { const li = Math.abs(s) * hw * .35 + .004 * Math.sin(j * 5 + i); P.push(cx - Math.sin(a) * hw * s, cy + li * Math.cos(an), cz + Math.cos(a) * hw * s); NN.set(-Math.cos(a) * Math.sin(an) + Math.sin(a) * s * .35, Math.cos(an), -Math.sin(a) * Math.sin(an) - Math.cos(a) * s * .35).normalize(); N.push(NN.x, NN.y, NN.z); const q = t * (.65 + .45 * v) * (s ? 1 : 1.25); C0.push(.13 * q + .03 * v, .27 * q, .055 * q); }
-      r += l / 4 * Math.cos(an); y += l / 4 * Math.sin(an); an -= .33 + R() * .12; }
-    for (let j = 0; j < 4; j++) for (const s of [0, 1]) { const q = base + j * 3 + s; I.push(q, q + 1, q + 4, q, q + 4, q + 3); } }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C0, 3)); g.setIndex(I); return g;
-}
-
 export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   const S = K.surfaces, frame = S.paint_wood('#17251f', { wear: .3, gloss: .5 }), green = S.paint_wood('#23493b', { wear: .3, gloss: .5 }), gilt = S.brass.clone(); gilt.color = new THREE.Color('#c79c55');
   const soil = M.matte('#2b2118', 1), P = unpack(MESH, { ...S, frame, green, gilt, timber: S.oak, pine: S.pine_raw, soil, slate: S.enamel_black }, K.group);
@@ -111,8 +101,8 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   for (const s of [-1, 1]) K.put('front wall lining', S.plaster, K.span(s * (XO + .002), s * X, F, C + .01, -.212, -.2, .002));
   K.moves('front door', P.nodes['front door'], swing(92)); K.moves('rear door', P.nodes['rear door'], swing(100));
   const h = DOOR_W / 2, y1 = F + DOOR_H, RB = K.PLAN.REAR;
-  K.open({ name: 'front door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 92] }, axis: [0, 1, 0], outline: [[-h, F, DOOR_Z], [h, F, DOOR_Z], [h, y1, DOOR_Z], [-h, y1, DOOR_Z]], eye: [.15, 1.6, .9], inside: ['linoleum floor', 'gondola', 'gondola goods', 'service counter', 'service counter front', 'tin ceiling', 'wall shelves', 'partition', 'plaster walls', 'stock room door', 'canned goods', 'packets'] });
-  K.open({ name: 'rear door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 100] }, axis: [0, 1, 0], outline: [[RB[0], F, -D + .165], [RB[1], F, -D + .165], [RB[1], RB[3], -D + .165], [RB[0], RB[3], -D + .165]], eye: [1.85, 1.6, -D - 1.3], inside: ['stock room floor', 'stock shelves', 'stock cartons', 'partition', 'stock room ceiling', 'plaster walls', 'barrels', 'stock room door', 'crates', 'hand truck', 'stock room frame'] });
+  K.open({ name: 'front door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 92] }, axis: [0, 1, 0], outline: [[-h, F, DOOR_Z], [h, F, DOOR_Z], [h, y1, DOOR_Z], [-h, y1, DOOR_Z]], eye: [.15, 1.6, .9], inside: ['linoleum floor', 'gondola', 'service counter', 'service counter front', 'tin ceiling', 'wall shelves', 'partition', 'plaster walls', 'stock room door'] });
+  K.open({ name: 'rear door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 100] }, axis: [0, 1, 0], outline: [[RB[0], F, -D + .165], [RB[1], F, -D + .165], [RB[1], RB[3], -D + .165], [RB[0], RB[3], -D + .165]], eye: [1.85, 1.6, -D - 1.3], inside: ['stock room floor', 'stock shelves', 'partition', 'stock room ceiling', 'plaster walls', 'stock room door', 'hand truck', 'stock room frame'] });
 
   // the A-board near the corner, turned a little to the walker; its rear leaf folds against the front one
   const A = new THREE.Group(), leaf = P.nodes['A-board rear leaf']; A.name = 'A-board stand'; A.add(P.nodes['A-board'], leaf); A.position.set(-2.72, .004, 1.02); A.rotation.y = -.42; K.group.add(A);
@@ -122,23 +112,12 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
     const m = new THREE.MeshStandardMaterial({ map: Lt.tex(cv), roughness: .85 }), t = 12 * RAD, H = 1.11 / Math.cos(t), bh = H - .27, d = .057 + bh / 2; for (const s of [1, -1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.507, bh, .002), m), z = .018; b.name = 'A-board lettering'; b.rotation.set(-t, 0, 0); b.position.set(0, 1.12 - d * Math.cos(t) - z * Math.sin(t) * 1, d * Math.sin(t) + z * Math.cos(t)); b.position.y = 1.12 - d * Math.cos(t) + z * Math.sin(t); if (s > 0) A.add(b); else { b.rotation.set(t, PI, 0, 'XYZ'); b.position.z *= -1; b.position.y -= 1.12; leaf.add(b); } b.receiveShadow = true; } drawn['A-board lettering'] = 'chalk on slate'; }
   K.moves('A-board rear leaf', leaf, (g, k) => { g.rotation.x = -k * 19 * RAD; }); K.open({ name: 'A-board rear leaf', kind: 'turn', at: 'end', motion: 'swing', limits: { deg: [0, 19] }, min: 15, axis: [Math.cos(A.rotation.y), 0, -Math.sin(A.rotation.y)] });
 
-  // plant crates beside the step, bushes in the stone troughs
-  { const src = P.nodes['plant crate'], leafM = M.memo('grocery leaves', () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, envMapIntensity: .7 })); src.name = 'plant crates'; src.removeFromParent();
-    [[-1.62, .3, .06], [-1.1, .32, -.05], [1.5, .3, -.04]].forEach(([x, z, ry], i) => { const g = i ? src.clone() : src; g.position.set(x, .002, z); g.rotation.y = ry; const p = []; for (const [a, b] of [[-.13, -.06], [.02, .06], [.14, -.05], [-.05, -.08], [-.15, .07]]) p.push(leaves([a, .225, b], 13, .17, i * 31 + a * 900 + 77)); const m = new THREE.Mesh(G.merge(p), leafM); m.name = 'crate plants'; m.castShadow = m.receiveShadow = true; g.add(m); K.group.add(g); }); }
+  // bushes in the stone troughs
   const FO = await import('../kit/foliage.js'), fo = await FO.build(ctx, { parent: K.group, shrubs: [{ x: -4.26, z: -.55, r: .5, y: .5, seed: 3 }, { x: -4.27, z: -1.4, r: .62, y: .5, seed: 8 }, { x: -4.25, z: -2.3, r: .5, y: .5, seed: 15 }, { x: -4.26, z: -3.0, r: .44, y: .5, seed: 21 }, { x: 3.6, z: .28, r: .22, y: .42, seed: 5 }] }); fo.group.name = 'bushes'; { const m = fo.group.children[0]?.material; if (m) m.color.setRGB(.62, .60, .48); }
 
-  // what stands on the benches behind the glass: tins, packets and jars in rows, a stepped show at the back, crates of fruit
-  const { mat: print, cell } = K.goods(), W = K.put, fruitM = c => M.memo('grocery fruit ' + c, () => new THREE.MeshStandardMaterial({ color: c, roughness: .42, envMapIntensity: .8 })), Q = rng(23);
-  const tin = (x, y, z, i, r = .05, h = .13) => { const a = new THREE.CylinderGeometry(r, r, h - .012, 14, 1, true).rotateY(PI + (Q() - .5) * .7).translate(x, y + h / 2, z); W('window display', print, cell(a, i)); for (const q of [0, 1]) W('window display', S.steel, G.lathe(q ? [[r, h - .008], [r + .0025, h - .002], [r - .004, h], [r - .006, h - .005], [0, h - .005]] : [[r - .004, 0], [r + .0025, .002], [r, .008]], 14).translate(x, y, z)); };
-  const box = (x, y, z, i, w, h) => { const g = K.block(w, h, .07, .003), p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; for (let k = 0; k < p.count; k++) Math.abs(n.getZ(k)) > .5 ? u.setXY(k, p.getX(k) / w * Math.sign(n.getZ(k)) + .5, p.getY(k) / h + .5) : u.setXY(k, .02, .02); W('window display', print, cell(g.rotateY((Q() - .5) * .12).translate(x, y + h / 2, z), i)); };
-  for (const s of [-1, 1]) { const a = s < 0 ? -3.45 : .82, b = s < 0 ? -.82 : 3.45, e = b - .72;
-    W('window steps', S.oak, K.span(a + .02, b - .7, .738, .86, -.7, -.5, .004), K.span(a + .02, b - .7, .86, .98, -.7, -.6, .004));
-    for (let x = a + .1, i = 8 + s; x < e - .06; i++) { const n = 2 + Math.floor(Q() * 3), w = .11 + Q() * .04, h = .2 + Q() * .08, c = 8 + i * 5 % 8; for (let j = 0; j < n && x < e - .05; j++, x += w + .008) box(x, .98, -.65, c, w, h); x += .035; }
-    for (let x = a + .1, i = 3 - s; x < e - .05; i++) { const n = 3 + Math.floor(Q() * 3), c = i * 3 % 8; for (let j = 0; j < n && x < e - .04; j++, x += .108) { tin(x, .86, -.55, c); if (j < n - 1 && Q() < .55) tin(x + .054, .991, -.55, c); } x += .03; }
-    for (let x = a + .12, i = 0; x < e - .1; i++) { const c = (i * 3 + 5 + s) % 8; for (let l = 0; l < 3; l++) for (let j = 0; j < 3 - l; j++) tin(x + (j + l * .5) * .106, .738 + l * .131, -.36, c); x += .52; }
-    // a slatted box of fruit at the door's side
-    const cx = b - .36, cz = -.44, crateM = S.pine_raw; for (const q of [-1, 1]) for (const y of [.745, .835]) W('window crates', crateM, K.span(cx - .25, cx + .25, y, y + .08, cz + q * .17 - .006, cz + q * .17 + .006, .003), K.span(cx + q * .25 - .006, cx + q * .25 + .006, y, y + .08, cz - .165, cz + .165, .003));
-    const fm = fruitM(s < 0 ? '#5f7f34' : '#b5622a'); for (let l = 0; l < 2; l++) for (let i = 0; i < 6 - l; i++) for (let j = 0; j < 4 - l; j++) W('window fruit', fm, new THREE.SphereGeometry(.043, 10, 7).scale(1, .92, 1).translate(cx - .2 + (i + l * .5) * .08, .87 + l * .055 + Q() * .008, cz - .122 + (j + l * .5) * .081)); }
-  fixed['window crates'] = fixed['window fruit'] = 'goods laid out for show';
-  fixed['brick walls'] = 'laid brick'; fixed['window steps'] = 'shelves screwed to the window bench'; fixed['window display'] = 'goods stacked for show'; fixed['front wall lining'] = 'plaster';
+  // the stepped shelves on the benches behind the glass; what stands on them comes with corner_grocery_goods.js
+  for (const s of [-1, 1]) { const a = s < 0 ? -3.45 : .82, b = s < 0 ? -.82 : 3.45;
+    K.put('window steps', S.oak, K.span(a + .02, b - .7, .738, .86, -.7, -.5, .004), K.span(a + .02, b - .7, .86, .98, -.7, -.6, .004)); }
+  K.crate = P.nodes['plant crate']; K.crate.removeFromParent();   // set up by corner_grocery_goods.js
+  fixed['brick walls'] = 'laid brick'; fixed['window steps'] = 'shelves screwed to the window bench'; fixed['front wall lining'] = 'plaster';
 }
