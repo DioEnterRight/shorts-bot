@@ -10972,7 +10972,7 @@
      0.12,
      8
     ],
-    "yaw": 0,
+    "yaw": 180,
     "beside": {
      "pack": [
       [
@@ -11027,7 +11027,7 @@
    "budget": "Big piece: up to 150,000 triangles.",
    "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
-    "set": "street",
+    "set": "shop_floor",
     "at": [
      0,
      0,
@@ -11179,7 +11179,7 @@
   },
   {
    "id": "stone_cross",
-   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size)",
+   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size: the stone 0.99 x 0.50 x 0.127 m, five inches thick; the earth round its foot makes the whole 0.24 m deep)",
    "module": "sz/ours/lib/en/props/stone_cross.js",
    "episode_path": "props/stone_cross.js",
    "demo": "m=props/stone_cross",
@@ -11216,7 +11216,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Outdoor thing: up to 150,000 triangles.",
-   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. [A] back face, earth collar, full height above ground; no initials carved.",
+   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. The stone itself is drawn 0.991 x 0.502 x 0.127 m, exactly that; the measured depth of 0.24 m is the trodden earth at its foot, not the stone. [A] back face, earth collar, full height above ground; no initials carved.",
    "poly": null,
    "grips": [],
    "film": {
@@ -11381,21 +11381,21 @@
   },
   {
    "id": "log_raft",
-   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "what": "Flat raft of nine round logs with bark, uneven sawn ends, roped to three cross poles, a punting pole lying on it, one edge log loose that can be drawn out (ours, real size)",
    "module": "sz/ours/lib/en/props/log_raft.js",
    "episode_path": "props/log_raft.js",
    "demo": "m=props/log_raft",
    "tags": {
     "kind": "raft",
-    "power": "paddle",
+    "power": "pole",
     "era": [
-     1900,
+     1500,
      2026
     ],
-    "region": "IN",
+    "region": "any",
     "scale": 1.0
    },
-   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "type": "flat lashed raft of round logs",
    "copy_for": "sz/ours/lib/en/props/log_raft.js",
    "needs": [
     "sz/ours/lib/en/props/log_raft_mesh.js",
@@ -11408,17 +11408,17 @@
     "made/raft_logs"
    ],
    "target_m": [
-    0.9,
-    0.6,
-    6.1
+    2.6,
+    0.355,
+    1.8
    ],
-   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; make-up after D. C. Beard's Crusoe raft (Wikisource)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/log_raft/",
    "glb": null,
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
-   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "facts": "Beard: a raft of straight logs under a foot thick held by cross strips. [A] size 2.6 x 1.8 m, nine logs, three poles, rope lashings, loose log.",
    "poly": null,
    "grips": [],
    "film": {
@@ -11643,6 +11643,134 @@
      "ours": [
       "t0.00",
       "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kattumaram",
+   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "module": "sz/ours/lib/en/props/kattumaram.js",
+   "episode_path": "props/kattumaram.js",
+   "demo": "m=props/kattumaram",
+   "tags": {
+    "kind": "kattumaram",
+    "power": "paddle",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "copy_for": "sz/ours/lib/en/props/kattumaram.js",
+   "needs": [
+    "sz/ours/lib/en/props/kattumaram_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.9,
+    0.6,
+    6.1
+   ],
+   "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/kattumaram/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Big thing: up to 150,000 triangles.",
+   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "jeweller_shop",
+   "what": "small family jeweller's shop in Bombay in the 1980s: glass front under a painted signboard and a rolled-up shutter; glass counter with four trays, wall showcases with doors and drawers, a steel safe that opens, stools, gold balance, fan, jewellery (ours, real size, invented name)",
+   "module": "sz/ours/lib/hi/props/jeweller_shop.js",
+   "episode_path": "props/jeweller_shop.js",
+   "demo": "m=props/jeweller_shop",
+   "tags": {
+    "kind": "jeweller shop",
+    "power": "none",
+    "era": [
+     1960,
+     1999
+    ],
+    "region": "IN",
+    "scale": 1
+   },
+   "type": "small street-front jeweller's shop, one room",
+   "copy_for": "sz/ours/lib/hi/props/jeweller_shop.js",
+   "target_m": [
+    3.9,
+    3.42,
+    5.78
+   ],
+   "source": "built by sz/ours/blender/jeweller_shop.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/jeweller_shop/",
+   "glb": null,
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery.",
+   "needs": [
+    "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "street",
+    "at": [
+     8,
+     0.12,
+     8
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
      ]
     }
    }
