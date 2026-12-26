@@ -110,11 +110,14 @@ async function climb(ctx, W, P, sc) {
   { const y = .07, wd = [0, 1, 2].map(k => mat(['#6b5139', '#5c4530', '#775b40'][k], { map: grain(k), roughness: .95 })), dk = mat('#3f2d1c', { roughness: .95 }), yd = group('yard boards');      // boards laid over the mud up to the stack, an empty barrel on its side, a pallet with spare lids: the near half of the yard is not bare
     for (let i = 0; i < 6; i++) for (let k = 0; k < 3; k++) { const L = 2.3, o = [0, -.7, -.25][i % 3]; const m = add(yd, 'board', box(L - .03, .035, .235), wd[(i * 2 + k) % 3], .72 - L / 2 - k * L + (k ? o : o / 2), y + .012 * ((i + k) % 2), -.72 + i * .25); m.rotation.y = .012 * Math.sin(i * 5 + k * 3); }
     for (let k = 0; k < 7; k++) add(yd, 'board', box(.1, .06, 1.6), dk, .4 - k * 1.05, y - .045, -.09);
-    const lying = drum(cols[1], label); lying.rotation.set(Math.PI / 2, 0, 0); const lb = group('lying barrel'); lb.add(lying); lb.position.set(-1.35, r - .02, .86); lb.rotation.y = .5; yd.add(lb);
+    const tinm = mat('#8b979c', { metalness: .5, roughness: .45, side: THREE.DoubleSide }), rope = mat('#b9975c', { roughness: .95 });
+    for (const [x, z, k] of [[-.55, .95, 1], [-1.0, 1.12, .9]]) { const b = group('bucket'); add(b, 'bucket', new THREE.CylinderGeometry(.15, .11, .27, 28, 1, true), tinm, 0, .135); add(b, 'bucket', cyl(.11, .11, .012), tinm, 0, .008); for (const y of [.265, .19]) add(b, 'bucket', new THREE.TorusGeometry(y > .2 ? .15 : .138, .007, 8, 30).rotateX(Math.PI / 2), tinm, 0, y); add(b, 'bucket', new THREE.TorusGeometry(.15, .006, 8, 30, Math.PI).rotateX(.9), dk, 0, .25); b.position.set(x, .02, z); b.scale.setScalar(k); b.rotation.y = k * 2; yd.add(b); }
+    for (let i = 0; i < 5; i++) add(yd, 'rope', new THREE.TorusGeometry(.17 - .012 * i, .018, 8, 36).rotateX(Math.PI / 2), rope, -1.75, .05 + .03 * i, .98);
     for (let i = 0; i < 5; i++) add(yd, 'pallet', box(.13, .03, .9), wd[i % 3], -1.75 + i * .19, .15, -1.35); for (const z of [-1.72, -1.35, -.98]) add(yd, 'pallet', box(.9, .1, .08), dk, -1.37, .085, z);
     for (const [x, z, q] of [[-1.42, -1.42, 0], [-1.36, -1.36, 1], [-1.45, -1.33, 2]]) { add(yd, 'lid', cyl(r, r, .022, 32), mat(cols[q], { metalness: .35, roughness: .5 }), x, .178 + q * .026, z); add(yd, 'lid', new THREE.TorusGeometry(r, .013, 8, 36).rotateX(Math.PI / 2), mat('#2b3640', { metalness: .5, roughness: .45 }), x, .186 + q * .026, z); }
     yd.position.copy(W.at(0, 0, 0)); yd.rotation.y = -W.yaw; ctx.scene.add(yd); }
-  const empty = drum('#5d7889', label); empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
+  const empty = drum('#5d7889', null); add(empty, 'barrel', new THREE.CylinderGeometry(r + .003, r + .003, h * .3, 24, 1, true, -.72, 1.44), sign(['EMPTY'], .42, .216, { bg: '#5d7889', ink: '#f4efe2', size: .72 }), 0, h * .5).rotation.y = -Math.PI / 2;
+  const paper = group('paper label'), pp = label.clone(); pp.side = THREE.DoubleSide; add(paper, 'paper label', new THREE.CylinderGeometry(r + .0085, r + .0085, h * .31, 24, 1, true, -.76, 1.52), pp, 0, 0).rotation.y = -Math.PI / 2; ctx.scene.add(paper);      // the paper label comes off as the barrel rocks: under it stands what is in it empty.name = 'empty barrel'; empty.rotation.order = 'YXZ'; ctx.scene.add(empty);
   // the ladder stands before the left side of the stack, its rails go on over the top as a loft ladder's do; it is turned a little, so the climber's face is seen
   const nrm = V(.2, 0, -.98).normalize(), sp = h / 2.5, n = Math.round(top / sp), foot = V(X - .02, 0, zs - r - .1), lean = y => nrm.clone().multiplyScalar(.36 * Math.max(-.25, 1 - y / top)), rung = i => foot.clone().add(V(0, (i + 1) * sp, 0)).add(lean((i + 1) * sp)), lat = V(nrm.z, 0, -nrm.x), wp = v => W.at(v.x, v.y, v.z), o0 = W.at(0, 0, 0);
   const lad = group('ladder'), wood = mat('#b98b4e', { roughness: .85 });
@@ -125,7 +128,7 @@ async function climb(ctx, W, P, sc) {
   ctx.scene.add(lad); ctx.scene.updateMatrixWorld(true);
   const stand = wp(V(X, top, zs)), L = { rungs: Array.from({ length: n }, (_, i) => wp(rung(i))), normal: W.dir(nrm.x, 0, nrm.z), foot: wp(foot.clone().add(lean(0))), top: stand }, yEnd = A.climbEnd(L);
   // the empty barrel tips over its bottom edge to one side and the other, damped, from the moment the weight is on it; it stands on the full one below
-  const T0 = 3.05, tilt = u => u < T0 ? 0 : .22 * Math.sin(TAU * (u - T0) / 1.28) * Math.exp(-.45 * (u - T0));
+  const OFF = 4.85, T0 = 3.05, tilt = u => u < T0 ? 0 : .22 * Math.sin(TAU * (u - T0) / 1.28) * Math.exp(-.45 * (u - T0));
   const rock = (u, p) => { const q = tilt(u), ez = zs + (Math.sign(q) || 1) * r * .96, c = Math.cos(q), s = Math.sin(q), y = p.y - h, z = p.z - ez; return V(p.x, h + y * c - z * s, ez + y * s + z * c); };   // tilt > 0: over to the right
   const ex = W.dir(1, 0, 0), ez = W.dir(0, 0, 1), onTop = (u, p) => { const l = p.clone().sub(o0); return wp(rock(u, V(l.dot(ex), l.y, l.dot(ez)))); };
   const face = yawTo(V(), W.dir(-.82, 0, .57)), E = expr([[0, 'effort'], [2.1, 'calm'], [3.1, 'scared'], [4.45, 'worry'], [4.95, 'think'], [5.4, 'surprise']], 1);
@@ -148,9 +151,11 @@ async function climb(ctx, W, P, sc) {
   let cur = null;
   return {
     beats: BEATS, centre: [X - .15, -.08], wide: 1.3, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
-    update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u)); a.draw(cur, { t }); },
+    update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u));
+      { const v = Math.max(0, u - OFF), on = rock(OFF, V(X, h * 1.5, zs)), k = clamp(v / .62), y = lerp(on.y, .37, k * k); if (v <= 0) { paper.position.copy(wp(rock(u, V(X, h * 1.5, zs)))); paper.rotation.set(tilt(u), -W.yaw, 0, 'YXZ'); } else { paper.position.copy(wp(V(on.x - .1 * ss(clamp(v / .12)) - .42 * k, y, on.z - .1 * k))); paper.rotation.set(tilt(OFF) * (1 - k), -W.yaw, 1.45 * ss(k), 'YXZ'); } paper.updateMatrixWorld(true); } a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
-    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }] }),
+    staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }, { match: 'paper label', t0: inv(2.9), t1: 99, why: 'a loose paper label rocks with the barrel, comes off and falls' }],
+      grips: [[.12, 'climbs'], [.6, 'hand over hand'], [1.15, 'hand over hand'], [1.6, 'steps off']].map(([u, ev]) => ({ who: a.def.name, t: inv(u), prop: 'ladder', ev })) }),
   };
 }
 
