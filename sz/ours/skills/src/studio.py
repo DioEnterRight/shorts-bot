@@ -359,9 +359,20 @@ def c_voices(a) -> int:
         line = "एक आदमी ने पुराना ताला ख़रीदा, और उसके अंदर एक चिट्ठी निकली।" if LANG == "hi" else "A man bought an old lock, and inside it he found a letter."
         d = OUT / "voice_samples"
         d.mkdir(parents=True, exist_ok=True)
+        silent = []
         for n in v["edge"]:
-            asyncio.run(edge_tts.Communicate(line, n).save(str(d / f"{n}.mp3")))
+            for wait in (0, 6, 20):      # the free online service refuses many requests in a row for a while
+                time.sleep(wait or 1.2)
+                try:
+                    asyncio.run(edge_tts.Communicate(line, n).save(str(d / f"{n}.mp3")))
+                    break
+                except Exception:  # noqa: BLE001 - whatever the service answers: once more, then without this sample
+                    (d / f"{n}.mp3").unlink(missing_ok=True)
+            else:
+                silent.append(n)
         print(f"samples: {d}")
+        if silent:
+            print(f"no sample now of {', '.join(silent)}: the online service did not answer. Try again in a few minutes, or use an offline voice (python setup.py --offline-voice).")
     return 0
 
 
@@ -718,7 +729,11 @@ def c_voice(a) -> int:
             if nm not in st["choices"][eng]:
                 print(f"{nm} is not in the list of tried voices; it is used all the same")
             st[eng]["voice"] = nm
-        V.make(ep, eng, st=st)
+        try:
+            V.make(ep, eng, st=st)
+        except Exception as e:  # noqa: BLE001 - a buyer needs the way out, not our error list
+            stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, or take an offline voice: python setup.py --offline-voice, then "
+                                                                    f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))
     else:
         stop("no such voice: python studio.py voices")
     print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
