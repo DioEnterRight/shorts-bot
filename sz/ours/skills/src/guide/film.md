@@ -6,7 +6,8 @@ The engine is there: renderer, light, people, camera, captions, hands. Drive it,
 2. People: `cast/`. Places: `sets/`. Things: `props/`. `python studio.py library` names them; read the head of a file before you use it.
 3. Times come from the words: `L.T(i)`, `L.LINE(n)`, `L.TL_(n)` of `core/layout.js`, never bare seconds.
 4. Things in hands: `import * as ST from './lib/staging.js'`, `ST.track(...)` with a grip (`sides`, `round`, `handle`); seats: `ST.sitOn`; openings: `ST.doorGate`. Every moving thing has a name (`obj.name`).
-5. See inside, when a line explains an inside: `import * as XRAY from './kit/xray.js'` (its head says how), or take a side wall away and give it back. The outside first, one glow colour, then closed again.
+5. Effects: the ones the engine already has stand in your brief, sorted by this film's mood. Never build one again; read the head of its file first. See inside: `import * as XRAY from './kit/xray.js'`, the outside
+   first, one glowing colour, then closed again, and it stands in `intended`.
 6. `build(ctx)` also returns `subjects(t)`, `contacts(t)`, `cuts` and `staging`: the checks read them (the rules in your brief say how).
 <!-- only:hi -->
 7. First line of `build(ctx)`: `romanCaptions(L)` from `./lib/roman.js`. The captions are Roman, never Devanagari.

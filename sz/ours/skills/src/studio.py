@@ -488,9 +488,27 @@ def for_step(step: str, text: str) -> str:
     return text
 
 
-def craft(part: str) -> str:
-    """How strong films are told, for this maker: a menu (Claude) or steps with an example (free). The words stand in brain/<maker>/RULES.md."""
-    return desk().packets(f"{WHO}-{LANG}")[f"org_craft_{part}"].strip()
+def craft(part: str, ep: Path) -> str:
+    """How strong films are told: the automation's own story craft, effects and "intended" list. Claude gets them as a free menu, a free model as steps with an example (brain/<maker>/RULES.md)."""
+    from desk import effects, intended, look, story_craft
+
+    j, d = load(ep / "lines.json", {}) or {}, desk()
+    if WHO == "free":
+        out = [d.packets(f"{WHO}-{LANG}")[f"org_craft_{part}"].strip()]
+    else:
+        out = [story_craft.SCRIPT + "\n" + story_craft.VOICE + "\n\n" + intended.MAKER] if part == "script" else [story_craft.CAMERA]
+    if part == "film":
+        menu = effects.menu(look.moods(j) or load(ep / "answers.json")["mood"], ep.name)
+        head, *rows = menu.split("\n- ")
+        out.append("\n- ".join([head, *(rows if WHO == "claude" else sorted(rows, key=lambda r: " of the last " in r)[:5])]))
+        for before in ("script", "look", "rough"):
+            if said := story_craft.thoughts(load(qc(ep) / f"director_{before}.json"), before):
+                out.append(f"WHAT THE JUDGE OF THE {before.upper()} THOUGHT (no duty, use what makes the film stronger):\n- " + "\n- ".join(said))
+        if wanted := [intended.row(e) for e in intended.approved(ep) if "t0" in e]:
+            out.append("WANTED BY THE SCRIPT ALTHOUGH IT LOOKS BROKEN (approved; make it clearly meant):\n- " + "\n- ".join(wanted))
+        if not passed(ep, "look"):
+            out.append(intended.MAKER + "\nThis is the last moment to add one: after the look picture nothing can be excused any more. \"match\": a part of the name the thing has in film.js.")
+    return "\n\n".join(out)
 
 
 def c_brief(a) -> int:
@@ -501,15 +519,17 @@ def c_brief(a) -> int:
     ans = load(ep / "answers.json")
     if a.step == "script":
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
-        t = craft("script") + "\n\n" + t
+        t = craft("script", ep) + "\n\n" + t
     elif a.step == "camera":
         sec = line_seconds(ep)
-        t = craft("camera") + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
-            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + (f"  feel: {x['feel']}" if x.get("feel") else "") + (f"  opens: {x['opens']}" if x.get("opens") else "")
+        t = craft("camera", ep) + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
+            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + "".join(f"  {k}: {x[k]}" for k in ("feel", "react", "model_at") if x.get(k))
             for x in j.get("lines", []))
+        if wanted := j.get("intended"):
+            t += "\n\nWanted although it looks broken: " + "; ".join(f"{e.get('line')}: {e.get('what')}, {e.get('who')}" for e in wanted if isinstance(e, dict))
         t += f"\n\nPeople of the story: {', '.join(j.get('cast') or []) or 'see design.md'}" + ("" if sec else "\nThere is no voice yet: python studio.py voice first, it gives the seconds.")
     else:
-        t = craft("film") + "\n\n" + d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
+        t = craft("film", ep) + "\n\n" + d.step_brief(a.step, LANG, WHO == "claude", j.get("models"), seed=ep.name, plan=look.load_plan(ep), variety_plan=variety.load_plan(ep))
     if WHO == "claude" and ans["style"] != "surprise" and a.step in ("script", "camera"):
         how = menus()[0][ans["style"]]
         t = f"THE STYLE THE BUYER CHOSE: {ans['style']}: {how['how']}\nTake its idea, not its numbers: where this story wants something else, the story wins.\n\n" + t
@@ -709,39 +729,29 @@ def own_voice(ep: Path):
     return speak
 
 
-FEEL = {"plain": (0, 0), "fool": (30, 10), "calm": (-9, -8), "danger": (-20, -10), "turn": (-16, -14), "count": (8, 4), "wonder": (14, -5), "sad": (-12, -12), "glad": (18, 5), "last": (0, -6)}      # a line's feeling: pitch in Hz, speed in %
+def spoken_once(ep: Path, V) -> dict:
+    """The online voice, line by line; a spoken line is kept: when the free service stops in the middle, the same command goes on from there. The feeling of a line ("feel") is put on it afterwards, the same way
+    for every voice (desk/story_craft.py FEEL)."""
+    from desk import story_craft
 
-
-def with_feeling(ep: Path, V) -> dict:
-    """The free voices, line by line: every line is spoken with its own "feel" (lines.json). Online voices change pitch and speed, the offline ones only the speed."""
-    feels = [str(x.get("feel") or "plain") for x in load(ep / "lines.json")["lines"]]
-    if odd := sorted(set(feels) - set(FEEL)):
-        stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(FEEL)}")
+    if odd := sorted({str(x["feel"]) for x in load(ep / "lines.json")["lines"] if x.get("feel")} - set(story_craft.FEEL)):
+        stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(story_craft.FEEL)}")
 
     def edge(lines, s, lang, ear=None):
         import numpy as np
 
-        out, base, keep = [], int(re.match(r"([+-]?\d+)%", s.get("rate", "+0%"))[1]), work(ep) / "voice_lines"
+        out, keep = [], work(ep) / "voice_lines"
         keep.mkdir(parents=True, exist_ok=True)
-        for t, f in zip(lines, feels, strict=True):      # a spoken line is kept: when the service stops in the middle, the same command goes on from there
-            how = dict(s, rate=f"{base + FEEL[f][1]:+d}%", **({"pitch": f"{FEEL[f][0]:+d}Hz"} if FEEL[f][0] else {}))
-            p = keep / (hashlib.sha256(json.dumps([t, how["voice"], how["rate"], how.get("pitch")]).encode()).hexdigest()[:16] + ".npz")
+        for t in lines:
+            p = keep / (hashlib.sha256(json.dumps([t, s["voice"], s.get("rate")]).encode()).hexdigest()[:16] + ".npz")
             if not p.exists():
                 time.sleep(1.2 if out else 0)
-                x, marks = V.speak_edge([t], how, lang)[0]
+                x, marks = V.speak_edge([t], s, lang)[0]
                 np.savez(p, x=x, marks=json.dumps(marks))
             with np.load(p) as z:
                 out.append((z["x"], [tuple(m) for m in json.loads(str(z["marks"]))]))
         return out
-
-    def kokoro(lines, s, lang, ear=None):
-        out: list = [None] * len(lines)
-        for f in dict.fromkeys(feels):      # the model is loaded once for each feeling, not for each line
-            at = [i for i, g in enumerate(feels) if g == f]
-            for i, got in zip(at, V.speak_kokoro([lines[i] for i in at], dict(s, speed=round(s.get("speed", 1.15) * (1 + FEEL[f][1] / 100), 3)), lang), strict=True):
-                out[i] = got
-        return out
-    return {"edge": edge, "kokoro": kokoro}
+    return {"edge": edge, "kokoro": V.speak_kokoro}
 
 
 def named(ep: Path, bad: int) -> None:
@@ -775,7 +785,7 @@ def c_voice(a) -> int:
                 print(f"{nm} is not in the list of tried voices; it is used all the same")
             st[eng]["voice"] = nm
         try:
-            V.make(ep, eng, engines=with_feeling(ep, V), st=st)
+            V.make(ep, eng, engines=spoken_once(ep, V), st=st)
         except Exception as e:  # noqa: BLE001 - a buyer needs the way out, not our error list
             stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, the lines spoken so far are kept, or take an offline voice: python setup.py --offline-voice, then "
                                                                     f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))

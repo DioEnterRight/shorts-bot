@@ -39,10 +39,9 @@ def test_the_start_file_is_for_one_maker_and_one_language(sid, tmp_path):
     assert ("Devanagari" in (s.dir / "guide" / "script.md").read_text(encoding="utf-8")) == (s.lang == "hi")
     rules = (s.studio / "brain" / f"{s.who}-{s.lang}" / "RULES.md").read_text(encoding="utf-8")
     judge = (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
-    assert ("STEP BY STEP" in rules) == (s.who == "free") and ("a menu, never a form" in rules) == (s.who == "claude")      # the craft: full freedom, or ready steps with an example
-    assert "Does every line after the answer bring something new?" in judge and "is the inside really seen" in judge
+    assert ("STEP BY STEP" in rules) == (s.who == "free") and "What is the one temper of this camera" in judge      # the craft: Claude's free menu is the automation's own (desk/story_craft.py), free models get steps with an example
     assert not re.search(r"(?i)lighthouse|bomber|straw|gravel|prisoner|ball and chain|\bfilm [A-E]\b", rules + judge + t + "".join(f.read_text(encoding="utf-8") for f in (s.dir / "guide").glob("*.md")))      # craft only, never the films it was learnt from
-    assert {"org_steps", "org_script", "org_film", "org_sound", "org_craft_script", "org_craft_camera", "org_craft_film"} <= set(re.findall(r"packet:(\w+)", rules)) and "packet:step_camera" in (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
+    assert {"org_steps", "org_script", "org_film", "org_sound", *(("org_craft_script", "org_craft_camera", "org_craft_film") if s.who == "free" else ())} <= set(re.findall(r"packet:(\w+)", rules)) and "packet:step_camera" in (s.studio / "brain" / "director" / "RULES.md").read_text(encoding="utf-8")
     assert not B.leaks(s)
 
 
@@ -76,7 +75,8 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
 
     studio("new", "ride", "--topic", "the 1904 marathon", "--voice", "edge:en-GB-RyanNeural", "--style", "object_road", "--mood", "funny")
     studio("brief", "ride", "script")
-    assert "Take its idea, not its numbers" in (home / "work/ride/brief_script.md").read_text(encoding="utf-8")
+    brief = (home / "work/ride/brief_script.md").read_text(encoding="utf-8")
+    assert "Take its idea, not its numbers" in brief and "STORY CRAFT (a menu, no template" in brief and "WHAT THE SCRIPT WANTS ALTHOUGH IT LOOKS BROKEN" in brief
     ep = home / "org/ws/episodes/ride"
     lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
@@ -215,14 +215,15 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
     for n, size in (("in", "1080x1920"), ("small", "270x480")):
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", f"testsrc=s={size}:r=30:d=8", "-f", "lavfi", "-i", "sine=r=48000:d=8", "-pix_fmt", "yuv420p", "-c:a", "aac", str(home / f"{n}.mp4")], check=True)
     (home / "feel_test.py").write_text(
-        "import studio, types\nstudio.desk()\nep = studio.ep_of('ride')\nstudio.time.sleep = lambda s: None\n"
-        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a'}, {'id': 'l2', 'text': 'b', 'feel': 'fool'}, {'id': 'l3', 'text': 'c', 'feel': 'turn'}, {'id': 'l4', 'text': 'd'}]})\n"
-        "import numpy as np\nasked = []\ndef say(t, s, l):\n    asked.append((t[0], s['rate'], s.get('pitch')))\n    if t[0] == 'c' and len(asked) == 3:\n        raise RuntimeError('the service stops')\n    return [(np.ones(4), [(0.0, 0.5, t[0])])]\n"
-        "V = types.SimpleNamespace(speak_edge=say, speak_kokoro=lambda t, s, l: [(x, s['speed']) for x in t])\n"
-        "f = studio.with_feeling(ep, V)\ntry:\n    f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nexcept RuntimeError:\n    pass\ngot = f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nprint(asked, [m for _, m in got])\nprint(f['kokoro'](['a', 'b', 'c', 'd'], {'speed': 1.0}, 'en'))\n"
-        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.with_feeling(ep, V)\n", encoding="utf-8")
+        "import studio, types\nimport numpy as np\nstudio.desk()\nep = studio.ep_of('ride')\nstudio.time.sleep = lambda s: None\n"
+        "studio.dump(ep / 'lines.json', {'mood': ['sly'], 'lines': [{'id': 'l1', 'text': 'a'}, {'id': 'l2', 'text': 'b', 'feel': 'loud'}, {'id': 'l3', 'text': 'c', 'feel': 'low'}]})\n"
+        "asked = []\ndef say(t, s, l):\n    asked.append(t[0])\n    if t[0] == 'c' and len(asked) == 3:\n        raise RuntimeError('the service stops')\n    return [(np.ones(4), [(0.0, 0.5, t[0])])]\n"
+        "f = studio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))['edge']\ns = {'rate': '+18%', 'voice': 'v'}\n"
+        "try:\n    f(['a', 'b', 'c'], s, 'en')\nexcept RuntimeError:\n    pass\ngot = f(['a', 'b', 'c'], s, 'en')\nprint(asked, [m for _, m in got])\n"
+        "b = studio.craft('film', ep)\nprint('EFFECTS', b.count('Not for: '), 'intended' in b, 'STEP BY STEP' in b, 'ten questions' in studio.craft('script', ep))\n"
+        "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))\n", encoding="utf-8")
     felt = go("feel_test.py", ok=1)
-    assert "[('a', '+18%', None), ('b', '+28%', '+30Hz'), ('c', '+4%', '-16Hz'), ('c', '+4%', '-16Hz'), ('d', '+18%', None)]" in felt and "[(0.0, 0.5, 'd')]]" in felt and "[('a', 1.0), ('b', 1.1), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
+    assert "['a', 'b', 'c', 'c'] [[(0.0, 0.5, 'a')], [(0.0, 0.5, 'b')], [(0.0, 0.5, 'c')]]" in felt and "EFFECTS 5 True True True" in felt and "no such feeling: purple" in felt      # what was spoken is kept; five effects, not all
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out

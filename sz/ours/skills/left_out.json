@@ -51,6 +51,9 @@
    "rail_mix.py",
    "vo_edge.py",
    "finish_episode.py"
+  ],
+  "sz/ours/": [
+   "look_history.json"
   ]
  },
  "bench": {
@@ -79,6 +82,7 @@
   "cast_lib.py, cast_round.py": "our bench for the library's people; a buyer builds a person or a thing with studio.py thing (pictures, judge, save)",
   "vo_edge.py": "the voice of the skills is studio.py voice with the same free voices",
   "sz/ours/blender": "our bench; the finished models are in the library, a new thing is built in three.js",
-  "pack_simplify.mjs, sheet.py": "bench"
+  "pack_simplify.mjs, sheet.py": "bench",
+  "look_history.json": "the looks of our own last films; a buyer's history starts empty and fills with the buyer's own videos"
  }
 }

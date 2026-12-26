@@ -26,12 +26,12 @@ ENGINE = PACK / "plugin" / "skills" / "org-visual" / "engine"
 SKILLS = {f"org-{w}-{n}": (w, lg) for w in ("claude", "free") for n, lg in (("hindi", "hi"), ("english", "en"))}
 TEXT = {".py", ".js", ".mjs", ".md", ".json", ".txt", ".html", ".sh", ".yaml", ".yml", ".css"}
 
-DESK = ("film_judge", "free_story", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
+DESK = ("film_judge", "free_story", "story_craft", "intended", "effects", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
         "sound_approved", "sound_judge", "sz_key")
 TOOLS = ("sz_rules.py", "heard.py", "camera_plan.py", "one_draw.py", "chunk_keep.py", "thumb.py", "model_lib.py", "lib_film.py", "look_film.py", "camera_rules.mjs", "stagecheck.mjs",
          "hand_rules.mjs", "hand_measure.mjs", "hand_probe.mjs", "motion_pairs.mjs", "opaque_check.mjs", "opencheck.mjs", "walkcheck.mjs", "patient.mjs", "model_probe.mjs",
          "add-ours.mjs", "cast_lint.mjs", "look_probe.mjs")
-DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWORDS.md", "MODEL_STANDARD.md", "RULES_PACKET.md", "look_library.json")
+DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWORDS.md", "MODEL_STANDARD.md", "RULES_PACKET.md", "look_library.json", "effects.json")
 
 # ───────────────────────── words that are ours alone ─────────────────────────
 WORDS = [
@@ -190,19 +190,19 @@ def brains(s: Skill) -> None:
     own = dict(PACKET.findall((SRC / "packets.md").read_text(encoding="utf-8")))
     use = {k: have[k] for k in ("sz_script", "sz_film", *(("sz_templates",) if s.who == "free" else ())) if k in have}
     craft = dict(PACKET.findall((SRC / "craft.md").read_text(encoding="utf-8")))
-    use |= {f"sz_craft_{k}": craft[f"{s.who}_{k}"] for k in ("script", "camera", "film")}
+    use |= {f"sz_craft_{k}": craft[f"free_{k}"] for k in ("script", "camera", "film") if s.who == "free"}      # Claude reads the menu in desk/story_craft.py
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
     if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels
         use["sz_script"] += "\n" + own["hindi"].strip()
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
-    d["step_script"] = "\n".join((d["step_script"].strip(), craft["judge_script"].strip(), own["script_again"].strip()))
+    d["step_script"] = d["step_script"].strip() + "\n" + own["script_again"].strip()
     d["step_camera"] = d["step_camera"].strip() + "\n" + craft["judge_camera"].strip()
     assert "thumbnail and UPLOAD.md ready" in d["step_final"]
     d["step_final"] = d["step_final"].replace("thumbnail and UPLOAD.md ready", "title and thumbnail come later and are not asked here")
     for k in ("step_rough", "step_mid", "step_final"):
-        d[k] = "\n".join((d[k].strip(), craft["judge_film"].strip(), own["film_faults"].strip()))
+        d[k] = d[k].strip() + "\n" + own["film_faults"].strip()
     s.text("studio/brain/director/RULES.md", clean("# Rules of the judge\n\n" + fmt(d)) + "\n")
 
 
@@ -327,7 +327,7 @@ def audit(s: Skill, out=print) -> int:
     known = set(left["gap"]) | {d + n + ("" if "." in n else ".py") for g in ("ours", "bench") for d, names in left[g].items() for n in names}
     shipped = lambda p: (s.dir / "studio" / name(clean(p))).exists()
     demo = re.compile(r"_demo\.js$")      # test scenes of the library, never shipped
-    here = [p.as_posix() for d, k in (("pipeline", "*.py"), ("sz/ours/tools", "*.*"), ("sz/ours/lib", "*.js")) for p in sorted((ROOT / d).glob(k)) for p in [p.relative_to(ROOT)]]
+    here = [p.as_posix() for d, k in (("pipeline", "*.py"), ("sz/ours/tools", "*.*"), ("sz/ours/lib", "*.js"), ("sz/ours", "*.json")) for p in sorted((ROOT / d).glob(k)) for p in [p.relative_to(ROOT)]]
     new = [p for p in here if p not in known and not shipped(p) and not (p.startswith("pipeline/") and shipped(p.replace("pipeline/", "desk/")))]
     lib = json.loads((OURS / "lib" / s.lang / "INDEX.json").read_text(encoding="utf-8"))["entries"]
     new += [f"library: {e['path']}" for e in lib if e["path"].startswith("sz/") and not shipped(e["path"]) and not demo.search(e["path"])]
