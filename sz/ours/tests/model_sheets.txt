@@ -1,0 +1,2 @@
+round ship_cannon 2 0,1,2,3
+ship_cannon_c props/ship_cannon 0 .5 check
