@@ -10885,11 +10885,11 @@
    "poly": null,
    "grips": [],
    "film": {
-    "set": "shop_street",
+    "set": "street",
     "at": [
+     8,
      0,
-     0,
-     0
+     8
     ],
     "yaw": 0,
     "beside": {
@@ -11289,6 +11289,138 @@
       [
        "vault_door",
        "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "log_raft",
+   "what": "Three-log raft kattumaram (chinnamaram) of the Tamil Nadu coast: squared curved logs, coir lashings, upturned stem piece, paddling oar; lashings can be cast off and one log laid apart; a patch of sea on request (ours, real size)",
+   "module": "sz/ours/lib/en/props/log_raft.js",
+   "episode_path": "props/log_raft.js",
+   "demo": "m=props/log_raft",
+   "tags": {
+    "kind": "raft",
+    "power": "paddle",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "three-log raft kattumaram (chinnamaram), Tamil Nadu",
+   "copy_for": "sz/ours/lib/en/props/log_raft.js",
+   "needs": [
+    "sz/ours/lib/en/props/log_raft_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/raft_logs"
+   ],
+   "target_m": [
+    0.9,
+    0.6,
+    6.1
+   ],
+   "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/log_raft/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Big thing: up to 150,000 triangles.",
+   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "clay_pots",
+   "what": "Set of Indian unglazed earthen pots: a stack of three and two water pots side by side on straw rings, a saucer lid that slides from one water pot to the other, water inside (ours, real size)",
+   "module": "sz/ours/lib/en/props/clay_pots.js",
+   "episode_path": "props/clay_pots.js",
+   "demo": "m=props/clay_pots",
+   "tags": {
+    "kind": "clay pots",
+    "power": "none",
+    "era": [
+     1900,
+     2026
+    ],
+    "region": "IN",
+    "scale": 1.0
+   },
+   "type": "set of five Indian unglazed earthen water and storage pots (one measured museum pot, the others of its family)",
+   "copy_for": "sz/ours/lib/en/props/clay_pots.js",
+   "needs": [
+    "sz/ours/lib/en/props/clay_pots_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/pots__clay"
+   ],
+   "target_m": [
+    0.784,
+    0.518,
+    0.293
+   ],
+   "source": "built by sz/ours/blender/clay_pots.py for Cons & Coins, 2026-12-26; size and shape: Asian Civilisations Museum pot C-1124",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/clay_pots/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Household things: up to 150,000 triangles.",
+   "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
       ]
      ],
      "ours": [
