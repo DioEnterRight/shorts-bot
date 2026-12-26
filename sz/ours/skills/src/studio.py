@@ -289,6 +289,18 @@ def c_new(a) -> int:
     return c_next(a)
 
 
+def for_step(step: str, text: str) -> str:
+    """The brief without what belongs to other steps (a shorter read, the same rules): no FILM rules while writing, no STORY rules while drawing, never the old gate order."""
+    story = step == "script"
+    text = text.replace(" (camera.json = your own plan, if it helps)", "")
+    text = re.sub(r"(?m)^- camera\.json \(if it helps you.*\n?", "- camera.json is the camera plan the judge has passed: film it. A better idea while building is welcome when the story gains.\n", text)
+    text = re.sub(r"(?m)^ORDER: .*\n?", "", text)
+    text = re.sub(r"(?ms)^FILM \(film\.js.*?(?=^MISTAKES ALREADY)" if story else r"(?ms)^STORY \(lines\.json.*?(?=^FILM \(film\.js)", "", text)
+    for head in ("Staging", "Look", "Sound") if story else ("Story",):
+        text = re.sub(rf"(?ms)^## {head}\b.*?(?=^## |^[A-Z]{{4,}}|\Z)", "", text)
+    return text
+
+
 def c_brief(a) -> int:
     from desk import look, variety
 
@@ -309,7 +321,7 @@ def c_brief(a) -> int:
         head.append("NAMED BY THE JUDGE IN THE STAGE BEFORE, repair these first:\n" + "\n".join(f"- {f.get('where')}: {f.get('what')} -> {f.get('fix')}" for f in faults))
     f = work(ep) / f"brief_{a.step}.md"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text("\n\n".join(head) + "\n\n" + t + "\n", encoding="utf-8")
+    f.write_text("\n\n".join(head) + "\n\n" + for_step(a.step, t) + "\n", encoding="utf-8")
     print(f"read: {f}")
     return 0
 
@@ -348,7 +360,7 @@ def judge_camera(ep: Path, d) -> dict:
     ev = d.evidence(ep, "camera", [*r1["rows"], *r2["rows"]], 0, WHO)
     machine = d.machine_verdict(ev)
     tips = camera_plan.problems(plan, lines)
-    broken = [t for t in tips if plan is None or t.startswith("no camera row") or " lacks " in t or "belong to no place" in t or t.startswith("no places")]
+    broken = [t for t in tips if plan is None or t.startswith(("no camera row", "no places")) or " lacks " in t or "belong to no place" in t]
     if broken:
         machine = dict(machine, verdict=d.worst(machine["verdict"], "fix"), fixes=machine["fixes"] + [{"kind": "camera:plan", "what": t, "where": "camera.json", "fix": t} for t in broken])
     if machine["verdict"] != "pass":

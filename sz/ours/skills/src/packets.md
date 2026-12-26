@@ -39,3 +39,15 @@ hints_of_the_ruler are measured hints, never faults by themselves: a quiet view 
 go with what happens, with a moment that is remembered? Can every line's thing be seen? Blocking: a line whose thing cannot be in the picture; people placed where nobody would
 be; a move that cannot be followed or that passes through a wall; the same safe view line after line without a reason. Style alone is a note.
 <!-- /packet -->
+
+<!-- packet:hindi -->
+HOW HINDI SOUNDS HERE
+- An Indian storyteller talking to friends: simple everyday Hindi, short clauses joined by "और", "लेकिन", "तभी", "पर", "यानी". The story in the past tense, unless the brief's VOICE says otherwise.
+- Every number exact and in words ("इक्कीस दिन", "पाँच सौ रुपये"); never "बहुत सारे". Never a sign, a digit with a point, "%" or "/": say रुपये, प्रतिशत.
+- Quoted speech is short, in the speaker's own voice. Set phrases ("पासा पलटा", "दिल बैठ गया", "खेल बदल गया") are welcome, a new one every time.
+- Not: textbook words when a common one exists (पैसा, not धनराशि; मुनाफ़ा, not लाभांश), "दोस्तों", "आज हम", asking for likes or subscribers, goodbyes.
+- English words Indians use are written as they are said: मशीन, मॉडल, पैकेट, ऑर्डर. An abbreviation letter by letter: सी ई ओ.
+- ROMAN (what the viewer reads: captions, title, description; never Devanagari there): the same words in the same order, one Roman word for each. Long vowels doubled where Indians type them
+  (aadmi, khaali, poora). Fixed: mein, hai, hain, nahi, kya, kyun, aur, par, bhi, sirf, kuch, bahut, yeh, woh, unhe, usne, uska, unka, apna, raha, gaya, diya, liya, karo, tha, thi, the.
+  English loan words keep their English spelling (machine, packet, order). No diacritics.
+<!-- /packet -->

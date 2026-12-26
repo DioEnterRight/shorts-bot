@@ -114,7 +114,7 @@ IMP = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(['"`])(\.{1,2}/[
 
 
 def bare(t: str) -> str:
-    return re.sub(r"(^|[^:'\"\\])//.*$", r"\1", re.sub(r"/\*.*?\*/", "", t, flags=re.S), flags=re.M)
+    return re.sub(r"(^|[^:'\"\\])//.*$", r"\1", re.sub(r"/\*.*?\*/", "", t, flags=re.DOTALL), flags=re.MULTILINE)
 
 
 def episode_files(lang: str) -> dict[str, Path]:
@@ -131,7 +131,7 @@ def engine_needed(lang: str) -> set[str]:
     v = episode_files(lang)
     if lang == "en":
         return {n for n in v if ENGINE in v[n].parents}
-    mods = ast.literal_eval(re.search(r"^MODULES = (\[.*?\])", (OURS / "tools" / "look_film.py").read_text(encoding="utf-8"), re.S | re.M)[1])
+    mods = ast.literal_eval(re.search(r"^MODULES = (\[.*?\])", (OURS / "tools" / "look_film.py").read_text(encoding="utf-8"), re.DOTALL | re.MULTILINE)[1])
     todo = [n for n in v if ENGINE not in v[n].parents or (n.startswith(("core/", "kit/", "world/", "materials/")) or "/" not in n and n != "film.js")] + mods + ["cast/figure.js", "cast/acting.js", "cast/costumes.js", "cast/crowd.js"]
     seen: set[str] = set()
     while todo:
@@ -175,7 +175,7 @@ def desk(s: Skill) -> None:
     s.text("studio/config.yaml", f"# The only settings. Change the two names below.\nskill: {s.id}\nlang: {s.lang}\ndirector: {{judge: {s.who}, maker: {s.who}}}\nchannel: {{name: My Channel, handle: \"@mychannel\"}}\nvideo: {{fps: 30}}\n")
 
 
-PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.S)
+PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
 
 
 def brains(s: Skill) -> None:
@@ -184,9 +184,8 @@ def brains(s: Skill) -> None:
     own = dict(PACKET.findall((SRC / "packets.md").read_text(encoding="utf-8")))
     use = {k: have[k] for k in ("sz_script", "sz_film", *(("sz_templates",) if s.who == "free" else ())) if k in have}
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
-    if s.lang == "hi":      # the Hindi words, which the bot reads from its channel folder
-        style = dict(PACKET.findall((KIT / "channels" / "hindi" / "profiles" / "style.md").read_text(encoding="utf-8")))
-        use["sz_script"] += "\nHOW HINDI SOUNDS HERE\n" + "\n".join(style[k].strip() for k in ("language", "tts_line", "roman_lock"))
+    if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels
+        use["sz_script"] += "\n" + own["hindi"].strip()
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
@@ -268,7 +267,7 @@ def sound(s: Skill) -> None:
 
 def words(s: Skill) -> None:
     """SKILL.md, setup.py and the guide, with the blocks of this skill: <!-- only:free --> ... <!-- /only -->."""
-    pick = lambda t: re.sub(r"<!-- only:([\w,]+) -->\n(.*?)<!-- /only -->\n?", lambda m: m[2] if {s.who, s.lang} >= set(m[1].split(",")) else "", t, flags=re.S)
+    pick = lambda t: re.sub(r"<!-- only:([\w,]+) -->\n(.*?)<!-- /only -->\n?", lambda m: m[2] if {s.who, s.lang} >= set(m[1].split(",")) else "", t, flags=re.DOTALL)
     v = {"LOOKARG": "" if s.who == "free" else " --anchor look_frames/<the light you want>", "ID": s.id, "LANG": "Hindi" if s.lang == "hi" else "English", "WHO": "Claude" if s.who == "claude" else "a free model"}
     fill = lambda t: re.sub(r"\{\{(\w+)\}\}", lambda m: v[m[1]], pick(t)).replace("<!-- LANGCODE -->", s.lang)
     s.text("SKILL.md", fill((SRC / "SKILL.md").read_text(encoding="utf-8")))
