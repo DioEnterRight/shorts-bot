@@ -1,0 +1,78 @@
+{
+ "id": "sentry_box",
+ "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
+ "module": "sz/ours/lib/en/props/sentry_box.js",
+ "episode_path": "props/sentry_box.js",
+ "demo": "m=props/sentry_box",
+ "tags": {
+  "kind": "sentry box",
+  "power": "none",
+  "era": [
+   1948,
+   1989
+  ],
+  "region": "Czechoslovakia",
+  "scale": 1
+ },
+ "type": "Enclosed timber sentry hut, square plan with pitched felt roof, winter fit [A]",
+ "target_m": [
+  1.314,
+  2.48,
+  1.302
+ ],
+ "source": "built by sz/ours/blender/sentry_box.py for Cons & Coins, 26 December 2026",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/sentry_box/",
+ "facts": "[Czech border guard recollections](https://www.vojensko.cz/upload/povidky_roth_pikety_a_veze.pdf) describe a 1.20 m square double-walled watch cabin with felt roof and a separate heated outpost. [Fort Bridger marker](https://www.hmdb.org/m.asp?m=90635) records an enclosed four-foot-square timber sentry hut with door and windows. [4 × 4 gate sentry box dimensional reference](https://coolaliving.ie/product/4x4-timber-apex-shed/) gives 1.190 m base, 1.314 × 1.302 m overall, 2.147 m ridge and .750 × 1.630 m door. [Compact heater size reference](https://cubicminiwoodstoves.com/pages/faqs) gives 11 × 12 × 10.5 in and 3 in flue. [A] A composite ground post, not a documented surviving hut. Period, colour layout, ground installation, casement, iron stove design, 333 mm flue projection above ridge, fittings, furnishings and hinge travels (entry 100°, casement 82°, firebox 85°, latch 45°) are interpretations.",
+ "needs": [
+  "sz/ours/lib/en/props/sentry_box_mesh.js",
+  "sz/ours/lib/thing.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "film": {
+  "set": "meadow",
+  "at": [
+   0,
+   0,
+   14
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "guard_post",
+     "0"
+    ],
+    [
+     "vault_door",
+     "0"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ },
+ "inside": {
+  "shell": [
+   "felt roof",
+   "front boards",
+   "back boards",
+   "left lining",
+   "right lining",
+   "threshold"
+  ],
+  "works": [
+   "entry door",
+   "side casement",
+   "firebox door",
+   "grate",
+   "firebrick",
+   "stove pipe",
+   "lamp"
+  ]
+ }
+}
