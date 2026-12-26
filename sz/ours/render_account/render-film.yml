@@ -1,0 +1,105 @@
+name: Render film
+# Draws films that https://github.com/DioEnterRight/shorts-bot orders (a pre-release film-order-<id> there) and puts the picture on a release here. No key, no sound, no post.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: film
+env:
+  HOME_REPO: DioEnterRight/shorts-bot
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  plan:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    outputs:
+      id: ${{ steps.find.outputs.id }}
+      parts: ${{ steps.plan.outputs.parts }}
+      slug: ${{ steps.plan.outputs.slug }}
+    steps:
+      - id: find
+        name: The oldest order without a film
+        run: |
+          set -euo pipefail
+          gh api "repos/$HOME_REPO/releases?per_page=100" --jq '[.[] | select((.tag_name | startswith("film-order-")) and .author.login == "DioEnterRight" and (.assets | length) == 2)] | reverse | .[].tag_name' > orders
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name' > films
+          while read -r t; do id="${t#film-order-}"
+            [[ "$id" =~ ^[a-z0-9-]+$ ]] || continue
+            grep -qx "film-$id" films || { echo "id=$id" >> "$GITHUB_OUTPUT"; echo "order $id"; exit 0; }
+          done < orders
+          echo "nothing to draw"
+      - &fetch
+        name: The film
+        if: steps.find.outputs.id != '' || needs.plan.outputs.id != ''
+        env:
+          ID: ${{ steps.find.outputs.id || needs.plan.outputs.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p o && gh release download "film-order-$ID" --repo "$HOME_REPO" --dir o
+          echo "$(jq -r .bundle_sha256 o/order.json)  o/film.tgz" | sha256sum -c
+          tar -xzf o/film.tgz -C o && python3 o/render_account.py check o
+      - &tools
+        name: Pinned browser and renderer
+        if: steps.find.outputs.id != '' || needs.plan.outputs.id != ''
+        run: |
+          set -euo pipefail
+          bash o/ours/ci/renderer_setup.sh lavapipe ubuntu-26.04
+          cd o/ws && npm ci --no-audit --no-fund --ignore-scripts
+      - id: plan
+        name: Share the frames out
+        if: steps.find.outputs.id != ''
+        run: |
+          set -euo pipefail
+          S=$(jq -r .slug o/order.json); Q=$(jq -r .q o/order.json)
+          (cd o/ws && node ../ours/ci/film_render.mjs "episodes/$S/index.html" --count --backend lavapipe --q "$Q" --frames all --json ../counts.json)
+          echo "parts=$(python3 o/render_account.py plan o)" >> "$GITHUB_OUTPUT"
+          echo "slug=$S" >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    if: needs.plan.outputs.id != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - run: echo "END=$(( $(date +%s) + 340 * 60 ))" >> "$GITHUB_ENV"
+      - *fetch
+      - *tools
+      - name: Draw
+        env:
+          FRAMES: ${{ matrix.part.frames }}
+          SLUG: ${{ needs.plan.outputs.slug }}
+        run: cd o/ws && node ../ours/ci/film_render.mjs "episodes/$SLUG/index.html" --backend lavapipe --q "$(jq -r .q ../order.json)" --frames "$FRAMES" --out ../part --deadline "$END"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: part-${{ matrix.part.n }}
+          path: o/part/
+          retention-days: 3
+  film:
+    needs: [plan, draw]
+    if: always() && needs.plan.outputs.id != ''
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - *fetch
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: part-*
+          path: o/parts
+      - name: Join and hand over
+        env:
+          ID: ${{ needs.plan.outputs.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p o/parts && python3 o/render_account.py join o
+          gh release create "film-$ID" o/film/* --repo "$GITHUB_REPOSITORY" --title "Film $ID" --notes "Picture only. Fetched by shorts-bot."
