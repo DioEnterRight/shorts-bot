@@ -6049,7 +6049,8 @@
       "ig_state": "posted",
       "yt_video_id": "UdVO3lbylXk",
       "yt_state": "posted",
-      "published_at": "2026-12-12T12:02+05:30"
+      "published_at": "2026-12-12T12:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-125514-en-why-a-dollar-is-called-a-buc",
@@ -10560,8 +10561,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261226-073848-en-sweden-s-dagen-h-road-switch",
-      "status": "queued",
-      "created": "2026-12-26T08:52+05:30"
+      "status": "published",
+      "created": "2026-12-26T08:52+05:30",
+      "slot": "2026-12-26 12:00",
+      "ig_media_id": "18156799150513928",
+      "ig_link": "https://www.instagram.com/reel/DhZtx5RqV6a/",
+      "ig_state": "posted",
+      "yt_video_id": "lAoe1DWyoGU",
+      "yt_state": "posted",
+      "published_at": "2026-12-26T12:02+05:30"
     },
     {
       "id": "20261226-085410-hi-selling-free-pea-pods-to-dai",
