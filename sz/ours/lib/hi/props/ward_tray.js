@@ -11,6 +11,7 @@ import * as MESH from './ward_tray_mesh.js';
 import { kit, own, painted, measure, clamp, RAD } from './ward_kit.js';
 
 export const DIM = { W: .36, D: .26, H: .0712, FLOOR: .0036, CLEAR: .10, LIFT: .08, DRAW: .034, SPREAD: 18, CAP: .022 };
+const ASIDE = { 1: [-.028, -.0558, .025], 2: [.008, -.0558, .037] }, ease = k => { const q = Math.max(0, Math.min(1, k)); return q * q * (3 - 2 * q); };   // where a cap lies when its bottle is open
 
 // a paper label, typed and stamped, a little yellowed and stained
 function label(name, line, band) {
@@ -91,14 +92,15 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
     node['kidney dish'].position.y += DIM.LIFT * k_('kidney dish');
     node['syringe plunger'].position.x = home['syringe plunger'].x + DIM.DRAW * k_('syringe plunger');
     node['forceps arm'].rotation.y = DIM.SPREAD * RAD * k_('forceps arm');
-    for (const i of [1, 2]) node[`bottle cap ${i}`].position.y = home[`bottle cap ${i}`].y + DIM.CAP * k_(`bottle cap ${i}`);
+    for (const i of [1, 2]) { const n = `bottle cap ${i}`, k = k_(n), up = ease(k / .3), over = ease((k - .25) / .45), down = ease((k - .65) / .35), [dx, dy, dz] = ASIDE[i];   /* off the neck, over the shoulder, down onto the tray beside its bottle */
+      node[n].position.set(home[n].x + dx * over, home[n].y + DIM.CAP * up * (1 - down) + dy * down, home[n].z + dz * over); }
   };
   const set = (p = {}) => { if (p.shake != null) st.shake = p.shake; if (p.open) Object.assign(st.open, p.open); pose(); return api; };
   const add = o => opens.push({ part: o.name, source: 'A', set: k => set({ open: { [o.name]: k } }), ...o });
   add({ name: 'kidney dish', kind: 'push', motion: 'lifted off the tray', limits: { m: [0, DIM.LIFT * scale] }, axis: [0, 1, 0] });
   add({ name: 'syringe plunger', kind: 'push', motion: 'drawn out of the barrel', limits: { m: [0, DIM.DRAW * scale] }, axis: [1, 0, 0] });
   add({ name: 'forceps arm', kind: 'turn', at: 'end', min: 15, motion: 'opens on its screw joint', limits: { deg: [0, DIM.SPREAD] }, axis: [0, 1, 0] });
-  for (const i of [1, 2]) add({ name: `bottle cap ${i}`, kind: 'push', motion: 'screwed off and lifted (only the lift is shown)', limits: { m: [0, DIM.CAP * scale] }, axis: [0, 1, 0] });
+  for (const i of [1, 2]) { const v = new THREE.Vector3(...ASIDE[i]), d = v.length(); add({ name: `bottle cap ${i}`, kind: 'push', motion: 'taken off and laid beside the bottle', limits: { m: [0, d * scale] }, axis: v.divideScalar(d).toArray() }); }
   const v = (...a) => new THREE.Vector3(...a).multiplyScalar(scale);
   pose();
   const api = { group, set, state: st, opens, sections: [], grips: [], plain: 'one thing of the hospital ward: no rooms', fixed: {}, drawn: { 'printed label': 'paper stuck on the bottle', 'printed scale': 'graduations burnt onto the barrel' },
@@ -113,5 +115,5 @@ export async function demo(ctx) {
   return stage(ctx, K, { kind: 'counter', views: [
     { pos: [.30, 1.02, .78], look: [0, .012, .004], fov: 34, set: { open: rest } },
     { pos: [-.22, .42, .40], look: [-.055, .012, .022], fov: 34, set: { open: { ...rest, 'syringe plunger': 1, 'forceps arm': 1 } } },
-    { pos: [-.36, .50, .62], look: [0, .040, -.030], fov: 36, set: { open: { ...rest, 'kidney dish': .55, 'bottle cap 2': 1 } } }] });
+    { pos: [-.36, .50, .62], look: [0, .040, -.030], fov: 36, set: { open: { ...rest, 'bottle cap 2': 1 } } }] });
 }
