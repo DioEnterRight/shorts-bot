@@ -9779,7 +9779,7 @@
    "glb": "sz/ours/models/glb/domino.glb",
    "triangles": 14584,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: 50 x 25 x 10 mm, bone 5.8 mm on ebony, brass spinner. No source read.",
+   "facts": "Old bone-and-ebony tiles: 3.5 x 1.9 x 0.95 cm (about 1890, antiques-atlas.com), 4.5 x 2.0 x 1.0 (about 1880, search summary); ours 5.0 x 2.5 x 1.0 is up to 43 % larger. [A] print.",
    "poly": 14588,
    "grips": [],
    "film": {
@@ -9864,7 +9864,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: size, lever run 48 mm, tray run 100 mm, wire layout. No source read, no maker drawn.",
+   "facts": "Real one looked up (Sunbeam T9, thehenryford.org artifact 359616): 24.8 x 19.05 x 14.3 cm; ours 27 x 18.8 x 16.2 with its lever: up to 13 % larger. [A] works, travels.",
    "poly": null,
    "grips": [],
    "film": {
@@ -9928,7 +9928,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: board 72 x 13 cm, hook 12 cm. No source read.",
+   "facts": "Real ones: large hat-and-coat hook 14.6 x 3.2 x 11.4 cm (search summary), 1890s rail 129.5 x 11.4 x 10.2 cm with an unknown number of hooks (chairish.com). Ours: hook 12 cm, board 72 x 13 cm for four. [A] the rest.",
    "poly": null,
    "grips": [],
    "film": {
@@ -9992,7 +9992,7 @@
    "glb": null,
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] 1.8 m across, 30 cm thick at the hole, 29 cm hole, step rings, pole 2.5 m. No source read.",
+   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). Ours 1.8 m, 22 cm thick at the hole, hole 29 cm. [A] lean, steps, pole.",
    "poly": 93160,
    "grips": [],
    "film": {
@@ -10051,8 +10051,8 @@
    ],
    "target_m": [
     0.116,
-    0.0122,
-    0.099
+    0.0125,
+    0.098
    ],
    "source": "built by sz/ours/blender/wallet_card.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10060,7 +10060,7 @@
    "glb": null,
    "triangles": 61910,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: 112 x 90 mm closed; cards 85.6 x 54 mm (the common card size, from memory).",
+   "facts": "Modern bifold wallets closed about 11.5 x 9.5 x 1.5 to 1.7 cm (search summaries); ours 11.6 x 9.8 x 1.25 with only three cards and two notes. [A] the inside.",
    "poly": 61910,
    "grips": [],
    "film": {
@@ -10115,8 +10115,8 @@
    ],
    "target_m": [
     0.3068,
-    0.0141,
-    0.0427
+    0.0128,
+    0.0547
    ],
    "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10124,7 +10124,7 @@
    "glb": null,
    "triangles": 17676,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all but the length (12 in = 304.8 mm): width 30 mm, slide run 18 cm. No source read.",
+   "facts": "12-inch boxwood rule of 1832-50: 30.48 x 4.2 x 0.3 cm (Winterthur 16535); ours 30.5 x 4.2 x 0.32, the brass slide with its thumb rest is ours [A].",
    "poly": 17676,
    "grips": [],
    "film": {
@@ -10188,7 +10188,7 @@
    "glb": null,
    "triangles": 73120,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: tray 30 x 21 cm with handles, house 10 x 7.6 x 9 cm. No source read.",
+   "facts": "A plated 12-inch salver of 1862 is 30.5 cm across and 3.8 cm high (antiques-atlas.com); ours is oblong, 30 x 21 cm with handles [A]; the model house is ours.",
    "poly": 73120,
    "grips": [],
    "film": {
@@ -10240,9 +10240,9 @@
    ],
    "replaces": [],
    "target_m": [
-    0.36,
-    0.158,
-    0.23
+    0.333,
+    0.162,
+    0.229
    ],
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -10250,7 +10250,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "[A] all: size, dial of ten holes 28 degrees apart, stop at four o clock, works under the cover. No source read, no maker drawn.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. [A] handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
