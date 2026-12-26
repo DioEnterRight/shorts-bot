@@ -10314,7 +10314,28 @@
    "proof": "sz/ours/models/proof/schoolhouse_clock/",
    "glb": null,
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
-   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn."
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn.",
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0.591,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   },
   {
    "id": "mailbox_red",
@@ -10376,6 +10397,330 @@
      "ours": [
       "t0.00",
       "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "auction_clock",
+   "what": "Dutch auction clock of the flower halls on its oak stand: one hand falling from a hundred, glass front, hatch with motor, gears and brake, lot number drums, buyer's button, bell (ours)",
+   "module": "sz/ours/lib/en/props/auction_clock.js",
+   "episode_path": "props/auction_clock.js",
+   "demo": "m=props/auction_clock",
+   "tags": {
+    "kind": "auction clock",
+    "power": "electric",
+    "era": [
+     1903,
+     2000
+    ],
+    "region": "Netherlands",
+    "scale": 1.0
+   },
+   "type": "Dutch auction clock with one falling hand",
+   "copy_for": "sz/ours/lib/en/props/auction_clock.js",
+   "needs": [
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/auction_clock"
+   ],
+   "target_m": [
+    1.36,
+    2.53,
+    0.68
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/auction_clock/",
+   "glb": null,
+   "budget": "Big piece: up to 150,000 triangles.",
+   "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn.",
+   "film": {
+    "set": "street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    },
+    "fill": [
+     0.3,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "h4_watch_cushion",
+   "what": "Harrison's fourth marine timekeeper on a red velvet cushion: big silver pair-cased watch with scrolled white dial and centre seconds, lifts off, opens, movement swings out and runs (ours, real size)",
+   "module": "sz/ours/lib/en/props/h4_watch_cushion.js",
+   "episode_path": "props/h4_watch_cushion.js",
+   "demo": "m=props/h4_watch_cushion",
+   "tags": {
+    "kind": "marine timekeeper",
+    "power": "spring",
+    "era": [
+     1759,
+     1780
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "type": "Harrison H4 sea watch on a cushion",
+   "copy_for": "sz/ours/lib/en/props/h4_watch_cushion.js",
+   "needs": [
+    "sz/ours/lib/en/props/watch_works.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/h4_watch_cushion"
+   ],
+   "target_m": [
+    0.22,
+    0.12,
+    0.22
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/h4_watch_cushion/",
+   "glb": null,
+   "budget": "Hand thing seen close: up to 150,000 triangles.",
+   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). [A] cushion, dial drawing, hand shapes, the works' layout. Signature left off.",
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "watch_home",
+   "what": "Eighteenth-century pair-cased verge pocket watch, two dials as a setting (home time, local time): inner watch lifts out, glass opens, movement swings out, balance, fusee and train work (ours, real size)",
+   "module": "sz/ours/lib/en/props/watch_home.js",
+   "episode_path": "props/watch_home.js",
+   "demo": "m=props/watch_home",
+   "tags": {
+    "kind": "pocket watch",
+    "power": "spring",
+    "era": [
+     1700,
+     1850
+    ],
+    "region": "England",
+    "scale": 1.0
+   },
+   "type": "pair-cased verge pocket watch",
+   "copy_for": "sz/ours/lib/en/props/watch_home.js",
+   "needs": [
+    "sz/ours/lib/en/props/watch_works.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "made/watch_home",
+    "made/watch_local"
+   ],
+   "target_m": [
+    0.0505,
+    0.0237,
+    0.0714
+   ],
+   "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/watch_home/",
+   "glb": null,
+   "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn.",
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stone_cross",
+   "what": "One-piece sandstone Latin cross on a grave, England about 1860: chamfered arms, R.I.P. cut near the head, a recess with a small raised cross, moss on its tops, trodden earth at the foot (ours, real size)",
+   "module": "sz/ours/lib/en/props/stone_cross.js",
+   "episode_path": "props/stone_cross.js",
+   "demo": "m=props/stone_cross",
+   "tags": {
+    "kind": "grave marker",
+    "power": "none",
+    "era": [
+     1860,
+     2000
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "sandstone Latin cross grave marker, c.1860",
+   "copy_for": "sz/ours/lib/en/props/stone_cross.js",
+   "needs": [
+    "sz/ours/lib/en/props/stone_cross_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "graveyard/cross"
+   ],
+   "target_m": [
+    0.502,
+    0.991,
+    0.24
+   ],
+   "source": "built by sz/ours/blender/stone_cross.py for Cons & Coins, 2026-12-26; size and look: antiques-atlas.com listing as155a851",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/stone_cross/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Outdoor thing: up to 150,000 triangles.",
+   "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. [A] back face, earth collar, full height above ground; no initials carved.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bombay_taxi",
+   "what": "Black and yellow Bombay taxi: small four-door saloon with working doors, windows, bonnet over the engine, boot with spare wheel, steering, gear lever, pedals and a hand-worked fare meter outside (ours, real size)",
+   "module": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "episode_path": "props/bombay_taxi.js",
+   "demo": "m=props/bombay_taxi",
+   "tags": {
+    "kind": "taxi",
+    "power": "petrol",
+    "era": [
+     1964,
+     2010
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "four-door saloon of the 1960s as a Bombay taxi",
+   "copy_for": "sz/ours/lib/hi/props/bombay_taxi.js",
+   "needs": [
+    "sz/ours/lib/hi/props/bombay_taxi_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    3.93,
+    1.468,
+    1.46
+   ],
+   "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bombay_taxi/",
+   "glb": null,
+   "triangles": 144564,
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn.",
+   "poly": 144564,
+   "grips": [],
+   "film": {
+    "set": "street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
      ]
     }
    }
