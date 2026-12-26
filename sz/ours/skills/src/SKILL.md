@@ -39,7 +39,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 0. A true story only: `python studio.py source <video> <address>` for two pages; it keeps their text, read it, every fact comes from there. A page that cannot be fetched: take another one, or the buyer pastes its
    text into a file (`--file`). The pages say something else than the buyer's idea? Tell the buyer and use what is true.
 1. `python studio.py brief <video> script`, read the file it names. The form of the files: guide/script.md.
-2. Write `design.md` and `lines.json` into `org/ws/episodes/<video>/`.
+2. Write `design.md` (the pictures first), then `lines.json`, into `org/ws/episodes/<video>/`.
 3. `python studio.py judge <video> script`. It first counts and measures, then asks for a fresh judge (see "The judge" below). Repair what is named.
 4. Show the buyer the numbered lines and the sources. A wish of theirs: change those lines, judge again, show again. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
 5. `python studio.py voice <video>`, let them listen, and go on. A line named by the listener: the buyer listens to it (guide/voice.md). Otherwise nothing to approve here; another voice is `python studio.py voice <video> <the other voice>`.

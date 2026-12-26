@@ -29,5 +29,6 @@
 <!-- /only -->
 - A story of the buyer's own: `"story": "own"`, no real person, place or firm, `facts` lists what happens in the story, `sources` says "own story", and the description says it is made up.
 
-`org/ws/episodes/<video>/design.md`, short: the story in three sentences, the two sources with their addresses, where it plays, who is in it, and a list "needs": for every action the thing, where it
-comes from, the opening it passes through, the surface it ends on, the seat under every sitting person, the hand that holds it.
+`org/ws/episodes/<video>/design.md`: think the pictures out BEFORE you write the words. First the story in three sentences and, for a true one, the two sources with their addresses. Then for every line one
+item of 15 to 40 words: the place, who is there, where every thing of that line's `shows` lies or stands (the same names), what the hands do (from where they take a thing, through which opening, on what surface
+it ends), the seat under every sitting person, the light, what the camera goes to. A few words are no design: the machine sends a stub back (under 100 words, or the shown things without their place).

@@ -74,9 +74,9 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
     studio("brief", "ride", "script")
     assert "Take its idea, not its numbers" in (home / "work/ride/brief_script.md").read_text(encoding="utf-8")
     ep = home / "org/ws/episodes/ride"
-    ep.joinpath("design.md").write_text("The man in the car. Needs: a car.\n", encoding="utf-8")
     lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
+    ep.joinpath("design.md").write_text("\n".join(f"- {x['id']}: on the road by the stadium; {', '.join(x['shows'])} in the middle of the picture, morning light, the camera goes along" for x in lines["lines"]), encoding="utf-8")
     assert "two sources" in studio("judge", "ride", "script", ok=(1,))
     page = tmp_path / "page.txt"
     page.write_text("A paragraph about the weather of that week and nothing else that matters here at all.\n" * 6 + "The runner Fred Lorz dropped out with cramps at about nine miles and rode in a car.\n", encoding="utf-8")
@@ -163,7 +163,7 @@ def test_a_film_is_read_whole_in_parts_by_fresh_readers(tmp_path):
 
     r = go()
     asks = sorted((ep / "judge").glob("*.ask.md"))
-    assert r.returncode == 3 and len(asks) == 3 and "3 FRESH JUDGES" in r.stdout, r.stdout + r.stderr      # two parts and the whole film
+    assert r.returncode == 3 and len(asks) == 7 and "7 FRESH JUDGES" in r.stdout, r.stdout + r.stderr      # two parts, three of the second reader, the whole film, the edges
     for q in asks:
         assert 1 <= len(list((ep / "judge" / q.name.split(".")[0]).iterdir())) <= 8
         t = q.read_text(encoding="utf-8")
