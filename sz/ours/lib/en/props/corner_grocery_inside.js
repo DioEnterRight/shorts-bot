@@ -46,6 +46,9 @@ export async function inside(ctx, K) {
   // the counter's cream panels lie deep in their mouldings: painted boards that are wiped every day keep their grime in the corners only
   for (const m of group.children) if (m.name === 'counter boards') { const a = m.geometry.attributes.aAge; for (let i = 0; i < a.count; i++) a.setX(i, .72 + .28 * a.getX(i)); }
 
+  // the gondola's steps butt against its spine: that hidden edge is neither rubbed nor bright
+  for (const m of group.children) if (m.name === 'gondola') { const p = m.geometry.attributes.position, q = m.geometry.attributes.aAge; for (let i = 0; i < p.count; i++) if (Math.abs(p.getX(i) - .75) < .02 && p.getY(i) < 1.2) { q.setX(i, Math.min(q.getX(i), .35)); q.setY(i, 0); } }
+
   // the refrigerator's doors are one door hung three times, the wall board's irons one bracket under three places
   for (const j of [2, 3]) { const d = nodes['refrigerator door 1'].clone(true); d.name = `refrigerator door ${j}`; d.position.z += (j - 1) * (3.1 - .12) / 3; nodes[d.name] = d; }
   for (const m of group.children.filter(q => q.name === 'rack irons')) for (const dx of [1.05, 2.12]) { const c = m.clone(); c.position.x += dx; group.add(c); }
@@ -81,7 +84,9 @@ export async function inside(ctx, K) {
   one('shelf bay', 'wall shelves', [...[0, 1, 2, 3, 4, 5].map(i => [-X, 0, -8.62 + (i + .5) * 7.12 / 6]), ...[0, 1, 2].map(i => [X, 0, -5.06 + (i + .5) * 3.56 / 3, PI])], { shift: true });
 
   // the refrigerator's cold end: a ribbed cooling unit under the roof of every bay, a drip tray below it
-  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3; for (let j = 0; j < 3; j++) { const z = Z0 + .06 + (j + .5) * w, x = XF + .44; put('cooling unit', S.galvanized, K.span(x - .13, x + .13, 1.79, 1.93, z - .27, z + .27, .012), ...[-1, 1].map(s => K.span(x - .10, x + .10, 1.925, 1.995, z + s * .2 - .012, z + s * .2 + .012, .003)));
+  // and a frame round every wire shelf, else the thin wires read as loose lines
+  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3; for (let j = 0; j < 3; j++) { const z = Z0 + .06 + (j + .5) * w, x = XF + .44, a = Z0 + .06 + j * w + .036, b = a + w - .072;
+      for (const y of [.944, 1.444]) { put('refrigerator shelves', S.nickel, ...[XF + .09, XF + .685].map(q => K.span(q - .006, q + .006, y - .008, y + .006, a, b, .002)), ...[a, (2 * a + b) / 3, (a + 2 * b) / 3, b].map(q => K.span(XF + .09, XF + .685, y - .008, y + .002, q - .004, q + .004, .001))); } put('cooling unit', S.galvanized, K.span(x - .13, x + .13, 1.79, 1.93, z - .27, z + .27, .012), ...[-1, 1].map(s => K.span(x - .10, x + .10, 1.925, 1.995, z + s * .2 - .012, z + s * .2 + .012, .003)));
       for (let i = 0; i < 11; i++) put('cooling unit', S.galvanized, K.span(x - .145, x + .145, 1.778, 1.942, z - .25 + i * .05 - .004, z - .25 + i * .05 + .004, .002)); put('drip tray', S.enamel_white, K.moulding(.60, .34, [[0, 0], [0, .024], [.004, .027], [.010, .024], [.014, .006], [.05, .004]]).rotateX(-PI / 2).rotateY(PI / 2).translate(x, 1.722, z), K.span(x - .165, x + .165, 1.720, 1.726, z - .295, z + .295, .001)); }
     fixed['cooling unit'] = 'screwed under the roof'; fixed['drip tray'] = 'hangs on the cooling unit; it is emptied from inside'; }
 

@@ -1,0 +1,24 @@
+stagecheck: 0 figures, 6 objects, 266 frames at 10 fps ...........
+places: P0@0.00s · shots: 3 · cuts listed: 2 (0 jump in time)
+declared exceptions:
+  free: /^corner grocery$/ 2.2–3.1 · the full-model test works 'awning arms' by itself
+  free: /^awning arms \(in corner grocery\)$/ 2.2–3.1 · the full-model test works 'awning arms' by itself
+  free: /^corner grocery$/ 5.5–6.4 · the full-model test works 'front door' by itself
+  free: /^front door \(in corner grocery\)$/ 5.5–6.4 · the full-model test works 'front door' by itself
+  free: /^corner grocery$/ 25.55–26.45 · the full-model test works 'rear door' by itself
+  free: /^rear door \(in corner grocery\)$/ 25.55–26.45 · the full-model test works 'rear door' by itself
+  free: /^corner grocery$/ 0.1–1 · the full-model test works 'A-board rear leaf' by itself
+  free: /^A-board rear leaf \(in corner grocery\)$/ 0.1–1 · the full-model test works 'A-board rear leaf' by itself
+  free: /^corner grocery$/ 20.6–21.5 · the full-model test works 'stock room door' by itself
+  free: /^stock room door \(in corner grocery\)$/ 20.6–21.5 · the full-model test works 'stock room door' by itself
+  free: /^corner grocery$/ 18.95–19.849999999999998 · the full-model test works 'refrigerator door 1' by itself
+  free: /^refrigerator door 1 \(in corner grocery\)$/ 18.95–19.849999999999998 · the full-model test works 'refrigerator door 1' by itself
+  free: /^corner grocery$/ 17.55–18.45 · the full-model test works 'refrigerator door 2' by itself
+  free: /^refrigerator door 2 \(in corner grocery\)$/ 17.55–18.45 · the full-model test works 'refrigerator door 2' by itself
+  free: /^corner grocery$/ 16.15–17.049999999999997 · the full-model test works 'refrigerator door 3' by itself
+  free: /^refrigerator door 3 \(in corner grocery\)$/ 16.15–17.049999999999997 · the full-model test works 'refrigerator door 3' by itself
+  free: /^corner grocery$/ 12.6–13.5 · the full-model test works 'rolling ladder' by itself
+  free: /^rolling ladder \(in corner grocery\)$/ 12.6–13.5 · the full-model test works 'rolling ladder' by itself
+  free: /^corner grocery$/ 25.55–26.45 · the full-model test works 'hand truck wheels' by itself
+  free: /^hand truck wheels \(in corner grocery\)$/ 25.55–26.45 · the full-model test works 'hand truck wheels' by itself
+STAGECHECK: pass (no findings)
