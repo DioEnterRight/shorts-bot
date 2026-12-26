@@ -102,7 +102,7 @@ export async function front(ctx, K, { name = 'GROCERY' } = {}) {
   K.moves('front door', P.nodes['front door'], swing(92)); K.moves('rear door', P.nodes['rear door'], swing(100));
   const h = DOOR_W / 2, y1 = F + DOOR_H, RB = K.PLAN.REAR;
   K.open({ name: 'front door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 92] }, axis: [0, 1, 0], outline: [[-h, F, DOOR_Z], [h, F, DOOR_Z], [h, y1, DOOR_Z], [-h, y1, DOOR_Z]], eye: [.15, 1.6, .9], inside: ['linoleum floor', 'gondola', 'service counter', 'service counter front', 'tin ceiling', 'wall shelves', 'partition', 'plaster walls', 'stock room door'] });
-  K.open({ name: 'rear door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 100] }, axis: [0, 1, 0], outline: [[RB[0], F, -D + .165], [RB[1], F, -D + .165], [RB[1], RB[3], -D + .165], [RB[0], RB[3], -D + .165]], eye: [1.85, 1.6, -D - 1.3], inside: ['stock room floor', 'stock shelves', 'partition', 'stock room ceiling', 'plaster walls', 'stock room door', 'hand truck', 'stock room frame'] });
+  K.open({ name: 'rear door', kind: 'hinge', motion: 'swing', limits: { deg: [0, 100] }, axis: [0, 1, 0], outline: [[RB[0], F, -D + .165], [RB[1], F, -D + .165], [RB[1], RB[3], -D + .165], [RB[0], RB[3], -D + .165]], eye: [2.25, 1.6, -D - 1.1], inside: ['stock room floor', 'stock shelves', 'partition', 'stock room ceiling', 'plaster walls', 'stock room door', 'hand truck', 'stock room frame'] });
 
   // the A-board near the corner, turned a little to the walker; its rear leaf folds against the front one
   const A = new THREE.Group(), leaf = P.nodes['A-board rear leaf']; A.name = 'A-board stand'; A.add(P.nodes['A-board'], leaf); A.position.set(-2.72, .004, 1.02); A.rotation.y = -.42; K.group.add(A);

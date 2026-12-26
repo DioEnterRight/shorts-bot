@@ -80,10 +80,15 @@ export async function inside(ctx, K) {
 
   one('shelf bay', 'wall shelves', [...[0, 1, 2, 3, 4, 5].map(i => [-X, 0, -8.62 + (i + .5) * 7.12 / 6]), ...[0, 1, 2].map(i => [X, 0, -5.06 + (i + .5) * 3.56 / 3, PI])], { shift: true });
 
+  // the refrigerator's cold end: a ribbed cooling unit under the roof of every bay, a drip tray below it
+  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3; for (let j = 0; j < 3; j++) { const z = Z0 + .06 + (j + .5) * w, x = XF + .44; put('cooling unit', S.galvanized, K.span(x - .13, x + .13, 1.79, 1.93, z - .27, z + .27, .012), ...[-1, 1].map(s => K.span(x - .10, x + .10, 1.925, 1.995, z + s * .2 - .012, z + s * .2 + .012, .003)));
+      for (let i = 0; i < 11; i++) put('cooling unit', S.galvanized, K.span(x - .145, x + .145, 1.778, 1.942, z - .25 + i * .05 - .004, z - .25 + i * .05 + .004, .002)); put('drip tray', S.enamel_white, K.moulding(.60, .34, [[0, 0], [0, .024], [.004, .027], [.010, .024], [.014, .006], [.05, .004]]).rotateX(-PI / 2).rotateY(PI / 2).translate(x, 1.722, z), K.span(x - .165, x + .165, 1.720, 1.726, z - .295, z + .295, .001)); }
+    fixed['cooling unit'] = 'screwed under the roof'; fixed['drip tray'] = 'hangs on the cooling unit; it is emptied from inside'; }
+
   // ── what works in here ──
   const hinge = (n, node, deg, dir, o) => { K.moves(n, node, (g, k) => { g.rotation.y = k * deg * dir * RAD; }); group.add(node); open({ name: n, kind: 'hinge', motion: 'swing', limits: { deg: [0, deg] }, axis: [0, 1, 0], ...o }); };
   hinge('stock room door', nodes['stock room door'], 95, 1, { outline: [[SD[0], F, PART - .095], [SD[1], F, PART - .095], [SD[1], SD[3], PART - .095], [SD[0], SD[3], PART - .095]], eye: [-.85, 1.6, PART + 1.5], inside: ['stock room floor', 'stock shelves', 'plaster walls', 'stock room ceiling', 'stock room boarding', 'wall rack'] });
-  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3; for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w, b = a + w; hinge(`refrigerator door ${j + 1}`, nodes[`refrigerator door ${j + 1}`], 95, -1, { outline: [[XF, .52, a + .04], [XF, .52, b - .04], [XF, 1.99, b - .04], [XF, 1.99, a + .04]], eye: [XF - 1.2, 1.4, (a + b) / 2], inside: ['refrigerator shelves', 'refrigerator'] }); } }
+  { const Z0 = -8.35, XF = X - .78, w = (3.1 - .12) / 3; for (let j = 0; j < 3; j++) { const a = Z0 + .06 + j * w, b = a + w; hinge(`refrigerator door ${j + 1}`, nodes[`refrigerator door ${j + 1}`], 95, -1, { outline: [[XF, .52, a + .04], [XF, .52, b - .04], [XF, 1.99, b - .04], [XF, 1.99, a + .04]], eye: [XF - 1.2, 1.4, (a + b) / 2], inside: ['refrigerator shelves', 'refrigerator', 'cooling unit', 'drip tray'] }); } }
   { const L = nodes['rolling ladder'], z = L.position.z; group.add(L); K.moves('rolling ladder', L, (g, k) => { g.position.z = z - 2.5 * k; }); open({ name: 'rolling ladder', kind: 'push', motion: 'slide', limits: { m: [0, 2.5] }, axis: [0, 0, -1] }); }
   { const W = nodes['hand truck wheels']; group.add(W); K.moves('hand truck wheels', W, (g, k) => { g.rotation.x = k * 2 * PI; }); open({ name: 'hand truck wheels', kind: 'turn', at: 'middle', motion: 'wheel', limits: { deg: [0, 360] }, axis: [1, 0, 0] }); }
   fixed['refrigerator grille'] = 'the air slots of the machine, screwed on'; fixed['rear reveal'] = 'plaster'; fixed['refrigerator'] = 'the case of the refrigerator';
