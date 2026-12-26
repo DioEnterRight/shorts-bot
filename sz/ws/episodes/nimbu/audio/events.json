@@ -1,8 +1,8 @@
 [
  {
-  "t": 0,
+  "t": 0.0,
   "sfx": "amb_market_05",
-  "db": -24,
+  "db": -19,
   "kind": "bed",
   "event": "ambience: the evening bazaar",
   "dur": 44.822,
