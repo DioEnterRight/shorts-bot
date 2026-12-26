@@ -93,3 +93,48 @@ def test_our_picture_against_the_one_the_owner_wants(pics):
     assert jq.target_fixes(res, "ours_a.jpg")[0]["fix"] == "add panels"
     assert jq.reaches(a, b, pair("ref", "slight"))["ok"] and jq.reaches(a, b, pair("our", "clear"))["ok"] and jq.reaches(a, b, pair("none", "equal"))["ok"]
     assert not jq.reaches(a, b, lambda p, f: "no idea")["ok"]
+
+
+REAL = {"bed": ("clear", ["new clear"] * 4), "scale": ("clear", ["new clear"] * 4), "grocery": ("slight", ["new slight", "new clear", "new clear", "new slight"]), "class40": ("slight", ["new slight"] * 4),
+        "same version": ("no", ["equal"] * 4), "backwards": ("no", ["old clear"] * 4), "one for the old": ("no", ["new clear"] * 3 + ["old slight"]), "half": ("no", ["new clear"] * 2 + ["equal"] * 2)}
+
+
+@pytest.mark.parametrize("name", REAL)
+def test_the_new_model_beside_its_old_version(pics, name):
+    """The first six are what Claude really said on 26 December 2026."""
+    want, says = REAL[name]
+
+    def call(prompt, files):
+        out, left = {}, iter(says)
+        for f in files:
+            with Image.open(f) as im:      # "our" pictures are darker or lighter: side() tells them apart
+                mid = im.crop((0, 0, 40, 40)).resize((1, 1)).getpixel((0, 0))
+            new_left = max(abs(a - b) for a, b in zip(mid, colour(pics / "ours_a.jpg"), strict=True)) < 12
+            who, _, by = next(left).partition(" ")
+            out[Path(f).name] = {"better": "equal" if who == "equal" else "left" if (who == "new") == new_left else "right", "by": by or "equal", "why": "flat"}
+        return json.dumps(out)
+    res = jq.better([(pics / "ours_a.jpg", pics / "ref_a.jpg")] * 2, call)
+    assert res["says"] == want and res["pictures"] == says
+
+
+def colour(f):
+    with Image.open(f) as im:
+        return im.convert("RGB").resize((1, 1)).getpixel((0, 0))
+
+
+def test_no_full_comparison_is_never_a_pass(pics):
+    two = [(pics / "ours_a.jpg", pics / "ref_a.jpg")] * 2
+    assert jq.better(two, lambda p, f: "no idea")["says"] == "" and jq.better(two, lambda p, f: json.dumps({"p1.jpg": {"better": "left", "by": "clear"}}))["says"] == ""
+
+
+def test_an_old_model_gets_a_page(tmp_path):
+    import runpy
+
+    m = runpy.run_path(str(Path(__file__).resolve().parents[1] / "sz/ours/tools/old_model.py"))
+    who, text = m["page"]("mailbox_red", 1.4)
+    assert who == "zz_old_mailbox_red" and "const DATA = 'Z2xURg" in text and "multiplyScalar(1.4 /" in text and "@ID@" not in text and "@H@" not in text
+    shape = [{"s": "box", "at": [0, 1, 0], "size": [1, 1, 1], "color": "#fff"}]
+    (tmp_path / "toaster.json").write_text(json.dumps({"shapes": shape}), encoding="utf-8")
+    m["page"].__globals__["MADE"] = tmp_path
+    who, text = m["page"]("made/toaster", 0.2)
+    assert who == "zz_old_toaster" and f"const DATA = {json.dumps(shape)};" in text
