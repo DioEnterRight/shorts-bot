@@ -16,7 +16,7 @@ export function groupsOf(W) {
   const out = [], small = x => SMALL.has(clean(x).toLowerCase().replace(/[^a-z']/g, '')), keys = keyWords(W);
   for (let i = 0; i < W.length; i++) {
     const a = W[i], b = W[i + 1], ws = [clean(a.w)]; let t1 = a.t1, key = keys.has(i) ? 0 : -1;
-    if (b && b.line === a.line && !/[.,!?…:;]$/.test(a.w) && (ws[0] + clean(b.w)).length <= 11 && b.t0 - a.t1 < .12 && (small(a.w) || !small(b.w))) { ws.push(clean(b.w)); t1 = b.t1; i++; if (keys.has(i)) key = 1; }
+    if (b && b.line === a.line && !/[.,!?…:;।]$/.test(a.w) && (ws[0] + clean(b.w)).length <= 11 && b.t0 - a.t1 < .12 && (small(a.w) || !small(b.w))) { ws.push(clean(b.w)); t1 = b.t1; i++; if (keys.has(i)) key = 1; }
     out.push({ t0: a.t0, t1, txt: ws.join(' '), ws, key });
   }
   for (let k = 0; k < out.length; k++) { const n = out[k + 1]; out[k].end = n && n.t0 - out[k].t1 <= .3 ? n.t0 : out[k].t1 + .15; }
@@ -75,7 +75,7 @@ export function drawGroup(g, W, H, p, q, t) {
 export const activeAt = (G, t) => { let cur = null; for (const q of G) { if (t < q.t0) break; if (t < q.end) cur = q; } return cur; };
 export async function makeCaptions(W, H, L, p) {
   checkStyle(p);
-  try { const f = new FontFace(FONT, 'url(core/Montserrat.ttf)', { weight: '100 900' }); await f.load(); document.fonts.add(f); }
+  try { const f = new FontFace(FONT, `url(${(L.WORDS || []).some(w => /[ऀ-ॿ]/.test(w.w)) ? 'sets/Poppins-ExtraBold.ttf' : 'core/Montserrat.ttf'})`, { weight: '100 900' }); await f.load(); document.fonts.add(f); }
   catch (e) { console.warn('caption font core/Montserrat.ttf missing (org-setup downloads it); using a fallback'); }
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.style.zIndex = 5; document.body.appendChild(c); const g = c.getContext('2d'), G = groupsOf(L.WORDS);
   return { groups: G, draw(t) { g.clearRect(0, 0, W, H); const q = activeAt(G, t); if (q) drawGroup(g, W, H, p, q, t); } };

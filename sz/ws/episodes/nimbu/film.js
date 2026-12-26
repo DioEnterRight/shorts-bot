@@ -6,7 +6,6 @@ import * as R6 from './cast/figure.js';
 import * as A from './cast/acting.js';
 import { CAST_IN, exOf } from './cast/cast_in.js';
 import * as ST from './lib/staging.js';
-import { romanCaptions } from './lib/roman.js';
 import { captionStyle } from './lib/caption_style.js';
 import { clock, lemon as lemonWay, R, LOT, CART, BOARD, TILT, DIDI, TEA, COP, STOOL, KICK, GRAB, AT, LIE } from './clock.js';
 import { build as lemonModel } from './lemon.js';
@@ -18,7 +17,7 @@ const WHO = { didi: 'sabzi_didi', chaiwala: 'chaiwala', kid: 'cricket_kid', hawa
 const HANG = { a: [.07, .17, -1.05] }, HOLD = p => ({ grip: p, kind: 'fist', palmB: [.2, -.6, -.7], poleB: [-.4, .5, -.7] });
 
 export async function build(ctx) {
-  romanCaptions(L);
+  for (const w of L.WORDS) w.w = w.w.replace(/[“”]/g, '');      // Hindi on the screen too, as Dio wants it (25 December): the voice's own Devanagari words
   const { TL_, TLE, DUR } = L, K = clock(L);
   // ── place and light: late violet evening, lamps on ──
   const SK = ctx.dry || await import('./world/skies.js'), sky = await SK.build(ctx, { preset: 'city_evening' }), st = sky.stateOf('city_evening'); sky.bake('city_evening'); { const S = L.STATES?.[st]; if (S) S.post = { ...S.post, sat: 1.14, contrast: .86, expo: 1.06 }; } ctx.setState(st, false, true); sky.set('city_evening');
