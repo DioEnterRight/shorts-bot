@@ -1,43 +1,37 @@
 {
  "id": "ward_bed",
  "stage": "rough",
- "module_sha": "1178011a7962e080",
+ "module_sha": "7fbce193cb79c8b1",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "1178011a7962e080+ab55680a9bfd6660+rough",
-  "sight": "3489",
+  "film_sha": "7fbce193cb79c8b1+ab55680a9bfd6660+rough",
+  "sight": "3331",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Nothing slides or vanishes. The back rest turns about a hinge at mid-bed. It is flat at 0.5 s, lifts at 1.5 s and is steep by 2.5 s. The mattress folds with it and the pillow rides on it. The chart board swings on its hook clips, tilting about 30 degrees in the motion pair. The crank turns about the screw axis, with the handle in a different place in the pair. The castor wheel and its fork show a different hub angle in the pair.",
-   "2": "The bed has a real inside. I see a wire-mesh spring base, a green mattress, a folded red and blue blanket, and a pillow. Under the frame there is a long threaded screw rod with a crank, a bearing block and a link arm to the back rest. There are also tubular rails, side stays and castors with forks. The headboard and footboard are round-bar frames with spindles.",
-   "3": "I found no hole, torn face or part passing through another. The see-through gaps are the open spring base and the spaces between frame tubes and spindles. On a real hospital bed the background shows through those, and their edges are clean. The back rest panel stays solid while it rises.",
-   "4": "Yes. In the t03.50 to t08.50 close-ups the crank, screw rod, chart and castors are lit, in focus and unobstructed. The t00.50 to t02.50 wide shots show the back rest clearly against the green wall.",
-   "5": "All four are right for the real type. The back rest is a lever hinged mid-bed, and it rises to a plausible semi-Fowler angle (0 to 65 degrees). The crank is a rotating wheel on the screw. The chart board is a hanging clipboard that swings on its hooks. The castors are wheels on a swivel fork. None slides or shrinks.",
-   "6": "None found. No floating part, flat picture standing in for a part, or see-through solid wall. The chart is a thin board that hangs from clip hooks, which is correct. The red blanket overhangs the mattress end a little, which reads as a folded blanket and not as a fault.",
-   "7": "The PACK side of side_by_side.jpg is an empty sky-and-grass gradient, so there is nothing to compare. Ours looks well made. It has rounded tube joints, collars with bolts, worn paint, mattress piping, a legible printed chart and a lit crank assembly. I see nothing clearly worse."
+   "1": "There is no door. The part that opens is the back rest, and it does open. In the strip it is flat at 0.5 s, starts lifting by 1.5 s, and is fully up at 2.5 s and later. The mattress and pillow tilt with it, and the hinge sits at the seat end of the mattress. The back rest rotates about that hinge and does not slide, shrink or vanish.",
+   "2": "Under the bed you can see the sprung wire-mesh base, the steel side rails and the crank's threaded screw rod. A black link rod runs from the screw to the back rest, and you can see the crank bracket, the castor forks and the stand legs. The mattress is a thick green slab with red-and-blue striped folded blankets on it. There is a real inside and no empty shell or black hole.",
+   "3": "I found no hole, missing face or part passing through another. The wedge gap under the raised back rest is open, the wall shows through it, and its edges are clean. That is a real open part of the design. The head and foot rails, which are bars with gaps between them, are also a real open part of the design. At 7.5-8.5 s a white sheet flap hangs past the right end of the mattress beside the raised back rest. It looks like draped cloth and not a tear, so I list it as a note only.",
+   "4": "Yes. The chart board, crank, screw, castor and back rest are all lit and in focus in the close strips (3.5-8.5 s). Nothing hides the moving parts. The wide shots at 0.5-2.5 s show the back rest clearly against the green wall.",
+   "5": "All four pairs are right for a Indian ward semi-Fowler bed. The back rest tilts up about 65 degrees on a hinge at the seat. The crank turns on its axis, and the handle has moved between the two cells. The chart board hangs from two hooks and swings about them, with its lower edge kicking out. The castor wheel rotates in its fork, and the hub and spokes change between the two cells. Nothing slides that should hinge, and no part is moving where it can't.",
+   "6": "No hole, see-through wall, flat picture standing in for a part, or floating part. The chart board hangs from its hooks and the castors touch the floor. The mattress bends cleanly with the back rest, and no part clips through another. The open gaps (rail bars, the wedge under the back rest, the frame under the mattress) are real open parts of the design.",
+   "7": "Ours is as well made as the pack models. It has beveled tubing with joint collars, chipped enamel wear, a readable chart with a printed grid, a knurled crank handle, a threaded screw, a rubber tyre on the castor and a stitched mattress. Nothing is clearly worse. At close range the sheet and mattress edges are slightly plainer than the tubing, which I list as a note only."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "side_by_side",
-    "what": "The PACK reference is blank (office_desk renders as empty sky and grass), so there is no usable comparison.",
-    "fix": "None needed for this model."
+    "time": "7.5-8.5 s",
+    "what": "A white sheet flap hangs past the end of the mattress beside the raised back rest. It reads as draped cloth but is ambiguous.",
+    "fix": "Optional: tuck the sheet or give it a clearer fold."
    },
    {
     "severity": "note",
-    "time": "0.5-2.5 s",
-    "what": "The wide shots show the bed as a side silhouette. It is correct for an Indian government-ward bed with a crank and a back rest.",
-    "fix": "None."
-   },
-   {
-    "severity": "note",
-    "time": "facts",
-    "what": "The crank turns and the chart swings; both are marked [A] in the facts. They are assumed, not sourced, and they look plausible.",
+    "time": "all",
+    "what": "The facts mark the crank turns, screw and link, chart swing and tube sizes as [A]. They are plausible and match the Indian semi-Fowler type.",
     "fix": "None."
    }
   ],

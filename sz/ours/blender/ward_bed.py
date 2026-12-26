@@ -213,7 +213,7 @@ def top(u, v):
 
 
 def hang(z, s):
-    return .086 + .005 * math.sin(z * 3.1 + 1 + (0 if s > 0 else 2.3)) + .004 * math.sin(z * 7.7 + (1.3 if s > 0 else 4.0))
+    return .049 + .005 * math.sin(z * 3.1 + 1 + (0 if s > 0 else 2.3)) + .004 * math.sin(z * 7.7 + (1.3 if s > 0 else 4.0))
 
 
 def along(s, k, z):

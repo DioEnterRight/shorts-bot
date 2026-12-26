@@ -7803,24 +7803,71 @@
    "source": "built by sz/ours/blender/ward_bed.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_bed/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_bed.glb",
    "triangles": 100298,
    "budget": "Ward prop: under 100,000 triangles and a mesh pack under 3 MB.",
    "facts": "Indian listings: 2060 x 910 x 600 mm semi-Fowler, back rest 40 to 80 degrees (search summaries). Ours 1.02 x 2.20 m with castors and crank, mattress top .62, back rest 0 to 65. [A] crank turns, screw and link, chart swing, tube sizes. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 100298,
    "size_m": [
-    1.02,
-    1.1,
-    2.2
+    1.0176,
+    1.0989,
+    2.1952
    ],
    "opens": [
-    "back rest",
-    "crank",
-    "chart board",
-    "castors"
+    {
+     "name": "back rest",
+     "part": "back rest",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       65
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crank",
+     "part": "crank",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       2160
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "chart board",
+     "part": "chart board",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       35
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "castors",
+     "part": "castor wheel 1",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do",
    "film": {
     "set": "ward",
     "at": [
@@ -7845,7 +7892,8 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_bin",
@@ -8280,7 +8328,7 @@
    "source": "built by sz/ours/blender/ward_table.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_table/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_table.glb",
    "triangles": 68942,
    "budget": "Furniture: 150,000 triangles.",
    "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8288,19 +8336,30 @@
    "poly": 68942,
    "size_m": [
     1.02,
-    0.742,
+    0.7424,
     1.1
    ],
    "opens": [
-    "table drawer"
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
-     -0.5,
+     -0.3,
      0,
-     0.6
+     -0.35
     ],
     "yaw": 180,
     "beside": {
@@ -8315,7 +8374,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_tea",
@@ -8351,7 +8411,7 @@
    "source": "built by sz/ours/blender/ward_tea.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tea/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_tea.glb",
    "triangles": 31758,
    "budget": "31,758 as the probe counts in round 4 (instanced bubbles once; drawn about 41,000 with all 90). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] .055 x .085, twelve flutes, wall 2.8 mm, base 9.6 mm. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -8384,8 +8444,7 @@
      ]
     }
    },
-   "sections": [],
-   "status": "not saved: the export left out the hidden splash (29,406 of 31,758 triangles); repaired, its stages run again"
+   "sections": []
   },
   {
    "id": "ward_tray",
@@ -8421,25 +8480,84 @@
    "source": "built by sz/ours/blender/ward_tray.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_tray/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_tray.glb",
    "triangles": 27014,
    "budget": "27,014 as the probe counts in round 7 (instanced cotton hairs once; drawn about 54,000 with all 900: mesh pack 24,996, hairs 27,000, barrel shine and labels). Not marked held in this entry, so the spec check uses 150,000; OVER the 25,000 line if it is counted as a held prop.",
    "facts": "[A] all sizes and travels: tray .36 x .26 from the brief, syringe 10 ml, forceps .15, bottles .065. Labels are our own. [A] in use to today: old furniture of this kind still stands in government wards.",
    "grips": [],
    "poly": 27014,
    "size_m": [
-    0.36,
+    0.3601,
     0.071,
-    0.26
+    0.2601
    ],
    "opens": [
-    "kidney dish",
-    "syringe plunger",
-    "forceps arm",
-    "bottle cap 1",
-    "bottle cap 2"
+    {
+     "name": "kidney dish",
+     "part": "kidney dish",
+     "kind": "push",
+     "motion": "lifted off the tray",
+     "limits": {
+      "m": [
+       0,
+       0.08
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "syringe plunger",
+     "part": "syringe plunger",
+     "kind": "push",
+     "motion": "drawn out of the barrel",
+     "limits": {
+      "m": [
+       0,
+       0.034
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "forceps arm",
+     "part": "forceps arm",
+     "kind": "turn",
+     "motion": "opens on its screw joint",
+     "limits": {
+      "deg": [
+       0,
+       18
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bottle cap 1",
+     "part": "bottle cap 1",
+     "kind": "push",
+     "motion": "taken off and laid beside the bottle",
+     "limits": {
+      "m": [
+       0,
+       0.06725057620570994
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bottle cap 2",
+     "part": "bottle cap 2",
+     "kind": "push",
+     "motion": "taken off and laid beside the bottle",
+     "limits": {
+      "m": [
+       0,
+       0.06742877723939535
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -8460,7 +8578,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_water",

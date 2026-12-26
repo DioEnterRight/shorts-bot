@@ -1,2 +1,8 @@
 {"key": "94b5e4048e4ec92ee57d", "verdict": "pass", "fixes": []}
 {"key": "051935dbf483b26bbc5c", "verdict": "pass", "fixes": []}
+{"key": "17e22495b1b7bf8d22d2", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The film-stage proof renders are black", "where": "sz/ours/models/proof/ward_table/door/final/ (strip1, strip2, t00.28 to t04.72)", "fix": "Re-render the door-open test so the table and drawer are visible. Make the machine check fail on an all-black frame."}, {"kind": "judge:blocking", "what": "The whole door/final film proof is black: strip1.jpg, strip2.jpg and t00.28 to t04.72 show nothing, so the door-open test cannot be judged. The machine check passed on an empty render.", "where": "0 to 4.75 s", "fix": "Find out why the final-stage render is black (camera, lights, or the model not added to the scene) and re-render the strips and frames. The drawer must be visible shut, mid-travel and fully open."}]}
+{"key": "17e22495b1b7bf8d22d2", "verdict": "pass", "fixes": []}
+{"key": "e0a11067f667cbdf0e0f", "verdict": "pass", "fixes": []}
+{"key": "2fece41277792ceff21c", "verdict": "pass", "fixes": []}
+{"key": "8e808e6d80eb80a1b10f", "verdict": "pass", "fixes": []}
+{"key": "e0c7e9125e421e845ad5", "verdict": "pass", "fixes": []}

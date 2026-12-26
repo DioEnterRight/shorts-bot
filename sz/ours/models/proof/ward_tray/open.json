@@ -1,6 +1,6 @@
 {
  "id": "ward_tray",
- "module_sha": "ddb7e21266c80ad3",
+ "module_sha": "eb94fff65d964a9a",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -47,11 +47,11 @@
    "name": "bottle cap 1",
    "part": "bottle cap 1",
    "kind": "push",
-   "motion": "screwed off and lifted (only the lift is shown)",
+   "motion": "taken off and laid beside the bottle",
    "limits": {
     "m": [
      0,
-     0.022
+     0.06725057620570994
     ]
    },
    "source": "A"
@@ -60,11 +60,11 @@
    "name": "bottle cap 2",
    "part": "bottle cap 2",
    "kind": "push",
-   "motion": "screwed off and lifted (only the lift is shown)",
+   "motion": "taken off and laid beside the bottle",
    "limits": {
     "m": [
      0,
-     0.022
+     0.06742877723939535
     ]
    },
    "source": "A"
@@ -183,13 +183,13 @@
    "opening": "bottle cap 1",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 22.0 mm"
+   "detail": "goes in 67.3 mm"
   },
   {
    "opening": "bottle cap 1",
    "rule": "limits",
    "ok": true,
-   "detail": "screwed off and lifted (only the lift is shown): moves 2.2 cm, the real part 2.2 cm (source A)"
+   "detail": "taken off and laid beside the bottle: moves 6.7 cm, the real part 6.7 cm (source A)"
   },
   {
    "opening": "bottle cap 1",
@@ -213,13 +213,13 @@
    "opening": "bottle cap 2",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 22.0 mm"
+   "detail": "goes in 67.4 mm"
   },
   {
    "opening": "bottle cap 2",
    "rule": "limits",
    "ok": true,
-   "detail": "screwed off and lifted (only the lift is shown): moves 2.2 cm, the real part 2.2 cm (source A)"
+   "detail": "taken off and laid beside the bottle: moves 6.7 cm, the real part 6.7 cm (source A)"
   },
   {
    "opening": "bottle cap 2",

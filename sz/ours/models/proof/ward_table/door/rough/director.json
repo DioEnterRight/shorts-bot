@@ -2,42 +2,36 @@
  "id": "ward_table",
  "stage": "rough",
  "module_sha": "30f7639600bf8d76",
- "film_sha": "0ea1e4b6883add21",
+ "film_sha": "80581fe9a2c609b0",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "30f7639600bf8d76+0ea1e4b6883add21+rough",
-  "sight": "6782",
+  "film_sha": "30f7639600bf8d76+80581fe9a2c609b0+rough",
+  "sight": "5993",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The drawer slides straight out of the apron along its runners. It starts shut at 0.28 s and 0.83 s. It cracks open at 1.39 s and 1.94 s, and it is fully out at about 30 cm by 3.06 s. It then holds through 3.61, 4.17 and 4.72 s. It does not shrink, vanish or turn. A slide is right for a table drawer. The frame has no hinge.",
-   "2": "Yes, a real inside. It has a plank floor with grain and the drawer's own side walls. On the floor sit a blue 'SCORE / CARROM - WARD 3' book, a small dark blue ink bottle with a black cap, a yellow-ochre block, a blue round tin, a white mesh/net disc, a red-and-white 'PLAYING CARDS' box, and a tan puck with a black puck. They sit at different depths and are not an empty shell.",
-   "3": "No hole, tear or back-face seen. At 1.39 s and 1.94 s a thin gap shows the blue book and contents under the steel lip. That is the drawer opening a crack, and its edges are clean. The empty runner bay beside the drawer at 4.17 s and 4.72 s is a real open part of the design. The drawer sides do not clip the apron or the lip.",
-   "4": "Yes. The drawer interior is lit warmly and in focus from 2.50 s on. The camera tilts down and the lip no longer hides it. At 1.39 s and 1.94 s the lip covers most of the contents, which is right for a drawer that is only partly open.",
-   "5": "The drawer pair (at rest versus end of travel) is right for the type. It is a pure slide forward with no tilt, and the front stays parallel to the apron. The travel looks like the stated 0.3 m. Contents appear only when open, as they should.",
-   "6": "No hole, no see-through wall, no flat picture standing in for a part, nothing floating and nothing passing through anything. The small dark peg under the drawer at rest and at 0.83 s reads as the far leg's rubber foot behind the table. The items rest on the drawer floor.",
-   "7": "There is no side_by_side.jpg among the files, so I could not compare it. On the frames I did see, the model looks well made. It has a rolled steel edge on the top, panelled drawer fronts with a bevelled inset, rivets and corner gussets, a bar handle on standoffs, and terrazzo flooring that fits the house look. I cannot name anything clearly worse."
+   "1": "Yes. The drawer slides straight out toward the camera, from shut at 0.28 s to fully open at 3.06 s and 4.72 s. It keeps its front panel and handle, and its sides and floor stay solid. It does not shrink, vanish or turn. It is a slide, so no hinge applies. No hands appear, as expected.",
+   "2": "Yes, a real inside at several depths. I see a blue SCORE / CARROM - WARD 3 book, a dark blue ink bottle, a yellow block, a blue round tin, a white net or strainer, a red-and-white PLAYING CARDS box, and a cream and a black carrom piece. They sit on a plank floor between solid drawer sides.",
+   "3": "No hole, tear or pass-through. The only see-through gaps are the open frame under the table top and between the legs, where the floor shows through. That matches a real ward table with an apron and rails. At 1.39 s the drawer is just ajar, and the dark sliver and the blue book edge in the gap are the interior and look right.",
+   "4": "Yes. From 2.50 s to 4.72 s the opening is lit by the sun patch, in focus, and not hidden by the table top. At 1.94 s the camera is low and the top edge covers part of the interior, but that is camera angle only.",
+   "5": "The motion pair (table drawer, at rest | end of travel) is right for the real type. A drawer slides out on its runners, and the 0.3 m travel looks about right, with the front panel carried out and the sides and contents following. Nothing hinged slides, and nothing moves where it cannot.",
+   "6": "None found. There is no flat picture standing in for a part, nothing floats, and no part clips another. The drawer sides run into the apron cleanly, and the objects rest on the drawer floor. The far-leg foot seen under the table at 0.83 s is a real part.",
+   "7": "side_by_side.jpg was not among the files supplied, so I could not compare. On its own, the model is well made: it has a steel edge band, a panelled drawer front, a bar handle, a grained wood top and tidy contents. Nothing in the stills looks poor."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "all",
-    "what": "No side_by_side.jpg was supplied, so question 7 was judged only against the stills.",
-    "fix": "None needed."
-   },
-   {
-    "severity": "note",
     "time": "0.28-0.83 s",
-    "what": "The 'DIST. HOS...' stencil on the apron is partly cropped by the frame edge. It is an assumed [A] detail and not part of the facts.",
+    "what": "The faint round marks on the table top, and the painted DIST. HOS. text on the apron, are unsourced [A] detail. They look right for a government ward.",
     "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "0.83 s",
-    "what": "A small dark round peg shows below the drawer front. It is probably the far leg's foot seen through the frame.",
+    "time": "4.72 s",
+    "what": "The back of the drawer runs under the table top and is hidden by the camera angle. It does not read as a fault.",
     "fix": "None needed."
    }
   ],

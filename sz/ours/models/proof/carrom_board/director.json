@@ -11,25 +11,25 @@
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It reads as a tournament carrom board of the Indian type. The frame is about 7 cm wide around a 74 cm square play area, so it is 0.88 m outside, as the facts say. The surface is light birch ply with dark baselines and red base circles. Arrow diagonals with corner arcs, a centre rose ring, 19 coins (9 black, 9 white, 1 red queen), a white striker, brass corner pins and a thin inlay line all fit. The wood-grain frame has rounded outer corners. I found no feature of another type, era or region. There is no stand, no powered part, and no chess or checkers markings.",
-   "2": "Nothing floats or passes through anything. The corner pockets are real holes with a cut-out in the frame, and one at the bottom-left shows a mesh net. That is a real open part of the design, with clean edges and a dark interior. In t0 and t2 the coins sit on the ply with contact shadows. In t3 a coin lies against the inner frame wall, which hides part of it, and that is right. The mitre seam at the frame corner in t3 is clean and looks like a real joint. Nothing looks unfinished.",
-   "3": "The size is right. The board is 0.88 x 0.88 m with a play area of about 0.74 m. The coins are about 3 cm and the striker about 4 cm against the board, which matches the facts. The 8 cm total height is a little tall for a real board, but it reads as a solid block and does not look wrong. No figure stands beside it.",
-   "4": "Yes. The look is clean PBR. The wood grain is satin-lacquered with highlights on the bevels and rounded corners. The brass inlay and pins catch the light. The coins have visible edge bevels and rings. The scene is warm sunlight on a wooden table with a green wall behind it, and it matches the house look of film_02. Shapes are readable at phone size, and it is not a stack of raw primitives.",
-   "5": "The PACK frame in side_by_side.jpg is a blank sky-and-grass gradient with no model in it, so there is nothing to compare against. Ours shows good bevels, materials, grain, inlay, markings and pocket detail. I can name nothing clearly worse."
+   "1": "Yes. It reads as a tournament carrom board: a 74 cm playing square in a wide wood frame, 88 cm over the frame, which matches the drawn 0.88 m. Nothing on it belongs to another type, era or region. It has a corner pocket with a net (grille at the bottom-left in t0.00), a red-and-black baseline pair with red end circles, diagonal arrows with curved arcs at the corners, a centre ring and rose, a 9 white + 9 black + 1 red coin layout, and an inlaid striker. There are brass inlay lines and corner pins. The wood is polished and has no modern or foreign parts. The only odd point is the depth (see 3).",
+   "2": "Nothing floats, clips or tears. The pocket openings are real holes that are meant to be there: the net is visible at the bottom-left of t0.00, the notch at the top corner has clean edges, and the pockets sit in the frame corners as on the real type. The mitred frame corner at t3.00 is clean, and so are the inlay lines. The coin at the bottom of t3.00 is partly hidden behind the frame edge, but it lies on the ply, so that is not a fault. The dark inner wall in t2.00 is shadow, not a missing face. No faults.",
+   "3": "The footprint is right: 0.88 m square, a 74 cm play area, a coin about 3 cm and a striker about 4 cm, which the proportions show. The overall depth of 0.08 m is thicker than a real board, which is about 4-5 cm. The side reads slightly chunky in t2.00 and t3.00, but it is not clearly wrong, so I mark it as a note. No figure or hand stands beside it.",
+   "4": "Yes. The board has bevelled, rounded frame corners and an edge highlight, and the wood grain, lacquer sheen, brass inlay and coin materials are clean PBR. The shapes read at phone size. It is not a stack of raw primitives. It is more photoreal than the look_pack's stylised frames, but it matches the pack's lit-3D prop world in side_by_side (the news board and the newspaper table), and the film's props are lit 3D like it.",
+   "5": "Ours looks at least as well made as the PACK models: it has bevels, an inlay, a pocket with a net, a printed rose and a striker emblem, and it has more detail. Nothing is clearly worse. The one weak spot is the flat, uniform side wall in t2.00, which has little detail. That is only a note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "r5 t3.00",
-    "what": "The outer body is a tall plain block, 8 cm. A real board is lower, about 4-5 cm.",
-    "fix": "Optional: lower the height a little."
+    "time": "t2.00, t3.00",
+    "what": "The outer depth of 0.08 m is about 1.6-2x a real board's thickness (about 4-5 cm), so the side reads as a chunky block.",
+    "fix": "Optional: reduce the depth to about 0.05 m. Keep the frame 1.9-2.54 cm above the ply."
    },
    {
     "severity": "note",
-    "time": "r5 t0.00",
-    "what": "The corner arcs and arrows are drawn as circles with arrows. The facts mark the exact layout as [A].",
-    "fix": "None needed. It looks like a real board."
+    "time": "t0.00",
+    "what": "The baseline lengths, the arrow length, the 17 cm middle circle and the rose are marked [A] in the facts. They are plausible and match a real board.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

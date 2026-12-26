@@ -1,0 +1,60 @@
+{
+ "id": "ward_table",
+ "stage": "final",
+ "module_sha": "30f7639600bf8d76",
+ "film_sha": "80581fe9a2c609b0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "30f7639600bf8d76+80581fe9a2c609b0+final",
+  "sight": "2213",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The centre-left drawer slides straight out toward the camera, starting around 1.75 s and reaching full travel by about 4.2 s. It does not turn, shrink or vanish. It is a sliding part, so there is no hinge, which is right for a table drawer. Its front, handle and side walls stay solid the whole way.",
+   "2": "Yes. The inside has a wood-planked floor and these separate objects at different depths: a dark blue ink bottle with a black cap, a yellow block or box, a blue round tin, a blue 'SCORE / CARROM - WARD 3' book with a label, a pack of playing cards with a red spade, carrom pieces (cream and black discs) and a white mesh or strainer disc. It is not an empty shell.",
+   "3": "No holes, torn faces or clipping that I can see. The only see-through gap is the drawer opening. It shows the cavity and contents, and its edges are clean. The white stretcher rod visible behind and below the open drawer at 4.5-4.75 s is a real part of the frame. It passes beneath the drawer, not through it. The tabletop, steel edge band and legs are all closed solids.",
+   "4": "Yes. From 2.5 s on, the opening is lit by the sun, the camera pushes in on it, and the contents are sharp and readable (the SCORE label can be read at 2.50 s and 4.72 s). Nothing hides the opening. At 4.5-4.75 s the right-hand contents are cropped by the frame edge, which is camera framing and not a model fault.",
+   "5": "The one motion is a table drawer sliding 0-0.3 m. In the pair sheet it is shown closed on the left and fully out on the right. It moves along its own axis, and a drawer should do that. It does not slide sideways or rotate, and the travel matches the 30 cm in the facts.",
+   "6": "None found. There is no flat picture standing in for a part, nothing floating (the contents rest on the drawer floor), and no part passes through another. The cream drawer fronts, handle bar, steel-edged top and cross-stretchers all look like real solid parts.",
+   "7": "I could not check this. side_by_side.jpg was not among the files I was given, so I cannot compare against the PACK model. On its own, the table looks well made. It has a bevelled steel edge band, a panelled drawer front with a moulded border, a bar handle with end posts, plank grain with knots, riveted corner brackets, and a lettered 'DIST. HOSP' stencil. Nothing looks clearly weak."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.50-4.75 s",
+    "what": "The camera frames the open drawer tightly. The right side of the contents (cards, strainer) is cut by the frame edge.",
+    "fix": "None needed for the model. This is only a camera choice in the proof."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "The ward table matches its facts: hospital-ward carrom table, about 1.02 x 0.74 x 1.10 m, with a drawer. The terrazzo floor, teal wall and clay water pot give the right Indian government-ward feel. The sources are marked [A], so this is assumed and not blocking.",
+    "fix": "None"
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "side_by_side.jpg was not provided, so question 7 could not be judged.",
+    "fix": "Include it next round if the comparison is wanted."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.28.jpg",
+  "t00.83.jpg",
+  "t01.39.jpg",
+  "t01.94.jpg",
+  "t02.50.jpg",
+  "t03.06.jpg",
+  "t03.61.jpg",
+  "t04.17.jpg",
+  "t04.72.jpg"
+ ]
+}

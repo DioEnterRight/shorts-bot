@@ -1,43 +1,37 @@
 {
  "id": "ward_tea",
  "stage": "final",
- "module_sha": "5fe5c19400058bb1",
+ "module_sha": "10fe8da0573065ff",
  "film_sha": "0fb2f75a49e0b268",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "5fe5c19400058bb1+0fb2f75a49e0b268+final",
-  "sight": "8674",
+  "film_sha": "10fe8da0573065ff+0fb2f75a49e0b268+final",
+  "sight": "2573",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Not applicable. This is a tea glass with no hinged or opening part, so there was no door to test and no hand. The strips (0 to 4.75 s) show only the camera orbiting and tilting down onto the glass. Nothing slides, shrinks or vanishes.",
-   "2": "Not applicable, because nothing opens. The glass does have a real inside. I can see a thick clear base, a tapered chai column with a lighter rim ring, foam bubbles of different sizes on the surface, an empty upper third of glass, and a lit rim with window highlights.",
-   "3": "I found no hole, no missing face, no back of a face and no part passing through another in any frame. The see-through glass walls are a real clear-glass design. The table, plank seams and sun stripes show through with clean edges. The liquid sits inside the walls and does not clip them.",
-   "4": "Yes. The glass fills the phone frame and is lit warmly from the side. The surface, foam and base are sharp and nothing hides them. The rim and flutes are faint but readable. At 1.56 to 3.78 s the lower liquid fades to a pale cream, a view-angle effect seen through the thick base. It is a note only.",
-   "5": "There are no motions (the list is empty) and no motion_pairs sheets, so there is nothing to judge.",
-   "6": "None found. There is no flat stand-in, no floating part and no tear. The liquid, base and glass wall are three separate shapes at different depths. The liquid ring stays inside the wall at every angle.",
-   "7": "side_by_side.jpg was not among the files I was given, so I could not compare it. In the frames I did see, the shapes, thick base, twelve faint flutes, foam and glass material look carefully made, and nothing is clearly worse."
+   "1": "This is a tea glass with no hinged or opening part, and the packet lists no motions. The door-open strip (0 to 3.78 s) is a slow camera push-in over the glass, and the glass stays solid and shut. Nothing slides, shrinks or vanishes. No opening test applies, and nothing is missing that the real type has.",
+   "2": "The glass has no opening, but it has a real inside. I can see a thick clear glass base (about 10 mm) at the bottom. Above it is a brown chai body with a cream meniscus ring. Cream bubbles dot the surface, and the liquid is slightly narrower than the wall. Above the liquid the glass wall is empty down to the rim. The liquid goes from darker to lighter over the strip, which reads as milk swirling, not as a fault.",
+   "3": "I see no hole, tear, missing face or part passing through another. The only see-through is the clear glass wall, with the table and sun stripes showing through it. That is correct for a glass, and the rim and base edges are clean.",
+   "4": "Yes. The liquid, the bubbles, the rim and the base are all in focus and lit by the sunlit window stripes. The table grain and the sun shadows stay readable behind the glass. A few bright specular spots on the surface and rim read as glass highlights.",
+   "5": "There are no motions listed and no motion_pairs sheets, so none are wrong. A glass has no part that should move.",
+   "6": "No hole, floating part, flat stand-in or intersection. The glass sits on the table with a visible thick base. The liquid sits inside the wall with no gap or clipping. The fluted wall is a faint facet pattern with no tears.",
+   "7": "Ours is as well made as the PACK coffee pot, and arguably better. The glass has a real thick base, a meniscus ring, foam bubbles, wall reflections and a splash variant with crown drops. Nothing is clearly worse. The flutes are faint on the outer wall, but that is polish."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "1.56-3.78 s",
-    "what": "The lower half of the chai fades to pale cream and looks milky or separated against the dark brown at 0 s. It comes from the camera angle through the thick base.",
-    "fix": "Optional. Keep the tint a little deeper toward the base so it reads as one tea."
+    "time": "0-3.78 s",
+    "what": "The twelve flutes (a source-assumed fact) are only faintly visible as vertical facets on the wall. The glass reads as a tapered tumbler with a heavy base.",
+    "fix": "Optional: strengthen the flute facet highlights slightly. Not required."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The twelve flutes are very faint on the glass wall and show mostly as vertical bands on the liquid. The glass is about a third empty.",
-    "fix": "Optional. Slightly stronger flute highlights. The size and fill are fine as an assumed [A] detail."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The side_by_side.jpg comparison (question 7) was not provided, so it was not judged. None of the MISTAKES list items appear in these images.",
+    "time": "0-3.78 s",
+    "what": "The chai goes from dark brown to a lighter tan over the strip. It reads as milk mixing in, not a fault.",
     "fix": "None."
    }
   ],
@@ -53,6 +47,7 @@
   "t02.44.jpg",
   "t02.89.jpg",
   "t03.33.jpg",
-  "t03.78.jpg"
+  "t03.78.jpg",
+  "side_by_side.jpg"
  ]
 }

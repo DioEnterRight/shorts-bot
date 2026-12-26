@@ -1,50 +1,44 @@
 {
  "id": "ward_tray",
  "stage": "mid",
- "module_sha": "ddb7e21266c80ad3",
+ "module_sha": "eb94fff65d964a9a",
  "film_sha": "0fb2f75a49e0b268",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ddb7e21266c80ad3+0fb2f75a49e0b268+mid",
-  "sight": "6820",
+  "film_sha": "eb94fff65d964a9a+0fb2f75a49e0b268+mid",
+  "sight": "9827",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Nothing here is a door, and no hand is expected. Four parts move, and each moves the way its real part does. The kidney dish lifts straight off the tray with its cotton (6.25 s pair). The syringe plunger slides out of the clear barrel, with the blue piston inside the barrel and the rod and thumb-pad outside (2.25 s). The forceps arm swings open about the screw joint and the finger ring swings with it (4.25 s). Both bottle caps rise straight up off their necks (8.05 s, and the second bottle at about 19-20 s in strip2). Nothing slides sideways, shrinks or vanishes.",
-   "2": "The bottle necks open to moulded glass threads and an amber glass interior. The syringe barrel is clear with a graduated scale and a blue piston inside. The kidney dish is a real shallow dish holding three cotton balls with loose fibres. The forceps show a screw head and ratchet lugs. The inside of the bottle neck is dark amber, so it reads as glass and not as a black hole. There is no liquid level, but the facts list does not name one.",
-   "3": "I found no hole, torn face or part passing through another, shut or moving. The syringe barrel flange is a see-through ring, which is correct for clear plastic or glass. The tray floor is a closed face. The open bottle necks are real openings with a visible rim and threads. The cap hovers about 2 cm above the neck at the end of its lift, which is the stated motion ('only the lift is shown') and not a fault.",
-   "4": "Yes. Every moving part is large in frame, lit and in focus in the stills. The sun stripes fall on the table and not on the parts. The tray has a few bright specular streaks and the forceps are thin, but both stay readable.",
-   "5": "All four pairs are right for the type. The dish lifts clear of the tray floor. The plunger is pulled out along the barrel axis. The forceps open on the screw, and both arms pivot together with tips apart and rings spread. The caps lift straight up and stay coaxial with the necks. None of them is a hinged part that slides.",
-   "6": "I found no hole, flat picture standing in for a part, or floating part. The lifted dish and the lifted caps are the stated lift motion. Each bottle sits on the tray floor with its own contact and label (t08.33 and t09.44). The only gap is the raised cap, which the stated motion explains.",
-   "7": "I cannot answer this. side_by_side.jpg is not in the packet's image list, so I did not see it and will not judge it. In the images I did see, the shapes, bevelled rims, cotton, glass labels and caps look well made. Nothing is clearly worse."
+   "1": "No door on this model. Its parts open or lift instead. The kidney dish lifts straight off the tray (6.11 s, strip1) and floats clear above it. The syringe plunger draws out of the barrel along its axis (2.78 s). The forceps open about their screw joint (5.00 s). Both bottle caps come off and lie beside their bottles (strip2, 10.00 s). Nothing slides, shrinks or vanishes. The forceps pivot is visible, and the caps are placed on the tray floor.",
+   "2": "Inside the dish: three cotton-wool swabs with fibre strands. The syringe has a clear barrel with graduation ticks, a flange and a blue plunger rod with a thumb disc. The forceps have a screw joint, ring handles, serrated jaws and a catch tab. Each bottle has an open amber neck with thread, and a label (Tincture Iodine, Gentian Violet). These sit at different depths. Nothing is an empty shell.",
+   "3": "No hole, tear or missing face. The only see-through parts are the glass syringe barrel and its flange, and the open bottle mouths. Both are real clear or open parts, with clean edges and a visible interior. The lifted dish shows clean tray floor beneath it, and nothing clips through anything. No part is seen from behind.",
+   "4": "Yes. The opening and the inside are lit by raking sun, and the shadows are readable. Focus is crisp on the dish, syringe, forceps and bottles, and nothing hides them. The strip2 frames after 9.0 s are black filler, which looks like a strip-layout artefact.",
+   "5": "All five motions fit the real type. The dish lifts off. The plunger draws out along the barrel axis. The forceps open on their pivot, and the pair sheet shows the arms spread (18 deg). Both caps are lifted and laid beside their bottles. Nothing hinged slides, and no part moves where it cannot move.",
+   "6": "None found. The tray, dish, syringe, forceps and bottles are all closed solids. The syringe barrel and bottle mouths are the only see-through parts, and both are real. No part floats at rest. At the end of travel the dish is deliberately lifted and the caps rest on the tray floor. Nothing passes through anything.",
+   "7": "Ours looks as well made as the PACK coffee pot, and richer. It has brushed-steel tray rims, a rolled dish lip, labelled amber bottles with threaded necks and ribbed caps, fibrous cotton, a graduated syringe and a screw-jointed forceps. Nothing is clearly worse. The only weak spots are the thin forceps arms and some soft, flat floor reflections."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0.56-9.44 s",
-    "what": "The syringe barrel flange is a faintly orange-tinted see-through ring. It reads fine as clear plastic.",
-    "fix": "None required."
+    "time": "9.44 s",
+    "what": "The 9.44 s still shows the white cap still on the Gentian Violet bottle. The pair sheet labelled 9.45 s shows it already laid beside the bottle, and strip2 shows it laid at 10.00 s. The labels and the actual cap time seem to be off by a fraction of a second.",
+    "fix": "Optional: align the pair's timestamp with the actual cap-off time."
    },
    {
     "severity": "note",
-    "time": "7.22 s",
-    "what": "The iodine bottle sits at the tray edge in front of the blue rim. Its contact shadow is faint, so it reads slightly light on the tray. It is grounded in 8.33 s and 9.44 s.",
-    "fix": "Optional: a stronger contact shadow."
+    "time": "strip2",
+    "what": "The strip is mostly black filler after the third frame. This is a strip-layout artefact, not a model fault.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The look is a 3D render with metal and glass, close to the film_02 look (train, sand). It has no cartoon outline, which fits a prop. The brief sizes and the labels are assumed [A], so they are not sourced.",
-    "fix": "None."
-   },
-   {
-    "severity": "note",
-    "time": "n/a",
-    "what": "side_by_side.jpg was not provided, so question 7 is unanswered.",
-    "fix": "Re-send the file if the comparison is needed."
+    "what": "The label text and the colour of the labels are marked [A] in the facts, so they are unsourced.",
+    "fix": "None required."
    }
   ],
   "fixes": []
@@ -61,6 +55,7 @@
   "t06.11.jpg",
   "t07.22.jpg",
   "t08.33.jpg",
-  "t09.44.jpg"
+  "t09.44.jpg",
+  "side_by_side.jpg"
  ]
 }

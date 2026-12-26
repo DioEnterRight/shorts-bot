@@ -1,0 +1,97 @@
+{
+ "size": [
+  0.3601,
+  0.071,
+  0.2601
+ ],
+ "min": [
+  -0.18,
+  0,
+  -0.13
+ ],
+ "max": [
+  0.18,
+  0.071,
+  0.13
+ ],
+ "triangles": 27014,
+ "meshes": 24,
+ "names": [
+  "barrel shine",
+  "cotton fibres",
+  "printed label",
+  "printed scale",
+  "ward tray"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "kidney dish",
+   "part": "kidney dish",
+   "kind": "push",
+   "motion": "lifted off the tray",
+   "limits": {
+    "m": [
+     0,
+     0.08
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "syringe plunger",
+   "part": "syringe plunger",
+   "kind": "push",
+   "motion": "drawn out of the barrel",
+   "limits": {
+    "m": [
+     0,
+     0.034
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "forceps arm",
+   "part": "forceps arm",
+   "kind": "turn",
+   "motion": "opens on its screw joint",
+   "limits": {
+    "deg": [
+     0,
+     18
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bottle cap 1",
+   "part": "bottle cap 1",
+   "kind": "push",
+   "motion": "taken off and laid beside the bottle",
+   "limits": {
+    "m": [
+     0,
+     0.06725057620570994
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bottle cap 2",
+   "part": "bottle cap 2",
+   "kind": "push",
+   "motion": "taken off and laid beside the bottle",
+   "limits": {
+    "m": [
+     0,
+     0.06742877723939535
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

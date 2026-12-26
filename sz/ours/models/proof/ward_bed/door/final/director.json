@@ -1,38 +1,38 @@
 {
  "id": "ward_bed",
  "stage": "final",
- "module_sha": "e85b684216ff52df",
+ "module_sha": "7fbce193cb79c8b1",
  "film_sha": "ab55680a9bfd6660",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e85b684216ff52df+ab55680a9bfd6660+final",
-  "sight": "3199",
+  "film_sha": "7fbce193cb79c8b1+ab55680a9bfd6660+final",
+  "sight": "7852",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The ward bed has no door, so the back rest is the opening part. It hinges at the mattress mid-point and rises from flat at 0.5 s to about 65 degrees by 2.5-3.5 s. It stays rigid and keeps its length. It does not slide, shrink or vanish. The support strut swings up with it. In motion_pairs the back rest is clearly rotated about the hinge.",
-   "2": "There is a real inside, with named parts at different depths. Under the mattress I see the wire-spring base with coil springs and a rail frame. Below that are the crank shaft with its worm-screw thread, the black push-rod/link strut to the back rest, and the cross rails. Beneath the raised back rest the spring mesh and the strut show clearly. Nothing is a black hole or a flat picture.",
-   "3": "I found no hole, torn face or see-through solid wall. Nothing passes through anything while the back rest rises, the crank turns or the chart swings. The gaps seen (between the head-end bars, under the mattress, below the raised back rest) are real open parts of an iron hospital bed. The background shows through them and their edges are clean.",
-   "4": "Yes. The side view (0.5-3.5 s) and the low foot-end close-ups (4-8.5 s) are well lit, in focus and not hidden. The foot-end tube rail crosses the view at 6.5-8.5 s as a foreground pass. That fits a continuous camera move and is not a fault.",
-   "5": "All four pairs fit the real type. The back rest is a hinged lever that rotates. The crank turns about the shaft axis, and the handle visibly swings 30 degrees. The chart board hangs from hooks and swings forward about its top edge, so it rotates and does not slide. The castor wheel turns about its axle in its fork. I found nothing wrong.",
-   "6": "None found. Parts are attached and seated. The crank sits on the shaft with a bearing block. The chart clip hangs from the rail hooks. The castors sit in their sockets. The pillow, blanket and mattress rest on the base without clipping. The back rest does not clip the head rail at 65 degrees.",
-   "7": "I was not given side_by_side.jpg, so I could not compare it. Judging the model alone against the look_pack, it is well made. It has rounded tube bends, collars and bolts, wear speckles on the paint, a leather-grain mattress, a printed chart and a terrazzo floor. I name nothing as clearly worse."
+   "1": "Yes. The back rest hinges at its lower end and rises smoothly from 0 to about 65 degrees between 1.0 s and 2.5 s. It doesn't slide, shrink or vanish, and the support strut follows it. At the end of its travel it sits against a diagonal prop. The crank turns about its shaft, and the chart board swings on its hooks. The castor wheel rotates in the motion pairs.",
+   "2": "The bed is a ward bed, so the real inside is the frame under the raised back rest. I can see a green mattress with a pillow, a folded red and blue blanket, a sprung wire base, side rails, a black diagonal prop under the back rest, and a threaded screw rod with a crank handle. They sit at different depths and all have their own shape. There's no empty shell and no black hole.",
+   "3": "I found no hole, missing face or tear. The bed rails and head-end bars are real open design with the green wall showing through cleanly. The gap under the raised back rest is also real and shows the prop. The sheet end hangs as a soft flap near the hinge in the 5.5-8.5 s frames. It's cloth, not a tear, and it doesn't clip through the frame. I saw no part passing through another.",
+   "4": "Yes. The raised back rest at 2.5-3.5 s is lit and in focus against the wall. The close-ups at 4.5-8.5 s show the chart board, crank, screw rod and castor sharp and unhidden. The floor glare is soft and doesn't hide anything.",
+   "5": "All four pairs are correct for a Fowler-type Indian ward bed. The back rest pivots up about 65 degrees on a hinge, with its prop rod swinging. The crank turns on its shaft, shown by the handle moving 30 degrees. The chart board swings on its hooks and the hooks stay put. The castor wheel rolls, with the spokes and axle showing a different angle. Nothing slides that should hinge, and no part moves where it can't.",
+   "6": "No hole, see-through wall, flat picture standing in for a part, floating part or pass-through. Everything is solid. The castors hang from real leg sockets, the chart board hangs from real hooks, and the crank rod runs to the base. The mattress sits on the frame.",
+   "7": "Ours looks as well made as the pack, and it's better in places. It has rounded tube bends, ring clamps, a leather-grain mattress, a printed chart with a graph, chipped paint spots, a real screw thread and castor forks. I couldn't name anything clearly worse. The pack props are simpler and more stylised."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "2.5-3.5 s",
-    "what": "The raised back rest is correct for a semi-Fowler bed. The pillow sits against it and the blue-striped pillow edge reads fine.",
-    "fix": "none"
+    "time": "5.5-8.5 s",
+    "what": "The sheet's loose end hangs as a flap near the back rest hinge. It reads as cloth.",
+    "fix": "None needed. If you want to polish it, tuck it in at the hinge."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The facts mark the crank turns, tube sizes, the screw-and-link layout and the chart swing as [A]. They look plausible for a government-ward bed. The Hindi wall posters and the green dado fit an Indian ward.",
-    "fix": "none"
+    "time": "0-2 s",
+    "what": "The wide shot is low and shows a lot of empty floor. The bed is small in the frame.",
+    "fix": "Taste only. For the film, frame closer."
    }
   ],
   "fixes": []
@@ -49,6 +49,7 @@
   "t05.50.jpg",
   "t06.50.jpg",
   "t07.50.jpg",
-  "t08.50.jpg"
+  "t08.50.jpg",
+  "side_by_side.jpg"
  ]
 }
