@@ -5493,6 +5493,24 @@
       "video_id": "20261226-160930-hi-selling-wedding-mandap-petal",
       "status": "produced",
       "created": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "question": "Why does the British tax year start on a strange date like April 6?",
+      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
+      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "status": "produced",
+      "created": "2026-12-26T20:11+05:30"
     }
   ],
   "backlog": [
@@ -6602,43 +6620,6 @@
       "language": "en",
       "theme": "story",
       "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
-      "title": "The Tax Year That Lost Eleven Days",
-      "question": "Why does the British tax year start on a strange date like April 6?",
-      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
-      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
-      "why_care": "It is a funny bureaucratic fossil that affects millions of payslips today.",
-      "payoff": "Every April, the whole country files its taxes on a date the Treasury refused to give up.",
-      "visual_moments": [
-        "a calendar with eleven pages ripped out",
-        "a clerk guarding a tax chest",
-        "a crowd of puzzled people holding calendars"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Strange Rules, Real Reasons",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_rule_maker",
-        "structure": "chain_reaction",
-        "hook": "paradox_fact",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "Documented by UK government and historical sources (1752 Calendar Act, 1800 adjustment). Frame the 'give us our eleven days' riots only as 'legend says'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 8,
-        "visual": 6,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-26T16:07+05:30"
     },
     {
       "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
