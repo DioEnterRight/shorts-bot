@@ -63,3 +63,6 @@ Triangles: drawn about 42,400 with the module's own parts; over the 25,000 line 
 - still weak: from the far right view the labels' first letters are round the bottle; the cotton's hairs are fine lines under 20 cm; the tray floor stays a plain surface (marks show only in a low light).
 
 The director's model pass on r7 (26 December) refused the white cap: open, it hung in the air over its bottle. Repaired: a cap is taken off, carried over the shoulder and laid on the tray beside its bottle; the third view no longer shows the kidney dish half lifted.
+
+## r8
+- defects: none new; an opened cap lies on the tray. Left: the far view cuts the labels, the floor of the tray is plain.

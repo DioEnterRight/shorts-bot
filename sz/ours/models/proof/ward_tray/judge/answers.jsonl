@@ -2,3 +2,7 @@
 {"key": "0317636dfff4efc0e4c9", "verdict": "pass", "fixes": []}
 {"key": "c834f406c2d5666fa16a", "verdict": "pass", "fixes": []}
 {"key": "d4423f6df8405e7e1689", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Floating or detached white bottle cap", "where": "ward_kit.js / ward_tray_mesh.js, Gentian Violet bottle, seen at t2.00", "fix": "Seat the cap on the bottle neck, coaxial, with its bottom plane on the neck top. Check that there is no stray third bottle or cap behind it. Re-render the three angles."}, {"kind": "judge:blocking", "what": "The white cap behind the Gentian Violet bottle looks detached or floating. The bottle in front shows no cap, and the cap does not sit on a visible neck. This is inconsistent with t0.00, where the cap is seated.", "where": "t2.00", "fix": "Seat the white cap on the Gentian Violet bottle's neck, so the cap's bottom sits on the neck top and its axis matches the bottle's. If a third bottle is behind it, remove it or show its full body. Re-render the t2.00 angle to confirm."}]}
+{"key": "391edb5baad6529c7f25", "verdict": "pass", "fixes": []}
+{"key": "5ccd89f6cbc5923e5689", "verdict": "pass", "fixes": []}
+{"key": "e2ac714256e1643a1a94", "verdict": "pass", "fixes": []}
+{"key": "35967390f97766633f7e", "verdict": "pass", "fixes": []}
