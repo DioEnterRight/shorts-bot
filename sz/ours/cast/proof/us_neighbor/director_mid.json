@@ -1,33 +1,20 @@
 {
  "id": "us_neighbor",
  "stage": "mid",
- "round": 2,
- "sha": "5ed39e2e0c8c01f8",
- "verdict": "fix",
+ "round": 3,
+ "sha": "c85538557cd1fd0b",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Translucent panel over the bag at the hip",
-   "where": "cast/en_neighbor.js, bag and coat edge, seen in the mid strip and in g00-g04",
-   "fix": "Make the bag and coat layers opaque and draw the bag in front with a clean outline. Then re-render the strip and check that no floor shows through the hip."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear.",
-   "where": "1.1-3.9 s, every walking frame",
-   "fix": "Make the coat edge and bag layer opaque, or draw the bag as a solid piece on top of the coat with a clean outline. Remove the translucent overlay at the hip in side and 3/4 views."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "874acf28d1aed478",
-  "sight": "5453",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "783f45ed239c92ec",
+  "sight": "3673",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly yes. The navy hat with its cream band, the blond hair at the temple, the lavender face, the coral coat (dulled to a red-brown in the kitchen light), the navy belt and the navy shoes all read against the cream, teal and yellow room. The cream collar is only a small pale wedge in the walking frames and barely reads. The strap shows only in the last, front-facing frame, which is acceptable here. One fault: the brown bag at the right hip sits under a glassy, see-through coat panel, so it reads as a ghosted bag behind glass (g00, g01, g03, g04). The same panel makes the coat edge look translucent.",
-   "2": "Yes. She takes the lamp from the first box at 1.1 s with the right hand on the handle and carries it at knee height with a straight arm. The lamp swings a little and her feet step around it, not through it. She sets it on the second box (2.0 to 3.8 s) and lets go at 3.9 s. The last frame shows both hands free. There is no slide, no pop and no pass-through.",
-   "3": "Yes. The hat stays on the head in every frame, and the hair stays in place at the temple and round the back. The strap and bag stay at the hip. Only the bag's rendering is wrong (see 1)."
+   "1": "Yes. In the kitchen light the navy hat with its cream band, the pale face with blush, the blond hair patch, the coral coat, the navy belt and the navy cuffs and shoes all read against the cream, teal and yellow room. Nothing is lost against the background. Three small points, none blocking. The coat goes a bit darker and redder than the coral in rough_views. The hat's cream band reads as a pale lilac disc on top. The cream collar and the buttons are small or hidden while she walks side-on, and the last frame shows them.",
+   "2": "Yes. At about 1.1 s she reaches down and takes the lamp from the first crate, and it lifts with her hand. She carries it across the floor (about 1.5 to 2.8 s) with the hand on the handle and no slide, pop or pass-through. She then sets it on the far crate (about 3.8 s), lets go (3.9 s) and ends in a front-facing idle with both hands free. The lamp hangs low during the carry, with its base near ankle height, but it clears her legs and shoes. Note only.",
+   "3": "Yes. The hat stays on the head in every frame and the blond hair stays at the temple. The coat hem and collar stay attached while she walks. Nothing floats or detaches."
   },
   "hands": {
    "g00": "ok",
@@ -39,31 +26,19 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "1.1-3.9 s, every walking frame",
-    "what": "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear.",
-    "fix": "Make the coat edge and bag layer opaque, or draw the bag as a solid piece on top of the coat with a clean outline. Remove the translucent overlay at the hip in side and 3/4 views."
+    "severity": "note",
+    "time": "1.5-2.8 s",
+    "what": "The lamp is carried very low, with its base near floor and shoe height, and the short arm makes it look close to dragging.",
+    "fix": "Optional: raise the carry a few cm, or bend the elbow slightly."
    },
    {
     "severity": "note",
-    "time": "walking frames",
-    "what": "The cream collar is almost lost in the walking views, and the coral coat reads darker and browner in the room light than in the proof sheet.",
-    "fix": "Optional: raise the collar's contrast and the coat's saturation a little for the room light."
+    "time": "whole strip",
+    "what": "The coat reads darker and redder than the coral in the costume reference, because of the room light. The cream collar and buttons are barely visible side-on.",
+    "fix": "None needed. Costume pieces are confirmed in the last front frame."
    }
   ],
-  "fixes": [
-   {
-    "what": "Translucent panel over the bag at the hip",
-    "where": "cast/en_neighbor.js, bag and coat edge, seen in the mid strip and in g00-g04",
-    "fix": "Make the bag and coat layers opaque and draw the bag in front with a clean outline. Then re-render the strip and check that no floor shows through the hip."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear.",
-    "where": "1.1-3.9 s, every walking frame",
-    "fix": "Make the coat edge and bag layer opaque, or draw the bag as a solid piece on top of the coat with a clean outline. Remove the translucent overlay at the hip in side and 3/4 views."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "mid_strip.jpg",
@@ -76,6 +51,15 @@
    "sha": "4acc3190a05977e8",
    "verdict": "pass",
    "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "5ed39e2e0c8c01f8",
+   "verdict": "fix",
+   "fixes": [
+    "Translucent panel over the bag at the hip",
+    "The bag at the right hip is covered by a semi-transparent pale panel along the coat's edge. The bag looks ghosted behind glass, and the coat looks like it has a see-through tear."
+   ]
   }
  ]
 }

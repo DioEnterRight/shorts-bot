@@ -1,78 +1,165 @@
 {
  "id": "us_neighbor",
  "stage": "final",
- "round": 1,
- "sha": "4acc3190a05977e8",
+ "round": 2,
+ "sha": "c85538557cd1fd0b",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "The small brown bag at the left hip is missing",
-   "where": "cast/en_neighbor.js, all views",
-   "fix": "Build the bag on the strap at the left hip. Check it against the front, side and back views and the scene frames."
+   "what": "Hat cream band opaque, warm cream, drawn as a band",
+   "where": "cast/en_neighbor.js hat",
+   "fix": "Opaque cream band colour at the crown base, same outline; no light blending."
+  },
+  {
+   "kind": "judge",
+   "what": "Wide cream collar not reading",
+   "where": "coat top, front and 3/4",
+   "fix": "Make the collar wide and symmetric across both shoulders."
+  },
+  {
+   "kind": "judge",
+   "what": "Blond hair too small",
+   "where": "head, front and 3/4",
+   "fix": "Add a fringe and temple hair around the face in blond."
+  },
+  {
+   "kind": "judge",
+   "what": "Coat, hem and legs ghosted or cut off while walking",
+   "where": "walk frames, lower body layers",
+   "fix": "Keep the coat opaque, show both legs and shoes below the hem, remove the stray stub."
   },
   {
    "kind": "judge:blocking",
-   "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
-   "where": "sheet front, side and back views; all scene frames",
-   "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+   "what": "The cream hat band/crown renders as a grey-lavender, semi-transparent oval, so it reads as a hole in the hat, not a cream band. It is also a large oval across the crown, not a band.",
+   "where": "final_scene, all 3 frames; final_phone",
+   "fix": "Make the band an opaque warm cream (the same colour as in the turnaround) with the same outline weight. Draw it as a band around the crown base, not a disc on top. Check that the hat layer does not blend with the light."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "While the figure is mid-step, the lower coat and the leg look see-through: the floor and the can show through them. Only the leg and shoes may be soft.",
+   "where": "final_scene, middle frame",
+   "fix": "Keep the coat, hem and body opaque during the walk blur. Soften only the swinging leg and the shoes."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "A small dark stub under the coat hem (left of the hand) reads as a cut-off leg or shoe. The legs vanish behind the can, so the figure seems to have one foot.",
+   "where": "final_scene, right frame",
+   "fix": "Fix the leg and shoe layering so both legs and shoes show clearly below the hem, with the can in front or beside them, not covering the standing leg. Remove the stray fragment."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The blond hair is only a tiny patch at the side of the head. The head reads bald, and the facts name blond hair. The pack characters show clear hair framing the face.",
+   "where": "final_side_by_side front and 3/4",
+   "fix": "Add visible blond hair around the face: a fringe or wave above the brow and hair at both temples, down to the ear, in front and 3/4 views, matching the back view's colour."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The cream collar is named 'wide' in the facts. It shows as a small white wedge on one shoulder, and in the scene it is nearly invisible.",
+   "where": "final_side_by_side front; final_scene",
+   "fix": "Draw a wide cream collar over both shoulders, large enough to read at phone size, in all front and 3/4 views."
   }
  ],
  "answer": {
-  "film_sha": "c984ad797403175e",
-  "sight": "8967",
+  "film_sha": "6c97e0268a3a5a9b",
+  "sight": "5635",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Side by side, our neighbor is weaker than the pack cast in four ways. (a) The facts name a small brown bag at the left hip on a strap, and there is no bag in any view. In the sheet's front view the strap runs diagonally down the coat and stops at the hem with nothing on it. The scene shows neither strap nor bag. (b) The 'wide cream collar' is a small white wedge at the neck, and it is almost invisible in the scene frames. (c) The blond hair is only a small tan patch at the temple plus a brow line, so from the front she reads almost bald next to the pack's full hair shapes. The back view is a plain tan ball. (d) The cream hat band shows as a flat cream disc on top of the hat. From the camera's high angle it reads as a plate or a cream lid, not a band. The line weight, the colours of the coral coat and navy belt, the face, and the charm all match the pack. The shoes are navy, as the facts say.",
-   "2": "Mostly yes. At phone size (final_phone.jpg) the navy hat, the coral coat with the navy belt, and the smug face with pink cheeks read at once. The bag and the cream collar do not read, and the hair is barely there, so she looks like a generic coral-coated figure and not a well-dressed woman of 1938.",
-   "3": "I see no hole, tear or flicker in the three frames. The soft shoes and leg in the middle frame are the allowed mid-step blur. In the third frame a small dark shape pokes out at the coat hem, near the near hand. It is probably the shoe or leg and reads as part of the stride, so I do not count it as a fault."
+   "1": "Not yet as good as the pack cast. The pack characters have a clear hair mass and a strong costume signature. Ours has two weak spots. (a) The blond hair is only a small patch beside the left cheek in front and 3/4 views, so the head reads bald and the hair colour is hard to read. The pack hair frames the face (the girl's bob, the grandma's bun). (b) The cream hat band is drawn as a big flat cream oval across the whole crown, not a band. In the kitchen scene it renders greyish-lavender, not warm cream, so it reads as a hole or a plate on the hat. The cream collar is also small and shows only as a white wedge on one shoulder. It is not the wide collar the facts name, and in the scene it is a tiny sliver. In the kitchen the coral coat also looks darker and browner than in the turnaround. Line weight, face, blush and shoes match the pack and are fine.",
+   "2": "Only half. At phone size the navy hat, the red-coral coat and the heavy-lidded face read at once. The blond hair, the wide cream collar and the navy buttons do not read. The cream part of the hat looks grey, so the 'cream band' is lost.",
+   "3": "Yes, three things. (1) The hat's cream oval in the scene frames is grey and washed out, with the kitchen's light showing in it, so it reads as a see-through hole in the hat. (2) In the middle frame, where the figure is mid-step, the lower coat and the can look ghosted, with the leg and the can blended into the floor. Only the swinging leg and shoes may be soft there. (3) In the right frame a small dark stub sits under the coat hem at about x=1650, y=505, a leg end or shoe fragment cut off before the hand, and the legs are hidden behind the can in the left and right frames, so the figure seems to have one foot. Edges and outlines are otherwise clean."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "sheet front, side and back views; all scene frames",
-    "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
-    "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+    "time": "final_scene, all 3 frames; final_phone",
+    "what": "The cream hat band/crown renders as a grey-lavender, semi-transparent oval, so it reads as a hole in the hat, not a cream band. It is also a large oval across the crown, not a band.",
+    "fix": "Make the band an opaque warm cream (the same colour as in the turnaround) with the same outline weight. Draw it as a band around the crown base, not a disc on top. Check that the hat layer does not blend with the light."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_scene, middle frame",
+    "what": "While the figure is mid-step, the lower coat and the leg look see-through: the floor and the can show through them. Only the leg and shoes may be soft.",
+    "fix": "Keep the coat, hem and body opaque during the walk blur. Soften only the swinging leg and the shoes."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_scene, right frame",
+    "what": "A small dark stub under the coat hem (left of the hand) reads as a cut-off leg or shoe. The legs vanish behind the can, so the figure seems to have one foot.",
+    "fix": "Fix the leg and shoe layering so both legs and shoes show clearly below the hem, with the can in front or beside them, not covering the standing leg. Remove the stray fragment."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_side_by_side front and 3/4",
+    "what": "The blond hair is only a tiny patch at the side of the head. The head reads bald, and the facts name blond hair. The pack characters show clear hair framing the face.",
+    "fix": "Add visible blond hair around the face: a fringe or wave above the brow and hair at both temples, down to the ear, in front and 3/4 views, matching the back view's colour."
+   },
+   {
+    "severity": "blocking",
+    "time": "final_side_by_side front; final_scene",
+    "what": "The cream collar is named 'wide' in the facts. It shows as a small white wedge on one shoulder, and in the scene it is nearly invisible.",
+    "fix": "Draw a wide cream collar over both shoulders, large enough to read at phone size, in all front and 3/4 views."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The wide cream collar is only a small white wedge, so it barely reads.",
-    "fix": "Widen the collar so it shows as a cream shape on both shoulders, as the facts describe."
-   },
-   {
-    "severity": "note",
-    "time": "front and scene frames",
-    "what": "The blond hair reads as a small patch, not a hairstyle.",
-    "fix": "Give the hair more volume under the hat brim, with a side curl or a visible hair edge, so it reads as blond hair."
-   },
-   {
-    "severity": "note",
-    "time": "scene frames",
-    "what": "The cream hat band reads as a flat cream disc on top of the hat from the high camera angle.",
-    "fix": "Optional: move the cream to a band around the crown, or darken the crown top so it reads as a hat."
-   },
-   {
-    "severity": "note",
-    "time": "all views",
-    "what": "The hands are drawn as white gloves with navy cuffs. The facts do not mention gloves.",
-    "fix": "Optional: this is not sourced, so keep it or drop it as you prefer."
+    "time": "final_scene",
+    "what": "The coat in the kitchen looks darker and browner than the coral in the turnaround. The navy buttons are not visible in the 3/4 walk. The can is held by the handle with the hand resting on it, with no clipping or gap visible.",
+    "fix": "Optionally lift the coat saturation toward the turnaround's coral in the kitchen light."
    }
   ],
   "fixes": [
    {
-    "what": "The small brown bag at the left hip is missing",
-    "where": "cast/en_neighbor.js, all views",
-    "fix": "Build the bag on the strap at the left hip. Check it against the front, side and back views and the scene frames."
+    "what": "Hat cream band opaque, warm cream, drawn as a band",
+    "where": "cast/en_neighbor.js hat",
+    "fix": "Opaque cream band colour at the crown base, same outline; no light blending."
+   },
+   {
+    "what": "Coat, hem and legs ghosted or cut off while walking",
+    "where": "walk frames, lower body layers",
+    "fix": "Keep the coat opaque, show both legs and shoes below the hem, remove the stray stub."
+   },
+   {
+    "what": "Blond hair too small",
+    "where": "head, front and 3/4",
+    "fix": "Add a fringe and temple hair around the face in blond."
+   },
+   {
+    "what": "Wide cream collar not reading",
+    "where": "coat top, front and 3/4",
+    "fix": "Make the collar wide and symmetric across both shoulders."
    },
    {
     "kind": "judge:blocking",
-    "what": "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing.",
-    "where": "sheet front, side and back views; all scene frames",
-    "fix": "Add a small brown bag at her left hip, on the strap. Keep it visible from the front and from the camera-side 3/4 view. Make sure the carrying hand and the can do not hide it."
+    "what": "The cream hat band/crown renders as a grey-lavender, semi-transparent oval, so it reads as a hole in the hat, not a cream band. It is also a large oval across the crown, not a band.",
+    "where": "final_scene, all 3 frames; final_phone",
+    "fix": "Make the band an opaque warm cream (the same colour as in the turnaround) with the same outline weight. Draw it as a band around the crown base, not a disc on top. Check that the hat layer does not blend with the light."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "While the figure is mid-step, the lower coat and the leg look see-through: the floor and the can show through them. Only the leg and shoes may be soft.",
+    "where": "final_scene, middle frame",
+    "fix": "Keep the coat, hem and body opaque during the walk blur. Soften only the swinging leg and the shoes."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "A small dark stub under the coat hem (left of the hand) reads as a cut-off leg or shoe. The legs vanish behind the can, so the figure seems to have one foot.",
+    "where": "final_scene, right frame",
+    "fix": "Fix the leg and shoe layering so both legs and shoes show clearly below the hem, with the can in front or beside them, not covering the standing leg. Remove the stray fragment."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The blond hair is only a tiny patch at the side of the head. The head reads bald, and the facts name blond hair. The pack characters show clear hair framing the face.",
+    "where": "final_side_by_side front and 3/4",
+    "fix": "Add visible blond hair around the face: a fringe or wave above the brow and hair at both temples, down to the ear, in front and 3/4 views, matching the back view's colour."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The cream collar is named 'wide' in the facts. It shows as a small white wedge on one shoulder, and in the scene it is nearly invisible.",
+    "where": "final_side_by_side front; final_scene",
+    "fix": "Draw a wide cream collar over both shoulders, large enough to read at phone size, in all front and 3/4 views."
    }
   ]
  },
@@ -82,5 +169,15 @@
   "final_phone.jpg"
  ],
  "grips": 0,
- "history": []
+ "history": [
+  {
+   "round": 1,
+   "sha": "4acc3190a05977e8",
+   "verdict": "fix",
+   "fixes": [
+    "The small brown bag at the left hip is missing",
+    "The facts name a small brown bag at the left hip on a strap across the coat. The strap shows in the front view, but no bag is visible in any view or in the scene, so a named part is missing."
+   ]
+  }
+ ]
 }

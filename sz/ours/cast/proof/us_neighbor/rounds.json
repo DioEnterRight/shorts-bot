@@ -50,6 +50,40 @@
    "judge": "claude",
    "sha": "5ed39e2e0c8c01f8",
    "director_round": 2
+  },
+  {
+   "stage": "rough",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "927f698a9b834187",
+   "director_round": 3
+  },
+  {
+   "stage": "mid",
+   "verdict": "pass",
+   "reasons": [],
+   "director": "pass",
+   "judge": "claude",
+   "sha": "c85538557cd1fd0b",
+   "director_round": 3
+  },
+  {
+   "stage": "final",
+   "verdict": "fix",
+   "reasons": [
+    "raw verdict: fix",
+    "finding: The cream hat band/crown renders as a grey-lavender, semi-transparent oval, so it reads as a hole in the hat, not a cream band. It is also a large oval across the crown, not a band.",
+    "finding: While the figure is mid-step, the lower coat and the leg look see-through: the floor and the can show through them. Only the leg and shoes may be soft.",
+    "finding: A small dark stub under the coat hem (left of the hand) reads as a cut-off leg or shoe. The legs vanish behind the can, so the figure seems to have one foot.",
+    "finding: The blond hair is only a tiny patch at the side of the head. The head reads bald, and the facts name blond hair. The pack characters show clear hair framing the face.",
+    "finding: The cream collar is named 'wide' in the facts. It shows as a small white wedge on one shoulder, and in the scene it is nearly invisible."
+   ],
+   "director": "fix",
+   "judge": "claude",
+   "sha": "c85538557cd1fd0b",
+   "director_round": 2
   }
  ]
 }

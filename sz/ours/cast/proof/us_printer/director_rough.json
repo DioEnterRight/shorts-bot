@@ -1,36 +1,42 @@
 {
  "id": "us_printer",
  "stage": "rough",
- "round": 2,
- "sha": "2242d86391e4fc8c",
+ "round": 3,
+ "sha": "e6e9b12dc8700d87",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "983cd9fb4bd12f5e",
-  "sight": "8735",
+  "film_sha": "c1645d507bb5491f",
+  "sight": "4790",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast. The head is a round white ball with a thick ink outline, and it has the pink cheeks and the heavy-lidded eyes of the pack. The body is a tapered flat-colour capsule, with stick limbs, mitten hands with coloured cuffs, and lace-up boots like the pack's. Small differences, none blocking: the paper hat is a large flat box (the pack's hats are caps or hair shapes), and the hair shows only as a dark sideburn patch from the front.",
-   "2": "Yes, an ordinary 1938 pressman. The front view shows the folded paper hat with print lines, the moustache, the blue ink streak on the cheek, the rust shirt, and the cream bib apron with red, blue and green ink spots over dark trousers. In the side and 3/4 views the apron reads as a cream panel on the front edge and the dark trousers show behind it. The back view shows a dark grey hair ball, the rust shirt with a pale band at the waist, and the dark trousers. Nothing is missing. Note: the hair reads as near-black rather than dark grey, and from the front the grey hair barely shows under the hat.",
-   "3": "Nothing floats or tears. The apron bib has a neck strap and stays on the body in the front and 3/4 views. The paper hat sits on the head in every view and in the faces strip. Note: in the 3/4 view the apron and the trousers meet at an angled edge on the left, which looks a bit like a drape. It stays inside the outline.",
-   "4": "Respectful. He is an ordinary worker with a calm, slightly sleepy face, and he is not a caricature. There is no lettering (the hat's print lines are only strokes), no brand and no emblem.",
-   "5": "In all eight walk frames the feet land on the ground line with the boots flat and the knees bending forward. The apron and shirt stay on the body, and the arms swing in opposition. In the top-row frames 2 and 4 the hands cross the front leg, but this is only overlap and it reads fine. Note: in the lower-row frames the hands sit in front of the apron, which makes the arm lines cross the apron spots. This is acceptable."
+   "1": "Same cast. The head is a round white ball with the same thick ink outline, the stick arms and legs match, and the colour areas are flat with the same soft shading. The hands are the pack's fists with a coloured cuff, and the laced boots match the pack's brown boots. The face uses the pack's half-lidded eyes, pink cheeks and small smile. The only difference is the stylised moustache and the blue streak, which the facts ask for. The stoker and grocer beside him are drawn the same way.",
+   "2": "Yes, from all three views. The front shows a square paper hat with faint lines, dark hair at the temples, a moustache, a blue cheek streak, a rust shirt and a long cream bib apron with red, blue and green ink spots. The side shows the apron covering only the front half of the body, over dark trousers. The back shows dark grey hair with strands, a rust shirt, a cream waist band and dark trousers. Nothing is missing. The back has no apron ties or neck loop, which is a taste note only.",
+   "3": "Nothing floats or tears, and nothing jumps between views. The 3/4 view puts the apron off-centre with trousers showing on the left, and that reads as a turned body. The hat stays seated in every view and expression, including the tilted ones. One small thing: the blue cheek streak runs right up to the head outline on the cheek side in the front view and in several faces. It touches the outline but does not clearly cross it, so I count it as a note.",
+   "4": "Yes. He is an ordinary 1938 pressman with a folded paper hat, a stained apron and work shoes. There is no caricature, no brand and no real emblem. The hat has only faint grey hatch lines that look like text lines, not letters, so there is no lettering.",
+   "5": "In all eight frames the costume stays on the body, and the apron, shirt and trousers keep their shapes. The planted foot stays on the ground and the other foot lifts behind it. The knees bend forward in the side walk, though two side frames (top row, 2nd and 4th) show crossed stick legs that look a little X-like. The 3/4 walk is clean, and the arms swing opposite to the legs."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "back view",
-    "what": "The pale cream band at the waist reads as an apron tie but is unsourced, and the shirt and trousers look slightly separated by it.",
-    "fix": "Optional: add a small apron-tie knot, or leave as is."
+    "time": "views front/faces",
+    "what": "The blue cheek streak touches the head outline on the cheek side.",
+    "fix": "Optional: shorten the streak by a few pixels so it stays inside the outline."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The hair is drawn very dark, near black, and the facts say dark grey.",
-    "fix": "Optional: lift the hair colour slightly towards grey."
+    "time": "back view",
+    "what": "The back shows no apron neck loop or waist ties, only a cream band at the waist.",
+    "fix": "Optional: add a thin neck loop and a tie bow for the back."
+   },
+   {
+    "severity": "note",
+    "time": "walk top row 2 and 4",
+    "what": "The stick legs cross in an X at mid-stride, which looks slightly odd. It is acceptable for this cast.",
+    "fix": "Optional: widen the stride a little."
    }
   ],
   "fixes": []
@@ -51,6 +57,12 @@
     "Turn the blue cheek teardrop into an ink streak",
     "The facts name a streak of blue ink on the cheek. It is drawn as a single teardrop below the eye, in the position of a tear. On the deadpan front face, and on the shocked and worried faces, it reads a"
    ]
+  },
+  {
+   "round": 2,
+   "sha": "2242d86391e4fc8c",
+   "verdict": "pass",
+   "fixes": []
   }
  ]
 }

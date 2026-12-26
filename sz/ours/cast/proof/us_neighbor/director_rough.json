@@ -1,36 +1,42 @@
 {
  "id": "us_neighbor",
  "stage": "rough",
- "round": 2,
- "sha": "36c3f5204e161cf9",
+ "round": 3,
+ "sha": "927f698a9b834187",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "9aad8063234cac6e",
-  "sight": "6630",
+  "film_sha": "7157a10ca41ac817",
+  "sight": "6406",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Same cast as the pack. The head is a round white disc with the same heavy ink outline, half-lidded eyes, pink cheeks and small smile. The limbs are stick lines, the body is a flat-shaded tapered cone, and the mitten hands have coloured cuffs. The navy boots match the pack's boot shape. The only difference is the hat, which is a bowler with a cream oval on top. That is a deliberate period piece and sits fine beside the pack's hats.",
-   "2": "She reads as a well-dressed 1938 small-town woman from every angle. Front: navy hat, coral double-breasted coat with navy buttons and belt, cream collar, brown bag on a strap at the right hip, navy shoes. Side: the bag shows at the front of the hip and the strap runs across the coat. Back: a flat blond head, a plain coat with the belt, and the strap crossing the back. The cream collar is small in the side view and does not read as 'wide' there. Blond hair reads mostly from the back disc, and from the front only as thin side patches with no fringe. See the notes.",
-   "3": "Nothing floats or tears. The bag, strap, collar and belt stay on the body in all views, and the hat sits on the head in all views and all six face poses. The tilted-hat laugh pose also holds together. In walk frame 1 the back arm's navy cuff sits at the hem with the hand hidden behind the coat. It reads as a swinging arm, not a floating shoe.",
-   "4": "Respectful. She is an ordinary woman of the time with a plain coat, hat and bag. There is no caricature, no lettering, no brand and no emblem.",
-   "5": "All eight walk frames have planted or properly lifted feet. The legs bend, and the back foot lifts with a bent knee in the stride frames. The front-facing frames show alternating planted feet. The coat, bag and strap stay on the body throughout, and the bag swings only slightly. No clipping."
+   "1": "Yes, she is the same cast. She has the same round head, the same heavy ink outline, stick arms and legs, flat colour fills with soft shading, small fists with coloured cuffs, and chunky boots. The face matches the pack's half-lidded smirk and pink cheeks. Her proportions match the pack and the other lady in the side-by-side. The only differences are by design: a smaller hat, and hair that shows only as small side patches at the front.",
+   "2": "Yes. From the front she reads as a well-dressed woman in a coral double-breasted coat with navy buttons, a navy belt, a wide cream collar and a small navy hat with a cream band. From the side the belt, collar edge and hat still read. From the back the head is a full blond dome under the hat, with the coral coat and navy belt below. Nothing is missing. The cream band reads a little like a cream crown top, because the oval is large and sits on top of the hat.",
+   "3": "Nothing floats or tears. The back 3/4 view (4th figure) shows a thin pale collar sliver at the shoulder, with the arm line crossing the coat. It is small and clean. In the side view the front hair patch sits right at the face edge, but it stays on the head in every view. Hair and hat do not jump between views.",
+   "4": "Yes. She is an ordinary 1930s small-town woman in a coat and hat. There is no caricature, deity look, brand, lettering or real emblem.",
+   "5": "Mostly yes. In all eight walk frames the feet land on the ground line, the swing-leg knee bends forward and the boots are planted. The coat, collar, belt and buttons stay on the body in every frame. In top frame 1 the far hand shows as a small navy cuff stub at the hem, which is cosmetic."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "views, front",
-    "what": "Blond hair shows only as small side patches in front and a flat ochre disc at the back. It is darker and more orange than blond, and there is no fringe.",
-    "fix": "Optional: a lighter straw-yellow tone and a short fringe under the hat brim."
+    "time": "views, hat",
+    "what": "The cream hat band reads as a large cream oval on the crown. A viewer may take it for a cream hat top, not a band around the base.",
+    "fix": "Optional: make the cream band narrower and wrap it around the crown base."
    },
    {
     "severity": "note",
-    "time": "all views",
-    "what": "The cream band reads as a flat cream oval on top of the crown, not a band around the crown's base.",
-    "fix": "Optional: move the cream to a ring at the crown's base. [A] details like this are not sourced."
+    "time": "walk frame 1 (top left)",
+    "what": "The far hand shows only as a navy cuff stub at the coat hem.",
+    "fix": "Optional polish: show the fist, or tuck the cuff fully behind the coat."
+   },
+   {
+    "severity": "note",
+    "time": "front view",
+    "what": "The blond hair shows only as small side patches, so it reads a little sparse from the front. The back view makes up for it.",
+    "fix": "Optional: add a small fringe or curl at the temples."
    }
   ],
   "fixes": []
@@ -46,6 +52,12 @@
   {
    "round": 1,
    "sha": "4b85572488e5a3cd",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "36c3f5204e161cf9",
    "verdict": "pass",
    "fixes": []
   }
