@@ -1,0 +1,22 @@
+# earth_mound: rounds
+
+## The type
+The spoil heap of one hand-dug grave: loose loam thrown up beside the hole, lying at its angle of repose, with clods, stones, a few cut turves and grass at its foot. It joins any ground.
+
+## Sources (read 2026-12-26)
+- Wikipedia, "Angle of repose": https://en.wikipedia.org/wiki/Angle_of_repose (opened): soil 30 to 45 degrees; a cone's angle is the inverse tangent of height over half its width.
+- Search results only, not opened pages: a grave space up to 2.44 x 0.91 m (a parish council's rule), loam swells 25 to 30 % when dug.
+
+## Target (set before the build)
+- 35 degrees. [A] one grave 2.44 x 0.91 x 1.35 m, swelling a quarter: 3.7 cubic metres. A long heap 2.70 wide: 0.95 high, 4.20 long.
+- target_m = [4.200, 0.950, 2.700]
+
+## [A] assumed
+The grave's depth, the heap's outline, the clods, stones, turves and grass. No photograph of a spoil heap was read.
+
+## Keywords this model needs, and where
+- procedural modeling, displacement: sz/ours/blender/earth_mound.py (a height field with noise).
+- instancing (stones, grass): the module sets clods, stones and grass blades many times.
+- PBR materials, weathering: lib/aged.js. ambient occlusion: baked per vertex.
+
+## Rounds

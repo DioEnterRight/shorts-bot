@@ -1,0 +1,14 @@
+stagecheck: 0 figures, 14 objects, 180 frames at 10 fps ........
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^ship cannon$/ 7.6–8.5 · the full-model test works 'gun' by itself
+  free: /^gun \(in ship cannon\)$/ 7.6–8.5 · the full-model test works 'gun' by itself
+  free: /^ship cannon$/ 14.8–15.700000000000001 · the full-model test works 'fore truck L' by itself
+  free: /^fore truck L \(in ship cannon\)$/ 14.8–15.700000000000001 · the full-model test works 'fore truck L' by itself
+  free: /^ship cannon$/ 2.6–3.5 · the full-model test works 'fore truck R' by itself
+  free: /^fore truck R \(in ship cannon\)$/ 2.6–3.5 · the full-model test works 'fore truck R' by itself
+  free: /^ship cannon$/ 12.4–13.3 · the full-model test works 'hind truck L' by itself
+  free: /^hind truck L \(in ship cannon\)$/ 12.4–13.3 · the full-model test works 'hind truck L' by itself
+  free: /^ship cannon$/ 4.6–5.5 · the full-model test works 'hind truck R' by itself
+  free: /^hind truck R \(in ship cannon\)$/ 4.6–5.5 · the full-model test works 'hind truck R' by itself
+STAGECHECK: pass (no findings)

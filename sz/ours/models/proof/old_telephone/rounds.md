@@ -32,3 +32,9 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r5
 - defects: film check of r4: the handset, lifted 10 cm, hung 9 cm over the cradle, and rode 17 cm up behind the tipped cover. Lift 7 cm, cover 30 degrees (the handset stays over it), both worked in 1.5 s.
+
+## r6
+- defects: stage check of r5: the lifted handset hung behind the tipped cover. It is no part of the cover now: on its cradle it tips with it, lifted it stays in the hand. Seen at full size in r5: nothing else that stops it.
+
+## r7
+- defects: none that stops it. The film refused r6's way (the handset moved in the cover's time); the handset is now a part of its own, lying on the cover.

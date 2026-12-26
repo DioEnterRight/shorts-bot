@@ -1,0 +1,5 @@
+Page errors:
+TypeError: Cannot read properties of undefined (reading 'kind')
+http://127.0.0.1:57396/episodes/hand-test/film.js?v=1:35:82
+Array.map (<anonymous>)
+timeout waiting for READY

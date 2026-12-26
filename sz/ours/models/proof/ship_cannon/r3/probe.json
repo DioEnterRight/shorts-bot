@@ -1,0 +1,146 @@
+{
+ "size": [
+  0.733,
+  0.7765,
+  2.29
+ ],
+ "min": [
+  -0.3665,
+  0,
+  -1.085
+ ],
+ "max": [
+  0.3665,
+  0.7765,
+  1.205
+ ],
+ "triangles": 94804,
+ "meshes": 31,
+ "names": [
+  "barrel",
+  "bed",
+  "breeching ring",
+  "broad arrow",
+  "cap square",
+  "cheek L",
+  "cheek R",
+  "fore axletree",
+  "hind axletree",
+  "linch pin",
+  "quoin",
+  "quoin handle",
+  "ship cannon iron",
+  "ship cannon oak",
+  "tackle ring",
+  "transom",
+  "trunnion L",
+  "trunnion R",
+  "vent"
+ ],
+ "handles": [
+  {
+   "name": "quoin handle",
+   "min": [
+    -0.022,
+    0.373,
+    -1.077
+   ],
+   "max": [
+    0.022,
+    0.417,
+    -1.04
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "quoin handle",
+   "part": "quoin",
+   "kind": "pull",
+   "at": {
+    "x": 0,
+    "y": 0.395,
+    "z": -1.06
+   }
+  },
+  {
+   "name": "breeching",
+   "part": "breeching rope",
+   "kind": "bar",
+   "at": {
+    "x": 0.2,
+    "y": 0.56,
+    "z": -0.9
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "gun",
+   "part": "gun",
+   "kind": "turn",
+   "motion": "turns on its trunnions as the quoin is drawn back",
+   "limits": {
+    "deg": [
+     0,
+     7
+    ]
+   },
+   "source": "McBride 1976 the trunnions; Falconer the bed; the angle A"
+  },
+  {
+   "name": "fore truck L",
+   "part": "fore truck L",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "fore truck R",
+   "part": "fore truck R",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "hind truck L",
+   "part": "hind truck L",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  },
+  {
+   "name": "hind truck R",
+   "part": "hind truck R",
+   "kind": "turn",
+   "motion": "rolls on its axletree arm",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "Falconer"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

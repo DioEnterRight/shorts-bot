@@ -122,7 +122,8 @@ for s in (1, -1):
             j = ((i * 7 + r * 5) % 5 - 2) * .00022
             S.box(w - .0004, .0010, ln / rows + .0026, (-(W + .0130) / 2 + (i + .5) * w + (.0010 if r % 2 else -.0010), B + GH + .0032 + j * .4 - sn * d, s * (c * d + .0008 + j)), R, "shingle", .0002, rot=[("X", s * (ang - 3.5))], seg=1)
 P.sweep([(-W / 2 - .0062, B + GH + .0036, 0), (W / 2 + .0062, B + GH + .0036, 0)], .0018, R, "shingle", 12, step=.01)
-S.box(.0120, .0250, .0110, (.0390, B + GH - .0040, -.0170), R, "brick", .0004)
+CH = [(-.0060, -.0055), (.0060, -.0055), (.0060, .0055), (-.0060, .0055)]      # its foot is cut to the slope and ends inside the boards: nothing of it shows under the roof
+P.shell([[(.0390 + x, B + GH + .0014 - abs(z - .0170) * math.tan(ang * RAD), z - .0170) for x, z in CH], [(.0390 + x, B + GH + .0085, z - .0170) for x, z in CH]], R, "brick")
 S.box(.0144, .0024, .0134, (.0390, B + GH + .0090, -.0170), R, "brick", .0004)
 S.lathe([(.0026, 0), (.0034, 0), (.0030, .0060), (.0022, .0060), (.0026, 0)], (.0390, B + GH + .0100, -.0170), R, "clay", "Y", 18)
 S.write(OUT / "house_on_silver_mesh.js", longest=.012, reach=.02)

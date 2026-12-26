@@ -32,3 +32,6 @@ A big pale disc with a hole and a pole through it; the step rings, tool pits, bl
 
 ## r5
 - defects: seen at full size: none that stops it; 22 cm thick at the hole, the pole is drawn out clear of the stone.
+
+## r6
+- defects: the model's judge read the three rings as a pancake, and no source names them. Read on 26 December: "a flat stone disc with a hole in the middle ... sparkly where chipped" (Penn Museum), "a round irregular brown stone disc with central hole", cross-hatched pattern of white stone (Museums Victoria 75560), hole about 1/6 of the width (Wikipedia), later stones with "a pronounced central lip" (Numista), Smithsonian's 6 feet wide and 7 inches thick. So: no rings, flat, a raised lip, scoops of the tools, harder chips, crystals instead of round pores.

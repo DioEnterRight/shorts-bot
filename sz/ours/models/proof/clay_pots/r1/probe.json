@@ -1,0 +1,81 @@
+{
+ "size": [
+  0.7843,
+  0.5191,
+  0.291
+ ],
+ "min": [
+  -0.3662,
+  0,
+  -0.1448
+ ],
+ "max": [
+  0.4181,
+  0.5191,
+  0.1462
+ ],
+ "triangles": 38816,
+ "meshes": 16,
+ "names": [
+  "inside A",
+  "inside B",
+  "inside C",
+  "inside D",
+  "inside E",
+  "pot A",
+  "pot B",
+  "pot C",
+  "pot D",
+  "pot E",
+  "saucer lid",
+  "straw ring 1",
+  "straw ring D",
+  "straw ring E",
+  "water D",
+  "water E"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "lid knob",
+   "part": "saucer lid",
+   "kind": "knob",
+   "at": {
+    "x": 0.07,
+    "y": 0.22400000000000003,
+    "z": 0.03
+   }
+  },
+  {
+   "name": "top pot lip",
+   "part": "pot C",
+   "kind": "edge",
+   "at": {
+    "x": -0.16,
+    "y": 0.518,
+    "z": 0
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "saucer lid",
+   "part": "saucer lid",
+   "kind": "slide",
+   "motion": "pushed across the two lips onto the next pot",
+   "limits": {
+    "m": [
+     0,
+     0.235
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "inside D",
+    "water D"
+   ]
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

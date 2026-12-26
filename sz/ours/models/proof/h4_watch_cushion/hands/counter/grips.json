@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": false,
+ "module_sha": "4bfe2cc9f78fa9ca",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/h4_watch_cushion/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "bow",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/h4_watch_cushion/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "bezel",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

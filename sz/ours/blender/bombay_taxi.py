@@ -265,6 +265,14 @@ GR = [(-.330, .480), (.330, .480), (.345, .640), (-.345, .640)]
 face(NOSE - .006, .285, .772, .628, .638, .010, "front panel", holes=(GR, circle(.500, .620, .092), circle(-.500, .620, .092)))
 face(TAIL + .006, .285, .800, .628, .638, .010, "tail panel", sgn=-1)
 nx = NOSE + .012
+for s in (1, -1):      # the wings are rolled round into the nose and the tail; a bright strip runs along the side
+    for xe, sg in ((NOSE - .010, 1), (TAIL + .010, -1)):
+        P.sweep([(xe, q.y - .004, s * (q.z - .016)) for q in (skin(xe, k) for k in (.075, .16, .25, .34, .43, .52, .60, .66, .72))], .021, "", "black", 12)
+    for x0, x1, nd in ((D1 + .03, 1.74, ""), (D2 + .03, D1 - .03, f"front door {'right' if s > 0 else 'left'}"), (D3 + .03, D2 - .03, f"rear door {'right' if s > 0 else 'left'}"), (-1.74, D3 - .03, "")):
+        n = max(3, round((x1 - x0) / .12))
+        P.sweep([(x, q.y, s * (q.z + .0015)) for x, q in ((lerp(x0, x1, i / n), skin(lerp(x0, x1, i / n), .435)) for i in range(n + 1))], .0055, nd, "chrome", 8)
+for xe, y, sg in ((NOSE - .010, .764, 1), (TAIL + .010, .792, -1)):
+    P.sweep([(xe + sg * .035 * (1 - (z / .66) ** 2), y, z) for z in (-.60, -.45, -.30, -.15, 0, .15, .30, .45, .60)], .017, "", "black", 12)
 for i in range(9):          # the grille: flat bars between a chrome frame
     y = .496 + i * .0165
     P.sweep([(nx + .010 - .035 * (z / .66) ** 2 + .010, y, z) for z in (-.328, -.2, -.1, 0, .1, .2, .328)], .0036, "", "chrome", 8)
@@ -306,9 +314,9 @@ for s in (1, -1):
     with S.part(name="roof gutter" + (" right" if s > 0 else " left")):
         P.sweep([(.350, 1.349, s * (zg + .006)), (0, 1.374, s * (zg + .006)), (-.45, 1.374, s * (zg + .006)), (-.835, 1.348, s * (zg + .006))], .0115, "", "yellow", 10, step=.10)      # gutter
     with S.part(name="screen pillar" + (" right" if s > 0 else " left")):
-        bar([(.350, 1.366, s * zg), (.46, 1.20, s * .605), (.575, .995, s * .632), (.632, .900, s * .640)], [.020, .019, .020, .024], "", "black", 12)      # screen pillar
+        bar([(.372, 1.332, s * .574), (.46, 1.20, s * .605), (.575, .995, s * .632), (.632, .900, s * .640)], [.015, .019, .020, .024], "", "black", 12)      # screen pillar
     with S.part(name="rear pillar" + (" right" if s > 0 else " left")):
-        bar([(-.835, 1.350, s * zg), (-.93, 1.20, s * .600), (-1.03, 1.03, s * .628), (-1.115, .905, s * .640)], [.040, .046, .052, .058], "", "black", 14)      # rear pillar
+        bar([(-.852, 1.312, s * .572), (-.93, 1.20, s * .600), (-1.03, 1.03, s * .628), (-1.115, .905, s * .640)], [.026, .044, .052, .058], "", "black", 14)      # rear pillar
     with S.part(name="roof rail" + (" right" if s > 0 else " left")):
         P.sweep([(x, 1.350 - .012 * ((x + .24) / .6) ** 2, s * .548) for x in (.335, .1, -.24, -.55, -.82)], .017, "", "lining", 10, step=.12)      # the inner rail over the doors
     with S.part(name="side post" + (" right" if s > 0 else " left")):
@@ -342,8 +350,9 @@ for s in (1, -1):
     with S.part(name="footwell side"):
         S.box(.160, .420, .010, (.585, .492, s * .572), "", "carpet", .002)
 S.box(.300, .034, 1.24, (.725, .2430, 0), "", "iron", .002)      # wider ahead of the doors: the foot of the wings
-S.box(1.75, .100, .200, (-.18, .285, 0), "", "carpet", .040)
-S.box(1.60, .010, 1.09, (-.20, .244, 0), "", "carpet", .002)
+with S.part(longest=.4):
+    S.box(1.75, .100, .200, (-.18, .285, 0), "", "carpet", .040)
+    S.box(1.60, .010, 1.09, (-.20, .244, 0), "", "carpet", .002)
 S.box(.014, .640, 1.22, (.690, .560, 0), "", "black", .002)      # firewall
 S.box(.014, .600, 1.18, (-1.120, .560, 0), "", "carpet", .002)      # behind the rear seat
 S.box(.76, .012, 1.16, (-1.500, .420, 0), "", "carpet", .002)      # boot floor

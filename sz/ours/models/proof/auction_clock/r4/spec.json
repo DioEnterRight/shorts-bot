@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'auction clock', 'power': 'electric', 'era': [1903, 2000], 'region': 'Netherlands', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [1.6645, 2.531, 0.68] m vs target [1.65, 2.53, 0.68] (worst 0.9%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "60508 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "9 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "3 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  1.6645,
+  2.531,
+  0.68
+ ],
+ "triangles": 60508
+}

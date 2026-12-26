@@ -1,0 +1,67 @@
+{
+ "id": "thumb_ruler",
+ "stage": "final",
+ "module_sha": "aba964030e553285",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "aba964030e553285+04acf6838a38b083+final",
+  "sight": "2428",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The brass thumb slide runs along the rule from the near end (0 to 3.5 s, partly out of frame) to the far end (about 3.75 to 4.25 s). It stays the same size and does not shrink or vanish. It is a sliding part, not a hinged one, so sliding is right. The strips at 4.5 to 6.5 s and t08.31 show it still seated on the rule.",
+   "2": "The part has a real shape. The slide is an open brass U-frame that straddles the boxwood rule. Inside the window you see the rule's own scale ('24', the divider line, tick marks) and the rule's edge below it. There is a ribbed thumb rest on top and a round side pin with a screw slot. The rule has an engraved 'BOXWOOD · WARRANTED TRUE' scale, numbered ticks and a riveted brass end cap. Nothing is empty or black.",
+   "3": "No broken parts. The only see-through gap is the slide's window, and it is a real open part of the design: the rule shows through it and its edges are clean. The slide does not clip the rule or the table. It casts a small shadow on the table, so it reads as sitting on the rule. No faces are missing and no tears appear on any solid part, at rest or in motion.",
+   "4": "Yes. In t08.31, t05.75 and strips 2 and 3 the slide, the scale and the thumb rest are lit, sharp and unobstructed. In the far shots (t00.64, t03.19) the slide is small or half cut off at the frame edge, but it is readable and not hidden. The close-up reads well on a phone.",
+   "5": "The one motion pair (thumb slide, rest versus end of travel) is correct. The slide moves straight along the rule's long axis by about 0.18 m and keeps its orientation. It does not tilt or leave the rule. That is right for a slide on a rule. The facts mark this travel as assumed [A], not sourced, so it is not a fault.",
+   "6": "None. I see no holes, no see-through solid walls, no flat picture standing in for a part, and no floating or clipping parts. The rule, end cap, slide frame, thumb rest and pin all sit together. The slide's shadow on the table anchors it.",
+   "7": "side_by_side.jpg was not in my image list, so I could not compare. On the stills alone, ours has bevelled brass edges, engraved scales and text, a riveted end cap, a ribbed thumb rest and a streaked boxwood grain. It looks as well made as the look_pack's brass and enamel details. Nothing is clearly worse. This is a note, not a block."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-3.5 s",
+    "what": "At the near end the slide is half cut off at the left frame edge, so the slide only reads fully from about 4 s on.",
+    "fix": "Optional: frame the slide at rest more fully in the first seconds."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brass slide with its thumb rest is marked [A] in the facts (assumed, not in a source), and the 0-0.18 m travel is also assumed. The real 12-inch boxwood rule is sourced to Winterthur 16535.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "7.5-10 s",
+    "what": "Strong specular streaks on the table behind the rule are a little bright but are not a glare blob.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "No side_by_side.jpg was provided, so question 7 rests on the stills alone.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.64.jpg",
+  "t01.92.jpg",
+  "t03.19.jpg",
+  "t04.47.jpg",
+  "t05.75.jpg",
+  "t07.03.jpg",
+  "t08.31.jpg",
+  "t09.58.jpg",
+  "t10.86.jpg"
+ ]
+}

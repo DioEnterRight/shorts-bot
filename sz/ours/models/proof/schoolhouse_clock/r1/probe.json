@@ -1,0 +1,206 @@
+{
+ "size": [
+  0.4445,
+  0.813,
+  0.1473
+ ],
+ "min": [
+  -0.2222,
+  -0.5907,
+  0
+ ],
+ "max": [
+  0.2222,
+  0.2222,
+  0.1473
+ ],
+ "triangles": 42382,
+ "meshes": 41,
+ "names": [
+  "back board",
+  "case walls",
+  "dial",
+  "dial plate",
+  "drop front",
+  "gilt lettering",
+  "gong",
+  "hand arbor",
+  "hanging plate",
+  "key hook",
+  "mainsprings",
+  "movement plates",
+  "octagon board",
+  "octagon moulding",
+  "paper label",
+  "pendulum cock",
+  "pendulum rod",
+  "winding hole rims"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "bezel catch",
+   "part": "bezel",
+   "kind": "knob",
+   "at": {
+    "x": -0.1675,
+    "y": 0,
+    "z": 0.14700000000000002
+   }
+  },
+  {
+   "name": "door knob",
+   "part": "pendulum door",
+   "kind": "knob",
+   "at": {
+    "x": -0.098,
+    "y": -0.385,
+    "z": 0.1195
+   }
+  },
+  {
+   "name": "clock key bow",
+   "part": "clock key",
+   "kind": "pull",
+   "at": {
+    "x": 0.074,
+    "y": -0.5,
+    "z": 0.022
+   }
+  },
+  {
+   "name": "winding square",
+   "part": "winding square 2",
+   "kind": "knob",
+   "at": {
+    "x": 0.043,
+    "y": -0.047,
+    "z": 0.10990000000000001
+   }
+  },
+  {
+   "name": "pendulum bob",
+   "part": "pendulum",
+   "kind": "pull",
+   "at": {
+    "x": 0,
+    "y": -0.41500000000000004,
+    "z": 0.05
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "bezel",
+   "part": "bezel",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "dial",
+    "hour hand",
+    "minute hand",
+    "winding square 1",
+    "winding square 2",
+    "dial plate"
+   ]
+  },
+  {
+   "name": "pendulum door",
+   "part": "pendulum door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "back board",
+    "pendulum",
+    "case walls",
+    "paper label",
+    "gong",
+    "clock key",
+    "mainsprings"
+   ]
+  },
+  {
+   "name": "minute hand",
+   "part": "minute hand",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pendulum",
+   "part": "pendulum",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     3.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winding square 1",
+   "part": "winding square 1",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "winding square 2",
+   "part": "winding square 2",
+   "kind": "turn",
+   "motion": "key",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "clock key",
+   "part": "clock key",
+   "kind": "push",
+   "motion": "slid off its hook",
+   "limits": {
+    "m": [
+     0,
+     0.03
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "clock case"
+ ],
+ "spec": null
+}

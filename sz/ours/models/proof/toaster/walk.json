@@ -1,0 +1,105 @@
+{
+ "id": "toaster",
+ "module_sha": "fc56a56ff12b51ed",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 13,
+ "worked": "3 of 3",
+ "starts": {
+  "lever": 1.6,
+  "browning knob": 4.6,
+  "crumb tray": 10.4
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "13.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8910 rays meet the back of a face"
+  },
+  {
+   "what": "lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.6,
+    2.5
+   ],
+   "box": [
+    [
+     0.673,
+     -0.19,
+     0.883,
+     -0.074
+    ],
+    [
+     0.488,
+     -0.432,
+     0.698,
+     -0.31
+    ]
+   ]
+  },
+  {
+   "what": "browning knob",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.6,
+    5.5
+   ],
+   "box": [
+    [
+     0.009,
+     -0.444,
+     0.312,
+     -0.27
+    ],
+    [
+     0.144,
+     -0.657,
+     0.463,
+     -0.466
+    ]
+   ]
+  },
+  {
+   "what": "crumb tray",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.4,
+    11.3
+   ],
+   "box": [
+    [
+     -0.541,
+     -0.382,
+     0.397,
+     -0.231
+    ],
+    [
+     -0.973,
+     -0.632,
+     0.014,
+     -0.246
+    ]
+   ]
+  }
+ ]
+}

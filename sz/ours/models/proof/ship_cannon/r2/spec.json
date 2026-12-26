@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'cannon', 'power': 'gunpowder', 'era': [1660, 1720], 'region': 'UK', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.733, 0.7765, 2.29] m vs target [0.72, 0.78, 2.29] (worst 1.8%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "94804 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "5 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "2 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.733,
+  0.7765,
+  2.29
+ ],
+ "triangles": 94804
+}

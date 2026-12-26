@@ -1,0 +1,73 @@
+{
+ "id": "stone_disc",
+ "stage": "rough",
+ "module_sha": "aba133bc020ccfd0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "aba133bc020ccfd0+5363e5cede8af401+rough",
+  "sight": "5165",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door or hinge on this model. The only moving part is the loose carrying pole, and it slides out along the bore axis. It leaves the hole (t00.29, pole in the hole; t03.79, half out) and ends laid on the grass (t06.71, t13.71). It does not shrink or vanish, and sliding is correct for a loose pole. The motion_pairs sheet shows it at rest in the hole and then on the ground.",
+   "2": "The hole is a real bore through a thick stone. In t03.79 and t13.71 its wall shows the stone texture, with grass and sky visible through it. The pole, a bamboo-like cylinder with a dark hollow end, runs through it at rest. Around the hole the face is stepped in concentric rings, and small wedge rocks sit at the foot. It is not an empty shell or a flat picture.",
+   "3": "No faulty hole. The only see-through gap is the central bore, which is the real open part of a Rai stone. The background shows through it and its edges are clean. I saw no missing face, torn wall or back-face. The pole does not pierce the stone wall as it moves. The wedge rocks touch the rim cleanly, with no gap or clipping that reads as an error.",
+   "4": "Yes. The hole and the pole are in focus and lit in t00.29, t03.79 and t13.71. t06.71 is a darker, dusk-lit frame, but the hole and the stone still read. The bore interior is a little dark at t06.71 and t10.21, which is a lighting note only.",
+   "5": "The pole is the only moving part, and in the pairs sheet it goes from in-the-hole to laid on the ground. A loose pole drawn out of a Rai stone is correct. It has no hinge, so nothing wrong there. Its travel is about 1.8 m, which matches its length. It is sourced as A (assumed), and nothing in it reads wrong.",
+   "6": "No hole in a solid face, no back-face and no flat card standing in for a part. The stone stands upright on its wedge rocks. The pole lies on the ground at the end of the move and does not float or pass through the stone.",
+   "7": "I could not check this. side_by_side.jpg was not among the files supplied, so I could not compare it with the PACK model. On its own the stone is well made. The rim is irregular, the surface carries speckle and moss mottling, the rings are carved with soft shadow, and the bore has depth."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The concentric stepped rings on the face are marked [A] (assumed) in the facts. Real Rai stones are often plain or flat, but the facts only call the stone thicker at the hole, which the steps support.",
+    "fix": "None required. Keep it, or flatten the rings if the sources are later found to say plain."
+   },
+   {
+    "severity": "note",
+    "time": "06.71-10.21",
+    "what": "The dusk-lit frames make the stone and the bore interior dark and low in contrast next to the bright look-pack frames.",
+    "fix": "Optional: lift the fill light in the demo for the dusk frames."
+   },
+   {
+    "severity": "note",
+    "time": "06.71, 13.71",
+    "what": "The wedge rocks sit at different sizes and sides. One large rock at lower left merges with the disc rim.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

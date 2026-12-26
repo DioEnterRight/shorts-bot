@@ -1,7 +1,7 @@
 {
  "id": "stone_disc",
  "stage": "mid",
- "module_sha": "d93526dfcac164bb",
+ "module_sha": "aba133bc020ccfd0",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,
@@ -34,5 +34,5 @@
   "t13.71.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }

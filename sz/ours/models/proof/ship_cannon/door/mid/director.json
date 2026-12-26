@@ -1,0 +1,75 @@
+{
+ "id": "ship_cannon",
+ "stage": "mid",
+ "module_sha": "949148f3cfd4ca8e",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "949148f3cfd4ca8e+5363e5cede8af401+mid",
+  "sight": "1496",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door, and none is expected on a ship's gun. The moving parts are the gun on its trunnions, which turns 0-5 deg as the quoin is drawn back, and the four truck wheels, which roll. In the motion_pairs sheet the gun cells differ only slightly, as 5 deg should. The wheels show the same spokeless disc with a rotated axle pin and linch-pin, so they turn about their axletrees and do not slide, shrink or vanish.",
+   "2": "A gun has no inside to open. What I can see is solid: the iron barrel with reinforce rings, trunnions seated in square caps with eye-bolts, a stepped wooden bed with the quoin, side brackets with ring-bolts, a breech rope looped through the ring-bolts and round the cascabel, a coiled rope end on the ground, and solid wooden truck wheels with studs and an axle cap. None of it is an empty shell or a black hole. Not seen: the muzzle face and the bore. No still looks down the muzzle, so I did not verify the bore.",
+   "3": "I saw no hole, tear or missing face. The gaps between the cheeks and under the carriage show the background through them, with clean edges, as on the real type. The rope loops pass through the ring-bolts as they should. The cascabel at 10-11 s is wrapped by the rope with no clipping. I saw no part pass through another while the wheels turn.",
+   "4": "Partly. From 9 s onward it is well lit and sharp. From 0 to about 9 s the whole gun and the carriage's shadow side are very dark navy, so the ring-bolts, the rope and the underside are hard to read. That is a proof-camera lighting issue on the shadow side, not a model fault. It is a note only.",
+   "5": "None is wrong. The truck wheels roll on their axletrees, which is correct for a ship's truck carriage. The gun turns on its trunnions, which is correct for quoin elevation. Nothing hinged slides and no part moves where the real type cannot move.",
+   "6": "No hole, see-through wall, back of a face, flat card standing in for a part, floating part or pass-through. The rope end on the ground sits on the grass. The wheels touch the ground. The trunnion caps sit on the bed.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against the PACK model. On its own the model looks well made: it has wood grain, chamfered bed steps, a cast-iron skin texture, a twisted-rope texture, and studs on the wheels. Nothing in it is clearly crude."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-9 s",
+    "what": "The shadow-side views are underexposed. Iron and dark wood merge into navy, and the ring-bolts and rope underside are barely readable.",
+    "fix": "Optional: lift the fill light on the proof camera for the 0-9 s sweep."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The muzzle face and bore are not shown in any still. The facts give bore 3.6 in, so the muzzle is a named part I could not see.",
+    "fix": "Optional: add one proof frame looking at the muzzle."
+   },
+   {
+    "severity": "note",
+    "time": "strip2",
+    "what": "strip2.jpg is blank apart from its first cell, so it adds nothing. The other stills cover the same span.",
+    "fix": "Optional: regenerate strip2."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

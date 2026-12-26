@@ -1,4 +1,4 @@
-"""stone_disc.py: a rai stone of Yap: a limestone disc 1.8 m across, 30 cm thick near its hole and thinner at the rim, ringed with the shallow steps it was cut in, chipped, pitted and mossy, leaning back a little
+"""stone_disc.py: a rai stone of Yap: a limestone disc 1.8 m across, 30 cm thick near its hole and thinner at the rim, flat, with a raised lip round the hole, dressed with stone and shell tools, chipped at the rim, leaning back a little
 against two stones, a carrying pole of bamboo through its hole. Output stone_disc_mesh.js; module lib/en/props/stone_disc.js."""
 import math
 import sys
@@ -15,35 +15,34 @@ S.reset()
 R, HOLE, TILT = .90, .145, 7     # radius, the hole's radius at its waist, degrees it leans back
 N = S.node("stone disc", (0, 0, 0))
 rnd = __import__("random").Random(11)
-chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.random() * .045, rnd.choice((1, -1))) for _ in range(26)]
+chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.random() * .045, rnd.choice((1, -1))) for _ in range(46)]
 
 
 def thick(q, a=0.0):
-    """half the thickness at a radius: a swelling round the hole, steps outwards, a blunt rim"""
-    t = .112 - .057 * max(0, min(1, (q - .16) / .74)) ** .8
+    """half the thickness at a radius: flat, thinner to the rim, a raised lip round the hole that is broken away in places"""
+    t = .084 - .034 * max(0, min(1, (q - .16) / .74)) ** 1.1
     v = Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 2))
-    for k, ring in enumerate((.36, .55, .73)):    # the cut steps, worn round: cut by hand, so no true circles, deep here and gone there
-        ring += .030 * noise.noise(v * 1.1 + Vector((k * 5, 1, 3))) + .010 * noise.noise(v * 4 + Vector((k * 3, 7, 1)))
-        deep = max(.15, min(1.15, .75 + 1.1 * noise.noise(v * 1.4 + Vector((9, k * 4, 2)))))
-        t += deep * (.0190 * (1 / (1 + math.exp((q - ring) / .007))) - .0095) - deep * .006 * math.exp(-((q - ring - .012) / .011) ** 2)
-    return t
+    ring = HOLE + .115 + .022 * noise.noise(v * 1.1 + Vector((0, 1, 3))) + .010 * noise.noise(v * 4 + Vector((0, 7, 1)))
+    deep = max(0, min(1.1, .80 + 1.5 * noise.noise(v * 1.4 + Vector((9, 0, 2)))))
+    return t + deep * .0200 / (1 + math.exp((q - ring) / .006))
 
 
 def rock(p, a, q, side):
     """the hand-dressed face: broad waves, tool pits, small pores, blows knocked out of the rim"""
     v = Vector(p)
-    h = .016 * noise.noise(v * 2.1) + .0075 * noise.noise(v * 6.3 + Vector((3, 1, 7)))
-    pit = noise.noise(v * 23 + Vector((9, 2, 4)))
-    h += .0036 * noise.noise(v * 14) - .0070 * max(0, pit - .12) - .010 * max(0, noise.noise(v * 41) - .34)
+    h = .009 * noise.noise(v * 2.1) + .004 * noise.noise(v * 6.3 + Vector((3, 1, 7)))
+    # dressed by hand with stone and shell tools: shallow scoops with crisp ridges between them, finer pecking over them
+    h += .017 * noise.voronoi(v * 6.5 + Vector((2, 5, side * 9)))[0][0] - .006 + .006 * noise.voronoi(v * 15 + Vector((7, 1, 4)))[0][0]
+    h += .0030 * noise.noise(v * 19) - .008 * max(0, noise.noise(v * 31) - .36)
     for ca, w, deep, s in chips:
         d = abs((a - ca + math.pi) % (2 * math.pi) - math.pi) * q
         if s * side >= 0 and d < w and q > R - .16:
             k = (1 - (d / w) ** 2) * max(0, min(1, (q - (R - w * 1.15)) / (w * 1.15)))
-            h -= deep * k * (.8 + .5 * noise.noise(v * 17))
+            h -= deep * min(1, 1.7 * k) * (.85 + .4 * noise.noise(v * 11))
     return h
 
 
-nA = 288
+nA = 336
 prof = []   # (radius, half thickness signed, normal r, normal z)
 nr = 66
 for i in range(nr + 1):

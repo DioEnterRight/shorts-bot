@@ -1,0 +1,10 @@
+stagecheck: 0 figures, 5 objects, 120 frames at 10 fps .....
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^old telephone$/ 4.4–5.9 · the full-model test works 'handset' by itself
+  free: /^handset \(in old telephone\)$/ 4.4–5.9 · the full-model test works 'handset' by itself
+  free: /^old telephone$/ 1.8–3.3 · the full-model test works 'telephone dial' by itself
+  free: /^telephone dial \(in old telephone\)$/ 1.8–3.3 · the full-model test works 'telephone dial' by itself
+  free: /^old telephone$/ 8.2–9.7 · the full-model test works 'telephone cover' by itself
+  free: /^telephone cover \(in old telephone\)$/ 8.2–9.7 · the full-model test works 'telephone cover' by itself
+STAGECHECK: pass (no findings)

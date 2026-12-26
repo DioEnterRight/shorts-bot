@@ -1,0 +1,68 @@
+{
+ "id": "house_on_silver",
+ "stage": "mid",
+ "module_sha": "2986e464a60acbd0",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2986e464a60acbd0+2599cd160bb75448+mid",
+  "sight": "1357",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door turns about its left-hand hinge and swings outward toward the camera. It goes from shut at about 2.5 s to ajar at 3.66 s and wide at about 4.8-5.3 s, keeping its panels and knob and never sliding, shrinking or vanishing. The roof flips about a back-eave hinge from about 6.5 s and is held open at 7.25 s and later. It stays one solid slab with its tiles. At about 11.65 s the whole house lifts 7 cm off the tray as one piece, with a shadow below it.",
+   "2": "Yes, there is a real inside at several depths. Seen through the open door and roof (7.59 s) there is a dark wood plank floor, a black iron stove with a pipe standing against a wall, a wooden chair and a small table with a brass pot on it, a woven-top bed or cot, and a wall shelf with three pots under an inner window. Through the front windows a pot on a table shows. It is not an empty shell or a black hole.",
+   "3": "No faults. The see-through gaps are all real open parts of the design: the open door with its clean white frame, the glazed windows, and the roof-off top, which shows the gables and wall tops with clean edges. Nothing passes through anything while it moves. The red chimney stub on the underside of the flipped roof reads as the chimney base poking through, which is plausible for a toy house. The back and side walls are single thin faces, which is fine for a toy.",
+   "4": "Yes. At 3.66 s the door opening is lit and in focus, with the interior visible. At 7.59 s and in the strip the open roof lets sun reach the floor, stove and furniture, and the view is not blocked. Only the 11.5 s frame is a little dark inside, which is acceptable.",
+   "5": "All three pairs are right for the real type. The door is a hinged part that rotates on its hinge. The roof is a lift-off or hinged lid that flips back. The whole house is a loose model that lifts off its tray, and it does not tilt or distort. None slide or shrink, and the clone at rest and moved is the same size.",
+   "6": "No hole, missing face or floating part. The roof at 78 degrees is attached at its hinge edge behind the house. The house at 11.5-13.5 s hovers 7 cm over the tray with a matching shadow, which is the intended lift. The chimney block under the roof is attached to the roof. The window panes show the interior behind them rather than a hole.",
+   "7": "side_by_side.jpg was not among the images I was given, so I could not compare it and invent no finding. The proof stills alone show clean shingle rows, framed windows with sills, a panelled door with a brass knob and a furnished interior, which look well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.25-11.5 s",
+    "what": "The underside of the flipped roof is plain wood with no rafters, and the chimney shows as a lone red block.",
+    "fix": "Optional polish: add a few rafters or a ridge beam under the roof. Not needed."
+   },
+   {
+    "severity": "note",
+    "time": "11.5-13.5 s",
+    "what": "The house is shown lifted 7 cm clear of the tray, so it floats, but with a matching cast shadow. This is the intended motion, not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.28.jpg",
+  "t00.84.jpg",
+  "t01.41.jpg",
+  "t01.97.jpg",
+  "t02.53.jpg",
+  "t03.09.jpg",
+  "t03.66.jpg",
+  "t04.22.jpg",
+  "t04.78.jpg",
+  "t05.34.jpg",
+  "t05.91.jpg",
+  "t06.47.jpg",
+  "t07.03.jpg",
+  "t07.59.jpg",
+  "t08.16.jpg",
+  "t08.72.jpg",
+  "t09.28.jpg",
+  "t09.84.jpg",
+  "t10.41.jpg",
+  "t10.97.jpg",
+  "t11.53.jpg",
+  "t12.09.jpg",
+  "t12.66.jpg",
+  "t13.22.jpg"
+ ]
+}

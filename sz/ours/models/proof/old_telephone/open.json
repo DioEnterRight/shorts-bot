@@ -1,0 +1,163 @@
+{
+ "id": "old_telephone",
+ "module_sha": "0f03645b9554ad42",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "handset",
+   "part": "handset",
+   "kind": "push",
+   "motion": "lifted off the cradle",
+   "limits": {
+    "m": [
+     0,
+     0.07
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "telephone dial",
+   "part": "telephone dial",
+   "kind": "turn",
+   "motion": "dialled round to the stop, runs back by itself",
+   "limits": {
+    "deg": [
+     0,
+     328
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "telephone cover",
+   "part": "telephone cover",
+   "kind": "turn",
+   "motion": "tipped up on its rear edge",
+   "limits": {
+    "deg": [
+     0,
+     32
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "3 openings: handset, telephone dial, telephone cover"
+  },
+  {
+   "opening": "handset",
+   "rule": "part",
+   "ok": true,
+   "detail": "'handset' is a group of its own"
+  },
+  {
+   "opening": "handset",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "handset",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 70.0 mm"
+  },
+  {
+   "opening": "handset",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted off the cradle: moves 7.0 cm, the real part 7.0 cm (source A)"
+  },
+  {
+   "opening": "handset",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "517 points move clear of every fixed part"
+  },
+  {
+   "opening": "telephone dial",
+   "rule": "part",
+   "ok": true,
+   "detail": "'telephone dial' is a group of its own"
+  },
+  {
+   "opening": "telephone dial",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 3.6 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "telephone dial",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 328\u00b0 (30 at least)"
+  },
+  {
+   "opening": "telephone dial",
+   "rule": "limits",
+   "ok": true,
+   "detail": "dialled round to the stop, runs back by itself: moves 328.0\u00b0, the real part 328.0\u00b0 (source A)"
+  },
+  {
+   "opening": "telephone dial",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "424 points move clear of every fixed part"
+  },
+  {
+   "opening": "telephone cover",
+   "rule": "part",
+   "ok": true,
+   "detail": "'telephone cover' is a group of its own"
+  },
+  {
+   "opening": "telephone cover",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 11.3 cm from the part's middle (half its size 9.0 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "telephone cover",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 32\u00b0 (30 at least)"
+  },
+  {
+   "opening": "telephone cover",
+   "rule": "limits",
+   "ok": true,
+   "detail": "tipped up on its rear edge: moves 32.0\u00b0, the real part 32.0\u00b0 (source A)"
+  },
+  {
+   "opening": "telephone cover",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1467 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one small machine: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 1 fixed, 2 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

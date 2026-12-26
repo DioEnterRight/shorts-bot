@@ -1,0 +1,32 @@
+{
+ "size": [
+  0.5026,
+  0.9987,
+  0.2418
+ ],
+ "min": [
+  -0.2507,
+  -0.0074,
+  -0.1201
+ ],
+ "max": [
+  0.2518,
+  0.9913,
+  0.1217
+ ],
+ "triangles": 66310,
+ "meshes": 6,
+ "names": [
+  "carved sign",
+  "cross",
+  "cut letters",
+  "earth",
+  "moss",
+  "pebbles"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

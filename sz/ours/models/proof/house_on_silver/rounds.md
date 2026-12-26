@@ -33,3 +33,6 @@ The judge refused it: a white-gold glare on the tray before the house at the sta
 
 ## r4
 - defects: seen at full size: none that stops it; the tray reads as brushed silver without glare.
+
+## r5
+- defects: the final's judge saw the chimney's foot as a red block on the underside of the open roof. It is cut to the slope now and ends inside the boards.

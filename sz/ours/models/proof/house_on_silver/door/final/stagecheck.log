@@ -1,0 +1,10 @@
+stagecheck: 0 figures, 5 objects, 135 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^house on silver$/ 11.2–12.1 · the full-model test works 'small house' by itself
+  free: /^small house \(in house on silver\)$/ 11.2–12.1 · the full-model test works 'small house' by itself
+  free: /^house on silver$/ 6.8–7.7 · the full-model test works 'roof' by itself
+  free: /^roof \(in house on silver\)$/ 6.8–7.7 · the full-model test works 'roof' by itself
+  free: /^house on silver$/ 3.4–4.3 · the full-model test works 'front door' by itself
+  free: /^front door \(in house on silver\)$/ 3.4–4.3 · the full-model test works 'front door' by itself
+STAGECHECK: pass (no findings)

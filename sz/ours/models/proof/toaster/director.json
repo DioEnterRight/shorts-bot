@@ -1,0 +1,67 @@
+{
+ "id": "toaster",
+ "module_sha": "fc56a56ff12b51ed",
+ "hands_sha": "afed1080bce0e989",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:unanswered",
+   "what": "grip counter-g00: the judge did not say whether this hand holds the prop like a person",
+   "where": "2.1 s lever (grip, hero R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip counter-g01: the judge did not say whether this hand holds the prop like a person",
+   "where": "5.0 s lever (grip, hero R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  }
+ ],
+ "answer": {
+  "film_sha": "fc56a56ff12b51ed+afed1080bce0e989",
+  "sight": "6950",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a two-slice automatic pop-up toaster, about 1950, US. Features that fit: two long top slots with toast popping up (t0.00), a polished chrome body with rounded corners and three streamline grooves, a black Bakelite end plate with a carry handle, a lever knob in a vertical slot, a colour dial, screws, a base rim, a pull-out crumb tray with crumbs (t3.00), and a US two-prong plug on the cord (grip crop). I found no feature of another type, era or region.",
+   "2": "Nothing floats, clips through another part, or shows a hole or seam. The slots are open parts of the design: in t1.00 you can see the glowing elements and the inside, the edges are clean and the rims are bevelled. The crumb tray sits flush in its slot and lies on the table when pulled out, with a clean edge. Bread sits properly in the slots. Nothing looks unfinished.",
+   "3": "The size is right. In the grip crop it is about hand-width tall beside the figure, as a real toaster would be. Note: the facts line gives 27 x 18.8 x 16.2 cm, which is up to 13 % over the Sunbeam T9. The scale line says 0.32 x 0.20 x 0.25 m. These two lines disagree, so the packet's own numbers need reconciling. The look is fine either way.",
+   "4": "Yes. It has clean PBR chrome, bevelled edges that catch the light, and a warm wood table and green wainscot that match the look_pack. It is not a stack of primitives: the end plate, dial, screws, base rim and cord all read clearly. The top highlight in t1.00 is slightly blown out, which is taste only.",
+   "5": "Ours is at least as well made as the PACK coffee pot. It has more detail (an inside with elements, a crumb tray, a dial, screws, a cord and plug) and its bevels and metal materials are equally good. Nothing is clearly worse."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "facts",
+    "what": "The scale line (0.32 x 0.20 x 0.25 m) disagrees with the facts line (27 x 18.8 x 16.2 cm), and the Sunbeam T9 year is not stated.",
+    "fix": "Optional: make both lines state the same dimensions, and note the T9's year, so the 1948-1970 tag is sourced."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The top highlight is slightly blown out.",
+    "fix": "Optional: soften the specular on the top face."
+   },
+   {
+    "severity": "note",
+    "time": "2.10, 5.00",
+    "what": "The fist covers the lever knob at the bottom of its slot and rests on it. The thick black arm crosses the toaster's base in front. This is the puppet style and not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

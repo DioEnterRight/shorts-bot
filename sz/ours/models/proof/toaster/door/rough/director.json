@@ -1,0 +1,73 @@
+{
+ "id": "toaster",
+ "stage": "rough",
+ "module_sha": "fc56a56ff12b51ed",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "fc56a56ff12b51ed+2599cd160bb75448+rough",
+  "sight": "5658",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing here is a door. The parts that move are the lever, the browning knob and the crumb tray. The lever knob is a ball in a vertical slot. In the pair sheet it sits high at rest and low at the end of its travel, so it slides down the slot as a toaster lever does. The browning knob turns about its own axis: its pointer goes from vertical to horizontal, about 90 degrees in the pair, and the knob does not slide or shrink. The crumb tray slides out about 10 cm toward the viewer, as on a real toaster. Nothing vanishes. The tray handle is visible at 6.77 s and 9.48 s.",
+   "2": "Yes. In the 6.77 s top view each slot is a real deep well. I can see the slot walls, glowing orange heating elements, small standoff pins, and the toast carriage. Toast slices sit in the slots at 0.27 s and 1.35 s. With the tray out (about 10.85 s) I see a grey tray with crumbs on it, and the cord stub at the back. It is not a black hole or a flat picture.",
+   "3": "No hole, tear or part passing through another. The only see-through gaps are the toast slots, which are real design openings with clean rims and a visible inside. The lever slot is a recessed groove in the black end plate, also clean. The tray sits under the body on the table and the cord stub is anchored.",
+   "4": "Yes. The slots are lit by the orange element glow and clearly readable at 6.77 s. The end plate with its lever and knob is clearly lit and in focus at 2.44 s and 3.52 s. The tray and its crumbs are lit and in focus at 10.56 s and 11.10 s. The end plate is dark but its shapes read.",
+   "5": "No pair is wrong. The lever (ball in a slot) slides down. The knob rotates in place. The tray slides out straight. All three are correct for a mid-century two-slice toaster, and the travel looks like the stated 0.042 m, 270 deg and 0.1 m. In the knob pair the pointer is seen turning about 90 degrees from rest to the end of the shown travel. That fits the stated 0-270 deg travel, which these two cells do not fully show.",
+   "6": "No. I see no hole, floating part or flat stand-in. The top handle on the end plate, the screws, the feet band and the tray are all attached and solid. The grey tray with a cracked pattern reads as a perforated or etched metal tray, with no see-through floor.",
+   "7": "I could not check this. side_by_side.jpg was not among the files, so I cannot name anything worse than the PACK model. On its own the model is well made: it has bevelled and rounded body edges, a chrome-like shell with three trim lines, a black base band with vents, a screw-fixed end plate, a knurled knob, and a visible inside."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27-1.35 s",
+    "what": "The toast slices show only their crusts and ends above the slots, so they read as fairly thick. This is plausible and not a fault.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "10.56-11.10 s",
+    "what": "The crumb tray's greyish crackled texture looks a little like glass or stone. It reads as metal only because of the crumbs. This is taste, not a fault.",
+    "fix": "Optional: a plainer steel texture. [A] Nothing in the facts sources this."
+   },
+   {
+    "severity": "note",
+    "time": "2.44 s",
+    "what": "The end plate is very dark. The lever and knob still read, but there is little contrast against the plate.",
+    "fix": "Optional: a faint rim light on the end plate."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

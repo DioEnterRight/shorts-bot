@@ -1,0 +1,99 @@
+{
+ "id": "house_on_silver",
+ "stage": "final",
+ "module_sha": "2986e464a60acbd0",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The chimney passes through the roof and shows as a floating red block on the underside",
+   "where": "roof model in house_on_silver_mesh.js, seen at 10.41 s, 11.53 s, 13.22 s and in motion_pairs",
+   "fix": "End the chimney at the roof's upper plane, or give the underside a matching opening, so no chimney geometry shows through the underside face."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
+   "where": "10.41-13.22 s (flipped roof underside)",
+   "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
+  }
+ ],
+ "answer": {
+  "film_sha": "2986e464a60acbd0+2599cd160bb75448+final",
+  "sight": "6795",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The front door swings outward about its left hinge, from shut at about 3 s to about 95 degrees open by 5 s, and it stays on its hinge and keeps its size. The roof flips up about its back edge between 7 s and 10.5 s as one rigid piece, and the whole house then lifts off the tray (11 to 13 s). Nothing slides, shrinks or vanishes.",
+   "2": "Yes, a real inside. In the open view I see a plank floor, a bed with a woven blanket, a wall shelf with three pots, an inner window, a black iron stove with a flue pipe, a chair, and a table with a brass pot. Through the open door at 5 to 6 s the room is visible at several depths.",
+   "3": "One fault. Seen from below on the flipped roof (10.41 s, 11.53 s, 13.22 s, and in motion_pairs), a red chimney block shows on the plain wood underside. It floats there with its own shading. The chimney base pokes through the roof, so a part passes through a solid face. The door gap, the window panes (glass, and the interior shows through them) and the open top once the roof is up are real open parts of the design and are fine. The black stove pipe ends in the air above the back wall once the roof is up. That is not a hole, but see the note.",
+   "4": "Yes. The doorway and the interior are lit and in focus in the 5 to 10 s frames, and the open house reads clearly at 10.41 s. The roof underside is large and dominates the top of the frame in 11.53 to 13.22 s, but the house stays readable.",
+   "5": "The roof flips about its back edge, the door swings about its hinge, and the house lifts straight up off the tray. These match what a model house with a lift-off roof and a hinged door would do. None slides or moves where it cannot. The 78 and 95 degree figures and the 0.07 m lift are assumed (A) and look reasonable.",
+   "6": "Same as answer 3. The chimney passes through the roof's underside and shows as a floating red block. I saw no other hole, torn wall, flat picture standing in for a part, or floating part. The house sits on the tray with a shadow during the lift.",
+   "7": "The salver shows as a plain brushed-metal tray with a rim, and the house sits on it. I do not have the side_by_side.jpg image, so I cannot compare ours with PACK. In the frames I did see, ours is well made: bevelled window frames with panes, tiled roof with overlapping tiles, a panelled door with a brass knob, and a furnished interior. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "10.41-13.22 s (flipped roof underside)",
+    "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
+    "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
+   },
+   {
+    "severity": "note",
+    "time": "10.41-13.22 s",
+    "what": "The stove flue ends in the air above the back wall when the roof is up. It would normally run up to the roof or the chimney.",
+    "fix": "Optional: add a short flue collar or a matching opening in the roof underside to tie the stove to the chimney."
+   },
+   {
+    "severity": "note",
+    "time": "11.53-13.22 s",
+    "what": "The roof underside is a plain wood slab with no rafters or battens, and it fills a lot of the frame.",
+    "fix": "Optional: add simple rafters or battens. Not required by the facts."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The chimney passes through the roof and shows as a floating red block on the underside",
+    "where": "roof model in house_on_silver_mesh.js, seen at 10.41 s, 11.53 s, 13.22 s and in motion_pairs",
+    "fix": "End the chimney at the roof's upper plane, or give the underside a matching opening, so no chimney geometry shows through the underside face."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The chimney block pokes through the roof and shows on the plain wood underside as a floating red cube with its own shading. A viewer reads it as a part clipping through a solid face.",
+    "where": "10.41-13.22 s (flipped roof underside)",
+    "fix": "Clip the chimney base to the roof's tile surface. Either end the chimney flush with the roof plane so it does not show on the underside, or cut a matching hole and show the flue inside the underside. Then re-render the roof flip."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.28.jpg",
+  "t00.84.jpg",
+  "t01.41.jpg",
+  "t01.97.jpg",
+  "t02.53.jpg",
+  "t03.09.jpg",
+  "t03.66.jpg",
+  "t04.22.jpg",
+  "t04.78.jpg",
+  "t05.34.jpg",
+  "t05.91.jpg",
+  "t06.47.jpg",
+  "t07.03.jpg",
+  "t07.59.jpg",
+  "t08.16.jpg",
+  "t08.72.jpg",
+  "t09.28.jpg",
+  "t09.84.jpg",
+  "t10.41.jpg",
+  "t10.97.jpg",
+  "t11.53.jpg",
+  "t12.09.jpg",
+  "t12.66.jpg",
+  "t13.22.jpg"
+ ]
+}

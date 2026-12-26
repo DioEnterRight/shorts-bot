@@ -1,0 +1,36 @@
+{
+ "id": "mailbox_red",
+ "stage": "rough",
+ "module_sha": "a74212c7e3ed6922",
+ "film_sha": "ad104adc4f6f90fe",
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:evidence",
+   "what": "the evidence is for None/None, now a74212c7e3ed6922/ad104adc4f6f90fe",
+   "where": "proof/mailbox_red/door/rough",
+   "fix": "model_lib.py door mailbox_red rough"
+  },
+  {
+   "kind": "door:opencheck",
+   "what": "opencheck did not pass",
+   "where": "proof/mailbox_red/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:stagecheck",
+   "what": "stagecheck did not pass",
+   "where": "proof/mailbox_red/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  },
+  {
+   "kind": "door:walkcheck",
+   "what": "walkcheck did not pass",
+   "where": "proof/mailbox_red/door/rough",
+   "fix": "fix the named rows, then run the stage again"
+  }
+ ],
+ "answer": null,
+ "files": []
+}

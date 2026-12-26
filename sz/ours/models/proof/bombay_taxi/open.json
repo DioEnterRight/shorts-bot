@@ -1,0 +1,1008 @@
+{
+ "id": "bombay_taxi",
+ "module_sha": "4712d8d749d42379",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": false,
+ "opens": [
+  {
+   "name": "front door right",
+   "part": "front door right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front window right",
+   "part": "front window right",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door right",
+   "part": "rear door right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear window right",
+   "part": "rear window right",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door left",
+   "part": "front door left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front window left",
+   "part": "front window left",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear door left",
+   "part": "rear door left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     66
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear window left",
+   "part": "rear window left",
+   "kind": "push",
+   "motion": "wound down",
+   "limits": {
+    "m": [
+     0,
+     0.12
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bonnet",
+   "part": "bonnet",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     64
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "boot lid",
+   "part": "boot lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     64
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "steering wheel",
+   "part": "steering wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "gear lever",
+   "part": "gear lever",
+   "kind": "turn",
+   "motion": "lever",
+   "limits": {
+    "deg": [
+     0,
+     34
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "meter flag",
+   "part": "meter flag",
+   "kind": "turn",
+   "motion": "turned down when the cab is hired",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "glove box",
+   "part": "glove box",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     80
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 1",
+   "part": "wiper 1",
+   "kind": "turn",
+   "motion": "wipes",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wiper 2",
+   "part": "wiper 2",
+   "kind": "turn",
+   "motion": "wipes",
+   "limits": {
+    "deg": [
+     0,
+     75
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 1",
+   "part": "pedal 1",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 2",
+   "part": "pedal 2",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "pedal 3",
+   "part": "pedal 3",
+   "kind": "turn",
+   "motion": "pedal",
+   "limits": {
+    "deg": [
+     0,
+     16
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "engine fan",
+   "part": "engine fan",
+   "kind": "turn",
+   "motion": "fan",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "20 openings: front door right, front window right, rear door right, rear window right, front door left, front window left, rear door left, rear window left, bonnet, boot lid, steering wheel, gear lever, meter flag, glove box, wiper 1, wiper 2, pedal 1, pedal 2, pedal 3, engine fan"
+  },
+  {
+   "opening": "front door right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front door right' is a group of its own"
+  },
+  {
+   "opening": "front door right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front door right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 66\u00b0 (60 at least)"
+  },
+  {
+   "opening": "front door right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 66.0\u00b0, the real part 66.0\u00b0 (source A)"
+  },
+  {
+   "opening": "front door right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "front door right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 84 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 17 depths"
+  },
+  {
+   "opening": "front door right",
+   "rule": "no shell",
+   "ok": false,
+   "detail": "2 rays leave through the model, 0 meet the back of a face first (): an empty shell, e.g. at [[0.46,0.71],[0.54,0.63]]"
+  },
+  {
+   "opening": "front door right",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "8 points of it pass through side post right \u00d78"
+  },
+  {
+   "opening": "front window right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front window right' is a group of its own"
+  },
+  {
+   "opening": "front window right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "front window right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 120.0 mm"
+  },
+  {
+   "opening": "front window right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wound down: moves 12.0 cm, the real part 12.0 cm (source A)"
+  },
+  {
+   "opening": "front window right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "191 points move clear of every fixed part"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear door right' is a group of its own"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 66\u00b0 (60 at least)"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 66.0\u00b0, the real part 66.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 92 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, rear seat, bombay taxi vinyl_cream, front seat), 18 depths"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "rear door right",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "17 points of it pass through corner sheet right \u00d711, side post right \u00d75, rear wing right \u00d71"
+  },
+  {
+   "opening": "rear window right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear window right' is a group of its own"
+  },
+  {
+   "opening": "rear window right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "rear window right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 120.0 mm"
+  },
+  {
+   "opening": "rear window right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wound down: moves 12.0 cm, the real part 12.0 cm (source A)"
+  },
+  {
+   "opening": "rear window right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "191 points move clear of every fixed part"
+  },
+  {
+   "opening": "front door left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front door left' is a group of its own"
+  },
+  {
+   "opening": "front door left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front door left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 66\u00b0 (60 at least)"
+  },
+  {
+   "opening": "front door left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 66.0\u00b0, the real part 66.0\u00b0 (source A)"
+  },
+  {
+   "opening": "front door left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "front door left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 87 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, front seat, bombay taxi vinyl_cream, bombay taxi black), 16 depths"
+  },
+  {
+   "opening": "front door left",
+   "rule": "no shell",
+   "ok": false,
+   "detail": "1 rays leave through the model, 0 meet the back of a face first (): an empty shell, e.g. at [[0.46,0.71]]"
+  },
+  {
+   "opening": "front door left",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "8 points of it pass through side post left \u00d78"
+  },
+  {
+   "opening": "front window left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front window left' is a group of its own"
+  },
+  {
+   "opening": "front window left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "front window left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 120.0 mm"
+  },
+  {
+   "opening": "front window left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wound down: moves 12.0 cm, the real part 12.0 cm (source A)"
+  },
+  {
+   "opening": "front window left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "191 points move clear of every fixed part"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear door left' is a group of its own"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 66\u00b0 (60 at least)"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 66.0\u00b0, the real part 66.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 92 % of the rays land on 5 inside parts (bombay taxi carpet, bombay taxi iron, rear seat, bombay taxi vinyl_cream, front seat), 19 depths"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "rear door left",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "17 points of it pass through corner sheet left \u00d79, side post left \u00d75, rear wing left \u00d73"
+  },
+  {
+   "opening": "rear window left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear window left' is a group of its own"
+  },
+  {
+   "opening": "rear window left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "rear window left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 120.0 mm"
+  },
+  {
+   "opening": "rear window left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wound down: moves 12.0 cm, the real part 12.0 cm (source A)"
+  },
+  {
+   "opening": "rear window left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "191 points move clear of every fixed part"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bonnet' is a group of its own"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 64\u00b0 (60 at least)"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 64.0\u00b0, the real part 64.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 82 % of the rays land on 6 inside parts (bombay taxi black, bombay taxi bakelite, bombay taxi engine_grey, bombay taxi engine_blue, bombay taxi iron, bombay taxi rubber), 9 depths"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "bonnet",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "386 points move clear of every fixed part"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'boot lid' is a group of its own"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 64\u00b0 (60 at least)"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 64.0\u00b0, the real part 64.0\u00b0 (source A)"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (bombay taxi carpet, wheel arch, bombay taxi rubber, bombay taxi wheel_grey), 6 depths"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "boot lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "391 points move clear of every fixed part"
+  },
+  {
+   "opening": "steering wheel",
+   "rule": "part",
+   "ok": true,
+   "detail": "'steering wheel' is a group of its own"
+  },
+  {
+   "opening": "steering wheel",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 20.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "steering wheel",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (30 at least)"
+  },
+  {
+   "opening": "steering wheel",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 270.0\u00b0, the real part 270.0\u00b0 (source A)"
+  },
+  {
+   "opening": "steering wheel",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "183 points move clear of every fixed part"
+  },
+  {
+   "opening": "gear lever",
+   "rule": "part",
+   "ok": true,
+   "detail": "'gear lever' is a group of its own"
+  },
+  {
+   "opening": "gear lever",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 10.8 cm from the part's middle (half its size 10.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "gear lever",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 34\u00b0 (30 at least)"
+  },
+  {
+   "opening": "gear lever",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lever: moves 34.0\u00b0, the real part 34.0\u00b0 (source A)"
+  },
+  {
+   "opening": "gear lever",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "150 points move clear of every fixed part"
+  },
+  {
+   "opening": "meter flag",
+   "rule": "part",
+   "ok": true,
+   "detail": "'meter flag' is a group of its own"
+  },
+  {
+   "opening": "meter flag",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 8.8 cm from the part's middle (half its size 9.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "meter flag",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (30 at least)"
+  },
+  {
+   "opening": "meter flag",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turned down when the cab is hired: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "meter flag",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "290 points move clear of every fixed part"
+  },
+  {
+   "opening": "glove box",
+   "rule": "part",
+   "ok": true,
+   "detail": "'glove box' is a group of its own"
+  },
+  {
+   "opening": "glove box",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 5.4 cm from the part's middle (half its size 5.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "glove box",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 80\u00b0 (25 at least)"
+  },
+  {
+   "opening": "glove box",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 80.0\u00b0, the real part 80.0\u00b0 (source A)"
+  },
+  {
+   "opening": "glove box",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "276 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 1' is a group of its own"
+  },
+  {
+   "opening": "wiper 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 18.6 cm from the part's middle (half its size 18.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 75\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wiper 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wipes: moves 75.0\u00b0, the real part 75.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wiper 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "wiper 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wiper 2' is a group of its own"
+  },
+  {
+   "opening": "wiper 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 18.6 cm from the part's middle (half its size 18.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wiper 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 75\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wiper 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wipes: moves 75.0\u00b0, the real part 75.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wiper 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "pedal 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pedal 1' is a group of its own"
+  },
+  {
+   "opening": "pedal 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.2 cm from the part's middle (half its size 12.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pedal 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 16\u00b0 (10 at least)"
+  },
+  {
+   "opening": "pedal 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pedal: moves 16.0\u00b0, the real part 16.0\u00b0 (source A)"
+  },
+  {
+   "opening": "pedal 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "224 points move clear of every fixed part"
+  },
+  {
+   "opening": "pedal 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pedal 2' is a group of its own"
+  },
+  {
+   "opening": "pedal 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.2 cm from the part's middle (half its size 12.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pedal 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 16\u00b0 (10 at least)"
+  },
+  {
+   "opening": "pedal 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pedal: moves 16.0\u00b0, the real part 16.0\u00b0 (source A)"
+  },
+  {
+   "opening": "pedal 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "224 points move clear of every fixed part"
+  },
+  {
+   "opening": "pedal 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'pedal 3' is a group of its own"
+  },
+  {
+   "opening": "pedal 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 13.2 cm from the part's middle (half its size 12.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "pedal 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 16\u00b0 (10 at least)"
+  },
+  {
+   "opening": "pedal 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pedal: moves 16.0\u00b0, the real part 16.0\u00b0 (source A)"
+  },
+  {
+   "opening": "pedal 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "224 points move clear of every fixed part"
+  },
+  {
+   "opening": "engine fan",
+   "rule": "part",
+   "ok": true,
+   "detail": "'engine fan' is a group of its own"
+  },
+  {
+   "opening": "engine fan",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 15.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "engine fan",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "engine fan",
+   "rule": "limits",
+   "ok": true,
+   "detail": "fan: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "engine fan",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "183 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: cabin"
+  },
+  {
+   "opening": "cabin",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 6 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 9 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

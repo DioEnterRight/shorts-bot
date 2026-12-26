@@ -28,3 +28,12 @@ Silhouette: a small tall saloon with a rounded nose, a flat boot and a yellow ro
 
 ## r3
 - defects: walk seen; doors swing forward through the wing (hinge line moved the wrong way, behind the skin); daylight in the corners between window frames and pillars; wipers hidden by the open bonnet, fan by the nose.
+
+## r4
+- defects: doors free of the wing; daylight in the corners between frames and pillars closed; a belt gap over the door's skin; the fan too small in the walk.
+
+## r5
+- defects: open and walk pass. Seen at full size: the pillars' round ends stick up beside the roof, the nose is a flat slab with sharp corners, nothing bright along the side, the front stands in the shade.
+
+## r6
+- defects: (changed for it) pillars end under the roof, wings and bonnet rolled round into nose and tail, a chrome strip along the side, the sun on the front.

@@ -1,0 +1,25 @@
+# stone_crypt: rounds
+
+## The type
+A small stone receiving vault of an American cemetery, about 1879: rock-faced sandstone blocks, stepped gables with stone coping and a finial, a slate roof, buttresses, a pointed arch over an iron door, steps up to it; inside, a
+chamber with stone shelves for coffins.
+
+## Sources (read 2026-12-26)
+- Wikipedia, "Receiving vault": https://en.wikipedia.org/wiki/Receiving_vault (opened): vaults kept coffins on shelves (loculi) behind heavy lockable doors.
+- Wikimedia Commons, the 1879 receiving vault of Park Cemetery, Garrettsville, Ohio: https://upload.wikimedia.org/wikipedia/commons/d/d8/Side_view_vault_-_Park_Cemetey_-_Garrettsville_Ohio.jpg (opened and seen): the look.
+- National Park Service, sample cemetery nominations: https://www.nps.gov/subjects/nationalregister/sample-nominations-cemeteries.htm (opened): the Oakdale Cemetery public vault is a 16 by 20 foot stone vault: the footprint.
+
+## Target (set before the build)
+- footprint 4.88 x 6.10 m (16 x 20 ft) with buttresses; [A] steps 0.60 before it, height to the finial 5.55.
+- target_m = [4.880, 5.550, 6.700]
+
+## [A] assumed
+The height and every part's size; the raised floor and its steps (the redo list's stair), the solid iron door (the photograph shows an open iron gate: a gate would let the eye through when shut), the whole inside: shelves, coffins,
+bier, lantern. No name is carved; a year stone only.
+
+## Keywords this model needs, and where
+- procedural modeling, displacement (stone): sz/ours/blender/stone_crypt.py.
+- PBR materials, weathering: lib/aged.js. ambient occlusion: baked per vertex.
+- volumetrics: the lantern's warm light; no fog is built.
+
+## Rounds

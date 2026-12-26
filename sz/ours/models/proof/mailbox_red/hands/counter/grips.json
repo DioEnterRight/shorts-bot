@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": false,
+ "module_sha": "a74212c7e3ed6922",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/mailbox_red/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "letter lid",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/mailbox_red/hands/counter/g01_t4.80.jpg",
+   "t": 4.8,
+   "prop": "lock",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}
