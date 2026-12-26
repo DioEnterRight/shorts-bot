@@ -7006,7 +7006,7 @@
    "source": "built by sz/ours/blender/ward_table.py for Cons & Coins, 2026-12-25",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ward_table/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ward_table.glb",
    "triangles": 68942,
    "budget": "Furniture: 150,000 triangles.",
    "facts": "[A] 1.02 x 1.10 x .742 from the film's brief; drawer travel 30 cm. [A] in use to today: old furniture of this kind still stands in government wards.",
@@ -7014,13 +7014,24 @@
    "poly": 68942,
    "size_m": [
     1.02,
-    0.742,
+    0.7424,
     1.1
    ],
    "opens": [
-    "table drawer"
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    }
    ],
-   "status": "not saved yet: measured rounds, opencheck and walkcheck pass on this build; still to do: look judge on this build, door film, director, GLB (model_lib.py save)",
    "film": {
     "set": "ward",
     "at": [
@@ -7041,7 +7052,8 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "sections": []
   },
   {
    "id": "ward_tea",

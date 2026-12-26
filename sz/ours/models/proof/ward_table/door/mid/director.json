@@ -2,37 +2,43 @@
  "id": "ward_table",
  "stage": "mid",
  "module_sha": "30f7639600bf8d76",
- "film_sha": "0ea1e4b6883add21",
+ "film_sha": "80581fe9a2c609b0",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "30f7639600bf8d76+0ea1e4b6883add21+mid",
-  "sight": "6667",
+  "film_sha": "30f7639600bf8d76+80581fe9a2c609b0+mid",
+  "sight": "9524",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The drawer slides straight out along its runners. It is shut at 0 to 1.5 s, cracks open at about 1.94 s, and reaches full travel (about 30 cm) by 3.6 to 5 s. Its face stays square to the table, and it does not shrink, vanish or rotate. The motion_pairs sheet shows rest and end-of-travel from one camera, and they agree.",
-   "2": "There is a real inside at several depths. I see a wooden drawer floor with plank grain, a blue SCORE / CARROM - WARD 3 notebook, a dark blue ink bottle with a black cap, an ochre block or box, a blue round tin, a white woven wire cover or strainer, a pack of PLAYING CARDS with a spade, and a cream and a black carrom striker. The drawer has side walls and a front panel with a bar handle.",
-   "3": "I found no hole, torn face, back-of-face or part passing through another, shut or moving. The only see-through gap is the opened drawer, and that is the real open part of the design. Through it you see the lit interior, and its edges are clean. The table top overhang shadows the rear of the drawer, which is correct. The wall-side gap shows the wall and floor behind it.",
-   "4": "Yes. From 2.5 s onward the opening is clearly lit, in focus and unobstructed. At 3.6 s the whole interior is front-on and readable on a phone screen. At 1.94 s the opening is only a thin sliver. That is correct for a drawer just starting to open.",
-   "5": "The table drawer is a slide, 0 to 0.3 m. The pair at rest and at the end of travel is correct for a real furniture drawer: a straight pull-out with no hinge or swing. Nothing is wrong. The runners are not visible, but the drawer stays aligned with its opening throughout.",
-   "6": "No holes, flat stand-ins, floating parts or pass-throughs. The contents sit on the drawer floor. The cross-stretchers and legs are solid. The ghosted look of the stretcher on the floor in a few frames (0.28, 0.83, 1.94 and 3.61 s) is depth-of-field blur or a soft shadow, not a hole.",
-   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare against the PACK model. On its own, the table is well made. It has a bevelled steel edge, riveted corner plates, embossed drawer panels, a worn wood grain with ring marks, a stencilled DIST. HOSP lettering, and detailed drawer contents. I see nothing that looks clearly worse than the house look."
+   "1": "Yes. The drawer starts shut at 0 to 1.4 s and starts to come out at 1.94 s. By 2.5 to 3.6 s it is fully out and it stays square to the table. It slides straight toward the camera, as a real drawer does, and keeps its size. It does not shrink, tilt or vanish. No hinge is expected for this part.",
+   "2": "There is a real inside. A wooden drawer floor with knots and grain holds, at different depths: a blue bottle with a black cap, a yellow block, a blue round tin, a blue 'SCORE CARROM - WARD 3' book, a pack of playing cards with a spade, a cream carrom coin and a black one, and a white mesh strainer. The drawer has its own side walls, back and front panel, and the handle is a bar on two posts.",
+   "3": "I found no hole, torn face or part passing through another, shut or moving. There are two see-through gaps and both are real design. One is the slot beside the drawer, which shows the apron and the bottom of the table-top. The other is the gap between the legs and stretchers, which shows the floor. Edges are clean. The small black item under the apron at 0.83 s and in the 1.5 s strip frame looks like the foot of a far leg, which is correct.",
+   "4": "Yes. From 2.5 s on, the opening and the contents are lit by the sun, in focus and clear. The table-top edge hides the drawer's rear part in the high-angle frames, but the contents stay readable. The drawer is lit and in focus from 3.06 to 3.61 s.",
+   "5": "The motion_pairs sheet shows one pair, the table drawer at rest (left) and at the end of its travel (right). It is a straight slide out of the front rail, which is right for the real type. The drawer stays parallel to the apron, and its front panel and handle move with it. Nothing is wrong. The travel looks like roughly 0.3 m, as the packet says.",
+   "6": "None. There is no flat picture standing in for a part, no floating part, and the contents rest on the drawer floor. The drawer's visible walls are solid. The gaps are real design as in answer 3.",
+   "7": "I could not answer this. side_by_side.jpg was not in the files I was given, so I cannot compare it with the PACK model. On its own, the model is well made: it has a rolled steel edge on the table-top, panelled drawer fronts with moulded borders, corner gussets and rivets, a stencilled 'DIST. HOS...' mark, and a worn timber top with stretchers and a terrazzo floor. This matches the look_pack's soft, warm, lit style."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0.28-0.83, 1.94, 3.61 s",
-    "what": "The lower stretcher rail on the right side looks faded or ghosted against the floor. It reads as DOF blur or a soft floor shadow, not a missing face.",
-    "fix": "Optional: add a little more edge definition, or check that its material is opaque. It does not block."
+    "time": "2.0-2.5 s",
+    "what": "The table-top edge hides the drawer's back half in the higher camera angles. This is a camera effect, not a model fault.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "3.06 s",
-    "what": "The drawer's right side is cropped by the frame edge. This is camera framing in the proof, not a model fault.",
-    "fix": "None needed."
+    "time": "all",
+    "what": "The size, the drawer travel and the contents come from [A] facts. The Hindi ward text and the carrom score book are invented story detail.",
+    "fix": "None needed. Source them if the script requires it."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "side_by_side.jpg was not supplied, so question 7 is unanswered.",
+    "fix": "Supply the file if the comparison is required."
    }
   ],
   "fixes": []

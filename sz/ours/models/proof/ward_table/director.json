@@ -1,0 +1,44 @@
+{
+ "id": "ward_table",
+ "module_sha": "30f7639600bf8d76",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "30f7639600bf8d76",
+  "sight": "6123",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a government-ward steel-frame table: square cream-enamelled legs with corner gussets and bolts, round-tube stretchers, a plank top with a steel edge band, one drawer with a bar pull, and stencilled 'WARD 3' and 'DIST. HOSPITAL'. It has no steam, horse or sail part and nothing from another era. Nothing looks foreign to India or to 1970-2030. The drawer shows the Indian ward-room setting: a carrom score book, carrom men, a net pocket, a striker box and playing cards.",
+   "2": "No floating parts, no clipping and no seams. The only see-through gap is the open drawer, and it is a real design opening. The drawer box has a floor, a front and sides, and its edges are clean. The gaps between the legs and under the apron are normal open table structure. The corner gussets and stretchers meet the legs cleanly. The drawer contents sit on the drawer floor and none of them pass through anything.",
+   "3": "The size looks right. The drawn 1.02 x 1.10 x 0.742 m matches the brief and reads as a ward or game table. The wooden crate in the background gives a plausible scale. No figure stands beside it, so I could not check against a person. This is not a held hero prop, so it needs no scale-up.",
+   "4": "Yes. It has clean PBR materials: painted steel, a brushed steel edge band, and wood with grain, knots and plank seams. The edges are bevelled and catch the light. The shapes read clearly and it is not a stack of raw primitives. The warm sunlight and green wainscot match the look_pack's warm, saturated, soft-lit world.",
+   "5": "Ours is clearly better made than the PACK table. The PACK table is a plain table with simple boxes and a few plain materials. Ours has more detail in the bevels, bolts, gussets, stencils, drawer interior and materials. Nothing in ours is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00-t2.00",
+    "what": "The 'WARD 3' and 'DIST. HOSPITAL' stencils, the red/cream colours and the drawer contents (carrom book, striker box, cards, net pocket) are not in the facts. They are assumed or invented detail and they look plausible.",
+    "fix": "None required. Mark them [A] in the facts."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The proof shows no figure beside the table, so the size can only be judged against the crate.",
+    "fix": "Optional: add a seated or standing figure in a later proof."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}
