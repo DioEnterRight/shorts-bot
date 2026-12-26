@@ -153,7 +153,7 @@ async function climb(ctx, W, P, sc) {
   return {
     beats: BEATS, centre: [X - .15, -.08], wide: 1.3, follow: u => ({ y: lerp(-.1, .32, ss(seg(u, 0, 2.5))), z: .06 }), holds: () => 0,
     update(u, t) { const p = rock(u, V(X, h, zs)); empty.position.copy(wp(p)); empty.rotation.set(tilt(u), -W.yaw, 0); empty.updateMatrixWorld(true); cur = talk(pose(u, t), E(u));
-      { const v = Math.max(0, u - OFF), on = rock(OFF, V(X, h * 1.5, zs)), k = clamp(v / .62), y = lerp(on.y, .37, k * k); paper.visible = v > 0; worn.scale.setScalar(v > 0 ? 1e-4 : 1); paper.position.copy(wp(V(on.x - .1 * ss(clamp(v / .12)) - .42 * k, y, on.z - .1 * k))); paper.rotation.set(tilt(OFF) * (1 - k), -W.yaw, 1.45 * ss(k), 'YXZ'); paper.updateMatrixWorld(true); } a.draw(cur, { t }); },
+      { const v = Math.max(0, u - OFF), on = rock(OFF, V(X, h * 1.5, zs)), k = clamp(v / .4), y = lerp(on.y, .37, k * k); paper.visible = v > 0; worn.scale.setScalar(v > 0 ? 1e-4 : 1); paper.position.copy(wp(V(on.x - .1 * ss(clamp(v / .12)) - .52 * k, y, on.z - .1 * k))); paper.rotation.set(tilt(OFF) * (1 - k), -W.yaw, 1.57 * ss(k), 'YXZ'); paper.updateMatrixWorld(true); } a.draw(cur, { t }); },
     subjects: () => [sub(a, cur.pos, true)], contacts: () => [], focus: () => a.J.Hc,
     staging: inv => ({ air: [{ who: a.def.name, t0: 0, t1: inv(2.35), why: 'climbs a ladder: the balls of the feet on the rungs, the heels over nothing' }], free: [{ match: 'empty barrel', t0: inv(2.9), t1: 99, why: 'an empty barrel rocks under the weight of the person who steps on it' }, { match: 'paper label', t0: inv(2.9), t1: 99, why: 'a loose paper label comes off the rocking barrel and falls' }], pops: [{ match: 'paper label', t0: inv(4.7), t1: inv(5.05), why: 'until then it is the label on the barrel' }],
       grips: [[.12, 'climbs'], [.6, 'hand over hand'], [1.15, 'hand over hand'], [1.6, 'steps off']].map(([u, ev]) => ({ who: a.def.name, t: inv(u), prop: 'ladder', ev })) }),
@@ -189,17 +189,16 @@ function wrapper() {      // red paper with a cream band and the word, silver fo
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function softBar() {
-  const L = .19, D = .024, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#7d3f1c', roughness: .16, clearcoat: 1, clearcoatRoughness: .12 });
-  const mk = (w, d, m, l0, l1) => { const geo = new THREE.BoxGeometry(w, 1, d, 24, 40, 4), q = add(g, 'candy bar', geo, m); q.frustumCulled = false; q.userData = { base: geo.attributes.position.array.slice(), w, l0, l1 }; return q; };
-  const parts = [mk(.066, .024, choc, .03, L), mk(.072, .03, mat('#d9dde2', { metalness: .6, roughness: .3 }), .03, .058), mk(.073, .031, mat('#ffffff', { roughness: .45, map: wrapper() }), -.014, .042)];
-  { const q = parts[0], b = q.userData.base, C = new Float32Array(b.length); for (let i = 0; i < b.length / 3; i++) { const l = lerp(L, .03, b[i * 3 + 1] + .5), line = Math.abs(b[i * 3]) < .0016 || Math.abs(((l + .003) % .034) - .017) < .0022; C.fill(line ? .42 : 1, i * 3, i * 3 + 3); } q.geometry.setAttribute('color', new THREE.BufferAttribute(C, 3)); choc.vertexColors = true; }      // squares
-  // how far the soft end runs down at a place across the bar: three drops, the middle one longest
-  const run = x => Math.max(.95 * Math.exp(-(((x + .012) / .009) ** 2)), .55 * Math.exp(-(((x - .018) / .008) ** 2)), .3 * Math.exp(-(((x + .029) / .006) ** 2)));
-  const set = (bend, out, t = 0) => { const k = bend / 1.5; for (const q of parts) { const { base, w, l0, l1 } = q.userData, soft = q === parts[0], p = q.geometry.attributes.position;
-    for (let i = 0; i < p.count; i++) { const x = base[i * 3], s = Math.min(lerp(l1, l0, base[i * 3 + 1] + .5), out), f = clamp((s - .06) / (L - .06)), m = soft ? k * f : 0, belly = 1 + m * (1.1 * (1 - f) - .12 * f), round = soft ? 1 - .75 * k * Math.pow(Math.abs(x) / (w / 2), 3) * f : 1;
-      p.setXYZ(i, x * belly + .012 * m * Math.sin(s * 38), -s * (1 - m * .1 * (1 - round)) - (soft ? k * f * f * (.02 + .085 * run(x)) : 0) + (soft ? .03 * k * f * (1 - round) : 0), base[i * 3 + 2] * (1 + .5 * m) + .02 * m * f); }
-    p.needsUpdate = true; q.geometry.computeVertexNormals(); q.geometry.computeBoundingBox(); q.geometry.computeBoundingSphere(); }
-  };
+  const L = .19, S = .105, g = group('candy bar'), choc = new THREE.MeshPhysicalMaterial({ color: '#7d3f1c', roughness: .14, clearcoat: 1, clearcoatRoughness: .1 });      // S = how far the firm chocolate goes; below it hangs what has melted
+  const mk = (w, d, m, l0, l1) => { const geo = new THREE.BoxGeometry(w, 1, d, 24, 24, 4), q = add(g, 'candy bar', geo, m); q.frustumCulled = false; q.userData = { base: geo.attributes.position.array.slice(), l0, l1 }; return q; };
+  const parts = [mk(.066, .024, choc.clone(), .03, S), mk(.072, .03, mat('#d9dde2', { metalness: .6, roughness: .3 }), .03, .058), mk(.073, .031, mat('#ffffff', { roughness: .45, map: wrapper() }), -.014, .042)];
+  { const q = parts[0], b = q.userData.base, C = new Float32Array(b.length); for (let i = 0; i < b.length / 3; i++) { const l = lerp(S, .03, b[i * 3 + 1] + .5), line = Math.abs(b[i * 3]) < .0016 || Math.abs(((l + .003) % .034) - .017) < .0022; C.fill(line ? .5 : 1, i * 3, i * 3 + 3); } q.geometry.setAttribute('color', new THREE.BufferAttribute(C, 3)); q.material.vertexColors = true; }      // squares
+  // the melted end: one round sagging lump and three thick drops of different length, all smooth and glossy
+  const lump = add(g, 'candy bar', new THREE.SphereGeometry(1, 32, 24), choc), drops = [[-.021, .0105, .045], [.003, .0135, .082], [.0225, .009, .03]].map(([x, r, l]) => ({ x, r, l, rod: add(g, 'candy bar', new THREE.CylinderGeometry(.62, 1, 1, 20, 1), choc), tip: add(g, 'candy bar', new THREE.SphereGeometry(1, 24, 18), choc) }));
+  const set = (bend, out, t = 0) => { const k = clamp(bend / 1.5), sag = k * clamp((out - S) / (L - S)), y0 = -Math.min(S, out);
+    for (const q of parts) { const { base, l0, l1 } = q.userData, p = q.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setXYZ(i, base[i * 3], -Math.min(lerp(l1, l0, base[i * 3 + 1] + .5), out), base[i * 3 + 2]); p.needsUpdate = true; q.geometry.computeVertexNormals(); q.geometry.computeBoundingBox(); q.geometry.computeBoundingSphere(); }
+    const e = 1e-4, w = .004 * Math.sin(t * 2.1) * sag; lump.position.set(w * .4, y0 - .006 * sag, .001); lump.scale.set(sag > .01 ? .0365 * (.9 + .12 * sag) : e, Math.max(e, .034 * sag), sag > .01 ? .0175 : e);
+    for (const { x, r, l, rod, tip } of drops) { const h = Math.max(e, (.016 + l) * sag), a = sag > .01 ? r * (.55 + .45 * sag) : e; rod.position.set(x + w * .6, y0 - .012 * sag - h / 2, .001); rod.scale.set(a * .8, h, a * .72); tip.position.set(x + w, y0 - .012 * sag - h, .001); tip.scale.set(a * 1.08, a * 1.45, a * .95); } };
   set(0, L); return { g, set };
 }
 // a woven rug under the man and the set (it covers the hut's floor cable too), sheets of drawings and a blue tool box: colour on the brown floor
@@ -235,7 +234,7 @@ async function alone(ctx, W, P, sc) {
       M.tube.position.y = tubeY + 1.1 + .0016 * Math.sin(t * 61); M.arm.rotation.x = t * 2.6; M.dish.rotation.y = .5 * Math.sin(t * .8); M.scr.material.emissiveIntensity = .55 + .08 * Math.sin(t * 9);      // it hums
       S.lean += .01 + .1 * k; S.head = { ...S.head, tilt: S.head.tilt + .05 * k };
       const inPocket = palmOf(S, INP).clone().add(W.dir(0, 0, .055)), POCKET = { ...pinch, grip: inPocket };
-      const h = u < 2.7 ? mix(BY, POCKET, ss(seg(u, 2.15, 2.7))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(POSE, CHIN, ss(seg(u, 4.95, 5.45))) };
+      const h = u < 2.7 ? mix(BY, POCKET, ss(seg(u, .1, .85))) : u < 3.8 ? mix(POCKET, OUT, ss(seg(u, 3.15, 3.8))) : mix(OUT, UP, ss(seg(u, 3.85, 4.4))); S.hands = { [side]: h, [far]: mix(POSE, CHIN, ss(seg(u, 4.95, 5.45))) };
       // the bar sticks out of the pocket until the fingers have it, then goes with them; the eyes go tube, pocket, bar, tube
       const thing = u < 3.1 ? inPocket : palmOf(S, h).clone(); S.lookAt = tubeEye.clone().lerp(thing, ss(seg(u, 1.8, 2.2))).lerp(W.at(.62, 1.22, .4), ss(seg(u, 5.0, 5.35)));      // at the set, but never past his own shoulder: a head that turns away from the camera fades into its hair colour (a grey face)
       a.draw(talk(S, E(u)), { t });
