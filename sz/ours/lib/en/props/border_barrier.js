@@ -9,11 +9,11 @@ const X = -1.75, Y = .99, travel = .032;
 function tape() {
   // Longitudinal u is in metres on all four faces. Wrap the reflector across both radii.
   return painted(2048, 512, (c, w, h, R) => {
-    c.fillStyle = '#eeeade';
+    c.fillStyle = '#e0dece';
     c.fillRect(0, 0, w, h);
     for (let i = 0; i < 2; i++) {
       const x = w * (.095 + i * .5);
-      c.fillStyle = '#bd2023';
+      c.fillStyle = '#aa2421';
       c.fillRect(x, 0, w * .245, h);
       c.fillStyle = '#871b1e';
       c.fillRect(x, 0, 2, h);
@@ -30,7 +30,9 @@ function tape() {
 export async function build(ctx, {parent=null, scale=1}={}) {
   const S = await kit(ctx);
   const mats = {
-    paint: own(S.paint('#ad211d', {wear:.36,gloss:.56}), {roughness:.44,clearcoatRoughness:.32}),
+    paint: own(S.paint('#862824',{wear:.51,gloss:.45}), {roughness:.46,clearcoatRoughness:.33,age:{uAgK:[.95,.53,.62,1.4],uAgT:[.24,.28,.15,0]}}),
+    balance: own(S.paint('#a83024',{wear:.58,gloss:.48}), {roughness:.45,age:{uAgK:[.87,.56,.65,1.5],uAgT:[.21,.36,.18,0]}}),
+    shaft: own(S.nickel,{roughness:.49,metalness:.56,roughnessMap:null,normalMap:null}),
     weld: S.paint('#841e19', {wear:.42,gloss:.34}),
     stripe: own(S.enamel_white, {roughness:.39,clearcoat:.32,clearcoatRoughness:.31}, tape()),
     iron: own(S.cast_iron,{color:'#423e39'}), rubber:S.rubber, slot:S.slot,
@@ -47,9 +49,12 @@ export async function build(ctx, {parent=null, scale=1}={}) {
        source:'Manual Arm Barrier installation instructions, pages 4 and 5'}
     ],
     after(st,node,home,k) {
-      const angle = k('boom') * 90 * RAD;
-      if (angle > 0 && angle < Math.PI/2)
-        node['locking pin'].position.z = home['locking pin'].z + travel;
+      // With the pin engaged, the first and last tenth of the stroke
+      // withdraw and seat it. Hold the cheek stationary for both operations.
+      const t = k('boom'), dwell = .10;
+      const slide = THREE.MathUtils.smoothstep(Math.min(t, 1-t), 0, dwell);
+      node['locking pin'].position.z = home['locking pin'].z + travel * Math.max(k('locking pin'), slide);
+      node.boom.rotation.z = 90 * RAD * THREE.MathUtils.smoothstep(t, dwell, 1-dwell);
     },
     anchors:{pivot:[X,Y,0], handle:[X-.445,1.186,0], lock:[X-.06,.93,.15], rest:[2.332,.948,0]},
     grips:[{name:'operating grip',part:'boom',kind:'bar',at:new THREE.Vector3(X-.445,1.186,0),along:[1,0,0],palm:[0,-1,0],from:[0,1,.5]}],
@@ -70,10 +75,11 @@ export async function build(ctx, {parent=null, scale=1}={}) {
 
 export async function demo(ctx) {
   const {stage} = await import('../lib/stage.js'), K = await build(ctx,{parent:ctx.scene});
-  return stage(ctx,K,{kind:'yard',sun:[-.46,.58,.79],views:[
+  return stage(ctx,K,{kind:'yard',sun:[-.58,.7,.56],views:[
     {pos:[-6.6,2.35,5.45],look:[-.48,.74,0],fov:46,set:{release:0,lift:0}},
-    {pos:[-2.76,1.46,1.52],look:[-1.91,.914,0],fov:46,set:{release:1,lift:0}},
+    {pos:[-3.04,1.53,1.96],look:[-1.914,.715,0],fov:48,set:{release:1,lift:0}},
     {pos:[-4.9,2.5,6.38],look:[-.7,1.97,0],fov:47,set:{release:1,lift:.49}},
-    {pos:[-.25,2.38,7.6],look:[-1.63,2.55,0],fov:43,set:{release:0,lift:1}}
+    {pos:[-4.76,2.42,6.91],look:[-1.70,2.55,0],fov:44,set:{release:0,lift:1}},
+    {pos:[2.81,1.26,.59],look:[2.285,.93,0],fov:33,set:{release:0,lift:0}}
   ]});
 }
