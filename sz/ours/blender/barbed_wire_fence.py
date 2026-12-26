@@ -11,7 +11,7 @@ from mathutils import Matrix, Vector, noise
 
 OUT = Path(sys.argv[-1])
 S.reset()
-TOP, SINK, W, ARM = 2.66, .20, .140, .52
+TOP, SINK, W, ARM = 2.76, .03, .140, .52      # the buried foot is not drawn
 
 
 def timber(w, d, y0, y1, seed, name, mat=None, n=44, step=.045, slope=.10):
@@ -52,22 +52,25 @@ for k, x in enumerate((-2.5, 0, 2.5)):
     timber(.090, .075, -.055, ARM, k + 11, f"overhang arm {k + 1}", M, n=32)
     # the strap: a flat iron round the post's head and over the arm's foot, two square-headed bolts
     with S.part(name=f"iron strap {k + 1}", longest=.03):
-        for y in (TOP - .165, TOP - .055):
-            h = W / 2 + .0085
-            z1 = h + .040 + (y - TOP + .165) * .55
+        for y in (TOP - .150,):
+            h = W / 2 + .0035
+            z1 = h + .034
             pts = [(-h, -h), (h, -h), (h, z1), (-h, z1)]
             loop = [Vector(pts[i]).lerp(Vector(pts[(i + 1) % 4]), t) for i in range(4) for t in (0, .03, .25, .5, .75, .97)]
             for a, b in zip(loop, loop[1:] + loop[:1]):
                 m = (a + b) / 2
-                S.box((b - a).length + .0035, .034, .0042, (x + m.x, y, m.y), "", "iron", .0008, rot=[("Y", -math.degrees(math.atan2(b.y - a.y, b.x - a.x)))], seg=1)
+                S.box((b - a).length + .0035, .030, .0036, (x + m.x, y, m.y), "", "iron", .0008, rot=[("Y", -math.degrees(math.atan2(b.y - a.y, b.x - a.x)))], seg=1)
             for s in (1, -1):
-                S.box(.0075, .017, .017, (x + s * (h + .0050), y, .004), "", "iron", .0016)
+                S.box(.0070, .015, .015, (x + s * (h + .0045), y, .004), "", "iron", .0016)
+        c = math.sqrt(.5)      # the bolt through the arm's foot into the post: a round washer and a square head on the arm's upper face
+        S.lathe([(0, 0), (.017, 0), (.017, .003), (0, .003)], (x, TOP - .115 + c * (.030 + .0385), W / 2 - .012 + c * (.030 - .0385)), "", "iron", "Y", 20, rot=[("X", -45)])
+        S.box(.015, .009, .015, (x, TOP - .115 + c * (.030 + .0455), W / 2 - .012 + c * (.030 - .0455)), "", "iron", .0014, rot=[("X", -45)])
     # the earth heaped and trodden round the foot
     bm = bmesh.new()
     na, nr = 40, 9
     rings = []
     for i in range(nr + 1):
-        q = .078 + (.30 - .078) * i / nr
+        q = .078 + (.24 - .078) * i / nr
         rings.append([bm.verts.new((x + q * math.cos(2 * math.pi * j / na) * (1 + .16 * noise.noise(Vector((math.cos(2 * math.pi * j / na) * 1.4, math.sin(2 * math.pi * j / na) * 1.4, k * 3)))),
                                     .062 * (1 - i / nr) ** 1.6 - .012 * (i / nr) + .013 * noise.noise(Vector((q * 16 * math.cos(2 * math.pi * j / na), k * 4, q * 16 * math.sin(2 * math.pi * j / na)))) * (1 - (i / nr) ** 3),
                                     q * math.sin(2 * math.pi * j / na) * (1 + .16 * noise.noise(Vector((math.cos(2 * math.pi * j / na) * 1.4, math.sin(2 * math.pi * j / na) * 1.4, k * 3)))))) for j in range(na)])

@@ -19,3 +19,6 @@ Good: bolted gussets, feet, notches read well. Defects: the angles are sharp sla
 ## After r1 (changed, never rendered)
 Rolled angle section, finer rust, larger rivet heads and weld bead are in the module; no picture of them (round 2 was stopped on the owner's decision to change how surfaces are made). Ray checks on this build: walkcheck pass; opencheck fails only declared and sections; probe 1.60 x 1.29 x 1.60, 6348 tri.
 Below the pack as last seen (r1): flat painted-looking rust, no rivet or weld detail visible, thin and plain at a distance.
+
+## r2
+- defects: the first view cuts two feet off, the side in the shade is black; else good: rolled angles, bolts, welds, rust with depth.

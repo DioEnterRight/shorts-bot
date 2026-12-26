@@ -1,0 +1,43 @@
+{
+ "size": [
+  5.593,
+  3.1447,
+  0.7876
+ ],
+ "min": [
+  -2.816,
+  -0.2,
+  -0.3245
+ ],
+ "max": [
+  2.777,
+  2.9447,
+  0.4631
+ ],
+ "triangles": 50328,
+ "meshes": 17,
+ "names": [
+  "barbs",
+  "earth collar 1",
+  "earth collar 2",
+  "earth collar 3",
+  "fence post 1",
+  "fence post 2",
+  "fence post 3",
+  "iron strap 1",
+  "iron strap 2",
+  "iron strap 3",
+  "overhang arm 1",
+  "overhang arm 2",
+  "overhang arm 3",
+  "staples",
+  "twisted wire",
+  "upright wires",
+  "wire ties"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

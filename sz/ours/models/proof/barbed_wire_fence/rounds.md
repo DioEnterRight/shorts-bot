@@ -24,3 +24,6 @@ Defects: posts are smooth boxes with a black line down each face (the plank text
 Ray checks after it: walkcheck pass (1 of 5535 rays meets a barb's back); opencheck fails only declared and sections.
 Better than r1: round hewn posts with colour, grey twisted wire with rust, a strap at each arm.
 Still below the pack: the timber grain is smeared into long blurred streaks with black blobs, no real cracks, knots or end grain; barbs are small flat spikes and the wound turn hardly reads; straps are plain boxes; arm joint and post foot have no detail (no earth collar, no splinters); the uneven-run earth is a smooth sand hill; in the far view the barbs vanish. Not at the pack's level.
+
+## r3
+- defects: the whole fence stands on its buried foot, 20 cm too high, with the earth collar in the air like a hat; the iron straps are thick as boards; the top barb only at 2.95 m; the length and depth targets were the old build's.

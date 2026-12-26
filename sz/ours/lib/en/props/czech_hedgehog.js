@@ -16,5 +16,5 @@ export async function build(ctx, { parent = null, scale = 1, finish = 'weathered
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, K, { kind: 'field', views: [{ pos: [1.6, 1.4, 3.7], look: [0, .58, 0], fov: 36 }, { pos: [-.65, 1.15, 1.25], look: [0, .62, 0], fov: 36 }, { pos: [-1.9, .75, 1.5], look: [-.35, .28, .2], fov: 34 }] });
+  return stage(ctx, K, { kind: 'field', views: [{ pos: [-1.6, 1.5, 4.7], look: [0, .60, 0], fov: 36 }, { pos: [-.65, 1.15, 1.25], look: [0, .62, 0], fov: 36 }, { pos: [-2.9, 1.2, 3.0], look: [0, .58, 0], fov: 36 }] });
 }

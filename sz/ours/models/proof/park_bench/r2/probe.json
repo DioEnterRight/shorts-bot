@@ -1,0 +1,40 @@
+{
+ "size": [
+  2,
+  0.9931,
+  0.617
+ ],
+ "min": [
+  -1,
+  0,
+  -0.3085
+ ],
+ "max": [
+  1,
+  0.9931,
+  0.3085
+ ],
+ "triangles": 136664,
+ "meshes": 22,
+ "names": [
+  "back slat",
+  "cast iron side 1",
+  "cast iron side 2",
+  "park bench steel",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "screw 5",
+  "screw 6",
+  "screw 7",
+  "screw 8",
+  "seat slat 1",
+  "seat slat 2"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

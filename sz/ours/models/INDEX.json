@@ -7732,6 +7732,192 @@
    "status": "not saved yet: opencheck, walkcheck and the look judge pass; the library pass (3 measured rounds, door film, director, GLB: model_lib.py save) is still to do"
   },
   {
+   "id": "barbed_wire_fence",
+   "what": "WW2 German prisoner of war camp barbed wire fence, Stalag Luft III type: timber posts, twisted wire with long barbs, upright wires, inward overhang (ours, real size, 5 m panel)",
+   "module": "sz/ours/lib/en/props/barbed_wire_fence.js",
+   "episode_path": "props/barbed_wire_fence.js",
+   "demo": "m=props/barbed_wire_fence",
+   "tags": {
+    "kind": "barbed wire fence",
+    "power": "none",
+    "era": [
+     1942,
+     1945
+    ],
+    "region": "Germany",
+    "scale": 1
+   },
+   "type": "Stalag Luft III perimeter fence",
+   "copy_for": "sz/ours/lib/en/props/barbed_wire_fence.js",
+   "target_m": [
+    5.49,
+    3.08,
+    0.73
+   ],
+   "source": "built by sz/ours/blender/barbed_wire_fence.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/barbed_wire_fence/",
+   "glb": null,
+   "facts": "Stalag Luft III, Sagan, 1942-45: two fences 10 ft (3.05 m) high, 5 ft apart, coiled wire between (US report 1945-11-01, b24.net/powStalag3.htm). Wire with a twisted square-section core and long barbs (Doyle et al., archaeology of the camp; read as a search summary). Level and upright rows, overhang turned inward (secondary book description, read as a search summary). 12.5 gauge = 2.51 mm, strands under tension (Wikipedia 'Barbed wire'). [A] strand heights, post size and spacing, arm, barb length and spacing, upright spacing, colours; wire drawn 8 mm for the camera. Size: only the height is sourced (3.05 m above ground; 0.2 m of sunk post foot [A] makes 3.25). Length 5.14 (5 m panel pitch and one post) and depth 0.52 (arm, wire, post) are [A]: the size row proves the height only. Other accounts give 8 to 10 ft and 5 to 7 ft apart (search summaries).",
+   "needs": [
+    "sz/ours/lib/en/props/barbed_wire_fence_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "czech_hedgehog",
+   "what": "Czechoslovak steel anti-tank obstacle (rozsochac, 'Czech hedgehog') of the late 1930s: three 140x140x13 angle irons, gussets, rivets, M20 bolts, welded feet, wire notches (ours, real size)",
+   "module": "sz/ours/lib/en/props/czech_hedgehog.js",
+   "episode_path": "props/czech_hedgehog.js",
+   "demo": "m=props/czech_hedgehog",
+   "tags": {
+    "kind": "anti-tank obstacle",
+    "power": "none",
+    "era": [
+     1935,
+     1945
+    ],
+    "region": "Czechoslovakia",
+    "scale": 1
+   },
+   "type": "Czechoslovak rozsochac, 1.8 m",
+   "copy_for": "sz/ours/lib/en/props/czech_hedgehog.js",
+   "target_m": [
+    1.596,
+    1.284,
+    1.596
+   ],
+   "source": "built by sz/ours/blender/czech_hedgehog.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/czech_hedgehog/",
+   "glb": null,
+   "facts": "Three equal-leg angles 140x140x13 mm, 1.8 m each, 198 kg; arms at right angles; gusset plates, rivets and bolts, third arm bolted on site with M20; square thick feet on every end with 40 mm holes; notch at each end for barbed wire; Major Frantisek Kasik (en.wikipedia.org/wiki/Czech_hedgehog, cs.wikipedia.org/wiki/Rozsochac, read 2026-12-23). [A] sizes of feet and gussets, rivet and bolt layout, notch shape, colour. No source gives the overall box: it is computed from the sourced 1.8 m arms and 140x13 section resting on three ends (arm/sqrt(3) = 1.04 m between end heels) plus the [A] 200x200x12 mm feet; 8 mm gussets [A]; arms (27.5 kg/m), feet and gussets then weigh 198 kg, the sourced figure.",
+   "needs": [
+    "sz/ours/lib/en/props/czech_hedgehog_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "park_bench",
+   "what": "Paris Davioud park bench, single-sided: cast-iron sides, oak slats (two seat, one back), bolts; green or natural (ours, real size)",
+   "module": "sz/ours/lib/en/props/park_bench.js",
+   "episode_path": "props/park_bench.js",
+   "demo": "m=props/park_bench",
+   "tags": {
+    "kind": "park bench",
+    "power": "none",
+    "era": [
+     1860,
+     2026
+    ],
+    "region": "France",
+    "scale": 1
+   },
+   "type": "Banc Davioud, simple",
+   "copy_for": "sz/ours/lib/en/props/park_bench.js",
+   "target_m": [
+    2.0,
+    0.985,
+    0.62
+   ],
+   "source": "built by sz/ours/blender/park_bench.py for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/park_bench/",
+   "glb": null,
+   "facts": "2000 x 615 mm, seat 430, back 980 mm; oak slats 2 x 135 x 35 (seat) and 135 x 45 (back); moulded cast-iron legs with ground fixing holes; Japy round-head bolts (urban-services.fr Davioud simple sheet). 1860s Paris, grey or bottle green, oak seats; city version 2.25 m (fr.wikipedia.org/wiki/Banc_Davioud), read 2026-12-23. The arms of Paris on the sides are left out. [A] curve and thickness of the castings, side positions, feet, paint colours.",
+   "needs": [
+    "sz/ours/lib/en/props/park_bench_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
    "id": "ward_tube_light",
    "what": "tube light on its batten; it can be lit (ours, real size)",
    "module": "sz/ours/lib/hi/props/ward_tube_light.js",
