@@ -20,3 +20,7 @@ Changed: printed pillow-shaped sacks; boarding, a rack with oil cans and cartons
 
 ## r1
 - defects: 1,024,655 triangles against the library's limit of 150,000 (goods about 600,000, register, scale and mill 162,388, the building and its fittings about 185,000). The export is 64 MB. Not saved for that reason.
+
+## r2
+- defects: 139,856 triangles, inside the limit now. The bare refrigerator shows only its shelves behind the doors; the A-board's rear leaf is mostly hidden in the walk; seen through the rear door there is only floor and wall.
+What changed since r1: the shop is split like the hospital ward. build() makes the building with its fittings, furnish() (corner_grocery_goods.js) puts goods and machines in at the same places as before; corner_grocery_stocked.js shows the full shop. The two Blender packs were lightened (tools/pack_simplify.mjs, 1 mm): 42,808 to 29,734 and 62,435 to 37,826 triangles, no difference to be seen in the pictures.
