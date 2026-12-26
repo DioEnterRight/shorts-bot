@@ -381,7 +381,7 @@ async function chain(ctx, W, P, sc) {
   const low1 = m1.clone().sub(up), low2 = m2.clone().sub(up), kA = off(a, A0, yAB, sA, m1), kB1 = off(b, B0, yBA, sB, low1), kB2 = off(b, B0, yBC, sB, low2), kC = off(c, C0, yCB, sC, m2);
   return {
     beats: [0, .5, 1.0, 2.0, T1, T2, 4.75, 6], centre: [1.2, 0], wide: 1.32, follow: u => { const k = (...K) => { let i = 0; while (i < K.length - 2 && K[i + 1][0] <= u) i++; return lerp(K[i][1], K[i + 1][1], ss(seg(u, K[i][0], K[i + 1][0]))); };      // the room, then in on the first pair of hands, along with the bag to the second pair, and down to the pot
-      return { x: k([.5, 0], [1.7, .5], [6, .4]), y: k([.5, -.72], [1.7, -.3], [4.3, -.28], [5.2, -.36]), z: k([.5, .3], [1.7, -.24], [2.6, -.24], [3.7, .42], [4.4, .42], [5.2, .5]), zoom: k([.5, 1], [1.7, 1.5], [4.3, 1.45], [5.2, 1.35]) }; }, holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
+      return { x: k([.5, 0], [1.7, .5], [6, .4]), y: k([.5, -.72], [1.7, -.3], [4.3, -.28], [5.2, -.36]), z: k([.5, .3], [1.7, -.24], [2.6, -.24], [3.7, .42], [4.4, .42], [5.2, .5]), zoom: k([.5, 1], [1.7, 1.5], [4.3, 1.45], [6, 1.16]) }; }, holds: u => u < T1 ? 0 : u < T2 ? 1 : 2,
     update(u, t) {
       const SA = st(a, A0, turn(yAt, yAB, ss(seg(u, 1.05, 1.8))), t, 1), SB = st(b, B0, u < 1.9 ? turn(yAt, yBA, ss(seg(u, .95, 1.6))) : turn(yBA, yBC, ss(seg(u, 2.75, 3.45))), t, 2), SC = st(c, C0, u < 3.6 ? turn(yCt, yCB, ss(seg(u, 2.55, 3.2))) : turn(yCB, yCP, ss(seg(u, 4.25, 4.7))), t, 3);
       SA.hands[sA] = u < .95 ? mix(side(inTin), side(overTin), ss(seg(u, .1, .95))) : u < 1.85 ? mix(side(overTin), carry(sA), ss(seg(u, .95, 1.6))) : give(u - T1, m1.clone().add(kA), carry(sA));
