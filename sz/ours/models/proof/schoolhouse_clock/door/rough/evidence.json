@@ -1,0 +1,22 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "rough",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "165add436ca4297d",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.58.jpg",
+  "t01.73.jpg",
+  "t02.89.jpg",
+  "t04.04.jpg",
+  "t05.20.jpg",
+  "t06.36.jpg",
+  "t07.51.jpg",
+  "t08.67.jpg",
+  "t09.82.jpg"
+ ],
+ "holds": [],
+ "stagecheck": false
+}

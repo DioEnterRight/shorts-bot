@@ -1,0 +1,20 @@
+stagecheck: 0 figures, 5 objects, 104 frames at 10 fps .....
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^schoolhouse clock$/ 1.5–2.4 · the full-model test works 'bezel' by itself
+  free: /^bezel \(in schoolhouse clock\)$/ 1.5–2.4 · the full-model test works 'bezel' by itself
+  free: /^schoolhouse clock$/ 5.6–6.5 · the full-model test works 'pendulum door' by itself
+  free: /^pendulum door \(in schoolhouse clock\)$/ 5.6–6.5 · the full-model test works 'pendulum door' by itself
+  free: /^schoolhouse clock$/ 2.7–3.6 · the full-model test works 'minute hand' by itself
+  free: /^minute hand \(in schoolhouse clock\)$/ 2.7–3.6 · the full-model test works 'minute hand' by itself
+  free: /^schoolhouse clock$/ 8–8.9 · the full-model test works 'pendulum' by itself
+  free: /^pendulum \(in schoolhouse clock\)$/ 8–8.9 · the full-model test works 'pendulum' by itself
+  free: /^schoolhouse clock$/ 3.6–4.5 · the full-model test works 'winding square 1' by itself
+  free: /^winding square 1 \(in schoolhouse clock\)$/ 3.6–4.5 · the full-model test works 'winding square 1' by itself
+  free: /^schoolhouse clock$/ 4.3–5.2 · the full-model test works 'winding square 2' by itself
+  free: /^winding square 2 \(in schoolhouse clock\)$/ 4.3–5.2 · the full-model test works 'winding square 2' by itself
+  free: /^schoolhouse clock$/ 6.8–7.7 · the full-model test works 'clock key' by itself
+  free: /^clock key \(in schoolhouse clock\)$/ 6.8–7.7 · the full-model test works 'clock key' by itself
+FAIL floating       0.1 s  schoolhouse clock: rests 1.14 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (0.10–1.50 s)
+FAIL floating       2.5 s  schoolhouse clock: rests 1.14 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (2.50–10.20 s)
+STAGECHECK: FAIL (floating 2)

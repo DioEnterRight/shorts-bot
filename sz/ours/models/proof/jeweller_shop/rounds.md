@@ -17,3 +17,8 @@
 
 ## r3
 - defects: (changed for it) bright beads, the letters larger and above the board.
+
+Pictures of r3 (seen): beads gold, letters clear of the rate board but over the wall clock from the street. Safe: its things are plain blocks.
+
+## r4
+- defects: (changed for it) jewel boxes with lids, rims and clasps, bundles of notes with a paper band, account books with boards, pages and spine.

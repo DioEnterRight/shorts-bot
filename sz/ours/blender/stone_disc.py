@@ -19,12 +19,13 @@ chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.rando
 
 
 def thick(q, a=0.0):
-    """half the thickness at a radius: flat, thinner to the rim, a raised lip round the hole that is broken away in places"""
+    """half the thickness at a radius: flat, thinner to the rim, a broad raised lip round the hole"""
     t = .084 - .034 * max(0, min(1, (q - .16) / .74)) ** 1.1
     v = Vector((math.cos(a) * 1.3, math.sin(a) * 1.3, 2))
-    ring = HOLE + .115 + .022 * noise.noise(v * 1.1 + Vector((0, 1, 3))) + .010 * noise.noise(v * 4 + Vector((0, 7, 1)))
-    deep = max(0, min(1.1, .80 + 1.5 * noise.noise(v * 1.4 + Vector((9, 0, 2)))))
-    return t + deep * .0200 / (1 + math.exp((q - ring) / .006))
+    ring = HOLE + .150 + .030 * noise.noise(v * 1.1 + Vector((0, 1, 3))) + .008 * noise.noise(v * 4 + Vector((0, 7, 1)))      # where the lip has run out into the face
+    deep = max(.72, min(1.1, .95 + .6 * noise.noise(v * 1.4 + Vector((9, 0, 2)))))
+    k = max(0, min(1, (ring - q) / .085))      # one broad swelling that rises 85 mm wide, no step: a thin step read as a ghost ring
+    return t + deep * .036 * k * k * (3 - 2 * k)
 
 
 def rock(p, a, q, side):

@@ -1,0 +1,230 @@
+{
+ "id": "watch_home",
+ "module_sha": "9b6ee5c5fb5e4049",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 13,
+ "worked": "8 of 8",
+ "starts": {
+  "inner watch": 12,
+  "movement": 7.4,
+  "bow": 2.4,
+  "minute hand": 1,
+  "balance": 8.8,
+  "winding square": 9.8,
+  "regulator": 10.8,
+  "bezel": 4
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "13.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8910 rays meet the back of a face"
+  },
+  {
+   "what": "inner watch",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12,
+    12.9
+   ],
+   "box": [
+    [
+     -0.903,
+     -0.607,
+     0.912,
+     0.703
+    ],
+    [
+     -0.645,
+     -0.009,
+     0.813,
+     0.999
+    ]
+   ]
+  },
+  {
+   "what": "movement",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.4,
+    8.3
+   ],
+   "box": [
+    [
+     -0.842,
+     -0.847,
+     0.934,
+     0.085
+    ],
+    [
+     -0.802,
+     -0.111,
+     0.96,
+     0.676
+    ]
+   ]
+  },
+  {
+   "what": "bow",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.4,
+    3.3
+   ],
+   "box": [
+    [
+     -0.987,
+     0.474,
+     -0.064,
+     0.802
+    ],
+    [
+     -0.964,
+     0.397,
+     -0.473,
+     0.946
+    ]
+   ]
+  },
+  {
+   "what": "minute hand",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1,
+    1.9
+   ],
+   "box": [
+    [
+     -0.193,
+     0.065,
+     0.822,
+     0.205
+    ],
+    [
+     -0.152,
+     0.017,
+     0.584,
+     0.354
+    ]
+   ]
+  },
+  {
+   "what": "balance",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.8,
+    9.7
+   ],
+   "box": [
+    [
+     -0.545,
+     0.061,
+     0.505,
+     0.463
+    ],
+    [
+     -0.559,
+     0.027,
+     0.449,
+     0.442
+    ]
+   ]
+  },
+  {
+   "what": "winding square",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.8,
+    10.7
+   ],
+   "box": [
+    [
+     -0.617,
+     0.033,
+     -0.501,
+     0.128
+    ],
+    [
+     -0.617,
+     0.049,
+     -0.488,
+     0.136
+    ]
+   ]
+  },
+  {
+   "what": "regulator",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.8,
+    11.7
+   ],
+   "box": [
+    [
+     0.213,
+     -0.181,
+     0.638,
+     -0.001
+    ],
+    [
+     0.203,
+     -0.135,
+     0.613,
+     0.05
+    ]
+   ]
+  },
+  {
+   "what": "bezel",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4,
+    4.9
+   ],
+   "box": [
+    [
+     -0.961,
+     -0.503,
+     0.999,
+     0.509
+    ],
+    [
+     -0.917,
+     -0.521,
+     -0.116,
+     0.542
+    ]
+   ]
+  }
+ ]
+}

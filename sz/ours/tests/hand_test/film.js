@@ -4,6 +4,7 @@
 //   ?part=<model>   its API: grips [{ name, part, kind: 'bar' | 'pull' | 'knob' | 'edge', at, along?, palm?, from?, to? }]: part = the name of the moving group (an entry of opens with that part moves it), at = the middle of the
 //                   place in the model's frame, along = the bar's direction, palm = where the palm looks, from = the side the hand comes from (all in the model's frame), to = how far it is moved (0..1, default 1)
 //   ?bad=off        planted: the fist 9 cm beside the place: rail-grip must fail
+//   A thin flat thing (a ruler) sticks out past the counter's edge with the end he takes.
 //   A thing taller than 1 m (a letter box) stands on the floor; else it stands on the counter.
 // Run: python sz/ours/tools/model_lib.py hands <id> counter      (writes proof/<id>/hands/counter/)
 import * as THREE from 'three';
@@ -27,6 +28,7 @@ export async function build(ctx) {
   const size = new THREE.Box3().setFromObject(K.group, true).getSize(V(0, 0, 0)), big = Math.max(size.x, size.y, size.z), depth = K.dims?.D || .1, small = big < .45, tall = size.y > 1 || big > 1.2, low = tall && K.grips.every(g => g.at.y < .75); if (tall) counter.geometry = new THREE.BoxGeometry(2 * HX, .02, 2 * HZ).translate(0, .01, 0);   // what is as tall as a man's chest, or long, stands on the floor, on a plate
   K.group.position.set(0, tall ? .02 : TOP, small ? Math.max(0, HZ - .05 - depth / 2) : 0);
   if (low) { const back = K.grips[0].at.z < 0, z = Math.max(...K.grips.map(g => back ? -g.at.z : g.at.z)); K.group.rotation.y = back ? Math.PI : 0; K.group.position.z = .22 - z; }   // a long low thing (a gun) turns the end with the hand places to him; he kneels
+  const flat = small && size.y < .03 && K.grips[0].at.x > size.x / 4; if (flat) K.group.position.x = HX + .05 - K.grips[0].at.x;   // a thin flat thing (a ruler) lies with its end past the counter's edge: that is where fingers can get round it
   const node = n => { let o = null; K.group.traverse(q => { if (!o && q.name === n) o = q; }); return o; };
   const bars = K.grips.filter(g => g.kind === 'bar'), side = K.grips[0].at.z < 0 ? -1 : 1;   // of a gun its rope: it runs round both sides, he takes it on the lens's side (rail-grip measures that it is there); the quoin lies under the breech, no hand from above
   const near = low && bars.length ? bars.map(g => side * g.at.x < 0 ? { ...g, at: g.at.clone().setX(-g.at.x) } : g) : K.grips;
@@ -40,8 +42,8 @@ export async function build(ctx) {
     const hand = () => { K.group.updateMatrixWorld(true); const p = o.localToWorld(local.clone()).addScaledVector(X, off).add(by); return { bar: { a: p.clone().addScaledVector(d, -.05), b: p.clone().addScaledVector(d, .05) }, p, kind: 'grip', palm, pole: X.clone().multiplyScalar(.8).addScaledVector(Y, -.5).addScaledVector(Z, .3) }; };
     const back = () => { const h = hand(), w = h.p.clone().addScaledVector(from, g.kind === 'bar' && move.kind === 'turn' ? .10 : .18).addScaledVector(Y, .03); return { ...h, p: w, bar: undefined, grip: w, kind: 'open' }; };
     return { T: LEGS[i], hand, back, name: m && m.name && !m.name.startsWith(g.part) ? m.name : g.part, k: t => { const u = ss(seg(t, LEGS[i].on + .1, LEGS[i].done - .1)); return order.length > 1 ? to * u : i ? to * (1 - u) : to * u; }, set: v => move.set(v) }; });
-  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(low ? -.10 : small ? .06 : .14, 0, low ? .78 : tall ? .56 : .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
-  const cam = small && size.y > .12 && order[0].kind === 'knob' ? [1.40, 1.36, -.46, .02, 1.14, .22, 50] : small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : low ? [2.05, 1.15, .75, .05, .62, .30, 50] : tall ? [2.30, 1.72, 1.00, .05, 1.22, .28, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
+  const m = R6.make(ctx, CAST.hero), who = m.def.name, stand = W(low ? -.10 : flat ? .36 : small ? .06 : .14, 0, low ? .78 : tall ? .56 : .60), yaw = Math.atan2(-Z.z, -Z.x), first = legs[0].hand().p.clone();   // he faces the counter, his right hand on the lens's side
+  const cam = flat ? [1.95, 1.42, .52, .36, 1.05, .24, 46] : small && size.y > .12 && order[0].kind === 'knob' ? [1.40, 1.36, -.46, .02, 1.14, .22, 50] : small ? [1.55, 1.42, .52, 0, 1.08, .24, 50] : low ? [2.05, 1.15, .75, .05, .62, .30, 50] : tall ? [2.30, 1.72, 1.00, .05, 1.22, .28, 50] : [2.35, 1.58, .62, .10, 1.11, .34, 50];
   // a crank is seen from the front corner, so that its handle's end stands out of the fist; the drawer from the side
   const cam0 = !small && !tall && order.length > 1 && order[0].kind === 'bar' ? [1.55, 1.66, -1.15, .22, 1.18, .12, 46] : cam, camAt = t => { const u = ss(seg(t, 2.9, 4.1)), q = cam.map((v, i) => cam0[i] + (v - cam0[i]) * u), bow = cam0 === cam ? 0 : .55 * Math.sin(Math.PI * u); return [...W(q[0] + bow, q[1], q[2]).toArray(), ...W(q[3], q[4], q[5]).toArray(), q[6]]; };
   return { dur: L.DUR, camAt, cuts: [], noDof: [], model: K,

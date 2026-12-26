@@ -1,0 +1,280 @@
+{
+ "id": "h4_watch_cushion",
+ "module_sha": "516e6cd9b9e4afc4",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 13,
+ "worked": "10 of 10",
+ "starts": {
+  "inner watch": 11.6,
+  "movement": 7.4,
+  "bow": 2.6,
+  "minute hand": 0.8,
+  "seconds hand": 1.6,
+  "balance": 8.8,
+  "winding square": 9.7,
+  "regulator": 10.6,
+  "bezel": 4,
+  "watch": 12.4
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "13.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8910 rays meet the back of a face"
+  },
+  {
+   "what": "inner watch",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.6,
+    12.5
+   ],
+   "box": [
+    [
+     -0.924,
+     -0.48,
+     0.602,
+     0.407
+    ],
+    [
+     -0.895,
+     -0.073,
+     0.619,
+     0.864
+    ]
+   ]
+  },
+  {
+   "what": "movement",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7.4,
+    8.3
+   ],
+   "box": [
+    [
+     -0.552,
+     -0.622,
+     0.777,
+     0.01
+    ],
+    [
+     -0.704,
+     -0.126,
+     0.696,
+     0.369
+    ]
+   ]
+  },
+  {
+   "what": "bow",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.6,
+    3.5
+   ],
+   "box": [
+    [
+     -0.608,
+     0.312,
+     0.019,
+     0.506
+    ],
+    [
+     -0.845,
+     0.252,
+     -0.209,
+     0.59
+    ]
+   ]
+  },
+  {
+   "what": "minute hand",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.8,
+    1.7
+   ],
+   "box": [
+    [
+     -0.169,
+     0.097,
+     0.534,
+     0.148
+    ],
+    [
+     -0.126,
+     0.047,
+     0.448,
+     0.226
+    ]
+   ]
+  },
+  {
+   "what": "seconds hand",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.6,
+    2.5
+   ],
+   "box": [
+    [
+     -0.147,
+     0.078,
+     0.026,
+     0.155
+    ],
+    [
+     -0.185,
+     0.052,
+     0.07,
+     0.103
+    ]
+   ]
+  },
+  {
+   "what": "balance",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.8,
+    9.7
+   ],
+   "box": [
+    [
+     -0.367,
+     -0.015,
+     0.318,
+     0.224
+    ],
+    [
+     -0.404,
+     -0.033,
+     0.27,
+     0.224
+    ]
+   ]
+  },
+  {
+   "what": "winding square",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.7,
+    10.6
+   ],
+   "box": [
+    [
+     -0.456,
+     -0.024,
+     -0.377,
+     0.043
+    ],
+    [
+     -0.475,
+     -0.009,
+     -0.384,
+     0.054
+    ]
+   ]
+  },
+  {
+   "what": "regulator",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.6,
+    11.5
+   ],
+   "box": [
+    [
+     0.108,
+     -0.174,
+     0.405,
+     -0.052
+    ],
+    [
+     0.086,
+     -0.145,
+     0.365,
+     -0.021
+    ]
+   ]
+  },
+  {
+   "what": "bezel",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4,
+    4.9
+   ],
+   "box": [
+    [
+     -0.745,
+     -0.326,
+     0.999,
+     0.328
+    ],
+    [
+     -0.998,
+     -0.334,
+     0.102,
+     0.691
+    ]
+   ]
+  },
+  {
+   "what": "watch",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.4,
+    13.3
+   ],
+   "box": [
+    [
+     -0.885,
+     -0.455,
+     0.618,
+     0.881
+    ],
+    [
+     -0.819,
+     -0.307,
+     0.61,
+     0.974
+    ]
+   ]
+  }
+ ]
+}

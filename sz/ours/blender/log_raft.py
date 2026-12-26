@@ -123,16 +123,17 @@ for k, x in enumerate((-.92, .04, .94)):
     for i in range(8):
         zc, r = Z[i], DIA[i] / 2
         half = min(.050, r * .55)
+        skew = .016      # each turn also runs a little along the log, as a hand winds it
         top = r + .006 + math.sqrt(r * r - half * half)      # the log's skin where the rope leaves it
         R = PR - .001 + RR
         with S.part(name=f"lashing {k + 1}", longest=.3):
-            for s in (-1, 1):
+            for s in (-1, 0, 1):
                 pts = [(x + R * 1.02, top - .030, zc - half * s), (x + R * 1.02, top - .004, zc - half * s)]
                 for q in range(13):
                     t = q / 12
                     a = math.pi * t
-                    lift = (RR * 1.7 if s > 0 else 0) * math.exp(-((t - .5) / .14) ** 2)      # the second turn rides over the first
-                    pts.append((x + R * math.cos(a), POLE_Y + (R + lift) * math.sin(a), zc - half * s * math.cos(a)))
+                    lift = RR * .85 * (s + 1) * math.exp(-((t - .5) / .14) ** 2)      # each later turn rides over the one before
+                    pts.append((x + R * math.cos(a) + skew * s * math.sin(a), POLE_Y + (R + lift) * math.sin(a), zc - half * s * math.cos(a)))
                 pts += [(x - R * 1.02, top - .004, zc + half * s), (x - R * 1.02, top - .030, zc + half * s)]
                 P.sweep(pts, RR, "", "rope", 8, uv="strip")
 

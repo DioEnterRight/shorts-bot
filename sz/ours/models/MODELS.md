@@ -104,6 +104,7 @@ is never edited: a pack model that must open gets its own copy here). Each is re
 entered; until then a script may show it from outside only.
 
 ## Lessons of failed rounds (read before every new model; one line each)
+- Before you build an effect or a tool, look into the ORG pack (`sz/pack/plugin/skills/sz-visual/engine/kit`, `CATALOG.md`): the x-ray was there already.
 - A part that opens ends resting on something: tipped on its hinge edge, or laid down beside. A telephone cover lifted straight off hung in the air (stagecheck: floating; more than 8 cm).
 - The times of a walk run through all its legs: the second leg starts after the first has ended. The taxi's started at 0 s, and 13 of 14 parts were "out of the picture". `lib/thing.js` now refuses it.
 - A door's hinge line stands just outside the widest place of its skin (car, safe, box): every point then swings back from the frame ahead of it. Behind the skin, the outside of the door swings forward through the wing (taxi round 3: 239 points). The post behind the free edge stands at least 1.5 cm inside the door's inner rim, seats and dash keep clear of its inner card.

@@ -1,7 +1,22 @@
 {
  "mode": "counter",
- "stagecheck_pass": false,
+ "stagecheck_pass": true,
  "module_sha": "949148f3cfd4ca8e",
  "fixture": "hand-test ready",
- "grips": []
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/ship_cannon/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "breeching rope",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/ship_cannon/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "breeching rope",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
 }

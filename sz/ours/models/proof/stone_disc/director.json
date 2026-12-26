@@ -1,96 +1,73 @@
 {
  "id": "stone_disc",
- "module_sha": "aba133bc020ccfd0",
+ "module_sha": "6928ee5dca106cf0",
  "hands_sha": "none",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Pole gap at the side view",
-   "where": "stone_disc_mesh.js / demo pole placement, seen at r5/t2.00",
-   "fix": "Make the pole pass through the hole and show it exiting the stone, with no gap at any angle."
-  },
-  {
-   "kind": "judge",
-   "what": "Face reads as dough, not limestone",
-   "where": "sz/ours/lib/en/props/stone_disc_mesh.js (face and rim displacement)",
-   "fix": "Replace the concentric rings with a near-flat rough face, chipped rim and a harder stone material."
+   "what": "Ghost ring around the hole",
+   "where": "stone_disc_mesh.js hole lip, seen at t1.00",
+   "fix": "Replace the see-through lip layer with solid, opaque lip geometry merged into the disc, with no coplanar faces."
   },
   {
    "kind": "judge:blocking",
-   "what": "Concentric ring ridges on the disc face make it read as a pancake or dough, not a limestone rai. The soft wavy rim adds to this. The facts source neither feature.",
-   "where": "t0.00, t1.00",
-   "fix": "Remove the concentric ridges. Make the face roughly flat with low-frequency unevenness, chipped and tool-marked limestone, a firmer rim with small chips, and a harder, chalkier material."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "In the side view the pole does not connect to the stone. There is a visible gap of grass between the stone's edge and where the pole starts, so it appears to float or be cut off.",
-   "where": "t2.00",
-   "fix": "Make the pole run continuously through the hole and visibly exit the stone's face at this angle. Check the pole's start position and length against the stone's lean."
+   "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
+   "where": "t1.00",
+   "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
   }
  ],
  "answer": {
-  "film_sha": "aba133bc020ccfd0",
-  "sight": "8275",
+  "film_sha": "6928ee5dca106cf0",
+  "sight": "1034",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "It reads as a rai stone: a large upright limestone disc with a central hole, leaning on small rocks, with a carrying pole through the hole. The Yap-style pole through the hole is right. Two features belong elsewhere. The face has 3-4 deep concentric ridges, like ripples or a pancake. Real rai are roughly flat and rough-hewn, with no ring pattern, and the facts do not source one. The material also looks soft, like dough or a tortilla, with a wavy rim, rather than hard chipped limestone.",
-   "2": "At t2.00 (side view) the pole starts about 35 px from the stone's edge, with grass visible between them. It does not visibly come out of the hole, so it reads as a floating or cut pole. The hole also looks like a black slot there. At t0.00 and t1.00 the pole does pass through the hole and its dark inner end is a clean open tube, which is fine. The hole itself is open with grass behind it and clean edges, so that is right. The pole is dark brown at t0 and yellow bamboo at t1. This is lighting only, a note. The rocks at the foot touch the disc and show no hole.",
-   "3": "Size looks right. At 1.8 m it sits in the sourced range, and the hole is about a sixth of the diameter. It is 22 cm thick, and the side view shows a plausible slab thickness. No figure stands beside it, so the scale cannot be checked against a person.",
-   "4": "Mostly yes. The lighting, grass, trees and sky match the look pack, and the shapes are readable. The surface is a noisy bump texture with speckles and green stains, softer and less bevelled than the pack's crisp stone blocks. The concentric ridges are what push it off the house look.",
-   "5": "The pack models (guard_post, vault_door) have crisp bevels, clear block edges, and clean metal and stone materials. Ours is lumpy and soft-edged, with a wavy rim and a pole with no visible joint to the hole. That is clearly worse, though it is a different kind of object. The rocks at the base are blobby and read as clay."
+   "1": "Yes, it reads as a rai stone: a flat limestone disc with a central hole, a thickened lip and a carrying pole through the hole, standing on chock stones on grass. I see nothing from another type, era or region. The pole is a bamboo-style cap-ended pole, which is plausible and marked [A] in the facts.",
+   "2": "There is one fault. In t1.00 a faint translucent ring with small white dashes at its top sits around the hole (the lip). It looks like a see-through shell or z-fighting, and it reads as a render seam, not as stone. The hole itself is a real open part: grass shows through it and its edge is clean. The pole passing through the hole is correct. The chock stones sit under the rim with no visible gap. Nothing else floats or clips.",
+   "3": "The size is right: about 1.8 m across, as in the facts, and a 20 cm lip. In t2.00 the edge-on view looks thicker and lumpier than 20 cm against 1.8 m (about 1:3.5 in the image, where it should be about 1:9). The melted, blobby edge profile exaggerates the thickness. This is a note, not blocking.",
+   "4": "Partly. The stone has a natural mottled colour and the lighting and grass match the look pack. The surface is soft and lumpy, close to a melted cream blob in t2.00, with no crisp bevels catching the light as in the pack props. The wavy rim in t0.00 reads as scalloped, not as chipped stone.",
+   "5": "Ours is less crisp than the PACK props. The PACK models have defined bevels and cut edges, and ours has a smooth lumpy surface with no hard edges. The rim is wobbly, and the thin ghost ring at the hole is unfinished. The close-up has no cross-hatch or chip detail, though the facts do mention both. The pole is plain, with a flat black shadowed end inside the hole."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "t0.00, t1.00",
-    "what": "Concentric ring ridges on the disc face make it read as a pancake or dough, not a limestone rai. The soft wavy rim adds to this. The facts source neither feature.",
-    "fix": "Remove the concentric ridges. Make the face roughly flat with low-frequency unevenness, chipped and tool-marked limestone, a firmer rim with small chips, and a harder, chalkier material."
-   },
-   {
-    "severity": "blocking",
-    "time": "t2.00",
-    "what": "In the side view the pole does not connect to the stone. There is a visible gap of grass between the stone's edge and where the pole starts, so it appears to float or be cut off.",
-    "fix": "Make the pole run continuously through the hole and visibly exit the stone's face at this angle. Check the pole's start position and length against the stone's lean."
+    "time": "t1.00",
+    "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
+    "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
    },
    {
     "severity": "note",
     "time": "t2.00",
-    "what": "The hole appears as a black slot in the side view, and the lit pole is much yellower than the dark pole at t0.",
-    "fix": "Optional: add a little fill light and match the pole's material tone across angles."
+    "what": "The edge-on profile is thick and blobby compared with the 20 cm real thickness, and the rim is wavy.",
+    "fix": "Flatten the disc a little and give the rim a crisper bevel with a few chip facets."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The surface lacks the crisp bevels of the look pack. The cross-hatch and sparkly chips from the facts are barely visible.",
+    "fix": "Add subtle chip facets and a light cross-hatch of white stone."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The stone's lean, small support rocks and pole are marked [A] in the facts, so they are assumed and not sourced.",
-    "fix": "None required."
+    "what": "The pole and chock stones are assumed [A] in the facts.",
+    "fix": "None needed."
    }
   ],
   "fixes": [
    {
-    "what": "Face reads as dough, not limestone",
-    "where": "sz/ours/lib/en/props/stone_disc_mesh.js (face and rim displacement)",
-    "fix": "Replace the concentric rings with a near-flat rough face, chipped rim and a harder stone material."
-   },
-   {
-    "what": "Pole gap at the side view",
-    "where": "stone_disc_mesh.js / demo pole placement, seen at r5/t2.00",
-    "fix": "Make the pole pass through the hole and show it exiting the stone, with no gap at any angle."
+    "what": "Ghost ring around the hole",
+    "where": "stone_disc_mesh.js hole lip, seen at t1.00",
+    "fix": "Replace the see-through lip layer with solid, opaque lip geometry merged into the disc, with no coplanar faces."
    },
    {
     "kind": "judge:blocking",
-    "what": "Concentric ring ridges on the disc face make it read as a pancake or dough, not a limestone rai. The soft wavy rim adds to this. The facts source neither feature.",
-    "where": "t0.00, t1.00",
-    "fix": "Remove the concentric ridges. Make the face roughly flat with low-frequency unevenness, chipped and tool-marked limestone, a firmer rim with small chips, and a harder, chalkier material."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "In the side view the pole does not connect to the stone. There is a visible gap of grass between the stone's edge and where the pole starts, so it appears to float or be cut off.",
-    "where": "t2.00",
-    "fix": "Make the pole run continuously through the hole and visibly exit the stone's face at this angle. Check the pole's start position and length against the stone's lean."
+    "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
+    "where": "t1.00",
+    "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
    }
   ]
  },
