@@ -186,3 +186,21 @@ def test_the_other_accounts_file():
     assert ra.IMAGE in json.loads((ROOT / "sz/ours/ci/render_pins.json").read_text(encoding="utf-8"))["images"]
     sh = (ROOT / "sz/ours/tools/render_chunks.sh").read_text(encoding="utf-8")
     assert ra.QUERY in sh and "[chunk seconds = 3]" in sh and ra.CHUNK_S == 3
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
+def test_a_rough_goes_there_whole_and_comes_back_as_one_film(ep, tmp_path):
+    said = []
+    o = ra.order(ep, gate=lambda e: (False, "no gate yet"), tell=lambda *a: said.append(a), stage="rough")
+    assert o["q"] == "s=.5" and o["chunks"] == [0, 1, 2] and o["id"] != ra.bundle(ep, [0, 1, 2], tmp_path / "f")[1]["id"] and not (ep / "out" / "chunks").exists()
+    parts(tmp_path / "p", range(o["frames"]), q=o["q"])
+    ra.join(o, tmp_path / "p", tmp_path / "film")
+
+    def take(name, tag, to):
+        assert tag == f"film-{o['id']}"
+        shutil.copy(tmp_path / "film" / name, to)
+        return to
+    ra.fetch(ep, take=take, tell=lambda *a: said.append(a), stage="rough")
+    assert ra.shape(ep / "out" / "rough.mp4") == (1080, 1920, o["frames"]) and said[-1][:2] == ("release", "delete")
+    with pytest.raises(ra.Stopped, match="drawn already"):
+        ra.order(ep, tell=lambda *a: None, stage="rough")
