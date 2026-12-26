@@ -1,0 +1,18 @@
+// props/ward_clock.js (Cons & Coins): a round steel wall clock of a public office or ward, 31 cm across, domed glass, three hands on one arbor. The middle of its back is the origin; it hangs on a wall behind it (-Z).
+// Shapes: sz/ours/blender/ward_life.py.   const K = await build(ctx, { parent, time = 18.4 }) → { group, set, opens … }   K.set({ time: hours 0..24 })   (18.4 = 6:24 in the evening) turns all three hands
+import * as THREE from 'three';
+import * as Lt from '../kit/letter.js';
+import { surfaces } from '../lib/aged.js';
+import { thing, show } from '../lib/ward_thing.js';
+import * as MESH from './ward_clock_mesh.js';
+const TAU = Math.PI * 2;
+function dial() { const n = 1024, h = n / 2, cv = Lt.canvas(n, n), c = cv.getContext('2d'); c.fillStyle = '#f2ecdc'; c.fillRect(0, 0, n, n); Lt.mottle(c, 0, 0, n, n, { cell: 150, a: .07, seed: 3 }); const g = c.createRadialGradient(h, h, h * .7, h, h, h); g.addColorStop(0, 'rgba(120,92,52,0)'); g.addColorStop(1, 'rgba(120,92,52,.22)'); c.fillStyle = g; c.fillRect(0, 0, n, n); c.save(); c.translate(h, h); c.strokeStyle = c.fillStyle = '#1d1c1b';
+  c.lineWidth = 4; c.beginPath(); c.arc(0, 0, 470, 0, 7); c.stroke(); c.beginPath(); c.arc(0, 0, 438, 0, 7); c.stroke(); for (let i = 0; i < 60; i++) { c.save(); c.rotate(i / 60 * TAU); if (i % 5) c.fillRect(-2.5, -468, 5, 28); else c.fillRect(-9, -470, 18, 48); c.restore(); }
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 108px Georgia, serif'; for (let i = 1; i <= 12; i++) { const a = i / 12 * TAU; c.fillText(String(i), Math.sin(a) * 350, -Math.cos(a) * 350 + 6); } c.font = '700 34px Georgia, serif'; c.fillText('SAMAY', 0, -160); c.font = '500 22px Georgia, serif'; c.fillText('QUARTZ', 0, 170); c.restore(); const t = Lt.tex(cv); t.anisotropy = 8; return t; }
+export async function build(ctx, { time = 18.4, ...o } = {}) { await Lt.ready(); const S = await surfaces(ctx), hand = S.paint('#1b1a1a', { wear: .1, gloss: .5 }), turn = (n, per) => ({ name: n, kind: 'turn', at: n === 'second hand' ? 'end' : 'end', min: 300, motion: 'hand of a clock', limits: { deg: [0, 360] }, axis: [0, 0, -1], linked: ['hour hand', 'minute hand', 'second hand'].filter(q => q !== n), pose: (g, k) => { g.rotation.z = -(base[n] + k * TAU); } }), base = { 'hour hand': 0, 'minute hand': 0, 'second hand': 0 };
+  const hrs = t => { base['hour hand'] = t % 12 / 12 * TAU; base['minute hand'] = t % 1 * TAU; base['second hand'] = t * 60 % 1 * TAU; }; hrs(time);
+  const K = await thing(ctx, { name: 'ward clock', mesh: MESH, mats: { case: S.paint('#dcd9cc', { wear: .35, gloss: .7 }), glass: new THREE.MeshPhysicalMaterial({ color: '#eef4f2', transparent: true, opacity: .09, roughness: .05, envMapIntensity: 1.3, depthWrite: false }), hand, second: S.paint('#b3201c', { wear: 0, gloss: .6 }) },
+    add(inner) { const m = new THREE.Mesh(new THREE.CircleGeometry(.1368, 72).translate(0, 0, .0286), new THREE.MeshStandardMaterial({ map: dial(), roughness: .6 })); m.name = 'clock dial'; m.receiveShadow = true; inner.add(m); },
+    works: ['hour hand', 'minute hand', 'second hand'].map(n => turn(n)), fixed: { 'clock glass': 'pressed into the rim' }, drawn: { 'clock dial': 'a printed dial' }, hang: true,
+    extra(q, { node }) { if (q.time != null) { hrs(q.time); for (const n in base) node[n].rotation.z = -base[n]; } } }, o); K.set({ time }); return K; }
+export async function demo(ctx) { const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }); return stage(ctx, K, { kind: 'wall', views: [{ pos: [-.10, .05, .62], look: [0, 0, .02], fov: 36 }, { pos: [.34, .16, .36], look: [0, 0, .03], fov: 38 }] }); }
