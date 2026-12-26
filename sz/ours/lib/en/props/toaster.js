@@ -16,7 +16,7 @@ const crumb = tone => painted(1024, 1024, (c, w, h, R) => { c.fillStyle = tone ?
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx), pores = crumb(false);
-  const chrome = own(S.nickel, { color: '#dfe0df', roughness: .27, roughnessMap: null, normalMap: null, envMapIntensity: 1.55, age: { uAgK: [.55, .12, .3, 1], uAgT: [.03, .12, .12, 0] } });
+  const chrome = own(S.nickel, { color: '#dfe0df', roughness: .46, roughnessMap: null, normalMap: null, envMapIntensity: 1.2, age: { uAgK: [.12, .06, .25, 1], uAgT: [.03, .10, .08, 0] } });
   const crumbM = new THREE.MeshStandardMaterial({ map: crumb(true), bumpMap: pores, bumpScale: 2.2, roughness: .95, envMapIntensity: .6 }), crust = new THREE.MeshStandardMaterial({ color: '#7d5230', bumpMap: pores, bumpScale: 1.0, roughness: .72, envMapIntensity: .7 });
   const wire = new THREE.MeshStandardMaterial({ color: '#6b625b', roughness: .5, metalness: .7, emissive: new THREE.Color('#ff4a12'), emissiveIntensity: 0 });
   const mica = new THREE.MeshPhysicalMaterial({ color: '#a89368', roughness: .35, clearcoat: .6, clearcoatRoughness: .3, metalness: .1 });
@@ -30,7 +30,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
     after: (st, node, home, k) => { const d = k('lever'); node['bread carriage'].position.y = home['bread carriage'].y - DIM.DROP * d;
       for (const i of [1, 2]) node[`bread slice ${i}`].visible = !!st.bread;
       const g = st.glow ?? d; wire.emissiveIntensity = 3.2 * g * g; crumbM.color.copy(pale).lerp(dark, st.toast); crust.color.copy(cr0).lerp(cr1, st.toast); },
-    drawn: { 'chrome top': 'the shell\'s pressed sheet' }, fixed: { shell: 'one drawn sheet screwed to the foot' }, anchors: { lever: [.136, .100, 0], slots: [0, .188, 0], tray: [-.125, .003, 0] },
+    grips: [{ name: 'lever knob', part: 'lever', kind: 'knob', at: new THREE.Vector3(.154, .102, 0), along: [0, 0, 1], palm: [-.7, -1, 0], from: [.7, 1, 0] }], fixed: { shell: 'one drawn sheet screwed to the foot' }, anchors: { lever: [.136, .100, 0], slots: [0, .188, 0], tray: [-.125, .003, 0] },
     walk: { legs: [{ name: 'round the toaster', keys: [[0, .24, .30, .62, 0, .10, 0, 34], [2.5, .44, .26, .34, .06, .10, 0, 34], [5, .46, .15, .12, .10, .07, 0, 32], [7, .10, .52, .30, 0, .14, 0, 34], [9, -.36, .30, .42, -.04, .09, 0, 34], [11, -.50, .17, .22, -.12, .04, 0, 34], [13, -.30, .28, .56, 0, .10, 0, 36]] }], at: { lever: 1.6, 'browning knob': 4.6, 'crumb tray': 10.4 } } });
 }
 export async function demo(ctx) {
