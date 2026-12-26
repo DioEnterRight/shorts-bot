@@ -39,14 +39,15 @@ KINDS = {
     "floating": "a thing or a foot hangs in the air, stands in nothing, slides on the ground, or has no contact with what carries it",
     "flicker": "something pops in or out, blinks, jumps or changes shape, size, colour or place without a reason",
     "light": "light or shadow that is wrong for the place or changes without a reason, a face too dark to read, burnt-out white",
-    "caption": "a caption that cannot be read, is cut off, hides a face or hides the one thing the line is about while it happens, or shows other words than the line",
+    "caption": "a caption that cannot be read, is cut off, hides a face or hides the one thing the line is about while it happens (one of several labels or things of the same kind is fine), or shows other words than the line",
     "sound": "a sound with no cause in the picture at that time, or a visible hit, step or fall whose sound comes clearly at another time",
     "story": "the picture contradicts the spoken line, the thing the line is about never happens or is never seen, or a thing, dress, hand or place differs from the shot before without a reason",
     "unfinished": "a bare, blocky or placeholder thing, a missing texture, an empty hole in the set, a visible edge of the world",
 }
 STYLE = """What is NORMAL here and no fault: drawn dolls with big heads, dark outlines, thin black line arms and legs, small simple hands, no nose; motion blur while something moves fast; a hard cut from one
 picture to the next; captions that change word by word at one fixed height; now and then a look into the camera; a blink or a quick change of the face; somebody or something
-in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a person leaving or entering at the edge while another one carries the line."""
+in front hiding part of who stands behind (two heads that overlap are one before the other, not see-through); arms that lie as lines over the body; a tag, print or
+mark that the story put on somebody; a mouth that moves a little while the narrator speaks; a person leaving or entering at the edge while another one carries the line."""
 ROUGH = " This is the ROUGH: small picture, simple light, no motion blur. Do not name coarse pixels, missing blur or unpolished light; name everything else."
 ASK = """You are the last strict judge of a short animated film before it is shown. The owner wants NO fault in it. You read only {span} of the {stage} now; others read the rest. This part is read once: what you do not
 name now stays in the film, so name every fault, small and short ones too, also one that is there for a single frame.{rough}
@@ -461,7 +462,7 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
             f["second_look"] = str(v.get("says", "none")).lower()
             f["seen"] = str(v.get("what", ""))
             f["noticed"] = str(v.get("noticed", "")).lower()
-            f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) else "open"
+            f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) or f["kind"] == "sound" else "open"      # nobody hears a picture: a sound named by eye is a hint
     groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
     with cf.ThreadPoolExecutor(LANES) as ex:
         list(ex.map(one, groups))
