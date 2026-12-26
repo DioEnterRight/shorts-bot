@@ -217,11 +217,12 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
     (home / "feel_test.py").write_text(
         "import studio, types\nstudio.desk()\nep = studio.ep_of('ride')\nstudio.time.sleep = lambda s: None\n"
         "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a'}, {'id': 'l2', 'text': 'b', 'feel': 'fool'}, {'id': 'l3', 'text': 'c', 'feel': 'turn'}, {'id': 'l4', 'text': 'd'}]})\n"
-        "V = types.SimpleNamespace(speak_edge=lambda t, s, l: [(t[0], s['rate'], s['pitch'])], speak_kokoro=lambda t, s, l: [(x, s['speed']) for x in t])\n"
-        "f = studio.with_feeling(ep, V)\nprint(f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%'}, 'en'))\nprint(f['kokoro'](['a', 'b', 'c', 'd'], {'speed': 1.0}, 'en'))\n"
+        "import numpy as np\nasked = []\ndef say(t, s, l):\n    asked.append((t[0], s['rate'], s.get('pitch')))\n    if t[0] == 'c' and len(asked) == 3:\n        raise RuntimeError('the service stops')\n    return [(np.ones(4), [(0.0, 0.5, t[0])])]\n"
+        "V = types.SimpleNamespace(speak_edge=say, speak_kokoro=lambda t, s, l: [(x, s['speed']) for x in t])\n"
+        "f = studio.with_feeling(ep, V)\ntry:\n    f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nexcept RuntimeError:\n    pass\ngot = f['edge'](['a', 'b', 'c', 'd'], {'rate': '+18%', 'voice': 'v'}, 'en')\nprint(asked, [m for _, m in got])\nprint(f['kokoro'](['a', 'b', 'c', 'd'], {'speed': 1.0}, 'en'))\n"
         "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.with_feeling(ep, V)\n", encoding="utf-8")
     felt = go("feel_test.py", ok=1)
-    assert "[('a', '+18%', '+0Hz'), ('b', '+27%', '+18Hz'), ('c', '+4%', '-10Hz'), ('d', '+18%', '+0Hz')]" in felt and "[('a', 1.0), ('b', 1.09), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
+    assert "[('a', '+18%', None), ('b', '+27%', '+18Hz'), ('c', '+4%', '-10Hz'), ('c', '+4%', '-10Hz'), ('d', '+18%', None)]" in felt and "[(0.0, 0.5, 'd')]]" in felt and "[('a', 1.0), ('b', 1.09), ('c', 0.86), ('d', 1.0)]" in felt and "no such feeling: purple" in felt
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out

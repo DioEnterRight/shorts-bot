@@ -719,10 +719,19 @@ def with_feeling(ep: Path, V) -> dict:
         stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(FEEL)}")
 
     def edge(lines, s, lang, ear=None):
-        out, base = [], int(re.match(r"([+-]?\d+)%", s.get("rate", "+0%"))[1])
-        for t, f in zip(lines, feels, strict=True):
-            time.sleep(1.2 if out else 0)
-            out += V.speak_edge([t], dict(s, rate=f"{base + FEEL[f][1]:+d}%", pitch=f"{FEEL[f][0]:+d}Hz"), lang)
+        import numpy as np
+
+        out, base, keep = [], int(re.match(r"([+-]?\d+)%", s.get("rate", "+0%"))[1]), work(ep) / "voice_lines"
+        keep.mkdir(parents=True, exist_ok=True)
+        for t, f in zip(lines, feels, strict=True):      # a spoken line is kept: when the service stops in the middle, the same command goes on from there
+            how = dict(s, rate=f"{base + FEEL[f][1]:+d}%", **({"pitch": f"{FEEL[f][0]:+d}Hz"} if FEEL[f][0] else {}))
+            p = keep / (hashlib.sha256(json.dumps([t, how["voice"], how["rate"], how.get("pitch")]).encode()).hexdigest()[:16] + ".npz")
+            if not p.exists():
+                time.sleep(1.2 if out else 0)
+                x, marks = V.speak_edge([t], how, lang)[0]
+                np.savez(p, x=x, marks=json.dumps(marks))
+            with np.load(p) as z:
+                out.append((z["x"], [tuple(m) for m in json.loads(str(z["marks"]))]))
         return out
 
     def kokoro(lines, s, lang, ear=None):
@@ -768,7 +777,7 @@ def c_voice(a) -> int:
         try:
             V.make(ep, eng, engines=with_feeling(ep, V), st=st)
         except Exception as e:  # noqa: BLE001 - a buyer needs the way out, not our error list
-            stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, or take an offline voice: python setup.py --offline-voice, then "
+            stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, the lines spoken so far are kept, or take an offline voice: python setup.py --offline-voice, then "
                                                                     f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))
     else:
         stop("no such voice: python studio.py voices")
