@@ -11053,6 +11053,29 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "case walls",
+     "back board",
+     "octagon board",
+     "octagon moulding",
+     "drop front",
+     "pendulum door",
+     "dial",
+     "bezel"
+    ],
+    "works": [
+     "centre wheel",
+     "third wheel",
+     "escape wheel",
+     "anchor",
+     "mainsprings",
+     "winding square 1",
+     "winding square 2",
+     "gong",
+     "pendulum"
+    ]
    }
   },
   {
@@ -11182,6 +11205,30 @@
      0.3,
      0.35
     ]
+   },
+   "inside": {
+    "shell": [
+     "drum wall",
+     "back board",
+     "rear hatch",
+     "dial",
+     "front bezel"
+    ],
+    "works": [
+     "great wheel",
+     "return spring",
+     "motor",
+     "motor pinion",
+     "motor windings",
+     "brake disc",
+     "brake lever",
+     "magnets",
+     "bell",
+     "bell hammer",
+     "lot wheel 1",
+     "lot wheel 2",
+     "lot wheel 3"
+    ]
    }
   },
   {
@@ -11244,6 +11291,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11307,6 +11376,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11810,6 +11901,18 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "slates",
+     "roof boards",
+     "roof ridge",
+     "ceiling",
+     "wall R"
+    ],
+    "works": [
+     "coffin"
+    ]
    }
   },
   {

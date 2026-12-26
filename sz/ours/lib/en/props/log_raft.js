@@ -15,7 +15,7 @@ const bark = tone => painted(1024, 1024, (c, w, h, R) => { c.fillStyle = tone ? 
 const rings = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#b99467'; c.fillRect(0, 0, w, h); const cx = w * .47, cy = h * .53; for (let i = 1; i < 26; i++) { c.strokeStyle = `rgba(112,76,44,${.30 + R() * .45})`; c.lineWidth = 2 + R() * 5; c.beginPath(); c.ellipse(cx, cy, i * 10 * (1 + .06 * R()), i * 9.4 * (1 + .06 * R()), R() * .2, 0, 7); c.stroke(); }
   for (let i = 0; i < 7; i++) { const a = R() * 6.3; c.strokeStyle = 'rgba(52,32,18,.8)'; c.lineWidth = 2 + R() * 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * (50 + R() * 180), cy + Math.sin(a) * (50 + R() * 180)); c.stroke(); }
   for (let y = -w; y < h; y += 11) { c.strokeStyle = 'rgba(230,206,166,.13)'; c.lineWidth = 2; c.beginPath(); c.moveTo(0, y); c.lineTo(w, y + w * .25); c.stroke(); } used(c, w, h, R, { stains: 16, stain: '90,66,40', a: .2, scratches: 50 }); }, { seed: 6 });
-const hemp = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#8a7048'; c.fillRect(0, 0, w, h); for (let k = -8; k < 16; k++) { c.strokeStyle = 'rgba(52,38,22,.8)'; c.lineWidth = 8; c.beginPath(); c.moveTo(k * 32, 0); c.lineTo(k * 32 + 256, 256); c.stroke(); c.strokeStyle = 'rgba(194,168,120,.55)'; c.lineWidth = 5; c.beginPath(); c.moveTo(k * 32 + 13, 0); c.lineTo(k * 32 + 269, 256); c.stroke(); }
+const hemp = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#6f5b39'; c.fillRect(0, 0, w, h); for (let k = -8; k < 16; k++) { c.strokeStyle = 'rgba(52,38,22,.8)'; c.lineWidth = 8; c.beginPath(); c.moveTo(k * 32, 0); c.lineTo(k * 32 + 256, 256); c.stroke(); c.strokeStyle = 'rgba(168,144,102,.55)'; c.lineWidth = 5; c.beginPath(); c.moveTo(k * 32 + 13, 0); c.lineTo(k * 32 + 269, 256); c.stroke(); }
   for (let i = 0; i < 2000; i++) { c.fillStyle = `rgba(${R() < .5 ? '40,28,14' : '214,190,142'},${.2 + R() * .45})`; c.fillRect(R() * w, R() * h, 2, 2 + R() * 7); } }, { repeat: [28, 14], seed: 9 });
 
 export async function build(ctx, { parent = null, scale = 1, pole = true } = {}) {
@@ -34,6 +34,6 @@ export async function build(ctx, { parent = null, scale = 1, pole = true } = {})
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = { 'loose log': 0 };
-  return stage(ctx, K, { kind: 'yard', views: [{ pos: [-3.9, 3.3, 5.0], look: [0, .08, 0], fov: 40, set: { open: shut } }, { pos: [-2.2, 1.0, 1.9], look: [-.85, .14, .35], fov: 38, set: { open: shut } },
-    { pos: [4.6, 2.8, 4.4], look: [.3, .08, .1], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [4.6, 1.3, -1.6], look: [.3, .12, -.05], fov: 34, set: { open: shut } }] });
+  return stage(ctx, K, { kind: 'yard', views: [{ pos: [-4.6, 3.9, 6.0], look: [0, .08, 0], fov: 40, set: { open: shut } }, { pos: [-2.2, 1.0, 1.9], look: [-.85, .14, .35], fov: 38, set: { open: shut } },
+    { pos: [-1.6, 4.3, 7.8], look: [.45, .08, .2], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [-5.4, 2.0, -3.4], look: [0, .12, 0], fov: 36, set: { open: shut } }] });
 }

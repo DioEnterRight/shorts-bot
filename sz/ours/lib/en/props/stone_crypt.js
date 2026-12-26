@@ -41,10 +41,10 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = { 'vault door': 0 };
   // the fifth picture: roof and one side wall turned to glass, the coffins stay (lib/see_inside.js, the entry's "inside")
-  const THREE_ = await import('three'), { seeInside } = await import('../lib/see_inside.js'), X = seeInside(THREE_, K, { shell: ['slates', 'roof boards', 'roof ridge', 'ceiling', 'wall R'] });
+  const THREE_ = await import('three'), { seeInside } = await import('../lib/see_inside.js'); let X = null;      // made only for that picture: its edge meshes are not the model's
   const F = await stage(ctx, K, { kind: 'yard', views: [{ pos: [-11.5, 4.2, 13.5], look: [0, 2.4, .3], fov: 44, set: { open: shut } }, { pos: [-2.6, 2.3, 9.0], look: [-.1, 1.7, 2.9], fov: 40, set: { open: { 'vault door': 1 } } },
     { pos: [-15.5, 3.6, .9], look: [0, 2.5, .3], fov: 44, set: { open: shut } }, { pos: [.55, 2.05, 2.15], look: [-.55, 1.25, -1.2], fov: 66, inside: true, set: { open: shut } },
-    { pos: [13.5, 6.0, 8.5], look: [0, 2.0, 0], fov: 40, set: { open: shut } }] });
+    { pos: [16.5, 7.4, 10.4], look: [0, 2.1, .1], fov: 42, set: { open: shut } }] });
   const up = F.update.bind(F);
-  return { ...F, update(t) { up(t); X.set({ xray: Math.floor(t + 1e-6) === 4 ? 1 : 0 }); } };
+  return { ...F, update(t) { up(t); const on = Math.floor(t + 1e-6) === 4; if (on && !X) X = seeInside(THREE_, K, { shell: ['slates', 'roof boards', 'roof ridge', 'ceiling', 'wall R'] }); if (X) X.set({ xray: on ? 1 : 0 }); } };
 }
