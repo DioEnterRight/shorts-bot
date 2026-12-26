@@ -223,7 +223,7 @@ def markdown(lib: dict) -> str:
         out += ["", f"## {title}", "", "| option | what it is | taken from | moods | worked run |", "|---|---|---|---|---|"]
         for o, v in lib[ax].items():
             w = {k: x for k, x in v["worked"]["look"].items() if x != BASE[k]}
-            out.append(f"| `{o}` | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
+            out.append(f"| `{o}`{' (off: ' + v['off'] + ')' if v.get('off') else ''} | {v['what']} | {v['from']} | {', '.join(v['moods'])} | {', '.join(f'{k}={x}' for k, x in w.items()) or 'the base look'} |")
     out += ["", "A staging needs these words in the script: " + "; ".join(f"`{o}` " + (" and ".join("one of " + "/".join(n.split()) for n in v["needs"]) or "nothing") for o, v in lib["staging"].items()) + "."]
     out += ["", "Base look of the worked runs: " + ", ".join(f"{k}={x}" for k, x in BASE.items()) + ". Re-run one: `python sz/ours/tools/look_film.py run look-demo <what is in the last column>`.", "",
             "## Adding an option", "", "Add it to `look_library.json` with numbers (`p`), its source (`from`) and moods, name it in the categories, then `look_film.py prove <axis>:<option>` and `look_film.py record`.",

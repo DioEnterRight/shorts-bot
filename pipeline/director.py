@@ -743,6 +743,19 @@ def _json(text: str | None) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
+def _reply(text: str | None) -> dict | None:
+    """The judge's JSON. Its yes/no answers count wherever it wrote them: beside "answers" instead of inside, or as "W1"
+    (26 Dec: all eight answers of a rough lay one level too high, twice, and were read as "no answer"). An answer that lies inside is never replaced."""
+    v = _json(text)
+    if v is None:
+        return None
+    ans = {str(k).lower(): a for k, a in v["answers"].items()} if isinstance(v.get("answers"), dict) else {}
+    out = [k for k in v if re.fullmatch(r"[wW]\d+", str(k))]
+    for k in out:
+        ans.setdefault(k.lower(), v[k])
+    return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
+
+
 JUDGE_RULE = "2026-12-26"   # what the judge is asked and which findings block (23 Dec: a finding names a fault); a verdict given under another rule is never merged with a new one
 
 
@@ -770,7 +783,7 @@ def complete(v: dict, packet: dict, ask) -> dict:
     if not miss:
         return v
     try:
-        w = ask(f"\n\nYOUR LAST ANSWER LEFT OUT {', '.join(m.upper() for m in miss)}. Give the whole answer again, with every W question answered yes, no or unsure.")
+        w = ask(f"\n\nYOUR LAST ANSWER LEFT OUT {', '.join(m.upper() for m in miss)}. Give the whole answer again, with every W question answered yes, no or unsure, INSIDE \"answers\" as \"w1\", \"w2\" ...")
     except Exception:  # noqa: BLE001 - no second answer: the first stays as it is, incomplete
         return v
     if not w or w.get("film_sha") not in (None, packet.get("film_sha")) or (packet.get("sight") and str(w.get("sight", "")).strip() != str(packet["sight"])):
@@ -828,7 +841,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         if call is None:
             continue
         try:
-            v = _json(call(judge_prompt(shown, strict, blind), files))
+            v = _reply(call(judge_prompt(shown, strict, blind), files))
         except Exception as e:  # noqa: BLE001 - any failure of a judge hands over to the next one
             v, err = None, str(e)[:200]
         else:
@@ -840,7 +853,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
         elif v and strict and packet.get("step") in PICTURE_STEPS and not packet.get("sight"):
             v, err = None, "no sight check on a picture step: the free judge may not judge it blind"
         if v and not strict and packet.get("work") == "free":
-            v = complete(v, packet, lambda more: _json(call(judge_prompt(shown, strict, blind) + more, files)))
+            v = complete(v, packet, lambda more: _reply(call(judge_prompt(shown, strict, blind) + more, files)))
         if v:
             v["_questions"] = questions_of(packet)
             if strict:

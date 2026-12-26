@@ -259,3 +259,11 @@ def test_left_out_w_questions_are_asked_once_more_and_nothing_gets_milder(tmp_pa
     assert run({}, {"answers": {**full, "w2": "no"}})[0] == "fix"
     assert run({}, {"answers": full, "verdict": "reject"})[0] == "reject"                       # the stricter verdict stands
     assert run({}, {"answers": full, "fixes": [{"what": "a hand floats", "where": "", "fix": ""}]})[0] == "fix"
+
+
+def test_a_yes_or_no_counts_wherever_the_judge_wrote_it():
+    """26 Dec, world-cup: eight "yes" one level too high were read as no answer. A "no" there counts just the same, and nothing inside is replaced."""
+    r = director._reply('{"verdict": "pass", "answers": {"1": "fine", "W2": "no"}, "w1": "yes: seen", "W2": "yes", "w3": "no: cut off"}')
+    assert r["answers"] == {"1": "fine", "w1": "yes: seen", "w2": "no", "w3": "no: cut off"} and set(r) == {"verdict", "answers"}
+    assert director._reply('{"verdict": "pass", "w1": "no"}')["answers"] == {"w1": "no"}
+    assert director._reply("no json") is None and director._reply('{"verdict": "pass"}') == {"verdict": "pass"}

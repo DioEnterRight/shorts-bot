@@ -314,7 +314,7 @@ def plan_staging(script: dict | None, seed: int | str, last: list[dict] | None =
     opts, text, want = (lib or library())["staging"], _text(script), moods(script)
     rnd = random.Random(f"{seed}|staging")
     last = [ids(f.get("look")).get("staging") for f in (history() if last is None else last)][-WINDOW:]
-    ok = [o for o, v in opts.items() if all(_words(text, w) for w in v["needs"])]
+    ok = [o for o, v in opts.items() if not v.get("off") and all(_words(text, w) for w in v["needs"])]      # off = a reason: built, not yet passed by the judge
     fresh = [o for o in ok if o not in last[-STAGING_RESTS:]]
     ago = lambda o: next((i for i, x in enumerate(reversed(last)) if x == o), WINDOW)
     score = {o: 3 * min(3, _words(text, opts[o]["words"])) + sum(4 - i for i, m in enumerate(want) if m in opts[o]["moods"]) + (2 if opts[o]["needs"] else 0) - max(0, 5 - ago(o)) + rnd.random() for o in ok}

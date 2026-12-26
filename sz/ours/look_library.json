@@ -1377,6 +1377,7 @@
    "at": []
   },
   "climb": {
+   "off": "look passed, rough not (syrup, 26 Dec 2026)",
    "what": "one person climbs a ladder up a wall of barrels; the top one is empty and rocks",
    "from": "the count of the maple syrup reserve, July 2012 (Borrell)",
    "moods": [
@@ -1398,6 +1399,7 @@
    ]
   },
   "alone": {
+   "off": "look passed, rough not (microwave, 26 Dec 2026)",
    "what": "one person at a running machine; a hand goes into the pocket and comes out with a melted sweet",
    "from": "the candy bar beside the radar set (Spencer, as his grandson tells it)",
    "moods": [
@@ -1440,6 +1442,7 @@
    ]
   },
   "chain": {
+   "off": "look passed, rough not (tea-bag, 26 Dec 2026)",
    "what": "three people in a row, each nearer to the lens; one small thing on a string goes from hand to hand and into a pot",
    "from": "the merchant's sample, the buyer's pot (the tea bag legend)",
    "moods": [
@@ -1462,6 +1465,7 @@
    ]
   },
   "finds_first": {
+   "off": "look passed, rough not (world-cup, 26 Dec 2026)",
    "what": "an animal finds the thing on the ground first; its owner comes after",
    "from": "Pickles the dog and the World Cup, March 1966",
    "moods": [
