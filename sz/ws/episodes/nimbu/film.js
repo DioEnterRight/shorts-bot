@@ -64,7 +64,7 @@ export async function build(ctx) {
   const goK0 = mover(G('kid'), [[1.5, 0, 3.15], [.3, 0, 1.9], [-1.98, 0, .62]], K.kidRun, K.kick - .22, yawTo([1.5, 0, 3.15], [6, 0, -1]), yawTo([-1.98, 0, .62], KICK)), goK = mover(G('kid'), [[-1.98, 0, .62], [-6, 0, 1.0], [-11.5, 0, 1.5], SPOT.kid], K.kick + .55, K.up + .15, yawTo([-1.98, 0, .62], KICK), yawTo(SPOT.kid, STOOL));
   const goC = mover(G('hawaldar'), [COP.slice(), [-12.5, 0, .9], SPOT.hawaldar], way.boots + 1.0, K.up + .25, PI, yawTo(SPOT.hawaldar, STOOL));
   const home = Object.fromEntries(Object.keys(SPOT).map((n, i) => [n, mover(G(n), back(n, [0, .3, .2, .9][i]), TLE(11) + .05 + i * .06, K.cut + .8, yawTo(SPOT[n], [0, 0, 0]), 0, { walk: true })]));
-  const inn = Object.fromEntries([['chacha', 0], ['hawaldar', .42], ['chaiwala', .86], ['kid', 1.25]].map(([n, d]) => { const a = AT[n], t0 = K.cut + .40 + d, len = 3.2; return [n, mover(G(n), [[11.7, .16, -4.9 + d * .25], [11.7, .16, -5.95], [lerp(11.7, a[0], .55), LOT, -6.55], a], t0, Math.min(t0 + 2.1, TL_(14) + .55 + d * .75), -PI / 2, -PI / 2 + (n === 'hawaldar' ? .12 : 0), { walk: n !== 'kid' })]; }));
+  const inn = Object.fromEntries([['kid', 0], ['chacha', .40], ['hawaldar', .80], ['chaiwala', 1.25]].map(([n, d]) => { const a = AT[n], t0 = K.cut + .40 + d, len = 3.2; return [n, mover(G(n), [[11.7, .16, -4.9 + d * .25], [11.7, .16, -5.95], [lerp(11.7, a[0], .55), LOT, -6.55], a], t0, Math.min(t0 + 2.1, TL_(14) + .55 + d * .75), -PI / 2, -PI / 2 + (n === 'hawaldar' ? .12 : 0), { walk: n !== 'kid' })]; }));
   const DOTP = (k) => V(10.86, 1.24, -8.02), PASS = V(11.02, 1.14, -7.62);                                                                 // where didi takes it, where the uncle passes it on
 
   const pose = {
