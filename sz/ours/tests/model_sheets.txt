@@ -1,0 +1,1 @@
+door border_barrier rough
