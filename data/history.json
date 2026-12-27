@@ -6458,7 +6458,8 @@
       "ig_state": "posted",
       "yt_video_id": "sUFYHfRHQtw",
       "yt_state": "posted",
-      "published_at": "2026-12-13T19:24+05:30"
+      "published_at": "2026-12-13T19:24+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-172651-en-why-banks-closed-at-3pm",
@@ -11002,12 +11003,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261227-145510-en-paying-for-gym-memberships-w",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-27T17:17+05:30",
       "slot": "2026-12-27 19:12",
       "ig_media_id": "17983183497160779",
       "ig_link": "https://www.instagram.com/reel/DhdEAcAoUj_/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "8t27GtQ33VE",
+      "yt_state": "posted",
+      "published_at": "2026-12-27T19:25+05:30"
     },
     {
       "id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
