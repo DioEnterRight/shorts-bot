@@ -6355,7 +6355,8 @@
       "ig_state": "posted",
       "yt_video_id": "KzyV6L9MRJ8",
       "yt_state": "posted",
-      "published_at": "2026-12-13T09:49+05:30"
+      "published_at": "2026-12-13T09:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-075529-en-the-great-brink-s-robbery-an",
@@ -10892,12 +10893,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261227-045727-en-the-bank-that-stopped-paying",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-27T07:47+05:30",
       "slot": "2026-12-27 09:36",
       "ig_media_id": "18117037592352232",
       "ig_link": "https://www.instagram.com/reel/DhcCJ7DyLEh/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "a82A87jIY_Y",
+      "yt_state": "posted",
+      "published_at": "2026-12-27T09:49+05:30"
     }
   ],
   "version": 2,
