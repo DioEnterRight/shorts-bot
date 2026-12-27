@@ -1,0 +1,1 @@
+speed date +"start %s.%N"; bash sz/ours/tests/look_draw/drone_stills.sh 3.3,9.9,17.2,27,37.2,42 .5 '&nocap=1'; date +"end %s.%N"; stat -c '%.Y %n' sz/ws/qc/hostel-drone/st/*.jpg; nproc
