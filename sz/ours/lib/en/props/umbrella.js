@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import * as MESH from './umbrella_mesh.js';
 import { kit, own, painted, thing, clamp, RAD } from '../lib/thing.js';
 
-const Y0 = .022, NOTCH = Y0 + .835, L = .60, R0 = .0135, PIN = .0118, A = .235, B = .27, N = 60, NA = 48, NT = 16, TOP = .012, END = .588, DF = Math.PI / 4;
+const Y0 = .022, NOTCH = Y0 + .835, L = .60, R0 = .0135, PIN = .0118, A = .235, B = .27, N = 60, NA = 48, NT = 16, TOP = .012, END = .599, DF = Math.PI / 4;
 const PSI = a => (81 - 41 * a / L) * RAD, ss = v => { v = clamp(v); return v * v * (3 - 2 * v); }, mix = (a, b, t) => a + (b - a) * t;
 // a rib at opening u: points every centimetre in its own half plane, r from the shaft, h below the notch, and the slope there (from the hanging shaft)
 function curve(u) { const P = [{ r: R0, h: 0, p: mix(.35 * RAD, PSI(0), u) }]; for (let i = 1; i <= N; i++) { const a = (i - .5) * L / N, p = mix(.35 * RAD, PSI(a), u), q = P[i - 1]; P.push({ r: q.r + Math.sin(p) * L / N, h: q.h + Math.cos(p) * L / N, p: mix(.35 * RAD, PSI(i * L / N), u) }); } return P; }
@@ -84,21 +84,22 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const P3 = (e, r, y) => new THREE.Vector3(e.x * r, y, e.z * r);
     for (let k = 0; k < 8; k++) { const e = dir(k), side = new THREE.Vector3(-e.z, 0, e.x), pts = []; for (let i = 0; i <= 40; i++) { const q = at(C, L * i / 40); pts.push(P3(e, q.r, NOTCH - q.h)); } R[k].lay(pts, side);
       const j = at(C, A); T[k].lay([P3(e, PIN, NOTCH - d), P3(e, j.r - .0026 * Math.cos(j.p), NOTCH - j.h - .0026 * Math.sin(j.p))], side);
-      const q = at(C, L), t = P3(e, Math.sin(q.p), -Math.cos(q.p)), from = pts[40]; tips[k].lay([...Array(6).keys()].map(i => from.clone().addScaledVector(t, -.006 + .024 * i / 5)), side); }
+      const q = at(C, L), t = P3(e, Math.sin(q.p), -Math.cos(q.p)), from = pts[40]; tips[k].lay([...Array(6).keys()].map(i => from.clone().addScaledVector(t, -.012 + .013 * i / 5)), side); }
     // the cloth: across one gore from rib k to the next. Shut it is wound round the bundle, half open it hangs out in folds, open it is stretched with a little sag
     const top = [];
     for (let k = 0; k < 8; k++) { const f = DF / 2 + k * DF, mid = new THREE.Vector3(Math.cos(f + DF / 2), 0, Math.sin(f + DF / 2)), e0 = dir(k), e1 = dir(k + 1);
       G[k].lay((i, j) => { const t = i / NT, a = mix(TOP, END, j / NA), q = at(C, a), n = .0029, r = q.r + n * Math.cos(q.p), y = NOTCH - q.h + n * Math.sin(q.p);
         const pa = P3(e0, r, y), pb = P3(e1, r, y), p = pa.clone().lerp(pb, t);
         // wound: out in a flat spiral and back just under itself
-        const belly = Math.pow(Math.sin(Math.PI * clamp(Math.pow(a / L, .85))), .8), full = r + (Math.max(r, .0310) - r) * belly + (.0016 * Math.sin(a * 41 + k * 2.1) + .0009 * Math.sin(a * 97 + k * 4.3)) * belly, twist = 1.7 * a / L + .10 * Math.sin(a * 23 + k);
+        const belly = Math.pow(Math.sin(Math.PI * clamp(Math.pow(a / L, .85))), .8), full = r + (Math.max(r, .0310) - r) * belly + (.0016 * Math.sin(a * 41 + k * 2.1) + .0009 * Math.sin(a * 97 + k * 4.3)) * belly, twist = (1.7 * a / L + .10 * Math.sin(a * 23 + k)) * (1 - ss(u / .06));   // gone as soon as the ribs stir: the cloth is sewn to them
         const spir = s => r + (full - r) * Math.pow(s, .8); let fa, rho;
         if (t <= .75) { const s = t / .75; fa = f + s * 1.6 * DF; rho = spir(s) + .0022 * belly * Math.sin(3 * Math.PI * s) * Math.sin(Math.PI * s); } else { const s = (t - .75) / .25; fa = f + (1.6 - .6 * s) * DF; rho = r + (Math.max(r, spir((1.6 - .6 * s) / 1.6) - .0016) - r) * (1 - s * s * s); }
         const wound = new THREE.Vector3(Math.cos(fa + twist) * rho, y, Math.sin(fa + twist) * rho);
         const W = 2 * at(OPEN, a).r * Math.sin(DF / 2), c = pa.distanceTo(pb), h = Math.min(.075, .55 * Math.sqrt(Math.max(0, (W / 2) ** 2 - (c / 2) ** 2))), bow = Math.sin(Math.PI * t);
         // whatever the chord gives up hangs out between the ribs; open there is nothing spare and only a little sag is left
         const hung = p.clone().addScaledVector(mid, h * bow + .26 * h * Math.sin(3 * Math.PI * t) * bow - .011 * bow * (a / L) * Math.cos(q.p)); hung.y -= .011 * bow * (a / L) * Math.sin(q.p);
-        const out = wound.lerp(hung, shutW); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
+        // wound to hung round the shaft, not straight through it: a straight blend cuts inside the ribs and lets them poke out
+        const wa = fa + twist; let da = Math.atan2(hung.z, hung.x) - wa; da = Math.atan2(Math.sin(da), Math.cos(da)); const rr = Math.max(mix(rho, Math.hypot(hung.x, hung.z), shutW), bow < .05 ? r : 0), aa = wa + da * Math.max(shutW, t <= .001 || t >= .999 ? ss(u / .06) : 0); const out = new THREE.Vector3(Math.cos(aa) * rr, mix(wound.y, hung.y, shutW), Math.sin(aa) * rr); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
     let rc = 0, yc = 0; for (let i = 0; i < top.length; i += 2) { rc += top[i]; yc += top[i + 1]; } rc /= top.length / 2; yc /= top.length / 2;
     crown.lay((i, j) => { const f = -2 * Math.PI * i / 64, s = j / 4, r = mix(.0068, rc + .0007, s), sc = .0006 * Math.sin(Math.PI * 8 * i / 64) * s; return new THREE.Vector3(Math.cos(f) * r, mix(NOTCH + .0125, yc - .0022, Math.pow(s, 1.5)) + sc, Math.sin(f) * r); });
     // the tie band: round the furled cloth and fastened on its stud; let go it hangs from the first rib inside
@@ -109,6 +110,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const end = run(.965), mid = run(.93), out = new THREE.Vector3(end.p.x, 0, end.p.z).normalize(); stud.position.copy(end.p).addScaledVector(out, .0022 * (1 - w)); stud.quaternion.identity();
   }
   if (!stand) { const gone = []; K.inner.traverse(m => { if (m.isMesh && /^(stand|screw)/.test(m.name)) gone.push(m); }); gone.forEach(m => m.removeFromParent()); K.inner.position.y = -(Y0 + .14) * scale; for (const g of K.grips) g.at.y -= Y0 + .14; }
+  K.node.runner.userData.szFixed = stud.userData.szFixed = true;   // on the shaft and on the tie strap: they move only as it opens
   K.node.canopy = canopy; K.paint = c => { cloth.map = cloth.emissiveMap = dye(c); cloth.needsUpdate = true; };
   K.set({}); K.group.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(K.group, true).getSize(new THREE.Vector3()); K.dims = { W: +s.x.toFixed(4), H: +s.y.toFixed(4), D: +s.z.toFixed(4) };
   return K;
@@ -117,5 +119,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = { runner: 0 }, up = { runner: 1 };
   return stage(ctx, K, { kind: 'floor', views: [
     { pos: [.55, .85, 1.75], look: [-.02, .46, 0], fov: 33, set: { open: shut } }, { pos: [1.45, 1.35, 1.75], look: [0, .50, 0], fov: 38, set: { open: up } }, { pos: [.95, .24, .85], look: [0, .60, 0], fov: 44, set: { open: up } },
-    { pos: [.22, .22, .50], look: [-.04, .12, 0], fov: 34, set: { open: shut } }, { pos: [.95, .55, 1.35], look: [0, .55, 0], fov: 40, set: { open: { runner: .5 } } }] });
+    { pos: [.22, .22, .50], look: [-.04, .12, 0], fov: 34, set: { open: shut } }, { pos: [.95, .55, 1.35], look: [0, .55, 0], fov: 40, set: { open: { runner: .5 } } }, { pos: [0, .50, 1.55], look: [0, .50, 0], fov: 36, set: { open: { runner: .12 } } }, { pos: [.20, .15, 1.20], look: [0, .50, 0], fov: 42, set: { open: { runner: .3 } } }] });
 }

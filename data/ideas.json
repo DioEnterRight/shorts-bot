@@ -5709,6 +5709,42 @@
       "video_id": "20261227-211717-en-bank-of-amsterdam-agio",
       "status": "produced",
       "created": "2026-12-28T00:07+05:30"
+    },
+    {
+      "canonical_en": "Why did the world spend roughly $100 billion or more fixing Y2K, and why can nobody say whether it was needed?",
+      "question": "If Y2K never crashed anything, was it a hoax or a success?",
+      "hook": "The world spent billions on a disaster that never happened.",
+      "angle": "The prevention paradox, told through one office worker retyping dates. Estimates vary (US Commerce put US spending at about $100 billion), so the video would show a range and not claim an exact total.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-000840-en-y2k-prevention-paradox",
+      "status": "produced",
+      "created": "2026-12-28T01:02+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
+      "question": "खाली अचार के जार का क्या होता है?",
+      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "status": "produced",
+      "created": "2026-12-28T03:51+05:30"
     }
   ],
   "backlog": [
@@ -6598,78 +6634,6 @@
       "added": "2026-12-18T09:05+05:30"
     },
     {
-      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
-      "title": "Jaar Wala 🫙",
-      "question": "खाली अचार के जार का क्या होता है?",
-      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
-      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
-      "why_care": "Everyone has a jar drawer at home.",
-      "payoff": "3,000 जार, और कमाई ₹20,000।",
-      "visual_moments": [
-        "Mess kitchen with a jar mountain",
-        "Washing in soda water tubs",
-        "Candle maker buying a crate"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Kachre Se Kamayi",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 3000,
-            "unit": "jar",
-            "unit_price": 14,
-            "amount": 42000,
-            "seller": "hero",
-            "buyer": "candle makers and home pickle sellers"
-          },
-          {
-            "kind": "cost",
-            "amount": 12000,
-            "why": "3,000 jars at ₹4"
-          },
-          {
-            "kind": "cost",
-            "amount": 7000,
-            "why": "washing soda and helper"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "transport"
-          }
-        ],
-        "net": 20000,
-        "context": [
-          {
-            "amount": 4,
-            "why": "price paid per jar"
-          }
-        ]
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 5
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
-    },
-    {
       "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
       "title": "Gunny Bori Wala 🌾",
       "question": "पुरानी बोरी से कोई ₹18,000 कैसे कमा सकता है?",
@@ -7075,43 +7039,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "Why did the world spend roughly $100 billion or more fixing Y2K, and why can nobody say whether it was needed?",
-      "title": "The Bug That Cost Billions Then Vanished",
-      "question": "If Y2K never crashed anything, was it a hoax or a success?",
-      "hook": "The world spent billions on a disaster that never happened.",
-      "angle": "The prevention paradox, told through one office worker retyping dates. Estimates vary (US Commerce put US spending at about $100 billion), so the video would show a range and not claim an exact total.",
-      "why_care": "It explains why success looks like nothing.",
-      "payoff": "When it works, nobody ever sees the fire.",
-      "visual_moments": [
-        "A clerk's ledger flips from 99 to 00 and the page goes blank",
-        "A giant number counting up above a bank",
-        "Midnight passes and a crowd stares at an unchanged clock"
-      ],
-      "fact_status": "disputed",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Things Look Pointless",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "myth_flip",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Computerworld, Commerce Dept (commerce.gov), govexec: $100B US, $308B global estimates; spending effectiveness disputed",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-28T00:07+05:30"
     },
     {
       "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
