@@ -1,2 +1,2 @@
-round border_barrier 2 0,1,2,3,4
+round border_barrier 3 0,1,2,3,4
 border_barrier_c props/border_barrier 0 .5 check

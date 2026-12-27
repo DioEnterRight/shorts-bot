@@ -31,7 +31,7 @@ export async function build(ctx, {parent=null, scale=1}={}) {
   const S = await kit(ctx);
   const mats = {
     paint: own(S.paint('#862824',{wear:.51,gloss:.45}), {roughness:.46,clearcoatRoughness:.33,age:{uAgK:[.95,.53,.62,1.4],uAgT:[.24,.28,.15,0]}}),
-    balance: own(S.paint('#a83024',{wear:.58,gloss:.48}), {roughness:.45,age:{uAgK:[.87,.56,.65,1.5],uAgT:[.21,.36,.18,0]}}),
+    balance: own(S.paint('#a83024',{wear:.58,gloss:.48}), {roughness:.45,age:{uAgK:[.39,.51,.57,1.5],uAgT:[.21,.36,.18,0]}}),
     shaft: own(S.nickel,{roughness:.49,metalness:.56,roughnessMap:null,normalMap:null}),
     weld: S.paint('#841e19', {wear:.42,gloss:.34}),
     stripe: own(S.enamel_white, {roughness:.39,clearcoat:.32,clearcoatRoughness:.31}, tape()),
@@ -75,11 +75,11 @@ export async function build(ctx, {parent=null, scale=1}={}) {
 
 export async function demo(ctx) {
   const {stage} = await import('../lib/stage.js'), K = await build(ctx,{parent:ctx.scene});
-  return stage(ctx,K,{kind:'yard',sun:[-.58,.7,.56],views:[
+  return stage(ctx,K,{kind:'yard',sun:[.32,.63,.82],views:[
     {pos:[-6.6,2.35,5.45],look:[-.48,.74,0],fov:46,set:{release:0,lift:0}},
     {pos:[-3.04,1.53,1.96],look:[-1.914,.715,0],fov:48,set:{release:1,lift:0}},
     {pos:[-4.9,2.5,6.38],look:[-.7,1.97,0],fov:47,set:{release:1,lift:.49}},
     {pos:[-4.76,2.42,6.91],look:[-1.70,2.55,0],fov:44,set:{release:0,lift:1}},
-    {pos:[2.81,1.26,.59],look:[2.285,.93,0],fov:33,set:{release:0,lift:0}}
+    {pos:[2.81,1.26,.59],look:[2.324,.94,0],fov:37,set:{release:0,lift:0}}
   ]});
 }
