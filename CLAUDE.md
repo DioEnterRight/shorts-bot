@@ -12,4 +12,5 @@ story formula, characters, sets, camera grammar, shot-plan format, checks, judge
 - Session state: `INSTRUCTIONS.md`, `STATE_NOW.md`, `LEDGER.md`, `HANDOFF.md`, `MEMORY.md` (+ `.claude/napkin.md`); read them first.
   State files are local only (owner rule): never commit or push them; old copies on main stay. The owner's toolkit
   skills/plugins in `.claude` are for people; the bot's Claude calls skip them (`pipeline/brain.py` BOT_ISOLATION).
+- Segment Zero episodes (`sz/`): every pack rule is a check in `sz/ours/tools/sz_rules.py` (read `sz/ours/CONTINUITY.md`, skill `.claude/skills/sz-rules`); nothing renders or ships past a failing stage.
 - On GitHub, kit renders run as a render farm (`pipeline/farm.py` + `render-chunks.yml`); local renders stay single-process.

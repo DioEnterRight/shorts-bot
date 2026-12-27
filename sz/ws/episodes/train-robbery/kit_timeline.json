@@ -1,0 +1,770 @@
+[
+ {
+  "start": 0.15,
+  "end": 4.508,
+  "words": [
+   {
+    "word": "In",
+    "start": 0.15,
+    "end": 0.518
+   },
+   {
+    "word": "1963,",
+    "start": 0.518,
+    "end": 1.455
+   },
+   {
+    "word": "a",
+    "start": 1.717,
+    "end": 1.757
+   },
+   {
+    "word": "gang",
+    "start": 1.764,
+    "end": 2.014
+   },
+   {
+    "word": "stopped",
+    "start": 2.026,
+    "end": 2.312
+   },
+   {
+    "word": "a",
+    "start": 2.324,
+    "end": 2.364
+   },
+   {
+    "word": "mail",
+    "start": 2.372,
+    "end": 2.657
+   },
+   {
+    "word": "train",
+    "start": 2.669,
+    "end": 3.014
+   },
+   {
+    "word": "with",
+    "start": 3.026,
+    "end": 3.145
+   },
+   {
+    "word": "a",
+    "start": 3.157,
+    "end": 3.205
+   },
+   {
+    "word": "glove",
+    "start": 3.217,
+    "end": 3.693
+   },
+   {
+    "word": "and",
+    "start": 3.86,
+    "end": 3.943
+   },
+   {
+    "word": "a",
+    "start": 3.955,
+    "end": 3.995
+   },
+   {
+    "word": "battery.",
+    "start": 4.003,
+    "end": 4.443
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 4.628,
+  "end": 7.627,
+  "words": [
+   {
+    "word": "The",
+    "start": 4.628,
+    "end": 4.685
+   },
+   {
+    "word": "glove",
+    "start": 4.697,
+    "end": 4.994
+   },
+   {
+    "word": "hid",
+    "start": 5.006,
+    "end": 5.102
+   },
+   {
+    "word": "the",
+    "start": 5.114,
+    "end": 5.173
+   },
+   {
+    "word": "green",
+    "start": 5.185,
+    "end": 5.483
+   },
+   {
+    "word": "signal.",
+    "start": 5.494,
+    "end": 5.923
+   },
+   {
+    "word": "The",
+    "start": 6.266,
+    "end": 6.433
+   },
+   {
+    "word": "battery",
+    "start": 6.444,
+    "end": 6.814
+   },
+   {
+    "word": "lit",
+    "start": 6.825,
+    "end": 6.992
+   },
+   {
+    "word": "the",
+    "start": 7.004,
+    "end": 7.087
+   },
+   {
+    "word": "red",
+    "start": 7.099,
+    "end": 7.302
+   },
+   {
+    "word": "one.",
+    "start": 7.314,
+    "end": 7.54
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 7.747,
+  "end": 9.747,
+  "words": [
+   {
+    "word": "At",
+    "start": 7.747,
+    "end": 7.826
+   },
+   {
+    "word": "three",
+    "start": 7.838,
+    "end": 8.064
+   },
+   {
+    "word": "in",
+    "start": 8.076,
+    "end": 8.147
+   },
+   {
+    "word": "the",
+    "start": 8.159,
+    "end": 8.219
+   },
+   {
+    "word": "morning,",
+    "start": 8.23,
+    "end": 8.564
+   },
+   {
+    "word": "the",
+    "start": 8.849,
+    "end": 8.921
+   },
+   {
+    "word": "driver",
+    "start": 8.933,
+    "end": 9.302
+   },
+   {
+    "word": "braked.",
+    "start": 9.314,
+    "end": 9.695
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 9.867,
+  "end": 12.292,
+  "words": [
+   {
+    "word": "Inside",
+    "start": 9.867,
+    "end": 10.268
+   },
+   {
+    "word": "were",
+    "start": 10.279,
+    "end": 10.387
+   },
+   {
+    "word": "more",
+    "start": 10.398,
+    "end": 10.637
+   },
+   {
+    "word": "than",
+    "start": 10.648,
+    "end": 10.768
+   },
+   {
+    "word": "a",
+    "start": 10.779,
+    "end": 10.819
+   },
+   {
+    "word": "hundred",
+    "start": 10.827,
+    "end": 11.184
+   },
+   {
+    "word": "sacks",
+    "start": 11.196,
+    "end": 11.553
+   },
+   {
+    "word": "of",
+    "start": 11.565,
+    "end": 11.648
+   },
+   {
+    "word": "banknotes.",
+    "start": 11.66,
+    "end": 12.244
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 12.412,
+  "end": 15.732,
+  "words": [
+   {
+    "word": "Two",
+    "start": 12.412,
+    "end": 12.539
+   },
+   {
+    "word": "point",
+    "start": 12.551,
+    "end": 12.813
+   },
+   {
+    "word": "six",
+    "start": 12.824,
+    "end": 13.086
+   },
+   {
+    "word": "million",
+    "start": 13.098,
+    "end": 13.396
+   },
+   {
+    "word": "pounds,",
+    "start": 13.408,
+    "end": 13.872
+   },
+   {
+    "word": "passed",
+    "start": 14.063,
+    "end": 14.396
+   },
+   {
+    "word": "up",
+    "start": 14.408,
+    "end": 14.503
+   },
+   {
+    "word": "the",
+    "start": 14.515,
+    "end": 14.598
+   },
+   {
+    "word": "bank",
+    "start": 14.61,
+    "end": 14.884
+   },
+   {
+    "word": "in",
+    "start": 14.896,
+    "end": 14.967
+   },
+   {
+    "word": "a",
+    "start": 14.979,
+    "end": 15.019
+   },
+   {
+    "word": "human",
+    "start": 15.015,
+    "end": 15.289
+   },
+   {
+    "word": "chain.",
+    "start": 15.301,
+    "end": 15.658
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 15.851,
+  "end": 19.163,
+  "words": [
+   {
+    "word": "Then",
+    "start": 15.851,
+    "end": 15.952
+   },
+   {
+    "word": "the",
+    "start": 15.963,
+    "end": 16.035
+   },
+   {
+    "word": "gang",
+    "start": 16.047,
+    "end": 16.321
+   },
+   {
+    "word": "vanished",
+    "start": 16.332,
+    "end": 16.713
+   },
+   {
+    "word": "to",
+    "start": 16.725,
+    "end": 16.832
+   },
+   {
+    "word": "a",
+    "start": 16.844,
+    "end": 16.928
+   },
+   {
+    "word": "lonely",
+    "start": 16.94,
+    "end": 17.297
+   },
+   {
+    "word": "farm,",
+    "start": 17.309,
+    "end": 17.713
+   },
+   {
+    "word": "twenty",
+    "start": 17.928,
+    "end": 18.19
+   },
+   {
+    "word": "seven",
+    "start": 18.202,
+    "end": 18.463
+   },
+   {
+    "word": "miles",
+    "start": 18.475,
+    "end": 18.761
+   },
+   {
+    "word": "away.",
+    "start": 18.773,
+    "end": 19.071
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 19.284,
+  "end": 21.853,
+  "words": [
+   {
+    "word": "For",
+    "start": 19.284,
+    "end": 19.398
+   },
+   {
+    "word": "days",
+    "start": 19.41,
+    "end": 19.625
+   },
+   {
+    "word": "they",
+    "start": 19.636,
+    "end": 19.732
+   },
+   {
+    "word": "hid,",
+    "start": 19.744,
+    "end": 20.077
+   },
+   {
+    "word": "and",
+    "start": 20.363,
+    "end": 20.505
+   },
+   {
+    "word": "waited,",
+    "start": 20.517,
+    "end": 20.886
+   },
+   {
+    "word": "and",
+    "start": 21.125,
+    "end": 21.244
+   },
+   {
+    "word": "got",
+    "start": 21.255,
+    "end": 21.482
+   },
+   {
+    "word": "bored.",
+    "start": 21.494,
+    "end": 21.791
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 21.973,
+  "end": 24.523,
+  "words": [
+   {
+    "word": "So",
+    "start": 21.973,
+    "end": 22.094
+   },
+   {
+    "word": "they",
+    "start": 22.106,
+    "end": 22.201
+   },
+   {
+    "word": "played",
+    "start": 22.213,
+    "end": 22.439
+   },
+   {
+    "word": "a",
+    "start": 22.451,
+    "end": 22.499
+   },
+   {
+    "word": "board",
+    "start": 22.511,
+    "end": 22.749
+   },
+   {
+    "word": "game.",
+    "start": 22.761,
+    "end": 23.047
+   },
+   {
+    "word": "With",
+    "start": 23.389,
+    "end": 23.568
+   },
+   {
+    "word": "the",
+    "start": 23.58,
+    "end": 23.639
+   },
+   {
+    "word": "stolen",
+    "start": 23.651,
+    "end": 24.008
+   },
+   {
+    "word": "cash.",
+    "start": 24.02,
+    "end": 24.473
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 24.643,
+  "end": 26.68,
+  "words": [
+   {
+    "word": "When",
+    "start": 24.643,
+    "end": 24.711
+   },
+   {
+    "word": "they",
+    "start": 24.723,
+    "end": 24.818
+   },
+   {
+    "word": "fled,",
+    "start": 24.83,
+    "end": 25.223
+   },
+   {
+    "word": "they",
+    "start": 25.532,
+    "end": 25.628
+   },
+   {
+    "word": "wiped",
+    "start": 25.64,
+    "end": 25.878
+   },
+   {
+    "word": "the",
+    "start": 25.89,
+    "end": 25.961
+   },
+   {
+    "word": "farm",
+    "start": 25.973,
+    "end": 26.282
+   },
+   {
+    "word": "clean.",
+    "start": 26.294,
+    "end": 26.604
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 26.98,
+  "end": 27.504,
+  "words": [
+   {
+    "word": "Almost.",
+    "start": 26.98,
+    "end": 27.449
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 27.754,
+  "end": 30.925,
+  "words": [
+   {
+    "word": "On",
+    "start": 27.754,
+    "end": 27.834
+   },
+   {
+    "word": "the",
+    "start": 27.846,
+    "end": 27.918
+   },
+   {
+    "word": "game",
+    "start": 27.93,
+    "end": 28.156
+   },
+   {
+    "word": "board",
+    "start": 28.168,
+    "end": 28.43
+   },
+   {
+    "word": "and",
+    "start": 28.442,
+    "end": 28.561
+   },
+   {
+    "word": "a",
+    "start": 28.573,
+    "end": 28.62
+   },
+   {
+    "word": "ketchup",
+    "start": 28.632,
+    "end": 28.977
+   },
+   {
+    "word": "bottle,",
+    "start": 28.989,
+    "end": 29.287
+   },
+   {
+    "word": "police",
+    "start": 29.489,
+    "end": 29.811
+   },
+   {
+    "word": "found",
+    "start": 29.823,
+    "end": 30.037
+   },
+   {
+    "word": "their",
+    "start": 30.049,
+    "end": 30.144
+   },
+   {
+    "word": "fingerprints.",
+    "start": 30.156,
+    "end": 30.882
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 31.045,
+  "end": 32.908,
+  "words": [
+   {
+    "word": "Seven",
+    "start": 31.045,
+    "end": 31.313
+   },
+   {
+    "word": "of",
+    "start": 31.325,
+    "end": 31.384
+   },
+   {
+    "word": "them",
+    "start": 31.396,
+    "end": 31.539
+   },
+   {
+    "word": "got",
+    "start": 31.551,
+    "end": 31.753
+   },
+   {
+    "word": "thirty",
+    "start": 31.765,
+    "end": 32.087
+   },
+   {
+    "word": "years",
+    "start": 32.099,
+    "end": 32.372
+   },
+   {
+    "word": "in",
+    "start": 32.384,
+    "end": 32.468
+   },
+   {
+    "word": "prison.",
+    "start": 32.48,
+    "end": 32.849
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 33.108,
+  "end": 35.896,
+  "words": [
+   {
+    "word": "Britain's",
+    "start": 33.108,
+    "end": 33.363
+   },
+   {
+    "word": "biggest",
+    "start": 33.375,
+    "end": 33.685
+   },
+   {
+    "word": "robbery,",
+    "start": 33.697,
+    "end": 34.244
+   },
+   {
+    "word": "undone",
+    "start": 34.411,
+    "end": 34.744
+   },
+   {
+    "word": "by",
+    "start": 34.756,
+    "end": 34.923
+   },
+   {
+    "word": "a",
+    "start": 34.935,
+    "end": 35.006
+   },
+   {
+    "word": "game",
+    "start": 35.018,
+    "end": 35.244
+   },
+   {
+    "word": "about",
+    "start": 35.256,
+    "end": 35.494
+   },
+   {
+    "word": "money.",
+    "start": 35.506,
+    "end": 35.827
+   }
+  ],
+  "outro": false
+ },
+ {
+  "start": 36.146,
+  "end": 38.432,
+  "words": [
+   {
+    "word": "Follow",
+    "start": 36.146,
+    "end": 36.378
+   },
+   {
+    "word": "Cons",
+    "start": 36.389,
+    "end": 36.687
+   },
+   {
+    "word": "and",
+    "start": 36.699,
+    "end": 36.782
+   },
+   {
+    "word": "Coins,",
+    "start": 36.794,
+    "end": 37.318
+   },
+   {
+    "word": "and",
+    "start": 37.509,
+    "end": 37.639
+   },
+   {
+    "word": "at",
+    "start": 37.651,
+    "end": 37.735
+   },
+   {
+    "word": "out",
+    "start": 37.747,
+    "end": 37.866
+   },
+   {
+    "word": "rich",
+    "start": 37.878,
+    "end": 38.092
+   },
+   {
+    "word": "guy!",
+    "start": 38.104,
+    "end": 38.342
+   }
+  ],
+  "outro": true
+ }
+]
