@@ -13,6 +13,8 @@ const BALLS = {
   lemon: [[-.025, .03, 0, .0245], [0, .03, 0, .0305], [.025, .03, 0, .0245]],
   pear: [[0, .036, 0, .0372], [.002, .066, 0, .025], [.003, .082, 0, .0155], [.010, .1105, .002, .0035]],
 };
+// how far each drawn shape stands out of its balls (measured on the meshes): kept clear between fruit
+const PAD = { apple: .0036, orange: .0014, pear: .0019, lemon: .0028 };
 const COUNT = { apple: 13, orange: 11, pear: 8, lemon: 9 };
 const SHINE = { apple: [.28, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh
 // the willow from inside: its floor, and how wide it is at a height (blender/shop_goods.py, less the rods and their weave)
@@ -24,7 +26,7 @@ function settle(seed) {
   const fruit = kinds.map((kind, i) => {
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - .5) * 1.2, R() * 2 * PI, kind === 'pear' ? (R() < .5 ? -1 : 1) * (.7 + R() * .8) : (R() - .5) * 1.2)), a = R() * 2 * PI, d = Math.sqrt(R()) * .085;
     const at = V(Math.cos(a) * d, .06 + i * .019, Math.sin(a) * d), mid = V(...BALLS[kind][0].slice(0, 3));
-    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r }; });
+    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r: r + PAD[kind] }; });
     const ties = []; for (let u = 0; u < balls.length; u++) for (let w = u + 1; w < balls.length; w++) ties.push([balls[u], balls[w], balls[u].p.distanceTo(balls[w].p)]);
     return { kind, balls, ties, q };
   });
@@ -70,11 +72,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const skin = (kind, m) => { if (!shiny.has(m)) { const c = m.clone(); if (c.map && /^fr_/.test(kind)) { const [rough, glow] = SHINE[kind.slice(3)]; c.roughness = rough; c.envMapIntensity = 1.15; c.emissive = new THREE.Color('#ffffff'); c.emissiveMap = c.map; c.emissiveIntensity = glow; if ('clearcoat' in c) { c.clearcoat = .35; c.clearcoatRoughness = .25; } } shiny.set(m, c); } return shiny.get(m); };
   for (const kind of Object.keys(COUNT)) {
     const mine = fruit.filter(f => f.kind === kind), poses = mine.map(f => pose(f, R));
-    // the ones on top are seen close: the finer shape; the ones under them, the grocery's heap shape
-    for (const [name, list] of [['one_', poses.filter((_, i) => mine[i].balls[0].p.y > .095)], ['fr_', poses.filter((_, i) => mine[i].balls[0].p.y <= .095)]]) {
-      if (!list.length) continue;
-      for (const [k, geo] of K.shapes[name + kind]) { const I = new THREE.InstancedMesh(geo, skin(k, K.mats[k]), list.length); list.forEach((m, i) => I.setMatrixAt(i, m)); I.name = `${kind}s`; I.castShadow = I.receiveShadow = true; exact(I, geo); heap.add(I); }
-    }
+    for (const [k, geo] of K.shapes['one_' + kind]) { const I = new THREE.InstancedMesh(geo, skin(k, K.mats[k]), poses.length); poses.forEach((m, i) => I.setMatrixAt(i, m)); I.name = `${kind}s`; I.castShadow = I.receiveShadow = true; exact(I, geo); heap.add(I); }
   }
   group.scale.setScalar(scale); group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group, true), size = box.getSize(V());

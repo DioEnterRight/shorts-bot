@@ -32,11 +32,11 @@ const mixc = (a, b, t) => a.lerp(b, Math.max(0, Math.min(1, t))), sm = (a, b, x)
 function coat(u, a, p) {
   const s = Math.sin(a), c = C('#705643');
   mixc(c, C('#5d4331'), sm(.35, .95, s) * (1 - sm(3, 4, u) * .3)); mixc(c, C('#9c7c5e'), sm(.3, .95, -s) * (1 - sm(3.2, 3.9, u)));
-  mixc(c, C('#e4dccd'), sm(.45, .85, -s) * sm(2.4, 3.1, u));                                   // throat and chin
+  mixc(c, C('#d0c5b1'), sm(.45, .85, -s) * sm(2.4, 3.1, u));                                   // throat and chin
   mixc(c, C('#4a372a'), sm(.55, .95, s) * sm(4.6, 5.6, u) * (1 - sm(7.2, 7.9, u)));             // forehead and nose bridge
-  mixc(c, C('#e6ded0'), sm(7.0, 7.5, u) * (1 - sm(8.5, 8.9, u)));                               // the white muzzle band
+  mixc(c, C('#d3c9b8'), sm(7.0, 7.5, u) * (1 - sm(8.5, 8.9, u)));                               // the white muzzle band
   mixc(c, C('#2a1e17'), sm(8.75, 9.15, u));
-  for (const e of [-1, 1]) { const d = p.distanceTo(EYE(e)); mixc(c, C('#d8ccb6'), (1 - sm(.022, .031, d))); }
+  for (const e of [-1, 1]) { const d = p.distanceTo(EYE(e)); mixc(c, C('#c3b196'), (1 - sm(.019, .027, d))); }
   return c;
 }
 // how long the hair is, along the spine
@@ -74,7 +74,7 @@ function pelt(seed, count) {
     flow.addScaledVector(n, -flow.dot(n)).normalize();
     const c = coat(u, a, p).multiplyScalar(.82 + R() * .42);
     for (let k = 0; k < 3; k++) { const q = p.clone().addScaledVector(V(R() - .5, R() - .5, R() - .5), .0035), d = flow.clone().addScaledVector(n, .22 + R() * .35).addScaledVector(V(R() - .5, R() - .5, R() - .5), .45).normalize();
-      if (q.z + d.z * len < .028) d.z = Math.max(0, d.z); B.put(q.addScaledVector(n, .0003), d, n, len * (.8 + R() * .4), u > 7.4 ? .0012 : .0019, c, 1.18); }
+      if (q.z + d.z * len < .028) d.z = Math.max(0, d.z); if (q.clone().addScaledVector(d, len).distanceTo(EYE(Math.sign(p.x) || 1)) < .0178) continue; B.put(q.addScaledVector(n, .0003), d, n, len * (.8 + R() * .4), u > 7.4 ? .0012 : .0019, c, 1.18); }
     made++;
   }
   return B.geo();
@@ -86,7 +86,7 @@ function ear(side, fur) {
   const at = (i, j, k) => { const s = i / nu * 2 - 1, t = j / nv, w = .037 * Math.pow(Math.max(0, Math.sin(PI * (.12 + .88 * t))), .8) * (1 - .22 * t * t) + .0006, cup = (1 - s * s) * .022 * (1 - t * .6), thick = .0042 * (1 - s * s * .9) * (1 - t * .7) + .0006;
     return V(s * w, t * L, -cup + (k ? thick : 0) + .012 * t * t); };
   for (const k of [0, 1]) { const base = pos.length / 3; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = at(i, j, k), s = i / nu * 2 - 1, t = j / nv; pos.push(p.x, p.y, p.z);
-        const c = k ? mixc(C('#d9cbb8'), C('#5d4331'), sm(.55, .9, Math.abs(s)) + sm(.82, 1, t)) : mixc(C('#76543b'), C('#2c2019'), sm(.8, 1, t) + sm(.85, 1, Math.abs(s))); col.push(c.r, c.g, c.b); }
+        const c = k ? mixc(C('#a8876e'), C('#5d4331'), sm(.55, .9, Math.abs(s)) + sm(.82, 1, t)) : mixc(C('#76543b'), C('#2c2019'), sm(.8, 1, t) + sm(.85, 1, Math.abs(s))); col.push(c.r, c.g, c.b); }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = base + j * (nu + 1) + i, b = a + nu + 1; if (k) idx.push(a, a + 1, b, b, a + 1, b + 1); else idx.push(a, b, a + 1, b, b + 1, a + 1); } }
   // its rim closed all round
   const rim = []; for (let j = 0; j <= nv; j++) rim.push(j * (nu + 1)); for (let i = 1; i <= nu; i++) rim.push(nv * (nu + 1) + i); for (let j = nv - 1; j >= 0; j--) rim.push(j * (nu + 1) + nu); for (let i = nu - 1; i > 0; i--) rim.push(i);
@@ -97,16 +97,16 @@ function ear(side, fur) {
   for (let i = 0; i < 620; i++) { const s = R() * 1.8 - .9, t = R() * .92 + .03, p = at((s + 1) / 2 * nu, t * nv, 0).applyMatrix4(m), n = V(0, 0, -1).applyMatrix3(nm).normalize(), d = at((s + 1) / 2 * nu, Math.min(nv, t * nv + 1), 0).applyMatrix4(m).sub(p).normalize().addScaledVector(n, .3).normalize();
     fur.put(p.addScaledVector(n, .0004), d, n, .008 + R() * .006, .0016, mixc(C('#7a573d'), C('#2c2019'), sm(.8, 1, t)).multiplyScalar(.85 + R() * .35), 1.15); }
   for (let i = 0; i < 520; i++) { const s = (R() < .5 ? -1 : 1) * (.25 + R() * .7), t = R() * .85 + .04, p = at((s + 1) / 2 * nu, t * nv, 1).applyMatrix4(m), n = V(0, 0, 1).applyMatrix3(nm).normalize(), d = at((s + 1) / 2 * nu, Math.min(nv, t * nv + 1), 1).applyMatrix4(m).sub(p).normalize().addScaledVector(n, .55).normalize();
-    fur.put(p.addScaledVector(n, .0004), d, n, .010 + R() * .012, .0011, C('#e2d6c2').multiplyScalar(.8 + R() * .3), 1.15); }
+    fur.put(p.addScaledVector(n, .0004), d, n, .010 + R() * .012, .0011, C('#c6b49b').multiplyScalar(.8 + R() * .3), 1.15); }
   return g;
 }
 
 // ── a round, rough limb of bone along points, thick to thin, its colour going from the dark base to the worn pale tip ──
-function bone(pts, r0, r1, seed, { ridge = .10, from = 0, to = 1 } = {}) {
+function bone(pts, r0, r1, seed, { ridge = .17, from = 0, to = 1, flare = 0 } = {}) {
   const curve = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'), nu = Math.round(curve.getLength() * 190) + 6, na = 14, F = curve.computeFrenetFrames(nu, false), pos = [], col = [], idx = [], R = Lt.rng(seed);
   const ph = Array.from({ length: 6 }, () => R() * 2 * PI);
-  for (let i = 0; i <= nu; i++) { const t = i / nu, c = curve.getPointAt(t), end = t > .93 ? Math.max(.08, Math.sqrt(Math.max(0, 1 - ((t - .93) / .07) ** 2))) : 1, r = (r0 + (r1 - r0) * Math.pow(t, .9)) * end, age = from + (to - from) * t;
-    for (let j = 0; j <= na; j++) { const a = j / na * 2 * PI, q = 1 + ridge * (1 - age) * (Math.sin(a * 7 + ph[0] + t * 9) * .6 + Math.sin(a * 3 - t * 31 + ph[1]) * .4) + .05 * Math.sin(t * 83 + a * 2 + ph[2]) * (1 - age);
+  for (let i = 0; i <= nu; i++) { const t = i / nu, c = curve.getPointAt(t), end = t > .93 ? Math.max(.08, Math.sqrt(Math.max(0, 1 - ((t - .93) / .07) ** 2))) : 1, r = (r0 + (r1 - r0) * Math.pow(t, .9)) * end * (flare ? .88 + .12 * sm(0, .12, t) + flare * Math.exp(-(((t - .14) / .09) ** 2)) : 1),   /* a tine swells softly where it comes out of the beam */ age = from + (to - from) * t;
+    for (let j = 0; j <= na; j++) { const a = j / na * 2 * PI, q = 1 + ridge * (1 - age) * (Math.sin(a * 7 + ph[0] + t * 9) * .6 + Math.sin(a * 3 - t * 31 + ph[1]) * .4) + .05 * Math.sin(t * 83 + a * 2 + ph[2]) * (1 - age) + (Math.abs(Math.sin(i * 127.1 + (j % na) * 311.7 + seed) * 43758.5) % 1 - .5) * .08 * (1 - age);
       const p = c.clone().addScaledVector(F.normals[i], Math.cos(a) * r * q).addScaledVector(F.binormals[i], Math.sin(a) * r * q); pos.push(p.x, p.y, p.z);
       const k = mixc(mixc(C('#3e2a19'), C('#8a6a45'), sm(0, .55, age)), C('#e2d3b4'), sm(.62, 1, age)).multiplyScalar(q < 1 ? .78 + (q - 1) : 1 + (q - 1) * 1.6); col.push(k.r, k.g, k.b); } }
   for (let i = 0; i < nu; i++) for (let j = 0; j < na; j++) { const a = i * (na + 1) + j, b = a + na + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
@@ -114,12 +114,19 @@ function bone(pts, r0, r1, seed, { ridge = .10, from = 0, to = 1 } = {}) {
   for (const [ring, flip, t] of [[0, true, 0], [nu * (na + 1), false, 1]]) { const c = curve.getPointAt(t), o = pos.length / 3; pos.push(c.x, c.y, c.z); col.push(col[ring * 3], col[ring * 3 + 1], col[ring * 3 + 2]); for (let j = 0; j < na; j++) flip ? idx.push(o, ring + j + 1, ring + j) : idx.push(o, ring + j, ring + j + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
+// the pupil: an oval lying on the ball of the glass itself, so that the two never cut into each other
+function cap(R, a, b, n = 32, m = 6) {
+  const pos = [], nor = [], uv = [], idx = [];
+  for (let i = 0; i <= m; i++) for (let j = 0; j <= n; j++) { const r = i / m, t = j / n * 2 * PI, x = a * r * Math.cos(t), y = b * r * Math.sin(t), z = Math.sqrt(R * R - x * x - y * y); pos.push(x, y, z); nor.push(x / R, y / R, z / R); uv.push(j / n, r); }
+  for (let i = 0; i < m; i++) for (let j = 0; j < n; j++) { const u = i * (n + 1) + j, v = u + n + 1; idx.push(u, v, v + 1, u, v + 1, u + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
+}
 function antler(s) {
   const X = pts => pts.map(([x, y, z]) => [s * x, y, z]), R = Lt.rng(s > 0 ? 11 : 12), out = [];
-  out.push(bone(X([[.028, .500, .186], [.052, .540, .166], [.104, .590, .158], [.168, .634, .172], [.214, .678, .212], [.230, .716, .262], [.206, .748, .300], [.160, .766, .318]]), .0165, .0042, s + 3, { ridge: .14 }));
-  out.push(bone(X([[.046, .531, .171], [.050, .575, .200], [.052, .622, .228], [.046, .664, .240]]), .0092, .0022, s + 4, { from: .10 }));
-  out.push(bone(X([[.102, .589, .158], [.116, .650, .164], [.122, .722, .178], [.116, .7955, .194]]), .0112, .0024, s + 5, { from: .34 }));
-  out.push(bone(X([[.196, .662, .196], [.224, .712, .198], [.232, .760, .210], [.222, .792, .226]]), .0086, .0022, s + 6, { from: .58 }));
+  out.push(bone(X([[.028, .500, .186], [.052, .540, .166], [.104, .590, .158], [.168, .634, .172], [.214, .678, .212], [.230, .716, .262], [.206, .748, .300], [.160, .766, .318]]), .0165, .0042, s + 3, { ridge: .23 }));
+  out.push(bone(X([[.046, .531, .171], [.050, .575, .200], [.052, .622, .228], [.046, .664, .240]]), .0092, .0022, s + 4, { from: .10, flare: .2 }));
+  out.push(bone(X([[.102, .589, .158], [.116, .650, .164], [.122, .722, .178], [.116, .7955, .194]]), .0112, .0024, s + 5, { from: .34, flare: .2 }));
+  out.push(bone(X([[.196, .662, .196], [.224, .712, .198], [.232, .760, .210], [.222, .792, .226]]), .0086, .0022, s + 6, { from: .58, flare: .2 }));
   // the knobbed burr round its foot
   for (let i = 0; i < 22; i++) { const a = i / 22 * 2 * PI, b = new THREE.IcosahedronGeometry(.0042 + R() * .0022, 1).translate(s * .029 + Math.cos(a) * .0165, .503 + Math.sin(a) * .006, .185 + Math.sin(a) * .0155), c = C('#4a3320').multiplyScalar(.8 + R() * .5);
     b.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array.from({ length: b.attributes.position.count }, () => [c.r, c.g, c.b]).flat()), 3)); b.deleteAttribute('uv'); out.push(b); }
@@ -128,7 +135,7 @@ function antler(s) {
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'deer head'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const hide = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0 }), hairs = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0 }), horn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .52, metalness: 0 });
+  const hide = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0 }), hairs = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0 }), horn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .68, metalness: 0 });
   const nose = new THREE.MeshPhysicalMaterial({ color: '#1a130f', roughness: .66, clearcoat: .22, clearcoatRoughness: .5 }), lid = new THREE.MeshStandardMaterial({ color: '#241610', roughness: .7 }), dark = new THREE.MeshStandardMaterial({ color: '#070403', roughness: .9 }),
     glass = new THREE.MeshPhysicalMaterial({ color: '#2b1606', roughness: .03, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }), pupil = new THREE.MeshPhysicalMaterial({ color: '#050302', roughness: .02, clearcoat: 1, envMapIntensity: 1.6 }),
     walnut = own(S.oak_dark, { color: '#4a2b18' }), walnutIn = own(S.oak, { color: '#7a4b2a' }), iron = own(S.cast_iron), brass = own(S.brass, { roughness: .36, color: '#b8954a', normalMap: null, roughnessMap: null });
@@ -151,13 +158,14 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   for (const s of [-1, 1]) {
     const e = EYE(s), look = V(s * .93, .10, .36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), look);
     add('glass eyes', glass, new THREE.SphereGeometry(.0158, 40, 28).translate(e.x, e.y, e.z));
-    add('glass eyes', pupil, new THREE.SphereGeometry(.0078, 24, 16).scale(1.3, .72, .16).applyQuaternion(q).translate(e.x + look.x * .0150, e.y + look.y * .0150, e.z + look.z * .0150));
+    add('glass eyes', pupil, cap(.01598, .0096, .0054).applyQuaternion(q).translate(e.x, e.y, e.z));
     add('eyelids', lid, new THREE.TorusGeometry(.0137, .0036, 12, 44).scale(1.12, .86, 1).applyQuaternion(q).translate(e.x + look.x * .0092, e.y + look.y * .0092, e.z + look.z * .0092));
     add('pedicles', hide, (() => { const g = new THREE.CylinderGeometry(.0150, .019, .030, 24, 1, true).rotateZ(-s * .5).translate(s * .024, .495, .186); const c = C('#4a3526'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array.from({ length: g.attributes.position.count }, () => [c.r, c.g, c.b]).flat()), 3)); return g; })());
   }
   // the wet dark pad of the nose with its two nostrils, and the line of the mouth
   add('nose', nose, new THREE.SphereGeometry(.0235, 40, 28).scale(1.12, .92, .80).translate(0, .4135, .3105));
-  for (const s of [-1, 1]) add('nostrils', dark, new THREE.SphereGeometry(.0070, 20, 14).scale(.55, 1, .42).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0138, .4145, .3262));
+  for (const s of [-1, 1]) add('nostrils', dark, new THREE.SphereGeometry(.0070, 20, 14).scale(.55, 1, .42).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0138, .4145, .3250));
+  for (const s of [-1, 1]) add('nose', nose, new THREE.TorusGeometry(.0058, .0019, 10, 24, PI * 1.5).rotateZ(s > 0 ? -.4 * PI : .9 * PI).scale(.66, 1.12, 1).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0142, .4145, .3256));
   for (const s of [-1, 1]) { const pts = []; for (let i = 0; i <= 8; i++) { const u = 9.0 - i * .26, p = skinAt(u, s > 0 ? -.80 - i * .012 : PI + .80 + i * .012, V(0, 0, 0)), c = centre(u); pts.push(p.add(p.clone().sub(c).normalize().multiplyScalar(.0028))); }
     add('mouth line', lid, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .0017, 8)); }
   // ── the antlers, eight points ──
