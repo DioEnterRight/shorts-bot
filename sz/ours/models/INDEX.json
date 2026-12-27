@@ -10601,6 +10601,103 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/spares/hospital_ward.json",
    "glb": null
+  },
+  {
+   "id": "crush_depot",
+   "what": "Small wooden railroad depot of a Texas town, 1896: ticket window with shutter on the platform, ticket office, waiting room, baggage room, freight room; ten parts work (ours, real size)",
+   "module": "sz/ours/lib/en/sets/crush_depot.js",
+   "episode_path": "sets/crush_depot.js",
+   "demo": "m=sets/crush_depot",
+   "tags": {
+    "kind": "railway depot",
+    "power": "none",
+    "era": [
+     1887,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-storey wooden combination depot, board and batten, ticket window on the platform",
+   "copy_for": "sz/ours/lib/en/sets/crush_depot.js",
+   "needs": [
+    "sz/pack/plugin/skills/sz-visual/engine/sets/town_kit.js (place() only)"
+   ],
+   "grips": [],
+   "poly": null,
+   "size_m": [
+    11.08,
+    6.69,
+    14.24
+   ],
+   "target_m": [
+    11.08,
+    6.69,
+    14.24
+   ],
+   "source": "built for Cons & Coins inside the film Crash at Crush, made whole by sz/ours/models/MODELS.md, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/crush_depot/",
+   "glb": null,
+   "facts": "Berg 1893 (Buildings and Structures of American Railroads, ch. XIX and appendix) and NPS form 64500223 (Railroad Resources of Kansas): passengers and freight under one roof, waiting room / office / freight and baggage, a picketed corner for baggage, upward sliding ticket panel over an oak shelf on brackets, fixed transom over the outside door, 6 x 7 ft sliding freight door on barn-door hangers, 3 1/2 ft wainscot under plaster, rough-lined freight room, stove on an iron pan, wide bracketed eaves, shingles, low platforms on all sides. A ticket window leading on to a platform is named by Berg; small depots without a bay window by NPS. Size with platform; the building alone 6.0 x 11.0 m (19.7 x 36.1 ft; Berg's plans 16 x 40 and 20 x 44 ft). [A] ochre and brown paint, ticket window 1.10 x 1.07 m with a brass grille (Berg: 20 x 24 in, iron wicket), all heights and room sizes, lamps, train board, check board, racks, hooks, all travels, the end of the era.",
+   "keywords": [
+    {
+     "k": "procedural architecture",
+     "where": "walls with every opening cut, four real rooms"
+    },
+    {
+     "k": "procedural modeling",
+     "where": "brackets, stove, bench irons, lamps"
+    },
+    {
+     "k": "PBR materials",
+     "where": "painted boards, oak counter, brass, iron, plaster, shingles, brick"
+    },
+    {
+     "k": "weathering",
+     "where": "worn paint, the worn patch on the counter"
+    },
+    {
+     "k": "shadow mapping",
+     "where": "the eave's shadow on the front, the sun patch on the counter"
+    },
+    {
+     "k": "global illumination",
+     "where": "a warm bounce light in the ticket office"
+    }
+   ],
+   "film": {
+    "set": "texas_town",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 45.84,
+    "state": {
+     "lamps": 1
+    },
+    "fill": [
+     0.35,
+     0
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t4.00"
+     ]
+    }
+   }
   }
  ]
 }

@@ -1,0 +1,35 @@
+# crush_depot: a railroad's small wooden combination depot, Texas, 1896
+
+Brief: the depot of the film "Crash at Crush" (Texas, 1896), built inside that film as a front with one office and never judged. The story needs the ticket window on the platform (the clerk
+stamps and sells, the shutter comes down at the end), the waiting-room door (the agent walks out), a camera that flies in through the window and turns round in the office. Here it becomes a whole
+building: ticket office, waiting room, baggage room, freight room. The front, its measures and the module's API stay as the film has them.
+
+Sources, both opened and read on 27 December 2026:
+- **Berg 1893**: Walter G. Berg, *Buildings and Structures of American Railroads*, New York 1893, chapter XIX "Combination Depots" and the appendix "Specifications for Depots, Classes A and B" (Pennsylvania Lines);
+  archive.org, item buildingsstructu00berguoft (public domain).
+- **NPS Kansas**: *Historic Railroad Resources of Kansas*, National Register multiple property form 64500223, property type "Combination depot"; npgallery.nps.gov/NRHP/GetAsset/NRHP/64500223_text.
+
+What they say, and what the model does with it:
+- A combination depot is passengers and freight under one roof, with one man in one office for tickets, telegraph and freight (Berg). Nearly always three rooms: waiting room at one end, office in the middle, freight and
+  baggage at the other end; one storey, gable roof, wide eaves on brackets, bargeboards, board-and-batten or clapboard, often upright below the sills (NPS Kansas). Model: the same order of rooms.
+- Baggage: a small space in one corner of the freight room is picketed or partitioned off, so that it can be locked (Berg). Model: the picketed baggage room.
+- Sizes: Berg's standard plans of 1887 are 16 x 40 ft and 20 x 44 ft; the depot at Farmersville, Texas, is 20 ft wide. Model: 19.7 x 36.1 ft (6.0 x 11.0 m), between them in width, shorter than both [A: the film's front].
+- Low platforms on all sides, the front one 14 ft wide in the 1887 plans (Berg). Model: all round, 3.2 m in front [A], 1.6 m behind, 1.5 m at the ends.
+- Ticket window: an upward sliding panel, an oak shelf two inches thick on neat brackets, 20 x 24 inches (Berg, appendix); a wrought-iron wicket is specified for another station. It opens into the waiting room as a rule; a ticket window that leads on to
+  a platform is named too (Berg, passenger depots). Model: on the platform, 1.10 x 1.07 m and with a brass grille [A: the film's window, larger so that the clerk is seen].
+- Outside doors with panels and a fixed transom over them; windows hung to slide, two casings an inch thick (Berg, appendix); double-hung wooden sash (NPS Kansas). Model: the same; the upper sash is fixed [A].
+- Freight door 6 x 7 ft, sliding, on barn-door hangers with a rail (Berg, 1887 plans and list of materials). Model: 1.83 x 2.13 m.
+- All rooms but the freight room: a wainscot of beaded strips 3 1/2 ft high with a moulded cap, plaster above it; the freight room lined with rough boards, plank floor (Berg, appendix). The model's freight room has a board ceiling as well [A].
+- Stove on a cast-iron pan, stovepipe, brick chimney, seats, shelves, an operator's table with the telegraph (Berg, list of materials and appendix; NPS Kansas for the telegraph).
+- Roof of shingles (Berg, 1887 plans).
+
+Assumed [A]: the colours (ochre with dark brown trim, the film's choice. No source found gives this railroad's colours; Berg has one railroad building in light brown with dark trimmings), all heights, the rooms' own sizes, the baggage-room door, the stove's
+type and its door, the travel of every part, the lamps, the train board, the check board, the hooks and racks, the end of the era. The depot has no bay window on the track side: Berg wants one always, NPS Kansas knows small
+depots without. The letters "M. K. & T. RY." are the railroad of the story. No town's name is shown: the story does not name it.
+
+Keywords: procedural architecture, procedural modeling, PBR materials, weathering, shadow mapping, global illumination (a warm bounce light by hand).
+
+Not built here: the clerk's stamp, tickets, tray, ink pad and calendar are models of their own (another build). `anchors.calendar` is the calendar's slot. Benches, stove, shelves, racks and the telegraph are fitted to the building.
+
+Before the first picture (rays, no render): what the film's version lacked: two dark boxes stood in for the waiting room, nothing behind the office, walls with one skin, a window that was a picture, the open shutter went
+through the office ceiling, the door turned through its jamb, the chair rail ran across the doorway, two counter tops lay in one plane, the shelf with the ticket books was closed in behind a panel. All rebuilt. opencheck 85 of 85, walkcheck 10 of 10 parts.
