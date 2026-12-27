@@ -1,2 +1,1 @@
-round crush_depot 3 0,1,2,3,4,5,6,7
-depot_place props/crush_depot&view=place 0,2 1
+door crush_depot rough
