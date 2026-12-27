@@ -23,14 +23,10 @@ SCRIPT = """STORY CRAFT (a menu, no template; choose what THIS true event needs 
 - When a line says what is inside a thing or how it works, let us see it: write the line so that the inside is the picture (and list it in "intended"). Only when the story needs it.
 - Over about 70 seconds a second, larger question is needed.
 Put your choices into two more keys. "craft": {"shape": "...", "odd_act": "...", "wrong_opinion": "<who and what>", "clue": {"thing": "...", "first_line": "<id>", "pretends_to_be": "...", "paid_line": "<id>"},
-"hero_object": ["<state 1>", "<state 2>", "<state 3>"], "change": {"<person>": "<from -> to>"}, "last_line_picks_up": "..."}. In every line: "feel" (how it is said, and how long: see FEELINGS), "faces" (see FEELINGS), "react" (who answers
+"hero_object": ["<state 1>", "<state 2>", "<state 3>"], "change": {"<person>": "<from -> to>"}, "last_line_picks_up": "..."}. In every line: "feel", "size" and "faces" (see EVERY FEELING HAS THREE LENGTHS), "react" (who answers
 the line with face or body, how) and "model_at" (the word on which the main thing of the line comes into the picture). "pauses" ({"<line id>": seconds before it}, up to 1.1) where a face or a turn needs silence."""
 
-VOICE = """FEELINGS: every feeling exists short, mid and long, and the moment decides, never a habit. "feel": "<plain|quiet|low|quick|loud|sad|glad|angry|afraid|surprised|wonder|tired|proud|tender> <short|mid|long>" for the voice of the line (plain needs no length; without a length it is mid).
-"faces": [{"who": "<person>", "what": "<smile grin proud smug laugh surprise worry scared angry yell effort strain puff tired think gulp deadpan sad cry relief tender doubt>", "size": "short|mid|long", "at": "<word of the line>"}] for whoever
-is seen, also when the narrator speaks. short = a flash of under half a second that is gone again (a doubt, a held-back laugh). mid = one thought, about a second. long = it grows in steps, stays, and goes slowly, over three seconds: for the one
-or two moments that carry the film; it needs a pause or a quiet line, and a near, still camera. Not two lines in a row with the same feeling in the same length, none where the moment does not ask for one.
-How the feelings are used: hook plain, no drama. The wrong opinion of a bully or fool quick or loud, the calm answer right after it quiet. Danger low. The turn is low, not louder, with silence before it.
+VOICE = """How the feelings are used: hook plain, no drama. The wrong opinion of a bully or fool quick or loud, the calm answer right after it quiet. Danger low. The turn is low, not louder, with silence before it.
 Never two loud lines without a reason. The last line plain."""
 
 CAMERA = """CAMERA AND ACTING CRAFT (a menu; pick one temper for the film and break it once on purpose):
@@ -59,23 +55,37 @@ QUESTIONS = {
     "look": ("What is the one temper of the camera, and where is it broken on purpose?", "What is the hero object, and in which states will it be seen?", "Which colour does the eye follow?",
              "Which line explains an inside: how will we see it?"),
     "rough": ("Which camera move has no reason, or lands on something that is not being named?", "Where is a rest missing after a fast move, or for a face?", "Where does an act get no reaction, or everybody acts at once?",
-              "Does each main person change once: how?", "Where a line explains an inside or how a thing works: do we see it, and is it clear at once?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?"),
+              "Does each main person change once: how?", "Where a line explains an inside or how a thing works: do we see it, and is it clear at once?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?",
+              "Which feeling has the wrong length for its moment (short, mid, long), measured by what the script asks for, or do all have the same length?"),
     "final": ("Without sound: are act, wrong opinion, clue and answer clear?", "What makes one look at the beginning again after the end?", "What stands in the picture that is neither clue, mood nor joke?"),
 }
 ASK = """STORY CRAFT (answers in "craft"): thoughts for the maker of the next step. One short sentence each. They never change the verdict, and a film that does it another way on purpose is right.
 """
 
-FEEL = {      # what a feeling does to the finished voice of a line: speed and pitch (small: the words must stay clear; never the loudness)
+FEEL = {      # what a feeling does to the finished voice of a line: speed and pitch (small: the words must stay clear; never the loudness: every line is equally loud, owner, 27 December 2026)
     "plain": (1.0, 1.0), "quiet": (.95, .98), "low": (.92, .94), "quick": (1.08, 1.06), "loud": (1.03, 1.03),
     "sad": (.91, .95), "glad": (1.06, 1.05), "angry": (1.05, .96), "afraid": (1.09, 1.07), "surprised": (1.03, 1.08), "wonder": (.94, 1.04), "tired": (.89, .96), "proud": (.96, .97), "tender": (.93, 1.02)}
-SIZE = {"short": (.6, 0.), "mid": (1., 0.), "long": (1.35, .35)}      # how strong it is, and the silence after the line, in which the face is still seen
+SIZES = {"short": .6, "mid": 1.0, "long": 1.35}      # how much of a feeling a moment gets: the script decides (owner, 27 December 2026: every emotion, every expression, in every length)
+REST = .35                                            # seconds of silence after a line with a long feeling: the face is still seen
+SEEN = "smile grin proud smug laugh surprise worry scared angry yell effort strain puff tired think gulp deadpan sad cry relief tender doubt"      # the faces of sz/ours/lib/feeling.js
+FACES = """EVERY FEELING HAS THREE LENGTHS, and the moment decides which: short (a flicker, under half a second: a blink of doubt, one laugh through the nose), mid (about a second, comes and goes in steps), long (over three seconds:
+it grows, stays, fades; the camera is near and still, the voice waits for it). That holds for every feeling, in the voice and in the faces. Not one length for a whole film, not the same feeling in the same length in two lines
+in a row, none where the moment does not ask for one; long ones are for the one or two moments that carry the film.
+In every line that has one: "feel" (the voice: {}), "size" (short, mid or long: how strongly the voice carries its "feel"; after a long one there is a short silence) and "faces": [{{"who": "<person>", "what": "<{}>",
+"size": "short|mid|long", "at": "<word it starts on>"}}], also for people we only see while the narrator speaks.""".format(", ".join(FEEL), "|".join(SEEN.split()))
 
 
-def feeling(text) -> tuple[float, float, float]:
-    """"sad long" -> (speed, pitch, silence after the line). An unknown word is plain."""
-    name, _, size = str(text or "plain").strip().lower().partition(" ")
-    (quick, pitch), (k, rest) = FEEL.get(name, FEEL["plain"]), SIZE.get(size.strip(), SIZE["mid"])
-    return 1 + (quick - 1) * k, 1 + (pitch - 1) * k, rest
+def feeling(ln: dict) -> tuple[float, float, float]:
+    """Speed and pitch of a line, and the silence after it: its feeling, as much of it as the script gives this moment. An unknown word is plain."""
+    size = str(ln.get("size"))
+    (quick, pitch), k = FEEL.get(str(ln.get("feel")), FEEL["plain"]), SIZES.get(size, 1.0)
+    return round(1 + (quick - 1) * k, 4), round(1 + (pitch - 1) * k, 4), REST if size == "long" and str(ln.get("feel")) in FEEL and ln["feel"] != "plain" else 0.
+
+
+def asked(ln: dict) -> str:
+    """The expressions a line asks for, for the film judge: their length is the script's choice, never a fault."""
+    out = [f"{f.get('who')} {f.get('what')}, {f['size']}" + (f", from \"{f['at']}\"" if f.get("at") else "") for f in ln.get("faces") or [] if isinstance(f, dict) and f.get("size") in SIZES and f.get("what")]
+    return f" (the script asks for: {'; '.join(out)}; that length is right)" if out else ""
 
 
 def rows(step: str) -> list[str]:

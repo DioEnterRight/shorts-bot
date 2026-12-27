@@ -55,7 +55,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 
 ## 6. One rough, one mid, one final
 Each is drawn once. There is no second rough and no second mid. Every judge names all faults at once; they go on one list from stage to stage, and the final counts only when that list is empty.
-- **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; write `maker_notes.json` (what looks strange but is meant, with its proof; the brief says how); then `python studio.py draw <video> rough` and `judge <video> rough`.
+- **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; write `notes.json` (what looks strange but is right; the brief says how); then `python studio.py draw <video> rough` and `judge <video> rough`.
 - **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the whole film better, its first seconds in final quality) and `judge <video> mid`.
 - **Final:** repair what the mid's judge named, `python studio.py repairs <video>`, then `draw <video> final` and `judge <video> final`. A fault here costs only its own seconds.
 
@@ -70,10 +70,11 @@ A command that needs a judge stops and prints one sentence and a file.
 <!-- only:claude -->
 Start a new helper agent (general purpose, fresh context) and tell it only that sentence: nothing about the video, nothing of your opinion. A film is read in parts: then the command prints several files,
 one new helper for each, several at the same time. When every answer file is there, run the same command again.
+"THE JUDGE ASKS YOU": that one question you answer yourself, as the maker; a script checks it on the scene, then fresh eyes look once more.
 <!-- /only -->
 <!-- only:free -->
 Start a new helper, or a new chat, and give it only that sentence. A film is read in parts: then it prints several files, one new helper for each, several at the same time. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
-No helper and no second chat? Then ask the buyer to open one. Never answer it yourself.
+No helper and no second chat? Then ask the buyer to open one. Never answer it yourself. Only when the studio says "THE JUDGE ASKS YOU" you answer, as the maker, honestly.
 <!-- /only -->
 
 Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named part new and simpler, and ask again.

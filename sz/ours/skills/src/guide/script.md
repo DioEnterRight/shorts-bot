@@ -15,7 +15,7 @@
 - An option of the brief that this story has no person or thing for: `python studio.py swap <video> <option>` (the prop may be the story's own main object). Never add a second story to please an option.
 - A true story: `python studio.py source <video> <address>` for two pages, read what it keeps, and take every fact from there. The judge gets the same text.
 - `key_word`: the number of the hook's most important word, counted from 0; the music's first hit falls on it. `pauses`: extra seconds of silence before a line.
-- `feel` on a line: how it is said and how long the feeling is, like "sad long" or "surprised short" (left out = plain). `faces`: who shows which face, short, mid or long, and on which word. Both lists stand in the brief. `react`: who answers the line with face or body, and how. `model_at`: the word on which the main thing of
+- `feel` on a line: how it is said (left out = plain); `size`: how big the moment is: short, mid or long. `faces`: who shows which face, short, mid or long, and on which word. Both lists stand in the brief. `react`: who answers the line with face or body, and how. `model_at`: the word on which the main thing of
   the line comes into the picture.
 - `who` on a line: who speaks it ("narr" or left out = the narrator). `voices`: one setting for each person who speaks, never the same for two; the list stands in the brief.
 - `intended`: what the script WANTS although it would look broken (a ghost, somebody flying, a thing cut open to show its inside, upside down, bursting ...), each with the words of its line. The judge says yes to it at the script

@@ -14,7 +14,7 @@ work it out? Then take a person or a thing out of the story.
 8 INSIDE: ask it for every line: does this line explain an inside, or how something works? Yes: one entry in "intended" with "what": "see-inside".
 9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended".
 10 FEELING, first the voice: every line gets "feel": plain, quiet, low, quick, loud, sad, glad, angry, afraid, surprised, wonder, tired, proud or tender. Most are plain. The wrong opinion = loud. The answer to it = quiet.
-The answer seen = low, with 0.5 before it in "pauses". The last line = plain. Then the length, one question: how big is this moment? A small thing by the way = short. A thought = mid. The one moment the film is about = long.
+The answer seen = low, with 0.5 before it in "pauses". The last line = plain. Then "size", one question: how big is this moment? A small thing by the way = short. A thought = mid. The one moment the film is about = long.
 Then the faces: who is seen in this line, which face, which length, on which word? "faces": [{"who": "policeman", "what": "surprise", "size": "long", "at": "prints"}]. Never the same feeling with the same length in two lines in a row. At
 most two long ones in a film.
 11 WHO SPEAKS: ask it for every line: do these words come out of a person's own mouth? Yes: "who": "<person>", and that person gets one setting in "voices". No: "who": "narr". At most three people speak, one or two are better.
@@ -24,7 +24,7 @@ The judge must say yes to it now; later nothing can be added. Without the entry 
 WORKED EXAMPLE (learn the form; its story, place and things are used up):
 1 A baker leaves his shop door wide open every night. 2 The policeman: "You are begging to be robbed!" 3 Flour lies all over the floor; the policeman calls it a mess. 4 The floor: white and smooth; one trail of prints; swept clean.
 5 In the morning the money box is gone, and white footprints walk down the street to one green door. 6 the thief's shoes; the box is back; the neighbours laugh; the policeman buys flour. 7 "He still never locks the door. He only
-sweeps less." 8 no. 9 no: "intended": []. 10 line 1 plain, the policeman loud, the baker's answer quiet, the footprints "low long" and the policeman's face there: surprise long, the last line plain and the baker's face: smile short. 11 the policeman's line "who": "policeman", all others "narr"; "voices": {"policeman": "big"}.
+sweeps less." 8 no. 9 no: "intended": []. 10 line 1 plain, the policeman loud, the baker's answer quiet, the footprints low and long and the policeman's face there: surprise long, the last line plain and the baker's face: smile short. 11 the policeman's line "who": "policeman", all others "narr"; "voices": {"policeman": "big"}.
 <!-- /packet -->
 
 <!-- packet:free_camera -->
@@ -43,13 +43,14 @@ PICTURE AND PEOPLE, STEP BY STEP. For every line answer six questions:
 3 Is it about many? One thing three to nine times in a row, one of them different, never nine different things.
 4 Does the line have an "intended" entry? Then make it clearly meant, as its "looks" says. See-inside: show the thing from outside for 1 second, open it on its word, one glowing colour for the inside, then close it again.
 5 An effect? FIRST the style of the whole film (its mood), THEN this line. The list below has the five that fit this mood best. Take one only when the line needs it, most lines need none, and never the same set as the last film.
-6 Would a stranger call something in this line a mistake, although you made it on purpose? Yes: one note in maker_notes.json. No: nothing.
+6 Would a stranger call something in this line a mistake, although you made it on purpose (it hangs, flies, falls, bursts, flashes)? Yes: one note in notes.json. No: nothing. No note at all: [].
 EXAMPLE (the baker, mood playful, sly): l5 the flour dust in the morning light; no other effect in the whole film.
-THREE SOLVED NOTES (learn the form):
-{"id": "M1", "line": "l7", "shot": "the policeman on the ceiling", "from": 24.0, "to": 26.2, "looks": "a man stands head down in the air", "meant": "he dreams that he walks on the ceiling, the line says so", "proof": "l7: walks on the ceiling, intended i2"}
-{"id": "M2", "line": "l5", "shot": "along the prints", "from": 17.1, "to": 19.0, "looks": "the lamp stays at one place while the street moves", "meant": "the policeman carries the lamp and the camera walks beside him", "proof": "film.js lampAt(t) follows the hand, camera key w(5,2)"}
-{"id": "M3", "line": "l4", "shot": "the ghost sweeps", "from": 13.0, "to": 15.5, "looks": "one can see the shelf through the man", "meant": "he is a ghost, only the broom is solid", "proof": "l4: his ghost still sweeps, intended i1"}
+THREE SOLVED NOTES (learn the form; thing and cause are names in film.js):
+{"by": "movement", "from": 12.0, "to": 15.5, "thing": "cup", "looks": "the cup hangs in the air", "why": "it hangs on a thin thread from the lamp", "cause": "thread"}
+{"by": "movement", "from": 20.1, "to": 21.4, "thing": "shard", "looks": "pieces fly together by themselves", "why": "the clock runs backwards and the vase is whole again", "cause": "vase"}
+{"by": "light", "from": 31.0, "to": 31.4, "thing": "room", "looks": "the whole picture turns white", "why": "the baker takes a photo, one hears the click", "cause": "camera_box"}
 NOT a note: a cut fist, a cup beside the hand, a wrong word, a missing person, a foot in the floor. Repair these.
+When the judge asks you later: say "mistake" when it is one. "meant" only with a claim that the scene really does.
 <!-- /packet -->
 
 <!-- packet:judge_camera -->

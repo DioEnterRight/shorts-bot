@@ -53,14 +53,14 @@ def tells_repair(ep):
 def in_the_floor(S, ep) -> str:
     """The same film with one man half a metre lower: the machine must say so, a judge may overlook it."""
     page, seen = (ep / "film.js").read_text(encoding="utf-8"), []
-    for bad in (False, True):
+    for bad in (True, False):
         (ep / "film.js").write_text(page.replace("if (bad === 'sunk')", "if (true)") if bad else page, encoding="utf-8")
         S.c_precheck(Namespace(video=NAME))
         seen.append([str(f) for f in S.load(S.qc(ep) / "stagecheck.json")["findings"] if f["rule"] == "sunk"])
     (ep / "film.js").write_text(page, encoding="utf-8")
-    assert not seen[0], f"nobody is in the floor: {seen[0]}"
-    assert seen[1], "a man half a metre in the floor was not named"
-    return seen[1][0][:160]
+    assert not seen[1], f"nobody is in the floor: {seen[1]}"
+    assert seen[0], "a man half a metre in the floor was not named"
+    return seen[0][0][:160]
 
 
 def no_notes(S, ep) -> str:
@@ -69,7 +69,7 @@ def no_notes(S, ep) -> str:
         with contextlib.redirect_stdout(said):
             S.c_draw(Namespace(video=NAME, stage="rough"))
     except SystemExit:
-        if "maker_notes.json is missing" in said.getvalue():
+        if "notes.json is missing" in said.getvalue():
             return "stopped as it should"
         print(said.getvalue())
         raise
@@ -154,8 +154,7 @@ def main() -> int:
         if stage != "look":
             if stage == "rough":
                 step("no draw without the maker's notes", lambda: no_notes(S, ep))
-                S.dump(ep / "maker_notes.json", {"notes": [{"id": "M1", "line": "l1", "shot": "the parcel changes hands", "from": .5, "to": 1.5, "looks": "the parcel seems to float", "meant": "a hand holds it from behind",
-                                                            "proof": "film.js hand track of the fixture"}]})
+                S.dump(ep / "notes.json", [{"by": "movement", "from": .5, "to": 1.5, "thing": "parcel", "looks": "the parcel seems to float", "why": "a hand holds it from behind", "cause": ""}])
             step(f"draw the {stage}", lambda stage=stage: S.c_draw(Namespace(video=NAME, stage=stage)))
             brain.HERE["folder"], brain.HERE["open"] = S.qc(ep) / "judge", []
             step(f"read the whole {stage} in parts", lambda stage=stage: S.watch(ep, stage, S.qc(ep) / f"film_judge_{stage}"))
