@@ -6186,7 +6186,8 @@
       "ig_state": "posted",
       "yt_video_id": "kiH2VpJ6d-Y",
       "yt_state": "posted",
-      "published_at": "2026-12-13T14:26+05:30"
+      "published_at": "2026-12-13T14:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261212-201012-en-the-hunt-brothers-and-silver",
@@ -10704,7 +10705,11 @@
       },
       "tag": "vid-20261226-160930-hi-selling-wedding-mandap-petal",
       "status": "queued",
-      "created": "2026-12-26T17:47+05:30"
+      "created": "2026-12-26T17:47+05:30",
+      "slot": "2026-12-27 14:24",
+      "ig_media_id": "18102682346695957",
+      "ig_link": "https://www.instagram.com/reel/DhcjMevTrxW/",
+      "ig_state": "posted"
     },
     {
       "id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
