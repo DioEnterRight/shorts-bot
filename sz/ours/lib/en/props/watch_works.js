@@ -64,9 +64,9 @@ const lay = (g, cx, cy, s) => { const p = g.attributes.position, uv = g.attribut
 
 // a cool little studio for the silver to mirror: under the shop's warm lamp and in the room's own reflection a neutral metal reads as brass
 const coolRoom = ctx => M.memo('watch_cool_room', () => {
-  const s = new THREE.Scene(); s.background = new THREE.Color(.16, .19, .25);
+  const s = new THREE.Scene(); s.background = new THREE.Color(.20, .215, .24);
   const panel = (c, q, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(q), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
-  panel('#e4efff', 2.4, 0, 4, 1, 5, 3); panel('#f4f8ff', 1.6, -4, 1, 2, 2, 3); panel('#bcd4ff', 1.3, 4, 1.5, -2, 2.5, 2.4); panel('#cfdcf5', .8, 0, 1, 5, 4, 1.2); panel('#1c1d22', 1, 0, -4, 0, 9, 9);
+  panel('#eef4ff', 2.0, 0, 4, 1, 5, 3); panel('#ffffff', 1.4, -4, 1, 2, 2, 3); panel('#dde7f8', 1.1, 4, 1.5, -2, 2.5, 2.4); panel('#e4e9f4', .8, 0, 1, 5, 4, 1.2); panel('#1c1d22', 1, 0, -4, 0, 9, 9);
   const p = new THREE.PMREMGenerator(ctx.renderer), t = p.fromScene(s, .03).texture; p.dispose(); return t;
 });
 
@@ -74,7 +74,7 @@ const coolRoom = ctx => M.memo('watch_cool_room', () => {
 //      caseMat: a material for both cases }  → { watch (group, its back on z = 0), node, mats, pose(state), opens(toModel), parts }
 export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, caseMat = null } = {}) {
   const k = R / .025, plain = { normalMap: null, roughnessMap: null }, brass = own(S.brass, { ...plain, roughness: .42 }), gilt = own(S.brass, { ...plain, color: '#b9995c', roughness: .45 }), steel = own(S.steel, { ...plain, roughness: .38 }),
-    blued = own(S.blued, { ...plain, color: '#1b2a4a', roughness: .3 }), metal = caseMat || new THREE.MeshPhysicalMaterial({ color: '#dfe8f6', metalness: 1, roughness: .3, envMap: coolRoom(ctx), envMapIntensity: 1 }), glass = clockGlass(ctx), slot = S.slot,
+    blued = own(S.blued, { ...plain, color: '#1b2a4a', roughness: .3 }), metal = caseMat || new THREE.MeshPhysicalMaterial({ color: '#e8ecf2', metalness: 1, roughness: .34, envMap: coolRoom(ctx), envMapIntensity: 1 }), glass = clockGlass(ctx), slot = S.slot,
     ruby = new THREE.MeshPhysicalMaterial({ color: '#8e1230', roughness: .1, clearcoat: 1 }), stone = new THREE.MeshPhysicalMaterial({ color: '#eef4ff', roughness: .03, clearcoat: 1, envMapIntensity: 2 });
   const W = new THREE.Group(); W.name = 'watch';
   const gravure = (seed, rim) => { const t = engraving(seed, rim); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return own(S.brass, { ...plain, roughness: .46 }, t); }, engraved = gravure(23, true), onCock = gravure(31, false);
@@ -111,13 +111,13 @@ export function watch(S, ctx, { R, T, rd, dial = 'enamel', seconds = false, case
 
   // the movement: dial plate, dial, hands, the two plates on their pillars, what is between them, the balance side
   // the movement hangs on a hinge at twelve: its pin lies between the dial plate and the case's rim, under the bezel; two knuckles with their lugs on the rim, one between them on the dial plate
-  const yh = ri - .0009 * k, zh = ZH - .0009 * k, rk = .0009 * k, rp = .00035 * k;
+  const yh = ri - .0011 * k, zh = ZH - .0009 * k, rk = .00065 * k, rp = .00026 * k;
   const knuckle = w => turned([[rp + .00004 * k, -w / 2], [rk, -w / 2], [rk, w / 2], [rp + .00004 * k, w / 2], [rp + .00004 * k, -w / 2]], 32).rotateZ(PI / 2);
   const hung = part('movement', 0, yh, zh, inner), mv = new THREE.Group(); mv.name = 'movement works'; mv.position.set(0, rm - yh, ZH - zh); hung.add(mv);
   const Z = z => z - ZH, at = (x, y, z) => [x, y - rm, Z(z)], sides = [-.0021 * k, .0021 * k];
-  add('case hinge', metal, sides.flatMap(x => [knuckle(.0017 * k).translate(x, yh, zh), new THREE.BoxGeometry(.0017 * k, ri + .0004 * k - yh - .0004 * k, .0010 * k).translate(x, (yh + .0004 * k + ri + .0004 * k) / 2, zh - .0002 * k)]), inner);
-  add('hinge pin', steel, [roll(rp, .0064 * k, 0, 0, 0, 16).rotateY(PI / 2).translate(0, yh, zh), ...[-1, 1].map(s => roll(.00058 * k, .0004 * k, 0, 0, 0, 16).rotateY(PI / 2).translate(s * .0032 * k, yh, zh))], inner);
-  add('movement hinge', gilt, [knuckle(.0022 * k), new THREE.BoxGeometry(.0022 * k, .0013 * k, .0008 * k).translate(0, -.00105 * k, 0)], hung);
+  add('case hinge', metal, sides.flatMap(x => [knuckle(.0017 * k).translate(x, yh, zh), new THREE.BoxGeometry(.0017 * k, ri - .0002 * k - yh - .0003 * k, .0008 * k).translate(x, (yh + .0003 * k + ri - .0002 * k) / 2, zh - .0001 * k)]), inner);
+  add('hinge pin', steel, [roll(rp, .0064 * k, 0, 0, 0, 16).rotateY(PI / 2).translate(0, yh, zh), ...[-1, 1].map(s => roll(.00045 * k, .0004 * k, 0, 0, 0, 16).rotateY(PI / 2).translate(s * .0032 * k, yh, zh))], inner);
+  add('movement hinge', gilt, [knuckle(.0022 * k), new THREE.BoxGeometry(.0022 * k, .00115 * k, .0008 * k).translate(0, -.00092 * k, 0)], hung);
   add('dial edge', brass, [slab(rm, Z(ZH - .0022 * k), Z(ZH - .0008 * k), [.0016 * k], .00025 * k, 64).translate(0, -rm, 0)], mv);
   add('dial enamel', new THREE.MeshPhysicalMaterial({ color: dial === 'silver' ? '#b9b6ad' : '#efe8d4', roughness: .18, clearcoat: 1 }), [slab(rd, Z(ZH - .0008 * k), Z(ZH - .00012 * k), [.0012 * k], .00018 * k, 64).translate(0, -rm, 0)], mv);
   const face = style => { const t = dialPicture(style); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return new THREE.MeshPhysicalMaterial({ map: t, roughness: style === 'silver' ? .34 : .16, metalness: style === 'silver' ? .55 : 0, clearcoat: 1, clearcoatRoughness: .05 }); };
