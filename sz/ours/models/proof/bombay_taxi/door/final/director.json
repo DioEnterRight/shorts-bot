@@ -3,17 +3,47 @@
  "stage": "final",
  "module_sha": "2722526d29e9c141",
  "film_sha": "6fbb77a445df3bab",
- "verdict": "reject",
- "judge": "none",
- "fixes": [
-  {
-   "kind": "judge:none",
-   "what": "no judge answered (Claude and the free models failed)",
-   "where": "judge",
-   "fix": "run the step's judge again when a model answers"
-  }
- ],
- "answer": null,
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2722526d29e9c141+6fbb77a445df3bab+final",
+  "sight": "5144",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the strips every door swings out about its front-edge hinge, with the shut edge arcing away from the body (front right 2.85 s, rear right 5.05 s, rear left 15.45 s, front left 17.85 s). The bonnet flips up about its rear edge at 22.85 s and the boot lid about its rear edge at 11.45 s. Windows drop straight down as glass panes. Nothing slides, shrinks or vanishes.",
+   "2": "Yes, a real inside. Cabin: red ribbed seat cushions and backs, door cards, the steering wheel and dash with a speedometer, a gear lever, three pedals, the glove box, and a mirror. Bonnet (23-25.5 s): air cleaner, engine block, a chrome-ribbed part, a battery or box, and the fan. Boot: a dark but shaped well with a lid lining.",
+   "3": "No hole, missing face or clipping seen. The see-through gaps are the open door frames and the wound-down glass, with the street visible through them and clean edges. The bonnet and boot undersides are solid. The glass reads as clear glass. The 24-25.5 s close-up on the engine is very dark, but it shows no tear.",
+   "4": "Mostly yes. The doors, seats, boot and bonnet are well lit and in focus. The engine close-up (24-25.5 s) and the pedals (28.3 s) are dark and low-contrast. The pedals are readable only as silhouettes. This is a note, not a fault.",
+   "5": "All pairs are right for the type. Doors and the boot or bonnet hinge, windows wind down, the wheel and gear lever turn, the flag drops, the wipers sweep, the pedals tilt and the fan turns. The pedal, gear lever and glove box pairs change only slightly, but they do change. The wheel is on the right and the meter is on the left, both as the maker says.",
+   "6": "No floating part, flat picture standing in for a part, or pass-through seen. The bonnet hinges at the scuttle and the boot lid at the rear edge without cutting into the body. Door edges stay clear of the sills.",
+   "7": "I cannot judge this. side_by_side.jpg was not in the files I was given. Against the look pack, the taxi's materials, bevels, chrome, plate and seats look well made and consistent with that house look.",
+   "8": "The maker's word explains what I see: front-hinged doors, the red-flag meter outside on the far (left) side, the right-hand wheel, and the open bonnet filling the windscreen at 22-23 s. Nothing in the pictures contradicts it, and I found no extra fault. The 32-33 s end of the strip puts the camera inside the seat back, which fills the frame with red. That is a camera note, not a model fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "24-25.5 s, 28.3 s",
+    "what": "The engine close-up and pedal views are very dark, so detail is hard to read.",
+    "fix": "Optional: add fill light to the engine bay and footwell for the proof shots."
+   },
+   {
+    "severity": "note",
+    "time": "32-33 s",
+    "what": "The camera ends inside the rear seat back, showing only red.",
+    "fix": "Optional: end the proof pass on the glove box."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so Q7 is unanswered.",
+    "fix": "Include it next round."
+   }
+  ],
+  "fixes": []
+ },
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",

@@ -47,3 +47,8 @@ Drawn here and seen between r7 and r8: soft waves still read as dough; first fac
 - defects: (changed for all of it) hewn in flat facets that meet on lines, the hole's rounded edge follows the lip, greyer stone, the picture laid by place.
 
 Pictures of r8 seen at full size: rock, no ghost ring, no patchwork.
+
+## r9
+- defects: (changed for it) the final film showed thin pale blades standing at the rim: every blow is now a sloping, hollow, rough break through the whole rim, no blade can stay.
+
+Pictures of r9 seen: the rim is chipped all round, the breaks slope, no blade stands. A few short dark slits stay on the face.

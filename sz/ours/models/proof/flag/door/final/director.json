@@ -3,40 +3,77 @@
  "stage": "final",
  "module_sha": "68fe472063da2169",
  "film_sha": "5363e5cede8af401",
- "verdict": "pass",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Halyard loop detached from the sheave after the truck turns",
+   "where": "truck at about 7.45-8.75 s (lib/en/props/flag_mesh.js, truck and rope wheel)",
+   "fix": "Attach the rope's top to the turning truck so it keeps passing over the sheave, or limit the truck turn to what the rope can follow."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "When the truck turns, the halyard loop stays behind. The arch hangs beside the truck, left of and below or above the sheave, and does not pass over it. It reads as a floating rope. At 7.08 s, before the turn, the rope correctly runs over the sheave.",
+   "where": "7.92-8.75 s; motion_pairs truck cell (right)",
+   "fix": "Make the rope's top follow the sheave: parent the halyard's top loop to the turning truck, or aim its top at the sheave's rim each frame. Or limit the truck turn so the rope still passes over the wheel. The rope should always touch the sheave's rim."
+  }
+ ],
  "answer": {
   "film_sha": "68fe472063da2169+5363e5cede8af401+final",
-  "sight": "2538",
-  "verdict": "pass",
-  "pass": true,
+  "sight": "1821",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Nothing like a door here, so the test is the flag, the truck and the rope wheel. The flag is hoisted and struck on the halyard: it is high at 0.4 s, comes down past the pole top at 4-9 s, and is at half-mast at 13.75 s. The truck arm turns about the pole, and its rope wheel turns with the rope. Nothing slides, shrinks or vanishes.",
-   "2": "This is not a part with an inside. The close views show real parts at different depths: a gold finial ball on a brass neck, a ridged collar, a side arm with a ring, a sheave in a bracket, a two-strand blue and white halyard, and a wooden cleat with a rope tie. At the foot there is a concrete block, a galvanised plate with gussets, bolts and a cloth-flag toggle. None of these is a flat picture or a black hole.",
-   "3": "I found no hole, torn face, back face or part passing through another. The only see-through gaps are the ring on the truck arm and the sheave's axle and rope-wheel holes. Each shows background through clean edges, which is right for a real halyard truck. The flag cloth is closed with stitched hems, and the cloth and halyard do not clip the pole in the frames I opened.",
-   "4": "Yes. The truck, sheave and rope are lit and sharp at 7.08 s. The flag and the foot are clear at 0.42, 13.75 and 19.58 s. Some strip frames are blurred by the camera moves (5-6 s, 16-17 s), where the flag fills the frame; that is a camera choice and not a model fault.",
-   "5": "No pair is wrong. The truck at its far end shows the arm and sheave turned about the pole, which is right for a truck that turns with the wind. The rope wheel shows a small turn of the bolt and holes. The hoisted-flag pair is cropped to the pole top, so the rest cell has the flag at the top left and the moved cell has it gone. That is consistent with the 0-3.36 m travel, and the 4 fps strip confirms the real motion.",
-   "6": "I found no hole, flat stand-in, floating part or part passing through another. The sheave, cleat, toggle, bolts and base plate all sit on the pole or the block. The ring and wheel holes are open parts of the design.",
-   "7": "Ours is as well made as the pack's, and in places better. It has a stitched hem, a bevelled concrete block with a galvanised plate and bolts, a braided rope and a metallic finial. Nothing is clearly worse. The pole shaft is plain, and the ridged collar texture is slightly coarse.",
-   "8": "The pictures match the maker's word. The flag flies in every frame because wind is on. The cloth hangs straight down beside the pole in the strip frames where it has been struck (about 14-16 s) and again at 4-9 s. I see no fault beyond what the maker says."
+   "1": "The mechanism works. The flag is struck and hoisted on the halyard (t00-4 high, t09-13 rising, t13-16 half-mast, t17-18 hanging beside the pole). The truck turns about the pole axis (motion_pairs, 7.45 s). The rope wheel turns on its pin. Nothing slides, shrinks or vanishes. One fault: when the truck turns, the rope no longer follows it (see finding 1).",
+   "2": "Nothing opens in this model, so no inside is expected. What shows is real parts at different depths. There is a gold ball finial on a brass neck. The ribbed truck cap carries a sheave with a pin and a bracket arm, and the other arm ends in an eye. A braided halyard runs down to a pole cleat, with toggles and a coiled tail at 18-19 s. At the foot there is a galvanised base plate with bolts on a concrete block.",
+   "3": "No holes, tears or see-through faces on the pole, flag, truck or base. The flag cloth shows no open edge at any frame. It has stitched hems, and the hoist edge sits on the halyard clips (t10.42, t17.08). The only gaps are real open design: the eye ring on the truck arm and the holes in the sheave disc, both with the background showing cleanly. One fault: the rope arch looks disconnected from its sheave (finding 1).",
+   "4": "Yes, mostly. The truck, sheave and rope are lit and in focus at 7.08-8.75 s. The flag and cleat read well at 17-19 s. At 7.92 and 8.75 s a sun glint sparks on top of the ball and behind it. It is minor, not a hole.",
+   "5": "Hoisted flag: correct. It travels up and down the halyard, and the end-of-travel cell has the flag lowered out of frame. Truck: a truck swivelling on the pole is right for the real type. In the 'moved' cell the arm and sheave have swung round but the halyard loop stayed put, so the rope is no longer over the wheel (finding 1). Rope wheel: its pin and holes turn on their axis. That is fine, though the cell is blurry.",
+   "6": "No floating or flat stand-in parts and nothing passes through a solid. The one floating-looking element is the halyard arch after the truck turns. At 7.92 s it sits left and below the sheave. At 8.75 s its top is about 100 px left of and above the sheave, touching nothing.",
+   "7": "Ours holds up against the PACK frames in lighting, depth of field and materials. Cloth stitching, base plate bolts and braided rope are detailed. Clearly worse: the pole and truck have a flat lavender-white paint with banded ribbing that reads as aliased thread (7.08-8.75 s). The ground is plain flat grass, where the pack has textured stone. Both are taste, so notes.",
+   "8": "The maker's word explains the cloth hanging straight beside the pole in folds at 17-18 s, with the hoist edge held clear of the pole by the halyard. It does not explain the rope loop detaching from the sheave when the truck turns (7.92-8.75 s), so finding 1 stands."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "7.08 s",
-    "what": "The wooden cleat with a rope tie and the flag corner sit just below the truck while the flag is high. This reads slightly oddly, but it is the toggle point of the halyard.",
-    "fix": "None required."
+    "severity": "blocking",
+    "time": "7.92-8.75 s; motion_pairs truck cell (right)",
+    "what": "When the truck turns, the halyard loop stays behind. The arch hangs beside the truck, left of and below or above the sheave, and does not pass over it. It reads as a floating rope. At 7.08 s, before the turn, the rope correctly runs over the sheave.",
+    "fix": "Make the rope's top follow the sheave: parent the halyard's top loop to the turning truck, or aim its top at the sheave's rim each frame. Or limit the truck turn so the rope still passes over the wheel. The rope should always touch the sheave's rim."
    },
    {
     "severity": "note",
-    "time": "6-8 s",
-    "what": "The ridged collar texture under the finial is coarse. Foot, truck and cleat are marked [A] in the facts.",
-    "fix": "Optional polish only."
+    "time": "7.92, 8.75 s",
+    "what": "A sun glint sparks at the ball's edge. It is small and reads as a highlight.",
+    "fix": "Optional: move the camera a little off the sun line."
+   },
+   {
+    "severity": "note",
+    "time": "7.08-8.75 s",
+    "what": "The ribbed truck cap and pole paint are lavender and banded, and look slightly aliased.",
+    "fix": "Optional polish. The ribs are not sourced as facts."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "Foot, truck, cleat and rope are [A] in the facts.",
+    "fix": "None."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Halyard loop detached from the sheave after the truck turns",
+    "where": "truck at about 7.45-8.75 s (lib/en/props/flag_mesh.js, truck and rope wheel)",
+    "fix": "Attach the rope's top to the turning truck so it keeps passing over the sheave, or limit the truck turn to what the rope can follow."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "When the truck turns, the halyard loop stays behind. The arch hangs beside the truck, left of and below or above the sheave, and does not pass over it. It reads as a floating rope. At 7.08 s, before the turn, the rope correctly runs over the sheave.",
+    "where": "7.92-8.75 s; motion_pairs truck cell (right)",
+    "fix": "Make the rope's top follow the sheave: parent the halyard's top loop to the turning truck, or aim its top at the sheave's rim each frame. Or limit the truck turn so the rope still passes over the wheel. The rope should always touch the sheave's rim."
+   }
+  ]
  },
  "files": [
   "motion_pairs.jpg",
@@ -65,6 +102,7 @@
   "t17.08.jpg",
   "t17.92.jpg",
   "t18.75.jpg",
-  "t19.58.jpg"
+  "t19.58.jpg",
+  "side_by_side.jpg"
  ]
 }

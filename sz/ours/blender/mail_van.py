@@ -296,11 +296,11 @@ def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
         p, q = at(u0, a, d0), at(u1, b, d1)
         return span(p[0], q[0], a, b, p[2], q[2])
     st, mid = .085, (py[0] - .07 + y0 + .16) / 2
-    # one plate with holes, no joints: overlapping boxes left slivers that sparkled as white dots
+    # one plate with holes, no joints and no bevel: thinner than a pixel they sparkled as white dots
     a0, a1 = -w + st, w - st
     f = [rect(p, q, *py) for p, q in panes] + [rect(a0, a1, a, b) for a, b in ((y0 + .16, mid - .035), (mid + .035, py[0] - .08))]
     with S.part(name=name, longest=.7):
-        face(at, rect(-w, w, y0, y1), f, 0, .040, N, "door_paint", .003)
+        face(at, rect(-w, w, y0, y1), f, 0, .040, N, "door_paint", 0)
     with S.part(name="door sheet", longest=.7):
         boxes([bx(-w + st - .01, w - st + .01, y0 + .15, py[0] - .07, .016, .026)], N, "door_paint", 0)
     with S.part(name="door pane", longest=.7):

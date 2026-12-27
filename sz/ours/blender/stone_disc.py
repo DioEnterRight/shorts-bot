@@ -15,7 +15,7 @@ S.reset()
 R, HOLE, TILT = .90, .145, 7     # radius, the hole's radius at its waist, degrees it leans back
 N = S.node("stone disc", (0, 0, 0))
 rnd = __import__("random").Random(11)
-chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .010 + rnd.random() * .036, rnd.choice((1, -1)), math.radians(22 + rnd.random() * 40)) for _ in range(46)]      # angle, half width, depth, face it was struck from, slope of the break
+chips = [(rnd.random() * 2 * math.pi, .07 + rnd.random() ** 1.6 * .15, .10 + rnd.random() * .16, rnd.choice((1, -1)), math.radians(18 + rnd.random() * 44)) for _ in range(44)]      # angle, half width, depth against that width (a deep narrow bite has steep walls, which the mesh tears into teeth), face it was struck from, slope of the break
 
 
 def thick(q, a=0.0):
@@ -55,7 +55,8 @@ def struck(q, z, a):
         cq, cz = math.cos(slope), s * math.sin(slope)
         reach = (R - .05) * cq + math.hypot(.05 * cq, edge * cz)      # how far the whole rim reaches that way
         v = Vector((math.cos(a) * R, math.sin(a) * R, z * 2 + ca))
-        cut = reach - deep * (1 - d * d) ** .8 * (.9 + .35 * noise.noise(v * 9)) + .0025 * noise.noise(v * 34)
+        f = (1 - d * d) ** 1.4
+        cut = reach - min(.042, deep * w) * f * (1 + .5 * noise.noise(v * 8)) + f * (.006 * noise.noise(v * 13 + Vector((0, 0, q * 14))) + .003 * noise.noise(v * 27 + Vector((q * 25, 0, 0))))
         over = q * cq + z * cz - cut
         if over > 0:
             q, z = q - over * cq, z - over * cz

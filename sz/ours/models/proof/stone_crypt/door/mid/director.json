@@ -1,44 +1,44 @@
 {
  "id": "stone_crypt",
  "stage": "mid",
- "module_sha": "e96ddccab8baffcb",
+ "module_sha": "913ad723c70f3cd4",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e96ddccab8baffcb+5363e5cede8af401+mid",
-  "sight": "3254",
+  "film_sha": "913ad723c70f3cd4+5363e5cede8af401+mid",
+  "sight": "9762",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the strips the door swings out on its left-hand pins between t4.0 and t6.5 (about 105 deg). Its width stays constant and it does not slide, shrink or vanish. The motion_pairs sheet shows the same thing: shut and flush with a ring handle and two strap hinges at rest, then swung out on the hinge side at the end of travel. I opened one grid frame per second or so, not every strip frame.",
-   "2": "Yes, a real inside at several depths. From t4.8 to t9: a hanging lantern with a lit flame, a wall shelf on stone brackets holding wooden coffins with handles, a coffin lying on a lower shelf, a coffin on a four-legged trestle in the middle of the floor, a stone plaque with a raised cross on the back wall, a tiled floor and a ceiling. It is not an empty shell.",
-   "3": "No hole, tear or back-of-face found. The see-through areas are the open doorway, which shows the interior with clean jamb edges, and the camera's exit to the field at t24.5, which is the open door seen from inside. Door, jamb and steps do not clip. The door's inner face is dark textured iron with no gaps. One minor oddity is noted in the findings: the lid seam on the trestle coffin glows.",
-   "4": "Yes. At t4.8, t6.5 and t8.0 the opening and the inside are lit by the lantern and a cool fill, in focus, and not hidden by the door. The interior is dark but readable. The cross plaque (t17.2), shelves and coffins all read.",
-   "5": "Nothing wrong. A hinged door that swings on its pins (not a slide) is right for a receiving vault with a heavy lockable door. The only part listed is the vault door, and the pair sheet shows hinge-side rotation, with the door's width and the frame unchanged.",
-   "6": "No hole, see-through wall, flat stand-in, floating part or pass-through. The trestle coffin stands on four legs on the floor and the shelf coffins sit on their shelf brackets. The gable, arch and steps are solid and the roof is closed (t30-33). The door edge does not cut the jamb or the steps during the swing.",
-   "7": "Not answerable: side_by_side.jpg was not in the supplied file list, so I could not compare it with the PACK model and I make no claim here."
+   "1": "Yes. The iron door turns about its left-hand pins, a real swing and not a slide, shrink or vanish. In strip1 it is shut at 0-3.5 s and ajar at 4.0 s. It is fully open at 4.5-7 s, a thick dark leaf standing out about 100 degrees at the left of the doorway. The motion_pairs sheet shows the same: the ring pull and the hinge straps are on the shut door, and the leaf is clear of the steps and jamb when open. At 28.5-29.5 s the leaf is open again from the outside and still reads as hinged.",
+   "2": "There is a real inside at several depths. A lantern hangs from the ceiling and glows. Wooden coffins sit on two stone shelves on the left wall, with corbel brackets under them. A cross plaque is mounted on the back wall. A coffin stands on a trestle stand in the middle of the flagged floor. The floor tiles, the ceiling and the side wall are all there. It is not an empty shell, a flat picture or a black hole.",
+   "3": "No hole, tear or missing face seen. The only see-through gap is the open doorway, and that is a real part of the design: the vault interior shows through it with clean jamb edges. I saw no part passing through another while the door moves. The door leaf clears the jamb and the steps. The camera also passes the doorframe at 7-8 s and again at 23.5-24 s, and the thick stone frame is solid with both of its faces drawn.",
+   "4": "Yes. At 4.8 s and 5.5-7 s the opening is lit by the lantern, in focus and unobstructed, and the lantern, shelves, plaque and trestle coffin are readable. The vault is dim but readable. The interior still reads at 9-10 s and at 18-23 s, and the shelf coffins are visible. The outside is clean at 0.7 s.",
+   "5": "The one motion is the vault door, hinged on its two pins, 0 to 105 degrees. It is the right kind of motion for a real hinged heavy door, and the sheet shows it rotated, not slid. Nothing is wrong. The hinge side and the degrees are [A], which is fine.",
+   "6": "None found. Nothing floats: the coffins rest on shelves or the trestle, and the lantern hangs on its fitting. There is no flat picture standing in for a part. Both faces of the door are drawn. The cross plaque is a relief panel on the wall, not a hole.",
+   "7": "I cannot answer. side_by_side.jpg was not in the list of image files, so I did not see a PACK comparison. On its own the model is well made: chamfered stonework, a pointed arch with a quatrefoil roundel, a studded iron door with a ring pull, a lantern, and coffin lids with handles. The weakest part is the roof, which is a flat saturated blue (see the note on the roof)."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "t7.5-t11.0",
-    "what": "The seam between lid and body of the trestle coffin glows bright orange, like an emissive strip, and could read as a glowing gap. It is probably the lantern light on a raised lid edge. It is not a hole.",
-    "fix": "Optional: dim the lid-seam highlight, or drop the lid to sit flush on the body."
+    "time": "29.5-33 s",
+    "what": "The roof and the side wall read as a flat, saturated blue in shadow, plastic-like against the warm stone of the front.",
+    "fix": "Optional: make the roof slate grey-blue with some variation, or lift the side lighting."
    },
    {
     "severity": "note",
-    "time": "t29.5-t33",
-    "what": "The roof reads as saturated electric blue slate, especially in the shaded side view. This is taste, and the facts do not source a roof colour.",
-    "fix": "Optional: use a greyer slate."
+    "time": "8.5-11 s",
+    "what": "A bright orange band shows under the lid of the trestle coffin. It looks like the lantern lighting the lid's lower lip, but it can read as a glowing gap.",
+    "fix": "Optional: tone the band down, or check that the lid sits flush on the body."
    },
    {
     "severity": "note",
-    "time": "t0-t3",
-    "what": "The rendering is realistic 3D, not the cartoon style of the look_pack frames. That is normal for a model proof, and the frames carry no figures.",
-    "fix": "None."
+    "time": "17-19 s",
+    "what": "The camera passes very close to the coffin on the trestle, and its wood grain is smeared at close range.",
+    "fix": "Optional: keep the camera further off."
    }
   ],
   "fixes": []

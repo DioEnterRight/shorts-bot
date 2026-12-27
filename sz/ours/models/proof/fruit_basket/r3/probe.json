@@ -1,0 +1,41 @@
+{
+ "size": [
+  0.4054,
+  0.3806,
+  0.4057
+ ],
+ "min": [
+  -0.2024,
+  0.0006,
+  -0.2021
+ ],
+ "max": [
+  0.203,
+  0.3812,
+  0.2035
+ ],
+ "triangles": 13268,
+ "meshes": 15,
+ "names": [
+  "apples",
+  "lemons",
+  "oranges",
+  "pears"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "handle",
+   "part": "basket",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 0.378,
+    "z": 0
+   }
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

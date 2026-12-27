@@ -15,3 +15,6 @@ Pictures seen (the same build drawn here): the open hood shows board, controller
 - defects: (changed for it) metal again with a brighter surrounding to mirror.
 
 Pictures of r3 seen at full size: no fault that stops it; metal reads as metal.
+
+## r4
+- defects: (changed for it) the walk flicked the bell while the hood stood open and hid it: now the bell comes first, then the hood.

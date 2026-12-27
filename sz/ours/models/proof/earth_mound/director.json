@@ -1,0 +1,43 @@
+{
+ "id": "earth_mound",
+ "module_sha": "3d073f0c860da24c",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3d073f0c860da24c",
+  "sight": "5955",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a loose, clod-strewn spoil mound of brown loam with stones and a few grass turves on the flanks. The outline is a long ridge, about 35 degrees at the flanks. No machine, tool, or other type, era or region feature is visible, and nothing marks it to a place. The grave itself is not in the frames, which is fine for a spoil heap.",
+   "2": "No floating parts and no holes. The turves lie on the slopes. In the close view (t1.00), the left turf's lower-left edge has a dark shadow gap under it. That is the lip of a slab lying on loam and reads as natural. The mound edge meets the lawn cleanly, with no seam or tear in the skirt. It looks finished from all four angles.",
+   "3": "The size is plausible: 4.2 x 2.7 m footprint and 0.95 m high, for about 3.7 m3 of grave spoil. No figure stands beside it. In the wide shots it sits believably against the lawn grass and trees. It is not a held prop, so no scale-up applies.",
+   "4": "Yes. It has a clean PBR look with readable clods, a soft light and shadow, and a grass-turf and lawn palette that fits the look_pack's warm, saturated world. It is not a stack of primitives. It is more detailed than the flat-toon figures, but it matches the set-dressing and landscape quality of the train frame."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The turf slabs are very flat and uniformly green, and the left one shows a dark under-lip gap. This is taste, not a fault.",
+    "fix": "Optional: add a little soil crumble along the turf edges and vary the turf tint."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t3.00",
+    "what": "The 'rests at 35 degrees' fact is [A], and the mound is lower and rounder at the ends than a steep heap. Nothing sources a stricter shape.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 0
+}

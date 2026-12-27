@@ -1,0 +1,205 @@
+{
+ "id": "hostel_drone",
+ "module_sha": "39f5f59139f91f37",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 17,
+ "worked": "7 of 7",
+ "starts": {
+  "hood": 2.2,
+  "battery": 10.6,
+  "rotor 1": 15.4,
+  "fan rotor": 5.2,
+  "rotor 3": 8.2,
+  "rotor 4": 13,
+  "bell striker": 3.9
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "17.0 s, never within 2.5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "12 of 11610 rays meet the back of a face (hostel drone mirror \u00d712)"
+  },
+  {
+   "what": "hood",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.2,
+    3.1
+   ],
+   "box": [
+    [
+     -0.293,
+     0.133,
+     0.346,
+     0.375
+    ],
+    [
+     -0.26,
+     0.234,
+     0.435,
+     0.837
+    ]
+   ]
+  },
+  {
+   "what": "battery",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.6,
+    11.5
+   ],
+   "box": [
+    [
+     -0.12,
+     -0.153,
+     0.392,
+     -0.01
+    ],
+    [
+     -0.239,
+     -0.361,
+     0.119,
+     -0.043
+    ]
+   ]
+  },
+  {
+   "what": "rotor 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "15.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    15.4,
+    16.3
+   ],
+   "box": [
+    [
+     -0.939,
+     -0.096,
+     -0.782,
+     0.117
+    ],
+    [
+     -0.99,
+     -0.701,
+     -0.068,
+     -0.039
+    ]
+   ]
+  },
+  {
+   "what": "fan rotor",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5.2,
+    6.1
+   ],
+   "box": [
+    [
+     -0.898,
+     -0.355,
+     0.362,
+     0.012
+    ],
+    [
+     -0.839,
+     -0.355,
+     0.839,
+     0.006
+    ]
+   ]
+  },
+  {
+   "what": "rotor 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.2,
+    9.1
+   ],
+   "box": [
+    [
+     -0.986,
+     -0.374,
+     -0.036,
+     0.054
+    ],
+    [
+     -0.953,
+     -0.394,
+     0.622,
+     0.037
+    ]
+   ]
+  },
+  {
+   "what": "rotor 4",
+   "rule": "works",
+   "ok": true,
+   "detail": "13.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    13,
+    13.9
+   ],
+   "box": [
+    [
+     -0.948,
+     -0.269,
+     0.262,
+     0.113
+    ],
+    [
+     -0.987,
+     -0.358,
+     0.988,
+     0.062
+    ]
+   ]
+  },
+  {
+   "what": "bell striker",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.9,
+    4.8
+   ],
+   "box": [
+    [
+     -0.016,
+     0.702,
+     0.101,
+     0.738
+    ],
+    [
+     -0.204,
+     0.666,
+     -0.091,
+     0.683
+    ]
+   ]
+  }
+ ]
+}

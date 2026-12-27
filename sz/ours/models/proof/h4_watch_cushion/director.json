@@ -1,0 +1,161 @@
+{
+ "id": "h4_watch_cushion",
+ "module_sha": "d7b74457cb274258",
+ "hands_sha": "94bd42be499bc0f8",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/h4_watch_cushion",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+  },
+  {
+   "kind": "hands:odd",
+   "what": "grip counter-g00: a grip no real person would use",
+   "where": "2.1 s bow (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "hands:odd",
+   "what": "grip counter-g01: a grip no real person would use",
+   "where": "5.0 s outer case (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "Grip g00: hand on the dial instead of the bow ring",
+   "where": "counter, t=2.10 s, bow, hero R",
+   "fix": "Pinch or hook the bow ring with the fingertips, keep the palm off the dial, no gap and no clipping."
+  },
+  {
+   "kind": "judge",
+   "what": "Grip g01: hand over the dial instead of holding the case",
+   "where": "counter, t=5.00 s, outer case, hero R",
+   "fix": "Hold the case by its edge or sides (or cradle it from below), keep the dial visible, rest the hand on the surface."
+  },
+  {
+   "kind": "judge",
+   "what": "Hands row has no passing grip crops",
+   "where": "proof/h4_watch_cushion",
+   "fix": "Re-run the hands fixture after the grip changes until the row passes."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Grip g00 (prop 'bow'): the hero's right hand lies flat across the top of the case and covers the dial. It is not on the bow ring, which is off to the right, so nothing is pinched or hooked. No person grips a watch bow like this, and the hand's black outline blocks the watch face.",
+   "where": "2.10 s",
+   "fix": "Put the fingertips or thumb and forefinger on the bow ring itself, with the palm clear of the dial and the hand resting on the ring surface (no gap, no clipping). Move the camera or hand so the dial stays readable."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Grip g01 (prop 'outer case'): the hand lies over the front of the case and dial, and its outline cuts across the bezel. It isn't holding the case rim or sides, so the dial is hidden and the hand reads as sitting on the glass.",
+   "where": "5.00 s",
+   "fix": "Make it a real hold: thumb and fingers on the case edge (sides) or a palm cradle under the case, with the hand outside the dial area. It should touch the case with no overlap and no gap."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The machine verdict is fix: the 'hands' fixture row has no grip crops that pass stagecheck.",
+   "where": "proof",
+   "fix": "Rework both grips, re-run the hands fixture so the row passes, and re-judge."
+  }
+ ],
+ "answer": {
+  "film_sha": "d7b74457cb274258+94bd42be499bc0f8",
+  "sight": "6456",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly right: a silver pair-cased verge watch with a ring bow, a cream dial, radial Roman numerals, Arabic minute numbers 5 to 60, blued hands and a foliage dial design. The gilt movement in the 3 s still, with its jewel, small regulator dial and engraved plate, matches the 1759-1780 English type. I can't see any other era's or region's part (no crown, no stem-wind, no wristwatch lugs). The outer case is smooth, with no hallmark, reeded edge or pendant collar. That is a [A] detail, so only a note.",
+   "2": "No hole or tear in a solid part. In the 2 s still the case is open and the dial sits recessed with a gold edge showing. A large semi-transparent ghost arc of the bow sweeps across the foreground, which reads as a smear or a double ring. In the 3 s still the movement stands tilted over the open, empty case with no hand or support; its hinge side is by the bow ring, so it is plausible as a demo pose. The open case interior is plain silver. These are notes only, not faults of the model itself.",
+   "3": "The watch is about the sourced 130 mm. In the grip crops it looks about real size, or smaller, next to the puppet's mitten hand, and the cushion plus watch look small on the pedestal. A held hero prop should be 1.3-1.5x, so a size-up is advisable for the film. Against the cushion the proportions are right.",
+   "4": "Yes. The PBR silver has soft highlights and rounded bevelled rims, the velvet cushion, gold cord and tassels read cleanly, and the shapes are readable at phone size. It sits well beside the look_pack frames, though the metal is a little more realistic than the flat-toon figures.",
+   "5": "Ours is as well made as or better than the PACK coffee pot: richer dial detail, a real movement inside, and a better cushion and cord. Nothing is clearly worse. The case is plainer than the dial, with no engraving or hallmark."
+  },
+  "hands": {
+   "counter-g00": "odd",
+   "counter-g01": "odd"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.10 s",
+    "what": "Grip g00 (prop 'bow'): the hero's right hand lies flat across the top of the case and covers the dial. It is not on the bow ring, which is off to the right, so nothing is pinched or hooked. No person grips a watch bow like this, and the hand's black outline blocks the watch face.",
+    "fix": "Put the fingertips or thumb and forefinger on the bow ring itself, with the palm clear of the dial and the hand resting on the ring surface (no gap, no clipping). Move the camera or hand so the dial stays readable."
+   },
+   {
+    "severity": "blocking",
+    "time": "5.00 s",
+    "what": "Grip g01 (prop 'outer case'): the hand lies over the front of the case and dial, and its outline cuts across the bezel. It isn't holding the case rim or sides, so the dial is hidden and the hand reads as sitting on the glass.",
+    "fix": "Make it a real hold: thumb and fingers on the case edge (sides) or a palm cradle under the case, with the hand outside the dial area. It should touch the case with no overlap and no gap."
+   },
+   {
+    "severity": "blocking",
+    "time": "proof",
+    "what": "The machine verdict is fix: the 'hands' fixture row has no grip crops that pass stagecheck.",
+    "fix": "Rework both grips, re-run the hands fixture so the row passes, and re-judge."
+   },
+   {
+    "severity": "note",
+    "time": "2.00 s",
+    "what": "The semi-transparent bow arc and ghosted ring in the foreground read as a smear mid-swing.",
+    "fix": "Optional: slow or brake the bow swing in the proof, or hold a clean frame."
+   },
+   {
+    "severity": "note",
+    "time": "3.00 s",
+    "what": "The raised movement floats at an angle with no visible hinge or support.",
+    "fix": "Optional: show the hinge, or keep a hand on it, in the demo."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The case is plain (no hallmark, reeding or pendant collar) and the watch is only about real size against the puppet.",
+    "fix": "Optional: scale the held prop up 1.3-1.5x in the film; add engraving only if a source supports it."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Grip g00: hand on the dial instead of the bow ring",
+    "where": "counter, t=2.10 s, bow, hero R",
+    "fix": "Pinch or hook the bow ring with the fingertips, keep the palm off the dial, no gap and no clipping."
+   },
+   {
+    "what": "Grip g01: hand over the dial instead of holding the case",
+    "where": "counter, t=5.00 s, outer case, hero R",
+    "fix": "Hold the case by its edge or sides (or cradle it from below), keep the dial visible, rest the hand on the surface."
+   },
+   {
+    "what": "Hands row has no passing grip crops",
+    "where": "proof/h4_watch_cushion",
+    "fix": "Re-run the hands fixture after the grip changes until the row passes."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Grip g00 (prop 'bow'): the hero's right hand lies flat across the top of the case and covers the dial. It is not on the bow ring, which is off to the right, so nothing is pinched or hooked. No person grips a watch bow like this, and the hand's black outline blocks the watch face.",
+    "where": "2.10 s",
+    "fix": "Put the fingertips or thumb and forefinger on the bow ring itself, with the palm clear of the dial and the hand resting on the ring surface (no gap, no clipping). Move the camera or hand so the dial stays readable."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Grip g01 (prop 'outer case'): the hand lies over the front of the case and dial, and its outline cuts across the bezel. It isn't holding the case rim or sides, so the dial is hidden and the hand reads as sitting on the glass.",
+    "where": "5.00 s",
+    "fix": "Make it a real hold: thumb and fingers on the case edge (sides) or a palm cradle under the case, with the hand outside the dial area. It should touch the case with no overlap and no gap."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The machine verdict is fix: the 'hands' fixture row has no grip crops that pass stagecheck.",
+    "where": "proof",
+    "fix": "Rework both grips, re-run the hands fixture so the row passes, and re-judge."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

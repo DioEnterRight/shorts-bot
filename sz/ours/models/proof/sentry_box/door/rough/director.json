@@ -1,0 +1,73 @@
+{
+ "id": "sentry_box",
+ "stage": "rough",
+ "module_sha": "a43a0b1a698985fc",
+ "film_sha": "3a6643e63e2f1cd6",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a43a0b1a698985fc+3a6643e63e2f1cd6+rough",
+  "sight": "6183",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The entry door swings outward about its left strap hinges (closed at 0.46 s, open at 5.04 s and 10.07 s). The casement sash rotates out about its left stile hinges at 2.29 s and does not slide or shrink. The latch spindle handle turns down about 45° at 7.79 s. The firebox door swings on its left hinge at 15.12 s and 19.53 s. I opened 13 of the 26 stills, so the rest are not seen.",
+   "2": "Yes. The cabin has a plank floor, a bench with a square-edged top and legs, a shelf on black brackets with a book on it, a coat-hook rail and a plank back wall. In the corner is a cast-iron stove on a stone hearth with a flue, a glazed firebox door and a grate. The firebox holds coals and has a brick lining. All of these sit at different depths.",
+   "3": "No hole or tear found. The see-through gaps are real openings: the open doorway, the open casement and the glazed firebox door. They show wood or coals behind them and have clean frames. Nothing passes through anything else on the frames I saw. The grey heat shield behind the stove is a solid panel and does not read as a gap.",
+   "4": "Yes. The interior is warmly lit at 5.04 s, 12.38 s and 10.54 s. The casement opening is bright at 2.29 s. The firebox glows and is sharp at 15.12 s. The flue is the main subject at 17.88 s and is not blocking anything.",
+   "5": "None wrong. The door, casement and firebox door are all hinged, they turn and do not slide. The latch handle pivots on its rose. In the entry-door pair the leaf appears to the right of the opening because the camera has moved. I read this as a camera change, not a fault.",
+   "6": "No floating part, flat picture standing in for a part, or clipping found. The hinge straps sit on the frame. The casement sill and the stove feet are grounded. The flue meets the roof collar at the cap in 00.46 s.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare it. On the stills alone, the materials are solid: wood grain, peeling stripe paint, a hammered iron stove and a brass latch. Two things are weaker: the coals look like crumpled foil, and the grey heat-shield panel has a visible Voronoi-cell texture."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "15.12 s",
+    "what": "Coal lumps have a crumpled-foil sheen and some are pinkish-white.",
+    "fix": "Optional: make the coal material matte and dark with a few ember-orange faces."
+   },
+   {
+    "severity": "note",
+    "time": "12.38 s, 17.88 s",
+    "what": "The heat-shield panel behind the stove shows a visible Voronoi-cell pattern that reads as a texture artefact.",
+    "fix": "Optional: use a finer or brushed-metal texture."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so the pack comparison was not judged. Only 13 of the 26 stills were opened.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.46.jpg",
+  "t01.38.jpg",
+  "t02.29.jpg",
+  "t03.21.jpg",
+  "t04.12.jpg",
+  "t05.04.jpg",
+  "t05.96.jpg",
+  "t06.88.jpg",
+  "t07.79.jpg",
+  "t08.71.jpg",
+  "t09.62.jpg",
+  "t10.54.jpg",
+  "t11.46.jpg",
+  "t12.38.jpg",
+  "t13.29.jpg",
+  "t14.21.jpg",
+  "t15.12.jpg",
+  "t16.04.jpg",
+  "t16.96.jpg",
+  "t17.88.jpg",
+  "t18.79.jpg",
+  "t19.71.jpg",
+  "t20.62.jpg",
+  "t21.54.jpg"
+ ]
+}

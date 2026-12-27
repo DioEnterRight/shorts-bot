@@ -1,0 +1,43 @@
+{
+ "size": [
+  0.4748,
+  0.7915,
+  0.3293
+ ],
+ "min": [
+  -0.2373,
+  0.004,
+  0
+ ],
+ "max": [
+  0.2375,
+  0.7955,
+  0.3293
+ ],
+ "triangles": 145630,
+ "meshes": 28,
+ "names": [
+  "antlers",
+  "brass plate",
+  "ear hair",
+  "ears",
+  "eyelids",
+  "fur",
+  "glass eyes",
+  "hanger",
+  "hide",
+  "mouth line",
+  "nose",
+  "nostrils",
+  "pedicles",
+  "plate face",
+  "screws",
+  "shield",
+  "shield panel"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

@@ -48,3 +48,11 @@ Final seen at full size by the library session: the cross poles hover about a ha
 ## Film, final (r5 module)
 - defects: at full size the cross poles hovered above the thinner logs and stood on their ropes; the pole ends flat brown discs; the bark's picture in hard little bricks. Rebuilt: the poles lie on every log, 8 mm bedded in; four taut
   turns in an X at each crossing, on log and pole all the way, with a knot and two short ends; sawn ends on the poles; soft long cracks in the bark.
+
+## r6
+- defects: the pictures first did not finish (a blur on every bark stroke took minutes without a graphics card; now one blur per layer). Seen after: each cross pole bent up and down with the logs like a snake, the ropes turned
+  under the pole in a zigzag. Open, walk and spec ok.
+
+## r7
+- defects: none that stops it. Cross poles straight and level, bedded in the eight logs they are roped to (the thinner logs hang from them, up to 2 cm over the ground); the ropes go from the grooves between the logs over the
+  pole, tight. Still soft: the rope reads a little flat and bright where it leaves a groove; no branch stubs on the bark. Open, walk and spec ok; 123,788 triangles; loose log draws out clear of every rope.

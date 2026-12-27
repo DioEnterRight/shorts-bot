@@ -1,134 +1,117 @@
 {
  "id": "watch_home",
- "module_sha": "9b6ee5c5fb5e4049",
- "hands_sha": "66cb4bd5b6945403",
+ "module_sha": "7d7baa8de06fdc82",
+ "hands_sha": "3e37992291e2f406",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "hands:inside",
-   "what": "grip counter-g00: the hand clips into the prop",
+   "kind": "hands:unanswered",
+   "what": "grip counter-g00: the judge did not say whether this hand holds the prop like a person",
    "where": "2.1 s bow (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
+  },
+  {
+   "kind": "hands:unanswered",
+   "what": "grip counter-g01: the judge did not say whether this hand holds the prop like a person",
+   "where": "5.0 s outer case (grip, hero R)",
+   "fix": "judge this grip crop again (ok, inside, gap, odd or jump)"
   },
   {
    "kind": "judge",
-   "what": "Case metal is gold, but the facts say silver",
-   "where": "all views",
-   "fix": "Re-material the pair cases as silver."
-  },
-  {
-   "kind": "judge",
-   "what": "Hand sinks into the counter at the grip",
+   "what": "Bow grip does not read as held",
    "where": "counter-g00, 2.10 s",
-   "fix": "Lift the hand so the palm touches the grip and the surface does not clip it."
+   "fix": "Put the fingertips on the bow ring and hang the case below the hand, or cradle it flat in the palm. Do not draw the case over the glove outline."
   },
   {
    "kind": "judge",
-   "what": "Movement floats over an empty case",
-   "where": "r6/t3.00",
-   "fix": "Seat or hinge it, and add a movement seat inside the case."
+   "what": "Case overlaps the glove outline, gap under it, stray tan fragment",
+   "where": "counter-g01, 5.00 s",
+   "fix": "Seat the case on the palm or fingers with no air and no poke-through, and remove the tan fragment at the cuff."
   },
   {
    "kind": "judge:blocking",
-   "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
-   "where": "2.10 s (counter-g00)",
-   "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+   "what": "The watch is drawn in front of the mitten, overlapping its outline, and the bow that is supposed to be gripped cannot be seen. The mitten also sits above the counter. I cannot confirm that the hand rests on the bow the way a person holds a watch. It reads as a watch pasted over the hand.",
+   "where": "2.10 s (counter-g00, prop bow)",
+   "fix": "Hold by the bow: put the thumb and index fingertips on the bow ring, with the watch hanging below the hand. Or cradle it flat in the palm with the palm clearly under the case. Keep the case from overlapping the glove outline, and show the bow between the fingers."
   },
   {
    "kind": "judge:blocking",
-   "what": "The case is gold/brass, but the facts say silver pair cases.",
-   "where": "t0.00-t3.00",
-   "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The movement floats above an empty case, with nothing seating or hinging it.",
-   "where": "t3.00",
-   "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
+   "what": "The case overlaps the black glove outline, and its lower edge pokes out below the mitten with a gap of tan counter showing under it. A stray tan rectangle also shows at the left of the cuff. It looks like a gap or a clip, not a grip.",
+   "where": "5.00 s (counter-g01, prop outer case)",
+   "fix": "Lower the case until it rests on the palm or fingers with no gap and no poke-through below the outline. Remove the stray tan fragment at the cuff, and keep the same grip as g00 with no jump."
   }
  ],
  "answer": {
-  "film_sha": "9b6ee5c5fb5e4049+66cb4bd5b6945403",
-  "sight": "5179",
+  "film_sha": "7d7baa8de06fdc82+3e37992291e2f406",
+  "sight": "8734",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "It reads as a verge pocket watch, but the case metal is wrong. Right for verge: pendant bow ring with no crown (key-wound), Roman numerals, a minute track outside the numerals, a beetle hour hand and poker minute hand, a gilt engraved full plate with ruby jewels, a balance cock and a small silver second dial. Wrong: the pair case is drawn in gold/brass but the facts say silver pair cases (antiques-atlas). The dial is cream with a gold sunburst centre (t1.00), while the facts say white enamel and no sunburst is sourced; the sunburst looks like a later 19th-century dial. The t1.00 minute hand is a long plain pointer; the poker shape is right but its tip is a little arrow-like.",
-   "2": "At t3.00 the engraved movement disc hangs in the air above the case with no hinge, pillars or support. The case below is an empty smooth bowl with no movement seat, so a viewer reads the movement as floating and the case as unfinished. The movement is a flat disc with no depth behind the plate. At t2.00 the bow ring is huge in the foreground and passes in front of the dial, which is only perspective, not a fault. The back of the bow is hidden at t1.00. I saw no holes in solid faces. The bow ring and the gap between its two rings are real open design with clean edges, so they are right.",
-   "3": "The module is drawn 0.05 x 0.02 x 0.07 m, which is real size for a 50.5 mm watch. No figure stands beside it in the stills, so I could not judge how it reads next to a person. It is a held hero prop, so it may be scaled up 1.3-1.5x in the film.",
-   "4": "Yes. The bevelled bezel and rings catch the light well, the PBR metal is clean, and the dial detail and engraving read clearly. It is not a stack of primitives.",
-   "5": "Ours looks at least as well made as the PACK coffee pot: bevels, materials and an interior are all present. Nothing is clearly worse except the empty case interior at t3.00."
+   "1": "Mostly yes. The silver pair case with a round bow, the beetle and poker hands, radial Roman numerals with IIII, a minute track, and a pierced and engraved gilt movement with a balance cock and a small silver second dial all fit an English verge. Nothing is clearly from another type, era or region. Two notes: the dial reads cream or parchment, not the sourced white enamel (t0, t1). The orange sunburst in the dial centre (t1 and the side_by_side close view) is not in the facts and is not typical of a 1770s enamel dial. It also does not show on the wider t0 and side_by_side frames, so it appears only at close range.",
+   "2": "No floating part, hole or tear. The hinged movement at t3 shows the empty outer case, and its edges are clean. This is a real open part of the design. The small hinge tab at 12 o'clock and the thumb tab at 3 o'clock are seated. The bow torus passing the lens at t2 is solid and clean. Note: the bow joins the case with no visible pendant neck or collar, which a real verge has.",
+   "3": "Drawn at 0.05 x 0.02 x 0.07 m, which is correct for 50.5 mm. In the grip crops it is about a third of the mitten width, so it is only about the real size. A hero prop could be 1.3 to 1.5 times larger, which is a note, not a fault.",
+   "4": "Yes. The silver has soft bevels and highlights, the dial is clean with a legible track, and the movement is richly engraved, so it is not a stack of primitives. The grey-lavender metal is a little flat next to the warm PBR of the look pack.",
+   "5": "Ours is as well made as the PACK coffee pot, and the engraved movement and bevelled bezel are arguably richer. Clearly weaker points: the bow is a plain thick round tube with no pendant, and the outer case interior and the outer case plain, with no hallmark or engraving. The dial print is less crisp than the pot's materials. All of this is polish."
   },
   "hands": {
-   "counter-g00": "inside",
-   "counter-g01": "ok"
+   "counter-g00": "unsure",
+   "counter-g01": "unsure"
   },
   "findings": [
    {
     "severity": "blocking",
-    "time": "2.10 s (counter-g00)",
-    "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
-    "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+    "time": "2.10 s (counter-g00, prop bow)",
+    "what": "The watch is drawn in front of the mitten, overlapping its outline, and the bow that is supposed to be gripped cannot be seen. The mitten also sits above the counter. I cannot confirm that the hand rests on the bow the way a person holds a watch. It reads as a watch pasted over the hand.",
+    "fix": "Hold by the bow: put the thumb and index fingertips on the bow ring, with the watch hanging below the hand. Or cradle it flat in the palm with the palm clearly under the case. Keep the case from overlapping the glove outline, and show the bow between the fingers."
    },
    {
     "severity": "blocking",
-    "time": "t3.00",
-    "what": "The movement floats above an empty case, with nothing seating or hinging it.",
-    "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
-   },
-   {
-    "severity": "blocking",
-    "time": "t0.00-t3.00",
-    "what": "The case is gold/brass, but the facts say silver pair cases.",
-    "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
+    "time": "5.00 s (counter-g01, prop outer case)",
+    "what": "The case overlaps the black glove outline, and its lower edge pokes out below the mitten with a gap of tan counter showing under it. A stray tan rectangle also shows at the left of the cuff. It looks like a gap or a clip, not a grip.",
+    "fix": "Lower the case until it rests on the palm or fingers with no gap and no poke-through below the outline. Remove the stray tan fragment at the cuff, and keep the same grip as g00 with no jump."
    },
    {
     "severity": "note",
-    "time": "t1.00",
-    "what": "The dial is cream with a gold sunburst, while the facts say white enamel and the sunburst is not sourced.",
-    "fix": "Optional: make the dial whiter enamel and drop or tone down the sunburst."
+    "time": "t0 vs t1",
+    "what": "The dial sunburst shows at close range but not at t0 or in the wider side_by_side frame. If it is a distance-based detail swap, it may pop between shots.",
+    "fix": "Show the sunburst at every distance, or remove it. Facts do not source it."
    },
    {
     "severity": "note",
-    "time": "counter-g01, 5.00 s",
-    "what": "The hand rests on the box top with a slight flat cut at its base, and no bezel is visible under it. It reads ok.",
-    "fix": "Optional: lift it 1-2 mm."
+    "time": "t0, t1",
+    "what": "The dial is cream, while the facts say white enamel.",
+    "fix": "Whiten the dial toward the sourced white enamel, if desired."
+   },
+   {
+    "severity": "note",
+    "time": "t0-t2",
+    "what": "The bow is a plain thick tube with no pendant neck.",
+    "fix": "Optionally add a pendant collar and a thinner, slightly oval swing bow."
    }
   ],
   "fixes": [
    {
-    "what": "Hand sinks into the counter at the grip",
+    "what": "Bow grip does not read as held",
     "where": "counter-g00, 2.10 s",
-    "fix": "Lift the hand so the palm touches the grip and the surface does not clip it."
+    "fix": "Put the fingertips on the bow ring and hang the case below the hand, or cradle it flat in the palm. Do not draw the case over the glove outline."
    },
    {
-    "what": "Movement floats over an empty case",
-    "where": "r6/t3.00",
-    "fix": "Seat or hinge it, and add a movement seat inside the case."
-   },
-   {
-    "what": "Case metal is gold, but the facts say silver",
-    "where": "all views",
-    "fix": "Re-material the pair cases as silver."
+    "what": "Case overlaps the glove outline, gap under it, stray tan fragment",
+    "where": "counter-g01, 5.00 s",
+    "fix": "Seat the case on the palm or fingers with no air and no poke-through, and remove the tan fragment at the cuff."
    },
    {
     "kind": "judge:blocking",
-    "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
-    "where": "2.10 s (counter-g00)",
-    "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+    "what": "The watch is drawn in front of the mitten, overlapping its outline, and the bow that is supposed to be gripped cannot be seen. The mitten also sits above the counter. I cannot confirm that the hand rests on the bow the way a person holds a watch. It reads as a watch pasted over the hand.",
+    "where": "2.10 s (counter-g00, prop bow)",
+    "fix": "Hold by the bow: put the thumb and index fingertips on the bow ring, with the watch hanging below the hand. Or cradle it flat in the palm with the palm clearly under the case. Keep the case from overlapping the glove outline, and show the bow between the fingers."
    },
    {
     "kind": "judge:blocking",
-    "what": "The movement floats above an empty case, with nothing seating or hinging it.",
-    "where": "t3.00",
-    "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The case is gold/brass, but the facts say silver pair cases.",
-    "where": "t0.00-t3.00",
-    "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
+    "what": "The case overlaps the black glove outline, and its lower edge pokes out below the mitten with a gap of tan counter showing under it. A stray tan rectangle also shows at the left of the cuff. It looks like a gap or a clip, not a grip.",
+    "where": "5.00 s (counter-g01, prop outer case)",
+    "fix": "Lower the case until it rests on the palm or fingers with no gap and no poke-through below the outline. Remove the stray tan fragment at the cuff, and keep the same grip as g00 with no jump."
    }
   ]
  },

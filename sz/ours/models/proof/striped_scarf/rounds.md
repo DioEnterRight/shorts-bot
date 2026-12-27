@@ -16,3 +16,9 @@ Spec ok (108,160 triangles), open and walk pass. Knit now reads as ridges, the f
 
 ## r3
 - defects: round the neck it stands as a stiff upright band, not wool; fringe strands thin and wiry; depth 5.6 % short of target (spec fail). Neck now built as one soft round roll, fringe heavier, hanging lengths draped further out.
+
+## r4
+- defects: round the neck it reads as a smooth even hose, standing a little clear of the neck; fringe knots are sharp diamonds. Hook views, depth and spec are now right.
+
+## r5
+- defects: none that I would hold back for at full size. Fringe strands are smooth cords when seen very close; where the two ends cross at the throat the cloth pinches small.

@@ -24,3 +24,6 @@ Spec ok (58,992 triangles), open and walk pass; half open the folds now hang bet
 
 ## r4
 - defects: seam lines on the furled cloth still too bright; rib tips a thick black bunch. Crown now fits, underside readable. Both changed after this round.
+
+## r5
+- defects: none that I would hold back for at full size. Seams read as faint pinstripes on the furled cloth; the rib tips show below it as short black pegs, as on a real furled umbrella.

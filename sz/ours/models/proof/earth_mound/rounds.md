@@ -49,3 +49,10 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 
 ## r8
 - defects: none that stops it. The turves are seated on the heap; their cut sides are smoother than torn sod would be. Open, walk and spec ok; 61,848 triangles.
+
+## Final seen at full size (r8 module), not saved
+- defects: the crumbs round the foot sat within a hand of the edge and half under the ground: the heap ended in a hard line with nothing lying round it. Spread to 36 cm (inside the target's box) and raised.
+
+## r9
+- defects: none that stops it. Crumbs lie round the foot; the turves' outlines are still a little pointed and they read flat from above; a few crumbs at the rim speckle dark against the ground. Open, walk and spec ok
+  (size 4.26 x 0.95 x 2.73 m, 1.5 %); 61,848 triangles.

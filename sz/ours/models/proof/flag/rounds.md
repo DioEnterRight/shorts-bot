@@ -11,3 +11,9 @@ Keywords: cloth simulation (computed row by row, threads keep their length), win
 - defects: (changed for it) deeper ripples, brighter ball, finer zinc.
 
 Pictures of r2 seen at full size: ball gilt, zinc fine, the cloth ripples and hangs right.
+
+## r3
+- defects: third look, nothing changed on the module. Seen: cloth hangs from its two toggles, ball, pulley, cleat and base plate are right. Small and left so: the wound rope hides the cleat's horns, the deep fold is very dark in low sun.
+
+## r4
+- defects: (changed for it) the final film showed the truck turning away from its rope, the loop hung in the air. Now the halyard and the flag turn with the truck, the rope twists slowly round the pole down to the cleat.

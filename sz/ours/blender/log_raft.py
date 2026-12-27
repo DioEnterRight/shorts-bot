@@ -193,18 +193,19 @@ for k, x in enumerate(XS):
                 tail.append((tail[-1][0] + .004 * e, tail[-1][1] - .026, tail[-1][2] + .006 * e))
                 P.sweep(tail, [RR * .9] * (len(tail) - 1) + [RR * .5], "", "rope", 7, uv="strip")
 
-# the punting pole, laid along the raft on the cross poles (it rests on all three)
-PZ = -.306      # in the clear between two lashings
-rest = [(x, HT[k](PZ) + thick(k, PZ) + .0225) for k, x in enumerate(XS)]
+# the punting pole, thrown down slantwise on two cross poles (between the lashings), its handle end out over the front logs, where a hand on the bank can take it
+PY = HT[0](0) + thick(0, 0) + .0225      # it lies on the cross poles
+Z0P, Z1P = (Z[1] + Z[2]) / 2, (Z[7] + Z[8]) / 2      # where it crosses the first and the middle cross pole
+SL = (Z1P - Z0P) / (XS[1] - XS[0])
 
 
-def py(x):
-    (x0, y0), (x1, y1) = (rest[0], rest[1]) if x < rest[1][0] else (rest[1], rest[2])
-    return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+def pz(x):
+    return Z0P + SL * (x - XS[0])
 
 
+XA, XB = -1.19, .20
 with S.part(name="punt pole", longest=.25):
-    node = S.node("punt pole", (0, py(0), PZ))
-    P.sweep([(-1.22 + 2.40 * i / 40, py(-1.22 + 2.40 * i / 40), PZ - .003 + .006 * i / 40) for i in range(41)], [.024 - .004 * i / 40 for i in range(41)], node, "polewood", 16, uv="strip")
-print("punt pole grip y", round(py(-.75), 3))
+    node = S.node("punt pole", ((XA + XB) / 2, PY, pz((XA + XB) / 2)))
+    P.sweep([(XA + (XB - XA) * i / 40, PY, pz(XA + (XB - XA) * i / 40)) for i in range(41)], [.024 - .004 * i / 40 for i in range(41)], node, "polewood", 16, uv="strip")
+print("punt pole y", round(PY, 3), "grip z", round(pz(.14), 3))
 S.write(OUT / "log_raft_mesh.js", longest=.3, reach=.12, rays=10)

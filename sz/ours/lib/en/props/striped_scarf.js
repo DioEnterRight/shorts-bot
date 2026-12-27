@@ -17,7 +17,7 @@ const hook = () => { const [y, z] = BAR, r = .019, K = [], k = (p, w, c, a, roll
   k([.006, .93, z + r + .001], [1, 0, 0], .124, .005, .5); k([.018, .78, z + r + .011], [1, -.02, .03], .145, .012); k([.032, .55, z + r + .007], [1, .01, -.04], .172, .011); k([.040, .33, z + r + .014], [1, 0, .03], .190, .009); k([.043, .145, z + r + .009], [1, -.03, 0], .200, .006); return K; };
 const neck = () => { const K = [], k = (p, w, c, a, roll = 0, tu = 0) => K.push({ p: V(...p), w: V(...w), c, a, roll, tu }), o = (deg, y, rho) => [rho * Math.cos(deg * Math.PI / 180), NECK + y, rho * Math.sin(deg * Math.PI / 180)];
   k([-.085, .135, .146], [1, 0, 0], .185, .007); k([-.082, .34, .150], [1, .02, 0], .175, .009); k([-.072, .55, .155], [1, .08, 0], .160, .010); k([-.050, .690, .150], [1, .25, 0], .130, .010, 0, .15); k([0, .755, .122], [.55, .8, .05], .098, .006, .8, .7);
-  for (const [d, y] of [[48, -.020], [15, 0], [-25, .012], [-65, .020], [-105, .020], [-145, .014], [-185, .008], [-222, .004]]) k(o(d, y, .083), [0, 1, 0], .060, .002, 1, 1);
+  for (const [d, y] of [[48, -.020], [15, 0], [-25, .012], [-65, .020], [-105, .020], [-145, .014], [-185, .008], [-222, .004]]) k(o(d, y, .079), [0, 1, 0], .060, .002, 1, 1);
   k([-.010, .775, .112], [-.45, .88, .05], .098, .006, .8, .7); k([.045, .715, .162], [1, .35, 0], .125, .010, 0, .15); k([.074, .58, .178], [1, .08, 0], .155, .011); k([.082, .40, .160], [1, -.02, 0], .172, .009); k([.086, .20, .150], [1, 0, 0], .185, .007); return K; };
 // ── tubes, sheets and ribbons that are laid again for every pose ──
 function sheet(nu, nv, thick, material, name, uvw = 1, uvh = 1) {   // two skins and a rim round them; lay(P) with P(i, j) -> Vector3; the outer skin looks along du × dv
@@ -63,7 +63,7 @@ export async function build(ctx, { parent = null, scale = 1, setting = 'hook', f
     return { p, W, N: new THREE.Vector3().crossVectors(W, T).normalize(), c: a.c + (b.c - a.c) * f, a: a.a + (b.a - a.a) * f, roll: a.roll + (b.roll - a.roll) * f, tu: a.tu + (b.tu - a.tu) * f, s, fromEnd }; });
   // a point across it: folds as deep as the cloth has to give up width; the end rows lie flat where the fringe is knotted in
   const across = (F, w) => { const flat = .35 + .65 * ss(F.fromEnd / .12), ph = 2.6 * Math.PI * w + 1.3 * Math.sin(F.s * 4.1) + .7; const q = F.p.clone().addScaledVector(F.W, w * F.c / 2 + .004 * (1 - F.roll) * Math.sin(F.s * 9 + w * 2)).addScaledVector(F.N, F.a * flat * ((1 - F.roll) * Math.sin(ph) + F.roll * (1.5 * Math.cos(w * Math.PI / 2) - .6)) + .0012 * (1 - F.roll) * Math.sin(F.s * 31 + w * 7));
-    if (!F.tu) return q; const th = w * .95 * Math.PI, rho = .0205 * (1 + .10 * Math.sin(F.s * 37 + th * 2) + .07 * Math.sin(F.s * 71 - th)); return q.lerp(F.p.clone().addScaledVector(F.N, -rho * Math.cos(th)).addScaledVector(F.W, rho * Math.sin(th)), F.tu); };
+    if (!F.tu) return q; const th = w * .95 * Math.PI, rho = .0235 * (1 + .20 * Math.sin(th * 3 + F.s * 19) + .11 * Math.sin(F.s * 47 + th * 2) + .07 * Math.sin(F.s * 83 - th)); return q.lerp(F.p.clone().addScaledVector(F.N, -.82 * rho * Math.cos(th)).addScaledVector(F.W, 1.25 * rho * Math.sin(th)), F.tu); };
   function lay(sway) {
     if (!cloth || seen === sway) return; seen = sway; const F = frames(sway); cloth.lay((i, j) => across(F[j], 2 * i / NU - 1));
     const uv = cloth.geometry.attributes.uv; for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) for (const q of [0, (NU + 1) * (NV + 1)]) uv.setXY(q + j * (NU + 1) + i, i / NU, j / NV); uv.needsUpdate = true;
@@ -77,14 +77,14 @@ export async function build(ctx, { parent = null, scale = 1, setting = 'hook', f
   // the fringe: eighteen tassels of four strands at each end, knotted close under the last row, hanging by their own weight
   function strands(F) { const store = { p: [], c: [], i: [] }, R = mulberry(5), down = new THREE.Vector3(0, -1, 0);
     for (const [j, j1, s] of [[0, 3, 0], [NV, NV - 3, total]]) for (let k = 0; k < 18; k++) { const w = -.95 + 1.9 * k / 17, root = across(F[j], w), inside = across(F[j1], w), out = root.clone().sub(inside).normalize(), col = new THREE.Color(colourAt(colours, s)).multiplyScalar(.62 + R() * .2), knot = root.clone().addScaledVector(out, .006);
-      tube(store, [...Array(7).keys()].map(i => knot.clone().addScaledVector(out, -.008 + .0022 * i)), u => .0012 + .0017 * Math.pow(Math.sin(Math.PI * clamp((u - .28) / .44)), .5), col, 9);
+      tube(store, [...Array(11).keys()].map(i => knot.clone().addScaledVector(out, -.008 + .0014 * i)), u => .0012 + .0016 * Math.sqrt(Math.max(0, 1 - ((u - .5) / .34) ** 2)), col, 9);
       for (let q = 0; q < 6; q++) { const long = FR * (.78 + R() * .24), lean = new THREE.Vector3((R() - .5) * .30, 0, (R() - .5) * .20), pts = [knot.clone().addScaledVector(out, .004)];
         for (let i = 1; i <= 9; i++) { const u = i / 9, d = out.clone().lerp(down, ss(u * 2.2)).addScaledVector(lean, u).normalize(); pts.push(pts[i - 1].clone().addScaledVector(d, long / 9).add(new THREE.Vector3(.0008 * Math.sin(u * (6 + 4 * R()) + q * 2), 0, .0008 * Math.cos(u * (8 + 5 * R()) + q)))); }
-        tube(store, pts, u => .00135 - .0004 * u, col.clone().multiplyScalar(.8 + R() * .45), 4); } }
+        tube(store, pts, u => .0012 - .0004 * u, col.clone().multiplyScalar(.8 + R() * .45), 4); } }
     mesh('fringe', store); }
   // loose fibres standing off the wool: what makes its edge soft
   function hairs(F) { const store = { p: [], c: [], i: [] }, R = mulberry(9);
-    for (let k = 0; k < 3000; k++) { const j = Math.floor(R() * NV), edge = k < 1700, w = edge ? (R() < .5 ? -1 : 1) : R() * 2 - 1, side = R() < .5 ? 1 : -1, a = across(F[j], w), d = across(F[j + 1], w).sub(a), e = across(F[j], w + (w > .9 ? -.02 : .02)).sub(a).normalize();
+    for (let k = 0; k < 2600; k++) { const j = Math.floor(R() * NV), edge = k < 1700, w = edge ? (R() < .5 ? -1 : 1) : R() * 2 - 1, side = R() < .5 ? 1 : -1, a = across(F[j], w), d = across(F[j + 1], w).sub(a), e = across(F[j], w + (w > .9 ? -.02 : .02)).sub(a).normalize();
       const up = new THREE.Vector3().crossVectors(e, d).normalize(); if (up.dot(F[j].N) < 0) up.negate(); const lie = new THREE.Vector3((R() - .5) * 2, (R() - .5) * 2, (R() - .5) * 2), dir = (edge ? F[j].W.clone().multiplyScalar(w > 0 ? 1 : -1) : up.clone().multiplyScalar(side * .45)).add(lie).normalize();
       const root = a.clone().addScaledVector(up, edge ? (R() - .5) * THICK * .8 : side * THICK * .45), col = new THREE.Color(colourAt(colours, F[j].s)).multiplyScalar(1.05 + R() * .35);
       tube(store, [root, root.clone().addScaledVector(dir, .0014 + R() * .0022)], u => .00022 - .00019 * u, col, 3); }

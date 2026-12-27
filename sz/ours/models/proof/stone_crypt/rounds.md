@@ -45,3 +45,7 @@ bier, lantern. No name is carved; a year stone only.
 
 ## r4
 - defects: none that stops it. The gable stones meet the coping. Spec ok; 140,721 triangles.
+
+## Film, final (hanging ring)
+- defects: none that stops it. All 24 pictures seen at full size: no sky through a joint, ring stands off the door, inside whole. Soft: the iron door reads near black from the front; the room is dim at the far wall; two
+  walk pictures look out over the field with no part of the crypt. Hand test on the ring: STAGECHECK pass, both pictures seen.

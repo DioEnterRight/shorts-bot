@@ -29,3 +29,9 @@
 
 ## r2
 - defects: size, open and walk pass (149,507 triangles). Seen at full size: sacks, lamps, hoops, sills and lining right now; still white dots along the frames of the sliding doors (bare metal on their thin edges); grey clouds like mould on the cream lining at both ends; the hanging bags show bands; the bogies are one black mass; the film would begin at the end that lies in the shade.
+
+## r3
+- defects: size, open, walk and place pass (149,367 triangles). Seen at full size: end in the sun, bogies and iron read well now; still white dots along the frames of the sliding doors (third time: the leaf is now one plate with holes instead of overlapping boxes); still grey clouds on the lining (third time: planks() made a new material and dropped the setting, so it is set after it now); the hanging bags still step in bands (their own shadow on their bends: they cast none now, 26 sides instead of 20).
+
+## r4
+- defects: size, open and walk pass. Seen at full size: lining clean, door panels clean, bags round and soft; a last row of white dots stands along the window of an end door seen from six metres: it is the 3 mm bevel of the hole, thinner than a pixel, so the plate has no bevel now.

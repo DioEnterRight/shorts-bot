@@ -1,6 +1,6 @@
 {
  "id": "deer_head",
- "module_sha": "ec7528dd9f4b11a1",
+ "module_sha": "2027810548c4402a",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 9.5,
@@ -23,7 +23,7 @@
    "what": "-",
    "rule": "backs",
    "ok": true,
-   "detail": "17 of 6480 rays meet the back of a face (fur \u00d716, ears \u00d71)"
+   "detail": "14 of 6480 rays meet the back of a face (fur \u00d713, ears \u00d71)"
   }
  ]
 }

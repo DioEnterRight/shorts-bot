@@ -44,3 +44,5 @@ Middle film: the lamp's disc is back, larger. Third time the same fault: built a
 
 ## r8
 - defects: (changed for it) the glass leaves out the bare lamps' own mirror picture and keeps the room's.
+
+Pictures of r8 seen: glass clear, the room's soft reflection stays, no lamp disc.
