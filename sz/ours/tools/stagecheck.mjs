@@ -231,7 +231,9 @@ async function pageInit() {
       if (!hid) { const l = p.distanceTo(cp), h = castRay(cp, p.clone().sub(cp).normalize(), l - .08, m => ms.includes(m)); if (h) hid = 'behind ' + (h.object.name || h.object.parent?.name || 'a wall').slice(0, 50); }
       const q = projRect(new THREE.Box3().setFromCenterAndSize(p, V().set(.5, .5, .5))); return { d: +d.toFixed(4), hid, pr: q.map(v => +Math.max(-1, Math.min(1, v)).toFixed(3)) }; });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
-    items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
+    items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (bx) { I.y = [bx.min.y, bx.max.y, (bx.max.x - bx.min.x) / 2, (bx.max.z - bx.min.z) / 2];
+        if (I.v && I.d >= 3.5 && I.d < 14 && Math.max(I.y[1] - I.y[0], I.y[2] * 2, I.y[3] * 2) < 1.5) { const h = castRay(V().set(I.c[0], bx.max.y - .01, I.c[2]), DOWN, 6, o => under(o, it.o)); if (h) I.tg = bx.min.y - (bx.max.y - .01 - h.distance); } }      // far things: for tracks.json only, no rule reads tg
+      if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
       const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99;
       // hidden: every hand at the prop (within 15 cm, or the nearest) is drawn behind its body; a two-hand hold with one hand in view reads as held
@@ -309,10 +311,11 @@ const wanted = await (async () => { const dir = path.dirname(page), read = async
   const L = await read(opt.lines || path.join(dir, 'lines.json')), B = await read(path.join(dir, '..', '..', 'qc', path.basename(dir), 'intended.json')), F = ['what', 'who', 'line', 'to', 'proof', 'looks'];
   const same = (a, b) => F.every(k => String(a[k] ?? '') === String(b[k] ?? '')), out = [];
   for (const e of B.rows || []) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
-    const m = String(own?.match || e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
+    const m = own?.match && String(e.who).toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.length > 2 && String(own.match).toLowerCase().includes(x)) ? String(own.match) : String(e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
     out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
   return out; })();
 for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
+const HANGS = wanted.filter(w => ['ghost', 'see-inside', 'floating', 'upside-down', 'broken', 'magic', 'dream'].includes(w.what));      // may hang in the air: the kinds of intended.py that excuse 'floating'; a film's own staging.free never does
 const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
 const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
 const SKIPRE = /\blater\b|\bdays?\b|\bweeks?\b|\bmonths?\b|\byears?\b|\bhours?\b|time pass|next (morning|day|night|week)|meanwhile|flash ?back|years? (ago|before)/i;
@@ -436,7 +439,7 @@ for (const i of smallIdx) {
       if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
-    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
   span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand the viewer cannot see (${rows[s].I[i].hw || 'hand'}: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder`);
@@ -591,6 +594,10 @@ const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filte
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
 if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, fist_cuts: fistCuts, findings: out }, null, 1)); }
+if (opt.json) { const r3 = x => x == null ? null : +(+x).toFixed(3);      // tracks.json: where every thing is at every moment, so that a script can check what the maker says about it (pipeline/maker_talk.py)
+  await writeFile(path.join(path.dirname(path.resolve(opt.json)), 'tracks.json'), JSON.stringify({ t: rows.map(r => r3(r.t)), cuts: cuts.map(c => ({ t: c.t, why: c.why })),
+    things: info.items.map((x, i) => { const p = rows.map(r => { const I = r.I[i]; return I.v && I.c ? [r3(I.c[0]), r3(I.c[1]), r3(I.c[2]), r3(Math.min(I.gap ?? I.tg ?? 99, 99)), r3(I.y?.[0] ?? I.c[1]), r3(I.y?.[1] ?? I.c[1]), r3(I.y?.[2] ?? 0), r3(I.y?.[3] ?? 0), r3(Math.min(I.hd ?? 99, 99))] : null; }), a = p.find(Boolean);
+      return a ? { name: x.name, ...(p.every(q => q && sub3(q, a) < .01) ? { at: a } : { p }) } : null; }).filter(Boolean) })); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();
