@@ -1,0 +1,21 @@
+// writes MAKER_NOTES.md for the judge from the film's own clock and the drone's own way: node notes.mjs (again after every change of the voice times). The numbers are read, never typed in.
+import fs from 'node:fs'; import { clock, way, HOV, F, TAG, WINB } from './clock.js';
+const J = JSON.parse(fs.readFileSync('timeline.json', 'utf8')), W = J.words, LINE = n => W.findIndex(w => w.line === 'l' + n), at = i => W[Math.max(0, Math.min(W.length - 1, i))], T = i => at(i).t0, T1 = i => at(i).t1, N = J.lines.length;
+const L = { WORDS: W, LINE, T, T1, TL_: n => T(LINE(n)), TLE: n => T1(n < N ? LINE(n + 1) - 1 : W.length - 1), DUR: J.film_dur }, K = clock(L), D = way(K, L), f = x => x.toFixed(2), y = t => f(D.pos(t)[1]), { TL_, TLE } = L;
+const R = [
+  ['l1-l2', 0, K.leave, 'The drone lies crooked, one arm snapped, one rotor and one foot missing', 'It is broken; that is why he sells it', 'film.js scene 0: drone.mended(0)'],
+  ['l4, l9, l10', K.c1, K.c2, `Three hard cuts at ${f(K.c1)}, ${f(K.cn)} and ${f(K.c2)} s; light and place jump`, 'That night; the corner under the stair at the same hour; Sunday evening', `clock.js K.c1 ${f(K.c1)}, K.cn ${f(K.cn)}, K.c2 ${f(K.c2)}; film.js api.cuts`],
+  ['l6', TL_(6), TLE(6), 'The warden holds a hand round nothing', 'His umbrella is gone; the hand still knows it', `clock.js K.grab ${f(K.grab)}: the hand opens`],
+  ['l7', TL_(7), TLE(7), 'Sonu presses a bell that is not there', 'His bicycle bell is stolen; it comes back on the drone in l12', `clock.js K.ring ${f(K.ring)}`],
+  ['l8', TL_(8) + .7, K.cn, 'The camera goes up the front and in through a window', `The window is open above a closed grill`, `sets/hostel.js WIN: sill 10.25, height 1.60; grill top 10.81`],
+  ['l9', K.cn, K.c2, 'A big dark rotor on the wall that turns, stops, turns', 'Shadow of the drone they are mending in torch light (a flat shape on the wall, the engine casts no torch shadows)', "film.js 'rotor shadow'"],
+  ['l10-l20', K.go, L.DUR, 'The drone hangs in the air with nothing under it', 'It flies; its rotors carry it', `clock.js way(): height ${y(K.go)} at ${f(K.go)} s, ${y(TL_(12))} at ${f(TL_(12))} s, ${y(K.bell)} at ${f(K.bell)} s`],
+  ['l10-l20', K.go, L.DUR, 'The rotors are see-through discs, not blades', 'Fast blades', `way.spin(): blur ${f(D.spin(K.go + 1).blur)} at ${f(K.go + 1)} s`],
+  ['l11-l20', K.go, L.DUR, 'One arm is a kitchen ladle, one foot umbrella cloth, a bicycle bell on top', 'The stolen things are its new parts (line l12 says it)', 'film.js scene 2: drone.mended(1)'],
+  ['l14-l15', K.fall, K.up, 'It tips, shakes and sinks; the picture nearly stands still', 'The stumble; the one rest of the camera', `height ${y(K.fall)} at ${f(K.fall)} s, ${y(K.low)} at ${f(K.low)} s, back at ${f(K.up)} s; way.bad() = ${f(D.bad(K.low))}`],
+  ['l11-l16', K.go, K.up + .4, 'Lights of a floor go on by themselves', 'Each floor wakes up when the drone passes', `clock.js K.floor ${K.floor.map(f).join(', ')}`],
+  ['l17-l18', K.tag, K.down, 'The tag does not hang straight down, its thread is slanted', 'He draws it to the grill with two fingers', `TAG ${TAG.join(', ')}; drone ${HOV.join(', ')}; he stands at ${WINB.join(', ')}`],
+  ['l18', K.tag, K.down, 'The first word of the tag has a thick red line through it', 'The point of the film: "नहीं" is struck out, "उड़ेगा" is left', 'things.js tag set({ struck: 1 })'],
+  ['l19-l20', K.down, TLE(20) + .5, 'People very small, seen steeply from above', `His view from the top floor`, `floor height F[3] = ${F[3]}; camera.js beat at ${f(K.down + .42)} s`]];
+fs.writeFileSync('MAKER_NOTES.md', '# Maker notes for the judge: hostel-drone\n\nWhat looks strange but is meant. An entry explains only its own thing in its own seconds; hands, sound and captions are never excused, and a fault inside these seconds is still a fault.\nThe numbers are plans in the scene data, not proof that the picture shows them: please look.\n\n| shot | from | to | looks strange | why it is meant | number in the scene data |\n|---|---|---|---|---|---|\n' + R.map(r => `| ${r[0]} | ${f(r[1])} | ${f(r[2])} | ${r.slice(3).join(' | ')} |`).join('\n') + '\n');
+console.log(R.length + ' notes, film ' + f(L.DUR) + ' s' + (J.estimated ? ', times still estimated' : ''));
