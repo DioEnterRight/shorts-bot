@@ -28,7 +28,7 @@ export async function build(ctx, { parent = null, scale = 1, pole = true } = {})
   const rope = new THREE.MeshStandardMaterial({ map: hemp(), bumpMap: hemp(), bumpScale: 2, roughness: .95, envMapIntensity: .5 });
   const mats = { bark: wrap, barkend: rimM(), endgrain: new THREE.MeshStandardMaterial({ map: rings(), roughness: .85, envMapIntensity: .6 }), rope, polewood: own(S.oak, { roughness: .6 }) };
   const K = thing('log raft', { MESH, mats, parent, scale, plain: 'logs, poles and rope: no rooms', moves: [{ name: 'loose log', key: 'log', m: .9, axis: [1, 0, 0], motion: 'drawn out from under the cross poles along its length', source: 'A' }],
-    grips: [{ name: 'loose log', part: 'loose log', kind: 'pull', at: new THREE.Vector3(.20, .185, .855), to: .3 }, { name: 'punt pole handle', part: 'punt pole', kind: 'pull', at: new THREE.Vector3(.22, .322, .77) }],
+    grips: [{ name: 'punt pole handle', part: 'punt pole', kind: 'pull', at: new THREE.Vector3(.14, .322, .828) }],
     anchors: { deck: [0, .31, 0], edge: [0, .1, .9], end: [1.3, .1, 0] },
     walk: { legs: [{ name: 'round the raft', keys: [[0, 2.3, 1.7, 3.0, 0, .12, 0, 38], [2.5, 3.0, 1.3, 1.3, .4, .12, .3, 38], [5.5, 2.9, 1.2, 1.7, .6, .12, .5, 38], [8, 1.0, 1.8, -3.0, 0, .12, 0, 40], [10.5, -3.0, 1.3, -1.2, -.2, .12, 0, 40], [13, -2.4, 1.5, 2.6, 0, .12, 0, 40]] }], at: { 'loose log': 3.4 } } });
   if (!pole) K.node['punt pole'].visible = false;
