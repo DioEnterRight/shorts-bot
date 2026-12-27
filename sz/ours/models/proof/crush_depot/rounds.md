@@ -63,3 +63,10 @@ First rough film (module cad603afce1e1a83; opencheck, walkcheck and stagecheck p
 - defects: every upward face of the stove shines royal blue (the open sky mirrored in a metal that stands under a ceiling). The boards of the freight door look like a curtain (relief of the grain too deep). The pack's trim has round dark
   knots that read as holes in the panelled office door, and black lines across the casings.
 - changed: stove, pipe and door in dull iron that mirrors almost nothing; flatter grain on the board doors; own dark brown trim without knots and lines.
+
+## r4
+- defects: a strip of yellow board, 2 cm wide, shows between the wainscot and the casing of the waiting-room door. The front post of the baggage rack stands in the end of the window's sill. All boards of the two board doors carry the same
+  piece of the picture (one row of equal knots). The grain on the front edge of the counter and of its shelves stands upright, with black lines. The pan under the stove is still violet.
+- seen repaired: the stove is dull iron without blue faces; doors, casings and battens in one brown without holes or lines.
+- changed: the wainscot goes under the casing; the post moved clear of the sill; every door board its own piece of the picture; grain along the edges of level pieces; the pan in rust brown.
+- measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r4/spec.json`).
