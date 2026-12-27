@@ -9,7 +9,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"; cd "$ROOT/sz/ws";
 [ -f episodes/ex-models/main.js ] || node tools/new-episode.mjs ex-models --with props/train.js,props/coach.js,props/car.js,sets/hill_line.js >/dev/null
 node ../ours/tools/add-ours.mjs ex-models --force
 while read -r name page stills scale check; do [ -z "$name" ] || [ "${name#\#}" != "$name" ] && continue
-  if [ "$name" = hands ]; then D=qc/sheets/hands_${page}; mkdir -p "$D"; (cd "$ROOT" && timeout 2500 python3 sz/ours/tools/model_lib.py hands "$page" "$stills") > "$D/hands.log" 2>&1 || bad=1; tail -3 "$D/hands.log"
+  if [ "$name" = hands ]; then D=qc/sheets/hands_${page}; mkdir -p "$D"; command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; } >/dev/null 2>&1; (cd "$ROOT" && timeout 2500 python3 sz/ours/tools/model_lib.py hands "$page" "$stills") > "$D/hands.log" 2>&1 || bad=1; tail -3 "$D/hands.log"
     [ -d "$ROOT/sz/ours/models/proof/$page/hands" ] && cp -r "$ROOT/sz/ours/models/proof/$page/hands" "$D/stage"; continue; fi
   if [ "$name" = door ]; then D=qc/sheets/door_${page}_$stills; mkdir -p "$D"; mkdir -p "$ROOT/sz/ours/models/proof/$page"; (cd "$ROOT" && timeout 2500 python3 sz/ours/tools/model_lib.py door "$page" "$stills") > "$D/door.log" 2>&1 || bad=1; tail -3 "$D/door.log"
     [ -d "$ROOT/sz/ours/models/proof/$page/door/$stills" ] && cp -r "$ROOT/sz/ours/models/proof/$page/door/$stills" "$D/stage"; for k in open walk; do cp "$ROOT/sz/ours/models/proof/$page/$k.json" "$D/" 2>/dev/null; done; continue; fi
