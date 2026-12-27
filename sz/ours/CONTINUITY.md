@@ -64,7 +64,7 @@ every moment. Then check `sz/pack/plugin/skills/sz-visual/CATALOG.md` for each. 
 |---|---|
 | look targets before building | `look` stage (pack `gate.mjs`); `look-auto` records the pack-only route honestly when no image tool runs |
 | twist object planted in the first third | `plant` in `lines.json`; `voice` (timing) and `animatic` (on screen) stages |
-| one continuous camera | `same-place-cut` + at most 2 cuts, and only at a change of place or time |
+| one continuous camera | `same-place-cut` + at most 3 cuts (2 until 26 December 2026: a pan from a shop into the next yard read as one place), and only at a change of place or time |
 | framecheck, holes, lookcheck, grid, notes checklist | `animatic` stage runs each; grid + notes go to the independent checker |
 | transcript ≥ 0.99, pace 230–250 wpm (private English narrator 160–185) | `voice` stage (`transcribe` uses faster-whisper, `sz/ours/requirements-sz.txt`) |
 | music cut to the story | `sound` stage: `music_plan.json` with a real track, downbeat on the key word, hole under the twist, final hit on the last word |

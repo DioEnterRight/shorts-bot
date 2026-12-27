@@ -1351,6 +1351,9 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     if form and "story" in packet:      # the judge held a film with its own form to the 45 second film's word count
         packet["story"]["form"] = ("This film's shape has its OWN numbers, they replace the usual word count and pace: " + ", ".join(f"{k} {form[k][0]}-{form[k][1]}" for k in ("words", "line_words", "wpm", "quiet"))
                                    + " (quiet = planned moments without words). Code has counted them: do not judge the number of words or the pace.")
+    elif "story" in packet and (load_json(ep / "timeline.json") or {}).get("delivery") == "narrator":      # the judge held the owner's own narrator to the stock voice's 230-250 wpm
+        packet["story"]["form"] = ("The voice is the owner's private English narrator: 160-185 words a minute (sz/ours/CONTINUITY.md), not 230-250, so 45 s carry 120-140 words. "
+                                   "Code has measured it: do not judge the number of words or the pace.")
     packet["variety"] = judge_rules.variety_rows(variety.load_plan(ep), step, str(j.get("lang", "en")) if isinstance(j, dict) else None)
     if (wanted := intended.for_packet(ep, step)) or step == intended.SCRIPT_STEP:
         packet["intended"] = wanted

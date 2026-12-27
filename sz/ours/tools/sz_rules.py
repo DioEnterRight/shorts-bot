@@ -539,8 +539,8 @@ def stage_animatic(ep: Path, R: Report):
     warn = (load(qc / "camera_check.json", {}) or {}).get("warn", [])   # does the camera go with the action: told, never failed (owner: creativity, nothing compulsory); the director's eye decides
     R.add(S, "camera goes with the action", True, "hints: " + "; ".join(f"{w['t']} s {w['msg']}" for w in warn[:4]) if warn else "nothing to say", f"qc/{slug}/camera_check.json")
     cuts = sj.get("cuts", [])
-    R.add(S, "one continuous camera", not any(c.get("samePlace") for c in cuts) and len(cuts) <= 2,
-          f"{len(cuts)} hard cuts ({sum(1 for c in cuts if c.get('samePlace'))} inside one place): one continuous camera; a cut only where place or time changes, at most 2")
+    R.add(S, "one continuous camera", not any(c.get("samePlace") for c in cuts) and len(cuts) <= 3,
+          f"{len(cuts)} hard cuts ({sum(1 for c in cuts if c.get('samePlace'))} inside one place): one continuous camera; a cut only where place or time changes, at most 3")
     rc, out = node(ep, "tools/framecheck.mjs", page)
     (qc / "framecheck.log").write_text(out, encoding="utf-8")
     ok, tip = framing(out, rc)
@@ -556,7 +556,11 @@ def stage_animatic(ep: Path, R: Report):
         rc, out = node(ep, "tools/render.mjs", page, "--q", "s=1", "--holes", kt, "--dir", f"qc/{slug}/holes")
         (qc / "holes.log").write_text(out, encoding="utf-8")
         R.add(S, "holes", rc == 0, "no see-through at the key stills" if rc == 0 else "see-through at a key still", f"qc/{slug}/holes")
-        rc, out = node(ep, "tools/render.mjs", page, "--q", "s=1", "--stills", kt, "--dir", f"qc/{slug}/key")
+        for _ in range(2):      # a browser that dies on a full PC leaves no stills: once more, and its words stay in key.log
+            rc, out = node(ep, "tools/render.mjs", page, "--q", "s=1", "--stills", kt, "--dir", f"qc/{slug}/key")
+            if rc == 0 and any((qc / "key").glob("t*.jpg")):
+                break
+        (qc / "key.log").write_text(out, encoding="utf-8")
         (qc / "key").mkdir(parents=True, exist_ok=True)
         (qc / "key" / "film_sha.txt").write_text(film_sha(ep), encoding="utf-8")   # the film these stills show: a verdict on them is for this film only
         anchor = status_get(ep, "Style anchor")
@@ -568,7 +572,7 @@ def stage_animatic(ep: Path, R: Report):
             (qc / "lookcheck.log").write_text(out, encoding="utf-8")
             R.add(S, "lookcheck", rc == 0, "stills match the anchor's light and contrast" if rc == 0 else (out.strip().splitlines() or ["?"])[-1][:160], f"qc/{slug}/lookcheck.log")
         else:
-            R.add(S, "lookcheck", False, "no style anchor or no key stills (look stage first)")
+            R.add(S, "lookcheck", False, "no key stills were drawn (key.log says why)" if ref else "no style anchor (look stage first)")
         rc, out = node(ep, "tools/grid.mjs", *stills)
         R.add(S, "grid stills", rc == 0, "3x3 grid drawn on the key stills for the checker", f"qc/{slug}/key")
         # motion strip for the checker (sz-visual checks.md "motion": a strip of a caption-free render), 4 fps

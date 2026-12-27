@@ -11,17 +11,19 @@ export MSYS_NO_PATHCONV=1; R=DioEnterRight/shorts-bot; cd "$(git rev-parse --sho
 if [ "$1" != fetch ]; then
   t=$T/a; mkdir -p "$t"; printf '%s\n' "$@" > "$t/list"; export GIT_INDEX_FILE=$t/index; git read-tree origin/main
   put(){ git update-index --add --cacheinfo "100644,$(git hash-object -w --path "$2" "$1"),$2"; }
+  # all at once: one git call for hundreds of files (one call a file took ten minutes, 26 December)
+  many(){ cat > "$t/names"; [ -s "$t/names" ] || return 0; git hash-object -w --stdin-paths < "$t/names" > "$t/shas"; paste -d ' ' "$t/shas" "$t/names" | sed 's/^\([0-9a-f]*\) /100644 \1\t/' | git update-index --add --index-info; }
   put sz/ours/ci/model-sheets.yml .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
-  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
+  for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && echo "$f"; done | many
   # the full-model test needs its own tools, the director and the library table
-  if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && put "$f" "$f"; done; fi
+  if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && echo "$f"; done | many; fi
   par=$(git ls-remote origin "refs/heads/$br" | cut -f1); [ -n "$par" ] && git fetch -q origin "$br" || par=$(git rev-parse origin/main)
   sha=$(git commit-tree "$(git write-tree)" -p "$par" -m "Model sheets: $lane
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"); unset GIT_INDEX_FILE
   [ -n "${DRY:-}" ] && { echo "$sha"; exit 0; }
-  # this library has 4 of the shared GitHub slots (Dio, 24 Dec): wait while 4 of our runs are going
-  for _ in $(seq 1 30); do n=$(gh run list -R $R -w "Model sheets" -L 20 --json status -q '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 4); [ "$n" -lt 4 ] && break; sleep 15; done; [ "$n" -lt 4 ] || { echo "4 runs still going: start again later"; exit 3; }
+  # all sessions share 20 GitHub slots; ours wait only while 15 runs of any kind are going (Dio, 26 December: the old limit of 4 is over)
+  for _ in $(seq 1 30); do n=$(gh run list -R $R -L 60 --json status -q '[.[]|select(.status!="completed")]|length' 2>/dev/null || echo 15); [ "$n" -lt 15 ] && break; sleep 15; done; [ "$n" -lt 15 ] || { echo "15 runs still going: start again later"; exit 3; }
   git push -q origin "$sha:refs/heads/$br"; echo "$sha" > "$keep"; echo "pushed $br $sha"
 fi
 sha=$(cat "$keep"); id=""
