@@ -3,7 +3,8 @@
 The judge looks first, without a word from the maker. Then ONE round per named fault:
   1. the maker (its notes in episodes/<slug>/notes.json, the plan, film.js; the session itself may be long gone) says "mistake", or "meant" with a claim from CLAIMS;
   2. a script checks the claim on the film's own scene data (qc/<slug>/tracks.json of tools/stagecheck.mjs: where every thing is at every moment; the cuts; audio/events.json). Nobody's feeling decides it;
-  3. a fresh viewer, who knows neither the fault nor the answer, says what happens in these pictures. It must look right to that viewer too: meant but unclear stays a fault, "make it clearer".
+  3. a fresh viewer, who knows neither the fault nor the answer, says what happens in these pictures. Looks right = no fault. Looks wrong or unclear: the viewer hears the maker's reason and looks again. Sees it now =
+     "small": right, listed so that it can be made clearer, it does not hold the film. Still cannot see it = the fault stays: no pass by words alone.
 Only TALK kinds are talked about. A thing in another thing, a wrong or cut hand, a broken body, somebody missing or extra, wrong words, a caption, a cut-off head: no answer excuses them. What the script wants (a ghost,
 an x-ray) is pipeline/intended.py, settled before the film is drawn. Settled cases go into sz/ours/judge_cases.json; the free judges read the last ones first.
 """
@@ -17,12 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 TALK = ("floating", "flicker", "unfinished", "light")
 CLAIMS = {      # what the maker may claim: which kinds of fault it can explain, and the fields it needs
     "thrown": (("floating", "unfinished"), "thing, cause, t", "the thing is thrown, blown or falls: from second t it flies away from the cause and comes down as things do"),
-    "bursts": (("flicker", "unfinished"), "thing, cause, t", "the pieces are not there before: at second t the cause breaks, blows up or is hit and the pieces come out of it"),
+    "bursts": (("flicker", "unfinished", "floating"), "thing, cause, t", "the pieces are not there before: at second t the cause breaks, blows up or is hit and the pieces come out of it"),
+    "rewind": (("floating", "flicker", "unfinished"), "thing, cause, t", "time runs backwards: the pieces (thing) fly together and at second t they are the whole again (cause)"),
+    "hangs": (("floating",), "thing, cause", "the thing hangs on something seen in the picture that goes up from it (cause: a rope, a chain, a hook)"),
+    "stands": (("floating",), "thing", "the thing stands on something one hardly sees (glass, ice, water)"),
     "cut": (("flicker", "light"), "t", "at second t the film changes place or time, planned in its list of cuts"),
     "event": (("light",), "t", "at second t something is heard and seen that makes this light (a blast, a flash, a lamp switched on)"),
 }
 KEEP, SHOWN = 60, 6
-G = (-20.0, -2.0)                         # m/s2: a real fall is -9.8, slow motion is less, a thing that hangs or rises is none
+G = (-20.0, -1.0)                         # m/s2: a real fall is -9.8, on the moon 1.6, slow motion is less; a thing that hangs or rises has none
 NOTES = """notes.json beside film.js, for everything that will look strange although it is right (an explosion, pieces that fly, something falling, a flash): [{"by": "movement", "from": <second>, "to": <second>,
 "thing": "<its name in film.js>", "looks": "<what a stranger may take for a mistake>", "why": "<cause>", "cause": "<name of the thing that causes it>"}]. The judge asks you with it later; a script checks the answer on the scene, so
 let the cause be seen or heard. A note never excuses a thing stuck in another, a bad hand, a broken body, somebody missing or wrong words."""
@@ -95,7 +99,7 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
     if fault["kind"] not in TALK or fault["kind"] not in CLAIMS[kind][0]:
         return f"{kind} cannot explain {fault['kind']}"
     try:
-        t = float(claim.get("t"))
+        t = float(claim.get("t")) if kind not in ("hangs", "stands") else 0.0
     except (TypeError, ValueError):
         return "no second given"
     if not s["t"]:
@@ -105,11 +109,35 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
     if kind == "event":
         return "" if any(abs(e - t) <= .25 for e in s["events"]) and fault["from"] - .5 <= t <= fault["to"] else "nothing is heard at that second"
     things, cause = _named(s, claim.get("thing")), _named(s, claim.get("cause"))
-    things = [x for x in things if x not in cause]
+    if len(str(claim.get("thing") or "")) >= len(str(claim.get("cause") or "")):      # "barrel" is also in the name "barrel stave": the longer name says exactly which
+        cause = [x for x in cause if x not in things]
+    else:
+        things = [x for x in things if x not in cause]
     if not things:
         return f"no thing named {claim.get('thing')} in the scene"
+    if kind == "stands":
+        off = [q for x in things for q in _path(s, x) if fault["from"] <= q[0] <= fault["to"] and q[4] > .03]
+        return f"there is nothing under it at {off[0][0]:.2f} s" if off else ""
     if not cause:
         return f"no cause named {claim.get('cause')} in the scene: a thing in the air without a cause is a fault"
+    if kind == "hangs":
+        for x in things:
+            for q in _path(s, x):
+                if not fault["from"] <= q[0] <= fault["to"]:
+                    continue
+                if not any(c and abs(c[0] - q[0]) < .01 and len(c) > 6 and len(q) > 6 and max(abs(c[1] - q[1]), abs(c[3] - q[3])) <= .3 and c[5] <= q[6] + .06 and c[6] >= q[6] + .4 for c in (_at(_path(s, y), q[0]) for y in cause)):
+                    return f"{claim.get('cause')} does not hold {x['name']} at {q[0]:.2f} s"
+        return ""
+    if kind == "rewind":
+        whole = [p[0] for p in (_path(s, y) for y in cause) if p]
+        if not any(abs(w[0] - t) <= .2 and w[0] > s["t"][0] + .3 for w in whole):
+            return f"{claim.get('cause')} does not come whole at {t:.2f} s"
+        for x in things:
+            p = _path(s, x)
+            air = [q for q in p if q[4] > .08]
+            if not p or abs(p[-1][0] - t) > .2 or min(_apart(p[-1], w) for w in whole) > 1 or len(air) < 4 or not _falls(air):
+                return f"{x['name']} does not fly back into {claim.get('cause')}"
+        return "" if fault["to"] <= t + .3 else "the fault is at another time"
     if not _happens(s, cause, t):
         return f"nothing happens to {claim.get('cause')} at {t:.2f} s"
     if not (t - .3 <= fault["from"] and fault["from"] <= t + 6):
@@ -130,7 +158,7 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
             run.append(q)
         if kind == "thrown" and not run:
             return f"{x['name']} is never in the air"
-        if run and not (_falls(run) or len(run) < 4 and kind == "bursts"):
+        if run and not (_falls(run) or len(run) < 4 and kind == "bursts" and fault["kind"] != "floating"):
             return f"{x['name']} does not fly and fall as a thrown thing does"
         if air and air[-1][0] >= s["t"][-1] - .05 and len(air) > 3 and _apart(air[-1], air[-3]) < .01:
             return f"{x['name']} stays hanging in the air"
@@ -154,13 +182,25 @@ Per picture sheet say what happens there, then whether something looks like a mi
 {rows}
 Open every picture. Reply with ONLY JSON: {{"<id>": {{"happens": "<up to 20 words>", "looks": "right|mistake|unsure", "what": "<the mistake, up to 15 words, or empty>"}}, ...}}"""
 
+ASK_TOLD = """Pictures from a short animated film with drawn dolls, in order, the time in seconds stands on each. Something in them looks strange, and the maker of the film explains it.
+{style}
+Look with the explanation in mind, but believe your eyes: can you really see in the pictures that it is so? A word the pictures do not bear out is a no.
+{rows}
+Open every picture. Reply with ONLY JSON: {{"<id>": {{"sees": "yes|no|unsure", "what": "<what shows it, or what speaks against it, up to 20 words>"}}, ...}}"""
+
+
+def reason(f: dict) -> str:
+    """The maker's answer in plain words: the claim that was checked, never more."""
+    m = f["maker"]
+    return f"{CLAIMS[m['claim']][2]} (thing: {m.get('thing')}, cause: {m.get('cause')}, t: {m.get('t')})"
+
 
 def ask_maker(ep: Path, faults: list[dict], s: dict, call) -> dict:
     ep = Path(ep)
     code = (ep / "film.js").read_text(encoding="utf-8")[:24000] if (ep / "film.js").exists() else ""
     names = sorted({x["name"] for x in s["things"]})
     rows = "\n".join(f"{f['id']} {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}: {f['what']}" for f in faults)
-    got = call(ASK_MAKER.format(claims="; ".join(f"{k} ({fields}): {what}" for k, (_, fields, what) in CLAIMS.items()), names=", ".join(names)[:4000], cuts=json.dumps(s["cuts"], ensure_ascii=False)[:800],
+    got = call(ASK_MAKER.format(claims="; ".join(f"{k} ({fields}; explains {', '.join(kinds)}): {what}" for k, (kinds, fields, what) in CLAIMS.items()), names=", ".join(names)[:4000], cuts=json.dumps(s["cuts"], ensure_ascii=False)[:800],
                                 notes=json.dumps(_json(ep / "notes.json", []), ensure_ascii=False)[:4000], film="film.js:\n" + code, rows=rows))
     return got if isinstance(got, dict) else {}
 
@@ -181,7 +221,7 @@ def maker(prompt: str) -> dict:
 
 
 def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
-    """One round. viewer(rows, text) -> {id: {looks}}: rows = the faults to look at with fresh eyes. A fault that is proven AND looks right gets second_look "no"; everything else stays."""
+    """One round. viewer(rows, told) -> {id: {looks} or, told the maker's reason, {sees}}. A fault that is proven AND looks right gets second_look "no"; everything else stays."""
     faults = [f for f in faults if f["kind"] in TALK]
     if not ep or not faults:
         return
@@ -205,19 +245,24 @@ def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
         f["talk"] = f"refused: {no}" if no else "proven"
         if not no:
             proven.append(f)
-    seen = {}
-    if proven:
+    def look(rows: list[dict], told: bool) -> dict:
         try:
-            seen = viewer(proven) or {}
+            return (viewer(rows, told) or {}) if rows else {}
         except Exception as e:  # noqa: BLE001 - nobody looked: it stays
             print(f"maker talk: no fresh viewer ({str(e)[:120]})")
+            return {}
+    seen = look(proven, False)
+    word = lambda got, f, k: str((got.get(f["id"]) or {}).get(k, "none")).strip().lower() if isinstance(got.get(f["id"]), dict) else "none"
+    again = look([f for f in proven if word(seen, f, "looks") in ("mistake", "unsure")], True)
     for f in proven:
         v = seen.get(f["id"]) if isinstance(seen.get(f["id"]), dict) else {}
         looks = str(v.get("looks", "none")).strip().lower()
         f["viewer"] = {k: v.get(k) for k in ("happens", "looks", "what")}
         if looks == "right":
             f.update(second_look="no", talk="meant", seen=f"meant, shown by the scene data ({f['maker']['claim']}): {f['maker'].get('why') or ''}")
-        elif looks == "mistake":
+        elif word(again, f, "sees") == "yes":
+            f.update(status="small", talk="meant, a stranger needs a hint", fix=f"it is right ({f['maker'].get('why') or f['maker']['claim']}); if it is cheap, show or sound its cause more clearly")
+        elif looks in ("mistake", "unsure"):
             f.update(talk="meant but unclear", fix=f"it is meant ({f['maker'].get('why') or f['maker']['claim']}), but a fresh viewer takes it for a mistake: show or sound its cause more clearly")
         else:
             f["talk"] = "proven, but no fresh viewer said that it looks right"
@@ -227,7 +272,7 @@ def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
 def remember(slug: str, faults: list[dict]) -> None:
     """The settled ones, newest last: what it was, what the maker said, what the scene showed."""
     new = [{"film": slug, "at": f"{f['from']:.1f}-{f['to']:.1f}", "kind": f["kind"], "what": f["what"][:160], "maker": {k: v for k, v in f["maker"].items() if v not in (None, "")}, "result": f["talk"][:160]}
-           for f in faults if f["talk"] == "meant" or f["talk"].startswith(("refused", "meant but"))]
+           for f in faults if f["talk"] == "meant" or f["talk"].startswith(("refused", "meant"))]
     if not new:
         return
     old = [c for c in _json(cases_path(), {"cases": []})["cases"] if c not in new]
@@ -239,7 +284,7 @@ def remember(slug: str, faults: list[dict]) -> None:
 def examples() -> str:
     """For the free judges: a few right-but-strange ones and a few false excuses."""
     have = _json(cases_path(), {"cases": []}).get("cases") or []
-    good, bad = [c for c in have if c["result"] == "meant"][-SHOWN // 2:], [c for c in have if c["result"].startswith("refused")][-SHOWN // 2:]
+    good, bad = [c for c in have if c["result"].startswith("meant") and "unclear" not in c["result"]][-SHOWN // 2:], [c for c in have if c["result"].startswith("refused")][-SHOWN // 2:]
     rows = [f"- {c['kind']}: \"{c['what']}\" was RIGHT: {c['maker'].get('why') or c['maker'].get('claim')}" for c in good] + [f"- {c['kind']}: \"{c['what']}\" was really WRONG" for c in bad]
     return "Settled before:\n" + "\n".join(rows) + "\n" if rows else ""
 

@@ -117,6 +117,7 @@ CLOSED = (      # the free reader: one picture sheet, small questions
 
 FREE_ASKS = {      # a sentence that stands only in this question -> what the free reader is asked per picture
     "You see them for the first time": 'What happens in these frames, and does something look like a mistake of the film? {"happens": "<15 words>", "looks": "right|mistake|unsure", "what": "<10 words or empty>"}',
+    "Look with the explanation in mind": 'Something looks strange here, the maker explains: {row}\nCan you really see that in the frames? {"sees": "yes|no|unsure", "what": "<10 words>"}',
     "is it nothing but the wanted thing": 'Somebody named a fault, but the script wants something strange here: {row}\nIs the fault exactly the wanted thing, on that very person or thing? {"says": "meant|fault|unsure", "what": "<10 words>"}',
     "Does a viewer see it, and see that it is meant": 'The script wants this: {row}\nIs it there, and clearly meant? {"says": "clear|unclear|missing", "what": "<10 words>"}',
 }
@@ -455,11 +456,13 @@ def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None
         list(ex.map(one, faults))
 
 
-def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker) -> dict:
-    """Somebody who knows neither the fault nor the maker's answer sees the moment with a second before and after it."""
+def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker, told: bool = False) -> dict:
+    """Somebody who knows neither the fault nor the maker's answer sees the moment with a second before and after it. told: with the maker's reason."""
     def one(f):
         ser = at(film, [round(max(0, f["from"] - 1 + (f["to"] - f["from"] + 2) * i / 11), 2) for i in range(12)], 460)
         p = sheet(ser, 6, tmp / f"{f['id']}_fresh.jpg")
+        if told:
+            return asker(maker_talk.ASK_TOLD.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['who']}): {maker_talk.reason(f)}"), [p]).get(f["id"]) or {}
         said = " ".join(re.findall(r'"([^"]+)"', story_of(ep, f["from"] - 1, f["to"] + 1))[:3])
         return asker(maker_talk.ASK_VIEWER.format(style=STYLE, said=f"The voice says meanwhile: {said}" if said else "", rows=f"{f['id']} ({p.name})"), [p]).get(f["id"]) or {}
     with cf.ThreadPoolExecutor(LANES) as ex:
@@ -681,7 +684,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
         look_again(pics, new, tmp, asker)
         look_closer(pics, [f for f in new if f["second_look"] == "unsure" and f["status"] == "open"], tmp, asker)
         if not film.is_dir():
-            maker_talk.talk(ep, [f for f in new if f["second_look"] != "no" and f["status"] == "open"], lambda rows: fresh_eyes(pics, rows, ep, tmp, asker))
+            maker_talk.talk(ep, [f for f in new if f["second_look"] != "no" and f["status"] == "open"], lambda rows, told: fresh_eyes(pics, rows, ep, tmp, asker, told))
         if wanted := intended.approved(ep):
             excuse(pics, [f for f in new if f["second_look"] != "no"], wanted, tmp, asker)
             for f in [] if again or film.is_dir() else not_shown(pics, wanted, tmp, asker):

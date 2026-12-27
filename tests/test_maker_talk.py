@@ -23,7 +23,7 @@ def piece(vx, vy, t0=2.0, x0=0.0):
     return out
 
 
-THINGS = [{"name": "barrel", "p": [[0, .5, 0, 0] if t < 2 else None for t in T]}, {"name": "stave 1", "p": piece(2, 4)}, {"name": "stave 2", "p": piece(-1.5, 5)},
+THINGS = [{"name": "barrel", "p": [[0, .5, 0, 0] if t < 2 else None for t in T]}, {"name": "barrel stave 1", "p": piece(2, 4)}, {"name": "barrel stave 2", "p": piece(-1.5, 5)},
           {"name": "crate", "p": [[0.5, 1 + .01 * (t > 1), 0, 1.0] for t in T]}, {"name": "balloon", "p": [[1, 1 + t, 0, 1 + t] if t >= 2 else [1, 1, 0, 0] for t in T]}, {"name": "far stave", "p": piece(1, 4, x0=9)}, {"name": "lamp", "at": [2, 1, 0, 0]}]
 
 
@@ -42,28 +42,28 @@ def fault(kind="floating", a=2.2, b=2.8, **k):
     return {"id": "F1", "from": a, "to": b, "kind": kind, "who": "stave", "where": "middle", "what": "pieces of wood hang in the air", "fix": "", "second_look": "real", "status": "open", "seen": "", **k}
 
 
-def says(claim="thrown", thing="stave ", cause="barrel", t=2.0, **k):
+def says(claim="thrown", thing="barrel stave ", cause="barrel", t=2.0, **k):
     return {"F1": {"says": "meant", "claim": claim, "thing": thing, "cause": cause, "t": t, "why": "the barrel blows up", **k}}
 
 
-def run(ep, f, answer, looks="right"):
+def run(ep, f, answer, looks="right", sees="no"):
     asked = []
-    maker_talk.talk(ep, [f], lambda rows: asked.append(rows) or {"F1": {"looks": looks, "happens": "a barrel blows up"}}, lambda prompt: answer)
+    maker_talk.talk(ep, [f], lambda rows, told: asked.append(rows) or {"F1": {"sees": sees} if told else {"looks": looks, "happens": "a barrel blows up"}}, lambda prompt: answer)
     return f, bool(asked)
 
 
-@pytest.mark.parametrize(("kind", "answer"), [("floating", says(thing="stave 1")), ("floating", says(thing="stave 2")), ("unfinished", says()), ("flicker", says("bursts", thing="stave 1")), ("flicker", says("cut", t=4.0)), ("light", says("event"))])
+@pytest.mark.parametrize(("kind", "answer"), [("floating", says(thing="barrel stave 1")), ("floating", says(thing="barrel stave 2")), ("unfinished", says()), ("flicker", says("bursts", thing="barrel stave 1")), ("flicker", says("cut", t=4.0)), ("light", says("event"))])
 def test_right_but_strange_passes_when_the_scene_shows_it(ep, kind, answer):
     f = fault(kind, *((3.9, 4.1) if answer["F1"]["claim"] == "cut" else (2.2, 2.8)))
-    if answer["F1"]["thing"] == "stave ":
-        answer["F1"]["thing"] = "stave 1"
+    if answer["F1"]["thing"] == "barrel stave ":
+        answer["F1"]["thing"] = "barrel stave 1"
     f, asked = run(ep, f, answer)
     assert f["second_look"] == "no" and f["talk"] == "meant" and asked
 
 
 @pytest.mark.parametrize(("kind", "answer", "why"), [
     ("floating", says(thing="crate"), "fly and fall"), ("floating", says(thing="balloon"), "fly and fall"), ("floating", says(thing="far stave"), "does not start at"), ("floating", says(cause="lightning"), "no cause named"),
-    ("floating", says(thing="stave 1", cause="lamp", t=3.5), "nothing happens"), ("floating", says(thing="ghost"), "no thing named"), ("flicker", says("bursts", thing="crate"), "not from the burst"),
+    ("floating", says(thing="barrel stave 1", cause="lamp", t=3.5), "nothing happens"), ("floating", says(thing="ghost"), "no thing named"), ("flicker", says("bursts", thing="crate"), "not from the burst"),
     ("flicker", says("cut", t=5.0), "no planned cut"), ("light", says("event", t=1.0), "nothing is heard"), ("floating", says("cut", t=4.0), "cannot explain"), ("floating", says("magic"), "no claim"), ("floating", says(t=None), "no second")])
 def test_a_false_excuse_is_refused_whatever_the_maker_says(ep, kind, answer, why):
     f, asked = run(ep, fault(kind), answer)
@@ -72,25 +72,43 @@ def test_a_false_excuse_is_refused_whatever_the_maker_says(ep, kind, answer, why
 
 @pytest.mark.parametrize("kind", ["clipping", "hands", "body", "cut-off", "caption", "story", "see-through", "sound"])
 def test_these_faults_are_never_talked_away(ep, kind):
-    f, asked = run(ep, fault(kind), says(thing="stave 1"))
+    f, asked = run(ep, fault(kind), says(thing="barrel stave 1"))
     assert "talk" not in f and not asked and f["second_look"] == "real"
 
 
-@pytest.mark.parametrize(("looks", "talk"), [("mistake", "meant but unclear"), ("unsure", "proven, but"), ("", "proven, but")])
+@pytest.mark.parametrize(("looks", "talk"), [("mistake", "meant but unclear"), ("unsure", "meant but unclear"), ("", "proven, but")])
 def test_meant_is_not_enough_when_a_fresh_viewer_does_not_see_it(ep, looks, talk):
-    f, _ = run(ep, fault(), says(thing="stave 1"), looks)
+    f, _ = run(ep, fault(), says(thing="barrel stave 1"), looks)
     assert f["second_look"] == "real" and f["status"] == "open" and f["talk"].startswith(talk)
     assert looks != "mistake" or "cause more clearly" in f["fix"]
+    f, _ = run(ep, fault(), says(thing="barrel stave 1"), "mistake", "yes")
+    assert f["status"] == "small" and f["talk"] == "meant, a stranger needs a hint"      # right, listed, does not hold the film
+
+
+@pytest.mark.parametrize(("name", "claim", "ok"), [("load", {"claim": "hangs", "thing": "load", "cause": "rope"}, True), ("crate", {"claim": "hangs", "thing": "crate", "cause": "rope"}, False), ("load", {"claim": "hangs", "thing": "load", "cause": "short string"}, False),
+                                                   ("glass cup", {"claim": "stands", "thing": "glass cup"}, True), ("crate", {"claim": "stands", "thing": "crate"}, False),
+                                                   ("shard", {"claim": "rewind", "thing": "shard", "cause": "plate", "t": 4.0}, True), ("shard", {"claim": "rewind", "thing": "crate", "cause": "plate", "t": 4.0}, False), ("shard", {"claim": "rewind", "thing": "shard", "cause": "lamp", "t": 4.0}, False)])
+def test_things_that_look_impossible_and_are_right(ep, name, claim, ok):
+    """A load on a thin rope, a cup on a glass plate, a plate that jumps together again: the scene shows it, and the same words about another thing are refused."""
+    flat = lambda *row: [list(row) for _ in T]
+    back = [[0, max(0, 5 * (4 - t) - 4.9 * (4 - t) ** 2), 0, max(0, 5 * (4 - t) - 4.9 * (4 - t) ** 2), 0, 0] if t < 4 else None for t in T]      # seen forwards: up from the floor, then down onto its place
+    p = ep.parents[1] / "qc" / "x" / "tracks.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["things"] = [x for x in d["things"] if x["name"] in ("crate", "lamp")] + [{"name": "load", "p": flat(3, 1.2, 0, 1, 1.0, 1.4)}, {"name": "rope", "p": flat(3, 2.4, 0, 99, 1.4, 3.4)}, {"name": "short string", "p": flat(3, 1.45, 0, 99, 1.4, 1.5)},
+                                                                              {"name": "glass cup", "p": flat(1, .8, 1, .005, .7, .9)}, {"name": "shard", "p": back}, {"name": "plate", "p": [[0, 0, 0, 0, 0, 0] if t >= 4 else None for t in T]}]
+    p.write_text(json.dumps(d), encoding="utf-8")
+    f = fault("floating", 3.2, 3.8)
+    assert (maker_talk.prove(claim, f, maker_talk.scene(ep)) == "") is ok
 
 
 def test_a_mistake_admitted_stays_and_no_data_means_no_talk(ep):
     assert run(ep, fault(), {"F1": {"says": "mistake"}})[0]["talk"] == "mistake"
     (ep.parents[1] / "qc" / "x" / "tracks.json").unlink()
-    assert "talk" not in run(ep, fault(), says(thing="stave 1"))[0]
+    assert "talk" not in run(ep, fault(), says(thing="barrel stave 1"))[0]
 
 
 def test_settled_cases_teach_the_free_judges(ep):
-    run(ep, fault(), says(thing="stave 1"))
+    run(ep, fault(), says(thing="barrel stave 1"))
     run(ep, fault(what="the crate hangs in the air"), says(thing="crate"))
     text = maker_talk.examples()
     assert "was RIGHT: the barrel blows up" in text and "\"the crate hangs in the air\" was really WRONG" in text
