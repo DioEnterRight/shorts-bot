@@ -31,7 +31,7 @@ export async function build(ctx, { parent = null, scale = 1, number = '24 1987' 
     walk: { legs: [{ name: 'round the telephone', keys: [[0, .18, .26, .46, 0, .07, 0, 34], [2.5, .06, .22, .30, 0, .070, .03, 32], [5, -.22, .27, .34, 0, .10, 0, 36], [7.5, -.10, .10, .42, 0, .065, 0, 32], [10, .16, .080, .38, 0, .055, -.01, 32], [12, .32, .13, .30, 0, .055, -.02, 34]] }], at: { 'telephone dial': 1.8, handset: 4.4, 'telephone cover': 8.2 } } });
   K.inner.add(line);
   const print = (map, r, z, on, name) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 64), new THREE.MeshPhysicalMaterial({ map, roughness: .42, clearcoat: .4 })); m.name = name; m.receiveShadow = true; m.rotation.x = -TILT; const w = at(z), o = new THREE.Vector3(); for (let q = on; q !== K.inner; q = q.parent) o.add(q.position); m.position.copy(w.sub(o)); on.add(m); return m; };
-  print(numbers(), .0381, .00688, K.node['telephone cover'], 'printed ring'); print(card(number), .0147, .01078, K.node['telephone dial'], 'number card');
+  print(numbers(), .0381, .00688, K.node['telephone cover'], 'printed ring'); print(card(number), .0147, .01158, K.node['telephone cover'], 'number card');
   K.dial = (d, k = 0) => { const n = (Number(d) + 9) % 10, top = (73 + n * 28.33) / TURN; return K.set({ dial: top * (k < .55 ? k / .55 : (1 - k) / .45) }); };
   K.walk.for = 1.5; K.set({}); return K;   // worked slowly: nothing on a desk telephone jumps
 }
