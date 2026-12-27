@@ -110,6 +110,11 @@
    "mood": "curious",
    "model_at": "drone@मेहनत",
    "react": "Bittu looks away",
+   "emotion": {
+    "what": "regret",
+    "length": "long",
+    "shot": "close, then mid"
+   },
    "take": "l1"
   },
   {
@@ -127,6 +132,11 @@
    "mood": "quiet",
    "model_at": "tag@उड़ेगा",
    "react": "the scrap man shrugs",
+   "emotion": {
+    "what": "stubborn",
+    "length": "short",
+    "shot": "close"
+   },
    "take": "l3"
   },
   {
@@ -145,6 +155,11 @@
    "mood": "playful",
    "model_at": "note@रुपये",
    "react": "the scrap man looks from the note to the three and grins",
+   "emotion": {
+    "what": "cheeky courage",
+    "length": "mid",
+    "shot": "mid"
+   },
    "take": "l5"
   },
   {
@@ -160,6 +175,11 @@
    "mood": "quiet",
    "model_at": "shadows@चोर",
    "react": "a cat looks after them",
+   "emotion": {
+    "what": "sneaky joy",
+    "length": "mid",
+    "shot": "long"
+   },
    "take": "l6"
   },
   {
@@ -175,6 +195,11 @@
    "mood": "happy",
    "model_at": "hook@कड़छी",
    "react": "she looks into her pot",
+   "emotion": {
+    "what": "shock",
+    "length": "short",
+    "shot": "mid"
+   },
    "take": "l7"
   },
   {
@@ -190,6 +215,11 @@
    "mood": "happy",
    "model_at": "stand@छतरी",
    "react": "he looks at his empty hand",
+   "emotion": {
+    "what": "puzzled",
+    "length": "short",
+    "shot": "close"
+   },
    "take": "l8"
   },
   {
@@ -206,6 +236,11 @@
    "mood": "playful",
    "model_at": "handlebar@घंटी",
    "react": "the warden turns to him",
+   "emotion": {
+    "what": "outrage",
+    "length": "mid",
+    "shot": "mid"
+   },
    "take": "l9"
   },
   {
@@ -223,6 +258,11 @@
    "mood": "warm",
    "model_at": "stools@दोस्त",
    "react": "he shrugs, a real little laugh escapes him, he bites into a samosa",
+   "emotion": {
+    "what": "feels left out, laughs it off",
+    "length": "long",
+    "shot": "long, then mid"
+   },
    "take": "l10"
   },
   {
@@ -241,6 +281,11 @@
    "mood": "warm",
    "model_at": "rimjhim@शश",
    "react": "Jaggi quickly covers the bicycle bell with his hand",
+   "emotion": {
+    "what": "secret glee",
+    "length": "mid",
+    "shot": "close"
+   },
    "take": "l13"
   },
   {
@@ -256,6 +301,11 @@
    "mood": "curious",
    "model_at": "rotors@घर्रर्र",
    "react": "a few hostel boys at the doors step back",
+   "emotion": {
+    "what": "held excitement",
+    "length": "long",
+    "shot": "close, low"
+   },
    "take": "l14"
   },
   {
@@ -272,6 +322,11 @@
    "mood": "playful",
    "model_at": "floor1@पहली",
    "react": "each floor starts to shout as it passes",
+   "emotion": {
+    "what": "hope",
+    "length": "long",
+    "shot": "long"
+   },
    "take": "l16"
   },
   {
@@ -290,6 +345,11 @@
    "mood": "playful",
    "model_at": "ladle@कड़छी",
    "react": "didi points up with her pot; the warden slaps his forehead and laughs",
+   "emotion": {
+    "what": "surprise into laughter",
+    "length": "mid",
+    "shot": "close"
+   },
    "take": "l18"
   },
   {
@@ -305,6 +365,11 @@
    "mood": "curious",
    "model_at": "bittu@शोर",
    "react": "he pulls out one earphone",
+   "emotion": {
+    "what": "carefree",
+    "length": "mid",
+    "shot": "mid"
+   },
    "take": "l19"
   },
   {
@@ -320,6 +385,11 @@
    "mood": "quiet",
    "model_at": "drone@लड़खड़ा",
    "react": "Sonu bites into his towel",
+   "emotion": {
+    "what": "fright",
+    "length": "short",
+    "shot": "mid"
+   },
    "take": "l20"
   },
   {
@@ -335,6 +405,11 @@
    "mood": "warm",
    "model_at": "pandey@थोड़ा",
    "react": "Jaggi's hand comes to his shoulder",
+   "emotion": {
+    "what": "tender hope",
+    "length": "long",
+    "shot": "close"
+   },
    "take": "l21"
   },
   {
@@ -351,6 +426,11 @@
    "mood": "happy",
    "model_at": "drone@ऊपर",
    "react": "the warden shouts too, both fists up",
+   "emotion": {
+    "what": "frenzy",
+    "length": "mid",
+    "shot": "long"
+   },
    "take": "l22"
   },
   {
@@ -368,6 +448,11 @@
    "mood": "playful",
    "model_at": "bell@टन",
    "react": "the tea glass stops half way; his eyebrows shoot up, mouth open in wonder like a child who sees a kite; he hurries over, samosa still in his hand",
+   "emotion": {
+    "what": "wonder",
+    "length": "mid",
+    "shot": "mid"
+   },
    "take": "l23"
   },
   {
@@ -384,6 +469,11 @@
    "mood": "warm",
    "model_at": "bittu@उड़ेगा",
    "react": "only then, below, Jaggi, Pandey and Rimjhim start to bounce, arms round each other",
+   "emotion": {
+    "what": "disbelief into joy",
+    "length": "long",
+    "shot": "close"
+   },
    "take": "l24"
   },
   {
@@ -402,6 +492,11 @@
    "mood": "quiet",
    "model_at": "friends@तीनों",
    "react": "Jaggi bows like a king, Rimjhim lifts the remote",
+   "emotion": {
+    "what": "moved laughter",
+    "length": "long",
+    "shot": "close, then long"
+   },
    "take": "l25"
   },
   {
@@ -419,6 +514,11 @@
    "mood": "happy",
    "model_at": "didi@उड़ा",
    "react": "each floor throws up its arms as the camera passes",
+   "emotion": {
+    "what": "happy scolding",
+    "length": "short",
+    "shot": "long"
+   },
    "take": "l26"
   }
  ]
