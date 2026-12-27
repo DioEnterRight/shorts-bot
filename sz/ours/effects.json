@@ -1,5 +1,5 @@
 {
- "about": "EVERY effect the Segment Zero engine and our own code already have (Dio, 26 December 2026: use what is there, choose by the film's style, not the same set every time). Nothing here is a duty. file = engine module (kit/) or our module (ours/lib/, in the episode lib/); use = how it is called, read the head of the file; seen = how code finds it in film.js; moods = pipeline/look.py MOODS it fits.",
+ "about": "EVERY effect the ORG engine and our own code already have (Dio, 26 December 2026: use what is there, choose by the film's style, not the same set every time). Nothing here is a duty. file = engine module (kit/) or our module (ours/lib/, in the episode lib/); use = how it is called, read the head of the file; seen = how code finds it in film.js; moods = pipeline/look.py MOODS it fits.",
  "effects": {
   "xray": {
    "file": "kit/xray.js",

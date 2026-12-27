@@ -5,7 +5,7 @@ from pathlib import Path
 
 from pipeline import effects, look, variety
 
-ENGINE = Path(__file__).resolve().parents[1] / "sz" / "pack" / "plugin" / "skills" / "sz-visual" / "engine"
+ENGINE = Path(__file__).resolve().parents[1] / "sz" / "pack" / "plugin" / "skills" / "org-visual" / "engine"
 
 
 def film(tmp_path, code):
