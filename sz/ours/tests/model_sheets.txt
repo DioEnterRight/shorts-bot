@@ -1,2 +1,2 @@
-round umbrella 3 0,1,2,3,4
+round umbrella 4 0,1,2,3,4
 umbrella_c props/umbrella 0 .5 check
