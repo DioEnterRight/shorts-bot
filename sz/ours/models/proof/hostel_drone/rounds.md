@@ -9,3 +9,7 @@ Works: hood on two hinges over board, chips, speed controllers and wires; batter
 
 ## r2
 - defects: (changed for it) brighter metal, lighter cloth, calmer tape, a view into the open hood.
+Pictures seen (the same build drawn here): the open hood shows board, controllers and wires; ladle and bell are now chalky, like plaster.
+
+## r3
+- defects: (changed for it) metal again with a brighter surrounding to mirror.

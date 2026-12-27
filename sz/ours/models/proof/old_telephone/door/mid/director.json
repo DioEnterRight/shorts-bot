@@ -1,44 +1,32 @@
 {
  "id": "old_telephone",
  "stage": "mid",
- "module_sha": "06486191829e018a",
+ "module_sha": "625e2faa42a7c097",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "06486191829e018a+2599cd160bb75448+mid",
-  "sight": "9704",
+  "film_sha": "625e2faa42a7c097+2599cd160bb75448+mid",
+  "sight": "7994",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The cover (about 8.5-12 s) tips up about 30 deg on its rear edge. The hinge side stays on the base plate, the front lifts clear and the shell stays one solid piece. It does not slide, shrink or vanish. The handset (about 4.5-6.5 s) lifts off the horns as one piece with its cord and is not clipped by the horns. The dial (about 1.3-4 s) turns about its centre and the finger stop stays fixed.",
-   "2": "Yes. Under the cover I see two brass bells on posts, two copper-wound coils on a steel bracket, a black terminal block with brass screws, and red, green, blue and white wires, all at different depths on the base plate. The dial shows a sprung rim, finger holes with numerals on the fixed plate behind them, a hub card ('TELEPHONE 24 1987') and a finger stop. The cradle shows two horns with their hook switch buttons.",
-   "3": "No holes, back faces or pass-through. The gap under the lifted cover shows the base plate and the inside of the shell, which is right for the real type. The dark cover underside is a plain hollow bakelite shell with clean edges. The dial holes show the numeral plate behind them. The lifted handset and the cover do not touch anything.",
-   "4": "Yes. The bells, coils and wires are lit warmly and in focus from 9.5 to 12 s. The dial is readable and sharp from 0.67 to 3.33 s. The cover's own underside is dark, but that is natural shading.",
-   "5": "All three pairs are right for the type. The handset is lifted off the cradle, with its caps rising clear of the horns and the cord following. The dial is turned round to the stop, with the holes and numeral ring displaced while the finger stop stays fixed. The cover is hinged at the rear and tipped up, with the inside exposed. No sliding or impossible part.",
-   "6": "None found. Nothing is flat or floating. The dial is a real recessed ring with holes. The handset and cover are solid. The only gap is the open cover, where the base plate shows cleanly.",
-   "7": "Ours reads as well made, and better than the pack's coffee pot. The telephone has a bevelled, glossy bakelite body, chromed dial rings, turned numerals, a pressed horn rest and a modelled bell set with wiring. Only the base plate is clearly worse: its cracked, marble-like texture reads as stone, not as stamped metal. This is polish and not blocking."
+   "1": "Yes. The cover tips up about 32° on its rear edge. It turns about the rear hinge from 8.5 s to 12 s, with the front lifting and the base plate staying put. It does not slide, shrink or vanish. The handset lifts off its cradle (t04.67 to t07.33). The dial wheel turns round to the stop and runs back (t02.00 to t04.00). All three are hinge or pivot motions.",
+   "2": "Under the lifted cover there is a base plate. On it are two brass gongs on posts, two copper-brown coils on a steel bracket, a coloured wire loom (blue, green, red, white), a black terminal block with brass screws, and a black cube. These sit at different depths, so it is not an empty shell. The back wall of the cover interior is dark, but the shapes still read.",
+   "3": "No holes, torn faces or parts passing through each other, shut or moving. The see-through areas are the open gap under the lifted cover and the space between the handset and the horns. Both are real open parts of the design, with the background or the plate showing through and clean edges. The cover shell is solid with a visible rim and thickness. The finger holes show half digits from the fixed ring behind them, which matches the facts.",
+   "4": "Yes. The dial is lit and in focus at t00.67, t02.00 and t03.33. The inside is warm-lit and sharp at t10.00 and t11.33, with the gongs and coils clearly readable. The top of the cover interior is dark but not a black hole.",
+   "5": "The motion pairs match the real type. The handset rests low between the horns at rest and lifts about 8 cm on its cord. The dial finger wheel rotates about its axis to the stop, and the number card stays fixed. The cover hinges up on its rear edge, with no sliding.",
+   "6": "No hole, flat stand-in, floating part or clipping. The handset is lifted on purpose, and its cord is visible at t07.33. The dial ring, finger stop and card are layered correctly. The base plate has a faintly cracked-marble texture, which is a taste note only.",
+   "7": "Ours is at least as well made as the PACK coffee pot. It has bevelled body edges, a chrome dial ring, a readable printed card, convincing bakelite and brass materials, and a real interior. Nothing is clearly worse."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "9-12 s",
-    "what": "The base plate under the cover has a grey cracked-veining texture that looks like marble or a tile, not painted or pressed steel.",
-    "fix": "Optional: use a plain painted-metal or enamel plate with a flat edge and a few screws."
-   },
-   {
-    "severity": "note",
-    "time": "4.67 s",
-    "what": "The chrome dial ring and hub blow out to white glare on the left, from a chrome glint under the sun. It is on a polished part and not a floor blob, so it is not the SZ43 mistake.",
-    "fix": "Optional: lower the dial ring's specular so it keeps its detail."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The hub card reads 'TELEPHONE 24 1987'. The facts mark the dial details [A], so this is not sourced.",
-    "fix": "None needed. Keep it as a note."
+    "time": "8.67-12.0 s",
+    "what": "The base plate texture reads like cracked marble or crazed enamel, and the cover interior is quite dark at the top.",
+    "fix": "Optional: a calmer plate texture and a slightly lighter interior fill. Not required."
    }
   ],
   "fixes": []

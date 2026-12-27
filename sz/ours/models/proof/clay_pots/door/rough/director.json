@@ -1,38 +1,38 @@
 {
  "id": "clay_pots",
  "stage": "rough",
- "module_sha": "d6bdbed8e0086aa3",
+ "module_sha": "c1e03712c0cbc672",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "d6bdbed8e0086aa3+5363e5cede8af401+rough",
-  "sight": "4878",
+  "film_sha": "c1e03712c0cbc672+5363e5cede8af401+rough",
+  "sight": "6293",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "The lid is not hinged, as the facts say. It slides across the two lips from the left pot to the next one (0.32 s on pot 1, about 4.2 s spanning both lips, then on pot 2 in the motion pair). It stays flat and keeps its size. It does not shrink or vanish. The pot it leaves is left open.",
-   "2": "Each open pot has a dark water surface inside the neck, under the rim. The rim lip, the neck wall and the water are all visible, at different depths. It is not a black hole or a flat picture.",
-   "3": "No hole, torn face or clipping found. At 4.2 s the lid rests across both lips with the rims continuous. The three-pot stack shows each upper pot's foot sitting inside the mouth of the one below. The see-through opening of each mouth is the real open part of a pot.",
-   "4": "Yes. At 4.2 s and 12.59 s the mouths and water are lit and sharp. At 12.59 s the right pot's mouth is clear and the camera is on it.",
-   "5": "The saucer lid goes from rest on the left pot to the end of its travel on the right pot in the motion_pairs sheet. That is right for a loose lid pushed along the lips. Nothing is wrong for the type.",
-   "6": "None found. Each pot has a closed body, a rim, a knob on the lid and a rope ring base, and the pots in the stack touch with no floating gap. At 12.59 s, near the right pot's left side, a dark notch looks like a neighbour pot's shadow. It is not a hole.",
-   "7": "I could not see side_by_side.jpg, because it is not in the file list, so I cannot compare it with the PACK model. Ours has throwing rings, a speckled clay texture, bevelled rims, a rope base and an inside, and it fits the look_pack's soft 3D style."
+   "1": "The saucer lid is a loose lid, not hinged, so sliding is correct for the real type. In motion_pairs it is on the left pot at rest and on the next pot at the end of its travel. At 2.26 s it lies across the two lips, partly over the open left pot, and stays a solid disc with its knob. It does not shrink or vanish.",
+   "2": "Open pots have a thick rolled rim, a dark water surface (visible at 0.32, 2.26, 6.78 and 10.01 s) and a clay inner wall running down to the water. The depth reads. No black hole and no flat picture.",
+   "3": "No hole, torn face or see-through wall in any frame I opened. No part passes through another. The lid rests on the lips at 2.26 s. Stacked pots sit on the next pot's mouth (10.01 s) with a clean rim contact, and round bases sit on rope rings. The only gaps are the real openings: the mouths and the small gap under the lid.",
+   "4": "Yes. The mouths and water are lit and in focus at 0.32, 2.26 and 10.01 s. The 4.20 s and 6.78 s frames are in shade and read darker, but the openings are still visible. Nothing hides the opening.",
+   "5": "The only motion is the saucer lid, pushed 0-0.235 m across the lips (assumed, A). It slides rather than hinges, which is right for a loose lid. At the end of travel it sits on the next pot, which is correct. Nothing else is meant to move.",
+   "6": "None found. The lid is a solid disc with a knob and a lip. The rope rings are real geometry, not a picture. Nothing floats: the lid, stacked pots and ringed pots all touch their supports.",
+   "7": "I could not check this. side_by_side.jpg was not in my file list, so I did not see it. From the stills, ours shows throwing rings, grit texture, a rolled rim, a knob, a rope ring and water, which looks well made."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "12.59 s",
-    "what": "A dark notch on the left side of the right pot reads like a small handle or a shadow.",
-    "fix": "Optional: check that it is only a shadow."
+    "time": "4.20-6.78 s",
+    "what": "The frames are darker and cooler than the look pack's warm, bright light. The pots turn dark brown and the shadows are heavy.",
+    "fix": "Optional: lift the fill light in the shade frames. This is a lighting choice for the film, not a model fault."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The grass and flowers are the demo scene. The water is a flat dark blue. Both are assumed [A], not in the sources.",
-    "fix": "None needed."
+    "what": "The pots are textured realistic clay on a flat green lawn, not the flat-outline cartoon of the look pack. This is the library model style, so it is not a fault.",
+    "fix": "None."
    }
   ],
   "fixes": []

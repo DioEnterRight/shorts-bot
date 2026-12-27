@@ -1,0 +1,67 @@
+{
+ "id": "border_barrier",
+ "stage": "rough",
+ "module_sha": "4f135576caebd8c9",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f135576caebd8c9+5363e5cede8af401+rough",
+  "sight": "4010",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The boom pivots about its shoulder bolt on the pedestal. It goes from horizontal (0.29 s) through a tilt (6.12 s) to vertical (8.46 s onward) with its length constant, so it does not slide, shrink or vanish. The locking pin pulls out axially from the balance cheek in the pair sheet, and its shaft shows.",
+   "2": "A barrier has no door, but the working parts have real depth. Inside the pin boss you see a bronze collar, a blue steel shaft and the ribbed black knob. On the pedestal you see the pivot bolt and nut, a pin stub, a tail handle loop, two bolts on the boom shoulder and base-plate bolts with gussets. It is not an empty shell or a flat picture.",
+   "3": "None found. The solid red cheek and balance box have closed faces in the 3.21 s close-up. The small ring near the top of the cheek at 3.21 s reads as a bolt boss or M8 fixing hole and looks clean, so I treat it as a note. At 6.12 s, 8.46 s and 10.79 s the boom and pedestal show no tears or clipping, and the base legs meet the ground.",
+   "4": "Yes. The pin and collar are lit and in focus in the 3.21 s close-up and the pair sheet. The pivot and tail handle read clearly at 6.12 s, and the vertical boom reads against the sky at 8.46 s.",
+   "5": "Both are right for the real type. The locking pin moves axially, 0 to 0.032 m, clear of the cheek. The boom rotates 0 to 90 deg about the shoulder, a manual arm barrier, with the arm counterbalanced to vertical. Nothing slides or moves where it cannot.",
+   "6": "None. Nothing floats, passes through another part or shows a hole. Every part sits on its mount: boom on the shoulder, pin in the cheek, pedestal on the base plate. The red and white boom stripes are solid, not a flat picture.",
+   "7": "I could not judge this. side_by_side.jpg is not in the image list, so I did not see it. From the frames alone, the bevels, bolts, bronze collar, ribbed knob and base plate look well made and match the look_pack's glossy, soft-lit house style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.21 s",
+    "what": "A small ring or circle outline sits near the top of the red cheek, a bolt boss or fixing hole. It reads clean, not a tear.",
+    "fix": "None required. Optionally fill it with a bolt head for clarity."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so question 7 is unanswered. No grips are listed, as expected for a mechanism-only test.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

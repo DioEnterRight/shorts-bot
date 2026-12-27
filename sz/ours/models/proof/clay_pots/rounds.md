@@ -34,3 +34,5 @@ Final seen at full size: the lid's knob looks cut with a knife (five straight pi
 
 ## r4
 - defects: (changed for it) the lid's knob is turned on a true curve.
+
+Pictures of r4 seen: the knob is round.

@@ -1,73 +1,76 @@
 {
  "id": "mailbox_red",
  "module_sha": "a74212c7e3ed6922",
- "hands_sha": "none",
+ "hands_sha": "1198dadf339afa44",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
+   "kind": "hands:inside",
+   "what": "grip counter-g01: the hand clips into the prop",
+   "where": "5.0 s lock (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
    "kind": "judge",
-   "what": "Hands row missing: no grip crops for the model",
-   "where": "proof/mailbox_red (sz/ours/lib/en/props/mailbox_red_mesh.js, hand_kit.js)",
-   "fix": "Add the hood handle and door knob grip fixtures, then make the 'hands' row pass in sz/ours/models/MODELS.md with at least one grip crop per touched part, each judged ok."
+   "what": "Hand clips into the open collection door",
+   "where": "counter-g01, t=5.0, lock grip",
+   "fix": "Reposition the grip so the mitten rests on the door's outer edge or latch, not behind its face. Re-render the crop and re-check that no door edge cuts the fist."
   },
   {
    "kind": "judge:blocking",
-   "what": "No grip crops exist (grips: []). The hands fixture row fails, as the machine fix says. The pull-down hood handle, the collection door and its knob are all things a hand touches, and no hand contact was shown. I cannot confirm that a hand rests on them without clipping, a gap or a jump.",
-   "where": "proof/mailbox_red",
-   "fix": "Add hand fixtures for the hood pull handle (t1 pose) and the collection door knob (t2 pose), and run stagecheck so that grip crops exist. Each grip must come out ok: a palm on the bar or knob, no clipping, no gap, no jump."
-  },
-  {
-   "kind": "model-rule:hands",
-   "what": "fixture modes that pass stagecheck with grip crops: []",
-   "where": "proof/mailbox_red",
-   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+   "what": "The open collection door's pale inner face is drawn over the mitten. The door's top and left edge cut through the fist like a notch, so the hand reads as sunk into the door instead of resting on it. The door's inner colour (pink-beige) also differs from the black inside seen at t2.00.",
+   "where": "5.0 (grip counter-g01, lock)",
+   "fix": "Put the hand on the door's outer edge or latch from outside, with the fingers wrapping over the edge and the door plane not crossing the mitten. Keep the hand clear of the door's volume (o.approach from outside) and make sure the door interior shades dark like t2.00."
   }
  ],
  "answer": {
-  "film_sha": "a74212c7e3ed6922",
-  "sight": "6169",
+  "film_sha": "a74212c7e3ed6922+1198dadf339afa44",
+  "sight": "3654",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "It reads as the right type: a rounded-top post-mounted street box with a PULL DOWN hood, a LETTERS panel, a lower collection door with a hinge, a keyhole and a COLLECTIONS card, and U.S. MAIL on the side. It is red, which the facts allow for spring 1913. The box sits on a round cast post with a base flange. No feature of a pole-mounted rural mailbox, a later Style C or D, or another region shows. The flap hinges, the post and the card words are [A], so they are notes only.",
-   "2": "Nothing floats, clips or shows a hole or a seam in t0, t1, t2 or t3. The open hood in t1 shows the dark inside of the curved top, with clean edges and the flap on rod pivots. That is a real open part of the design. The open lower door in t2 shows a clean opening with letters lying on the floor of the box. The door's back face is black in shadow, which is lighting and not a missing face. The post meets the box through a small bracket and the box looks attached.",
-   "3": "The size is right. The box is about 0.39 x 0.24 x 0.61 m on a post, 1.52 m in total, which matches the 15.5 x 9.5 x 24 in source. No figure stands beside it in these frames, so I could not judge it against a person.",
-   "4": "It fits the look_pack world. The metal has a clean red PBR finish with bevelled edges that catch the light, and the gold lettering, rivets, hinges and card are readable. The wear is light. It sits well with the stylised train and town frames. The green translucent haze patch on the hedge in t0 and t1 belongs to the background, not the model.",
-   "5": "Ours looks as well made as the PACK coffee pot, with bevels, a worn finish, hinges, rivets and a modelled inside with letters. Nothing is clearly worse. The coffee pot has more surface pattern, but that is a different type."
+   "1": "Yes, it reads as a US Style B medium post box in 1913 red. It has a rounded hood with a PULL DOWN chute and rod handle, a LETTERS plate, a lower hinged collection door with a COLLECTIONS card, U.S. MAIL on the side, and a flanged cast post. I see no feature from another type, era or region. The red is correct for spring 1913 only, and the collection card is marked [A], so both are fine.",
+   "2": "Nothing floats or tears. The open chute (t1) shows a real dark hollow with clean edges. The open collection door (t2) shows letters on a floor, and the door is black on the inside, so the opening is a real part of the design. The small gap between the hood and the body is the chute seam, which the real box has. The one fault is in the g01 crop: the door's inner face covers the mitten and its edge cuts into it, so the door and hand overlap. The green translucent smear beside the hedge in t0 and t1 is background, not the model.",
+   "3": "The size is right: 0.39 x 1.52 x 0.24 m, with the box head at about 1.3 m on the post. Against the figure in the grip crops it reads as a post box, not a toy. In g00 the hood is about the height of the hero's head, which is acceptable.",
+   "4": "Yes. The PBR is clean, with brushed paint, scratches, bevelled edge highlights, rivets, hinges, a brass knob and a lettered sign plate. The shapes read clearly and it is not a stack of primitives. It matches the finish of the look_pack train.",
+   "5": "Ours looks as well made as the PACK coffee pot. Bevels, materials and the inside (letters in the box) are comparable or richer. Nothing is clearly worse."
   },
-  "hands": {},
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "inside"
+  },
   "findings": [
    {
     "severity": "blocking",
-    "time": "proof/mailbox_red",
-    "what": "No grip crops exist (grips: []). The hands fixture row fails, as the machine fix says. The pull-down hood handle, the collection door and its knob are all things a hand touches, and no hand contact was shown. I cannot confirm that a hand rests on them without clipping, a gap or a jump.",
-    "fix": "Add hand fixtures for the hood pull handle (t1 pose) and the collection door knob (t2 pose), and run stagecheck so that grip crops exist. Each grip must come out ok: a palm on the bar or knob, no clipping, no gap, no jump."
+    "time": "5.0 (grip counter-g01, lock)",
+    "what": "The open collection door's pale inner face is drawn over the mitten. The door's top and left edge cut through the fist like a notch, so the hand reads as sunk into the door instead of resting on it. The door's inner colour (pink-beige) also differs from the black inside seen at t2.00.",
+    "fix": "Put the hand on the door's outer edge or latch from outside, with the fingers wrapping over the edge and the door plane not crossing the mitten. Keep the hand clear of the door's volume (o.approach from outside) and make sure the door interior shades dark like t2.00."
    },
    {
     "severity": "note",
-    "time": "t0-t3",
-    "what": "The post, the hinges, the card words and the inside floor and guard are [A] in the facts. They look plausible.",
+    "time": "2.1 (g00)",
+    "what": "The hand rests on the chute rod and brass knob, and it reads ok. The chute's black underside is edge-on and dark.",
     "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "t1",
-    "what": "The hood flap opens wide and the PULL DOWN text turns to face up. This looks fine.",
-    "fix": "None needed."
+    "time": "t0, t1",
+    "what": "A green translucent bar sits in the background hedge left of the box. It is a set artefact, not the model.",
+    "fix": "Move the camera or hedge when the model is used in a film."
    }
   ],
   "fixes": [
    {
-    "what": "Hands row missing: no grip crops for the model",
-    "where": "proof/mailbox_red (sz/ours/lib/en/props/mailbox_red_mesh.js, hand_kit.js)",
-    "fix": "Add the hood handle and door knob grip fixtures, then make the 'hands' row pass in sz/ours/models/MODELS.md with at least one grip crop per touched part, each judged ok."
+    "what": "Hand clips into the open collection door",
+    "where": "counter-g01, t=5.0, lock grip",
+    "fix": "Reposition the grip so the mitten rests on the door's outer edge or latch, not behind its face. Re-render the crop and re-check that no door edge cuts the fist."
    },
    {
     "kind": "judge:blocking",
-    "what": "No grip crops exist (grips: []). The hands fixture row fails, as the machine fix says. The pull-down hood handle, the collection door and its knob are all things a hand touches, and no hand contact was shown. I cannot confirm that a hand rests on them without clipping, a gap or a jump.",
-    "where": "proof/mailbox_red",
-    "fix": "Add hand fixtures for the hood pull handle (t1 pose) and the collection door knob (t2 pose), and run stagecheck so that grip crops exist. Each grip must come out ok: a palm on the bar or knob, no clipping, no gap, no jump."
+    "what": "The open collection door's pale inner face is drawn over the mitten. The door's top and left edge cut through the fist like a notch, so the hand reads as sunk into the door instead of resting on it. The door's inner colour (pink-beige) also differs from the black inside seen at t2.00.",
+    "where": "5.0 (grip counter-g01, lock)",
+    "fix": "Put the hand on the door's outer edge or latch from outside, with the fingers wrapping over the edge and the door plane not crossing the mitten. Keep the hand clear of the door's volume (o.approach from outside) and make sure the door interior shades dark like t2.00."
    }
   ]
  },
@@ -78,5 +81,5 @@
   "t3.00.jpg",
   "side_by_side.jpg"
  ],
- "grips": 0
+ "grips": 2
 }

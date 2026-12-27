@@ -1,81 +1,117 @@
 {
  "id": "thumb_ruler",
- "module_sha": "aba964030e553285",
- "hands_sha": "none",
+ "module_sha": "fc855f7ee746a5bc",
+ "hands_sha": "fb3c2d2595c1b731",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "model-rule:hands",
-   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "kind": "model-rule:spec",
+   "what": "r6: no spec check (model_lib.py round)",
    "where": "proof/thumb_ruler",
-   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+   "fix": "make the 'spec' row pass (sz/ours/models/MODELS.md)"
+  },
+  {
+   "kind": "hands:gap",
+   "what": "grip counter-g00: a gap between the hand and the prop",
+   "where": "2.1 s boxwood rule (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "hands:inside",
+   "what": "grip counter-g01: the hand clips into the prop",
+   "where": "5.0 s boxwood rule (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
   },
   {
    "kind": "judge",
-   "what": "No hand grip crops, so the hands cannot be verified",
-   "where": "proof/thumb_ruler (fixture and stagecheck)",
-   "fix": "Add a hand-on-rule fixture with grip crops, then make the 'hands' row pass."
+   "what": "Hand not on the rule (gap) at 2.10 s, and the fist clipped by the box edge (inside) at 5.00 s",
+   "where": "counter scene, hero R hand, rule grips g00 (2.10 s) and g01 (5.00 s)",
+   "fix": "Re-aim the grip target at the rule itself, a pinch or flat touch on its edge or thumb rest. Approach from above and outside the box and keep the fist clear of the box top edge. Re-render both grip crops."
   },
   {
    "kind": "judge:blocking",
-   "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
-   "where": "whole proof",
-   "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
+   "what": "The right fist hangs below and beside the rule, against the front face of the brown box. The rule lies on the top edge and is not touched. The hand is next to the prop, not on it.",
+   "where": "2.10 s (counter-g00)",
+   "fix": "Move the grip onto the rule: fingertips or pinch on its edge or on the slide thumb rest, palm within 1 cm of the grip point. Reach from above and outside the box."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The box top edge cuts a notch out of the fist's black outline at the upper right, so the hand clips into the box. The hand still does not touch the rule.",
+   "where": "5.00 s (counter-g01)",
+   "fix": "Lift the hand clear of the box surface, with at least 1 cm clearance above and outside the box edge. Put the contact on the rule (the thumb rest or the rule edge) and keep the outline whole."
   }
  ],
  "answer": {
-  "film_sha": "aba964030e553285",
-  "sight": "2279",
+  "film_sha": "fc855f7ee746a5bc+fb3c2d2595c1b731",
+  "sight": "8708",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "The three stills show a 12-inch inch-scaled rule with a brass slide, a window, a ridged thumb rest and a side screw. This fits a boxwood rule of 1850-1960, power human, region any. The scale reads BOXWOOD / WARRANTED TRUE, which suits the era. I see no feature from another type, era or region. The slide is [A], as the facts say. Caveat: the ruler body reads gold more than pale boxwood (see Q4).",
-   "2": "Nothing floats or clips in the stills. The slide window is a real open part of the design: the scale shows through it, its edges are clean, and the hairline sits on the rule. The slide wraps the rule's edges, and the dark gap under it at t2.00 is shadow. The left bar of the slide at t0.00 is cut off by the frame, not by the model. I see no hole or seam. No still shows the whole rule, so I could not see either end or the underside.",
-   "3": "Proportions look right. The rule is about 7x as long as the slide is wide, and the slide is about 4 cm. The size matches the facts (30.5 x 4.2 x 0.32 cm). No figure stands beside it, so I could not check a held-prop size boost.",
-   "4": "It sits in the house look: clean bevelled edges that catch the light, a readable scale, and a warm key light. The slide's bevels read well. The rule's face has a rippled, metallic-looking specular, so it reads closer to brass or gold than boxwood. That is a taste note, not a fault.",
-   "5": "Ours looks at least as well made as the PACK coffee_pot. It has bevels, a screw slot, a ridged thumb rest and engraved numerals. Nothing is clearly worse. The coffee pot's speckle detail is richer, but that is a different type."
+   "1": "Type, power and era read correctly. It is a flat boxwood rule with a scale in inches and tenths, brass end fittings and a brass slide with a thumb rest, all human-powered and fitting 1850-1960. I see nothing from another type, era or region. The thumb rest is marked [A] in the facts, so it is a note only. The side_by_side shots are close-ups and no full-length view was supplied, so the overall proportions and end fittings are only partly seen.",
+   "2": "No floating parts, seams or holes in the model. The open window in the brass slide is a real open part of the design. The scale shows through it, the edges are clean, and it matches a real slide on a rule, so it is correct. The thumb rest sits on the slide bridge and the slide knob sits against the slide, both without a gap. The only fault is in the hands (see 'hands'). In the counter crops the ruler is a tiny sliver on top of the brown box, and the hand does not rest on it.",
+   "3": "The facts and the scale line say 0.31 x 0.01 x 0.05 m, which is real size. In the counter crops the ruler is about the width of the fist, so it reads as real size beside the figure. It is not 1.3-1.5x as a held hero prop would be. As a held hero prop it is small and hard to read on a phone. That is a note, not a blocker.",
+   "4": "Yes. The brass has clean PBR highlights, the slide and thumb rest are bevelled and catch the light, and the scale numerals are legible. It matches the look_pack's glossy, readable 3D props, such as the brass fittings on the locomotive in film_02. It is not a stack of raw primitives.",
+   "5": "Ours holds up against the PACK coffee pot in shapes, bevels, brass material and the engraved ridged thumb rest. Nothing is clearly worse. The only weak spot is the table wood behind it, which is stretched and smeared in the close-ups. That is the set, not the model."
   },
-  "hands": {},
+  "hands": {
+   "counter-g00": "gap",
+   "counter-g01": "inside"
+  },
   "findings": [
    {
     "severity": "blocking",
-    "time": "whole proof",
-    "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
-    "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
+    "time": "2.10 s (counter-g00)",
+    "what": "The right fist hangs below and beside the rule, against the front face of the brown box. The rule lies on the top edge and is not touched. The hand is next to the prop, not on it.",
+    "fix": "Move the grip onto the rule: fingertips or pinch on its edge or on the slide thumb rest, palm within 1 cm of the grip point. Reach from above and outside the box."
+   },
+   {
+    "severity": "blocking",
+    "time": "5.00 s (counter-g01)",
+    "what": "The box top edge cuts a notch out of the fist's black outline at the upper right, so the hand clips into the box. The hand still does not touch the rule.",
+    "fix": "Lift the hand clear of the box surface, with at least 1 cm clearance above and outside the box edge. Put the contact on the rule (the thumb rest or the rule edge) and keep the outline whole."
    },
    {
     "severity": "note",
-    "time": "t0.00-t2.00",
-    "what": "The rule's face has a rippled, glossy highlight that makes the wood read as metallic or gold, not pale boxwood.",
-    "fix": "Optional: raise the roughness and lower the saturation of the wood so it reads as boxwood. The slide stays brass."
+    "time": "-",
+    "what": "The machine's model-rule:spec check reports 'no spec check' for this module. This is a bookkeeping row (the verdict says fix), not a defect I can see in the images.",
+    "fix": "Add the 'spec' row for thumb_ruler in sz/ours/models/MODELS.md so the check passes."
    },
    {
     "severity": "note",
-    "time": "all stills",
-    "what": "All three stills are close-ups. The whole rule, its ends and its underside are not shown.",
-    "fix": "Optional: add one full-length view in the proof."
+    "time": "-",
+    "what": "The brass slide and thumb rest are [A] in the facts, so unsourced. They look plausible.",
+    "fix": "If a source for a slide-fitted 1832-50 boxwood rule turns up, cite it. No rebuild is needed."
+   },
+   {
+    "severity": "note",
+    "time": "-",
+    "what": "No full-length view of the ruler and no figure beside it were in the images, so the overall length and end fittings are only seen in part.",
+    "fix": "Add a full-length turnaround frame next time."
    }
   ],
   "fixes": [
    {
-    "what": "No hand grip crops, so the hands cannot be verified",
-    "where": "proof/thumb_ruler (fixture and stagecheck)",
-    "fix": "Add a hand-on-rule fixture with grip crops, then make the 'hands' row pass."
+    "what": "Hand not on the rule (gap) at 2.10 s, and the fist clipped by the box edge (inside) at 5.00 s",
+    "where": "counter scene, hero R hand, rule grips g00 (2.10 s) and g01 (5.00 s)",
+    "fix": "Re-aim the grip target at the rule itself, a pinch or flat touch on its edge or thumb rest. Approach from above and outside the box and keep the fist clear of the box top edge. Re-render both grip crops."
    },
    {
     "kind": "judge:blocking",
-    "what": "The machine's 'hands' row fails: the fixture produced no grip crops (grips: []). The rule has no hand holding or touching it in any image, so I cannot confirm that a hand rests on the rule or on the thumb rest without clipping, a gap or a jump.",
-    "where": "whole proof",
-    "fix": "Add a fixture that puts a hand on the rule and thumb slide, for example a thumb on the thumb rest and fingers along the edge. Save the grip crops and run stagecheck until the 'hands' row passes (sz/ours/models/MODELS.md)."
+    "what": "The right fist hangs below and beside the rule, against the front face of the brown box. The rule lies on the top edge and is not touched. The hand is next to the prop, not on it.",
+    "where": "2.10 s (counter-g00)",
+    "fix": "Move the grip onto the rule: fingertips or pinch on its edge or on the slide thumb rest, palm within 1 cm of the grip point. Reach from above and outside the box."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The box top edge cuts a notch out of the fist's black outline at the upper right, so the hand clips into the box. The hand still does not touch the rule.",
+    "where": "5.00 s (counter-g01)",
+    "fix": "Lift the hand clear of the box surface, with at least 1 cm clearance above and outside the box edge. Put the contact on the rule (the thumb rest or the rule edge) and keep the outline whole."
    }
   ]
  },
  "files": [
-  "t0.00.jpg",
-  "t1.00.jpg",
-  "t2.00.jpg",
   "side_by_side.jpg"
  ],
- "grips": 0
+ "grips": 2
 }

@@ -1,0 +1,75 @@
+{
+ "id": "bombay_taxi",
+ "stage": "final",
+ "module_sha": "760792667aa0c386",
+ "film_sha": "6fbb77a445df3bab",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "760792667aa0c386+6fbb77a445df3bab+final",
+  "sight": "8848",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. All four doors swing about their hinge edges (front right 2.85 s, rear right 5.05 s, rear left 15.45 s, front left 17.85 s). They keep their size and shape and do not slide or shrink. The bonnet (22.85 s) and boot lid (11.45 s) flip up on their hinges. The windows wind down inside the door. The glove box drops open at about 31.9 s.",
+   "2": "Yes. The cabin shows red ribbed bench seats with a floor, a dash with a round speedometer, a three-spoke cream steering wheel, a gear lever and three pedals. The meter flag is on a box on the dash. Under the bonnet there is an engine block with a round air cleaner, a chrome pipe and a fan. The boot is a dark box with its own floor and the spare area. None of it is a black hole or a flat picture.",
+   "3": "No holes or missing faces that I could see. The open doors show the interior and the street through the glass, with clean edges, as on the real type. The window glass is a separate translucent pane. The boot and bonnet openings are real open parts with an inside. I saw nothing passing through anything.",
+   "4": "Mostly yes. The doors, boot, engine bay (23-25 s) and steering wheel (26-29 s) are lit and in focus. The pedal and glove-box close-ups (28.3 s, 31.9 s) are very dark, so the pedals barely read. That is a note, not a fault.",
+   "5": "No wrong motion. The doors and the lids hinge, the wheel turns, the gear lever tilts, the wipers sweep, the meter flag flips down, the fan turns, and the windows lower in the door. The pedal pair shows only a tiny change in the dark and the fan pair shows a thin blade, but neither is wrong.",
+   "6": "No hole, see-through wall, floating part or part passing through another. The fan blades, wipers and window panes are thin by design. They sit on their mounts and are not floating.",
+   "7": "side_by_side.jpg was not in my image list, so I could not compare. By the stills alone, the body panels, chrome bumper, hubcaps, plate, seats with piping and the dash gauge are well made. The engine bay is the sparsest part (a simple block with one cap and an air cleaner), which is a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "24-25.5 s",
+    "what": "The engine bay is sparse: a block, an air cleaner and a pipe, with no hoses, battery or radiator detail. The facts mark the works [A], so this is not required.",
+    "fix": "Optional: add a battery, radiator and hoses."
+   },
+   {
+    "severity": "note",
+    "time": "28.3 s, 31.9 s",
+    "what": "The pedal and glove-box close-ups are very dark and the movement is hard to read.",
+    "fix": "Optional: lift the light on those cameras."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The demo street is a European brick street, not Bombay. This is the demo stage only and is not part of the model.",
+    "fix": "None for the model."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.49.jpg",
+  "t04.89.jpg",
+  "t06.28.jpg",
+  "t07.68.jpg",
+  "t09.07.jpg",
+  "t10.47.jpg",
+  "t11.86.jpg",
+  "t13.26.jpg",
+  "t14.66.jpg",
+  "t16.05.jpg",
+  "t17.45.jpg",
+  "t18.84.jpg",
+  "t20.24.jpg",
+  "t21.64.jpg",
+  "t23.03.jpg",
+  "t24.43.jpg",
+  "t25.82.jpg",
+  "t27.22.jpg",
+  "t28.61.jpg",
+  "t30.01.jpg",
+  "t31.41.jpg",
+  "t32.80.jpg"
+ ]
+}

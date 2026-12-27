@@ -1,43 +1,49 @@
 {
  "id": "clay_pots",
  "stage": "mid",
- "module_sha": "d6bdbed8e0086aa3",
+ "module_sha": "c1e03712c0cbc672",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "d6bdbed8e0086aa3+5363e5cede8af401+mid",
-  "sight": "2857",
+  "film_sha": "c1e03712c0cbc672+5363e5cede8af401+mid",
+  "sight": "5499",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the strip the saucer lid slides sideways from the first pot's mouth across both lips onto the next pot (about 2-6 s). At 4.20 s it lies tilted across the two rims and does not shrink or vanish. The packet lists it as a sliding lid, 0-0.235 m, so sliding is correct and no hinge is expected. The lid is solid with an intact knob.",
-   "2": "Yes. Looking in, I see a rim lip, a dark inner wall and a bluish water surface at different depths (t00.32, t04.20, t15.18). It is not an empty shell. I could not see anything else inside.",
-   "3": "No hole, torn face or clipping found. Lid, rims, rope ring bases and nested stack are all solid. At 15.18 s the stacked pots sit on the rim of the one below. I saw no see-through gaps.",
-   "4": "Mostly. The mouths and water are lit and in focus at 0.32, 4.20 and 15.18 s. In the backlit frames (about 8-14 s) the pots turn dark purple-brown and the mouth interiors are dark with little detail, but the rims and openings are still readable. Taste, not a fault.",
-   "5": "The motion pair for the saucer lid shows it at rest on the left pot (right pot open), then at the end of its travel on the right pot (left pot open). That is right for a loose saucer lid on clay pots. Nothing is wrong.",
-   "6": "No holes, flat stand-ins, floating parts or pass-through. The lid rests on the lips. The pot stack nests on the rims without clipping. The grass and flowers are the stage set, not the model.",
-   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare. Looking at ours alone: it has a turned-ring texture, speckles, a flared rim, a lid with a knob and a rope ring base. I see nothing clearly worse."
+   "1": "The saucer lid is a loose lid, so the specified motion is a push across the lips, 0-0.235 m, and it does that. It starts seated on the lidded pot (t00.97-t02.91), slides sideways, and at t04.20 it rests flat on the lips of both pots with the knob up. By t05.49-t06.14 it sits on the neighbouring pot and that pot's rim is covered. It does not shrink, vanish or tilt off. A hinge is not expected on this type. The earlier pot is left open, showing its mouth. motion_pairs (rest vs end of travel) agrees with the strip.",
+   "2": "Yes, there is a real inside. In the open pots (t04.84, t06.14, t07.43) I see the thick inner rim lip, the inner neck wall going down into shadow, and a water surface a few cm below the lip with a soft highlight. The water reads as a surface, not a hole. It is a little flat, with faint radial streaks, which I take as a note only. The tops of the stacked pots at t13.24-t15.18 show a dark inner neck and water.",
+   "3": "No hole, tear, missing face or see-through wall on any pot or lid. The pots are closed bodies. The only openings are the mouths, which are real open parts, with clean rims and water or dark inside. The straw rings are solid. In the stack (t11.95-t15.18) each upper pot's base rests on the mouth of the pot below, with the lower rim visible as a collar and no belly passing through it. The lid does not clip the rim at t04.20.",
+   "4": "Yes for the opening in the door-test frames. In t04.20-t07.43 the mouth and water are lit, in focus and not hidden by the lid. In t00.32 and t15.18 the stack tops show a dark inner neck. Between about 8.7 and 11.3 s the whole group sits in shade with a purple cast, so the mouths and water get dim and low in contrast. They are still readable, so this is a note on lighting, not a fault.",
+   "5": "The one motion is the saucer lid. Its pair, at rest (lid on the left pot) and moved (lid on the next pot), is right for a loose lid: a push across the two lips with no hinge. Nothing hinged slides and nothing floats. The [A] travel of 0.235 m is only assumed, so it is a note.",
+   "6": "No hole, see-through wall, back of a face, flat card standing in for a part, floating part or pass-through anywhere in the 28 frames. The pots touch the straw rings, the rings touch the ground, and the stacked pots sit on the mouths below them. The lid rests on the lips. The lid's knob and underside are solid. Facts check on the stills: five pots (stack of three, one lidded, one open), straw rings under the ground pots, round bottoms, and stacked pots on each other's mouths. The mouth is about 0.6 of the belly width. All as the facts say.",
+   "7": "side_by_side.jpg was not in the supplied files and the Read of that path found no file, so I did not judge it and I name nothing as worse. On the stills alone, the pot surfaces (throwing rings, speckle, rim lips, straw ring weave, lid ridges) are well made."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "8-14 s",
-    "what": "Backlit frames render the pots very dark and purplish, so the mouth and water interior lose detail.",
-    "fix": "Optional: raise fill light on the demo stage so the opening stays readable all round."
+    "time": "8.7-11.3 s",
+    "what": "The pot group falls into deep shade with a purple cast. The mouths and water inside the open pots get dim next to the lit frames before and after.",
+    "fix": "If this stage is reused in a film, light the mouth interior in the shade section. It is not required for the model."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The model is realistic 3D with textured clay, while the look_pack style frame I opened (film_01) is flat cartoon with outlines. This is the model-library demo and is judged on shape, so I treat it as taste. I did not open film_02.",
-    "fix": "None needed for the model step."
+    "time": "4.84-7.43 s",
+    "what": "The water surface reads as a flat dark disc with faint radial streaks. The inside holds only the inner neck wall and the water.",
+    "fix": "Optional: a softer, less streaked water normal map. The facts mark water as [A], so this is not required."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "The realistic PBR clay and grass is more 3D-photoreal than the flat cel look of film_01 and closer to the lit 3D of film_02's train. The stills still sit in the house look's warm light and green ground.",
+    "fix": "None for the model. The look step decides the final grade."
    },
    {
     "severity": "note",
     "time": "0.32 s",
-    "what": "The water colour and the rope base are assumed ([A]) and not sourced.",
+    "what": "The 0.78 x 0.52 x 0.29 m group layout, the other pot sizes, the lid and the water are all [A] in the facts.",
     "fix": "None."
    }
   ],

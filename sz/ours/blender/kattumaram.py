@@ -223,6 +223,9 @@ def on(z):
 
 with S.part(name="paddle shaft", longest=.12):
     P.sweep([(0, on(z), z) for z in [za + 1.45 * i / 20 for i in range(21)]], .025, PA, "paddlewood", 16)
+with S.part(name="paddle shaft ends"):      # both ends rounded off by the hand's use, pale end grain: a flat end in the shade read as an open tube
+    for z, s in ((za, -1), (za + 1.45, 1)):
+        S.lathe([(0, .0150), (.0080, .0142), (.0150, .0118), (.0205, .0078), (.0240, .0030), (.0252, -.0030), (0, -.0030)], (0, on(z), z), PA, "endgrain", "Z", 32, rot=[] if s > 0 else [("Y", 180)])
 with S.part(name="paddle blade", longest=.07):
     z0, z1 = za + 1.40, za + 2.00
     out = [(-.028, z0), (.028, z0), (.120, z0 + .16), (.120, z1 - .04), (.085, z1), (-.085, z1), (-.120, z1 - .04), (-.120, z0 + .16)]

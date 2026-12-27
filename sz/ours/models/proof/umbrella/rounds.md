@@ -1,0 +1,11 @@
+# umbrella
+
+## Brief
+A gents' walking umbrella with a wooden crook, 8 steel ribs, whole: crook, collar, shaft with its two spring catches, sliding runner, 8 stretchers, 8 ribs with tips, sewn gored cloth, tie band, top notch, ferrule. Opens and closes by the runner.
+Sizes (read as search summaries 2026-12-27; the shops answered "too many requests" to a direct fetch):
+- 8 ribs, rib 60 cm, shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook: umbrellaworld.co.uk/products/commissioner-executive-umbrella-elmwood-handle, selfridges.com (same walking umbrella)
+- width over the crook 11 cm (shut length 89 cm): mountainwarehouse.com/us/classic-umbrella-plain-p13593.aspx
+- rolled cloth about 2.5 in (6.4 cm): hammacher.com/product/classic-doormans-umbrella-1
+[A] stretcher 27 cm, its joint 23.5 cm from the top, rib 4 mm, crook stick 28 mm, catches, runner size.
+[A] a small oak display stand holds the crook upright for pictures and as a shop prop (an umbrella cannot stand on its crook); `stand: false` gives the umbrella alone with its origin at the grip, for a hand.
+Keywords: cloth computed with thickness (gored, folds keep the cloth's width), procedural modelling, sheen, PBR materials, weathering, ambient occlusion.

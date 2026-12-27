@@ -1,6 +1,6 @@
 {
  "mode": "counter",
- "stagecheck_pass": false,
+ "stagecheck_pass": true,
  "module_sha": "a74212c7e3ed6922",
  "fixture": "hand-test ready",
  "grips": [
@@ -12,8 +12,8 @@
    "hands": "hero R"
   },
   {
-   "file": "sz/ours/models/proof/mailbox_red/hands/counter/g01_t4.80.jpg",
-   "t": 4.8,
+   "file": "sz/ours/models/proof/mailbox_red/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
    "prop": "lock",
    "moment": "grip",
    "hands": "hero R"

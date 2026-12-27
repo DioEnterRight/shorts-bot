@@ -1,0 +1,77 @@
+{
+ "id": "umbrella",
+ "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
+ "module": "sz/ours/lib/en/props/umbrella.js",
+ "episode_path": "props/umbrella.js",
+ "demo": "m=props/umbrella",
+ "tags": {
+  "kind": "umbrella",
+  "power": "human",
+  "era": [
+   1900,
+   2030
+  ],
+  "region": "UK",
+  "scale": 1.0
+ },
+ "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
+ "target_m": [
+  0.22,
+  0.93,
+  0.22
+ ],
+ "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/umbrella/",
+ "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
+ "needs": [
+  "sz/ours/lib/en/props/umbrella_mesh.js",
+  "sz/ours/lib/thing.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "grips": [
+  {
+   "name": "handle",
+   "part": "handle",
+   "kind": "bar",
+   "at": [
+    0,
+    0.132,
+    0
+   ]
+  },
+  {
+   "name": "runner",
+   "part": "runner",
+   "kind": "pull",
+   "at": [
+    0,
+    0.332,
+    0
+   ]
+  }
+ ],
+ "film": {
+  "set": "shop_floor",
+  "at": [
+   0,
+   0,
+   0
+  ],
+  "yaw": 0,
+  "beside": {
+   "pack": [
+    [
+     "coffee_pot",
+     "0,1"
+    ]
+   ],
+   "ours": [
+    "t0.00",
+    "t1.00"
+   ]
+  }
+ }
+}

@@ -41,3 +41,8 @@ The stem piece's length and rise, the dishing of the cross-section, rope 25 mm, 
 
 ## r5
 - defects: none that stops it; the fourth picture is taken against the light, the hull dark there. Open, walk and spec ok; 37,706 triangles.
+
+## r6
+- defects: (changed for it) both shaft ends rounded, pale end grain.
+
+Model judge: the paddle shaft's end reads as an open tube.

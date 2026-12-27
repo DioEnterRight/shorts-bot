@@ -37,3 +37,10 @@ Silhouette: a small tall saloon with a rounded nose, a flat boot and a yellow ro
 
 ## r6
 - defects: (changed for it) pillars end under the roof, wings and bonnet rolled round into nose and tail, a chrome strip along the side, the sun on the front.
+
+Final seen at full size (27 December): the wound-down pane comes out before the door's skin as a blue sheet.
+
+## r7
+- defects: (changed for it) a pane that goes down is folded up at the belt: it goes into the door.
+
+Pictures of r7 seen: no fault; the pane is proven in the film.

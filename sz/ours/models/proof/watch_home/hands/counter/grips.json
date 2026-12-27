@@ -1,7 +1,7 @@
 {
  "mode": "counter",
  "stagecheck_pass": true,
- "module_sha": "9b6ee5c5fb5e4049",
+ "module_sha": "fee167da12b30717",
  "fixture": "hand-test ready",
  "grips": [
   {
@@ -14,7 +14,7 @@
   {
    "file": "sz/ours/models/proof/watch_home/hands/counter/g01_t5.00.jpg",
    "t": 5.0,
-   "prop": "bezel",
+   "prop": "outer case",
    "moment": "grip",
    "hands": "hero R"
   }

@@ -1,0 +1,79 @@
+{
+ "id": "kattumaram",
+ "module_sha": "130600f8ab64b736",
+ "hands_sha": "daaa6539822d0a61",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Paddle shaft end is uncapped and hollow",
+   "where": "paddle shaft, handle end, in kattumaram_mesh.js",
+   "fix": "Add a cap to close the shaft end (disc or rounded knob) and re-render the grip crops."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
+   "where": "2.1 s, 5.0 s (grip crops)",
+   "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
+  }
+ ],
+ "answer": {
+  "film_sha": "130600f8ab64b736+daaa6539822d0a61",
+  "sight": "5837",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. It reads as a three-log Tamil Nadu kattumaram. The logs are lashed with rope and have gaps between them. The hull is banana-bent, the ends are in the air, the bow tapers to a point, and a single-blade paddle lies on top. I see no sail, outrigger, engine, planking or hull shell, so nothing belongs to another type, era or region. In t1.00 the aft ends are blunt and the bow ends are pointed, which fits the real boat.",
+   "2": "One fault: the paddle shaft end is hollow. In the grip crops the shaft runs past the hand and stops in an uncapped tube end with a dark inside (about x690,y1055 on the left crop and the bottom of the right crop). This is a solid part with a missing face. The gaps between the logs are real design, with the ground showing through and clean edges, so they are fine. The rope lashings sit on the logs without gaps. I see no other holes or seams.",
+   "3": "The size looks right. The drawn size is 0.90 x 0.60 x 6.10 m, which matches the facts of a 5.3 m centre log, 4.35 m side logs and a 2 m paddle. The paddle looks about 2 m against the raft. In the grip view the character is a puppet and is not standing beside the raft, so I could not check scale against it.",
+   "4": "Mostly yes. The wood grain is believable, the rope is a well-made twisted braid, and the logs are round with soft edges. It is a little plain and low-contrast against the dirt in the wide stills (t0.00, t2.00), but it reads clearly as a raft.",
+   "5": "Ours is not clearly worse. The PACK pieces are very dense stone and metal props, but our logs and rope are well-made materials. The log end caps and the paddle are slightly less detailed. The only clearly worse thing is the uncapped paddle shaft end."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.1 s, 5.0 s (grip crops)",
+    "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
+    "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
+   },
+   {
+    "severity": "note",
+    "time": "2.1 s, 5.0 s",
+    "what": "The two grip crops are the same image. The hand rests on the shaft with the fingers wrapped around it and no clipping. The puppet body hovers beside the raft with its legs dangling, which is a demo-staging matter and not the model.",
+    "fix": "None needed for the model."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The paddle lies flat on the centre log, which is fine. Stem rise, rope and the sea patch are marked [A] in the facts and are taste only.",
+    "fix": "None."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Paddle shaft end is uncapped and hollow",
+    "where": "paddle shaft, handle end, in kattumaram_mesh.js",
+    "fix": "Add a cap to close the shaft end (disc or rounded knob) and re-render the grip crops."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
+    "where": "2.1 s, 5.0 s (grip crops)",
+    "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

@@ -1,6 +1,6 @@
 {
  "id": "clay_pots",
- "module_sha": "d6bdbed8e0086aa3",
+ "module_sha": "c1e03712c0cbc672",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -71,7 +71,7 @@
    "opening": "saucer lid",
    "rule": "no clip",
    "ok": true,
-   "detail": "184 points move clear of every fixed part"
+   "detail": "165 points move clear of every fixed part"
   },
   {
    "opening": "-",

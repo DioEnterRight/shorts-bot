@@ -39,3 +39,6 @@ The judge refused it: the brass flashed white where the walk passed behind the r
 
 ## r6
 - defects: a mitten is three times as large as the slide: in three hand films it hid what it held. The hand place is now the end of the rule, where a person holds it; slide and scale stay in sight. Shape and surfaces as in r5.
+
+## r7
+- defects: (measured again: only the hand place moved to the end of the rule since r6; seen in its final at full size.)
