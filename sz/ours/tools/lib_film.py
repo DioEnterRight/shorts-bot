@@ -12,8 +12,8 @@
     python sz/ours/tools/lib_film.py model <id>                    the director's pass on the model
     python sz/ours/tools/lib_film.py smoke                         the test's own test, no pictures: the fixture model passes, planted faults fail
 
-The judging is pipeline/director.py's own: its functions, questions, limits and stage order run as they are. install() adds only two things in memory:
-the registered ids in director.DOOR_PART (which models may be judged), and their own film hash. The three models of the director's table keep theirs.
+The judging is pipeline/director.py's own: its functions, questions, limits and stage order run as they are. install() adds only three things in memory:
+the registered ids in director.DOOR_PART (which models may be judged), their own film hash, and grip names read whole. The three models of the director's table keep theirs.
 A plain `python -m pipeline.director door <new id> ...` does not know the registered models and refuses: use the commands above.
 """
 from __future__ import annotations
@@ -94,6 +94,31 @@ def install() -> list[str]:
 
         door_film_sha.__doc__ = director._table_film_sha.__doc__
         director.door_film_sha = door_film_sha
+    if not hasattr(director, "_ask_claude"):
+        # the director's question shows {"g01": ...}, but a hand film's grips are called "counter-g00": half the answers came back as "g00" and counted as none (26 December)
+        director._ask_claude = ask = director.ask_claude
+
+        def named(prompt: str, files: list[str], cwd: str | None = None) -> str:
+            out = ask(prompt, files, cwd)
+            full = set(re.findall(r'"id": *"([a-z_]+-g\d\d)"', prompt))
+            for gid in full:   # its answer under the short name counts for the one grip that has it; two cameras with a "g00" each stay unanswered
+                short = gid.split("-", 1)[1]
+                if sum(q.endswith("-" + short) for q in full) == 1:
+                    out = re.sub(rf'"{short}"(\s*:)', rf'"{gid}"\1', out)
+            return out
+
+        director.ask_claude = named
+    if not hasattr(director, "_door_questions"):
+        # the judge hears the maker: what looks wrong and is right stands in the entry's facts ("Looks strange but is right: ..."); it is a claim to be checked against the pictures, never an order (Dio, 27 December)
+        director._door_questions = director.door_questions
+
+        def with_maker(e: dict, stage: str) -> list[str]:
+            q, said = director._door_questions(e, stage), re.search(r"Looks strange but is right: *(.+)$", str(e.get("facts") or ""), re.S)
+            return q + [f"THE MAKER SAYS: '{said.group(1).strip()}' This is the maker's word about the real thing, not a verdict. Do not report a thing as a fault only because it looks strange when this explains it; "
+                        "if the pictures do not show what the maker says, or show a fault besides it, report that. Is there anything the maker's word does not explain?"] if said else q
+
+        with_maker.__doc__ = director._door_questions.__doc__
+        director.door_questions = with_maker
     ids = [e["id"] for e in director.library() if not problems(e)]
     for mid in ids:
         director.DOOR_PART[mid] = mid
