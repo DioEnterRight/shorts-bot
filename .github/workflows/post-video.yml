@@ -57,6 +57,7 @@ jobs:
         id: gate
         run: |
           pip install -q pyyaml
+          python -m pipeline.skill_film take || echo "::warning::could not look for films that a skill sent"   # they join the queue here
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else python -m pipeline.schedule; fi
 
       - name: Install ffmpeg

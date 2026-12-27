@@ -55,6 +55,11 @@ def test_idle_post_runs_stop_at_the_gate():
     assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
 
 
+def test_post_takes_in_the_films_of_the_skills_before_it_looks_for_a_due_slot():
+    gate = next(s for s in steps(load("post-video.yml")) if s.get("id") == "gate")["run"]
+    assert gate.index("skill_film take ||") < gate.index("pipeline.schedule")
+
+
 def test_scheduled_run_is_never_test_mode():
     env = load("make-video.yml")["jobs"]["make"]["env"]
     assert env["TEST"].startswith("${{ github.event_name == 'workflow_dispatch' &&")
