@@ -12795,82 +12795,6 @@
    "triangles": null
   },
   {
-   "id": "tin_sauce",
-   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
-   "module": "sz/ours/lib/en/props/tin_sauce.js",
-   "episode_path": "props/tin_sauce.js",
-   "demo": "m=props/tin_sauce",
-   "tags": {
-    "kind": "tin",
-    "power": "none",
-    "era": [
-     1920,
-     1965
-    ],
-    "region": "US",
-    "scale": 1.0
-   },
-   "type": "printed food tin, 8 oz tomato sauce",
-   "copy_for": null,
-   "replaces": [
-    "tin_sauce"
-   ],
-   "target_m": [
-    0.068,
-    0.076,
-    0.068
-   ],
-   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/tin_sauce/",
-   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
-   "needs": [
-    "sz/ours/lib/en/props/shop_goods.js",
-    "sz/ours/lib/en/props/shop_goods_mesh.js",
-    "sz/ours/lib/en/props/shop_goods_labels.js",
-    "sz/ours/lib/en/props/shop_goods_fonts.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "grips": [
-    {
-     "name": "tin",
-     "part": "sauce tin",
-     "kind": "knob",
-     "at": [
-      -0.034,
-      0.042,
-      0
-     ]
-    }
-   ],
-   "budget": 150000,
-   "film": {
-    "set": "small_counter",
-    "at": [
-     0,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "beside": {
-     "pack": [
-      [
-       "coffee_pot",
-       "0,1"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
    "id": "sentry_box",
    "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
    "module": "sz/ours/lib/en/props/sentry_box.js",
@@ -13077,6 +13001,82 @@
       [
        "vault_door",
        "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "tin_sauce",
+   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
+   "module": "sz/ours/lib/en/props/tin_sauce.js",
+   "episode_path": "props/tin_sauce.js",
+   "demo": "m=props/tin_sauce",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "printed food tin, 8 oz tomato sauce",
+   "copy_for": null,
+   "replaces": [
+    "tin_sauce"
+   ],
+   "target_m": [
+    0.068,
+    0.076,
+    0.068
+   ],
+   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/tin_sauce/",
+   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
+   "needs": [
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "tin",
+     "part": "sauce tin",
+     "kind": "knob",
+     "at": [
+      -0.033,
+      0.042,
+      0
+     ]
+    }
+   ],
+   "budget": 150000,
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
       ]
      ],
      "ours": [
