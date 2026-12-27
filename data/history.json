@@ -6287,7 +6287,8 @@
       "ig_state": "posted",
       "yt_video_id": "4W-n_NEC5T4",
       "yt_state": "posted",
-      "published_at": "2026-12-13T05:07+05:30"
+      "published_at": "2026-12-13T05:07+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-031603-en-the-promise-printed-on-bankn",
@@ -6320,7 +6321,8 @@
       "ig_state": "posted",
       "yt_video_id": "363Da0jrL-I",
       "yt_state": "posted",
-      "published_at": "2026-12-13T07:14+05:30"
+      "published_at": "2026-12-13T07:14+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-051149-en-default-tip-buttons",
@@ -10857,8 +10859,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261227-030345-en-the-fresh-start-effect",
-      "status": "queued",
-      "created": "2026-12-27T04:05+05:30"
+      "status": "published",
+      "created": "2026-12-27T04:05+05:30",
+      "slot": "2026-12-27 07:12",
+      "ig_media_id": "18106912562414617",
+      "ig_link": "https://www.instagram.com/reel/DhbxlT3hFWN/",
+      "ig_state": "posted",
+      "yt_video_id": "TH0CALIv6lo",
+      "yt_state": "posted",
+      "published_at": "2026-12-27T07:14+05:30"
     }
   ],
   "version": 2,

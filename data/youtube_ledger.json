@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "video_id": "hAVtgnkDmao",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T01:59:53+00:00",
       "video_id": "thmlyaOTWVE",
       "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
@@ -1663,13 +1657,15 @@
       "video_id": "2JEDBUgruGA",
       "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "video_id": "TH0CALIv6lo",
+      "local_id": "20261227-030345-en-the-fresh-start-effect",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975"
-    },
     {
       "ts": "2026-11-27T01:59:53+00:00",
       "local_id": "20261127-053207-en-the-goldsmith-who-lent-other"
@@ -2773,14 +2769,13 @@
     {
       "ts": "2026-12-26T23:31:29+00:00",
       "local_id": "20261227-004615-en-the-crossed-out-price-and-an"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "local_id": "20261227-030345-en-the-fresh-start-effect"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T01:59:53+00:00",
       "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
@@ -4160,6 +4155,11 @@
       "ts": "2026-12-26T23:31:29+00:00",
       "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "local_id": "20261227-030345-en-the-fresh-start-effect",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4426,5 +4426,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-26T23:31:29+00:00"
+  "last_reconcile": "2026-12-27T01:44:21+00:00"
 }
