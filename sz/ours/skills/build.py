@@ -26,7 +26,7 @@ ENGINE = PACK / "plugin" / "skills" / "org-visual" / "engine"
 SKILLS = {f"org-{w}-{n}": (w, lg) for w in ("claude", "free") for n, lg in (("hindi", "hi"), ("english", "en"))}
 TEXT = {".py", ".js", ".mjs", ".md", ".json", ".txt", ".html", ".sh", ".yaml", ".yml", ".css"}
 
-DESK = ("film_judge", "free_story", "story_craft", "intended", "effects", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
+DESK = ("film_judge", "free_story", "persons", "story_craft", "intended", "effects", "director", "judge_rules", "judge_quality", "model_keywords", "model_spares", "variety", "look", "sz_sound", "sz_voice", "voice", "sz_loud", "sz_gate",
         "sound_approved", "sound_judge", "sz_key")
 TOOLS = ("sz_rules.py", "heard.py", "camera_plan.py", "one_draw.py", "chunk_keep.py", "thumb.py", "model_lib.py", "lib_film.py", "look_film.py", "camera_rules.mjs", "stagecheck.mjs",
          "hand_rules.mjs", "hand_measure.mjs", "hand_probe.mjs", "motion_pairs.mjs", "opaque_check.mjs", "opencheck.mjs", "walkcheck.mjs", "patient.mjs", "model_probe.mjs",

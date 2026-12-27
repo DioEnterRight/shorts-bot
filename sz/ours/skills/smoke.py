@@ -99,6 +99,9 @@ def main() -> int:
         print("no voice in this run")
     else:
         step("voice", lambda: S.c_voice(Namespace(video=NAME, voice="", ok=None, said=None, second=False)))
+    from desk import persons
+
+    print(f"  other people's voices: ffmpeg {'has' if persons.has_rubberband() else 'has no'} rubberband", flush=True)
     S.pencil()
     step("look: engine and library into the video", lambda: S.c_look(Namespace(video=NAME, anchor=None, plan=True)))
     step("the starting page draws as it is", lambda: S.c_stills(Namespace(video=NAME, times="1.0")))

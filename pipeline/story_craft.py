@@ -57,8 +57,8 @@ QUESTIONS = {
 ASK = """STORY CRAFT (answers in "craft"): thoughts for the maker of the next step. One short sentence each. They never change the verdict, and a film that does it another way on purpose is right.
 """
 
-FEEL = {      # what a feeling does to the finished voice of a line: speed, pitch, loudness in dB (small: the words must stay clear)
-    "plain": (1.0, 1.0, 0.0), "quiet": (.95, .98, -4.0), "low": (.92, .94, -1.0), "quick": (1.08, 1.06, 2.0), "loud": (1.03, 1.03, 3.0)}
+FEEL = {      # what a feeling does to the finished voice of a line: speed and pitch (small: the words must stay clear; never the loudness)
+    "plain": (1.0, 1.0), "quiet": (.95, .98), "low": (.92, .94), "quick": (1.08, 1.06), "loud": (1.03, 1.03)}
 
 
 def rows(step: str) -> list[str]:

@@ -1,5 +1,6 @@
 """Which free listener hears a right voice as right? The same two scripts (tests/fixtures) are spoken once by the skills' own free voices and heard by every listener: how many lines does each one name
-although the voice is right, how long does it take, how much memory. The first listener of the setup (setup.py) and the second one (desk/hear.py BEST) are chosen by these numbers.
+although the voice is right, how long does it take, how much memory. Then the same lines are spoken by eight people made from the one voice (desk/persons.py): does each setting really sound different, is every
+line equally loud, and does the listener still understand every word? The first listener of the setup (setup.py) and the second one (desk/hear.py BEST) are chosen by these numbers.
   python listen_proof.py <built skill's studio folder with .venv> <script.json>"""
 import json
 import os
@@ -13,11 +14,11 @@ os.chdir(HOME)
 sys.path[:0] = [str(HOME), str(HOME / "org/ours/tools")]
 
 
-def heard_by(name: str) -> None:
+def heard_by(name: str, where: str) -> None:
     import org_rules as R
     from desk import hear
 
-    ep = HOME / "org/ws/episodes/listen"
+    ep = HOME / "org/ws/episodes" / where
     lines, tl, t = json.loads((ep / "lines.json").read_text(encoding="utf-8"))["lines"], json.loads((ep / "timeline.json").read_text(encoding="utf-8")), time.time()
     got = hear.listen(name, ep / "audio/vo.wav", tl, lines, R)
     named = {x["id"]: hear.compare(x["id"], R.norm_words(x["text"], hear.LANG), R.norm_words(got[x["id"]], hear.LANG))[1] for x in lines}
@@ -28,7 +29,7 @@ def heard_by(name: str) -> None:
         mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024
     except ImportError:
         mb = 0
-    print("LISTENER " + json.dumps({"name": name, "lang": hear.LANG, "named": len(named), "of": len(lines), "seconds": round(time.time() - t), "MB": mb, "what": named}, ensure_ascii=False), flush=True)
+    print("LISTENER " + json.dumps({"name": name, "voices": "one" if where == "listen" else "eight people", "lang": hear.LANG, "named": len(named), "of": len(lines), "seconds": round(time.time() - t), "MB": mb, "what": named}, ensure_ascii=False), flush=True)
 
 
 def pitch(ep: Path, tl: dict, lines: list) -> dict:
@@ -58,7 +59,7 @@ def pitch(ep: Path, tl: dict, lines: list) -> dict:
 
 def main() -> int:
     if len(sys.argv) > 3:
-        heard_by(sys.argv[3])
+        heard_by(sys.argv[3], sys.argv[4])
         return 0
     import studio as S
     from desk import org_voice as V
@@ -81,11 +82,39 @@ def main() -> int:
         if abs(want - 1) >= .025 and a and b and (b / a - 1) * (want - 1) <= 0:
             wrong.append(x["id"])
     print(f"FEELINGS {S.LANG}: {len(wrong)} lines moved the wrong way {wrong}", flush=True)
+    loose = people(S, V, spec, tones["plain"])
     from desk import hear
 
-    for name in (hear.FIRST, hear.BEST):
-        subprocess.run([sys.executable, __file__, str(HOME), str(SCRIPT), name], check=False)      # each in its own process: the memory is its own
-    return int(len(wrong) > 1)
+    for where in ("listen", "listen_people"):
+        for name in (hear.FIRST, hear.BEST):
+            subprocess.run([sys.executable, __file__, str(HOME), str(SCRIPT), name, where], check=False)      # each in its own process: the memory is its own
+    return int(len(wrong) > 1 or loose)
+
+
+def people(S, V, spec: dict, plain: dict) -> bool:
+    """Every line by another person, all from the one voice."""
+    import numpy as np
+    import soundfile as sf
+    from desk import persons
+
+    ep, names = S.WS / "episodes/listen_people", list(persons.SETTINGS)
+    ep.mkdir(parents=True, exist_ok=True)
+    for i, x in enumerate(spec["lines"]):
+        x.update(feel="plain", who=names[i % len(names)])
+    spec["voices"] = {n: n for n in names}
+    (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+    V.make(ep, "edge", engines=S.spoken_once(ep, V), st=V.settings(S.LANG))
+    now = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
+    x, sr = sf.read(str(ep / "audio/vo.wav"), dtype="float32")
+    db = [20 * np.log10(V.loud(x[int(k["start"] * sr):int(k["end"] * sr)])) for k in json.loads((ep / "kit_timeline.json").read_text(encoding="utf-8"))]
+    off = []
+    for ln in spec["lines"]:
+        a, b, want = plain[ln["id"]], now[ln["id"]], persons.setting(ln["who"])[0]
+        got = 12 * np.log2(b / a) if a and b else 0.
+        print("PERSON " + json.dumps({"lang": S.LANG, "line": ln["id"], "who": ln["who"], "narrator_hz": round(a), "hz": round(b), "moved": round(float(got), 1), "asked": want}), flush=True)
+        off += [ln["id"]] if abs(got - want) > 1.5 else []
+    print(f"PEOPLE {S.LANG}: rubberband {persons.has_rubberband()}, {len(off)} lines off their pitch {off}, loudest against quietest line {max(db) - min(db):.2f} dB", flush=True)
+    return len(off) > 2 or max(db) - min(db) > 1
 
 
 if __name__ == "__main__":

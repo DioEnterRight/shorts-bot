@@ -35,6 +35,6 @@ def test_no_word_of_a_reference_is_in_the_menu():
 @pytest.mark.parametrize("feel", story_craft.FEEL)
 def test_a_feeling_changes_the_line_a_little(feel):
     x = np.sin(np.arange(sz_voice.SR) * 2 * np.pi * 200 / sz_voice.SR).astype(np.float32) * .2
-    y, (quick, _, db) = sz_voice.felt(x, feel), story_craft.FEEL[feel]
-    assert abs(len(y) - len(x) / quick) <= 1 and abs(20 * np.log10(np.sqrt((y[2000:-2000] ** 2).mean() / (x[2000:-2000] ** 2).mean())) - db) < 1
+    y, (quick, _) = sz_voice.felt(x, feel), story_craft.FEEL[feel]
+    assert abs(len(y) - len(x) / quick) <= 1 and abs(20 * np.log10(np.sqrt((y[2000:-2000] ** 2).mean() / (x[2000:-2000] ** 2).mean()))) < 1
     assert sz_voice.speed_of({"feel": feel}) == quick and sz_voice.speed_of({"feel": "furious"}) == 1

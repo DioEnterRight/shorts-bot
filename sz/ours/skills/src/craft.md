@@ -2,7 +2,7 @@ The story craft as fixed steps with one worked example, for free models only. Th
 free menu. Here the same words and choices stand as small questions. Our own example: no film, line, person or shot order of anybody else.
 
 <!-- packet:free_script -->
-THE STORY, STEP BY STEP. Answer these ten questions in design.md first, one short sentence each. Then write the lines.
+THE STORY, STEP BY STEP. Answer these eleven questions in design.md first, one short sentence each. Then write the lines.
 1 ACT: what does somebody do against their own interest, already in line 1? (or: which rule breaks itself?)
 2 WRONG OPINION: who says out loud what everybody would think? This is one line, in quotation marks.
 3 CLUE: which thing lies in the picture early and looks like something else (a joke, dirt, a habit)? This is "plant".
@@ -13,13 +13,14 @@ THE STORY, STEP BY STEP. Answer these ten questions in design.md first, one shor
 8 INSIDE: ask it for every line: does this line explain an inside, or how something works? Yes: one entry in "intended" with "what": "see-inside".
 9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended".
 10 FEELING: every line gets "feel": plain, quiet, low, quick or loud. Most are plain. The wrong opinion = loud. The answer to it = quiet. The answer seen = low, with 0.5 before it in "pauses". The last line = plain.
+11 WHO SPEAKS: ask it for every line: do these words come out of a person's own mouth? Yes: "who": "<person>", and that person gets one setting in "voices". No: "who": "narr". At most three people speak, one or two are better.
 "intended" of lines.json, when 8 or 9 said yes (else an empty list). "proof" = two or more words of that very line, letter for letter:
 [{"what": "ghost", "who": "the old baker", "line": "l4", "proof": "his ghost still sweeps", "looks": "see-through and pale, he glides, the broom is solid"}]
 The judge must say yes to it now; later nothing can be added. Without the entry a ghost is a mistake of the film.
 WORKED EXAMPLE (learn the form; its story, place and things are used up):
 1 A baker leaves his shop door wide open every night. 2 The policeman: "You are begging to be robbed!" 3 Flour lies all over the floor; the policeman calls it a mess. 4 The floor: white and smooth; one trail of prints; swept clean.
 5 In the morning the money box is gone, and white footprints walk down the street to one green door. 6 the thief's shoes; the box is back; the neighbours laugh; the policeman buys flour. 7 "He still never locks the door. He only
-sweeps less." 8 no. 9 no: "intended": []. 10 line 1 plain, the policeman loud, the baker's answer quiet, the footprints low, the last line plain.
+sweeps less." 8 no. 9 no: "intended": []. 10 line 1 plain, the policeman loud, the baker's answer quiet, the footprints low, the last line plain. 11 the policeman's line "who": "policeman", all others "narr"; "voices": {"policeman": "big"}.
 <!-- /packet -->
 
 <!-- packet:free_camera -->

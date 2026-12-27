@@ -174,7 +174,7 @@ def test_word_times_of_both_engines_are_one_list(world, talk):
 
 def test_a_quieter_second_voice_is_levelled_at_the_switch(world):
     _, _, _, kitl, x, _ = world(loud=.3, edge_loud=.17)
-    db = [20 * np.log10(np.sqrt(np.mean(x[int((k["start"] + .1) * SR): int((k["end"] - .1) * SR)] ** 2))) for k in kitl]
+    db = [20 * np.log10(sz_voice.loud(x[int((k["start"] + .1) * SR): int((k["end"] - .1) * SR)])) for k in kitl]      # as loud for the ear
     assert max(db) - min(db) < 1, db
 
 

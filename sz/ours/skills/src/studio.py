@@ -309,7 +309,13 @@ def voiced(ep: Path) -> bool:
     said, now = {}, {x["id"]: x.get("text", "").split() for x in (load(ep / "lines.json", {}) or {}).get("lines", [])}
     for w in (load(ep / "timeline.json", {}) or {}).get("words", []):
         said.setdefault(w["line"], []).append(w["w"])
-    return (ep / "audio" / "vo.wav").exists() and bool(now) and said == now and (load(ep / "audio" / "transcript_check.json", {}) or {}).get("similarity", 0) >= .99
+    from desk import persons
+
+    try:
+        cast = persons.cast(load(ep / "lines.json", {}) or {"lines": []})
+    except ValueError:
+        return False
+    return (ep / "audio" / "vo.wav").exists() and bool(now) and said == now and (load(ep / "audio" / "voice.json", {}) or {}).get("voices", {}) == cast and (load(ep / "audio" / "transcript_check.json", {}) or {}).get("similarity", 0) >= .99
 
 
 def approved(ep: Path, step: str) -> bool:
@@ -490,13 +496,13 @@ def for_step(step: str, text: str) -> str:
 
 def craft(part: str, ep: Path) -> str:
     """How strong films are told: the automation's own story craft, effects and "intended" list. Claude gets them as a free menu, a free model as steps with an example (brain/<maker>/RULES.md)."""
-    from desk import effects, intended, look, story_craft
+    from desk import effects, intended, look, persons, story_craft
 
     j, d = load(ep / "lines.json", {}) or {}, desk()
     if WHO == "free":
-        out = [d.packets(f"{WHO}-{LANG}")[f"org_craft_{part}"].strip()]
+        out = [d.packets(f"{WHO}-{LANG}")[f"org_craft_{part}"].strip()] + ([persons.MAKER] if part == "script" else [])
     else:
-        out = [story_craft.SCRIPT + "\n" + story_craft.VOICE + "\n\n" + intended.MAKER] if part == "script" else [story_craft.CAMERA]
+        out = [story_craft.SCRIPT + "\n" + story_craft.VOICE + "\n\n" + persons.MAKER + "\n\n" + intended.MAKER] if part == "script" else [story_craft.CAMERA]
     if part == "film":
         menu = effects.menu(look.moods(j) or load(ep / "answers.json")["mood"], ep.name)
         head, *rows = menu.split("\n- ")
@@ -523,7 +529,7 @@ def c_brief(a) -> int:
     elif a.step == "camera":
         sec = line_seconds(ep)
         t = craft("camera", ep) + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
-            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + "".join(f"  {k}: {x[k]}" for k in ("feel", "react", "model_at") if x.get(k))
+            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + "".join(f"  {k}: {x[k]}" for k in ("who", "feel", "react", "model_at") if x.get(k))
             for x in j.get("lines", []))
         if wanted := j.get("intended"):
             t += "\n\nWanted although it looks broken: " + "; ".join(f"{e.get('line')}: {e.get('what')}, {e.get('who')}" for e in wanted if isinstance(e, dict))
@@ -776,6 +782,12 @@ def c_voice(a) -> int:
         dump(ep / "answers.json", ans)
     eng, _, nm = ans["voice"].partition(":")
     st = V.settings(LANG)
+    from desk import persons
+
+    try:
+        cast = persons.cast(load(ep / "lines.json"))
+    except ValueError as e:
+        stop(f"{e} (lines.json: \"who\" and \"voices\", see the script brief)")
     if eng == "own":
         st["own"] = {}
         V.make(ep, "own", engines={"own": own_voice(ep)}, st=st)
@@ -795,7 +807,7 @@ def c_voice(a) -> int:
     named(ep, run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT))
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ep / "audio" / "vo.wav", OUT / ep.name / "voice.wav")
-    print(f"voice: {OUT / ep.name / 'voice.wav'} (let the buyer listen)")
+    print(f"voice: {OUT / ep.name / 'voice.wav'} (let the buyer listen)" + "".join(f"\n  {p} speaks as \"{v}\"" for p, v in cast.items()))
     return c_next(a)
 
 

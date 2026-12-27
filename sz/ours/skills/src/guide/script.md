@@ -17,6 +17,7 @@
 - `key_word`: the number of the hook's most important word, counted from 0; the music's first hit falls on it. `pauses`: extra seconds of silence before a line.
 - `feel` on a line: how it is said: plain, quiet, low, quick or loud. Most lines are plain (left out = plain). `react`: who answers the line with face or body, and how. `model_at`: the word on which the main thing of
   the line comes into the picture.
+- `who` on a line: who speaks it ("narr" or left out = the narrator). `voices`: one setting for each person who speaks, never the same for two; the list stands in the brief.
 - `intended`: what the script WANTS although it would look broken (a ghost, somebody flying, a thing cut open to show its inside, upside down, bursting ...), each with the words of its line. The judge says yes to it at the script
   or at the look picture; after that nothing can be excused. Nothing of the kind in the story = `[]`. The form stands in the brief.
 - `place`: only for the background sound: amb_street amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.

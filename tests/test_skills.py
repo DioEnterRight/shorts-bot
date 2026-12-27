@@ -220,7 +220,7 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
         "asked = []\ndef say(t, s, l):\n    asked.append(t[0])\n    if t[0] == 'c' and len(asked) == 3:\n        raise RuntimeError('the service stops')\n    return [(np.ones(4), [(0.0, 0.5, t[0])])]\n"
         "f = studio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))['edge']\ns = {'rate': '+18%', 'voice': 'v'}\n"
         "try:\n    f(['a', 'b', 'c'], s, 'en')\nexcept RuntimeError:\n    pass\ngot = f(['a', 'b', 'c'], s, 'en')\nprint(asked, [m for _, m in got])\n"
-        "b = studio.craft('film', ep)\nprint('EFFECTS', b.count('Not for: '), 'intended' in b, 'STEP BY STEP' in b, 'ten questions' in studio.craft('script', ep))\n"
+        "b = studio.craft('film', ep)\nprint('EFFECTS', b.count('Not for: '), 'intended' in b, 'STEP BY STEP' in b, 'eleven questions' in studio.craft('script', ep))\n"
         "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))\n", encoding="utf-8")
     felt = go("feel_test.py", ok=1)
     assert "['a', 'b', 'c', 'c'] [[(0.0, 0.5, 'a')], [(0.0, 0.5, 'b')], [(0.0, 0.5, 'c')]]" in felt and "EFFECTS 5 True True True" in felt and "no such feeling: purple" in felt      # what was spoken is kept; five effects, not all
