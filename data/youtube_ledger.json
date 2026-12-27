@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "video_id": "8QLh_zhX_yY",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T22:00:38+00:00",
       "video_id": "7FsOjzUJMlk",
       "local_id": "20261128-013531-en-the-bank-that-printed-mistak",
@@ -1669,13 +1663,15 @@
       "video_id": "drB0FUbYrkI",
       "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "video_id": "srLVB1viv_M",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam"
-    },
     {
       "ts": "2026-11-27T22:00:38+00:00",
       "local_id": "20261128-013531-en-the-bank-that-printed-mistak"
@@ -2783,14 +2779,13 @@
     {
       "ts": "2026-12-27T18:32:34+00:00",
       "local_id": "20261227-184044-hi-outgrown-school-uniform-resa"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T22:00:38+00:00",
       "local_id": "20261128-013531-en-the-bank-that-printed-mistak",
@@ -4175,6 +4170,11 @@
       "ts": "2026-12-27T18:32:34+00:00",
       "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4392,5 +4392,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T20:56:52+00:00"
+  "last_reconcile": "2026-12-27T21:07:34+00:00"
 }
