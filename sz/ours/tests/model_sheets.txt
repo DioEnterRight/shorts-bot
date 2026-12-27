@@ -1,2 +1,2 @@
-round striped_scarf 3 0,1,2,3,4,5
+round striped_scarf 4 0,1,2,3,4,5
 striped_scarf_c props/striped_scarf 0 .5 check

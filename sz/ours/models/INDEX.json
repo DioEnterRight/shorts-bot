@@ -11094,9 +11094,9 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/schoolhouse_clock/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/schoolhouse_clock.glb",
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
-   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII.",
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII. The pendulum door has one small brass knob, at the middle of its left edge; a closed mitten round it hides it wholly, so the fist seen at the door's left edge is on the knob.",
    "film": {
     "set": "clock_wall",
     "at": [
@@ -11140,7 +11140,161 @@
      "gong",
      "pendulum"
     ]
-   }
+   },
+   "poly": 53022,
+   "size_m": [
+    0.4445,
+    0.813,
+    0.14
+   ],
+   "grips": [
+    {
+     "name": "bezel catch",
+     "part": "bezel",
+     "kind": "knob",
+     "at": {
+      "x": -0.1675,
+      "y": 0,
+      "z": 0.1355
+     }
+    },
+    {
+     "name": "door knob",
+     "part": "pendulum door",
+     "kind": "knob",
+     "at": {
+      "x": -0.098,
+      "y": -0.385,
+      "z": 0.1405
+     }
+    },
+    {
+     "name": "clock key bow",
+     "part": "clock key",
+     "kind": "pull",
+     "at": {
+      "x": 0.074,
+      "y": -0.5,
+      "z": 0.022
+     }
+    },
+    {
+     "name": "winding square",
+     "part": "winding square 2",
+     "kind": "knob",
+     "at": {
+      "x": 0.043,
+      "y": -0.047,
+      "z": 0.12040000000000001
+     }
+    },
+    {
+     "name": "pendulum bob",
+     "part": "pendulum",
+     "kind": "pull",
+     "at": {
+      "x": 0,
+      "y": -0.41500000000000004,
+      "z": 0.05
+     }
+    }
+   ],
+   "sections": [
+    "clock case"
+   ],
+   "opens": [
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "turn",
+     "motion": "the glass in its ring swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pendulum door",
+     "part": "pendulum door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pendulum",
+     "part": "pendulum",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       3.5
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square 1",
+     "part": "winding square 1",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square 2",
+     "part": "winding square 2",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "clock key",
+     "part": "clock key",
+     "kind": "push",
+     "motion": "slid off its hook",
+     "limits": {
+      "m": [
+       0,
+       0.03
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "mailbox_red",
@@ -11297,7 +11451,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/auction_clock/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/auction_clock.glb",
    "budget": "Big piece: up to 150,000 triangles.",
    "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
@@ -11348,7 +11502,167 @@
      "lot wheel 2",
      "lot wheel 3"
     ]
-   }
+   },
+   "poly": 75900,
+   "size_m": [
+    1.6645,
+    2.531,
+    0.68
+   ],
+   "grips": [
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "knob",
+     "at": {
+      "x": 0.825,
+      "y": 1.11,
+      "z": 0
+     }
+    },
+    {
+     "name": "front catch",
+     "part": "front bezel",
+     "kind": "knob",
+     "at": {
+      "x": -0.65,
+      "y": 1.7,
+      "z": 0.16499999999999998
+     }
+    },
+    {
+     "name": "hatch knob",
+     "part": "rear hatch",
+     "kind": "knob",
+     "at": {
+      "x": 0.32799999999999996,
+      "y": 1.7,
+      "z": -0.16499999999999998
+     }
+    }
+   ],
+   "sections": [
+    "works behind the dial"
+   ],
+   "opens": [
+    {
+     "name": "front bezel",
+     "part": "front bezel",
+     "kind": "turn",
+     "motion": "the glass in its ring swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear hatch",
+     "part": "rear hatch",
+     "kind": "hinge",
+     "motion": "swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand",
+     "part": "hand",
+     "kind": "turn",
+     "motion": "falls from a hundred against the clock until a buyer stops it",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "push",
+     "motion": "pressed by a buyer to stop the hand",
+     "limits": {
+      "m": [
+       0,
+       0.006
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "brake lever",
+     "part": "brake lever",
+     "kind": "turn",
+     "motion": "the magnets draw it onto the disc",
+     "limits": {
+      "deg": [
+       0,
+       4
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell hammer",
+     "part": "bell hammer",
+     "kind": "turn",
+     "motion": "strikes the bell",
+     "limits": {
+      "deg": [
+       0,
+       17
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 1",
+     "part": "lot wheel 1",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 2",
+     "part": "lot wheel 2",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 3",
+     "part": "lot wheel 3",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "h4_watch_cushion",
@@ -12211,12 +12525,33 @@
    "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/kattumaram/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/kattumaram.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch. Looks strange but is right: the boat is bent like a banana and touches the ground only in its middle, both ends in the air; its logs are only lashed, with gaps between them.",
-   "poly": null,
-   "grips": [],
+   "poly": 38346,
+   "grips": [
+    {
+     "name": "paddle",
+     "part": "paddle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.21,
+      "z": -1
+     }
+    },
+    {
+     "name": "aft lashing",
+     "part": "aft lashing",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.26,
+      "z": -1.75
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12241,7 +12576,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.9112,
+    0.5886,
+    6.1
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "jeweller_shop",
