@@ -9,7 +9,7 @@ import * as M from '../kit/mat.js';
 import { K, mesh, paint, sheet, specks, rig } from './desk_kit.js';
 
 const { G } = M, RAD = Math.PI / 180;
-export const OPEN = 109, HY = .0125, HZ = -.0235;
+export const OPEN = 109, HY = .0125, HZ = -.0242;
 
 export function build(ctx, { scale = 1, lid = 1, parent = null } = {}) {
   const { group, inner } = rig('ink pad', scale, parent);
@@ -46,6 +46,7 @@ export function build(ctx, { scale = 1, lid = 1, parent = null } = {}) {
   for (const k of [0, 1]) { const x = .030 - k * .003, z0 = .006 + k * .0025, z1 = .043 - k * .0025; for (const z of [z0, z1]) cover.add(mesh(new THREE.BoxGeometry(2 * x, .00012, .0005), gilt, 'lid', 0, .00436, z)); for (const sx of [-x, x]) cover.add(mesh(new THREE.BoxGeometry(.0005, .00012, z1 - z0), gilt, 'lid', sx, .00436, (z0 + z1) / 2)); }
 
   const st = { lid, open: {} }, clamp = v => Math.max(0, Math.min(1, v));
+  for (const c of cover.children) if (c.geometry.type !== 'CylinderGeometry') c.position.z += .0007;   // the hinge stands back clear of the case; the shut cover stays over the pad
   const pose = () => { cover.rotation.x = -OPEN * RAD * clamp(st.open['ink pad lid'] ?? st.lid); };
   const set = (p = {}) => { if (p.lid != null) { st.lid = p.lid; delete st.open['ink pad lid']; } if (p.open) Object.assign(st.open, p.open); pose(); return api; };
   const V = p => p.map(v => v * scale);

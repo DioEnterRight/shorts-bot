@@ -55,14 +55,14 @@ export function build(ctx, { scale = 1, year = 1896, month = 9, ring = 0, leaves
   const leafMat = d => new THREE.MeshStandardMaterial({ map: sheet(512, 384, (c, w, h) => { c.fillStyle = '#fbf6e6'; c.fillRect(0, 0, w, h); specks(c, w, h, 1800, 'rgba(120,90,40,.09)', 2, 70 + d); c.fillStyle = '#9a2a24'; c.fillRect(0, 0, w, 66); c.fillStyle = '#f6ecd0'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 44px Georgia, serif'; c.fillText(`${MONTHS[month - 1]} ${year}`, w / 2, 35, w - 40);
     const wd = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'][(first + d - 1) % 7]; c.fillStyle = '#2a2320'; c.font = '700 230px Georgia, serif'; c.fillText(String(d), w / 2, 210); c.font = '700 40px Georgia, serif'; c.fillText(wd, w / 2, 346); }), roughness: .84, envMapIntensity: .55, side: THREE.DoubleSide });
   const list = leaves.map((d, i) => { const leaf = new THREE.Group(); leaf.name = 'calendar leaf ' + d; leaf.userData.day = d; leaf.position.set(0, P.y + P.h / 2, .0086 + (leaves.length - 1 - i) * .0004);
-    leaf.add(mesh(new THREE.PlaneGeometry(P.w - i * .0008, P.h - i * .0006), leafMat(d), 'calendar leaf ' + d, 0, -(P.h - i * .0006) / 2, 0)); inner.add(leaf); return leaf; });
+    leaf.add(mesh(new THREE.PlaneGeometry(P.w - i * .0008, P.h - i * .0006, 4, 6), leafMat(d), 'calendar leaf ' + d, 0, -(P.h - i * .0006) / 2, 0)); inner.add(leaf); return leaf; });
 
   const st = { day: leaves[0], open: 0 };
   const pose = () => { list.forEach((q, i) => { q.visible = q.userData.day >= st.day; q.rotation.x = i ? 0 : -LIFT * RAD * Math.max(0, Math.min(1, st.open)); }); };
   const set = (p = {}) => { if (p.day != null) st.day = p.day; if (p.open && p.open['day leaf'] != null) st.open = p.open['day leaf']; pose(); return api; };
   const V = p => p.map(v => v * scale), k = (t, p, l, fov) => [t, ...V(p), ...V(l), fov];
   const opens = [{ name: 'day leaf', part: list[0].name, kind: 'turn', at: 'end', motion: 'flip', limits: { deg: [0, LIFT] }, source: 'A', axis: [-1, 0, 0], min: 90, set: v => set({ open: { 'day leaf': v } }) }];
-  const walk = { for: 1.4, at: { 'day leaf': 2.4 }, legs: [{ name: 'along the wall', keys: [k(0, [.55, .36, .85], [0, .27, 0], 36), k(2.2, [.16, .20, .62], [0, .16, 0], 32), k(4.4, [-.20, .22, .56], [0, .17, 0], 32), k(6.4, [-.05, .36, .78], [0, .30, 0], 36)] }] };
+  const walk = { for: 1.4, at: { 'day leaf': 2.4 }, legs: [{ name: 'along the wall', keys: [k(0, [.55, .36, .85], [0, .27, 0], 36), k(2.2, [.18, .24, .84], [0, .18, 0], 32), k(4.4, [-.24, .26, .80], [0, .18, 0], 32), k(6.4, [-.05, .36, .78], [0, .30, 0], 36)] }] };
   const fixed = { 'calendar nail': 'driven into the wall' }; for (const q of list.slice(1)) fixed[q.name] = 'comes free only after the leaf over it is torn off';
   const api = { group, set, opens, walk, leaves: list, sections: [], plain: 'a printed thing hung on a wall: no rooms', fixed, drawn: { 'calendar leaf': 'printed paper leaves of the pad' }, grips: [], dims: { w: W * scale, h: H * scale } };
   group.userData.set = set; group.userData.leaves = list; pose(); return api;

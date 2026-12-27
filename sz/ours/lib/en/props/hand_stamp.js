@@ -1,7 +1,7 @@
 // props/hand_stamp.js (Cons & Coins, on the Segment Zero engine): a RUBBER HAND STAMP of the 1890s: a turned wooden handle (round head, waisted neck), a brass ferrule,
 // a wooden block, a soft rubber cushion under it and the rubber type on the cushion (US patent 483,343 of 1892: body with a handle, rubber cushion, rubber type).
 // Facts and what is assumed: sz/ours/models/proof/hand_stamp/rounds.md.
-// Units: metres. ORIGIN = the middle of the handle's head, where the palm closes (grip 'handle' of lib/staging.js track); the rubber face is DROP x scale below it. Stays upright.
+// Units: metres. ORIGIN = the handle's neck under the knob, where the fingers close (the knob stands above the fist) (grip 'handle' of lib/staging.js track); the rubber face is DROP x scale below it. Stays upright.
 //   const O = build(ctx, { scale = 1.4, parent }) → { group, set, grips, dims }
 //   O.set({ lie: 0..1 })  tips it on to its back, the rubber face forward (for a look at the type; a film leaves it at 0)
 import * as THREE from 'three';
@@ -9,7 +9,8 @@ import * as M from '../kit/mat.js';
 import { K, mesh, paint, sheet, specks, rig } from './desk_kit.js';
 
 const { G } = M;
-export const DROP = .078;                 // real metres: handle's head to rubber face
+export const NECK = .024;                 // real metres: from the middle of the handle's head down to its neck
+export const DROP = .078 - NECK;          // real metres: the neck to the rubber face
 export const STAMP_DROP = DROP * K;
 // the type's letters, 5 x 7 dots, a row's dots as the bits of a number (only the letters of TICKET OFFICE)
 const DOTS = { T: [31, 4, 4, 4, 4, 4, 4], I: [14, 4, 4, 4, 4, 4, 14], C: [14, 17, 16, 16, 16, 17, 14], K: [17, 18, 20, 24, 20, 18, 17], E: [31, 16, 16, 30, 16, 16, 31], O: [14, 17, 17, 17, 17, 17, 14], F: [31, 16, 16, 30, 16, 16, 16] };
@@ -45,6 +46,8 @@ export function build(ctx, { scale = K, parent = null } = {}) {
   bar(.054, .0022, 0, .0152); bar(.054, .0022, 0, -.0152); bar(.0022, .0282, .0259, 0); bar(.0022, .0282, -.0259, 0);      // a raised rule round the words
   inner.add(mesh(letters(), M.matte('#9a66c6', .5), 'rubber type'));
 
+  for (const c of inner.children) c.position.y += NECK;   // the parts above are laid out from the head's middle
+
   // lying on its back edge for a look at the face: how far it must rise to rest where it stood
   const lift = (() => { inner.rotation.set(-1.75, Math.PI, 0); group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(inner); inner.rotation.set(0, 0, 0); group.updateMatrixWorld(true); return -DROP * scale - b.min.y; })();
   const set = ({ lie } = {}) => { if (lie != null) { inner.rotation.set(-1.75 * lie, Math.PI * lie, 0); inner.position.y = lift * lie; } return api; };
@@ -58,6 +61,6 @@ export const stamp = ctx => build(ctx).group;
 
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene });
-  return stage(ctx, O, { kind: 'counter', views: [{ pos: [.22, .06, .36], look: [0, -.042, 0], fov: 28, set: { lie: 0 } }, { pos: [.40, -.02, .04], look: [0, -.042, 0], fov: 26, set: { lie: 0 } },
-    { pos: [-.18, .17, .26], look: [0, -.04, 0], fov: 28, set: { lie: 0 } }, { pos: [.07, .07, .56], look: [0, -.05, 0], fov: 26, set: { lie: 1 } }] });
+  return stage(ctx, O, { kind: 'counter', views: [{ pos: [.22, .094, .36], look: [0, -.008, 0], fov: 28, set: { lie: 0 } }, { pos: [.40, .014, .04], look: [0, -.008, 0], fov: 26, set: { lie: 0 } },
+    { pos: [-.18, .204, .26], look: [0, -.006, 0], fov: 28, set: { lie: 0 } }, { pos: [.07, .104, .56], look: [0, -.016, 0], fov: 26, set: { lie: 1 } }] });
 }
