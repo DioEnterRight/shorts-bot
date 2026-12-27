@@ -220,9 +220,9 @@ def test_what_only_a_picture_shows_is_not_refused_at_the_script():
     pk = dict(PK, variety=["place: the whole film stays on one roof", "voice: a partner whispers"])
     say = lambda step, a, b: jr.settle({"verdict": "pass", "variety": {"o1": "yes", "o2": a, "o3": b}}, dict(pk, step=step))["verdict"]
     assert say("script", "unsure", "yes") == "pass"      # no picture yet: look and rough ask it again
-    assert say("script", "no", "yes") == "fix" and say("script", "", "yes") == "fix"      # a no counts, a skipped question too
-    assert say("script", "yes", "unsure") == "fix"      # a voice is in the words
-    assert say("look", "unsure", "yes") == "fix"
+    assert say("script", "no", "yes") == say("look", "unsure", "yes") == say("script", "yes", "unsure") == "pass"      # an option of the plan is advice here, never a block
+    good = lambda step, a: jr.settle({"verdict": "pass", "variety": {"o1": a, "o2": "yes", "o3": "yes"}}, dict(pk, step=step))["verdict"]
+    assert good("script", "unsure") == good("look", "unsure") == good("script", "no") == "fix"      # the good-film question still counts at every step
 
 
 # ───────────── the caps ─────────────
