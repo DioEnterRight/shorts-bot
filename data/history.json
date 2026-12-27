@@ -6389,7 +6389,8 @@
       "ig_state": "posted",
       "yt_video_id": "KnByxFqq0wY",
       "yt_state": "posted",
-      "published_at": "2026-12-13T12:02+05:30"
+      "published_at": "2026-12-13T12:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-142446-en-yap-island-stone-money",
@@ -10926,8 +10927,15 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261227-074952-en-why-bank-runs-happened-and-h",
-      "status": "queued",
-      "created": "2026-12-27T09:51+05:30"
+      "status": "published",
+      "created": "2026-12-27T09:51+05:30",
+      "slot": "2026-12-27 12:00",
+      "ig_media_id": "18120049139352107",
+      "ig_link": "https://www.instagram.com/reel/DhcSnYBz9hV/",
+      "ig_state": "posted",
+      "yt_video_id": "TUO6WU8O1bU",
+      "yt_state": "posted",
+      "published_at": "2026-12-27T12:03+05:30"
     }
   ],
   "version": 2,

@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "video_id": "0bbtMzeKgkk",
-      "local_id": "20261127-094033-en-the-window-tax",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T06:35:39+00:00",
       "video_id": "SpZrxDWlkso",
       "local_id": "20261127-104819-en-the-bank-holiday-of-1933",
@@ -1651,13 +1645,15 @@
       "video_id": "a82A87jIY_Y",
       "local_id": "20261227-045727-en-the-bank-that-stopped-paying",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "video_id": "TUO6WU8O1bU",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "local_id": "20261127-094033-en-the-window-tax"
-    },
     {
       "ts": "2026-11-27T06:35:39+00:00",
       "local_id": "20261127-104819-en-the-bank-holiday-of-1933"
@@ -2753,14 +2749,13 @@
     {
       "ts": "2026-12-27T04:19:24+00:00",
       "local_id": "20261227-045727-en-the-bank-that-stopped-paying"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "local_id": "20261127-094033-en-the-window-tax",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T06:35:39+00:00",
       "local_id": "20261127-104819-en-the-bank-holiday-of-1933",
@@ -4130,6 +4125,11 @@
       "ts": "2026-12-27T04:19:24+00:00",
       "local_id": "20261227-045727-en-the-bank-that-stopped-paying",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4396,5 +4396,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T04:19:24+00:00"
+  "last_reconcile": "2026-12-27T06:32:58+00:00"
 }
