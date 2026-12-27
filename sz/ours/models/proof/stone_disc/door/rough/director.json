@@ -1,0 +1,75 @@
+{
+ "id": "stone_disc",
+ "stage": "rough",
+ "module_sha": "9a73dbebfe557247",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9a73dbebfe557247+5363e5cede8af401+rough",
+  "sight": "6308",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "No door or hinge on this model. The only moving part is the carrying pole. In t00.29 to t03.79 it sits in the hole. By t06.71 and t13.71 it lies on the grass. It slides out along its own axis and drops, which is how a carrying pole works. It does not shrink or vanish. The motion_pairs sheet shows rest (pole through the hole) and moved (pole on the ground).",
+   "2": "There is no hollow interior, and a solid stone disc has none. Through the hole I see the round inner wall of the bore, pale and lit at t09.62. Grass and the far field show through it at t03.79 and t09.62. The pole's dark hollow end shows at t03.79. A small ring dip surrounds the hole. Wedge stones sit at the foot. The cut hole is a real see-through gap with clean edges.",
+   "3": "No faults. The only see-through gap is the carrying hole, which is a real open part of a Rai stone, with clean edges and the background visible through it. The disc is solid from every angle (front t00.29, side t06.71, back-lit t09.62). The pole enters the hole without clipping, and the shut stone never shows a tear.",
+   "4": "Yes. The hole and the pole are lit and in focus at t00.29, t03.79 and t13.71. At t09.62 the dusk grade is dark and blue, but the hole and its pale inner wall still read clearly. Nothing hides the opening.",
+   "5": "Both pairs are right. The carrying pole at rest runs through the hole and at the end of its travel lies on the ground. A loose pole drawn out and laid down is correct for the real type, and nothing slides that should hinge.",
+   "6": "No hole in a solid part, no missing face, and no flat picture standing in for a part. Nothing floats. The wedge rocks touch the ground and the stone, and the pole lies on the grass in t06.71 and t13.71. The pole passes through the bore without clipping.",
+   "7": "Ours looks as well made as the PACK models. The rim has a broken, scalloped edge, the surface carries chip marks, and the sparkle reads as chipped crystal. The hole has a lipped surround, there are wedge stones, and the pole has bamboo joints. Nothing is clearly worse. The extreme close-up in side_by_side is soft in texture, but that is a macro crop.",
+   "8": "The pictures show what the maker says: a stone taller than a person, a hole for the pole, and an uneven broken rim. Nothing else is unexplained. At t13.71 the rim has a few thin, flat, flange-like flaps (top right, bottom right) that look a little paper-thin. They pass as chipped stone and are noted, not blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t13.71 rim top-right and bottom-right",
+    "what": "Thin, flat flaps on the broken rim look slightly paper-like in edge-on view.",
+    "fix": "Optional: thicken those rim chips a little."
+   },
+   {
+    "severity": "note",
+    "time": "t09.62",
+    "what": "Dusk grade makes the stone dark blue. The hole and pole remain readable.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The stone is cream-coloured there and grey in the door stills, because of lighting. The [A] colour is not sourced.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

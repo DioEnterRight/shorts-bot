@@ -42,3 +42,9 @@ All sizes within the above, the number of logs and cross poles, the lashings' wi
 
 ## r5
 - defects: none that stops it. The bark reads broad now (still painted strokes, not cut furrows; no branch stubs as in the photograph); the punting pole lies clear of the ropes. Open, walk and spec ok; 80,232 triangles.
+
+Final seen at full size by the library session: the cross poles hover about a hand above the logs and seem to stand on their ropes as on legs; the ropes hang loose; the poles' ends are flat brown discs. Sent back, not saved.
+
+## Film, final (r5 module)
+- defects: at full size the cross poles hovered above the thinner logs and stood on their ropes; the pole ends flat brown discs; the bark's picture in hard little bricks. Rebuilt: the poles lie on every log, 8 mm bedded in; four taut
+  turns in an X at each crossing, on log and pole all the way, with a knot and two short ends; sawn ends on the poles; soft long cracks in the bark.

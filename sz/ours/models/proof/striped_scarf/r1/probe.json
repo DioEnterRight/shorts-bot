@@ -1,0 +1,37 @@
+{
+ "size": [
+  0.34,
+  1.0421,
+  0.1228
+ ],
+ "min": [
+  -0.17,
+  -0.0102,
+  0
+ ],
+ "max": [
+  0.17,
+  1.0318,
+  0.1228
+ ],
+ "triangles": 90536,
+ "meshes": 13,
+ "names": [
+  "back board",
+  "bar",
+  "bracket 1",
+  "bracket 2",
+  "fringe",
+  "fuzz",
+  "rosette 1",
+  "rosette 2",
+  "scarf",
+  "screw 1",
+  "screw 2"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

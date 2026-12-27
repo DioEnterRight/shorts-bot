@@ -10958,12 +10958,23 @@
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/old_telephone/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/old_telephone.glb",
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
    "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works. Looks strange but is right: while the wheel turns, its holes show halves of the digits printed on the fixed ring below.",
-   "poly": 40150,
-   "grips": [],
+   "poly": 53630,
+   "grips": [
+    {
+     "name": "handset handle",
+     "part": "handset",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.1375,
+      "z": -0.027
+     }
+    }
+   ],
    "film": {
     "set": "shop_counter",
     "at": [
@@ -10997,7 +11008,54 @@
      "old telephone wire_red",
      "old telephone tin"
     ]
-   }
+   },
+   "size_m": [
+    0.33,
+    0.1482,
+    0.2285
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "handset",
+     "part": "handset",
+     "kind": "push",
+     "motion": "lifted off the cradle",
+     "limits": {
+      "m": [
+       0,
+       0.08
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone dial",
+     "part": "telephone dial",
+     "kind": "turn",
+     "motion": "dialled round to the stop, runs back by itself",
+     "limits": {
+      "deg": [
+       0,
+       328
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone cover",
+     "part": "telephone cover",
+     "kind": "turn",
+     "motion": "tipped up on its rear edge",
+     "limits": {
+      "deg": [
+       0,
+       32
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "schoolhouse_clock",
@@ -12895,6 +12953,68 @@
       [
        "coffee_pot",
        "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "deer_head",
+   "what": "A white-tailed buck's head and neck on a walnut shield, hung on a wall: coat of real hair tufts, glass eyes, rough round eight-point antlers, engraved brass plate (invented words).",
+   "module": "sz/ours/lib/en/props/deer_head.js",
+   "episode_path": "props/deer_head.js",
+   "demo": "m=props/deer_head",
+   "tags": {
+    "kind": "trophy",
+    "power": "none",
+    "era": [
+     1890,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "taxidermy shoulder mount on a wall shield",
+   "copy_for": null,
+   "replaces": [
+    "deer_head"
+   ],
+   "target_m": [
+    0.48,
+    0.8,
+    0.33
+   ],
+   "source": "built for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/deer_head/",
+   "facts": "A vintage 7-point white-tail mount on a wood shield is listed at 19 in wide, 13 in deep, 31.5 in high (chairish.com listing, read as a search summary): 48 x 33 x 80 cm. [A] eight points, shield 30 x 42 cm, coat colours, the plate's words are invented. Looks strange but is right: the eyes stand on the sides of the head, so seen from the front only their edges show; the neck grows out of a flat board.",
+   "needs": [
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "budget": 150000,
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
       ]
      ],
      "ours": [

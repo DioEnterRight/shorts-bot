@@ -43,3 +43,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 
 ## r6
 - defects: height 3.1 % over (3 allowed): the clods on the crest; the heap lowered by 3 %. Open and walk pass.
+
+## r7
+- defects: asked "what carries what": a dark hollow under one turf's edge (it rested on its middle only). Each turf is now let down until no part of its underside is clear of the soil. Size, open and walk pass.

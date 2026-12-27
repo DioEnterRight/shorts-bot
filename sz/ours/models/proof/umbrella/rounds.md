@@ -13,3 +13,7 @@ Keywords: cloth computed with thickness (gored, folds keep the cloth's width), p
 ## r1
 Spec ok (0.22 x 0.93 x 0.22, 59,176 triangles), open and walk pass.
 - defects: the stand's cheeks hide the crook's bend, so the handle reads as a stick beside a separate peg; the furled cloth is a smooth tube without pleats; the rib tips are thick brown pegs; the underside of the open cloth is nearly black; hand test: the hand dips into the counter as it lets go of the low grip.
+
+## r2
+Spec ok (58,992 triangles), open and walk pass; hand test passes after the hand's way was set from the side.
+- defects: half open the cloth is a smooth cone with no folds hanging out; that picture's camera stands too close to read it; the underside of the open cloth is very dark.

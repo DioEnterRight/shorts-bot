@@ -42,3 +42,6 @@ bier, lantern. No name is carved; a year stone only.
 ## Film, mid
 - defects: sky showed between the gable's stepped stones and the raking coping; a line of sun along the back left corner and the floor inside. The gable stones are now sawn to the rake and the walls behind them reach the coping; the
   inner walls and flags cast shadow from both sides.
+
+## r4
+- defects: none that stops it. The gable stones meet the coping. Spec ok; 140,721 triangles.

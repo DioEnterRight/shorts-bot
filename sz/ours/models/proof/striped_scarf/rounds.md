@@ -5,3 +5,7 @@ A knitted woollen scarf with college stripes and a fringe, as one setting hung (
 Sizes: a garter stitch college scarf 22 cm (8 1/2 in) wide and 180 cm (71 in) long: Christine Boggis's college scarf, ravelry.com/patterns/library/college-scarf and exeter.ox.ac.uk/file/2019/04/Exeter-College-Scarf-by-Christine-Boggis.pdf (read as a search summary 2026-12-27).
 [A] fringe 10 cm in 18 knotted tassels of 4 strands each end, cloth 6 mm thick, colours, the rail and the bust.
 Keywords: cloth computed with thickness (folds that keep the knitted width), procedural modelling, sheen, fur hair (loose fibres), PBR materials, weathering, ambient occlusion.
+
+## r1
+Spec ok (0.34 x 1.04 x 0.12, 90,536 triangles), open and walk pass.
+- defects: the folds over the bar are three round sausages; the loose fibres stand out like needles; the knit reads as a grid of dots, not garter ridges; the tassels are too alike with knots like skittles; round the neck the folds are jagged; the bust's wood stripes are louder than the scarf.

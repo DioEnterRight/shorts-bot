@@ -6,3 +6,5 @@
 {"key": "b9345de06c05858af771", "verdict": "pass", "fixes": []}
 {"key": "811611c9de519d99945f", "verdict": "pass", "fixes": []}
 {"key": "30cc2c0dee691eac4213", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Ghost ring around the hole", "where": "stone_disc_mesh.js hole lip, seen at t1.00", "fix": "Replace the see-through lip layer with solid, opaque lip geometry merged into the disc, with no coplanar faces."}, {"kind": "judge:blocking", "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.", "where": "t1.00", "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."}]}
+{"key": "e376f9a1e552d0d2e301", "verdict": "pass", "fixes": []}
+{"key": "fbadaff17d7893a97aee", "verdict": "pass", "fixes": []}

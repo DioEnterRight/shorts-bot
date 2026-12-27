@@ -37,3 +37,5 @@ Pictures of r6 seen: no disc, but the glass is milky.
 
 ## r7
 - defects: (changed for it) half as rough: clear again, the lamp only a faint soft light on it.
+
+Pictures of r7 seen: clear glass again, no disc.
