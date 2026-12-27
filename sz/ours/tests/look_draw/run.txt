@@ -1,0 +1,4 @@
+a bash sz/ours/tests/look_draw/drone_stills.sh 0,1,2,3,4 .5 '&nocap=1&m=sets/hostel'
+b bash sz/ours/tests/look_draw/drone_stills.sh 5,6,7,8,9 .5 '&nocap=1&m=sets/hostel'
+c bash sz/ours/tests/look_draw/drone_stills.sh 0,6 .5 '&nocap=1&m=sets/hostel&sky=gold'
+d bash sz/ours/tests/look_draw/drone_stills.sh 0,3,4 .5 '&nocap=1&m=sets/hostel&sky=city_night'
