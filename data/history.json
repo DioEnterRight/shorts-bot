@@ -11139,6 +11139,32 @@
       "tag": "vid-20261228-000840-en-y2k-prevention-paradox",
       "status": "queued",
       "created": "2026-12-28T01:02+05:30"
+    },
+    {
+      "id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "title": "Jaar wala ladka: kachre se ₹20,000 🫙",
+      "topic": "Selling empty pickle jars from hostel messes",
+      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
+      "duration": 68.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "status": "queued",
+      "created": "2026-12-28T03:51+05:30"
     }
   ],
   "version": 2,
