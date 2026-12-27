@@ -33,3 +33,11 @@ Not built here: the clerk's stamp, tickets, tray, ink pad and calendar are model
 
 Before the first picture (rays, no render): what the film's version lacked: two dark boxes stood in for the waiting room, nothing behind the office, walls with one skin, a window that was a picture, the open shutter went
 through the office ceiling, the door turned through its jamb, the chair rail ran across the doorway, two counter tops lay in one plane, the shelf with the ticket books was closed in behind a panel. All rebuilt. opencheck 85 of 85, walkcheck 10 of 10 parts.
+
+## r1
+- defects: the size row failed (17.9 m): the demo turned the model with its light, so the tools measured the turned box. The railroad's name on the frieze stood behind an eave bracket ("M. K." could not be read). A bracket hung before the
+  waiting-room door's transom, another over the window's casing. The openings showed the yellow boards' cut ends with black lines (no jambs). The pan under the stove was a blue-white mirror and its door white, the stove a black
+  silhouette. Big dark knots repeat over the freight room, the counter and the floors. The waiting room's plaster is bare. Half of the first two pictures is dirt.
+- changed: the sun is turned, not the model; the name between two brackets; brackets clear of door and window; board jambs in every opening; grey cast iron for stove, pan and door; own boards with small knots and butt joints for lining and
+  floors; a framed time table and a rail of coat hooks; the views aimed higher.
+- through place(), from the film's first camera: the front stands as in the film's own picture (`_from_film/frame.jpg`): same boards, light, sign, window, grille, ticket case.

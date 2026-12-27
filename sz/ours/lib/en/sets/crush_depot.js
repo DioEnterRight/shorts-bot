@@ -41,8 +41,15 @@ const wains = () => M.wood({ col: '#8a6a44', boards: 10, painted: .78, paintCol:
 const trim = () => M.wood({ col: '#5a3f2a', boards: 2, painted: .9, paintCol: '#4b3322', worn: .2, tile: 1.2, seed: 11, gap: .004 });   // dark brown casings, battens, brackets
 const oak = () => M.wood({ col: '#a7743f', boards: 3, worn: .12, tile: 1.1, seed: 21, gap: .006 });
 const floorWood = () => M.wood({ col: '#8b7254', boards: 8, worn: .55, tile: 2.0, seed: 4 });
-const pine = () => M.wood({ col: '#a27a4a', boards: 12, worn: .38, tile: 1.3, seed: 15, gap: .012 });                                  // the narrow floor boards of the passengers' rooms
-const rough = () => M.wood({ col: '#a58258', boards: 5, worn: .42, tile: 1.4, seed: 27 });                                            // the freight room's unpainted lining
+// bare boards of our own, running up the picture: every board its own tone, a butt joint in it, a few small knots (the pack's wood repeats its big dark knots over a whole room)
+const planks = (key, { col, boards: nb, tile, seed, gap = .02, dirt: dk = .2, joints = true }) => M.memo('crush planks ' + key, () => { const b = M.rgb(col), R = M.rng(seed), P = Array.from({ length: nb }, () => ({ k: .82 + .3 * R(), o: R() * 40, j: R(), q: [R(), .15 + .7 * R(), R() < .5] }));
+  const t = M.bake(1024, (u, v) => { const x = u * nb, i = Math.min(nb - 1, Math.floor(x)), f = x - i, p = P[i], e = Math.min(f, 1 - f), g = M.vnoise(x * 11 + p.o, v * 4 + p.o) * .6 + M.vnoise(x * 34 + p.o, v * 9) * .4, big = M.pn(u, v, 3, seed);
+    const vj = joints ? Math.abs(((v - p.j + 1.5) % 1) - .5) : 1, line = Math.max(M.sst(gap, gap * .3, e), M.sst(.003, .001, vj)), kn = p.q[2] ? M.sst(.09, .04, Math.hypot(f - p.q[1], (((v - p.q[0] + 1.5) % 1) - .5) * nb * .8)) : 0, nail = joints ? M.sst(.05, .03, Math.hypot(Math.min(Math.abs(f - .2), Math.abs(f - .8)), (vj - .014) * nb)) : 0;
+    return [...M.mul(b, p.k * (.82 + .3 * g) * (1 - dk * (1 - big)) * (1 - .75 * line) * (1 - .4 * kn) * (1 - .4 * nail)), .5 + .25 * g - .5 * line - .1 * nail, .84 - .1 * big]; }, { strength: 2.6, rough: true });
+  for (const x of [t.map, t.normalMap, t.roughnessMap]) x.repeat.set(1 / tile, 1 / tile); return new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: t.roughnessMap, roughness: 1, metalness: 0, envMapIntensity: .65 }); });
+const pine = () => planks('pine', { col: '#a8824f', boards: 16, tile: 1.6, seed: 15, gap: .05 });                                    // the narrow floor boards of the passengers' rooms
+const rough = () => planks('rough', { col: '#b0905f', boards: 8, tile: 1.9, seed: 27, gap: .03, dirt: .28 });                         // the freight room's unpainted lining
+const storeFloor = () => planks('floor', { col: '#94795a', boards: 8, tile: 1.9, seed: 44, gap: .035, dirt: .34 });
 const beadCeil = () => M.wood({ col: '#b79b6c', boards: 14, painted: .8, paintCol: '#d9cda6', worn: .2, tile: 1.4, seed: 35, gap: .01 });
 const plaster = () => M.memo('crush plaster', () => { const b = M.rgb('#cfc6a4'), t = M.bake(256, (u, v) => { const n = M.pn(u, v, 9, 2), m = M.pn(u, v, 30, 6);
   return [...M.mul(b, .9 + .1 * n + .04 * m), .5 * n, .92]; }, { strength: .8, rough: true }); for (const x of [t.map, t.normalMap, t.roughnessMap]) x.repeat.set(1 / 1.6, 1 / 1.6);
@@ -92,7 +99,7 @@ const runs = (a, b, gaps) => gaps.reduce((L, [p, q]) => L.flatMap(([s, e]) => [[
 
 export function build(ctx) {
   const root = new THREE.Group(); root.name = 'depot';
-  const BO = boards(), WA = wains(), TR = trim(), OAK = oak(), FL = floorWood(), PI_ = pine(), RO = rough(), PL = plaster(), BC = beadCeil(), IRON = M.iron(.55), BR = M.brass(.3), PANEL = M.matte('#3d2a1c', .6), GL = M.glass(ctx);
+  const BO = boards(), WA = wains(), TR = trim(), OAK = oak(), FL = floorWood(), PI_ = pine(), RO = rough(), SF = storeFloor(), PL = plaster(), BC = beadCeil(), IRON = M.iron(.55), BR = M.brass(.3), PANEL = M.matte('#3d2a1c', .6), GL = M.glass(ctx);
   // everything fixed is collected by name and material and becomes one mesh each
   const bag = new Map(), put = (name, mat, geo, F = null, shadow = true) => { if (F) geo.applyMatrix4(F); const k = `${name}|${mat.uuid}|${shadow}`; (bag.get(k) || bag.set(k, { name, mat, shadow, list: [] }).get(k)).list.push(geo); };
   const solid = (geo, mat, name, parent) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
@@ -105,11 +112,13 @@ export function build(ctx) {
     put('platform edge', TR, at(box(.16, .14, z1 - z0), p0 - .08, -.05, 0)); put('platform edge', TR, at(box(.12, .14, z1 - z0), p1 + .06, -.05, 0));
     for (const s of [-1, 1]) put('platform edge', TR, at(box(p1 - p0 + .28, .14, .12, true), (p0 + p1) / 2 - .02, -.05, s * (z1 + .06)));
     put('depot floor', PI_, at(box(X1 - FX, .12, Z1 - OFF.hw - .04), (FX + X1) / 2, -.06, (Z1 + OFF.hw + .04) / 2)); put('depot floor', PI_, at(box(XP - .04 - FX, .12, 2 * OFF.hw + .08), (FX + XP - .04) / 2, -.06, 0));
-    put('plank floor', FL, at(box(XP - .04 - FX, .12, -Z0 - OFF.hw - .04), (FX + XP - .04) / 2, -.06, (Z0 - OFF.hw - .04) / 2)); put('plank floor', FL, at(box(X1 - XP + .04, .12, OFF.hw + .04 - Z0), (X1 + XP - .04) / 2, -.06, (OFF.hw + .04 + Z0) / 2)); }
+    put('plank floor', SF, at(box(XP - .04 - FX, .12, -Z0 - OFF.hw - .04), (FX + XP - .04) / 2, -.06, (Z0 - OFF.hw - .04) / 2)); put('plank floor', SF, at(box(X1 - XP + .04, .12, OFF.hw + .04 - Z0), (X1 + XP - .04) / 2, -.06, (OFF.hw + .04 + Z0) / 2)); }
 
   // ── the outside walls: boards outside, a lining inside, every opening cut through both ──
   const swin = [SIDE_WIN.z - SIDE_WIN.w / 2, SIDE_WIN.z + SIDE_WIN.w / 2, SIDE_WIN.y0, SIDE_WIN.y1], door0 = [DOOR.z0, DOOR.z0 + DOOR.w, 0, TOP], tick = [-WIN.hw, WIN.hw, WIN.y0 - .03, WIN.y1];
   const fdoor = [-FDOOR[1], -FDOOR[0], 0, FDOOR[2]], bwin = [-BACKWIN[1], -BACKWIN[0], BACKWIN[2], BACKWIN[3]];      // on the back wall X = -z
+  // the openings' own jambs: boards in the wall's depth round the clear opening (the hole in the wall is a board thickness larger)
+  const J = .012, larger = ([a, b, u, v]) => [a - J, b + J, u, v + J], jamb = (F, [a, b, u, v], t = WT) => { for (const x of [a - J / 2, b + J / 2]) put('jamb', TR, at(box(J, v - u, t - .002), x, (u + v) / 2, -t / 2), F); put('jamb', TR, at(box(b - a + 2 * J, J, t - .002, true), (a + b) / 2, v + J / 2, -t / 2), F); };
   const outside = (n, F, a, b, holes, { inset = 0, step = .45 } = {}) => {
     put(n, BO, wallGeo(a + inset, b - inset, EAVE, 0, WT - LIN, holes), F);
     const low = holes.filter(h => h[2] < .5).map(h => [h[0] - .1, h[1] + .1]);
@@ -118,19 +127,19 @@ export function build(ctx) {
       for (const [s, e] of L) if (e - s > .05) put('depot battens', TR, at(box(.055, e - s, .025), x, (s + e) / 2, .0245), F); }
     for (const x of [a + .07, b - .07]) put('corner board', TR, at(bev(.14, EAVE, .06), x, EAVE / 2, .03), F);
     put('frieze board', TR, at(box(b - a, .26, .04), (a + b) / 2, EAVE - .13, .02), F); };
-  outside('depot front', FRONT, Z0, Z1, [tick, door0, swin]); outside('depot back', BACK, Z0, Z1, [bwin, fdoor]);
+  outside('depot front', FRONT, Z0, Z1, [larger(tick), larger(door0), swin]); outside('depot back', BACK, Z0, Z1, [bwin, larger(fdoor)]); jamb(FRONT, tick); jamb(FRONT, door0); jamb(BACK, fdoor);
   outside('depot side', RIGHT, FX, X1, [ENDWIN], { inset: WT - LIN }); outside('depot side', LEFT, -X1, -FX, [], { inset: WT - LIN });
   // the lining of each room (its face is the room's wall), the ceilings
   const lin = (n, mat, F, a, b, holes = []) => put(n, mat, wallGeo(a, b, EAVE, -WT + LIN, LIN, holes), F);
-  lin('office wall', PL, FRONT, -OFF.hw - .04, OFF.hw + .04, [tick]); lin('waiting-room wall', PL, FRONT, OFF.hw + .04, ZI, [door0]); lin('baggage-room wall', RO, FRONT, -ZI, -OFF.hw - .04, [swin]);
-  lin('waiting-room wall', PL, BACK, -ZI, -OFF.hw - .04, [bwin]); lin('freight-room wall', RO, BACK, -OFF.hw - .04, ZI, [fdoor]);
+  lin('office wall', PL, FRONT, -OFF.hw - .04, OFF.hw + .04, [larger(tick)]); lin('waiting-room wall', PL, FRONT, OFF.hw + .04, ZI, [larger(door0)]); lin('baggage-room wall', RO, FRONT, -ZI, -OFF.hw - .04, [swin]);
+  lin('waiting-room wall', PL, BACK, -ZI, -OFF.hw - .04, [bwin]); lin('freight-room wall', RO, BACK, -OFF.hw - .04, ZI, [larger(fdoor)]);
   lin('waiting-room wall', PL, RIGHT, XI0, XI1, [ENDWIN]); lin('freight-room wall', RO, LEFT, -XI1, -XP + .04); lin('baggage-room wall', RO, LEFT, -XP + .04, -XI0);
   const ceil = (n, mat, x0, x1, z0, z1) => put(n, mat, at(box(x1 - x0, .06, z1 - z0), (x0 + x1) / 2, CEIL + .03, (z0 + z1) / 2));
   ceil('office ceiling', PL, XI0 - .01, XP - .04, -OFF.hw - .04, OFF.hw + .04); ceil('waiting-room ceiling', BC, XI0 - .01, XI1 + .01, OFF.hw + .04, ZI + .01);
   ceil('board ceiling', RO, XI0 - .01, XP - .04, -ZI - .01, -OFF.hw - .04); ceil('board ceiling', RO, XP - .04, XI1 + .01, -ZI - .01, OFF.hw + .04);
   // partitions, two skins of 4 cm: office side walls, office back wall, waiting room / freight room
   const oz = [ODOOR[0], ODOOR[1], 0, ODOOR[2]], skin = (n, mat, F, a, b, holes) => put(n, mat, wallGeo(a, b, EAVE, 0, .04, holes), F);
-  skin('office wall', PL, Ry(PI, 0, 0, OFF.hw), -XP + .04, -XI0, [[-ODOOR[1], -ODOOR[0], 0, ODOOR[2]]]); skin('waiting-room wall', PL, Ry(0, 0, 0, ZP), XI0, XI1, [oz]);
+  skin('office wall', PL, Ry(PI, 0, 0, OFF.hw), -XP + .04, -XI0, [larger([-ODOOR[1], -ODOOR[0], 0, ODOOR[2]])]); jamb(Ry(0, 0, 0, ZP), oz, .08); skin('waiting-room wall', PL, Ry(0, 0, 0, ZP), XI0, XI1, [larger(oz)]);
   skin('office wall', PL, Ry(0, 0, 0, -OFF.hw), XI0, XP - .04); skin('baggage-room wall', RO, Ry(PI, 0, 0, -ZP), -XP + .04, -XI0);
   skin('office wall', PL, Ry(-PI / 2, OFF.x1), -OFF.hw, OFF.hw); skin('freight-room wall', RO, Ry(PI / 2, XP), -OFF.hw - .04, OFF.hw + .08);
   skin('freight-room wall', RO, Ry(PI, 0, 0, OFF.hw), -XI1, -XP + .04);
@@ -232,13 +241,13 @@ export function build(ctx) {
     for (let i = 0; i <= n; i++) { const x = x0 + .03 + i * (L - .06) / n; put('bench irons', IRON, G.tube([[x, .012, 4.93], [x, .22, 4.98], [x, .418, 4.95]], .013, 8)); put('bench irons', IRON, G.tube([[x, .012, 5.31], [x, .25, 5.24], [x, .5, 5.285], [x, .95, 5.345]], .013, 8)); put('bench irons', IRON, at(box(.024, .02, .36), x, .414, 5.09)); put('bench irons', IRON, G.tube([[x, .43, 4.96], [x, .62, 4.95], [x, .67, 5.04], [x, .66, 5.29]], .011, 8)); for (const z of [4.93, 5.31]) put('bench irons', IRON, at(new THREE.CylinderGeometry(.028, .032, .014, 12), x, .007, z)); } }
   // the stove: cast iron, hollow where the fire is; its feed door swings on two pins and shows the grate and the coals
   const sdoor = moving('stove door', STOVE[0] - .328, .45, STOVE[1] - .118, -PI / 2);
-  { const [sx0, sz] = STOVE, I = M.iron(.6), S = G.lathe, H = (g, y = 0) => at(g, sx0, y, sz), al = .42, a0 = PI * 1.5 + al, gap = (pts) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 36, a0, 2 * PI - 2 * al); g.computeVertexNormals(); return g; }, wide = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 36, a0 + .12, 2 * PI - 2 * al - .24);
-    put('stove pan', M.steel(.55), at(G.rbox(.95, .012, .95, .004, 1), sx0, .006, sz)); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) put('stove', I, G.tube([[sx0 + x * .2, .012, sz + z * .2], [sx0 + x * .17, .08, sz + z * .17], [sx0 + x * .13, .17, sz + z * .13]], .018, 8));
+  { const [sx0, sz] = STOVE, I = M.memo('crush stove', () => new THREE.MeshStandardMaterial({ color: '#3b3a3d', metalness: .55, roughness: .52, envMapIntensity: 1.1 })), S = G.lathe, H = (g, y = 0) => at(g, sx0, y, sz), al = .42, a0 = PI * 1.5 + al, gap = (pts) => { const g = new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 36, a0, 2 * PI - 2 * al); g.computeVertexNormals(); return g; }, wide = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(...p)), 36, a0 + .12, 2 * PI - 2 * al - .24);
+    put('stove pan', M.memo('crush pan', () => new THREE.MeshStandardMaterial({ color: '#57504a', metalness: .35, roughness: .7, envMapIntensity: .8 })), at(G.rbox(.95, .012, .95, .004, 1), sx0, .006, sz)); for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) put('stove', I, G.tube([[sx0 + x * .2, .012, sz + z * .2], [sx0 + x * .17, .08, sz + z * .17], [sx0 + x * .13, .17, sz + z * .13]], .018, 8));
     put('stove', I, H(S([[0, .14], [.18, .14], [.205, .17], [.205, .2], [.18, .22], [.19, .3], [.225, .4], [.24, .45], [.2, .451], [0, .451]], 40))); put('stove', I, H(gap([[.24, .45], [.25, .54], [.24, .65]]))); put('stove lining', M.rust(), H(wide([[.2, .65], [.212, .54], [.2, .451]])));
     put('stove', I, H(S([[0, .649], [.2, .649], [.24, .65], [.21, .74], [.165, .83], [.15, .9], [.185, .92], [.19, .95], [.17, .965], [.07, .975], [.066, .98], [0, .98]], 40))); put('stove', M.steel(.4), H(S([[.2, .925], [.207, .93], [.207, .942], [.2, .947]], 40)));
     for (const y of [.449, .651]) put('stove', I, at(box(.15, .016, .23), sx0 - .237, y, sz)); for (const s of [-1, 1]) put('stove', I, at(box(.15, .2, .016), sx0 - .237, .55, sz + s * .107));
     for (let i = 0; i < 7; i++) put('stove grate', M.rust(), at(box(.3, .012, .012), sx0 - .12, .468, sz - .075 + i * .025)); const R = M.rng(9); for (let i = 0; i < 26; i++) { const a = R() * 6.28, r = .15 * Math.sqrt(R()), q = new THREE.IcosahedronGeometry(.022 + .018 * R(), 0); q.rotateX(R() * 3); q.rotateY(R() * 3); put('stove coals', i % 4 ? M.coal() : M.matte('#8d8780', .95), at(q, sx0 + .01 + r * Math.cos(a), .49 + .03 * R() * (i > 14 ? 1.7 : 1), sz + r * Math.sin(a))); }
-    solid(at(G.rbox(.236, .214, .014, .005, 2), .118, .1, -.007), I, 'stove door', sdoor); solid(G.merge([at(G.rbox(.17, .13, .008, .004, 1), .118, .1, .003), at(G.rbox(.05, .012, .02, .004, 1), .215, .1, .012), at(new THREE.CylinderGeometry(.007, .007, .03, 8), 0, .04, 0), at(new THREE.CylinderGeometry(.007, .007, .03, 8), 0, .16, 0)]), M.steel(.45), 'stove door', sdoor);
+    solid(at(G.rbox(.236, .214, .014, .005, 2), .118, .1, -.007), I, 'stove door', sdoor); solid(G.merge([at(G.rbox(.17, .13, .008, .004, 1), .118, .1, .003), at(G.rbox(.05, .012, .02, .004, 1), .215, .1, .012), at(new THREE.CylinderGeometry(.007, .007, .03, 8), 0, .04, 0), at(new THREE.CylinderGeometry(.007, .007, .03, 8), 0, .16, 0)]), M.iron(.45), 'stove door', sdoor);
     const pipe = M.iron(.7), Y = 2.62; put('stovepipe', pipe, at(new THREE.CylinderGeometry(.064, .064, Y - .96 - .07, 20), sx0, (Y + .89) / 2, sz)); put('stovepipe', pipe, G.tube([[sx0, Y - .1, sz], [sx0, Y - .02, sz - .012], [sx0, Y + .03, sz - .07], [sx0, Y + .04, sz - .15]], .064, 20)); put('stovepipe', pipe, at(new THREE.CylinderGeometry(.064, .064, sz - .14 - ZP + .02, 20).rotateX(PI / 2), sx0, Y + .04, (sz - .14 + ZP - .02) / 2));
     for (const y of [1.45, 2.0]) put('stovepipe', pipe, at(new THREE.CylinderGeometry(.068, .068, .02, 20), sx0, y, sz)); for (const z of [2.9, 3.6]) { put('stovepipe', pipe, at(new THREE.CylinderGeometry(.068, .068, .02, 20).rotateX(PI / 2), sx0, Y + .04, z)); put('stovepipe', pipe, at(new THREE.CylinderGeometry(.0025, .0025, CEIL - Y - .1, 6), sx0, (CEIL + Y + .1) / 2, z)); }
     put('stovepipe', M.steel(.5), at(G.lathe([[.064, 0], [.12, 0], [.12, .01], [.064, .02]], 28).rotateX(PI / 2), sx0, Y + .04, ZP)); }
@@ -247,6 +256,12 @@ export function build(ctx) {
   // the train board: a slate in an oak frame
   { const F = IN.waitL, x = 5.25, y = 1.78; put('train board', OAK, at(bev(1.0, .72, .02, false, .005), x, y, .012), F); for (const s of [-1, 1]) { put('train board', OAK, at(bev(.05, .72, .03), x + s * .475, y, .03), F); put('train board', OAK, at(bev(.9, .05, .03, true), x, y + s * .335, .03), F); }
     const m = new THREE.Mesh(new THREE.PlaneGeometry(.9, .62).applyMatrix4(new THREE.Matrix4().makeTranslation(x, y, .0232)).applyMatrix4(F), signMat(['TRAINS', 'NORTH', 'SOUTH', 'ON TIME'], .9, .62, { bg: '#23282a', ink: '#dfe3dc', edge: null, size: .62, weight: 400 })); m.name = 'train board slate'; m.receiveShadow = true; root.add(m); }
+  // the printed time table in its frame between the bench and the corner, a rail of coat hooks by the door
+  { const F = IN.waitR, x = -6.55, y = 1.75; for (const s of [-1, 1]) { put('time table', OAK, at(bev(.045, .9, .028), x + s * .33, y, .015), F); put('time table', OAK, at(bev(.62, .045, .028, true), x, y + s * .43, .015), F); } put('time table', OAK, at(box(.64, .86, .01), x, y, .006), F);
+    const c = document.createElement('canvas'); c.width = 512; c.height = 672; const g = c.getContext('2d'), R = M.rng(12); g.fillStyle = '#e9dfc2'; g.fillRect(0, 0, 512, 672); g.fillStyle = '#2b211a'; g.textAlign = 'center'; g.font = '700 54px Georgia, serif'; g.fillText('TIME TABLE', 256, 74); g.font = '400 30px Georgia, serif'; g.fillText('M. K. & T.  RY.', 256, 118); g.strokeStyle = '#2b211a'; g.lineWidth = 3; g.strokeRect(24, 142, 464, 500); for (const q of [200, 312, 400]) { g.beginPath(); g.moveTo(q, 142); g.lineTo(q, 642); g.stroke(); }
+    g.lineWidth = 4; g.strokeStyle = '#5d5145'; for (let i = 0; i < 17; i++) for (const [a, b] of [[36, 150], [214, 82], [326, 60], [414, 60]]) { g.beginPath(); g.moveTo(a, 166 + i * 28); g.lineTo(a + b * (.6 + .4 * R()), 166 + i * 28); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(.61, .81).applyMatrix4(new THREE.Matrix4().makeTranslation(x, y, .0125)).applyMatrix4(F), new THREE.MeshStandardMaterial({ map: t, roughness: .8, envMapIntensity: .6 })); m.name = 'time table print'; m.receiveShadow = true; root.add(m); }
+  put('coat hooks', TR, at(bev(1.5, .1, .024, true), 7.0, 1.62, .012), IN.waitL); for (let i = 0; i < 5; i++) put('coat hooks', BR, G.tube([[6.42 + i * .29, 1.65, .02], [6.42 + i * .29, 1.64, .07], [6.42 + i * .29, 1.58, .085], [6.42 + i * .29, 1.56, .06]], .006, 7), IN.waitL);
 
   // ── the freight room: rough lining, joists, a slatted shelf, hooks; the sliding door on its rail outside ──
   for (let z = -4.95; z < 2; z += .78) put('ceiling joists', RO, at(bev(XI1 - XP, .17, .05, true), (XI1 + XP) / 2, CEIL - .085, z));
@@ -275,7 +290,7 @@ export function build(ctx) {
 
   // ── eaves, brackets, roof, chimney ──
   { const soff = M.wood({ col: '#9a7a52', boards: 14, painted: .7, paintCol: '#c9a256', worn: .3, tile: 1.4, seed: 13 }); for (const [x, s] of [[FX, -1], [X1, 1]]) { put('soffit', soff, at(box(OVER, .03, Z1 - Z0 + 1), x + s * OVER / 2, EAVE + .02, 0)); put('fascia', TR, at(box(.05, .22, Z1 - Z0 + 1), x + s * OVER, EAVE + .05, 0)); }
-    for (let z = Z0 + .9; z < Z1 - .5; z += 1.82) { put('eave bracket', TR, at(bracket().scale(1.45, 1.25, 1), FX - .01, EAVE - .03, z)); put('eave bracket', TR, at(bracket().scale(1.45, .85, 1).rotateY(PI), X1 + .01, EAVE - .03, z)); } }
+    for (const z of [-4.6, -2.68, -.96, .86, 2.36, 4.5]) { put('eave bracket', TR, at(bracket().scale(1.45, 1.25, 1), FX - .01, EAVE - .03, z)); put('eave bracket', TR, at(bracket().scale(1.45, .85, 1).rotateY(PI), X1 + .01, EAVE - .03, z)); } }
   { const rise = RIDGE - EAVE, run = (X1 - FX) / 2 + OVER, slope = Math.atan2(rise, run), len = Math.hypot(rise, run) + .15, xm = (FX + X1) / 2, SH = shingles();
     for (const s of [-1, 1]) { put('roof', SH, at(box(len, .08, Z1 - Z0 + 1.1).rotateZ(-s * slope), xm + s * (run / 2 - .02), EAVE + .1 + rise / 2, 0)); for (const e of [-1, 1]) put('bargeboard', TR, at(bev(len - .06, .2, .04, true).rotateZ(-s * slope), xm + s * (run / 2 - .03), EAVE + .04 + rise / 2, e * (Z1 + .52))); }
     put('ridge', TR, at(bev(.22, .1, Z1 - Z0 + 1.15), xm, RIDGE + .16, 0));
@@ -284,7 +299,7 @@ export function build(ctx) {
   // ── the depot's own painted boards: TICKETS over the window, the railroad's name on the frieze ──
   put('ticket sign board', TR, at(bev(.03, .28, 1.17), FX - .053, WIN.y1 + .36, 0));
   { const p = (n, w, h, m, x, y, z) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateY(-PI / 2), m); q.name = n; q.position.set(x, y, z); q.receiveShadow = true; root.add(q); };
-    p('ticket sign', 1.15, .26, signMat(['TICKETS'], 1.15, .26), FX - .0695, WIN.y1 + .36, 0); p('railroad name', 4.2, .22, signMat(['M. K. & T.  RY.'], 4.2, .22, { bg: '#4b3322', edge: null, size: .8 }), FX - .0425, EAVE - .13, -2.2); }
+    p('ticket sign', 1.15, .26, signMat(['TICKETS'], 1.15, .26), FX - .0695, WIN.y1 + .36, 0); p('railroad name', 1.62, .2, signMat(['M. K. & T.  RY.'], 1.62, .2, { bg: '#4b3322', edge: null, size: .92 }), FX - .0425, EAVE - .13, -1.82); }
   for (const { name, mat, shadow, list } of bag.values()) { const m = new THREE.Mesh(G.merge(list), mat); m.name = name; m.castShadow = shadow; m.receiveShadow = true; root.add(m); }
   // ── light inside the office: the sun patch on the counter bounces warm into it, a weak cool fill from the open sky ──
   const bounce = new THREE.PointLight('#ffcf94', 2.2, 4.2, 1.6); bounce.position.set(FX + WT + .5, 1.35, 0); root.add(bounce);
@@ -300,7 +315,7 @@ export function build(ctx) {
   const V = (F, x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(F).toArray().map(v => +v.toFixed(4)), rect = (F, a, b, y0, y1, z) => [V(F, a, y0, z), V(F, a, y1, z), V(F, b, y1, z), V(F, b, y0, z)], opens = [];
   const open = o => opens.push({ set: k => set({ open: { [o.name]: k } }), ...o, inside: (o.inside || []).filter(n => n !== o.part) }), B = 'Berg 1893', up = [0, 1, 0];
   const ROOM = { office: ['depot floor', 'office wall', 'office ceiling', 'room wainscot', 'ticket case', 'card tickets', 'operator table', 'telegraph base', 'telegraph sounder', 'counter', 'counter shelf', 'counter frame', 'ticket books', 'wall lamp', 'office door', 'ticket_window shutter', 'shutter guides', 'door casing'],
-    waiting: ['depot floor', 'waiting-room wall', 'waiting-room ceiling', 'room wainscot', 'waiting bench', 'bench irons', 'stove', 'stove pan', 'stovepipe', 'train board', 'train board slate', 'wall lamp', 'window casing', 'office door', 'waiting-room door', 'door casing'],
+    waiting: ['depot floor', 'waiting-room wall', 'waiting-room ceiling', 'room wainscot', 'waiting bench', 'bench irons', 'stove', 'stove pan', 'stovepipe', 'train board', 'train board slate', 'time table', 'coat hooks', 'wall lamp', 'window casing', 'office door', 'waiting-room door', 'door casing'],
     baggage: ['plank floor', 'baggage-room wall', 'board ceiling', 'baggage pickets', 'baggage rack', 'baggage checks', 'wall lamp', 'window casing', 'baggage-room door', 'door frame'],
     freight: ['plank floor', 'freight-room wall', 'board ceiling', 'ceiling joists', 'freight shelf', 'hook rail', 'brick flue', 'wall lamp', 'wall guard', 'freight casing', 'freight door', 'baggage pickets', 'baggage-room door'] };
   open({ name: 'ticket shutter', part: 'ticket_window shutter', kind: 'slide', axis: up, motion: 'slide', limits: { m: [0, LIFT] }, source: B, outline: rect(FRONT, -WIN.hw, WIN.hw, WIN.y0, WIN.y1, -WT), eye: [-.4, 1.5, .1], inside: ROOM.office });
@@ -316,7 +331,7 @@ export function build(ctx) {
     { name: 'baggage room', box: [[XI0, 0, -ZI], [OFF.x1, CEIL, -ZP]], eyes: [[3.3, 1.55, -4.0]], parts: ROOM.baggage }, { name: 'freight room', box: [[XP, 0, -ZI], [XI1, CEIL, OFF.hw]], eyes: [[6.4, 1.55, -1.6], [6.2, 1.6, -4.2]], parts: ROOM.freight }];
   const fixed = { 'ticket grille': 'a wicket fixed in the opening; hands pass under its arch', 'window casing': 'built into the wall', 'window frame': 'built into the wall', 'window upper sash': 'nailed up; only the lower sash is raised', 'window glass': 'puttied into the fixed sash', 'transom frame': 'a fixed transom (Berg 1893)', 'transom glass': 'puttied in',
     'door casing': 'built into the wall', 'door frame': 'built into the wall', 'door sill': 'nailed to the floor', 'door hinges': 'the pins the doors turn on', 'shutter guides': 'the grooves the shutter runs in' };
-  const drawn = { 'ticket sign': 'painted letters on its board', 'railroad name': 'painted on the frieze board', 'train board slate': 'chalk on a slate', 'counter wear': 'the worn patch of the oak' }, v = (...a) => new THREE.Vector3(...a);
+  const drawn = { 'ticket sign': 'painted letters on its board', 'railroad name': 'painted on the frieze board', 'train board slate': 'chalk on a slate', 'time table print': 'a printed sheet in its frame', 'counter wear': 'the worn patch of the oak' }, v = (...a) => new THREE.Vector3(...a);
   const anchors = { calendar: v(OFF.x1 - .001, 1.5, -.55), hands: v(HANDS[0], COUNTER.top, HANDS[1]), clerk: v(3.0, 0, .05), queue: v(1.45, 0, .8), bench: [2.97, 3.67, 4.37, 5.07].map(x => v(x, .45, 5.08)), wagon: v(X1 + 2.6, 0, -2.2), middle: v(4.6, 0, 3.6),
     pulls: { 'waiting-room door': v(FX + .02, .98, DOOR.z0 + DOOR.w - .08), 'office door': v(ODOOR[0] + .08, .98, ZP + .03), 'freight door': v(X1 + .16, 1.09, FDOOR[1] - .1) } };
   set({ shutter: 1, door: 0, lamps: 1, open: Object.fromEntries(Object.keys(moves).filter(n => n !== 'ticket shutter').map(n => [n, 0])) });
@@ -356,16 +371,17 @@ export async function place(ctx, light, PL = FRAME) {
 
 // ?m=sets/crush_depot: the sheet: the front, the back, the ticket window from the queue, the office from behind the clerk, the waiting room, the freight room, the baggage room, the whole from above
 export const VIEWS = [
-  { pos: [-9.5, 2.1, -7.5], look: [3.2, 2.2, .2], fov: 58 }, { pos: [17.5, 3.2, -9.5], look: [6, 1.9, -.2], fov: 56, set: { open: { 'freight door': 1 } } }, { pos: [-1.6, 1.5, .75], look: [2.6, 1.5, .02], fov: 46 }, { pos: [4.05, 1.72, -1.35], look: [2.2, 1.15, .55], fov: 66 },
-  { pos: [2.55, 1.6, 2.75], look: [6.3, 1.05, 4.5], fov: 62, set: { open: { 'end window sash': .6 } } }, { pos: [7.4, 1.65, 1.2], look: [4.6, 1.15, -4.2], fov: 64, set: { open: { 'freight door': 1, 'baggage-room door': 1 } } }, { pos: [4.05, 1.6, -5.0], look: [2.6, 1.2, -2.6], fov: 66, set: { open: { 'baggage-room window sash': 1 } } }, { pos: [-13, 12, 12], look: [4.4, 1.2, 0], fov: 52, set: { door: 1 } }];
+  { pos: [-8.2, 1.9, -6.4], look: [3.2, 2.9, .1], fov: 62 }, { pos: [17.5, 3.2, -9.5], look: [6, 2.6, -.2], fov: 56, set: { open: { 'freight door': 1 } } }, { pos: [-1.6, 1.5, .75], look: [2.6, 1.5, .02], fov: 46 }, { pos: [4.05, 1.72, -1.35], look: [2.2, 1.15, .55], fov: 66 },
+  { pos: [2.5, 1.65, 2.6], look: [6.0, 1.2, 4.7], fov: 68, set: { open: { 'end window sash': .6 } } }, { pos: [7.4, 1.65, 1.2], look: [4.6, 1.15, -4.2], fov: 64, set: { open: { 'freight door': 1, 'baggage-room door': 1 } } }, { pos: [4.05, 1.6, -5.0], look: [2.6, 1.2, -2.6], fov: 66, set: { open: { 'baggage-room window sash': 1 } } }, { pos: [-13, 12, 12], look: [4.4, 1.2, 0], fov: 52, set: { door: 1 } }];
 // &view=place: the depot through place() under the look plan's light, seen by the film's first camera (7.4 m out, waist height); the ray checks read the same model
 export async function demo(ctx) {
   if (ctx.Q?.get?.('view') === 'place') { const W = await place(ctx, { state: 'town_gold', far: 4000 }); W.depot.set({ shutter: 1, door: 0 });
-    const cams = [[-4.99, .95, .57, 2.42, 1.1, .05, 50], [1.0, 1.35, .3, 2.5, 1.05, .05, 44], [4.0, 1.7, -.5, 1.8, 1.1, .5, 60]]; return { dur: cams.length, model: W.group, api: W.depot, update(t) { const c = cams[Math.max(0, Math.min(cams.length - 1, Math.floor(t + 1e-6)))]; W.update(t); ctx.setCam(W.at(c[0], c[1], c[2]).toArray(), W.at(c[3], c[4], c[5]).toArray(), c[6]); ctx.setFocus(W.at(c[3], c[4], c[5]), { max: 0 }); } }; }
+    const cams = [[-3.47, .95, .46, 2.42, 1.1, .05, 50], [1.0, 1.35, .3, 2.5, 1.05, .05, 44], [4.0, 1.7, -.5, 1.8, 1.1, .5, 60]]; return { dur: cams.length, model: W.group, api: W.depot, update(t) { const c = cams[Math.max(0, Math.min(cams.length - 1, Math.floor(t + 1e-6)))]; W.update(t); ctx.setCam(W.at(c[0], c[1], c[2]).toArray(), W.at(c[3], c[4], c[5]).toArray(), c[6]); ctx.setFocus(W.at(c[3], c[4], c[5]), { max: 0 }); } }; }
   await import('../world/states_town.js'); const D = build(ctx), SK = await import('../world/sky_simple.js'), L = ctx.L; const g = dirt(); ctx.scene.add(g); ctx.setRange(.05, 4000);
-  const st = 'town_gold', yaw = FRAME.yaw, sky = await SK.build(ctx, { state: 'gold' }); ctx.setState(st, false, true); sky.set(L.STATES[st].skyPreset || 'gold'); ctx.scene.environment = null; sky.bake(st, L.STATES[st].env);
-  ctx.scene.add(new THREE.HemisphereLight('#fff1dc', '#d9a878', .75)); const W = new THREE.Group(); W.rotation.y = -yaw; ctx.scene.add(W); W.add(D.group, g); W.updateMatrixWorld(true);
-  const shut = { shutter: 1, door: 0, lamps: 1, open: Object.fromEntries(D.opens.filter(o => o.name !== 'ticket shutter' && o.name !== 'waiting-room door').map(o => [o.name, 0])) }, w = a => new THREE.Vector3(...a).applyMatrix4(W.matrixWorld); let cur = -1;
-  return { dur: VIEWS.length, views: VIEWS, model: D.group, api: D, update(t) { const i = Math.max(0, Math.min(VIEWS.length - 1, Math.floor(t + 1e-6))), v = VIEWS[i], p = w(v.pos), q = w(v.look); if (i !== cur) { cur = i; D.set(shut); if (v.set) D.set(v.set); const m = w([4, 0, 0]); ctx.setShadow({ cx: m.x, cz: m.z, half: 14, dist: 90 }); }
-    ctx.setCam(p.toArray(), q.toArray(), v.fov); ctx.setFocus(q, { max: 0 }); } };
+  // the model stays square to the axes (the tools measure it); the light state's sun is turned instead, as FRAME turns the depot in the film
+  const st = 'depot_gold'; L.STATES[st] = { ...L.STATES.town_gold, sun: L.STATES.town_gold.sun.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), FRAME.yaw) };
+  const sky = await SK.build(ctx, { state: 'gold' }); ctx.setState(st, false, true); sky.set('gold'); ctx.scene.environment = null; sky.bake(st, L.STATES[st].env); ctx.scene.add(D.group, new THREE.HemisphereLight('#fff1dc', '#d9a878', .75));
+  const shut = { shutter: 1, door: 0, lamps: 1, open: Object.fromEntries(D.opens.filter(o => o.name !== 'ticket shutter' && o.name !== 'waiting-room door').map(o => [o.name, 0])) }; let cur = -1;
+  return { dur: VIEWS.length, views: VIEWS, model: D.group, api: D, update(t) { const i = Math.max(0, Math.min(VIEWS.length - 1, Math.floor(t + 1e-6))), v = VIEWS[i], q = new THREE.Vector3(...v.look); if (i !== cur) { cur = i; D.set(shut); if (v.set) D.set(v.set); ctx.setShadow({ cx: 4, cz: 0, half: 14, dist: 90 }); }
+    ctx.setCam(v.pos, v.look, v.fov); ctx.setFocus(q, { max: 0 }); } };
 }
