@@ -27,6 +27,7 @@ from .common import IST, OUT, load_config, load_history, log, now_ist, parse_tim
 
 IG_DONE = {"posted", "manual_notified"}
 YT_DONE = {"posted", "private", "manual_notified", "skipped_limit"}
+GET_TRIES = 5  # Post runs (every 12 min) that may fail to download a film before it leaves the queue
 
 
 def cleanup_old_releases(history, keep_days=14):
@@ -225,6 +226,19 @@ def pick(cfg, history, now, force=False):
     return v
 
 
+def no_film(v, history, err):
+    """The film cannot be fetched: try again next run; after GET_TRIES runs it leaves the queue, so the films behind it post."""
+    v["get_attempts"] = v.get("get_attempts", 0) + 1
+    if v["get_attempts"] >= GET_TRIES:
+        v["status"], v["blocked_why"] = "blocked", f"its release cannot be fetched: {str(err)[:200]}"
+        open_issue_once(
+            f"⛔ Film cannot be fetched: {v['id']}",
+            f"Release `{v['tag']}` could not be downloaded {v['get_attempts']} times, so this film left the queue. {str(err)[:300]}",
+        )
+    save_history(history)
+    sys.exit(f"Cannot fetch {v['tag']} (try {v['get_attempts']}/{GET_TRIES}): {err}")
+
+
 def main():
     cfg = audience.apply(load_config())  # slot languages from where the audience is (data/audience.json)
     if cfg.get("paused"):
@@ -237,8 +251,11 @@ def main():
     log(f"Posting {v['id']} [{v.get('language', 'en')}/{v.get('theme', 'explainer')}] for slot {v['slot']}")
     work = OUT / v["id"]
     work.mkdir(parents=True, exist_ok=True)
-    run(["gh", "release", "download", v["tag"], "-p", "final.mp4", "-p", "meta.json", "-D", work, "--clobber"])
-    meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
+    try:
+        run(["gh", "release", "download", v["tag"], "-p", "final.mp4", "-p", "meta.json", "-D", work, "--clobber"])
+        meta = json.loads((work / "meta.json").read_text(encoding="utf-8"))
+    except (RuntimeError, OSError, ValueError) as e:
+        no_film(v, history, e)
     video = work / "final.mp4"
     p = cfg["publish"]
     errors = []

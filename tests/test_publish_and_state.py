@@ -211,6 +211,28 @@ def test_no_video_waits_for_make_then_is_one_red_run_and_one_issue(world, monkey
     assert len(world["issues"]) == 1 and common.load_history()["missed_slots"]
 
 
+def test_a_film_whose_release_is_gone_does_not_block_the_queue(world, monkeypatch):
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    h = common.load_history()
+    h["videos"].insert(0, {"id": "gone", "tag": "vid-gone", "status": "queued", "created": "2026-11-15T04:00", "language": "hi", "slot": "2026-11-15 04:00"})
+    common.save_history(h)
+    real = publish.run
+
+    def run(cmd, **kw):
+        if "vid-gone" in cmd and "download" in cmd:
+            raise RuntimeError("Command failed (1): release not found")
+        return real(cmd, **kw)
+
+    monkeypatch.setattr(publish, "run", run)
+    for _ in range(publish.GET_TRIES):
+        with pytest.raises(SystemExit):
+            publish.main()
+    publish.main()  # the next film posts
+    assert [v["status"] for v in common.load_history()["videos"]] == ["blocked", "published"] and world["ig_publish"] == 1
+    assert len(world["issues"]) == 1
+
+
 def test_slot_language_and_manual_button(world, monkeypatch):
     monkeypatch.setattr(instagram, "publish", ig_ok(world))
     monkeypatch.setattr(youtube, "upload", yt_ok(world))
