@@ -1,0 +1,3 @@
+round kattumaram 6 0,1,2,3
+kattumaram_c props/kattumaram 0 .5 check
+hands kattumaram
