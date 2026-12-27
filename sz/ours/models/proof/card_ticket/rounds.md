@@ -11,3 +11,8 @@ Sources opened (27 December 2026):
 
 Assumed: [A] that a US ticket of 1896 had the Edmondson size; colour, band, serial, layout, the mark.
 
+
+## r1
+- sheet: r1/sheet.jpg (GitHub run 52140223244)
+- defects: views so close the card is cut off at both sides; the stamp's violet ring lies across the band's words and both fare lines and reads as a smear.
+- repairs: camera two to three times further; fare lines moved left, the mark smaller and in the clear lower right.

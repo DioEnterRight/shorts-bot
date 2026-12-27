@@ -12,3 +12,9 @@ Sources opened (27 December 2026):
 
 Assumed: [A] the sheet size inside the 1898 piece's two sizes; the day pad under a month grid on one sheet (the sources show monthly railway pads and separate day blocks, not this together); the pad size (larger than the day-block formats the German page lists); the leaf's lift angle. The 1898 piece is framed, so the sheet's own size is not certain.
 
+
+## r1
+- sheet: r1/sheet.jpg (GitHub run 52140223244)
+- defects: the nail is a bare black dot, nothing shows what the sheet hangs by.
+- repairs: a brass eyelet round the nail in the top strip.
+- kept: 15 September 1896 on a Tuesday and the month starting on a Tuesday (checked against the grid drawn from the date).

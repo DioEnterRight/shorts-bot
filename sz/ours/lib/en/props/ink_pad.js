@@ -32,8 +32,10 @@ export function build(ctx, { scale = 1, lid = 1, parent = null } = {}) {
   inner.add(mesh(new THREE.CylinderGeometry(.0006, .0006, .066, 10).rotateZ(Math.PI / 2), tin, 'hinge pin', 0, HY, HZ));
   // the cover: origin on the hinge, drawn forward from it
   const cover = new THREE.Group(); cover.name = 'ink pad lid'; cover.position.set(0, HY, HZ); inner.add(cover);
-  const inside = paint(512, 340, (c, w, h) => { c.fillStyle = '#a4aaad'; c.fillRect(0, 0, w, h); specks(c, w, h, 2200, 'rgba(60,66,72,.2)', 2, 41); for (let i = 0; i < 60; i++) { const x = (Math.sin(i * 9.7) * .5 + .5) * w, y = (Math.sin(i * 5.3) * .5 + .5) * h; c.fillStyle = `rgba(74,34,112,${.12 + .3 * (i % 5) / 5})`; c.beginPath(); c.ellipse(x, y, 4 + (i % 7) * 3, 3 + (i % 4) * 2, i, 0, 7); c.fill(); } }, { metalness: .6, roughness: .42 });
+  // the cover's inside: bare tin, with the violet it picks up where it shuts over the pad
+  const inside = paint(512, 340, (c, w, h) => { c.fillStyle = '#868d91'; c.fillRect(0, 0, w, h); specks(c, w, h, 2200, 'rgba(50,56,62,.2)', 2, 41); for (let i = 0; i < 5; i++) { const x = w * (.5 + .22 * Math.sin(i * 9.7)), y = h * (.5 + .2 * Math.sin(i * 5.3)); const g = c.createRadialGradient(x, y, 2, x, y, 46); g.addColorStop(0, 'rgba(62,28,96,.3)'); g.addColorStop(1, 'rgba(62,28,96,0)'); c.fillStyle = g; c.fillRect(x - 46, y - 46, 92, 92); } }, { metalness: .75, roughness: .5 });
   cover.add(mesh(new THREE.BoxGeometry(.0728, .0008, .0478), [japan, japan, japan, inside, japan, japan], 'lid', 0, .0039, .0241));
+  cover.children[0].receiveShadow = false;      // (the skirts' own shadow on so shallow a lining draws as a speckled band)
   box(cover, .0728, .0093, .0008, japan, 'lid', 0, -.00035, .0476);                                  // the front skirt
   for (const s of [-1, 1]) box(cover, .0008, .0093, .046, japan, 'lid', s * .036, -.00035, .0249);   // the side skirts
   box(cover, .0728, .0043, .0008, japan, 'lid', 0, .00215, .0006);

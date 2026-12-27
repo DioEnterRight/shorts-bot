@@ -18,7 +18,7 @@ export const face = word => sheet(572, 310, (c, w, h) => {
   c.textAlign = 'center'; c.textBaseline = 'middle';
   c.fillStyle = '#f7ecd0'; c.font = '700 46px Georgia, serif'; c.fillText(word, w / 2, h * .515, w - 190);
   c.fillStyle = '#2e2016'; c.font = '700 30px Georgia, serif'; c.fillText('RAILROAD TICKET', w / 2, h * .19, w - 200);
-  c.font = '400 24px Georgia, serif'; c.fillText('Good for one passage', w / 2, h * .73, w - 180); c.fillText('Not transferable', w / 2, h * .86, w - 200);
+  c.font = '400 24px Georgia, serif'; c.fillText('Good for one passage', w * .34, h * .73, w * .52); c.fillText('Not transferable', w * .34, h * .85, w * .52);      // (the lower right is left clear for the stamp)
   c.font = '700 28px Georgia, serif'; for (const x of [70, w - 70]) { c.save(); c.translate(x, h * .22); c.fillText('0417', 0, 0, 90); c.restore(); }
 });
 
@@ -32,7 +32,7 @@ export function build(ctx, { scale = K, word = 'ONE PASSAGE', mark = 0, parent =
     inner.add(mesh(new THREE.BoxGeometry(x1 - x0, T, W), [edge, edge, top, back, edge, edge], name, (x0 + x1) / 2, 0, 0)); };
   piece('handle', -HOLD, HOLD); piece('ticket body', HOLD, L - HOLD);      // (no mesh is named 'card' or 'tray': tools/stagecheck.mjs takes those words for soft, see-through things)
   const ink = new THREE.MeshStandardMaterial({ map: sheet(256, 180, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(92,48,138,.88)'; c.lineWidth = 12; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - 14, h / 2 - 14, 0, 0, 7); c.stroke(); c.fillStyle = 'rgba(92,48,138,.85)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 38px Georgia, serif'; c.fillText('TICKET', w / 2, h * .38); c.fillText('OFFICE', w / 2, h * .64); c.globalCompositeOperation = 'destination-out'; specks(c, w, h, 700, 'rgba(0,0,0,.6)', 4, 31); }), transparent: true, depthWrite: false, roughness: .9, opacity: 0 });
-  const mk = mesh(new THREE.PlaneGeometry(.0243, .0171).rotateX(-Math.PI / 2), ink, 'ticket mark', .0143, T / 2 + .00002, 0); mk.castShadow = false; inner.add(mk);
+  const mk = mesh(new THREE.PlaneGeometry(.019, .0134).rotateX(-Math.PI / 2), ink, 'ticket mark', -HOLD + .79 * L, T / 2 + .00002, .24 * W); mk.castShadow = false; inner.add(mk);
   const set = ({ mark } = {}) => { if (mark != null) ink.opacity = mark > .5 ? 1 : 0; return api; };
   group.userData.set = set;
   const api = { group, set, opens: [], sections: [], plain: 'a card ticket: one thing, no rooms, nothing on it opens', fixed: { handle: 'the held end of the card, one piece with the rest of it' }, drawn: { 'ticket mark': 'violet stamp ink on the card' },
@@ -44,7 +44,7 @@ export function build(ctx, { scale = K, word = 'ONE PASSAGE', mark = 0, parent =
 export const ticket = ctx => { const O = build(ctx, { word: 'ROUND TRIP' }); O.group.children[0].position.set(-(L / 2 - HOLD) * K, T / 2 * K, 0); return O.group; };
 
 export async function demo(ctx) {
-  const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene }), c = L / 2 - HOLD;
-  return stage(ctx, O, { kind: 'counter', views: [{ pos: [c * 1.4, .12, .10], look: [c * 1.4, 0, 0], fov: 30, set: { mark: 0 } }, { pos: [c * 1.4 - .05, .07, .14], look: [c * 1.4, 0, 0], fov: 30, set: { mark: 1 } },
-    { pos: [c * 1.4, .20, .012], look: [c * 1.4, 0, 0], fov: 28, set: { mark: 1 } }, { pos: [c * 1.4 + .14, .035, .08], look: [c * 1.4, 0, 0], fov: 30, set: { mark: 0 } }] });
+  const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene }), m = (L / 2 - HOLD) * K;
+  return stage(ctx, O, { kind: 'counter', views: [{ pos: [m, .27, .22], look: [m, 0, 0], fov: 30, set: { mark: 0 } }, { pos: [m - .11, .16, .31], look: [m, 0, 0], fov: 30, set: { mark: 1 } },
+    { pos: [m, .38, .025], look: [m, 0, 0], fov: 28, set: { mark: 1 } }, { pos: [m + .30, .10, .18], look: [m, 0, 0], fov: 30, set: { mark: 0 } }] });
 }

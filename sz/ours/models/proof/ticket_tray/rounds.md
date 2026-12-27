@@ -11,3 +11,8 @@ Sources opened (27 December 2026):
 
 Assumed: No source shows an open tray on a counter: the tray, its wood, corners and sizes are [A].
 
+
+## r1
+- sheet: r1/sheet.jpg (GitHub run 52140223244)
+- defects: the stack is one smooth block with ruled sides, not sixty cards; the tray cut off in two views.
+- repairs: stack built of handfuls of four cards, each a hair out of line; edge lines per card; camera further back.

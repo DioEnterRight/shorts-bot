@@ -12,3 +12,8 @@ Sources opened (27 December 2026):
 
 Assumed: No source gives a size or the exact turned profile of an 1896 stamp: all sizes, the profile, the ferrule, the screws and the words on the die are [A].
 
+
+## r1
+- sheet: r1/sheet.jpg (GitHub run 52140223244)
+- defects: the handle's head drawn as flat facets (lathe on 17 bare points); the type seen from under is twelve plain blocks, not letters; the printed words under them hidden and pink.
+- repairs: profile run through a spline, 64 sides; raised letters TICKET / OFFICE from 5 x 7 dots, mirror writing from below; plain inked rubber under them; the look pose turns the face the right way up.

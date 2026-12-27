@@ -20,13 +20,15 @@ export function build(ctx, { scale = 1, n = 60, parent = null } = {}) {
   tray(wall * .8, .004, td - 2 * wall, (tw - wall * .8) / 2, .006, 0, .001);      // the low end: a thumb slides the top card off over it
   // brass corner caps with their pins
   for (const x of [-1, 1]) for (const z of [-1, 1]) { inner.add(mesh(G.rbox(.008, .0008, .0042, .0003), brass, 'box corner', x * (tw / 2 - .0042), .0184, z * (td - wall) / 2)); inner.add(mesh(G.lathe([[0, 0], [.0008, 0], [.0006, .0004], [0, .0005]], 10), brass, 'box corner', x * (tw / 2 - .0042), .01875, z * (td - wall) / 2)); }
-  // the cards: one block as high as the count, its sides the card edges as fine lines; a few cards a hair out of line on top
-  const side = paint(128, 512, (c, w, h) => { c.fillStyle = '#e4cf98'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(110,82,34,${.34 + .18 * ((y * 7) % 5) / 5})`; c.fillRect(0, y, w, 2); c.fillStyle = 'rgba(255,246,214,.35)'; c.fillRect(0, y + 3, w, 1); } });
+  // the cards: handfuls of four, each a hair out of line with the one under it, their sides the card edges as fine lines; two loose cards on top
+  const sides = paint(128, 128, (c, w, h) => { c.fillStyle = '#e4cf98'; c.fillRect(0, 0, w, h); for (let y = 0, i = 0; y < h; y += 32, i++) { c.fillStyle = `rgba(110,82,34,${.4 + .1 * (i % 3)})`; c.fillRect(0, y, w, 6); c.fillStyle = 'rgba(255,246,214,.4)'; c.fillRect(0, y + 10, w, 4); } });
+  const by = [1, 2, 3, 4].map(c => { const m = sides.clone(), t = sides.map.clone(); t.repeat.set(1, c / 4); t.needsUpdate = true; m.map = t; return m; });      // the edge lines of a handful of c cards
   const top = new THREE.MeshStandardMaterial({ map: face('ONE PASSAGE'), roughness: .76, envMapIntensity: .55 }), edge = M.matte('#d9c28a', .85);
-  const block = mesh(new THREE.BoxGeometry(L, 1, W), [side, side, top, side, side, side], 'ticket stack'); inner.add(block);
+  const faces = c => [by[c - 1], by[c - 1], edge, by[c - 1], by[c - 1], by[c - 1]];
+  const block = Array.from({ length: 15 }, (_, i) => { const m = mesh(new THREE.BoxGeometry(L, 1, W), faces(4), 'ticket stack', .00045 * Math.sin(i * 7.7), 0, .0004 * Math.sin(i * 4.3 + 1)); m.rotation.y = .012 * Math.sin(i * 5.9); inner.add(m); return m; });
   const loose = [[.0006, -.00025, .022], [-.0004, .0002, -.035]].map(([x, z, a], i) => { const m = mesh(new THREE.BoxGeometry(L, T, W), [edge, edge, top, edge, edge, edge], 'ticket ' + (i + 1), x, 0, z); m.rotation.y = a; inner.add(m); return m; });
   const set = ({ n } = {}) => { if (n == null) return api; const k = Math.max(1, Math.min(60, Math.round(n))), solid = Math.max(0, k - 2);
-    block.visible = solid > 0; if (solid) { block.scale.y = solid * T; block.position.y = .005 + solid * T / 2; }
+    block.forEach((m, i) => { const c = Math.min(4, solid - 4 * i); m.visible = c > 0; if (c > 0) { m.material = faces(c); m.scale.y = c * T; m.position.y = .005 + (4 * i + c / 2) * T; } });
     loose.forEach((m, i) => { m.visible = k > i; m.position.y = .005 + (solid + i + .5) * T; }); return api; };
   group.userData.set = set;
   const api = { group, set, opens: [], sections: [], plain: 'an open tray of cards: one thing, no rooms, nothing on it opens', fixed: {}, drawn: {}, grips: [], dims: { w: tw * scale, d: td * scale, h: (.005 + 60 * T) * scale } };
@@ -38,6 +40,6 @@ export const ticketStack = (ctx, n = 60) => build(ctx, { scale: K, n }).group;
 
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene });
-  return stage(ctx, O, { kind: 'counter', views: [{ pos: [.14, .11, .17], look: [0, .026, 0], fov: 30, set: { n: 60 } }, { pos: [.19, .075, .02], look: [0, .026, 0], fov: 30, set: { n: 60 } },
-    { pos: [-.04, .15, .15], look: [0, .02, 0], fov: 30, set: { n: 26 } }, { pos: [.11, .09, .13], look: [0, .012, 0], fov: 30, set: { n: 5 } }] });
+  return stage(ctx, O, { kind: 'counter', views: [{ pos: [.19, .14, .23], look: [0, .026, 0], fov: 30, set: { n: 60 } }, { pos: [.26, .09, .027], look: [0, .026, 0], fov: 30, set: { n: 60 } },
+    { pos: [-.055, .20, .205], look: [0, .02, 0], fov: 30, set: { n: 26 } }, { pos: [.15, .115, .175], look: [0, .012, 0], fov: 30, set: { n: 5 } }] });
 }
