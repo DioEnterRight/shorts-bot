@@ -1,2 +1,2 @@
-round hostel_drone 2 0,1,2,3,4,5
+round hostel_drone 3 0,1,2,3,4,5
 hostel_drone_c props/hostel_drone 0 .5 check

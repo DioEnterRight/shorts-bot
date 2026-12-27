@@ -23,7 +23,7 @@ export async function build(ctx, { parent = null, scale = 1, dial = 'home', time
   const [bow, thumb] = W.handles(v), grips = [bow, { name: 'case sides', part: 'outer case', kind: 'pull', at: v(-DIM.R - .012, 0, DIM.T * .5 + .016) }, thumb, { name: 'winding square', part: 'winding square', kind: 'knob', at: v(-W.rm * .52, W.rm * .06, DIM.T * .3) }];
   const walk = { for: .9, legs: [
     { name: 'round the watch', keys: [[0, .03, .09, .10, 0, .012, 0, 32], [2.5, -.02, .085, .07, 0, .014, 0, 30], [4.5, -.06, .075, .055, 0, .016, 0, 32], [6.5, -.045, .10, .055, 0, .018, -.004, 34]] },
-    { name: 'into the works', keys: [[6.5, -.045, .10, .055, 0, .018, -.004, 34], [8.5, 0, .105, .070, 0, .026, -.012, 34], [11, .03, .095, .085, 0, .028, -.014, 34], [13, .055, .085, .09, 0, .02, -.01, 34]] },
+    { name: 'into the works', keys: [[6.5, -.045, .10, .055, 0, .018, -.004, 34], [8.5, .078, .070, .028, 0, .024, -.013, 34], [11, .02, .100, .080, 0, .028, -.014, 34], [13, .055, .085, .09, 0, .02, -.01, 34]] },
   ], at: { 'minute hand': 1.0, bow: 2.4, bezel: 4.0, movement: 7.4, balance: 8.8, 'winding square': 9.8, regulator: 10.8, 'inner watch': 12 } };
   walk.legs = walk.legs.map(l => ({ ...l, keys: l.keys.map(q => [q[0], ...q.slice(1, 7).map(x => x * scale), q[7]]) }));
   const api = { group, set, opens, grips, walk, sections: [], plain: 'one small thing: no rooms', fixed: W.fixed, drawn: W.drawn,
@@ -34,5 +34,5 @@ export async function build(ctx, { parent = null, scale = 1, dial = 'home', time
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = { bezel: 0, movement: 0, 'inner watch': 0, bow: 0 };
   return stage(ctx, K, { kind: 'counter', views: [{ pos: [.025, .115, .105], look: [0, .010, -.004], fov: 32, set: { dial: 'home', time: 10.15, open: shut } }, { pos: [-.02, .10, .07], look: [0, .014, -.003], fov: 32, set: { dial: 'local', time: 3.4, open: shut } },
-    { pos: [-.075, .085, .085], look: [0, .020, -.006], fov: 34, set: { dial: 'home', time: 10.15, open: { ...shut, bezel: 1, bow: 1 } } }, { pos: [.012, .11, .085], look: [0, .022, -.016], fov: 34, set: { open: { ...shut, movement: 1 } } }] });
+    { pos: [-.075, .085, .085], look: [0, .020, -.006], fov: 34, set: { dial: 'home', time: 10.15, open: { ...shut, bezel: 1, bow: 1 } } }, { pos: [.082, .082, .040], look: [0, .021, -.012], fov: 34, set: { open: { ...shut, movement: 1 } } }] });
 }
