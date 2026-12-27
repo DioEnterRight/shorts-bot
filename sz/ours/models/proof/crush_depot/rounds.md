@@ -70,3 +70,9 @@ First rough film (module cad603afce1e1a83; opencheck, walkcheck and stagecheck p
 - seen repaired: the stove is dull iron without blue faces; doors, casings and battens in one brown without holes or lines.
 - changed: the wainscot goes under the casing; the post moved clear of the sill; every door board its own piece of the picture; grain along the edges of level pieces; the pan in rust brown.
 - measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r4/spec.json`).
+
+## r5
+- defects: a yellow line one pixel wide beside the waiting-room door: the casings stood 1 cm off the wall and the boards showed behind them.
+- seen repaired: wainscot closed to the casing; rack post clear of the sill; door boards each with their own grain; level grain on counter and shelves; the pan is brown.
+- changed: casings of doors, windows and ticket window lie on the wall.
+- measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r5/spec.json`).
