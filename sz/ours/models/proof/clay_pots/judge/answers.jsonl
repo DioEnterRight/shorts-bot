@@ -1,2 +1,5 @@
 {"key": "0d4a80b790143d726f1b", "verdict": "pass", "fixes": []}
 {"key": "03608bed25764ebb3d20", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Glare blob (SZ43)", "where": "door/mid strip, 9.0 to 9.4 s", "fix": "Turn the camera off the sun line for that span and re-render. Everything else passes."}, {"kind": "judge:blocking", "what": "MISTAKES SZ43: a white glare blob on the floor (9.0 s, left floor, plus a bright halo at the stack base and right edge at 9.4 s) from the camera sitting on the line to the sun. It reads as a render fault.", "where": "9.0-9.4 s", "fix": "Move the demo camera off the sun line for 8.8 to 9.6 s (shift the azimuth or elevation), or lower the floor gloss. Re-render that span."}]}
+{"key": "0b3e47ecaa86d3e7ef11", "verdict": "pass", "fixes": []}
+{"key": "68647654712acd7cd4de", "verdict": "pass", "fixes": []}
+{"key": "afc44fa6c16528ba4f27", "verdict": "pass", "fixes": []}

@@ -2,35 +2,72 @@
  "id": "auction_clock",
  "stage": "rough",
  "module_sha": "f6501d1670b26d14",
- "film_sha": "be788d0f49e4462f",
- "verdict": "fix",
- "judge": "machine",
- "fixes": [
-  {
-   "kind": "door:evidence",
-   "what": "the evidence is for None/None, now f6501d1670b26d14/be788d0f49e4462f",
-   "where": "proof/auction_clock/door/rough",
-   "fix": "model_lib.py door auction_clock rough"
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f6501d1670b26d14+dae005fc34d8ea57+rough",
+  "sight": "7692",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes for the rear hatch. The walnut hatch with its knob is shut at about 9 s. By about 12 s it is swung open on its right-hand hinge, with two hinge leaves visible. It turns about the hinge and does not slide, shrink or vanish. The front bezel's hinge knob sits at the 75 rim and the glass ring appears to swing out from it at about 3.8 s. The bezel pair in motion_pairs.jpg reads almost the same at rest and at the end of travel, so that sheet does not prove the swing. I count this as a note.",
+   "2": "Real inside, seen at about 12-14 s. There is a dark metal frame of posts and bars on a rough green-grey back wall. A brass brake disc with five holes sits on it, with a red-tipped brake lever beside it. Next to the disc is a large spoked gear wheel with a toothed rim and a coiled spring. At the right edge is a ringed motor. Two copper coils stand on a bracket. Three cream lot drums with numerals sit on a rail. A cream cable and a black cable run through, with a green wire at the right. The parts are at different depths and have their own shapes. It is not an empty shell.",
+   "3": "No hole, tear, missing face or clipping found. The open hatch shows the inside, as on a real clock with a back door. The dial is intact. The drum rim and posts are solid. The open bezel at about 3.8 s does not clip the stand's crossbar or the crate behind it. The hand's counterweight covers 'PARTIJ' on the lot label at 100, which is normal.",
+   "4": "Yes. The works are lit, sharp and unobstructed at 11.96 s and 13.71 s. The dial, hand and numerals are crisp at 0.29 s, 2.04 s and 3.79 s. The hatch sits at a steep angle at about 9 s, and the opened inside reads clearly.",
+   "5": "All the pairs are right for the type. The hand rotates about its central pivot, from 100 to about 90 at 30 degrees. The lot wheel turns from 7 to 8 about its own axis. The brake lever pivots at its red tip towards the disc. The bell hammer swings on its arm towards the bell. The buyer button travels a few mm and the red cap visibly sinks. The hatch opens about its hinge.",
+   "6": "No hole, see-through wall, flat stand-in or floating part found. The red button on its black stem is carried by a bracket on the right post. The bell sits on a stem above the drum. The hand hub is a solid disc. The gaps in the brake disc and the gear spokes are real open parts of the design, with the back wall showing through them and clean edges.",
+   "7": "side_by_side.jpg was not in the files, so I could not compare it. By the look_pack standard, ours has bevelled wood, brass rim, glass-like dial print, readable numerals and a detailed inside, which is well made. The brake lever's brushed-metal texture is streaky and aliased up close. That is a note."
   },
-  {
-   "kind": "door:opencheck",
-   "what": "opencheck did not pass",
-   "where": "proof/auction_clock/door/rough",
-   "fix": "fix the named rows, then run the stage again"
-  },
-  {
-   "kind": "door:stagecheck",
-   "what": "stagecheck did not pass",
-   "where": "proof/auction_clock/door/rough",
-   "fix": "fix the named rows, then run the stage again"
-  },
-  {
-   "kind": "door:walkcheck",
-   "what": "walkcheck did not pass",
-   "where": "proof/auction_clock/door/rough",
-   "fix": "fix the named rows, then run the stage again"
-  }
- ],
- "answer": null,
- "files": []
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "11.96-13.71 s",
+    "what": "The brake lever's grey texture is streaky and aliased up close. It reads as a rendering artifact, not metal.",
+    "fix": "Optional: use a smoother metal material or a lower texture frequency."
+   },
+   {
+    "severity": "note",
+    "time": "0.29 s",
+    "what": "A dark smudge on the dial's left rim near 70-75 sits beside the bezel hinge knob. It could read as a stain.",
+    "fix": "Optional: make it clearly a hinge, or clean it up."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs front bezel",
+    "what": "The at-rest and at-end cells look almost the same. The sheet does not show the bezel opening, although the side view at about 3.8 s suggests it opens.",
+    "fix": "Optional: reframe that pair from a side angle so the swing reads."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
 }

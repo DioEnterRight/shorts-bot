@@ -47,13 +47,14 @@ DL = S.node("telephone dial", on(0, 0, .0100), parent=CV)
 HOLES = [(45 + i * 28.33) * RAD for i in range(10)]
 with S.part(longest=.010):
     out = [(.0362 * math.cos(2 * math.pi * i / 90), .0362 * math.sin(2 * math.pi * i / 90)) for i in range(90)]
-    holes = [[(.0268 * math.cos(a) + .0064 * math.cos(2 * math.pi * i / 24), .0268 * math.sin(a) + .0064 * math.sin(2 * math.pi * i / 24)) for i in range(24)] for a in HOLES]
+    holes = [[(.0268 * math.cos(a) + .0064 * math.cos(2 * math.pi * i / 24), .0268 * math.sin(a) + .0064 * math.sin(2 * math.pi * i / 24)) for i in range(24)] for a in HOLES] + [[(.0112 * math.cos(2 * math.pi * i / 40), .0112 * math.sin(2 * math.pi * i / 40)) for i in range(40)]]      # the last one: round the fixed post of the card
     S.plate(out, holes, .0014, on(0, 0, .0090), DL, "chrome", .0005, rot=FLAT, seg=2)
 for a in HOLES:      # every hole has a rolled lip
     c = on(.0268 * math.cos(a), .0268 * math.sin(a), .0104)
     S.lathe([(.0062, -.0003), (.0074, -.0002), (.0072, .0006), (.0064, .0007), (.0062, -.0003)], c, DL, "chrome", "Z", 22, rot=FLAT)
-S.lathe([(.0170, .0004), (.0168, .0012), (.0155, .0017), (.0146, .0012), (.0146, .0002), (.0170, .0004)], on(0, 0, .0100), DL, "chrome", "Z", 48, rot=FLAT)      # the frame of the number card
-S.lathe([(0, .0002), (.0148, .0002), (.0148, .0007), (0, .0007)], on(0, 0, .0100), DL, "enamel", "Z", 48, rot=FLAT)
+S.lathe([(.0170, .0004), (.0168, .0012), (.0155, .0017), (.0146, .0012), (.0146, .0002), (.0170, .0004)], on(0, 0, .0108), CV, "chrome", "Z", 64, rot=FLAT)      # the frame of the number card: it stands still, the finger wheel turns round it
+S.lathe([(0, .0002), (.0148, .0002), (.0148, .0007), (0, .0007)], on(0, 0, .0108), CV, "enamel", "Z", 48, rot=FLAT)
+S.lathe([(0, .0066), (.0100, .0066), (.0100, .0111), (0, .0111)], on(0, 0, 0), CV, "chrome", "Z", 40, rot=FLAT)      # the post it sits on
 A = -28 * RAD      # the finger stop: a bent steel hook that reaches in over the wheel
 P.sweep([on(.0430 * math.cos(A), .0430 * math.sin(A), .0060), on(.0425 * math.cos(A), .0425 * math.sin(A), .0125), on(.0395 * math.cos(A), .0395 * math.sin(A), .0150), on(.0300 * math.cos(A), .0300 * math.sin(A), .0148), on(.0225 * math.cos(A), .0225 * math.sin(A), .0128)], [.0021, .0021, .0021, .0019, .0014], CV, "chrome", 12)
 
@@ -99,7 +100,9 @@ for x in (-.058, .058):
 for i, x in enumerate((-.0270, .0270)):      # two gongs of slightly different size, each on its post
     k = 1 + .06 * i
     with S.part(name=f"brass gong {i + 1}", longest=.012):
-        P.shell([[(x + q * k * math.cos(2 * math.pi * j / 44), .0200 + y, -.0480 + q * k * math.sin(2 * math.pi * j / 44)) for j in range(44)] for q, y in ((.0010, .0136), (.0126, .0126), (.0196, .0094), (.0228, .0044), (.0236, 0), (.0246, 0), (.0239, .0050), (.0206, .0106), (.0130, .0141), (.0010, .0151))], "", "brass")
+        dome = [(math.sin(a), math.cos(a)) for a in (math.pi / 2 * n / 16 for n in range(1, 17))]      # a true curve, close steps: a profile of five straight pieces looked cut in flats
+        line = [(.0236 * s, .0136 * c ** .8 if c > 1e-6 else 0) for s, c in dome] + [(.0246 * s, .0151 * c ** .8 if c > 1e-6 else 0) for s, c in reversed(dome)]
+        P.shell([[(x + q * k * math.cos(2 * math.pi * j / 80), .0200 + y, -.0480 + q * k * math.sin(2 * math.pi * j / 80)) for j in range(80)] for q, y in line], "", "brass")
     S.lathe([(0, 0), (.0050, 0), (.0040, .0040), (.0026, .0050), (.0026, .0300), (.0052, .0306), (.0050, .0330), (0, .0334)], (x, .0066, -.0480), "", "steel", "Y", 20)
 P.sweep([(0, .0190, -.0150), (0, .0210, -.0300), (0, .0240, -.0440)], .0011, "", "steel", 8)      # the clapper on its spring
 S.lathe([(0, -.0040), (.0030, -.0028), (.0040, 0), (.0030, .0028), (0, .0040)], (0, .0243, -.0462), "", "brass", "Y", 18)
@@ -114,5 +117,5 @@ for i, m in enumerate(("wire_red", "wire_green", "wire_white", "wire_blue")):
     S.tube([(x, .0170, .0440), (x - .004, .0210, .0500 - i * .002), (x - .030, .0200, .0520 - i * .003), (-.0100 - i * .006, .0140, .0400), (-.0120 - i * .004, .0170, .0180)], .0010, "", m, 8, res=6)
 S.lathe([(0, 0), (.0085, 0), (.0085, .0380), (.0070, .0390), (0, .0390)], (-.0520, .0170, .0380), "", "tin", "Z", 26)      # the condenser can
 # the line cord out of the back
-S.tube([(.030, .0032, -.0780), (.030, .0032, -.0980), (.046, .0032, -.1180), (.100, .0034, -.1300), (.150, .0034, -.1220), (.200, .0034, -.1350)], .0030, "", "cord", 12, res=10)
+S.tube([(.030, .0028, -.0780), (.030, .0028, -.0980), (.046, .0028, -.1180), (.100, .0028, -.1300), (.150, .0028, -.1220), (.200, .0028, -.1350)], .0026, "", "cord", 12, res=10)
 S.write(OUT / "old_telephone_mesh.js", longest=.02, reach=.03)

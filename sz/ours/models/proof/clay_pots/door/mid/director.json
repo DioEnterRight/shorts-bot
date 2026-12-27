@@ -2,71 +2,46 @@
  "id": "clay_pots",
  "stage": "mid",
  "module_sha": "d6bdbed8e0086aa3",
- "film_sha": "2599cd160bb75448",
- "verdict": "fix",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Glare blob (SZ43)",
-   "where": "door/mid strip, 9.0 to 9.4 s",
-   "fix": "Turn the camera off the sun line for that span and re-render. Everything else passes."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "MISTAKES SZ43: a white glare blob on the floor (9.0 s, left floor, plus a bright halo at the stack base and right edge at 9.4 s) from the camera sitting on the line to the sun. It reads as a render fault.",
-   "where": "9.0-9.4 s",
-   "fix": "Move the demo camera off the sun line for 8.8 to 9.6 s (shift the azimuth or elevation), or lower the floor gloss. Re-render that span."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "d6bdbed8e0086aa3+2599cd160bb75448+mid",
-  "sight": "6515",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "d6bdbed8e0086aa3+5363e5cede8af401+mid",
+  "sight": "2857",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "The saucer lid has no hinge on the real type, and it correctly slides. At 0.3 s it sits on pot 2. At about 4.2 s it is slid across both lips, level and overhanging, with its knob upright. By about 4.8 to 5.5 s it has moved onto the next pot. It does not shrink or vanish. It stays one solid disc.",
-   "2": "The inside reads. The open pots show a rolled rim, a thick lip, an inner wall and a dark flat water surface, seen at 4.2 s, 6.1 s and 9.4 s. The lid has an underside rim and a knob. The rope base rings sit under the pots. The nested stack has pot-on-pot lips visible at 0.3 s and 12.6 s. Nothing is an empty shell or a flat picture.",
-   "3": "I found no hole, torn face or clipping on the pots, lid or stack. The only see-through areas are the open pot mouths, which is correct for the real type. One fault: a white glare blob on the floor and pot base at 9.0 to 9.4 s (see findings).",
-   "4": "Mostly yes. The mouths and lid are lit and in focus at 4.2 s and 6.1 s. At about 9.0 to 9.4 s the glare hot spots (blown white patches at the base of the stack, and a large one on the floor at 9.0 s) hurt the read. At 7 to 8 s the camera is very low and wide, so the mouths are small, but they are still readable.",
-   "5": "The only motion is the lid pushed across the lips (assumed, A). The pair sheet shows the lid on the left pot at rest and on the right pot at the end of travel, with the left pot now open. That is a slide, not a hinge, which is correct for a clay saucer lid. It does not pass through the rim and it stays level. Nothing is wrong.",
-   "6": "Nothing is missing. I saw no hole, back face, flat stand-in or floating part. In the stack the upper pots sit on the lower pots' lips. At 4.2 s the lid overlaps the rim of the neighbouring pot without penetrating it, and I judge it supported by the lips. The only blocking fault is the glare blob (SZ43).",
-   "7": "side_by_side.jpg was not among the files provided, so I cannot compare it. On its own, the model looks well made. It has a spun-clay ring texture, speckles, a rolled lip, a knobbed lid and a rope base ring."
+   "1": "Yes. In the strip the saucer lid slides sideways from the first pot's mouth across both lips onto the next pot (about 2-6 s). At 4.20 s it lies tilted across the two rims and does not shrink or vanish. The packet lists it as a sliding lid, 0-0.235 m, so sliding is correct and no hinge is expected. The lid is solid with an intact knob.",
+   "2": "Yes. Looking in, I see a rim lip, a dark inner wall and a bluish water surface at different depths (t00.32, t04.20, t15.18). It is not an empty shell. I could not see anything else inside.",
+   "3": "No hole, torn face or clipping found. Lid, rims, rope ring bases and nested stack are all solid. At 15.18 s the stacked pots sit on the rim of the one below. I saw no see-through gaps.",
+   "4": "Mostly. The mouths and water are lit and in focus at 0.32, 4.20 and 15.18 s. In the backlit frames (about 8-14 s) the pots turn dark purple-brown and the mouth interiors are dark with little detail, but the rims and openings are still readable. Taste, not a fault.",
+   "5": "The motion pair for the saucer lid shows it at rest on the left pot (right pot open), then at the end of its travel on the right pot (left pot open). That is right for a loose saucer lid on clay pots. Nothing is wrong.",
+   "6": "No holes, flat stand-ins, floating parts or pass-through. The lid rests on the lips. The pot stack nests on the rims without clipping. The grass and flowers are the stage set, not the model.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare. Looking at ours alone: it has a turned-ring texture, speckles, a flared rim, a lid with a knob and a rope ring base. I see nothing clearly worse."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "9.0-9.4 s",
-    "what": "MISTAKES SZ43: a white glare blob on the floor (9.0 s, left floor, plus a bright halo at the stack base and right edge at 9.4 s) from the camera sitting on the line to the sun. It reads as a render fault.",
-    "fix": "Move the demo camera off the sun line for 8.8 to 9.6 s (shift the azimuth or elevation), or lower the floor gloss. Re-render that span."
+    "severity": "note",
+    "time": "8-14 s",
+    "what": "Backlit frames render the pots very dark and purplish, so the mouth and water interior lose detail.",
+    "fix": "Optional: raise fill light on the demo stage so the opening stays readable all round."
    },
    {
     "severity": "note",
-    "time": "0-15 s",
-    "what": "Facts say a set of five. I count three stacked and two singles (one lidded, one open). The count fits. The ring base is shown on the singles and the bottom pot.",
-    "fix": "None."
+    "time": "all",
+    "what": "The model is realistic 3D with textured clay, while the look_pack style frame I opened (film_01) is flat cartoon with outlines. This is the model-library demo and is judged on shape, so I treat it as taste. I did not open film_02.",
+    "fix": "None needed for the model step."
    },
    {
     "severity": "note",
-    "time": "3-6 s",
-    "what": "The lid motion is assumed (A). The slide reads right.",
+    "time": "0.32 s",
+    "what": "The water colour and the rope base are assumed ([A]) and not sourced.",
     "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Glare blob (SZ43)",
-    "where": "door/mid strip, 9.0 to 9.4 s",
-    "fix": "Turn the camera off the sun line for that span and re-render. Everything else passes."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "MISTAKES SZ43: a white glare blob on the floor (9.0 s, left floor, plus a bright halo at the stack base and right edge at 9.4 s) from the camera sitting on the line to the sun. It reads as a render fault.",
-    "where": "9.0-9.4 s",
-    "fix": "Move the demo camera off the sun line for 8.8 to 9.6 s (shift the azimuth or elevation), or lower the floor gloss. Re-render that span."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

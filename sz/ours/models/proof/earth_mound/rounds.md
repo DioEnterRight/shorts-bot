@@ -7,12 +7,16 @@ The spoil heap of one hand-dug grave: loose loam thrown up beside the hole, lyin
 - Wikipedia, "Angle of repose": https://en.wikipedia.org/wiki/Angle_of_repose (opened): soil 30 to 45 degrees; a cone's angle is the inverse tangent of height over half its width.
 - Search results only, not opened pages: a grave space up to 2.44 x 0.91 m (a parish council's rule), loam swells 25 to 30 % when dug.
 
+- Photograph, opened and seen 2026-12-27: https://en.wikipedia.org/wiki/File:012_Freshly_dug_grave_in_a_cemetery_in_Poland.jpg (CC BY 3.0, not copied into the repo). Seen: the soil lies beside a boarded grave as a low, ragged spread of clods
+  and stones that thins out into the ground, grass beyond. Differs: theirs is pale stony fill, lower and wider; ours is dark loam heaped high [A].
+- Wikipedia, "Grave": https://en.wikipedia.org/wiki/Grave (opened): the dug soil is piled near the grave for backfilling; graves about 1.2 to 1.8 m deep.
+
 ## Target (set before the build)
 - 35 degrees. [A] one grave 2.44 x 0.91 x 1.35 m, swelling a quarter: 3.7 cubic metres. A long heap 2.70 wide: 0.95 high, 4.20 long.
 - target_m = [4.200, 0.950, 2.700]
 
 ## [A] assumed
-The grave's depth, the heap's outline, the clods, stones, turves and grass. No photograph of a spoil heap was read.
+The grave's depth, the heap's outline, the clods, stones, turves and grass. The slope was raised to 38 degrees in r4 (still within 30 to 45) to keep the set height with a narrower foot.
 
 ## Keywords this model needs, and where
 - procedural modeling, displacement: sz/ours/blender/earth_mound.py (a height field with noise).

@@ -2,7 +2,7 @@
  "id": "bombay_taxi",
  "stage": "mid",
  "module_sha": "760792667aa0c386",
- "film_sha": "a117e9fc7a03bb09",
+ "film_sha": "6fbb77a445df3bab",
  "opencheck": true,
  "walkcheck": true,
  "files": [

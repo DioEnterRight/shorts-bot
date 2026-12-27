@@ -1,0 +1,67 @@
+{
+ "id": "watch_home",
+ "stage": "rough",
+ "module_sha": "9b6ee5c5fb5e4049",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9b6ee5c5fb5e4049+04acf6838a38b083+rough",
+  "sight": "3352",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 2.44-4.60 s the bezel (glass in its ring) swings open about its hinge at nine and the glass stays on the ring. At 4.60 s the movement (the works plate) has swung up about its hinge at twelve. At 7.85 s it stands open over the inner case. At 10.56 s the inner watch lifts out of the outer case as one piece. Nothing slides, shrinks or vanishes. It is an opened-by-itself demo, so no hand is expected.",
+   "2": "Yes, there is a real inside. At 7.85 s the engraved gilt movement shows a cock with a scalloped edge, a balance wheel with spokes, red jewels, blue screws, a small silver regulator dial with a key square, a fusee square, and a leaf and scroll border. At 4.60 s the dial plate, the movement plate and the brass pillars between them sit at different depths. The inner and outer cases are hollow, with a visible inner wall and floor.",
+   "3": "No hole or tear. The gaps you can see are real open parts: the bow ring (background through it), the open case rims, and the clear glass swung open at 4.60 s. All have clean edges and match a pair-cased verge watch. I saw no part passing through another. At 4.60 s the open glass sits cleanly over the dial. The pillars between the two plates at 7.85 s look correct.",
+   "4": "Yes. The opening and inside are lit warm and in focus on the 7.85 s and 10.56 s frames. At 4.60 s the movement plate shows only its edge, which is a camera angle and not a fault. The key frames are not hidden.",
+   "5": "Bow, minute hand, bezel, movement, inner watch, regulator and winding square all move plausibly for the real type. The bow swivels about the pendant. The bezel swings on a hinge. The minute hand turns on its square. The regulator dial and the key square turn. The balance pair is the one weak cell: rest and end look near-identical, so the swing is not readable there. That is a note, not a type error.",
+   "6": "No hole, see-through wall, flat stand-in, floating part or clipping. The inner case lifted above the outer case at 10.56 s is the intended lift-out motion. The bow ring is open by design. The glass is thin but present.",
+   "7": "side_by_side.jpg was not among the images provided, so I could not compare against the PACK model. I can say that ours reads as well made on its own: bevelled case rims, engine-turned and engraved works, an enamel dial with Roman numerals and a minute track, and a convincing glass. Nothing is clearly worse that I can point at."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "9.25 s (motion_pairs, balance)",
+    "what": "The balance wheel looks the same at rest and at the end of its travel, so its swing is not readable in the pair.",
+    "fix": "Optional: show the balance at a clearer angle, or a rest-to-end difference of about 90 degrees, so the motion reads."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "I opened 7 of the 26 half-size stills (0.27, 2.44, 4.60, 7.85, 10.56, 12.73 s and the motion pairs) plus one look frame. The rest were not opened, and side_by_side.jpg was not provided.",
+    "fix": "None needed from the builder."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

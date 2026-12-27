@@ -52,7 +52,7 @@ def log(x0, x1, y, z, r, name, node="", seed=1, taper=.10, bumps=1.0):
         for j in range(n):
             k = (j + 1) % n
             f = bm.faces.new([a[j], b[j], b[k], a[k]])
-            u0, u1 = j / n * 4, (j + 1) / n * 4
+            u0, u1 = j / n, (j + 1) / n      # once round: the furrows as broad as they are long
             v0, v1 = (x0 + (x1 - x0) * i / m) / .8 + seed * .31, (x0 + (x1 - x0) * (i + 1) / m) / .8 + seed * .31
             for lp, uv in zip(f.loops, [(u0, v0), (u0, v1), (u1, v1), (u1, v0)]):
                 lp[lay].uv = uv
@@ -112,7 +112,7 @@ for k, x in enumerate((-.92, .04, .94)):
     for i, (a, b) in enumerate(zip(rings, rings[1:])):
         for j in range(seg):
             f = bm.faces.new([a[j], a[(j + 1) % seg], b[(j + 1) % seg], b[j]])
-            for lp, uv in zip(f.loops, [(j / seg * 2, i / n * 2.2), ((j + 1) / seg * 2, i / n * 2.2), ((j + 1) / seg * 2, (i + 1) / n * 2.2), (j / seg * 2, (i + 1) / n * 2.2)]):
+            for lp, uv in zip(f.loops, [(j / seg, i / n * 2.2), ((j + 1) / seg, i / n * 2.2), ((j + 1) / seg, (i + 1) / n * 2.2), (j / seg, (i + 1) / n * 2.2)]):
                 lp[lay].uv = uv
     bm.faces.new(rings[0][::-1])
     bm.faces.new(rings[-1])
@@ -140,6 +140,6 @@ for k, x in enumerate((-.92, .04, .94)):
 # the punting pole, laid along the raft on the cross poles
 PY = POLE_Y + PR - .004 + .022
 with S.part(name="punt pole", longest=.25):
-    node = S.node("punt pole", (0, PY, -.26))
-    P.sweep([(-1.22 + 2.40 * i / 30, PY + .0015 * math.sin(i * 1.3), -.26 + .035 * i / 30) for i in range(31)], [.022 - .004 * i / 30 for i in range(31)], node, "polewood", 16, uv="strip")
+    node = S.node("punt pole", (0, PY, -.306))      # in the clear between two lashings
+    P.sweep([(-1.22 + 2.40 * i / 30, PY + .0015 * math.sin(i * 1.3), -.309 + .006 * i / 30) for i in range(31)], [.022 - .004 * i / 30 for i in range(31)], node, "polewood", 16, uv="strip")
 S.write(OUT / "log_raft_mesh.js", longest=.3, reach=.12, rays=10)

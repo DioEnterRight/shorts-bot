@@ -2,49 +2,43 @@
  "id": "bombay_taxi",
  "stage": "rough",
  "module_sha": "760792667aa0c386",
- "film_sha": "a117e9fc7a03bb09",
+ "film_sha": "6fbb77a445df3bab",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "760792667aa0c386+a117e9fc7a03bb09+rough",
-  "sight": "1810",
+  "film_sha": "760792667aa0c386+6fbb77a445df3bab+rough",
+  "sight": "3015",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the motion_pairs sheet the front and rear doors on both sides swing about their hinge edges: front doors hinged at the front, rear doors at the rear, as on the real Fiat 1100 D. None slide, shrink or vanish. The bonnet and boot lid also flip up about a hinge edge. The wound-down windows drop the pane, and the glove-box lid drops about its lower edge. The steering wheel, gear lever, meter flag and wipers turn about their pivots. I opened about 10 of the 25 door-test stills (t00.70, t02.09, t03.49, t04.89, t11.86 and t16.05 did not load, so those are unseen). t24.43 and t30.01 were opened. The rest of the motion is judged from the pairs sheet.",
-   "2": "Yes. Cabin: red ribbed bench seats, a red door-card and floor area, a cream steering wheel with a hub, a gauge cluster with a speedometer, a dash with knobs and a glove box, a rear-view mirror, and a meter box with a red flag. Under the bonnet: an engine block with an air cleaner, a hose, cables, a fan with a belt, a radiator and a battery, all at different depths. Boot: a dark cavity with what looks like a spare wheel and a red-lined lip.",
-   "3": "No holes, torn faces or back-faces seen. The see-through areas are the glass panes, which are meant to be transparent, and the open door and boot openings, which show the red interior and the street. Edges are clean. The wound-down window panes sit inside the door frame, not through the body. No clipping seen in the doors, bonnet or boot at full travel. I saw nothing blocking.",
-   "4": "The doors, seats, bonnet and boot read well and are lit. The footwell, pedals and glove box are very dark. In the pedal pair, rest and moved look nearly identical, so the pedal motion cannot be read. That is a lighting note, not a model fault, since this test is about the doors.",
-   "5": "None wrong for the real type. Doors swing on the correct hinge edges. Windows wind down inside the door. The bonnet is hinged at the screen end and the boot lid at the cabin end. The wheel turns, and the gear lever tilts in its slot. The meter flag drops flat. The wiper sweeps across the screen. The fan turns, with a visible blade change at 30 degrees. The pedal pair is unreadable because it is dark (note).",
-   "6": "No floating parts, flat pictures standing in for parts, or pass-through seen. The dark panel behind the wiper and mirror at 30 s is the raised bonnet seen through the windscreen, not a hole.",
-   "7": "side_by_side.jpg was not in the file list, so I could not compare. I can't name anything clearly worse than the engine's model. Visible polish includes bevelled door edges, chrome bumpers and hubcaps, a plate with a tail lamp, a gauge cluster, and a detailed engine bay."
+   "1": "Yes. All four doors swing about their hinge edges (t04.89, 'front door right' and 'rear door left' in the pairs sheet). The bonnet and boot lid flip up on their rear and top hinges. The windows lower straight down inside the door. None slide, shrink or vanish. The meter flag turns down from upright, and the wipers sweep.",
+   "2": "A real inside is visible. The cab has a red ribbed bench seat and seat back, a red door card, a cream three-spoke steering wheel on the right side, a dash with a speedo (20-100 km/h), a glove box with a knob, pedals, and a rear-view mirror. The bonnet opens on an engine bay with a battery, a radiator top, a hose, a round cap and a fan. The boot opens on a dark boot floor with a spare wheel hump. Nothing is an empty shell or a flat picture.",
+   "3": "No hole, no missing face, and nothing clips through while shut or moving. The window panes are transparent glass in frames, which is a real open part of the design. In the open doors the street shows through the glass with clean edges. One thing to watch: from inside (t30.01) the windscreen reads as a flat grey-blue panel with only a thin strip of street at the left. That looks like glass reflecting and is not a tear.",
+   "4": "Mostly yes. The doors, seats, dash, wheel and speedo are lit and in focus (t02.09, t04.89, pairs). The engine bay (t10.47) and the glove box and pedals (pairs) are dark and low contrast, but their shapes still read.",
+   "5": "None is wrong for the type. The doors are hinged, the windows drop, the bonnet and boot lid are hinged flips, and the wheel, gear lever, wipers, pedals and meter flag move as on the real car. The fan turns, but it is a thin single-looking plate that reads weakly. The glove box lid drops only slightly and the dark inside is hard to read.",
+   "6": "No hole, floating part or part passing through another. The open windows show a pane lowered in its door. The rear window pair shows the pane standing in the open door, which is right.",
+   "7": "I could not check this: side_by_side.jpg was not in the files I was given. From the stills alone, the body, bevels, chrome bumper, round headlamp, grille, tyres and hubcaps are well made. The one clear weakness is the engine bay: the chrome battery and radiator top carry a cracked, voronoi-like texture that reads odd."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "11.45-11.9 s (boot)",
-    "what": "The plate reads 'MRT 1987', not an Indian registration format. It is not sourced ([A]). The story year is also unknown.",
-    "fix": "Optional: use an MH-style plate to match Bombay."
+    "time": "t10.47, 24.85 s",
+    "what": "The engine fan is one thin flat plate, and the engine bay is very dark. The chrome parts carry a cracked-tile pattern.",
+    "fix": "Optional: add a 4-blade fan, light the bay, and calm the pattern on the chrome."
    },
    {
     "severity": "note",
-    "time": "24.85 s (engine fan crop)",
-    "what": "The radiator and battery tops show a hammered, cell-like metal texture that reads oddly as metal.",
-    "fix": "Optional polish: a plainer brushed metal."
+    "time": "31.9 s",
+    "what": "The glove box inside is too dark to read, and the lid drops only a little.",
+    "fix": "Optional: lift its light or widen the travel."
    },
    {
     "severity": "note",
-    "time": "28.33 s (pedals), 31.9 s (glove box)",
-    "what": "The footwell and glove-box interior are almost black, so the pedal pair shows no visible movement.",
-    "fix": "Optional: lift the fill light for the proof shots."
-   },
-   {
-    "severity": "note",
-    "time": "20.45 s (meter flag)",
-    "what": "The meter box is a plain grey cube.",
-    "fix": "Optional: a more recognisable taxi meter shape. It is marked [A] in the facts."
+    "time": "t30.01",
+    "what": "The windscreen seen from inside is an opaque-looking grey panel.",
+    "fix": "Optional: make the back face of the glass more transparent."
    }
   ],
   "fixes": []

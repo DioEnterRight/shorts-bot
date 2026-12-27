@@ -1,0 +1,67 @@
+{
+ "id": "h4_watch_cushion",
+ "stage": "rough",
+ "module_sha": "516e6cd9b9e4afc4",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "516e6cd9b9e4afc4+04acf6838a38b083+rough",
+  "sight": "3980",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel (glass in its ring) swings open about its hinge at nine, as t04.60 and the bezel pair show. It turns, with no slide, shrink or vanish. The movement swings out of the inner case on its hinge at twelve (t07.85). The inner watch lifts straight out of the outer case (t12.73). I opened 4 of the 25 stills, plus the motion_pairs sheet.",
+   "2": "Yes. With the bezel open you see the dial, with its Roman numerals, scroll ring and seconds hand. With the movement swung out (t07.85, movement pair) you see a gilt engraved plate with a balance wheel and cock, red and black jewels, a winding square, a regulator dial with a pointer and a small seconds dial. Underneath, the inner case is a hollow bowl with its own rim. Behind the plate there are stacked layers on pillars, at different depths. The outer case is an empty bowl, which is right for a pair case.",
+   "3": "No holes or torn faces. The see-through areas are real open parts of the design: the bezel glass (a clean ring edge, the table visible through it, the bow seen behind it), the gap between the lifted inner case and the outer case, and the gaps between the plate layers on their pillars. The bezel ring does not clip the dial in t04.60. I saw no part passing through another.",
+   "4": "Yes. The dial, plate and case interior are well lit and in focus on the 540x960 frames. The warm highlight inside the bowls is a little strong but does not hide anything. I saw no black hole.",
+   "5": "All ten pairs are right for a pair-cased verge watch. The bezel hinges. The bow swivels on the pendant. The inner watch lifts out, and the movement swings on its hinge. The hands, balance, winding square and regulator rotate about their own axes. The raise-from-hollow pair shows the watch rising a few mm above its rim, as intended. I found nothing that slides when it should hinge, and no part that cannot move there.",
+   "6": "No hole, back of a face, flat picture standing in for a part, floating part or pass-through. The lifted inner case floats above the outer case only because that is the planned lift, with the movement open on its hinge. The ring edges are clean.",
+   "7": "I cannot answer this. side_by_side.jpg is not among the files listed, so I did not see it and name nothing as worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t12.73",
+    "what": "The outer case is a plain empty bowl with a small wedge catch on the rim. This is right for a pair case but visually sparse.",
+    "fix": "Optional: add a lining or a rim detail. The facts do not require it."
+   },
+   {
+    "severity": "note",
+    "time": "t07.85",
+    "what": "The bowl highlight inside the inner case is bright and a little blown out. It is not hiding anything.",
+    "fix": "Optional: tone the interior specular down."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

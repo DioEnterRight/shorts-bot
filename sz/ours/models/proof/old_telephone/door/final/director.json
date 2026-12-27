@@ -1,53 +1,72 @@
 {
  "id": "old_telephone",
  "stage": "final",
- "module_sha": "0f03645b9554ad42",
+ "module_sha": "06486191829e018a",
  "film_sha": "2599cd160bb75448",
- "verdict": "pass",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Centre card spins with the finger wheel",
+   "where": "old_telephone_mesh.js dial group, 2-4.5 s",
+   "fix": "Parent the centre card, digits and finger stop to the fixed body. Rotate only the finger wheel (holes and rim), 0-328 deg, and let it run back."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
+   "where": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
+   "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
+  }
+ ],
  "answer": {
-  "film_sha": "0f03645b9554ad42+2599cd160bb75448+final",
-  "sight": "1466",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "06486191829e018a+2599cd160bb75448+final",
+  "sight": "8492",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes. The dial turns about its own axis from 0.5 to 4.5 s (digits 1 to 0 sweep round, the finger stop stays fixed at lower right, the wheel runs back). The cover tips up on its rear edge from about 9.0 s, the front rising to roughly 30 degrees and holding to 11.75 s. It pivots, with no slide, shrink or vanish. The handset lifts off the cradle with the forks left behind and the cord following. No hand is expected, and none is in the stills.",
-   "2": "Yes, a real inside. Under the lifted cover (t09.50-t11.75) I see two brass gongs with centre studs on posts, a copper-brown coil pair on a steel yoke, a black terminal block with brass screws, and red, green, blue and white wires. They sit on a base plate with feet. They stand at different depths and read as separate shapes. The cover's underside is dark, with a visible lip and rim.",
-   "3": "No holes or tears found. The dark interior under the cover is a real open cavity of the design: the bells and the desk are visible through it and the edges are clean. The cover's lower rim does not clip the base plate or the bells while it moves (t09.25-t10.00). Two uncertain spots, noted below: a grey rounded lump at the far left of the base plate (t10.00-t11.33), and the dial's glare.",
-   "4": "Yes. The dial is lit, sharp and readable at t00.67-t04.67. The inside at t10.00 and t11.33 is lit warmly with the gongs, coils and wires in focus. The cavity wall itself is near-black and flat, which is acceptable as a shadowed cover underside.",
-   "5": "Handset: it lifts 0-0.07 m off the cradle and the cord follows, which is right for the type. Dial: it turns to the stop and runs back with the finger stop fixed, and the numerals and hole order match the rotary dial (1 at upper right, 0 at the stop), which is right. Cover: it tips on its rear edge to about 32 degrees. That is assumed [A] and reads fine, but the dial travels with the cover, which is a design assumption (see notes). Nothing is plainly wrong for the real type.",
-   "6": "No hole, see-through wall, flat stand-in or floating part. The handset in the motion pair is lifted off the forks with the cord attached, and that is the intended motion. The only see-through gap is the cavity under the lifted cover, which is OPEN: it shows the interior and the desk and has clean edges.",
-   "7": "Not judged. side_by_side.jpg was not among the files provided, so I cannot compare ours with the PACK model."
+   "1": "Yes. The cover tips up about 30 deg on its rear edge from 8.75 to 10 s and holds. The front lifts while the rear stays at the desk, so it turns about its hinge and does not slide, shrink or vanish. The handset lifts off its horns and arcs out about 8 cm at 4.5-6.5 s. The dial turns to the stop and runs back at 2-4.5 s. One fault: the centre card turns with the finger wheel (see finding).",
+   "2": "Yes, a real inside. Two brass gongs with their domes and striker posts stand at the back. Two copper coils lie on an iron yoke in front of them. A coloured wire bundle (red, green, white, blue) runs along the yoke. A black terminal block with two brass screws sits on the front right. All of it stands on a grey baseplate with rubber feet. The parts sit at different depths and have their own shapes.",
+   "3": "No hole, tear or pass-through in the shell, shut or moving. The dark space under the lifted cover is a real open part of the design: the cover's underside is clean-edged and the baseplate shows through. Two notes: the underside is almost uniformly black, and the baseplate texture looks like cracked marble or stone, not bakelite or enamelled metal.",
+   "4": "Yes. At 9.5-11.75 s the bells, coils and wires are lit and in focus, and nothing hides them. The cover's inner wall is very dark and reads as a flat black void, but it is only the cover's underside, so it is not blocking.",
+   "5": "Handset: lifted clear of the horns with the arm arcing, plausible for the real type. Dial: the holes rotate round to the stop and the finger stop stays fixed, which is right. The centre card rotating with the wheel is wrong (see finding). Cover: hinged at the rear and tipped up, correct for a GPO 232-style cover and not a slide.",
+   "6": "No hole, floating part or pass-through. The handset's lift is a clean arc with the horns clear, and the cord is visible. The cover and dial rise together and nothing clips. The grey baseplate is solid with clean edges.",
+   "7": "Ours is clearly better made than the coffee pot: it has bevels, glossy bakelite, a legible dial with metal rim, a real mechanism inside, and rubber feet. Nothing is clearly worse. The one weak material is the marble-like baseplate."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "2.25-3.00 s",
-    "what": "The centre label card (TELEPHONE 24 1987) turns with the finger wheel and goes upside-down. On most real dials the number card is fixed.",
-    "fix": "Optional: fix the card to the body and turn only the finger wheel."
+    "severity": "blocking",
+    "time": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
+    "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
+    "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
    },
    {
     "severity": "note",
-    "time": "3.50-4.67 s",
-    "what": "Specular glare spots on the dial ring and centre card are blown out. At 4.67 s one sits over '1987'.",
-    "fix": "Optional: lower the dial's metal gloss or clearcoat so it does not bloom."
+    "time": "9.0-11.75 s",
+    "what": "The baseplate texture looks like cracked marble or stone, not bakelite or painted metal. The cover's underside is a near-black flat surface.",
+    "fix": "Optional: a dark enamelled or bakelite material for the baseplate, and a faint rib or lighter shade on the cover's inside."
    },
    {
     "severity": "note",
-    "time": "9.25-11.75 s",
-    "what": "The base plate has a cracked-marble or crazed texture that reads more like stone than painted or cast metal. The dial and cradle also lift with the cover, whereas the real set has the dial on the chassis. Both are [A] and not sourced.",
-    "fix": "Optional: use a plain enamel or cast-metal material for the plate."
-   },
-   {
-    "severity": "note",
-    "time": "10.00-11.33 s",
-    "what": "A grey rounded lump on the far-left edge of the base plate (cord anchor or handset end) is hard to read. I could not tell what it is, but it sits on the plate and does not clip or float.",
-    "fix": "Optional: make its identity clearer, such as a cord grommet."
+    "time": "0.67-2 s",
+    "what": "The handset, bell set and dial match GPO type 232 closely: handle on top, caps down between the horns, cord visible. The facts sourcing gives sizes, not the dial label. The 'TELEPHONE 24 1987' card is assumed.",
+    "fix": "None needed."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Centre card spins with the finger wheel",
+    "where": "old_telephone_mesh.js dial group, 2-4.5 s",
+    "fix": "Parent the centre card, digits and finger stop to the fixed body. Rotate only the finger wheel (holes and rim), 0-328 deg, and let it run back."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
+    "where": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
+    "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
+   }
+  ]
  },
  "files": [
   "motion_pairs.jpg",
@@ -62,6 +81,7 @@
   "t07.33.jpg",
   "t08.67.jpg",
   "t10.00.jpg",
-  "t11.33.jpg"
+  "t11.33.jpg",
+  "side_by_side.jpg"
  ]
 }

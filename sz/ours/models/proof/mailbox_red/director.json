@@ -1,0 +1,64 @@
+{
+ "id": "mailbox_red",
+ "module_sha": "a74212c7e3ed6922",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/mailbox_red",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+  }
+ ],
+ "answer": {
+  "film_sha": "a74212c7e3ed6922",
+  "sight": "6169",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It matches a post-mounted Style B in spring-1913 red. The features that fit are the curved hood with a hinged PULL DOWN flap, a LETTERS plate and a lower collection door with hinges, a knob and a COLLECTIONS card. It also has \"U.S. MAIL\" on the side, a round post with a flanged base, and a steel-and-enamel look. I see no feature of another type, era or region: no rural-mailbox flag, no blue USPS eagle, no modern drop slot, no green. The facts mark the post, hinges, lock and card words as [A], so they are notes only.",
+   "2": "Nothing floats or clips. The hood flap (t1.00) rotates open on its rod, showing a dark hood interior with clean edges. The open lower door (t2.00) shows a dark cavity with letters on the floor and clean edges. That is a real opening in the design, not a hole. The box sits on the post's bracket cleanly. The open door's inner face is almost solid black, which is a shadow and a note at most. The soft green glow patch on the hedge behind the box at t0.00 and t1.00 is background, not the model.",
+   "3": "The size is right. The drawn size is 0.39 x 1.52 x 0.24 m, and the box body of about 0.39 x 0.24 x 0.61 m matches the 15.5 x 9.5 x 24 in No. 2 size. The post puts the box at a believable chest height. No figure stands beside it to check against.",
+   "4": "Yes. It has clean PBR with a worn-enamel look and bevelled edges that catch the light. The shapes read clearly: hood, rod, rivets, door and card. The warm lighting and green backdrop match the look_pack frames. It is not a stack of raw primitives.",
+   "5": "Nothing is clearly worse. Ours has comparable bevels, materials and detail, and a working inside with letters. The pack coffee pot is a different type, so I did not compare colour or type."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The inside face of the open collection door is almost uniformly black, so it reads flat.",
+    "fix": "Optional: lift the ambient or give the door's inner face a slight lit sheen."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t1.00",
+    "what": "A green glow haze sits on the hedge behind the box. It is background, not the model.",
+    "fix": "Optional: nudge the camera or hedge so no glare patch shows."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The post, hinges, lock and card words are [A] in the facts.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "machine",
+    "what": "The machine 'hands' row says fix because the grips list is empty. This is a stills-only model with no hand contacts to judge, and I see no hand in any image.",
+    "fix": "Add a grip fixture, or mark the hands row not applicable for this prop, if the pipeline requires it."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

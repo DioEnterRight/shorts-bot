@@ -1,0 +1,74 @@
+{
+ "id": "auction_clock",
+ "stage": "final",
+ "module_sha": "f6501d1670b26d14",
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f6501d1670b26d14+dae005fc34d8ea57+final",
+  "sight": "6764",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front bezel (glass ring) swings on a hinge at its left edge from 2.9 s to 3.8 s. It stays a solid ring that turns in perspective, and by 5.5-7.0 s it hangs open to the left. It does not slide, shrink or vanish. The rear hatch is seen from 7.5 s and swings on two visible hinges at its right edge (t08.46, t09.04). At 9.0 s it stands wide open, and by 9.6 s it is out of the way. Both parts turn about a hinge.",
+   "2": "Yes. With the hatch open there is a real inside at several depths. A black iron frame with crossbars carries a wooden brake disc with four holes and a grey bent brake lever with a red tip. Next to the disc is a large brass spring-and-gear wheel with a toothed rim and spokes. An orange-ringed copper coil/motor sits on the right. Below are two copper coils on a black bracket and a row of three numbered lot drums. White, black, red and green wires run through the space. The back wall is a mottled dark green-grey. It is not an empty shell or a flat picture.",
+   "3": "No holes or tears. The open bezel is a hollow ring because its glass is clear, so the dial shows through. That is a real open part of the design, and it is filled with the dial while shut (0-2.9 s). The hatch opening shows the dark back wall and the mechanism behind it. Nothing passes through anything, and the hatch does not clip the drum. Minor: the hatch's inner face is plain pale cream (t09.04), and at 7.0 s the lot drums read as 'KKK' while seen edge-on. Neither is a fault.",
+   "4": "Yes. The dial, hand, lot drums and button are well lit and sharp from the front. In the hatch frames (t09.62-t13.12) the mechanism is lit warmly and in focus, and the coils and drums are readable. The hatch interior is darker than the front but still readable.",
+   "5": "No wrong motion. The bezel and hatch both turn about hinges at their edges. The hand rotates about its centre, 0 to 30 degrees in the pair. The lot wheel turns from 7 to 8, which is correct. The red button on its black pear-shaped housing looks the same in both cells and is only 6 mm of travel, which is plausible. The brake lever tilts only a few degrees. The bell hammer swings toward the bell.",
+   "6": "No hole, floating part, flat picture standing in for a part, or pass-through. The brake lever, disc and wheel are mounted on the frame, and the coils sit on their bracket. The red button housing is fixed to the post, and the bell sits on its stem. Note: the brake lever and disc show streaky, aliased banding that reads as a moire texture. It is polish only.",
+   "7": "I could not check this. side_by_side.jpg is not in the files I was given, so I make no comparison with the PACK model. From the stills alone, bevels, wood grain, dial print, gears and coils look well made and fit the look_pack's warm style."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.9-7.0 s",
+    "what": "The open bezel reads as an empty ring because the clear glass has no reflection or tint. A viewer may take it for missing glass.",
+    "fix": "Optional: add a faint glass sheen or edge highlight."
+   },
+   {
+    "severity": "note",
+    "time": "9.04 s",
+    "what": "The inside face of the opened hatch is plain flat cream with no wood grain.",
+    "fix": "Optional: give it the same wood or a dark inner-panel material."
+   },
+   {
+    "severity": "note",
+    "time": "11-13 s",
+    "what": "The brake lever and wooden disc show streaky horizontal banding (aliasing).",
+    "fix": "Optional: smooth the texture or use a brushed-metal map."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

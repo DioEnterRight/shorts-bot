@@ -1,0 +1,143 @@
+{
+ "id": "watch_home",
+ "module_sha": "9b6ee5c5fb5e4049",
+ "hands_sha": "66cb4bd5b6945403",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:inside",
+   "what": "grip counter-g00: the hand clips into the prop",
+   "where": "2.1 s bow (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "Case metal is gold, but the facts say silver",
+   "where": "all views",
+   "fix": "Re-material the pair cases as silver."
+  },
+  {
+   "kind": "judge",
+   "what": "Hand sinks into the counter at the grip",
+   "where": "counter-g00, 2.10 s",
+   "fix": "Lift the hand so the palm touches the grip and the surface does not clip it."
+  },
+  {
+   "kind": "judge",
+   "what": "Movement floats over an empty case",
+   "where": "r6/t3.00",
+   "fix": "Seat or hinge it, and add a movement seat inside the case."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
+   "where": "2.10 s (counter-g00)",
+   "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The case is gold/brass, but the facts say silver pair cases.",
+   "where": "t0.00-t3.00",
+   "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The movement floats above an empty case, with nothing seating or hinging it.",
+   "where": "t3.00",
+   "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
+  }
+ ],
+ "answer": {
+  "film_sha": "9b6ee5c5fb5e4049+66cb4bd5b6945403",
+  "sight": "5179",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "It reads as a verge pocket watch, but the case metal is wrong. Right for verge: pendant bow ring with no crown (key-wound), Roman numerals, a minute track outside the numerals, a beetle hour hand and poker minute hand, a gilt engraved full plate with ruby jewels, a balance cock and a small silver second dial. Wrong: the pair case is drawn in gold/brass but the facts say silver pair cases (antiques-atlas). The dial is cream with a gold sunburst centre (t1.00), while the facts say white enamel and no sunburst is sourced; the sunburst looks like a later 19th-century dial. The t1.00 minute hand is a long plain pointer; the poker shape is right but its tip is a little arrow-like.",
+   "2": "At t3.00 the engraved movement disc hangs in the air above the case with no hinge, pillars or support. The case below is an empty smooth bowl with no movement seat, so a viewer reads the movement as floating and the case as unfinished. The movement is a flat disc with no depth behind the plate. At t2.00 the bow ring is huge in the foreground and passes in front of the dial, which is only perspective, not a fault. The back of the bow is hidden at t1.00. I saw no holes in solid faces. The bow ring and the gap between its two rings are real open design with clean edges, so they are right.",
+   "3": "The module is drawn 0.05 x 0.02 x 0.07 m, which is real size for a 50.5 mm watch. No figure stands beside it in the stills, so I could not judge how it reads next to a person. It is a held hero prop, so it may be scaled up 1.3-1.5x in the film.",
+   "4": "Yes. The bevelled bezel and rings catch the light well, the PBR metal is clean, and the dial detail and engraving read clearly. It is not a stack of primitives.",
+   "5": "Ours looks at least as well made as the PACK coffee pot: bevels, materials and an interior are all present. Nothing is clearly worse except the empty case interior at t3.00."
+  },
+  "hands": {
+   "counter-g00": "inside",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.10 s (counter-g00)",
+    "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
+    "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+   },
+   {
+    "severity": "blocking",
+    "time": "t3.00",
+    "what": "The movement floats above an empty case, with nothing seating or hinging it.",
+    "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
+   },
+   {
+    "severity": "blocking",
+    "time": "t0.00-t3.00",
+    "what": "The case is gold/brass, but the facts say silver pair cases.",
+    "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The dial is cream with a gold sunburst, while the facts say white enamel and the sunburst is not sourced.",
+    "fix": "Optional: make the dial whiter enamel and drop or tone down the sunburst."
+   },
+   {
+    "severity": "note",
+    "time": "counter-g01, 5.00 s",
+    "what": "The hand rests on the box top with a slight flat cut at its base, and no bezel is visible under it. It reads ok.",
+    "fix": "Optional: lift it 1-2 mm."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Hand sinks into the counter at the grip",
+    "where": "counter-g00, 2.10 s",
+    "fix": "Lift the hand so the palm touches the grip and the surface does not clip it."
+   },
+   {
+    "what": "Movement floats over an empty case",
+    "where": "r6/t3.00",
+    "fix": "Seat or hinge it, and add a movement seat inside the case."
+   },
+   {
+    "what": "Case metal is gold, but the facts say silver",
+    "where": "all views",
+    "fix": "Re-material the pair cases as silver."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The fist's lower half is cut away flat by the box top, so the hand sinks into the counter. The crop also shows only the box and no watch part (prop 'bow') under the hand.",
+    "where": "2.10 s (counter-g00)",
+    "fix": "Raise the hand so the palm rests on the grip, clear of the surface. If the prop is the bow, put the hand on the bow."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The movement floats above an empty case, with nothing seating or hinging it.",
+    "where": "t3.00",
+    "fix": "Seat the movement in the case, or show it hinged or lifted by a hand. Add a movement seat or inner-case ring inside the bowl."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The case is gold/brass, but the facts say silver pair cases.",
+    "where": "t0.00-t3.00",
+    "fix": "Use a silver, hallmarked-looking case metal. Keep the gilt movement."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

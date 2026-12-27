@@ -11,7 +11,7 @@ from mathutils import Vector, noise
 
 OUT = Path(sys.argv[-1])
 S.reset()
-R, HL = 1.27, .78          # half width of the foot, half length of the crest
+R, HL = 1.195, .78          # half width of the foot, half length of the crest
 
 
 def height(x, z):
@@ -21,15 +21,16 @@ def height(x, z):
     a = math.atan2(z, x - cx + 1e-9)
     edge = R * (1 + .10 * noise.noise(Vector((x * 1.1, z * 1.3, 2.0))) + .05 * noise.noise(Vector((x * 3.5, z * 3.5, 7.0))))
     u = edge - d
+    ragged = .022 * noise.noise(Vector((x * 8.3, z * 8.3, 11.0))) + .014 * noise.noise(Vector((x * 23, z * 23, 13.0)))      # the foot thins out in tongues and gaps
     if u <= 0:
-        return u * .3
-    t = math.tan(math.radians(35))
+        return u * .45 + ragged
+    t = math.tan(math.radians(38))
     h = u * t
     top = edge * t
     h = h if h < top * .72 else top * .72 + (top * .28) * (1 - math.exp(-(h - top * .72) / (top * .20)))      # the crest is round, not a ridge
     hump = .11 * noise.noise(Vector((x * 1.7, z * 1.9, .5))) + .055 * noise.noise(Vector((x * 4.3, z * 4.6, 1.5))) + .026 * noise.noise(Vector((x * 11, z * 11, 3.0))) + .012 * noise.noise(Vector((x * 27, z * 27, 5.0)))
     run = .018 * noise.noise(Vector((a * 9, d * .8, 4.0)))      # small slides down the flanks
-    return (h + (hump + run) * min(1, u * 1.6)) * .955
+    return (h + (hump + run) * min(1, u * 1.6)) + ragged * max(0, 1 - u * 3)
 
 
 NX, NZ = 230, 150
@@ -45,17 +46,17 @@ for j in range(NZ + 1):
         jx = .007 * noise.noise(Vector((x * 31, z * 31, 9)))
         jz = .007 * noise.noise(Vector((x * 31, z * 31, 19)))
         px, pz = x + jx, z + jz
-        if h < 0:      # outside the foot: drawn in to it, so the edge is the heap's own line and not the grid's stairs
+        if h < -.042:      # well outside: drawn in to where the skin is 4 cm under the ground, so the rim is never seen
             cx = max(-HL, min(HL, x))
             d = math.hypot(x - cx, z)
-            k = max(0, d + h / .3) / d if d > 1e-6 else 1
+            k = max(0, d + (h + .042) / .45) / d if d > 1e-6 else 1
             px, pz = cx + (x - cx) * k, z * k
-        row.append((h, bm.verts.new((px, max(-.004, h), pz))))
+        row.append((h, bm.verts.new((px, max(-.042, h), pz))))
     grid.append(row)
 for j in range(NZ):
     for i in range(NX):
         c = (grid[j][i], grid[j + 1][i], grid[j + 1][i + 1], grid[j][i + 1])
-        if max(h for h, v in c) > 0:
+        if max(h for h, v in c) > -.042:
             bm.faces.new([v for h, v in c])
 bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 with S.part(name="heap", longest=.2):

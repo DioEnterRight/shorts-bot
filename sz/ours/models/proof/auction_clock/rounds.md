@@ -38,3 +38,6 @@ Assumed [A]: the oak drum and stand, the glass front, the motor, gears, brake an
 
 ## r8
 - defects: the same as r7: the four pictures are identical to r7 pixel for pixel (compared). Open, walk and spec checks pass.
+
+## r9
+- defects: with roughness .3 the bezel burns white at nine and four o'clock (raised to .36 after this round, seen in the film stages). The bell is now a true curve; the brake disc and lever are plain brushed steel. Open and walk checks pass (75900 triangles).

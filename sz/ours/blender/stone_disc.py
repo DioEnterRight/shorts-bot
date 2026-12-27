@@ -30,11 +30,16 @@ def thick(q, a=0.0):
 
 def rock(p, a, q, side):
     """the hand-dressed face: broad waves, tool pits, small pores, blows knocked out of the rim"""
-    v = Vector(p)
-    h = .009 * noise.noise(v * 2.1) + .004 * noise.noise(v * 6.3 + Vector((3, 1, 7)))
-    # dressed by hand with stone and shell tools: shallow scoops with crisp ridges between them, finer pecking over them
-    h += .017 * noise.voronoi(v * 6.5 + Vector((2, 5, side * 9)))[0][0] - .006 + .006 * noise.voronoi(v * 15 + Vector((7, 1, 4)))[0][0]
-    h += .0030 * noise.noise(v * 19) - .008 * max(0, noise.noise(v * 31) - .36)
+    v = Vector((p[0], p[1], side * 3 if abs(q - R) > .06 and q > HOLE + .05 else p[2] * 1.0 + 3 * side))
+    # hewn flat by hand with stone and shell adzes: small flat facets, each tilted its own way, with crisp edges between them (smooth waves read as dough)
+    def hewn(size, tilt, off):
+        w = Vector((p[0], p[1], p[2])) / size + off
+        d, c = noise.voronoi(w)
+        k = c[0]
+        g = noise.noise_vector(k * 7.31 + Vector((1.7, 9.2, 3.3)))
+        return tilt * g.dot(w - k) + .35 * tilt * (noise.noise(k * 5.17) )
+    h = .006 * noise.noise(v * 2.1) + hewn(.115, .0125, Vector((3, 1, 7 + side * 4))) + hewn(.045, .0042, Vector((8, 2, 5 + side * 4)))
+    h -= .0050 * max(0, noise.noise(v * 31) - .30)      # pores
     for ca, w, deep, s in chips:
         d = abs((a - ca + math.pi) % (2 * math.pi) - math.pi) * q
         if s * side >= 0 and d < w and q > R - .16:

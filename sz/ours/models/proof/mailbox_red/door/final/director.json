@@ -1,0 +1,81 @@
+{
+ "id": "mailbox_red",
+ "stage": "final",
+ "module_sha": "a74212c7e3ed6922",
+ "film_sha": "9715f06661e23e37",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a74212c7e3ed6922+9715f06661e23e37+final",
+  "sight": "4112",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, both parts open about a hinge. The letter lid is pulled down by its bar from about 3.5 s. It tips forward, the 'PULL DOWN' lettering foreshortens as it turns, and a dark chute mouth opens behind it. It does not slide, shrink or vanish (t04.24, motion_pairs). The collection door swings out on its left-side hinge from about 8.1 s to about 11 s and keeps its thickness, plate and keyhole as it turns (t08.86, t11.18, strip1 row 3).",
+   "2": "Yes. The door opens on a real compartment: a blue tray floor with a pile of 5-6 overlapping envelopes (some blue, one cream) with stamps and address lines, a dark back wall and side walls. Behind the lid there is a dark slot with a visible lip and rail. It is not a flat picture.",
+   "3": "No hole or tear. The dark lid slot and the door opening are real open parts of the design with clean edges and the box's own walls around them. The back and sides are closed, with riveted panels and 'U.S. MAIL'. At 15-16 s the back is very dark but solid. Nothing passes through anything. At 16.5-17.5 s the open door shows as a dark slab beside the box, which is just its back face.",
+   "4": "Mostly yes. The door interior is lit and in focus from 8.9 to 11.2 s, with the letters readable. The lid slot at 4.2-6.0 s is dark but readable, with its lip and the lettering visible. Note only: the camera orbit goes into shadow at 14.5-16 s and the frame is nearly black. That is the back of the box, not the openings.",
+   "5": "Both pairs are right for the real type. The lid at rest (left) sits flat on top; at the end of its travel (right) it is pulled down and forward, with the lettering foreshortened and a dark mouth above it. The door at rest is shut with its plate and lock; at the end of its travel it is swung open to the left with the letters inside. Neither is wrong.",
+   "6": "No hole, flat stand-in, floating part or pass-through is visible. Note: the tray floor has a glassy faceted reflection pattern with crack-like lines (t08.86, t11.18). It reads as glossy blue paint, not a see-through floor. It is taste, not a fault.",
+   "7": "I could not check this one. side_by_side.jpg is not in the file list I was given, so I did not see it. Judging only from our own frames, the model is well made: it has bevelled rails, rivets, raised gold letters, a hinged door with a plate, scuffed paint, and a lit interior with letters."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "14.5-16.0 s",
+    "what": "The back of the box is almost black in the orbit. Its shape is hard to read.",
+    "fix": "Optional: lift the fill light on the back, or shorten the orbit."
+   },
+   {
+    "severity": "note",
+    "time": "8.9-11.2 s",
+    "what": "The tray floor shows a glassy faceted reflection with crack-like lines. One envelope edge stands up near the right of the pile.",
+    "fix": "Optional: make the floor matte and lay the envelopes flat."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The facts mark the post, hinge positions, inside floor and card words as [A], so these are assumed, not sourced. Red and Style B match the 1913 sources.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "strip2",
+    "what": "strip2.jpg is nearly all black, with only the first frame filled. It is probably a short strip.",
+    "fix": "Check the strip tool's frame count. The film itself is covered by strip1."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.39.jpg",
+  "t01.16.jpg",
+  "t01.93.jpg",
+  "t02.70.jpg",
+  "t03.47.jpg",
+  "t04.24.jpg",
+  "t05.01.jpg",
+  "t05.78.jpg",
+  "t06.55.jpg",
+  "t07.32.jpg",
+  "t08.09.jpg",
+  "t08.86.jpg",
+  "t09.64.jpg",
+  "t10.41.jpg",
+  "t11.18.jpg",
+  "t11.95.jpg",
+  "t12.72.jpg",
+  "t13.49.jpg",
+  "t14.26.jpg",
+  "t15.03.jpg",
+  "t15.80.jpg",
+  "t16.57.jpg",
+  "t17.34.jpg",
+  "t18.11.jpg"
+ ]
+}

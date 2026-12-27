@@ -1,0 +1,101 @@
+{
+ "id": "stone_crypt",
+ "module_sha": "f9f30617fc67f26e",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "vault door",
+   "part": "vault door",
+   "kind": "hinge",
+   "motion": "swung out on its two pins",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: vault door"
+  },
+  {
+   "opening": "vault door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vault door' is a group of its own"
+  },
+  {
+   "opening": "vault door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "vault door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (90 at least)"
+  },
+  {
+   "opening": "vault door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung out on its two pins: moves 105.0\u00b0, the real part 105.0\u00b0 (source Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A)"
+  },
+  {
+   "opening": "vault door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "vault door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 74 % of the rays land on 20 inside parts (stone crypt flags, stone crypt lining, shelf L1, coffin 1, corbel L2, ceiling, flag 9, flag 8, wall stone, trestle, coffin 5, floor, lantern, flag 15, flag 14, flag 20, flag 21, shelf R1, corbel R2, coffin 4), 32 depths"
+  },
+  {
+   "opening": "vault door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "vault door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "309 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: chamber"
+  },
+  {
+   "opening": "chamber",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 26 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

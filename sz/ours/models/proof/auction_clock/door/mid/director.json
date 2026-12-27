@@ -1,0 +1,74 @@
+{
+ "id": "auction_clock",
+ "stage": "mid",
+ "module_sha": "f6501d1670b26d14",
+ "film_sha": "dae005fc34d8ea57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f6501d1670b26d14+dae005fc34d8ea57+mid",
+  "sight": "7616",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Both parts open about a hinge. Front bezel: from 2.5 s to 3.2 s the brass ring swings out as a narrowing ellipse, with its hinge knob on the left edge, and at 6.0-7.0 s it stands wide open in front of the dial. Nothing slides, shrinks or vanishes. Rear hatch: from 8.0 s to 9.6 s the wooden panel swings out on two visible hinge barrels at its right edge, with a round knob on its face, and at 9.62 s it is open about 100 deg. The hatch stays a solid, textured panel the whole way.",
+   "2": "The inside is real, at different depths. Behind the hatch (9.6 s on) I see a dark iron frame with rails. A perforated brake disc with a red-tipped brake lever sits on that frame. Beside it is a spoked cast gear wheel, then a copper-ringed magnet or coil drum. Two copper coil spools stand on a shelf, with green and red wires. Three numbered lot-drum wheels (1, 8 and others) show digits, and a cream cable loops below them. Behind the front bezel are the dial face, the hand and hub, the three lot windows, the bell with its hammer on top, and the posts and crate in the room.",
+   "3": "No blocking hole, torn face or clipping. The see-through ring of the opened bezel is the open glass frame, which is correct, with clean edges and the room visible through it. The hatch panel is solid on both faces and sits flush when shut. At 7.0-7.5 s the dial is seen edge-on as a thin plane, and the lot windows go dark at the grazing angle. That is an angle effect, not a hole.",
+   "4": "Yes. The dial, the hand, the lot windows, the opened bezel and the whole works behind the hatch (9.6-13.7 s) are warmly lit, in focus and unobstructed. The shadow of the opened bezel falling across the dial at 3.0 s reads as natural. The tight camera moves at 4.5-5.5 s show the dial large and legible.",
+   "5": "All seven pairs read as right for the real type. Hand: it swings about its hub, 30 deg round, from 100 toward 90. Lot wheel: it rolls its digits (7 to 8), about its axis, without sliding. Buyer button: it sinks slightly into its collar, and the red cap gets lower. Brake lever: it tilts a few degrees about its pivot beside the disc. Bell hammer: it swings about its pivot toward the bell. Rear hatch: it swings on its hinge. Front bezel: the first cell shows the dial with the bezel barely visible, so the pair itself reads weakly. The strip proves the swing, so this is a note.",
+   "6": "None found. No floating part, flat stand-in or pass-through in any frame. The hand, the lot windows, the bell and its hammer, the button and its housing, and the works all sit on their mounts. The bezel ring clears the dial and the hatch clears the cabinet while moving.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare it with the PACK model. From the stills alone, the model is well made: bevelled brass ring, wood grain, a printed dial with a scale and numbers, a real mechanism with copper and iron, and a hinged hatch with a knob. I name nothing as clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.21 s",
+    "what": "The bezel ring's left edge sits about 140 px inside the dial's left edge while the camera pushes in, so the pivot may be slightly inboard rather than on the rim. It still reads as a hinged swing.",
+    "fix": "Optional: check that the hinge pin sits on the ring's outer rim."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs cell 1",
+    "what": "The front-bezel pair crops show almost the same view at rest and moved, so the sheet does not show the bezel opening.",
+    "fix": "Optional: for the sheet, use a pair at 0 s and 3.25 s from a camera that frames the whole ring."
+   },
+   {
+    "severity": "note",
+    "time": "7.0-7.5 s",
+    "what": "Seen edge-on, the dial is a thin flat disc and the lot windows turn dark. That is expected at this angle.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg"
+ ]
+}

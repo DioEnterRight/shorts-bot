@@ -2,49 +2,55 @@
  "id": "bombay_taxi",
  "stage": "mid",
  "module_sha": "760792667aa0c386",
- "film_sha": "a117e9fc7a03bb09",
+ "film_sha": "6fbb77a445df3bab",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "760792667aa0c386+a117e9fc7a03bb09+mid",
-  "sight": "1067",
+  "film_sha": "760792667aa0c386+6fbb77a445df3bab+mid",
+  "sight": "9619",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. All four doors swing out about their hinge edge: the front doors hinge at the front, the rear doors at the front of the rear door, up to about 66 degrees (strip1 about 2.5-9 s and 14-18 s, strip2 18-19 s). The bonnet flips up at the cowl, about 22.5-23.5 s. The boot lid flips up at its top edge, about 10.5-11.5 s. The glove box drops down at about 31.9 s. Nothing slides, shrinks or vanishes. The windows wind down by a small amount, as listed.",
-   "2": "Yes. With the doors open you see a red ribbed bench seat front and rear, a floor, a dashboard, a cream steering wheel and a gear lever. With the bonnet open you see an engine block with a blue air cleaner, a silver rocker cover, hoses, a battery or box and a radiator with a fan. The glove box shows a hinged flap and a dark cavity. The boot is a dark, plain box: a note, not a fault.",
-   "3": "No hole, see-through wall or part passing through another. The see-through areas are glass panes with clean frames, and the open door and boot spaces show the background as on the real car. The wound-down glass stays inside its door frame.",
-   "4": "Yes. The doors, seats, engine bay and dashboard are lit and in focus. The pedals and the footwell at about 28.3 s are very dark and hard to read: a note.",
-   "5": "No motion is wrong for a Padmini. The doors swing, the bonnet and boot flip, the steering wheel turns, the gear lever tilts, the meter flag folds down, the wipers sweep, the windows drop, the glove box flips and the fan turns. The pedal pair is nearly unreadable because of the dark, so I cannot confirm it from the image. The fan pair shows a small turn at 30 degrees, which is fine.",
-   "6": "No. I saw no hole, no flat picture standing in for a part, no floating part and no clipping. The meter, mirror and number plate sit on the body. The bonnet and boot edges close cleanly.",
-   "7": "I cannot answer this one. side_by_side.jpg was not in the files I was given, so I cannot compare it with the PACK model. Judged alone, the car is well made: it has bevelled panel lines, chrome bumpers and hubcaps, a slatted grille, round headlamps, a yellow number plate with MRT 1987, and a detailed engine bay."
+   "1": "Yes. All four doors turn about a hinge. The front doors are front-hinged and the rear doors are rear-hinged, as on the real Fiat 1100 D. Each swings out about 66 degrees, with the same panel and shadow throughout (strip1 2.5-6 s, strip2 15-19 s). The bonnet flips up from its rear edge and the boot lid from its top edge. Windows wind down inside the door, and the glass stays in the frame. Nothing slides, shrinks or vanishes.",
+   "2": "Yes. The cab interior has red striped bench seats, a floor, a cream three-spoke steering wheel, a speedometer, a gear lever, three pedals and a glove box with a latch. The engine bay (22.85-25.5 s) holds an air-cleaner disc, a block, a battery, a radiator top with cap, a fan and hoses at different depths. The boot has a lining and wheel arches, but it is very dark with no spare wheel (note).",
+   "3": "No hole or tear found. The see-through areas are all glass: windscreen, door windows and quarter lights, with clean frames and the street visible through them. The open doors show the real cabin opening with a B-pillar, and nothing passes through a shut panel. The wiper at its end of travel and the meter flag stay outside the glass and clear of it.",
+   "4": "Yes. Doors and engine bay are well lit and in focus, and the cabin reads clearly with the doors open. The boot interior (about 11.5 s) and the pedal well (about 28 s) are dark but still show shapes. The glove box interior is dim.",
+   "5": "All pairs are right for the type. The doors are hinged, the windows lower, and the bonnet and boot lid flip about their edges. The steering wheel turns, the gear lever tilts, the meter flag drops from upright to hanging, the wipers lift off the glass and the pedals tilt. The glove box drops down, and the fan turns about its hub. The pedal pair is nearly invisible because of the darkness (note).",
+   "6": "No hole, back of a face, flat stand-in, floating part or pass-through found. The fan blade is a thin plate that reads almost edge-on at rest (about 24.5 s), which is a note only.",
+   "7": "side_by_side.jpg was not among the files supplied, so I could not compare ours against the PACK model. By eye, ours has bevelled panels, chrome bumpers, a grille, hubcaps with bolts, a licence plate, a textured red interior and a detailed engine bay. Nothing is visibly crude."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0-3 s",
-    "what": "The body reads dark navy under this light, not black. The sources say black body, yellow top.",
-    "fix": "Optional: make the body paint slightly darker or less blue."
+    "time": "11.45-12.8 s",
+    "what": "Boot interior is nearly black, with no spare wheel or lining detail.",
+    "fix": "Optional: lift the fill light and add a spare wheel and a floor mat."
    },
    {
     "severity": "note",
-    "time": "11-12 s",
-    "what": "The boot interior is almost all black, with no visible spare wheel or floor detail.",
-    "fix": "Optional: add a spare wheel or a boot mat."
+    "time": "all",
+    "what": "Body renders as dark navy rather than black, because of the blue key light. The source says black body with a yellow top.",
+    "fix": "Optional: warm the body albedo toward black."
    },
    {
     "severity": "note",
-    "time": "28.3 s",
-    "what": "The pedals are in deep shadow and barely readable.",
-    "fix": "Optional: add a fill light for this shot."
+    "time": "2.85 s, 5.05 s, 15.45 s, 17.85 s",
+    "what": "Inner face of the open doors is a plain blue panel with no door card or winder handle.",
+    "fix": "Optional: add a door card and handle."
    },
    {
     "severity": "note",
-    "time": "32.5-33 s",
-    "what": "The camera ends inside the rear seat, showing only red fabric.",
-    "fix": "Optional: end the sweep on the glove box instead."
+    "time": "20.45 s",
+    "what": "The meter box stands on a post by the right front fender. The facts mark its placement [A].",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "28.33 s, 31.9 s",
+    "what": "The pedals and glove box interior are too dark to read their movement.",
+    "fix": "Optional: add a light for the proof close-ups."
    }
   ],
   "fixes": []

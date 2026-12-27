@@ -9,6 +9,10 @@ ties together.
   held by cross strips laid over them; long pole sweeps. Its joints are pegged; ours are lashed.
 - No measured original of this raft was found: the size is that of the old model (made/raft_logs, 2.6 x 1.8 m). [A]
 
+- Photographs, opened and seen 2026-12-27 (not copied into the repo):
+  https://commons.wikimedia.org/wiki/File:Construction_of_a_raft.jpg (CC BY-SA 4.0): round logs side by side, dark weathered brown, branch stubs, sawn ends dark. Differs: theirs are far longer, not yet tied.
+  https://commons.wikimedia.org/wiki/File:Log_raft_on_Holston_River_-_NARA_-_280210.jpg (public domain, 1937): round logs held by long poles tied across them, long sweeps lying on top. Differs: theirs is a large timber raft.
+
 ## Target (set before the build)
 - [A] 2.60 long, 1.80 broad; logs 18 to 22 cm thick; height with the cross poles and the punting pole 0.355.
 - target_m = [2.600, 0.355, 1.800]
@@ -29,3 +33,12 @@ All sizes within the above, the number of logs and cross poles, the lashings' wi
 
 ## r2
 - defects: ends and rings right now; the lashings still read as thin staples; the sawn faces too orange and new; the third picture cuts the loose log's tip; the fourth against the light. Open, walk and spec ok; 73,800 triangles.
+
+## r3
+- defects: the lashings read as tied rope now; the fourth picture cuts the far log at the left (camera moved back for r4). Open, walk and spec ok; 80,232 triangles.
+
+## r4
+- defects: seen after the photographs: the bark's picture is stretched round the log (furrows thin as straw); the punting pole lies through the tops of the lashings. Open, walk and spec ok.
+
+## r5
+- defects: none that stops it. The bark reads broad now (still painted strokes, not cut furrows; no branch stubs as in the photograph); the punting pole lies clear of the ropes. Open, walk and spec ok; 80,232 triangles.

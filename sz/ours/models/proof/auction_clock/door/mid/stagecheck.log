@@ -1,0 +1,22 @@
+stagecheck: 0 figures, 4 objects, 140 frames at 10 fps ......
+places: P0@0.00s · shots: 1 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^auction clock$/ 2.8–3.6999999999999997 · the full-model test works 'front bezel' by itself
+  free: /^front bezel \(in auction clock\)$/ 2.8–3.6999999999999997 · the full-model test works 'front bezel' by itself
+  free: /^auction clock$/ 9.4–10.3 · the full-model test works 'rear hatch' by itself
+  free: /^rear hatch \(in auction clock\)$/ 9.4–10.3 · the full-model test works 'rear hatch' by itself
+  free: /^auction clock$/ 1.6–2.5 · the full-model test works 'hand' by itself
+  free: /^hand \(in auction clock\)$/ 1.6–2.5 · the full-model test works 'hand' by itself
+  free: /^auction clock$/ 6.4–7.300000000000001 · the full-model test works 'buyer button' by itself
+  free: /^buyer button \(in auction clock\)$/ 6.4–7.300000000000001 · the full-model test works 'buyer button' by itself
+  free: /^auction clock$/ 12.2–13.1 · the full-model test works 'brake lever' by itself
+  free: /^brake lever \(in auction clock\)$/ 12.2–13.1 · the full-model test works 'brake lever' by itself
+  free: /^auction clock$/ 0.6–1.5 · the full-model test works 'bell hammer' by itself
+  free: /^bell hammer \(in auction clock\)$/ 0.6–1.5 · the full-model test works 'bell hammer' by itself
+  free: /^auction clock$/ 3.6–4.5 · the full-model test works 'lot wheel 1' by itself
+  free: /^lot wheel 1 \(in auction clock\)$/ 3.6–4.5 · the full-model test works 'lot wheel 1' by itself
+  free: /^auction clock$/ 4.2–5.1000000000000005 · the full-model test works 'lot wheel 2' by itself
+  free: /^lot wheel 2 \(in auction clock\)$/ 4.2–5.1000000000000005 · the full-model test works 'lot wheel 2' by itself
+  free: /^auction clock$/ 4.8–5.7 · the full-model test works 'lot wheel 3' by itself
+  free: /^lot wheel 3 \(in auction clock\)$/ 4.8–5.7 · the full-model test works 'lot wheel 3' by itself
+STAGECHECK: pass (no findings)

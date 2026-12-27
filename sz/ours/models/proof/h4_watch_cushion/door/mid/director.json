@@ -1,0 +1,80 @@
+{
+ "id": "h4_watch_cushion",
+ "stage": "mid",
+ "module_sha": "516e6cd9b9e4afc4",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "516e6cd9b9e4afc4+04acf6838a38b083+mid",
+  "sight": "2689",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The pair case is shown opening one part at a time, and I read each as a hinge, not a slide. The bezel and glass ring swings open about its hinge at nine, 4.5 s to about 5.5 s (t04.60), and shuts again by 7.5 s. From 7.85 s the movement and dial plate swing up on the hinge at twelve, tilted above the inner case, and stay there through 11 s. The inner case then lifts out of the outer case at 12.2-12.7 s. Nothing shrinks or vanishes. No hand is expected.",
+   "2": "Yes. With the movement swung up (t07.85) I see a gilt engraved plate with scroll and leaf engraving. On it are red ruby jewels, black jewel settings, a balance cock, a white regulator disc with numbers and a brown square, and a winding square. Beneath the plate are gold pillars and the dial plate at a different depth. Below that is the empty inner case bowl, and under it the outer case. The cases are empty because the real type has an empty case, so it is not a black hole or a flat picture.",
+   "3": "No holes or torn faces. The see-through glass in the bezel ring (t04.60) is a real glass pane with clean edges, and the open case bowls are real open parts. The bezel ring crosses the bow ring in front of it at about 4.6-5.5 s without visible clipping. The hinge at twelve is mostly hidden behind the bow and pendant, so the movement could read as floating at 8.0 s. It sits at the back rim, so I treat that as a note.",
+   "4": "Yes. The opening and the inside are lit, in focus and unobstructed. In t07.85 the dial's shiny face catches a strong highlight. At 12.73 s the bright light pools inside the bowls are polished-metal reflections, not a glow blob.",
+   "5": "All ten pairs are right for the real type. The bezel swings on a hinge, the bow swivels on the pendant, and the inner watch and watch rise straight up. The hands turn about their centre, and the regulator disc and winding square turn in place. The movement swings out on its hinge. Two weak pairs: the balance cells look almost identical, so the 270 deg swing is not readable (note). The winding square is a plain knurled grey cube, which is simple but acceptable (note).",
+   "6": "None found. No flat picture stands in for a part, nothing passes through another, and the see-through gaps are the glass pane and the open bowls, both real open parts. The only possible floating read is the movement at 8-12 s with its hinge hidden behind the bow, but it is at the back rim, so a note.",
+   "7": "No side_by_side.jpg was in my files, so I did not judge this. From the stills alone, our bevels, brushed-gold materials, engraved movement and cushion with gold cord and tassel look well made."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.0-12.7 s",
+    "what": "The movement's hinge at twelve is hidden behind the bow, so the tilted movement can read as hovering over the case.",
+    "fix": "Optional: show or angle the hinge knuckle on the rim so the movement visibly attaches to the case."
+   },
+   {
+    "severity": "note",
+    "time": "9.25 s",
+    "what": "The balance pair is nearly identical at rest and at travel end, so the swing is not readable.",
+    "fix": "Optional: pick a time when the balance is at a different swing angle."
+   },
+   {
+    "severity": "note",
+    "time": "10.15 s",
+    "what": "The winding square is a plain knurled cube.",
+    "fix": "Optional detail only, and the facts do not source it."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The model is rendered in a glossy PBR style, richer than the flat cartoon look_pack frames. Stage mid does not show the model in the house look.",
+    "fix": "Check the look at the look step."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -41,3 +41,8 @@ The handset across four horns, the chrome wheel over the number ring, the slopin
 
 ## r8
 - defects: the model's judge called the handset upside down; photographs of cradle telephones (Western Electric 302 and 500, Wikipedia) show the handle on top and the caps facing down, as ours: now in the facts. It was right that the handset sat on the tips of the horns: it lies 14 mm lower now, between them.
+
+Final, judge: the centre card turned with the finger wheel and stood on its head. Seen by me: the gongs' profile is five straight pieces.
+
+## r9
+- defects: (changed for it) the card and its frame stand still, gongs on a true curve, the line cord lies flat under the cover's edge.

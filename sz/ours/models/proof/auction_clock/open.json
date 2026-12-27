@@ -1,0 +1,445 @@
+{
+ "id": "auction_clock",
+ "module_sha": "f6501d1670b26d14",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "front bezel",
+   "part": "front bezel",
+   "kind": "turn",
+   "motion": "the glass in its ring swings open on its hinge",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "rear hatch",
+   "part": "rear hatch",
+   "kind": "hinge",
+   "motion": "swings open on its hinge",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hand",
+   "part": "hand",
+   "kind": "turn",
+   "motion": "falls from a hundred against the clock until a buyer stops it",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "nl.wikipedia.org/wiki/Veilingklok"
+  },
+  {
+   "name": "buyer button",
+   "part": "buyer button",
+   "kind": "push",
+   "motion": "pressed by a buyer to stop the hand",
+   "limits": {
+    "m": [
+     0,
+     0.006
+    ]
+   },
+   "source": "nl.wikipedia.org/wiki/Veilingklok"
+  },
+  {
+   "name": "brake lever",
+   "part": "brake lever",
+   "kind": "turn",
+   "motion": "the magnets draw it onto the disc",
+   "limits": {
+    "deg": [
+     0,
+     4
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bell hammer",
+   "part": "bell hammer",
+   "kind": "turn",
+   "motion": "strikes the bell",
+   "limits": {
+    "deg": [
+     0,
+     17
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 1",
+   "part": "lot wheel 1",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 2",
+   "part": "lot wheel 2",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "lot wheel 3",
+   "part": "lot wheel 3",
+   "kind": "turn",
+   "motion": "turned to the next lot number",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "9 openings: front bezel, rear hatch, hand, buyer button, brake lever, bell hammer, lot wheel 1, lot wheel 2, lot wheel 3"
+  },
+  {
+   "opening": "front bezel",
+   "rule": "part",
+   "ok": true,
+   "detail": "'front bezel' is a group of its own"
+  },
+  {
+   "opening": "front bezel",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 66.0 cm from the part's middle (half its size 67.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "front bezel",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (30 at least)"
+  },
+  {
+   "opening": "front bezel",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the glass in its ring swings open on its hinge: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "front bezel",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "486 points move clear of every fixed part"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'rear hatch' is a group of its own"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 110\u00b0 (60 at least)"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swings open on its hinge: moves 110.0\u00b0, the real part 110.0\u00b0 (source A)"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 84 % of the rays land on 7 inside parts (dial back, magnets, works frame, brake disc, great wheel, return spring, motor), 3 depths"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "rear hatch",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "324 points move clear of every fixed part"
+  },
+  {
+   "opening": "hand",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand' is a group of its own"
+  },
+  {
+   "opening": "hand",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 18.2 cm from the part's middle (half its size 36.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hand",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hand",
+   "rule": "limits",
+   "ok": true,
+   "detail": "falls from a hundred against the clock until a buyer stops it: moves 360.0\u00b0, the real part 360.0\u00b0 (source nl.wikipedia.org/wiki/Veilingklok)"
+  },
+  {
+   "opening": "hand",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "737 points move clear of every fixed part"
+  },
+  {
+   "opening": "buyer button",
+   "rule": "part",
+   "ok": true,
+   "detail": "'buyer button' is a group of its own"
+  },
+  {
+   "opening": "buyer button",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "buyer button",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 6.0 mm"
+  },
+  {
+   "opening": "buyer button",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pressed by a buyer to stop the hand: moves 0.6 cm, the real part 0.6 cm (source nl.wikipedia.org/wiki/Veilingklok)"
+  },
+  {
+   "opening": "buyer button",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "171 points move clear of every fixed part"
+  },
+  {
+   "opening": "brake lever",
+   "rule": "part",
+   "ok": true,
+   "detail": "'brake lever' is a group of its own"
+  },
+  {
+   "opening": "brake lever",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 3.7 cm from the part's middle (half its size 8.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "brake lever",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 4\u00b0 (3 at least)"
+  },
+  {
+   "opening": "brake lever",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the magnets draw it onto the disc: moves 4.0\u00b0, the real part 4.0\u00b0 (source A)"
+  },
+  {
+   "opening": "brake lever",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "264 points move clear of every fixed part"
+  },
+  {
+   "opening": "bell hammer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bell hammer' is a group of its own"
+  },
+  {
+   "opening": "bell hammer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 4.6 cm from the part's middle (half its size 4.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bell hammer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 17\u00b0 (10 at least)"
+  },
+  {
+   "opening": "bell hammer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "strikes the bell: moves 17.0\u00b0, the real part 17.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bell hammer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "474 points move clear of every fixed part"
+  },
+  {
+   "opening": "lot wheel 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'lot wheel 1' is a group of its own"
+  },
+  {
+   "opening": "lot wheel 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.1 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "lot wheel 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "lot wheel 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turned to the next lot number: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "lot wheel 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "415 points move clear of every fixed part"
+  },
+  {
+   "opening": "lot wheel 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'lot wheel 2' is a group of its own"
+  },
+  {
+   "opening": "lot wheel 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.1 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "lot wheel 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "lot wheel 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turned to the next lot number: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "lot wheel 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "415 points move clear of every fixed part"
+  },
+  {
+   "opening": "lot wheel 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'lot wheel 3' is a group of its own"
+  },
+  {
+   "opening": "lot wheel 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.1 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "lot wheel 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "lot wheel 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turned to the next lot number: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "lot wheel 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "415 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: works behind the dial"
+  },
+  {
+   "opening": "works behind the dial",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 10 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 10 fixed, 1 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}
