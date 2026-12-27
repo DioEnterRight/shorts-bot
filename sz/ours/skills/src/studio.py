@@ -490,6 +490,25 @@ def c_sketch(a) -> int:
     return c_next(a)
 
 
+FILES = {"script": (("design.md", "the pictures, thought out before the words", "script"), ("lines.json", "the script itself: every spoken line; design.md alone is no script", "script")),
+         "camera": (("camera.json", "the camera plan, one entry for every line", "camera"),), "look": (("film.js", "the film's page, built up to its first scene", "film"),)}
+
+
+def written(ep: Path, step: str) -> None:
+    """Every file of the step is there and can be read. The answer names the one that is missing: a free model once wrote design.md again and again, because it was only told to "write the script"."""
+    for name, what, guide in FILES.get(step, ()):
+        p, form = ep / name, "" if (ep / name).suffix == ".js" else f" Its form: guide/{guide}.md."
+        if not p.exists() or not p.read_text(encoding="utf-8-sig").strip():
+            there = [n for n, *_ in FILES[step] if n != name and (ep / n).exists()]
+            stop(f"MISSING FILE: org/ws/episodes/{ep.name}/{name} ({what})." + (f" {', '.join(there)} is there, leave it as it is." if there else "") + form
+                 + f" Write this one file now, then: python studio.py judge {ep.name} {step}")
+        if p.suffix == ".json":
+            try:
+                json.loads(p.read_text(encoding="utf-8-sig"))
+            except ValueError as e:
+                stop(f"org/ws/episodes/{ep.name}/{name} is no valid JSON ({e}). Often a quotation mark inside a text without a backslash, or a comma too much. Repair that place, then: python studio.py judge {ep.name} {step}")
+
+
 def second_reader(ep: Path) -> list[dict]:
     """A free model's words: one more fresh reader goes through every line against the facts, before the judge (the automation does the same, pipeline of the free stories)."""
     from desk import brain, free_story
@@ -622,6 +641,8 @@ def c_brief(a) -> int:
             "THE LAST TEN VIDEOS (make this one unlike them):\n" + ("\n".join("- " + x for x in last_videos()) or "- none yet")]
     if faults:
         head.append("NAMED BY THE JUDGE IN THE STAGE BEFORE, repair these first:\n" + "\n".join(f"- {f.get('where')}: {f.get('what')} -> {f.get('fix')}" for f in faults))
+    if a.step in FILES:
+        t += "\n\nWRITE NOW, in org/ws/episodes/" + ep.name + "/, in this order: " + "; ".join(f"{i}. {n} ({w})" for i, (n, w, _) in enumerate(FILES[a.step], 1)) + f". Then: python studio.py judge {ep.name} {a.step}"
     f = work(ep) / f"brief_{a.step}.md"
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text("\n\n".join(head) + "\n\n" + for_step(a.step, t) + "\n", encoding="utf-8")
@@ -701,8 +722,7 @@ def c_judge(a) -> int:
     brain.HERE["folder"] = qc(ep) / "judge"
     before = {"camera": ("script!",), "look": ("camera",), "rough": ("look!",), "mid": ("rough",), "final": ("mid",)}
     need(ep, *before.get(step, ()))
-    if step == "script" and not (ep / "lines.json").exists():
-        stop(f"write the script first (python studio.py brief {ep.name} script)")
+    written(ep, step)
     settle_models(ep, step)
     if step == "script" and WHO == "free" and not a.anyway and (old := kept_lines(ep)):
         stop(f"You also changed lines that nobody named. Put these back word for word (or run it with --anyway when a named line needs it):\n{old}")

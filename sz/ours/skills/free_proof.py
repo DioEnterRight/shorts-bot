@@ -9,6 +9,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 from pathlib import Path
 
@@ -35,10 +36,20 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
     with urllib.request.urlopen(urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]}), timeout=60) as r:
         there = [m["id"] for m in json.loads(r.read())["data"] if "gpt" not in m["id"].lower()]
     cfg["freellm"]["models"] = [m for want in LIKED for m in there if want in m.lower() and "lite" not in m.lower()][:12]
-    print("free models of today:", cfg["freellm"]["models"], flush=True)
+    print("free models of today:", cfg["freellm"]["models"], "of", len(there), there[:60], flush=True)
+    cfg["freellm"]["models"].append("auto:smart")      # whatever free model answers when the good ones have used up their day
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
-    chat = lambda msgs: freellm.chat(cfg, msgs, budget)
+
+    def chat(msgs):
+        for wait in (0, 90, 420, 600, 900):      # a free key pauses for minutes; a buyer waits too
+            time.sleep(wait)
+            try:
+                return freellm.chat(cfg, msgs, budget)
+            except RuntimeError as e:
+                if "every model failed" not in str(e) or wait == 900:
+                    raise
+                print("all free models pause, waiting", flush=True)
 
     def run(args: list[str]) -> tuple[int, str]:
         p = subprocess.run([str(py), *args], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})

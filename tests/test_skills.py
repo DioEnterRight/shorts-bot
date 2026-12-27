@@ -85,6 +85,11 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
     assert "THE STORY IS CHOSEN" in brief and "Two the runner" in brief and "whose car" in brief and "Take its idea, not its numbers" in brief and "STORY CRAFT (a menu, no template" in brief and "WHAT THE SCRIPT WANTS ALTHOUGH IT LOOKS BROKEN" in brief
     ep = home / "org/ws/episodes/ride"
     lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
+    assert "MISSING FILE: org/ws/episodes/ride/design.md" in studio("judge", "ride", "script", ok=(1,))
+    ep.joinpath("design.md").write_text("x", encoding="utf-8")
+    assert "lines.json (the script itself" in (said := studio("judge", "ride", "script", ok=(1,))) and "design.md is there" in said and "WRITE NOW" in brief
+    ep.joinpath("lines.json").write_text('{"lines": [}', encoding="utf-8")
+    assert "no valid JSON" in studio("judge", "ride", "script", ok=(1,))
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")
     ep.joinpath("design.md").write_text("\n".join(f"- {x['id']}: on the road by the stadium; {', '.join(x['shows'])} in the middle of the picture, morning light, the camera goes along" for x in lines["lines"]), encoding="utf-8")
     assert "two sources" in studio("judge", "ride", "script", ok=(1,))

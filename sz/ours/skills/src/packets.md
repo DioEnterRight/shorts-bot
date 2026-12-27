@@ -19,6 +19,7 @@ RULES OF WORK
 - Only when a line needs a thing that the library does not have: build that ONE thing (guide/new_thing.md), the judge looks at it, save it. Nothing else is invented.
 - A judge's "fix": change ONLY the named things, then ask again, at most 3 times. "reject": make the step again.
 - Never draw a stage a second time. A fault of the rough: repair it in the mid. A fault of the mid: repair it in the final. Look at a still of that second.
+- An answer of the studio names what it wants: a missing file, a line, a command. Do exactly that one thing. The same answer came twice? Then you did something else: read it again.
 - Never answer the judge's question yourself. Never write the buyer's yes yourself.
 <!-- /packet -->
 
