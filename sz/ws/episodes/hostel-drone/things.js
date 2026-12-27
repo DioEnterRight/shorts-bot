@@ -108,7 +108,7 @@ export function tag(ctx) {
   const word = (s, wx, w, dy, rot) => { x.save(); x.translate(wx + w / 2, yc + dy); x.rotate(rot); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = 'rgba(30,62,170,.45)'; x.fillText(s, 5, 6); x.fillStyle = '#1b3fae'; x.fillText(s, 0, 0); x.lineWidth = 3; x.strokeStyle = 'rgba(20,40,130,.8)'; x.strokeText(s, -2, 2); x.restore(); };
   let shown = -1; const last = { pull: null, face: null }, local = q => g.worldToLocal(Array.isArray(q) ? V(...q) : q.clone());
   const paint = k => { x.clearRect(0, 0, TW, TH); x.drawImage(back.c, 0, 0); x.font = `800 ${size}px ${font()}`; word(A, x0, wa, -8, -.028); word(B, x0 + wa + sp, wb, 10, .022);
-    if (k > 0) { const ax = x0 - 55, bx = x0 + wa + 45, at = u => [lerp(ax, bx, u), yc + 30 - 75 * u + Math.sin(u * 9.4) * 20 + Math.sin(u * 27) * 6]; x.lineCap = x.lineJoin = 'round';
+    if (k > 0) { const ax = x0 - 55, bx = x0 + wa + 30, at = u => [lerp(ax, bx, u), yc + 30 - 75 * u + Math.sin(u * 9.4) * 20 + Math.sin(u * 27) * 6]; x.lineCap = x.lineJoin = 'round';
       for (const [lw, col, off] of [[62, '#c8141c', 0], [26, 'rgba(235,40,40,.9)', -12], [16, 'rgba(130,0,10,.55)', 20]]) { x.lineWidth = lw; x.strokeStyle = col; x.beginPath(); const n = Math.max(1, Math.round(60 * k)); for (let i = 0; i <= n; i++) { const [px, py] = at(k * i / n); i ? x.lineTo(px, py + off) : x.moveTo(px, py + off); } x.stroke(); } }
     c.t.needsUpdate = true; };
   // paper: clipped upper corners, a hole with a ring; origin of the paper group = the hole
@@ -196,8 +196,8 @@ export function pot(ctx) {
 // crowd(ctx, R6, CAST_IN, list): list = [{ at: [x, y, z], yaw?, seed?, kind?: 'boy'|'girl', out?: seconds, visible?: t => bool }]. Gallery people (at[1] > .5) look to +Z with their hands on the
 // railing (.44 m in front of them), yard people look to -Z. draw(t, state): state(t, i) = { k: 0..1 cheer, hold: 0..1 breath held, look: [x, y, z] } (a bare number = k). With `out` a person is
 // not there before that second and steps from z -1.3 to at[2] in .5 s. Everything is a pure function of t.
-const BOYS = [['check', '#3566c4', '#f4efe2', 'short', 'almond'], ['tee', '#1f9e9a', '#2b3a66', 'curly', 'brown'], ['kurta', '#e9e2f2', '#5a4a8a', 'parted', 'wheat'], ['tee', '#8a4fb0', '#33415c', 'swept', 'deep'], ['hoodie', '#d9517e', '#3d4a68', 'buzz', 'brown'], ['check', '#2e8a6a', '#e8d9b0', 'wild', 'wheat'], ['tee', '#f4f1e8', '#3a5f9a', 'short', 'almond']];
-const GIRLS = [['kurti', '#d9517e', '#ffd86a', 'longhair', 'wheat'], ['kurti', '#2f7fd0', '#f4f1e8', 'bob', 'almond'], ['tee', '#b06ad0', '#3a4266', 'pixie', 'brown'], ['kurti', '#1f9e9a', '#f2b8cc', 'bun', 'brown'], ['hoodie', '#7ab8e8', '#44506e', 'longhair', 'wheat'], ['kurti', '#c8344a', '#f0e2c0', 'bob', 'deep'], ['kurti', '#6a5ad0', '#8ad0c0', 'pixie', 'almond']];
+const BOYS = [['check', '#3566c4', '#f4efe2', 'short', 'almond'], ['tee', '#1f9e9a', '#2b3a66', 'curly', 'brown'], ['kurta', '#e9e2f2', '#5a4a8a', 'parted', 'wheat'], ['tee', '#8a4fb0', '#33415c', 'swept', 'deep'], ['hoodie', '#d9517e', '#3d4a68', 'buzz', 'brown'], ['check', '#4a5ac0', '#e8d9b0', 'wild', 'wheat'], ['tee', '#f4f1e8', '#3a5f9a', 'short', 'almond']];
+const GIRLS = [['kurti', '#d9517e', '#ffd86a', 'longhair', 'wheat'], ['kurti', '#2f7fd0', '#f4f1e8', 'bob', 'almond'], ['tee', '#b06ad0', '#3a4266', 'pixie', 'brown'], ['kurti', '#1f9e9a', '#f2b8cc', 'bun', 'brown'], ['hoodie', '#7ab8e8', '#44506e', 'longhair', 'wheat'], ['kurti', '#3a86a8', '#f0e2c0', 'bob', 'deep'], ['kurti', '#6a5ad0', '#8ad0c0', 'pixie', 'almond']];
 function costume(style, col, two) {
   return B => {
     B.band(0, 1, col);
@@ -223,13 +223,13 @@ function defOf(girl, n, seed) {
 export function crowd(ctx, R6, CAST_IN, list) {
   let nb = 0, ng = 0;
   const figs = list.map((e, i) => { const seed = e.seed ?? i + 1, girl = e.kind ? /girl/.test(e.kind) : i % 3 === 1, def = CAST_IN[e.kind] || defOf(girl, girl ? ng++ : nb++, seed), at = V(...e.at), high = at.y > .5;
-    const p = R6.make(ctx, def, { maxPx: high ? 1700 : 2400 }); return { i, e, seed, def, p, G: p.G, at, high, yaw: e.yaw ?? (high ? PI / 2 : -PI / 2) }; });
+    const p = R6.make(ctx, def, { maxPx: high ? 1700 : 2400, cast: !high }); return { i, e, seed, def, p, G: p.G, at, high, yaw: e.yaw ?? (high ? PI / 2 : -PI / 2) }; });
   const visible = (i, t) => { const e = figs[i].e; return e.visible ? !!e.visible(t) : e.out === undefined || t >= e.out; };
   const read = (state, t, i) => { const s = state ? state(t, i) : 0; return typeof s === 'number' ? { k: s, hold: 0 } : s || { k: 0, hold: 0 }; };
   function pose(f, t, state, show) {
     const { i, seed, G, at, yaw } = f, lag = hash(seed * 3.1) * .16; let k = 0, h = 0; for (const d of [0, .06, .12, .18]) { const s = read(state, t - lag - d, i); k += clamp(s.k || 0) / 4; h += clamp(s.hold || 0) / 4; }
     k = sst(k); h = sst(h) * (1 - k); const look = read(state, t - lag * .5, i).look;
-    const u = f.e.out === undefined ? 1 : clamp((t - f.e.out) / .5), F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(F.z, 0, -F.x), pos = V(at.x, at.y, lerp(-1.3, at.z, sst(u)));
+    const u = f.e.out === undefined || !f.high ? 1 : clamp((t - f.e.out) / .5), F = V(Math.cos(yaw), 0, Math.sin(yaw)), Lv = V(F.z, 0, -F.x), pos = V(at.x, at.y, lerp(-1.3, at.z, sst(u)));
     const S = R6.stand(G, pos, yaw, t, { seed }); S.on = show && visible(i, t);
     if (u < 1) for (const [s, q] of [['L', 0], ['R', .5]]) { const a = Math.max(0, Math.sin((u * 1.5 + q) * TAU)); S.feet[s].lift = a * .05; S.feet[s].p.y += a * .05; }
     const rail = f.high && u >= 1, rest = s => { const sg = s === 'L' ? 1 : -1; return rail ? { p: V(at.x, at.y + .99, at.z + .41).addScaledVector(Lv, sg * .19), kind: 'fist' } : { a: [.07, .17, -1.05] }; };
@@ -246,7 +246,7 @@ export function crowd(ctx, R6, CAST_IN, list) {
     S.E = R6.mixE(R6.mixE(calm, gasp, h), joy, clamp(k * 1.4)); S.E.blink = k > .4 ? 0 : R6.blink(t, seed * 1.7); if (k > .4) S.E.mopen = .75 + .25 * Math.sin(w * 2.3 + ph * 6);
     return S;
   }
-  return { figs, visible, draw(t, state, show = true) { for (const f of figs) { const S = pose(f, t, state, show); f.p.draw(S, { t, cast: !f.high }); } return this; } };
+  return { figs, visible, draw(t, state, show = true) { for (const f of figs) { const S = pose(f, t, state, show); f.p.draw(S, { t }); } return this; } };
 }
 
 // ── demo: t 0 cart, scale, pot · 1 the held things · 2 the tag (struck by the fraction) · 3 lamp and steam · 4 the crowd (cheer by the fraction) · 5 the crowd holding its breath, then coming out
