@@ -591,7 +591,9 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: boo
         shutil.rmtree(qc / d, ignore_errors=True)
     gs, seen = [], set()
     for g in sj.get("grips") or []:
-        k = f"{float(g['t']):.2f}"
+        k, (x0, x1, y0, y1) = f"{float(g['t']):.2f}", g["rect"]
+        if x0 > 1 or x1 < -1 or y0 > 1 or y1 < -1:   # the prop lies wholly outside the picture at that moment: a crop would show something else
+            continue
         if k not in seen and len(gs) < 16:
             seen.add(k)
             gs.append({**g, "t": float(k)})

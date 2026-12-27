@@ -10775,7 +10775,7 @@
    "source": "built for Cons & Coins on the maker sack_flour of props/shop_goods.js, 2026-12-26",
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/printed_sack/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/printed_sack.glb",
    "keywords": [
     {
      "k": "procedural modeling",
@@ -10815,17 +10815,16 @@
      "name": "paper label",
      "part": "paper label",
      "kind": "push",
-     "motion": "soaked loose at a corner, peeled back and drawn off",
+     "motion": "soaked loose at a corner, peeled back, then slides down the sack as the paper lies back",
      "limits": {
       "m": [
        0,
-       0.13
+       0.028
       ]
      },
      "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
     }
    ],
-   "status": "not saved yet: no hands proof, no door-open test film, no director's pass (proof/wash_place/REPORT.md)",
    "film": {
     "set": "meadow",
     "at": [
@@ -11027,7 +11026,7 @@
    "source": "built for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/wash_place/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wash_place.glb",
    "keywords": [
     {
      "k": "procedural modeling",
@@ -11054,7 +11053,7 @@
      "where": "washing on the line and the back of the paper label: a little daylight comes through"
     }
    ],
-   "poly": 30948,
+   "poly": 31788,
    "size_m": [
     5.2235,
     2.001,
@@ -11071,13 +11070,12 @@
      "limits": {
       "m": [
        0,
-       0.17
+       0.16
       ]
      },
      "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
     }
    ],
-   "status": "not saved yet: no hands proof, no door-open test film, no director's pass (proof/wash_place/REPORT.md)",
    "film": {
     "set": "meadow",
     "at": [
