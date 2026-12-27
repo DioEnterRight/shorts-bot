@@ -21,3 +21,7 @@ Assumed: No source shows an open tray on a counter: the tray, its wood, corners 
 - sheet: r2/sheet.jpg (GitHub run 52159265398)
 - defects: the handfuls stand so far out of line that the stack looks knocked about.
 - repairs: offsets and turns cut to under half.
+
+## r3
+- sheet: r3/sheet.jpg (GitHub run 52165047787)
+- defects: none seen; the handfuls stand a little out of line, as a stack filled by hand does.

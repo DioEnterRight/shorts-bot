@@ -21,3 +21,7 @@ Assumed: [A] that a US ticket of 1896 had the Edmondson size; colour, band, seri
 - sheet: r2/sheet.jpg (GitHub run 52159265398)
 - defects: the stamp's ring still clips the last letter of the band's words.
 - repairs: ring a little smaller, lower and further right; the band's words narrower.
+
+## r3
+- sheet: r3/sheet.jpg (GitHub run 52165047787)
+- defects: none seen; the ring of the stamp clears the words of the band.

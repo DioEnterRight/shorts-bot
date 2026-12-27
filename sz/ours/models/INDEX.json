@@ -10743,7 +10743,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ticket_tray/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ticket_tray.glb",
    "facts": "Card tickets of the Edmondson size (57.2 x 31.0 x 0.79 mm) were kept in separate stacks by destination and type (Wikipedia 'Edmondson railway ticket'). US patent 86,277 (Brewster, 1869): a railroad ticket case of removable drawers, each holding its stack of tickets. A US depot ticket cabinet of about 1890 holds tickets in a removable rack (harpgallery.com listing). [A] an open tray on the counter, its wood, brass corners and every size; 60 cards when full.",
    "grips": [],
    "held": false,
@@ -10757,7 +10757,14 @@
      "where": "varnished wood, brass, card"
     }
    ],
-   "status": "not saved yet"
+   "poly": 3144,
+   "size_m": [
+    0.0692,
+    0.0524,
+    0.043
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ink_pad",

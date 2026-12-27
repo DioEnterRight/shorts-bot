@@ -23,3 +23,8 @@ Assumed: No source gives a size or the exact turned profile of an 1896 stamp: al
 - defects: the look at the type is cut off at the left.
 - repairs: that camera further back.
 - round 1 repairs seen: head turned smooth, TICKET OFFICE in raised mirror letters.
+
+## r3
+- sheet: r3/sheet.jpg (GitHub run 52165047787)
+- defects: none that fails the standard; noted, left: under the warm light the faces of the raised letters read paler than the plate around them.
+- round 2 repair seen: the look at the type is whole.
