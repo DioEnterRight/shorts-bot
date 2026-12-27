@@ -3,11 +3,12 @@ free menu. Here the same words and choices stand as small questions. Our own exa
 
 <!-- packet:free_script -->
 THE STORY, STEP BY STEP. Answer these eleven questions in design.md first, one short sentence each. Then write the lines.
-1 ACT: what does somebody do against their own interest, already in line 1? (or: which rule breaks itself?)
+1 ACT: what does somebody do against their own interest, already in the first words of line 1? (or: which rule breaks itself?) Line 2 makes it stranger and explains nothing.
 2 WRONG OPINION: who says out loud what everybody would think? This is one line, in quotation marks.
 3 CLUE: which thing lies in the picture early and looks like something else (a joke, dirt, a habit)? This is "plant".
 4 THREE STATES: how does the main thing look at the start, in the middle, at the end?
-5 ANSWER SEEN: in which line does the viewer SEE the answer? This is "twist". The next line gives the reason in plain words.
+5 ANSWER SEEN: in which line does the viewer SEE the answer? This is "twist". The next line gives the reason in plain words and calls the clue by the same word as in 3. One trick, one reason: does a listener have to
+work it out? Then take a person or a thing out of the story.
 6 AFTER IT: what new thing does each later line bring? A line that repeats is taken out.
 7 LAST LINE: which word or thing from the first lines comes back? This is "payoff".
 8 INSIDE: ask it for every line: does this line explain an inside, or how something works? Yes: one entry in "intended" with "what": "see-inside".

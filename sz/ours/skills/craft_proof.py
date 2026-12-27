@@ -1,8 +1,8 @@
 """Do the story craft texts make better stories? The same maker writes the same six topics twice from the skill's own brief: once with the story craft in it, once with only that part taken out. A fresh reader who
-knows nothing of this gets the two stories of a topic side by side, twice, with the places changed; a story wins a topic only when it wins from both places. The reader is asked what a viewer would say, never the
+knows nothing of this gets the two stories of a topic side by side, four times, the places changed; a story wins a topic when at least three of the four readings say so. The reader is asked what a viewer would say, never the
 craft's own words.   (in CI: .github/workflows/skill-proof.yml, job craft)
 
-  python sz/ours/skills/craft_proof.py org-claude-english|org-free-hindi <studio folder> <result folder>
+  python sz/ours/skills/craft_proof.py org-claude-english|org-free-hindi <studio folder> <result folder> [new]
 """
 import json
 import os
@@ -14,12 +14,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-TOPICS = ["a clock maker stops his own big clock every day at noon, and nobody in the small town knows why",
-          "a tea seller finds a lost watch, and the watch brings him customers",
-          "a postman brings an old woman an empty envelope every Friday, and she always thanks him",
-          "a museum guard locks the door from the outside every night and throws the key into the river",
-          "a barber asks his richest customer for the smallest price",
-          "two brothers build a wall through the middle of their own house"]
+OLD = ["a clock maker stops his own big clock every day at noon, and nobody in the small town knows why",
+       "a tea seller finds a lost watch, and the watch brings him customers",
+       "a postman brings an old woman an empty envelope every Friday, and she always thanks him",
+       "a museum guard locks the door from the outside every night and throws the key into the river",
+       "a barber asks his richest customer for the smallest price",
+       "two brothers build a wall through the middle of their own house"]
+NEW = ["a baker throws the best loaf of every morning over the wall of the prison", "a ferryman takes no money from people who are in a hurry", "a teacher gives the best mark to the only pupil who wrote nothing",
+       "a farmer paints one of his white cows black every spring", "an umbrella seller gives his umbrellas away for nothing on dry days", "a rich woman buys the same broken chair at every market"]      # for a second round
 HOW = ["--model", "claude-sonnet-5-6", "--effort", "medium", "--strict-mcp-config", "--disable-slash-commands", "--setting-sources", "", "--tools", "", "--max-turns", "2"]
 ASK = """You watch many short story videos on your phone. Below are the narrations of two 45 second videos about the same subject, A and B. Read each once, as you would hear it. Judge the story only: not the length, not
 the spelling, not which one sounds more literary.
@@ -67,7 +69,8 @@ def js(text: str) -> dict:
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
-def main(skill: str, home: str, out: str) -> int:
+def main(skill: str, home: str, out: str, topics: str = "") -> int:
+    TOPICS = NEW if topics == "new" else OLD
     home, out = Path(home).resolve(), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
@@ -110,13 +113,13 @@ def main(skill: str, home: str, out: str) -> int:
 
     said: dict = {i: [] for i in pairs}
     with ThreadPoolExecutor(3) as pool:
-        for i, a in pool.map(read, [(i, f) for i in pairs for f in ("with", "without")]):
+        for i, a in pool.map(read, [(i, f) for i in pairs for f in ("with", "without") * 2]):
             said[i].append(a)
     count = {q: {"with": 0, "without": 0, "same": 0} for q in ASKED}
     for rows in said.values():
         for q in ASKED:
-            x, y = rows[0][q], rows[1][q]
-            count[q][x if x == y else "same"] += 1
+            most = [k for k in ("with", "without") if sum(r[q] == k for r in rows) >= 3]
+            count[q][most[0] if most else "same"] += 1
     (out / f"{skill}.json").write_text(json.dumps({"skill": skill, "count": count, "pairs": [{"topic": TOPICS[i], "with": told[i, "with"][0], "without": told[i, "without"][0], "reader": said[i]} for i in pairs]},
                                                   ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"CRAFT {skill}: {len(pairs)} topics, " + "; ".join(f"{q}: with {c['with']}, without {c['without']}, same {c['same']}" for q, c in count.items()), flush=True)
@@ -131,4 +134,4 @@ def freellm_models(f: dict) -> list[str]:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(*sys.argv[1:4]))
+    raise SystemExit(main(*sys.argv[1:5]))
