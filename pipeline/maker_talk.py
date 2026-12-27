@@ -21,7 +21,7 @@ CLAIMS = {      # what the maker may claim: which kinds of fault it can explain,
     "bursts": (("flicker", "unfinished", "floating"), "thing, cause, t", "the pieces are not there before: at second t the cause breaks, blows up or is hit and the pieces come out of it"),
     "rewind": (("floating", "flicker", "unfinished"), "thing, cause, t", "time runs backwards: the pieces (thing) fly together and at second t they are the whole again (cause)"),
     "hangs": (("floating",), "thing, cause", "the thing hangs on something seen in the picture that goes up from it (cause: a rope, a chain, a hook)"),
-    "stands": (("floating",), "thing", "the thing stands on something one hardly sees (glass, ice, water)"),
+    "stands": (("floating",), "thing, cause", "the thing stands on something one hardly sees (cause: a glass plate, ice)"),
     "cut": (("flicker", "light"), "t", "at second t the film changes place or time, planned in its list of cuts"),
     "event": (("light",), "t", "at second t something is heard and seen that makes this light (a blast, a flash, a lamp switched on)"),
 }
@@ -91,6 +91,18 @@ def _falls(p: list[tuple]) -> bool:
     return G[0] <= 2 * float(np.polyfit(t - t[0], [q[2] for q in p], 2)[0]) <= G[1]
 
 
+def _hanging(s: dict, but: list[dict], a: float, b: float) -> str:
+    """Another thing that stands still in the air in these seconds with no hand near it: the maker may not answer for one thing with the flight of another."""
+    for x in s["things"]:
+        if "p" not in x or x in but:
+            continue
+        q = [p for p in _path(s, x) if a <= p[0] <= b + .5 and .08 < p[4] < 90 and (len(p) < 10 or p[9] > .25)]
+        still = [n[0] for m, n in zip(q, q[1:], strict=False) if n[0] - m[0] < .2 and _apart(m, n) < .005]
+        if len(still) > 3 and still[-1] - still[0] > .3:
+            return x["name"]
+    return ""
+
+
 def prove(claim: dict, fault: dict, s: dict) -> str:
     """"" = the scene data shows what the maker claims; else why not."""
     kind = str(claim.get("claim"))
@@ -115,11 +127,15 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
         things = [x for x in things if x not in cause]
     if not things:
         return f"no thing named {claim.get('thing')} in the scene"
-    if kind == "stands":
-        off = [q for x in things for q in _path(s, x) if fault["from"] <= q[0] <= fault["to"] and q[4] > .03]
-        return f"there is nothing under it at {off[0][0]:.2f} s" if off else ""
     if not cause:
         return f"no cause named {claim.get('cause')} in the scene: a thing in the air without a cause is a fault"
+    if kind == "stands":      # box on box: a ray does not see glass
+        for x in things:
+            for q in _path(s, x):
+                if fault["from"] <= q[0] <= fault["to"] and not any(c and abs(c[0] - q[0]) < .01 and len(c) > 8 and len(q) > 8 and abs(q[5] - c[6]) <= .03 and abs(q[1] - c[1]) <= c[7] and abs(q[3] - c[3]) <= c[8]
+                                                                    for c in (_at(_path(s, y), q[0]) for y in cause)):
+                    return f"{x['name']} does not stand on {claim.get('cause')} at {q[0]:.2f} s"
+        return ""
     if kind == "hangs":
         for x in things:
             for q in _path(s, x):
@@ -162,6 +178,8 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
             return f"{x['name']} does not fly and fall as a thrown thing does"
         if air and air[-1][0] >= s["t"][-1] - .05 and len(air) > 3 and _apart(air[-1], air[-3]) < .01:
             return f"{x['name']} stays hanging in the air"
+    if other := _hanging(s, things + cause, fault["from"], fault["to"]):
+        return f"{other} hangs still in the air there, and this does not explain it"
     return ""
 
 
