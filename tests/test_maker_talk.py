@@ -1,6 +1,7 @@
 """The judge talks with the maker: right-but-strange passes when the scene shows it and a fresh viewer agrees; a false excuse never does (owner, 27 December 2026)."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -24,7 +25,7 @@ def piece(vx, vy, t0=2.0, x0=0.0):
 
 
 THINGS = [{"name": "barrel", "p": [[0, .5, 0, 0] if t < 2 else None for t in T]}, {"name": "barrel stave 1", "p": piece(2, 4)}, {"name": "barrel stave 2", "p": piece(-1.5, 5)},
-          {"name": "crate", "p": [[0.5, 1 + .01 * (t > 1), 0, 1.0] for t in T]}, {"name": "balloon", "p": [[1, 1 + t, 0, 1 + t] if t >= 2 else [1, 1, 0, 0] for t in T]}, {"name": "far stave", "p": piece(1, 4, x0=9)}, {"name": "lamp", "at": [2, 1, 0, 0]}]
+          {"name": "crate", "p": [[0.5, 1 + .01 * (t > 1), 0, 1.0, .9, 1.1, .1, .1, .1] for t in T]}, {"name": "balloon", "p": [[1, 1 + t, 0, 1 + t] if t >= 2 else [1, 1, 0, 0] for t in T]}, {"name": "far stave", "p": piece(1, 4, x0=9)}, {"name": "lamp", "at": [2, 1, 0, 0]}]
 
 
 @pytest.fixture
@@ -86,7 +87,7 @@ def test_meant_is_not_enough_when_a_fresh_viewer_does_not_see_it(ep, looks, talk
 
 
 @pytest.mark.parametrize(("name", "claim", "ok"), [("load", {"claim": "hangs", "thing": "load", "cause": "rope"}, True), ("crate", {"claim": "hangs", "thing": "crate", "cause": "rope"}, False), ("load", {"claim": "hangs", "thing": "load", "cause": "short string"}, False),
-                                                   ("glass cup", {"claim": "stands", "thing": "glass cup"}, True), ("crate", {"claim": "stands", "thing": "crate"}, False),
+                                                   ("glass cup", {"claim": "stands", "thing": "cup", "cause": "pane"}, True), ("mug", {"claim": "stands", "thing": "mug", "cause": "pane"}, False), ("crate", {"claim": "stands", "thing": "crate", "cause": "pane"}, False),
                                                    ("shard", {"claim": "rewind", "thing": "shard", "cause": "plate", "t": 4.0}, True), ("shard", {"claim": "rewind", "thing": "crate", "cause": "plate", "t": 4.0}, False), ("shard", {"claim": "rewind", "thing": "shard", "cause": "lamp", "t": 4.0}, False)])
 def test_things_that_look_impossible_and_are_right(ep, name, claim, ok):
     """A load on a thin rope, a cup on a glass plate, a plate that jumps together again: the scene shows it, and the same words about another thing are refused."""
@@ -95,7 +96,7 @@ def test_things_that_look_impossible_and_are_right(ep, name, claim, ok):
     p = ep.parents[1] / "qc" / "x" / "tracks.json"
     d = json.loads(p.read_text(encoding="utf-8"))
     d["things"] = [x for x in d["things"] if x["name"] in ("crate", "lamp")] + [{"name": "load", "p": flat(3, 1.2, 0, 1, 1.0, 1.4)}, {"name": "rope", "p": flat(3, 2.4, 0, 99, 1.4, 3.4)}, {"name": "short string", "p": flat(3, 1.45, 0, 99, 1.4, 1.5)},
-                                                                              {"name": "glass cup", "p": flat(1, .8, 1, .005, .7, .9)}, {"name": "shard", "p": back}, {"name": "plate", "p": [[0, 0, 0, 0, 0, 0] if t >= 4 else None for t in T]}]
+                                                                              {"name": "cup", "p": flat(1, .8, 1, .7, .7, .9, .1, .1)}, {"name": "mug", "p": flat(1, .8, 2, .7, .7, .9, .1, .1)}, {"name": "pane", "p": flat(1, .69, 1, 99, .68, .7, .4, .4)}, {"name": "shard", "p": back}, {"name": "plate", "p": [[0, 0, 0, 0, 0, 0] if t >= 4 else None for t in T]}]
     p.write_text(json.dumps(d), encoding="utf-8")
     f = fault("floating", 3.2, 3.8)
     assert (maker_talk.prove(claim, f, maker_talk.scene(ep)) == "") is ok
@@ -129,3 +130,33 @@ def test_the_free_reader_gets_each_question_in_a_small_form(monkeypatch, tmp_pat
     shown = film_judge.ask_free(intended.ASK_SHOWN.format(style="", rows="i1 (i1_wanted.jpg): ghost: old driver"), [tmp_path / "i1_wanted.jpg"])
     assert (fresh["F1"]["looks"], meant["F2"]["says"], shown["i1"]["says"]) == ("right", "meant", "meant")
     assert "mistake of the film" in got[0] and "it hangs" in got[1] and "wanted: floating" in got[1] and "old driver" in got[2]
+
+
+@pytest.mark.parametrize(("hand", "ok"), [(99, False), (.1, True)])
+def test_the_flight_of_one_thing_does_not_excuse_another_that_hangs(ep, hand, ok):
+    p = ep.parents[1] / "qc" / "x" / "tracks.json"
+    d = json.loads(p.read_text(encoding="utf-8"))
+    d["things"] = [x for x in d["things"] if x["name"].startswith("barrel")] + [{"name": "loose board", "p": [[min(t, 2.4), 1, 0, 1, .9, 1.1, .1, .1, hand] for t in T]}]
+    p.write_text(json.dumps(d), encoding="utf-8")
+    why = maker_talk.prove(says(thing="barrel stave")["F1"], fault(), maker_talk.scene(ep))
+    assert (why == "") is ok and (ok or "loose board hangs still" in why)
+
+
+PAIRS = Path(__file__).resolve().parents[1] / "sz" / "ours" / "tests" / "judge_pairs"
+
+
+@pytest.mark.parametrize(("film", "claim", "thing", "cause", "t", "span", "kind", "right"), [
+    ("hard", "hangs", "load", "rope", 0, (.2, 2.8), "floating", True), ("hard", "hangs", "blue case", "rope", 0, (.2, 2.8), "floating", False),
+    ("hard", "stands", "teapot", "glass shelf", 0, (3.2, 5.8), "floating", True), ("hard", "stands", "jar", "glass shelf", 0, (3.2, 5.8), "floating", True), ("hard", "stands", "mug", "glass shelf", 0, (3.2, 5.8), "floating", False),
+    ("hard", "rewind", "vase shard", "vase", 8, (7.2, 7.9), "floating", True), ("hard", "rewind", "red ball", "vase", 8, (6.5, 7.9), "floating", False),
+    ("hard", "bursts", "carton bead", "carton", 10, (10.2, 10.4), "floating", True), ("hard", "bursts", "loose bead", "carton", 10, (11, 11.9), "floating", False), ("hard", "bursts", "carton bead", "carton", 10, (10.9, 11.6), "floating", False),
+    ("talk", "thrown", "barrel stave", "barrel", 1.2, (1.3, 1.9), "floating", True), ("talk", "bursts", "barrel stave", "barrel", 1.2, (1.17, 1.3), "flicker", True),
+    ("talk", "thrown", "crate", "barrel", 1.2, (3, 5.9), "floating", False), ("talk", "bursts", "cup", "barrel", 1.2, (4.47, 4.6), "flicker", False)])
+def test_the_fourteen_known_answers_of_the_real_pair_films(tmp_path, film, claim, thing, cause, t, span, kind, right):
+    ep = tmp_path / "ws" / "episodes" / film
+    (ep / "audio").mkdir(parents=True)
+    (tmp_path / "ws" / "qc" / film).mkdir(parents=True)
+    (ep / "audio" / "events.json").write_text((PAIRS / film / "audio" / "events.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "ws" / "qc" / film / "tracks.json").write_text((PAIRS / film / "tracks.json").read_text(encoding="utf-8"), encoding="utf-8")
+    why = maker_talk.prove({"claim": claim, "thing": thing, "cause": cause, "t": t}, {"kind": kind, "from": span[0], "to": span[1]}, maker_talk.scene(ep))
+    assert (why == "") is right, why
