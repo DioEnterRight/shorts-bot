@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
 import { kit, own, painted, used, clamp, measure } from './hand_kit.js';
-import { slab, roll, ring, worn, smooth, clockGlass, gear, spiral, rect } from './clock_works.js';
+import { slab, roll, ring, turned, worn, smooth, clockGlass, gear, spiral, rect } from './clock_works.js';
 
 const G = M.G, PI = Math.PI, RAD = PI / 180;
 export const DIM = { R: .68, DIAL: .60, D: .24, CY: 1.70 };
@@ -18,8 +18,8 @@ const INK = '#14120f', RED = '#8f1d14';
 
 export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 147 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'auction clock'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
-  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: 1, color: '#6f5d3b', normalMap: null, roughnessMap: null, envMapIntensity: .45, age: { uAgK: [.4, .2, .3, 1], uAgT: [.04, .15, .15, .2] } }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
-    copper = S.copper, glass = clockGlass(ctx), rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = own(S.steel, { color: '#6f6d68' }), red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
+  const oak = own(S.oak_dark, { color: '#5c3f26' }), oakIn = own(S.oak, { color: '#7d6144' }), brass = own(S.brass, { roughness: .36, color: '#b39247', normalMap: null, roughnessMap: null, envMapIntensity: .8, age: { uAgK: [.4, .2, .3, 1], uAgT: [.04, .15, .15, .2] } }), steel = S.steel, iron = own(S.cast_iron), black = own(S.enamel_black), white = own(S.enamel_white, { color: '#d8d0ba' }),
+    copper = S.copper, glass = clockGlass(ctx), rubber = S.rubber, bake = own(S.enamel_black, { color: '#1a100c', clearcoat: .7 }), tin = new THREE.MeshStandardMaterial({ color: '#8d8a83', metalness: 1, roughness: .38 }), /* plain brushed steel, no picture */ red = own(S.enamel_black, { color: RED }), felt = new THREE.MeshStandardMaterial({ color: '#6c2a20', roughness: .95 });
   const add = (n, mat, geos, par = inner) => { const g = G.merge(geos.map(x => { if (mat === brass || mat === glass || mat === white || mat === red || mat === bake) return smooth(x); x = x.index ? x.toNonIndexed() : x; G.boxUV(x); return worn(x); })); const m = new THREE.Mesh(g, mat); m.name = n; m.castShadow = mat !== glass; m.receiveShadow = true; if (mat === glass) m.renderOrder = 2; par.add(m); return m; };
   const part = (n, x, y, z, par = inner) => { const g = new THREE.Group(); g.name = n; g.position.set(x, y, z); par.add(g); return g; };
   const paint = (n, geo, map, par, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: .34, clearcoat: .5, clearcoatRoughness: .12, transparent: true, alphaTest: .4, ...o })); m.name = n; m.receiveShadow = true; par.add(m); return m; };
@@ -87,8 +87,8 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
   const pinion = part('motor pinion', -.128, 0, -.014, body); add('', steel, [gear(.019, 18, .012, 0), roll(.006, .05, 0, 0, -.012, 12)], pinion); add('', brass, [gear(.042, 48, .004, 4).translate(0, 0, -.022)], pinion);
   { const x = -.128, y = -.0; add('motor', black, [roll(.072, .06, x, y, -.075, 48), roll(.078, .008, x, y, -.046, 48), roll(.078, .008, x, y, -.104, 48), BOX(.19, .02, .07, x, y - .078, -.075), BOX(.02, .16, .012, x, y - .10, -.004)], body);
     add('motor windings', copper, [new THREE.TorusGeometry(.060, .011, 12, 48).translate(x, y, -.106), ...Array.from({ length: 12 }, (_, i) => roll(.009, .018, x + Math.cos(i * PI / 6) * .048, y + Math.sin(i * PI / 6) * .048, -.108, 10))], body); }
-  const disc = part('brake disc', .150, .075, -.014, body); add('', tin, [slab(.066, 0, .004, [.016, ...[0, 1, 2, 3].map(i => new THREE.Path().absarc(Math.cos(i * PI / 2) * .040, Math.sin(i * PI / 2) * .040, .012, 0, PI * 2, true))], .001)], disc); add('', steel, [gear(.022, 22, .009, 0).translate(0, 0, .002), roll(.005, .05, 0, 0, .014, 10)], disc);
-  const brake = part('brake lever', .268, -.02, -.016, body); add('', steel, [slab([[-.012, -.012], [.012, -.012], [-.030, .105], [-.048, .098]], 0, .008, [], .001), slab([[-.010, .004], [.008, -.008], [-.012, -.052], [-.028, -.044]], 0, .008, [], .001), roll(.012, .02, 0, 0, .004, 16)], brake); add('', felt, [BOX(.013, .030, .008, -.038, .101, .004)], brake);
+  const disc = part('brake disc', .150, .075, -.014, body); add('', tin, [slab(.066, 0, .004, [.016, ...[0, 1, 2, 3].map(i => new THREE.Path().absarc(Math.cos(i * PI / 2) * .040, Math.sin(i * PI / 2) * .040, .012, 0, PI * 2, true))], .001)], disc); add('', tin, [gear(.022, 22, .009, 0).translate(0, 0, .002), roll(.005, .05, 0, 0, .014, 10)], disc);
+  const brake = part('brake lever', .268, -.02, -.016, body); add('', tin, [slab([[-.012, -.012], [.012, -.012], [-.030, .105], [-.048, .098]], 0, .008, [], .001), slab([[-.010, .004], [.008, -.008], [-.012, -.052], [-.028, -.044]], 0, .008, [], .001), roll(.012, .02, 0, 0, .004, 16)], brake); add('', felt, [BOX(.013, .030, .008, -.038, .101, .004)], brake);
   add('magnets', copper, [-1, 1].map(s => CYL(.024, .058, .22 + s * .034, -.145, -.028, 24)), body);
   add('magnet yoke', iron, [BOX(.135, .016, .05, .22, -.183, -.028), ...[-1, 1].flatMap(s => [CYL(.027, .004, .22 + s * .034, -.114, -.028, 24), CYL(.027, .004, .22 + s * .034, -.175, -.028, 24), CYL(.009, .012, .22 + s * .034, -.108, -.028, 12)])], body);
   add('terminal strip', bake, [BOX(.30, .044, .022, 0, -.380, -.050), ...[-.12, -.06, .06, .12].map(x => BOX(.008, .05, .03, x, -.380, -.05))], body);
@@ -107,7 +107,8 @@ export async function build(ctx, { parent = null, scale = 1, price = 100, lot = 
 
   // ── the bell on top, struck when the hand is stopped ──
   add('bell post', iron, [CYL(.012, .07, 0, CY + R + .035, -.02, 14), CYL(.03, .012, 0, CY + R + .006, -.02, 20)]);
-  add('bell', brass, [new THREE.LatheGeometry([[0, .072], [.030, .068], [.058, .050], [.072, .022], [.080, 0], [.084, -.006], [.076, -.004], [.068, .020], [.054, .045], [.028, .060], [0, .064]].map(p => new THREE.Vector2(...p)), 128).translate(0, CY + R + .065, -.02), CYL(.011, .016, 0, CY + R + .143, -.02, 14)]);
+  const curve = (pts, n) => new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(n).map(p => [Math.max(0, p.x), p.y]);   // the bell's two skins on true curves, the lip between them sharp
+  add('bell', brass, [turned([...curve([[0, .072], [.030, .068], [.058, .050], [.072, .022], [.080, 0], [.084, -.006]], 30), ...curve([[.076, -.004], [.068, .020], [.054, .045], [.028, .060], [0, .064]], 24)], 128).translate(0, CY + R + .065, -.02), CYL(.011, .016, 0, CY + R + .143, -.02, 14)]);
   const ham = part('bell hammer', .150, CY + R + .022, -.02); add('', steel, [slab([[-.006, 0], [.006, 0], [-.034, .072], [-.044, .066]], -.004, .004, [], .001), roll(.008, .016, 0, 0, 0, 14)], ham); add('', brass, [new THREE.SphereGeometry(.014, 20, 14).translate(-.040, .074, 0)], ham);
   add('hammer seat', iron, [BOX(.018, .05, .012, .150, CY + R - .002, -.038), BOX(.04, .012, .03, .150, CY + R - .022, -.036), roll(.004, .026, .150, CY + R + .022, -.026, 10)]);
 
