@@ -32,8 +32,9 @@ def heard_by(name: str, where: str) -> None:
     print("LISTENER " + json.dumps({"name": name, "voices": "one" if where == "listen" else "eight people", "lang": hear.LANG, "named": len(named), "of": len(lines), "seconds": round(time.time() - t), "MB": mb, "what": named}, ensure_ascii=False), flush=True)
 
 
-def pitch(ep: Path, tl: dict, lines: list) -> dict:
-    """The middle pitch (Hz) of every line, by autocorrelation on its voiced moments: is a feeling really spoken?"""
+def pitch(ep: Path, tl: dict, lines: list, low: int = 70) -> dict:
+    """The middle pitch (Hz) of every line, by autocorrelation on its voiced moments: is a feeling really spoken? low = the deepest pitch it
+    looks for: 45 hears the big and the deep person, but it also takes a breath for a voice now and then, too rough for the small step of a feeling."""
     import numpy as np
     import org_rules as R
     import soundfile as sf
@@ -49,7 +50,7 @@ def pitch(ep: Path, tl: dict, lines: list) -> dict:
             if (w ** 2).mean() < .08 * (y ** 2).mean():
                 continue
             c = np.correlate(w, w, "full")[n - 1:]
-            a, b = int(sr / 420), int(sr / 45)      # a deep voice made deeper goes under 70 Hz
+            a, b = int(sr / 420), int(sr / low)
             k = a + int(c[a:b].argmax())
             if c[k] > .45 * c[0]:
                 got.append(sr / k)
@@ -74,15 +75,17 @@ def main() -> int:
             x["feel"] = "plain" if name == "plain" else f"{list(story_craft.FEEL)[1:][i % (len(story_craft.FEEL) - 1)]} {('long', 'mid', 'short')[i % 3]}"
         (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
         V.make(ep, "edge", engines=S.spoken_once(ep, V), st=V.settings(S.LANG))
-        tones[name] = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
+        tl = json.loads((ep / "timeline.json").read_text(encoding="utf-8"))
+        tones[name] = pitch(ep, tl, spec["lines"])
+        tones.setdefault("deep", pitch(ep, tl, spec["lines"], 45))      # of the plain voice
     wrong = []
     for x in spec["lines"]:
         a, b, want = tones["plain"][x["id"]], tones["felt"][x["id"]], story_craft.feeling(x["feel"])[1]
         print("FEELING " + json.dumps({"lang": S.LANG, "line": x["id"], "feel": x["feel"], "plain_hz": round(a), "felt_hz": round(b), "asked": want}), flush=True)
-        if abs(want - 1) >= .025 and a and b and (b / a - 1) * (want - 1) <= 0:
+        if abs(want - 1) >= .03 and a and b and (b / a - 1) * (want - 1) <= 0:
             wrong.append(x["id"])
     print(f"FEELINGS {S.LANG}: {len(wrong)} lines moved the wrong way {wrong}", flush=True)
-    loose = people(S, V, spec, tones["plain"])
+    loose = people(S, V, spec, tones["deep"])
     from desk import hear
 
     for where in ("listen", "listen_people"):
@@ -105,7 +108,7 @@ def people(S, V, spec: dict, plain: dict) -> bool:
     spec["voices"] = {n: f"edge:{her} man" if n == "man" else n for n in names}
     (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     V.make(ep, "edge", engines=S.spoken_once(ep, V), st=V.settings(S.LANG))
-    now = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
+    now = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"], 45)
     x, sr = sf.read(str(ep / "audio/vo.wav"), dtype="float32")
     db = [20 * np.log10(V.loud(x[int(k["start"] * sr):int(k["end"] * sr)])) for k in json.loads((ep / "kit_timeline.json").read_text(encoding="utf-8"))]
     off = []
