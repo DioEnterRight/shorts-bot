@@ -7,6 +7,7 @@
   python studio.py library [word]                     the people, places and things that are ready
   python studio.py new <video> --topic "..." [--voice edge:NAME|kokoro:NAME|own] [--style ID] [--mood a,b]
   python studio.py next <video>                       what to do now
+  python studio.py sketch <video> [--true] [--skip "why"]   three short sketches, fresh readers pick the one worth telling
   python studio.py brief <video> <step>               the rules of a step, written to work/<video>/brief_<step>.md
   python studio.py source <video> <https address> [--file pasted.txt]    keeps a page a true story rests on
   python studio.py swap <video> cast                  an option of the brief does not fit the story: another one
@@ -452,6 +453,43 @@ def c_new(a) -> int:
     return c_next(a)
 
 
+def c_sketch(a) -> int:
+    """Three sketches, fresh readers pick one, the script is written from it."""
+    from desk import brain, sketches
+
+    ep = ep_of(a.video)
+    ans, f, out = load(ep / "answers.json"), work(ep) / "sketches.json", work(ep) / "story.json"
+    if a.skip:
+        dump(out, {"skipped": a.skip})
+        return c_next(a)
+    j = load(f)
+    if j is None or (bad := sketches.faults(j)):
+        p = work(ep) / "brief_sketch.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        true = any((work(ep) / "sources").glob("*")) or bool(a.true)
+        p.write_text(sketches.ask(ans["topic"], true, "Hindi (Devanagari)" if LANG == "hi" else "English", last_videos()) + f"\nMood: {', '.join(ans['mood']) or 'choose what the story needs'}\n\nWrite {f} as "
+                     '{"sketches": ["...", "...", "..."]}' + f" and run again: python studio.py sketch {ep.name}\n", encoding="utf-8")
+        print((f"{bad}\n" if j is not None else "") + f"read: {p}")
+        return int(j is not None)
+    brain.HERE["folder"] = qc(ep) / "judge"
+    q, got, wait = sketches.PICK.format(*j["sketches"]), [], None
+    for n in range(1, 4 if WHO == "claude" else 2):
+        try:
+            got.append(json.loads(re.search(r"\{.*\}", brain.ask(f"(reader {n})\n{q}", []), re.DOTALL)[0]))
+        except brain.Waiting as w:
+            wait = w
+    if wait:
+        return waiting(wait, f"python studio.py sketch {ep.name}")
+    try:
+        s = sketches.pick(j["sketches"], got)
+    except ValueError as e:
+        brain.forget()
+        stop(f"{e}: run the same command again and give the question to another fresh reader")
+    dump(out, s)
+    print(f"SKETCH {s['picked']} (votes {s['votes']}): {s['why']}" + "".join(f"\n  not clear at once: {u}" for u in s["unclear"]))
+    return c_next(a)
+
+
 def second_reader(ep: Path) -> list[dict]:
     """A free model's words: one more fresh reader goes through every line against the facts, before the judge (the automation does the same, pipeline of the free stories)."""
     from desk import brain, free_story
@@ -558,7 +596,9 @@ def c_brief(a) -> int:
     ans = load(ep / "answers.json")
     if a.step == "script":
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
-        t = craft("script", ep) + "\n\n" + t
+        from desk import sketches
+
+        t = "\n\n".join(x for x in (sketches.chosen(load(work(ep) / "story.json")), craft("script", ep), t) if x)
     elif a.step == "camera":
         sec = line_seconds(ep)
         t = craft("camera", ep) + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
@@ -1078,6 +1118,8 @@ def c_next(a) -> int:
     judged = lambda x: passed(ep, x)
     drawn = lambda x: (qc(ep) / f"drawn_{x}.json").exists()
     todo = [
+        (judged("script") or (ep / "lines.json").exists() or (work(ep) / "story.json").exists(),
+         f"THREE SKETCHES. {py} sketch {s}, read the file it names, write the three, run it again: fresh readers pick one" + ("" if WHO == "free" else f" (the buyer brought a finished story: {py} sketch {s} --skip \"why\")")),
         (judged("script"), f"SCRIPT. {py} brief {s} script, read it, write org/ws/episodes/{s}/design.md and lines.json, then {py} judge {s} script"),
         (approved(ep, "script"), f"SHOW THE BUYER THE SCRIPT (only the lines, numbered, and the sources). Wait. On their yes: {py} approve {s} script \"<their words>\""),
         (voiced(ep),
@@ -1119,6 +1161,7 @@ def main() -> int:
     add("new", c_new, "video", topic={"required": True}, voice={"default": "edge:" + load(OURS / "sound" / "voices.json")[LANG]["edge"]["voice"]}, style={"default": "surprise"}, mood={"default": ""},
         niche={"default": "trick", "choices": ["heist", "scam", "loophole", "business", "invention", "trick"]})
     add("next", c_next, "video")
+    add("sketch", c_sketch, "video", skip={"default": ""}, true={"action": "store_true"})
     add("brief", c_brief, "video", ("step", {"choices": STEPS}))
     add("judge", c_judge, "video", ("step", {"choices": STEPS}), anyway={"action": "store_true"})
     add("approve", c_approve, "video", ("step", {"choices": APPROVED}), "words")

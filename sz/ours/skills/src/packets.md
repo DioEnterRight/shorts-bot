@@ -45,6 +45,8 @@ note then stays a note now, and nothing old that nobody named becomes blocking, 
 <!-- packet:script_again -->
 PACKET.story.judged_before (if there): what the last reader named, and the lines that have not changed since. First see that the named faults are repaired. An unchanged line that nobody named passed
 once: block it only for a wrong fact, a contradiction or a broken rule above; another wording you would like better is a note. One clear good script is the aim, not the tenth polish.
+FIRST HEARING: read the lines once, from top to bottom, as a viewer hears them, and then say to yourself in one sentence why the person did it. You had to go back? Write a note that names the line and the word that was not clear. You
+cannot tell at all: that is a blocking finding (about: story).
 <!-- /packet -->
 
 <!-- packet:hindi -->

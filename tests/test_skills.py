@@ -74,9 +74,15 @@ def test_the_script_step_of_a_built_skill_without_the_automation(tmp_path):
         return text
 
     studio("new", "ride", "--topic", "the 1904 marathon", "--voice", "edge:en-GB-RyanNeural", "--style", "object_road", "--mood", "funny")
+    assert "THREE SKETCHES" in studio("next", "ride") and "brief_sketch.md" in studio("sketch", "ride")
+    (home / "work/ride/sketches.json").write_text(json.dumps({"sketches": [f"{w} " + "the runner sits down in a car and the crowd cheers for him anyway. " * 5 for w in ("One", "Two", "Three")]}), encoding="utf-8")
+    assert "3 FRESH JUDGES ARE NEEDED" in studio("sketch", "ride", ok=(3,))
+    for q in (home / "org/ws/qc/ride/judge").glob("*.ask.md"):
+        q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text('{"best": 2, "why": "it surprises", "unclear": "whose car"}', encoding="utf-8")
+    assert "SKETCH 2 (votes [2, 2, 2])" in studio("sketch", "ride")
     studio("brief", "ride", "script")
     brief = (home / "work/ride/brief_script.md").read_text(encoding="utf-8")
-    assert "Take its idea, not its numbers" in brief and "STORY CRAFT (a menu, no template" in brief and "WHAT THE SCRIPT WANTS ALTHOUGH IT LOOKS BROKEN" in brief
+    assert "THE STORY IS CHOSEN" in brief and "Two the runner" in brief and "whose car" in brief and "Take its idea, not its numbers" in brief and "STORY CRAFT (a menu, no template" in brief and "WHAT THE SCRIPT WANTS ALTHOUGH IT LOOKS BROKEN" in brief
     ep = home / "org/ws/episodes/ride"
     lines = json.loads((Path(__file__).parent / "fixtures" / "skill_script.json").read_text(encoding="utf-8"))
     ep.joinpath("lines.json").write_text(json.dumps(lines), encoding="utf-8")

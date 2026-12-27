@@ -38,7 +38,8 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 ## 3. Script
 0. A true story only: `python studio.py source <video> <address>` for two pages; it keeps their text, read it, every fact comes from there. A page that cannot be fetched: take another one, or the buyer pastes its
    text into a file (`--file`). The pages say something else than the buyer's idea? Tell the buyer and use what is true.
-1. `python studio.py brief <video> script`, read the file it names. The form of the files: guide/script.md.
+1. `python studio.py sketch <video>` (a true story: `--true`): write three short sketches as its file says, run it again, fresh readers pick one. It beat the story written straight away in 8 of 12 topics. Then
+   `python studio.py brief <video> script`, read the file it names; the picked sketch stands in it. The form of the files: guide/script.md.
 2. Write `design.md` (the pictures first), then `lines.json`, into `org/ws/episodes/<video>/`.
 3. `python studio.py judge <video> script`. It first counts and measures, then asks for a fresh judge (see "The judge" below). Repair what is named.
 4. Show the buyer the numbered lines and the sources. A wish of theirs: change those lines, judge again, show again. **Stop and wait.** On their yes: `python studio.py approve <video> script "<their words>"`.
