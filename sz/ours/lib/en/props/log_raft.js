@@ -24,7 +24,7 @@ export async function build(ctx, { parent = null, scale = 1, pole = true } = {})
   const rope = new THREE.MeshStandardMaterial({ map: hemp(), bumpMap: hemp(), bumpScale: 2, roughness: .95, envMapIntensity: .5 });
   const mats = { bark: wrap, barkend: rimM(), endgrain: new THREE.MeshStandardMaterial({ map: rings(), roughness: .85, envMapIntensity: .6 }), rope, polewood: own(S.oak, { roughness: .6 }) };
   const K = thing('log raft', { MESH, mats, parent, scale, plain: 'logs, poles and rope: no rooms', moves: [{ name: 'loose log', key: 'log', m: .9, axis: [1, 0, 0], motion: 'drawn out from under the cross poles along its length', source: 'A' }],
-    grips: [{ name: 'punt pole', part: 'punt pole', kind: 'bar', at: new THREE.Vector3(-.75, .345, -.253) }, { name: 'loose log end', part: 'loose log', kind: 'pull', at: new THREE.Vector3(1.20, .10, .80) }],
+    grips: [{ name: 'punt pole', part: 'punt pole', kind: 'bar', at: new THREE.Vector3(-.75, .345, -.307) }, { name: 'loose log end', part: 'loose log', kind: 'pull', at: new THREE.Vector3(1.20, .10, .80) }],
     anchors: { deck: [0, .31, 0], edge: [0, .1, .9], end: [1.3, .1, 0] },
     walk: { legs: [{ name: 'round the raft', keys: [[0, 2.3, 1.7, 3.0, 0, .12, 0, 38], [2.5, 3.0, 1.3, 1.3, .4, .12, .3, 38], [5.5, 2.9, 1.2, 1.7, .6, .12, .5, 38], [8, 1.0, 1.8, -3.0, 0, .12, 0, 40], [10.5, -3.0, 1.3, -1.2, -.2, .12, 0, 40], [13, -2.4, 1.5, 2.6, 0, .12, 0, 40]] }], at: { 'loose log': 3.4 } } });
   if (!pole) K.node['punt pole'].visible = false;
@@ -35,5 +35,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = { 'loose log': 0 };
   return stage(ctx, K, { kind: 'yard', views: [{ pos: [-4.6, 3.9, 6.0], look: [0, .08, 0], fov: 40, set: { open: shut } }, { pos: [-2.2, 1.0, 1.9], look: [-.85, .14, .35], fov: 38, set: { open: shut } },
-    { pos: [-1.6, 4.9, 9.0], look: [.65, .08, .2], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [-6.4, 1.5, 1.5], look: [0, .14, 0], fov: 33, set: { open: shut } }] });
+    { pos: [-1.6, 4.9, 9.0], look: [.65, .08, .2], fov: 40, set: { open: { 'loose log': 1 } } }, { pos: [-7.2, 1.7, 1.7], look: [0, .14, 0], fov: 36, set: { open: shut } }] });
 }
