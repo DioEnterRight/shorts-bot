@@ -160,3 +160,23 @@ def test_the_fourteen_known_answers_of_the_real_pair_films(tmp_path, film, claim
     (tmp_path / "ws" / "qc" / film / "tracks.json").write_text((PAIRS / film / "tracks.json").read_text(encoding="utf-8"), encoding="utf-8")
     why = maker_talk.prove({"claim": claim, "thing": thing, "cause": cause, "t": t}, {"kind": kind, "from": span[0], "to": span[1]}, maker_talk.scene(ep))
     assert (why == "") is right, why
+
+
+def test_the_stills_judge_talks_too_but_never_about_hands(ep, monkeypatch):
+    from pipeline import director, judge_rules
+
+    pk = {"files": ["t2.40.jpg"], "grips": [], "step": "final", "talk": True}
+    assert '"strange"' in judge_rules.form(pk) and "STRANGE" in judge_rules.ask(pk) and "strange" not in judge_rules.form({**pk, "talk": False}) + judge_rules.ask({**pk, "talk": False})
+    row = {"severity": "blocking", "file": "t2.40.jpg", "where": "2.40 s, middle", "what": "boards hang in the air", "viewer": "broken", "fix": "put them down", "strange": "floating"}
+    said = {"verdict": "fix", "findings": [{**row, "about": "model"}, {**row, "about": "hand", "what": "the hand misses the cup"}, {**row, "about": "gap", "what": "a board in the wall"}]}
+    fixes = judge_rules.settle(said, pk)["fixes"]
+    assert [f.get("strange") for f in fixes] == ["floating", None, None]
+    monkeypatch.setattr(film_judge, "stage_film", lambda *a: ep / "film.mp4")
+    monkeypatch.setattr(film_judge, "frames", lambda f: [ep / "none" / "f1.jpg"])
+    monkeypatch.setattr(film_judge, "fresh_eyes", lambda pics, rows, *a: {f["id"]: {"looks": "right"} for f in rows})
+    talked = film_judge.talk_stills(ep, "final", fixes, call=lambda p: says(thing="barrel stave"))
+    got = director.settled({"verdict": "fix", "fixes": fixes}, talked)
+    assert got["verdict"] == "fix" and len(got["fixes"]) == 2 and got["notes"][0]["talk"] == "meant"
+    assert director.settled({"verdict": "fix", "fixes": fixes[:1]}, talked[:1])["verdict"] == "pass"
+    lie = film_judge.talk_stills(ep, "final", fixes[:1], call=lambda p: says(thing="balloon"))
+    assert director.settled({"verdict": "fix", "fixes": fixes[:1]}, lie)["verdict"] == "fix" and "scene data" in lie[0]["fix"]

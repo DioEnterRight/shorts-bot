@@ -743,6 +743,29 @@ def for_director(ep: Path, stage: str, out: Path, again: bool = False, asker=ask
     return {"fixes": now, "gone": [f for i, f in was.items() if i not in {n["film_id"] for n in now}]}
 
 
+def talk_stills(ep: Path, stage: str, fixes: list[dict], asker=ask, call=maker_talk.maker) -> list[dict]:
+    """The stills judge's strange findings (judge_rules.STRANGE, with a second) in one round with the maker, looked at in the film itself -> the same list, each with its "talk"."""
+    ask_ = []
+    for i, f in enumerate(fixes):
+        ts = intended.seconds(f.get("where"))
+        if f.get("strange") in maker_talk.TALK and ts:
+            ask_.append((i, {"id": f"F{i + 1}", "from": round(max(0, min(ts) - .2), 2), "to": round(max(ts) + .2, 2), "kind": f["strange"], "who": "see the finding", "where": f["where"], "what": f["what"], "fix": f.get("fix", ""), "second_look": "real",
+                             "status": "open", "seen": ""}))
+    film = stage_film(ep, stage) if ask_ else None
+    if not film:
+        return fixes
+    tmp, pics = Path(tempfile.mkdtemp(prefix="film_judge_")), frames(film)
+    try:
+        maker_talk.talk(ep, [f for _, f in ask_], lambda rows, told: fresh_eyes(pics, rows, ep, tmp, asker, told), call)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(pics[0].parent, ignore_errors=True)
+    out = [dict(f) for f in fixes]
+    for i, f in ask_:
+        out[i].update({k: f[k] for k in ("talk", "maker", "fix") if f.get(k)})
+    return out
+
+
 def show(w: dict) -> int:
     o = open_ones(w)
     for f in sorted(o, key=lambda f: f["from"]):
