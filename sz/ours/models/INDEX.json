@@ -10346,7 +10346,21 @@
      },
      "source": "A"
     }
-   ]
+   ],
+   "inside": {
+    "shell": [
+     "chrome shell",
+     "chrome top",
+     "slot collar"
+    ],
+    "works": [
+     "heating wires",
+     "bread carriage",
+     "bread slice",
+     "lever",
+     "crumb tray"
+    ]
+   }
   },
   {
    "id": "wall_hooks",
@@ -10932,7 +10946,7 @@
    "replaces": [],
    "target_m": [
     0.333,
-    0.162,
+    0.15,
     0.229
    ],
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
@@ -10941,7 +10955,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -10964,6 +10978,19 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "telephone cover"
+    ],
+    "works": [
+     "brass gong",
+     "old telephone copper",
+     "old telephone steel",
+     "old telephone brass",
+     "old telephone wire_red",
+     "old telephone tin"
+    ]
    }
   },
   {
@@ -11007,7 +11034,7 @@
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
    "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn.",
    "film": {
-    "set": "shop_wall",
+    "set": "clock_wall",
     "at": [
      0,
      0.591,
@@ -11026,6 +11053,29 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "case walls",
+     "back board",
+     "octagon board",
+     "octagon moulding",
+     "drop front",
+     "pendulum door",
+     "dial",
+     "bezel"
+    ],
+    "works": [
+     "centre wheel",
+     "third wheel",
+     "escape wheel",
+     "anchor",
+     "mainsprings",
+     "winding square 1",
+     "winding square 2",
+     "gong",
+     "pendulum"
+    ]
    }
   },
   {
@@ -11155,6 +11205,30 @@
      0.3,
      0.35
     ]
+   },
+   "inside": {
+    "shell": [
+     "drum wall",
+     "back board",
+     "rear hatch",
+     "dial",
+     "front bezel"
+    ],
+    "works": [
+     "great wheel",
+     "return spring",
+     "motor",
+     "motor pinion",
+     "motor windings",
+     "brake disc",
+     "brake lever",
+     "magnets",
+     "bell",
+     "bell hammer",
+     "lot wheel 1",
+     "lot wheel 2",
+     "lot wheel 3"
+    ]
    }
   },
   {
@@ -11217,6 +11291,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11280,6 +11376,28 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "outer case",
+     "inner case",
+     "pendant",
+     "bezel",
+     "dial",
+     "top plate"
+    ],
+    "works": [
+     "great wheel",
+     "centre wheel",
+     "third wheel",
+     "contrate wheel",
+     "spring barrel",
+     "fusee",
+     "fusee chain",
+     "hairspring",
+     "balance",
+     "winding square"
+    ]
    }
   },
   {
@@ -11397,7 +11515,7 @@
      0,
      0
     ],
-    "yaw": 0,
+    "yaw": 180,
     "beside": {
      "pack": [
       [
@@ -11414,6 +11532,31 @@
       "t2.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "bonnet",
+     "boot lid",
+     "roof",
+     "front wing",
+     "rear wing",
+     "front panel",
+     "tail panel",
+     "scuttle",
+     "rear deck",
+     "front door",
+     "rear door"
+    ],
+    "works": [
+     "bombay taxi engine_grey",
+     "bombay taxi engine_blue",
+     "bombay taxi radiator",
+     "bombay taxi iron",
+     "engine fan",
+     "front seat",
+     "rear seat",
+     "steering wheel"
+    ]
    }
   },
   {
@@ -11452,12 +11595,33 @@
    "source": "built by sz/ours/blender/ship_cannon.py for Cons & Coins, 2026-12-26; gun: McBride, IJNA 5.3 (1976); carriage parts: Falconer's marine dictionary",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ship_cannon/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ship_cannon.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "One gun of a pair (McBride: the two 6-pounders, nos 18 and 19, are the bow-chase guns). McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 5 degrees, rope, smoke.",
-   "poly": null,
-   "grips": [],
+   "poly": 96444,
+   "grips": [
+    {
+     "name": "quoin handle",
+     "part": "quoin",
+     "kind": "pull",
+     "at": {
+      "x": 0,
+      "y": 0.395,
+      "z": -1.06
+     }
+    },
+    {
+     "name": "breeching",
+     "part": "breeching rope",
+     "kind": "bar",
+     "at": {
+      "x": 0.2,
+      "y": 0.56,
+      "z": -0.9
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -11482,7 +11646,88 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "inside": {
+    "shell": [
+     "barrel"
+    ],
+    "works": [
+     "vent"
+    ]
+   },
+   "size_m": [
+    0.733,
+    0.7765,
+    2.29
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "gun",
+     "part": "gun",
+     "kind": "turn",
+     "motion": "turns on its trunnions as the quoin is drawn back",
+     "limits": {
+      "deg": [
+       0,
+       5
+      ]
+     },
+     "source": "McBride 1976 the trunnions; Falconer the bed; the angle A"
+    },
+    {
+     "name": "fore truck L",
+     "part": "fore truck L",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "fore truck R",
+     "part": "fore truck R",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "hind truck L",
+     "part": "hind truck L",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "hind truck R",
+     "part": "hind truck R",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    }
+   ]
   },
   {
    "id": "log_raft",
@@ -11750,6 +11995,18 @@
       "t1.00"
      ]
     }
+   },
+   "inside": {
+    "shell": [
+     "slates",
+     "roof boards",
+     "roof ridge",
+     "ceiling",
+     "wall R"
+    ],
+    "works": [
+     "coffin"
+    ]
    }
   },
   {
@@ -11879,6 +12136,156 @@
      ]
     }
    }
+  },
+  {
+   "id": "hostel_drone",
+   "what": "Quadcopter a student built in his hostel, broken (snapped arm, a foot and a rotor gone) or mended with a ladle, a table fan's blades, an umbrella rib and cloth, blue tape and a bicycle bell; rotors, hood, battery, bell and lamp work, paper tag to write on (ours, real size)",
+   "module": "sz/ours/lib/hi/props/hostel_drone.js",
+   "episode_path": "props/hostel_drone.js",
+   "demo": "m=props/hostel_drone",
+   "tags": {
+    "kind": "drone",
+    "power": "battery",
+    "era": [
+     2012,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "home-made quadcopter of the 450 to 600 mm class",
+   "copy_for": "sz/ours/lib/hi/props/hostel_drone.js",
+   "needs": [
+    "sz/ours/lib/hi/props/hostel_drone_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.7,
+    0.22,
+    0.7
+   ],
+   "source": "built by sz/ours/blender/hostel_drone.py for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/hostel_drone/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Seen very near: up to about 100,000 triangles and 4 MB.",
+   "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make.",
+   "grips": [],
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "hood"
+    ],
+    "works": [
+     "circuit board",
+     "chips",
+     "speed controller 1",
+     "battery pack",
+     "windings 1"
+    ]
+   }
+  },
+  {
+   "id": "border_barrier",
+   "what": "A full-size striped manual road barrier with a sliding lock, a counterweighted boom and a forked catch post.",
+   "module": "sz/ours/lib/en/props/border_barrier.js",
+   "episode_path": "props/border_barrier.js",
+   "demo": "m=props/border_barrier",
+   "tags": {
+    "kind": "manual road barrier",
+    "power": "none",
+    "era": [
+     1990,
+     2026
+    ],
+    "region": "UK",
+    "scale": 1
+   },
+   "type": "4 m bolt-down manual rising arm barrier, twin-cheek counterbalance, based on the AUTOPA 138 106 340",
+   "target_m": [
+    4.837,
+    1.2,
+    0.32
+   ],
+   "source": "built by sz/ours/blender/border_barrier.py for Cons & Coins, 26 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/border_barrier/",
+   "facts": "[Dimension sheet](https://autopa.co.uk/wp-content/uploads/2025/08/autopa-manual-arm-barrier.pdf) gives a 4 m aluminium arm, steel pedestal, 1200 mm overall height, 990 mm datum and 1034 mm catch. [Installation drawing and operation, pp. 2–5](https://aldeagroupuk.com/wp-content/uploads/2021/03/AUTOPA-Manual-Arm-Barrier-Installation-Instructions.pdf) give A/B 3852/4082 mm, 320/140 mm feet, 260/106 mm pitches and two M8 boom fixings. Lower the balance by its handle to raise the boom to vertical. [A] Interpret the drawing as 669 mm tail + 168 mm shoulder + 4000 mm tube, with B between centres. The 5 m minimum operating space includes clearance. [A] Period, section sizes, joint construction, stripes and a captive 32 mm throw indexing bolt in place of the optional loose padlock. [Locking pin precedent, p. 6](https://www.barriersdirect.co.uk/amfile/file/download/file/1395/product/6124/).",
+   "needs": [
+    "sz/ours/lib/en/props/border_barrier_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "balance cheeks",
+     "pedestal",
+     "boom extrusion",
+     "catch post"
+    ],
+    "works": [
+     "trunnion",
+     "bearing liners",
+     "ballast",
+     "index bolt",
+     "lock guide",
+     "boom fixing",
+     "landing rubber"
+    ]
+   },
+   "glb": null,
+   "triangles": null
   }
  ]
 }

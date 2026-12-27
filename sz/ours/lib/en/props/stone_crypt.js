@@ -26,20 +26,25 @@ export async function build(ctx, { parent = null, scale = 1, lamp = true } = {})
     coffinwood: own(S.oak_dark, { roughness: .6 }, planks('#4a3322')), coffindark: own(S.oak_dark, { roughness: .45 }, planks('#2a1a12')),
     wax: new THREE.MeshStandardMaterial({ color: '#e6dcc0', roughness: .5 }), flame: new THREE.MeshStandardMaterial({ color: '#ffd9a0', emissive: new THREE.Color('#ffb648'), emissiveIntensity: 3.2 }) };
   const F = .45, T = 2.55, Z = 2.91 + .128;
-  const inside = ['flag 1', 'flag 8', 'flag 9', 'flag 14', 'flag 15', 'flag 20', 'flag 21', 'shelf L1', 'shelf L2', 'shelf R1', 'shelf R2', 'corbel L1', 'corbel L2', 'corbel R1', 'corbel R2', 'coffin 1', 'coffin 2', 'coffin 3', 'coffin 4', 'coffin 5', 'trestle', 'wall stone', 'lantern', 'floor', 'ceiling', 'stone crypt lining', 'stone crypt flags'];
+  const inside = ['flag 1', 'flag 8', 'flag 9', 'flag 14', 'flag 15', 'flag 20', 'flag 21', 'shelf L1', 'shelf L2', 'shelf R1', 'shelf R2', 'corbel L1', 'corbel L2', 'corbel R1', 'corbel R2', 'coffin 1', 'coffin 2', 'coffin 3', 'coffin 4', 'coffin 5', 'trestle', 'wall stone', 'lantern', 'floor', 'ceiling', 'stone crypt lining', 'stone crypt flags', 'wall R core'];
   const P = (x, y) => [x, y, Z];
   const K = thing('stone crypt', { MESH, mats, parent, scale, plain: undefined,
     moves: [{ name: 'vault door', key: 'door', deg: 105, axis: [0, -1, 0], kind: 'hinge', min: 90, motion: 'swung out on its two pins', source: 'Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A',
       outline: [P(-.597, F + .02), P(.593, F + .02), P(.593, T - .02), P(-.597, T - .02)], eye: [.0, 1.75, 5.2], inside }],
     grips: [{ name: 'door ring', part: 'vault door', kind: 'pull', at: new THREE.Vector3(.40, F + 1.0, 3.07) }], anchors: { door: [0, 1.5, 3.0], chamber: [0, 1.6, 0], year: [0, 4.18, 3.0], steps: [0, .2, 3.4] },
     fixed: {}, sections: [{ name: 'chamber', box: [[-1.85, F, -2.52], [1.85, 3.0, 2.52]].map(v => new THREE.Vector3(...v).multiplyScalar(scale)), eyes: [[.0, 1.75, 1.6], [.55, 1.6, -.2]].map(v => new THREE.Vector3(...v).multiplyScalar(scale)), parts: inside }],
-    walk: { legs: [{ name: 'up the steps and in', keys: [[0, -2.6, 2.0, 9.4, 0, 2.0, 2.5, 40], [3, .0, 2.0, 6.2, 0, 1.5, 2.6, 40], [7, .35, 1.95, 4.6, 0, 1.45, 2.4, 40], [9, .25, 1.85, 3.5, 0, 1.35, 0, 46], [11, .20, 1.85, 2.1, -.8, 1.3, -.8, 56], [14, .35, 1.85, .9, -1.6, 1.35, -.6, 60], [17, .1, 2.0, .3, 0, 1.6, -2.4, 56], [20, -.45, 1.85, -.2, 1.6, 1.35, -.9, 60], [23, -.4, 1.85, .8, 1.5, 1.4, .8, 60], [25, .15, 1.85, 2.1, 0, 1.5, 6, 50], [27, .2, 1.95, 4.4, 0, 1.6, 8, 46], [30, 6.4, 3.0, 7.6, 0, 2.4, 0, 40], [33, 10.5, 3.4, .6, 0, 2.4, 0, 40]] }], at: { 'vault door': 3.6 } } });
+    walk: { legs: [{ name: 'up the steps and in', keys: [[0, -3.6, 2.4, 11.2, 0, 2.3, 2.5, 40], [2.6, 1.0, 2.1, 9.5, -.35, 1.6, 3.2, 42], [5.0, 1.2, 2.0, 8.8, -.4, 1.5, 3.3, 42], [7, .7, 1.95, 5.6, 0, 1.45, 2.4, 44], [9, .25, 1.85, 3.5, 0, 1.35, 0, 46], [11, .20, 1.85, 2.1, -.8, 1.3, -.8, 56], [14, .35, 1.85, .9, -1.6, 1.35, -.6, 60], [17, .1, 2.0, .3, 0, 1.6, -2.4, 56], [20, -.45, 1.85, -.2, 1.6, 1.35, -.9, 60], [23, -.4, 1.85, .8, 1.5, 1.4, .8, 60], [25, .15, 1.85, 2.1, 0, 1.5, 6, 50], [27, .2, 1.95, 4.4, 0, 1.6, 8, 46], [30, 6.4, 3.0, 7.6, 0, 2.4, 0, 40], [33, 10.5, 3.4, .6, 0, 2.4, 0, 40]] }], at: { 'vault door': 3.6 } } });
   if (lamp) { const l = new THREE.PointLight('#ffc27a', 7 * scale * scale, 9 * scale, 2); l.position.set(0, 2.42, .75); K.inner.add(l); }
   return K;
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene });
   const shut = { 'vault door': 0 };
-  return stage(ctx, K, { kind: 'yard', views: [{ pos: [-11.5, 4.2, 13.5], look: [0, 2.4, .3], fov: 44, set: { open: shut } }, { pos: [-2.6, 2.3, 9.0], look: [-.1, 1.7, 2.9], fov: 40, set: { open: { 'vault door': 1 } } },
-    { pos: [-15.5, 3.6, .9], look: [0, 2.5, .3], fov: 44, set: { open: shut } }, { pos: [.55, 2.05, 2.15], look: [-.55, 1.25, -1.2], fov: 66, inside: true, set: { open: shut } }] });
+  // the fifth picture: roof and one side wall turned to glass, the coffins stay (lib/see_inside.js, the entry's "inside")
+  const THREE_ = await import('three'), { seeInside } = await import('../lib/see_inside.js'); let X = null;      // made only for that picture: its edge meshes are not the model's
+  const F = await stage(ctx, K, { kind: 'yard', views: [{ pos: [-11.5, 4.2, 13.5], look: [0, 2.4, .3], fov: 44, set: { open: shut } }, { pos: [-2.6, 2.3, 9.0], look: [-.1, 1.7, 2.9], fov: 40, set: { open: { 'vault door': 1 } } },
+    { pos: [-15.5, 3.6, .9], look: [0, 2.5, .3], fov: 44, set: { open: shut } }, { pos: [.55, 2.05, 2.15], look: [-.55, 1.25, -1.2], fov: 66, inside: true, set: { open: shut } },
+    { pos: [16.5, 7.4, 10.4], look: [0, 2.1, .1], fov: 42, set: { open: shut } }] });
+  const up = F.update.bind(F);
+  return { ...F, update(t) { up(t); const on = Math.floor(t + 1e-6) === 4; if (on && !X) X = seeInside(THREE_, K, { shell: ['slates', 'roof boards', 'roof ridge', 'ceiling', 'wall R'] }); if (X) X.set({ xray: on ? 1 : 0 }); } };
 }
