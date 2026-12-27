@@ -81,6 +81,7 @@ def test_daily_schedule(cfg):
     s = schedule.slots(cfg)
     assert len(s) == 10 and s[0] == ("00:00", "en") and [t for t, l in s if l == "hi"] == ["19:12"]  # 10 a day
     assert produce.choose_theme(cfg, {"videos": []}) == "explainer"
+    assert cfg["publish"]["youtube_channel_daily_cap"] > len(s)  # one spare, else each slot waits for yesterday's upload to leave the 24 h window
 
 
 def test_make_video_installs_the_kit_studio_and_keeps_versions():
