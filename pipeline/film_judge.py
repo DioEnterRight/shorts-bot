@@ -31,6 +31,7 @@ STAGES = ("rough", "mid", "final")
 FPS, COLS, ROWS = 10, 9, 2                # the motion sheets: one covers 1.8 seconds
 PART = 5.0                                # seconds one call reads: three motion sheets with the overlap
 LANES = 5
+HOLDS = 32                                # so many things without a measured hold are asked in one reading
 MODEL = "opus"
 KINDS = {
     "see-through": "a head, body, cloth or thing that should be solid shows what is behind or inside it, or two faces or drawings of it at once, even in one single frame (look at every turn of a head)",
@@ -90,6 +91,15 @@ ASK_EDGES = """You check ONE thing in a short animated film, nothing else: the f
 Go through every picture. Whose head or hair, face or acting hand is cut by an edge? Name it when it is somebody the line is about, who speaks, or who acts, and it lasts half a second or longer, or when it is
 the first or the very last picture. A person who walks in or out, somebody in the background and the feet are fine.
 Reply with ONLY JSON: {{"pictures": [{{"t": <second>, "cut": "<who and what, or nothing>"}} for EVERY picture], "faults": [{{"from": <second>, "to": <second>, "kind": "cut-off", "who": "<person>", "where": "<edge>", "what": "<up to 25 words>", "fix": "<up to 20 words>"}}]}}"""
+ASK_HOLDS = """You check ONE thing in a short animated film, nothing else: what holds the things up. Each file shows one thing in its seconds, the time stands on each picture. {ring}Code measured that this thing stands still, that
+no hand is near it and that nothing it knows is right under it. Code cannot see ropes, chains, hooks, glass, brackets or walls, so many of these things are fine. You can see them.
+{style}
+{story}
+For every row find the thing and follow its edges: below, above, both sides. A rope, shelf or table somewhere near does not hold it: it must really touch the thing.
+holds: in a few words what you SEE touching and holding it (rope, hook, wall, glass shelf, ground, another thing, or it flies by nature: bird, balloon, smoke, lamp light) | nothing = you see the thing, and open air all round it, or a gap
+between it and what should hold it | unsure = the thing or its edge is hidden, cut off or too small to tell. Never answer with what must be there, only with what is there.
+{rows}
+Open every picture. Reply with ONLY JSON: {{"<id>": {{"thing": "<what it is, with its colour, 2 to 5 words>", "place": "<where in the picture>", "holds": "<words, nothing or unsure>", "why": "<what is at its lower and upper edge, up to 20 words>"}}, ...}}"""
 ASK_CHECK = """Someone named faults in a short animated film. Look at each one again, on its own picture: the frames round the moment, the time in seconds stands on each, the last picture in the row is the largest view.
 {style}
 Per fault say
@@ -119,6 +129,7 @@ FREE_ASKS = {      # a sentence that stands only in this question -> what the fr
     "You see them for the first time": 'What happens in these frames, and does something look like a mistake of the film? {"happens": "<15 words>", "looks": "right|mistake|unsure", "what": "<10 words or empty>"}',
     "Look with the explanation in mind": 'Something looks strange here, the maker explains: {row}\nCan you really see that in the frames? {"sees": "yes|no|unsure", "what": "<10 words>"}',
     "is it nothing but the wanted thing": 'Somebody named a fault, but the script wants something strange here: {row}\nIs the fault exactly the wanted thing, on that very person or thing? {"says": "meant|fault|unsure", "what": "<10 words>"}',
+    "what holds the things up": 'What holds this thing up? {row}\nLook at its lower and upper edge. {"thing": "<what it is, with colour>", "place": "<where>", "holds": "<what you see touching and holding it, or nothing, or unsure>", "why": "<10 words>"}',
     "Does a viewer see it, and see that it is meant": 'The script wants this: {row}\nIs it there, and clearly meant? {"says": "clear|unclear|missing", "what": "<10 words>"}',
 }
 
@@ -139,7 +150,7 @@ def ask_free(prompt: str, files: list) -> dict:
     other = next(((mark, q) for mark, q in FREE_ASKS.items() if mark in prompt), None)
     if other:      # fresh eyes, "is it meant", "does one see it": the same small way, one picture and one question
         out = {}
-        for i, name, row in re.findall(r"^([Fi]\d+) \(([^,)]+)(.*(?:\n  wanted: .*)*)", prompt, re.M):
+        for i, name, row in re.findall(r"^([FHi]\d+) \(([^,)]+)(.*(?:\n  wanted: .*)*)", prompt, re.M):
             f = next((x for x in files if Path(x).name == name), None)
             if f:
                 out[i] = small_ask(head + other[1].replace("{row}", row.strip(" ,):")), f)
@@ -396,7 +407,7 @@ def drowned(ep: Path | None, listen=heard) -> list[dict]:
 
 def near(a: dict, b: dict) -> bool:
     """The same fault, named twice: two readers often give it two kinds."""
-    if a["from"] > b["to"] + .4 or b["from"] > a["to"] + .4:
+    if a["from"] > b["to"] + .4 or b["from"] > a["to"] + .4 or a.get("thing", b.get("thing")) != b.get("thing", a.get("thing")):
         return False
     words = lambda f: set(re.findall(r"[a-z]{4,}", f"{f['who']} {f['where']} {f['what']}".lower()))
     both = len(words(a) & words(b))
@@ -546,6 +557,50 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
         list(ex.map(one, groups))
 
 
+def held(film: list[Path], ep: Path | None, dur: float, tmp: Path, asker) -> list[dict]:
+    """The things that code measured standing still in the air, each asked by name: what holds it? Only a clear "nothing" is a fault; a free look at the whole film names the big ones and misses the small ones."""
+    rows = [o for o in maker_talk.hanging(maker_talk.scene(ep)) if o["from"] < dur - .1] if ep else []
+    if len(rows) > HOLDS:
+        print(f"film judge: {len(rows)} things without a measured hold, the {HOLDS} longest are asked: " + ", ".join(o["name"] for o in rows[HOLDS:])[:300] + " are not")
+    rows = [{**o, "id": f"H{i}"} for i, o in enumerate(rows[:HOLDS], 1)]
+
+    def one(group):
+        files, lines = [], []
+        for o in group:
+            ts = [round(o["from"] + (min(o["to"], dur) - o["from"]) * (i + .5) / 3, 2) for i in range(3)]
+            big, near_ = at(film, ts, 620), []
+            for k, (t, im) in enumerate(big):
+                w = min(o["where"], key=lambda q: abs(q[0] - t), default=None)
+                if w:
+                    near_.append((t, crop(film[min(len(film) - 1, round(t * RATE))], w[1], w[2], .4).resize(im.size)))
+                    x, y, r = w[1] * im.width, w[2] * im.height, im.width * .13
+                    ImageDraw.Draw(im).ellipse((x - r, y - r, x + r, y + r), outline=(255, 0, 200), width=3)
+            files.append(sheet(big + near_, 3, tmp / f"{o['id']}_holds.jpg"))
+            lines.append(f"{o['id']} ({files[-1].name}, {o['from']:.1f}-{o['to']:.1f} s): the maker calls it \"{o['name']}\"" + (f", {o['many']} of them" if o["many"] > 1 else ""))
+        ring = "The upper row shows the whole picture with a thin pink ring round the place (the ring is ours), the lower row the same place larger, without it. " if any(o["where"] for o in group) else ""
+        for turn in (0, 1):
+            try:
+                j = asker(ASK_HOLDS.format(ring=ring, style=STYLE, story=story_of(ep, group[0]["from"], group[0]["to"]) if len(group) == 1 else "", rows="\n".join(lines)), files)
+                if all(isinstance(j.get(o["id"]), dict) and str(j[o["id"]].get("holds", "")).strip() for o in group):
+                    return j
+                raise RuntimeError("a thing without an answer")
+            except Exception as e:  # noqa: BLE001
+                if turn:
+                    raise
+                print(f"film judge: asked again what holds the things ({str(e)[:120]})")
+    out = []
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        groups = [rows[i: i + 4] for i in range(0, len(rows), 4)]
+        for group, j in zip(groups, ex.map(one, groups), strict=True):
+            for o in group:
+                v = j[o["id"]]
+                if str(v["holds"]).strip().lower().rstrip(".").startswith("nothing"):
+                    f = clean({"from": o["from"], "to": o["to"], "kind": "floating", "who": v.get("thing") or o["name"], "where": v.get("place", ""), "what": f"hangs in the air, nothing holds it ({o['name']}): {v.get('why', '')}",
+                               "fix": "put it down on something, or show what holds it and let it touch"}, dur)
+                    out.append({**f, "thing": o["name"]})
+    return out
+
+
 def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Path, asker=ask, only: list[float] | None = None) -> tuple[list[dict], list[str]]:
     """Every part of the film (or only the parts near these seconds) -> faults, ideas. A part without an answer is asked once more, then it raises: an unread second is never a pass."""
     dur = min(length(film), len(pics) / RATE)
@@ -600,6 +655,14 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
             twin = next((o for o in faults if near(o, f)), None)
             if twin:
                 twin.update({"from": min(twin["from"], f["from"]), "to": max(twin["to"], f["to"])})
+            else:
+                faults.append(f)
+    if only is None:
+        names = lambda text: set(re.findall(r"[a-z]{3,}", text.lower())) - {"the", "and", "with", "small", "big", "one"}
+        for f in held(pics, ep, dur, tmp, asker):
+            twin = next((o for o in faults if o["kind"] == "floating" and "thing" not in o and o["from"] <= f["to"] and f["from"] <= o["to"] and names(o["who"]) & names(f["who"] + " " + f["thing"])), None)
+            if twin:
+                twin["thing"] = f["thing"]      # a free look named it too
             else:
                 faults.append(f)
     return sorted(faults, key=lambda f: f["from"]), [str(i) for j in got for i in j.get("ideas") or []]
@@ -741,6 +804,29 @@ def for_director(ep: Path, stage: str, out: Path, again: bool = False, asker=ask
     w = load(out) if not again and any(s["stage"] == stage for s in load(out)["stages"]) else look(film, stage, out, ep, asker, again=again)
     now = fixes(w)
     return {"fixes": now, "gone": [f for i, f in was.items() if i not in {n["film_id"] for n in now}]}
+
+
+def talk_stills(ep: Path, stage: str, fixes: list[dict], asker=ask, call=maker_talk.maker) -> list[dict]:
+    """The stills judge's strange findings (judge_rules.STRANGE, with a second) in one round with the maker, looked at in the film itself -> the same list, each with its "talk"."""
+    ask_ = []
+    for i, f in enumerate(fixes):
+        ts = intended.seconds(f.get("where"))
+        if f.get("strange") in maker_talk.TALK and ts:
+            ask_.append((i, {"id": f"F{i + 1}", "from": round(max(0, min(ts) - .2), 2), "to": round(max(ts) + .2, 2), "kind": f["strange"], "who": "see the finding", "where": f["where"], "what": f["what"], "fix": f.get("fix", ""), "second_look": "real",
+                             "status": "open", "seen": ""}))
+    film = stage_film(ep, stage) if ask_ else None
+    if not film:
+        return fixes
+    tmp, pics = Path(tempfile.mkdtemp(prefix="film_judge_")), frames(film)
+    try:
+        maker_talk.talk(ep, [f for _, f in ask_], lambda rows, told: fresh_eyes(pics, rows, ep, tmp, asker, told), call)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(pics[0].parent, ignore_errors=True)
+    out = [dict(f) for f in fixes]
+    for i, f in ask_:
+        out[i].update({k: f[k] for k in ("talk", "maker", "fix") if f.get(k)})
+    return out
 
 
 def show(w: dict) -> int:
