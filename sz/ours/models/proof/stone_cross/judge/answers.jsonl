@@ -6,3 +6,5 @@
 {"key": "fd762a69478b6f48198d", "verdict": "pass", "fixes": []}
 {"key": "c1e6ea30db8ffc972afb", "verdict": "pass", "fixes": []}
 {"key": "ce1d994c904823957ea3", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Medallion lifts off the face and shows a curl and a gap", "where": "quatrefoil on the front face (stone_cross_mesh.js)", "fix": "Make it flush and solid, or carve it as a recess with clean edges."}, {"kind": "judge:blocking", "what": "The quatrefoil medallion's top edge curls out from the stone as a thin detached sliver, with a dark gap along its lower-left edge. It reads as a peeling plate that floats off the face.", "where": "t1.00 (also t0.00 lower-left)", "fix": "Seat the medallion flush on the face or make it a true carved recess. Give it a solid thickness, with no curled or gapped rim and no open seam."}]}
+{"key": "7010bccbbcf9f4075098", "verdict": "pass", "fixes": []}
+{"key": "620d6c385df6a831dd61", "verdict": "pass", "fixes": []}

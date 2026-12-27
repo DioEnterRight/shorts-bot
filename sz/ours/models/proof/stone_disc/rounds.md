@@ -40,3 +40,10 @@ The model's judge on the final: the thin step round the hole reads as a transluc
 
 ## r7
 - defects: (changed for it) the lip is one broad swelling 36 mm high, no step.
+
+Drawn here and seen between r7 and r8: soft waves still read as dough; first facets broke up in steps; the lip's edge did not follow the lip (the ghost ring); the picture changed its direction face by face (a patchwork at the lip).
+
+## r8
+- defects: (changed for all of it) hewn in flat facets that meet on lines, the hole's rounded edge follows the lip, greyer stone, the picture laid by place.
+
+Pictures of r8 seen at full size: rock, no ghost ring, no patchwork.

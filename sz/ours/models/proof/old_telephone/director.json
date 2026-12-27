@@ -1,76 +1,82 @@
 {
  "id": "old_telephone",
- "module_sha": "0f03645b9554ad42",
- "hands_sha": "35a2e180637b348a",
+ "module_sha": "625e2faa42a7c097",
+ "hands_sha": "44c3580a8d0c8eed",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
+   "kind": "hands:odd",
+   "what": "grip counter-g00: a grip no real person would use",
+   "where": "2.1 s handset (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "hands:odd",
+   "what": "grip counter-g01: a grip no real person would use",
+   "where": "5.0 s handset (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
    "kind": "judge",
-   "what": "Handset orientation is reversed: the handle arches up and the caps face down",
-   "where": "sz/ours/lib/en/props/old_telephone_mesh.js (handset mesh and its rest pose on the cradle)",
-   "fix": "Flip the handset so the caps point up and the handle lies low between the horns. Re-seat it on the cradle and re-shoot the t0 and t2 stills and the grip crops."
+   "what": "Handset grip (hero R hand) does not rest on the handle, and the horn cuts into the fist",
+   "where": "hands/counter g00 (2.1 s) and g01 (5.0 s)",
+   "fix": "Place the palm and fingers on the handle's middle on the camera side, with the handle visible under the hand and no horn overlapping the fist. Re-render the grip crops."
   },
   {
    "kind": "judge:blocking",
-   "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
-   "where": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
-   "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+   "what": "The right fist does not read as holding the handset's handle. The handle is not visible. The mitten sits above the left of the earpiece cap, with its thumb tip touching the cap rim. The cradle horn is drawn over the back of the fist, notching it, so the hand looks to be behind the horn instead of on top of the handle. The two crops are identical, so there is no jump.",
+   "where": "2.1 s and 5.0 s (counter-g00, counter-g01)",
+   "fix": "Put the grip on the handle's mid-length, on the camera side and on top. Wrap the fingers over the handle, and keep the horn from cutting the fist (move the grip point or hand layer in front, or turn the hand). Then re-render both crops so the handle is visible under the hand."
   }
  ],
  "answer": {
-  "film_sha": "0f03645b9554ad42+35a2e180637b348a",
-  "sight": "4636",
+  "film_sha": "625e2faa42a7c097+44c3580a8d0c8eed",
+  "sight": "9476",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Mostly right. It is a black bakelite desk telephone with a tapered body, a rotary dial with 10 holes, a finger stop and a 24 1987 centre card, and a push-button pair and horn cradle on top. The 1987 card is inside the 1938-1995 range. The dial order is correct and the t1 close-up shows the wheel mid-pull. One feature reads as wrong: the handset sits upside down. Its handle arches up over the horns and the ear and mouth caps hang below it with their rims and faces pointing down (t0, t2, grip crops). On a real GPO-style set the handle rests low in the cradle and the caps point up. The handset also rests on top of the horn tips instead of lying between them.",
-   "2": "No holes or torn faces. The open underside in t3 is a real, deliberate design: shell tilted up, tray with two gongs, coil and coloured wires, clean edges, background visible through it. Notes: the base tray in t3 has a veined marble-like texture, which is odd for a pressed-metal plate. The handset in t2 hovers about a hand's height above the horns with only the cord attached. That reads as a lift pose, not a fault.",
-   "3": "Plausible. It is drawn 0.33 x 0.16 x 0.23 m against the sourced 15 x 16 x 23 cm bell set, and the handset overhang is generous but within the 1.3-1.5x hero allowance. In the grip crops it sits right beside the figure's hand.",
-   "4": "Yes. The look is clean PBR with bevelled edges and a chrome dial ring that catch the light. The shapes read well and there are no raw primitives. It matches the film_02 look; the warm wood and green wall are in the same family. In the grip crops the phone renders grey rather than black, which comes from the film's lighting and is fine.",
-   "5": "Ours is at least as well made as the PACK coffee pot. Nothing is clearly worse. Notes only: the finger stop rod runs past the dial ring into the body (t1), and the cord is a stiff straight line in the grip crops."
+   "1": "Yes, it reads as a black bakelite desk telephone with a rotary dial. It has a pyramid body with a stepped foot, push buttons on top, and two prong pairs forming a cradle with the handset lying on it. The handset has a handle on top and both caps facing down, as the facts say. The dial order and stop are right: 1 at the upper right, counter-clockwise to 0 at the bottom, finger stop at the lower right. The cloth cord leaves the right cap. Nothing in the stills belongs to another type, era or region. The dial label '24 1987' is a number, not a year.",
+   "2": "Nothing floats, clips or tears in t0, t1 or t3. In t3 the shell tilts up from the base and shows the gongs, coils, wires and terminal blocks on a tray. That is a real open part with clean edges and the background through it, so it is right. In t1 the dial holes at 6, 7 and 8 show blank cream, and 5, 4, 3 and 2 show only half digits. The facts call this correct, because the digits are on the fixed ring while the wheel turns, so I treat it as OK. In t2 the handset hovers above the cradle with no hand, which is fine as a lifted-handset demo. In the counter crops the cradle horn is drawn over the fist (see the hands finding).",
+   "3": "The 0.33 x 0.15 x 0.23 m size matches the facts (the 15 x 16 x 23 cm base, plus the handset overhang) and reads right against the table, crates and shelf in t2. In the counter shot the phone is about half a puppet head wide. That is acceptable for the stylised puppet, but it is not enlarged 1.3-1.5x as a held hero prop would be. This is a note only.",
+   "4": "t0 to t3 sit well in the look_pack world: PBR gloss with bevelled catches on the shell, foot and caps, brass and chrome rings, and warm light. They are not a stack of raw primitives. In the counter crops the phone renders flat grey and desaturated rather than black bakelite. That is a note for the film step, not a model fault.",
+   "5": "Ours is at least as well made as the PACK coffee pot, with more bevels, a readable dial, and a modelled interior with bells and wiring. Nothing is clearly worse."
   },
   "hands": {
-   "counter-g00": "ok",
-   "counter-g01": "ok"
+   "counter-g00": "odd",
+   "counter-g01": "odd"
   },
   "findings": [
    {
     "severity": "blocking",
-    "time": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
-    "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
-    "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+    "time": "2.1 s and 5.0 s (counter-g00, counter-g01)",
+    "what": "The right fist does not read as holding the handset's handle. The handle is not visible. The mitten sits above the left of the earpiece cap, with its thumb tip touching the cap rim. The cradle horn is drawn over the back of the fist, notching it, so the hand looks to be behind the horn instead of on top of the handle. The two crops are identical, so there is no jump.",
+    "fix": "Put the grip on the handle's mid-length, on the camera side and on top. Wrap the fingers over the handle, and keep the horn from cutting the fist (move the grip point or hand layer in front, or turn the hand). Then re-render both crops so the handle is visible under the hand."
    },
    {
     "severity": "note",
-    "time": "3.00",
-    "what": "The base tray has marble-like veining and cracks. This is not sourced and is not typical of a pressed-metal plate.",
-    "fix": "Optional: use a plain satin metal or painted plate."
+    "time": "t1.00",
+    "what": "In the dial close-up, holes 6, 7 and 8 are empty cream while others show half digits. This matches the sourced strange-but-right behaviour.",
+    "fix": "None."
    },
    {
     "severity": "note",
-    "time": "1.00",
-    "what": "The finger stop is a long rod that crosses the dial ring and ends over the body.",
-    "fix": "Optional: shorten it to a small hook at the rim."
-   },
-   {
-    "severity": "note",
-    "time": "2.00",
-    "what": "The handset hovers above the cradle with the cord hanging from the earpiece. This is fine if it is a lift pose.",
-    "fix": "None. Check it only if the handset is meant to be at rest here."
+    "time": "counter crops",
+    "what": "The phone looks grey and flat there, with less detail than the proof stills.",
+    "fix": "Check the lighting and material in the film step."
    }
   ],
   "fixes": [
    {
-    "what": "Handset orientation is reversed: the handle arches up and the caps face down",
-    "where": "sz/ours/lib/en/props/old_telephone_mesh.js (handset mesh and its rest pose on the cradle)",
-    "fix": "Flip the handset so the caps point up and the handle lies low between the horns. Re-seat it on the cradle and re-shoot the t0 and t2 stills and the grip crops."
+    "what": "Handset grip (hero R hand) does not rest on the handle, and the horn cuts into the fist",
+    "where": "hands/counter g00 (2.1 s) and g01 (5.0 s)",
+    "fix": "Place the palm and fingers on the handle's middle on the camera side, with the handle visible under the hand and no horn overlapping the fist. Re-render the grip crops."
    },
    {
     "kind": "judge:blocking",
-    "what": "The handset is upside down. The grip arches up over the horns and the ear and mouth caps hang down with their faces pointing at the desk. A real handset on its cradle has the handle low between the horns and the caps pointing up, a U shape. It also rests on the horn tips instead of lying between them.",
-    "where": "0.00, 2.00, grip crops (all views with the handset on the cradle)",
-    "fix": "Flip the handset 180 degrees about its long axis so the handle bows down and the caps face up. Seat the handle between the two horns, with a small gap or contact at the forks. Keep the cord leaving from the base side. Re-run the grip crops, because the hand will move with the handset."
+    "what": "The right fist does not read as holding the handset's handle. The handle is not visible. The mitten sits above the left of the earpiece cap, with its thumb tip touching the cap rim. The cradle horn is drawn over the back of the fist, notching it, so the hand looks to be behind the horn instead of on top of the handle. The two crops are identical, so there is no jump.",
+    "where": "2.1 s and 5.0 s (counter-g00, counter-g01)",
+    "fix": "Put the grip on the handle's mid-length, on the camera side and on top. Wrap the fingers over the handle, and keep the horn from cutting the fist (move the grip point or hand layer in front, or turn the hand). Then re-render both crops so the handle is visible under the hand."
    }
   ]
  },

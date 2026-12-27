@@ -32,3 +32,9 @@ Assumed [A]: the red velvet cushion (the museum lists a carrying case only), the
 ## r6
 - defects: a small bright patch on the rim; hand test still fails once (0.7 s, the hand passes under the cushion on its way to the far pendant). Open, walk and spec checks pass (130156 triangles).
 - every picture opened at full size.
+
+## r7
+- defects: silver too blue and blown on the bezel; the cushion watch's knuckles cut into the inner case (open check failed on it). Silver, knuckle size and hand places changed after it.
+
+## r8
+- defects: the hinge at twelve shows under the glass but is hidden behind the movement once it stands open; small warm blown highlights on the silver rims. Open and walk checks pass.

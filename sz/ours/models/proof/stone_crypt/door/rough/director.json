@@ -1,72 +1,47 @@
 {
  "id": "stone_crypt",
  "stage": "rough",
- "module_sha": "f9f30617fc67f26e",
+ "module_sha": "12fd49126c77fd3b",
  "film_sha": "5363e5cede8af401",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The door swing and the rest/moved pair are not visible",
-   "where": "door test film at about 3.4-4.8 s and motion_pairs.jpg",
-   "fix": "Hold the camera outside, film the door opening through its travel, and put both the rest and moved cells in the pairs sheet."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The door opening is never shown. The frames go from a shut-door close-up (t03.44) to an interior shot (t04.81), so the hinge rotation can't be verified. The motion_pairs sheet's 'at rest' cell is empty.",
-   "where": "03.44-04.81",
-   "fix": "Re-render the door test with a fixed camera. Show the leaf at about 0, 25, 50, 80 and 105 deg, and fill both cells of the pairs sheet. This shows it turns about its pins and doesn't slide or vanish."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "f9f30617fc67f26e+5363e5cede8af401+rough",
-  "sight": "7135",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "12fd49126c77fd3b+5363e5cede8af401+rough",
+  "sight": "9111",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Not shown. t00.69 has the door shut with two hinge straps on the left. t02.06 and t03.44 are a push-in on the shut door. By t04.81 the camera is already inside. No frame shows the leaf mid-swing, so hinge rotation versus slide, shrink or vanish can't be judged. The motion_pairs end cell shows the dark iron leaf at the far left edge, next to the jamb, which fits a swing-out. That is the only evidence of the open state.",
-   "2": "A real inside. A tiled floor with joint lines. Two stone shelves on corbel brackets, with a coffin on each (handles, bevelled lids). A freestanding coffin on a four-legged trestle. A wall plaque with a cross. A lit hanging lantern. At t10.31 and t13.06 the shelf coffins are close and have depth.",
-   "3": "No hole, tear or see-through wall found. The only see-through is the open doorway, which shows the meadow and hills in t24.06. Its edges are clean and the jamb is solid. No part passes through another in the frames I saw. The door's hinge and swing weren't visible, so that check is incomplete.",
-   "4": "Yes. The interior is lit and readable in t04.81, t06.19 and t10.31: the lantern glow, the orange rim light on the coffin, and the cross plaque. The floor is dim but readable. The inside is not hidden.",
-   "5": "Only one cell appears in the motion_pairs sheet. The 'at rest' cell is blank, so rest versus moved can't be compared. The end-of-travel cell looks like a plausible outward swing on hinges (hinge side left, iron leaf, 105 deg assumed). Nothing is visibly wrong, but it is unproven.",
-   "6": "Nothing found. The trestle legs reach the floor, the coffins sit on the shelves, and the lantern hangs from the ceiling. There are no flat-picture stand-ins. The wall plaque is a recessed stone panel with a raised cross, which is correct for it. The orange band on the trestle coffin is rim light, not a hole.",
-   "7": "side_by_side.jpg was not in the files given, so I can't compare against the PACK model. In the stills alone the door (riveted straps, ring pull, hammered iron), the Gothic arch with its quatrefoil and the stepped threshold look well made. The coffins are simpler. They are plain boxes with a hex lid and a small handle, with no inner lining or lid bevel detail."
+   "1": "Yes. The iron door (t02.06 closed, t03.44 open, t04.81 wide open, motion_pairs right cell at 4.05 s) turns about its hinge on the left jamb and swings out over the steps, with its slab thickness and rivet bands intact. It does not slide, shrink or vanish. I did not open every strip frame (t00.69 to t13.06, t19.94 and t26.81 to t32.31 only), so I judge the rest from those.",
+   "2": "Yes, there is a real inside. At 4.81 s I see a lantern with a lit candle hanging from the ceiling, a cross plaque on the back wall, and a wall shelf on brackets holding coffins at two heights. A coffin lies on a trestle stand in the middle, and the floor is paved with slabs. At 6.19 s, 8.94 s and 13.06 s the coffins have lids, handles and wood grain, and the shelf brackets sit at different depths from the wall. It is not an empty shell, a flat picture or a black hole.",
+   "3": "I found no hole, tear, missing face or part passing through another. The only see-through gap is the open doorway. It shows the interior, its edges are clean stone jamb and lintel, and it is a real open part of the design. The facade (1879 plaque, quatrefoil, pointed arch, shafts, three steps) is solid, and the shelves, coffins and trestle are closed solids.",
+   "4": "Yes. The opening and the inside are lit by the lantern and the daylight through the door. At 4.81 s the shelf, coffins, plaque and trestle are visible and sharp. The inside is dim and bluish-violet but readable. I saw no part hidden by the door leaf at t04.81.",
+   "5": "There is one pair, vault door at rest and at the end of its travel (4.05 s). It is right for a heavy hinged vault door: hinge on the left jamb, opening outward, with the strap hinges visible at rest and the leaf swung out about 105 degrees at the end. Nothing slides and nothing moves where it could not.",
+   "6": "None. I found no hole, see-through wall, flat picture standing in for a part, floating part or part passing through another. The coffins rest on the shelves and the trestle, the shelf brackets are fixed to the wall, and the lantern hangs from the ceiling. The doorway gap is a real open part of the design (see answer 3).",
+   "7": "I cannot answer this. side_by_side.jpg is not in my file list, so I did not see it. Looking only at our model: the stone courses, the door's rivet bands and texture, and the coffins' wood grain and handles are well made. The weaker parts are the grass in the outer frames and the facade stone, which is slightly flat. These are notes only."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "03.44-04.81",
-    "what": "The door opening is never shown. The frames go from a shut-door close-up (t03.44) to an interior shot (t04.81), so the hinge rotation can't be verified. The motion_pairs sheet's 'at rest' cell is empty.",
-    "fix": "Re-render the door test with a fixed camera. Show the leaf at about 0, 25, 50, 80 and 105 deg, and fill both cells of the pairs sheet. This shows it turns about its pins and doesn't slide or vanish."
+    "severity": "note",
+    "time": "19.94 s",
+    "what": "The grass tufts are almost pure black spiky silhouettes on flat green ground. They read harsher than the soft look-pack style and are not part of the door test.",
+    "fix": "Optional: lighten the tuft colour and add some green variation."
    },
    {
     "severity": "note",
-    "time": "04.81",
-    "what": "The orange rim-light band on the trestle coffin's lid edge is slightly overbright. The coffin handles also look like small floating hooks at the sides.",
-    "fix": "Optional: soften the glow, and seat the handles flush on the coffin wall."
+    "time": "32.31 s",
+    "what": "The back wall and roof are strongly blue-tinted, so the view is dark. It is an exterior frame, not the door.",
+    "fix": "Optional: warm the lighting on the side and back."
    },
    {
     "severity": "note",
-    "time": "00.69",
-    "what": "The grass at the foot of the steps is flat saturated green and clashes with the muted stone.",
-    "fix": "Optional: tint it toward the look pack."
+    "time": "4.81 s",
+    "what": "The interior is dim and purple-blue but readable. The assumed iron door, lantern and inside details are marked [A] in the facts.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "what": "The door swing and the rest/moved pair are not visible",
-    "where": "door test film at about 3.4-4.8 s and motion_pairs.jpg",
-    "fix": "Hold the camera outside, film the door opening through its travel, and put both the rest and moved cells in the pairs sheet."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The door opening is never shown. The frames go from a shut-door close-up (t03.44) to an interior shot (t04.81), so the hinge rotation can't be verified. The motion_pairs sheet's 'at rest' cell is empty.",
-    "where": "03.44-04.81",
-    "fix": "Re-render the door test with a fixed camera. Show the leaf at about 0, 25, 50, 80 and 105 deg, and fill both cells of the pairs sheet. This shows it turns about its pins and doesn't slide or vanish."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

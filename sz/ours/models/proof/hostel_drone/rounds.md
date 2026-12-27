@@ -13,3 +13,5 @@ Pictures seen (the same build drawn here): the open hood shows board, controller
 
 ## r3
 - defects: (changed for it) metal again with a brighter surrounding to mirror.
+
+Pictures of r3 seen at full size: no fault that stops it; metal reads as metal.

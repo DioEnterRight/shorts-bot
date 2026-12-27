@@ -9,3 +9,7 @@ Sizes (read as search summaries 2026-12-27; the shops answered "too many request
 [A] stretcher 27 cm, its joint 23.5 cm from the top, rib 4 mm, crook stick 28 mm, catches, runner size.
 [A] a small oak display stand holds the crook upright for pictures and as a shop prop (an umbrella cannot stand on its crook); `stand: false` gives the umbrella alone with its origin at the grip, for a hand.
 Keywords: cloth computed with thickness (gored, folds keep the cloth's width), procedural modelling, sheen, PBR materials, weathering, ambient occlusion.
+
+## r1
+Spec ok (0.22 x 0.93 x 0.22, 59,176 triangles), open and walk pass.
+- defects: the stand's cheeks hide the crook's bend, so the handle reads as a stick beside a separate peg; the furled cloth is a smooth tube without pleats; the rib tips are thick brown pegs; the underside of the open cloth is nearly black; hand test: the hand dips into the counter as it lets go of the low grip.

@@ -1,72 +1,41 @@
 {
  "id": "old_telephone",
  "stage": "final",
- "module_sha": "06486191829e018a",
+ "module_sha": "625e2faa42a7c097",
  "film_sha": "2599cd160bb75448",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Centre card spins with the finger wheel",
-   "where": "old_telephone_mesh.js dial group, 2-4.5 s",
-   "fix": "Parent the centre card, digits and finger stop to the fixed body. Rotate only the finger wheel (holes and rim), 0-328 deg, and let it run back."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
-   "where": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
-   "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "06486191829e018a+2599cd160bb75448+final",
-  "sight": "8492",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "625e2faa42a7c097+2599cd160bb75448+final",
+  "sight": "5025",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The cover tips up about 30 deg on its rear edge from 8.75 to 10 s and holds. The front lifts while the rear stays at the desk, so it turns about its hinge and does not slide, shrink or vanish. The handset lifts off its horns and arcs out about 8 cm at 4.5-6.5 s. The dial turns to the stop and runs back at 2-4.5 s. One fault: the centre card turns with the finger wheel (see finding).",
-   "2": "Yes, a real inside. Two brass gongs with their domes and striker posts stand at the back. Two copper coils lie on an iron yoke in front of them. A coloured wire bundle (red, green, white, blue) runs along the yoke. A black terminal block with two brass screws sits on the front right. All of it stands on a grey baseplate with rubber feet. The parts sit at different depths and have their own shapes.",
-   "3": "No hole, tear or pass-through in the shell, shut or moving. The dark space under the lifted cover is a real open part of the design: the cover's underside is clean-edged and the baseplate shows through. Two notes: the underside is almost uniformly black, and the baseplate texture looks like cracked marble or stone, not bakelite or enamelled metal.",
-   "4": "Yes. At 9.5-11.75 s the bells, coils and wires are lit and in focus, and nothing hides them. The cover's inner wall is very dark and reads as a flat black void, but it is only the cover's underside, so it is not blocking.",
-   "5": "Handset: lifted clear of the horns with the arm arcing, plausible for the real type. Dial: the holes rotate round to the stop and the finger stop stays fixed, which is right. The centre card rotating with the wheel is wrong (see finding). Cover: hinged at the rear and tipped up, correct for a GPO 232-style cover and not a slide.",
-   "6": "No hole, floating part or pass-through. The handset's lift is a clean arc with the horns clear, and the cord is visible. The cover and dial rise together and nothing clips. The grey baseplate is solid with clean edges.",
-   "7": "Ours is clearly better made than the coffee pot: it has bevels, glossy bakelite, a legible dial with metal rim, a real mechanism inside, and rubber feet. Nothing is clearly worse. The one weak material is the marble-like baseplate."
+   "1": "Yes. The cover tips up about 30 degrees on its rear edge from roughly 8.9 s to 11.75 s. The front edge rises and the dial rides up with it. It stays one rigid piece: it does not slide, shrink or vanish. The dial also turns round to the stop and back (strip1 at 2.0 to 3.5 s). The handset lifts off the cradle at 4.5 to 6.5 s and leaves the frame upward.",
+   "2": "Yes, a real inside. Two brass gongs on stems, two copper-brown coils on a steel yoke, a black terminal block with brass screws, and red, green, blue and white wires, all on a base plate with rubber feet. They sit at different depths, and the dark underside of the cover is visible around them.",
+   "3": "No hole, tear or pass-through that I can point at. The see-through space under the lifted cover is a real open part of the design: wood and the shelf show behind it and its edges are clean. The handset lies on the horns at rest and lifts clear. The cradle prongs rise cleanly. The dial's digit halves showing while it turns are the sourced, correct behaviour.",
+   "4": "Yes. The bells, coils and wires are lit warm and in focus at 9.5 to 11.75 s. The dial and handset moves read clearly at phone size.",
+   "5": "All three pairs are right for the real type. The handset is lifted straight off the cradle. The dial rotates about its axis and the finger wheel reaches the stop. The cover is hinged at its rear and tips up.",
+   "6": "None found. No flat pictures standing in for parts, nothing floats, nothing clips. The body, dial, handset and horns are solid with closed faces.",
+   "7": "Ours looks at least as well made as PACK, with real bevels, glossy bakelite, a metal dial ring, readable digits and a detailed inside. The only thing weaker is the base plate, whose cracked stone-like texture reads more like marble than metal or bakelite. That is a note only."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
-    "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
-    "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
+    "severity": "note",
+    "time": "9.5-11.75 s",
+    "what": "The base plate under the mechanism has a cracked marble-like texture, which reads as stone rather than a painted or pressed metal chassis. The facts do not source it.",
+    "fix": "Optional: use a plain dark enamelled steel material."
    },
    {
     "severity": "note",
-    "time": "9.0-11.75 s",
-    "what": "The baseplate texture looks like cracked marble or stone, not bakelite or painted metal. The cover's underside is a near-black flat surface.",
-    "fix": "Optional: a dark enamelled or bakelite material for the baseplate, and a faint rib or lighter shade on the cover's inside."
-   },
-   {
-    "severity": "note",
-    "time": "0.67-2 s",
-    "what": "The handset, bell set and dial match GPO type 232 closely: handle on top, caps down between the horns, cord visible. The facts sourcing gives sizes, not the dial label. The 'TELEPHONE 24 1987' card is assumed.",
-    "fix": "None needed."
+    "time": "2.0-3.0 s",
+    "what": "Digit halves show in the holes while the wheel turns. This matches the sourced facts, so it is not a fault.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Centre card spins with the finger wheel",
-    "where": "old_telephone_mesh.js dial group, 2-4.5 s",
-    "fix": "Parent the centre card, digits and finger stop to the fixed body. Rotate only the finger wheel (holes and rim), 0-328 deg, and let it run back."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The dial's centre card ('TELEPHONE 24 1987' with the red underline) turns with the finger wheel and shows upside down at about 2.5 s. On a real rotary dial the number card is fixed and only the finger wheel turns. The digits stay fixed under the moving holes, so the card is the only part that wrongly turns.",
-    "where": "2.25-3.0 s (strip1 second row, t02.25-t03.00)",
-    "fix": "Take the centre card out of the rotating dial group so it stays fixed. Rotate only the finger wheel with its holes and keep the card, the digits and the finger stop fixed."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

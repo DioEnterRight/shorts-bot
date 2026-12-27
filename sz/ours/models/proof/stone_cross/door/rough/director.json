@@ -1,0 +1,73 @@
+{
+ "id": "stone_cross",
+ "stage": "rough",
+ "module_sha": "645031ab41c4b38d",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "645031ab41c4b38d+5363e5cede8af401+rough",
+  "sight": "7497",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing to open: a gravestone has no door, hinge or lid, and the packet lists no motions. Across the strip (0.29 s to 13.71 s) the camera only orbits and pushes in. The stone stays one solid piece with nothing sliding, shrinking or vanishing.",
+   "2": "Not applicable, since there is no inside. The only recess is the quatrefoil panel on the front face, which holds a raised metal-look cross in a ring. That sits at a different depth from the panel and the stone face, so it is real relief and not a flat picture. Nothing reads as an empty shell or a black hole.",
+   "3": "I found no hole, torn face or part passing through another. The grass and railway seen between the arms and under them are the real open space around a Latin cross, with clean edges. The side and back faces (07.29, 13.71) are closed solid stone. The earth collar at the foot is closed and sits against the stone, with no gap or clipping.",
+   "4": "It reads well. The R.I.P., the quatrefoil recess and the cross emblem are lit and in focus in the front stills (0.29, 3.79, 10.79). At the dark side-on angle (13.71) the shadowed face is dim, but the silhouette and the recess stay readable. The stone stays distinct from the green grass.",
+   "5": "No moving parts and no motion_pairs sheets. The stone is a static monument, as on the real type, so nothing is wrong.",
+   "6": "Same as 3. No hole, see-through wall, flat stand-in or floating part. The emblem and the recess rim are attached to the front face. The sandstone block and the earth collar are continuous, and the stone stands in the ground.",
+   "7": "Ours looks as well made as PACK. It has bevelled arm edges, weathering and lichen mottling on the stone, a carved recess with a rim, a metal emblem, and a lumpy earth mound with pebbles. Nothing is clearly worse. PACK is smoother and more stylised, while ours is more weathered, which suits an aged c.1860 stone."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "Matches the facts. It is a weathered sandstone Latin cross with R.I.P. above a recess, about 1 m tall and 0.5 m wide, with trodden earth at its foot. It sits in the look_pack's world of saturated green, soft sky and chunky trees.",
+    "fix": "none"
+   },
+   {
+    "severity": "note",
+    "time": "0.29, 3.79, 10.79 s",
+    "what": "The quatrefoil recess holds a raised cross inside a ring. The facts source only 'R.I.P. over a recess', so the emblem is assumed and taste-level. The facts also say no initials are carved, and none are.",
+    "fix": "optional: leave the recess plain if the listing shows no emblem"
+   },
+   {
+    "severity": "note",
+    "time": "13.71 s",
+    "what": "The side-on view is dark in shadow, but it reads as lighting and not as a fault.",
+    "fix": "none"
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

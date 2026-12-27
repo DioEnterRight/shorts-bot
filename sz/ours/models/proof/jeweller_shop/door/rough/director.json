@@ -1,19 +1,42 @@
 {
  "id": "jeweller_shop",
  "stage": "rough",
- "module_sha": "f6f0b29a7e6f9a9a",
+ "module_sha": "ba7c85cea5d98458",
  "film_sha": "63e0e90d51fe54ce",
- "verdict": "fix",
- "judge": "machine",
- "fixes": [
-  {
-   "kind": "door:stagecheck",
-   "what": "stagecheck did not pass",
-   "where": "proof/jeweller_shop/door/rough",
-   "fix": "fix the named rows, then run the stage again"
-  }
- ],
- "answer": null,
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ba7c85cea5d98458+63e0e90d51fe54ce+rough",
+  "sight": "6419",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door swings open about its hinge edge (hinges on the right jamb, 4.08 s). The safe door and the showcase doors (9.92 s, 12.25 s) swing on their hinges. None of them slides, shrinks or vanishes.",
+   "2": "Yes, real inside. Safe: three shelves holding stacked red jewellery boxes, gold bars, a cash bundle and two red ledgers (9.92 s). Showcase: glass shelves with necklace busts. Drawers: gold-ring trays. Shop: a counter with trays, stools, a chalkboard rate board, a clock and a safe.",
+   "3": "No hole, missing face, or part passing through another. The glass counter and showcase see-through is real glass with clean edges. The open safe, showcase and drawer interiors are real open parts of the design. One minor note: the rolled-shutter band above the shopfront shows jagged stripes at 4.08 s (not a hole, only slat texture).",
+   "4": "Yes. The safe interior, showcase, drawers and trays are lit, in focus and unobstructed. A specular glare dot on the counter glass at 15.75 s is small and reads as a lamp glint.",
+   "5": "All pairs are right for the real type. Front door, showcase door and safe door are hinged swings. The tray and drawer are drawn out. The safe wheel turns. The stool seat turns (symmetric, so it barely shows). The fan turns. The balance beam tips. The balance and stool pairs are subtle but correct.",
+   "6": "None found. Nothing floats, no flat picture stands in for a part, and no part passes through another. Every see-through gap is glass or an open interior.",
+   "7": "No side_by_side.jpg was in the list, so I could not compare it. On the stills, the shapes, wood grain, terrazzo floor, glass, necklace busts and safe interior are well made, with no clearly worse area."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.08 s",
+    "what": "The rolled-shutter band above the doorway shows jagged horizontal stripes that could read as a render tear on a phone.",
+    "fix": "Optional: make the shutter slat stripes regular and straight."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "Room size, sign, shutter, safe, stools and colours are marked [A] in the facts. The fit to a small 1980s Bombay jeweller looks right (ceiling fan, wall clock, chalkboard rate board, blue steel safe).",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
  "files": [
   "motion_pairs.jpg",
   "t00.58.jpg",

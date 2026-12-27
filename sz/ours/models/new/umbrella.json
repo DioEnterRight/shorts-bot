@@ -38,17 +38,7 @@
    "kind": "bar",
    "at": [
     0,
-    0.132,
-    0
-   ]
-  },
-  {
-   "name": "runner",
-   "part": "runner",
-   "kind": "pull",
-   "at": [
-    0,
-    0.332,
+    0.162,
     0
    ]
   }

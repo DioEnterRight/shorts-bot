@@ -2,7 +2,7 @@
  "id": "schoolhouse_clock",
  "stage": "mid",
  "module_sha": "ae02bf2838ec13bb",
- "film_sha": "0020597cc3a4440b",
+ "film_sha": "ad8197030d08e991",
  "opencheck": true,
  "walkcheck": true,
  "files": [
@@ -20,5 +20,5 @@
   "t09.82.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }

@@ -1,6 +1,6 @@
 {
  "id": "stone_crypt",
- "module_sha": "f9f30617fc67f26e",
+ "module_sha": "12fd49126c77fd3b",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 33,
@@ -37,17 +37,23 @@
    "what": "vault door",
    "rule": "works",
    "ok": true,
-   "detail": "3.6 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "detail": "3.6 s: seen at 5 of 5 moments, moves 97 % of its way",
    "t": [
     3.6,
     4.5
    ],
    "box": [
     [
-     -0.958,
-     -0.78,
-     0.957,
-     0.77
+     -0.076,
+     -0.324,
+     0.82,
+     0.441
+    ],
+    [
+     -0.639,
+     -0.393,
+     -0.064,
+     0.488
     ]
    ]
   }

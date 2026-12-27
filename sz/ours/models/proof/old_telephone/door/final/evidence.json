@@ -1,7 +1,7 @@
 {
  "id": "old_telephone",
  "stage": "final",
- "module_sha": "06486191829e018a",
+ "module_sha": "625e2faa42a7c097",
  "film_sha": "2599cd160bb75448",
  "opencheck": true,
  "walkcheck": true,
@@ -29,7 +29,7 @@
   "seconds": 12.0,
   "expect": 12.0,
   "quality": "s=2&mb=6&mbmax=32&sh=.7",
-  "bytes": 15281381
+  "bytes": 15088195
  },
  "stagecheck": true
 }

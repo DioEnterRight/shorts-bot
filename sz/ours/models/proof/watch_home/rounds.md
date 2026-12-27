@@ -29,3 +29,9 @@ Assumed [A]: thickness 24 mm, the layout of the movement (fusee, chain, barrel, 
 ## r6
 - defects: a small bright patch on the rim; the hand test passes but the grown hand covers the whole watch in both crops. Open, walk and spec checks pass (87680 triangles).
 - every picture opened at full size.
+
+## r7
+- defects: silver too blue and blown on the bezel; the cushion watch's knuckles cut into the inner case (open check failed on it). Silver, knuckle size and hand places changed after it.
+
+## r8
+- defects: the hinge at twelve shows under the glass but is hidden behind the movement once it stands open; small warm blown highlights on the silver rims. Open and walk checks pass.

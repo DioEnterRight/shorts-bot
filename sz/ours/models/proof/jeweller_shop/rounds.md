@@ -27,3 +27,13 @@ Pictures of r4 seen: safe's boxes, notes and books read as what they are. Rough 
 
 ## r5
 - defects: (changed for it) drawers marked as hanging in their runners; no shape changed.
+
+Middle film, judge: the ceiling lamp stands as a white disc on the counter's glass.
+
+## r6
+- defects: (changed for it) the glass mirrors the room, not the bare lamp (rough enough that a bare lamp no longer stands on it as a disc).
+
+Pictures of r6 seen: no disc, but the glass is milky.
+
+## r7
+- defects: (changed for it) half as rough: clear again, the lamp only a faint soft light on it.

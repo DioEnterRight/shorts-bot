@@ -1,0 +1,58 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "rough",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "ad8197030d08e991",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ae02bf2838ec13bb+ad8197030d08e991+rough",
+  "sight": "1558",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel (1.73 s) swings out on its left hinge, and its glass and brass ring turn away while the dial stays fixed. The pendulum door (6.05 s) opens on its right-hand hinge, and the bare opening shows by 6.36 s. Neither part slides, shrinks or vanishes. At 105 deg the door has swung out of frame. I only see a wood strip at the right edge (6.36-7.51 s), which is plausibly its edge-on face.",
+   "2": "The inside is real. The pendulum case shows a dark walnut back board, a paper 'EIGHT DAY REGULATOR' label, a wooden rod, a brass bob with a small tip nut, a coiled steel suspension spring at the top, a brass key on its hook, and a sloped wooden floor at the bottom. Behind the bezel there is a dial face with two brass-ringed winding holes, each showing a dark square arbor, and a hand boss with a pivot. These sit at different depths and read as a clock, not an empty shell.",
+   "3": "No hole or tear. The pendulum opening is a real open part of the design: the back board shows through, the edges are clean, and it matches a school regulator. The small grey-white sliver left of the dial at 1.73 s is the dial edge or recess behind the open bezel. It is clean and not a missing face. I see nothing passing through anything else.",
+   "4": "Yes. The opening and its contents are lit, in focus and unobstructed from 6.36 s on. The label, bob, spring and key are all legible. The rod crosses the label text, as a real pendulum would.",
+   "5": "None of the pairs is wrong for the real type. The bezel swings open on a hinge and leaves the dial bare. The pendulum door turns about its hinge. The minute hand turns about the arbor and has moved about 30 deg. The pendulum has swung to the side with its rod and bob together. The winding square has turned about 30 deg inside its hole. The key has lifted off its hook and tilted, still on its chain.",
+   "6": "No hole, see-through wall, back of a face, flat stand-in or floating part. The bob hangs from the rod, the rod from the spring, and the key from its hook. Dial, bezel and case are all solid.",
+   "7": "No side_by_side.jpg was in the files listed, so I did not judge it. In the stills, the wood grain, brass ring, dial print and the inside of the pendulum case are well made. The only weak spot is the pendulum bob (6.36-8.67 s), which has a hard vertical seam in its shading."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "6.36-8.67 s",
+    "what": "The pendulum bob shows a sharp vertical shading split, like two hemispheres. Ansonia-type bobs are brass discs.",
+    "fix": "Optional: smooth the normals or flatten the bob into a lens. Not blocking."
+   },
+   {
+    "severity": "note",
+    "time": "1.73 s",
+    "what": "A small grey-white sliver shows between the open bezel and the dial's left edge.",
+    "fix": "Optional: tint it to match the dial edge. It reads as a recess, not a hole."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The 'REGULATOR' gold lettering and the label text are unsourced ([A]). The wood texture is slightly soft in close shots.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.58.jpg",
+  "t01.73.jpg",
+  "t02.89.jpg",
+  "t04.04.jpg",
+  "t05.20.jpg",
+  "t06.36.jpg",
+  "t07.51.jpg",
+  "t08.67.jpg",
+  "t09.82.jpg"
+ ]
+}

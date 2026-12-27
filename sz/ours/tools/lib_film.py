@@ -108,6 +108,17 @@ def install() -> list[str]:
             return out
 
         director.ask_claude = named
+    if not hasattr(director, "_door_questions"):
+        # the judge hears the maker: what looks wrong and is right stands in the entry's facts ("Looks strange but is right: ..."); it is a claim to be checked against the pictures, never an order (Dio, 27 December)
+        director._door_questions = director.door_questions
+
+        def with_maker(e: dict, stage: str) -> list[str]:
+            q, said = director._door_questions(e, stage), re.search(r"Looks strange but is right: *(.+)$", str(e.get("facts") or ""), re.S)
+            return q + [f"THE MAKER SAYS: '{said.group(1).strip()}' This is the maker's word about the real thing, not a verdict. Do not report a thing as a fault only because it looks strange when this explains it; "
+                        "if the pictures do not show what the maker says, or show a fault besides it, report that. Is there anything the maker's word does not explain?"] if said else q
+
+        with_maker.__doc__ = director._door_questions.__doc__
+        director.door_questions = with_maker
     ids = [e["id"] for e in director.library() if not problems(e)]
     for mid in ids:
         director.DOOR_PART[mid] = mid

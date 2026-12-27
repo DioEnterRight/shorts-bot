@@ -1,0 +1,153 @@
+{
+ "size": [
+  0.22,
+  0.9285,
+  0.22
+ ],
+ "min": [
+  -0.151,
+  0,
+  -0.11
+ ],
+ "max": [
+  0.069,
+  0.9285,
+  0.11
+ ],
+ "triangles": 59176,
+ "meshes": 56,
+ "names": [
+  "collar",
+  "crown",
+  "ferrule",
+  "gore 1",
+  "gore 2",
+  "gore 3",
+  "gore 4",
+  "gore 5",
+  "gore 6",
+  "gore 7",
+  "gore 8",
+  "handle",
+  "lower spring",
+  "lower spring slot",
+  "rib 1",
+  "rib 2",
+  "rib 3",
+  "rib 4",
+  "rib 5",
+  "rib 6",
+  "rib 7",
+  "rib 8",
+  "runner",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "stand cheek 1",
+  "stand cheek 2",
+  "stand foot",
+  "stretcher 1",
+  "stretcher 2",
+  "stretcher 3",
+  "stretcher 4",
+  "stretcher 5",
+  "stretcher 6",
+  "stretcher 7",
+  "stretcher 8",
+  "stud",
+  "tie band",
+  "tip 1",
+  "tip 2",
+  "tip 3",
+  "tip 4",
+  "tip 5",
+  "tip 6",
+  "tip 7",
+  "tip 8",
+  "top notch",
+  "umbrella shaft",
+  "upper spring",
+  "upper spring slot"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.096,
+    0.022,
+    -0.014
+   ],
+   "max": [
+    0.014,
+    0.198,
+    0.014
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "handle",
+   "part": "handle",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 0.132,
+    "z": 0
+   },
+   "along": [
+    0,
+    1,
+    0
+   ],
+   "palm": [
+    -1,
+    0,
+    -0.3
+   ],
+   "from": [
+    1,
+    0,
+    0.4
+   ]
+  },
+  {
+   "name": "runner",
+   "part": "runner",
+   "kind": "pull",
+   "at": {
+    "x": 0,
+    "y": 0.3320828212669792,
+    "z": 0
+   },
+   "along": [
+    0,
+    1,
+    0
+   ],
+   "palm": [
+    -1,
+    0,
+    -0.3
+   ],
+   "to": 1
+  }
+ ],
+ "opens": [
+  {
+   "name": "runner",
+   "part": "runner",
+   "kind": "push",
+   "motion": "pushed up the shaft until the upper catch holds it",
+   "limits": {
+    "m": [
+     0,
+     0.2880535459257432
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

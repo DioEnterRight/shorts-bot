@@ -1,0 +1,74 @@
+{
+ "id": "log_raft",
+ "stage": "mid",
+ "module_sha": "c7d0ae16383ac7d0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c7d0ae16383ac7d0+5363e5cede8af401+mid",
+  "sight": "3924",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The loose log is drawn out from under the cross poles along its own length, as the motions line says. It does not shrink, vanish or turn. In the motion_pairs sheet it is flush at rest and sticks out toward the camera at the end of its travel. A raft log has no hinge, so a slide is the right motion. Strip1 and t00.27 to t12.73 show it as the front log, in the same place in both pair cells.",
+   "2": "A raft has no enclosed inside. What shows at different depths is the loose log, the shorter logs beside it, the cross poles with rope lashings, a pale pole on top, and the ground and cast shadows under the logs. Every log has its own end grain and bark. It is not a flat picture or a black hole.",
+   "3": "I found no hole, torn face or part passing through another. The gaps between logs show ground and grass, as on a real log raft. The cross poles sit on top of the logs and the rope loops hang down between them. The black end faces in the night frames (t04.06, strip row 1) come from the lighting cycle. They show ring texture in daylight (t12.73, strip row 3).",
+   "4": "Yes. The loose log is lit and in focus in t00.27, t04.06, t08.40 and t12.73, and nothing hides it. The dusk-to-night frames in the strip are dark, but the shape still reads.",
+   "5": "The loose log slides along its own axis, 0-0.9 m, from under the cross poles. That is right for a loose log on a raft, and nothing is wrong. There is no other moving part.",
+   "6": "I found no hole, flat stand-in or floating part. The one thing I could not settle is the thin pale pole on top. In strip row 3, columns 5-6, it looks steeply tilted, but the camera is orbiting there, so I read it as perspective. It rests across the cross poles in t00.27 and t12.73. This is a note, not a fault.",
+   "7": "side_by_side.jpg was not among the images I was given, so I did not compare it. On its own the model is well made: textured bark, end-grain rings, shadowed rope loops and cast shadows. The only weakness is that the rope lashings read as upright staples or hoops rather than wrapped knots."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t00.27, t12.73",
+    "what": "The rope lashings are thin upright U-loops over the cross poles. They read as handles or staples more than wrapped ropes.",
+    "fix": "Optional: add a wrap or knot where the rope meets the pole. The facts only say rope lashings, so this is not required."
+   },
+   {
+    "severity": "note",
+    "time": "strip row 3, cols 5-6",
+    "what": "The pale pole looks steeply tilted from this camera angle. It rests on the cross poles in the other stills.",
+    "fix": "Optional: check from a side view that both ends rest on the cross poles."
+   },
+   {
+    "severity": "note",
+    "time": "t04.06",
+    "what": "The dusk/night lighting makes the log end faces nearly black.",
+    "fix": "None. This is the lighting cycle, and the daylight frames are fine."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

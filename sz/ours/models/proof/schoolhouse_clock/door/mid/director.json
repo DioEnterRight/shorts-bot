@@ -1,0 +1,60 @@
+{
+ "id": "schoolhouse_clock",
+ "stage": "mid",
+ "module_sha": "ae02bf2838ec13bb",
+ "film_sha": "ad8197030d08e991",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ae02bf2838ec13bb+ad8197030d08e991+mid",
+  "sight": "7677",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The bezel (glass in its ring) swings open about 1.0-2.0 s on its side hinges, with the latch knob on the opposite edge. The ring tilts toward the camera and casts a curved shadow on the dial (t01.73). It does not slide, shrink or vanish. The pendulum door opens about 6.0-7.5 s on its right-hand hinges (hinges visible at t00.58). It swings out as a framed glass panel, edges clean, and the hinge side stays put.",
+   "2": "Real inside, with parts at different depths. The back board is walnut-grain wood. A printed paper label reads 'EIGHT DAY REGULATOR / Hang plumb. Wind once a week. Move the minute hand only.' A wooden pendulum rod hangs in front of the label and ends in a brass bob with a small nut under it. A spiral wire gong coil sits on a post at the top (t09.82). A brass clock key with a three-lobe bow hangs on a nail at the bottom right (t07.51, 8.67). On the bezel side the dial shows two winding-arbor holes with grey square arbors inside. Dial hands, the centre boss and the winding arbors are all separate shapes.",
+   "3": "No hole, torn face or clipping found. See-through areas are all real design: the glass in the bezel and pendulum door, and the open case once the door is out of the way. Their frames are clean and the walnut back is solid behind them. The wire gong coil is open wire on a post, correct for the real type. The dark wedge at the bottom-left of t07.51 is the case floor or the swung door edge, not a gap.",
+   "4": "Yes. The raking light lights the opened case, the label and the pendulum. They are in focus and not hidden. The pendulum rod crosses the label text, which is physically correct. The key and gong coil are visible but small.",
+   "5": "All six pairs are correct for a Regulator-style school clock. The bezel and pendulum door are hinged and turn, not slide. The minute hand turns about the centre boss. The pendulum swings from its top by about 3.5 deg. The winding squares turn in their holes. The key slides off its hook, shown as a nail with a chain.",
+   "6": "No hole, flat stand-in or floating part. The bob hangs on its rod, the key on its nail, and the coil on a visible post. No part passes through another while the doors move. Notes only: the bob's shading has a sharp vertical seam (see findings), and the gong coil looks semi-transparent at 9.0-9.5 s in the strip but is solid at 9.82 s.",
+   "7": "No side_by_side.jpg was among the files given, so I cannot compare it with the PACK model. I judged against the look_pack frames instead. The wood grain, bevelled octagon top, brass bezel and dial paper at least match that house look, and the dark vignette reads well. Nothing is clearly worse than the look-pack quality."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.5-10 s",
+    "what": "The pendulum bob reads as a ball with a hard vertical shading split, almost two hemispheres. A real bob is a lens-shaped disc, so a viewer may take the seam for a render fault.",
+    "fix": "Optional: soften the normals or make the bob a flatter lens disc with a bevelled rim."
+   },
+   {
+    "severity": "note",
+    "time": "0.58 s",
+    "what": "The gold 'REGULATOR' lettering on the door glass is very bright and glowing compared with the rest of the clock. It is not sourced and is not a mistake.",
+    "fix": "Optional: tone it down to a painted gilt."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The upside-down VI, VII and VIII and the IIII are intentional and explained in the facts. They look odd at phone size but are correct.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.58.jpg",
+  "t01.73.jpg",
+  "t02.89.jpg",
+  "t04.04.jpg",
+  "t05.20.jpg",
+  "t06.36.jpg",
+  "t07.51.jpg",
+  "t08.67.jpg",
+  "t09.82.jpg"
+ ]
+}

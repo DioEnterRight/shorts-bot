@@ -1,0 +1,21 @@
+{
+ "id": "mail_van",
+ "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
+ "module": "sz/ours/lib/en/props/mail_van.js",
+ "episode_path": "props/mail_van.js",
+ "demo": "m=props/mail_van",
+ "tags": { "kind": "mail van", "power": "none", "era": [1948, 1977], "region": "UK", "scale": 1.0 },
+ "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
+ "copy_for": "sz/ours/lib/en/props/mail_van.js",
+ "target_m": [16.36, 3.90, 2.90],
+ "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
+ "licence": "own work (Cons & Coins) on the Segment Zero engine",
+ "proof": "sz/ours/models/proof/mail_van/",
+ "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
+ "needs": ["sz/ours/lib/en/props/mail_van_mesh.js", "sz/ours/lib/thing.js", "sz/ours/lib/meshpack.js", "sz/ours/lib/aged.js", "sz/ours/lib/stage.js (demo only)"],
+ "replaces": [],
+ "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+ "grips": [],
+ "film": { "set": "rail", "at": [270, 0, 0], "yaw": 0, "fill": [0.5, 0.35], "beside": { "pack": [["loco", "0"], ["cab", "0"]], "ours": ["t0.00", "t1.00"] } },
+ "inside": { "shell": ["body side", "body end", "roof", "main door right", "main door left", "crew door"], "works": ["wheelset 1", "wheelset 2", "leaf spring", "axle box", "brake block", "vacuum cylinder", "sorting frame", "door rail"] }
+}

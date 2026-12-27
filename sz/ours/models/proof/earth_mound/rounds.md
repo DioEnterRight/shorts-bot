@@ -37,3 +37,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 
 ## r4
 - defects: the foot runs into the ground now and the pale dots are gone; the turves' tops striped like marble (their picture was laid by the side's rule); roots hardly seen; height 7 % over (roots far under the ground).
+
+## r5
+- defects: turves and foot read right now (grass mats, earth sides, roots); height still 7 % over: big clods at the foot reached 7 cm under the ground (now lifted to the rim's depth). Open and walk pass.

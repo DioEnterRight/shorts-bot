@@ -38,3 +38,7 @@ bier, lantern. No name is carved; a year stone only.
 
 ## Film, rough
 - defects: the judge never saw the door open (the walk's camera stood so close that the shut leaf filled the picture). The walk now keeps the door and its swinging leaf whole in the picture from 3.4 to 4.8 s (projection computed).
+
+## Film, mid
+- defects: sky showed between the gable's stepped stones and the raking coping; a line of sun along the back left corner and the floor inside. The gable stones are now sawn to the rake and the walls behind them reach the coping; the
+  inner walls and flags cast shadow from both sides.

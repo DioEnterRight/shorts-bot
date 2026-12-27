@@ -1,0 +1,135 @@
+{
+ "id": "jeweller_shop",
+ "stage": "mid",
+ "module_sha": "ba7c85cea5d98458",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "White glare disc on the counter glass",
+   "where": "counter-tray proof, 23.5-28.0 s",
+   "fix": "Move the camera or lamp off the mirror line to the glass, or cut the specular, so no white disc shows."
+  },
+  {
+   "kind": "judge",
+   "what": "side_by_side.jpg missing",
+   "where": "packet files",
+   "fix": "Supply side_by_side.jpg and rerun the judge for Q7."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
+   "where": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
+   "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
+   "where": "whole proof",
+   "fix": "Supply side_by_side.jpg and rerun the judge."
+  }
+ ],
+ "answer": {
+  "film_sha": "ba7c85cea5d98458+63e0e90d51fe54ce+mid",
+  "sight": "3580",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, each part opens about a real hinge or runner. The front door (4.05 s) swings out on its right-hand hinges, a solid wood-and-glass leaf with a handle bar. The safe door is seen only mid-swing in strip1 at 15.0 s; by 15.5 s it is swung out of frame, so its full travel is not shown. The showcase leaves (18-22 s) turn on their side hinges and pass in front of the camera as thick slabs. The drawers slide out (about 19-21 s). The counter trays slide out (23.5-27.5 s). None shrinks, slides or vanishes.",
+   "2": "Showcase: three glass shelves of cream bust stands with gold necklaces and ruby drops, a dark red back panel and a wooden floor, and a drawer of gold bangles in a ring tray below. Safe (15.5-16.5 s): three steel shelves holding stacked red jewellery boxes with brass clasps, a pile of gold-coloured bars beside a banknote bundle, and two red ledgers. The counter trays hold bead rows, chain loops and ring sets. There is no empty shell and no black hole.",
+   "3": "No hole, missing face or pass-through that I can point at. The glass showcase and counter are transparent by design, and their edges are clean. The trays leave below the glass wall, at drawer level. The balance base sits on the wooden block. One render fault: a white glare disc on the counter glass at 23.5-28.0 s (SZ43, see findings).",
+   "4": "Mostly yes. The showcase and safe interiors are lit and in focus. At 15.75 s the frame crops the open safe door, so the door itself is not seen open in any full-size still. The glare disc at 23.5-28.0 s sits on the tray and ring area the shot is about.",
+   "5": "The motion pairs match the real type. The door hinges and the showcase leaf hinges turn about their edge. The drawers and trays slide straight out. The safe wheel and the stool seat turn about their axes (the stool, being round and symmetric, barely changes). The fan blades are in a different position in the second cell. The balance beam tips only slightly (9 deg), so it is hard to read at that scale. No part moves the wrong way for the type.",
+   "6": "Same as 3: no hole, floating part or pass-through. The stool foot rings are joined to the column by spokes (9.92 s, 7.58 s). The bangle coils sit on a faint glass shelf inside the counter. The dotted weave pattern on the showcase glass (20.4-22 s) reads as glass texture, which is only a note. The only fault is the glare disc.",
+   "7": "side_by_side.jpg was not supplied, so the comparison is not judged. This is not a pass."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
+    "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
+    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
+   },
+   {
+    "severity": "blocking",
+    "time": "whole proof",
+    "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
+    "fix": "Supply side_by_side.jpg and rerun the judge."
+   },
+   {
+    "severity": "note",
+    "time": "15.5-16.5 s",
+    "what": "The gold bars in the safe read olive or khaki, and the banknote colour is unsourced [A].",
+    "fix": "Optional: warmer gold on the bars."
+   },
+   {
+    "severity": "note",
+    "time": "20-22 s",
+    "what": "The dotted weave pattern on the showcase glass reads as texture noise.",
+    "fix": "Optional: soften the glass pattern."
+   },
+   {
+    "severity": "note",
+    "time": "27 s",
+    "what": "Trays at full travel hang out with no visible runner.",
+    "fix": "Optional: a short runner line under the tray."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "White glare disc on the counter glass",
+    "where": "counter-tray proof, 23.5-28.0 s",
+    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the specular, so no white disc shows."
+   },
+   {
+    "what": "side_by_side.jpg missing",
+    "where": "packet files",
+    "fix": "Supply side_by_side.jpg and rerun the judge for Q7."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
+    "where": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
+    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
+    "where": "whole proof",
+    "fix": "Supply side_by_side.jpg and rerun the judge."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg"
+ ]
+}

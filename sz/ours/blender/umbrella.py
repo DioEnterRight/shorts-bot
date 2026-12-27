@@ -55,10 +55,10 @@ with S.part(name="runner", longest=.012):
 
 # ── the stand: a turned oak disc with two cheeks round the crook's bend ──
 with S.part(name="stand foot", longest=.03):
-    S.lathe([(0, 0), (.104, 0), (.110, .004), (.110, .016), (.104, .022), (0, .022)], (-.041, 0, 0), "", "oak", "Y", 72)
+    S.lathe([(0, 0), (.104, 0), (.110, .004), (.110, .016), (.104, .0215), (0, .0215)], (-.041, 0, 0), "", "oak", "Y", 72)
 for i, s in enumerate((1, -1)):
     with S.part(name=f"stand cheek {i + 1}", longest=.02):
-        S.box(.112, .044, .016, (-.041, .043, s * (RH + .0085)), "", "oak", .005)
+        S.box(.112, .020, .016, (-.041, .031, s * (RH + .0085)), "", "oak", .005)
     for x in (-.084, .002):
-        P.screw((x, .046, s * (RH + .0172)), .0032, "", "brass", "Z" if s > 0 else "-Z", 25)
+        P.screw((x, .031, s * (RH + .0172)), .0032, "", "brass", "Z" if s > 0 else "-Z", 25)
 S.write(str(OUT / "umbrella_mesh.js"), longest=.03)

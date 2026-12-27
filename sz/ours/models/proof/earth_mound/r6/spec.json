@@ -1,0 +1,37 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'earth mound', 'power': 'none', 'era': [1500, 2026], 'region': 'any', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [4.2143, 0.9796, 2.6988] m vs target [4.2, 0.95, 2.7] (worst 3.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "61848 triangles (budget 150000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  4.2143,
+  0.9796,
+  2.6988
+ ],
+ "triangles": 61848
+}

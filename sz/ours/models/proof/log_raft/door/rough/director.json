@@ -1,0 +1,73 @@
+{
+ "id": "log_raft",
+ "stage": "rough",
+ "module_sha": "c7d0ae16383ac7d0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c7d0ae16383ac7d0+5363e5cede8af401+rough",
+  "sight": "5626",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The loose log is the only moving part, and it is meant to slide. The pairs sheet and stills t02.44 and t05.15 show it drawn out along its own length from under the cross poles. It stays straight, keeps its size, and does not shrink or vanish. This is right for a log pulled out of a raft, so it should not hinge.",
+   "2": "No enclosed inside. The open raft shows nine round logs with end-grain rings, three dark cross poles resting on top, rope loops at each pole, a thin long pole laid across the top, and the dark gap between logs where the loose log came out. The logs are at different depths and are real shapes, not a flat picture or a black hole.",
+   "3": "No hole, torn face or part passing through another. Every log end has a cap with rings. The dark gaps between logs (t12.73, t00.27) are the real spaces between round logs. The grass shows through them with clean edges, and that is right for a raft. The loose log slides clear of the others without clipping.",
+   "4": "Yes. The log ends, the poles and the pulled-out log are all lit and in focus at t00.27, t02.44, t07.85 and t12.73. The top-down view at t05.15 is darker, but the logs and poles are still readable.",
+   "5": "The loose log goes 0 to 0.9 m along its length, and the right cell of the pairs sheet shows it drawn out along that line. That is correct for the real type. Nothing is wrong.",
+   "6": "No floating part, hole or flat stand-in. The poles sit on the logs and the logs sit on the grass. One small doubt is the thin long pole at t00.27, which extends over the grass at the left and could read as slightly raised. At t12.73 it clearly lies across the cross poles, so I call it a note.",
+   "7": "There is no side_by_side.jpg in my file list, so I could not make that comparison. Ours is well made: end-grain rings, bark texture and shadows are good. The ropes are the weakest part. They read as upright loops or staples on top of the poles, not as strands wrapped round the pole and log."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t00.27, t02.44, t12.73",
+    "what": "Rope lashings look like upright hoops or straight strands standing on the cross poles. They do not visibly wrap around the pole and the log under it. The facts only say rope lashings, and it still reads as lashed at phone size.",
+    "fix": "Optional polish: make the ropes loop under the log, or add a flat wrap round the pole."
+   },
+   {
+    "severity": "note",
+    "time": "t00.27",
+    "what": "The thin long pole extends past the raft edge over the grass and could look slightly raised.",
+    "fix": "Optional: check that it rests on the cross poles with a visible shadow."
+   },
+   {
+    "severity": "note",
+    "time": "t05.15",
+    "what": "The top-down frame is much darker than the other frames.",
+    "fix": "Optional: lift the light for that angle."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -151,6 +151,7 @@ The numbers in this example are only an example. `target_m` = width (x), height 
 | Milky glass that washes out what is behind it | Glass: opacity .03 to .06, weak reflections |
 | Something from another time on a sign (a later quality mark) | Check every word and mark against the year |
 | A shiny black car all in the shade | Demo views from the sunny side; pass `sun: [x, y, z]` to the stage |
+| The judge calls a real thing wrong | Never change the real thing. Last sentence of the entry's `facts`: "Looks strange but is right: ..." with the reason; the judge reads it |
 | The same small fault three times | Change the way it is built, don't turn the same screw again |
 
 ---

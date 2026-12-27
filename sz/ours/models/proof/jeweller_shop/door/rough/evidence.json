@@ -1,7 +1,7 @@
 {
  "id": "jeweller_shop",
  "stage": "rough",
- "module_sha": "f6f0b29a7e6f9a9a",
+ "module_sha": "ba7c85cea5d98458",
  "film_sha": "63e0e90d51fe54ce",
  "opencheck": true,
  "walkcheck": true,
@@ -33,5 +33,5 @@
   "t27.42.jpg"
  ],
  "holds": [],
- "stagecheck": false
+ "stagecheck": true
 }

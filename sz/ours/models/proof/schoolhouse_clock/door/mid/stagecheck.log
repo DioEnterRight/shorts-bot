@@ -15,5 +15,4 @@ declared exceptions:
   free: /^winding square 2 \(in schoolhouse clock\)$/ 4.3–5.2 · the full-model test works 'winding square 2' by itself
   free: /^schoolhouse clock$/ 6.8–7.7 · the full-model test works 'clock key' by itself
   free: /^clock key \(in schoolhouse clock\)$/ 6.8–7.7 · the full-model test works 'clock key' by itself
-FAIL floating       2.5 s  schoolhouse clock: rests 1.14 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (2.50–10.20 s)
-STAGECHECK: FAIL (floating 1)
+STAGECHECK: pass (no findings)

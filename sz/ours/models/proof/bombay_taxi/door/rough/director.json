@@ -1,0 +1,116 @@
+{
+ "id": "bombay_taxi",
+ "stage": "rough",
+ "module_sha": "2722526d29e9c141",
+ "film_sha": "6fbb77a445df3bab",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Windscreen reads as an opaque grey slab from inside",
+   "where": "the windscreen glass in sz/ours/lib/hi/props/bombay_taxi_mesh.js, seen at 27.22-30.01 s",
+   "fix": "Make it double-sided or give it a back face, lower the sheen and sun reflection, and keep it see-through from the inside like the side glass."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
+   "where": "27.22-30.01 s",
+   "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
+  }
+ ],
+ "answer": {
+  "film_sha": "2722526d29e9c141+6fbb77a445df3bab+rough",
+  "sight": "3220",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. All four doors swing about their front edge hinges (t02.09, 03.49, 04.89, 06.28, 07.68, 16.05). The panel keeps its size and stays on the body, and nothing slides or shrinks. The side windows are wound down only a little (about 0.12 m) and visibly lower in the pairs sheet. The bonnet and boot lid flip up about a rear hinge (t11.86, 13.26, 23.03). The meter flag turns down and the wipers sweep.",
+   "2": "The inside is real. I saw a red ribbed bench seat with a seat back, a red door card and trim, a dashboard with a speedometer dial, a three-spoke cream steering wheel, a column gear lever, and three pedals at floor level. A rear-view mirror and wipers are fitted. Under the bonnet there is an air-cleaner drum, a manifold block, a fan, a hose, a battery and a radiator. The boot has a spare wheel and a red-lined sill (t11.86).",
+   "3": "No missing face, hole or tear in the body, doors or lids. The see-through areas on the doors are real glass panes in frames with clean edges. I saw no part passing through another. One fault: from the driver's seat (27.2, 28.6 and 30.0 s) the windscreen reads as an opaque grey slab with sun glare. The street shows only beside it, through the side glass. The same screen is clear from outside (t20.24), so it looks like a one-sided face or a glare problem.",
+   "4": "Mostly yes. The doors, seats, bonnet and boot are lit and readable. The dash is very dark: the glove box (t31.41 and its pair cell) shows a black slot and the pedals barely read in their pair. The windscreen glare hides the view ahead at 27-30 s. t32.80 is only a flat dark-red seat-back close-up and shows nothing of the model.",
+   "5": "None are wrong for the type. The doors hinge and do not slide, the windows wind down, and the lids pivot at the rear (bonnet) and the front of the lid (boot) as they should. The wheel turns, the lever swings, the flag turns, the wipers sweep and the fan blades turn. The glove box drops open. The pedal pair is barely distinguishable in the dark, so a 16 degree move is not shown. That is a lighting issue, not a wrong motion.",
+   "6": "No floating parts, no flat pictures standing in for parts and no clipping. The only hole-like case is the windscreen seen from inside, named in answer 3. The engine fan blades are thin flat plates, and the second one is nearly transparent in the 24.43 and 25.82 s pair. It reads as a thin open design, so I count it as a note.",
+   "7": "I cannot answer this. side_by_side.jpg was not among the image files given, so I did not see it and will not guess."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "27.22-30.01 s",
+    "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
+    "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
+   },
+   {
+    "severity": "note",
+    "time": "31.41 s / glove box pair",
+    "what": "The glove box opens, but the inside and the lid edge are almost black. The opening does not read.",
+    "fix": "Light the dash for the test camera, or add a small fill light."
+   },
+   {
+    "severity": "note",
+    "time": "28.33 s pedal pair",
+    "what": "The pedal move is hardly visible in the dark footwell.",
+    "fix": "Add light or frame it tighter."
+   },
+   {
+    "severity": "note",
+    "time": "24.85 s",
+    "what": "The engine fan is two thin flat plates, one nearly transparent, with little shape.",
+    "fix": "Give it thicker, slightly twisted blades if time allows."
+   },
+   {
+    "severity": "note",
+    "time": "32.80 s",
+    "what": "The last test frame is a flat dark-red seat back and shows nothing.",
+    "fix": "Cut or re-aim it."
+   },
+   {
+    "severity": "note",
+    "time": "rear",
+    "what": "The plate 'MRT 1987' is assumed. The facts source neither the text nor the colour, and no badge is drawn.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Windscreen reads as an opaque grey slab from inside",
+    "where": "the windscreen glass in sz/ours/lib/hi/props/bombay_taxi_mesh.js, seen at 27.22-30.01 s",
+    "fix": "Make it double-sided or give it a back face, lower the sheen and sun reflection, and keep it see-through from the inside like the side glass."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
+    "where": "27.22-30.01 s",
+    "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.49.jpg",
+  "t04.89.jpg",
+  "t06.28.jpg",
+  "t07.68.jpg",
+  "t09.07.jpg",
+  "t10.47.jpg",
+  "t11.86.jpg",
+  "t13.26.jpg",
+  "t14.66.jpg",
+  "t16.05.jpg",
+  "t17.45.jpg",
+  "t18.84.jpg",
+  "t20.24.jpg",
+  "t21.64.jpg",
+  "t23.03.jpg",
+  "t24.43.jpg",
+  "t25.82.jpg",
+  "t27.22.jpg",
+  "t28.61.jpg",
+  "t30.01.jpg",
+  "t31.41.jpg",
+  "t32.80.jpg"
+ ]
+}

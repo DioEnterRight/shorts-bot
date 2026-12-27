@@ -104,6 +104,11 @@ is never edited: a pack model that must open gets its own copy here). Each is re
 entered; until then a script may show it from outside only.
 
 ## Lessons of failed rounds (read before every new model; one line each)
+- Never change a real thing to please the judge. What looks wrong and is right gets one sentence in the entry's `facts`: "Looks strange but is right: ..." (its last sentence); the film judge and the model judge read it as the maker's word and check it against the pictures (`tools/lib_film.py`). A school clock's VI to VIII stand on their heads on every real dial; a helper had already turned them round.
+- A profile of a few straight pieces looks cut with a knife on anything round and shiny: put 12 and more points on every curve.
+- A window that is wound down must go into its door: fold it up at the belt.
+- A picture laid by the slope of each face leaves a patchwork where the slope changes: lay it by the place on the thing.
+- Clear glass under a bare lamp: roughness near 0 gives a white disc, near .35 a milky pane; .15 to .2 is clear.
 - Before you build an effect or a tool, look into the ORG pack (`sz/pack/plugin/skills/sz-visual/engine/kit`, `CATALOG.md`): the x-ray was there already.
 - A part that opens ends resting on something: tipped on its hinge edge, or laid down beside. A telephone cover lifted straight off hung in the air (stagecheck: floating; more than 8 cm).
 - The times of a walk run through all its legs: the second leg starts after the first has ended. The taxi's started at 0 s, and 13 of 14 parts were "out of the picture". `lib/thing.js` now refuses it.

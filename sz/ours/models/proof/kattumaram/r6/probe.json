@@ -1,0 +1,61 @@
+{
+ "size": [
+  0.9112,
+  0.5886,
+  6.1
+ ],
+ "min": [
+  -0.456,
+  -0.0004,
+  -3.05
+ ],
+ "max": [
+  0.4552,
+  0.5883,
+  3.05
+ ],
+ "triangles": 38346,
+ "meshes": 15,
+ "names": [
+  "aft lashing",
+  "cast off rope",
+  "centre log",
+  "centre log end",
+  "forward lashing",
+  "paddle blade",
+  "paddle shaft",
+  "paddle shaft ends",
+  "port log",
+  "port log end",
+  "starboard log",
+  "starboard log end",
+  "stem chock",
+  "stem piece"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "paddle",
+   "part": "paddle",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 0.21,
+    "z": -1
+   }
+  },
+  {
+   "name": "aft lashing",
+   "part": "aft lashing",
+   "kind": "bar",
+   "at": {
+    "x": 0,
+    "y": 0.26,
+    "z": -1.75
+   }
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

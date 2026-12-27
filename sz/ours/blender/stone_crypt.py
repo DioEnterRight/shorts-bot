@@ -19,9 +19,10 @@ OX, OZ = 2.24, 2.91                                # the core's outer faces
 IX, IZ = 1.85, 2.52                                # the chamber's walls
 DW, DT = .60, 2.55                                 # door: half width, head
 APEX = 5.05                                        # the gable's point
+CORE = APEX - .02 - OX * (APEX - EV - .10) / (OX + .10)      # the gable walls' shoulders, under the coping
 
 
-def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name="ashlar", rough=1.0):
+def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name="ashlar", rough=1.0, clip=None):
     """a rock-faced stone on a wall: face '+z' | '-z' | '+x' | '-x', `at` = the wall core's face; u along the wall, v up; its back sinks 2 cm into the core, its face stands `proud`, the joint round it is 1 cm"""
     if face == "+x":
         name = "wall R " + name      # one whole side wall has names of its own: a film takes it off (lib/see_inside.js)
@@ -32,6 +33,8 @@ def block(u0, u1, v0, v1, face, at, seed, proud=.052, mat="stone", node="", name
     nu, nv = max(3, int((a1 - a0) / .13)), max(3, int((b1 - b0) / .12))
 
     def place(u, v, n):
+        if clip:      # a gable stone is sawn to the rake, so that it meets the coping
+            u = max(-clip(v), min(clip(v), u))
         if face == "+z":
             return (u, v, at + n)
         if face == "-z":
@@ -70,10 +73,15 @@ def course_rows(y0, y1, h=.34):
     return [(y0 + (y1 - y0) * i / n, y0 + (y1 - y0) * (i + 1) / n) for i in range(n)]
 
 
-def lay(face, at, rows, span, gap=None, seed=1):
+def rake(v):
+    """half width of the gable at height v, up to the middle of the coping stones"""
+    return max(.02, min(OX + .02, (APEX - .02 - v) * (OX + .10) / (APEX - EV - .10)))
+
+
+def lay(face, at, rows, span, gap=None, seed=1, clip=None):
     """courses of stones: span(v) = the wall's half width at height v, gap(v) = half width to leave open in the middle"""
     for r, (v0, v1) in enumerate(rows):
-        hw = span((v0 + v1) / 2)
+        hw = clip(v0) if clip else span((v0 + v1) / 2)
         hole = gap((v0 + v1) / 2) if gap else 0
         for lo, hi in (((-hw, -hole), (hole, hw)) if hole > 0 else ((-hw, hw),)):
             u = lo
@@ -86,7 +94,8 @@ def lay(face, at, rows, span, gap=None, seed=1):
                 e = min(hi, u + w)
                 if hi - e < .22:
                     e = hi
-                block(u, e, v0, v1, face, at, seed + r * 7.3 + u)
+                if not clip or e <= 0 <= u or min(abs(u), abs(e)) < clip(v0) - .07:
+                    block(u, e, v0, v1, face, at, seed + r * 7.3 + u, clip=clip)
                 u = e
 
 
@@ -110,9 +119,9 @@ S.box(OX - IX, EV - 0.02, 2 * OZ - .004, (-(OX + IX) / 2, (EV - .02) / 2 + .001,
 with S.part(name="wall R core", longest=.6):
     S.box(OX - IX, EV - 0.02, 2 * OZ - .004, ((OX + IX) / 2, (EV - .02) / 2 + .001, 0), "", "lining", .004, uv="box")
 # the back wall with its gable, one plate
-S.plate([(-OX, .001), (OX, .001), (OX, EV), (0, APEX - .10), (-OX, EV)], [], OZ - IZ, (0, 0, -OZ), "", "lining", .004, seg=1)
+S.plate([(-OX, .001), (OX, .001), (OX, CORE), (0, APEX - .02), (-OX, CORE)], [], OZ - IZ, (0, 0, -OZ), "", "lining", .004, seg=1)
 # the front wall with the doorway
-S.plate([(-OX, .001), (-DW, .001), (-DW, DT), (DW, DT), (DW, .001), (OX, .001), (OX, EV), (0, APEX - .10), (-OX, EV)], [], OZ - IZ, (0, 0, IZ), "", "lining", .004, seg=1)
+S.plate([(-OX, .001), (-DW, .001), (-DW, DT), (DW, DT), (DW, .001), (OX, .001), (OX, CORE), (0, APEX - .02), (-OX, CORE)], [], OZ - IZ, (0, 0, IZ), "", "lining", .004, seg=1)
 with S.part(name="ceiling", longest=.5):
     S.box(2 * IX + .1, .16, 2 * IZ + .1, (0, CE + .08, 0), "", "lining", .01)
 with S.part(name="floor", longest=.6):
@@ -129,9 +138,9 @@ lay("+z", OZ, below, lambda v: OX + .02, arch_half, 1)
 lay("-z", OZ, below, lambda v: OX + .02, None, 2)
 lay("+x", OX, below, lambda v: OZ, None, 3)
 lay("-x", OX, below, lambda v: OZ, None, 4)
-gab = course_rows(EV, APEX - .30)
-lay("+z", OZ, gab, lambda v: gable_half(v) - .02, arch_half, 5)
-lay("-z", OZ, gab, lambda v: gable_half(v) - .02, None, 6)
+gab = course_rows(EV, APEX - .08)
+lay("+z", OZ, gab, None, arch_half, 5, rake)
+lay("-z", OZ, gab, None, None, 6, rake)
 
 # the plinth round the foot and the string course under the eaves
 for name, y, h, out, sy in (("plinth", 0, .46, .12, 1), ("string course", EV - .06, .13, .09, 1)):

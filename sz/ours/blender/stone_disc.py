@@ -82,11 +82,20 @@ for q, z, nq, nz in prof:
         row.append(bm.verts.new((p[0] + h * nq * c, p[1] + h * nq * s, p[2] + h * nz)))
     grid.append(row)
 m = len(grid)
+lay = bm.loops.layers.uv.new("UVMap")      # the picture lies flat on both faces and goes round the rim and through the hole: chosen by the place on the stone, not face by face after its slope (that left a patchwork at the lip)
 for i in range(m):
+    k = (i + 1) % m
+    nq, nz = prof[i][2] + prof[k][2], prof[i][3] + prof[k][3]
+    flat = abs(nz) >= .55 * abs(nq)
+    r_ = R if nq > 0 else HOLE + .02
     for j in range(nA):
-        bm.faces.new([grid[i][j], grid[i][(j + 1) % nA], grid[(i + 1) % m][(j + 1) % nA], grid[(i + 1) % m][j]])
+        q4 = [(i, j), (i, j + 1), (k, j + 1), (k, j)]
+        f = bm.faces.new([grid[a][b % nA] for a, b in q4])
+        for lp, (a, b) in zip(f.loops, q4):
+            co = grid[a][b % nA].co
+            lp[lay].uv = (co.x + (0 if nz > 0 else .63), co.y) if flat else (r_ * 2 * math.pi * b / nA, co.z + (0 if nq > 0 else .41))
 low = min(v.co.y for v in bm.verts)
-S._add(S._from_bm(bm), N, "limestone", at=(0, -low * math.cos(math.radians(TILT)) + .004, 0), rot=[("X", -TILT)], angle=80)
+S._add(S._from_bm(bm), N, "limestone", at=(0, -low * math.cos(math.radians(TILT)) + .004, 0), rot=[("X", -TILT)], angle=80, uv="strip")
 CY = -low * math.cos(math.radians(TILT)) + .004
 
 
