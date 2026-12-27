@@ -358,7 +358,10 @@ export async function place(ctx, light, PL = FRAME) {
 export const VIEWS = [
   { pos: [-9.5, 2.1, -7.5], look: [3.2, 2.2, .2], fov: 58 }, { pos: [17.5, 3.2, -9.5], look: [6, 1.9, -.2], fov: 56, set: { open: { 'freight door': 1 } } }, { pos: [-1.6, 1.5, .75], look: [2.6, 1.5, .02], fov: 46 }, { pos: [4.05, 1.72, -1.35], look: [2.2, 1.15, .55], fov: 66 },
   { pos: [2.55, 1.6, 2.75], look: [6.3, 1.05, 4.5], fov: 62, set: { open: { 'end window sash': .6 } } }, { pos: [7.4, 1.65, 1.2], look: [4.6, 1.15, -4.2], fov: 64, set: { open: { 'freight door': 1, 'baggage-room door': 1 } } }, { pos: [4.05, 1.6, -5.0], look: [2.6, 1.2, -2.6], fov: 66, set: { open: { 'baggage-room window sash': 1 } } }, { pos: [-13, 12, 12], look: [4.4, 1.2, 0], fov: 52, set: { door: 1 } }];
+// &view=place: the depot through place() under the look plan's light, seen by the film's first camera (7.4 m out, waist height); the ray checks read the same model
 export async function demo(ctx) {
+  if (ctx.Q?.get?.('view') === 'place') { const W = await place(ctx, { state: 'town_gold', far: 4000 }); W.depot.set({ shutter: 1, door: 0 });
+    const cams = [[-4.99, .95, .57, 2.42, 1.1, .05, 50], [1.0, 1.35, .3, 2.5, 1.05, .05, 44], [4.0, 1.7, -.5, 1.8, 1.1, .5, 60]]; return { dur: cams.length, model: W.group, api: W.depot, update(t) { const c = cams[Math.max(0, Math.min(cams.length - 1, Math.floor(t + 1e-6)))]; W.update(t); ctx.setCam(W.at(c[0], c[1], c[2]).toArray(), W.at(c[3], c[4], c[5]).toArray(), c[6]); ctx.setFocus(W.at(c[3], c[4], c[5]), { max: 0 }); } }; }
   await import('../world/states_town.js'); const D = build(ctx), SK = await import('../world/sky_simple.js'), L = ctx.L; const g = dirt(); ctx.scene.add(g); ctx.setRange(.05, 4000);
   const st = 'town_gold', yaw = FRAME.yaw, sky = await SK.build(ctx, { state: 'gold' }); ctx.setState(st, false, true); sky.set(L.STATES[st].skyPreset || 'gold'); ctx.scene.environment = null; sky.bake(st, L.STATES[st].env);
   ctx.scene.add(new THREE.HemisphereLight('#fff1dc', '#d9a878', .75)); const W = new THREE.Group(); W.rotation.y = -yaw; ctx.scene.add(W); W.add(D.group, g); W.updateMatrixWorld(true);
