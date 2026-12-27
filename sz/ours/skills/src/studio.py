@@ -131,6 +131,11 @@ def desk():
     from desk import director, judge_rules, look, variety
 
     if "camera" not in director.STEPS:
+        from desk import film_judge, maker_talk
+
+        talk, stills = maker_talk.talk, film_judge.talk_stills      # both had fixed who answers for the maker before this studio could say who that is
+        maker_talk.talk = lambda ep, faults, viewer, call=None: talk(ep, faults, viewer, call or maker_talk.maker)
+        film_judge.talk_stills = lambda ep, stage, fixes: stills(ep, stage, fixes, *readers(ep, stage)) if (ep / "out" / f"{stage}.mp4").exists() else fixes
         director.STEPS = {"script": ("story",), "camera": ("voice",), "look": ("look",), "rough": ("animatic",), "mid": ("hook",), "final": ("sound", "final")}
         director.ORDER = tuple(director.STEPS)
         judge_rules.STEP_LINE["camera"] = "This step has words only: findings are about camera, story or other. file = camera.json, where = the line id."
@@ -745,24 +750,26 @@ def c_judge(a) -> int:
     return told(ep, step, res)
 
 
+def readers(ep: Path, stage: str) -> tuple:
+    """(who looks at pictures of this film, who answers for its maker), both by file. The film's own mark stands in every question: an answer about an older drawing is never used again."""
+    from desk import brain, maker_talk
+
+    sha = hashlib.sha256((ep / "out" / f"{stage}.mp4").read_bytes()).hexdigest()[:12]
+
+    def asked(prompt, files, **to):
+        return json.loads(re.search(r"\{.*\}", brain.ask(f"(film {sha})\n{prompt}", files, **to), re.DOTALL)[0])
+
+    maker_talk.maker = lambda prompt: asked(prompt, [], to="maker")
+    return asked, maker_talk.maker
+
+
 def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
     """The whole film in motion, every second, read in parts by fresh readers (desk/film_judge.py): one weak list that goes from stage to stage."""
-    from desk import brain, film_judge
+    from desk import film_judge
 
-    film = ep / "out" / f"{stage}.mp4"
-    if not film.exists():
+    if not (ep / "out" / f"{stage}.mp4").exists():
         stop(f"there is no {stage} film yet: python studio.py draw {ep.name} {stage}")
-    sha = hashlib.sha256(film.read_bytes()).hexdigest()[:12]
-
-    from desk import maker_talk
-
-    maker_talk.maker = lambda prompt: json.loads(re.search(r"\{.*\}", brain.ask(f"(film {sha})\n{prompt}", [], to="maker"), re.DOTALL)[0])
-
-    def asker(prompt, files):      # the film's own mark: an answer about an older drawing is never used again
-        t = brain.ask(f"(film {sha})\n{prompt}", files)
-        return json.loads(re.search(r"\{.*\}", t, re.DOTALL)[0])
-
-    return film_judge.for_director(ep, stage, out, again, asker=asker)
+    return film_judge.for_director(ep, stage, out, again, asker=readers(ep, stage)[0])
 
 
 def waiting(w, again: str) -> int:

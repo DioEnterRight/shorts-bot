@@ -349,3 +349,21 @@ def test_the_look_step_names_who_does_not_stand(tmp_path, monkeypatch):
     R.stage_look(ep, rep)
     row = [r for r in rep.rows if r["rule"] == "everybody stands on something"][0]
     assert not row["ok"] and "kurta: both feet" in row["detail"] and "--listed" in asked[-1] and "sunk" in asked[-1][asked[-1].index("--only") + 1]
+
+
+def test_a_page_the_full_pc_could_not_load_is_tried_once_more(monkeypatch, tmp_path):
+    ep = tmp_path / "episodes" / "x"
+    ep.mkdir(parents=True)
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    calls = []
+
+    def runs(*answers):
+        left = list(answers)
+        calls.clear()
+        monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: calls.append(1) or R.subprocess.CompletedProcess(a, *left.pop(0)))
+        return R.node(ep, "x.mjs")
+
+    full = (1, "Failed to load resource: net::ERR_NO_BUFFER_SPACE", "")
+    assert runs(full, (0, "STAGECHECK: PASS", ""))[0] == 0 and len(calls) == 2
+    assert runs(full, full)[0] == 1 and len(calls) == 2
+    assert runs((1, "STAGECHECK: FAIL a hand is in the wall", ""))[0] == 1 and len(calls) == 1

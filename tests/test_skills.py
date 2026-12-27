@@ -184,6 +184,15 @@ def test_a_film_is_read_whole_in_parts_by_fresh_readers(tmp_path):
         t = q.read_text(encoding="utf-8")
         mine = "second 0.0 to" in t
         q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text(json.dumps({"faults": [{"from": 1.0, "to": 1.2, "kind": "see-through", "who": "the man", "where": "centre", "what": "head is glass", "fix": "close it"}] if mine else []}), encoding="utf-8")
+    (home / "talk_test.py").write_text((home / "run_test.py").read_text(encoding="utf-8").split("try:")[0] + "from desk import film_judge, maker_talk\nmaker_talk.scene = lambda ep: {'t': [1.0], 'things': [], 'cuts': []}\n"
+        "row = {'kind': 'floating', 'strange': 'floating', 'who': 'cup', 'what': 'hangs', 'id': 'F1', 'from': 1.0, 'to': 1.2, 'where': 't1.00.jpg'}\n"
+        "try:\n    film_judge.talk_stills(ep, 'rough', [row]) if sys.argv[1] == 'stills' else (studio.readers(ep, 'rough'), maker_talk.talk(ep, [row], None))\nexcept brain.Waiting as w:\n    sys.exit(studio.waiting(w, 'x'))\n", encoding="utf-8")
+    for way in ("stills", "film"):      # both judges ask whoever made the film, never a stranger
+        t = subprocess.run([sys.executable, "talk_test.py", way], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+        assert t.returncode == 3 and "THE JUDGE ASKS YOU" in t.stdout, way + t.stdout + t.stderr
+    for q in (ep / "judge").glob("*.ask.md"):
+        if q not in asks:
+            q.unlink()
     r = go()
     assert r.returncode == 3 and "FRESH JUDGE" in r.stdout, r.stdout + r.stderr      # the second look at the named fault
     q = next(q for q in (ep / "judge").glob("*.ask.md") if q not in asks)
