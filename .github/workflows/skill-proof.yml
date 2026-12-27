@@ -12,7 +12,7 @@ name: Skill proof
 on:
   workflow_dispatch:
   push:
-    branches: [wip/four-skills]
+    branches: [wip/four-skills, 'wip/four-skills-proof-*']      # the second kind runs only what proofs.json names: no test suite, no pull request checks
     paths: ['sz/ours/skills/**', .github/workflows/skill-proof.yml]
 
 concurrency:
@@ -43,12 +43,13 @@ jobs:
           book, before = json.load(open("sz/ours/skills/proofs.json")), os.environ.get("BEFORE") or ""
           want = book["run"]
           diff = subprocess.run(["git", "diff", "--name-only", before, "HEAD"], capture_output=True, text=True) if before.strip("0") else None
-          asked = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or diff is None or diff.returncode or "sz/ours/skills/proofs.json" in diff.stdout.split()
+          asked = os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch" or "-proof-" in os.environ["GITHUB_REF_NAME"] or diff is None or diff.returncode or "sz/ours/skills/proofs.json" in diff.stdout.split()
           print("run=" + json.dumps(want if asked else ["setup"]))
           print("resume=" + str(int(book.get("resume") or 0)))
           PY
 
   tests:   # the whole offline suite in three parts, the slow skill tests as the fourth: the PC stays free
+    if: github.ref_name == 'wip/four-skills'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
