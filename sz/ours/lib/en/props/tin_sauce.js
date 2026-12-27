@@ -7,7 +7,7 @@ import * as Lt from '../kit/letter.js';
 import { goods } from './shop_goods.js';
 import { face } from './shop_goods_labels.js';
 
-export const DIM = { R: .034, H: .076 };
+export const DIM = { R: .0329, H: .076 };   // the can's size is taken over its seams: the rolled rims stand 1 mm out
 const PI = Math.PI, V = (...a) => new THREE.Vector3(...a);
 const LABEL = ['BELL ORCHARD', 'TOMATO SAUCE', '#9c2a1a', '#2f5230', '#fbf0d0', '#2c1a12', 'tomato', 'oval'];
 
