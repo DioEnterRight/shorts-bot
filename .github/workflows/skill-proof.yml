@@ -5,6 +5,7 @@ name: Skill proof
 #   listen which free listener hears a right voice as right (listen_proof.py)
 #   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py)
 #   craft  the same topics written with and without the story craft, read blind (craft_proof.py)
+#   odd    pictures that look impossible: does the judge know when they are meant (odd_proof.py)
 #   film   Claude makes one whole short with the Claude English skill; the processor draws, so the drawings are small (stated in the result)
 # Posts nothing, saves nothing. A change of the skills on their branch starts only the cheap proof (setup). The two that need a model cost hours and quota: they start only in a push that
 # changes proofs.json itself, which names them.
@@ -289,6 +290,42 @@ jobs:
         with:
           name: craft-${{ matrix.skill }}
           path: ${{ runner.temp }}/result
+          if-no-files-found: ignore
+          retention-days: 14
+
+  odd:     # pictures that look impossible, read by the skills' judge with their line, without it, and with a real fault beside it
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'odd')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils && pip install -q -r requirements.txt
+      - run: npm install -g @anthropic-ai/claude-code@2.1.346   # pinned; update deliberately
+      - run: |
+          python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-hindi
+          python "$RUNNER_TEMP/dist/org-claude-hindi/setup.py" "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/odd_proof.py draw "$RUNNER_TEMP/studio"
+          mkdir -p "$RUNNER_TEMP/odd" && cp "$RUNNER_TEMP"/studio/org/ws/qc/odd/stills_*/t*.jpg "$RUNNER_TEMP/odd/"
+      - env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python sz/ours/skills/odd_proof.py read "$RUNNER_TEMP/odd" "$RUNNER_TEMP/odd/result.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: odd
+          path: ${{ runner.temp }}/odd
           if-no-files-found: ignore
           retention-days: 14
 

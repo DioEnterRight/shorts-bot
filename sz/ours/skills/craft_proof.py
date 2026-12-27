@@ -6,6 +6,7 @@ craft's own words.   (in CI: .github/workflows/skill-proof.yml, job craft)
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -55,7 +56,7 @@ for i, topic in enumerate(topics):
 def claude(text: str) -> str:
     env = {**os.environ, "CLAUDE_CODE_DISABLE_CLAUDE_MDS": "1", "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}
     with tempfile.TemporaryDirectory() as d:
-        p = subprocess.run(["claude", "-p", *HOW, "--output-format", "json"], input=text, cwd=d, env=env, check=False, capture_output=True, text=True, encoding="utf-8", timeout=900)
+        p = subprocess.run([shutil.which("claude") or "claude", "-p", *HOW, "--output-format", "json"], input=text, cwd=d, env=env, check=False, capture_output=True, text=True, encoding="utf-8", timeout=900)
     j = json.loads(p.stdout)
     if j.get("is_error"):
         raise RuntimeError(str(j.get("result"))[:300])

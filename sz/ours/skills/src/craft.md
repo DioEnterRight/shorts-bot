@@ -42,7 +42,7 @@ PICTURE AND PEOPLE, STEP BY STEP. For every line answer six questions:
 6 Would a stranger call something in this line a mistake, although you made it on purpose? Yes: one note in maker_notes.json. No: nothing.
 EXAMPLE (the baker, mood playful, sly): l5 the flour dust in the morning light; no other effect in the whole film.
 THREE SOLVED NOTES (learn the form):
-{"id": "M1", "line": "l7", "shot": "the sack bursts", "from": 24.0, "to": 25.2, "looks": "white pieces fly through the whole picture", "meant": "the flour sack bursts open, the line says so", "proof": "l7: the sack bursts"}
+{"id": "M1", "line": "l7", "shot": "the policeman on the ceiling", "from": 24.0, "to": 26.2, "looks": "a man stands head down in the air", "meant": "he dreams that he walks on the ceiling, the line says so", "proof": "l7: walks on the ceiling, intended i2"}
 {"id": "M2", "line": "l5", "shot": "along the prints", "from": 17.1, "to": 19.0, "looks": "the lamp stays at one place while the street moves", "meant": "the policeman carries the lamp and the camera walks beside him", "proof": "film.js lampAt(t) follows the hand, camera key w(5,2)"}
 {"id": "M3", "line": "l4", "shot": "the ghost sweeps", "from": 13.0, "to": 15.5, "looks": "one can see the shelf through the man", "meant": "he is a ghost, only the broom is solid", "proof": "l4: his ghost still sweeps, intended i1"}
 NOT a note: a cut fist, a cup beside the hand, a wrong word, a missing person, a foot in the floor. Repair these.
