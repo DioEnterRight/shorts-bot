@@ -5583,6 +5583,24 @@
       "video_id": "20261227-030345-en-the-fresh-start-effect",
       "status": "produced",
       "created": "2026-12-27T04:05+05:30"
+    },
+    {
+      "canonical_en": "How did the Bank of England stop paying out gold in 1797 and yet people still accepted its paper notes?",
+      "question": "What happened when a bank stopped giving gold for its paper?",
+      "hook": "In 1797, England's bank refused to hand over gold, and shops still took its paper.",
+      "angle": "Explains why money keeps its value through trust, using the 1797 Restriction Act and the Gillray cartoon that gave the Bank the nickname 'Old Lady of Threadneedle Street'.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-045727-en-the-bank-that-stopped-paying",
+      "status": "produced",
+      "created": "2026-12-27T07:47+05:30"
     }
   ],
   "backlog": [
