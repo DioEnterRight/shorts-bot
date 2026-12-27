@@ -180,3 +180,12 @@ def test_the_stills_judge_talks_too_but_never_about_hands(ep, monkeypatch):
     assert director.settled({"verdict": "fix", "fixes": fixes[:1]}, talked[:1])["verdict"] == "pass"
     lie = film_judge.talk_stills(ep, "final", fixes[:1], call=lambda p: says(thing="balloon"))
     assert director.settled({"verdict": "fix", "fixes": fixes[:1]}, lie)["verdict"] == "fix" and "scene data" in lie[0]["fix"]
+
+
+def test_the_hanging_things_of_the_real_pair_films_are_all_listed():
+    root = Path(__file__).resolve().parents[1] / "sz/ours/tests/judge_pairs"
+    names = {}
+    for film in ("hard", "talk"):
+        s = {"cuts": [], "events": [], **json.loads((root / film / "tracks.json").read_text(encoding="utf-8"))}
+        names[film] = {o["name"] for o in maker_talk.hanging(s)}
+    assert {"blue case", "mug", "loose bead"} <= names["hard"] and "red ball" not in names["hard"] and names["talk"] == {"crate"}
