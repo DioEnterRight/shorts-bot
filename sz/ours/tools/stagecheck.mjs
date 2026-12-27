@@ -313,6 +313,7 @@ const wanted = await (async () => { const dir = path.dirname(page), read = async
     out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
   return out; })();
 for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
+const HANGS = wanted.filter(w => ['ghost', 'see-inside', 'floating', 'upside-down', 'broken', 'magic', 'dream'].includes(w.what));      // may hang in the air: the kinds of intended.py that excuse 'floating'; a film's own staging.free never does
 const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
 const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
 const SKIPRE = /\blater\b|\bdays?\b|\bweeks?\b|\bmonths?\b|\byears?\b|\bhours?\b|time pass|next (morning|day|night|week)|meanwhile|flash ?back|years? (ago|before)/i;
@@ -436,7 +437,7 @@ for (const i of smallIdx) {
       if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
-    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
   span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand the viewer cannot see (${rows[s].I[i].hw || 'hand'}: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder`);
