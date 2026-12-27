@@ -12,3 +12,5 @@
 - defects: a collar like a pipe joint at each tine's foot; antlers lumpy; inside of the ears and the white patches burnt out in the sun; a few hairs across the glass of the eyes; nostrils like two stuck-on ovals.
 ## r4
 - defects: the nostril rims stand out like metal rings; the hair's lit side is close to burning out in the hard counter sun.
+## r5
+- defects: the hair's lit side is close to burning out in the hard counter sun; nostril rims still read a little stiff.

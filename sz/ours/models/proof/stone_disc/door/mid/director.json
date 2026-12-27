@@ -1,51 +1,39 @@
 {
  "id": "stone_disc",
  "stage": "mid",
- "module_sha": "9a73dbebfe557247",
+ "module_sha": "50720b0d0e0559b0",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "9a73dbebfe557247+5363e5cede8af401+mid",
-  "sight": "2034",
+  "film_sha": "50720b0d0e0559b0+5363e5cede8af401+mid",
+  "sight": "9428",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "No door on this model; the only moving part is the carrying pole. In strip1 it slides out of the hole along its own axis between about 2 and 5 s: end cap visible at 2.5 s, tilted through the hole at 3 to 3.5 s, then clear of the disc at 4 to 5 s. By 5.5 s it lies on the grass. A pole should slide, not hinge, so this is right. It does not shrink or vanish. Nothing holds it while it is drawn out, which is expected for a no-hand test.",
-   "2": "There is no inner cavity, which is correct for a solid disc. What shows is the hole's bore, a lipped cylinder with a raised ring around the mouth. The inner wall is a distinct surface with grass visible through it (t00.29, t10.00 to t11.00). It is not a black hole or a flat picture.",
-   "3": "No hole, tear or missing face in the stone. The see-through hole is the designed carrying-pole hole: grass shows through, its edges are clean, and it has a lip, which fits Rai stones. The pole passes through the bore without poking out of the disc face. The small support stones at the foot touch the rim and do not pass through it.",
-   "4": "Yes. The hole and the pole are clearly lit and sharp at 0 to 5 s and at 13.5 to 14 s. At 9 to 12.5 s the camera is behind the stone and the face turns dark navy. The hole still reads, with its lit inner wall and the grass beyond.",
-   "5": "The only pair is the carrying pole: in the hole at rest, on the ground at the end of travel. That is right for a pole that is drawn out and laid down. The disc has no part that should hinge, and none does.",
-   "6": "No hole, back of a face, flat card standing in for a part, or floating part, except the pole drawn out with no hand, which is expected here. At 5.0 to 5.5 s the pole goes from the hole to the ground in 0.5 s, so it drops rather than being laid down. The pole does not pass through the stone. The thin bright sliver along the lower-right rim (t00.29, t13.71) is the lit rim wall of the leaning disc, not a gap.",
-   "7": "Ours is a realistic noise-sculpted stone with speckles and moss patches. PACK is a clean, hand-painted cartoon with crisp bevels. The pole is plain: a plain tube with simple segment bands and a flat end ring. Nothing is clearly worse. Ours is coherent and reads as stone in the Segment Zero world, so the difference is style and density, which is only a note.",
-   "8": "The maker's word explains the broken rim (chipped teeth at the top edge, t00.29) and the hole for the pole. The stone is about 1.8 m, but with no figure in frame I cannot confirm 'taller than a man'. Nothing else needs explaining: no fault shows besides what the maker names."
+   "1": "The stone has no door, and none is expected. The only moving part is the carrying pole, and it slides out of the hole, which is right for a loose pole. At 0-2 s it lies through the hole. At 2.5-4 s it is drawn out and swings across the hole. At 5-6 s it lies on the grass. It does not shrink or vanish, and the stone stays put.",
+   "2": "There is no hollow inside. The hole goes straight through the slab. You see sunlit grass and background through it, and a short rough barrel wall with a lip ring around it. It is a clean through-hole with no black void and no flat picture.",
+   "3": "The only see-through gap is the central hole, and it is a real open part of the design. The edges are clean, the background shows through, and the hole is about a sixth of the diameter (29 cm on 1.8 m), as the sources say. I saw no torn face, no back-face gap and no pole clipping through the stone. The pole passes through the hole cleanly at 3.0-4.0 s. The prop rocks are wedged under the foot.",
+   "4": "Yes. The hole and the pole are lit and sharp in the 0-6 s frames. At 9-12 s the back face is dark blue because it is in the stone's own shadow, but the hole still reads clearly.",
+   "5": "The motion_pairs sheet shows the pole at rest, through the hole, and at the end of its travel, on the ground. That matches a loose carrying pole drawn out and laid down, so nothing is wrong. The stone has no hinged or sliding part.",
+   "6": "No holes, torn faces, floating parts or flat stand-ins. The stone stands on small wedge rocks and nothing passes through anything. At 7.5-8.0 s the edge-on view shows a solid, uneven rim.",
+   "7": "Ours is a realistic, speckled stone. The PACK frames are stylised cartoon, so it is a different style, but ours looks as well made: it has a pronounced lip around the hole, cracks, moss patches and an uneven rim. Nothing in ours is clearly worse. It is a little more photoreal than the pack, which is a note and not a fault.",
+   "8": "The pictures match the maker's word. The stone is taller than a person, has a hole sized for a carrying pole, and has an uneven, chipped rim. Nothing is left unexplained. The deep blue shading at 8.5-12.5 s is back-face shadow from the camera orbit, not a model fault."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "9.0-12.5 s",
-    "what": "The back face of the stone goes saturated navy with almost no detail. It reads a bit as a different dark blue material next to the sunlit grey face.",
-    "fix": "Optional: lift the ambient or fill light on the shadow side, or give it a warmer shadow tint."
+    "time": "8.5-12.5 s",
+    "what": "The back face reads as very dark navy against sunlit grass and rocks. It is shadow-side lighting only, not a geometry fault.",
+    "fix": "Optional: lift the fill light on the shadow side of the demo."
    },
    {
     "severity": "note",
-    "time": "0-2 s",
-    "what": "The pole is nearly black in the strip frames and only turns gold after about 2.5 s. It reads as a lighting inconsistency; in t00.29 it is dark olive.",
-    "fix": "Optional: brighten the pole's shaded side so it keeps the same wood colour."
-   },
-   {
-    "severity": "note",
-    "time": "5.0-5.5 s",
-    "what": "The pole leaves the hole and drops to the ground in 0.5 s with no hand. This is acceptable for the no-hand test, but the motion is abrupt.",
-    "fix": "Optional: ease it out and lay it down more slowly if it is reused in a film with hands."
-   },
-   {
-    "severity": "note",
-    "time": "stills",
-    "what": "The facts mention a cross-hatched white pattern (Museums Victoria) and a lip. The lip is present. The cross-hatching is not drawn, and the 1.8 m size, tool marks and lean are marked [A].",
-    "fix": "None required."
+    "time": "all",
+    "what": "Style is more photoreal than the cartoon look_pack frames, with tiny white speckles.",
+    "fix": "Optional: slightly soften the speckles to match the house look."
    }
   ],
   "fixes": []

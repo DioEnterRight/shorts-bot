@@ -11788,7 +11788,7 @@
    "proof": "sz/ours/models/proof/watch_home/",
    "glb": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches. In the hand pictures: the cast's hands are flat mittens without a separate thumb or fingers, and this watch is smaller than a palm, so it lies on the open mitten, shown to the lens.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -13401,8 +13401,72 @@
      "lamp"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/sentry_box.glb",
+   "triangles": null,
+   "poly": 126140,
+   "size_m": [
+    1.3133,
+    2.48,
+    1.333
+   ],
+   "grips": [],
+   "sections": [
+    "guard room"
+   ],
+   "opens": [
+    {
+     "name": "latch spindle",
+     "part": "latch spindle",
+     "kind": "turn",
+     "motion": "turn both handles down on the through spindle",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "entry door",
+     "part": "entry door",
+     "kind": "hinge",
+     "motion": "swing outward on two strap hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side casement",
+     "part": "side casement",
+     "kind": "hinge",
+     "motion": "swing the sash out from the front stile",
+     "limits": {
+      "deg": [
+       0,
+       82
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "firebox door",
+     "part": "firebox door",
+     "kind": "hinge",
+     "motion": "swing the glazed iron leaf towards the room",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fruit_basket",

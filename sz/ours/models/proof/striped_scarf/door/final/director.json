@@ -1,0 +1,61 @@
+{
+ "id": "striped_scarf",
+ "stage": "final",
+ "module_sha": "e8fc747550ebf392",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e8fc747550ebf392+177b0e7dff1dae5a+final",
+  "sight": "9982",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "The scarf has no door or hinge. Its only motion is a slow sway and the camera push-in. It stays a continuous cloth hanging over the brass bar from 0 to 9.75 s. Nothing slides, shrinks or vanishes. No hand appears, as expected.",
+   "2": "There is no inside to open. It is a folded strip of garter-stitch cloth. The front layer and the shorter back layer hang at different depths, and the back layer's stripes show beside and behind the front one (t00 to t04, t09). The wall, wood backplate, bar and bracket sit behind. Nothing reads as a hollow shell, a flat picture or a black hole.",
+   "3": "I see no hole, missing face or tear, and nothing clips through the cloth. The bar enters the fold at the top (t06.11 to t07.22) and the back layer hangs behind it cleanly. The see-through gaps are only the wall visible beside the hanging layers, which is correct for a scarf. The stripe step where the two layers meet at 8.5 to 9.75 s is two layers of different length side by side, not a tear.",
+   "4": "Yes. The sunlit warm key light on the scarf, the stripes and the bar all read well. Close-ups at 7.5 s and after are soft from depth-of-field but the stitch pattern is still readable. The full-length frame at 0.56 s shows the whole scarf, its fringe and the bar clearly.",
+   "5": "There are no 'motions' and no motion_pairs sheets, because it is a cloth with nothing hinged. The only movement is the sway, which is natural for knitted cloth. Nothing is wrong.",
+   "6": "None found. The scarf is a continuous solid strip with its edge visible, and the bar passes through the fold where it should. The wall shows through only beside the layers. No part floats.",
+   "7": "I cannot answer this one: side_by_side.jpg was not among the images provided, so I did not see it. Judged alone, the knit texture, the stripes and the fringe are well made. The bar's brass and the oak plate are also well made. I make no claim against the PACK model.",
+   "8": "The pictures match the maker's word. The back layer is shorter than the front: its stripes sit higher and the fringe hangs only from the front layer (0.56 s). The cloth looks a little narrower where it bunches over the bar than at the hem (5.0 to 6.1 s). I see no fault besides this, only a few tiny fuzz hairs at the edges, mentioned in the notes."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.22-8.33 s",
+    "what": "Close-ups show a few thin red fuzz spikes at the cloth edges, which read as stray hairs.",
+    "fix": "Optional: shorten or remove the fuzz hairs. It does not block."
+   },
+   {
+    "severity": "note",
+    "time": "0.56 s",
+    "what": "Only the front layer's end carries a visible fringe. The back layer ends higher, with no fringe visible, as the facts say.",
+    "fix": "None needed. If the back end is meant to be fringed, add the fringe there. The facts do not require it."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg was not provided, so question 7 is unseen.",
+    "fix": "Supply it if a comparison is required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ]
+}

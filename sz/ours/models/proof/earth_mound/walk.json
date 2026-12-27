@@ -1,6 +1,6 @@
 {
  "id": "earth_mound",
- "module_sha": "dc2633e88c101bc6",
+ "module_sha": "3d073f0c860da24c",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 18,
@@ -23,7 +23,7 @@
    "what": "-",
    "rule": "backs",
    "ok": true,
-   "detail": "5 of 12285 rays meet the back of a face (crumbs \u00d72, loose crumbs \u00d72, turf 2 \u00d71)"
+   "detail": "4 of 12285 rays meet the back of a face (crumbs \u00d72, turf 2 \u00d71, loose crumbs \u00d71)"
   }
  ]
 }

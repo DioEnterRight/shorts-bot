@@ -1,8 +1,8 @@
 stagecheck: 0 figures, 5 objects, 170 frames at 10 fps .......
 places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
 declared exceptions:
-  free: /^hostel drone$/ 2.2–3.1 · the full-model test works 'hood' by itself
-  free: /^hood \(in hostel drone\)$/ 2.2–3.1 · the full-model test works 'hood' by itself
+  free: /^hostel drone$/ 2.6–3.5 · the full-model test works 'hood' by itself
+  free: /^hood \(in hostel drone\)$/ 2.6–3.5 · the full-model test works 'hood' by itself
   free: /^hostel drone$/ 10.6–11.5 · the full-model test works 'battery' by itself
   free: /^battery \(in hostel drone\)$/ 10.6–11.5 · the full-model test works 'battery' by itself
   free: /^hostel drone$/ 15.4–16.3 · the full-model test works 'rotor 1' by itself
@@ -13,6 +13,6 @@ declared exceptions:
   free: /^rotor 3 \(in hostel drone\)$/ 8.2–9.1 · the full-model test works 'rotor 3' by itself
   free: /^hostel drone$/ 13–13.9 · the full-model test works 'rotor 4' by itself
   free: /^rotor 4 \(in hostel drone\)$/ 13–13.9 · the full-model test works 'rotor 4' by itself
-  free: /^hostel drone$/ 3.9–4.8 · the full-model test works 'bell striker' by itself
-  free: /^bell striker \(in hostel drone\)$/ 3.9–4.8 · the full-model test works 'bell striker' by itself
+  free: /^hostel drone$/ 0.9–1.8 · the full-model test works 'bell striker' by itself
+  free: /^bell striker \(in hostel drone\)$/ 0.9–1.8 · the full-model test works 'bell striker' by itself
 STAGECHECK: pass (no findings)

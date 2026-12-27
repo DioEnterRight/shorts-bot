@@ -27,3 +27,9 @@ Spec ok (58,992 triangles), open and walk pass; half open the folds now hang bet
 
 ## r5
 - defects: none that I would hold back for at full size. Seams read as faint pinstripes on the furled cloth; the rib tips show below it as short black pegs, as on a real furled umbrella.
+
+## back from the judge (mid film)
+- While opening, the rib tips and ribs stuck 10 cm past the cloth: the wound cloth was blended straight through the shaft to its hung shape. Now blended round the shaft and untwisted as soon as the ribs stir.
+
+## r6
+- defects: half open (runner .12, .3, .5) the ribs stay under the cloth, only the short tips show below the hem, as on a real one; the cloth there is smooth with few small folds.

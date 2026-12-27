@@ -56,3 +56,8 @@ Final seen at full size by the library session: the cross poles hover about a ha
 ## r7
 - defects: none that stops it. Cross poles straight and level, bedded in the eight logs they are roped to (the thinner logs hang from them, up to 2 cm over the ground); the ropes go from the grooves between the logs over the
   pole, tight. Still soft: the rope reads a little flat and bright where it leaves a groove; no branch stubs on the bark. Open, walk and spec ok; 123,788 triangles; loose log draws out clear of every rope.
+
+## r8
+- defects: none that stops it. The punt pole lies slantwise on the two cross poles, its handle end over the loose log where a kneeling hand closes on it (hand test on GitHub: STAGECHECK pass, both pictures seen).
+  The loose log has no grip: a kneeling hero cannot reach a log 20 cm off the ground in the hand test (11 to 19 cm short); it still draws out. Soft: in the close view the pole's underside stands clear of the logs
+  (that is where it rests on the cross poles, out of the picture). Open, walk and spec ok.

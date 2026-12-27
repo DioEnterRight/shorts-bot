@@ -1,44 +1,50 @@
 {
  "id": "earth_mound",
  "stage": "rough",
- "module_sha": "dc2633e88c101bc6",
+ "module_sha": "3d073f0c860da24c",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "dc2633e88c101bc6+5363e5cede8af401+rough",
-  "sight": "6704",
+  "film_sha": "3d073f0c860da24c+5363e5cede8af401+rough",
+  "sight": "9052",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Not applicable. An earth mound has no door or hinge. The test frames are a camera orbit of the mound, and nothing slides, shrinks or vanishes.",
-   "2": "Not applicable. It is a solid pile of spoil, which is right for a grave mound. On the surface I see clods, small stones, rough ridges, turf slabs with grass tufts, and a weedy meadow with a rail line around it.",
-   "3": "I saw no hole, tear, see-through wall or part passing through another in the frames I opened (0.38, 5.62, 7.12, 10.88, 13.12, 17.62 s). The base outline is a ragged edge against the grass. That is the natural footprint of a spoil heap and reads as clean ground contact, not a gap.",
-   "4": "Yes. The mound is lit and in focus in every frame I opened, with sun and shadow showing the clods. It is darker in the 10.88 s and 13.12 s frames, in shadow, but the clods and stones stay readable.",
-   "5": "No motions are listed, because a mound has no moving parts. Nothing is wrong here.",
-   "6": "No hole, floating part or flat stand-in. The turves with grass tufts sit on the slope with a visible thickness and shadow. The slope looks like soil at its angle of repose, about 30 to 40 degrees, with a ridge along the top, as the facts say. The size is plausible for one grave's spoil, about 4.2 m long and 0.95 m high.",
-   "7": "I did not open side_by_side.jpg. It is not in the file list I was given, so I cannot compare against the PACK model. In the look_pack's flat-cartoon world, this mound is noticeably more realistic and detailed than the house look, which is a note, not a fault."
+   "1": "Not applicable. A spoil mound has no door or hinged part, and the packet lists no motions. Nothing slides, shrinks or vanishes in the frames I opened (0.38, 4.12, 8.62, 13.12, 17.62 s). The camera only orbits the static mound.",
+   "2": "Not applicable. It is solid soil, so there is no inside to show. The surface is real heaped spoil with named detail: clods of different sizes, pale stones, and a green turf slab with grass blades on its flank (visible at 4.12, 8.62 and 13.12 s). There is no empty shell and no black hole.",
+   "3": "No hole, see-through wall, back-face or clipping in the frames I opened. The base outline meets the lawn cleanly all the way round. The turf slab sits on the slope without passing through it. Dark areas at 8.62 s are shadow on the soil, not gaps.",
+   "4": "Yes. The mound is lit and in focus, and the soil texture reads clearly at phone size in every frame I opened. At 8.62 s the shaded side is dark but still reads as soil. The light is warm and natural.",
+   "5": "No motion pairs exist (the motions list is empty) and the model has no moving parts, so nothing can be wrong.",
+   "6": "No hole, floating part, flat stand-in or clipping. Clods and stones sit on the surface, and the turf is a thick slab with grass blades and a visible edge. The ground edge is slightly flat and hard-cut in places, which is a note, not a fault.",
+   "7": "side_by_side.jpg was not in the files I was given, so I could not compare. The mound shows varied clod sizes, a believable slope of about 35 degrees with a ridge, stones, turves and grass tufts, and it fits the look pack's lush-lawn world."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "0.38 s",
-    "what": "The mound is long and fairly low, with a lumpy ridge. It reads as a pile of spoil, which matches the facts.",
+    "what": "The mound is cropped at the left edge of frame in this opening view. This is staging, not a model fault.",
+    "fix": "None for the model. Frame it fully in the film if it is the hero."
+   },
+   {
+    "severity": "note",
+    "time": "8.62 s",
+    "what": "The shaded side is very dark and the soil loses some detail. The lighting is the cause, not the model.",
+    "fix": "Optional: lift the fill light on the shadow side in the film."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The soil is more realistic and less stylised than the look pack's flat, outlined cartoon props. It still fits the 3D scenery in the train_sand frame.",
+    "fix": "Optional taste item only."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "I opened 5 of the 24 door frames, plus both look frames. They were consistent with each other, so I did not open the rest.",
     "fix": "None."
-   },
-   {
-    "severity": "note",
-    "time": "5.62-7.12 s",
-    "what": "The turf slabs are bright yellow-green, with grass tufts that look slightly lighter than the meadow. The colour was not in the sources, so it is assumed.",
-    "fix": "Optional: darken the tufts a little to blend with the meadow."
-   },
-   {
-    "severity": "note",
-    "time": "10.88-13.12 s",
-    "what": "The shaded side of the mound is quite dark, so its detail is lost at phone size.",
-    "fix": "Optional: add a little more fill light on that side."
    }
   ],
   "fixes": []

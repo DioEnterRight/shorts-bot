@@ -1,0 +1,60 @@
+{
+ "id": "striped_scarf",
+ "stage": "mid",
+ "module_sha": "e8fc747550ebf392",
+ "film_sha": "177b0e7dff1dae5a",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e8fc747550ebf392+177b0e7dff1dae5a+mid",
+  "sight": "8177",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not a hinged part. The scarf has no door or lid, so the door-open test is the camera pushing in from 0 to 10 s on a scarf that hangs and sways slightly. The folded top turns over the brass bar (about 5.5 to 7.5 s) and nothing slides, shrinks or vanishes. The cloth hangs and drifts soft, as a scarf should.",
+   "2": "No enclosed inside is expected. What shows is the fold over the bar, with the front layer and the shorter back layer hanging side by side, and the oak backplate and brass bar behind. At 6.11 and 7.22 s the back layer's stripes show through the fold edge at the right, which reads as real cloth. At 8.33 and 9.44 s the two hanging layers meet along a clean vertical seam.",
+   "3": "No hole, tear or missing face seen. The bar passes behind the front layer and in front of the back layer in the right order, with no clipping at 6.11 or 7.22 s. The gap between the two layers shows the wall, which is correct for a folded scarf. The stray fibre hairs at 7.22 to 9.44 s are fuzz, not a hole.",
+   "4": "Yes. The fold, bar and stripes are lit warm, in focus and unobstructed from 0.56 s to 7.22 s. The 8.33 and 9.44 s close-ups are soft, with a visible pixel-block knit texture, which reads as macro depth of field.",
+   "5": "No motion_pairs sheets were provided, and the motions line is empty because the scarf has no mechanism. Judged from the strips alone, the sway is plausible cloth movement and nothing slides or detaches.",
+   "6": "No hole, see-through wall, flat stand-in, floating part or pass-through found. Both layers hang from the bar and the fringe is attached at the bottom edge.",
+   "7": "I cannot answer: side_by_side.jpg was not among the files, so I did not compare against PACK. Against the two look_pack frames, the scarf's knit, stripes and fringe have more material detail than the flat-shaded puppets and props, so nothing looks worse made.",
+   "8": "The pictures show what the maker says. At 0.56 s the front layer is clearly longer than the back layer, and the stripes on the two layers do not line up. The scarf is also narrower at the bar (about 160 px) than at its ends (about 280 px). Nothing else is unexplained. The only extras are minor notes: the stray fibre hairs, the soft low-res knit at close range, and a knit that reads closer to a waffle weave than to garter ridges."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.22-9.44 s",
+    "what": "The knit texture looks blocky and soft in the close-ups, and the stray fibre hairs stand out. Garter ridges read a bit like a waffle weave.",
+    "fix": "Optional: raise texture resolution or trim the hair count for close shots. The facts do not require it."
+   },
+   {
+    "severity": "note",
+    "time": "0-10 s",
+    "what": "The facts name the colours and a 10 cm fringe, and all appear: red with cream and dark green stripes, and the fringe at the bottom end. The fringe at the other end is hidden over the bar, so it cannot be checked.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "side_by_side.jpg and the motion_pairs sheets were not provided, so Q5 and Q7 could not be answered fully.",
+    "fix": "Supply them if they should be judged."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ]
+}

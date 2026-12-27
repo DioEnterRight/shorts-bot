@@ -1,0 +1,52 @@
+{
+ "id": "tin_sauce",
+ "stage": "mid",
+ "module_sha": "d9000abfde58c994",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d9000abfde58c994+04acf6838a38b083+mid",
+  "sight": "6660",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door or opening part. The model is a sealed 211x300 steel can, correct for 1920-1965, with no pull-tab. The strip (0-7 s) and the stills (0.39-6.61 s) show only the camera orbiting and rising. Nothing slides, shrinks or vanishes, and no motion is expected.",
+   "2": "There is no opening, so no inside is expected. The closed shell is right for a sealed can. What is visible: a double-seam rim, a recessed lid panel with a raised centre disc and concentric ribs, a lower chime ring, a green-banded paper label with 'Bell Orchard / TOMATO SAUCE' and a tomato oval, and a white ingredient panel at the label seam (visible at 4.28-6.61 s).",
+   "3": "No hole, tear, missing face or see-through gap in any frame. The lid, rim, body, label and base all read as solid. At 5.83 and 6.61 s the lid is wavy from the ribs and the sun glare, but it is intact and nothing passes through it.",
+   "4": "Yes. The can is centred, in focus and well lit, and the label is readable on a phone. At 4.28-6.61 s the lid glare is bright but does not hide the detail.",
+   "5": "Nothing is wrong, because the packet lists no motions and none are expected. The can is a rigid body and no motion_pairs sheets were supplied.",
+   "6": "There is no hole, flat stand-in, floating part or intersection. The label wraps the body cleanly with a metal band above and below. The can sits on the table with a contact shadow.",
+   "7": "side_by_side.jpg was not among the files supplied, so I cannot compare it. Against the house look, the can's metal, bevels and label are on par with the look_pack frames, and nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.83-6.61 s",
+    "what": "The lid panel ribs look slightly wobbly and over-glossy from above.",
+    "fix": "Optional: smooth the concentric rib normals. Not required."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brand 'Bell Orchard' and the label design are invented, as the facts mark [A].",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

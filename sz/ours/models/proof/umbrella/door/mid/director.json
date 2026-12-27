@@ -1,0 +1,106 @@
+{
+ "id": "umbrella",
+ "stage": "mid",
+ "module_sha": "acb527ffb5b7ddb5",
+ "film_sha": "89e62d1925883381",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "The rib tips overshoot the cloth hem while the umbrella opens",
+   "where": "sz/ours/lib/en/props/umbrella_mesh.js, the open animation, about 5.5-6.5 s",
+   "fix": "Tie the cloth hem to the rib tips through the whole opening, or shorten the visible rib tips to a few cm. Re-render the door-open strip and check the 5.5-6.5 s frames."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "While the umbrella opens, the ribs are longer than the cloth hem. Thin black rib tips stick out 10 cm or more past the cloth, left, right and below. Some look detached from the canopy. The shut umbrella shows the same black tips below the furl, but only a little.",
+   "where": "5.5-6.5 s (clearest at 5.74)",
+   "fix": "Fit the cloth to the rib tips through the whole opening: scale the cloth hem with the rib angle, or shorten the visible rib tips to a few cm so that the ribs end at the hem in every frame of the opening."
+  }
+ ],
+ "answer": {
+  "film_sha": "acb527ffb5b7ddb5+89e62d1925883381+mid",
+  "sight": "5813",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. Shut until about 5.5 s. The runner then slides up the shaft and the ribs swing out about the hub. Fully open by about 8 s, with the cloth taut. It reads as a hinged opening. The only fault is in the transition (see finding 1). The cloth shrinks nothing and does not vanish.",
+   "2": "Underneath the open canopy I can see: 8 thin ribs, the stretchers running from the brass runner out to the ribs, the brass hub at the top, the brass runner with a spring catch on the black shaft, the closing strap with its brass stud hanging from the hem, and the shaft and elmwood crook with a brass ferrule below. These sit at different depths. The inside is dark but readable. It is not an empty shell.",
+   "3": "There is one blocking fault. At about 5.74 s the rib tips stick out well beyond the cloth hem: left and right of the silhouette and below it, with a few detached-looking thin black spikes. The cloth is shorter than the ribs while it opens. Every other see-through gap is a real open part: the space between the ribs under the canopy, and the gap between the crook and the stand. The background shows through them with clean edges. I saw no back-of-face or tear in the cloth when it is open or shut.",
+   "4": "Yes. The underside at 8.16-9.97 s is dark but the ribs, stretchers and brass runner are readable. The shut umbrella at 0.3-5 s is lit warmly and in focus. At about 9.5 s a bright lamp bloom washes over the canopy edge. That is minor.",
+   "5": "The runner rises from its low position to the upper catch, and the stretchers and ribs follow it. That is right for a real umbrella. Nothing hinged slides and nothing is stuck. The motion_pairs sheet shows only the runner pair (rest, then end of travel) and it is correct. The runner at rest sits low on the furled cloth, which matches the facts.",
+   "6": "Same as answer 3. I found one real fault: the rib tips overshoot the hem during the opening (about 5.5-6.5 s). I found no flat picture standing in for a part, nothing floating, and nothing passing through anything else in the shut or the open state.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot judge it. I cannot say what is worse than PACK. By itself, our model is well made: twisted furl with a strap and stud, an elmwood crook with a brass ferrule, ribs, stretchers and a runner underneath, and a woven cloth texture.",
+   "8": "The maker's word explains the shut-state rib ends and runner being low inside the furl, the straight ribs when shut against curved ribs when open, and the catches being hidden in the shaft. The pictures show shut ribs ending at the furl with small black tips just below it, which fits. It does not explain the rib tips poking far out past the cloth hem at about 5.74 s while opening. Real ribs end at the hem, so this is a fault. The maker's word also does not explain the oak display stand. The facts say it is for display only (stand:false for a hand), so it is a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "5.5-6.5 s (clearest at 5.74)",
+    "what": "While the umbrella opens, the ribs are longer than the cloth hem. Thin black rib tips stick out 10 cm or more past the cloth, left, right and below. Some look detached from the canopy. The shut umbrella shows the same black tips below the furl, but only a little.",
+    "fix": "Fit the cloth to the rib tips through the whole opening: scale the cloth hem with the rib angle, or shorten the visible rib tips to a few cm so that the ribs end at the hem in every frame of the opening."
+   },
+   {
+    "severity": "note",
+    "time": "5.5-6.0 s",
+    "what": "The strip samples every 0.5 s, and the canopy goes from shut to nearly open between two samples. I cannot see whether the opening is eased. It may read as a snap on a phone.",
+    "fix": "Optional: stretch the opening to about 1 s with an ease. Check it on a 6 fps strip."
+   },
+   {
+    "severity": "note",
+    "time": "9.5 s",
+    "what": "A lamp bloom washes over the canopy edge.",
+    "fix": "No fix needed. It is the lighting."
+   },
+   {
+    "severity": "note",
+    "time": "whole clip",
+    "what": "The oak stand is drawn. The facts mark it display only and [A].",
+    "fix": "No fix needed. Use stand:false when a hand holds the umbrella."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The rib tips overshoot the cloth hem while the umbrella opens",
+    "where": "sz/ours/lib/en/props/umbrella_mesh.js, the open animation, about 5.5-6.5 s",
+    "fix": "Tie the cloth hem to the rib tips through the whole opening, or shorten the visible rib tips to a few cm. Re-render the door-open strip and check the 5.5-6.5 s frames."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "While the umbrella opens, the ribs are longer than the cloth hem. Thin black rib tips stick out 10 cm or more past the cloth, left, right and below. Some look detached from the canopy. The shut umbrella shows the same black tips below the furl, but only a little.",
+    "where": "5.5-6.5 s (clearest at 5.74)",
+    "fix": "Fit the cloth to the rib tips through the whole opening: scale the cloth hem with the rib angle, or shorten the visible rib tips to a few cm so that the ribs end at the hem in every frame of the opening."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg"
+ ]
+}

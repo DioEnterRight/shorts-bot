@@ -1,20 +1,20 @@
 {
  "mode": "counter",
- "stagecheck_pass": true,
- "module_sha": "b6188ecca53370c3",
+ "stagecheck_pass": false,
+ "module_sha": "d7b74457cb274258",
  "fixture": "hand-test ready",
  "grips": [
   {
    "file": "sz/ours/models/proof/h4_watch_cushion/hands/counter/g00_t2.10.jpg",
    "t": 2.1,
-   "prop": "bow",
+   "prop": "cushion",
    "moment": "grip",
    "hands": "hero R"
   },
   {
    "file": "sz/ours/models/proof/h4_watch_cushion/hands/counter/g01_t5.00.jpg",
    "t": 5.0,
-   "prop": "outer case",
+   "prop": "cushion",
    "moment": "grip",
    "hands": "hero R"
   }

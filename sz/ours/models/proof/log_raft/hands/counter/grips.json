@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "a1c0cdaa2ae916e2",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/log_raft/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "punt pole",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/log_raft/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "punt pole",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

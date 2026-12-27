@@ -1,0 +1,824 @@
+{
+ "size": [
+  16.36,
+  3.8975,
+  2.889
+ ],
+ "min": [
+  -8.18,
+  -0.0275,
+  -1.4445
+ ],
+ "max": [
+  8.18,
+  3.87,
+  1.4445
+ ],
+ "triangles": 148163,
+ "meshes": 335,
+ "names": [
+  "axle",
+  "axle box",
+  "bag hook",
+  "ball of string",
+  "barrow frame",
+  "barrow roll",
+  "battery box",
+  "body end",
+  "body rivets",
+  "body side",
+  "bogie bolster",
+  "bogie frame",
+  "bogie rivets",
+  "bogie transom",
+  "bolster spring",
+  "brake beam",
+  "brake block",
+  "brake hanger",
+  "brake hose",
+  "brake pipe",
+  "brake rod",
+  "brake valve",
+  "buffer",
+  "ceiling",
+  "counter leg",
+  "cover strip",
+  "crew door",
+  "crew door handle",
+  "crew door hinge",
+  "crew door stop",
+  "crew pane",
+  "crew sash",
+  "crew window bar",
+  "cross member",
+  "cupboard back",
+  "cupboard door",
+  "cupboard knob",
+  "cupboard shelf",
+  "cupboard side",
+  "date stamp",
+  "door bar",
+  "door guide",
+  "door hanger",
+  "door jamb",
+  "door pane",
+  "door pull",
+  "door rail",
+  "door roller",
+  "door sheet",
+  "draw hook",
+  "dynamo",
+  "emergency brake handle",
+  "end door 1",
+  "end door 2",
+  "end jamb",
+  "end lining",
+  "end rail",
+  "end step",
+  "fire extinguisher",
+  "floor pan",
+  "foot step",
+  "gangway bellows",
+  "gangway plate",
+  "gangway stay",
+  "gauge dial",
+  "grab rail",
+  "gutter",
+  "hanging bag 1",
+  "hanging bag 10",
+  "hanging bag 2",
+  "hanging bag 3",
+  "hanging bag 4",
+  "hanging bag 5",
+  "hanging bag 6",
+  "hanging bag 7",
+  "hanging bag 8",
+  "hanging bag 9",
+  "headstock",
+  "heater guard",
+  "heater pipe",
+  "heater valve",
+  "heater wheel",
+  "hook board",
+  "ink bottle 1",
+  "ink bottle 2",
+  "ink pad",
+  "label strip",
+  "lamp iron",
+  "leaf spring",
+  "ledger 1",
+  "ledger 2",
+  "letter 1",
+  "letter 2",
+  "letter 3",
+  "letter 4",
+  "letter 5",
+  "letter 6",
+  "letter 7",
+  "letter 8",
+  "letter bundle 1",
+  "letter bundle 2",
+  "letter bundle 3",
+  "letter bundle 4",
+  "letter bundle 5",
+  "letter bundle 6",
+  "letter bundle 7",
+  "letter bundle 8",
+  "letter tray",
+  "lettering",
+  "letters",
+  "light switch",
+  "lining",
+  "mail van brass",
+  "mail van teak",
+  "main door left",
+  "main door right",
+  "parcel 1",
+  "parcel 2",
+  "parcel 3",
+  "parcel 4",
+  "plank floor",
+  "roof",
+  "roof batten",
+  "roof lamp 1",
+  "roof lamp 2",
+  "roof lamp 3",
+  "roof lamp 4",
+  "roof lamp 5",
+  "roof strip",
+  "sack cloth 1",
+  "sack cloth 10",
+  "sack cloth 11",
+  "sack cloth 12",
+  "sack cloth 2",
+  "sack cloth 3",
+  "sack cloth 4",
+  "sack cloth 5",
+  "sack cloth 6",
+  "sack cloth 7",
+  "sack cloth 8",
+  "sack cloth 9",
+  "sack cord 1",
+  "sack cord 10",
+  "sack cord 11",
+  "sack cord 12",
+  "sack cord 2",
+  "sack cord 3",
+  "sack cord 4",
+  "sack cord 5",
+  "sack cord 6",
+  "sack cord 7",
+  "sack cord 8",
+  "sack cord 9",
+  "sack label 1",
+  "sack label 10",
+  "sack label 11",
+  "sack label 12",
+  "sack label 2",
+  "sack label 3",
+  "sack label 4",
+  "sack label 5",
+  "sack label 6",
+  "sack label 7",
+  "sack label 8",
+  "sack label 9",
+  "sash left",
+  "sash right",
+  "screw coupling 1",
+  "screw coupling 2",
+  "side bearer",
+  "skirting",
+  "solebar",
+  "solebar rivets",
+  "sorting counter",
+  "sorting frame",
+  "spring hanger",
+  "steam hose",
+  "stool legs",
+  "stool seat",
+  "switch box",
+  "table drawer",
+  "table leg",
+  "table top",
+  "tea mug",
+  "tin box",
+  "toplight bar",
+  "toplight frame",
+  "toplight glass",
+  "train pipe",
+  "truss",
+  "vacuum cylinder",
+  "vacuum gauge",
+  "vacuum tank",
+  "ventilator",
+  "waist bead",
+  "wheel disc",
+  "wheel tyre",
+  "window architrave",
+  "window bar",
+  "window pane"
+ ],
+ "handles": [
+  {
+   "name": "crew door handle",
+   "min": [
+    5.373,
+    1.98,
+    1.186
+   ],
+   "max": [
+    5.5206,
+    2.17,
+    1.3334
+   ]
+  },
+  {
+   "name": "emergency brake handle",
+   "min": [
+    6.152,
+    2.422,
+    1.049
+   ],
+   "max": [
+    6.488,
+    2.478,
+    1.081
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "main door right",
+   "part": "main door right",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.18
+    ]
+   },
+   "source": "R",
+   "inside": [
+    "plank floor",
+    "lining",
+    "ceiling",
+    "sorting frame",
+    "sorting counter",
+    "counter leg",
+    "hook board",
+    "table top",
+    "table leg",
+    "stool",
+    "heater guard",
+    "heater pipe",
+    "letters",
+    "fire extinguisher",
+    "sack barrow",
+    "main door left",
+    "end door 1",
+    "end door 2",
+    "end lining",
+    "cupboard side",
+    "cupboard door",
+    "roof batten",
+    "window architrave",
+    "letter bundle 1",
+    "letter bundle 2",
+    "letter bundle 3",
+    "mail sack 1",
+    "mail sack 2",
+    "mail sack 3",
+    "mail sack 4",
+    "mail sack 5",
+    "mail sack 6",
+    "mail sack 7",
+    "mail sack 8",
+    "mail sack 9",
+    "mail sack 10",
+    "mail sack 11",
+    "mail sack 12",
+    "hanging bag 1",
+    "hanging bag 2",
+    "hanging bag 3",
+    "hanging bag 4",
+    "hanging bag 5",
+    "hanging bag 6",
+    "hanging bag 7",
+    "hanging bag 8",
+    "hanging bag 9",
+    "hanging bag 10",
+    "parcel 1",
+    "parcel 2",
+    "parcel 3",
+    "parcel 4"
+   ]
+  },
+  {
+   "name": "main door left",
+   "part": "main door left",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.18
+    ]
+   },
+   "source": "R",
+   "inside": [
+    "plank floor",
+    "lining",
+    "ceiling",
+    "sorting frame",
+    "sorting counter",
+    "counter leg",
+    "hook board",
+    "table top",
+    "table leg",
+    "stool",
+    "heater guard",
+    "heater pipe",
+    "letters",
+    "fire extinguisher",
+    "sack barrow",
+    "main door right",
+    "end door 1",
+    "end door 2",
+    "end lining",
+    "cupboard side",
+    "cupboard door",
+    "roof batten",
+    "window architrave",
+    "letter bundle 1",
+    "letter bundle 2",
+    "letter bundle 3",
+    "mail sack 1",
+    "mail sack 2",
+    "mail sack 3",
+    "mail sack 4",
+    "mail sack 5",
+    "mail sack 6",
+    "mail sack 7",
+    "mail sack 8",
+    "mail sack 9",
+    "mail sack 10",
+    "mail sack 11",
+    "mail sack 12",
+    "hanging bag 1",
+    "hanging bag 2",
+    "hanging bag 3",
+    "hanging bag 4",
+    "hanging bag 5",
+    "hanging bag 6",
+    "hanging bag 7",
+    "hanging bag 8",
+    "hanging bag 9",
+    "hanging bag 10",
+    "parcel 1",
+    "parcel 2",
+    "parcel 3",
+    "parcel 4"
+   ]
+  },
+  {
+   "name": "end door 1",
+   "part": "end door 1",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.72
+    ]
+   },
+   "source": "D",
+   "inside": [
+    "plank floor",
+    "lining",
+    "ceiling",
+    "sorting frame",
+    "sorting counter",
+    "counter leg",
+    "hook board",
+    "table top",
+    "table leg",
+    "stool",
+    "heater guard",
+    "heater pipe",
+    "letters",
+    "fire extinguisher",
+    "sack barrow",
+    "main door left",
+    "main door right",
+    "end door 2",
+    "end lining",
+    "cupboard side",
+    "cupboard door",
+    "roof batten",
+    "window architrave",
+    "letter bundle 1",
+    "letter bundle 2",
+    "letter bundle 3",
+    "mail sack 1",
+    "mail sack 2",
+    "mail sack 3",
+    "mail sack 4",
+    "mail sack 5",
+    "mail sack 6",
+    "mail sack 7",
+    "mail sack 8",
+    "mail sack 9",
+    "mail sack 10",
+    "mail sack 11",
+    "mail sack 12",
+    "hanging bag 1",
+    "hanging bag 2",
+    "hanging bag 3",
+    "hanging bag 4",
+    "hanging bag 5",
+    "hanging bag 6",
+    "hanging bag 7",
+    "hanging bag 8",
+    "hanging bag 9",
+    "hanging bag 10",
+    "parcel 1",
+    "parcel 2",
+    "parcel 3",
+    "parcel 4"
+   ]
+  },
+  {
+   "name": "end door 2",
+   "part": "end door 2",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.72
+    ]
+   },
+   "source": "D",
+   "inside": [
+    "plank floor",
+    "lining",
+    "ceiling",
+    "sorting frame",
+    "sorting counter",
+    "counter leg",
+    "hook board",
+    "table top",
+    "table leg",
+    "stool",
+    "heater guard",
+    "heater pipe",
+    "letters",
+    "fire extinguisher",
+    "sack barrow",
+    "main door left",
+    "main door right",
+    "end door 1",
+    "end lining",
+    "cupboard side",
+    "cupboard door",
+    "roof batten",
+    "window architrave",
+    "letter bundle 1",
+    "letter bundle 2",
+    "letter bundle 3",
+    "mail sack 1",
+    "mail sack 2",
+    "mail sack 3",
+    "mail sack 4",
+    "mail sack 5",
+    "mail sack 6",
+    "mail sack 7",
+    "mail sack 8",
+    "mail sack 9",
+    "mail sack 10",
+    "mail sack 11",
+    "mail sack 12",
+    "hanging bag 1",
+    "hanging bag 2",
+    "hanging bag 3",
+    "hanging bag 4",
+    "hanging bag 5",
+    "hanging bag 6",
+    "hanging bag 7",
+    "hanging bag 8",
+    "hanging bag 9",
+    "hanging bag 10",
+    "parcel 1",
+    "parcel 2",
+    "parcel 3",
+    "parcel 4"
+   ]
+  },
+  {
+   "name": "crew door",
+   "part": "crew door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "plank floor",
+    "lining",
+    "ceiling",
+    "sorting frame",
+    "sorting counter",
+    "counter leg",
+    "hook board",
+    "table top",
+    "table leg",
+    "stool",
+    "heater guard",
+    "heater pipe",
+    "letters",
+    "fire extinguisher",
+    "sack barrow",
+    "main door left",
+    "main door right",
+    "end door 1",
+    "end door 2",
+    "end lining",
+    "cupboard side",
+    "cupboard door",
+    "roof batten",
+    "window architrave",
+    "letter bundle 1",
+    "letter bundle 2",
+    "letter bundle 3",
+    "mail sack 1",
+    "mail sack 2",
+    "mail sack 3",
+    "mail sack 4",
+    "mail sack 5",
+    "mail sack 6",
+    "mail sack 7",
+    "mail sack 8",
+    "mail sack 9",
+    "mail sack 10",
+    "mail sack 11",
+    "mail sack 12",
+    "hanging bag 1",
+    "hanging bag 2",
+    "hanging bag 3",
+    "hanging bag 4",
+    "hanging bag 5",
+    "hanging bag 6",
+    "hanging bag 7",
+    "hanging bag 8",
+    "hanging bag 9",
+    "hanging bag 10",
+    "parcel 1",
+    "parcel 2",
+    "parcel 3",
+    "parcel 4"
+   ]
+  },
+  {
+   "name": "crew window",
+   "part": "crew window",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.47
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window right",
+   "part": "window right",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window left",
+   "part": "window left",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cupboard door",
+   "part": "cupboard door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "ledger 1",
+    "ledger 2",
+    "tin box",
+    "ball of string",
+    "ink bottle 1",
+    "ink bottle 2",
+    "cupboard shelf",
+    "cupboard back",
+    "cupboard side"
+   ]
+  },
+  {
+   "name": "table drawer",
+   "part": "table drawer",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stool seat",
+   "part": "stool seat",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "heater wheel",
+   "part": "heater wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "emergency brake handle",
+   "part": "emergency brake handle",
+   "kind": "turn",
+   "motion": "pulled down",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "light switch",
+   "part": "light switch",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bogie 1",
+   "part": "bogie 1",
+   "kind": "turn",
+   "motion": "steers in a curve",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bogie 2",
+   "part": "bogie 2",
+   "kind": "turn",
+   "motion": "steers in a curve",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 1",
+   "part": "wheelset 1",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 2",
+   "part": "wheelset 2",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 3",
+   "part": "wheelset 3",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 4",
+   "part": "wheelset 4",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw coupling 1",
+   "part": "screw coupling 1",
+   "kind": "turn",
+   "motion": "lifted to the next hook",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw coupling 2",
+   "part": "screw coupling 2",
+   "kind": "turn",
+   "motion": "lifted to the next hook",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "mail room"
+ ],
+ "spec": null
+}

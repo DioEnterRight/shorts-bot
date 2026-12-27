@@ -1,44 +1,38 @@
 {
  "id": "jeweller_shop",
  "stage": "rough",
- "module_sha": "953525e227e93768",
+ "module_sha": "e94010e480a6c20e",
  "film_sha": "63e0e90d51fe54ce",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "953525e227e93768+63e0e90d51fe54ce+rough",
-  "sight": "3051",
+  "film_sha": "e94010e480a6c20e+63e0e90d51fe54ce+rough",
+  "sight": "8092",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. In the motion_pairs sheet and the stills, the front door (4.05 s) swings open on a right-side hinge, outward, and the glass pane and frame stay intact. The showcase door (20.65 s) turns about its edge hinge and does not slide or shrink. The safe door (15.25 s) swings fully clear. Drawer 4 (19.85 s) and counter tray 2 (25.05 s) are drawn straight out along their runners. The balance beam tips a little and the fan blades turn.",
-   "2": "Safe interior (9.92 s): three shelves holding stacked red jewellery boxes with clasps, a pile of gold bars, a banded cash bundle and two red ledger books, with the back and side walls at different depths. Showcase (20.42 s): glass shelves with cream bust stands wearing necklaces, a wooden floor and a ring-filled drawer beneath. Drawer (19.85 s): a ring-lined tray with its box walls. Shop interior seen through the open door (4.08 s): counter, red stools, rate board, portrait, safe and fan.",
-   "3": "No hole, tear, missing face or clipping found. The see-through areas are real glass: the front-door pane, the showcase glass and the counter glass top. They have clean frames, and the stock behind them shows through. The open safe is a real box with an open front and a visible back wall. The drawers and trays come out of their slots without passing through the carcass.",
-   "4": "Yes. The safe interior is lit and in focus, with the shelf contents readable. The showcase contents and the ring drawer are lit. The open door shows the shop interior clearly. The counter has a specular glare blob at 25.08 s on the glass top. It reads as a glass reflection and is not a fault.",
-   "5": "No pair is wrong for the type. The front door and showcase doors are hinged and swing. The safe door swings and its wheel turns. Trays and drawers slide out. The stool seats turn, and a 30 degree turn is hard to see on a round seat. The balance beam tilts toward one pan. The fan turns. All of these are right for a 1980s Bombay jeweller.",
-   "6": "None found. Every part is a solid or glass volume with an inside. The signboard, rate board and portrait are wall-mounted, and no flat picture stands in for a part. Nothing floats and nothing passes through another part. The wall frame and shelf above the safe look attached.",
-   "7": "side_by_side.jpg was not among the supplied images, so I can't compare against PACK. On what I can see, ours is well made: bevelled wood panels, a leather-textured stool seat, glass with a frame, and chrome stool rings and safe wheel."
+   "1": "Yes. The front door turns about its hinge edge: at 4.08 s it is swung open on the right-hand jamb, and in the motion pair it opens from closed to about 86 deg. It does not slide or shrink. The safe door swings open on the left hinge (4.08 s, pair). Showcase doors swing on their side hinges (15.75 s, 22.75 s). Counter trays and the drawer pull straight out on runners, as they should.",
+   "2": "Yes, there is a real inside. The safe holds three shelves with red jewellery boxes, a stack of gold bars, a green banknote bundle, and two red ledgers on the floor. The showcase holds glass shelves with cream neck busts wearing gold necklaces with beads and gems. The open drawer holds a velvet-lined tray with gold rings. The shop interior behind the open door shows the counter, red stools, the rate board, the clock, the portrait and the safe at different depths.",
+   "3": "No hole or tear that I can see. The see-through glass on the showcase and the counter top is a real design feature: the background shows through, the edges are clean and framed in wood, and it matches a real jeweller's counter. The shop front is open to the street by design (door and shutter up). No part passes through another when moving. I read a few horizontal streaks in the dark shutter band under the sign at 4.08 s as slat aliasing while the camera moves, not a hole.",
+   "4": "Yes. The open door, safe, showcase and drawer are lit and in focus, and nothing hides them. The safe interior at 4.08 s, the showcase at 15.75 s and 22.75 s, and the counter trays at 20.42 s all read clearly.",
+   "5": "All plausible for the real type. The front door and the safe door are hinged and swing. The showcase doors swing. The trays and the drawer are drawn out. The safe wheel turns about its hub, the stool seat turns on its pedestal, the balance beam tips, and the fan blades rotate. Several of these pairs are small changes, such as the stool and wheel rotations, but none moves wrongly. Nothing slides that should hinge.",
+   "6": "None found. Every shelf, tray, drawer and door is a solid part with its own faces. The glass is clear and clean-edged. The 4.08 s safe is open as designed with a full back and shelves. Nothing floats and nothing clips while moving.",
+   "7": "No side_by_side.jpg was in the files I was given, so I could not compare against PACK. I am not claiming anything is worse. On the stills alone, ours looks well made: bevelled wood frames, grained veneer, glass with reflections, terrazzo floor, and a blue steel safe with a bevelled edge."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "4.08",
-    "what": "The rolling shutter slats above the open door look jagged, with uneven stripe edges. They read as a mild texture glitch and not as a hole.",
-    "fix": "Optional: clean the shutter slat geometry or its texture."
+    "time": "4.08 s",
+    "what": "The dark shutter band under the sign shows thin horizontal streaking while the door opens. It looks like slat aliasing, not a hole.",
+    "fix": "Optional: soften the shutter slat texture or its normal map, or a smaller repeat, to remove the shimmer."
    },
    {
     "severity": "note",
-    "time": "20.42",
-    "what": "The showcase glass shows a faint screen-mesh pattern up close.",
-    "fix": "Optional: smooth the glass normal or texture."
-   },
-   {
-    "severity": "note",
-    "time": "2.92",
-    "what": "The Hiravati name, the shutter, the shop room and the 1938 date are assumed [A] in the facts. They look plausible for a Bombay shop of the 1980s.",
-    "fix": "None."
+    "time": "whole",
+    "what": "The shop name, sign text, rate board and the 1938 date are invented or assumed ([A]). The facts say so.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

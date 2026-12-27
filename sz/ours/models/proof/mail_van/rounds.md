@@ -35,3 +35,9 @@
 
 ## r4
 - defects: size, open and walk pass. Seen at full size: lining clean, door panels clean, bags round and soft; a last row of white dots stands along the window of an end door seen from six metres: it is the 3 mm bevel of the hole, thinner than a pixel, so the plate has no bevel now.
+
+## r5
+- defects: size, open and walk pass (148,163 triangles). Seen at full size: the white dots along the window of the end door stand at the same pixels, so it was not the bevel (put back): they are the 5 mm side faces of the glass, which stand 6 mm inside the frame and shine through it; all panes are single sheets now.
+
+## r6
+- defects: none seen at full size in the eight views (148,909 triangles; size, open and walk pass, 22 of 22 parts). White dots gone, lining clean, bags round. Small bright points left on the side are rivets in the sun.

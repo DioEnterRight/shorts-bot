@@ -9,3 +9,5 @@
 {"key": "e376f9a1e552d0d2e301", "verdict": "pass", "fixes": []}
 {"key": "fbadaff17d7893a97aee", "verdict": "pass", "fixes": []}
 {"key": "b6c54eaf17a301365e22", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Flat, paper-thin slivers and facets along the rim", "where": "sz/ours/lib/en/props/stone_disc_mesh.js, the rim and chip geometry, seen 0.3-2.0 s, 7.3 s, 7.9 s and 13.1 s", "fix": "Make every chip a closed solid with real thickness, or fold it into the rim mesh. Remove loose single-sided planes. Smooth the rim facets so it reads as a broken, uneven but solid edge."}, {"kind": "judge:blocking", "what": "The rim has pale, flat, paper-thin slivers with straight edges, plus faceted flat planes at the edge. They read as a torn or unclosed face, not broken stone.", "where": "0.3-2.0 s bottom right and top right; 7.3 s left edge; 7.9 s and 13.1 s", "fix": "Give the rim chips real thickness, or merge them into the rim mesh. Close or remove loose single-sided planes, and smooth the faceted rim band."}]}
+{"key": "6b0f4f192d2f0bf76ee1", "verdict": "pass", "fixes": []}
+{"key": "0ec8068988f01700d6df", "verdict": "pass", "fixes": []}

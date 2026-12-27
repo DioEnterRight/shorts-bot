@@ -17,3 +17,5 @@ Pictures of r2 seen at full size: ball gilt, zinc fine, the cloth ripples and ha
 
 ## r4
 - defects: (changed for it) the final film showed the truck turning away from its rope, the loop hung in the air. Now the halyard and the flag turn with the truck, the rope twists slowly round the pole down to the cleat.
+
+Pictures of r4 seen: nothing broken at rest, open and walk check pass. No view of this round shows the truck turned: that is to be looked at in the rough film (7.9 to 8.8 s).

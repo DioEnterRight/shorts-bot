@@ -75,6 +75,16 @@ def span(x0, x1, y0, y1, z0, z1):
     return (abs(x1 - x0), abs(y1 - y0), abs(z1 - z0), ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2))
 
 
+def sheets(L, node="", mat="glass"):
+    """panes as single sheets from the same entries as boxes(): the edges of a thick pane shone through its frame as white dots"""
+    bm = bmesh.new()
+    for w, h, d, (x, y, z) in L:
+        a, b, c = w / 2, h / 2, d / 2
+        q = [(0, -b, -c), (0, b, -c), (0, b, c), (0, -b, c)] if w < d else [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0)]
+        bm.faces.new([bm.verts.new((x + i, y + j, z + k)) for i, j, k in q])
+    return S._add(S._from_bm(bm), node, mat, 0, 1, uv="box")
+
+
 def ex(pts, a, b, axis="X", node="", mat="black", nx=1, bevel=0.0, seg=1, uv="box"):
     """a closed section carried straight from a to b; axis X: pts (y, z), Y: (x, z), Z: (x, y)"""
     put = {"X": lambda p, t: (t, p[0], p[1]), "Y": lambda p, t: (p[0], t, p[1]), "Z": lambda p, t: (p[0], p[1], t)}[axis]
@@ -192,7 +202,7 @@ for s in (1, -1):
     with S.part(name=f"sash {'right' if s > 0 else 'left'}"):
         boxes([span(wx - .328, wx + .328, a, b, s * 1.276, s * 1.299) for a, b in ((2.026, 2.075), (2.680, 2.730))] + [span(a, b, 2.075, 2.680, s * 1.276, s * 1.299) for a, b in ((wx - .328, wx - .285), (wx + .285, wx + .328))], W, "teak", .002)
     with S.part(name="window pane", longest=.7):
-        S.box(.575, .610, .005, (wx, 2.3775, s * 1.2875), W, "glass", 0)
+        sheets([(.575, .610, .005, (wx, 2.3775, s * 1.2875))], W)
     # toplights: a frame in the wall, glass, two bars
     f, g, b = [], [], []
     for a0, a1, b0, b1 in tops:
@@ -202,7 +212,7 @@ for s in (1, -1):
     with S.part(name="toplight frame"):
         boxes(f, "", "maroon", 0)
     with S.part(name="toplight glass"):
-        boxes(g, "", "glass", 0)
+        sheets(g)
     with S.part(name="toplight bar"):
         boxes(b, "", "brass", 0)
     # the skin's joints: cover strips with two rows of rivets, two cream beads, gutter
@@ -296,15 +306,15 @@ def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
         p, q = at(u0, a, d0), at(u1, b, d1)
         return span(p[0], q[0], a, b, p[2], q[2])
     st, mid = .085, (py[0] - .07 + y0 + .16) / 2
-    # one plate with holes, no joints and no bevel: thinner than a pixel they sparkled as white dots
+    # one plate with holes: no joints that draw light lines
     a0, a1 = -w + st, w - st
     f = [rect(p, q, *py) for p, q in panes] + [rect(a0, a1, a, b) for a, b in ((y0 + .16, mid - .035), (mid + .035, py[0] - .08))]
     with S.part(name=name, longest=.7):
-        face(at, rect(-w, w, y0, y1), f, 0, .040, N, "door_paint", 0)
+        face(at, rect(-w, w, y0, y1), f, 0, .040, N, "door_paint", .003)
     with S.part(name="door sheet", longest=.7):
         boxes([bx(-w + st - .01, w - st + .01, y0 + .15, py[0] - .07, .016, .026)], N, "door_paint", 0)
     with S.part(name="door pane", longest=.7):
-        boxes([bx(a - .006, b + .006, py[0] - .006, py[1] + .006, .022, .027) for a, b in panes], N, "glass", 0)
+        sheets([bx(a - .006, b + .006, py[0] - .006, py[1] + .006, .022, .027) for a, b in panes], N)
     with S.part(name="door bar"):
         for a, b in panes:
             for i in range(3):
@@ -358,7 +368,7 @@ CW = S.node("crew window", ((c0 + c1) / 2, 2.55, 1.265), parent=C)
 with S.part(name="crew sash"):
     boxes([span(c0 + .095, c1 - .095, a, b, 1.258, 1.272) for a, b in ((2.270, 2.330), (2.785, 2.835))] + [span(a, b, 2.330, 2.785, 1.258, 1.272) for a, b in ((c0 + .095, c0 + .140), (c1 - .140, c1 - .095))], CW, "teak", .001)
 with S.part(name="crew pane"):
-    boxes([span(c0 + .135, c1 - .135, 2.325, 2.790, 1.263, 1.267)], CW, "glass", 0)
+    sheets([span(c0 + .135, c1 - .135, 2.325, 2.790, 1.263, 1.267)], CW)
 with S.part(name="crew window bar"):
     for i in range(3):
         y = 2.30 + .5 * (i + .5) / 3

@@ -1,0 +1,34 @@
+{
+ "id": "striped_scarf",
+ "stage": "final",
+ "module_sha": "e8fc747550ebf392",
+ "film_sha": "177b0e7dff1dae5a",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.56.jpg",
+  "t01.67.jpg",
+  "t02.78.jpg",
+  "t03.89.jpg",
+  "t05.00.jpg",
+  "t06.11.jpg",
+  "t07.22.jpg",
+  "t08.33.jpg",
+  "t09.44.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "striped_scarf.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 300,
+  "seconds": 10.0,
+  "expect": 10.0,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 20507762
+ },
+ "stagecheck": true
+}

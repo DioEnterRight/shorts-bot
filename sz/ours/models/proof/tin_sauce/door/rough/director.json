@@ -1,0 +1,51 @@
+{
+ "id": "tin_sauce",
+ "stage": "rough",
+ "module_sha": "d9000abfde58c994",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d9000abfde58c994+04acf6838a38b083+rough",
+  "sight": "5495",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "N/A. A 211x300 can of this era has no door or hinged part, and 'motions' is empty. The test film only orbits the can (0.39-6.61 s) and nothing opens. No part slides, shrinks or vanishes.",
+   "2": "N/A, the can stays shut. The only 'inside' to check is the lid, and it reads as a real steel end: a rolled rim, a recessed panel and a raised centre disc with radial brushing.",
+   "3": "No hole, tear, missing face or see-through wall on any frame. The paper label wraps the whole body, with a white info panel on the back showing at 0.39 s and 3.50-6.61 s. The text cut at the frame edge ('TOMATO SAUC', 'OMATO') is only the label wrapping round. Nothing clips through anything. The can sits on the table with a contact shadow.",
+   "4": "Yes. The can is lit and sharp in every frame, and the lid is clear from 4.28 s on as the camera rises.",
+   "5": "No motion pairs apply. The can has no moving parts, so nothing is wrong for the real type.",
+   "6": "No hole, floating part, flat stand-in or pass-through. The can type matches the facts: steel can with a paper label, 1920-1965, about 68x76 mm. It sits in the look_pack's house world, with a warm sun, a green wall and a wood table.",
+   "7": "I did not receive side_by_side.jpg, so I cannot judge it. In the door frames the can looks well made. It has a rolled rim, a bevelled foot ring, metal that reads as steel, and a clean litho label with tomatoes, a ribbon and a green border. The one weak spot is the lid relief (see the note)."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.06-6.61 s",
+    "what": "The raised ring on the lid looks wavy and crinkled, like a noisy normal map. A viewer could read it as a dented lid. Small star-shaped glints sit on the rim at 3.50-5.83 s.",
+    "fix": "Optional: smooth the lid bead normals so the ring reads as a clean concentric stamping. Soften the rim specular glints."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The brand 'Bell Orchard' and the label art are invented. The facts mark them [A].",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

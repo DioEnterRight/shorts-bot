@@ -1,0 +1,61 @@
+{
+ "id": "stone_crypt",
+ "module_sha": "913ad723c70f3cd4",
+ "hands_sha": "a9f3b4fff0129fff",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "913ad723c70f3cd4+a9f3b4fff0129fff",
+  "sight": "2727",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a 19th-century Ohio stone receiving vault: a gabled ashlar box with pilaster buttresses, a slate roof, a gothic-arched doorway with a rosette tympanum, a dated stone (1878) and a small cross finial. The iron-banded door, the 3 entry steps and the coffins on shelves behind it all fit. The inside has timber shelves on brackets, a coffin on a trestle, a wall cross plaque and a hanging lantern. I found no feature of another type, era or region. There is no steam, electric or other power fitting, and nothing looks European or Indian.",
+   "2": "Nothing floats and I saw no hole or tear. In the r4 stills (t0.00 to t2.00) the walls, pilasters, roof, door and steps are all closed. The only see-through parts are real openings: the open door at t1.00 shows the interior, with clean jamb edges and the background behind it. The glass lantern at t2.00 is open by design. The t3.00 view is a deliberate x-ray cutaway with a glass roof and walls, so it is not a fault. Two small things I'd call notes. At t2.00, near x=520, y=680, the right-hand wall base has a small dark notch. The coffin trestle legs are thin but sit on the floor.",
+   "3": "The size is right. The module is 4.88 x 5.55 x 6.70 m, against the sourced 16 x 20 ft (4.88 x 6.1 m) footprint. The door is about 2 m tall. The puppet at the door ring (g00, g01) stands at a believable scale beside it.",
+   "4": "Yes. The stone has bevelled block edges that catch the light, and the pilasters, gothic arch, slate roof, wood grain and iron straps are all readable shapes. It is not a stack of raw primitives. It is slightly more photoreal and noisier than the look_pack's smoother, stylised surfaces, but it sits in the same world with the same sky, trees, warm light and soft shadows.",
+   "5": "Ours looks as well made as the PACK frames. The arch moulding, tympanum rosette, door hardware and interior shelves match their detail level. The only softer areas are the roof slate and the wall texture, which are a little noisy and low-contrast next to the PACK's clean blocks. The cutaway interior at t3.00 is small and dim. This is polish only."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "A small dark notch at the base of the right-hand wall, near the corner.",
+    "fix": "Optional: close the wall base or the footing so no gap shows."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00, t1.00",
+    "what": "The 1878 date stone, the rosette and the cross finial are marked [A] (assumed, not in the sources).",
+    "fix": "None needed. They are plausible for an Ohio receiving vault."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The roof slate and wall texture are slightly noisier and more photoreal than the stylised PACK frames.",
+    "fix": "Optional: soften the texture contrast to match the PACK frames."
+   },
+   {
+    "severity": "note",
+    "time": "2.10 s, 5.00 s",
+    "what": "In both grips the mitt rests on the iron ring, and the ring's lower arc is drawn over the mitt. It reads as a hook-and-pull grip with no clipping and no air gap, and the grip stays put between the two frames.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

@@ -1,7 +1,7 @@
 {
  "id": "earth_mound",
  "stage": "mid",
- "module_sha": "dc2633e88c101bc6",
+ "module_sha": "3d073f0c860da24c",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,

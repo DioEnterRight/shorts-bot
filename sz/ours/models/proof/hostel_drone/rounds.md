@@ -18,3 +18,5 @@ Pictures of r3 seen at full size: no fault that stops it; metal reads as metal.
 
 ## r4
 - defects: (changed for it) the walk flicked the bell while the hood stood open and hid it: now the bell comes first, then the hood.
+
+Pictures of r4 seen: whole, nothing hides or cuts. The bell flick itself is not in these views: to be looked at in the rough film (about .9 s).

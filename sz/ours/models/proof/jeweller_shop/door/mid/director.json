@@ -1,72 +1,47 @@
 {
  "id": "jeweller_shop",
  "stage": "mid",
- "module_sha": "953525e227e93768",
+ "module_sha": "e94010e480a6c20e",
  "film_sha": "63e0e90d51fe54ce",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Glare blob on the glass counter top",
-   "where": "counter tray view, 23.5-28 s",
-   "fix": "Re-aim the camera or lamp off the reflection angle, or reduce the glass specular, and re-render."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
-   "where": "23.5-28 s (counter tray sheet)",
-   "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "953525e227e93768+63e0e90d51fe54ce+mid",
-  "sight": "9441",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "e94010e480a6c20e+63e0e90d51fe54ce+mid",
+  "sight": "4208",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, every part pivots or draws out. Front door: hinged on the right jamb, swings outward, hinge pins visible (4.08 s). Showcase doors: hinged at the edge, knob arcs with them (18.5 to 21.6 s). Safe door: swings open from 15.0 to 15.5 s. Drawers and counter trays: slide straight out (19 to 22 s, 23.5 to 28 s). None slides, shrinks or vanishes.",
-   "2": "Yes, there is a real inside. The safe holds three shelves with stacked red jewel boxes, gold bars, a green cash bundle and two red ledgers (15.75 s). The showcase holds necklace busts on glass shelves in front of a maroon back, with a wooden floor and a drawer of gold bangles below (20.42 s). The shop interior has a stepped velvet display, safe, wall clock, rate board, portrait, stools, balance and fan.",
-   "3": "No tear, hole or clipping on any part. Open-door glass, shelf glass and the counter top are real transparent parts with clean edges, as on the real type. The only fault is the glare bloom on the counter glass (SZ43, see findings).",
-   "4": "Mostly yes. The opening and the inside are lit and in focus: safe 15.75 s, showcase 20.42 s, front door 4.08 s. The counter strip is let down by the big white glare blob on the glass top from 23.5 s to 28 s, which sits on the tray and rings.",
-   "5": "All nine pairs are right for the real type. The front door is a hinged swing, the showcase door a hinged swing, the safe door a hinged swing, and the drawers and counter trays draw straight out. The safe wheel and stool seat turn about their axes, the fan blades turn, and the balance beam tips (small but visible). No hinged part slides and no part moves where it could not.",
-   "6": "No hole, see-through solid, flat stand-in or floating part. The transparent areas are glass (door pane, showcase, counter, shelves), which is a real open design. Nothing passes through anything while moving. The black rectangle seen through the showcase glass at 20.0 to 21.5 s is the open drawer's interior, not a hole.",
-   "7": "side_by_side.jpg was not in the files given, so I cannot compare. On its own the model is well made, with bevelled frames, wood grain, terrazzo floor and filled interiors."
+   "1": "Yes. The front door (about 3-6 s) swings about its side hinge as a rigid frame with a glass pane. It does not slide, shrink or vanish. The safe door (14.5-15.5 s) swings about its left hinge. Showcase doors (18-23 s) swing about their side hinges with the knob on the free edge. Drawers (about 17-22 s) and counter trays (23-28 s) draw straight out. The strips show no slide, shrink or pop.",
+   "2": "Yes, every opened part has a real inside. Safe: three shelves holding stacked red jewel boxes with gold clasps, a pyramid of gold bars, a green banknote bundle with a band, and two red ledgers. Showcase: glass shelves with bust stands wearing gold and ruby necklaces, a maroon back panel, and a wooden floor. Drawers: a red-lined tray with gold bangle rings. Counter trays: red velvet trays with ring and chain layouts. Shop interior: terrazzo floor, stools, a rate board, a clock, a framed portrait, and a fan.",
+   "3": "No fault found. The glass showcase and counter tops are see-through on purpose, with clean edges and the background visible, which is right for a jewellery case. The dark slot above the pulled drawer (about 20-21.5 s) is the drawer cavity. It sits behind the glass and has clean edges, so it is a real open part. The safe interior is closed on all sides, with a back wall and side walls. No part passes through another during any swing.",
+   "4": "Yes. The door opening, safe interior, showcase interior and trays are all lit and in focus, and nothing hides them. The safe interior at 15.75 s is clear. The showcase at 18-19 s is lit well. Some of the 20-22 s frames are shot at a steep angle through the glass and are busy but readable.",
+   "5": "All nine pairs look right for the real type. The front door and the safe door are hinged and swing. The showcase door is hinged and swings. The drawers and counter trays slide out, which is correct. The safe wheel turns. The stool seat turns about its own axis, so 30 degrees looks the same, which is correct for a round seat. The balance beam tips slightly. The ceiling fan blades are rotated. Nothing hinged slides and nothing fixed moves.",
+   "6": "No hole, missing face, floating part, flat picture standing in for a part, or part passing through another. The sign, chalkboard, clock and portrait are painted flats on the wall as on a real shop, with real frames around them, so they are fine. The glass is transparent by design.",
+   "7": "side_by_side.jpg was not among the files I was given, so I could not compare it and name nothing as worse. On the stills alone, the materials are good: wood grain, terrazzo, velvet, brushed steel. The bevels and the interiors are also good."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "23.5-28 s (counter tray sheet)",
-    "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
-    "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
+    "severity": "note",
+    "time": "20.0-22.5 s",
+    "what": "The glass showcase door shows a fine mesh or moiré pattern at a steep angle. A small dark cylinder (latch or lock) is visible near the door's lower inner edge at about 21.0 s and 22.5 s. It reads as a small hardware part and is not a floating part.",
+    "fix": "Optional: soften the glass texture and check that the latch is attached to the frame."
    },
    {
     "severity": "note",
-    "time": "whole",
-    "what": "The 3D PBR look is more realistic than the flat 2D cartoon look_pack frames. This is a model proof; the film's own look pass will handle the match.",
-    "fix": "none"
+    "time": "all",
+    "what": "The shop is rendered as a realistic 3D room, while the look-pack frames are painted cartoon with thick outlines. The saturation and lighting are close to the look pack's warm glow. Whether the realistic detail fits is a taste call.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "4.08 s",
-    "what": "Era and region read right for a small 1980s Bombay jeweller: ceiling fan, terrazzo floor, rate board, wall clock, steel safe, a sign reading ESTD. 1938. The shop name is invented, as the facts state.",
-    "fix": "none"
+    "time": "4-5 s",
+    "what": "The door glass is fully clear, so the interior reads cleanly. The Hindi-era Bombay shop (1980s, Hiravati Jewellers, ceiling fan, safe, terrazzo) fits the models list.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "what": "Glare blob on the glass counter top",
-    "where": "counter tray view, 23.5-28 s",
-    "fix": "Re-aim the camera or lamp off the reflection angle, or reduce the glass specular, and re-render."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
-    "where": "23.5-28 s (counter tray sheet)",
-    "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

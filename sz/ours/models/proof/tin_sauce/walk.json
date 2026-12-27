@@ -1,6 +1,6 @@
 {
  "id": "tin_sauce",
- "module_sha": "0f055955cd427a7f",
+ "module_sha": "d9000abfde58c994",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 7,
@@ -17,13 +17,13 @@
    "what": "-",
    "rule": "blank",
    "ok": true,
-   "detail": "no picture filled by one part (over 80 %) for half a second"
+   "detail": "one thing on its own: open air round it"
   },
   {
    "what": "-",
    "rule": "backs",
    "ok": true,
-   "detail": "0 of 4860 rays meet the back of a face"
+   "detail": "1 of 4860 rays meet the back of a face (tin \u00d71)"
   }
  ]
 }
