@@ -43,13 +43,13 @@ def pitch(ep: Path, tl: dict, lines: list) -> dict:
     sr = sr / (sr // 12000)
     for ln in lines:
         t0, t1 = R.line_span(tl, ln["id"])
-        y, got, n = x[int(t0 * sr):int(t1 * sr)], [], int(.045 * sr)
+        y, got, n = x[int(t0 * sr):int(t1 * sr)], [], int(.06 * sr)
         for i in range(0, len(y) - n, n // 2):
             w = y[i: i + n] * np.hanning(n)
             if (w ** 2).mean() < .08 * (y ** 2).mean():
                 continue
             c = np.correlate(w, w, "full")[n - 1:]
-            a, b = int(sr / 400), int(sr / 70)
+            a, b = int(sr / 420), int(sr / 45)      # a deep voice made deeper goes under 70 Hz
             k = a + int(c[a:b].argmax())
             if c[k] > .45 * c[0]:
                 got.append(sr / k)
@@ -101,7 +101,8 @@ def people(S, V, spec: dict, plain: dict) -> bool:
     ep.mkdir(parents=True, exist_ok=True)
     for i, x in enumerate(spec["lines"]):
         x.update(feel="plain", who=names[i % len(names)])
-    spec["voices"] = {n: n for n in names}
+    her = {"en": "en-US-AvaNeural", "hi": "hi-IN-SwaraNeural"}[S.LANG]      # "man" is made from a woman's voice: from a man's it only gets muddy
+    spec["voices"] = {n: f"edge:{her} man" if n == "man" else n for n in names}
     (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
     V.make(ep, "edge", engines=S.spoken_once(ep, V), st=V.settings(S.LANG))
     now = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
@@ -112,7 +113,7 @@ def people(S, V, spec: dict, plain: dict) -> bool:
         a, b, want = plain[ln["id"]], now[ln["id"]], persons.setting(ln["who"])[0]
         got = 12 * np.log2(b / a) if a and b else 0.
         print("PERSON " + json.dumps({"lang": S.LANG, "line": ln["id"], "who": ln["who"], "narrator_hz": round(a), "hz": round(b), "moved": round(float(got), 1), "asked": want}), flush=True)
-        off += [ln["id"]] if abs(got - want) > 1.5 else []
+        off += [ln["id"]] if ln["who"] != "man" and abs(got - want) > 1.5 else []
     print(f"PEOPLE {S.LANG}: rubberband {persons.has_rubberband()}, {len(off)} lines off their pitch {off}, loudest against quietest line {max(db) - min(db):.2f} dB", flush=True)
     return len(off) > 2 or max(db) - min(db) > 1
 

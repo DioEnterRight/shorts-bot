@@ -54,6 +54,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      max-parallel: 2      # the machines are shared with the other work of this account
       matrix:
         n: [0, 1, 2, skills]
     steps:
