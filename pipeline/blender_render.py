@@ -123,15 +123,16 @@ def _fps(info):
     return v, float(a) / float(b)
 
 
-def compare(picture, preview, every=2.0):
+def compare(picture, preview, every=2.0, later=0.0):
     """SSIM of the final picture (scaled down to the preview's size) vs the preview at 0, every, 2*every ... s, picked by
-    frame index in both (exact frames: the side-by-side shows the very frames that were scored) -> [(t, ssim)]"""
+    frame index in both (exact frames: the side-by-side shows the very frames that were scored) -> [(t, ssim)].
+    later = the same moments so many seconds later"""
     (v, fp), (_, fq) = _fps(ffprobe(preview)), _fps(ffprobe(picture))
     stats = Path(picture).with_name(Path(picture).stem + "_ssim.txt")
 
-    def pick(fps):  # every round(every * fps)-th frame, from frame 0
+    def pick(fps):  # every round(every * fps)-th frame, from frame 0 (or `later`)
         # setpts: the ssim filter pairs by time, and a joined video's timestamps can be a tick early (part length 76 / 30 s)
-        return f"select='not(mod(n\\,{max(1, round(every * fps))}))',setpts=N/TB"
+        return f"select='eq(mod(n\\,{max(1, round(every * fps))})\\,{round(later * fps)})',setpts=N/TB"
 
     flt = f"[0:v]{pick(fq)},scale={v['width']}:{v['height']}:flags=area[a];[1:v]{pick(fp)}[b];[a][b]ssim=stats_file={stats.name}"
     run(
@@ -143,6 +144,14 @@ def compare(picture, preview, every=2.0):
     rows = [line.split() for line in stats.read_text().splitlines() if line.startswith("n:")]
     stats.unlink()
     return [((int(r[0][2:]) - 1) * every, float(next(x for x in r if x.startswith("All:"))[4:])) for r in rows]
+
+
+def is_black(video, t):
+    """is the frame at second t all black?"""
+    flt = "signalstats,metadata=mode=print:key=lavfi.signalstats.YAVG:file=-"
+    cmd = ["ffmpeg", "-v", "error", "-ss", f"{max(0, t - 0.01):.2f}", "-i", Path(video).resolve(), "-frames:v", "1", "-vf", flt, "-f", "null", "-"]
+    ys = [float(x.rsplit("=", 1)[1]) for x in (run(cmd, capture=True, timeout=300).stdout or "").splitlines() if "YAVG=" in x]
+    return bool(ys) and ys[0] < BLACK_Y
 
 
 def side_by_side(picture, preview, times, out):
@@ -189,6 +198,13 @@ def check(picture, preview, floor=GUARD_SSIM):
     place every Blender video can be seen without the artifact store). Never raises: a check that cannot run fails."""
     try:
         pairs = compare(picture, preview)
+        # the preview's own first frame can be black (26 and 28 Dec 2026: two good Blender finals, ~10 runner-hours each, were
+        # thrown away for it): such a moment is scored a tenth of a second later. A black final is never excused
+        dark = {i for i, (t, s) in enumerate(pairs) if s < floor and is_black(preview, t) and not is_black(picture, t)}
+        if dark:
+            after = compare(picture, preview, later=0.1)
+            log(f"blender check: the preview is black at {', '.join(f'{pairs[i][0]:.0f}s' for i in sorted(dark))}; compared 0.1 s later")
+            pairs = [(t, after[i][1] if i < len(after) else s) if i in dark else (t, s) for i, (t, s) in enumerate(pairs)]
     except Exception as e:  # noqa: BLE001 - the Blender farm is done: any error here must end in a Remotion video, not none
         log(f"blender check: could not compare ({type(e).__name__}: {str(e)[:200]})", "WARN")
         return False

@@ -97,6 +97,24 @@ def test_check_passes_the_same_video_and_fails_a_broken_one(tmp_path, capsys):
     assert not blender_render.check(good, junk) and not blender_render.check(junk, preview)  # never raises: Remotion renders
 
 
+def test_a_black_first_picture_of_the_preview_costs_no_good_final(tmp_path):
+    """26 and 28 Dec 2026: the preview's first frame was black, the Blender final was right and was thrown away"""
+
+    def first_black(path):
+        out = path.with_name(path.stem + "_dark.mp4")
+        flt = "drawbox=color=black:t=fill:enable='eq(n,0)'"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf", flt, "-pix_fmt", "yuv420p", str(out)], check=True)
+        return out
+
+    preview = _clip(tmp_path / "preview.mp4", "testsrc2", "540x960")
+    good = _clip(tmp_path / "good.mp4", "testsrc2", "1080x1920")
+    other = _clip(tmp_path / "other.mp4", "smptebars", "1080x1920")
+    dark = first_black(preview)
+    assert blender_render.compare(good, dark)[0][1] < blender_render.GUARD_SSIM and blender_render.check(good, dark)
+    assert not blender_render.check(other, dark)  # another picture a tenth of a second later: no excuse
+    assert not blender_render.check(first_black(good), preview)  # a black final still fails
+
+
 def test_a_video_too_long_for_the_chunk_time_limit_goes_to_remotion(monkeypatch):
     monkeypatch.delenv("STUDIO_RENDERER", raising=False)
     calls = _calls(monkeypatch, 6, frames=71 * 30)
