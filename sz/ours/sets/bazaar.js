@@ -644,6 +644,6 @@ export async function build(ctx, { origin = [0, 0, 0] } = {}) {
   return { group, origin, set, anchors, flight: FLIGHT.map(W), clear: CLEAR, stats, lamps: PL };
 }
 // The bench of this set for other Indian sets (sets/hostel.js): the collector, the materials with their lamps and the small makers. open(I) puts the makers into "everything is close", close() gives the state back.
-export const LEND = { Zone, goods, uniforms: p => uniforms(p), materials, kit: () => kit(), mount, lampLight, cast: l => CAST(l), font: () => FAM, washline, sheet, garment, pot, bench, bicycle, railing, windowUnit, shutterLeaf, tank, dish, antenna, tube, pendant, stool, crate, cyl, wheel, EW, EL, E3, WARM, COOL, WASH,
+export const LEND = { TILE, Zone, goods, uniforms: p => uniforms(p), materials, kit: () => kit(), mount, lampLight, cast: l => CAST(l), font: () => FAM, washline, sheet, garment, pot, bench, bicycle, railing, windowUnit, shutterLeaf, tank, dish, antenna, tube, pendant, stool, crate, cyl, wheel, EW, EL, E3, WARM, COOL, WASH,
   open(I) { const keep = [POTS, FAR, LOW, SPAN, FEET]; POTS = I; FAR = LOW = false; SPAN = FEET = null; return () => { [POTS, FAR, LOW, SPAN, FEET] = keep; }; } };
 export async function demo(ctx) { return (await import('./bazaar_demo.js')).demo(ctx); }
