@@ -11701,7 +11701,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/h4_watch_cushion.glb",
    "budget": "Hand thing seen close: up to 150,000 triangles.",
    "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
@@ -11746,7 +11746,193 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 131056,
+   "size_m": [
+    0.2979,
+    0.1095,
+    0.2969
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.0848,
+      "z": -0.09512000000000001
+     },
+     "from": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.077,
+      "y": 0.092,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.061200000000000004,
+      "y": 0.11063,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "cushion edge",
+     "part": "cushion",
+     "kind": "pull",
+     "at": {
+      "x": 0.1045,
+      "y": 0.02,
+      "z": 0
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.06
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seconds hand",
+     "part": "seconds hand",
+     "kind": "turn",
+     "motion": "sweeps once a minute",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "watch",
+     "part": "watch",
+     "kind": "push",
+     "motion": "raised out of its hollow, to be taken up",
+     "limits": {
+      "m": [
+       0,
+       0.012
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "watch_home",
@@ -11786,9 +11972,9 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/watch_home/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/watch_home.glb",
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches. In the hand pictures: the cast's hands are flat mittens without a separate thumb or fingers, and this watch is smaller than a palm, so it lies on the open mitten, shown to the lens.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11831,7 +12017,162 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 88580,
+   "size_m": [
+    0.0505,
+    0.0239,
+    0.0728
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.02112,
+      "z": -0.041612
+     }
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.037250000000000005,
+      "y": 0.028,
+      "z": 0
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.026220000000000004,
+      "y": 0.034405500000000006,
+      "z": 0
+     }
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "knob",
+     "at": {
+      "x": -0.01039896,
+      "y": 0.0072,
+      "z": -0.0011998800000000002
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.024
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "stone_cross",
@@ -12717,12 +13058,23 @@
    "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_crypt/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_crypt.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
-   "poly": null,
-   "grips": [],
+   "poly": 140721,
+   "grips": [
+    {
+     "name": "door ring",
+     "part": "vault door",
+     "kind": "pull",
+     "at": {
+      "x": 0.4,
+      "y": 1.45,
+      "z": 3.07
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12759,7 +13111,30 @@
     "works": [
      "coffin"
     ]
-   }
+   },
+   "size_m": [
+    4.94,
+    5.545,
+    6.7715
+   ],
+   "sections": [
+    "chamber"
+   ],
+   "opens": [
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "swung out on its two pins",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A"
+    }
+   ]
   },
   {
    "id": "kattumaram",
@@ -13401,8 +13776,72 @@
      "lamp"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/sentry_box.glb",
+   "triangles": null,
+   "poly": 126140,
+   "size_m": [
+    1.3133,
+    2.48,
+    1.333
+   ],
+   "grips": [],
+   "sections": [
+    "guard room"
+   ],
+   "opens": [
+    {
+     "name": "latch spindle",
+     "part": "latch spindle",
+     "kind": "turn",
+     "motion": "turn both handles down on the through spindle",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "entry door",
+     "part": "entry door",
+     "kind": "hinge",
+     "motion": "swing outward on two strap hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side casement",
+     "part": "side casement",
+     "kind": "hinge",
+     "motion": "swing the sash out from the front stile",
+     "limits": {
+      "deg": [
+       0,
+       82
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "firebox door",
+     "part": "firebox door",
+     "kind": "hinge",
+     "motion": "swing the glazed iron leaf towards the room",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fruit_basket",

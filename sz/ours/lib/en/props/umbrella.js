@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import * as MESH from './umbrella_mesh.js';
 import { kit, own, painted, thing, clamp, RAD } from '../lib/thing.js';
 
-const Y0 = .022, NOTCH = Y0 + .835, L = .60, R0 = .0135, PIN = .0118, A = .235, B = .27, N = 60, NA = 48, NT = 16, TOP = .012, END = .588, DF = Math.PI / 4;
+const Y0 = .022, NOTCH = Y0 + .835, L = .60, R0 = .0135, PIN = .0118, A = .235, B = .27, N = 60, NA = 48, NT = 16, TOP = .012, END = .599, DF = Math.PI / 4;
 const PSI = a => (81 - 41 * a / L) * RAD, ss = v => { v = clamp(v); return v * v * (3 - 2 * v); }, mix = (a, b, t) => a + (b - a) * t;
 // a rib at opening u: points every centimetre in its own half plane, r from the shaft, h below the notch, and the slope there (from the hanging shaft)
 function curve(u) { const P = [{ r: R0, h: 0, p: mix(.35 * RAD, PSI(0), u) }]; for (let i = 1; i <= N; i++) { const a = (i - .5) * L / N, p = mix(.35 * RAD, PSI(a), u), q = P[i - 1]; P.push({ r: q.r + Math.sin(p) * L / N, h: q.h + Math.cos(p) * L / N, p: mix(.35 * RAD, PSI(i * L / N), u) }); } return P; }
@@ -84,7 +84,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const P3 = (e, r, y) => new THREE.Vector3(e.x * r, y, e.z * r);
     for (let k = 0; k < 8; k++) { const e = dir(k), side = new THREE.Vector3(-e.z, 0, e.x), pts = []; for (let i = 0; i <= 40; i++) { const q = at(C, L * i / 40); pts.push(P3(e, q.r, NOTCH - q.h)); } R[k].lay(pts, side);
       const j = at(C, A); T[k].lay([P3(e, PIN, NOTCH - d), P3(e, j.r - .0026 * Math.cos(j.p), NOTCH - j.h - .0026 * Math.sin(j.p))], side);
-      const q = at(C, L), t = P3(e, Math.sin(q.p), -Math.cos(q.p)), from = pts[40]; tips[k].lay([...Array(6).keys()].map(i => from.clone().addScaledVector(t, -.006 + .024 * i / 5)), side); }
+      const q = at(C, L), t = P3(e, Math.sin(q.p), -Math.cos(q.p)), from = pts[40]; tips[k].lay([...Array(6).keys()].map(i => from.clone().addScaledVector(t, -.012 + .013 * i / 5)), side); }
     // the cloth: across one gore from rib k to the next. Shut it is wound round the bundle, half open it hangs out in folds, open it is stretched with a little sag
     const top = [];
     for (let k = 0; k < 8; k++) { const f = DF / 2 + k * DF, mid = new THREE.Vector3(Math.cos(f + DF / 2), 0, Math.sin(f + DF / 2)), e0 = dir(k), e1 = dir(k + 1);
