@@ -76,3 +76,9 @@ First rough film (module cad603afce1e1a83; opencheck, walkcheck and stagecheck p
 - seen repaired: wainscot closed to the casing; rack post clear of the sill; door boards each with their own grain; level grain on counter and shelves; the pan is brown.
 - changed: casings of doors, windows and ticket window lie on the wall.
 - measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r5/spec.json`).
+
+## r6
+- defects: none that needs a new build. Left as they are: the upward faces of the stove keep a muted blue tint, and the freight room's floor a violet one (the evening sky's light from above reaches into rooms in this engine); a few yellow
+  points of single pixels at the edge of the waiting-room door; the first letter of the railroad's name behind an eave bracket from the oblique view.
+- seen repaired: the yellow line beside the door is closed; all casings lie on the wall.
+- measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r6/spec.json`); module ebfed64eae5cb1dc, on which the door test is drawn.

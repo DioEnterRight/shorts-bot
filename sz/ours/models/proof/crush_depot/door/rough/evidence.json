@@ -1,7 +1,7 @@
 {
  "id": "crush_depot",
  "stage": "rough",
- "module_sha": "cad603afce1e1a83",
+ "module_sha": "ebfed64eae5cb1dc",
  "film_sha": "d098f8bfa706f100",
  "opencheck": true,
  "walkcheck": true,
