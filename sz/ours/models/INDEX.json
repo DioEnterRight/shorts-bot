@@ -243,32 +243,6 @@
    "note": "tags carried over from MODEL_FACTS.json (1f); poly, size and GLB not measured (pack demos return no model for model_probe)"
   },
   {
-   "id": "mail_van",
-   "what": "fictional 1960s maroon railway mail van with sliding doors and sacks (ours): 12.4 m, coach.js-style bogies, 'MAIL' lettering",
-   "module": "sz/ours/lib/en/props/mail_van.js",
-   "episode_path": "props/mail_van.js",
-   "demo": "m=props/mail_van",
-   "tags": {
-    "kind": "mail van",
-    "power": "none",
-    "era": [
-     1960,
-     1969
-    ],
-    "region": "generic",
-    "scale": 1.0
-   },
-   "copy_for": "sz/ours/lib/en/props/mail_van.js",
-   "grips": [],
-   "poly": null,
-   "size_m": null,
-   "source": "ours (Cons & Coins), module header",
-   "licence": "own work on the Segment Zero engine",
-   "proof": "sz/ours/lib/en/props/mail_van.js",
-   "glb": null,
-   "note": "tags from its header (a 1960s van); MODEL_FACTS.json said US 1880-1915 (kept for the train-robbery one-off). It is not a faithful BR travelling post office (a BR Mk1 POS is 19.6 m): region 'generic' matches only a need whose region is 'generic'"
-  },
-  {
    "id": "cars",
    "what": "modern town passenger cars (hatchbacks, compact, estate)",
    "module": "sz/pack/plugin/skills/sz-visual/engine/props/cars.js",
@@ -10577,7 +10551,7 @@
    "glb": null,
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole.",
+   "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole. Looks strange but is right: it is money, a stone taller than a man with a hole for the carrying pole; the rim is broken and uneven.",
    "poly": 93160,
    "grips": [],
    "film": {
@@ -10779,12 +10753,23 @@
    "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/thumb_ruler/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/thumb_ruler.glb",
    "triangles": 17676,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "12-inch boxwood rule of 1832-50: 30.48 x 4.2 x 0.3 cm (Winterthur 16535); ours 30.5 x 4.2 x 0.32, the brass slide with its thumb rest is ours [A].",
-   "poly": 17676,
-   "grips": [],
+   "poly": 18634,
+   "grips": [
+    {
+     "name": "end of the rule",
+     "part": "thumb ruler",
+     "kind": "edge",
+     "at": {
+      "x": 0.128,
+      "y": 0.004,
+      "z": 0
+     }
+    }
+   ],
    "film": {
     "set": "small_counter",
     "at": [
@@ -10805,7 +10790,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3068,
+    0.0127,
+    0.0547
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "thumb slide",
+     "part": "thumb slide",
+     "kind": "push",
+     "motion": "pushed along the rule with the thumb",
+     "limits": {
+      "m": [
+       0,
+       0.18
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "house_on_silver",
@@ -10955,7 +10961,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works. Looks strange but is right: while the wheel turns, its holes show halves of the digits printed on the fixed ring below.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -11032,7 +11038,7 @@
    "proof": "sz/ours/models/proof/schoolhouse_clock/",
    "glb": null,
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
-   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn.",
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII.",
    "film": {
     "set": "clock_wall",
     "at": [
@@ -11270,7 +11276,7 @@
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
    "glb": null,
    "budget": "Hand thing seen close: up to 150,000 triangles.",
-   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off.",
+   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11355,7 +11361,7 @@
    "proof": "sz/ours/models/proof/watch_home/",
    "glb": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11505,7 +11511,7 @@
    "glb": null,
    "triangles": 144564,
    "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
-   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn.",
+   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India). From the driver's seat the bonnet still stands open: its dark, sunlit underside fills the windscreen, seen through clear glass.",
    "poly": 144564,
    "grips": [],
    "film": {
@@ -11836,7 +11842,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Household things: up to 150,000 triangles.",
-   "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water.",
+   "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water. Looks strange but is right: round-bottomed pots stand on straw rings and on each other's mouths.",
    "poly": null,
    "grips": [],
    "film": {
@@ -12046,7 +12052,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
-   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch.",
+   "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch. Looks strange but is right: the boat is bent like a banana and touches the ground only in its middle, both ends in the air; its logs are only lashed, with gaps between them.",
    "poly": null,
    "grips": [],
    "film": {
@@ -12163,9 +12169,9 @@
     "sz/ours/lib/stage.js (demo only)"
    ],
    "target_m": [
-    0.65,
+    0.7,
     0.22,
-    0.657
+    0.7
    ],
    "source": "built by sz/ours/blender/hostel_drone.py for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
@@ -12173,7 +12179,7 @@
    "glb": null,
    "triangles": null,
    "budget": "Seen very near: up to about 100,000 triangles and 4 MB.",
-   "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades (blades at rest: .65), motors .43 m apart along a side. [A] all of it: a thing of its own, no real make.",
+   "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
    "grips": [],
    "film": {
     "set": "small_counter",
@@ -12208,6 +12214,368 @@
      "windings 1"
     ]
    }
+  },
+  {
+   "id": "border_barrier",
+   "what": "A full-size striped manual road barrier with a sliding lock, a counterweighted boom and a forked catch post.",
+   "module": "sz/ours/lib/en/props/border_barrier.js",
+   "episode_path": "props/border_barrier.js",
+   "demo": "m=props/border_barrier",
+   "tags": {
+    "kind": "manual road barrier",
+    "power": "none",
+    "era": [
+     1990,
+     2026
+    ],
+    "region": "UK",
+    "scale": 1
+   },
+   "type": "4 m bolt-down manual rising arm barrier, twin-cheek counterbalance, based on the AUTOPA 138 106 340",
+   "target_m": [
+    4.837,
+    1.2,
+    0.32
+   ],
+   "source": "built by sz/ours/blender/border_barrier.py for Cons & Coins, 26 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/border_barrier/",
+   "facts": "[Dimension sheet](https://autopa.co.uk/wp-content/uploads/2025/08/autopa-manual-arm-barrier.pdf) gives a 4 m aluminium arm, steel pedestal, 1200 mm overall height, 990 mm datum and 1034 mm catch. [Installation drawing and operation, pp. 2–5](https://aldeagroupuk.com/wp-content/uploads/2021/03/AUTOPA-Manual-Arm-Barrier-Installation-Instructions.pdf) give A/B 3852/4082 mm, 320/140 mm feet, 260/106 mm pitches and two M8 boom fixings. Lower the balance by its handle to raise the boom to vertical. [A] Interpret the drawing as 669 mm tail + 168 mm shoulder + 4000 mm tube, with B between centres. The 5 m minimum operating space includes clearance. [A] Period, section sizes, joint construction, stripes and a captive 32 mm throw indexing bolt in place of the optional loose padlock. [Locking pin precedent, p. 6](https://www.barriersdirect.co.uk/amfile/file/download/file/1395/product/6124/).",
+   "needs": [
+    "sz/ours/lib/en/props/border_barrier_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "balance cheeks",
+     "pedestal",
+     "boom extrusion",
+     "catch post"
+    ],
+    "works": [
+     "trunnion",
+     "bearing liners",
+     "ballast",
+     "index bolt",
+     "lock guide",
+     "boom fixing",
+     "landing rubber"
+    ]
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "flag",
+   "what": "Flagpole of 6 m with its flag of 1.50 x 1.00 m: the cloth hangs or flies with the wind (a setting), is hoisted and struck on its halyard; Czech, two tricolours, India or any picture (ours, real size)",
+   "module": "sz/ours/lib/en/props/flag.js",
+   "episode_path": "props/flag.js",
+   "demo": "m=props/flag",
+   "tags": {
+    "kind": "flag",
+    "power": "wind",
+    "era": [
+     1920,
+     2026
+    ],
+    "region": "any",
+    "scale": 1.0
+   },
+   "type": "conical 6 m ground flagpole with an outside halyard",
+   "copy_for": "sz/ours/lib/en/props/flag.js",
+   "needs": [
+    "sz/ours/lib/en/props/flag_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/flag_czech",
+    "blend/flag_tricolour_v"
+   ],
+   "target_m": [
+    1.7,
+    6.14,
+    0.46
+   ],
+   "source": "built by sz/ours/blender/flag.py for Cons & Coins, 2026-12-27; the cloth is computed in the module",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/flag/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Street thing: up to about 100,000 triangles and 4 MB.",
+   "facts": "A 6 m pole usually measures 60 to 120 mm; a flag's length is a quarter to a third of the pole's height, 1.83 x .91 m at most (flag makers' guides: hampshireflag.co.uk, flagpoles.co.uk, inchcalculator.com, read 27 December 2026). Czech flag and French tricolour 2:3. Width as it flies at wind .62: 1.70 m from the block's edge to the fly. [A] foot, truck, cleat, rope. Looks strange but is right: without wind the cloth hangs straight down beside the pole in folds.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "striped_scarf",
+   "what": "A knitted woollen scarf with college stripes and knotted fringe, folded over the brass bar of a small oak hall rail; a setting wears it round a neck (ours, real size).",
+   "module": "sz/ours/lib/en/props/striped_scarf.js",
+   "episode_path": "props/striped_scarf.js",
+   "demo": "m=props/striped_scarf",
+   "tags": {
+    "kind": "scarf",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "garter stitch college scarf, 22 x 180 cm, fringed",
+   "target_m": [
+    0.34,
+    1.02,
+    0.12
+   ],
+   "source": "built by sz/ours/blender/striped_scarf.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/striped_scarf/",
+   "facts": "22 cm wide and 180 cm long in garter stitch (Christine Boggis's college scarf, ravelry.com and exeter.ox.ac.uk, read as a search summary). [A] 10 cm knotted fringe, 6 mm knit, the colours, the oak hall rail with its brass bar, the turned bust of setting 'neck'. Looks strange but is right: folded over the bar its two ends are of unequal length, and it is narrower where it bunches on the bar than at its ends.",
+   "needs": [
+    "sz/ours/lib/en/props/striped_scarf_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "mail_van",
+   "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
+   "module": "sz/ours/lib/en/props/mail_van.js",
+   "episode_path": "props/mail_van.js",
+   "demo": "m=props/mail_van",
+   "tags": {
+    "kind": "mail van",
+    "power": "none",
+    "era": [
+     1948,
+     1977
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
+   "target_m": [
+    16.36,
+    3.9,
+    2.9
+   ],
+   "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/mail_van/",
+   "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
+   "needs": [
+    "sz/ours/lib/en/props/mail_van_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "rail",
+    "at": [
+     270,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "fill": [
+     0.5,
+     0.35
+    ],
+    "beside": {
+     "pack": [
+      [
+       "loco",
+       "0"
+      ],
+      [
+       "cab",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "body side",
+     "body end",
+     "roof",
+     "main door right",
+     "main door left",
+     "crew door"
+    ],
+    "works": [
+     "wheelset 1",
+     "wheelset 2",
+     "leaf spring",
+     "axle box",
+     "brake block",
+     "vacuum cylinder",
+     "sorting frame",
+     "door rail"
+    ]
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "umbrella",
+   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
+   "module": "sz/ours/lib/en/props/umbrella.js",
+   "episode_path": "props/umbrella.js",
+   "demo": "m=props/umbrella",
+   "tags": {
+    "kind": "umbrella",
+    "power": "human",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
+   "target_m": [
+    0.22,
+    0.93,
+    0.22
+   ],
+   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/umbrella/",
+   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
+   "needs": [
+    "sz/ours/lib/en/props/umbrella_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "handle",
+     "kind": "bar",
+     "at": [
+      0,
+      0.162,
+      0
+     ]
+    }
+   ],
+   "film": {
+    "set": "shop_floor",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
   }
  ]
 }
