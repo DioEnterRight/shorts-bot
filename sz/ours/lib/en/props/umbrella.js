@@ -57,22 +57,22 @@ const dye = colour => painted(512, 1024, (c, w, h, R) => { c.fillStyle = colour;
 
 export async function build(ctx, { parent = null, scale = 1, colour = '#161c30', stand = true } = {}) {
   const S = await kit(ctx);
-  const cloth = new THREE.MeshPhysicalMaterial({ map: dye(colour), roughness: .62, sheen: .5, sheenRoughness: .45, sheenColor: new THREE.Color('#7f8fc4'), bumpMap: weave(), bumpScale: .5 });
+  const tone = dye(colour), cloth = new THREE.MeshPhysicalMaterial({ map: tone, emissiveMap: tone, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .09, roughness: .62, sheen: .5, sheenRoughness: .45, sheenColor: new THREE.Color('#7f8fc4'), bumpMap: weave(), bumpScale: .5 });
   const black = new THREE.MeshStandardMaterial({ color: '#1b1c20', roughness: .36, metalness: .75 }), horn = new THREE.MeshPhysicalMaterial({ color: '#2b1c12', roughness: .28, clearcoat: .7 });
   const mats = { elm: own(S.oak, { color: '#8a4f2c', roughness: .42, clearcoat: .6 }), oak: S.oak, brass: S.brass, shaft: black, ferrule: own(S.nickel, { roughness: .38 }), slot: S.slot };
   const R = [], T = [], G = [], tips = []; let seen = -1, crown, band, stud;
   const K = thing('umbrella', { MESH, mats, parent, scale, state: {}, plain: 'a thing held in the hand: no rooms',
     moves: [{ name: 'runner', key: 'runner', m: DIM.SHUT - DIM.OPEN, axis: [0, 1, 0], motion: 'pushed up the shaft until the upper catch holds it', linked: ['ribs', 'stretchers', 'canopy'], seal: ['crown', 'tie band', 'stud', 'upper spring', 'lower spring', ...['rib', 'stretcher', 'gore', 'tip'].flatMap(n => [1, 2, 3, 4, 5, 6, 7, 8].map(k => `${n} ${k}`))] }],
     after: (st, node, home, k) => pose(node, home, k('runner')),
-    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: new THREE.Vector3(0, Y0 + .11, 0), along: [0, 1, 0], palm: [-1, 0, -.3], from: [1, 0, .4] }, { name: 'runner', part: 'runner', kind: 'pull', at: new THREE.Vector3(0, NOTCH - DIM.SHUT - .02, 0), along: [0, 1, 0], palm: [-1, 0, -.3], to: 1 }],
-    fixed: { handle: 'the crook is glued on the end of the shaft' }, anchors: { grip: [0, Y0 + .11, 0], runner: [0, NOTCH - DIM.SHUT, 0], notch: [0, NOTCH, 0], ferrule: [0, NOTCH + .0715, 0], crook: [-.041, Y0 + .014, 0] },
+    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: new THREE.Vector3(0, Y0 + .14, 0), along: [0, 1, 0], palm: [-1, 0, -.3], from: [.3, 1, .5] }],
+    fixed: { handle: 'the crook is glued on the end of the shaft' }, anchors: { grip: [0, Y0 + .14, 0], runner: [0, NOTCH - DIM.SHUT, 0], notch: [0, NOTCH, 0], ferrule: [0, NOTCH + .0715, 0], crook: [-.041, Y0 + .014, 0] },
     walk: { legs: [{ name: 'round the umbrella, then under it', keys: [[0, .55, .80, 1.65, -.02, .47, 0, 36], [3, 1.25, .60, 1.05, 0, .50, 0, 36], [5, 1.05, .30, .72, 0, .52, 0, 40], [9, .80, .22, .62, 0, .55, 0, 46], [12, -.20, 1.45, 1.55, 0, .62, 0, 40], [14.5, -1.45, .95, .75, 0, .60, 0, 40]] }], at: { runner: 5.6 } } });
   // ── what bends and folds ──
   const group = (name) => { const g = new THREE.Group(); g.name = name; K.inner.add(g); K.node[name] = g; return g; };
   const ribs = group('ribs'), struts = group('stretchers'), canopy = group('canopy');
   const dir = k => { const f = DF / 2 + k * DF; return new THREE.Vector3(Math.cos(f), 0, Math.sin(f)); };
   for (let k = 0; k < 8; k++) {
-    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0021 : .0036 - .0006 * v, horn, `tip ${k + 1}`));
+    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0017 : .0029 - .0006 * v, black, `tip ${k + 1}`));
     G.push(sheet(NT, NA, .0006, cloth, `gore ${k + 1}`)); ribs.add(R[k], tips[k]); struts.add(T[k]); canopy.add(G[k]);
   }
   crown = sheet(64, 4, .0012, cloth, 'crown', 4, .08); band = sheet(72, 4, .0012, cloth, 'tie band', 1, .05); stud = new THREE.Mesh(new THREE.SphereGeometry(.0052, 24, 16).scale(1, 1, 1), horn); stud.name = 'stud'; canopy.add(crown, band, stud);
@@ -91,10 +91,10 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
       G[k].lay((i, j) => { const t = i / NT, a = mix(TOP, END, j / NA), q = at(C, a), n = .0029, r = q.r + n * Math.cos(q.p), y = NOTCH - q.h + n * Math.sin(q.p);
         const pa = P3(e0, r, y), pb = P3(e1, r, y), p = pa.clone().lerp(pb, t);
         // wound: out in a flat spiral and back just under itself
-        const full = r + (Math.max(r, .0305) - r) * Math.pow(Math.sin(Math.PI * clamp(a / L)), .55) + .0007 * Math.sin(a * 83 + k * 2.1) * Math.sin(Math.PI * a / L);
+        const belly = Math.pow(Math.sin(Math.PI * clamp(Math.pow(a / L, .85))), .8), full = r + (Math.max(r, .0310) - r) * belly + (.0016 * Math.sin(a * 41 + k * 2.1) + .0009 * Math.sin(a * 97 + k * 4.3)) * belly, twist = 1.7 * a / L + .10 * Math.sin(a * 23 + k);
         const spir = s => r + (full - r) * Math.pow(s, .8); let fa, rho;
-        if (t <= .75) { const s = t / .75; fa = f + s * 1.6 * DF; rho = spir(s); } else { const s = (t - .75) / .25; fa = f + (1.6 - .6 * s) * DF; rho = r + (Math.max(r, spir((1.6 - .6 * s) / 1.6) - .0016) - r) * (1 - s * s * s); }
-        const wound = new THREE.Vector3(Math.cos(fa) * rho, y, Math.sin(fa) * rho);
+        if (t <= .75) { const s = t / .75; fa = f + s * 1.6 * DF; rho = spir(s) + .0022 * belly * Math.sin(3 * Math.PI * s) * Math.sin(Math.PI * s); } else { const s = (t - .75) / .25; fa = f + (1.6 - .6 * s) * DF; rho = r + (Math.max(r, spir((1.6 - .6 * s) / 1.6) - .0016) - r) * (1 - s * s * s); }
+        const wound = new THREE.Vector3(Math.cos(fa + twist) * rho, y, Math.sin(fa + twist) * rho);
         const W = 2 * at(OPEN, a).r * Math.sin(DF / 2), c = pa.distanceTo(pb), h = Math.min(.075, .55 * Math.sqrt(Math.max(0, (W / 2) ** 2 - (c / 2) ** 2))), bow = Math.sin(Math.PI * t);
         const loose = p.clone().addScaledVector(mid, h * bow + .28 * h * Math.sin(3 * Math.PI * t) * bow);
         const taut = p.clone().addScaledVector(mid, -.011 * bow * (a / L) * Math.cos(q.p)); taut.y -= .011 * bow * (a / L) * Math.sin(q.p);
@@ -102,14 +102,14 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     let rc = 0, yc = 0; for (let i = 0; i < top.length; i += 2) { rc = Math.max(rc, top[i]); yc += top[i + 1]; } yc /= top.length / 2;
     crown.lay((i, j) => { const f = -2 * Math.PI * i / 64, s = j / 4, r = mix(.0068, rc + .0016, s), sc = .0006 * Math.sin(Math.PI * 8 * i / 64) * s; return new THREE.Vector3(Math.cos(f) * r, mix(NOTCH + .0125, yc + .0008, Math.pow(s, 1.5)) + sc, Math.sin(f) * r); });
     // the tie band: round the furled cloth and fastened on its stud; let go it hangs from the first rib inside
-    const aB = .41, q = at(C, aB), w = ss(u / .16), foot = P3(dir(0), q.r - .006, NOTCH - q.h - .006), ringR = .0318, yB = NOTCH - at(curve(0), aB).h, side = new THREE.Vector3(-dir(0).z, 0, dir(0).x);
+    const aB = .41, q = at(C, aB), w = ss(u / .16), foot = P3(dir(0), q.r - .006, NOTCH - q.h - .006), ringR = .0325, yB = NOTCH - at(curve(0), aB).h, side = new THREE.Vector3(-dir(0).z, 0, dir(0).x);
     const run = s => { const f = DF / 2 - s * 2 * Math.PI * 1.04; const ring = new THREE.Vector3(Math.cos(f) * (ringR + .0012 * clamp((s - .94) / .05)), yB, Math.sin(f) * (ringR + .0012 * clamp((s - .94) / .05)));
       const hang = foot.clone().add(new THREE.Vector3(-dir(0).x * .012 * Math.sin(Math.PI * s * .8), -.19 * s, -dir(0).z * .012 * Math.sin(Math.PI * s * .8))); return { p: ring.lerp(hang, w), across: new THREE.Vector3(0, 1, 0).lerp(side, w).normalize() }; };
     band.lay((i, j) => { const s = i / 72, o = run(s), half = .008 * (s > .96 ? 1 - (s - .96) * 14 : 1); return o.p.addScaledVector(o.across, mix(-half, half, j / 4)); });
     const end = run(.965), mid = run(.93), out = new THREE.Vector3(end.p.x, 0, end.p.z).normalize(); stud.position.copy(end.p).addScaledVector(out, .0022 * (1 - w)); stud.quaternion.identity();
   }
-  if (!stand) { const gone = []; K.inner.traverse(m => { if (m.isMesh && /^(stand|screw)/.test(m.name)) gone.push(m); }); gone.forEach(m => m.removeFromParent()); K.inner.position.y = -(Y0 + .11) * scale; for (const g of K.grips) g.at.y -= Y0 + .11; }
-  K.node.canopy = canopy; K.paint = c => { cloth.map = dye(c); cloth.needsUpdate = true; };
+  if (!stand) { const gone = []; K.inner.traverse(m => { if (m.isMesh && /^(stand|screw)/.test(m.name)) gone.push(m); }); gone.forEach(m => m.removeFromParent()); K.inner.position.y = -(Y0 + .14) * scale; for (const g of K.grips) g.at.y -= Y0 + .14; }
+  K.node.canopy = canopy; K.paint = c => { cloth.map = cloth.emissiveMap = dye(c); cloth.needsUpdate = true; };
   K.set({}); K.group.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(K.group, true).getSize(new THREE.Vector3()); K.dims = { W: +s.x.toFixed(4), H: +s.y.toFixed(4), D: +s.z.toFixed(4) };
   return K;
 }
