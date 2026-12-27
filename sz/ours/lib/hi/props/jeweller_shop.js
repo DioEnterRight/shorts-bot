@@ -44,7 +44,7 @@ const terrazzo = () => painted(1024, 1024, (c, w, h, R) => { c.fillStyle = '#a7a
 
 export async function build(ctx, { parent = null, scale = 1, name = 'HIRAVATI', since = 'ESTD. 1938', lights = 1, goods = true } = {}) {
   const S = await kit(ctx), cloth = (c, o = {}) => own(S.cotton, { color: c, roughness: .92, sheen: 1, sheenColor: new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .35), sheenRoughness: .5, ...o });
-  const pane = own(S.glass, { opacity: .035, color: '#e8f2ee', envMapIntensity: .45 }), tube = new THREE.MeshStandardMaterial({ color: '#fbf7ea', emissive: '#fff3dc', emissiveIntensity: 2.4, roughness: .5 });
+  const pane = own(S.glass, { opacity: .035, color: '#e8f2ee', envMapIntensity: 3.6, specularIntensity: .10 }), tube = new THREE.MeshStandardMaterial({ color: '#fbf7ea', emissive: '#fff3dc', emissiveIntensity: 2.4, roughness: .5 });
   const mats = { terrazzo: own(S.stone, { roughness: .42, normalMap: null, roughnessMap: null }, terrazzo()), ceiling: own(S.plaster, { color: '#efe9da', age: { uAgK: [.2, .1, .2, 1] } }), wall: own(S.plaster, { color: '#cfd8c4' }), front_tile: finer(own(S.marble, { color: '#6f6a62', roughness: .35 }), 1.5), teak: own(S.oak, { color: '#a5672f', roughness: .46 }), teak_dark: own(S.oak_dark, { color: '#6b4024' }),
     glass: pane, velvet: cloth('#5d1420'), velvet_cream: cloth('#d9c9a6'), red_cloth: cloth('#8c1c22'), brass: own(S.brass, { roughness: .30 }), tin_green: S.paint('#3f5b48', { wear: .45, gloss: .3 }), sign_back: S.paint('#4a1016', { wear: .3 }), safe: S.paint('#4b5a50', { wear: .35, gloss: .45 }), safe_in: S.paint('#8d9488', { wear: .2, gloss: .2 }), iron: S.cast_iron, steel: own(S.nickel, { roughness: .30 }),
     vinyl_red: finer(own(S.leather, { color: '#8e2620', roughness: .44 }), 3), mirror: new THREE.MeshStandardMaterial({ color: '#aeb8b8', metalness: 1, roughness: .06, envMapIntensity: .9 }), enamel: own(S.enamel_white, { color: '#e6e0cf' }), tube, paper: own(S.paper, {}) };
@@ -106,6 +106,7 @@ export async function build(ctx, { parent = null, scale = 1, name = 'HIRAVATI', 
   const books = [[1.22, F + .100, sz], [1.22, F + .131, sz, 0, .05], [1.45, F + .100, sz, 0, -.04]]; put(block(.200, .0028, .270, .004), mats.red_cloth, 'savings book', [...books, ...up(books, .0262)]); put(block(.190, .0236, .258, .002), own(S.paper, { color: '#e6dcc0' }), 'book pages', up(books, .0027)); put(block(.0045, .0255, .270, .001), mats.red_cloth, 'book spine', books.map(([x, y, z, , a = 0]) => [x - .0985 * Math.cos(a), y + .001, z + .0985 * Math.sin(a), 0, a]));
   // the light of its tubes
   for (const z of [-1.35, -4.05]) { const l = new THREE.PointLight('#fff0d6', 0, 7, 1.5); l.userData.full = 7.5; l.position.set(.25, C - .22, z); K.inner.add(l); lamps.push(l); } const sl = new THREE.PointLight('#ffe2b0', 0, 3, 1.6); sl.userData.full = 2.2; sl.position.set(-.6, 2.15, -.30); K.inner.add(sl); lamps.push(sl);
+  for (const n in K.node) if (/drawer|slide/.test(n)) K.node[n].userData.szFixed = true;   // a drawer hangs in its runners: it never lies on anything
   K.set({}); return K;
 }
 export async function demo(ctx) {
