@@ -11106,6 +11106,32 @@
       "tag": "vid-20261227-211717-en-bank-of-amsterdam-agio",
       "status": "queued",
       "created": "2026-12-28T00:07+05:30"
+    },
+    {
+      "id": "20261228-000840-en-y2k-prevention-paradox",
+      "title": "The Bug That Cost Billions Then Vanished",
+      "topic": "Y2K prevention paradox",
+      "canonical_en": "Why did the world spend roughly $100 billion or more fixing Y2K, and why can nobody say whether it was needed?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "The world spent billions fixing a disaster that never happened.",
+      "duration": 78.69,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261228-000840-en-y2k-prevention-paradox",
+      "status": "queued",
+      "created": "2026-12-28T01:02+05:30"
     }
   ],
   "version": 2,
