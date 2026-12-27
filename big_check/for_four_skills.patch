@@ -492,8 +492,192 @@ index f1dcf25e..1eda4e08 100644
  - THE CAMERA GOES WITH THE ACTION (owner; a goal, not a quota: choose the moves this story deserves, quiet where that is stronger): nobody watches the whole film from one seat. Every film invents its own camera, staging, light and rhythm from its story. A moment the owner loves, as an example and no pattern: first the hand, then along with the struck striker, all the way to where it goes. Big moves, no jerk nobody meant: `camAt = ride(base, beats)` (lib/camera_ride.js) puts the beats on the look plan's move.
  - PEOPLE STAND WHERE THEY WOULD REALLY BE: each at their own work, spread through the room, some near, some far, some turned away. A row before the camera with everybody in one picture is the lazy default; choose it only when it is the point.
  - camera.json (if it helps you, at the look step; sz/ours/tools/camera_plan.py): "places" [{lines, people: {name: [x, z]}}] and for every line {line, side (degrees round the action), size (close, medium, wide), in_picture, follow (what the camera goes with, or null), move (start, way, end), why}. Your own working plan: no duty, no gate, only hints.
+diff --git a/sz/ours/models/INDEX.json b/sz/ours/models/INDEX.json
+index 766e24ad..23f8c74c 100644
+--- a/sz/ours/models/INDEX.json
++++ b/sz/ours/models/INDEX.json
+@@ -6097,7 +6097,7 @@
+     "power": "none",
+     "era": [
+      1950,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.4
+@@ -6231,7 +6231,7 @@
+     "power": "none",
+     "era": [
+      1950,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.4
+@@ -6311,7 +6311,7 @@
+     "power": "none",
+     "era": [
+      1950,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.4
+@@ -6441,7 +6441,7 @@
+     "power": "none",
+     "era": [
+      1950,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
+@@ -6521,7 +6521,7 @@
+     "power": "none",
+     "era": [
+      1900,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6571,7 +6571,7 @@
+     "power": "none",
+     "era": [
+      1950,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
+@@ -6631,7 +6631,7 @@
+     "power": "none",
+     "era": [
+      1970,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.2
+@@ -6680,7 +6680,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6757,7 +6757,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6807,7 +6807,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6857,7 +6857,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6907,7 +6907,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -6957,7 +6957,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -7007,7 +7007,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -7057,7 +7057,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.5
+@@ -7107,7 +7107,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.3
+@@ -7171,7 +7171,7 @@
+     "power": "none",
+     "era": [
+      1960,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.3
+@@ -7221,7 +7221,7 @@
+     "power": "none",
+     "era": [
+      1920,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
+@@ -7271,7 +7271,7 @@
+     "power": "none",
+     "era": [
+      1850,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
+@@ -7321,7 +7321,7 @@
+     "power": "none",
+     "era": [
+      1900,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
 diff --git a/sz/ours/skills/build.py b/sz/ours/skills/build.py
-index d503cec3..d1aa73a9 100644
+index d503cec3..b5cdc8a5 100644
 --- a/sz/ours/skills/build.py
 +++ b/sz/ours/skills/build.py
 @@ -37,6 +37,7 @@ DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWOR
@@ -504,7 +688,25 @@ index d503cec3..d1aa73a9 100644
      (r"\bCONS & COINS\b", "MY CHANNEL"), (r"(?i)\bcons ?(?:&|and|-and-) ?coins(?:-sz)?\b", "the channel"), (r"(?i)segment ?zero\w*", "ORG"),
      (r"\bSZ(?=[0-9])", "M"), (r"\bSZ_", "ORG_"), (r"\bSZ\b", "ORG"), (r"szjudge_", "judge_"),
      (r"(?<![A-Za-z0-9])sz_(?=[a-z])", "org_"), (r"(?<![A-Za-z0-9_])sz/", "org/"), (r"([\"'])sz\1", r"\1org\1"), (r"\bsz-(?=[a-z*])", "org-"), (r"\bsz\.ours", "org.ours"), (r"sfx/sz\b", "sfx/org"),
-@@ -215,6 +216,8 @@ def library(s: Skill) -> None:
+@@ -52,11 +53,16 @@ OWN = Path.home() / "shorts-bot-local" / "private_names.txt"      # more names t
+ OWN_NAMES = re.compile("|".join(re.escape(x.strip()) for x in OWN.read_text(encoding="utf-8").splitlines() if x.strip()) or r"(?!)", re.IGNORECASE) if OWN.exists() else re.compile(r"(?!)")
+ 
+ 
++DATA = re.compile(r"[A-Za-z0-9+/=]{200,}")      # packed meshes and pictures: never words, one changed letter breaks them
++
++
+ def clean(t: str) -> str:
++    held: list[str] = []
++    t = DATA.sub(lambda m: f"\x02{held.append(m[0]) or len(held) - 1}\x02", t)
+     t = t.replace("\\n", "\\n\x01")      # a word after an escaped line break is a word too
+     for a, b in WORDS:
+         t = a.sub(b, t)
+-    return t.replace("\x01", "")
++    return re.sub("\x02(\\d+)\x02", lambda m: held[int(m[1])], t.replace("\x01", ""))
+ 
+ 
+ def name(p: str) -> str:
+@@ -215,6 +221,8 @@ def library(s: Skill) -> None:
          s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
      for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
          s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
@@ -513,7 +715,7 @@ index d503cec3..d1aa73a9 100644
      story = s.studio / "org/pack/plugin/skills/org-story/references/script.md"
      t = story.read_text(encoding="utf-8")
      near = "A lighthouse keeper switched off his own light on the stormiest night of the year."      # too near to a film that somebody else has made
-@@ -225,7 +228,7 @@ def library(s: Skill) -> None:
+@@ -225,7 +233,7 @@ def library(s: Skill) -> None:
      # ours: the helpers of the engine and this language's things only
      for f in sorted((OURS / "lib").glob("*.js")):
          s.put(f, f"studio/org/ours/lib/{f.name}")
@@ -522,7 +724,7 @@ index d503cec3..d1aa73a9 100644
      s.tree(OURS / "lib" / "tex", "studio/org/ours/lib/tex")
      if s.lang == "hi":      # every film starts from the engine's film.js; the engine's own one is an English story
          s.text("studio/org/pack/plugin/skills/org-visual/engine/film.js", (SRC / "film_start_hi.js").read_text(encoding="utf-8"))
-@@ -234,9 +237,10 @@ def library(s: Skill) -> None:
+@@ -234,9 +242,10 @@ def library(s: Skill) -> None:
      s.text("studio/org/ours/lib/INDEX.json", json.dumps({"about": f"The only library of this skill ({s.lang}).", "entries": [dict(e, path=clean(e["path"])) for e in lib["entries"] if e["path"].startswith("sz/") and here(e["path"])]}, ensure_ascii=False, indent=1))
      m = json.loads((OURS / "models" / "INDEX.json").read_text(encoding="utf-8"))
      m["entries"] = [e for e in m["entries"] if here(e["module"])]
@@ -536,7 +738,7 @@ index d503cec3..d1aa73a9 100644
      s.text("studio/org/ours/models/INDEX.json", clean(json.dumps(m, ensure_ascii=False, indent=1)))
      s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md", lambda t: "> Building a thing goes by guide/new_thing.md: `python studio.py thing`.\n\n" + book(t))
      s.tree(OURS / "models" / "quality_refs", "studio/org/ours/models/quality_refs")
-@@ -245,6 +249,7 @@ def library(s: Skill) -> None:
+@@ -245,6 +254,7 @@ def library(s: Skill) -> None:
  
  def book(t: str) -> str:
      """The workshop's own programs are not in the skill: a buyer's AI that reads their commands would run them. One command does it here."""
@@ -544,7 +746,7 @@ index d503cec3..d1aa73a9 100644
      return re.sub(r"(?:PYTHONUTF8=1 )?(?:python|node|bash) (?:-m (?:pipeline|desk)\.\w+|(?:sz|org)/ours/tools/[\w.]+|tools/(?:cast|bat|model|spares)\w*\.\w+)[^`\n|]*", "python studio.py thing ...", t)
  
  
-@@ -252,7 +257,7 @@ def rules(s: Skill) -> None:
+@@ -252,7 +262,7 @@ def rules(s: Skill) -> None:
      for t in TOOLS:
          edit = None
          if t == "add-ours.mjs":
@@ -553,7 +755,7 @@ index d503cec3..d1aa73a9 100644
          elif t == "sz_rules.py":
              edit = lambda x: x.replace("sz/ours/requirements-sz.txt", "requirements.txt")
          elif t == "thumb.py":
-@@ -264,14 +269,22 @@ def rules(s: Skill) -> None:
+@@ -264,14 +274,22 @@ def rules(s: Skill) -> None:
      for d in DOCS:
          edit = None
          if d == "MISTAKES.md":      # how our own bot went wrong is no buyer's business
@@ -578,6 +780,15 @@ index d503cec3..d1aa73a9 100644
          if "options" in d:      # one language only: its options, its worked examples
              d["options"] = {k: dict(o, worked={s.lang: o["worked"][s.lang]} if isinstance(o.get("worked"), dict) and s.lang in o["worked"] else o.get("worked")) for k, o in d["options"].items() if s.lang in (o.get("langs") or [s.lang])}
          s.text(f"studio/org/ours/variety/{f.name}", clean(json.dumps(d, ensure_ascii=False, indent=1)))
+@@ -312,7 +330,7 @@ def leaks(s: Skill) -> list[str]:
+     out += [f"a file of a person's own voice: {f.relative_to(s.dir).as_posix()}" for f in s.dir.rglob("*") if f.suffix.lower() in SOUND and re.search(r"(?i)narrat|clone|my_voice|zonos|speaker|\bvo\b", f.stem)]
+     for f in s.dir.rglob("*"):
+         if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json" and not re.fullmatch(r"(?i)(?:LICENSE|CREDITS|.*\.license)\.txt", f.name):      # the licence texts name their owner and go in as they are
+-            t = f.read_text(encoding="utf-8", errors="replace")
++            t = DATA.sub("", f.read_text(encoding="utf-8", errors="replace"))
+             out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t) if not ("outrichguy" in m[0].lower() and "OUTRICHGUY" in t.upper() and re.search(r"(?i)private \| one authorized|org/pack/", t[:200] + t[-900:] + f.as_posix()))]
+             out += [f"{f.relative_to(s.dir).as_posix()}: a private name" for _ in OWN_NAMES.finditer(t)][:3]
+             if s.other in re.findall(r"ours/lib/(en|hi)/", t) and f.suffix in (".json", ".js"):
 diff --git a/sz/ours/skills/src/SKILL.md b/sz/ours/skills/src/SKILL.md
 index 9fb26f52..15e608e9 100644
 --- a/sz/ours/skills/src/SKILL.md
@@ -629,6 +840,18 @@ index e884033e..7d099774 100644
  10 FEELING, first the voice: every line gets "feel": plain, quiet, low, quick, loud, sad, glad, angry, afraid, surprised, wonder, tired, proud or tender. Most are plain. The wrong opinion = loud. The answer to it = quiet.
  The answer seen = low, with 0.5 before it in "pauses". The last line = plain. Then "size", one question: how big is this moment? A small thing by the way = short. A thought = mid. The one moment the film is about = long.
  Then the faces: who is seen in this line, which face, which length, on which word? "faces": [{"who": "policeman", "what": "surprise", "size": "long", "at": "prints"}]. Never the same feeling with the same length in two lines in a row. At
+diff --git a/sz/ours/skills/src/guide/new_thing.md b/sz/ours/skills/src/guide/new_thing.md
+index 20b569fe..b796a224 100644
+--- a/sz/ours/skills/src/guide/new_thing.md
++++ b/sz/ours/skills/src/guide/new_thing.md
+@@ -15,6 +15,6 @@ export async function demo(ctx) { const { stage } = await import('../lib/stage.j
+ ```
+    `kind`: counter, wall, floor, yard, street, field. The camera's distance fits the size of the thing.
+ 4. `python studio.py thing <video> shoot props/<name>.js`, open the pictures, repair until you would not notice it among the library's own.
+-5. `python studio.py thing <video> judge props/<name>.js --kind "pressure cooker" --era 1960,2026 --region India --what "steel pressure cooker" --keywords "clearcoat=the lid; weathering=the base" --facts "..."` and a fresh judge.
++5. `python studio.py thing <video> judge props/<name>.js --kind "pressure cooker" --era 1960,2030 --region India --what "steel pressure cooker" --keywords "clearcoat=the lid; weathering=the base" --facts "..."` and a fresh judge.
+    `--quality` also asks how well it is built beside the library's own things (advice only).
+ 6. `python studio.py thing <video> save props/<name>.js`: from now on every video can use it. Put its name into `models` of lines.json.
 diff --git a/sz/ours/skills/src/hear.py b/sz/ours/skills/src/hear.py
 index 4012535e..27363713 100644
 --- a/sz/ours/skills/src/hear.py
@@ -674,19 +897,10 @@ index 1e09cb11..8ae7bab0 100644
  
  def apply(film: Path, out: Path, channel: str, question: str) -> None:
 diff --git a/sz/ours/skills/src/setup.py b/sz/ours/skills/src/setup.py
-index 884e86c4..b698d980 100644
+index 4bc47ee9..6a172318 100644
 --- a/sz/ours/skills/src/setup.py
 +++ b/sz/ours/skills/src/setup.py
-@@ -7,6 +7,8 @@
-   python setup.py --offline-voice                      (in the studio) the offline voice, about 120 MB
-   add --words-only to a setup for a first script without the drawing engine
- """
-+import hashlib
-+import json
- import os
- import shutil
- import subprocess
-@@ -17,12 +19,26 @@ from pathlib import Path
+@@ -19,12 +19,26 @@ from pathlib import Path
  HERE = Path(__file__).resolve().parent
  WIN, MAC = os.name == "nt", sys.platform == "darwin"
  PROGRAMS = {   # program: (what for, Windows, macOS, Linux)
@@ -713,7 +927,7 @@ index 884e86c4..b698d980 100644
  def chrome():
      spots = [os.environ.get("CHROME_PATH", ""), *(str(Path(os.environ.get(v, "C:/")) / "Google/Chrome/Application/chrome.exe") for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")),
               "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
-@@ -45,14 +61,13 @@ def drawing_device():
+@@ -47,14 +61,13 @@ def drawing_device():
  
  def missing(out=print):
      rows, bad = [], []
@@ -730,63 +944,30 @@ index 884e86c4..b698d980 100644
          bad += [] if ok else [p]
      free = shutil.disk_usage(Path.cwd()).free / 1e9
      rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
-@@ -78,25 +93,53 @@ def install_tools(bad):
+@@ -80,6 +93,9 @@ def install_tools(bad):
      print("Close this window and open a new one, so that the new programs are found.")
  
  
-+OWN = ("config.yaml",)      # the buyer's settings: never written over
-+LISTS = ("org/ours/lib/INDEX.json", "org/ours/models/INDEX.json")      # the library's lists: the buyer's own saved things stand in them too
++LISTS = ("org/ours/lib/INDEX.json", "org/ours/models/INDEX.json")      # the library's tables: the buyer's own saved things stand in them too
 +
 +
-+def bring(target: Path) -> tuple[int, list[str]]:
-+    """Copies the skill into the studio, also over an older one: what the buyer changed or saved stays, what we changed comes in. (new or renewed files, files the buyer had changed: left as they are)."""
-+    book, src, sha, new, kept = target / ".skill_files.json", {}, lambda p: hashlib.sha256(p.read_bytes()).hexdigest(), 0, []
-+    src = {f.relative_to(HERE / "studio").as_posix(): f for f in (HERE / "studio").rglob("*") if f.is_file()} | {f.relative_to(HERE).as_posix(): f for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt")
-+                                                                                                             for f in ([HERE / n] if (HERE / n).is_file() else (HERE / n).rglob("*")) if f.is_file()}
-+    was = json.loads(book.read_text(encoding="utf-8")) if book.exists() else {}
-+    now = {}
-+    for r, f in src.items():
-+        d, now[r] = target / r, sha(f)
-+        if d.exists() and sha(d) == now[r]:
+ def bring(ships: dict, target: Path) -> list[str]:
+     """Lays the skill's files into the studio. A newer skill replaces what an earlier setup laid there (.shipped.json knows its mark); what the buyer changed is never touched. -> the files that stay"""
+     book, own = target / ".shipped.json", []
+@@ -87,6 +103,12 @@ def bring(ships: dict, target: Path) -> list[str]:
+     mark = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+     for rel, f in sorted(ships.items()):
+         d, k, new = target / rel, rel.as_posix(), mark(f)
++        if d.exists() and k in LISTS and was.get(k) != mark(d) != new:      # one own thing saved: without this no new model of ours would ever stand in the buyer's table
++            ours, theirs = (json.loads(x.read_text(encoding="utf-8")) for x in (f, d))
++            have = {e["id"] for e in ours["entries"]}
++            ours["entries"] += [e for e in theirs["entries"] if e["id"] not in have and (e["id"].startswith("own:") or str(e.get("source", "")).startswith("own work, made for "))]
++            d.write_text(json.dumps(ours, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 +            continue
-+        if d.exists() and r in OWN:
-+            continue
-+        text = None
-+        if d.exists() and r in LISTS:
-+            a, b = json.loads(f.read_text(encoding="utf-8")), json.loads(d.read_text(encoding="utf-8"))
-+            have = {e["id"] for e in a["entries"]}
-+            a["entries"] += [e for e in b["entries"] if e["id"] not in have and (e["id"].startswith("own:") or str(e.get("source", "")).startswith("own work, made for "))]
-+            text = json.dumps(a, ensure_ascii=False, indent=1)
-+        elif d.exists() and was and sha(d) != was.get(r):
-+            kept.append(r)
-+            continue
-+        d.parent.mkdir(parents=True, exist_ok=True)
-+        part = d.with_name(d.name + ".part")      # stopped in the middle: the next run sees no half file
-+        part.write_text(text, encoding="utf-8", newline="\n") if text is not None else shutil.copyfile(f, part)
-+        part.replace(d)
-+        new += 1
-+    book.write_text(json.dumps(now, indent=0), encoding="utf-8")
-+    return new, kept
-+
-+
- def studio(target: Path, words_only: bool):
-     target.mkdir(parents=True, exist_ok=True)
-     if (target / "studio.py").exists():
--        print("the studio is there already: only what is missing is added, videos and library stay as they are")
-+        print("the studio is there already: new and better files of this skill come in; your videos, your saved things and your settings stay")
-     elif any(p.name not in (".claude", ".git") for p in target.iterdir()):
-         raise SystemExit(f"{target} is not empty: use a new empty folder")
--    for f in (HERE / "studio").rglob("*"):
--        d = target / f.relative_to(HERE / "studio")
--        if f.is_file() and not d.exists():
--            d.parent.mkdir(parents=True, exist_ok=True)
--            shutil.copyfile(f, d)
--    for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt"):
--        s, d = HERE / n, target / n
--        if s.exists() and not d.exists():
--            shutil.copytree(s, d) if s.is_dir() else shutil.copyfile(s, d)
-+    n, kept = bring(target)
-+    print(f"{n} files brought in" + (f"; you had changed these, they stay as they are: {', '.join(kept[:12])}" if kept else ""))
+         if d.exists() and (now := mark(d)) != new and was.get(k) != now:
+             own.append(k)
+             continue
+@@ -112,7 +134,7 @@ def studio(target: Path, words_only: bool):
      venv = target / ".venv"
      py = venv / ("Scripts/python.exe" if WIN else "bin/python")
      if not py.exists():
@@ -795,7 +976,7 @@ index 884e86c4..b698d980 100644
      print("Python packages (a few minutes the first time) ...")
      subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "-r", str(target / "requirements.txt")], check=True)
      ears = "large-v3-turbo" if "lang: hi" in (target / "config.yaml").read_text(encoding="utf-8") else "small.en"
-@@ -119,7 +162,9 @@ def offline_voice():
+@@ -135,7 +157,9 @@ def offline_voice():
      d.mkdir(exist_ok=True)
      for local, remote in (("kokoro.onnx", "kokoro-v1.0.int8.onnx"), ("voices.bin", "voices-v1.0.bin")):
          if not (d / local).exists():
@@ -807,9 +988,18 @@ index 884e86c4..b698d980 100644
      subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "kokoro-onnx==0.6.1"], check=True)
      print("offline voice ready: python studio.py voices")
 diff --git a/sz/ours/skills/src/studio.py b/sz/ours/skills/src/studio.py
-index 03dce93c..9f9127a6 100644
+index 03dce93c..a4129e1f 100644
 --- a/sz/ours/skills/src/studio.py
 +++ b/sz/ours/skills/src/studio.py
+@@ -19,7 +19,7 @@
+   python studio.py precheck <video>                   hands, seats and framing, without drawing a film
+   python studio.py draw <video> rough|mid|final       each is drawn ONCE
+   python studio.py repairs <video>                    faults of the rough and mid, looked at on stills: opens the way to the final
+-  python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2026 --region India --what "..."]
++  python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2030 --region India --what "..."]
+   python studio.py package <video> [--channel @name]  thumbnail, title, description: checks them and fills OUTPUT/<video>/
+ """
+ from __future__ import annotations
 @@ -62,6 +62,7 @@ OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
  TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
  CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
@@ -956,9 +1146,12 @@ index 03dce93c..9f9127a6 100644
      if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
          return 1
      from desk import marks
-@@ -1193,7 +1228,7 @@ def main() -> int:
+@@ -1191,9 +1226,9 @@ def main() -> int:
+     add("precheck", c_precheck, "video")
+     add("draw", c_draw, "video", ("stage", {"choices": ("rough", "mid", "final")}))
      add("repairs", c_repairs, "video")
-     add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
+-    add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
++    add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2030"},
          region={"default": "India" if LANG == "hi" else "any"}, what={"default": ""}, facts={"default": ""}, keywords={"default": ""}, scale={"type": float, "default": 1.0}, quality={"action": "store_true"})
 -    add("package", c_package, "video", channel={"default": ""})
 +    add("package", c_package, "video", channel={"default": CHANNEL})
@@ -1014,7 +1207,7 @@ index ebecd3f3..31e38e06 100644
          out += [float(a), (float(a) + float(b)) / 2, float(b)] if b else [float(a)]
      if not out:
 diff --git a/sz/ours/tools/sz_rules.py b/sz/ours/tools/sz_rules.py
-index 14481a82..5d64a69f 100644
+index 2d0edf8d..fd699ead 100644
 --- a/sz/ours/tools/sz_rules.py
 +++ b/sz/ours/tools/sz_rules.py
 @@ -53,7 +53,13 @@ BOOKISH = {"तथा": "और", "एवं": "और", "हेतु": "के
@@ -1040,7 +1233,7 @@ index 14481a82..5d64a69f 100644
      if lang == "hi":   # channels/hindi rule 2: the voice line is Devanagari only (no Latin letters, no ₹, no decimal numbers) or Hindi TTS spells it out
          latin = re.findall(r"[A-Za-z]+", text)
          R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
-@@ -705,12 +711,12 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
+@@ -712,12 +718,12 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
          return None, f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker"
      vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
      if vid and vid.exists():
@@ -1120,10 +1313,10 @@ index 681256ba..5664d05c 100644
     "langs": [
 diff --git a/tests/test_skills_buyer.py b/tests/test_skills_buyer.py
 new file mode 100644
-index 00000000..0db0b2ca
+index 00000000..ee37d130
 --- /dev/null
 +++ b/tests/test_skills_buyer.py
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,83 @@
 +"""What a buyer's computer does to the skills: a broken download, another Python, a newer skill over an old studio, texts saved by Windows programs."""
 +import importlib.util
 +import json
@@ -1173,26 +1366,17 @@ index 00000000..0db0b2ca
 +    assert (m.python() == sys.executable) == good and (m.python() is None) != good
 +
 +
-+def test_a_newer_skill_renews_the_studio_and_keeps_what_is_the_buyers(tmp_path):
++def test_new_models_reach_a_buyer_who_saved_a_thing(tmp_path):
 +    m = fresh(tmp_path / "skill")
-+    s, t = tmp_path / "skill" / "studio", tmp_path / "my videos"
-+    row = lambda i, **k: {"id": i, **k}
-+    for r, x in {"studio.py": "one", "config.yaml": "handle", "desk/a.py": "a", "desk/b.py": "b", m.LISTS[0]: json.dumps({"entries": [row("lock"), row("old")]}), m.LISTS[1]: json.dumps({"entries": [row("lock")]})}.items():
-+        (s / r).parent.mkdir(parents=True, exist_ok=True)
-+        (s / r).write_text(x, encoding="utf-8")
-+    m.bring(t)
-+    (t / "desk/b.py").write_text("the buyer's", encoding="utf-8")
-+    (t / "config.yaml").write_text("the buyer's", encoding="utf-8")
-+    (t / m.LISTS[0]).write_text(json.dumps({"entries": [row("lock"), row("old"), row("own:kite")]}), encoding="utf-8")
-+    (t / m.LISTS[1]).write_text(json.dumps({"entries": [row("lock"), row("kite", source="own work, made for lost-watch")]}), encoding="utf-8")
-+    (s / "studio.py").write_text("two", encoding="utf-8")
-+    (s / "desk/b.py").write_text("b2", encoding="utf-8")
-+    (s / m.LISTS[0]).write_text(json.dumps({"entries": [row("lock"), row("drone")]}), encoding="utf-8")
-+    n, kept = m.bring(t)
-+    ids = lambda r: [e["id"] for e in json.loads((t / r).read_text(encoding="utf-8"))["entries"]]
-+    assert (t / "studio.py").read_text(encoding="utf-8") == "two" and kept == ["desk/b.py"] and (t / "config.yaml").read_text(encoding="utf-8") == "the buyer's"
-+    assert ids(m.LISTS[0]) == ["lock", "drone", "own:kite"] and ids(m.LISTS[1]) == ["lock", "kite"]
-+    assert m.bring(t)[0] <= len(m.LISTS) and not list(t.rglob("*.part"))
++    new, old, t = tmp_path / "new.json", tmp_path / "old.json", tmp_path / "my videos"
++    put = lambda p, *rows: p.write_text(json.dumps({"entries": list(rows)}), encoding="utf-8")
++    ids = lambda: [e["id"] for e in json.loads((t / m.LISTS[0]).read_text(encoding="utf-8"))["entries"]]
++    put(old, {"id": "lock"}, {"id": "gone"})
++    put(new, {"id": "lock"}, {"id": "drone"})
++    m.bring({Path(m.LISTS[0]): old}, t)
++    put(t / m.LISTS[0], {"id": "lock"}, {"id": "gone"}, {"id": "own:kite"})
++    assert m.bring({Path(m.LISTS[0]): new}, t) == [] and ids() == ["lock", "drone", "own:kite"]
++    assert m.bring({Path(m.LISTS[0]): new}, t) == [] and ids() == ["lock", "drone", "own:kite"]
 +
 +
 +def test_a_text_saved_by_a_windows_program_is_read(tmp_path):
@@ -1203,6 +1387,19 @@ index 00000000..0db0b2ca
 +    (tmp_path / "notes.json").write_text("[]", encoding="utf-16")
 +    space["plain"](tmp_path)
 +    assert json.loads((tmp_path / "lines.json").read_text(encoding="utf-8"))["t"] == "घड़ी" and (tmp_path / "notes.json").read_text(encoding="utf-8") == "[]"
++
++
++def test_a_packed_mesh_goes_into_a_skill_letter_by_letter():
++    """The name words once ran over the packed data ("+SZ2" became "+M2"): 13 models of the first skills could not be opened."""
++    spec = importlib.util.spec_from_file_location("skills_build_mesh", SRC.parent / "build.py")
++    b = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(b)
++    seen = 0
++    for f in (SRC.parents[1] / "lib").glob("*/*/*_mesh.js"):
++        t = f.read_text(encoding="utf-8")
++        seen += 1
++        assert b.DATA.findall(b.clean(t)) == b.DATA.findall(t), f.name
++    assert seen > 20 and "M18" in b.clean("SZ18 " + "A" * 300)
 diff --git a/tests/test_skills_desk.py b/tests/test_skills_desk.py
 new file mode 100644
 index 00000000..5f814708
