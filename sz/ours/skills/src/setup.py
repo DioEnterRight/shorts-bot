@@ -117,7 +117,7 @@ def studio(target: Path, words_only: bool):
     subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "-r", str(target / "requirements.txt")], check=True)
     ears = "large-v3-turbo" if "lang: hi" in (target / "config.yaml").read_text(encoding="utf-8") else "small.en"
     print(f"the listener that checks the voice against the script ({'1.6 GB' if ears != 'small.en' else '460 MB'}, once) ...")
-    if subprocess.run([str(py), "-c", f"from faster_whisper import download_model; download_model('{ears}')"], check=False, cwd=target).returncode:
+    if subprocess.run([str(py), "-c", f"import sys\nfrom faster_whisper import download_model\ntry:\n    download_model('{ears}')\nexcept Exception as e:\n    sys.exit(str(e)[:200])"], check=False, cwd=target).returncode:
         print("not loaded now: the voice step loads it")
     if words_only:
         print("words only: the engine is not installed yet. Run the setup again without --words-only before the look step.")
