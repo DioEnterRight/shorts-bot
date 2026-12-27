@@ -263,6 +263,8 @@ def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
             continue
         no = prove(a, f, s)
         f["talk"] = f"refused: {no}" if no else "proven"
+        if no:      # what the scene data says is the best hint for the repair
+            f["fix"] = f"{f.get('fix') or ''} (scene data: {no})".strip()
         if not no:
             proven.append(f)
     def look(rows: list[dict], told: bool) -> dict:
