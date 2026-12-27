@@ -1,0 +1,109 @@
+{
+ "id": "wiper_model",
+ "what": "wiper model",
+ "words": [
+  "wiper",
+  "model",
+  "wiper",
+  "model",
+  "wiper",
+  "model",
+  "wiper",
+  "model",
+  "wiper",
+  "model",
+  "wiper",
+  "model"
+ ],
+ "by": "claude",
+ "shapes": [
+  {
+   "s": "box",
+   "at": [
+    0.0,
+    0.05,
+    0.0
+   ],
+   "size": [
+    0.4,
+    0.1,
+    0.15
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#6b4a2b",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "cyl",
+   "at": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "size": [
+    0.04,
+    0.3,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#444444",
+   "rough": 0.55,
+   "metal": 0
+  },
+  {
+   "s": "box",
+   "at": [
+    0.1,
+    0.35,
+    0.0
+   ],
+   "size": [
+    0.4,
+    0.03,
+    0.04
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": "#111111",
+   "rough": 0.55,
+   "metal": 0,
+   "part": "arm"
+  }
+ ],
+ "parts": {
+  "arm": {
+   "kind": "hinge",
+   "pivot": [
+    0.0,
+    0.2,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "lo": -40.0,
+   "hi": 40.0,
+   "group": "arm",
+   "radius": 0.3
+  }
+ },
+ "size": [
+  0.5,
+  0.365,
+  0.15
+ ]
+}
