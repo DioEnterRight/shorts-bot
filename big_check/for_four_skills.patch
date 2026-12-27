@@ -1,0 +1,1283 @@
+diff --git a/.claude/skills/animated-shorts-kit/brains/free-en/SKILL.md b/.claude/skills/animated-shorts-kit/brains/free-en/SKILL.md
+index 11ba9161..c6773f0f 100644
+--- a/.claude/skills/animated-shorts-kit/brains/free-en/SKILL.md
++++ b/.claude/skills/animated-shorts-kit/brains/free-en/SKILL.md
+@@ -33,7 +33,7 @@ SZ SCRIPT (English). Follow every rule exactly:
+    second-to-last line, with the SAME object as the plant.
+ 6. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}.
+    Take kind, traction, year and region from the sources, never from the catalog. module = a catalog id only if
+-   lib/en/INDEX.json has the same kind, traction and region and an era that holds the year; else "build".
++   org/ours/lib/INDEX.json has the same kind, traction and region and an era that holds the year; else "build".
+ 7. Facts: only what 2 sources say; write the 2 source names in design.md. A made-up story: only what its own "facts" list says.
+ 8. Forbidden: filler ("amazing", "incredible"), calls to action, [tags], numbers in more than 2 lines (unless the VOICE of the plan counts).
+ CHECK before you answer: [ ] 172-188 words [ ] line 1 no year/"In"/question [ ] every line has shows
+diff --git a/.claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md b/.claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md
+index c55df914..1f33467c 100644
+--- a/.claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md
++++ b/.claude/skills/animated-shorts-kit/brains/free-hi/SKILL.md
+@@ -33,7 +33,7 @@ SZ SCRIPT (Hindi). Follow every rule exactly:
+ 5. Every line gets "shows": 1-3 English object or figure names that are on screen while the line is said.
+ 6. "plant": {line, object} in lines 2-4. "twist": a line at 60-80 %. "payoff": {line, object} near the end, SAME object.
+ 7. "models": one entry for EVERY vehicle, machine and building: {"what", "kind", "traction", "year", "region", "module"}
+-   from the sources; module = a library id if lib/hi/INDEX.json matches kind, traction, region and era; else "build".
++   from the sources; module = a library id if org/ours/lib/INDEX.json matches kind, traction, region and era; else "build".
+ 8. Every line has "roman": the line in Roman Hinglish, ONE Roman word for EACH Devanagari word (the voice step gives every
+    timeline word its "roman"; the captions show it). film.js calls romanCaptions(L) (lib/roman.js) first in build.
+ 9. Spoken Hindi, not book Hindi. Wrong -> right:
+diff --git a/pipeline/director.py b/pipeline/director.py
+index ade032f7..97191658 100644
+--- a/pipeline/director.py
++++ b/pipeline/director.py
+@@ -95,7 +95,7 @@ NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "model
+ MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
+ JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
+ JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
+-YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
++YEAR = re.compile(r"(?<![\d$\u20b9x\u00d7])(?<!x )(1[5-9]\d\d|20[0-4]\d)\b(?:(?<=\b[Ii]n \d{4})|(?<=\b[Ss]ince \d{4})|(?!\s*(?:x\b|\u00d7|px\b|%|\u0930\u0941\u092a|rupees|dollars|pounds|euros|people|men\b|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|days|hours)))")      # 1500 rupees, 1080 x 1920: no year
+ 
+ PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
+ 
+@@ -538,7 +538,7 @@ def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
+     answers = answers or {}
+     for g in grips or []:
+         gid = g.get("id")
+-        a = str(answers.get(gid, "unsure")).strip().lower()
++        a = judge_rules.closed(answers.get(gid, "unsure"), judge_rules.HAND_WORDS)
+         a = a if a in judge_rules.HAND_WORDS else "unsure"
+         if a == "ok":
+             continue
+@@ -915,7 +915,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
+                 v["verdict"] = "pass" if v["pass"] else "fix"
+             v = judge_rules.complete(v, shown, call)
+             hard = strict or packet.get("work") == "free"
+-            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(str(a).strip().lower() == "no" for a in (v.get("answers") or {}).values())
++            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(said(a) == "no" for a in (v.get("answers") or {}).values())
+             got = judge_rules.settle(v, shown, strict, others)
+             if not got.pop("readable"):
+                 v, err = None, "the answer names no file, place or subject for what it found"
+@@ -1210,6 +1210,8 @@ def dress(packet: dict, out_dir: Path) -> dict:
+     pk = dict(packet, grips=grips_of(packet))
+     crops = [g["file"] for g in pk["grips"]]
+     files = [f for f in pk.get("files") or [] if f not in crops] + crops
++    if pk.get("work") == "free":      # the first eight are all a free reader gets: no picture twice (its grid copy goes last)
++        files.sort(key=lambda f: "_grid" in Path(str(f)).name)
+     sheet = grip_sheet(pk["grips"], Path(out_dir) / f"grip_sheet_{pk.get('step')}.jpg") if pk["grips"] else None
+     if sheet:
+         files = [str(sheet), *files]
+@@ -1293,13 +1295,30 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
+         by_time = {t: qc / "repair" / f"t{t:.2f}.jpg" for t in ts}
+         files = [str(p) for p in shoot(ep, ts, "repair")]
+         lines = (load_json(ep / "lines.json") or {}).get("lines") or []
+-        packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": files, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
+-                        "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
+-                        "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in faults])}, qc / "judge_repair")
+-        for _ in range(2):
+-            result = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
+-            if not only_unanswered(result):
+-                break
++        room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else 60      # a free reader opens eight pictures, the sight check is one of them
++        groups: list[list] = []
++        for f in faults:      # no fault is asked about without its pictures, none beyond MAX_EARLIER is left out
++            both = {t for g in [*(groups[-1] if groups else []), f] for t in seen[one_draw.key(g)]}
++            if groups and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
++                groups[-1].append(f)
++            else:
++                groups.append([f])
++
++        def look_at_group(g):
++            ts_ = {t for f in g for t in seen[one_draw.key(f)]}
++            mine = [p for p in files if any(abs(float(Path(p).stem[1:]) - t) < .006 for t in ts_)]
++            packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": mine, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
++                            "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
++                            "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in g])}, qc / "judge_repair")
++            for _ in range(2):
++                r = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
++                if not only_unanswered(r):
++                    break
++            return r
++        from pipeline import film_judge
++
++        said_ = film_judge.every(look_at_group, groups)
++        result = dict(next((r for r in said_ if r["verdict"] != "pass"), said_[0]), verdict=worst(*[r["verdict"] for r in said_]), fixes=[f for r in said_ for f in r["fixes"]])
+         (qc / "director_repair.json").write_text(json.dumps(dict(result, film_sha=film), ensure_ascii=False, indent=1), encoding="utf-8")
+         if result["verdict"] != "pass":
+             return result
+@@ -1407,7 +1426,10 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free,
+         return dict(old, already_read=True)
+     again_final = shelve_final(ep) if step == "final" else []
+     # a drawn step: what the stages before it showed is asked here by name
+-    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_faults(ep, step)]) if step in DRAWN else []
++    open_now = open_faults(ep, step) if step in DRAWN else []
++    # a free reader opens eight pictures: what `repairs` has shown him as gone, on this very film, is not asked again without a picture
++    shut = [one_draw.key(f) for f in open_now if f.get("about") != "film"] if step == "final" and worker == "free" and (load_json(qc_dir(ep) / "mid_repaired.json") or {}).get("film") == film_sha(ep) else []
++    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_now if one_draw.key(f) not in shut])
+     while True:
+         work = "free" if work == "free" else work_of(ep, step, worker)   # sticky: once free work is in the step, a Claude fix round keeps the free rules
+         if step == "look" and work == "free" and look.load_plan(ep) is None:
+@@ -1450,7 +1472,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free,
+                                                                                                  "fix": "ask the film judge again"}]), False
+         if read:
+             words = (result.get("answer") or {}).get("earlier")
+-            result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
++            result["gone"] = shut + [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules.closed(words.get(e["id"]), judge_rules.EARLIER_WORDS) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
+         result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
+         write_record(ep, kept, result, film_sha(ep))
+         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):
+diff --git a/pipeline/film_judge.py b/pipeline/film_judge.py
+index 4193e4ea..58eef4bd 100644
+--- a/pipeline/film_judge.py
++++ b/pipeline/film_judge.py
+@@ -196,6 +196,19 @@ def ask_claude(prompt: str, files: list) -> dict:
+     return j
+ 
+ 
++def every(one, jobs: list) -> list:
++    """All jobs at once, each to its end. (ex.map throws the waiting ones away when the first one raises: a skill's reader then got 5 to 7 of 20 questions a turn.)"""
++    with cf.ThreadPoolExecutor(LANES) as ex:
++        fs = [ex.submit(one, j) for j in jobs]
++    return [f.result() for f in fs]
++
++
++def about(j: dict, f: dict) -> dict:
++    """The answer about one fault; a bare word instead of an object ({"F1": "real"}) is its "says"."""
++    v = j.get(f["id"])
++    return v if isinstance(v, dict) else {"says": str(v or "none")}
++
++
+ def run(*cmd: str) -> bytes:
+     r = subprocess.run([str(c) for c in cmd], capture_output=True, check=False)
+     if r.returncode:
+@@ -421,7 +434,7 @@ def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
+             return
+         p = sheet(ser, 6, tmp / f"{f['id']}.jpg")
+         try:
+-            v = asker(ASK_CHECK.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}"), [p]).get(f["id"]) or {}
++            v = about(asker(ASK_CHECK.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}"), [p]), f)
+         except Exception as e:  # noqa: BLE001 - no answer: it stays open
+             print(f"film judge: no third look ({str(e)[:120]})")
+             return
+@@ -431,8 +444,7 @@ def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
+             f["second_look"] = "no"
+         elif f["third_look"] == "unsure":
+             f["status"] = "small"
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        list(ex.map(one, faults))
++    every(one, faults)
+ 
+ 
+ def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None:
+@@ -445,15 +457,14 @@ def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None
+         p = sheet(ser, 3, tmp / f"{f['id']}_meant.jpg")
+         said = f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}\n  wanted: " + "\n  wanted: ".join(map(intended.row, have))
+         try:
+-            v = asker(intended.ASK_MEANT.format(style=STYLE, rows=said), [p]).get(f["id"]) or {}
++            v = about(asker(intended.ASK_MEANT.format(style=STYLE, rows=said), [p]), f)
+         except Exception as e:  # noqa: BLE001 - no answer: it stays a fault
+             print(f"film judge: not asked whether it is meant ({str(e)[:120]})")
+             return
+         f["meant"] = str(v.get("says", "none")).lower()
+         if f["meant"] == "meant":
+             f.update(second_look="no", seen=f"wanted by the script: {v.get('what', '')}")
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        list(ex.map(one, faults))
++    every(one, faults)
+ 
+ 
+ def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker, told: bool = False) -> dict:
+@@ -465,8 +476,7 @@ def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker, told
+             return asker(maker_talk.ASK_TOLD.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['who']}): {maker_talk.reason(f)}"), [p]).get(f["id"]) or {}
+         said = " ".join(re.findall(r'"([^"]+)"', story_of(ep, f["from"] - 1, f["to"] + 1))[:3])
+         return asker(maker_talk.ASK_VIEWER.format(style=STYLE, said=f"The voice says meanwhile: {said}" if said else "", rows=f"{f['id']} ({p.name})"), [p]).get(f["id"]) or {}
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        return dict(zip([f["id"] for f in faults], ex.map(one, faults), strict=True))
++    return dict(zip([f["id"] for f in faults], every(one, faults), strict=True))
+ 
+ 
+ def not_shown(film, rows: list[dict], tmp: Path, asker) -> list[dict]:
+@@ -536,14 +546,13 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
+             print(f"film judge: no second look ({str(e)[:120]})")
+             j = {}
+         for f in group:
+-            v = j.get(f["id"]) or {}
++            v = about(j, f)
+             f["second_look"] = str(v.get("says", "none")).lower()
+             f["seen"] = str(v.get("what", ""))
+             f["noticed"] = str(v.get("noticed", "")).lower()
+             f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) or f["kind"] == "sound" else "open"      # nobody hears a picture: a sound named by eye is a hint
+     groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        list(ex.map(one, groups))
++    every(one, groups)
+ 
+ 
+ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Path, asker=ask, only: list[float] | None = None) -> tuple[list[dict], list[str]]:
+@@ -590,8 +599,7 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
+                 if turn:
+                     raise
+                 print(f"film judge: asked again ({str(e)[:120]})")
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        got = list(ex.map(one, jobs))
++    got = every(one, jobs)
+     faults: list[dict] = []
+     for j in got:
+         for f in (clean(x, dur) for x in j["faults"] if isinstance(x, dict)):
+@@ -647,15 +655,14 @@ def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp
+             print(f"film judge: open faults not answered ({str(e)[:120]})")
+             j = {}
+         for f in group:
+-            v = j.get(f["id"]) or {}
++            v = about(j, f)
+             says = str(v.get("says", "")).lower()
+             if f["where"] == "in the mix":      # measured, so measured again
+                 says = "still" if any(d["from"] == f["from"] for d in loud) else "gone"
+             f.setdefault("asked", []).append({"stage": stage, "says": says or "none", "what": str(v.get("what", ""))})
+             if says == "gone":
+                 f["status"] = "gone"
+-    with cf.ThreadPoolExecutor(LANES) as ex:
+-        list(ex.map(one, [faults[i: i + 4] for i in range(0, len(faults), 4)]))
++    every(one, [faults[i: i + 4] for i in range(0, len(faults), 4)])
+ 
+ 
+ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, again: bool = False) -> dict:
+@@ -677,7 +684,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
+         mixed = any(f["where"] == "in the mix" for f in before)      # stills of a repair say nothing about the sound, and one listening is enough unless a word was covered
+         loud = drowned(ep) if mixed or not again else []
+         ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker, loud)
+-        new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
++        new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] == "open")]      # a small one from before hides nothing: it may be a big one now
+         top = max([int(f["id"][1:]) for f in w["faults"]], default=0)
+         for i, f in enumerate(new, top + 1):
+             f.update(id=f"F{i}", found=stage, status="open")
+@@ -697,6 +704,12 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
+             f.update(id=f"F{i}", found=stage, status="open" if sure else "small", second_look="real" if sure else "unsure", noticed="careful", seen="heard in the mix" if sure else "measured in the stems")
+             sheet(at(pics, moments(f, 6), 620), 3, tmp / f"F{i}.jpg")
+         new += have
++        for o in [o for o in w["faults"] if o["status"] == "small"]:
++            same = [f for f in new if f["second_look"] != "no" and near(o, f)]
++            if any(f["status"] == "open" for f in same):
++                o["status"] = "gone"      # it stands on the list as the new, bigger one
++            else:
++                new = [f for f in new if f not in same]
+         dropped = [f for f in new if f["second_look"] == "no"]
+         for f in (keep := [f for f in new if f["second_look"] != "no"]):
+             d = out / "before" / f["id"]
+diff --git a/pipeline/intended.py b/pipeline/intended.py
+index ca956c96..52ba5415 100644
+--- a/pipeline/intended.py
++++ b/pipeline/intended.py
+@@ -39,7 +39,7 @@ def _json(p: Path):
+ 
+ 
+ def _plain(s) -> str:
+-    return " ".join(re.findall(r"[\w\u0900-\u097f]+", str(s or "").lower()))
++    return " ".join(re.findall(r"[\w\u0900-\u0963\u0966-\u097f]+", str(s or "").lower()))
+ 
+ 
+ def key(e: dict) -> str:
+diff --git a/pipeline/judge_quality.py b/pipeline/judge_quality.py
+index ab0ba4c4..4c7ae578 100644
+--- a/pipeline/judge_quality.py
++++ b/pipeline/judge_quality.py
+@@ -56,7 +56,7 @@ def score_round(files: list, refs: list, call, seed: str) -> dict:
+         for n, f in names.items():      # one size for all: a sharper picture is no better model
+             with Image.open(f) as im:
+                 im.convert("RGB").resize((WIDTH, round(im.height * WIDTH / im.width))).save(tmp / n, quality=90)
+-        j = _parse(call(ASK + "\n\nFILES: " + ", ".join(names), [str(tmp / n) for n in names]))
++        j = _parse(call(ASK + f"\n\nROUND {seed.rsplit('|', 1)[-1]}, FILES: " + ", ".join(names), [str(tmp / n) for n in names]))      # the round is named: a skill keeps an answer by its words
+     finally:
+         shutil.rmtree(tmp, ignore_errors=True)
+     ok = lambda v: isinstance(v, dict) and all(type(v.get(k)) in (int, float) and 1 <= v[k] <= 5 for k in KEYS)
+diff --git a/pipeline/judge_rules.py b/pipeline/judge_rules.py
+index c17deca3..1ebc9df9 100644
+--- a/pipeline/judge_rules.py
++++ b/pipeline/judge_rules.py
+@@ -213,6 +213,15 @@ def _word(v) -> str:
+     return str(v if v is not None else "").strip().lower()
+ 
+ 
++def closed(v, words: tuple) -> str:
++    """The word of a closed answer, also when the judge adds its reason ("gone: the hand is closed now"): the first word, when a stop or nothing follows it. Anything else stays as it is = no answer."""
++    w = _word(v)
++    m = re.match(r"\s*([a-z]+)\s*(?:$|[:.,;(\u2013\u2014-])", w)
++    if not m or m[1] not in words or (m[1] in ("ok", "yes", "gone", "none", "on-purpose") and re.search(r"\b(?:but|except|however|although|though|still|only|almost|mostly|partly|unless)\b", w)):
++        return w      # "ok, but the thumb is gone" is no ok: the question stays open
++    return m[1]
++
++
+ def _known(name, packet: dict) -> bool:
+     """Does this name a picture or file the judge was given? A packet without files (a text-only check) accepts every name."""
+     have = {_base(f) for f in (packet.get("files") or [])} | {_base(g.get("file")) for g in packet.get("grips") or []} | {str(g.get("id")) for g in packet.get("grips") or []}
+@@ -342,7 +351,7 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
+ 
+     said = answer.get("gaps") if isinstance(answer.get("gaps"), dict) else {}
+     for v in views(packet, strict) if packet.get("gaps") else []:
+-        a = _word(said.get(v["id"], said.get(v["file"])))
++        a = closed(said.get(v["id"], said.get(v["file"])), GAP_WORDS)
+         if a in GAP_SAYS:
+             fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
+         elif a not in GAP_OK and not intended.opening(a, answer, packet.get("intended") or [], v["file"]):
+@@ -350,25 +359,25 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
+     fixes += intended.fixes(answer, packet.get("intended") or [])
+     said = answer.get("sound") if isinstance(answer.get("sound"), dict) else {}
+     for i, q in enumerate(SOUND_QUESTIONS if packet.get("sound") else [], 1):
+-        a = _word(said.get(f"s{i}"))
++        a = closed(said.get(f"s{i}"), YES_NO)
+         if a == "no":
+             fixes.append({"kind": "judge:no", "about": "sound", "what": q, "where": f"sound s{i}", "fix": "change the cue or the track the judge names (audio/)"})
+         elif a != "yes":
+             doubt("sound:unanswered", f"sound question {i} is not answered: {q}", f"sound s{i}")
+     said = answer.get("variety") if isinstance(answer.get("variety"), dict) else {}
+     for i, q in enumerate(variety_questions(packet.get("variety") or []), 1):
+-        a = _word(said.get(f"o{i}"))
++        a = closed(said.get(f"o{i}"), YES_NO)
+         if a == "no":
+             story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
+             if not story:      # an option of the plan that did not come through: advice (the answer stays in the record), never a block
+                 continue
+-            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
++            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q + (f" The judge: {said[f'o{i}']}" if len(str(said[f"o{i}"])) > 3 else ""), "where": f"variety o{i}",
+                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
+         elif a != "yes" and (i == 1 or not q.startswith("Would a viewer notice this")):
+             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
+     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
+     for e in packet.get("earlier") or []:
+-        a = _word(said.get(e["id"]))
++        a = closed(said.get(e["id"]), EARLIER_WORDS)
+         if a == "still":
+             fixes.append({"kind": "earlier:still", "about": e["about"], "what": f"still there: {e['what']}", "where": e["where"], "fix": e["fix"]})
+         elif a != "gone":
+diff --git a/pipeline/look.py b/pipeline/look.py
+index c4d68254..f196895b 100644
+--- a/pipeline/look.py
++++ b/pipeline/look.py
+@@ -595,6 +595,7 @@ def own_frames(ep: Path, film: str) -> tuple[list[Path], str | None]:
+             return [], f"the look frame could not be shot: {(r.stdout + r.stderr)[-300:]}"
+     except (OSError, subprocess.SubprocessError) as e:
+         return [], f"the look frame could not be shot: {str(e)[:300]}"
++    jpg.parent.mkdir(exist_ok=True)      # a film without a look plan has no such folder yet
+     jpg.write_bytes(got[0].read_bytes())
+     txt.write_text(film, encoding="utf-8")
+     return [jpg, *more()], None
+diff --git a/pipeline/maker_talk.py b/pipeline/maker_talk.py
+index de04bd76..60901490 100644
+--- a/pipeline/maker_talk.py
++++ b/pipeline/maker_talk.py
+@@ -240,7 +240,7 @@ def maker(prompt: str) -> dict:
+     return j if isinstance(j, dict) else {}
+ 
+ 
+-def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
++def talk(ep: Path | None, faults: list[dict], viewer, call=None) -> None:
+     """One round. viewer(rows, told) -> {id: {looks} or, told the maker's reason, {sees}}. A fault that is proven AND looks right gets second_look "no"; everything else stays."""
+     faults = [f for f in faults if f["kind"] in TALK]
+     if not ep or not faults:
+@@ -250,7 +250,7 @@ def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
+         print("maker talk: no scene data (qc/<slug>/tracks.json), nobody is asked, every fault stays")
+         return
+     try:
+-        said = ask_maker(ep, faults, s, call)
++        said = ask_maker(ep, faults, s, call or maker)      # looked up now: the skills put their own maker here
+     except Exception as e:  # noqa: BLE001 - nobody answers for the maker: every fault stays
+         print(f"maker talk: no answer ({str(e)[:120]})")
+         return
+diff --git a/pipeline/sz_gate.py b/pipeline/sz_gate.py
+index b877b614..15175e82 100644
+--- a/pipeline/sz_gate.py
++++ b/pipeline/sz_gate.py
+@@ -70,6 +70,8 @@ def render_ok(episode: Path | str, script: Path | str = RULES, runner=subprocess
+ def post_ok(meta: dict) -> tuple[bool, str]:
+     """Before posting (publish.py): an ORG video posts only with the director's passed final for its film; any other
+     video is not this gate's business."""
++    if meta.get("engine") != "sz":  # said here, so a plain film posts without the film workshop (sz/ours) in the repo
++        return True, "not an ORG video"
+     from pipeline import director
+ 
+     return director.post_allowed(meta)
+diff --git a/pipeline/sz_sound.py b/pipeline/sz_sound.py
+index 3b7ba331..96b4e264 100644
+--- a/pipeline/sz_sound.py
++++ b/pipeline/sz_sound.py
+@@ -249,11 +249,11 @@ def noisy(m: dict) -> bool:
+     return bool(s) and (s["hiss"] > L["hiss"] or s["hum"] > L["hum"] or s["swell"] > L["swell"] or s["notes"] < L["notes"])
+ 
+ 
+-def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None) -> list[str]:
++def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None, rest: int = WINDOW) -> list[str]:
+     """n tracks: the script's moods and language first, none of the last ten films', the longest rested first among equals."""
+     want, hi = want or look.moods(script), str(script.get("lang", "en")) == "hi"
+     heard = lambda f: f.get("tracks") or [f["music"]]
+-    used = {t for f in last[-WINDOW:] for t in heard(f)}
++    used = {t for f in last[len(last) - min(rest, len(last)):] for t in heard(f)}
+     ago = {t: len(last) - 1 - k for k, f in enumerate(last) for t in heard(f)}
+     rnd = random.Random(f"{seed}|{script.get('niche')}")
+     rows = []
+@@ -428,24 +428,27 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx:
+         # Match the final mix gate before offering a track to either chooser.
+         # Prefer the main mood, then continue a fitting cue over a needless cut.
+         moods = p["moods"][:3]
+-        ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods)
+-        fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
+-        # Only fetch a recording if the local library cannot cover this scene.
+-        fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
+-                                 moods[0] not in idx["music"][t]["moods"], t not in gone))
+-        for t in fits:
+-            m = idx["music"][t]
+-            try:
+-                cut = cut_part(m, p, mp)
+-            except ValueError as e:
+-                errors.append(str(e))
+-                continue
+-            if "url" in m and cands:
+-                break
+-            if "url" in m and not usable(m):
+-                continue
+-            cands.append((t, cut))
+-            if len(cands) == 3 or t in gone:
++        for rest in (WINDOW, 6, 3, 1, 0):      # nothing left that fits: the tracks rest a shorter time. Mood, noise and length stay as strict
++            ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods, rest)
++            fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
++            # Only fetch a recording if the local library cannot cover this scene.
++            fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
++                                     moods[0] not in idx["music"][t]["moods"], t not in gone))
++            for t in fits:
++                m = idx["music"][t]
++                try:
++                    cut = cut_part(m, p, mp)
++                except ValueError as e:
++                    errors.append(str(e))
++                    continue
++                if "url" in m and cands:
++                    break
++                if "url" in m and not usable(m):
++                    continue
++                cands.append((t, cut))
++                if len(cands) == 3 or t in gone:
++                    break
++            if cands:
+                 break
+         if not cands:
+             detail = "; ".join(errors[:3]) or "no eligible track after noise, availability and rotation checks"
+@@ -469,6 +472,8 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx:
+         out["tried"] = tried
+     dump(f, out)
+     dump(ep / "audio" / "music_plan.json", dict(mp, id=tid))
++    if again and old and (ep / "audio" / "events.json").exists():      # only the music changes: the maker's corrected cue list stays
++        return out
+     ev = draft_events(script, tl, mp, idx, last, ep.name)
+     if own:     # the approvals belong to the real library, not to a list handed in
+         ev = sound_approved.choose(ev, tl, last, idx, SR, rest=WINDOW, starts=starts)
+@@ -582,11 +587,11 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray,
+         x, lead = cue_sound(e, s, base, voice)
+         return x, lead, s["sha256"]
+ 
+-    from .sound_library import reviewed_audio
+     if not {"verdict", "sample_sha256"} & e.keys():     # a cue of the bot's own choice names the sound only; the approval lies in the registry
+         row = sound_approved.find(e["library_id"])
+         x, digest = sound_approved.audio(row, SR), row["sample_sha256"]
+     else:
++        from .sound_library import reviewed_audio      # only the automation has it; the skills play the approved sounds
+         x, digest = reviewed_audio(e, SR), e["sample_sha256"]
+     if x.ndim == 1:
+         x = np.repeat(x[:, None], 2, axis=1)
+diff --git a/sz/ours/RULES_PACKET.md b/sz/ours/RULES_PACKET.md
+index f1dcf25e..1eda4e08 100644
+--- a/sz/ours/RULES_PACKET.md
++++ b/sz/ours/RULES_PACKET.md
+@@ -11,7 +11,7 @@ STORY (lines.json, design.md)
+ - design.md has a needs list: for every action the source, the OPENING it passes through (and when it opens), the surface it ends on, the seat under every sitting figure, the door of every entrance, the hand holding each prop.
+ VOICE: 230-250 wpm (stock English), 160-185 wpm (private English narrator or Hindi); transcript of vo.wav must match lines.json at >= 0.99.
+ FILM (film.js, built from the pack engine; import './lib/staging.js' as ST)
+-- One continuous camera. A hard cut only where the place or the time changes (at most 3), listed in cuts with why; a time jump says so ("days later") or skip: true.
++- One continuous camera. A hard cut only where the place or the time changes (at most 2), listed in cuts with why; a time jump says so ("days later") or skip: true.
+ - THE CAMERA GOES WITH THE ACTION (owner; a goal, not a quota: choose the moves this story deserves, quiet where that is stronger): nobody watches the whole film from one seat. Every film invents its own camera, staging, light and rhythm from its story. A moment the owner loves, as an example and no pattern: first the hand, then along with the struck striker, all the way to where it goes. Big moves, no jerk nobody meant: `camAt = ride(base, beats)` (lib/camera_ride.js) puts the beats on the look plan's move.
+ - PEOPLE STAND WHERE THEY WOULD REALLY BE: each at their own work, spread through the room, some near, some far, some turned away. A row before the camera with everybody in one picture is the lazy default; choose it only when it is the point.
+ - camera.json (if it helps you, at the look step; sz/ours/tools/camera_plan.py): "places" [{lines, people: {name: [x, z]}}] and for every line {line, side (degrees round the action), size (close, medium, wide), in_picture, follow (what the camera goes with, or null), move (start, way, end), why}. Your own working plan: no duty, no gate, only hints.
+diff --git a/sz/ours/skills/build.py b/sz/ours/skills/build.py
+index d503cec3..d1aa73a9 100644
+--- a/sz/ours/skills/build.py
++++ b/sz/ours/skills/build.py
+@@ -37,6 +37,7 @@ DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWOR
+ WORDS = [
+     (r"C:/Users/Asus/[^\s\"'`)\]]*", ""), (r"[A-Z]:/(?:s6|backup|tmp)[^\s\"'`)\]]*", ""),
+     (r"\s*\((?:owner|Dio)[^()\n]{0,80}\)", ""), (r"\bDio's own words\b", "the rule"), (r"\bDio's\b", "the maker's"), (r"\bDio\b", "the maker"),
++    (r"(?i)\bthe \*{0,2}cons ?& ?coins\*{0,2}(?= (?:hindi )?channel)", "the"),
+     (r"\bCONS & COINS\b", "MY CHANNEL"), (r"(?i)\bcons ?(?:&|and|-and-) ?coins(?:-sz)?\b", "the channel"), (r"(?i)segment ?zero\w*", "ORG"),
+     (r"\bSZ(?=[0-9])", "M"), (r"\bSZ_", "ORG_"), (r"\bSZ\b", "ORG"), (r"szjudge_", "judge_"),
+     (r"(?<![A-Za-z0-9])sz_(?=[a-z])", "org_"), (r"(?<![A-Za-z0-9_])sz/", "org/"), (r"([\"'])sz\1", r"\1org\1"), (r"\bsz-(?=[a-z*])", "org-"), (r"\bsz\.ours", "org.ours"), (r"sfx/sz\b", "sfx/org"),
+@@ -215,6 +216,8 @@ def library(s: Skill) -> None:
+         s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
+     for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
+         s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
++    if s.lang == "en":      # studio.py library points to it
++        s.put(vis / "CATALOG.md", "studio/org/pack/plugin/skills/org-visual/CATALOG.md")
+     story = s.studio / "org/pack/plugin/skills/org-story/references/script.md"
+     t = story.read_text(encoding="utf-8")
+     near = "A lighthouse keeper switched off his own light on the stormiest night of the year."      # too near to a film that somebody else has made
+@@ -225,7 +228,7 @@ def library(s: Skill) -> None:
+     # ours: the helpers of the engine and this language's things only
+     for f in sorted((OURS / "lib").glob("*.js")):
+         s.put(f, f"studio/org/ours/lib/{f.name}")
+-    s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith("_demo.js"))
++    s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith("_demo.js") and not r.startswith("cast/proof/"))
+     s.tree(OURS / "lib" / "tex", "studio/org/ours/lib/tex")
+     if s.lang == "hi":      # every film starts from the engine's film.js; the engine's own one is an English story
+         s.text("studio/org/pack/plugin/skills/org-visual/engine/film.js", (SRC / "film_start_hi.js").read_text(encoding="utf-8"))
+@@ -234,9 +237,10 @@ def library(s: Skill) -> None:
+     s.text("studio/org/ours/lib/INDEX.json", json.dumps({"about": f"The only library of this skill ({s.lang}).", "entries": [dict(e, path=clean(e["path"])) for e in lib["entries"] if e["path"].startswith("sz/") and here(e["path"])]}, ensure_ascii=False, indent=1))
+     m = json.loads((OURS / "models" / "INDEX.json").read_text(encoding="utf-8"))
+     m["entries"] = [e for e in m["entries"] if here(e["module"])]
+-    for e in m["entries"]:      # our proof folders are not shipped; a saved model keeps its GLB
+-        if e.get("glb"):
+-            s.put(ROOT / e["glb"], f"studio/{clean(e['glb'])}")
++    for e in m["entries"]:      # our proof folders and the GLB copies are not shipped, a film uses the .js; a build that is not saved yet keeps its row as it is, so that desk/director.py facts() leaves it out
++        if (ROOT / str(e.get("glb") or "none")).is_file() or not str(e.get("proof", "")).startswith("sz/ours/models/proof/"):
++            e.pop("glb", None)
++            e.pop("proof", None)
+     s.text("studio/org/ours/models/INDEX.json", clean(json.dumps(m, ensure_ascii=False, indent=1)))
+     s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md", lambda t: "> Building a thing goes by guide/new_thing.md: `python studio.py thing`.\n\n" + book(t))
+     s.tree(OURS / "models" / "quality_refs", "studio/org/ours/models/quality_refs")
+@@ -245,6 +249,7 @@ def library(s: Skill) -> None:
+ 
+ def book(t: str) -> str:
+     """The workshop's own programs are not in the skill: a buyer's AI that reads their commands would run them. One command does it here."""
++    t = re.sub(r"python -m (?:pipeline|desk)\.look plan <episode>", "python studio.py look <video> --plan", t)
+     return re.sub(r"(?:PYTHONUTF8=1 )?(?:python|node|bash) (?:-m (?:pipeline|desk)\.\w+|(?:sz|org)/ours/tools/[\w.]+|tools/(?:cast|bat|model|spares)\w*\.\w+)[^`\n|]*", "python studio.py thing ...", t)
+ 
+ 
+@@ -252,7 +257,7 @@ def rules(s: Skill) -> None:
+     for t in TOOLS:
+         edit = None
+         if t == "add-ours.mjs":
+-            edit = lambda x: swap(x, ("path.join(OURS, '..', '..', ...'.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'.split('/'))", "path.join(OURS, 'fonts', 'Poppins-ExtraBold.ttf')"))
++            edit = lambda x: swap(x, ("path.join(OURS, '..', '..', 'toon2d', 'fonts', 'Poppins-ExtraBold.ttf')", "path.join(OURS, 'fonts', 'Poppins-ExtraBold.ttf')"))
+         elif t == "sz_rules.py":
+             edit = lambda x: x.replace("sz/ours/requirements-sz.txt", "requirements.txt")
+         elif t == "thumb.py":
+@@ -264,14 +269,22 @@ def rules(s: Skill) -> None:
+     for d in DOCS:
+         edit = None
+         if d == "MISTAKES.md":      # how our own bot went wrong is no buyer's business
+-            edit = lambda t: re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t)
++            edit = lambda t: "# Mistakes already made\n\nRead at the start of every video. `check` names what catches each one.\n\n" + re.sub(r" \| where: [^|]*(?=\|)", " ", re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t[t.index("## "):]))
++        elif d == "RULES_PACKET.md":
++            keep = "VOICE: 160-185 words a minute" if s.lang == "hi" else "VOICE: 230-250 words a minute"
++            edit = lambda t: re.sub(r"VOICE: 230-250 wpm \(stock English\), 160-185 wpm \(private English narrator or Hindi\)", keep, t if s.lang == "hi" else re.sub(r"(?s)<!-- packet:sz-rules-hi -->.*?<!-- /packet:sz-rules-hi -->\n?", "", t))
+         elif d in ("CHARACTER_STANDARD.md", "MODEL_STANDARD.md", "LOOK_LIBRARY.md"):
+             edit = lambda t: note + book(t)
+         s.put(OURS / d, f"studio/org/ours/{d}", edit)
+     s.put(ROOT / "toon2d" / "fonts" / "Poppins-ExtraBold.ttf", "studio/org/ours/fonts/Poppins-ExtraBold.ttf")
+     s.put(ROOT / "toon2d" / "fonts" / "OFL-Poppins.txt", "studio/org/ours/fonts/OFL-Poppins.txt")
+     for f in sorted((OURS / "variety").glob("*.json")):
+-        d = json.loads(f.read_text(encoding="utf-8"))
++        raw = f.read_text(encoding="utf-8").replace("Cons & Coins", "@yourchannel")      # the buyer's own line
++        raw = re.sub(r"Render a clean still \(nocap=1&s=2\), measure the boxes of hero and prop, run sz/ours/tools/thumb\.py: it does the layout\.", "Write thumb.json (guide/package.md): studio.py package does the layout.", raw)
++        if s.lang == "en":
++            raw = re.sub(r" ?\(Hindi[ :][^()]*\)", "", re.sub(r" ?In Hindi[^.\"]*\.", "", raw)).replace(", English (Hindi):", ":")
++            raw = re.sub(r"(\d+/\d+) \(\d+/\d+\)", r"\1", raw)
++        d = json.loads(raw)
+         if "options" in d:      # one language only: its options, its worked examples
+             d["options"] = {k: dict(o, worked={s.lang: o["worked"][s.lang]} if isinstance(o.get("worked"), dict) and s.lang in o["worked"] else o.get("worked")) for k, o in d["options"].items() if s.lang in (o.get("langs") or [s.lang])}
+         s.text(f"studio/org/ours/variety/{f.name}", clean(json.dumps(d, ensure_ascii=False, indent=1)))
+diff --git a/sz/ours/skills/src/SKILL.md b/sz/ours/skills/src/SKILL.md
+index 9fb26f52..15e608e9 100644
+--- a/sz/ours/skills/src/SKILL.md
++++ b/sz/ours/skills/src/SKILL.md
+@@ -23,7 +23,7 @@ write whole files, do not explain them.
+ 
+ ## 1. Set up (once)
+ 1. `python "<this folder>/setup.py" --check` tells what this computer has.
+-2. Something missing? Tell the buyer what it is for, ask, then `python "<this folder>/setup.py" --install-tools`. (No Python at all: Windows `winget install Python.Python.3.12`, macOS `brew install python`.)
++2. Something missing? Tell the buyer what it is for, ask, then `python "<this folder>/setup.py" --install-tools`. (No Python at all: Windows `winget install Python.Python.3.12`, macOS `brew install python@3.13`; 3.14 and newer do not work yet.)
+ 3. The buyer picks an empty folder. `python "<this folder>/setup.py" "<that folder>"` (5 to 15 minutes, mostly downloads). From here on work inside that folder.
+ 
+ ## 2. Ask (every video)
+diff --git a/sz/ours/skills/src/brain.py b/sz/ours/skills/src/brain.py
+index 6f7ece47..b390f600 100644
+--- a/sz/ours/skills/src/brain.py
++++ b/sz/ours/skills/src/brain.py
+@@ -51,8 +51,18 @@ def ask(prompt, files, to="judge"):
+     raise Waiting(question.resolve(), answer.resolve())
+ 
+ 
+-def forget():
+-    """The answers used in this run could not be read as a verdict: ask again next time."""
++def answer_of(prompt, files) -> Path:
++    key = hashlib.sha256((prompt + "|".join(f.name for f in [Path(f) for f in files if Path(f).exists()][: HERE["most"]])).encode("utf-8")).hexdigest()[:12]
++    return Path(HERE["folder"]) / f"{key}.answer.json"
++
++
++def forget(one: Path | None = None):
++    """The answers used in this run could not be read as a verdict: ask again next time. one: only this answer."""
++    if one:
++        if one.exists():
++            one.replace(one.with_suffix(".refused"))
++        HERE["answers"] = [a for a in HERE["answers"] if a != one]
++        return
+     for a in HERE["answers"]:
+         if a.exists():
+             a.replace(a.with_suffix(".refused"))
+diff --git a/sz/ours/skills/src/craft.md b/sz/ours/skills/src/craft.md
+index e884033e..7d099774 100644
+--- a/sz/ours/skills/src/craft.md
++++ b/sz/ours/skills/src/craft.md
+@@ -12,7 +12,7 @@ work it out? Then take a person or a thing out of the story.
+ 6 AFTER IT: what new thing does each later line bring? A line that repeats is taken out.
+ 7 LAST LINE: which word or thing from the first lines comes back? This is "payoff".
+ 8 INSIDE: ask it for every line: does this line explain an inside, or how something works? Yes: one entry in "intended" with "what": "see-inside".
+-9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended".
++9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended". "what" is exactly one of: ghost, see-inside, floating, frozen, size, upside-down, broken, missing-part, magic, dream.
+ 10 FEELING, first the voice: every line gets "feel": plain, quiet, low, quick, loud, sad, glad, angry, afraid, surprised, wonder, tired, proud or tender. Most are plain. The wrong opinion = loud. The answer to it = quiet.
+ The answer seen = low, with 0.5 before it in "pauses". The last line = plain. Then "size", one question: how big is this moment? A small thing by the way = short. A thought = mid. The one moment the film is about = long.
+ Then the faces: who is seen in this line, which face, which length, on which word? "faces": [{"who": "policeman", "what": "surprise", "size": "long", "at": "prints"}]. Never the same feeling with the same length in two lines in a row. At
+diff --git a/sz/ours/skills/src/hear.py b/sz/ours/skills/src/hear.py
+index 4012535e..27363713 100644
+--- a/sz/ours/skills/src/hear.py
++++ b/sz/ours/skills/src/hear.py
+@@ -36,7 +36,11 @@ def alike(a: str, b: str) -> bool:
+         return all(alike(i, j) for i, j in zip(v, w, strict=True))
+     if LANG != "hi":
+         return a.replace(" ", "") == b.replace(" ", "")
++    if any(c.isdigit() for c in a + b):      # a digit has no sound here: 40 and 90 were "the same sound"
++        return a.replace(" ", "") == b.replace(" ", "")
+     x, y = "".join(map(sounds, v)), "".join(map(sounds, w))
++    if not x or not y:
++        return a == b
+     if len(v) == len(w) == 1 and x and y and x != y:
+         vowel = lambda s: s[-1] if s[-1] in "aeiou" else ""
+         if vowel(x) and vowel(y) and vowel(x) != vowel(y) or x[0] != y[0] or len(min(x, y, key=len)) < 3:      # मेरा, तेरा: the start too. बोला, बोली: the end is the meaning. A very short word is right or wrong
+@@ -61,11 +65,13 @@ def listen(name: str, vo: Path, tl: dict, lines: list, R) -> dict:
+     from scipy.signal import resample_poly
+ 
+     model = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=max(4, (os.cpu_count() or 4) - 2))
++    digits = [i for t, i in model.hf_tokenizer.get_vocab().items() if any(c in "0123456789" for c in t) and not t.startswith("<|")]      # चालीस, not 40 (as desk/org_voice.py hear does it)
+     a, sr = sf.read(str(vo), dtype="float32", always_2d=True)
+     a, heard = resample_poly(a.mean(axis=1), 16000, sr).astype("float32"), {}
+     for x in lines:
+         t0, t1 = R.line_span(tl, x["id"])
+-        segs, _ = model.transcribe(a[int(max(0, t0 - .15) * 16000):int((t1 + .25) * 16000)], language=LANG, beam_size=5, condition_on_previous_text=False)
++        segs, _ = model.transcribe(a[int(max(0, t0 - .15) * 16000):int((t1 + .25) * 16000)], language=LANG, beam_size=5, condition_on_previous_text=False,
++                                   suppress_tokens=[-1] if any(c.isdigit() for c in x["text"]) else [-1, *digits])
+         heard[x["id"]] = " ".join(s.text for s in segs)
+     return heard
+ 
+diff --git a/sz/ours/skills/src/marks.py b/sz/ours/skills/src/marks.py
+index 1e09cb11..8ae7bab0 100644
+--- a/sz/ours/skills/src/marks.py
++++ b/sz/ours/skills/src/marks.py
+@@ -87,7 +87,7 @@ def card(channel: str, question: str, t: float) -> Image.Image:
+ 
+ 
+ def probe(film: Path) -> dict:
+-    return json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(film)], check=True, capture_output=True, text=True).stdout)
++    return json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(film)], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
+ 
+ 
+ def apply(film: Path, out: Path, channel: str, question: str) -> None:
+diff --git a/sz/ours/skills/src/setup.py b/sz/ours/skills/src/setup.py
+index 884e86c4..b698d980 100644
+--- a/sz/ours/skills/src/setup.py
++++ b/sz/ours/skills/src/setup.py
+@@ -7,6 +7,8 @@
+   python setup.py --offline-voice                      (in the studio) the offline voice, about 120 MB
+   add --words-only to a setup for a first script without the drawing engine
+ """
++import hashlib
++import json
+ import os
+ import shutil
+ import subprocess
+@@ -17,12 +19,26 @@ from pathlib import Path
+ HERE = Path(__file__).resolve().parent
+ WIN, MAC = os.name == "nt", sys.platform == "darwin"
+ PROGRAMS = {   # program: (what for, Windows, macOS, Linux)
++    "python": ("3.11, 3.12 or 3.13: runs the studio", "Python.Python.3.12", "python@3.13", "python3.12"),
+     "node": ("draws the film", "OpenJS.NodeJS.LTS", "node", "nodejs"),
+     "ffmpeg": ("joins picture and sound", "Gyan.FFmpeg", "ffmpeg", "ffmpeg"),
+     "chrome": ("the drawing window", "Google.Chrome", "--cask google-chrome", "google-chrome-stable"),
+ }
+ 
+ 
++def python():
++    """A Python for the studio: 3.11, 3.12 or 3.13. The free listener and the offline voice have no package for a newer one yet (tried 27 December 2026: nothing on 3.15, no offline voice on 3.14)."""
++    if (3, 11) <= sys.version_info[:2] <= (3, 13):
++        return sys.executable
++    for v in ("3.13", "3.12", "3.11"):
++        ask = ["py", f"-{v}"] if WIN else [f"python{v}"]
++        if at := shutil.which(ask[0]):
++            r = subprocess.run([at, *ask[1:], "-c", "import sys; print(sys.executable)"], capture_output=True, text=True, check=False)
++            if not r.returncode and r.stdout.strip():
++                return r.stdout.strip()
++    return None
++
++
+ def chrome():
+     spots = [os.environ.get("CHROME_PATH", ""), *(str(Path(os.environ.get(v, "C:/")) / "Google/Chrome/Application/chrome.exe") for v in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA")),
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+@@ -45,14 +61,13 @@ def drawing_device():
+ 
+ def missing(out=print):
+     rows, bad = [], []
+-    rows.append(("Python 3.11 or newer", sys.version_info >= (3, 11), sys.version.split()[0]))
+     for p, (why, *_rest) in PROGRAMS.items():
+-        at = chrome() if p == "chrome" else shutil.which(p)
++        at = chrome() if p == "chrome" else python() if p == "python" else shutil.which(p)
+         ok = bool(at)
+         if p == "node" and ok:
+             v = subprocess.run([at, "--version"], capture_output=True, text=True, check=False).stdout.strip()
+             ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 20, v
+-        rows.append((f"{p} ({why})", ok, at or "not found"))
++        rows.append((f"{p} ({why})", ok, at or f"not found{', this one is ' + sys.version.split()[0] if p == 'python' else ''}"))
+         bad += [] if ok else [p]
+     free = shutil.disk_usage(Path.cwd()).free / 1e9
+     rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
+@@ -78,25 +93,53 @@ def install_tools(bad):
+     print("Close this window and open a new one, so that the new programs are found.")
+ 
+ 
++OWN = ("config.yaml",)      # the buyer's settings: never written over
++LISTS = ("org/ours/lib/INDEX.json", "org/ours/models/INDEX.json")      # the library's lists: the buyer's own saved things stand in them too
++
++
++def bring(target: Path) -> tuple[int, list[str]]:
++    """Copies the skill into the studio, also over an older one: what the buyer changed or saved stays, what we changed comes in. (new or renewed files, files the buyer had changed: left as they are)."""
++    book, src, sha, new, kept = target / ".skill_files.json", {}, lambda p: hashlib.sha256(p.read_bytes()).hexdigest(), 0, []
++    src = {f.relative_to(HERE / "studio").as_posix(): f for f in (HERE / "studio").rglob("*") if f.is_file()} | {f.relative_to(HERE).as_posix(): f for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt")
++                                                                                                             for f in ([HERE / n] if (HERE / n).is_file() else (HERE / n).rglob("*")) if f.is_file()}
++    was = json.loads(book.read_text(encoding="utf-8")) if book.exists() else {}
++    now = {}
++    for r, f in src.items():
++        d, now[r] = target / r, sha(f)
++        if d.exists() and sha(d) == now[r]:
++            continue
++        if d.exists() and r in OWN:
++            continue
++        text = None
++        if d.exists() and r in LISTS:
++            a, b = json.loads(f.read_text(encoding="utf-8")), json.loads(d.read_text(encoding="utf-8"))
++            have = {e["id"] for e in a["entries"]}
++            a["entries"] += [e for e in b["entries"] if e["id"] not in have and (e["id"].startswith("own:") or str(e.get("source", "")).startswith("own work, made for "))]
++            text = json.dumps(a, ensure_ascii=False, indent=1)
++        elif d.exists() and was and sha(d) != was.get(r):
++            kept.append(r)
++            continue
++        d.parent.mkdir(parents=True, exist_ok=True)
++        part = d.with_name(d.name + ".part")      # stopped in the middle: the next run sees no half file
++        part.write_text(text, encoding="utf-8", newline="\n") if text is not None else shutil.copyfile(f, part)
++        part.replace(d)
++        new += 1
++    book.write_text(json.dumps(now, indent=0), encoding="utf-8")
++    return new, kept
++
++
+ def studio(target: Path, words_only: bool):
+     target.mkdir(parents=True, exist_ok=True)
+     if (target / "studio.py").exists():
+-        print("the studio is there already: only what is missing is added, videos and library stay as they are")
++        print("the studio is there already: new and better files of this skill come in; your videos, your saved things and your settings stay")
+     elif any(p.name not in (".claude", ".git") for p in target.iterdir()):
+         raise SystemExit(f"{target} is not empty: use a new empty folder")
+-    for f in (HERE / "studio").rglob("*"):
+-        d = target / f.relative_to(HERE / "studio")
+-        if f.is_file() and not d.exists():
+-            d.parent.mkdir(parents=True, exist_ok=True)
+-            shutil.copyfile(f, d)
+-    for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt"):
+-        s, d = HERE / n, target / n
+-        if s.exists() and not d.exists():
+-            shutil.copytree(s, d) if s.is_dir() else shutil.copyfile(s, d)
++    n, kept = bring(target)
++    print(f"{n} files brought in" + (f"; you had changed these, they stay as they are: {', '.join(kept[:12])}" if kept else ""))
+     venv = target / ".venv"
+     py = venv / ("Scripts/python.exe" if WIN else "bin/python")
+     if not py.exists():
+-        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
++        subprocess.run([python(), "-m", "venv", str(venv)], check=True)
+     print("Python packages (a few minutes the first time) ...")
+     subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "-r", str(target / "requirements.txt")], check=True)
+     ears = "large-v3-turbo" if "lang: hi" in (target / "config.yaml").read_text(encoding="utf-8") else "small.en"
+@@ -119,7 +162,9 @@ def offline_voice():
+     d.mkdir(exist_ok=True)
+     for local, remote in (("kokoro.onnx", "kokoro-v1.0.int8.onnx"), ("voices.bin", "voices-v1.0.bin")):
+         if not (d / local).exists():
+-            urllib.request.urlretrieve("https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/" + remote, d / local)
++            part = d / f"{local}.part"      # a download that breaks off never gets the real name
++            urllib.request.urlretrieve("https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/" + remote, part)
++            part.replace(d / local)
+     py = HERE / ".venv" / ("Scripts/python.exe" if WIN else "bin/python")
+     subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "kokoro-onnx==0.6.1"], check=True)
+     print("offline voice ready: python studio.py voices")
+diff --git a/sz/ours/skills/src/studio.py b/sz/ours/skills/src/studio.py
+index 03dce93c..9f9127a6 100644
+--- a/sz/ours/skills/src/studio.py
++++ b/sz/ours/skills/src/studio.py
+@@ -62,6 +62,7 @@ OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
+ TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
+ CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
+ LANG = CFG["lang"]
++CHANNEL = (re.search(r'handle: *"?(@[\w.-]+)', (ROOT / "config.yaml").read_text(encoding="utf-8")) or ("", ""))[1].replace("@mychannel", "")      # the buyer's own, once written there
+ os.environ.setdefault("ORG_ASR_MODEL", "large-v3-turbo" if LANG == "hi" else "small.en")      # chosen by measuring four listeners on a right voice (6, 2, 1 and 2 of 13 Hindi lines wrongly named)
+ os.environ.setdefault("ORG_WHISPER_WORDS", os.environ["ORG_ASR_MODEL"])      # the final's sound check hears with the same one, the setup has it
+ WHO = "free" if "-free-" in CFG["skill"] else "claude"
+@@ -87,12 +88,22 @@ def dump(p: Path, d) -> None:
+     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+ 
+ 
++def plain(ep: Path) -> None:
++    """Windows editors and PowerShell put a mark before a text (UTF-8 with BOM) or write UTF-16; the checkers read plain UTF-8 only and would say that the file is missing."""
++    for f in [*ep.glob("*.json"), *ep.glob("*.md"), *ep.glob("*.js")]:
++        b = f.read_bytes()
++        code = "utf-8-sig" if b.startswith(b"\xef\xbb\xbf") else "utf-16" if b[:2] in (b"\xff\xfe", b"\xfe\xff") else ""
++        if code:
++            f.write_bytes(b.decode(code, "replace").replace("\r\n", "\n").encode("utf-8"))
++
++
+ def ep_of(slug: str, there: bool = True) -> Path:
+     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+         stop("a video's name has small letters, digits and hyphens only, for example lost-watch")
+     ep = WS / "episodes" / slug
+     if there and not (ep / "answers.json").exists():
+         stop(f"there is no video '{slug}' yet: python studio.py new {slug} --topic \"...\"")
++    plain(ep)
+     return ep
+ 
+ 
+@@ -163,6 +174,7 @@ def desk():
+         judge_rules.closed_fixes = closed_fixes
+ 
+         director.step_packet = step_packet
++        variety.BRIEF = variety.BRIEF | {"final": tuple(s for s in variety.BRIEF["final"] if s != "slot")}      # the buyer uploads
+         variety.GATES = {"script": tuple(g for g in variety.GATES["script"] if g != "voice"), "mid": ("caption",), "final": ("music", "cues")}      # the buyer chooses the voice
+     return director
+ 
+@@ -447,7 +459,7 @@ def c_new(a) -> int:
+     dump(ep / "answers.json", {"topic": a.topic, "voice": a.voice, "style": a.style, "mood": mood, "lang": LANG})
+     d = desk()
+     d.start_video(ep)
+-    if WHO == "free":      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)
++    if WHO == "free" or (a.style != "surprise" and "own" in shapes[a.style]["p"]):      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)
+         variety.plan_episode(ep, LANG, WHO, {"niche": a.niche, "mood": mood or ["curious"], "topic": a.topic}, structure=None if a.style == "surprise" else a.style)
+     print(f"'{a.video}' is ready.")
+     return c_next(a)
+@@ -596,6 +608,12 @@ def craft(part: str, ep: Path) -> str:
+     return "\n\n".join(out)
+ 
+ 
++def hooked(vp: dict, words: list) -> list:
++    """Line 1 has the hook's own length."""
++    h = ((vp.get("hook") or {}).get("p") or {}).get("words")
++    return [min(max(words[0], h[0]), h[1]), *words[1:]] if h else words
++
++
+ def c_brief(a) -> int:
+     from desk import look, variety
+ 
+@@ -603,7 +621,7 @@ def c_brief(a) -> int:
+     j = load(ep / "lines.json", {}) or {}
+     ans = load(ep / "answers.json")
+     if a.step == "script":
+-        t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
++        t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=None, variety_plan=variety.load_plan(ep))
+         from desk import sketches
+ 
+         t = "\n\n".join(x for x in (sketches.chosen(load(ep / "story.json")), craft("script", ep), t) if x)
+@@ -623,7 +641,7 @@ def c_brief(a) -> int:
+     if a.step == "script" and (vp := variety.load_plan(ep)) and "tempo" in vp and "lines" in (vp.get("structure") or {}).get("p", {}):
+         n = vp["structure"]["p"]["lines"][0]
+         t += (f"\n\nWORDS OF EACH LINE ({n} lines, this is the TEMPO of the plan worked out; two words more or less are fine): "
+-              + ", ".join(f"l{i} {w}" for i, w in enumerate(variety.beat_words(vp["tempo"]["p"]["pattern"], n, 130 if LANG == "hi" else 180), 1))
++              + ", ".join(f"l{i} {w}" for i, w in enumerate(hooked(vp, variety.beat_words(vp["tempo"]["p"]["pattern"], n, 130 if LANG == "hi" else 180)), 1))
+               + f"\nAn option that this story has no person, rule or thing for: python studio.py swap {ep.name} angle|hook|tempo|voice|cast|place|prop gives another one. Never bend the story to an option.")
+     faults = d.open_faults(ep) if a.step in ("mid", "final") else []
+     head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
+@@ -726,6 +744,8 @@ def c_judge(a) -> int:
+             res = {"verdict": "fix", "judge": "second reader", "fixes": weak, "notes": []}
+         else:
+             res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
++        if d.only_unanswered(res):      # every named row is a question the reader left open: the same words would find the same answer file for ever
++            brain.forget()
+         if step == "script":
+             dump(qc(ep) / "script_machine.json", res.get("fixes") if res.get("judge") == "machine" else [])
+         if step == "script" and res.get("judge") not in ("none", "machine"):
+@@ -757,9 +777,14 @@ def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
+     from desk import maker_talk
+ 
+     maker_talk.maker = lambda prompt: json.loads(re.search(r"\{.*\}", brain.ask(f"(film {sha})\n{prompt}", [], to="maker"), re.DOTALL)[0])
++    asked: set = set()
+ 
+     def asker(prompt, files):      # the film's own mark: an answer about an older drawing is never used again
+-        t = brain.ask(f"(film {sha})\n{prompt}", files)
++        q = f"(film {sha})\n{prompt}"
++        if q in asked:      # asked twice in one run: that one answer could not be used, only it is asked anew
++            brain.forget(brain.answer_of(q, files))
++        asked.add(q)
++        t = brain.ask(q, files)
+         return json.loads(re.search(r"\{.*\}", t, re.DOTALL)[0])
+ 
+     return film_judge.for_director(ep, stage, out, again, asker=asker)
+@@ -802,6 +827,14 @@ def c_approve(a) -> int:
+     d = load(ep / "approvals.json", {}) or {}
+     d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)} | ({"film": film_mark(ep)} if a.step == "final" else {})
+     dump(ep / "approvals.json", d)
++    if a.step == "script" and WHO == "free":      # these worked examples are used up: the next video gets others
++        from desk import look, variety
++
++        plan = variety.load_plan(ep)
++        if not variety.own(plan):
++            look.note_example(LANG, look.example_for(LANG, ep.name, None))
++        if plan:
++            variety.note_shown(plan, "script", LANG)
+     return c_next(a)
+ 
+ 
+@@ -895,6 +928,8 @@ def c_voice(a) -> int:
+                                                                     f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))
+     else:
+         stop("no such voice: python studio.py voices")
++    if (long := seconds(ep) + 3.4) > 89:      # marks.measure refuses it, and would say so only when everything is drawn
++        stop(f"the film would be {long:.0f} s long with its end card, 89 s is the most: shorten the script, judge it again, then the voice again")
+     print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
+     named(ep, run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT))
+     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
+@@ -1007,7 +1042,7 @@ def c_draw(a) -> int:
+         ch, parts = 3, ep / "out" / "chunks"
+         parts.mkdir(parents=True, exist_ok=True)
+         must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
+-        n = int(-(-dur // ch))
++        n = max(1, int(-(-(dur - 1 / 60) // ch)))      # a rest of less than half a picture is no chunk: it would be a film without a picture
+         for i in range(n):
+             f = parts / f"c{i:03d}.mp4"
+             if not f.exists() or not f.stat().st_size:
+@@ -1108,7 +1143,7 @@ def c_package(a) -> int:
+     if j.get("option") not in kinds and (j.get("option") or not (ep / "variety" / "plan.json").exists()):
+         stop("choose the thumbnail's layout, \"option\" in thumb.json: " + "; ".join(f"{k} ({o['what']})" for k, o in kinds.items()))
+     opt = ["--option", j["option"]] if j.get("option") else []
+-    must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], *opt)
++    must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], "--mark", a.channel, *opt)
+     if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
+         return 1
+     from desk import marks
+@@ -1193,7 +1228,7 @@ def main() -> int:
+     add("repairs", c_repairs, "video")
+     add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
+         region={"default": "India" if LANG == "hi" else "any"}, what={"default": ""}, facts={"default": ""}, keywords={"default": ""}, scale={"type": float, "default": 1.0}, quality={"action": "store_true"})
+-    add("package", c_package, "video", channel={"default": ""})
++    add("package", c_package, "video", channel={"default": CHANNEL})
+     a = ap.parse_args()
+     if a.fn in (c_look, c_stills, c_precheck, c_draw, c_repairs, c_thing, c_package) or (a.fn is c_judge and a.step not in ("script", "camera")):
+         pencil()
+diff --git a/sz/ours/tools/add-ours.mjs b/sz/ours/tools/add-ours.mjs
+index bf9e66d4..0cec5ca0 100644
+--- a/sz/ours/tools/add-ours.mjs
++++ b/sz/ours/tools/add-ours.mjs
+@@ -14,7 +14,7 @@ const done = [];
+ for (const [dir, from] of [['lib', 'lib'], ['props', 'lib/en/props'], ['props', 'lib/hi/props'], ['cast', 'lib/hi/cast'], ['cast', 'lib/en/cast'], ['sets', 'lib/en/sets'], ['sets', 'lib/hi/sets'], ['sets', 'sets'], ['tex', 'lib/tex']]) { const src = path.join(OURS, from); if (!existsSync(src)) continue; mkdirSync(path.join(EP, dir), { recursive: true });
+   for (const f of readdirSync(src).filter(f => f.endsWith(dir === 'tex' ? '.jpg' : '.js'))) { const d = path.join(EP, dir, f); if (existsSync(d) && !force) continue; cpSync(path.join(src, f), d); done.push(`${dir}/${f}`); } }
+ // what sets/bazaar.js needs beside it: the pack's geometry collector and the Devanagari face of its signs
+-for (const [f, from] of [['news_kit.js', path.join(process.cwd(), 'engine', 'sets', 'news_kit.js')], ['Poppins-ExtraBold.ttf', path.join(OURS, '..', '..', ...'.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'.split('/'))]]) {
++for (const [f, from] of [['news_kit.js', path.join(process.cwd(), 'engine', 'sets', 'news_kit.js')], ['Poppins-ExtraBold.ttf', path.join(OURS, '..', '..', 'toon2d', 'fonts', 'Poppins-ExtraBold.ttf')]]) {
+   const d = path.join(EP, 'sets', f); if (!existsSync(path.join(EP, 'sets', 'bazaar.js')) || existsSync(d)) continue;
+   if (!existsSync(from)) { console.error(`sets/bazaar.js needs ${from}`); process.exit(1); } cpSync(from, d); done.push(`sets/${f}`); }
+ // the episode's copy of the pack's figure draws a boot with its real depth (lib/boot_depth.js); sz/pack itself stays as shipped
+diff --git a/sz/ours/tools/camera_plan.py b/sz/ours/tools/camera_plan.py
+index c23a4cd9..4aeda334 100644
+--- a/sz/ours/tools/camera_plan.py
++++ b/sz/ours/tools/camera_plan.py
+@@ -51,7 +51,7 @@ def problems(plan: dict | None, lines: list[dict]) -> list[str]:
+     ids, rows, out = [x["id"] for x in lines], {}, []
+     for r in plan.get("lines") or []:
+         if isinstance(r, dict):
+-            rows[r.get("line")] = r
++            rows[str(r.get("line"))] = r
+     if lack := [i for i in ids if i not in rows]:
+         out.append(f"no camera row for {', '.join(lack)}")
+     for i in (i for i in ids if i in rows):
+@@ -75,7 +75,7 @@ def problems(plan: dict | None, lines: list[dict]) -> list[str]:
+     if lost := [i for i in ids if not any(i in (p.get("lines") or []) for p in places)]:
+         out.append(f"{', '.join(lost)} belong to no place")
+     for n, p in enumerate(places, 1):
+-        here, who = [i for i in ids if i in (p.get("lines") or [])], p.get("people") or {}
++        here, who = [i for i in ids if i in (p.get("lines") or [])], p["people"] if isinstance(p.get("people"), dict) else {}
+         if len(here) >= 4 and (s := arc([rows[i]["side"] for i in here])) < SIDES:
+             out.append(f"place {n}: every view lies within {s:.0f} degrees, {SIDES} wanted: the action is seen from one seat; stand on other sides of it")
+         if len(who) < 3:
+diff --git a/sz/ours/tools/one_draw.py b/sz/ours/tools/one_draw.py
+index ebecd3f3..31e38e06 100644
+--- a/sz/ours/tools/one_draw.py
++++ b/sz/ours/tools/one_draw.py
+@@ -63,7 +63,7 @@ def open_faults(qc: Path, before: str | None = None) -> list[dict]:
+ def times(f: dict, spans: dict[str, tuple[float, float]], dur: float) -> list[float]:
+     """The seconds at which a fault is to be seen: the times its place names, else its line, else the middle of four lines."""
+     t = f"{f.get('file') or ''} {f.get('where') or ''}"
+-    out = [float(x) for x in re.findall(r"\bt(\d+\.\d+)", t)]
++    out = [float(x) for x in re.findall(r"(?:\b|_)t(\d+\.\d+)", t)]
+     for a, b in re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to|and)\s*(\d+(?:\.\d+)?))?\s*(?:s|seconds)\b", t):
+         out += [float(a), (float(a) + float(b)) / 2, float(b)] if b else [float(a)]
+     if not out:
+diff --git a/sz/ours/tools/sz_rules.py b/sz/ours/tools/sz_rules.py
+index 14481a82..5d64a69f 100644
+--- a/sz/ours/tools/sz_rules.py
++++ b/sz/ours/tools/sz_rules.py
+@@ -53,7 +53,13 @@ BOOKISH = {"तथा": "और", "एवं": "और", "हेतु": "के
+            "भोजन": "खाना", "जल": "पानी", "गृह": "घर", "मार्ग": "रास्ता", "पुनः": "फिर", "शीघ्र": "जल्दी", "अनुसार": "हिसाब से", "कार्य": "काम", "स्थान": "जगह", "समस्या": "मुसीबत", "समाधान": "हल", "परिणामस्वरूप": "इसलिए"}
+ 
+ 
++COUNTED = "रुपये|रुपए|रुपयों|रूपये|पैसे|लोग|लोगों|आदमी|किलो|मीटर|किलोमीटर|फ़ुट|फुट|लीटर|साल|दिन|घंटे|बार|rupees|dollars|pounds|euros|people|men|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|gallons|days|hours|times|boxes|bags|bottles|copies|cars|houses"
++YEAR_SAID = rf"(?<![\d०-९])(?:1[5-9]\d\d|20\d\d|१[५-९][०-९]{{2}}|२०[०-९]{{2}})(?![\d०-९])(?:(?!\s+(?:{COUNTED})(?![\wऀ-ॿ]))|(?<=\b[Ii]n \d{{4}})|(?<=\b[Ss]ince \d{{4}})|(?<=\b[Bb]y \d{{4}})|(?<=सन् [\d०-९]{{4}}))"      # "1500 रुपये" and "2000 people" count something, they are no year
++BURNT = re.compile(r"(?<![ऀ-ॿ])जल(?=\s+(?:गय|गई|गए|रह|उठ|जा|कर|चुक|पड़))")      # जल गई, जल रहा: it burns, no word for water
++
++
+ def bookish(text: str) -> list[str]:
++    text = BURNT.sub(" ", text)
+     said = " " + " ".join(re.findall(r"[ऀ-ॣॱ-ॿ]+", text)) + " "
+     return [w for w in BOOKISH if f" {w} " in said]
+ 
+@@ -292,7 +298,7 @@ def stage_story(ep: Path, R: Report):
+     fw = (first.split() or [""])[0].strip(",.।").lower()
+     bad_open = re.match(r"^[\d०-९]{4}$", fw) or fw in P["openers"] or first.rstrip().rstrip("।").endswith("?")
+     R.add(S, "first words", not bad_open, f'"{first[:60]}": not a year, {P["openers_text"]} or a question ({lang})')
+-    years = re.findall(r"\b1[5-9]\d\d\b|\b20\d\d\b|[१][५-९][०-९]{2}|२०[०-९]{2}", text)
++    years = re.findall(YEAR_SAID, text)
+     if lang == "hi":   # channels/hindi rule 2: the voice line is Devanagari only (no Latin letters, no ₹, no decimal numbers) or Hindi TTS spells it out
+         latin = re.findall(r"[A-Za-z]+", text)
+         R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
+@@ -705,12 +711,12 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
+         return None, f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker"
+     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
+     if vid and vid.exists():
+-        strip = pk / "strip_6fps.jpg"
+-        ff("-y", "-i", str(vid), "-vf", "fps=6,scale=180:-1,tile=12x12", "-frames:v", "1", str(strip))
++        strip, secs = pk / "strip_6fps.jpg", float((probe(vid).get("format") or {}).get("duration") or 60)
++        ff("-y", "-i", str(vid), "-vf", f"fps=6,scale={180 if secs <= 30 else 120}:-1,tile=12x{max(1, -int(-secs * 6 // 12))}", "-frames:v", "1", str(strip))      # as many rows as the film has: 12x12 ended at 24 s
+         files.append(str(strip))
+         if stage == "final":
+             mute = pk / "mute_2fps.jpg"
+-            ff("-y", "-i", str(vid), "-vf", "fps=2,scale=270:-1,tile=8x8", "-frames:v", "1", str(mute))
++            ff("-y", "-i", str(vid), "-vf", f"fps=2,scale={270 if secs <= 32 else 180}:-1,tile=8x{max(1, -int(-secs * 2 // 8))}", "-frames:v", "1", str(mute))
+             files.append(str(mute))
+     qs = QUESTIONS_FINAL if stage == "final" else QUESTIONS
+     lines, _ = lines_of(ep)
+diff --git a/sz/ours/tools/thumb.py b/sz/ours/tools/thumb.py
+index 2724697a..ff16c927 100644
+--- a/sz/ours/tools/thumb.py
++++ b/sz/ours/tools/thumb.py
+@@ -314,7 +314,7 @@ def _arrow(im: Image.Image, prop, avoid: list, accent) -> list[float]:
+     return b
+ 
+ 
+-def _mark(im: Image.Image, avoid: list) -> None:
++def _mark(im: Image.Image, avoid: list, MARK: str = MARK) -> None:
+     """The channel's name, small, at the side of the safe zone where it covers least: not the words, the hero's head or the prop, and the calmest ground (no face)."""
+     f = _font(MARK_FONT, 30)
+     w, h = f.getlength(MARK) + 36, 50
+@@ -328,7 +328,7 @@ def _mark(im: Image.Image, avoid: list) -> None:
+     ImageDraw.Draw(im).text((b[0] + 18, b[1] + h / 2 + 1), MARK, font=f, fill=WHITE, anchor="lm")
+ 
+ 
+-def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: str = ACCENT, font: Path | None = None) -> tuple[Image.Image, dict]:
++def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: str = ACCENT, font: Path | None = None, mark: str = MARK) -> tuple[Image.Image, dict]:
+     """The thumbnail of one option (p = its numbers) from a still and the boxes of the hero and the prop in it (fractions). -> (picture, what was measured)
+     Raises Refused with everything that is wrong."""
+     still = still.convert("RGB")
+@@ -395,7 +395,8 @@ def compose(still: Image.Image, hero, prop, p: dict, words: str = "", accent: st
+         busy.append(_arrow(im, p1, [_head(h1), *([tb] if ws else [])], rgb))
+     elif p["marker"] == "ring" and kind != "round":
+         busy.append(_ring(im, p1, rgb))
+-    _mark(im, busy)
++    if mark:
++        _mark(im, busy, mark)
+     if ws:
+         bad += readable(im, draw_words(im, setting, key, rgb), setting["cap"])
+     if bad:
+@@ -417,6 +418,7 @@ def main(argv: list[str] | None = None) -> int:
+     ap.add_argument("--option", help="an option id of thumb.json (default: the episode's plan)")
+     ap.add_argument("--accent", default=ACCENT)
+     ap.add_argument("--out", type=Path)
++    ap.add_argument("--mark", default=MARK, help="the channel's name in the picture; empty = none")
+     a = ap.parse_args(argv)
+     try:
+         if a.option:
+@@ -424,7 +426,7 @@ def main(argv: list[str] | None = None) -> int:
+         else:
+             p = json.loads((a.episode / "variety" / "plan.json").read_text(encoding="utf-8"))["thumb"]["p"]
+         with Image.open(a.still) as im:
+-            pic, info = compose(im, [float(v) for v in a.hero.split(",")], [float(v) for v in a.prop.split(",")], p, a.words, a.accent, font_file(a.episode))
++            pic, info = compose(im, [float(v) for v in a.hero.split(",")], [float(v) for v in a.prop.split(",")], p, a.words, a.accent, font_file(a.episode), a.mark)
+     except Refused as e:
+         print(f"thumbnail refused: {e}", file=sys.stderr)
+         return 1
+diff --git a/sz/ours/variety/tempo.json b/sz/ours/variety/tempo.json
+index 681256ba..5664d05c 100644
+--- a/sz/ours/variety/tempo.json
++++ b/sz/ours/variety/tempo.json
+@@ -576,7 +576,7 @@
+   },
+   "ping_pong": {
+    "what": "Short, long, short, long all the way: a call and an answer.",
+-   "how": "Alternate: every odd line short, every even line long. The short line asks or states, the long line answers. Line 1 is a statement, never a question. Pause after the first line. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
++   "how": "Short and long lines take turns (with a brief, the words of each line stand at its end). The short line asks or states, the long line answers. Line 1 is a statement, never a question. Pause after the first line. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
+    "not": "Two short or two long lines in a row break the swing.",
+    "from": "org-story script.md, Structure tools: micro-hooks in the viewer's voice",
+    "langs": [
+diff --git a/tests/test_skills_buyer.py b/tests/test_skills_buyer.py
+new file mode 100644
+index 00000000..0db0b2ca
+--- /dev/null
++++ b/tests/test_skills_buyer.py
+@@ -0,0 +1,79 @@
++"""What a buyer's computer does to the skills: a broken download, another Python, a newer skill over an old studio, texts saved by Windows programs."""
++import importlib.util
++import json
++import re
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++
++SRC = Path(__file__).resolve().parents[1] / "sz" / "ours" / "skills" / "src"
++
++
++def fresh(home: Path):
++    home.mkdir(parents=True, exist_ok=True)
++    shutil.copyfile(SRC / "setup.py", home / "setup.py")
++    spec = importlib.util.spec_from_file_location("buyer_setup", home / "setup.py")
++    m = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(m)
++    return m
++
++
++def test_a_broken_download_is_loaded_again(tmp_path, monkeypatch):
++    m, asked = fresh(tmp_path / "s"), []
++
++    def load(url, to):
++        asked.append(url.rsplit("/", 1)[1])
++        Path(to).write_bytes(b"half")
++        if len(asked) == 1:
++            raise OSError("the net is gone")
++
++    monkeypatch.setattr(m.urllib.request, "urlretrieve", load)
++    monkeypatch.setattr(m.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0))
++    with pytest.raises(OSError):
++        m.offline_voice()
++    assert not (tmp_path / "s/voice_models/kokoro.onnx").exists()
++    m.offline_voice()
++    assert asked == ["kokoro-v1.0.int8.onnx", "kokoro-v1.0.int8.onnx", "voices-v1.0.bin"]
++
++
++@pytest.mark.parametrize(("has", "good"), [((3, 11), True), ((3, 13), True), ((3, 14), False), ((3, 15), False), ((3, 10), False)])
++def test_the_studio_takes_a_python_that_has_all_packages(tmp_path, monkeypatch, has, good):
++    m = fresh(tmp_path)
++    monkeypatch.setattr(m.sys, "version_info", (*has, 0))
++    monkeypatch.setattr(m.shutil, "which", lambda x: None)
++    assert (m.python() == sys.executable) == good and (m.python() is None) != good
++
++
++def test_a_newer_skill_renews_the_studio_and_keeps_what_is_the_buyers(tmp_path):
++    m = fresh(tmp_path / "skill")
++    s, t = tmp_path / "skill" / "studio", tmp_path / "my videos"
++    row = lambda i, **k: {"id": i, **k}
++    for r, x in {"studio.py": "one", "config.yaml": "handle", "desk/a.py": "a", "desk/b.py": "b", m.LISTS[0]: json.dumps({"entries": [row("lock"), row("old")]}), m.LISTS[1]: json.dumps({"entries": [row("lock")]})}.items():
++        (s / r).parent.mkdir(parents=True, exist_ok=True)
++        (s / r).write_text(x, encoding="utf-8")
++    m.bring(t)
++    (t / "desk/b.py").write_text("the buyer's", encoding="utf-8")
++    (t / "config.yaml").write_text("the buyer's", encoding="utf-8")
++    (t / m.LISTS[0]).write_text(json.dumps({"entries": [row("lock"), row("old"), row("own:kite")]}), encoding="utf-8")
++    (t / m.LISTS[1]).write_text(json.dumps({"entries": [row("lock"), row("kite", source="own work, made for lost-watch")]}), encoding="utf-8")
++    (s / "studio.py").write_text("two", encoding="utf-8")
++    (s / "desk/b.py").write_text("b2", encoding="utf-8")
++    (s / m.LISTS[0]).write_text(json.dumps({"entries": [row("lock"), row("drone")]}), encoding="utf-8")
++    n, kept = m.bring(t)
++    ids = lambda r: [e["id"] for e in json.loads((t / r).read_text(encoding="utf-8"))["entries"]]
++    assert (t / "studio.py").read_text(encoding="utf-8") == "two" and kept == ["desk/b.py"] and (t / "config.yaml").read_text(encoding="utf-8") == "the buyer's"
++    assert ids(m.LISTS[0]) == ["lock", "drone", "own:kite"] and ids(m.LISTS[1]) == ["lock", "kite"]
++    assert m.bring(t)[0] <= len(m.LISTS) and not list(t.rglob("*.part"))
++
++
++def test_a_text_saved_by_a_windows_program_is_read(tmp_path):
++    code = (SRC / "studio.py").read_text(encoding="utf-8")
++    space = {"Path": Path}
++    exec(re.search(r"(?s)def plain\(.*?(?=\n\n\ndef )", code)[0], space)  # noqa: S102 - our own function, without the studio's start
++    (tmp_path / "lines.json").write_text('{"story": "own", "t": "घड़ी"}', encoding="utf-8-sig")
++    (tmp_path / "notes.json").write_text("[]", encoding="utf-16")
++    space["plain"](tmp_path)
++    assert json.loads((tmp_path / "lines.json").read_text(encoding="utf-8"))["t"] == "घड़ी" and (tmp_path / "notes.json").read_text(encoding="utf-8") == "[]"
+diff --git a/tests/test_skills_desk.py b/tests/test_skills_desk.py
+new file mode 100644
+index 00000000..5f814708
+--- /dev/null
++++ b/tests/test_skills_desk.py
+@@ -0,0 +1,72 @@
++"""The judging and making code as a buyer's film meets it: answers with a reason, numbers, sounds of its own, many films of one mood."""
++import json
++import re
++import sys
++from pathlib import Path
++
++import pytest
++
++from pipeline import director, film_judge, intended, judge_rules, maker_talk
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "sz" / "ours" / "tools"))
++import camera_plan  # noqa: E402
++import one_draw  # noqa: E402
++import sz_rules  # noqa: E402
++
++
++@pytest.mark.parametrize(("said", "words", "want"), [("no: l3 and l9 sound like a school book", "YES_NO", "no"), ("none, all things are closed", "GAP_WORDS", "none"), ("gone: the hand is closed now", "EARLIER_WORDS", "gone"),
++                                                     ("ok", "HAND_WORDS", "ok"), ("no: l3 is still stiff", "YES_NO", "no")])
++def test_an_answer_with_its_reason_is_an_answer(said, words, want):
++    assert judge_rules.closed(said, getattr(judge_rules, words)) == want
++
++
++@pytest.mark.parametrize(("said", "words"), [("ok, but the thumb is missing", "HAND_WORDS"), ("gone: only the big one", "EARLIER_WORDS"), ("yes, except l4", "YES_NO"), ("no idea", "YES_NO"), ("okay-ish", "HAND_WORDS")])
++def test_a_yes_with_a_but_stays_an_open_question(said, words):
++    assert judge_rules.closed(said, getattr(judge_rules, words)) not in getattr(judge_rules, words)
++
++
++@pytest.mark.parametrize(("line", "years"), [("He paid 2000 dollars.", 0), ("उसने 1500 रुपये दिए।", 0), ("In 1946 women voted.", 1), ("सन् 1975 लोग आए।", 1), ("वह 2010 में आया।", 1), ("It opened in 1963.", 1), ("१९७५ की बात है।", 1)])
++def test_a_number_of_things_is_no_year(line, years):
++    assert len(re.findall(sz_rules.YEAR_SAID, line)) == years
++
++
++def test_the_years_of_a_story_are_read_from_its_dates_not_from_the_picture_size():
++    assert director.YEAR.findall("1080 x 1920, 1500 rupees, 12/05/1923, 3.4.1951, in 1946 women voted, London, 1888") == ["1923", "1951", "1946", "1888"]
++
++
++def test_the_danda_is_no_letter():
++    assert intended._plain("कमरे में एक भूत था।").endswith("भूत था")
++
++
++def test_every_part_is_asked_although_the_first_has_no_answer_yet():
++    asked = []
++
++    def one(j):
++        asked.append(j)
++        raise SystemExit(3)
++
++    with pytest.raises(SystemExit):
++        film_judge.every(one, list(range(21)))
++    assert sorted(asked) == list(range(21))
++
++
++def test_the_maker_is_looked_up_when_he_is_asked():
++    assert maker_talk.talk.__defaults__ == (None,), "a maker bound at the start is never the one that studio.py puts in"
++
++
++def test_seconds_in_a_picture_name_are_read():
++    assert one_draw.times({"where": "g00_t30.90.jpg right hand"}, {}, 45.0) == [30.9]
++
++
++def test_a_slip_in_the_camera_plan_is_a_hint_not_a_crash():
++    lines = [{"id": "l1", "text": "a", "shows": []}, {"id": "l2", "text": "b", "shows": []}]
++    assert camera_plan.problems({"places": [{"lines": ["l1", "l2"], "people": ["a", "b", "c"]}], "lines": [{"line": ["l1", "l2"], "side": 0, "size": "close"}]}, lines)
++
++
++def test_the_approved_sounds_need_no_program_of_the_automation():
++    src = (ROOT / "pipeline" / "sz_sound.py").read_text(encoding="utf-8")
++    at = src.index("from .sound_library import reviewed_audio")
++    assert src[:at].rstrip(" ").endswith("else:\n"), "loaded only where the automation's own library is read"
++    left = json.loads((ROOT / "sz/ours/skills/left_out.json").read_text(encoding="utf-8"))
++    assert "sound_library" in left["ours"]["pipeline/"]
