@@ -33,7 +33,7 @@ export function flight(K, L, W, H) {                                            
     { t0: K.bell - .35, t1: K.run + .15, on: [-7.62, 11.0, -.3], side: [17, 11], d: [3.7, 3.2], h: [.10, .0], fov: 48, in: .65 },                   // over its back into the room
     { t0: K.tag + .25, t1: K.yes - .15, on: [TAG[0] - .09, TAG[1] - .02, TAG[2] - .04], side: [20, 13], d: [.86, .74], h: [.06, .03], fov: 46, in: .62 },                                       // the tag
     { t0: K.yes + .40, t1: K.down - .25, on: H.bit2, side: [8, 14], d: [1.30, 1.15], h: [.06, .04], up: -.02, fov: 44, in: .55 },                            // his smile
-    { t0: K.down + .42, t1: TLE(20) - .55, on: [-5.35, .9, 5.6], side: [212, 206], d: [4.2, 4.6], h: [10.6, 10.2], fov: [40, 34], in: .72 },              // down to the three, then didi with her pot
+    { t0: K.down + .42, t1: TLE(20) - .55, on: [-5.35, .9, 7.25], side: [212, 206], d: [4.2, 4.6], h: [10.6, 10.2], fov: [40, 34], in: .72 },              // down to the three, then didi with her pot
     { t0: TLE(20) + .75, t1: DUR, on: H.end, side: [30, 36], d: [2.15, 2.75], h: [.10, .22], up: [.0, .06], fov: [50, 54], in: 1.05 },                    // back up past all floors to his laugh; it rests there
   ];
   const a = ride(fixed(A[0]), A), b = ride(fixed(B[0]), B), n = ride(fixed(N[0]), N), c = ride(fixed(C[0]), C); return t => t < K.c1 ? a(t) : t < K.cn ? b(Math.max(t, K.c1)) : t < K.c2 ? n(Math.max(t, K.cn)) : c(Math.max(t, K.c2));
