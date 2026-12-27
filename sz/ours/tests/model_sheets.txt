@@ -1,2 +1,2 @@
 door print_table rough
-door printed_sack rough
+door print_table mid
