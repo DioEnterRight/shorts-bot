@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, effects, free_story, intended, judge_rules, look, story_craft, sz_sound, variety
+from pipeline import director, effects, free_story, intended, judge_rules, look, maker_talk, story_craft, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -205,6 +205,8 @@ def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | Non
         out.append(intended.MAKER + "\nThe entries of the script stay as they are; add yours. match: a part of the name the thing has in film.js; it holds a word of who, so name the object that way.")
     elif wanted := intended.approved(ep):
         out.append("WANTED BY THE SCRIPT ALTHOUGH IT LOOKS BROKEN (approved; make it clearly meant, so that nobody takes it for a mistake; nothing can be added now):\n- " + "\n- ".join(intended.row(e) for e in wanted if "t0" in e))
+    if step in ("rough", "mid", "final"):
+        out.append("WHAT LOOKS STRANGE BUT IS RIGHT: write or bring up to date " + maker_talk.NOTES)
     if step in ("rough", "mid") and (tips := camera_tips(ep, step)):
         out.append("ABOUT THE CAMERA (hints for a second look, no duty: keep what is quiet on purpose):\n- " + "\n- ".join(tips))
     if fixes:

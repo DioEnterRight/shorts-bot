@@ -592,6 +592,10 @@ const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filte
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
 if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, fist_cuts: fistCuts, findings: out }, null, 1)); }
+if (opt.json) { const r3 = x => x == null ? null : +(+x).toFixed(3);      // tracks.json: where every thing is at every moment, so that a script can check what the maker says about it (pipeline/maker_talk.py)
+  await writeFile(path.join(path.dirname(path.resolve(opt.json)), 'tracks.json'), JSON.stringify({ t: rows.map(r => r3(r.t)), cuts: cuts.map(c => ({ t: c.t, why: c.why })),
+    things: info.items.map((x, i) => { const p = rows.map(r => { const I = r.I[i]; return I.v && I.c ? [r3(I.c[0]), r3(I.c[1]), r3(I.c[2]), r3(Math.min(I.gap ?? 99, 99))] : null; }), a = p.find(Boolean);
+      return a ? { name: x.name, ...(p.every(q => q && sub3(q, a) < .01) ? { at: a } : { p }) } : null; }).filter(Boolean) })); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();

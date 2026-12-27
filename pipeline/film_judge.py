@@ -25,7 +25,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from pipeline import intended
+from pipeline import intended, maker_talk
 
 STAGES = ("rough", "mid", "final")
 FPS, COLS, ROWS = 10, 9, 2                # the motion sheets: one covers 1.8 seconds
@@ -115,6 +115,13 @@ CLOSED = (      # the free reader: one picture sheet, small questions
     ("unfinished", "Is there an empty hole, a bare placeholder or a visible end of the world?"))
 
 
+FREE_ASKS = {      # a sentence that stands only in this question -> what the free reader is asked per picture
+    "You see them for the first time": 'What happens in these frames, and does something look like a mistake of the film? {"happens": "<15 words>", "looks": "right|mistake|unsure", "what": "<10 words or empty>"}',
+    "is it nothing but the wanted thing": 'Somebody named a fault, but the script wants something strange here: {row}\nIs the fault exactly the wanted thing, on that very person or thing? {"says": "meant|fault|unsure", "what": "<10 words>"}',
+    "Does a viewer see it, and see that it is meant": 'The script wants this: {row}\nIs it there, and clearly meant? {"says": "clear|unclear|missing", "what": "<10 words>"}',
+}
+
+
 def ask_free(prompt: str, files: list) -> dict:
     """The stand-in when Claude cannot answer: a free vision model gets one picture at a time and closed questions, never the long page. It is weaker: every yes stays on the list until somebody
     calls it gone, and a stage it read is marked "free"."""
@@ -127,7 +134,15 @@ def ask_free(prompt: str, files: list) -> dict:
             if isinstance(j, dict) and j:
                 return j
         raise RuntimeError("the free reader gave no answer that can be read")
-    head = "Frames of an animated film with drawn dolls (big heads, line arms, small simple hands are normal). The time in seconds stands above each frame.\n"
+    head = "Frames of an animated film with drawn dolls (big heads, line arms, small simple hands are normal). The time in seconds stands above each frame.\n" + maker_talk.examples()
+    other = next(((mark, q) for mark, q in FREE_ASKS.items() if mark in prompt), None)
+    if other:      # fresh eyes, "is it meant", "does one see it": the same small way, one picture and one question
+        out = {}
+        for i, name, row in re.findall(r"^([Fi]\d+) \(([^,)]+)(.*(?:\n  wanted: .*)*)", prompt, re.M):
+            f = next((x for x in files if Path(x).name == name), None)
+            if f:
+                out[i] = small_ask(head + other[1].replace("{row}", row.strip(" ,):")), f)
+        return out
     rows = dict(re.findall(r"^(F\d+) \((.*)$", prompt, re.M))
     if rows:      # the second look, or gone / still: one fault, one picture
         gone = "BEFORE" in prompt
@@ -440,6 +455,17 @@ def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None
         list(ex.map(one, faults))
 
 
+def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker) -> dict:
+    """Somebody who knows neither the fault nor the maker's answer sees the moment with a second before and after it."""
+    def one(f):
+        ser = at(film, [round(max(0, f["from"] - 1 + (f["to"] - f["from"] + 2) * i / 11), 2) for i in range(12)], 460)
+        p = sheet(ser, 6, tmp / f"{f['id']}_fresh.jpg")
+        said = " ".join(re.findall(r'"([^"]+)"', story_of(ep, f["from"] - 1, f["to"] + 1))[:3])
+        return asker(maker_talk.ASK_VIEWER.format(style=STYLE, said=f"The voice says meanwhile: {said}" if said else "", rows=f"{f['id']} ({p.name})"), [p]).get(f["id"]) or {}
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        return dict(zip([f["id"] for f in faults], ex.map(one, faults), strict=True))
+
+
 def not_shown(film, rows: list[dict], tmp: Path, asker) -> list[dict]:
     """What the script wants and nobody can see, or what looks like a mistake, is a fault too."""
     files, asked = [], []
@@ -654,6 +680,8 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f.update(id=f"F{i}", found=stage, status="open")
         look_again(pics, new, tmp, asker)
         look_closer(pics, [f for f in new if f["second_look"] == "unsure" and f["status"] == "open"], tmp, asker)
+        if not film.is_dir():
+            maker_talk.talk(ep, [f for f in new if f["second_look"] != "no" and f["status"] == "open"], lambda rows: fresh_eyes(pics, rows, ep, tmp, asker))
         if wanted := intended.approved(ep):
             excuse(pics, [f for f in new if f["second_look"] != "no"], wanted, tmp, asker)
             for f in [] if again or film.is_dir() else not_shown(pics, wanted, tmp, asker):
@@ -678,7 +706,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f["before"] = f"{f['id']}.jpg"
             shutil.copy(tmp / f"{f['id']}.jpg", out / f["before"])
         w["faults"] += keep
-        w["stages"].append({"stage": stage, "read_by": "+".join(sorted(READ_BY)) or "claude", "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen", "meant") if k in f} for f in dropped]})
+        w["stages"].append({"stage": stage, "read_by": "+".join(sorted(READ_BY)) or "claude", "film": film.name, "again": again, "found": sum(f["status"] == "open" for f in keep), "small": sum(f["status"] == "small" for f in keep), "dropped": [{k: f[k] for k in ("from", "to", "kind", "who", "what", "seen", "meant", "talk", "maker") if k in f} for f in dropped]})
         save(out, w)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
