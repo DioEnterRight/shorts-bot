@@ -160,6 +160,17 @@ def test_instagram_retries_then_single_manual_notice(world, monkeypatch):
     assert video()["status"] == "published" and world["yt_upload"] == 1
 
 
+def test_a_missing_instagram_secret_does_not_stop_youtube(world, monkeypatch):
+    """sys.exit inside env() slipped past every `except Exception`: no YouTube, no counted try, the queue stood still"""
+    monkeypatch.delenv("IG_USER_ID", raising=False)
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    for _ in range(2):
+        with pytest.raises(SystemExit):
+            publish.main()
+    v = video()
+    assert v["yt_state"] == "posted" and v["ig_state"] == "manual_notified" and v["status"] == "published"
+
+
 def test_private_youtube_upload_is_not_treated_as_posted(world, monkeypatch):
     monkeypatch.setattr(instagram, "publish", ig_ok(world))
     monkeypatch.setattr(youtube, "upload", yt_ok(world, privacy="private"))
