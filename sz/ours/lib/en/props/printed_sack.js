@@ -89,7 +89,7 @@ export async function build(ctx, { print = 'flowers', label = patterned(print), 
   api.grips = [{ name: 'sides', part: 'printed sack', kind: 'round', at: [-.29, .12, 0], note: 'both hands at its two short ends, half way up' }];
   if (label) { const rc = new THREE.Raycaster(), dn = V(0, 0, -1), X = -.02, Y = .137; group.updateMatrixWorld(true); const inv = skin.matrixWorld.clone().invert(), ray = new THREE.Mesh(skin.geometry, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
     const surf = (x, y) => { rc.set(V(X + x, Y + y, 1), dn); const h = rc.intersectObject(ray, false)[0]; return { p: h.point.clone(), n: h.face.normal.clone().lerp(V(0, 0, 1), .5).normalize() }; }; void inv;
-    api.paper = await paperLabel(ctx, { surf, axis: V(0, -1, .32), travel: .048, relax: .72 }); api.paper.opening.motion = 'soaked loose at a corner, peeled back, then slides down the sack as the paper lies back'; group.add(api.paper.group); api.opens.push(api.paper.opening); }
+    api.paper = await paperLabel(ctx, { surf, axis: V(0, -1, .32), travel: .028, relax: .72 }); api.paper.opening.motion = 'soaked loose at a corner, peeled back, then slides down the sack as the paper lies back'; group.add(api.paper.group); api.opens.push(api.paper.opening); }
   return sized(api);
 }
 
