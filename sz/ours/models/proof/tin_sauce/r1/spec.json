@@ -1,0 +1,37 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'tin', 'power': 'none', 'era': [1920, 1965], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [0.0702, 0.076, 0.0702] m vs target [0.068, 0.076, 0.068] (worst 3.2%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "2112 triangles (budget 150000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.0702,
+  0.076,
+  0.0702
+ ],
+ "triangles": 2112
+}
