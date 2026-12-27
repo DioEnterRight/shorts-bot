@@ -51,14 +51,34 @@ QUESTIONS = {
     "look": ("What is the one temper of the camera, and where is it broken on purpose?", "What is the hero object, and in which states will it be seen?", "Which colour does the eye follow?",
              "Which line explains an inside: how will we see it?"),
     "rough": ("Which camera move has no reason, or lands on something that is not being named?", "Where is a rest missing after a fast move, or for a face?", "Where does an act get no reaction, or everybody acts at once?",
-              "Does each main person change once: how?", "Where a line explains an inside or how a thing works: do we see it, and is it clear at once?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?"),
+              "Does each main person change once: how?", "Where a line explains an inside or how a thing works: do we see it, and is it clear at once?", "Which thing comes too late or too early for its word?", "Without sound: are act, wrong opinion, clue and answer clear?",
+              "Which feeling has the wrong length for its moment (short, mid, long), measured by what the script asks for, or do all have the same length?"),
     "final": ("Without sound: are act, wrong opinion, clue and answer clear?", "What makes one look at the beginning again after the end?", "What stands in the picture that is neither clue, mood nor joke?"),
 }
 ASK = """STORY CRAFT (answers in "craft"): thoughts for the maker of the next step. One short sentence each. They never change the verdict, and a film that does it another way on purpose is right.
 """
 
+SIZES = {"short": .6, "mid": 1.0, "long": 1.5}      # how much of a feeling a moment gets: the script decides (owner, 27 December 2026: every emotion, every expression, in every length)
+FACES = """EVERY FEELING HAS THREE LENGTHS, and the moment decides which: short (a flicker, under half a second: a blink of doubt, one laugh through the nose), mid (about a second, comes and goes in steps), long (two seconds and more:
+it grows, stays, fades; the camera and the voice wait for it). That holds for every feeling (joy, laughter, fear, anger, grief, shame, pride, surprise, relief, tiredness, tenderness ...), in the voice and in the faces. Not one
+length for a whole film. In every line that has one: "size" (short, mid or long: how strongly the voice carries its "feel"; a long one also gets a pause) and "faces": [{"who": "<person>", "what": "<feeling>", "size": "short|mid|long",
+"at": "<word it starts on>"}]."""
+
 FEEL = {      # what a feeling does to the finished voice of a line: speed, pitch, loudness in dB (small: the words must stay clear)
     "plain": (1.0, 1.0, 0.0), "quiet": (.95, .98, -4.0), "low": (.92, .94, -1.0), "quick": (1.08, 1.06, 2.0), "loud": (1.03, 1.03, 3.0)}
+
+
+def feeling(ln: dict) -> tuple[float, float, float]:
+    """Speed, pitch and loudness of a line: its feeling, as much of it as the script gives this moment."""
+    k = SIZES.get(str(ln.get("size")), 1.0)
+    quick, pitch, db = FEEL.get(str(ln.get("feel")), FEEL["plain"])
+    return round(1 + (quick - 1) * k, 4), round(1 + (pitch - 1) * k, 4), round(db * k, 2)
+
+
+def asked(ln: dict) -> str:
+    """The expressions a line asks for, for the film judge: their length is the script's choice, never a fault."""
+    out = [f"{f.get('who')} {f.get('what')}, {f['size']}" + (f", from \"{f['at']}\"" if f.get("at") else "") for f in ln.get("faces") or [] if isinstance(f, dict) and f.get("size") in SIZES and f.get("what")]
+    return f" (the script asks for: {'; '.join(out)}; that length is right)" if out else ""
 
 
 def rows(step: str) -> list[str]:

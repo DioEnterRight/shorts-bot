@@ -1,0 +1,14 @@
+[
+ {
+  "t": 8.0,
+  "event": "clink",
+  "sfx": "clink",
+  "kind": "hit"
+ },
+ {
+  "t": 10.0,
+  "event": "pop",
+  "sfx": "pop",
+  "kind": "hit"
+ }
+]
