@@ -1,0 +1,14 @@
+# wall_calendar: rounds
+
+## Brief
+Story: On the office wall; the pan lands on it at 'calendar' and leaves are torn off. (film 'Crash at Crush', US 1896).
+Sheet 42 x 54 cm, pad 20 x 15 cm (real size). Printed card, paper, tin. The top leaf lifts over its binding and is torn off. Camera: whole, then close on the pad.
+
+Sources opened (27 December 2026):
+- https://antiqueadvertising.com/free-antique-price-guide/antique-calendars/quebec-central-railway-calendar (opened): 1898 railway calendar, lithograph with passenger train, full pad, 21 3/8 x 17 in over all, 15 x 11 in visible
+- https://www.detroithistorical.org/learn/online-research/collection/archive/calendar-4 (opened): 1896 calendar with tear-away pages
+- https://de.wikipedia.org/wiki/Abrei%C3%9Fkalender (opened): day tear-off calendars glued or stapled at one end, documented from 1882
+- https://utahrails.net/up/calendars.php (opened): before 1940 one picture with tear-off pages at the bottom
+
+Assumed: [A] the sheet size inside the 1898 piece's two sizes; the day pad under a month grid on one sheet (the sources show monthly railway pads and separate day blocks, not this together); the pad size (larger than the day-block formats the German page lists); the leaf's lift angle. The 1898 piece is framed, so the sheet's own size is not certain.
+

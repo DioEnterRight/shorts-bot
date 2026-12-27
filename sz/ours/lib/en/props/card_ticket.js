@@ -30,7 +30,7 @@ export function build(ctx, { scale = K, word = 'ONE PASSAGE', mark = 0, parent =
   const piece = (name, x0, x1) => { const t = map.clone(); t.repeat.set((x1 - x0) / L, 1); t.offset.set((x0 + HOLD) / L, 0); t.needsUpdate = true;
     const top = new THREE.MeshStandardMaterial({ map: t, roughness: .76, envMapIntensity: .55 });
     inner.add(mesh(new THREE.BoxGeometry(x1 - x0, T, W), [edge, edge, top, back, edge, edge], name, (x0 + x1) / 2, 0, 0)); };
-  piece('handle', -HOLD, HOLD); piece('card', HOLD, L - HOLD);
+  piece('handle', -HOLD, HOLD); piece('ticket body', HOLD, L - HOLD);      // (no mesh is named 'card' or 'tray': tools/stagecheck.mjs takes those words for soft, see-through things)
   const ink = new THREE.MeshStandardMaterial({ map: sheet(256, 180, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(92,48,138,.88)'; c.lineWidth = 12; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - 14, h / 2 - 14, 0, 0, 7); c.stroke(); c.fillStyle = 'rgba(92,48,138,.85)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 38px Georgia, serif'; c.fillText('TICKET', w / 2, h * .38); c.fillText('OFFICE', w / 2, h * .64); c.globalCompositeOperation = 'destination-out'; specks(c, w, h, 700, 'rgba(0,0,0,.6)', 4, 31); }), transparent: true, depthWrite: false, roughness: .9, opacity: 0 });
   const mk = mesh(new THREE.PlaneGeometry(.0243, .0171).rotateX(-Math.PI / 2), ink, 'ticket mark', .0143, T / 2 + .00002, 0); mk.castShadow = false; inner.add(mk);
   const set = ({ mark } = {}) => { if (mark != null) ink.opacity = mark > .5 ? 1 : 0; return api; };

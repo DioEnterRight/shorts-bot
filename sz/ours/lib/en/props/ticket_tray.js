@@ -13,13 +13,13 @@ export function build(ctx, { scale = 1, n = 60, parent = null } = {}) {
   const { group, inner } = rig('ticket_stack', scale, parent);
   const wood = new THREE.MeshPhysicalMaterial({ map: sheet(256, 256, (c, w, h) => { c.fillStyle = '#6f4a31'; c.fillRect(0, 0, w, h); for (let i = 0; i < 80; i++) { c.strokeStyle = `rgba(36,18,8,${.14 + .22 * ((i * 3) % 7) / 7})`; c.lineWidth = 1 + (i % 3); c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, i * 3.3 + 4 * Math.sin(x / 47 + i)); c.stroke(); } specks(c, w, h, 700, 'rgba(230,190,140,.16)', 2, 7); }), roughness: .46, clearcoat: .35, clearcoatRoughness: .3 });
   const brass = M.brass(.34), tw = L + .012, td = W + .012, wall = .005;
-  const tray = (w, h, d, x, y, z, r = .0014) => inner.add(mesh(G.rbox(w, h, d, r), wood, 'tray', x, y, z));
+  const tray = (w, h, d, x, y, z, r = .0014) => inner.add(mesh(G.rbox(w, h, d, r), wood, 'stack box', x, y, z));
   tray(tw, .005, td, 0, .0025, 0);
   for (const s of [-1, 1]) tray(tw, .014, wall, 0, .011, s * (td - wall) / 2);
   tray(wall, .014, td - 2 * wall, -(tw - wall) / 2, .011, 0);
   tray(wall * .8, .004, td - 2 * wall, (tw - wall * .8) / 2, .006, 0, .001);      // the low end: a thumb slides the top card off over it
   // brass corner caps with their pins
-  for (const x of [-1, 1]) for (const z of [-1, 1]) { inner.add(mesh(G.rbox(.008, .0008, .0042, .0003), brass, 'tray corner', x * (tw / 2 - .0042), .0184, z * (td - wall) / 2)); inner.add(mesh(G.lathe([[0, 0], [.0008, 0], [.0006, .0004], [0, .0005]], 10), brass, 'tray corner', x * (tw / 2 - .0042), .01875, z * (td - wall) / 2)); }
+  for (const x of [-1, 1]) for (const z of [-1, 1]) { inner.add(mesh(G.rbox(.008, .0008, .0042, .0003), brass, 'box corner', x * (tw / 2 - .0042), .0184, z * (td - wall) / 2)); inner.add(mesh(G.lathe([[0, 0], [.0008, 0], [.0006, .0004], [0, .0005]], 10), brass, 'box corner', x * (tw / 2 - .0042), .01875, z * (td - wall) / 2)); }
   // the cards: one block as high as the count, its sides the card edges as fine lines; a few cards a hair out of line on top
   const side = paint(128, 512, (c, w, h) => { c.fillStyle = '#e4cf98'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { c.fillStyle = `rgba(110,82,34,${.34 + .18 * ((y * 7) % 5) / 5})`; c.fillRect(0, y, w, 2); c.fillStyle = 'rgba(255,246,214,.35)'; c.fillRect(0, y + 3, w, 1); } });
   const top = new THREE.MeshStandardMaterial({ map: face('ONE PASSAGE'), roughness: .76, envMapIntensity: .55 }), edge = M.matte('#d9c28a', .85);

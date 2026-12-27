@@ -1,0 +1,14 @@
+# hand_stamp: rounds
+
+## Brief
+Story: The clerk stamps the excursion ticket in close shot (the film's hook object). (film 'Crash at Crush', US 1896).
+Real size [A]: block 62 x 40 mm, 95 mm high, head of the handle 34 mm; drawn 1.4x. Turned wood, brass, soft rubber. Nothing opens or moves. Camera: the head and neck over the counter, the block, the die when it is lifted.
+
+Sources opened (27 December 2026):
+- https://www.tealdragon.net/rs/rshist.htm (opened): wooden mounts, black walnut named, from the 1860s
+- https://patents.google.com/patent/US483343A/en (opened): 1892, rigid body with a handle, soft rubber cushion, rubber type
+- https://patents.google.com/patent/US621997A/en (opened): filed 1895, handle as enlarged head, reduced neck, socket; rubber or wood
+- https://en.wikipedia.org/wiki/Rubber_stamp (opened): popular in US offices from the 1870s
+
+Assumed: No source gives a size or the exact turned profile of an 1896 stamp: all sizes, the profile, the ferrule, the screws and the words on the die are [A].
+
