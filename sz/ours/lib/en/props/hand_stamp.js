@@ -2,7 +2,7 @@
 // a wooden block, a soft rubber cushion under it and the rubber type on the cushion (US patent 483,343 of 1892: body with a handle, rubber cushion, rubber type).
 // Facts and what is assumed: sz/ours/models/proof/hand_stamp/rounds.md.
 // Units: metres. ORIGIN = the middle of the handle's head, where the palm closes (grip 'handle' of lib/staging.js track); the rubber face is DROP x scale below it. Stays upright.
-//   const O = build(ctx, { scale = 1.4, text = ['TICKET', 'OFFICE'], parent }) → { group, set, grips, dims }
+//   const O = build(ctx, { scale = 1.4, parent }) → { group, set, grips, dims }
 //   O.set({ lie: 0..1 })  tips it on to its back, the rubber face forward (for a look at the type; a film leaves it at 0)
 import * as THREE from 'three';
 import * as M from '../kit/mat.js';
@@ -11,14 +11,25 @@ import { K, mesh, paint, sheet, specks, rig } from './desk_kit.js';
 const { G } = M;
 export const DROP = .078;                 // real metres: handle's head to rubber face
 export const STAMP_DROP = DROP * K;
+// the type's letters, 5 x 7 dots, a row's dots as the bits of a number (only the letters of TICKET OFFICE)
+const DOTS = { T: [31, 4, 4, 4, 4, 4, 4], I: [14, 4, 4, 4, 4, 4, 14], C: [14, 17, 16, 16, 16, 17, 14], K: [17, 18, 20, 24, 20, 18, 17], E: [31, 16, 16, 30, 16, 16, 31], O: [14, 17, 17, 17, 17, 17, 14], F: [31, 16, 16, 30, 16, 16, 16] };
+const LINES = ['TICKET', 'OFFICE'];
 
-export function build(ctx, { scale = K, text = ['TICKET', 'OFFICE'], parent = null } = {}) {
+// raised type as one mesh. Laid out as the print reads from above (x the line, -z the first line), so seen from under the stamp it is mirror writing, as cast type is
+const letters = () => { const px = .00115, pz = .00135, pos = [], nor = [];
+  LINES.forEach((t, line) => [...t].forEach((ch, i) => DOTS[ch].forEach((bits, r) => { for (let c = 0; c < 5; c++) { if (!(bits & 16 >> c)) continue; let n = 1; while (c + n < 5 && bits & 16 >> (c + n)) n++;
+    const g = new THREE.BoxGeometry(n * px, .0012, pz).translate((i * 6 + c + n / 2 - (t.length * 6 - 1) / 2) * px, -.0774, (line ? .0068 : -.0068) + (r - 3) * pz).toNonIndexed(); pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array); c += n; } })));
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return geo; };
+
+export function build(ctx, { scale = K, parent = null } = {}) {
   const { group, inner } = rig('stamp', scale, parent);
   const grain = (base, dark) => sheet(256, 256, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { c.strokeStyle = `rgba(${dark},${.12 + .2 * ((i * 7) % 5) / 5})`; c.lineWidth = 1 + (i % 3); c.beginPath(); for (let x = 0; x <= w; x += 16) c.lineTo(x, i * 3.8 + 5 * Math.sin(x / 41 + i * .7) + 2 * Math.sin(x / 13 + i)); c.stroke(); } specks(c, w, h, 900, `rgba(${dark},.3)`, 1, 5); });
   const varnish = (map) => new THREE.MeshPhysicalMaterial({ map, roughness: .34, clearcoat: .6, clearcoatRoughness: .22, envMapIntensity: .8 });
   const handleWood = varnish(grain('#7a4424', '40,16,6')), blockWood = varnish(grain('#8a5630', '52,26,10')), brass = M.brass(.3);
   // the handle: one turned piece (profile bottom to top, so the lathe's faces look outward)
-  const handle = mesh(G.lathe([[0, -.056], [.0115, -.056], [.0112, -.0525], [.0082, -.046], [.0065, -.035], [.0066, -.027], [.0075, -.019], [.0102, -.0125], [.0112, -.0112], [.0098, -.0098], [.0154, -.0052], [.0169, .0012], [.0158, .0082], [.0112, .0135], [.0055, .0162], [0, .017]], 40), handleWood, 'handle');
+  // (the profile is run through a spline: a lathe on the bare points shows the head as a stack of flat rings)
+  const turned = new THREE.SplineCurve([[.0112, -.0525], [.0082, -.046], [.0065, -.035], [.0066, -.027], [.0075, -.019], [.0102, -.0125], [.0112, -.0112], [.0098, -.0098], [.0154, -.0052], [.0169, .0012], [.0158, .0082], [.0112, .0135], [.0055, .0162], [0, .017]].map(p => new THREE.Vector2(...p))).getPoints(96);
+  const handle = mesh(G.lathe([[0, -.056], [.0115, -.056], ...turned.map(p => [Math.max(0, p.x), p.y])], 64), handleWood, 'handle');
   inner.add(handle);
   // the ferrule that holds it in the block, two beads
   inner.add(mesh(G.lathe([[0, -.0615], [.0128, -.0615], [.0135, -.0602], [.0126, -.059], [.0124, -.0577], [.0133, -.0567], [.0122, -.0556], [0, -.0556]], 32), brass, 'ferrule'));
@@ -28,16 +39,15 @@ export function build(ctx, { scale = K, text = ['TICKET', 'OFFICE'], parent = nu
   // the soft cushion, then the thin die with the raised type: all of it reaches -.078
   const cushion = M.matte('#8e2f26', .92), rubber = M.matte('#3b2028', .88);
   inner.add(mesh(G.rbox(.060, .003, .038, .0012), cushion, 'rubber cushion', 0, -.0739));
-  const face = paint(512, 330, (c, w, h) => { c.fillStyle = '#4a2c34'; c.fillRect(0, 0, w, h); c.save(); c.translate(w, 0); c.scale(-1, 1);      // cast in mirror writing
-    c.strokeStyle = '#7a48a0'; c.lineWidth = 16; c.strokeRect(22, 22, w - 44, h - 44); c.fillStyle = '#8a55b4'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 92px Georgia, serif'; text.forEach((t, i) => c.fillText(t, w / 2, h * (.34 + .34 * i), w - 90)); c.restore(); specks(c, w, h, 900, 'rgba(30,8,40,.35)', 3, 9); }, { roughness: .7 });
-  inner.add(mesh(new THREE.BoxGeometry(.058, .0016, .036), [rubber, rubber, rubber, face, rubber, rubber], 'rubber type', 0, -.0762));
+  const inked = paint(256, 165, (c, w, h) => { c.fillStyle = '#4a2c3c'; c.fillRect(0, 0, w, h); specks(c, w, h, 900, 'rgba(110,60,150,.4)', 3, 9); }, { roughness: .7 });
+  inner.add(mesh(new THREE.BoxGeometry(.058, .0016, .036), [rubber, rubber, rubber, inked, rubber, rubber], 'rubber type', 0, -.0762));
   const bar = (w, d, x, z) => inner.add(mesh(new THREE.BoxGeometry(w, .0012, d), rubber, 'rubber type', x, -.0774, z));
-  bar(.054, .0022, 0, .0152); bar(.054, .0022, 0, -.0152); bar(.0022, .0282, .0259, 0); bar(.0022, .0282, -.0259, 0);
-  for (const [z, n] of [[.0062, 6], [-.0062, 6]]) for (let i = 0; i < n; i++) bar(.0052, .0078, (i - (n - 1) / 2) * .0072, z);
+  bar(.054, .0022, 0, .0152); bar(.054, .0022, 0, -.0152); bar(.0022, .0282, .0259, 0); bar(.0022, .0282, -.0259, 0);      // a raised rule round the words
+  inner.add(mesh(letters(), M.matte('#9a66c6', .5), 'rubber type'));
 
   // lying on its back edge for a look at the face: how far it must rise to rest where it stood
-  const lift = (() => { inner.rotation.x = -1.75; group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(inner); inner.rotation.x = 0; group.updateMatrixWorld(true); return -DROP * scale - b.min.y; })();
-  const set = ({ lie } = {}) => { if (lie != null) { inner.rotation.x = -1.75 * lie; inner.position.y = lift * lie; } return api; };
+  const lift = (() => { inner.rotation.set(-1.75, Math.PI, 0); group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(inner); inner.rotation.set(0, 0, 0); group.updateMatrixWorld(true); return -DROP * scale - b.min.y; })();
+  const set = ({ lie } = {}) => { if (lie != null) { inner.rotation.set(-1.75 * lie, Math.PI * lie, 0); inner.position.y = lift * lie; } return api; };
   const api = { group, set, opens: [], sections: [], plain: 'a hand stamp: one thing, no rooms, nothing on it opens', fixed: { handle: 'one turned piece of wood, glued into the block', screw: 'screwed home' }, drawn: {},
     grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [0, 0, 0] }], dims: { w: .062 * scale, d: .04 * scale, h: .095 * scale, drop: DROP * scale } };
   return api;

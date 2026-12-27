@@ -47,6 +47,7 @@ export function build(ctx, { scale = 1, year = 1896, month = 9, ring = 0, leaves
   const tin = new THREE.MeshStandardMaterial({ color: '#8b8f8e', metalness: .85, roughness: .4 });
   for (const y of [H - .0065, .0065]) inner.add(mesh(G.rbox(W, .013, .0022, .0009), tin, 'calendar rail', 0, y, .0039));
   inner.add(mesh(new THREE.CylinderGeometry(.0018, .0018, .0036, 10).rotateX(Math.PI / 2), M.iron(.5), 'calendar nail', 0, H - .0065, .0062), mesh(new THREE.CylinderGeometry(.0042, .0042, .0012, 18).rotateX(Math.PI / 2), M.iron(.45), 'calendar nail', 0, H - .0065, .0086));
+  inner.add(mesh(new THREE.TorusGeometry(.0052, .0011, 8, 24), M.brass(.34), 'calendar nail', 0, H - .0065, .0062));      // the eyelet the nail goes through
   // the pad: its card back, the binding at the top, the leaves (leaves[0] on top), each hinged at its top edge
   inner.add(mesh(G.rbox(P.w + .012, P.h + .012, .0052, .0012), M.matte('#6a2a24', .8), 'calendar pad', 0, P.y, .0056));
   inner.add(mesh(G.rbox(P.w + .012, .012, .003, .0012), tin, 'calendar binding', 0, P.y + P.h / 2 + .006, .0095));
