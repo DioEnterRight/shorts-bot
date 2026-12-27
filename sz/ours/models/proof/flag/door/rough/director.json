@@ -1,0 +1,68 @@
+{
+ "id": "flag",
+ "stage": "rough",
+ "module_sha": "68fe472063da2169",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "68fe472063da2169+5363e5cede8af401+rough",
+  "sight": "6623",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "This is a flag, so the movable parts are the flag on its halyard, the truck and the rope wheel. The flag is struck and hoisted: it rides high at 0.42 s and 2.92 s, sits at half-mast at 9.58 s and 12.08 s, and is gone from the frame at the end of travel in the motion pair. The truck's cleat arm swings out about the pole, so it turns and does not slide or shrink. The rope wheel's screw head rotates about its axle.",
+   "2": "There is no cavity to open, so a real inside does not apply. The pole is solid and the parts are separate solid pieces with depth. At 7.92 s I see the gold ball on a brass neck, a ringed collar, an eye lug, a cleat arm with a pulley disc and a screw, a braided halyard loop, and a plain tube behind. At 15.42 s I see the base plate with bolts and gussets on a concrete footing. At 13.75 s I see a cleat with a knotted halyard.",
+   "3": "I found no hole, no see-through wall, no back of a face and no clipping in any frame. The only gaps are the open loop of the halyard and the clear space between the flag's hoist edge and the pole, where it is held by the rope. Both are real design on a flagpole, with clean edges and the background showing through.",
+   "4": "Yes. The opening and the inside are lit and in focus. The truck close-up at 7.92 s and the cleat at 13.75 s are sharp, and the flag reads clearly at 0.42 s and 2.92 s. The half-mast shots at 9.58 s and 12.08 s are hazy from backlight, but the shapes still read.",
+   "5": "None is wrong for the real type. The flag rises and drops on the halyard and the truck turns about the pole top. The wheel spins on its axle, and its screw head and dots rotate. Nothing hinged slides and nothing moves where it cannot.",
+   "6": "There is no hole, no flat picture standing in for a part, no floating part and no part passing through another. The flag's hoist edge sits beside the pole on the halyard, which matches a real flag. The cloth is a real two-sided surface, showing the blue triangle from behind at 5.42 s and 12.08 s, with clean stitched edges. The ball, truck, cleat and base plate are all attached to the pole.",
+   "7": "I could not check this because side_by_side.jpg was not among the files I was given. Judged against the look_pack frames, the shapes, bevels, materials and the lit, soft-focus look are on par. The flag has hem stitching, the base plate has bolts, and the halyard is a braided rope.",
+   "8": "The pictures match the maker's word. At half-mast (9.58 s, 12.08 s) the cloth hangs down beside the pole in folds, as the facts say. At 12.08 s the camera is low, so only the lower part of the flag shows, which is not a fault. I found nothing the word does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.92 s",
+    "what": "In the truck close-up the halyard loop looks thick and the metal shows fine horizontal banding. It is a close-up of an assumed [A] part, so I read it as polish, not a fault.",
+    "fix": "Optional: thin the halyard slightly and soften the banding on the truck and collar."
+   },
+   {
+    "severity": "note",
+    "time": "9.58 s, 12.08 s",
+    "what": "The half-mast frames are hazy from backlight and the flag hangs out a little in folds. This is consistent with the maker's word and is not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.42.jpg",
+  "t01.25.jpg",
+  "t02.08.jpg",
+  "t02.92.jpg",
+  "t03.75.jpg",
+  "t04.58.jpg",
+  "t05.42.jpg",
+  "t06.25.jpg",
+  "t07.08.jpg",
+  "t07.92.jpg",
+  "t08.75.jpg",
+  "t09.58.jpg",
+  "t10.42.jpg",
+  "t11.25.jpg",
+  "t12.08.jpg",
+  "t12.92.jpg",
+  "t13.75.jpg",
+  "t14.58.jpg",
+  "t15.42.jpg",
+  "t16.25.jpg",
+  "t17.08.jpg",
+  "t17.92.jpg",
+  "t18.75.jpg",
+  "t19.58.jpg"
+ ]
+}

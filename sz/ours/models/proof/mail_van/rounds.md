@@ -23,3 +23,6 @@
 - weathering: lib/aged.js; ambient occlusion: baked per vertex.
 
 ## Rounds
+
+## r1
+- defects: size, open and walk pass (143,787 triangles). Seen at full size: the sacks are cut in flats (24 sides, hard creases at the neck and the cord); the roof lamps too; the timber hoops of the ceiling end in the air before the eaves; white dots along the seams of the doors' frames; the sill plates stand out past the doorway and look like marble; hot streaks on the ceiling, its grime is smeared; the lining reads as bare grey wood, not paint; teak too red; four loose bright dots on the stool; the gangway plate has clouds on it; the end of the van stands all black in the shade; bags, brake handle and the end's gear are in no picture.

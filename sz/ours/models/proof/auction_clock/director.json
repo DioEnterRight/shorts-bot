@@ -1,0 +1,58 @@
+{
+ "id": "auction_clock",
+ "module_sha": "f7d51489b4238f73",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "model-rule:hands",
+   "what": "fixture modes that pass stagecheck with grip crops: []",
+   "where": "proof/auction_clock",
+   "fix": "make the 'hands' row pass (sz/ours/models/MODELS.md)"
+  }
+ ],
+ "answer": {
+  "film_sha": "f7d51489b4238f73",
+  "sight": "8764",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a Dutch auction clock. The dial is 0-100 with the 100 at the top, one black pointer with a round counterweight and a red tip, and a buyer's button on a cable. The pointer falls counterclockwise from 100: it is at about 62 in t0.00 and about 40 in t1.00. It has lot/party drums labelled PARTIJ·LOT, a bell on top, and a motor, gear and coil works behind. The dial text is Dutch (CENT, PARTIJ·LOT), the green wainscot room is plausible, and nothing in the images is steam, diesel or from another region. It is electric: the motor, copper coil and wires are all visible in t3.00. Notes, not faults: the real clocks are wall-mounted with a ring of lights, while this one stands on posts, and the facts mark that as [A]. The word CENT on the dial is unsourced.",
+   "2": "Nothing floats or passes through anything. The button bracket sits on the post in t2.00 and its cable loops and reaches the drum. The pointer hub, the drums and the works in t3.00 are mounted on a frame, a gear spindle and a bracket. The see-through window in t3.00 shows the works behind a clean wooden frame, so it is an open part of the design, not a tear. One small grey round bump on the dial rim near 75 (t0.00) looks like a stop pin or bolt, and I read it as a deliberate detail. A bright blown-out highlight on the left gold rim in t0.00 is only specular light.",
+   "3": "The size is right. The drawn 1.65 x 2.53 x 0.68 m is plausible for a real auction clock, with a dial of about 1.5 m. No figure stands beside it, but the bell, the posts and the shelf give a consistent scale.",
+   "4": "Yes. It has clean PBR wood grain, bevelled gold and wood rims, readable dial numerals and warm light matching the look_pack. The drums, coil and gear are modelled, not raw primitives.",
+   "5": "Ours looks at least as well made as the pack door. The bevels, the dial print, the materials and the inside works are all good. Nothing is clearly worse. The works panel texture in t3.00 is a little rough and stone-like, and that is only polish."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "Small grey knob on the dial rim near 75, and a strong gold glare on the left rim.",
+    "fix": "Optional: make the knob read as a deliberate stop pin and soften the rim glare."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The machine row says no hand grip crops exist for the buyer's button. I cannot check a hand on the button because no hand appears in any image. It is not a visible fault of the model.",
+    "fix": "Add a fixture mode with a hand pressing the button so the machine 'hands' row can pass."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "CENT, the dial text and the cabinet-less stand are unsourced [A] choices. The real clock has a ring of lamps, and a stand-alone clock on posts is a stylization.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

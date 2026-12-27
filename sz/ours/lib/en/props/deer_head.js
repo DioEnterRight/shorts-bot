@@ -173,7 +173,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   group.updateMatrixWorld(true);
   const k = q => q * scale, key = (t, x, y, z, ly, lz, f) => [t, k(x), k(y), k(z), 0, k(ly), k(lz), f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.85, .50, 1.45, .40, .10, 34), key(2.5, -.25, .48, .95, .42, .18, 30), key(5, .55, .55, .80, .45, .18, 32), key(7.5, .30, .46, .62, .45, .22, 30), key(9.5, 0, .25, .75, .22, .08, 32)] }], at: {} };
-  const api = { group, opens: [], sections: [], plain: 'a mounted head on a shield: nothing on it opens', fixed: {}, drawn: { 'plate face': 'engraved words' }, walk, grips: [],
+  const api = { group, opens: [], sections: [], plain: 'a mounted head on a shield: nothing on it opens', fixed: { 'shield panel': 'glued and screwed onto the board' }, drawn: { 'plate face': 'engraved words' }, walk, grips: [],
     anchors: { middle: V(0, k(.40), k(.15)), top: V(0, k(.80), k(.19)), eye: V(k(.05), k(.466), k(.224)), plate: V(0, k(.098), k(.038)) }, set: () => api, tick: () => api };
   api.dims = measure(group); return api;
 }

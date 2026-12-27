@@ -36,6 +36,27 @@ def arc(a, y0, h, n=26, top=1.0):
     return [(z, y0 + h * max(0, 1 - (abs(z) / a) ** 2.3) ** .62) for z in zz]
 
 
+# soft goods keep their bends smooth (shapes.py cuts a crease at 40 degrees): marked objects get 80
+_finish = S._finish
+
+
+def _soft(ob, uv, longest):
+    if not ob.get("soft"):
+        return _finish(ob, uv, longest)
+
+    class Soft:
+        log, pi = math.log, math.pi
+        radians = staticmethod(lambda d: math.radians(80 if d == 40 else d))
+    S.math = Soft
+    try:
+        return _finish(ob, uv, longest)
+    finally:
+        S.math = math
+
+
+S._finish = _soft
+
+
 # ── helpers: many boxes in one mesh, a section drawn along an axis, a wall with holes ──
 def boxes(L, node="", mat="black", bevel=.003, seg=1, uv="box"):
     """[(w, h, d, (x, y, z)[, turn about x, y, z in degrees])]"""
@@ -152,7 +173,7 @@ for s in (1, -1):
             for a, b in ((x0 - .022, x0), (x1, x1 + .022)):
                 ex(sec, a, b, "X", "", "maroon")
             boxes([span(x0 - .02, x1 + .02, y1, y1 + .022, s * (ZB - .003), s * (HW - .012))], "", "maroon", 0)
-            S.box(x1 - x0 + .04, .012, .135, ((x0 + x1) / 2, FL - .0005, s * 1.302), "", "tread", .002, seg=1)      # the sill plate
+            S.box(x1 - x0 - .002, .012, .143, ((x0 + x1) / 2, FL - .0005, s * 1.3035), "", "tread", .004, seg=1)      # the sill plate
     # the frame of the window that drops: its sash runs between two strips, down behind the skin
     x0, x1, y0, y1 = drops[0]
     f = []
@@ -237,16 +258,16 @@ for e in (1, -1):
         P.sweep(P.path([(e * (HL - .004), 2.50, -.74), (e * (HL + .07), 2.50, -.74), (e * (HL + .07), 3.12, -.74), (e * (HL - .004), 3.12, -.74)], .03, 4), .0125, "", "black", 12)
     with S.part(name="lamp iron"):
         for z, y in ((-.60, 1.62), (1.10, 1.62), (-.34, 2.98)):
-            boxes([(.006, .11, .045, (e * (HL + .003), y, z)), (.030, .006, .045, (e * (HL + .018), y - .02, z)), (.006, .075, .045, (e * (HL + .034), y + .015, z))], "", "black", .001)
+            boxes([(.006, .11, .045, (e * (HL + .003), y, z)), (.030, .006, .045, (e * (HL + .018), y - .02, z)), (.006, .075, .045, (e * (HL + .034), y + .015, z))], "", "black", 0)
     # gangway: rubbing plate, bellows, floor plate, its door inside
-    prof, k = [], 7
+    prof, k = [], 6
     for i in range(k * 2 + 1):
         prof.append((.004 if i % 2 else .040, e * (HL + .002 + .478 * i / (k * 2))))
     prof += [(q + .009, x) for q, x in reversed(prof)]
     with S.part(name="gangway bellows", longest=3):
         frame_x(2.235, GZ, 1.055, .430, .07, prof, "bellows")
     with S.part(name="gangway plate", longest=3):
-        frame_x(2.235, GZ, 1.075, .450, .05, [(0, e * (HL + .478)), (0, e * (HL + .500)), (.006, e * (HL + .506)), (.094, e * (HL + .506)), (.100, e * (HL + .500)), (.100, e * (HL + .478))], "steel")
+        frame_x(2.235, GZ, 1.075, .450, .05, [(0, e * (HL + .478)), (0, e * (HL + .500)), (.006, e * (HL + .506)), (.094, e * (HL + .506)), (.100, e * (HL + .500)), (.100, e * (HL + .478))], "black")
         S.box(.47, .008, .60, (e * (HL + .245), 1.262, GZ), "", "tread", .002, seg=1)
     with S.part(name="gangway stay"):
         for z in (GZ - .34, GZ + .34):
@@ -262,11 +283,11 @@ def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
         p, q = at(u0, a, d0), at(u1, b, d1)
         return span(p[0], q[0], a, b, p[2], q[2])
     st, mid = .085, (py[0] - .07 + y0 + .16) / 2
-    f = [bx(-w, -w + st, y0, y1, 0, .040), bx(w - st, w, y0, y1, 0, .040), bx(-w + st, w - st, y1 - .10, y1, 0, .040), bx(-w + st, w - st, y0, y0 + .16, 0, .040), bx(-w + st, w - st, py[0] - .08, py[0], 0, .040), bx(-w + st, w - st, mid - .035, mid + .035, .004, .036)]
+    f = [bx(-w, -w + st, y0, y1, 0, .040), bx(w - st, w, y0, y1, 0, .040), bx(-w + st - .006, w - st + .006, y1 - .10, y1 - .001, .001, .039), bx(-w + st - .006, w - st + .006, y0 + .001, y0 + .16, .001, .039), bx(-w + st - .006, w - st + .006, py[0] - .08, py[0], .001, .039), bx(-w + st - .006, w - st + .006, mid - .035, mid + .035, .004, .036)]
     e = [-w + st, *[q for p in panes for q in p], w - st]
-    f += [bx(a, b, py[0], y1 - .10, 0, .040) for a, b in zip(e[::2], e[1::2]) if b - a > .004]
+    f += [bx(a - .006 * (a < -w + st + .01), b + .006 * (b > w - st - .01), py[0] - .006, y1 - .094, .0015, .0385) for a, b in zip(e[::2], e[1::2]) if b - a > .004]
     if py[1] < y1 - .101:
-        f.append(bx(-w + st, w - st, py[1], y1 - .10, 0, .040))
+        f.append(bx(-w + st - .006, w - st + .006, py[1], y1 - .094, .0015, .0385))
     with S.part(name=name, longest=.7):
         boxes(f, N, "door_paint", .004)
     with S.part(name="door sheet", longest=.7):
@@ -294,9 +315,7 @@ def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
         with S.part(name="door roller"):
             S.lathe([(0, -.013), (r + .006, -.013), (r + .006, -.008), (r, -.006), (r, .006), (r + .006, .008), (r + .006, .013), (0, .013)], at(q, yb + r, .020), RN, "steel", axis, 20)
             S.cyl(.008, .050, at(q, yb + r, .012), RN, "steel", axis, 8, 0)
-            for a in (0, 120, 240):
-                p = at(q + .017 * math.cos(a * RAD), yb + r + .017 * math.sin(a * RAD), .020)
-                S.cyl(.0045, .028, p, RN, "slot", axis, 5, 0)
+            S.cyl(.0055, .028, at(q + .018, yb + r, .020), RN, "slot", axis, 6, 0)
     with S.part(name="door rail", longest=4):
         boxes([bx(-w - slide - .03, w + .10, yb - .040, yb, .0155, .0245)], "", "steel", .002)
         n = 5
@@ -358,8 +377,8 @@ with S.part(name="roof strip"):
         o, i = arc(HW + .0135, EAVE - .012, ROOF - EAVE + .0155, 26), arc(HW + .006, EAVE - .012, ROOF - EAVE + .008, 4)
         ex([(y, z) for z, y in o] + [(y, z) for z, y in reversed(i)], x - .030, x + .030, "X", "", "roof")
 with S.part(name="roof batten", longest=1.0):
-    for x in (-5.6, -3.7, -1.8, .1, 2.0, 3.9, 5.8):
-        o, i = ([(z, y) for z, y in arc(ZB - q, EAVE - .02, h, 24) if abs(z) < 1.09] for q, h in ((.011, .479), (.022, .466)))
+    for x in (-5.6, -4.0, -2.4, -.82, 2.06, 3.9, 5.8):
+        o, i = ([(z, y) for z, y in arc(ZB - q, EAVE - .02, h, 24) if abs(z) < 1.232] for q, h in ((.011, .479), (.022, .466)))
         ex([(y, z) for z, y in o] + [(y, z) for z, y in reversed(i)], x - .022, x + .022, "X", "", "teak")
 yr = lambda z: EAVE - .012 + (ROOF - EAVE + .012) * (1 - (abs(z) / (HW + .010)) ** 2.3) ** .62
 for i in range(8):
@@ -394,7 +413,7 @@ with S.part(name="solebar rivets"):
     rivets(rv, .011, "", "black")
 with S.part(name="headstock"):
     for e in (1, -1):
-        boxes([span(e * (HL - .075), e * (HL - .008), .93, 1.192, -1.262, 1.262)], "", "black", .006, 2)
+        boxes([span(e * (HL - .075), e * (HL - .008), .93, 1.192, -1.262, 1.262)], "", "black", .006)
         rivets([((e * (HL - .008), y, z), (e, 0, 0)) for z in (-1.18, -.55, -.30, .30, .55, 1.18) for y in (.985, 1.14)], .012, "", "black")
 with S.part(name="cross member", longest=3):
     boxes([span(x - .035, x + .035, 1.03, 1.196, -1.25, 1.25) for x in (-2.7, -1.6, -.5, .6, 1.7, 2.7)] + [span(e * BC - .16, e * BC + .16, 1.150, 1.196, -1.25, 1.25) for e in (1, -1)] + [span(-7.5, 7.5, 1.150, 1.196, z - .04, z + .04) for z in (-.30, .30)], "", "black", 0)
@@ -559,7 +578,7 @@ for n, bx in ((1, BC), (2, -BC)):
         x = bx + q * AX
         A = S.node(f"wheelset {k}", (x, WR, 0), parent=B)
         with S.part(name="axle"):
-            S.lathe([(0, -.985), (.060, -.985), (.062, -.89), (.092, -.80), (.092, -.64), (.078, -.60), (.078, .60), (.092, .64), (.092, .80), (.062, .89), (.060, .985), (0, .985)], (x, WR, 0), A, "axle_steel", "Z", 16)
+            S.lathe([(0, -.985), (.060, -.985), (.062, -.89), (.092, -.80), (.092, -.64), (.078, -.60), (.078, .60), (.092, .64), (.092, .80), (.062, .89), (.060, .985), (0, .985)], (x, WR, 0), A, "axle_steel", "Z", 12)
         for s in (1, -1):
             for m, L in (("wheel_black", [(.080, .640), (.138, .640), (.150, .712), (.440, .738), (.482, .684), (.482, .812), (.455, .768), (.155, .744), (.138, .800), (.080, .800)]), ("tyre", [(.478, .681), (.572, .681), (.580, .691), (.5570, .716), (.5480, .812), (.478, .815)])):
                 with S.part(name="wheel tyre" if m == "tyre" else "wheel disc", longest=.4):
@@ -618,7 +637,7 @@ with S.part(name="tin box"):
     S.box(.030, .040, .006, (-1.05, FL + .172, -.789), TB, "brass", .002, seg=1)
 SB = S.node("ball of string", (-1.32, FL + .403, -.93))
 with S.part(name="ball of string"):
-    Q2.lump((-1.32, FL + .403 + .052, -.93), .055, SB, "string", .05, 3, .94, 3)
+    Q2.lump((-1.32, FL + .403 + .052, -.93), .055, SB, "string", .05, 3, .94, 2)
     for a, t in ((0, 20), (60, -25), (120, 35)):
         c = (-1.32, FL + .455, -.93)
         P.sweep([(c[0] + .0555 * (math.cos(k * PI / 12) * math.cos(a * RAD)), c[1] + .052 * math.sin(k * PI / 12), c[2] + .0555 * math.cos(k * PI / 12) * math.sin(a * RAD) + .012 * math.sin(k * PI / 6 + t)) for k in range(24)], .0022, SB, "string", 6, closed=True)
@@ -656,8 +675,6 @@ with S.part(name="stool legs"):
 SS = S.node("stool seat", (3.10, FL + .475, -.30), parent=ST)
 with S.part(name="stool seat", longest=.2):
     S.lathe([(0, .470), (.158, .470), (.170, .476), (.174, .488), (.168, .500), (.150, .5045), (.080, .4975), (0, .496)], (3.10, FL, -.30), SS, "counter_top", "Y", 64)
-rv = [(3.10 + .120 * math.cos(a * RAD), -.30 + .120 * math.sin(a * RAD)) for a in (0, 90, 180, 270)]
-rivets([((x, FL + .5005, z), (0, 1, 0)) for x, z in rv], .007, SS, "brass", .3)
 LT = S.node("letter tray", (3.44, TY, -.95))
 with S.part(name="letter tray"):
     boxes([span(3.28, 3.60, TY + .001, TY + .009, -1.17, -.73), span(3.28, 3.288, TY + .009, TY + .075, -1.17, -.73), span(3.592, 3.60, TY + .009, TY + .075, -1.17, -.73), span(3.288, 3.592, TY + .009, TY + .075, -1.17, -1.162), span(3.288, 3.592, TY + .009, TY + .045, -.738, -.73)], LT, "frame_wood", .002)
@@ -705,7 +722,7 @@ for i, x in enumerate(BAGS):
     bag(i + 1, x)
     with S.part(name="bag hook"):
         for q in (-.135, .135):
-            P.sweep(P.path([(x + q, 2.545, ZI - .018), (x + q, 2.540, ZI - .060), (x + q, 2.475, ZI - .064)][:2] + [(x + q, 2.470, ZI - .055), (x + q, 2.462, ZI - .085), (x + q, 2.490, ZI - .100)], .012, 2), .0045, "", "brass", 5)
+            P.sweep(P.path([(x + q, 2.545, ZI - .018), (x + q, 2.540, ZI - .060), (x + q, 2.475, ZI - .064)][:2] + [(x + q, 2.470, ZI - .055), (x + q, 2.462, ZI - .085), (x + q, 2.490, ZI - .100)], .012, 2), .0045, "", "brass", 4)
             S.box(.024, .034, .003, (x + q, 2.545, ZI - .0212), "", "brass", 0)
 
 
@@ -722,8 +739,8 @@ def smooth(u):
 
 def sack(i, at, turn, k=1.12):
     N = S.node(f"mail sack {i}", at)
-    seg, seed = 24, i * 1.7
-    us = [0, .08, .14, .24, .34, .42, .50, .57, .635, .70, .80, 1]
+    seg, seed = 32, i * 1.7
+    us = [0, .05, .09, .14, .20, .27, .34, .40, .46, .52, .58, .64, .70, .77, .87, 1]
 
     def pt(u, a, inn=1.0, dy=0.0):
         r, y = smooth(u)
@@ -755,10 +772,10 @@ def sack(i, at, turn, k=1.12):
         for lp in f.loops:
             lp[lay].uv = (.05, .02 if r == 0 else .98)
     with S.part(name=f"sack cloth {i}"):
-        S._add(S._from_bm(bm), N, "sack", uv="strip")
+        S._add(S._from_bm(bm), N, "sack", uv="strip")["soft"] = True
     with S.part(name=f"sack cord {i}"):
         for q, (u, d) in enumerate(((.655, .0025), (.690, .0025))):
-            P.sweep([pt(u + .006 * math.sin(2 * PI * j / 16 + q), 2 * PI * j / 16, 1.10) for j in range(16)], .0045, N, "string", 4, closed=True)
+            P.sweep([pt(u + .006 * math.sin(2 * PI * j / 18 + q), 2 * PI * j / 18, 1.10) for j in range(18)], .0045, N, "string", 5, closed=True)["soft"] = True
         a = 1.45 + .3 * math.sin(seed)
         p0, p1 = pt(.67, a, 1.16), pt(.52, a, 1.03)
         p2 = pt(.45, a, 1.03)
@@ -849,7 +866,7 @@ for i, x in enumerate((-6.55, -4.65, -2.75, 1.05, 4.85)):
     y = EAVE - .02 + .478
     with S.part(name=f"roof lamp {i + 1}"):
         S.lathe([(0, .004), (.105, .004), (.110, -.004), (.110, -.024), (.098, -.030), (0, -.030)], (x, y, 0), "", "brass", "Y", 32)
-        S.lathe([(0, -.026), (.092, -.026), (.098, -.040), (.092, -.070), (.066, -.096), (.030, -.108), (0, -.110)], (x, y, 0), "", "opal", "Y", 32)
+        S.lathe([(0, -.026), (.092, -.026), (.099, -.038), (.099, -.052), (.093, -.072), (.080, -.088), (.060, -.100), (.034, -.107), (0, -.110)], (x, y, 0), "", "opal", "Y", 36)["soft"] = True
 FE = S.node("fire extinguisher", (6.32, FL, -1.13))
 with S.part(name="fire extinguisher"):
     S.lathe([(0, .006), (.072, .006), (.080, 0), (.084, .010), (.084, .030), (.080, .036), (.080, .430), (.072, .470), (.040, .500), (.030, .505), (0, .505)], (6.32, FL, -1.13), FE, "red_paint", "Y", 40)

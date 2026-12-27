@@ -12445,8 +12445,70 @@
      "landing rubber"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/border_barrier.glb",
+   "triangles": null,
+   "poly": 119526,
+   "size_m": [
+    4.824,
+    1.2,
+    0.32
+   ],
+   "grips": [
+    {
+     "name": "operating grip",
+     "part": "boom",
+     "kind": "bar",
+     "at": {
+      "x": -2.195,
+      "y": 1.186,
+      "z": 0
+     },
+     "along": [
+      1,
+      0,
+      0
+     ],
+     "palm": [
+      0,
+      -1,
+      0
+     ],
+     "from": [
+      0,
+      1,
+      0.5
+     ]
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "locking pin",
+     "part": "locking pin",
+     "kind": "push",
+     "motion": "pull axially clear of the balance cheek",
+     "limits": {
+      "m": [
+       0,
+       0.032
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boom",
+     "part": "boom",
+     "kind": "turn",
+     "motion": "press the counterweight handle down until the arm is vertical",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "Manual Arm Barrier installation instructions, pages 4 and 5"
+    }
+   ]
   },
   {
    "id": "flag",

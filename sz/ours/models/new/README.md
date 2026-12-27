@@ -7,7 +7,7 @@ The lists in section 2 are the ones that count; the library session keeps them u
 
 ## 2. Who builds what
 
-**SAVED, finished (12 of the 60 old ones):** clay_pots, mailbox_red, thumb_ruler, ship_cannon, domino, czech_hedgehog, barbed_wire_fence, wall_hooks, park_bench, wallet_card, toaster, house_on_silver.
+**SAVED, finished (13 of the 60 old ones):** border_barrier, clay_pots, mailbox_red, thumb_ruler, ship_cannon, domino, czech_hedgehog, barbed_wire_fence, wall_hooks, park_bench, wallet_card, toaster, house_on_silver.
 Also saved, not among the 60: old_telephone, corner_grocery, cash_register, counter_scale, coffee_mill, carrom_board, hospital_ward with ward_bed, ward_stool, ward_table, ward_tray, ward_tea, class40, gpo_mailbag, br_handlamp.
 
 **THE LIBRARY SESSION'S, started or reserved, do not build:** stone_disc, bombay_taxi, jeweller_shop, stone_cross, stone_crypt, earth_mound, log_raft, kattumaram, schoolhouse_clock, auction_clock, watch_home, h4_watch_cushion, mail_van, bank, flag, umbrella, striped_scarf, deer_head, cabin, workshop, town_hall, tin_sauce, fruit basket, big wall clock.

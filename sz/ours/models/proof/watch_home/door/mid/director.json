@@ -1,50 +1,51 @@
 {
  "id": "watch_home",
  "stage": "mid",
- "module_sha": "9b6ee5c5fb5e4049",
+ "module_sha": "7d7baa8de06fdc82",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "9b6ee5c5fb5e4049+04acf6838a38b083+mid",
-  "sight": "1193",
+  "film_sha": "7d7baa8de06fdc82+04acf6838a38b083+mid",
+  "sight": "6076",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, and each part turns about its hinge. The bow swings up from the pendant (2.85 s). The glass bezel swings open at nine as a hinged ring (4.45-6.5 s). The movement then hinges up at twelve (7.85 s) and stands tilted at 9.5 s. The inner case lifts straight out of the outer case (12.2-12.7 s). Nothing slides, shrinks or vanishes. No hands appear, as expected.",
-   "2": "Yes. Under the lifted movement plate there is an engraved gilt plate with leaf and scroll engraving. It carries a pierced, scalloped balance cock with a balance ring, a white endstone, red jewels, blue screws, a small silver regulator dial numbered 1-6 with a square, a winding square, and stacked plates with pillars (9.48 s). The inner case and outer case are empty smooth cups. That is right for a pair case.",
-   "3": "No hole, torn face or clipping seen. The only see-through parts are the glass over the dial (clean edge, shadow visible) and the gap between the lifted inner case and the outer case (12.7 s). That gap is the intended lift, with the background showing and clean rims. The dial seen through the glass ring at 4.6 s overlaps correctly.",
-   "4": "Yes. The dial, the movement and both cups are lit warmly and in focus, with nothing hiding them. The bezel ring crosses the dial at 4.6-5.7 s as it swings, which is brief and natural. The cup interiors at 12.2-12.7 s are lit.",
-   "5": "All eight pairs are plausible for a verge pair-case watch. The bow tilts on its pendant. The minute hand turns 30 degrees and the hour hand follows by a small amount. The regulator dial turns, with its numerals going 3,4,5 to 4,5,6. The winding square turns. The bezel swings open on a hinge. The inner watch lifts out. The movement swings out. Weak spot: the balance pair looks identical at rest and moved, because the balance is under the cock and its swing cannot be read. That is a note, not a fault.",
-   "6": "None. The dial, hands, bow, case and movement are all solid with no missing faces and no floating parts. The inner case hovers only because it is lifted by design. The movement plate stays attached at its hinge.",
-   "7": "No side_by_side.jpg was in my image list, so I cannot compare it with the PACK model. Judging on its own, the model looks well made: it has bevelled case rims, an enamel dial with a minute track, and engraved plates with jewels."
+   "1": "Yes. The bezel with its glass swings open on a hinge at the left (4.1-6.8 s), a ring that turns, not a slide. The movement then swings up and out of the inner case on a hinge at twelve (7.3-9 s) and stays up. The inner watch lifts straight out of the outer case (about 12-12.7 s), which is a lift by design. The bow swivels on its pendant (2.4-4 s). Nothing shrinks or vanishes.",
+   "2": "Yes. Open at 8.4-11.6 s, the movement shows a gilt engraved plate with leaf and scroll engraving. It has a pierced, scrolled balance cock over a spoked balance wheel, red jewels, black screws and a silver second dial with numbers 1-6 and a key square. Two stacked plates with a gold pillar show at its edge. The empty silver inner case below is the real emptied case, not a hole. The open bezel at 4.6 s shows dial, hands and gilt rim with a clear glass pane.",
+   "3": "No hole, torn face or clipping found. Every see-through gap is a real opening with clean edges: the glass pane, the gap between the bezel ring and the case, the open case bowl, and the space under the lifted inner watch at 12.2-12.7 s. The bow ring passes in front of the dial only because it is in front of the camera (2.4-6 s), not through the dial. A faint gold gap shows under the bezel at rest and is the dial's gilt rim.",
+   "4": "Yes. At 4.6 s the glass and the dial under it are lit and legible. At 8.4-11.6 s the movement is well lit and in focus, with the jewels and balance readable. The only dark area is the underside of the swinging movement at 7.85 s, which is passing motion and brief.",
+   "5": "None is wrong. The bezel and movement rotate about hinges. The bow swivels. The minute hand turns on its post and the hour hand follows slightly. The regulator dial turns under a fixed pointer. The inner watch lifts out. The balance pair shows almost no visible difference between rest and travel, so the swing is hard to read on that sheet. The winding-square cube turns but looks unattached (see findings).",
+   "6": "No hole, flat stand-in, floating part or pass-through found. The cube at the left of the movement plate (8.4-11.6 s) looks loosely placed, as noted below.",
+   "7": "Ours is at least as well made as the pack coffee pot: bevelled case rolls, engraved plate, glass, jewels, and a dial with ticks and numerals. Nothing is clearly worse. Colour differs from the door stills: the side-by-side render is brass-gold while the door stills are silver, and the side-by-side dial has a sunburst in the centre that the door stills do not. Note only.",
+   "8": "The maker's word explains VI, VII and VIII reading upside down, and the strip agrees: XII upright at the top, VI inverted at the bottom, IIII at four, all radial and consistent. It does not explain the minute-track numbers (60, 35 and so on), which read upright at the top and the bottom in the strips, so they are not radial like the Roman ones. It also does not explain the colour and dial-centre difference in side_by_side.jpg. Both are notes."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "6.23 s",
-    "what": "The 9 o'clock numeral looks like 'XI' where 'IX' is expected. At that size I cannot tell whether it is a perspective effect or a flipped glyph.",
-    "fix": "Check the IX glyph order in the dial texture. Fix it only if the glyph really is reversed."
+    "time": "8.4-11.6 s",
+    "what": "The winding square is a tan, wood-coloured cube sitting on the plate. It does not look like a steel arbor passing through the plate, and no fusee or chain is visible although the motions list a barrel-to-fusee chain.",
+    "fix": "Optional: make the square steel, seat it in a collar, and show the fusee and chain at the plate edge."
    },
    {
     "severity": "note",
-    "time": "9.25 s",
-    "what": "The balance swing cannot be read in the motion pair, because the cock hides it.",
-    "fix": "Optional: use a closer camera, or a cutaway of the cock, for the balance pair."
+    "time": "side_by_side",
+    "what": "The render shows a gold case and a sunburst dial centre. The door stills show a silver case and a plain dial centre.",
+    "fix": "Check that the side-by-side and the door render use the same build and material. The facts say silver pair cases, and the sunburst is not sourced."
    },
    {
     "severity": "note",
-    "time": "10.25 s",
-    "what": "The winding square is a plain grey cube with no steel look. That is acceptable for a square on a watch.",
-    "fix": "Optional: give it a steel material and a slight taper."
+    "time": "0.27 s, 4.6 s",
+    "what": "The minute-track numerals are upright while the Roman numerals are radial. This is unsourced taste.",
+    "fix": "Optional: make the minute numerals radial too."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "I opened the key stills, the motion_pairs sheet, the strip, the sight image and one of the two look_pack frames. I did not open film_02_train_sand.jpg or the other timed stills. The model is a realistic 3D object, not cartoon-flat like the look frame. That is normal for a library model.",
-    "fix": "None."
+    "time": "balance pair",
+    "what": "The balance looks almost the same at rest and at the end of its travel.",
+    "fix": "Optional: pick a frame where the balance and hairspring differ more."
    }
   ],
   "fixes": []
@@ -75,6 +76,7 @@
   "t11.10.jpg",
   "t11.65.jpg",
   "t12.19.jpg",
-  "t12.73.jpg"
+  "t12.73.jpg",
+  "side_by_side.jpg"
  ]
 }
