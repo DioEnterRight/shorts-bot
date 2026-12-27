@@ -5,7 +5,7 @@ This file replaces the local state notes for this job. Keep it up to date here: 
 
 ## Who writes
 
-One writer for this branch. Until the user says that the cloud session has started, that is the session on the PC. From then on it is the cloud session alone; the PC session only reads, starts no run, and answers no CI event or timer with a push. When in doubt who has it: look at the last commit and ask the user.
+One writer for this branch: the cloud session (since 27 Dec 2026, 19:41 UTC, said by the user); the PC session only reads, starts no run, and answers no CI event or timer with a push. When in doubt who has it: look at the last commit and ask the user.
 
 ## The job
 
@@ -57,11 +57,10 @@ The craft text alone (without the three sketches) is not proven better for Claud
 
 1. **One whole small film from the package alone, start to end** (Claude English). Runs below.
 2. **Free models up to the look picture** (org-free-hindi, org-free-english). Four keys only; the day's Gemini quota comes back about 08:00 UTC, so a paused run goes on best after that. Seen in run 52138774032: gemma-4-31b (OpenRouter) rests about 2 minutes after a refusal, llama-3.3-70b (OVH) about 29 seconds; glm, deepseek, kimi, minimax and nemotron have no usable key.
-3. **The look judge misses a real fault beside a wanted oddity.** Run 52156722136, eight impossible scenes with one real fault each (four sunk in the floor, two hanging above it, two leaning without hold): the fault was named in **2 of 7** pictures (one picture was not read, no judge answered). It often stops the picture, but for another reason. Earlier counts (11 of 12, 8 of 12) took any complaint as caught and were too good; `odd_proof.py` now counts a fault only when it is named, and a picture nobody read as not read. The words it looks for were written after reading this one run: read the judge's full sentences too before trusting the next number.
-   - Next: let a machine rule name what a machine can see (`sunk` and `float` in `sz/ours/tools/stagecheck.mjs` do this already, leaning without hold has no rule yet), and hand its findings to the judge together with the picture. An extra question per person did not help (5 of 8 instead of 4 of 8).
-   - The two wanted pictures that were stopped have a fault of the drawing itself: a stair-stepped light edge on the brown ceiling (scene 1), and the long man's head ends well below the ceiling although his text says "nearly at the ceiling" (scene 6). Repair both in `odd_proof.py`, draw with `odd-draw`, look, then read with `odd`.
-   - Find out why no judge answered twice in scene 7 (six readings at once; limit or time?).
-   - `pipeline/persons.py`, `pipeline/story_craft.py`, `pipeline/sz_voice.py`, `sz/ours/lib/feeling.js`, the rule `sunk` in `stagecheck.mjs` and the sketches step were offered to the video judge's session (branch of the train film). One writer per file: ask the user whether it took them before changing them here.
+3. **Faults beside a wanted oddity: caught 8 of 8** (run 52163200233, before 2 of 7). The machine names all eight (`sunk`, `float`, `lean`, `sit-on-air` of `stagecheck.mjs`, now also at the look step: row "everybody stands on something" in `sz_rules.py`), the judge alone still 2 of 8. Without a line 8 of 8 are stopped. Wanted oddities pass 5 of 8; read why: one answer left out (the real studio asks again, the proof now does too), "the man in the kurta" wears no visible kurta (now "the customer"), a curtain rod read as a debug line.
+   - Next: `bash sz/ours/skills/proof.sh odd '["odd"]'` with the repaired proof, hope for 7 or 8 of 8.
+   - "No judge answered" in scene 7 was the proof's own mistake (a kind `hangs` that does not exist), not a limit.
+   - The video judge's session changes `stagecheck.mjs`, `director.py`, `judge_rules.py`, `maker_talk.py` too (seen in `wip/full-test`: hanging THINGS are asked by name). People who hang, sink or lean are done here. At the next merge of the base keep both.
 4. **Before/after story test for free models:** `bash sz/ours/skills/proof.sh craft '["craft"]'`.
 5. Free models as judges of real pictures (the session of the video judge works on the same question; ask the user for its result before starting an own test).
 6. Keep pull request 116 mergeable: merge `wip/join-trial` in when it moves, never rebase.
@@ -88,7 +87,7 @@ python -m pytest -q -m "not slow" tests/test_skills.py tests/test_persons.py tes
 python sz/ours/skills/outgoing.py                                   # what a push would add: private words?
 bash sz/ours/skills/proof.sh <name> '["film"]' [run id]            # one proof on GitHub, without the test suite; prints the run id
 bash sz/ours/skills/watch.sh <run id> film                         # silent until the job has ended; start it in the background
-gh api --allow-escape-sequences repos/DioEnterRight/shorts-bot/actions/jobs/<job id>/logs > /tmp/job.log     # only after the job has ended
+gh api repos/DioEnterRight/shorts-bot/actions/jobs/<job id>/logs > /tmp/job.log     # only after the job has ended
 ```
 
 - `.github/workflows/skill-proof.yml` runs what `sz/ours/skills/proofs.json` names: `setup`, `smoke`, `listen`, `free`, `craft`, `odd`, `odd-draw` (draws only, look first), `film`. It starts on pushes to `wip/four-skills` (setup and smoke, plus tests) and to `wip/four-skills-proof-*` (only what is named). A push to any other branch name starts nothing.
@@ -101,11 +100,13 @@ gh api --allow-escape-sequences repos/DioEnterRight/shorts-bot/actions/jobs/<job
 
 - Start it on the branch `wip/four-skills` and stay on it.
 - `gh` is there and signed in, but only plain REST calls go through: use `gh api`, not `gh pr` or `gh issue`. The two helpers above use `gh api` only.
-- The network is limited to package servers and GitHub by default. **Job logs and artifacts lie on `*.blob.core.windows.net`.** Reading them needs that address allowed in the environment's network settings (or full network); the user sets that once. Without it only the state of runs and jobs can be read.
+- The network is limited to package servers and GitHub by default. **Artifacts (pictures, state files) lie on `*.blob.core.windows.net`** and cannot be read until the user allows that address. Job logs can be read (`gh api repos/.../actions/jobs/<id>/logs`, after the job has ended, without `--allow-escape-sequences`).
 - The machine pauses after idle minutes and loses background watchers and timers. So look at the runs above at the start of every turn. The proofs themselves run on GitHub and do not care.
 - `node_modules` of the kit: `npm ci` in `.claude/skills/animated-shorts-kit/code` (`tools/link_node_modules.mjs` needs a store that only the PC has). Needed only for `-m slow`; GitHub does that anyway.
 - Auto-fix of pull request 116 has to be switched on again for the cloud session (the user's click, or `/autofix-pr`), and it does not see merge conflicts there: merge `wip/join-trial` in by hand when it moves.
-- `ffmpeg` is not listed as installed and `huggingface.co` is not among the allowed addresses: steps that need sound or a voice model run on GitHub, not in the session.
+- `ffmpeg`, Chrome and node are there. A skill builds and sets itself up in half a minute, a still takes 5 seconds, `stage_fixture.sh <mode>` 5 seconds with `CHROME_PATH=$PWD/sz/ours/ci/chrome.sh` (first `bash sz/ours/setup_ws.sh`; the caption font's servers are blocked: copy `Montserrat.ttf` out of a built studio's `org/ws/engine/core`). Single tools of a studio need `ORG_SOFT=1` through `studio.py`, else they wait for a graphics card.
+- `huggingface.co` is blocked: steps that need a voice model or the listener run on GitHub.
+- The usage limit can be read: `list_events` of the own session, kind `rate_limit_event`, field `five_hour.utilization`.
 - The user's own settings, skills and memory do not come along. What binds this job stands here and in `CLAUDE.md`.
 
 ## Only on the PC
@@ -126,5 +127,6 @@ Everything else, repairs, proofs, packages, pull request, runs without the PC.
 
 ## Log
 
+- 27 Dec 2026, 20:10 UTC (cloud): the machine names who sinks, hangs or leans at the look picture already; cards that a film moves after the draw are measured where the viewer sees them; stagecheck no longer dies when somebody comes back into a film; a newer skill's setup updates an existing studio and leaves the buyer's own changes (`.shipped.json`). Cloud can draw stills and run the staging fixtures itself.
 - 28 Dec 2026: impossible pictures: eight scenes drawn, looked at and read by the judge: wanted oddities are understood, a real fault beside them is named in 2 of 7 only. Helpers moved into the repository. Free proof waits as long as a refused model asks for and can be paused. Film proof gives a sign of life.
 - 27 Dec 2026: base 15b02aea merged. Judge and maker can talk (`notes.json`, question by file). Rule `sunk` proven. Three sketches and a blind pick proven better. Judge v9 is in.
