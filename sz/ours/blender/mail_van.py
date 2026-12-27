@@ -210,7 +210,7 @@ for s in (1, -1):
         g.append(span(a0 + .010, a1 - .010, b0 + .010, b1 - .010, s * 1.318, s * 1.323))
         b += [span(a0 + .01, a1 - .01, q - .005, q + .005, s * 1.262, s * 1.272) for q in (2.927, 2.993)]
     with S.part(name="toplight frame"):
-        boxes(f, "", "maroon", 0)
+        boxes(f, "", "door_paint", 0)   # dull: the gloss of the body threw the lamps back from the sill as white sparks
     with S.part(name="toplight glass"):
         sheets(g)
     with S.part(name="toplight bar"):

@@ -1,0 +1,45 @@
+{
+ "id": "umbrella",
+ "stage": "final",
+ "module_sha": "100fc18784aa1ebb",
+ "film_sha": "89e62d1925883381",
+ "verdict": "fix",
+ "judge": "machine",
+ "fixes": [
+  {
+   "kind": "door:skipped",
+   "what": "the stage before it (mid) has no pass on this module and film",
+   "where": "proof/umbrella/door/final",
+   "fix": "walk the stages in order"
+  }
+ ],
+ "answer": null,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg"
+ ]
+}

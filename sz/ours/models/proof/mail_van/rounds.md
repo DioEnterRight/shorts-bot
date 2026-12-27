@@ -40,4 +40,4 @@
 - defects: size, open and walk pass (148,163 triangles). Seen at full size: the white dots along the window of the end door stand at the same pixels, so it was not the bevel (put back): they are the 5 mm side faces of the glass, which stand 6 mm inside the frame and shine through it; all panes are single sheets now.
 
 ## r6
-- defects: none seen at full size in the eight views (148,909 triangles; size, open and walk pass, 22 of 22 parts). White dots gone, lining clean, bags round. Small bright points left on the side are rivets in the sun.
+- defects: size, open and walk pass (148,909 triangles, 22 of 22 parts). Seen at full size: the dots of the end door are gone, lining clean, bags round. Two white sparks stand on the sills of two toplights from outside, and white lines on the same sills from inside: the lamps mirrored in the glossy paint at a flat angle; the toplight frames get the dull paint of the doors.

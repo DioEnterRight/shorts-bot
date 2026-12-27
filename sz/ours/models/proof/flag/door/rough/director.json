@@ -1,39 +1,39 @@
 {
  "id": "flag",
  "stage": "rough",
- "module_sha": "68fe472063da2169",
+ "module_sha": "3ef48d4df14b85bf",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "68fe472063da2169+5363e5cede8af401+rough",
-  "sight": "6623",
+  "film_sha": "3ef48d4df14b85bf+5363e5cede8af401+rough",
+  "sight": "5416",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "This is a flag, so the movable parts are the flag on its halyard, the truck and the rope wheel. The flag is struck and hoisted: it rides high at 0.42 s and 2.92 s, sits at half-mast at 9.58 s and 12.08 s, and is gone from the frame at the end of travel in the motion pair. The truck's cleat arm swings out about the pole, so it turns and does not slide or shrink. The rope wheel's screw head rotates about its axle.",
-   "2": "There is no cavity to open, so a real inside does not apply. The pole is solid and the parts are separate solid pieces with depth. At 7.92 s I see the gold ball on a brass neck, a ringed collar, an eye lug, a cleat arm with a pulley disc and a screw, a braided halyard loop, and a plain tube behind. At 15.42 s I see the base plate with bolts and gussets on a concrete footing. At 13.75 s I see a cleat with a knotted halyard.",
-   "3": "I found no hole, no see-through wall, no back of a face and no clipping in any frame. The only gaps are the open loop of the halyard and the clear space between the flag's hoist edge and the pole, where it is held by the rope. Both are real design on a flagpole, with clean edges and the background showing through.",
-   "4": "Yes. The opening and the inside are lit and in focus. The truck close-up at 7.92 s and the cleat at 13.75 s are sharp, and the flag reads clearly at 0.42 s and 2.92 s. The half-mast shots at 9.58 s and 12.08 s are hazy from backlight, but the shapes still read.",
-   "5": "None is wrong for the real type. The flag rises and drops on the halyard and the truck turns about the pole top. The wheel spins on its axle, and its screw head and dots rotate. Nothing hinged slides and nothing moves where it cannot.",
-   "6": "There is no hole, no flat picture standing in for a part, no floating part and no part passing through another. The flag's hoist edge sits beside the pole on the halyard, which matches a real flag. The cloth is a real two-sided surface, showing the blue triangle from behind at 5.42 s and 12.08 s, with clean stitched edges. The ball, truck, cleat and base plate are all attached to the pole.",
-   "7": "I could not check this because side_by_side.jpg was not among the files I was given. Judged against the look_pack frames, the shapes, bevels, materials and the lit, soft-focus look are on par. The flag has hem stitching, the base plate has bolts, and the halyard is a braided rope.",
-   "8": "The pictures match the maker's word. At half-mast (9.58 s, 12.08 s) the cloth hangs down beside the pole in folds, as the facts say. At 12.08 s the camera is low, so only the lower part of the flag shows, which is not a fault. I found nothing the word does not explain."
+   "1": "This is a flag, not a door. The mechanism that opens is the hoist, and it works. At 5.42 s the flag hangs at half-mast. At 9.58 s it is mid-pole beside a cleat. At 13.75 s it is up at the truck. The pair sheet shows the truck arm swinging out about its pivot, and the rope wheel turning with its 3 holes rotated. Nothing slides, shrinks or vanishes. The flag moves along the halyard.",
+   "2": "There is no hollow inside to check. The visible parts have their own shapes at different depths: the gold ball finial, the truck housing with a banded collar, the swivel arm with an eyelet, the sheave (rope wheel) with a bolt and 3 holes, the twin halyard ropes with a flag clip, the cleat with a rope loop (9.58 s), the stitched hem and the pole sleeve. It is not a flat picture.",
+   "3": "I found no hole, torn face or clipping. The only see-through gaps are the ones the real type has: the halyard ropes stand off the pole, and the flag's hoist edge hangs on clips beside the pole. The background shows through them with clean edges. The dark vertical band on the flag in side_by_side is the pole's shadow on the cloth, so I treat it as a shadow, not a hole. The flag edge at 13.75 s passes close to the ropes but does not clip.",
+   "4": "Yes. The truck and sheave are lit and in focus at 0.42 s and 13.75 s. The cleat and rope are sharp at 9.58 s. The half-mast shot at 5.42 s is a little hazy from backlight but readable.",
+   "5": "None are wrong for the real type. The flag goes up the halyard, and at the end of travel it is out of frame at the top. The truck arm swings about its pin, so it turns with the wind rather than sliding. The rope wheel rotates in place, with the bolt fixed and the holes moved. The 0-3.36 m, 0-40 deg and 0-330 deg values are assumed (A) but plausible.",
+   "6": "No hole, back of a face, flat stand-in, floating part or pass-through. The flag cloth is a solid double-sided sheet with a visible hem, so it is not a flat picture. The truck sits on the pole top. The cleat is bolted to the pole.",
+   "7": "Ours is comparable in craft, and it matches the house look: soft clouds, painted hills, warm light. I see nothing clearly worse. The pole and ground are a little plain next to the PACK sets, which are denser in detail. That is a note, not a fault.",
+   "8": "The maker's word explains the half-mast frame at 5.42 s, where the cloth hangs straight down beside the pole in folds. It also explains the 9.58 s and 13.75 s frames, where the cloth hangs below the truck. I see nothing else the word fails to explain."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "7.92 s",
-    "what": "In the truck close-up the halyard loop looks thick and the metal shows fine horizontal banding. It is a close-up of an assumed [A] part, so I read it as polish, not a fault.",
-    "fix": "Optional: thin the halyard slightly and soften the banding on the truck and collar."
+    "time": "side_by_side OURS",
+    "what": "A dark vertical shadow band across the flag fly reads a bit like a black stripe at close range",
+    "fix": "Optional: soften the pole shadow on the cloth or shift the light slightly"
    },
    {
     "severity": "note",
-    "time": "9.58 s, 12.08 s",
-    "what": "The half-mast frames are hazy from backlight and the flag hangs out a little in folds. This is consistent with the maker's word and is not a fault.",
-    "fix": "None."
+    "time": "0.42 s",
+    "what": "The foot, truck, cleat and rope are assumed (A) and not in a source",
+    "fix": "No change needed"
    }
   ],
   "fixes": []
@@ -63,6 +63,7 @@
   "t17.08.jpg",
   "t17.92.jpg",
   "t18.75.jpg",
-  "t19.58.jpg"
+  "t19.58.jpg",
+  "side_by_side.jpg"
  ]
 }
