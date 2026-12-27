@@ -57,6 +57,29 @@ index 462586ce..40ec1abb 100644
      runs-on: ubuntu-24.04
      timeout-minutes: 355
      permissions:
+diff --git a/.github/workflows/sz-cloud-render.yml b/.github/workflows/sz-cloud-render.yml
+index 8d3a2f75..21f7e6a3 100644
+--- a/.github/workflows/sz-cloud-render.yml
++++ b/.github/workflows/sz-cloud-render.yml
+@@ -7,7 +7,8 @@ name: SZ cloud render
+ # credits. The pack's own example film is not one of our episodes, so Gate B (sz_rules.py) is off here; a real
+ # episode render keeps it on. Read-only: no video, queue or data/. Cancelling the job cancels its Modal calls (render_hosts SIGTERM).
+ on:
+-  pull_request:
++  push:      # the paths of the pushed commits; a pull request counts its whole difference, so every push of a long one paid for a render
++    branches: ["wip/**", "Dio/**"]
+     paths:
+       - "pipeline/render_hosts.py"
+       - "pipeline/modal_credits.py"
+@@ -23,8 +24,6 @@ concurrency:
+ 
+ jobs:
+   render:
+-    # pull requests from forks get no Modal secrets
+-    if: github.event.pull_request.head.repo.full_name == github.repository
+     runs-on: ubuntu-24.04
+     timeout-minutes: 30
+     steps:
 diff --git a/.github/workflows/tts-ab.yml b/.github/workflows/tts-ab.yml
 index 7c2e8bef..555733a7 100644
 --- a/.github/workflows/tts-ab.yml
@@ -651,6 +674,19 @@ index f1dcf25e..1eda4e08 100644
  - THE CAMERA GOES WITH THE ACTION (owner; a goal, not a quota: choose the moves this story deserves, quiet where that is stronger): nobody watches the whole film from one seat. Every film invents its own camera, staging, light and rhythm from its story. A moment the owner loves, as an example and no pattern: first the hand, then along with the struck striker, all the way to where it goes. Big moves, no jerk nobody meant: `camAt = ride(base, beats)` (lib/camera_ride.js) puts the beats on the look plan's move.
  - PEOPLE STAND WHERE THEY WOULD REALLY BE: each at their own work, spread through the room, some near, some far, some turned away. A row before the camera with everybody in one picture is the lazy default; choose it only when it is the point.
  - camera.json (if it helps you, at the look step; sz/ours/tools/camera_plan.py): "places" [{lines, people: {name: [x, z]}}] and for every line {line, side (degrees round the action), size (close, medium, wide), in_picture, follow (what the camera goes with, or null), move (start, way, end), why}. Your own working plan: no duty, no gate, only hints.
+diff --git a/sz/ours/ci/model_sheet.sh b/sz/ours/ci/model_sheet.sh
+index 07719a5b..1e0ecebd 100644
+--- a/sz/ours/ci/model_sheet.sh
++++ b/sz/ours/ci/model_sheet.sh
+@@ -10,7 +10,7 @@ node ../ours/tools/add-ours.mjs ex-models --force
+ while read -r name page stills scale check; do [ -z "$name" ] || [ "${name#\#}" != "$name" ] && continue
+   if [ "$name" = door ]; then D=qc/sheets/door_${page}_$stills; mkdir -p "$D"; mkdir -p "$ROOT/sz/ours/models/proof/$page"; (cd "$ROOT" && timeout 2500 python3 sz/ours/tools/model_lib.py door "$page" "$stills") > "$D/door.log" 2>&1 || bad=1; tail -3 "$D/door.log"
+     [ -d "$ROOT/sz/ours/models/proof/$page/door/$stills" ] && cp -r "$ROOT/sz/ours/models/proof/$page/door/$stills" "$D/stage"; for k in open walk; do cp "$ROOT/sz/ours/models/proof/$page/$k.json" "$D/" 2>/dev/null; done; continue; fi
+-  if [ "$name" = round ]; then D=qc/sheets/round_${page}_$stills; mkdir -p "$D"; (cd "$ROOT" && timeout 1500 python3 sz/ours/tools/model_lib.py round "$page" "$stills" --stills "${scale:-0,1,2,3}") > "$D/round.log" 2>&1 || bad=1; tail -3 "$D/round.log"
++  if [ "$name" = round ]; then D=qc/sheets/round_${page}_$stills; mkdir -p "$D"; (cd "$ROOT" && timeout 1500 python3 sz/ours/tools/model_lib.py round "$page" "$stills" --stills "${scale:-0,1,2,3}") > "$D/round.log" 2>&1 || bad=1; tail -3 "$D/round.log"; grep -B1 -A2 '"ok": false' "$D/round.log" | head -30 || true      # which rule it was, in the log of the job
+     cp -r "$ROOT/sz/ours/models/proof/$page/r$stills" "$D/stage"; cp -r "qc/ex-models/$page/r$stills" "$D/full"; continue; fi
+   D=qc/sheets/$name; mkdir -p "$D"; html=episodes/ex-models/index.html; m=$page; case $page in pack:*) html=engine/index.html; m=${page#pack:};; esac
+   timeout 2400 node --import "$P" tools/render.mjs $html --q "m=$m&s=$scale" --stills "$stills" --dir "$D" > "$D/render.log" 2>&1 || { bad=1; tail -5 "$D/render.log"; }
 diff --git a/sz/ours/lib/hi/INDEX.json b/sz/ours/lib/hi/INDEX.json
 index 8299aaac..ee70fecb 100644
 --- a/sz/ours/lib/hi/INDEX.json
@@ -1366,7 +1402,7 @@ index 5388655d..5b791118 100644
          print("First the missing programs: ask the buyer, then run setup.py --install-tools")
          return 1
 diff --git a/sz/ours/skills/src/studio.py b/sz/ours/skills/src/studio.py
-index 03dce93c..6648e7e4 100644
+index 03dce93c..876b9612 100644
 --- a/sz/ours/skills/src/studio.py
 +++ b/sz/ours/skills/src/studio.py
 @@ -19,7 +19,7 @@
@@ -1474,16 +1510,18 @@ index 03dce93c..6648e7e4 100644
  
  
  def rules(ep: Path, stage: str):
-@@ -294,6 +345,8 @@ def passed(ep: Path, step: str) -> bool:
+@@ -294,6 +345,10 @@ def passed(ep: Path, step: str) -> bool:
      r = load(qc(ep) / f"director_{step}.json", {}) or {}
      if step == "script" and r.get("lines_sha") != lines_sha(ep):
          return False
++    if step == "camera" and {str(x.get("line")) for x in (load(ep / "camera.json", {}) or {}).get("lines") or [] if isinstance(x, dict)} != {x["id"] for x in (load(ep / "lines.json", {}) or {}).get("lines", [])}:
++        return False      # the script got another line since, and the plan has no camera for it
 +    if step == "final" and r.get("film") != film_mark(ep):      # drawn again after the judge's pass: nobody has seen this one
 +        return False
      if step == "final" and desk().open_faults(ep):      # one list from stage to stage: a final counts only when it is empty
          return False
      return r.get("verdict") == "pass" or (step in ("rough", "mid") and r.get("judge") in ("claude", "free-strict"))
-@@ -441,14 +494,14 @@ def c_new(a) -> int:
+@@ -441,14 +496,14 @@ def c_new(a) -> int:
      ready = load(OURS / "sound" / "voices.json")[LANG]["choices"]
      if eng != "own" and nm not in ready.get(eng, {}):
          stop(f"no voice '{a.voice}': python studio.py voices")
@@ -1501,7 +1539,7 @@ index 03dce93c..6648e7e4 100644
      print(f"'{a.video}' is ready.")
      return c_next(a)
  
-@@ -596,6 +649,12 @@ def craft(part: str, ep: Path) -> str:
+@@ -596,6 +651,12 @@ def craft(part: str, ep: Path) -> str:
      return "\n\n".join(out)
  
  
@@ -1514,7 +1552,7 @@ index 03dce93c..6648e7e4 100644
  def c_brief(a) -> int:
      from desk import look, variety
  
-@@ -603,7 +662,7 @@ def c_brief(a) -> int:
+@@ -603,7 +664,7 @@ def c_brief(a) -> int:
      j = load(ep / "lines.json", {}) or {}
      ans = load(ep / "answers.json")
      if a.step == "script":
@@ -1523,7 +1561,7 @@ index 03dce93c..6648e7e4 100644
          from desk import sketches
  
          t = "\n\n".join(x for x in (sketches.chosen(load(ep / "story.json")), craft("script", ep), t) if x)
-@@ -623,7 +682,7 @@ def c_brief(a) -> int:
+@@ -623,7 +684,7 @@ def c_brief(a) -> int:
      if a.step == "script" and (vp := variety.load_plan(ep)) and "tempo" in vp and "lines" in (vp.get("structure") or {}).get("p", {}):
          n = vp["structure"]["p"]["lines"][0]
          t += (f"\n\nWORDS OF EACH LINE ({n} lines, this is the TEMPO of the plan worked out; two words more or less are fine): "
@@ -1532,7 +1570,7 @@ index 03dce93c..6648e7e4 100644
                + f"\nAn option that this story has no person, rule or thing for: python studio.py swap {ep.name} angle|hook|tempo|voice|cast|place|prop gives another one. Never bend the story to an option.")
      faults = d.open_faults(ep) if a.step in ("mid", "final") else []
      head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
-@@ -726,6 +785,8 @@ def c_judge(a) -> int:
+@@ -726,6 +787,8 @@ def c_judge(a) -> int:
              res = {"verdict": "fix", "judge": "second reader", "fixes": weak, "notes": []}
          else:
              res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
@@ -1541,7 +1579,7 @@ index 03dce93c..6648e7e4 100644
          if step == "script":
              dump(qc(ep) / "script_machine.json", res.get("fixes") if res.get("judge") == "machine" else [])
          if step == "script" and res.get("judge") not in ("none", "machine"):
-@@ -741,6 +802,7 @@ def c_judge(a) -> int:
+@@ -741,6 +804,7 @@ def c_judge(a) -> int:
      except brain.Waiting as w:
          return waiting(w, f"python studio.py judge {ep.name} {step}")
      if step == "final" and res["verdict"] == "pass":
@@ -1549,7 +1587,7 @@ index 03dce93c..6648e7e4 100644
          note_last(ep)
      return told(ep, step, res)
  
-@@ -757,9 +819,14 @@ def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
+@@ -757,9 +821,14 @@ def watch(ep: Path, stage: str, out: Path, again: bool = False) -> dict:
      from desk import maker_talk
  
      maker_talk.maker = lambda prompt: json.loads(re.search(r"\{.*\}", brain.ask(f"(film {sha})\n{prompt}", [], to="maker"), re.DOTALL)[0])
@@ -1565,7 +1603,7 @@ index 03dce93c..6648e7e4 100644
          return json.loads(re.search(r"\{.*\}", t, re.DOTALL)[0])
  
      return film_judge.for_director(ep, stage, out, again, asker=asker)
-@@ -802,6 +869,14 @@ def c_approve(a) -> int:
+@@ -802,6 +871,14 @@ def c_approve(a) -> int:
      d = load(ep / "approvals.json", {}) or {}
      d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)} | ({"film": film_mark(ep)} if a.step == "final" else {})
      dump(ep / "approvals.json", d)
@@ -1580,7 +1618,7 @@ index 03dce93c..6648e7e4 100644
      return c_next(a)
  
  
-@@ -870,6 +945,8 @@ def c_voice(a) -> int:
+@@ -870,6 +947,8 @@ def c_voice(a) -> int:
          named(ep, run(sys.executable, "-m", "desk.hear", ep, *(["--ok", a.ok, "--said", a.said or ""] if a.ok else ["--second"]), cwd=ROOT))
          return c_next(a)
      if a.voice:
@@ -1589,7 +1627,7 @@ index 03dce93c..6648e7e4 100644
          ans["voice"] = a.voice
          dump(ep / "answers.json", ans)
      eng, _, nm = ans["voice"].partition(":")
-@@ -882,7 +959,10 @@ def c_voice(a) -> int:
+@@ -882,7 +961,10 @@ def c_voice(a) -> int:
          stop(f"{e} (lines.json: \"who\" and \"voices\", see the script brief)")
      if eng == "own":
          st["own"] = {}
@@ -1601,7 +1639,7 @@ index 03dce93c..6648e7e4 100644
      elif eng in ("edge", "kokoro"):
          if nm:
              if nm not in st["choices"][eng]:
-@@ -890,11 +970,17 @@ def c_voice(a) -> int:
+@@ -890,11 +972,17 @@ def c_voice(a) -> int:
              st[eng]["voice"] = nm
          try:
              V.make(ep, eng, engines=spoken_once(ep, V), st=st)
@@ -1619,7 +1657,7 @@ index 03dce93c..6648e7e4 100644
      print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
      named(ep, run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT))
      OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
-@@ -908,6 +994,8 @@ def c_look(a) -> int:
+@@ -908,6 +996,8 @@ def c_look(a) -> int:
  
      ep = ep_of(a.video)
      need(ep, "camera")
@@ -1628,7 +1666,7 @@ index 03dce93c..6648e7e4 100644
      if not (ep / "main.js").exists():
          import look_film
  
-@@ -1007,7 +1095,7 @@ def c_draw(a) -> int:
+@@ -1007,7 +1097,7 @@ def c_draw(a) -> int:
          ch, parts = 3, ep / "out" / "chunks"
          parts.mkdir(parents=True, exist_ok=True)
          must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
@@ -1637,7 +1675,7 @@ index 03dce93c..6648e7e4 100644
          for i in range(n):
              f = parts / f"c{i:03d}.mp4"
              if not f.exists() or not f.stat().st_size:
-@@ -1032,6 +1120,9 @@ def c_repairs(a) -> int:
+@@ -1032,6 +1122,9 @@ def c_repairs(a) -> int:
          res = d.repairs(ep, runner=rules, primary=WHO, **judges())
      except brain.Waiting as w:
          return waiting(w, f"python studio.py repairs {ep.name}")
@@ -1647,7 +1685,7 @@ index 03dce93c..6648e7e4 100644
      for f in res.get("fixes") or []:
          print(f"- {f.get('where')}: {f.get('what')}\n    fix: {f.get('fix')}")
      print(f"REPAIRS: {res['verdict']}")
-@@ -1055,6 +1146,8 @@ def c_thing(a) -> int:
+@@ -1055,6 +1148,8 @@ def c_thing(a) -> int:
      if a.do == "judge":
          if not a.kind:
              stop("say what it is: --kind \"pressure cooker\" --power none --era 1960,2026 --region India --what \"...\"")
@@ -1656,7 +1694,7 @@ index 03dce93c..6648e7e4 100644
          entry = {"id": mid, "what": a.what or a.kind, "type": a.what or a.kind, "module": f"org/ours/lib/{LANG}/{a.module}", "episode_path": a.module, "demo": f"m={a.module.removesuffix('.js')}",
                   "tags": {"kind": a.kind, "power": a.power, "era": [int(x) for x in a.era.split(",")], "region": a.region, "scale": a.scale}, "copy_for": f"org/ours/lib/{LANG}/{a.module}", "grips": [], "opens": [],
                   "facts": a.facts or "[A] = assumed", "source": f"own work, made for {ep.name}", "licence": "own work",
-@@ -1099,6 +1192,9 @@ def c_package(a) -> int:
+@@ -1099,6 +1194,9 @@ def c_package(a) -> int:
      ep = ep_of(a.video)
      need(ep, "final!")
      j = load(ep / "thumb.json")
@@ -1666,7 +1704,7 @@ index 03dce93c..6648e7e4 100644
      if not j or not (ep / "UPLOAD.md").exists() or not (ep / "meta.json").exists():
          stop("write thumb.json, UPLOAD.md and meta.json first: guide/package.md")
      d = f"qc/{ep.name}/thumb"
-@@ -1108,7 +1204,7 @@ def c_package(a) -> int:
+@@ -1108,7 +1206,7 @@ def c_package(a) -> int:
      if j.get("option") not in kinds and (j.get("option") or not (ep / "variety" / "plan.json").exists()):
          stop("choose the thumbnail's layout, \"option\" in thumb.json: " + "; ".join(f"{k} ({o['what']})" for k, o in kinds.items()))
      opt = ["--option", j["option"]] if j.get("option") else []
@@ -1675,7 +1713,7 @@ index 03dce93c..6648e7e4 100644
      if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
          return 1
      from desk import marks
-@@ -1191,9 +1287,9 @@ def main() -> int:
+@@ -1191,9 +1289,9 @@ def main() -> int:
      add("precheck", c_precheck, "video")
      add("draw", c_draw, "video", ("stage", {"choices": ("rough", "mid", "final")}))
      add("repairs", c_repairs, "video")
@@ -1842,10 +1880,10 @@ index 681256ba..5664d05c 100644
     "langs": [
 diff --git a/tests/test_skills_buyer.py b/tests/test_skills_buyer.py
 new file mode 100644
-index 00000000..cf49b5cd
+index 00000000..943c3e36
 --- /dev/null
 +++ b/tests/test_skills_buyer.py
-@@ -0,0 +1,95 @@
+@@ -0,0 +1,109 @@
 +"""What a buyer's computer does to the skills: a broken download, another Python, a newer skill over an old studio, texts saved by Windows programs."""
 +import importlib.util
 +import json
@@ -1941,6 +1979,20 @@ index 00000000..cf49b5cd
 +    monkeypatch.setitem(sys.modules, "setup", type("S", (), {"drawing_device": staticmethod(lambda: ("this computer does not say", real))}))
 +    space["pencil"]()
 +    assert (tmp_path / "card.txt").read_text(encoding="utf-8") == word and ("ORG_GPU_FLAGS" in env) == (word == "none")
++
++
++def test_a_line_without_a_camera_opens_the_camera_step_again(tmp_path):
++    code = (SRC / "studio.py").read_text(encoding="utf-8")
++    load = lambda p, default=None: json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
++    space = {"Path": Path, "load": load, "qc": lambda ep: ep, "lines_sha": lambda ep: "x", "film_mark": lambda ep: "", "desk": None}
++    exec(re.search(r"(?s)def passed\(.*?(?=\n\n\n)", code)[0], space)  # noqa: S102 - our own function, without the studio's start
++    put = lambda n, d: (tmp_path / n).write_text(json.dumps(d), encoding="utf-8")
++    put("director_camera.json", {"verdict": "pass"})
++    put("camera.json", {"lines": [{"line": "l1"}]})
++    put("lines.json", {"lines": [{"id": "l1"}]})
++    assert space["passed"](tmp_path, "camera")
++    put("lines.json", {"lines": [{"id": "l1"}, {"id": "l2"}]})
++    assert not space["passed"](tmp_path, "camera")
 diff --git a/tests/test_skills_desk.py b/tests/test_skills_desk.py
 new file mode 100644
 index 00000000..5f814708
