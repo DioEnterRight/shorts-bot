@@ -1,0 +1,421 @@
+{
+ "size": [
+  11.08,
+  6.69,
+  14.24
+ ],
+ "min": [
+  -1.36,
+  -0.12,
+  -7.12
+ ],
+ "max": [
+  9.72,
+  6.57,
+  7.12
+ ],
+ "triangles": 90490,
+ "meshes": 139,
+ "names": [
+  "back window sash",
+  "baggage checks",
+  "baggage pickets",
+  "baggage rack",
+  "baggage-room door",
+  "baggage-room door irons",
+  "baggage-room door ledges",
+  "baggage-room wall",
+  "baggage-room window sash",
+  "bargeboard",
+  "bench irons",
+  "board ceiling",
+  "brick flue",
+  "card tickets",
+  "ceiling joists",
+  "chair rail",
+  "chimney",
+  "coat hooks",
+  "corner board",
+  "counter",
+  "counter apron",
+  "counter frame",
+  "counter shelf",
+  "counter wear",
+  "depot back",
+  "depot battens",
+  "depot floor",
+  "depot front",
+  "depot side",
+  "depot wainscot",
+  "door casing",
+  "door frame",
+  "door hinges",
+  "door sill",
+  "eave bracket",
+  "end window sash",
+  "fascia",
+  "freight casing",
+  "freight door",
+  "freight door hangers",
+  "freight door ledges",
+  "freight rail",
+  "freight shelf",
+  "freight-room wall",
+  "frieze board",
+  "gable",
+  "hook rail",
+  "jamb",
+  "lamp chimney",
+  "lamp flame",
+  "office ceiling",
+  "office door",
+  "office door knob",
+  "office door panels",
+  "office wall",
+  "operator table",
+  "plank floor",
+  "platform",
+  "platform edge",
+  "railroad name",
+  "ridge",
+  "roof",
+  "room wainscot",
+  "sash glass",
+  "sash lift",
+  "shutter guides",
+  "shutter panels",
+  "shutter pulls",
+  "soffit",
+  "stove",
+  "stove coals",
+  "stove door",
+  "stove grate",
+  "stove lining",
+  "stove pan",
+  "stovepipe",
+  "telegraph base",
+  "telegraph key",
+  "telegraph sounder",
+  "telegraph wires",
+  "ticket books",
+  "ticket case",
+  "ticket grille",
+  "ticket sign",
+  "ticket sign board",
+  "ticket_window casing",
+  "ticket_window shutter",
+  "time table",
+  "time table print",
+  "train board",
+  "train board slate",
+  "transom frame",
+  "transom glass",
+  "waiting bench",
+  "waiting-room ceiling",
+  "waiting-room door",
+  "waiting-room door knob",
+  "waiting-room door panels",
+  "waiting-room wall",
+  "wall guard",
+  "wall lamp",
+  "window casing",
+  "window frame",
+  "window glass",
+  "window upper sash"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "ticket shutter",
+   "part": "ticket_window shutter",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.17
+    ]
+   },
+   "source": "Berg 1893",
+   "inside": [
+    "depot floor",
+    "office wall",
+    "office ceiling",
+    "room wainscot",
+    "ticket case",
+    "card tickets",
+    "operator table",
+    "telegraph base",
+    "telegraph sounder",
+    "counter",
+    "counter shelf",
+    "counter frame",
+    "ticket books",
+    "wall lamp",
+    "office door",
+    "shutter guides",
+    "door casing"
+   ]
+  },
+  {
+   "name": "waiting-room door",
+   "part": "waiting-room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     83
+    ]
+   },
+   "source": "Berg 1893",
+   "inside": [
+    "depot floor",
+    "waiting-room wall",
+    "waiting-room ceiling",
+    "room wainscot",
+    "waiting bench",
+    "bench irons",
+    "stove",
+    "stove pan",
+    "stovepipe",
+    "train board",
+    "train board slate",
+    "time table",
+    "coat hooks",
+    "wall lamp",
+    "window casing",
+    "office door",
+    "door casing"
+   ]
+  },
+  {
+   "name": "office door",
+   "part": "office door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     85
+    ]
+   },
+   "source": "Berg 1893",
+   "inside": [
+    "depot floor",
+    "office wall",
+    "office ceiling",
+    "room wainscot",
+    "ticket case",
+    "card tickets",
+    "operator table",
+    "telegraph base",
+    "telegraph sounder",
+    "counter",
+    "counter shelf",
+    "counter frame",
+    "ticket books",
+    "wall lamp",
+    "ticket_window shutter",
+    "shutter guides",
+    "door casing"
+   ]
+  },
+  {
+   "name": "baggage-room door",
+   "part": "baggage-room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "plank floor",
+    "baggage-room wall",
+    "board ceiling",
+    "baggage pickets",
+    "baggage rack",
+    "baggage checks",
+    "wall lamp",
+    "window casing",
+    "door frame"
+   ]
+  },
+  {
+   "name": "freight door",
+   "part": "freight door",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.92
+    ]
+   },
+   "source": "Berg 1893",
+   "inside": [
+    "plank floor",
+    "freight-room wall",
+    "board ceiling",
+    "ceiling joists",
+    "freight shelf",
+    "hook rail",
+    "brick flue",
+    "wall lamp",
+    "wall guard",
+    "freight casing",
+    "baggage pickets",
+    "baggage-room door"
+   ]
+  },
+  {
+   "name": "baggage-room window sash",
+   "part": "baggage-room window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "NPS Kansas",
+   "inside": [
+    "plank floor",
+    "baggage-room wall",
+    "board ceiling",
+    "baggage pickets",
+    "baggage rack",
+    "baggage checks",
+    "wall lamp",
+    "window casing",
+    "baggage-room door",
+    "door frame",
+    "plank floor",
+    "freight-room wall",
+    "board ceiling",
+    "ceiling joists",
+    "freight shelf",
+    "hook rail",
+    "brick flue",
+    "wall lamp",
+    "wall guard",
+    "freight casing",
+    "freight door",
+    "baggage pickets",
+    "baggage-room door"
+   ]
+  },
+  {
+   "name": "end window sash",
+   "part": "end window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.595
+    ]
+   },
+   "source": "NPS Kansas",
+   "inside": [
+    "depot floor",
+    "waiting-room wall",
+    "waiting-room ceiling",
+    "room wainscot",
+    "waiting bench",
+    "bench irons",
+    "stove",
+    "stove pan",
+    "stovepipe",
+    "train board",
+    "train board slate",
+    "time table",
+    "coat hooks",
+    "wall lamp",
+    "window casing",
+    "office door",
+    "waiting-room door",
+    "door casing"
+   ]
+  },
+  {
+   "name": "back window sash",
+   "part": "back window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.595
+    ]
+   },
+   "source": "NPS Kansas",
+   "inside": [
+    "depot floor",
+    "waiting-room wall",
+    "waiting-room ceiling",
+    "room wainscot",
+    "waiting bench",
+    "bench irons",
+    "stove",
+    "stove pan",
+    "stovepipe",
+    "train board",
+    "train board slate",
+    "time table",
+    "coat hooks",
+    "wall lamp",
+    "window casing",
+    "office door",
+    "waiting-room door",
+    "door casing"
+   ]
+  },
+  {
+   "name": "stove door",
+   "part": "stove door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stove coals",
+    "stove grate",
+    "stove lining",
+    "stove"
+   ]
+  },
+  {
+   "name": "telegraph key",
+   "part": "telegraph key",
+   "kind": "turn",
+   "motion": "push",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A",
+   "inside": []
+  }
+ ],
+ "sections": [
+  "ticket office",
+  "waiting room",
+  "baggage room",
+  "freight room"
+ ],
+ "spec": null
+}

@@ -50,3 +50,11 @@ through the office ceiling, the door turned through its jamb, the chair rail ran
 - kept: from the oblique view 0 the first letter of the railroad's name goes behind an eave bracket, as it would; from the front the name stands free between two brackets. The shelves and racks are empty: only what is fitted to the
   building is built here.
 - measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r2/spec.json`).
+
+## r3
+- defects: none that needs a new build. Left as they are: the pan and the freight room's floor look violet in the shade (the evening sky of this light state, the floor beside them has the same tint); single dark knots in the pack's painted
+  trim over the ticket window; the grain of the counter's top runs over its front edge as short upright lines.
+- seen repaired: the lining's grain runs through without the level break; counter, shelves and platform without the big repeated knots; joists, pickets and slats in one piece; stove, band and pipe in one dull iron with a round side; no
+  bracket ends in the ledge's front board.
+- through place() from the film's first camera (sheet `depot_place`): sign, grille, boards, window, ticket case and light as in the film's picture; the platform now has its own planks with butt joints.
+- measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r3/spec.json`).
