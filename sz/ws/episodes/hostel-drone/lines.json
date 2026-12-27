@@ -1,0 +1,494 @@
+{
+ "lang": "hi",
+ "niche": "trick",
+ "mood": [
+  "warm",
+  "playful",
+  "hopeful"
+ ],
+ "story": "own",
+ "pauses": {
+  "l6": 0.35,
+  "l10": 0.35,
+  "l11": 0.45,
+  "l12": 0.4,
+  "l14": 0.7,
+  "l18": 0.15,
+  "l19": 0.6,
+  "l20": 0.45,
+  "l21": 0.9,
+  "l17": 0.3,
+  "l22": 0.3,
+  "l23": 0.45,
+  "l24": 2.1,
+  "l25": 1.3,
+  "l26": 0.7
+ },
+ "plant": {
+  "line": "l4",
+  "object": "tag"
+ },
+ "twist": "l18",
+ "payoff": {
+  "line": "l24",
+  "object": "tag"
+ },
+ "facts": [
+  "Our own story, no real person or place."
+ ],
+ "craft": {
+  "shape": "silent plan",
+  "odd_act": "A student sells the drone he built for a year to the scrap man, for ten rupees.",
+  "wrong_opinion": "Bittu: it will never fly, and my friends have forgotten me",
+  "clue": {
+   "thing": "ladle, umbrella and bicycle bell that vanish",
+   "first_line": "l7",
+   "pretends_to_be": "a funny row of thefts",
+   "paid_line": "l18"
+  },
+  "hero_object": [
+   "sold as scrap, one arm snapped",
+   "half mended in torch light",
+   "flying, patched with stolen things",
+   "at the window with the changed tag"
+  ],
+  "change": {
+   "bittu": "gives up and sulks -> laughs at his window",
+   "sonu": "robbed of his bell -> first to cheer"
+  },
+  "last_line_picks_up": "the ladle of l7 and \"udega\" of l3"
+ },
+ "tail": {
+  "seconds": 4.4,
+  "picture": "No voice: the camera arrives at his window. Bittu laughs out loud, one fingertip between the bars rings the bicycle bell on top, the rotors well away from his hand; torches and bulbs below, the cheer and the music swell. It rests on his smile for three seconds, then the end."
+ },
+ "intended": [],
+ "models": [
+  {
+   "what": "home-made quadcopter drone, broken and mended with a kitchen ladle, an umbrella and a bicycle bell",
+   "kind": "drone",
+   "traction": "none",
+   "year": 2024,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "college hostel, four floors round a courtyard, galleries, windows, one room inside",
+   "kind": "hostel",
+   "traction": "none",
+   "year": 2024,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "scrap man's hand cart with a hand scale",
+   "kind": "scrap cart",
+   "traction": "hand",
+   "year": 2024,
+   "region": "India",
+   "module": "build"
+  },
+  {
+   "what": "Indian pedal bicycle, its bell is gone",
+   "kind": "bicycle",
+   "traction": "pedal",
+   "year": 2024,
+   "region": "India",
+   "module": "build"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l1",
+   "who": "narr",
+   "text": "साल भर की मेहनत… दस रुपये में!",
+   "roman": "Saal bhar ki mehnat… dus rupaye mein!",
+   "shows": [
+    "drone",
+    "bittu",
+    "kabadi"
+   ],
+   "picture": "The home-made drone lies on the scrap man's hand scale, his crumpled ten rupee note beside it; Bittu's fingers let go of the drone last, then take the note.",
+   "feel": "plain",
+   "mood": "curious",
+   "model_at": "drone@मेहनत",
+   "react": "Bittu looks away"
+  },
+  {
+   "id": "l2",
+   "who": "kabadi",
+   "text": "उड़ता है क्या?",
+   "roman": "Udta hai kya?",
+   "shows": [
+    "kabadi",
+    "drone"
+   ],
+   "picture": "The scrap man turns one rotor with a finger.",
+   "feel": "plain",
+   "mood": "curious",
+   "model_at": "rotor@उड़ता",
+   "react": "Bittu's mouth goes thin"
+  },
+  {
+   "id": "l3",
+   "who": "bittu",
+   "text": "नहीं! कभी नहीं उड़ेगा।",
+   "roman": "Nahin! Kabhi nahin udega.",
+   "shows": [
+    "bittu"
+   ],
+   "picture": "He shakes his head, waves it off.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "bittu@नहीं",
+   "react": "the scrap man shrugs"
+  },
+  {
+   "id": "l4",
+   "who": "narr",
+   "text": "और पर्ची पर भी यही लिख दिया।",
+   "roman": "Aur parchi par bhi yahi likh diya.",
+   "shows": [
+    "tag",
+    "drone"
+   ],
+   "picture": "His pen, near: a paper tag \"नहीं उड़ेगा\", tied to the drone.",
+   "feel": "quiet",
+   "mood": "warm",
+   "model_at": "tag@पर्ची",
+   "react": "the pen stops a moment"
+  },
+  {
+   "id": "l5",
+   "who": "jaggi",
+   "text": "भैया! दस रुपये लो, ड्रोन दो!",
+   "roman": "Bhaiya! Dus rupaye lo, drone do!",
+   "shows": [
+    "jaggi",
+    "kabadi",
+    "pandey",
+    "rimjhim"
+   ],
+   "picture": "Bittu has gone up the stair with his book. Jaggi slaps a crumpled ten rupee note into the scrap man's hand, Pandey takes the little broken drone with its paper tag into both arms, Rimjhim keeps watch.",
+   "feel": "quick",
+   "mood": "playful",
+   "model_at": "note@रुपये",
+   "react": "the scrap man looks from the note to the three and grins"
+  },
+  {
+   "id": "l6",
+   "who": "narr",
+   "text": "उसी रात, हॉस्टल में चोर!",
+   "roman": "Usi raat, hostel mein chor!",
+   "shows": [
+    "hostel"
+   ],
+   "picture": "Night over the courtyard, warm windows; three shadows on tiptoe slip along the wall, one carries something long.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "shadows@चोर",
+   "react": "a cat looks after them"
+  },
+  {
+   "id": "l7",
+   "who": "didi",
+   "text": "अरे! मेरी कड़छी कौन ले गया?",
+   "roman": "Are! Meri kadchhi kaun le gaya?",
+   "shows": [
+    "didi"
+   ],
+   "picture": "The mess didi at her door, an empty hook on the wall.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "hook@कड़छी",
+   "react": "she looks into her pot"
+  },
+  {
+   "id": "l8",
+   "who": "warden",
+   "text": "मेरी छतरी?",
+   "roman": "Meri chhatri?",
+   "shows": [
+    "warden"
+   ],
+   "picture": "The warden grips the air where his umbrella hung.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "stand@छतरी",
+   "react": "he looks at his empty hand"
+  },
+  {
+   "id": "l9",
+   "who": "sonu",
+   "text": "मेरी साइकिल की घंटी भी ग़ायब!",
+   "roman": "Meri cycle ki ghanti bhi gayab!",
+   "shows": [
+    "sonu",
+    "bicycle"
+   ],
+   "picture": "The boy in the vest sits on his bicycle, his thumb rings a bell that is not there.",
+   "feel": "quick",
+   "mood": "playful",
+   "model_at": "handlebar@घंटी",
+   "react": "the warden turns to him"
+  },
+  {
+   "id": "l10",
+   "who": "narr",
+   "text": "और बिट्टू के तीनों दोस्त? वो भी ग़ायब!",
+   "roman": "Aur Bittu ke teenon dost? Woh bhi gayab!",
+   "shows": [
+    "bittu",
+    "stools"
+   ],
+   "picture": "Bittu in his bright, untidy room, books open, three empty stools at his table.",
+   "feel": "quiet",
+   "mood": "warm",
+   "model_at": "stools@दोस्त",
+   "react": "he pulls a face at the stools"
+  },
+  {
+   "id": "l11",
+   "who": "bittu",
+   "text": "चार गिलास चाय… चारों मैं ही पिऊँ?",
+   "roman": "Chaar gilaas chai… chaaron main hi piyun?",
+   "shows": [
+    "bittu",
+    "glasses"
+   ],
+   "picture": "Four steaming glasses on his table; he takes one and clinks it against the other three.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "glasses@गिलास",
+   "react": "a crooked grin that does not quite hold"
+  },
+  {
+   "id": "l12",
+   "who": "narr",
+   "text": "और उधर, सीढ़ी के नीचे रात भर टॉर्च जली!",
+   "roman": "Aur udhar, seedhi ke neeche raat bhar torch jali!",
+   "shows": [
+    "stair",
+    "friends"
+   ],
+   "picture": "A glow under the stair, on the wall the large shadow of a rotor that turns, stutters, turns again; hands with blue tape and a loose wire; a pen at the paper tag, a hand hides what it writes.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "glow@टॉर्च",
+   "react": "two shadows bend closer"
+  },
+  {
+   "id": "l13",
+   "who": "rimjhim",
+   "text": "शश, जग्गी! बिट्टू को भनक न लगे।",
+   "roman": "Shh, Jaggi! Bittu ko bhanak na lage.",
+   "shows": [
+    "rimjhim",
+    "jaggi",
+    "pandey"
+   ],
+   "picture": "Three faces round one torch, her finger on her lips, the remote in her other hand, all three grin.",
+   "feel": "quiet",
+   "mood": "warm",
+   "model_at": "rimjhim@शश",
+   "react": "Jaggi quickly covers the bicycle bell with his hand"
+  },
+  {
+   "id": "l14",
+   "who": "narr",
+   "text": "फिर इतवार की शाम… घर्रर्र!",
+   "roman": "Phir itvaar ki shaam… gharrr!",
+   "shows": [
+    "drone"
+   ],
+   "picture": "Low in the courtyard: the rotors start, leaves fly up.",
+   "feel": "plain",
+   "mood": "curious",
+   "model_at": "rotors@घर्रर्र",
+   "react": "a few hostel boys at the doors step back"
+  },
+  {
+   "id": "l15",
+   "who": "jaggi",
+   "text": "चल, ऊपर!",
+   "roman": "Chal, oopar!",
+   "shows": [
+    "jaggi",
+    "drone"
+   ],
+   "picture": "Jaggi throws up both hands, the drone lifts past his face.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "drone@चल",
+   "react": "Rimjhim grips Pandey's sleeve"
+  },
+  {
+   "id": "l16",
+   "who": "narr",
+   "text": "पहली मंज़िल… दूसरी…",
+   "roman": "Pehli manzil… doosri…",
+   "shows": [
+    "drone",
+    "hostel"
+   ],
+   "picture": "The camera climbs with it; on every floor a door bangs open and a shout rises, one per floor.",
+   "feel": "quick",
+   "mood": "playful",
+   "model_at": "floor1@पहली",
+   "react": "each floor starts to shout as it passes"
+  },
+  {
+   "id": "l17",
+   "who": "sonu",
+   "text": "ओए! ये तो उड़ रहा है!",
+   "roman": "Oye! Ye to ud raha hai!",
+   "shows": [
+    "sonu",
+    "drone"
+   ],
+   "picture": "Sonu, the boy in the vest, at the railing, the wind of the rotors in his hair, both fists go up.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "sonu@ओए",
+   "react": "the warden beside him forgets his mouth open"
+  },
+  {
+   "id": "l18",
+   "who": "narr",
+   "text": "कड़छी, छतरी, घंटी… चोरी का माल उड़ रहा है!",
+   "roman": "Kadchhi, chhatri, ghanti… chori ka maal ud raha hai!",
+   "shows": [
+    "drone",
+    "didi",
+    "warden",
+    "sonu"
+   ],
+   "picture": "The camera swings round the climbing drone: the ladle is its arm, the umbrella its foot, the bicycle bell sits on top. Didi, warden and Sonu each see their own thing pass by.",
+   "feel": "quick",
+   "mood": "playful",
+   "model_at": "ladle@कड़छी",
+   "react": "didi points up with her pot; the warden slaps his forehead and laughs"
+  },
+  {
+   "id": "l19",
+   "who": "bittu",
+   "text": "आज इतना शोर क्यों है, यार?",
+   "roman": "Aaj itna shor kyon hai, yaar?",
+   "shows": [
+    "bittu"
+   ],
+   "picture": "Bittu well and cosy at his desk upstairs, earphones in, tea and a samosa beside the book, nods to his music; behind him the light of the torches wanders over the ceiling.",
+   "feel": "plain",
+   "mood": "curious",
+   "model_at": "bittu@शोर",
+   "react": "he pulls out one earphone"
+  },
+  {
+   "id": "l20",
+   "who": "narr",
+   "text": "तीसरी पर… लड़खड़ा गया!",
+   "roman": "Teesri par… ladkhada gaya!",
+   "shows": [
+    "drone"
+   ],
+   "picture": "It tips and sinks a metre. Only the uneven rotor is heard. The whole hostel like at the last ball of a cricket match: hands on heads, hands cupped.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "drone@लड़खड़ा",
+   "react": "Sonu bites into his towel"
+  },
+  {
+   "id": "l21",
+   "who": "pandey",
+   "text": "बस थोड़ा और, दोस्त… थोड़ा और।",
+   "roman": "Bas thoda aur, dost… thoda aur.",
+   "shows": [
+    "pandey"
+   ],
+   "picture": "Calm Pandey talks to the drone; his lips hardly move, his eyes shine.",
+   "feel": "quiet",
+   "mood": "warm",
+   "model_at": "pandey@थोड़ा",
+   "react": "Jaggi's hand comes to his shoulder"
+  },
+  {
+   "id": "l22",
+   "who": "all",
+   "text": "ऊपर!… ऊपर!… ऊपर!",
+   "roman": "Oopar! Oopar! Oopar!",
+   "shows": [
+    "hostel",
+    "drone"
+   ],
+   "picture": "One voice, then a whole floor, then the whole hostel; on the third shout the drone catches itself and shoots up.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "drone@ऊपर",
+   "react": "the warden shouts too, both fists up"
+  },
+  {
+   "id": "l23",
+   "who": "narr",
+   "text": "चौथी मंज़िल। खिड़की पर टन-टन!",
+   "roman": "Chauthi manzil. Khidki par tan-tan!",
+   "shows": [
+    "drone",
+    "window",
+    "bittu"
+   ],
+   "picture": "The drone hangs at his window, its bicycle bell rings by the shaking; he looks up.",
+   "feel": "quick",
+   "mood": "playful",
+   "model_at": "bell@टन",
+   "react": "the tea glass stops half way; his eyebrows shoot up, mouth open in wonder like a child who sees a kite; he hurries over, samosa still in his hand"
+  },
+  {
+   "id": "l24",
+   "who": "bittu",
+   "text": "“नहीं”… “उड़ेगा”!",
+   "roman": "Nahin… udega!",
+   "shows": [
+    "bittu",
+    "tag"
+   ],
+   "picture": "The tag turns in the wind and stands still, near: \"नहीं\" is struck out with a thick red line, \"उड़ेगा\" is left. Behind it his curious face; he reads word by word; the smile grows out of the wonder: lips, cheeks, shining eyes.",
+   "feel": "quiet",
+   "mood": "warm",
+   "model_at": "bittu@उड़ेगा",
+   "react": "only then, below, Jaggi, Pandey and Rimjhim start to bounce, arms round each other"
+  },
+  {
+   "id": "l25",
+   "who": "bittu",
+   "text": "पागल हो… तीनों के तीनों!",
+   "roman": "Paagal ho… teenon ke teenon!",
+   "shows": [
+    "bittu",
+    "jaggi",
+    "pandey",
+    "rimjhim"
+   ],
+   "picture": "Both hands on the bars of his window grill like a boy at a fair he looks down at his three friends, laughing, his voice catches; below the three wave up with both arms.",
+   "feel": "low",
+   "mood": "quiet",
+   "model_at": "friends@तीनों",
+   "react": "Jaggi bows like a king, Rimjhim lifts the remote"
+  },
+  {
+   "id": "l26",
+   "who": "didi",
+   "text": "उड़ा! उड़ा! अब मेरी कड़छी दो!",
+   "roman": "Uda! Uda! Ab meri kadchhi do!",
+   "shows": [
+    "didi",
+    "bittu",
+    "hostel"
+   ],
+   "picture": "The didi in the courtyard swings her pot and laughs; from her the camera starts to race up past the cheering floors.",
+   "feel": "loud",
+   "mood": "happy",
+   "model_at": "didi@उड़ा",
+   "react": "each floor throws up its arms as the camera passes"
+  }
+ ]
+}
