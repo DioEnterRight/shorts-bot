@@ -10,7 +10,7 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 2. **`big_check/for_four_skills.patch`** holds the tested repairs for the session on `wip/four-skills`, all together:
    `git fetch origin dio/vigilant-edison-7onu99 && git show origin/dio/vigilant-edison-7onu99:big_check/for_four_skills.patch | git apply --index`
    Made for 409dc363 (the newest at 20:00 UTC). With it the four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB, and 33 new tests pass. On 5bbca692 the whole offline suite passed too (1314 tests).
-   `big_check/flow_not_run_yet.patch` (made on 5bbca692): twelve more repairs on the buyer's way. It compiles, nobody ran it yet.
+   Of the twelve repairs on the buyer's way these ran in two built skills, in a folder with Hindi letters: form of lines.json, `new` over a half folder, free judge with left-out questions, set-up without a folder. Not run yet with a real film: a moved opening in `repairs`, the final drawn again, own voice.
 3. **`big_check/PLAN_FOR_THE_END.md`**: what stays, what goes, in which order to join, and the backup command. Only for the very end.
 
 ## What the owner decides
@@ -31,8 +31,8 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 7 | BLOCKER | A story with a sack, a bag, a board game (बोरे, बोर्ड गेम) cannot be mixed: the program stops | four-skills | in the patch |
 | 8 | BLOCKER | Free skills: after a rough or mid with 3 or more faults the final can never be drawn, and a final can never pass | four-skills | in the patch |
 | 9 | BLOCKER | Claude skills: `judge <video> look` stops with an error on the way SKILL.md gives | four-skills | in the patch |
-| 21 | BLOCKER | A repair that also moves the opening: the final can never be drawn | four-skills | second patch, not run yet |
-| 22 | BLOCKER | `repairs`: the reader says "unsure" or leaves it out, and the same answer is read for ever | four-skills | second patch, not run yet |
+| 21 | BLOCKER | A repair that also moves the opening: the final can never be drawn | four-skills | in the patch |
+| 22 | BLOCKER | `repairs`: the reader says "unsure" or leaves it out, and the same answer is read for ever | four-skills | in the patch |
 | 47 | BLOCKER | The builder breaks the packed meshes of the skills (buyer gets broken things); after the join it also stops | four-skills | in the patch |
 | 65 | BLOCKER | The ORG film maker cannot put its film into the post queue | four-skills | text below |
 | 66 | BLOCKER | Free GitHub cannot draw the ORG final, and the maker only draws on its own machine | four-skills | text below |
@@ -43,11 +43,11 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 13 | HIGH | A film of 21 parts asks only 5 to 7 readers a turn, and one bad answer throws all 21 away | four-skills | in the patch |
 | 14 | HIGH | Hindi: a wrong number in the voice counts as heard right | four-skills | in the patch |
 | 15 | HIGH | Every buyer's thumbnail carries the words "MY CHANNEL" | four-skills | in the patch |
-| 23 | HIGH | Free skills: a judge who leaves numbered questions out blocks the script for ever | four-skills | second patch, not run yet |
-| 24 | HIGH | Drawn again after the judge's yes: the new final needs no judge | four-skills | second patch, not run yet |
-| 25 | HIGH | Hindi skill: without "lang": "hi" the English rules are asked | four-skills | second patch, not run yet |
-| 26 | HIGH | A slip in lines.json is told as "the online service does not answer, wait" | four-skills | second patch, not run yet |
-| 27 | HIGH | A wrong form of lines.json stops every command with a Python error, `next` too | four-skills | second patch, not run yet |
+| 23 | HIGH | Free skills: a judge who leaves numbered questions out blocks the script for ever | four-skills | in the patch |
+| 24 | HIGH | Drawn again after the judge's yes: the new final needs no judge | four-skills | in the patch |
+| 25 | HIGH | Hindi skill: without "lang": "hi" the English rules are asked | four-skills | in the patch |
+| 26 | HIGH | A slip in lines.json is told as "the online service does not answer, wait" | four-skills | in the patch |
+| 27 | HIGH | A wrong form of lines.json stops every command with a Python error, `next` too | four-skills | in the patch |
 | 33 | HIGH | Claude Hindi: style desi_jugaad promises its own numbers, neither the maker nor the machine gets them | four-skills | in the patch |
 | 34 | HIGH | The script judge asks "3-20 s after the payoff"; half of the story shapes end on the payoff | four-skills | text below |
 | 35 | HIGH | Film briefs allow 3 hard cuts, the machine fails the film at 3 | four-skills | in the patch |
@@ -70,10 +70,10 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 17 | MID | Hindi and money lines that are right are refused by the machine, and no repair can be right | four-skills | in the patch |
 | 18 | MID | The very last command refuses a finished film | four-skills | in the patch |
 | 19 | MID | The judge looks at the wrong seconds: the strips stop at 24 and 32 s, a repaired hand is looked for elsewhere | four-skills | in the patch |
-| 28 | MID | `new` stopped in the middle: the name is dead | four-skills | second patch, not run yet |
-| 29 | MID | Windows: a set-up into a folder with Hindi letters ends in an error | four-skills | second patch, not run yet |
-| 30 | MID | A light name that is not exact gives another light, without a word | four-skills | second patch, not run yet |
-| 31 | MID | The buyer's own voice: one missing recording is a Python error | four-skills | second patch, not run yet |
+| 28 | MID | `new` stopped in the middle: the name is dead | four-skills | in the patch |
+| 29 | MID | Windows: a set-up into a folder with Hindi letters ends in an error | four-skills | in the patch |
+| 30 | MID | A light name that is not exact gives another light, without a word | four-skills | in the patch |
+| 31 | MID | The buyer's own voice: one missing recording is a Python error | four-skills | in the patch |
 | 36 | MID | English skills send the AI to a book that is not in the skill | four-skills | in the patch |
 | 37 | MID | Free skills: the library index named in the maker's rule does not exist | four-skills | in the patch |
 | 38 | MID | Our channel's words reach the buyer: "for the the channel channel", and "the channel ki case file." to copy | four-skills | in the patch |
@@ -98,7 +98,7 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 77 | MID | Cloud GPU render (Modal credit) runs on every push of the pull request | four-skills | text below |
 | 6 | LOW | "Change the two names below" in config.yaml: nobody reads them | four-skills | in the patch |
 | 20 | LOW | Four small proven ones | four-skills | in the patch, a part by hand |
-| 32 | LOW | Small Python errors a buyer can see | four-skills | second patch, not run yet |
+| 32 | LOW | Small Python errors a buyer can see | four-skills | in the patch |
 | 45 | LOW | Claude briefs demand a true story though made-up ones are allowed, and carry our test note | four-skills | text below |
 | 46 | LOW | A book the skill points to tells the AI to have the buyer pay other AIs | four-skills | text below |
 | 53 | LOW | Test scenes and unjudged files are shipped in the skills | four-skills | text below |
@@ -257,7 +257,7 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 
 ## Judges, sound, voice code
 
-One patch for everything marked "in desk.diff": `find/desk.diff` (16 files, 699 lines, `git apply --check` on wip/four-skills 5bbca692 = ok).
+One patch for everything marked "in the patch": `for_four_skills.patch` (16 files, 699 lines, `git apply --check` on wip/four-skills 5bbca692 = ok).
 Tested in lab/desk: built copies of the skills with the patch, a clean build of org-free-hindi (0 leaks), and with the patch the tests of director, director_1f3, film_judge, judge_rules, one_draw, camera_plan, intended,
 maker_talk, judge_quality, look, variety(+wiring), sz_rules, sz_sound, sound_approved, sz_reviewed_audio, skills, persons: all pass. No limit and no question was loosened. The patch adds no new tests.
 All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/studio) or the same file copied to lab.
@@ -266,14 +266,14 @@ All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/s
 - where: wip/four-skills pipeline/sz_sound.py:585 (`from .sound_library import reviewed_audio`); sound_library is in `left_out.json`, not in the skills
 - proof: 12-line story with "sacks" / "बोरे", `python -m desk.org_sound plan` puts an approved sound into events.json, then `... mix --stage mid` in org-claude-english and org-claude-hindi:
   `ModuleNotFoundError: No module named 'desk.sound_library'`. All four skills carry the same file and the same approved list, so rough, mid and final all stop at the mix. The approved words are sack, bag, mailbag, बोरे, बोरी, piece, board, game, बोर्ड, गेम.
-- fix: in desk.diff: move the import into the `else:` branch, the only place that needs it. Tested: mid and final mix run through in both.
+- fix: in the patch: move the import into the `else:` branch, the only place that needs it. Tested: mid and final mix run through in both.
 - held by: wip/four-skills
 
 ### 8. Free skills: after a rough or mid with 3 or more faults the final can never be drawn, and a final can never pass   [BLOCKER]
 - where: pipeline/director.py:1298 (`repairs`), :1410 (`earlier` of the final), :1221 (`dress`); sz/ours/skills/src/studio.py:265 (a free reader gets the first 8 pictures)
 - proof (a): 7 open faults of 1 s each: the ask file asks about 7 faults but lists 7 stills, t2.00 to t14.00, so only 3 faults have a picture. An honest reader ("gone" where it sees, "unsure" where it does not) -> `reject, 4 fixes: nobody said whether this is repaired`. Again -> the same. `mid_repaired.json` is never written, so Gate B stays shut.
   (b) final: pictures given = sight, t1.78, t1.78_grid, t12.59, t12.59_grid, t16.09, t16.09_grid, t19.59; asked about faults at 22 s and 36 s -> `reject`, again -> `reject`, `passed(final)` False.
-- fix: in desk.diff: `repairs` asks in groups whose stills fit (no fault without its picture, also none left out past MAX_EARLIER 30); the grid copies go last, so 7 different moments are seen, not 4; what `repairs` called gone on this very film is not asked again
+- fix: in the patch: `repairs` asks in groups whose stills fit (no fault without its picture, also none left out past MAX_EARLIER 30); the grid copies go last, so 7 different moments are seen, not 4; what `repairs` called gone on this very film is not asked again
   without a picture (free only). Tested: 7 faults = 4 asks, each with its pictures, -> pass; the final -> pass.
 - held by: wip/four-skills
 
@@ -281,7 +281,7 @@ All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/s
 - where: pipeline/look.py:598 `jpg.write_bytes(...)`; called for a film without a look plan by sz/ours/skills/src/studio.py:144
 - proof: real engine and real Chrome in lab: episode made exactly as `studio.py look` does it, folders afterwards: cast core kit lib props refs sets tex world, no `look/`. The still is drawn, then
   `FileNotFoundError: .../episodes/fresh2/look/frame.jpg`. (With `--plan`, and in the free skills, plan.json makes the folder, so it is not seen there.)
-- fix: in desk.diff: `jpg.parent.mkdir(exist_ok=True)` before it. Tested with the same run: frame.jpg is there.
+- fix: in the patch: `jpg.parent.mkdir(exist_ok=True)` before it. Tested with the same run: frame.jpg is there.
 - held by: wip/four-skills
 
 ### 10. A right answer with its reason counts as "no answer", and the skill then finds that same answer for ever   [HIGH]
@@ -289,7 +289,7 @@ All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/s
 - proof: real `studio.py judge bori script` (org-claude-hindi). The question says "Name each line that sounds translated", the reader answers `"o2": "no: l3 and l9 sound like a school book"` ->
   `variety question 2 is not answered ... fix: judge this one again`. The lines l3 and l9 are lost, no new reader is asked, runs 3 to 5 print the same and then "Stop polishing: the idea of the named part is wrong". At a picture step it is stuck at once:
   `"v01": "none, all things are closed"` -> fix, fix, fix. Same for "gone: repaired", "ok: fist round the handle", "yes, it fits". And `{"verdict":"fix","answers":{"w1":"no: the captain appears after the cut"}}` is thrown away as unreadable.
-- fix: in desk.diff: `closed()` takes the first word when a stop follows it (as `said()` does for yes/no since 25 Dec); a "no" on a Hindi question keeps the judge's own words; c_judge calls `brain.forget()` when only questions stayed open. Tested.
+- fix: in the patch: `closed()` takes the first word when a stop follows it (as `said()` does for yes/no since 25 Dec); a "no" on a Hindi question keeps the judge's own words; c_judge calls `brain.forget()` when only questions stayed open. Tested.
 - held by: wip/four-skills
 
 ### 11. After about 4 to 6 films of one mood there is no music left, and the next film cannot be drawn; "another track is taken" also wipes the maker's cue list   [HIGH]
@@ -297,45 +297,45 @@ All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/s
 - proof: 14 tracks on disk are not "noisy". 60 films simulated with S.plan: without mixkit.co 52 to 56 of 60 fail in every mood set tried, the first one at film 4 to 6 (`no track fits scene l1 (sad ...)`); with it: sad 54, grand+shock 51, calm+hopeful 19, all moods mixed 0.
   A failed film never enters the history, so that mood stays shut. `ensure()` only logs it; the mix reads music_plan.json without a check.
   Cue list: 47 cues marked as corrected by the maker, after `plan --again`: 0.
-- fix: in desk.diff: rest 10, else 6, 3, 1, 0 films; mood, noise and length stay as strict. `--again` changes only the music. Tested: 0 of 60 fail in all 12 runs.
+- fix: in the patch: rest 10, else 6, 3, 1, 0 films; mood, noise and length stay as strict. `--again` changes only the music. Tested: 0 of 60 fail in all 12 runs.
 - held by: wip/four-skills
 
 ### 12. Film judge: a real fault is swallowed by an old "small" one at the same place   [HIGH]
 - where: pipeline/film_judge.py:680
 - proof: real `look()` on a 6 s film. Rough: "one finger is thin", noticed "frame" -> F1 small. Final: the reader names "the whole hand has come off the arm and floats" at the same person and seconds -> `F1 small, open 0, dropped []`. The final passes and the new fault stands nowhere: small ones are never asked again.
-- fix: in desk.diff: only an OPEN old fault may stand for a new one; the second look decides; the small one closes when the new one is open. Tested: `F1 gone, F2 open`.
+- fix: in the patch: only an OPEN old fault may stand for a new one; the second look decides; the small one closes when the new one is open. Tested: `F1 gone, F2 open`.
 - held by: wip/four-skills
 
 ### 13. A film of 21 parts asks only 5 to 7 readers a turn, and one bad answer throws all 21 away   [HIGH]
 - where: pipeline/film_judge.py:435,456,469,546,594,658 (`ex.map` cancels the waiting jobs when the first one raises "waiting"); sz/ours/skills/src/brain.py `forget()`
 - proof: 42 s film in org-free-english: `fresh readers asked: 7`, the next turn 6, and so on; every turn takes all pictures out of the film again. With all answers there and ONE of them `{"fault": "none"}`: `answers thrown away: 21 kept: 0`, `asked again: 21` (measured with only the ex.map part repaired).
   Also `{"F1": "real"}` instead of an object: `AttributeError: 'str' object has no attribute 'get'`, the same loss.
-- fix: in desk.diff: `every()` lets each job write its question; an answer asked twice in one run is put aside alone. Tested: 21 asked at once, one bad answer -> `waits for 1` -> read.
+- fix: in the patch: `every()` lets each job write its question; an answer asked twice in one run is put aside alone. Tested: 21 asked at once, one bad answer -> `waits for 1` -> read.
 - held by: wip/four-skills
 
 ### 14. Hindi: a wrong number in the voice counts as heard right   [HIGH]
 - where: sz/ours/skills/src/hear.py:44 (digits have no sound in SOUNDS, so "" == ""), :68 (digits are not switched off, org_voice.hear does it)
 - proof: `compare("उसने 40 बोरे उठाए", "उसने 90 बोरे उठाए")` -> alike [('40','90')], named []. `48000 रुपये` against `500 रुपये` -> alike. The story rule itself tells the writer to use digits ("48000 रुपये"). The other way round "चालीस" heard as "40" is named as wrong.
-- fix: in desk.diff: with a digit on either side both must be the same number; the listener writes numbers as words unless the line has digits. `compare` tested; the listener part NOT tested (no speech model here).
+- fix: in the patch: with a digit on either side both must be the same number; the listener writes numbers as words unless the line has digits. `compare` tested; the listener part NOT tested (no speech model here).
 - held by: wip/four-skills
 
 ### 15. Every buyer's thumbnail carries the words "MY CHANNEL"   [HIGH]
 - where: sz/ours/tools/thumb.py:36 `MARK = "CONS & COINS"`, drawn always; build.py:40 turns it into "MY CHANNEL"; studio.py c_package never passes the name
 - proof: `compose()` of the built thumb.py: the picture shows a small plate "MY CHANNEL", also with `package --channel @name`. (The dead line in config.yaml is known; this is what the viewers see.)
-- fix: in desk.diff: `--mark`, studio.py passes `--channel`; no channel = no plate. The automation keeps its own mark as default. Tested: "@lostwatch" and empty.
+- fix: in the patch: `--mark`, studio.py passes `--channel`; no channel = no plate. The automation keeps its own mark as default. Tested: "@lostwatch" and empty.
 - held by: wip/four-skills
 
 ### 16. The judge never asks the maker: a fresh reader who knows nothing answers for it   [MID]
 - where: pipeline/maker_talk.py:243 `call=maker` is bound when the file is read, so studio.py:759 `maker_talk.maker = ...` changes nothing
 - proof: `studio.watch` with one "floating" fault: `asked as maker: False | asked as judge: True | "You are the judge. You did not make this and you know nothing else about it ..."`, and under it the text for the maker.
-- fix: in desk.diff: `call=None`, then `call or maker`. Tested: `asked as maker: True`.
+- fix: in the patch: `call=None`, then `call or maker`. Tested: `asked as maker: True`.
 - held by: wip/four-skills
 
 ### 17. Hindi and money lines that are right are refused by the machine, and no repair can be right   [MID]
 - where: sz/ours/tools/sz_rules.py:53 and :295; pipeline/intended.py:41; pipeline/director.py YEAR (line 98)
 - proof: `bookish("रोटी जल गई।")` -> ['जल'], told to write पानी (it burnt). "उसने 1500 रुपये दिए।", "He paid 2000 dollars", "भीड़ में 2000 लोग थे।" -> "years in the voice text". `intended` proof "भूत था" for the line "कमरे में एक भूत था।" -> "do not stand in line l1" (the danda
   sticks to the word). design.md with "1080 x 1920, 1500 rupees" gives the story years 1920 and 1500; `model_check` then says "the wrong scooter for its time" = reject.
-- fix: in desk.diff: जल before गई, रहा, उठ ... is a verb; a number with रुपये, लोग, dollars, people ... behind it is no year; the danda is no letter. Tested: 1963, सन् 1975, १९७५, "वह 2010 में आया" are still caught. (Not solved: पूर्व as east, राशि as star sign.)
+- fix: in the patch: जल before गई, रहा, उठ ... is a verb; a number with रुपये, लोग, dollars, people ... behind it is no year; the danda is no letter. Tested: 1963, सन् 1975, १९७५, "वह 2010 में आया" are still caught. (Not solved: पूर्व as east, राशि as star sign.)
 - held by: wip/four-skills
 
 ### 18. The very last command refuses a finished film   [MID]
@@ -343,101 +343,101 @@ All paths are on wip/four-skills. Every "proof" ran the BUILT desk (dist/org-*/s
 - proof: (a) `marks.measure` of a 95 s film -> "95.0 s long: a Short has 10 to 89 s"; I found no earlier length check, and the end card adds 3.4 s, so 86 s of story is too long, told after all drawing and three yeses.
   (b) ffprobe prints the path; `text=True` without encoding reads it as cp1252 on Windows: the real ffprobe output for a folder "राम प्रसाद" does not decode (`can't decode byte 0x8d`), shown by decoding it here, not on Windows.
   (c) film length = n x 3 s plus less than 1/60 s: the last chunk has 0 pictures, ffmpeg exits with 187, `draw final` stops each time (about 1 film in 180).
-- fix: in desk.diff: the length is told right after the voice; bytes decoded as UTF-8; no chunk under half a picture. Compiles and test_skills passes; (a) and (c) have no test of their own.
+- fix: in the patch: the length is told right after the voice; bytes decoded as UTF-8; no chunk under half a picture. Compiles and test_skills passes; (a) and (c) have no test of their own.
 - held by: wip/four-skills
 
 ### 19. The judge looks at the wrong seconds: the strips stop at 24 and 32 s, a repaired hand is looked for elsewhere   [MID]
 - where: sz/ours/tools/sz_rules.py:709 (tile 12x12 at 6 a second = 24 s), :713 (8x8 at 2 a second = 32 s); sz/ours/tools/one_draw.py:66
 - proof: 45 s film with a clock: the last picture of mute_2fps.jpg is 31.73 s, but the question is "Mute test: from the twist to the END". Strip at 4 a second is whole. `one_draw.times({"where": "g00_t30.90.jpg right hand"})` -> [1.5, 13.5, 25.5, 37.5], wanted [30.9] (no word edge before "t" after "_").
-- fix: in desk.diff: rows from the film's length; `(?:\b|_)t(...)`. Tested: last picture 44.73 s; [30.9].
+- fix: in the patch: rows from the film's length; `(?:\b|_)t(...)`. Tested: last picture 44.73 s; [30.9].
 - held by: wip/four-skills
 
 ### 20. Four small proven ones   [LOW]
 - where / proof / fix:
-  - studio.py c_brief, free skills: nobody notes the worked example that was shown (`note_example`, `note_shown` are only called in director.write_step, which the skills do not use), and once lines.json has a niche the brief always shows that niche's ONE example: 12 videos "trick" = 12 x potato-guards. In desk.diff: noted at the buyer's yes. Not run end to end.
-  - pipeline/judge_quality.py:59, `thing ... judge --quality`: both rounds have the same words, so round 2 finds the answer of round 1 for pictures in another order; the scores land on the wrong pictures (advice only). In desk.diff: the round is named. Tested.
-  - sz/ours/tools/camera_plan.py: `"people": ["a","b","c"]` -> AttributeError, `"line": ["l1","l2"]` -> TypeError: a free model's small slip gives a program error in place of a hint. In desk.diff, tested.
+  - studio.py c_brief, free skills: nobody notes the worked example that was shown (`note_example`, `note_shown` are only called in director.write_step, which the skills do not use), and once lines.json has a niche the brief always shows that niche's ONE example: 12 videos "trick" = 12 x potato-guards. In the patch: noted at the buyer's yes. Not run end to end.
+  - pipeline/judge_quality.py:59, `thing ... judge --quality`: both rounds have the same words, so round 2 finds the answer of round 1 for pictures in another order; the scores land on the wrong pictures (advice only). In the patch: the round is named. Tested.
+  - sz/ours/tools/camera_plan.py: `"people": ["a","b","c"]` -> AttributeError, `"line": ["l1","l2"]` -> TypeError: a free model's small slip gives a program error in place of a hint. In the patch, tested.
   - origin/wip/four-skills-proof-odd and -film, sz/ours/skills/odd_proof.py, scene 7: kind "hangs" is not in intended.WHAT, so the judge is never really asked and the answer is always reject: "must pass" is always WRONG and "real fault" always right without a look. Fix: `("floating", "the man in the kurta", ...`. Not run with a real judge.
 - held by: wip/four-skills, last one film/judge branches
 
 ## The buyer's way, step by step
 
-All fixes are in ONE file: `find/flow.diff` (against wt/four 5bbca692). It applies alone and also after desk.diff (checked). Python compiles. NOT run in a studio: the time ended. Run test_skills.py and smoke.py after applying.
+All fixes are in for_four_skills.patch. "Not tested" below is the helper's word from before; what ran since then stands at the top of BIG_CHECK.md.
 What was real, what was faked: set-up, new, sketch, brief, script and camera judge, look, stills and thing ran for real. From the rough on the drawn picture was a test pattern, and the machine's film rules,
 the precheck and the final's sound check counted as passed; need / passed / approved, repairs, Gate B and package were the real ones. No voice passed the listening step: huggingface.co is blocked here
 (speech.platform.bing.com gave no samples either), so timeline and voice were made with a tone. All judge answers were written by a script, no real reader.
-Left out, because desk.diff has it (I met them too): judge look stops with an error, MY CHANNEL on the thumbnail, one bad film answer throws all away, ffprobe text on Windows, open Claude questions in `judge`.
+Left out, because the patch has it (I met them too): judge look stops with an error, MY CHANNEL on the thumbnail, one bad film answer throws all away, ffprobe text on Windows, open Claude questions in `judge`.
 
 ### 21. A repair that also moves the opening: the final can never be drawn   [BLOCKER]
 - where: wip/four-skills pipeline/director.py:1306-1313 (repairs) against sz/ours/tools/sz_rules.py:838 (mid_repaired); studio.py:1004
 - proof: one open fault at 40.0 s, camera start changed as well. `repairs a4` -> "REPAIRS: pass". `draw a4 final` -> "GATE B: closed ... the hook's stills are not shown to be the same as in the judged mid, and no named
   fault of the hook was repaired ... the final waits for the repairs of the mid: python studio.py repairs a4". Again repairs: pass, again draw: refused. A second mid is refused too. Any repair in a shared thing (light, a prop, a hand) can do this.
-- fix: flow.diff, director.py: repairs compares the opening first; when it moved, it is shown to the judge as one more named place. The gate stays as strict. Not tested.
+- fix: the patch, director.py: repairs compares the opening first; when it moved, it is shown to the judge as one more named place. The gate stays as strict. Not tested.
 - held by: wip/four-skills
 ### 22. `repairs`: the reader says "unsure" or leaves it out, and the same answer is read for ever   [BLOCKER]
-- where: wip/four-skills sz/ours/skills/src/studio.py:1025-1038 (desk.diff repairs only c_judge)
+- where: wip/four-skills sz/ours/skills/src/studio.py:1025-1038 (the patch repairs only c_judge)
 - proof: answer "earlier": {"e01": "unsure"}; 4 times the same command -> 4 times "nobody said whether this is repaired ... fix: judge this one again", no new question. Only a changed film gets a new reader.
-- fix: flow.diff, c_repairs: that answer is put away, a fresh reader is asked. Not tested.
+- fix: the patch, c_repairs: that answer is put away, a fresh reader is asked. Not tested.
 - held by: wip/four-skills
 ### 23. Free skills: a judge who leaves numbered questions out blocks the script for ever   [HIGH]
 - where: wip/four-skills sz/ours/skills/src/studio.py:262-266; pipeline/director.py:588-596
 - proof: `judge ride script` with "answers": {} -> "REJECT ... free judge unsure or no answer on 8 question(s)", which ones is not said. The second reader got a new file, from the third run on no question any more, the same
-  REJECT and then "Stop polishing: the idea of the named part is wrong". desk.diff does not catch it: for free work the kind is "doubt", not ":unanswered".
-- fix: flow.diff, judges(): a missing answer is no verdict, that file is put away before it is counted and a fresh reader is asked. A spoken "unsure" still rejects as before. Not tested.
+  REJECT and then "Stop polishing: the idea of the named part is wrong". the patch does not catch it: for free work the kind is "doubt", not ":unanswered".
+- fix: the patch, judges(): a missing answer is no verdict, that file is put away before it is counted and a fresh reader is asked. A spoken "unsure" still rejects as before. Not tested.
 - held by: wip/four-skills
 ### 24. Drawn again after the judge's yes: the new final needs no judge   [HIGH]
 - where: wip/four-skills sz/ours/skills/src/studio.py:293-299 (passed) and 1018-1022
 - proof: from the lines: passed("final") reads the old verdict and never compares the film (approved() does). Seen: with a pass on record, `draw a4 final` answered "NEXT: SHOW THE BUYER THE FINAL", not "judge final".
   That run had the same film.js; the run with a changed film.js was stopped before its draw. The publish stage of sz_rules.py looks only at thumbnail, UPLOAD.md and meta.json.
-- fix: flow.diff: the pass is written with the mark of the film it was given for. Finals passed before the change are asked for once more. Not tested.
+- fix: the patch: the pass is written with the mark of the film it was given for. Finals passed before the change are asked for once more. Not tested.
 - held by: wip/four-skills
 ### 25. Hindi skill: without "lang": "hi" the English rules are asked   [HIGH]
 - where: wip/four-skills studio.py:499-511 (written); sz/ours/tools/sz_rules.py takes meta.get("lang", "en")
 - proof: skill_script_hi.json with English text, no "lang", no "roman" -> no machine fault, a judge is asked. Also with "lang" right: all "roman" missing, or 3 Roman words for 11 -> no machine fault at the script.
-- fix: flow.diff, script_form(): the language, and one Roman word for each Devanagari word, are checked before a judge or the buyer reads it. Not tested.
+- fix: the patch, script_form(): the language, and one Roman word for each Devanagari word, are checked before a judge or the buyer reads it. Not tested.
 - held by: wip/four-skills
 ### 26. A slip in lines.json is told as "the online service does not answer, wait"   [HIGH]
 - where: wip/four-skills studio.py:891-895
 - proof (online voice replaced by a working stand-in): "roman" too short -> 'l1: "roman" has 3 words, the Devanagari text 11 ... The free online service does not answer now. Wait a few minutes and run the same command again'.
   The same with a pause written as "long". Waiting never helps. Kokoro was installed, the listener could not load -> "Is the offline voice there? python setup.py --offline-voice" (wrong cause).
-- fix: flow.diff: a slip, a missing listener and a silent service get three different answers. Not tested.
+- fix: the patch: a slip, a missing listener and a silent service get three different answers. Not tested.
 - held by: wip/four-skills
 ### 27. A wrong form of lines.json stops every command with a Python error, `next` too   [HIGH]
 - where: wip/four-skills studio.py:288-290 (lines_sha), 331 (settle_models); pipeline/director.py step_packet
 - proof: {"lines": "abc"}, {"lines": ["a"]} -> next, sketch, judge: AttributeError; a list at the top: brief too. "models": ["watch"] and "models_needed": {...} -> error in judge. The AI gets no word about what to repair.
-- fix: flow.diff, script_form() in ep_of(): one place, every command, says what the form is. Not tested.
+- fix: the patch, script_form() in ep_of(): one place, every command, says what the form is. Not tested.
 - held by: wip/four-skills
 ### 28. `new` stopped in the middle: the name is dead   [MID]
 - where: wip/four-skills studio.py:444-449
 - proof: folder there, no answers.json: `next k1` -> "there is no video 'k1' yet: ... new k1", `new k1` -> FileExistsError. Stopped a moment later (no director_start.json) -> every script judge says "MISTAKES.md was not read
   (director.start_video)", and no command does that. (Both states were made by hand, not by a real kill.)
-- fix: flow.diff: the folder may be there, answers.json is written last. Not tested.
+- fix: the patch: the folder may be there, answers.json is written last. Not tested.
 - held by: wip/four-skills
 ### 29. Windows: a set-up into a folder with Hindi letters ends in an error   [MID]
 - where: wip/four-skills setup.py:114
 - proof: PYTHONIOENCODING=cp1252, folder "मेरा वीडियो/free en" -> all is installed, then "print(f"\nREADY: {target}...") UnicodeEncodeError", exit 1. The AI believes that it failed.
-- fix: flow.diff: the same two lines studio.py has. Not tested.
+- fix: the patch: the same two lines studio.py has. Not tested.
 - held by: wip/four-skills
 ### 30. A light name that is not exact gives another light, without a word   [MID]
 - where: wip/four-skills studio.py:906-925; sz_rules.py look_auto
 - proof: `look a4 --anchor look_frames/sun_shafts` (the name `styles` shows) and `look_frames/nope` -> exit 0, "refs/film_01_town_soldiers.jpg". Only look_frames/sun_shafts.level.jpg works. The rough's lookcheck measures against that picture.
-- fix: flow.diff: it stops and names a real file. Not tested.
+- fix: the patch: it stops and names a real file. Not tested.
 - held by: wip/four-skills
 ### 31. The buyer's own voice: one missing recording is a Python error   [MID]
 - where: wip/four-skills studio.py:883-885
 - proof: `voice a2 own` without l1.wav -> RuntimeError "your recording of line l1 is missing", not caught. A nonsense voice (foo:bar) is written into answers.json before it is refused.
-- fix: flow.diff. Not tested.
+- fix: the patch. Not tested.
 - held by: wip/four-skills
 ### 32. Small Python errors a buyer can see   [LOW]
 - where: wip/four-skills studio.py:1105-1111, 1059; setup.py:148
 - proof: thumb.json as a list, "t": "12.4 s", no "hero", "hero" as text -> TypeError, ValueError, KeyError. `thing ... --era now` or `--era 1950` -> ValueError, IndexError. `setup.py --words-only` without a folder -> StopIteration.
-- fix: flow.diff. Not tested.
+- fix: the patch. Not tested.
 - held by: wip/four-skills
 
 ## What the AI reads
 
 Source checked: wip/four-skills 5bbca692, and the four built skills in dist (copied to lab/guides/dist).
-Ready diff for faults 1-3, 5-10 (parts noted per fault): `lab/guides/guides.diff` (`git apply --check` passes on wt/four).
+Ready diff for faults 1-3, 5-10 (parts noted per fault): `for_four_skills.patch` (`git apply --check` passes on wt/four).
 With it: build of 4 skills = 0 leaks, 0 undecided; 254 tests passed (skills, variety, director, sz_rules, judge_rules), 4 slow ones not run.
 Scripts: `lab/guides/run_briefs.sh`, `check_words.py`, `check_examples.py`, `check_pack.py`, `apply.py`.
 Good news: all 20 worked examples (brief + examples/*.json) pass our own story checker; both guide JSON blocks parse; every `studio.py` command and flag named in the texts exists; 62 keywords is right.
@@ -537,7 +537,7 @@ Below, K = `.claude/skills/animated-shorts-kit/brains`.
 ### 42. Each language skill talks about the other one   [MID]
 - where: wip/four-skills sz/ours/variety/{hook,voice,desc,music,tempo}.json; sz/ours/RULES_PACKET.md:12; K/free-hi/SKILL.md:48, K/claude-hi/SKILL.md:44
 - proof: English free brief: "In Hindi use जो or जिस", "(Hindi 'क्या जिगरा है!')", "Words S/L ... English (Hindi)"; English RULES_PACKET.md ships the whole "HINDI EPISODE" block. Every brief of all four: "160-185 wpm (private English narrator or Hindi)". Hindi film brief: "Same rules as English: catalog modules or a copy" (Hindi skill has no catalog).
-- fix: in guides.diff (tested for variety files and RULES_PACKET: no "In Hindi"/"(Hindi" left in English variety, one VOICE line per language). By hand, not tested: K/free-hi "Same rules as English: catalog modules or a copy of the closest one only" -> "A library thing or a copy of the closest one only"; K/claude-hi "same engine and rules as English; " -> delete.
+- fix: in the patch (tested for variety files and RULES_PACKET: no "In Hindi"/"(Hindi" left in English variety, one VOICE line per language). By hand, not tested: K/free-hi "Same rules as English: catalog modules or a copy of the closest one only" -> "A library thing or a copy of the closest one only"; K/claude-hi "same engine and rules as English; " -> delete.
 - held by: wip/four-skills
 
 ### 43. The mistakes log in every brief and every judge question is our workshop diary, with broken sentences   [MID]
