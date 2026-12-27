@@ -458,7 +458,7 @@ def c_sketch(a) -> int:
     from desk import brain, sketches
 
     ep = ep_of(a.video)
-    ans, f, out = load(ep / "answers.json"), work(ep) / "sketches.json", work(ep) / "story.json"
+    ans, f, out = load(ep / "answers.json"), ep / "sketches.json", ep / "story.json"
     if a.skip:
         dump(out, {"skipped": a.skip})
         return c_next(a)
@@ -467,10 +467,12 @@ def c_sketch(a) -> int:
         p = work(ep) / "brief_sketch.md"
         p.parent.mkdir(parents=True, exist_ok=True)
         true = any((work(ep) / "sources").glob("*")) or bool(a.true)
-        p.write_text(sketches.ask(ans["topic"], true, "Hindi (Devanagari)" if LANG == "hi" else "English", last_videos()) + f"\nMood: {', '.join(ans['mood']) or 'choose what the story needs'}\n\nWrite {f} as "
+        p.write_text(sketches.ask(ans["topic"], true, "Hindi (Devanagari)" if LANG == "hi" else "English", last_videos()) + f"\nMood: {', '.join(ans['mood']) or 'choose what the story needs'}\n\nWrite org/ws/episodes/{ep.name}/sketches.json as "
                      '{"sketches": ["...", "...", "..."]}' + f" and run again: python studio.py sketch {ep.name}\n", encoding="utf-8")
-        print((f"{bad}\n" if j is not None else "") + f"read: {p}")
-        return int(j is not None)
+        here = f"org/ws/episodes/{ep.name}/sketches.json"
+        print(f"{here}: {bad}" if j is not None else f"{here} is there but it is no valid JSON: a quotation mark inside a text needs a backslash" if f.exists() else
+              f"read: {p}\nThen write this one file: {here}, and run again: python studio.py sketch {ep.name}")
+        return int(f.exists())
     brain.HERE["folder"] = qc(ep) / "judge"
     q, got, wait = sketches.PICK.format(*j["sketches"]), [], None
     for n in range(1, 4 if WHO == "claude" else 2):
@@ -604,7 +606,7 @@ def c_brief(a) -> int:
         t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
         from desk import sketches
 
-        t = "\n\n".join(x for x in (sketches.chosen(load(work(ep) / "story.json")), craft("script", ep), t) if x)
+        t = "\n\n".join(x for x in (sketches.chosen(load(ep / "story.json")), craft("script", ep), t) if x)
     elif a.step == "camera":
         sec = line_seconds(ep)
         t = craft("camera", ep) + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
@@ -1134,7 +1136,7 @@ def c_next(a) -> int:
     judged = lambda x: passed(ep, x)
     drawn = lambda x: (qc(ep) / f"drawn_{x}.json").exists()
     todo = [
-        (judged("script") or (ep / "lines.json").exists() or (work(ep) / "story.json").exists(),
+        (judged("script") or (ep / "lines.json").exists() or (ep / "story.json").exists(),
          f"THREE SKETCHES. {py} sketch {s}, read the file it names, write the three, run it again: fresh readers pick one" + ("" if WHO == "free" else f" (the buyer brought a finished story: {py} sketch {s} --skip \"why\")")),
         (judged("script"), f"SCRIPT. {py} brief {s} script, read it, write org/ws/episodes/{s}/design.md and lines.json, then {py} judge {s} script"),
         (approved(ep, "script"), f"SHOW THE BUYER THE SCRIPT (only the lines, numbered, and the sources). Wait. On their yes: {py} approve {s} script \"<their words>\""),

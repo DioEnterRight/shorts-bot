@@ -18,7 +18,7 @@ from pipeline import freellm
 from pipeline.common import load_config
 
 TURNS, CALLS, TOKENS = 90, 170, 2_500_000      # this proof lives on the same free quota as the daily videos: it stops by itself
-LIKED = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3-flash", "qwen3.5-397b", "qwen3.8", "glm-5", "nemotron-3-ultra")      # best first; what is there today decides
+LIKED = ("gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-3-flash", "qwen3.5-397b", "qwen3.8", "glm-5", "nemotron-3-ultra", "deepseek-v4", "kimi-k2", "minimax", "qwen3-next", "mistral-large", "nemotron-3-super", "gemma-4-31b", "gemini-2.5-flash", "llama-4-maverick", "llama-3.3-70b", "qwen3-32b")      # best first; what is there today decides
 WISH = "One wish: make the last line a little warmer. And one question: who is the person in line 2? Change it, let the judge read it again, then show me once more."
 RULES = """You are the maker. Below is the skill you follow. The setup is done, you stand in the studio folder. You cannot run anything yourself: every answer is ONE JSON object, one of
 {"run": "python studio.py ..."}   {"read": "path of one file"}   {"write": "path of one file", "text": "its whole new content"}   {"say": "what you show or ask the buyer"}   {"done": "one sentence"}
@@ -31,25 +31,34 @@ THE SKILL:
 
 def main(skill: str, folder: str, home: str, buyer: str) -> int:
     cfg, home, log = load_config(), Path(home).resolve(), []
-    cfg["freellm"]["max_calls_per_video"] = CALLS
     f = freellm.settings(cfg)
     with urllib.request.urlopen(urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]}), timeout=60) as r:
         there = [m["id"] for m in json.loads(r.read())["data"] if "gpt" not in m["id"].lower()]
-    cfg["freellm"]["models"] = [m for want in LIKED for m in there if want in m.lower() and "lite" not in m.lower()][:12]
-    print("free models of today:", cfg["freellm"]["models"], "of", len(there), there[:60], flush=True)
-    cfg["freellm"]["models"].append("auto:smart")      # whatever free model answers when the good ones have used up their day
+    ranked = list(dict.fromkeys(m for want in LIKED for m in there if want in m.lower() and "lite" not in m.lower()))
+    print("free models of today:", ranked, "of", len(there), flush=True)
+    cfg["freellm"]["max_calls_per_video"] = 9999      # refused calls are no calls; the answers are counted below
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
 
+    pause, answers = {}, [0]      # model -> not before; a refused model rests, another one goes on
+
     def chat(msgs):
-        for wait in (0, 90, 420, 600, 900):      # a free key pauses for minutes; a buyer waits too
+        if answers[0] >= CALLS:
+            raise RuntimeError(f"stopped by this proof: {CALLS} answers used")
+        for wait in (0, 120, 420, 600, 900):      # a free key pauses for minutes; a buyer waits too
             time.sleep(wait)
-            try:
-                return freellm.chat(cfg, msgs, budget)
-            except RuntimeError as e:
-                if "every model failed" not in str(e) or wait == 900:
-                    raise
-                print("all free models pause, waiting", flush=True)
+            for m in ranked:
+                if pause.get(m, 0) > time.time():
+                    continue
+                cfg["freellm"]["models"] = [m]
+                try:
+                    text = freellm.chat(cfg, msgs, budget, attempts=1)
+                    answers[0] += 1
+                    return text
+                except RuntimeError as e:
+                    pause[m] = time.time() + (86400 if "usable provider key" in str(e) or "HTTP 4" in str(e) and "HTTP 429" not in str(e) else 600)
+            print("all free models pause, waiting", flush=True)
+        raise RuntimeError("no free model answered for half an hour")
 
     def run(args: list[str]) -> tuple[int, str]:
         p = subprocess.run([str(py), *args], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -92,7 +101,7 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
             if "read" in j:
                 return p.read_text(encoding="utf-8") if p.is_file() else f"there is no file {name}"
             if p.suffix not in (".json", ".md", ".js") or "episodes" not in p.parts:
-                return "Only .json, .md and .js files inside org/ws/episodes/<video>/ are written."
+                return "Only .json, .md and .js files inside org/ws/episodes/<video>/ are written. Every file of yours belongs there."
             text = j.get("text")
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(text if isinstance(text, str) else json.dumps(text, ensure_ascii=False, indent=1), encoding="utf-8")
