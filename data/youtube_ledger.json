@@ -1657,6 +1657,12 @@
       "video_id": "srLVB1viv_M",
       "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "video_id": "JkgF8P3sVE8",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-27T21:07:34+00:00",
       "local_id": "20261227-211717-en-bank-of-amsterdam-agio"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-27T21:07:34+00:00",
       "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4362,5 +4377,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T23:21:28+00:00"
+  "last_reconcile": "2026-12-27T23:32:35+00:00"
 }
