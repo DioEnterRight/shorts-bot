@@ -1,0 +1,82 @@
+{
+ "id": "bombay_taxi",
+ "stage": "mid",
+ "module_sha": "2722526d29e9c141",
+ "film_sha": "6fbb77a445df3bab",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2722526d29e9c141+6fbb77a445df3bab+mid",
+  "sight": "3095",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. All four doors turn about their front-edge hinge, as the maker says (front right 2.5-3.5 s, rear right 4.9-6.3 s, rear left 15-16 s, front left 17-19 s). The bonnet (22.5-24 s) and boot lid (11-13 s) flip up about a hinge at the rear and the front edge respectively, without sliding, shrinking or vanishing. The windows wind down a little (7-9 s, 16-19 s), and the glass stays a solid pane.",
+   "2": "Yes. Doors open on a red striped bench seat, red door cards, floor mat, steering wheel, dashboard with speedometer, three pedals, glove box and gear lever. The bonnet opens on a round air filter, a block with a chrome top tank and cap, a battery, a hose, a headlamp bucket and a fan, at several depths (22.85-25.8 s). The boot opens on a lined well with a spare wheel (13.26 s). Nothing is an empty shell or a flat picture.",
+   "3": "No hole, tear or clipping seen. The open doors, the boot and the open underside of the engine bay (road visible below, 25.82 s) are real open parts of the design with clean edges. Window panes are clear glass with frames. The bonnet's rib lines are intact.",
+   "4": "Mostly yes. Doors, boot and bonnet at 23 s are lit and readable. The close engine-bay views (24-25.8 s) are very dark and blue, but the shapes still read. Interior seats and wheel are clear.",
+   "5": "No part is wrong. Hinged parts (doors, bonnet, boot lid, glove box, meter flag) turn about a hinge. The wheel and fan rotate, and the pedals, gear lever and wiper pivot. The window cells show only a small drop, as 0.12 m should. In the motion_pairs sheet, the engine fan cell turns the blades 30 degrees.",
+   "6": "None found. The bonnet underside, the A-pillar fins beside the windscreen with the doors open, and the exposed engine-bay underside are all solid, closed faces or real openings. No floating or intersecting parts.",
+   "7": "side_by_side.jpg was not among the files supplied, so I cannot compare. On its own, the taxi has bevelled chrome, door handles, mouldings, a grille, a numbered plate, a textured mat and a plausible engine bay. Nothing reads as clearly poorly made.",
+   "8": "The maker's word is borne out. In the pictures the meter with its red flag is on the left outside the door, the doors hang on their front edges, and the wheel sits on the right. From the driver's seat (26-31 s) the open bonnet's pale underside fills the windscreen, seen through clear glass. Nothing besides this shows a fault. The bright hotspot on the underside is the sun, as the maker says."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.7-3.5 s",
+    "what": "The body reads dark navy rather than black, because of the blue sky light. The sources say black body with a yellow top.",
+    "fix": "Optional: a slightly warmer, less blue shadow tint."
+   },
+   {
+    "severity": "note",
+    "time": "24.4-25.8 s",
+    "what": "The engine bay close-ups are very dark. The fan is a thin flat blade and the radiator a plain box.",
+    "fix": "Optional: a fill light in the bay and a couple more blades on the fan."
+   },
+   {
+    "severity": "note",
+    "time": "26-27 s",
+    "what": "A bright specular hotspot on the bonnet underside.",
+    "fix": "Optional: soften the specular on the underside. The maker's note explains the sunlit underside."
+   },
+   {
+    "severity": "note",
+    "time": "26-31 s",
+    "what": "The wipers stand upright and crossed, mid-sweep, seen from the driver's seat.",
+    "fix": "Optional: make sure they park flat when not wiping."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.49.jpg",
+  "t04.89.jpg",
+  "t06.28.jpg",
+  "t07.68.jpg",
+  "t09.07.jpg",
+  "t10.47.jpg",
+  "t11.86.jpg",
+  "t13.26.jpg",
+  "t14.66.jpg",
+  "t16.05.jpg",
+  "t17.45.jpg",
+  "t18.84.jpg",
+  "t20.24.jpg",
+  "t21.64.jpg",
+  "t23.03.jpg",
+  "t24.43.jpg",
+  "t25.82.jpg",
+  "t27.22.jpg",
+  "t28.61.jpg",
+  "t30.01.jpg",
+  "t31.41.jpg",
+  "t32.80.jpg"
+ ]
+}

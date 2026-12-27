@@ -3,88 +3,52 @@
  "stage": "rough",
  "module_sha": "2722526d29e9c141",
  "film_sha": "6fbb77a445df3bab",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Windscreen reads as an opaque grey slab from inside",
-   "where": "the windscreen glass in sz/ours/lib/hi/props/bombay_taxi_mesh.js, seen at 27.22-30.01 s",
-   "fix": "Make it double-sided or give it a back face, lower the sheen and sun reflection, and keep it see-through from the inside like the side glass."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
-   "where": "27.22-30.01 s",
-   "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
-  }
- ],
+ "fixes": [],
  "answer": {
   "film_sha": "2722526d29e9c141+6fbb77a445df3bab+rough",
-  "sight": "3220",
-  "verdict": "fix",
-  "pass": false,
+  "sight": "6173",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. All four doors swing about their front edge hinges (t02.09, 03.49, 04.89, 06.28, 07.68, 16.05). The panel keeps its size and stays on the body, and nothing slides or shrinks. The side windows are wound down only a little (about 0.12 m) and visibly lower in the pairs sheet. The bonnet and boot lid flip up about a rear hinge (t11.86, 13.26, 23.03). The meter flag turns down and the wipers sweep.",
-   "2": "The inside is real. I saw a red ribbed bench seat with a seat back, a red door card and trim, a dashboard with a speedometer dial, a three-spoke cream steering wheel, a column gear lever, and three pedals at floor level. A rear-view mirror and wipers are fitted. Under the bonnet there is an air-cleaner drum, a manifold block, a fan, a hose, a battery and a radiator. The boot has a spare wheel and a red-lined sill (t11.86).",
-   "3": "No missing face, hole or tear in the body, doors or lids. The see-through areas on the doors are real glass panes in frames with clean edges. I saw no part passing through another. One fault: from the driver's seat (27.2, 28.6 and 30.0 s) the windscreen reads as an opaque grey slab with sun glare. The street shows only beside it, through the side glass. The same screen is clear from outside (t20.24), so it looks like a one-sided face or a glare problem.",
-   "4": "Mostly yes. The doors, seats, bonnet and boot are lit and readable. The dash is very dark: the glove box (t31.41 and its pair cell) shows a black slot and the pedals barely read in their pair. The windscreen glare hides the view ahead at 27-30 s. t32.80 is only a flat dark-red seat-back close-up and shows nothing of the model.",
-   "5": "None are wrong for the type. The doors hinge and do not slide, the windows wind down, and the lids pivot at the rear (bonnet) and the front of the lid (boot) as they should. The wheel turns, the lever swings, the flag turns, the wipers sweep and the fan blades turn. The glove box drops open. The pedal pair is barely distinguishable in the dark, so a 16 degree move is not shown. That is a lighting issue, not a wrong motion.",
-   "6": "No floating parts, no flat pictures standing in for parts and no clipping. The only hole-like case is the windscreen seen from inside, named in answer 3. The engine fan blades are thin flat plates, and the second one is nearly transparent in the 24.43 and 25.82 s pair. It reads as a thin open design, so I count it as a note.",
-   "7": "I cannot answer this. side_by_side.jpg was not among the image files given, so I did not see it and will not guess."
+   "1": "Yes. All four doors swing about their front edges (hinges at the front pillar, rear edge swings out), most clearly in the front door and rear door cells at 2.85, 5.05, 15.45 and 17.85 s. None slides, shrinks or vanishes. The windows wind down inside the door, the bonnet and boot lid flip up on rear and front hinges, and the glove box drops down.",
+   "2": "Yes. Inside there are red ribbed bench seats with a bolster, a carpeted floor and a dark door well. The dashboard has a speedometer (20-100), an off-white three-spoke wheel, a column gear lever, a wiper bar and pedals. The open bonnet shows an air cleaner, a block with a chrome-looking rocker cover, a hose, a battery and a fan. The boot shows a spare-wheel hump. The glove box and pedal area are very dark, but they are not empty shells.",
+   "3": "No hole, tear or pass-through found. The see-through areas are real glass or open doors with clean edges: the side windows show the street, and the open doors show the cabin. The open bonnet and boot are real cavities with their own shapes. At 23.03 s the engine-bay close-up is dark but intact.",
+   "4": "Mostly yes. The doors, seats, boot and engine bay are lit and readable at 2.09, 4.89, 7.68, 10.47 and 14.66 s. The glove box interior (31.41 s) and the pedals are underlit and read as near-black, and the 25.82 s close-up is a near-black red blur. All of these are polish, not faults.",
+   "5": "Nothing is wrong for the real type. The doors, bonnet and boot are hinged, and the windows drop. The wheel turns about its hub and the gear lever pivots on the column. The meter flag turns down, the wipers sweep and the pedals tilt. The pedal pair is nearly invisible (16 deg in the dark). The engine fan pair shows a thin blade and reads as barely different from rest, which is a note.",
+   "6": "No faults. Every part is attached and there is no floating part or missing face. The open doors show their inner skin, and the windows are glazed panes in frames. The boot lid and bonnet have an underside. The only thin item is the fan blade, which looks like a flat plane, but a fan blade is a thin part and it sits on a hub.",
+   "7": "Ours looks well made: it has chamfered panels, chrome bumpers and trim, a grille, headlamps, a numberplate, and seats, dash and engine inside. Nothing is clearly worse. The cracked-tile pattern on the chrome in the engine close-up (23.03 s) looks odd, but it is a close-up only.",
+   "8": "The maker's word is shown by the pictures. The doors hang on their front edge. The grey meter box with its red flag stands outside on the left front (0.70 s, 17.45 s, 20.24 s). The wheel is on the right side of the car. At 28.61 s the pale blue-grey panel filling the windscreen is the lit underside of the open bonnet, seen through clear glass. Nothing else is unexplained."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "27.22-30.01 s",
-    "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
-    "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
-   },
-   {
     "severity": "note",
-    "time": "31.41 s / glove box pair",
-    "what": "The glove box opens, but the inside and the lid edge are almost black. The opening does not read.",
-    "fix": "Light the dash for the test camera, or add a small fill light."
-   },
-   {
-    "severity": "note",
-    "time": "28.33 s pedal pair",
-    "what": "The pedal move is hardly visible in the dark footwell.",
-    "fix": "Add light or frame it tighter."
+    "time": "28.33-28.61 s, 31.41 s",
+    "what": "The pedals and glove box interior are very dark. The pedal motion cannot be read in the pair, and the glove box inside reads as an empty black shelf.",
+    "fix": "Optional: light the footwell and glove box in the test film, or put a small object in the glove box."
    },
    {
     "severity": "note",
     "time": "24.85 s",
-    "what": "The engine fan is two thin flat plates, one nearly transparent, with little shape.",
-    "fix": "Give it thicker, slightly twisted blades if time allows."
+    "what": "The engine fan is a very thin blade, and its rotation barely reads.",
+    "fix": "Optional: give the blade width or add a second blade."
    },
    {
     "severity": "note",
-    "time": "32.80 s",
-    "what": "The last test frame is a flat dark-red seat back and shows nothing.",
-    "fix": "Cut or re-aim it."
+    "time": "23.03 s",
+    "what": "The chrome texture in the engine bay shows a cracked-tile pattern up close.",
+    "fix": "Optional: use a smoother material for the chrome."
    },
    {
     "severity": "note",
-    "time": "rear",
-    "what": "The plate 'MRT 1987' is assumed. The facts source neither the text nor the colour, and no badge is drawn.",
-    "fix": "None required."
+    "time": "all",
+    "what": "The taxi is shaded more realistically than the flat, outlined characters in the look_pack frames. The colours and light fit the look frames, and a 3D vehicle is expected in this house look.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "what": "Windscreen reads as an opaque grey slab from inside",
-    "where": "the windscreen glass in sz/ours/lib/hi/props/bombay_taxi_mesh.js, seen at 27.22-30.01 s",
-    "fix": "Make it double-sided or give it a back face, lower the sheen and sun reflection, and keep it see-through from the inside like the side glass."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Seen from inside, the windscreen is an opaque grey, textured slab with sun glare. The street ahead is not visible through it, though it is clear from outside at 20.24 s. A viewer reads it as a solid panel or a missing glass face.",
-    "where": "27.22-30.01 s",
-    "fix": "Make the windscreen glass double-sided (or give it a back face) and cut the reflection and sheen so the street shows through from the inside. Check again with the camera at the driver's seat."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

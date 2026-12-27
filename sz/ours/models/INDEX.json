@@ -11120,12 +11120,33 @@
    "source": "built by sz/ours/blender/mailbox_red.py for Cons & Coins, 2026-12-26; size and dates: USPS Historian, Mail Collection Boxes (2017)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/mailbox_red/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/mailbox_red.glb",
    "triangles": null,
    "budget": "Street thing: up to 150,000 triangles.",
    "facts": "USPS Historian 2017: Style B chosen 1912; No. 2 size 15.5 x 9.5 x 24 in (1923 supply list); coach red ordered 27 Feb 1913, rescinded 10 May 1913 (red is true for spring 1913 only); green 1905-1955 (paint: 'green'). [A] post, height on the post, hinges, travels, inside floor and guard, lock, card words.",
-   "poly": null,
-   "grips": [],
+   "poly": 132288,
+   "grips": [
+    {
+     "name": "lid bar",
+     "part": "letter lid",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 1.5142192565429593,
+      "z": 0.072262454387477
+     }
+    },
+    {
+     "name": "door lock",
+     "part": "collection door",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 1.1380000000000001,
+      "z": 0.127
+     }
+    }
+   ],
    "film": {
     "set": "street",
     "at": [
@@ -11146,7 +11167,41 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3935,
+    1.5234,
+    0.2432
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "letter lid",
+     "part": "letter lid",
+     "kind": "hinge",
+     "motion": "pulled down by its bar",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "USPS Historian: a lid near the top that pulls down; travel A"
+    },
+    {
+     "name": "collection door",
+     "part": "collection door",
+     "kind": "hinge",
+     "motion": "swung open on its left side with the carrier's key",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A (a collection door with an inside lock: USPS Historian)"
+    }
+   ]
   },
   {
    "id": "auction_clock",

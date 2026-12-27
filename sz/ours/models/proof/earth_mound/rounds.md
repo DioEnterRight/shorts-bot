@@ -40,3 +40,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 
 ## r5
 - defects: turves and foot read right now (grass mats, earth sides, roots); height still 7 % over: big clods at the foot reached 7 cm under the ground (now lifted to the rim's depth). Open and walk pass.
+
+## r6
+- defects: height 3.1 % over (3 allowed): the clods on the crest; the heap lowered by 3 %. Open and walk pass.

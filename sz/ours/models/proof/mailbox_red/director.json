@@ -1,78 +1,47 @@
 {
  "id": "mailbox_red",
  "module_sha": "a74212c7e3ed6922",
- "hands_sha": "97855bf8dbfe06ef",
- "verdict": "fix",
+ "hands_sha": "6e5a5f7f37002f31",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:inside",
-   "what": "grip counter-g01: the hand clips into the prop",
-   "where": "5.0 s lock (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "The hand clips into the collection door at the lock grip",
-   "where": "counter-g01, t=5.0 s, prop 'lock'",
-   "fix": "Re-aim the grip: approach from outside and above (o.approach), stop at the knob with the palm 1 cm or less from the door face, and keep the fingers in front of the door plane. Then re-run the hand crop."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Grip counter-g01 (lock). The patterned mitten back is cut off by the door and box face at its right edge, so the hand sinks behind the collection door instead of resting on the lock. The door also looks ajar at its top right at that moment.",
-   "where": "5.00",
-   "fix": "Bring the fist to the lock knob from outside and in front of the door plane, with the palm 1 cm or less off the door face. Keep every fingertip in front of the door edge. If the intent is to pull the door open, grip its right edge, not a point behind it."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "a74212c7e3ed6922+97855bf8dbfe06ef",
-  "sight": "3973",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "a74212c7e3ed6922+6e5a5f7f37002f31",
+  "sight": "2808",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a US post-mounted Style B medium box in spring-1913 coach red. It has the domed top with a pull-down chute and rod handle, a front letter plate, a lower collection door with a lock and a hours card, 'U.S. MAIL' on the side and a cast pole with a base flange. I see no feature of another type, era or region. The brass rod knobs and the card words are [A] in the facts, so they are notes only.",
-   "2": "Nothing floats and I see no hole in a solid face. The open chute (t1.00) and the open collection door (t2.00) are real open parts. The background and the letters show through, the edges are clean, and the box has an interior floor with letters. The door's inner face is flat black and reads as unfinished at t2.00, but that is lighting, so it is a note. One fault is in the grip crop at 5.0 s: the hand goes behind the door edge. That is a hand fault, not a model fault.",
-   "3": "The size is right. The box is about 0.39 m wide by 0.61 m tall by 0.24 m deep on a pole that puts the whole piece at 1.52 m, matching the 15.5 x 9.5 x 24 in source. Next to the figure it reads as a street box that reaches about chest to shoulder height, which is plausible.",
-   "4": "Yes. It has clean PBR red paint with wear flecks, bevelled edges that catch the light, raised lettering, screws, hinges, a card plate and a flanged pole. It reads as a made object and sits well beside the look_pack frames.",
-   "5": "Ours looks as well made as the PACK coffee pot, with a similar level of material and bevel detail. Nothing is clearly worse. The only weak point is the flat black inside of the open door."
+   "1": "Yes, it reads as a Style B medium post-mounted street box. It has a rounded hood with a pull-down chute and rod handle, a 'LETTERS' panel, a lower collection door with a lock and a dated times card, 'U.S. MAIL' on the side, a bolted seam band, and a round cast post on a flanged base. I see no feature of another type, era or region: no rural flag, no UK pillar shape, no later blue. Red is right for spring 1913 only, as the facts say. The post, height, hinges and card words are [A], so they are notes only.",
+   "2": "No floating parts, no clipping and no unfinished faces. The open chute (t1.00) and the open lower door (t2.00) are real open parts of the design: dark interior, clean edges, hinges visible, letters resting on the floor. The side panel and back are shadowed black in t0/t2 because of the light, not because a face is missing. The black spike next to the fist in both hand crops is the puppet's outline card, the known 'fist-notch' look (SZ3J), not a hole in the box.",
+   "3": "The box body is about 0.39 x 0.24 x 0.61 m, which matches the 15.5 x 9.5 x 24 in No. 2 size. The whole piece is 1.52 m with the post. The character at the counter stands about as tall as the box and reaches the lid rod and the lock at natural heights. This is a set prop and not a held hero prop, so no scaling is needed.",
+   "4": "Yes. The look is clean PBR with bevelled edges that catch the light, gold lettering, screws, hinges, a brass knob, a brass plate and subtle scratches. The shapes read at phone size, and the colour and contrast sit with the look_pack frames, not a stack of primitives.",
+   "5": "Ours is as well made as the pack coffee pot in shapes, bevels and materials. The weakest part is the inside: the opened door and chute interiors are almost black, and the letters inside are flat paper. This is a note only."
   },
   "hands": {
    "counter-g00": "ok",
-   "counter-g01": "inside"
+   "counter-g01": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "5.00",
-    "what": "Grip counter-g01 (lock). The patterned mitten back is cut off by the door and box face at its right edge, so the hand sinks behind the collection door instead of resting on the lock. The door also looks ajar at its top right at that moment.",
-    "fix": "Bring the fist to the lock knob from outside and in front of the door plane, with the palm 1 cm or less off the door face. Keep every fingertip in front of the door edge. If the intent is to pull the door open, grip its right edge, not a point behind it."
-   },
-   {
-    "severity": "note",
-    "time": "2.10",
-    "what": "Grip counter-g00 (letter lid). The fist wraps the pull-down rod. A black outline shard at the lid's left edge looks like the known puppet-card notch (SZ3J), but the hand is on the rod.",
-    "fix": "None required."
-   },
-   {
     "severity": "note",
     "time": "2.00",
-    "what": "The inside face of the open collection door is flat black with no detail.",
-    "fix": "Optional: a lit inner panel or a stiffener rib."
-   }
-  ],
-  "fixes": [
-   {
-    "what": "The hand clips into the collection door at the lock grip",
-    "where": "counter-g01, t=5.0 s, prop 'lock'",
-    "fix": "Re-aim the grip: approach from outside and above (o.approach), stop at the knob with the palm 1 cm or less from the door face, and keep the fingers in front of the door plane. Then re-run the hand crop."
+    "what": "The opened lower door interior is nearly black, so the inside has little readable detail beyond the letters.",
+    "fix": "Optional: lift the fill light or add a faint inner floor and wall tone."
    },
    {
-    "kind": "judge:blocking",
-    "what": "Grip counter-g01 (lock). The patterned mitten back is cut off by the door and box face at its right edge, so the hand sinks behind the collection door instead of resting on the lock. The door also looks ajar at its top right at that moment.",
-    "where": "5.00",
-    "fix": "Bring the fist to the lock knob from outside and in front of the door plane, with the palm 1 cm or less off the door face. Keep every fingertip in front of the door edge. If the intent is to pull the door open, grip its right edge, not a point behind it."
+    "severity": "note",
+    "time": "2.1 / 5.0",
+    "what": "A black spike of the puppet outline sits beside the fist in both grip crops (the known fist-notch, SZ3J). The fist sits on the rod and the door face with no visible gap or clipping.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0.00",
+    "what": "The post, hinges, lock and card words are [A] (not sourced).",
+    "fix": "None needed."
    }
-  ]
+  ],
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

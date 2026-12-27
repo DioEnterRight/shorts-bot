@@ -30,7 +30,7 @@ def height(x, z):
     h = h if h < top * .72 else top * .72 + (top * .28) * (1 - math.exp(-(h - top * .72) / (top * .20)))      # the crest is round, not a ridge
     hump = .11 * noise.noise(Vector((x * 1.7, z * 1.9, .5))) + .055 * noise.noise(Vector((x * 4.3, z * 4.6, 1.5))) + .026 * noise.noise(Vector((x * 11, z * 11, 3.0))) + .012 * noise.noise(Vector((x * 27, z * 27, 5.0)))
     run = .018 * noise.noise(Vector((a * 9, d * .8, 4.0)))      # small slides down the flanks
-    return (h + (hump + run) * min(1, u * 1.6)) + ragged * max(0, 1 - u * 3)
+    return (h + (hump + run) * min(1, u * 1.6)) * .97 + ragged * max(0, 1 - u * 3)      # the clods on the crest stand above it
 
 
 NX, NZ = 230, 150

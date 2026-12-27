@@ -1,0 +1,49 @@
+{
+ "id": "border_barrier",
+ "module_sha": "4f135576caebd8c9",
+ "hands_sha": "e5e916fd22270362",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4f135576caebd8c9+e5e916fd22270362",
+  "sight": "7108",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a UK manual rising-arm barrier. It has a bolt-down steel pedestal with a base plate, gussets and four bolts, and twin cheek plates with a pivot bolt. The tail is counterweighted and carries a hand bow. A small brass/black indexing bolt sits by the pivot. The arm is a long red/white striped tube that rests in a catch at a far post and rises to vertical (t2.00). Nothing belongs to another type, era or region: no motor, no cabinet, no lights, and no US or Indian crossing-gate styling.",
+   "2": "No floating part, hole or tear. The far catch post and the boom end are clean, with a dark end cap, bolted cheek plates and a seat under the tube (t3.00). The gap between the two cheeks around the arm is a real open part of the design, and its edges are clean. The bow's open loop is the real handle shape, and the background shows through it cleanly. One cosmetic point: at 5.0 s the top of the bow's left leg shows a small jagged notch where the glove card overlaps it. It is tiny at phone size, so it is a note.",
+   "3": "Drawn 4.84 x 1.20 x 0.32 m, which matches the facts (4 m tube plus tail and shoulder, 1.2 m high). The figure at the bow reaches the bow at about waist height against the pedestal, which is plausible for a 1.2 m barrier. Size is right. A hero prop at 1.3-1.5x is not needed here.",
+   "4": "Yes. Clean red paint with a slight brush texture, bevelled and rounded cheek plates that catch the light, visible bolts and washers, a gusseted base, and cream/red stripes with a dark end cap. It matches the house look of film_01 and film_02: warm sun, soft shadow, readable shapes. It is not a stack of raw primitives.",
+   "5": "Nothing is clearly worse. Ours has bevels, bolts, gussets, paint wear and an inside, comparable to the PACK vault door and guard post. Ours is plainer because a real barrier is plain. The far catch post at t0.00 is a bare tube with little detail, but the facts do not require more."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.0 s (counter-g01)",
+    "what": "The top of the bow's left leg shows a small ragged notch where the glove card outline overlaps it (the known fist-notch, SZ3J). The hand still rests on the bow, with no gap and no clipping.",
+    "fix": "Optional: nudge the grip a few cm along the bow, or draw the bow leg in front of the glove card edge."
+   },
+   {
+    "severity": "note",
+    "time": "0.00 s",
+    "what": "The far catch post is a bare thin tube. The facts give the 1034 mm catch height but no catch detail, so any detail added would be [A].",
+    "fix": "Optional: add a small cradle or bolts if a closer shot is ever planned."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}
