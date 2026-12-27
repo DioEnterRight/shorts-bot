@@ -36,5 +36,6 @@ def test_no_word_of_a_reference_is_in_the_menu():
 def test_a_feeling_changes_the_line_a_little(feel):
     x = np.sin(np.arange(sz_voice.SR) * 2 * np.pi * 200 / sz_voice.SR).astype(np.float32) * .2
     y, (quick, _) = sz_voice.felt(x, feel), story_craft.FEEL[feel]
+    assert story_craft.feeling(f"{feel} short")[0] == pytest.approx(1 + .6 * (quick - 1)) and story_craft.feeling(f"{feel} long")[2] > 0 == story_craft.feeling(feel)[2]
     assert abs(len(y) - len(x) / quick) <= 1 and abs(20 * np.log10(np.sqrt((y[2000:-2000] ** 2).mean() / (x[2000:-2000] ** 2).mean()))) < 1
     assert sz_voice.speed_of({"feel": feel}) == quick and sz_voice.speed_of({"feel": "furious"}) == 1

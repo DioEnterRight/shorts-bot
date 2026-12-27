@@ -1,7 +1,7 @@
 """Pictures that look impossible: does the judge of the skills know when they are meant? Four scenes nobody can make sense of without the script (a man on the ceiling, a giant beside a man as small as a cup, five times the
 same man, a house on its head), drawn with the built package's own engine. Every scene is read three times: the line wants it (must pass), no line wants it (must be caught), and the line wants it but the tea seller
 is sunk into the floor as well, which no line says (must be caught too).
-  <studio>/.venv/python odd_proof.py draw <studio folder of a Hindi skill>          -> org/ws/qc/odd/stills_*/t*.jpg
+  <studio>/.venv/python odd_proof.py draw <studio folder of a Hindi skill>          -> org/ws/qc/odd/stills_*/t*.jpg (the ninth picture shows the new faces)
   python odd_proof.py read <folder with t0.50.jpg ... t7.50.jpg> <result.json>      (the judge: pipeline/director.py)"""
 import json
 import os
@@ -23,6 +23,8 @@ import * as R6 from './cast/figure.js';
 import * as A from './cast/acting.js';
 import { exOf } from './cast/costumes.js';
 import { CAST_IN } from './cast/cast_in.js';
+import { feelings } from './lib/feeling.js';
+const NEW = ['sad', 'cry', 'relief', 'tender', 'doubt'];      // the ninth picture: the faces lib/feeling.js adds
 export async function build(ctx) {
   ctx.setRange(.1, 400);
   const kit = await (await import('./sets/kitchen.js')).build(ctx); kit.state();
@@ -32,11 +34,11 @@ export async function build(ctx) {
   const cam = [a.x, a.y, a.z, look.x, look.y, look.z, 52], FT = focusTrack([[0, V(S0, 1.4)]].map(([t, p]) => [t, new THREE.Vector3(...p)]));
   const face = (p, q) => Math.atan2(q.z - p.z, q.x - p.x), E = (d, t) => R6.expr({ ...exOf(d, 'smile', R6.EX), blink: 0 });
   const draw = t => {
-    const n = Math.min(7, Math.floor(t)), k = n % 4, sunk = n > 3;
+    const n = Math.floor(t), faces = n > 7, k = faces ? 2 : n % 4, sunk = n > 3 && !faces;
     seller.draw({ ...R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), E: E(CAST_IN.chaiwala, t), lookAt: V(B0, 1.5) }, { t });
     men.forEach((m, i) => {
       const on = k === 2 || i === 0, p = k === 2 ? at(1.25 + .12 * (i % 2), 0, -.2 + .31 * i) : B0;
-      m.draw({ ...R6.stand(m.G, p.toArray(), face(p, S0), t, { seed: 5 + i }), on, E: E(CAST_IN.kurta, t), lookAt: V(S0, 1.5) }, { t });
+      m.draw({ ...R6.stand(m.G, p.toArray(), face(p, S0), t, { seed: 5 + i }), on, E: E(CAST_IN.kurta, t), lookAt: faces ? cam.slice(0, 3) : V(S0, 1.5), ...(faces ? feelings([[8, NEW[i], 'long']], { of: n => exOf(CAST_IN.kurta, n, R6.EX) })(t + 1) : {}) }, { t });
     });
     const b = men[0].mesh, s = seller.mesh;
     b.scale.setScalar(1); s.scale.setScalar(1);
@@ -65,7 +67,7 @@ def draw(home: str) -> int:
     S.c_look(Namespace(video="odd", anchor=None, plan=True))
     S.dump(ep / "timeline.json", {"dur": 9.5, "film_dur": 10.0, "lines": [{"id": "l1", "text": "अंत"}], "words": [{"i": 0, "w": "अंत", "roman": "Ant", "t0": 9.0, "t1": 9.4, "line": "l1"}]})      # no caption in the test pictures
     (ep / "film.js").write_text(FILM.replace("CEIL", "2.6"), encoding="utf-8")
-    return S.c_stills(Namespace(video="odd", times=",".join(f"{i + .5}" for i in range(8))))
+    return S.c_stills(Namespace(video="odd", times=",".join(f"{i + .5}" for i in range(9))))
 
 
 def read(folder: str, out: str) -> int:

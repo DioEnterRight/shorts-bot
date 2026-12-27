@@ -369,12 +369,12 @@ def speak(lines: list[str], lang: str, only: str | None = None, engines: dict | 
 
 # ───────────────────────── the episode ─────────────────────────
 def speed_of(ln: dict) -> float:
-    return story_craft.FEEL.get(str(ln.get("feel")), story_craft.FEEL["plain"])[0]
+    return story_craft.feeling(ln.get("feel"))[0]
 
 
 def felt(x: np.ndarray, feel: str | None) -> np.ndarray:
-    """The line with its feeling (story_craft.FEEL): a little slower or quicker, lower or higher. Its loudness stays: every line is equally loud."""
-    quick, pitch = story_craft.FEEL.get(str(feel), story_craft.FEEL["plain"])
+    """The line with its feeling (story_craft.feeling): a little slower or quicker, lower or higher. Its loudness stays: every line is equally loud."""
+    quick, pitch, _ = story_craft.feeling(feel)
     if (quick, pitch) == (1.0, 1.0):
         return x
     p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f"asetrate={round(SR * pitch)},aresample={SR},atempo={quick / pitch:.4f}",
@@ -384,10 +384,10 @@ def felt(x: np.ndarray, feel: str | None) -> np.ndarray:
     return y[:n] if len(y) >= n else np.pad(y, (0, n - len(y)))
 
 
-def pause_before(prev: str, ln: dict, spec: dict, st: dict) -> float:
+def pause_before(prev: str, ln: dict, spec: dict, st: dict, after: float = 0.) -> float:
     if ln["id"] in spec.get("pauses", {}):
         return float(spec["pauses"][ln["id"]])
-    return float(st["gap"] if prev.rstrip()[-1:] in ".!?।…\"" else st["gap"] * .6)
+    return float(st["gap"] if prev.rstrip()[-1:] in ".!?।…\"" else st["gap"] * .6) + after
 
 
 def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float], *, directed=False) -> tuple[list, float, float]:
@@ -457,7 +457,7 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
         segs = [(felt(x, ln.get("feel")), None if m is None else [(a / speed_of(ln), b / speed_of(ln), w) for a, b, w in m]) for (x, m), ln in zip(segs, lines, strict=True)]
     if voices or not path:      # after the persons' voices and the feelings: every line equally loud (owner, 27 December 2026)
         segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
-    gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st) for i in range(1, len(lines))]
+    gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st, story_craft.feeling(lines[i - 1].get("feel"))[2]) for i in range(1, len(lines))]
     words = sum(len(x["text"].split()) for x in lines)
     if path:
         gaps = [d["gap"] for d in directions[1:]]

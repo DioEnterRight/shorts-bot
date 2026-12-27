@@ -562,7 +562,7 @@ def c_brief(a) -> int:
     elif a.step == "camera":
         sec = line_seconds(ep)
         t = craft("camera", ep) + "\n\n" + (ROOT / "guide" / "camera.md").read_text(encoding="utf-8") + "\n\nTHE LINES (seconds, what is said, what must be seen; use these names):\n" + "\n".join(
-            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + "".join(f"  {k}: {x[k]}" for k in ("who", "feel", "react", "model_at") if x.get(k))
+            f"{x['id']}  {sec.get(x['id'], '?')} s  {x['text']}  [{', '.join(x.get('shows') or [])}]" + "".join(f"  {k}: {x[k]}" for k in ("who", "feel", "faces", "react", "model_at") if x.get(k))
             for x in j.get("lines", []))
         if wanted := j.get("intended"):
             t += "\n\nWanted although it looks broken: " + "; ".join(f"{e.get('line')}: {e.get('what')}, {e.get('who')}" for e in wanted if isinstance(e, dict))
@@ -773,8 +773,8 @@ def spoken_once(ep: Path, V) -> dict:
     for every voice (desk/story_craft.py FEEL)."""
     from desk import story_craft
 
-    if odd := sorted({str(x["feel"]) for x in load(ep / "lines.json")["lines"] if x.get("feel")} - set(story_craft.FEEL)):
-        stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(story_craft.FEEL)}")
+    if odd := sorted({f for x in load(ep / "lines.json")["lines"] if (f := str(x.get("feel") or "")) and (f.split()[0] not in story_craft.FEEL or f.split()[1:] not in ([], ["short"], ["mid"], ["long"]))}):
+        stop(f"no such feeling: {', '.join(odd)}. \"feel\" is one of: {', '.join(story_craft.FEEL)}, and after it short, mid or long")
 
     def edge(lines, s, lang, ear=None):
         import numpy as np

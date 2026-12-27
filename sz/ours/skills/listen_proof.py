@@ -71,13 +71,13 @@ def main() -> int:
     tones: dict = {}
     for name in ("plain", "felt"):      # the same lines twice: everybody plain, then every line with a feeling
         for i, x in enumerate(spec["lines"]):
-            x["feel"] = "plain" if name == "plain" else list(story_craft.FEEL)[i % len(story_craft.FEEL)]
+            x["feel"] = "plain" if name == "plain" else f"{list(story_craft.FEEL)[1:][i % (len(story_craft.FEEL) - 1)]} {('long', 'mid', 'short')[i % 3]}"
         (ep / "lines.json").write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
         V.make(ep, "edge", engines=S.spoken_once(ep, V), st=V.settings(S.LANG))
         tones[name] = pitch(ep, json.loads((ep / "timeline.json").read_text(encoding="utf-8")), spec["lines"])
     wrong = []
     for x in spec["lines"]:
-        a, b, want = tones["plain"][x["id"]], tones["felt"][x["id"]], story_craft.FEEL[x["feel"]][1]
+        a, b, want = tones["plain"][x["id"]], tones["felt"][x["id"]], story_craft.feeling(x["feel"])[1]
         print("FEELING " + json.dumps({"lang": S.LANG, "line": x["id"], "feel": x["feel"], "plain_hz": round(a), "felt_hz": round(b), "asked": want}), flush=True)
         if abs(want - 1) >= .025 and a and b and (b / a - 1) * (want - 1) <= 0:
             wrong.append(x["id"])
