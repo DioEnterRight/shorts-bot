@@ -9,7 +9,7 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 1. **This branch** repairs what nobody else holds (posting, workflows) and brings the missing bridge from a finished skill film to the Post queue. 286 old and new tests pass. It waits for the join at the end.
 2. **`big_check/for_four_skills.patch`** holds the tested repairs for the session on `wip/four-skills`, all together:
    `git fetch origin dio/vigilant-edison-7onu99 && git show origin/dio/vigilant-edison-7onu99:big_check/for_four_skills.patch | git apply --index`
-   Made for 409dc363 (the newest at 20:00 UTC). With it the four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB, and 33 new tests pass. On 5bbca692 the whole offline suite passed too (1314 tests).
+   Made for 409dc363 (the newest at 20:00 UTC). With it the four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB, and the whole offline suite passes: 1317 tests, 33 of them new.
    Of the twelve repairs on the buyer's way these ran in two built skills, in a folder with Hindi letters: form of lines.json, `new` over a half folder, free judge with left-out questions, set-up without a folder. Not run yet with a real film: a moved opening in `repairs`, the final drawn again, own voice.
 3. **`big_check/PLAN_FOR_THE_END.md`**: what stays, what goes, in which order to join, and the backup command. Only for the very end.
 
