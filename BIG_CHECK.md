@@ -10,7 +10,7 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 2. **`big_check/for_four_skills.patch`** holds the tested repairs for the session on `wip/four-skills`, all together:
    `git fetch origin dio/vigilant-edison-7onu99 && git show origin/dio/vigilant-edison-7onu99:big_check/for_four_skills.patch | git apply --index`
    Made for 409dc363 (the newest at 20:00 UTC). With it the four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB, and the whole offline suite passes: 1317 tests, 33 of them new.
-   Of the twelve repairs on the buyer's way these ran in two built skills, in a folder with Hindi letters: form of lines.json, `new` over a half folder, free judge with left-out questions, set-up without a folder. Not run yet with a real film: a moved opening in `repairs`, the final drawn again, own voice.
+   Of the twelve repairs on the buyer's way these ran in two built skills, in a folder with Hindi letters: form of lines.json, `new` over a half folder, free judge with left-out questions, set-up without a folder. The skills' own smoke test passes with the patch (org-free-english, 23 steps from the look to thumbnail and end card, small pictures, a tone as voice). Not run yet with a real film: a moved opening in `repairs`, the final drawn again, own voice.
 3. **`big_check/PLAN_FOR_THE_END.md`**: what stays, what goes, in which order to join, and the backup command. Only for the very end.
 
 ## What the owner decides
@@ -21,6 +21,13 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 - Where the finals of the ORG films are drawn when only the four skills stay: free machines are too slow, Modal gives only a small free credit.
 - The Indian models' era ends in 2026: the patch says 2030 for four-skills. The library branch needs the same line (see "From 1 January 2027").
 - YouTube 11 instead of 10 a day in 24 hours: still 10 films a day, the eleventh place is only air.
+
+## Open points (stopped at 95 % of the 5-hour limit, 27 December 20:25 UTC)
+
+- The patch is not on `wip/four-skills` yet: that session applies it.
+- Rows marked "text below" still need work; each has its fix or next step.
+- The bridge (`pipeline/skill_film.py`) needs one try with a real skill film and a real release.
+- No whole film was made by a skill alone yet; the proof runs of the four-skills session are on it.
 
 
 ## All faults, worst first
