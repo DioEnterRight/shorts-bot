@@ -80,6 +80,14 @@ def test_work_now():
     assert schedule.work_now(CFG, empty, at(11, 20)) is True  # 50 min and still nothing: report the missed slot
 
 
+def test_a_film_that_is_an_hour_late_still_gets_its_slot():
+    """26 Dec: the 00:00 slot was given up at 00:49, its film was ready at 00:54"""
+    cfg = {**CFG, "schedule": {**CFG["schedule"], "every_minutes": 144, "first": "00:00", "language_at": {}}}
+    none = {"videos": []}
+    assert schedule.waiting(cfg, none, "2026-11-26 00:00", at(0, 54)) and not schedule.waiting(cfg, none, "2026-11-26 00:00", at(1, 12))
+    assert not schedule.waiting(CFG, none, "2026-11-26 10:30", at(11, 16))  # hourly slots: 45 min as before
+
+
 def test_make_gate():
     assert schedule.make_now(CFG, {"videos": []}, at(7, 50)) is True
     posted = {"status": "published", "language": "en", "slot": "2026-11-26 07:30"}  # the due 07:30 slot is done

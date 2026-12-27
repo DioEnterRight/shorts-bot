@@ -40,7 +40,7 @@ schedule:
                              # by country) is most awake at that hour -> data/audience.json. Needs 300+ views/followers;
                              # until then (or if false) the two lines above decide.
   min_slots_each: 1          # with language_by_audience: always keep at least this many Hindi AND English slots a day
-  make_ahead: 2              # keep the next 2 uploads ready (raise it if posts ever go out late)
+  make_ahead: 3              # keep the next 3 uploads ready (raise it if posts ever go out late). 2 lost a slot on 26 Dec: five Makes in a row took 160-192 min, a slot comes every 144
   make_per_run: 1            # each hourly Make run makes at most this many videos
 
 # ------------------------------------------------------------
