@@ -54,5 +54,23 @@ PY
 done
 tar czf "$OUT/state.tgz" --exclude=node_modules --exclude='*.part.mp4' $(ls -d org/ws/episodes org/ws/qc work OUTPUT PROOF_NOTES.md org/ours/variety_history.json last_videos.json 2>/dev/null)
 cp -r PROOF_NOTES.md OUTPUT "$OUT/" 2>/dev/null || true
+# the log tells it too: who cannot open the artifact reads here what was unclear, what was refused and what every judge said
+python3 - "$OUT" <<'PY' || true
+import json, sys
+from pathlib import Path
+for p in sorted(Path(sys.argv[1]).glob("claude_*.json")):
+    try:
+        no = json.loads(p.read_text(encoding="utf-8")).get("permission_denials") or []
+    except ValueError:
+        continue
+    for x in no:
+        print("REFUSED", x.get("tool_name"), str((x.get("tool_input") or {}).get("command") or x.get("tool_input"))[:300].replace("\n", " / "))
+for p in sorted(Path("org/ws/qc").glob("*/director_*.json")):
+    d = json.loads(p.read_text(encoding="utf-8"))
+    print("JUDGED", p.parent.name, p.stem[9:], d.get("verdict"), "by", d.get("judge"), *(f"\n   - {f.get('kind')} {f.get('where')}: {str(f.get('what'))[:300]}" for f in d.get("fixes") or []))
+if (notes := Path("PROOF_NOTES.md")).exists():
+    print("PROOF NOTES\n" + notes.read_text(encoding="utf-8")[:20000])
+print("OUTPUT", *(f"{f.relative_to('OUTPUT')} {f.stat().st_size}" for f in sorted(Path("OUTPUT").rglob("*")) if f.is_file()), sep="\n   ")
+PY
 [ $end = 0 ] || echo "PAUSED or not finished ($end): $(tail -1 "$OUT/next.txt" 2>/dev/null)"
 exit $end
