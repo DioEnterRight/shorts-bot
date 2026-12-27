@@ -1663,6 +1663,12 @@
       "video_id": "vO9z8OHx45A",
       "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "video_id": "drB0FUbYrkI",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2773,6 +2779,10 @@
     {
       "ts": "2026-12-27T16:16:43+00:00",
       "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa"
     }
   ],
   "attempts": [
@@ -4160,23 +4170,14 @@
       "ts": "2026-12-27T16:16:43+00:00",
       "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-27T17:16:12+00:00",
-      "local_id": "20261127-214030-en-the-gamble-that-saved-fedex",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T18:26:01+00:00",
-      "local_id": "20261127-224655-en-the-1992-bankers-trust-compu",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-28T01:16:06+00:00",
       "local_id": "20261128-052854-en-the-day-blockbuster-laughed",
@@ -4391,5 +4392,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T16:16:43+00:00"
+  "last_reconcile": "2026-12-27T18:32:34+00:00"
 }
