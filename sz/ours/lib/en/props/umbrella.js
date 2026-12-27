@@ -80,7 +80,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const d = mix(DIM.SHUT, DIM.OPEN, k), pressed = (y, lo) => clamp((.012 - Math.max(0, Math.max(lo - (NOTCH - d + .006), (NOTCH - d - .040) - (lo + .022)))) / .012);
     for (const [name, lo] of [['lower spring', NOTCH - .539], ['upper spring', NOTCH - .279]]) node[name].position.x = home[name].x - .0030 * pressed(0, lo);
     if (!R.length || Math.abs(d - seen) < 1e-6) return; seen = d;
-    const u = k <= 0 ? 0 : k >= 1 ? 1 : solve(d), C = curve(u), shutW = ss(u / .28), openW = ss((u - .28) / .72);
+    const u = k <= 0 ? 0 : k >= 1 ? 1 : solve(d), C = curve(u), shutW = ss(u / .34);
     const P3 = (e, r, y) => new THREE.Vector3(e.x * r, y, e.z * r);
     for (let k = 0; k < 8; k++) { const e = dir(k), side = new THREE.Vector3(-e.z, 0, e.x), pts = []; for (let i = 0; i <= 40; i++) { const q = at(C, L * i / 40); pts.push(P3(e, q.r, NOTCH - q.h)); } R[k].lay(pts, side);
       const j = at(C, A); T[k].lay([P3(e, PIN, NOTCH - d), P3(e, j.r - .0026 * Math.cos(j.p), NOTCH - j.h - .0026 * Math.sin(j.p))], side);
@@ -96,9 +96,9 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
         if (t <= .75) { const s = t / .75; fa = f + s * 1.6 * DF; rho = spir(s) + .0022 * belly * Math.sin(3 * Math.PI * s) * Math.sin(Math.PI * s); } else { const s = (t - .75) / .25; fa = f + (1.6 - .6 * s) * DF; rho = r + (Math.max(r, spir((1.6 - .6 * s) / 1.6) - .0016) - r) * (1 - s * s * s); }
         const wound = new THREE.Vector3(Math.cos(fa + twist) * rho, y, Math.sin(fa + twist) * rho);
         const W = 2 * at(OPEN, a).r * Math.sin(DF / 2), c = pa.distanceTo(pb), h = Math.min(.075, .55 * Math.sqrt(Math.max(0, (W / 2) ** 2 - (c / 2) ** 2))), bow = Math.sin(Math.PI * t);
-        const loose = p.clone().addScaledVector(mid, h * bow + .28 * h * Math.sin(3 * Math.PI * t) * bow);
-        const taut = p.clone().addScaledVector(mid, -.011 * bow * (a / L) * Math.cos(q.p)); taut.y -= .011 * bow * (a / L) * Math.sin(q.p);
-        const out = u < .28 ? wound.lerp(loose, shutW) : loose.lerp(taut, openW); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
+        // whatever the chord gives up hangs out between the ribs; open there is nothing spare and only a little sag is left
+        const hung = p.clone().addScaledVector(mid, h * bow + .26 * h * Math.sin(3 * Math.PI * t) * bow - .011 * bow * (a / L) * Math.cos(q.p)); hung.y -= .011 * bow * (a / L) * Math.sin(q.p);
+        const out = wound.lerp(hung, shutW); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
     let rc = 0, yc = 0; for (let i = 0; i < top.length; i += 2) { rc = Math.max(rc, top[i]); yc += top[i + 1]; } yc /= top.length / 2;
     crown.lay((i, j) => { const f = -2 * Math.PI * i / 64, s = j / 4, r = mix(.0068, rc + .0016, s), sc = .0006 * Math.sin(Math.PI * 8 * i / 64) * s; return new THREE.Vector3(Math.cos(f) * r, mix(NOTCH + .0125, yc + .0008, Math.pow(s, 1.5)) + sc, Math.sin(f) * r); });
     // the tie band: round the furled cloth and fastened on its stud; let go it hangs from the first rib inside
@@ -117,5 +117,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = { runner: 0 }, up = { runner: 1 };
   return stage(ctx, K, { kind: 'floor', views: [
     { pos: [.55, .85, 1.75], look: [-.02, .46, 0], fov: 33, set: { open: shut } }, { pos: [1.45, 1.35, 1.75], look: [0, .50, 0], fov: 38, set: { open: up } }, { pos: [.95, .24, .85], look: [0, .60, 0], fov: 44, set: { open: up } },
-    { pos: [.22, .22, .50], look: [-.04, .12, 0], fov: 34, set: { open: shut } }, { pos: [.55, .55, .75], look: [0, .50, 0], fov: 42, set: { open: { runner: .5 } } }] });
+    { pos: [.22, .22, .50], look: [-.04, .12, 0], fov: 34, set: { open: shut } }, { pos: [.95, .55, 1.35], look: [0, .55, 0], fov: 40, set: { open: { runner: .5 } } }] });
 }
