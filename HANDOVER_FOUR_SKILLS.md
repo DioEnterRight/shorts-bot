@@ -3,6 +3,10 @@
 For a fresh session that sees only GitHub. Branch `wip/four-skills`, draft pull request [116](https://github.com/DioEnterRight/shorts-bot/pull/116) into `wip/join-trial`. Written 28 Dec 2026.
 This file replaces the local state notes for this job. Keep it up to date here: section "Log" at the end, newest line first.
 
+## Who writes
+
+One writer for this branch. Until the user says that the cloud session has started, that is the session on the PC. From then on it is the cloud session alone; the PC session only reads, starts no run, and answers no CI event or timer with a push. When in doubt who has it: look at the last commit and ask the user.
+
 ## The job
 
 Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hindi`, `org-free-english`. Whoever has only one of these folders can make the same videos as the automation by answering questions.
@@ -40,22 +44,23 @@ Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hind
 | Strict build of all four: 0 leaks, 0 gaps, 0 undecided files | `build.py --strict` |
 | Full test suite on GitHub green for ad8a3cb7 | pull request checks |
 | "See inside" (cut-open things) works from the package alone | seen in a proof film |
-| The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; eight odd scenes, run 52156722136: with its line 5 of 7 pass, without it 8 of 8 are caught |
+| The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; eight odd scenes, run 52156722136: with its line 5 of 7 pass, without it 8 of 8 are stopped (any complaint counts here) |
 | Eight people from one voice, loudness gap at most 0.4 dB; 14 feelings | `pipeline/persons.py`, `tests/test_persons.py`, `tests/test_story_craft.py` |
 | Three sketches, a fresh reader picks one, then the script: better in 8 of 12 topics, worse in 3 | blind test, `pick_proof.py`, `hear_proof.py` |
 | New stage rule `sunk` (a figure stands in the floor) is named, the same film without the fault is clean | run 52134699741 |
-| Eight impossible scenes are drawn as planned (looked at, 28 Dec) | run 52154390393 |
+| Six of eight impossible scenes are drawn as planned (looked at, 28 Dec); the other two: Open, item 3 | run 52154390393 |
 
 The craft text alone (without the three sketches) is not proven better for Claude.
 
 ## Open, in this order
 
 1. **One whole small film from the package alone, start to end** (Claude English). Runs below.
-2. **Free models up to the look picture** (org-free-hindi, org-free-english). Four keys only; the day's Gemini quota comes back about 08:00 UTC, so a paused run goes on best after that.
-3. **The look judge misses a real fault beside a wanted oddity.** Run 52156722136, eight impossible scenes with one real fault each (four sunk in the floor, two hanging above it, two leaning without hold): the fault was named in **2 of 7** pictures (one picture was not read, no judge answered). It often stops the picture, but for another reason. Earlier counts (11 of 12, 8 of 12) took any complaint as caught and were too good; `odd_proof.py` now counts a fault only when it is named, and a picture nobody read as not read.
+2. **Free models up to the look picture** (org-free-hindi, org-free-english). Four keys only; the day's Gemini quota comes back about 08:00 UTC, so a paused run goes on best after that. Seen in run 52138774032: gemma-4-31b (OpenRouter) rests about 2 minutes after a refusal, llama-3.3-70b (OVH) about 29 seconds; glm, deepseek, kimi, minimax and nemotron have no usable key.
+3. **The look judge misses a real fault beside a wanted oddity.** Run 52156722136, eight impossible scenes with one real fault each (four sunk in the floor, two hanging above it, two leaning without hold): the fault was named in **2 of 7** pictures (one picture was not read, no judge answered). It often stops the picture, but for another reason. Earlier counts (11 of 12, 8 of 12) took any complaint as caught and were too good; `odd_proof.py` now counts a fault only when it is named, and a picture nobody read as not read. The words it looks for were written after reading this one run: read the judge's full sentences too before trusting the next number.
    - Next: let a machine rule name what a machine can see (`sunk` and `float` in `sz/ours/tools/stagecheck.mjs` do this already, leaning without hold has no rule yet), and hand its findings to the judge together with the picture. An extra question per person did not help (5 of 8 instead of 4 of 8).
    - The two wanted pictures that were stopped have a fault of the drawing itself: a stair-stepped light edge on the brown ceiling (scene 1), and the long man's head ends well below the ceiling although his text says "nearly at the ceiling" (scene 6). Repair both in `odd_proof.py`, draw with `odd-draw`, look, then read with `odd`.
    - Find out why no judge answered twice in scene 7 (six readings at once; limit or time?).
+   - `pipeline/persons.py`, `pipeline/story_craft.py`, `pipeline/sz_voice.py`, `sz/ours/lib/feeling.js`, the rule `sunk` in `stagecheck.mjs` and the sketches step were offered to the video judge's session (branch of the train film). One writer per file: ask the user whether it took them before changing them here.
 4. **Before/after story test for free models:** `bash sz/ours/skills/proof.sh craft '["craft"]'`.
 5. Free models as judges of real pictures (the session of the video judge works on the same question; ask the user for its result before starting an own test).
 6. Keep pull request 116 mergeable: merge `wip/join-trial` in when it moves, never rebase.
@@ -63,6 +68,8 @@ The craft text alone (without the three sketches) is not proven better for Claud
 8. When all is proven and `main` has everything: `build.py --strict --zip`, buyer test, advisor, last report, "four skills work alone" into the log here.
 
 ## Runs
+
+The checks of the last push are found by its commit: `gh api "repos/DioEnterRight/shorts-bot/actions/runs?head_sha=<full sha>"`.
 
 | Run | Branch | What | If it ends "PAUSED" |
 |---|---|---|---|
@@ -96,6 +103,8 @@ gh api --allow-escape-sequences repos/DioEnterRight/shorts-bot/actions/jobs/<job
 - The network is limited to package servers and GitHub by default. **Job logs and artifacts lie on `*.blob.core.windows.net`.** Reading them needs that address allowed in the environment's network settings (or full network); the user sets that once. Without it only the state of runs and jobs can be read.
 - The machine pauses after idle minutes and loses background watchers and timers. So look at the runs above at the start of every turn. The proofs themselves run on GitHub and do not care.
 - `node_modules` of the kit: `npm ci` in `.claude/skills/animated-shorts-kit/code` (`tools/link_node_modules.mjs` needs a store that only the PC has). Needed only for `-m slow`; GitHub does that anyway.
+- Auto-fix of pull request 116 has to be switched on again for the cloud session (the user's click, or `/autofix-pr`), and it does not see merge conflicts there: merge `wip/join-trial` in by hand when it moves.
+- `ffmpeg` is not listed as installed and `huggingface.co` is not among the allowed addresses: steps that need sound or a voice model run on GitHub, not in the session.
 - The user's own settings, skills and memory do not come along. What binds this job stands here and in `CLAUDE.md`.
 
 ## Only on the PC

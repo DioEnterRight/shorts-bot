@@ -12,4 +12,4 @@ p = Path("sz/ours/skills/proofs.json"); d = json.loads(p.read_text(encoding="utf
 p.write_text(json.dumps(d) + "\n", encoding="utf-8", newline="\n")
 P
 git commit -qam "Proof: $1"; sha=$(git rev-parse HEAD); ok=0; git push -q origin "+HEAD:refs/heads/wip/four-skills-proof-$1" || ok=1; git checkout -q "$HERE"; git branch -D tmp-proof -q; [ $ok = 0 ]
-for _ in 1 2 3 4 5 6 7 8; do sleep 6; id=$(gh api "repos/$R/actions/runs?head_sha=$sha" --jq '.workflow_runs[0].id // empty'); [ -n "$id" ] && break; done; echo "$id"
+for _ in 1 2 3 4 5 6 7 8; do sleep 6; id=$(gh api "repos/$R/actions/runs?head_sha=$sha" --jq '[.workflow_runs[]|select(.name=="Skill proof")][0].id // empty'); [ -n "$id" ] && break; done; echo "$id"
