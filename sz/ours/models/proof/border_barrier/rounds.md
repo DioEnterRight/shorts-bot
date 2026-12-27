@@ -11,3 +11,12 @@ Closed envelope in metres, 4.837 × 1.2 × 0.32. The indexing pin must withdraw 
 ## Keywords
 
 Procedural modeling for the drilled steelwork and turned bearings, PBR materials and weathering on zinc, enamel and rubber, baked vertex ambient occlusion in the clevis and under the washers, red stripe decals around the extrusion.
+
+## r1
+- defects: Full-size views show the handle cropped on the left and the front flange cut off below in the pivot view. Red faces merge in the sun, the shaft end reads as a black hole and the upright white tip disappears against the cloud. The landing shoe is too small to inspect. Move the pivot camera back, separate the paint tones, give the steel a broader reflection and include a catch close-up.
+
+## r2
+- defects: The fork has angular upper corners in the fifth view and the shoe is black against the post. Dark triangular smears radiate from the balance studs. Round the guide edges, soften the grime and bring the sun around to light the end. The earlier sweep caught two points on the returning pin. The linkage now pauses the boom as the bolt engages.
+
+## r3
+- defects: Deep shade hides the far gusset in the lock view. The near fork now has a continuous radius. The front fasteners and landing pad are visible. The raised arm crosses a pale cloud.

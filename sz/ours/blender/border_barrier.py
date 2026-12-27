@@ -63,7 +63,8 @@ for s in (-1, 1):
     with S.part(name="trunnion"):
         washer((X,H,.104*s),.0205,.036,.008,mat="steel",n=96)
         S.cyl(.03,.021,(X,H,.1185*s),"","zinc","Z",6,.002,rot=[("Z",s*12)])
-        S.cyl(.019,.008,(X,H,.133*s),"","steel","Z",96,.001)
+        S.lathe([(0,.128),(.019,.128),(.019,.134),(.018,.136),(.012,.137),(0,.1374)],
+                (X,H,0),"","shaft","Z",96,rot=[("Y",180 if s<0 else 0)])
     with S.part(name="bearing liners"):
         P.ring([(.0208,s*.031),(.0279,s*.031),(.0279,s*.046),(.034,s*.046),
                 (.035,s*.047),(.035,s*.052),(.033,s*.053),(.0208,s*.053)],
@@ -75,7 +76,7 @@ for s in (-1, 1):
         holes = [bore(0,0,.028,64), bore(-.06,-.06,.010), bore(-.06,.06,.010)]
         holes += [bore(x,0,.0046,20) for x in (.21,.302)]
         holes += [bore(x,0,.008,24) for x in (-.53,-.342)]
-        S.plate(side, holes, .010, (X,H,.041*s-.005),boom,"paint",.0016,seg=2)
+        S.plate(side, holes, .010, (X,H,.041*s-.005),boom,"balance",.0016,seg=2)
     with S.part(name="ballast studs"):
         for x in (-.53,-.342):
             washer((X+x,H,.047*s), .0075, .014,.002,boom)
@@ -113,11 +114,11 @@ with S.part(name="operating bow"):
                     (X-.35,H+.196,0),(X-.316,H+.045,0)],.032,12),.012,boom,"paint",32)
     S.lathe([(0,-.069),(.013,-.069),(.014,-.066),(.014,.066),(.013,.069),(0,.069)],
             (X-.445,H+.196,0),boom,"grip","X",96)
-    for x in (-.59,-.317):
-        S.cyl(.019,.012,(X+x,H+.069,0),boom,"weld","Y",32,.002)
+    S.cyl(.019,.012,(X-.322,H+.069,0),boom,"weld","Y",48,.002)
+    S.cyl(.019,.012,(X-.574,H,0),boom,"weld","X",48,.002)
 
 # Extrusion with radiused transverse corners, drilled at the spigot, closed by a press-in shoe.
-with S.part(name="boom extrusion",longest=.14):
+with S.part(name="boom extrusion",longest=.21):
     for s in (-1,1):
         S.plate(P.rounded(1.998,.036,.002),[bore(x-2.166,0,.0046,20) for x in (.21,.302)],
                 .0025,(X+2.166,H,s*.03475-.00125),boom,"stripe",.00035,seg=1)
@@ -143,8 +144,7 @@ with S.part(name="catch post"):
                (end,0,0),mat="weld")
     S.box(.101,.009,.110,(end,.9295,0),"","paint",.002)
     for s in (-1,1):
-        S.plate([(-.05,.932),(.05,.932),(.05,1.006),(.046,1.019),(.036,1.029),
-                 (.022,1.034),(-.022,1.034),(-.036,1.029),(-.046,1.019),(-.05,1.006)],
+        S.plate(P.rounded(.05,.051,.028,.983,12),
                 [],.008,(end,0,.050*s-.004),"","paint",.002)
         S.box(.088,.073,.005,(end,.979,.0435*s),"","rubber",.002)
         for a in (-.030,.030):
