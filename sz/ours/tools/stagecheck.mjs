@@ -461,7 +461,7 @@ for (let h = 0; h < hn.length; h++) {
     const hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t));
     if (hit && P[2] - hit[0] < SURF && P[2] - hit[0] > -.5) inK.push(k);
     if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = Math.hypot(P[1] - rows[k - 1].P[h][1], P[2] - rows[k - 1].P[h][2], P[3] - rows[k - 1].P[h][3]);
-      const nb = [k > 1 && !cutAt[k - 1] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
+      const nb = [k > 1 && !cutAt[k - 1] && rows[k - 2].P[h] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
         k + 1 < rows.length && !cutAt[k + 1] && rows[k + 1].P[h] ? Math.hypot(rows[k + 1].P[h][1] - P[1], rows[k + 1].P[h][2] - P[2], rows[k + 1].P[h][3] - P[3]) : 0];
       if (d0 / dt > SNAP && d0 > .08 && d0 > 3 * Math.max(...nb, .01)) snK.push(k); } });
   const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t)); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
