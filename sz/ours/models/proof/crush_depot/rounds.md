@@ -41,3 +41,12 @@ through the office ceiling, the door turned through its jamb, the chair rail ran
 - changed: the sun is turned, not the model; the name between two brackets; brackets clear of door and window; board jambs in every opening; grey cast iron for stove, pan and door; own boards with small knots and butt joints for lining and
   floors; a framed time table and a rail of coat hooks; the views aimed higher.
 - through place(), from the film's first camera: the front stands as in the film's own picture (`_from_film/frame.jpg`): same boards, light, sign, window, grille, ticket case.
+
+## r2
+- defects: the pan under the stove reads blue-violet and the band on the stove's top white; the stovepipe is a black line without a round side. Big dark knots of the pack's wood repeat on the counter, its shelves and the platform. The grain
+  of the rough boards breaks along one level line about 1.9 m up (the picture's upper and lower edge do not meet), the same on the red board doors. Short sticks (joists, pickets, shelf slats) show butt joints and nails in the air. The
+  two brackets under the ticket ledge poke through its front board as dark squares. Views 0 and 7 are half dirt.
+- changed: grain that closes over the picture's edge; own oak, platform and door boards with few small knots; one-piece sticks without joints; pan, band and pipe in dull iron; shorter ledge brackets; views aimed higher and nearer.
+- kept: from the oblique view 0 the first letter of the railroad's name goes behind an eave bracket, as it would; from the front the name stands free between two brackets. The shelves and racks are empty: only what is fitted to the
+  building is built here.
+- measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r2/spec.json`).
