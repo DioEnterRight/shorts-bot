@@ -11120,12 +11120,33 @@
    "source": "built by sz/ours/blender/mailbox_red.py for Cons & Coins, 2026-12-26; size and dates: USPS Historian, Mail Collection Boxes (2017)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/mailbox_red/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/mailbox_red.glb",
    "triangles": null,
    "budget": "Street thing: up to 150,000 triangles.",
    "facts": "USPS Historian 2017: Style B chosen 1912; No. 2 size 15.5 x 9.5 x 24 in (1923 supply list); coach red ordered 27 Feb 1913, rescinded 10 May 1913 (red is true for spring 1913 only); green 1905-1955 (paint: 'green'). [A] post, height on the post, hinges, travels, inside floor and guard, lock, card words.",
-   "poly": null,
-   "grips": [],
+   "poly": 132288,
+   "grips": [
+    {
+     "name": "lid bar",
+     "part": "letter lid",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 1.5142192565429593,
+      "z": 0.072262454387477
+     }
+    },
+    {
+     "name": "door lock",
+     "part": "collection door",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 1.1380000000000001,
+      "z": 0.127
+     }
+    }
+   ],
    "film": {
     "set": "street",
     "at": [
@@ -11146,7 +11167,41 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3935,
+    1.5234,
+    0.2432
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "letter lid",
+     "part": "letter lid",
+     "kind": "hinge",
+     "motion": "pulled down by its bar",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "USPS Historian: a lid near the top that pulls down; travel A"
+    },
+    {
+     "name": "collection door",
+     "part": "collection door",
+     "kind": "hinge",
+     "motion": "swung open on its left side with the carrier's key",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A (a collection door with an inside lock: USPS Historian)"
+    }
+   ]
   },
   {
    "id": "auction_clock",
@@ -11839,12 +11894,33 @@
    "source": "built by sz/ours/blender/clay_pots.py for Cons & Coins, 2026-12-26; size and shape: Asian Civilisations Museum pot C-1124",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/clay_pots/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/clay_pots.glb",
    "triangles": null,
    "budget": "Household things: up to 150,000 triangles.",
    "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water. Looks strange but is right: round-bottomed pots stand on straw rings and on each other's mouths.",
-   "poly": null,
-   "grips": [],
+   "poly": 82496,
+   "grips": [
+    {
+     "name": "lid knob",
+     "part": "saucer lid",
+     "kind": "knob",
+     "at": {
+      "x": 0.07,
+      "y": 0.22400000000000003,
+      "z": 0.03
+     }
+    },
+    {
+     "name": "top pot lip",
+     "part": "pot C",
+     "kind": "edge",
+     "at": {
+      "x": -0.16,
+      "y": 0.518,
+      "z": 0
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -11865,7 +11941,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.7841,
+    0.5191,
+    0.2915
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "saucer lid",
+     "part": "saucer lid",
+     "kind": "slide",
+     "motion": "pushed across the two lips onto the next pot",
+     "limits": {
+      "m": [
+       0,
+       0.235
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "earth_mound",
@@ -12420,6 +12517,75 @@
    "triangles": null
   },
   {
+   "id": "umbrella",
+   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
+   "module": "sz/ours/lib/en/props/umbrella.js",
+   "episode_path": "props/umbrella.js",
+   "demo": "m=props/umbrella",
+   "tags": {
+    "kind": "umbrella",
+    "power": "human",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
+   "target_m": [
+    0.22,
+    0.93,
+    0.22
+   ],
+   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/umbrella/",
+   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
+   "needs": [
+    "sz/ours/lib/en/props/umbrella_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "handle",
+     "kind": "bar",
+     "at": [
+      0,
+      0.162,
+      0
+     ]
+    }
+   ],
+   "film": {
+    "set": "shop_floor",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
    "id": "mail_van",
    "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
    "module": "sz/ours/lib/en/props/mail_van.js",
@@ -12509,52 +12675,215 @@
    "triangles": null
   },
   {
-   "id": "umbrella",
-   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
-   "module": "sz/ours/lib/en/props/umbrella.js",
-   "episode_path": "props/umbrella.js",
-   "demo": "m=props/umbrella",
+   "id": "tin_sauce",
+   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
+   "module": "sz/ours/lib/en/props/tin_sauce.js",
+   "episode_path": "props/tin_sauce.js",
+   "demo": "m=props/tin_sauce",
    "tags": {
-    "kind": "umbrella",
-    "power": "human",
+    "kind": "tin",
+    "power": "none",
     "era": [
-     1900,
-     2030
+     1920,
+     1965
     ],
-    "region": "UK",
+    "region": "US",
     "scale": 1.0
    },
-   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
-   "target_m": [
-    0.22,
-    0.93,
-    0.22
+   "type": "printed food tin, 8 oz tomato sauce",
+   "copy_for": null,
+   "replaces": [
+    "tin_sauce"
    ],
-   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+   "target_m": [
+    0.068,
+    0.076,
+    0.068
+   ],
+   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/umbrella/",
-   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
+   "proof": "sz/ours/models/proof/tin_sauce/",
+   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
    "needs": [
-    "sz/ours/lib/en/props/umbrella_mesh.js",
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "tin",
+     "part": "sauce tin",
+     "kind": "knob",
+     "at": [
+      -0.034,
+      0.042,
+      0
+     ]
+    }
+   ],
+   "budget": 150000,
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "sentry_box",
+   "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
+   "module": "sz/ours/lib/en/props/sentry_box.js",
+   "episode_path": "props/sentry_box.js",
+   "demo": "m=props/sentry_box",
+   "tags": {
+    "kind": "sentry box",
+    "power": "none",
+    "era": [
+     1948,
+     1989
+    ],
+    "region": "Czechoslovakia",
+    "scale": 1
+   },
+   "type": "Enclosed timber sentry hut, square plan with pitched felt roof, winter fit [A]",
+   "target_m": [
+    1.314,
+    2.48,
+    1.302
+   ],
+   "source": "built by sz/ours/blender/sentry_box.py for Cons & Coins, 26 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/sentry_box/",
+   "facts": "[Czech border guard recollections](https://www.vojensko.cz/upload/povidky_roth_pikety_a_veze.pdf) describe a 1.20 m square double-walled watch cabin with felt roof and a separate heated outpost. [Fort Bridger marker](https://www.hmdb.org/m.asp?m=90635) records an enclosed four-foot-square timber sentry hut with door and windows. [4 × 4 gate sentry box dimensional reference](https://coolaliving.ie/product/4x4-timber-apex-shed/) gives 1.190 m base, 1.314 × 1.302 m overall, 2.147 m ridge and .750 × 1.630 m door. [Compact heater size reference](https://cubicminiwoodstoves.com/pages/faqs) gives 11 × 12 × 10.5 in and 3 in flue. [A] A composite ground post, not a documented surviving hut. Period, colour layout, ground installation, casement, iron stove design, 333 mm flue projection above ridge, fittings, furnishings and hinge travels (entry 100°, casement 82°, firebox 85°, latch 45°) are interpretations.",
+   "needs": [
+    "sz/ours/lib/en/props/sentry_box_mesh.js",
     "sz/ours/lib/thing.js",
     "sz/ours/lib/meshpack.js",
     "sz/ours/lib/aged.js",
     "sz/ours/lib/stage.js (demo only)"
    ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": -52,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "felt roof",
+     "front boards",
+     "back boards",
+     "left lining",
+     "right lining",
+     "threshold"
+    ],
+    "works": [
+     "entry door",
+     "side casement",
+     "firebox door",
+     "grate",
+     "firebrick",
+     "stove pipe",
+     "lamp"
+    ]
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "fruit_basket",
+   "what": "The grocery's willow basket full of apples, oranges, pears and lemons lying as they came to rest, with shiny skins.",
+   "module": "sz/ours/lib/en/props/fruit_basket.js",
+   "episode_path": "props/fruit_basket.js",
+   "demo": "m=props/fruit_basket",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "willow basket with a bound handle, full of fruit",
+   "copy_for": null,
+   "replaces": [
+    "basket__fruit"
+   ],
+   "target_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "source": "the grocery's basket and fruit (shop_goods) combined for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/fruit_basket/",
+   "facts": "[A] the basket is the corner grocery's own, 41 cm across and 38 cm to the top of its handle (spares table); apples 7.7 cm, oranges 7.6 cm, pears 9 cm long, lemons 10 cm long [A]. Looks strange but is right: fruit in a filled basket lies tilted and on its side, not stalk up.",
+   "needs": [
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
    "grips": [
     {
      "name": "handle",
-     "part": "handle",
+     "part": "basket",
      "kind": "bar",
      "at": [
       0,
-      0.162,
+      0.378,
       0
      ]
     }
    ],
+   "budget": 150000,
    "film": {
-    "set": "shop_floor",
+    "set": "small_counter",
     "at": [
      0,
      0,
