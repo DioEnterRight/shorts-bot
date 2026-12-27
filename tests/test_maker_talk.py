@@ -1,6 +1,7 @@
 """The judge talks with the maker: right-but-strange passes when the scene shows it and a fresh viewer agrees; a false excuse never does (owner, 27 December 2026)."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -139,3 +140,23 @@ def test_the_flight_of_one_thing_does_not_excuse_another_that_hangs(ep, hand, ok
     p.write_text(json.dumps(d), encoding="utf-8")
     why = maker_talk.prove(says(thing="barrel stave")["F1"], fault(), maker_talk.scene(ep))
     assert (why == "") is ok and (ok or "loose board hangs still" in why)
+
+
+PAIRS = Path(__file__).resolve().parents[1] / "sz" / "ours" / "tests" / "judge_pairs"
+
+
+@pytest.mark.parametrize(("film", "claim", "thing", "cause", "t", "span", "kind", "right"), [
+    ("hard", "hangs", "load", "rope", 0, (.2, 2.8), "floating", True), ("hard", "hangs", "blue case", "rope", 0, (.2, 2.8), "floating", False),
+    ("hard", "stands", "teapot", "glass shelf", 0, (3.2, 5.8), "floating", True), ("hard", "stands", "jar", "glass shelf", 0, (3.2, 5.8), "floating", True), ("hard", "stands", "mug", "glass shelf", 0, (3.2, 5.8), "floating", False),
+    ("hard", "rewind", "vase shard", "vase", 8, (7.2, 7.9), "floating", True), ("hard", "rewind", "red ball", "vase", 8, (6.5, 7.9), "floating", False),
+    ("hard", "bursts", "carton bead", "carton", 10, (10.2, 10.4), "floating", True), ("hard", "bursts", "loose bead", "carton", 10, (11, 11.9), "floating", False), ("hard", "bursts", "carton bead", "carton", 10, (10.9, 11.6), "floating", False),
+    ("talk", "thrown", "barrel stave", "barrel", 1.2, (1.3, 1.9), "floating", True), ("talk", "bursts", "barrel stave", "barrel", 1.2, (1.17, 1.3), "flicker", True),
+    ("talk", "thrown", "crate", "barrel", 1.2, (3, 5.9), "floating", False), ("talk", "bursts", "cup", "barrel", 1.2, (4.47, 4.6), "flicker", False)])
+def test_the_fourteen_known_answers_of_the_real_pair_films(tmp_path, film, claim, thing, cause, t, span, kind, right):
+    ep = tmp_path / "ws" / "episodes" / film
+    (ep / "audio").mkdir(parents=True)
+    (tmp_path / "ws" / "qc" / film).mkdir(parents=True)
+    (ep / "audio" / "events.json").write_text((PAIRS / film / "audio" / "events.json").read_text(encoding="utf-8"), encoding="utf-8")
+    (tmp_path / "ws" / "qc" / film / "tracks.json").write_text((PAIRS / film / "tracks.json").read_text(encoding="utf-8"), encoding="utf-8")
+    why = maker_talk.prove({"claim": claim, "thing": thing, "cause": cause, "t": t}, {"kind": kind, "from": span[0], "to": span[1]}, maker_talk.scene(ep))
+    assert (why == "") is right, why

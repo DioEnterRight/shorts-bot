@@ -166,17 +166,19 @@ def prove(claim: dict, fault: dict, s: dict) -> str:
             return f"{x['name']} does not start at {claim.get('cause')} ({near:.1f} m away)"
         if kind == "bursts" and (p[0][0] < t - .2 or p[0][0] > t + .4):
             return f"{x['name']} is there from {p[0][0]:.2f} s, not from the burst at {t:.2f} s"
-        air = [q for q in p if q[0] >= t - .05 and q[4] > .08]
-        run = []
-        for q in air:      # the first flight, up to the first landing
-            if run and q[0] - run[-1][0] > .25:
+        after = [q for q in p if q[0] >= t - .05]
+        run, fell = after[:1], False
+        for a, b in zip(after, after[1:], strict=False):      # the first flight: until it lies still, or until it has fallen and does not fall any more. What it flies over does not matter
+            if _apart(a, b) < .01 and (fell or len(run) > 1) or fell and b[2] - a[2] > -.005:
                 break
-            run.append(q)
-        if kind == "thrown" and not run:
+            fell = fell or b[2] - a[2] < -.01
+            run.append(b)
+        if kind == "thrown" and not any(q[4] > .08 for q in run):
             return f"{x['name']} is never in the air"
-        if run and not (_falls(run) or len(run) < 4 and kind == "bursts" and fault["kind"] != "floating"):
+        if not (_falls(run) or len(run) < 4 and kind == "bursts" and fault["kind"] != "floating"):
             return f"{x['name']} does not fly and fall as a thrown thing does"
-        if air and air[-1][0] >= s["t"][-1] - .05 and len(air) > 3 and _apart(air[-1], air[-3]) < .01:
+        end = after[-3:]
+        if len(end) == 3 and _apart(end[0], end[2]) < .01 and end[2][4] > .08:
             return f"{x['name']} stays hanging in the air"
     if other := _hanging(s, things + cause, fault["from"], fault["to"]):
         return f"{other} hangs still in the air there, and this does not explain it"
