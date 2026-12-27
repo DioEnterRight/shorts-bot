@@ -37,6 +37,7 @@ jobs:
   gate:   # cheap: is a video needed for the next upload slots? (most hourly runs stop here in seconds)
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions: {contents: read, actions: write}   # it only reads the plan and may start the ticker
     outputs:
       make: ${{ (github.event_name == 'workflow_dispatch' && !inputs.chain) || steps.gate.outputs.make == 'true' }}
       stats: ${{ (github.event_name == 'workflow_dispatch' && !inputs.chain) || steps.gate.outputs.stats == 'true' }}
