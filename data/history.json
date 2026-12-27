@@ -10902,6 +10902,32 @@
       "yt_video_id": "a82A87jIY_Y",
       "yt_state": "posted",
       "published_at": "2026-12-27T09:49+05:30"
+    },
+    {
+      "id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "title": "Why One Rumour Could Empty a Bank",
+      "topic": "Why bank runs happened and how the FDIC stopped them",
+      "canonical_en": "Why was the FDIC created in 1933, and why did a rumour alone empty banks?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "why",
+      "hook_line": "A perfectly healthy bank can die from a single whisper.",
+      "duration": 57.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "edge",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "countdown_three",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261227-074952-en-why-bank-runs-happened-and-h",
+      "status": "queued",
+      "created": "2026-12-27T09:51+05:30"
     }
   ],
   "version": 2,

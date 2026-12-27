@@ -5601,6 +5601,24 @@
       "video_id": "20261227-045727-en-the-bank-that-stopped-paying",
       "status": "produced",
       "created": "2026-12-27T07:47+05:30"
+    },
+    {
+      "canonical_en": "Why was the FDIC created in 1933, and why did a rumour alone empty banks?",
+      "question": "How can a healthy bank collapse just because people line up?",
+      "hook": "A healthy bank can die because of a whisper.",
+      "angle": "Imagine you stand in a bank line in 1933 and walk through the logic: only some of the money is in the vault, you know it, and so you run. Deposit insurance then removes the reason to run.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "countdown_three",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "status": "produced",
+      "created": "2026-12-27T09:51+05:30"
     }
   ],
   "backlog": [
