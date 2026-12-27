@@ -29,3 +29,8 @@ The other two sizes, the layout, how deep a pot sits in the mouth below it (roun
 
 ## r3
 - defects: none that stops it. The picture closes on itself now; one pot's shaded flank still shows a slight flat. Open, walk and spec ok; 77,600 triangles.
+
+Final seen at full size: the lid's knob looks cut with a knife (five straight pieces, noise on its top).
+
+## r4
+- defects: (changed for it) the lid's knob is turned on a true curve.

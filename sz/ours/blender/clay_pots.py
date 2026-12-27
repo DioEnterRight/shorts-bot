@@ -43,8 +43,8 @@ def turned(prof, at, k, name, mat, seed, seg=64, node=""):
         for i in range(seg):
             a = 2 * math.pi * i / seg
             q = Vector((math.cos(a) * 1.7, y * 9, math.sin(a) * 1.7 + seed * 3.1))
-            w = 1 + (.012 * noise.noise(q) + .003 * noise.noise(q * 3.7)) * (1 if y < .15 else .35)
-            ring.append(bm.verts.new((at[0] + r * k * w * math.cos(a), at[1] + y * k + .0012 * noise.noise(q * 2 + Vector((5, 1, 2))) * (y > .02), at[2] + r * k * w * math.sin(a))))
+            w = 1 + (.012 * noise.noise(q) + .003 * noise.noise(q * 3.7)) * (.35 if y > .15 or (seed == 7 and y > .012) else 1)
+            ring.append(bm.verts.new((at[0] + r * k * w * math.cos(a), at[1] + y * k + .0012 * noise.noise(q * 2 + Vector((5, 1, 2))) * (y > .05), at[2] + r * k * w * math.sin(a))))
         rings.append(ring)
     for j, (a, b) in enumerate(zip(rings, rings[1:])):
         for i in range(seg):
@@ -103,6 +103,9 @@ for x, tag, seed in ((DX, "D", 4), (EX, "E", 5)):
     pot((x, .012, Z), 1.0, tag, seed)
     turned([(0, .112), (.050, .112), (.0905, .112), (.0905, .108), (.070, .075), (0, .060)][::-1], (x, .012, Z), 1.0, f"water {tag}", "water", seed)
 TOP = .012 + .1806 + .0014
+# the knob on a true curve with close steps: five straight pieces looked cut with a knife
+KNOB = [(.0135 + .0035 * (1 - math.sin(a)), .0195 - .0075 * math.cos(a)) for a in (math.pi / 2 * i / 6 for i in range(1, 7))] + [(.0135 + .0042 * math.sin(math.pi / 2 * i / 6) ** 1.6, .0195 + .0085 * i / 6) for i in range(1, 7)]
+KNOB += [(.0177 * math.cos(a) ** .9 if a < 1.57 else 0, .0280 + .0085 * math.sin(a)) for a in (math.pi / 2 * i / 12 for i in range(1, 13))]
 LD = S.node("saucer lid", (DX, TOP, Z))
-turned([(0, 0), (.060, 0), (.079, .001), (.084, .006), (.083, .011), (.076, .012), (.060, .0085), (.030, .010), (.016, .012), (.013, .022), (.017, .030), (.015, .035), (0, .037)], (DX, TOP, Z), 1.0, "saucer lid", "claylid", 7, 48, LD)
+turned([(0, 0), (.060, 0), (.079, .001), (.084, .006), (.083, .011), (.076, .012), (.060, .0085), (.030, .010), (.0185, .0112), *KNOB], (DX, TOP, Z), 1.0, "saucer lid", "claylid", 7, 96, LD)
 S.write(OUT / "clay_pots_mesh.js", longest=.08, reach=.07)

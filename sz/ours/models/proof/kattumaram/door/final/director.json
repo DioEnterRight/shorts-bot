@@ -1,0 +1,73 @@
+{
+ "id": "kattumaram",
+ "stage": "final",
+ "module_sha": "130600f8ab64b736",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "130600f8ab64b736+5363e5cede8af401+final",
+  "sight": "5444",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. A kattumaram has no door or hinged part, and no hand is expected. The film is a turntable and fly-around of the raft at rest (0 to 17.6 s). Nothing slides, shrinks or vanishes while the camera moves.",
+   "2": "There is no enclosed inside. What you see is the three-log raft: a long centre log, two shorter side logs that taper to a pointed bow, rope lashings across the logs, a flat paddle blade with its shaft lying along the deck, and a thin bamboo-like pole. At 05.62 there is a real dark gap between the logs, and the logs, pole and lashings sit at different depths. It reads as a solid raft, not an empty shell.",
+   "3": "No holes or missing faces. The gap between the logs (04.12 to 05.62, 13.12) is the real open space between lashed logs. The grass shows through it and its edges are clean, so it is a correct open part. The end grain is capped, and the lashings wrap over the logs without cutting through them.",
+   "4": "Yes. The lashings, paddle, pole and log ends are lit and in focus in every angle I checked: 00.38, 05.62 and 17.62, plus the strip. Nothing hides them.",
+   "5": "No moving parts. The packet's 'motions' is empty and no motion_pairs sheets were given, so there is nothing to check.",
+   "6": "No holes, see-through walls, floating parts or flat pictures standing in for parts. The paddle blade and pole rest on the logs. The centre log projects past the side logs at the stern, which fits the facts (centre 5.3 m, sides 4.35 m). The stern is broad and the bow narrow, as the facts say. The log tops curve up toward the bow, which is a plausible stem rise.",
+   "7": "side_by_side.jpg was not among the images I was given, so I could not compare it. Looked at alone, the raft is well made: grained wood, bevelled log ends with end-grain rings, and woven rope lashings with cast shadows. It matches the look pack's smooth, saturated, stylized world."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The raft is a correct kattumaram, not a castaway raft. It has three lashed logs, a longer centre log, a broad stern and narrow bow, a paddle and a lashed stem piece. The stem piece length and rise, the rope and the sea patch are marked [A] in the facts.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "00.38 to 02.62",
+    "what": "A long hard shadow falls on the grass, and the red timecode overlay is visible in the strip. Both are proof-render artifacts, not model faults.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The scene is a green grass field with a rail line behind it. That is fine for a proof of a sea-going raft, but the final film should set it on a beach or sea patch.",
+    "fix": "Optional: use the sea patch in the real film."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

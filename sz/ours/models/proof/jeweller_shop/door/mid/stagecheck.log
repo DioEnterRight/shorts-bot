@@ -1,0 +1,25 @@
+e full-model test works 'stool seat 3' by itself
+  free: /^stool seat 3 \(in jeweller shop\)$/ 10.4–11.3 · the full-model test works 'stool seat 3' by itself
+  free: /^jeweller shop$/ 3.45–4.3500000000000005 · the full-model test works 'balance beam' by itself
+  free: /^balance beam \(in jeweller shop\)$/ 3.45–4.3500000000000005 · the full-model test works 'balance beam' by itself
+  free: /^jeweller shop$/ 6.65–7.550000000000001 · the full-model test works 'ceiling fan' by itself
+  free: /^ceiling fan \(in jeweller shop\)$/ 6.65–7.550000000000001 · the full-model test works 'ceiling fan' by itself
+FAIL floating       9.6 s  drawer 5 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (9.60–10.60 s)
+FAIL floating       9.6 s  drawer 6 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (9.60–11.00 s)
+FAIL floating      16.9 s  drawer 4 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (16.90–17.70 s)
+FAIL floating      16.9 s  drawer 5 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (16.90–18.70 s)
+FAIL floating      17.9 s  drawer 6 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (17.90–19.10 s)
+FAIL floating      18.9 s  drawer 4 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (18.90–19.30 s)
+FAIL floating      19.7 s  drawer 5 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (19.70–20.40 s)
+FAIL floating      20.3 s  drawer 3 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (20.30–20.40 s)
+FAIL floating      20.3 s  drawer 4 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (20.30–20.80 s)
+FAIL floating      20.6 s  drawer 3 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (20.60–20.70 s)
+FAIL floating      20.9 s  drawer 3 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (20.90–21.00 s)
+FAIL floating      21.1 s  drawer 4 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (21.10–21.70 s)
+FAIL floating      21.2 s  drawer 3 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (21.20–21.20 s)
+FAIL floating      22.2 s  drawer 1 (in jeweller shop): rests 0.41 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (22.20–22.30 s)
+FAIL floating      22.2 s  drawer 2 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (22.20–22.70 s)
+FAIL floating      22.2 s  drawer 3 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (22.20–23.20 s)
+FAIL floating        23 s  drawer 2 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (23.00–23.30 s)
+FAIL floating      23.3 s  drawer 1 (in jeweller shop): rests 0.51 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (23.30–23.30 s)
+STAGECHECK: FAIL (floating 18)

@@ -46,3 +46,5 @@ Final, judge: the centre card turned with the finger wheel and stood on its head
 
 ## r9
 - defects: (changed for it) the card and its frame stand still, gongs on a true curve, the line cord lies flat under the cover's edge.
+
+Pictures of r9 seen: card stands still and upright, gongs round. Height .148: the handset lies in its cradle since r8; the museum's set is 15 cm high (Science Museum Group co8417642, 15 x 16 x 23 cm), so the target's height is .150, not the .162 measured when the handset lay too high.

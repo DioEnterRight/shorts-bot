@@ -35,3 +35,6 @@ bier, lantern. No name is carved; a year stone only.
 ## r3
 - defects: none that stops it. The rock faces are rounder (cushions) than split sandstone; the side walls carry one more tone of stone than the old photograph. The fifth picture is the x-ray (roof, ceiling and one wall to glass, coffins
   solid). Open, walk and spec ok; 140,504 triangles.
+
+## Film, rough
+- defects: the judge never saw the door open (the walk's camera stood so close that the shut leaf filled the picture). The walk now keeps the door and its swinging leaf whole in the picture from 3.4 to 4.8 s (projection computed).

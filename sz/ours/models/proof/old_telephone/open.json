@@ -1,6 +1,6 @@
 {
  "id": "old_telephone",
- "module_sha": "06486191829e018a",
+ "module_sha": "625e2faa42a7c097",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -109,7 +109,7 @@
    "opening": "telephone dial",
    "rule": "no clip",
    "ok": true,
-   "detail": "424 points move clear of every fixed part"
+   "detail": "161 points move clear of every fixed part"
   },
   {
    "opening": "telephone cover",
@@ -139,7 +139,7 @@
    "opening": "telephone cover",
    "rule": "no clip",
    "ok": true,
-   "detail": "1467 points move clear of every fixed part"
+   "detail": "1268 points move clear of every fixed part"
   },
   {
    "opening": "-",

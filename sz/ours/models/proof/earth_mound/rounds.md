@@ -34,3 +34,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 ## r3
 - defects: none that stops it. The foot is the heap's own line now, clods stand on the flanks; the cut turves' sides are smoother than torn sod would be; the pale root flecks in the soil's picture are even. Open, walk and spec ok;
   50,692 triangles.
+
+## r4
+- defects: the foot runs into the ground now and the pale dots are gone; the turves' tops striped like marble (their picture was laid by the side's rule); roots hardly seen; height 7 % over (roots far under the ground).

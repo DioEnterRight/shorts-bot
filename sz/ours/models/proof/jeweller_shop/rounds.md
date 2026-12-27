@@ -22,3 +22,8 @@ Pictures of r3 (seen): beads gold, letters clear of the rate board but over the 
 
 ## r4
 - defects: (changed for it) jewel boxes with lids, rims and clasps, bundles of notes with a paper band, account books with boards, pages and spine.
+
+Pictures of r4 seen: safe's boxes, notes and books read as what they are. Rough film: the stage check took open drawers for loose things in the air.
+
+## r5
+- defects: (changed for it) drawers marked as hanging in their runners; no shape changed.

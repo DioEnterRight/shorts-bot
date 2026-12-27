@@ -3,3 +3,9 @@
 Wish of the Hindi drone film (27 December 2026, STATE_NOW.md "S1 NEEDS"): a home-made quadcopter .70 m across, orange and white, seen very near; broken and mended; ladle arm with its bowl as the foot, table fan's blades, umbrella rib and black cloth, bicycle bell, blue tape, a paper tag.
 Keywords: procedural modeling, PBR materials, weathering, ambient occlusion, clearcoat (tape, blades, battery), sheen (umbrella cloth), emissive lighting (lamp).
 Works: hood on two hinges over board, chips, speed controllers and wires; battery out of its strap; four rotors; the bell's striker; lamp.
+
+## r1
+- defects: seen at full size: ladle, bell and arms are black (bare metal with nothing bright to mirror); umbrella cloth a black hole; the board inside is not seen; blue tape too loud. Size over the turning blades .692, the wish says .70: the target is .70, not the .65 of resting blades. Good: hood, stripe, fan, lamp, battery, the broken state.
+
+## r2
+- defects: (changed for it) brighter metal, lighter cloth, calmer tape, a view into the open hood.

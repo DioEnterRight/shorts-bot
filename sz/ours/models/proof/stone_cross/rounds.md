@@ -41,3 +41,5 @@ The back face (plain), the earth collar, that all 39 in stand above the ground. 
 
 ## r6
 - defects: the model's judge took the sunk recess for a plate peeling off (steep walls, one black, the other unseen). Its walls slope now and it is 10 mm deep.
+
+Pictures of r6 seen at full size: the four-leaf hollow is sunk into the stone, no loose plate; letters cut in.
