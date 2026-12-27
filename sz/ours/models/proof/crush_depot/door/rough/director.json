@@ -1,0 +1,87 @@
+{
+ "id": "crush_depot",
+ "stage": "rough",
+ "module_sha": "ebfed64eae5cb1dc",
+ "film_sha": "d098f8bfa706f100",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ebfed64eae5cb1dc+d098f8bfa706f100+rough",
+  "sight": "2518",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. In motion_pairs the ticket shutter slides up and the freight door slides sideways on its barn-door hangers. The waiting-room and office doors swing about their hinge edge, and the baggage-room door swings. The stove door swings open on its hinge. The window sashes slide vertically. Nothing shrinks or vanishes. I opened 7 of the 25 rough stills (0.59, 2.96, 7.69, 11.24, 17.16, 21.89, 24.26 s) plus the pairs sheet; the other stills I did not open.",
+   "2": "Yes. Through the waiting-room door (2.96 s): a plank ceiling, a stove with a flue pipe on a mat, a sashed window, wainscot and a plank floor. Through the office door (11.24 s): a shelf bench with books, a small table, a wall lamp and a wainscot wall. Through the freight door: a lamp, rack shelves and a picketed baggage corner. The baggage room shows its slatted wall, a hook board and a plank floor. The stove opens onto glowing embers.",
+   "3": "No holes or tears. The see-through areas are real open parts of the design: the ticket grille, the picket-slat baggage corner and the open sashes. All have clean edges and show the sky or the room behind them. I saw no clipping of doors into frames.",
+   "4": "Yes. The openings read clearly and the interiors are lit warmly and in focus. The stove interior in the pairs sheet is small but readable.",
+   "5": "All the motions fit the real type: sliding ticket panel and freight door, swinging room doors, double-hung sashes, a hinged stove door, and a telegraph key that moves only a few degrees. No hinged part slides and no sliding part swings.",
+   "6": "Nothing flat standing in for a part, nothing floating, and no part passing through another. The ticket booth interior is simple: the wall behind the shutter is plain. That is a note, not a fault.",
+   "7": "Ours is a plainer, flatter build than the pack's guard post and vault door. The plaster walls and the stove are smooth, with little bevel or surface wear. Its strengths are the interiors, the plank and wainscot materials, and the hanger hardware. The weakest points are the stove's cold, purple cast and the empty booth interior."
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t07.69.jpg",
+    "where": "stove body and top plate, 7.69 s",
+    "what": "The stove is lit with a cold mauve and blue cast that does not match the warm ochre room.",
+    "viewer": "The stove looks like a different, plastic material than the warm wooden room.",
+    "fix": "Warm the stove's ambient or albedo tint toward dark iron brown or black."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t00.59.jpg",
+    "where": "ticket booth interior behind the grille, 0.59 s",
+    "what": "The booth has a flat wall and a plain pale strip with little visible inside. The panel appears as a dark flat plate.",
+    "viewer": "The booth reads as a shallow box.",
+    "fix": "Add a ticket rack or date stamp and a shelf item behind the wicket."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "side_by_side.jpg",
+    "where": "OURS panels",
+    "what": "The facts mark ochre and brown paint, the brass grille, the lamps and the numbers as [A], so they are unsourced.",
+    "viewer": "Nothing a viewer would notice.",
+    "fix": "No change needed."
+   }
+  ],
+  "right": [
+   "Barn-door freight door with hangers and a rail, sliding to show the freight room",
+   "Picketed baggage corner and hook board",
+   "Ticket window with grille, upward shutter and shelf on brackets, with the TICKETS sign",
+   "Wainscot under plaster, plank ceiling and floor, sashes that slide and an iron stove on a pan",
+   "Wide bracketed eaves, shingles and the platform match the Berg and NPS facts"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.59.jpg",
+  "t01.77.jpg",
+  "t02.96.jpg",
+  "t04.14.jpg",
+  "t05.33.jpg",
+  "t06.51.jpg",
+  "t07.69.jpg",
+  "t08.88.jpg",
+  "t10.06.jpg",
+  "t11.24.jpg",
+  "t12.42.jpg",
+  "t13.61.jpg",
+  "t14.79.jpg",
+  "t15.97.jpg",
+  "t17.16.jpg",
+  "t18.34.jpg",
+  "t19.52.jpg",
+  "t20.71.jpg",
+  "t21.89.jpg",
+  "t23.07.jpg",
+  "t24.26.jpg",
+  "t25.44.jpg",
+  "t26.62.jpg",
+  "t27.81.jpg",
+  "side_by_side.jpg"
+ ]
+}
