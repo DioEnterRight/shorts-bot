@@ -1,0 +1,1975 @@
+diff --git a/sz/ours/lib/en/INDEX.json b/sz/ours/lib/en/INDEX.json
+index c8c709da..85d0f472 100644
+--- a/sz/ours/lib/en/INDEX.json
++++ b/sz/ours/lib/en/INDEX.json
+@@ -1753,17 +1753,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "kit-kaykit:pirate/cannon",
+-   "name": "pirate/cannon",
+-   "kind": "props",
+-   "source": "kit-kaykit",
+-   "path": ".claude/skills/animated-shorts-kit/code/public/models/pirate/cannon.glb",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "made:made/auction_clock",
+    "name": "made/auction_clock",
+@@ -1786,39 +1775,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "made:made/domino_broker",
+-   "name": "made/domino_broker",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/domino_broker.json",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+-  {
+-   "id": "made:made/domino_lender",
+-   "name": "made/domino_lender",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/domino_lender.json",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+-  {
+-   "id": "made:made/domino_tank",
+-   "name": "made/domino_tank",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/domino_tank.json",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "made:made/h4_watch_cushion",
+    "name": "made/h4_watch_cushion",
+@@ -1830,28 +1786,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "made:made/hook_wall",
+-   "name": "made/hook_wall",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/hook_wall.json",
+-   "uses": 2,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+-  },
+-  {
+-   "id": "made:made/house_on_silver",
+-   "name": "made/house_on_silver",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/house_on_silver.json",
+-   "uses": 2,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "made:made/raft_logs",
+    "name": "made/raft_logs",
+@@ -1907,17 +1841,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "made:made/toaster",
+-   "name": "made/toaster",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/toaster.json",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "made:made/umbrella",
+    "name": "made/umbrella",
+@@ -1951,17 +1874,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "made:made/wallet_card",
+-   "name": "made/wallet_card",
+-   "kind": "props",
+-   "source": "made",
+-   "path": "data/made_models/wallet_card.json",
+-   "uses": 1,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "made:made/watch_home",
+    "name": "made/watch_home",
+@@ -1995,28 +1907,6 @@
+    "action": "rebuild",
+    "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
+   },
+-  {
+-   "id": "kit-spot:grocery_front",
+-   "name": "grocery_front",
+-   "kind": "places",
+-   "source": "kit-spot",
+-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+-   "uses": 5,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 5x; to MODEL_STANDARD, never used as-is"
+-  },
+-  {
+-   "id": "kit-spot:grocery_inside",
+-   "name": "grocery_inside",
+-   "kind": "places",
+-   "source": "kit-spot",
+-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
+-   "uses": 6,
+-   "status": "to rebuild",
+-   "action": "rebuild",
+-   "reason": "scripts name it 6x; to MODEL_STANDARD, never used as-is"
+-  },
+   {
+    "id": "kit-spot:workshop",
+    "name": "workshop",
+@@ -2680,7 +2570,7 @@
+     "grocery_inside",
+     "grocery_front"
+    ],
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:cash_register",
+@@ -2698,7 +2588,7 @@
+     "region": "US",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:coffee_mill",
+@@ -2713,10 +2603,10 @@
+      1890,
+      1950
+     ],
+-    "region": "US, UK",
++    "region": "US",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:counter_scale",
+@@ -2731,10 +2621,10 @@
+      1925,
+      1960
+     ],
+-    "region": "US, UK",
++    "region": "US",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:grocery_candy_jar_red",
+@@ -4578,6 +4468,536 @@
+     "part_of": "corner_grocery"
+    },
+    "status": "to rebuild"
++  },
++  {
++   "id": "ours:barbed_wire_fence",
++   "name": "barbed_wire_fence",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/barbed_wire_fence.js",
++   "tags": {
++    "kind": "barbed wire fence",
++    "power": "none",
++    "era": [
++     1942,
++     1945
++    ],
++    "region": "Germany",
++    "scale": 1
++   },
++   "status": "ready"
++  },
++  {
++   "id": "ours:czech_hedgehog",
++   "name": "czech_hedgehog",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/czech_hedgehog.js",
++   "tags": {
++    "kind": "anti-tank obstacle",
++    "power": "none",
++    "era": [
++     1935,
++     1945
++    ],
++    "region": "Czechoslovakia",
++    "scale": 1
++   },
++   "status": "ready"
++  },
++  {
++   "id": "ours:park_bench",
++   "name": "park_bench",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/park_bench.js",
++   "tags": {
++    "kind": "park bench",
++    "power": "none",
++    "era": [
++     1860,
++     2030
++    ],
++    "region": "France",
++    "scale": 1
++   },
++   "status": "ready"
++  },
++  {
++   "id": "ours:domino",
++   "name": "domino",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/domino.js",
++   "tags": {
++    "kind": "domino tile",
++    "power": "human",
++    "era": [
++     1850,
++     1960
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/domino_tank",
++    "made/domino_broker",
++    "made/domino_lender"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:toaster",
++   "name": "toaster",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/toaster.js",
++   "tags": {
++    "kind": "toaster",
++    "power": "electric",
++    "era": [
++     1948,
++     1970
++    ],
++    "region": "US",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/toaster"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:wall_hooks",
++   "name": "wall_hooks",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/wall_hooks.js",
++   "tags": {
++    "kind": "coat hooks",
++    "power": "none",
++    "era": [
++     1880,
++     2020
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/hook_wall"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:stone_disc",
++   "name": "stone_disc",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/stone_disc.js",
++   "tags": {
++    "kind": "stone money",
++    "power": "human",
++    "era": [
++     1000,
++     2030
++    ],
++    "region": "Micronesia",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/stone_disc"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:wallet_card",
++   "name": "wallet_card",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/wallet_card.js",
++   "tags": {
++    "kind": "wallet",
++    "power": "human",
++    "era": [
++     1975,
++     2030
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/wallet_card"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:thumb_ruler",
++   "name": "thumb_ruler",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/thumb_ruler.js",
++   "tags": {
++    "kind": "ruler",
++    "power": "human",
++    "era": [
++     1850,
++     1960
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/thumb_ruler"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:house_on_silver",
++   "name": "house_on_silver",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/house_on_silver.js",
++   "tags": {
++    "kind": "model house on a tray",
++    "power": "human",
++    "era": [
++     1880,
++     2020
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/house_on_silver"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:old_telephone",
++   "name": "old_telephone",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/old_telephone.js",
++   "tags": {
++    "kind": "telephone",
++    "power": "line current",
++    "era": [
++     1938,
++     1995
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:schoolhouse_clock",
++   "name": "schoolhouse_clock",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/schoolhouse_clock.js",
++   "tags": {
++    "kind": "wall clock",
++    "power": "spring",
++    "era": [
++     1885,
++     1950
++    ],
++    "region": "US",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/wall_clock",
++    "made/wall_clock_big"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:mailbox_red",
++   "name": "mailbox_red",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/mailbox_red.js",
++   "tags": {
++    "kind": "mailbox",
++    "power": "none",
++    "era": [
++     1913,
++     1955
++    ],
++    "region": "US",
++    "scale": 1.0
++   },
++   "replaces": [
++    "blend/mailbox_red"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:auction_clock",
++   "name": "auction_clock",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/auction_clock.js",
++   "tags": {
++    "kind": "auction clock",
++    "power": "electric",
++    "era": [
++     1903,
++     2000
++    ],
++    "region": "Netherlands",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/auction_clock"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:h4_watch_cushion",
++   "name": "h4_watch_cushion",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/h4_watch_cushion.js",
++   "tags": {
++    "kind": "marine timekeeper",
++    "power": "spring",
++    "era": [
++     1759,
++     1780
++    ],
++    "region": "England",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/h4_watch_cushion"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:watch_home",
++   "name": "watch_home",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/watch_home.js",
++   "tags": {
++    "kind": "pocket watch",
++    "power": "spring",
++    "era": [
++     1700,
++     1850
++    ],
++    "region": "England",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/watch_home",
++    "made/watch_local"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:stone_cross",
++   "name": "stone_cross",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/stone_cross.js",
++   "tags": {
++    "kind": "grave marker",
++    "power": "none",
++    "era": [
++     1860,
++     2000
++    ],
++    "region": "UK",
++    "scale": 1.0
++   },
++   "replaces": [
++    "graveyard/cross"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ship_cannon",
++   "name": "ship_cannon",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/ship_cannon.js",
++   "tags": {
++    "kind": "cannon",
++    "power": "gunpowder",
++    "era": [
++     1660,
++     1720
++    ],
++    "region": "UK",
++    "scale": 1.0
++   },
++   "replaces": [
++    "pirate/cannon"
++   ],
++   "status": "ready"
++  },
++  {
++   "id": "ours:log_raft",
++   "name": "log_raft",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/log_raft.js",
++   "tags": {
++    "kind": "raft",
++    "power": "pole",
++    "era": [
++     1500,
++     2030
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "made/raft_logs"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:clay_pots",
++   "name": "clay_pots",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/clay_pots.js",
++   "tags": {
++    "kind": "clay pots",
++    "power": "none",
++    "era": [
++     1900,
++     2030
++    ],
++    "region": "IN",
++    "scale": 1.0
++   },
++   "replaces": [
++    "blend/pots__clay"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:earth_mound",
++   "name": "earth_mound",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/earth_mound.js",
++   "tags": {
++    "kind": "earth mound",
++    "power": "none",
++    "era": [
++     1500,
++     2030
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "blend/mound_dirt"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:stone_crypt",
++   "name": "stone_crypt",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/stone_crypt.js",
++   "tags": {
++    "kind": "crypt",
++    "power": "none",
++    "era": [
++     1850,
++     2030
++    ],
++    "region": "US",
++    "scale": 1.0
++   },
++   "replaces": [
++    "graveyard/crypt"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:kattumaram",
++   "name": "kattumaram",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/kattumaram.js",
++   "tags": {
++    "kind": "kattumaram",
++    "power": "paddle",
++    "era": [
++     1900,
++     2030
++    ],
++    "region": "IN",
++    "scale": 1.0
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:border_barrier",
++   "name": "border_barrier",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/border_barrier.js",
++   "tags": {
++    "kind": "manual road barrier",
++    "power": "none",
++    "era": [
++     1990,
++     2030
++    ],
++    "region": "UK",
++    "scale": 1
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:flag",
++   "name": "flag",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/flag.js",
++   "tags": {
++    "kind": "flag",
++    "power": "wind",
++    "era": [
++     1920,
++     2030
++    ],
++    "region": "any",
++    "scale": 1.0
++   },
++   "replaces": [
++    "blend/flag_czech",
++    "blend/flag_tricolour_v"
++   ],
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:umbrella",
++   "name": "umbrella",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/en/props/umbrella.js",
++   "tags": {
++    "kind": "umbrella",
++    "power": "human",
++    "era": [
++     1900,
++     2030
++    ],
++    "region": "UK",
++    "scale": 1.0
++   },
++   "status": "to rebuild"
+   }
+  ]
+ }
+diff --git a/sz/ours/lib/en/props/umbrella.js b/sz/ours/lib/en/props/umbrella.js
+index 898fc9d0..ca3b8fda 100644
+--- a/sz/ours/lib/en/props/umbrella.js
++++ b/sz/ours/lib/en/props/umbrella.js
+@@ -60,6 +60,8 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
+   const cloth = new THREE.MeshPhysicalMaterial({ map: dye(colour), roughness: .62, sheen: .5, sheenRoughness: .45, sheenColor: new THREE.Color('#7f8fc4'), bumpMap: weave(), bumpScale: .5 });
+   const black = new THREE.MeshStandardMaterial({ color: '#1b1c20', roughness: .36, metalness: .75 }), horn = new THREE.MeshPhysicalMaterial({ color: '#2b1c12', roughness: .28, clearcoat: .7 });
+   const mats = { elm: own(S.oak, { color: '#8a4f2c', roughness: .42, clearcoat: .6 }), oak: S.oak, brass: S.brass, shaft: black, ferrule: own(S.nickel, { roughness: .38 }), slot: S.slot };
++  const R = [], T = [], G = [], tips = [];   // before thing(): its first pose() reads them
++  let seen = -1;
+   const K = thing('umbrella', { MESH, mats, parent, scale, state: {}, plain: 'a thing held in the hand: no rooms',
+     moves: [{ name: 'runner', key: 'runner', m: DIM.SHUT - DIM.OPEN, axis: [0, 1, 0], motion: 'pushed up the shaft until the upper catch holds it', linked: ['ribs', 'stretchers', 'canopy'], seal: ['rib', 'stretcher', 'gore', 'crown', 'tie band', 'stud', 'tip', 'upper spring', 'lower spring'] }],
+     after: (st, node, home, k) => pose(node, home, k('runner')),
+@@ -69,13 +71,12 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
+   // ── what bends and folds ──
+   const group = (name) => { const g = new THREE.Group(); g.name = name; K.inner.add(g); K.node[name] = g; return g; };
+   const ribs = group('ribs'), struts = group('stretchers'), canopy = group('canopy');
+-  const R = [], T = [], G = [], tips = [], dir = k => { const f = DF / 2 + k * DF; return new THREE.Vector3(Math.cos(f), 0, Math.sin(f)); };
++  const dir = k => { const f = DF / 2 + k * DF; return new THREE.Vector3(Math.cos(f), 0, Math.sin(f)); };
+   for (let k = 0; k < 8; k++) {
+     R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0021 : .0036 - .0006 * v, horn, `tip ${k + 1}`));
+     G.push(sheet(NT, NA, .0006, cloth, `gore ${k + 1}`)); ribs.add(R[k], tips[k]); struts.add(T[k]); canopy.add(G[k]);
+   }
+   const crown = sheet(64, 4, .0012, cloth, 'crown', 4, .08), band = sheet(72, 4, .0012, cloth, 'tie band', 1, .05), stud = new THREE.Mesh(new THREE.SphereGeometry(.0052, 24, 16).scale(1, 1, 1), horn); stud.name = 'stud'; canopy.add(crown, band, stud);
+-  let seen = -1;
+   function pose(node, home, k) {
+     const d = mix(DIM.SHUT, DIM.OPEN, k), pressed = (y, lo) => clamp((.012 - Math.max(0, Math.max(lo - (NOTCH - d + .006), (NOTCH - d - .040) - (lo + .022)))) / .012);
+     for (const [name, lo] of [['lower spring', NOTCH - .539], ['upper spring', NOTCH - .279]]) node[name].position.x = home[name].x - .0030 * pressed(0, lo);
+diff --git a/sz/ours/lib/hi/INDEX.json b/sz/ours/lib/hi/INDEX.json
+index 65254ea7..693ea8bd 100644
+--- a/sz/ours/lib/hi/INDEX.json
++++ b/sz/ours/lib/hi/INDEX.json
+@@ -1852,7 +1852,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:carrom_powder",
+@@ -1888,7 +1888,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_bed",
+@@ -1906,7 +1906,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_bin",
+@@ -2032,7 +2032,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_table",
+@@ -2050,7 +2050,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_tea",
+@@ -2068,7 +2068,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_tray",
+@@ -2086,7 +2086,7 @@
+     "region": "India",
+     "scale": 1.0
+    },
+-   "status": "to rebuild"
++   "status": "ready"
+   },
+   {
+    "id": "ours:ward_water",
+@@ -2181,6 +2181,1048 @@
+     "part_of": "carrom_board"
+    },
+    "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_tube_light",
++   "name": "ward_tube_light",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_tube_light.js",
++   "tags": {
++    "kind": "lamp",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_switchboard",
++   "name": "ward_switchboard",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_switchboard.js",
++   "tags": {
++    "kind": "switchboard",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_silence_notice",
++   "name": "ward_silence_notice",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_silence_notice.js",
++   "tags": {
++    "kind": "notice",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_health_poster",
++   "name": "ward_health_poster",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_health_poster.js",
++   "tags": {
++    "kind": "poster",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_bed_number",
++   "name": "ward_bed_number",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_bed_number.js",
++   "tags": {
++    "kind": "sign",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_curtain",
++   "name": "ward_curtain",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_curtain.js",
++   "tags": {
++    "kind": "curtain",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_window",
++   "name": "ward_window",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_window.js",
++   "tags": {
++    "kind": "window",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_swing_door",
++   "name": "ward_swing_door",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_swing_door.js",
++   "tags": {
++    "kind": "door",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_kidney_dish",
++   "name": "ward_kidney_dish",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_kidney_dish.js",
++   "tags": {
++    "kind": "kidney dish",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_glass_syringe",
++   "name": "ward_glass_syringe",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_glass_syringe.js",
++   "tags": {
++    "kind": "syringe",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_artery_forceps",
++   "name": "ward_artery_forceps",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_artery_forceps.js",
++   "tags": {
++    "kind": "forceps",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_lotion_bottle_1",
++   "name": "ward_lotion_bottle_1",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_lotion_bottle_1.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_lotion_bottle_2",
++   "name": "ward_lotion_bottle_2",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_lotion_bottle_2.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_folded_towel",
++   "name": "ward_folded_towel",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_folded_towel.js",
++   "tags": {
++    "kind": "towel",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_steel_tumbler",
++   "name": "ward_steel_tumbler",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_steel_tumbler.js",
++   "tags": {
++    "kind": "tumbler",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_thermometer",
++   "name": "ward_thermometer",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_thermometer.js",
++   "tags": {
++    "kind": "thermometer",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_bandage_roll",
++   "name": "ward_bandage_roll",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_bandage_roll.js",
++   "tags": {
++    "kind": "bandage",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_ointment_tin",
++   "name": "ward_ointment_tin",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_ointment_tin.js",
++   "tags": {
++    "kind": "tin",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_tablet_strips",
++   "name": "ward_tablet_strips",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_tablet_strips.js",
++   "tags": {
++    "kind": "tablets",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_paracetamol",
++   "name": "ward_carton_paracetamol",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_paracetamol.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_b_complex",
++   "name": "ward_carton_b_complex",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_b_complex.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_ors",
++   "name": "ward_carton_ors",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_ors.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_calcium",
++   "name": "ward_carton_calcium",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_calcium.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_iron",
++   "name": "ward_carton_iron",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_iron.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_antacid",
++   "name": "ward_carton_antacid",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_antacid.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_cotton",
++   "name": "ward_carton_cotton",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_cotton.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_gauze",
++   "name": "ward_carton_gauze",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_gauze.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_carton_syringes",
++   "name": "ward_carton_syringes",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_carton_syringes.js",
++   "tags": {
++    "kind": "medicine carton",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_cough_syrup",
++   "name": "ward_cough_syrup",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_cough_syrup.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_tonic",
++   "name": "ward_tonic",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_tonic.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_antacid_gel",
++   "name": "ward_antacid_gel",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_antacid_gel.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_paracetamol_syrup",
++   "name": "ward_paracetamol_syrup",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_paracetamol_syrup.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_linctus",
++   "name": "ward_linctus",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_linctus.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_iodine",
++   "name": "ward_iodine",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_iodine.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_spirit",
++   "name": "ward_spirit",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_spirit.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_zinc_syrup",
++   "name": "ward_zinc_syrup",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_zinc_syrup.js",
++   "tags": {
++    "kind": "medicine bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_score_book",
++   "name": "ward_score_book",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_score_book.js",
++   "tags": {
++    "kind": "book",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_pencil",
++   "name": "ward_pencil",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_pencil.js",
++   "tags": {
++    "kind": "pencil",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_chalk",
++   "name": "ward_chalk",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_chalk.js",
++   "tags": {
++    "kind": "chalk",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_card_pack",
++   "name": "ward_card_pack",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_card_pack.js",
++   "tags": {
++    "kind": "playing cards",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_matchbox",
++   "name": "ward_matchbox",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_matchbox.js",
++   "tags": {
++    "kind": "matchbox",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_chalk_box",
++   "name": "ward_chalk_box",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_chalk_box.js",
++   "tags": {
++    "kind": "box",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_wax_tin",
++   "name": "ward_wax_tin",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_wax_tin.js",
++   "tags": {
++    "kind": "tin",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_ink_bottle",
++   "name": "ward_ink_bottle",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_ink_bottle.js",
++   "tags": {
++    "kind": "ink bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_spare_net",
++   "name": "ward_spare_net",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_spare_net.js",
++   "tags": {
++    "kind": "net",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_pillow",
++   "name": "ward_pillow",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_pillow.js",
++   "tags": {
++    "kind": "pillow",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_blanket",
++   "name": "ward_blanket",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_blanket.js",
++   "tags": {
++    "kind": "blanket",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_mattress",
++   "name": "ward_mattress",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_mattress.js",
++   "tags": {
++    "kind": "mattress",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_chart_board",
++   "name": "ward_chart_board",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_chart_board.js",
++   "tags": {
++    "kind": "chart",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_saline_bottle",
++   "name": "ward_saline_bottle",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_saline_bottle.js",
++   "tags": {
++    "kind": "saline bottle",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_clay_pot",
++   "name": "ward_clay_pot",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_clay_pot.js",
++   "tags": {
++    "kind": "water pot",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:ward_pot_stand",
++   "name": "ward_pot_stand",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/ward_pot_stand.js",
++   "tags": {
++    "kind": "pot stand",
++    "power": "none",
++    "era": [
++     1970,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0,
++    "part_of": "hospital_ward"
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:bombay_taxi",
++   "name": "bombay_taxi",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/bombay_taxi.js",
++   "tags": {
++    "kind": "taxi",
++    "power": "petrol",
++    "era": [
++     1964,
++     2010
++    ],
++    "region": "India",
++    "scale": 1.0
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:jeweller_shop",
++   "name": "jeweller_shop",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/jeweller_shop.js",
++   "tags": {
++    "kind": "jeweller shop",
++    "power": "none",
++    "era": [
++     1960,
++     1999
++    ],
++    "region": "India",
++    "scale": 1
++   },
++   "status": "to rebuild"
++  },
++  {
++   "id": "ours:hostel_drone",
++   "name": "hostel_drone",
++   "kind": "models",
++   "source": "ours",
++   "path": "sz/ours/lib/hi/props/hostel_drone.js",
++   "tags": {
++    "kind": "drone",
++    "power": "battery",
++    "era": [
++     2012,
++     2030
++    ],
++    "region": "India",
++    "scale": 1.0
++   },
++   "status": "to rebuild"
+   }
+  ]
+ }
+diff --git a/sz/ours/models/INDEX.json b/sz/ours/models/INDEX.json
+index 6729b4f8..1e963768 100644
+--- a/sz/ours/models/INDEX.json
++++ b/sz/ours/models/INDEX.json
+@@ -8395,7 +8395,7 @@
+     "power": "none",
+     "era": [
+      1860,
+-     2026
++     2030
+     ],
+     "region": "France",
+     "scale": 1
+@@ -11740,7 +11740,7 @@
+     "power": "pole",
+     "era": [
+      1500,
+-     2026
++     2030
+     ],
+     "region": "any",
+     "scale": 1.0
+@@ -11808,7 +11808,7 @@
+     "power": "none",
+     "era": [
+      1900,
+-     2026
++     2030
+     ],
+     "region": "IN",
+     "scale": 1.0
+@@ -11872,7 +11872,7 @@
+     "power": "none",
+     "era": [
+      1500,
+-     2026
++     2030
+     ],
+     "region": "any",
+     "scale": 1.0
+@@ -11940,7 +11940,7 @@
+     "power": "none",
+     "era": [
+      1850,
+-     2026
++     2030
+     ],
+     "region": "US",
+     "scale": 1.0
+@@ -12020,7 +12020,7 @@
+     "power": "paddle",
+     "era": [
+      1900,
+-     2026
++     2030
+     ],
+     "region": "IN",
+     "scale": 1.0
+@@ -12088,7 +12088,7 @@
+      1960,
+      1999
+     ],
+-    "region": "IN",
++    "region": "India",
+     "scale": 1
+    },
+    "type": "small street-front jeweller's shop, one room",
+@@ -12148,7 +12148,7 @@
+     "power": "battery",
+     "era": [
+      2012,
+-     2026
++     2030
+     ],
+     "region": "India",
+     "scale": 1.0
+@@ -12220,7 +12220,7 @@
+     "power": "none",
+     "era": [
+      1990,
+-     2026
++     2030
+     ],
+     "region": "UK",
+     "scale": 1
+@@ -12298,7 +12298,7 @@
+     "power": "wind",
+     "era": [
+      1920,
+-     2026
++     2030
+     ],
+     "region": "any",
+     "scale": 1.0

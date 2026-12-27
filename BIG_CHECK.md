@@ -1,33 +1,33 @@
-# BIG CHECK, 27 December 2026
+# BIG CHECK, 27 and 28 December 2026
 
-Checked: `main` (f1537dfb), `wip/four-skills` (read at 5bbca692, patch made for 409dc363), `wip/lib-en-lead` (037ed3ef), the proof branches, the four built skills, the GitHub runs. `wip/test-video-en` was not on GitHub.
-Nothing on another branch was changed, nothing deleted, nothing posted. **83 faults: 9 blocker, 27 high, 33 mid, 14 low.**
+Checked: `main`, `wip/four-skills` (read at 5bbca692, patch made for 8c0ff8ff), `wip/lib-en-lead` (037ed3ef), the proof branches, the four built skills, the GitHub runs. `wip/test-video-en` was not on GitHub.
+Nothing on another branch was changed, nothing deleted, nothing posted, no GitHub machine used. **83 faults: 9 blocker, 28 high, 32 mid, 14 low.**
 BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what is only a suspicion stands under "Doubts".
 
 ## What to do with it
 
-1. **This branch** repairs what nobody else holds (posting, workflows) and brings the missing bridge from a finished skill film to the Post queue. 286 old and new tests pass. It waits for the join at the end.
-2. **`big_check/for_four_skills.patch`** holds the tested repairs for the session on `wip/four-skills`, all together:
-   `git fetch origin dio/vigilant-edison-7onu99 && git show origin/dio/vigilant-edison-7onu99:big_check/for_four_skills.patch | git apply --index`
-   Made for 409dc363 (the newest at 20:00 UTC). With it the four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB, and the whole offline suite passes: 1317 tests, 33 of them new.
-   Of the twelve repairs on the buyer's way these ran in two built skills, in a folder with Hindi letters: form of lines.json, `new` over a half folder, free judge with left-out questions, set-up without a folder. The skills' own smoke test passes with the patch (org-free-english, 23 steps from the look to thumbnail and end card, small pictures, a tone as voice). Not run yet with a real film: a moved opening in `repairs`, the final drawn again, own voice.
-3. **`big_check/PLAN_FOR_THE_END.md`**: what stays, what goes, in which order to join, and the backup command. Only for the very end.
+1. **This branch** repairs what nobody else holds: posting, the Blender check, workflows, and the missing bridge from a finished skill film to the Post queue. It waits for the join at the end.
+2. **`big_check/for_four_skills.patch`**: the tested repairs for the session on `wip/four-skills`, all together:
+   `git fetch origin dio/vigilant-edison-7onu99 && git show origin/dio/vigilant-edison-7onu99:big_check/for_four_skills.patch | git apply --3way --index`
+   Made for 8c0ff8ff. The whole suite runs on it at this moment; the result comes into this line. The four skills build with 0 leaks and 0 undecided, Hindi 202 -> 91 MB, English 120 -> 92 MB.
+3. **`big_check/for_lib_en_lead.patch`**: for the session on `wip/lib-en-lead` (made on 037ed3ef): Indian models from 2027 on, the umbrella, the new models in both library tables. 53 library tests pass. `sz/ours/lib/*/INDEX.json` can also be made new: `python sz/ours/tools/lib_split.py sync`.
+4. **`big_check/PLAN_FOR_THE_END.md`** and **`big_check/at_the_cleanup.patch`**: what stays, in which order to join, the backup command, and what posting needs when `make-video.yml` goes. Only for the very end.
 
 ## What the owner decides
 
-- Nr. of the pillow row: the test is red because of a hole in a picture package that has no repaired version yet. Our code never uses the part with the hole. The four-skills session decided: wait for the repaired version, silence nothing.
 - Hard cuts: the machine allows 2, the film brief says 3 since 27 December. The patch says 2 (the stricter one).
 - Story end: the judge wants 3 to 20 seconds after the payoff, half of the story shapes end on the payoff. Not in the patch.
 - Where the finals of the ORG films are drawn when only the four skills stay: free machines are too slow, Modal gives only a small free credit.
-- The Indian models' era ends in 2026: the patch says 2030 for four-skills. The library branch needs the same line (see "From 1 January 2027").
-- YouTube 11 instead of 10 a day in 24 hours: still 10 films a day, the eleventh place is only air.
+- YouTube 11 instead of 10 in 24 hours: still 10 films a day, the eleventh place is only air.
+- The red "Dependency audit" stays red until Pillow brings a repaired version; the four-skills session decided to silence nothing.
+- Three films ready instead of two costs one extra film once.
 
-## Open points (stopped at 95 % of the 5-hour limit, 27 December 20:25 UTC)
+## Not proved
 
-- The patch is not on `wip/four-skills` yet: that session applies it.
-- Rows marked "text below" still need work; each has its fix or next step.
-- The bridge (`pipeline/skill_film.py`) needs one try with a real skill film and a real release.
 - No whole film was made by a skill alone yet; the proof runs of the four-skills session are on it.
+- Repairs that ran only in tests or by hand, not with a real film: a moved opening in `repairs`, the final drawn again after a yes, own voice, a real listener for Hindi numbers.
+- The bridge and all posting repairs ran only with fakes, never with a real release or post.
+- The Hindi ward without its lamp is a stop-gap: the library session gives the ward its own lamp, then the four lines in `build.py` go.
 
 
 ## All faults, worst first
@@ -41,8 +41,8 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 21 | BLOCKER | A repair that also moves the opening: the final can never be drawn | four-skills | in the patch |
 | 22 | BLOCKER | `repairs`: the reader says "unsure" or leaves it out, and the same answer is read for ever | four-skills | in the patch |
 | 47 | BLOCKER | The builder breaks the packed meshes of the skills (buyer gets broken things); after the join it also stops | four-skills | in the patch |
-| 65 | BLOCKER | The ORG film maker cannot put its film into the post queue | four-skills | text below |
-| 66 | BLOCKER | Free GitHub cannot draw the ORG final, and the maker only draws on its own machine | four-skills | text below |
+| 66 | BLOCKER | The ORG film maker cannot put its film into the post queue | four-skills | in the patch |
+| 67 | BLOCKER | Free GitHub cannot draw the ORG final, and the maker only draws on its own machine | four-skills | text below |
 | 3 | HIGH | The Hindi skill carries 108 MB of our proof pictures and GLB copies that nothing opens | four-skills | in the patch |
 | 10 | HIGH | A right answer with its reason counts as "no answer", and the skill then finds that same answer for ever | four-skills | in the patch |
 | 11 | HIGH | After about 4 to 6 films of one mood there is no music left, and the next film cannot be drawn; "another track is taken" also wipes the maker's cue list | four-skills | in the patch |
@@ -59,15 +59,16 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 34 | HIGH | The script judge asks "3-20 s after the payoff"; half of the story shapes end on the payoff | four-skills | text below |
 | 35 | HIGH | Film briefs allow 3 hard cuts, the machine fails the film at 3 | four-skills | in the patch |
 | 48 | HIGH | The join of lib into four-skills: 5 conflicts, 3 judged models lose their proof, --strict fails | both  | text below |
-| 49 | HIGH | From 1 January 2027 (4 days) the everyday Indian models stop matching | lib-en-lead, four-skills | in the patch, a part by hand |
-| 50 | HIGH | Hindi ward set asks for an English library file: the film's render stops | lib-en-lead | text below |
-| 51 | HIGH | New models are not in the library tables: `studio.py library` does not show them; the Hindi table cannot be synced | lib-en-lead | text below |
+| 49 | HIGH | From 1 January 2027 (4 days) the everyday Indian models stop matching | lib-en-lead, four-skills | in both patches |
+| 50 | HIGH | Hindi ward set asks for an English library file: the film's render stops | lib-en-lead | stop-gap in the patch |
+| 51 | HIGH | New models are not in the library tables: `studio.py library` does not show them; the Hindi table cannot be synced | lib-en-lead | in the library patch |
 | 54 | HIGH | A net hiccup of seconds throws away a finished 3-hour film | nobody | repaired on this branch |
 | 55 | HIGH | YouTube posts slide 12 min later every day, then one film a week never reaches YouTube | nobody | repaired on this branch |
 | 56 | HIGH | One film whose release is gone blocks all posting for ever | nobody | repaired on this branch |
 | 58 | HIGH | After the cleanup every post would crash: the post step needs the film workshop | four-skills | in the patch |
-| 59 | HIGH | After the cleanup the ticker dies and the numbers stop | nobody | text below |
-| 67 | HIGH | The maker's memory is never saved on GitHub, so films will repeat | four-skills | text below |
+| 59 | HIGH | After the cleanup the ticker dies and the numbers stop | nobody | patch for the cleanup |
+| 60 | HIGH | A good Blender final is thrown away because the small preview begins with a black picture | nobody | repaired on this branch |
+| 68 | HIGH | The maker's memory is never saved on GitHub, so films will repeat | four-skills | text below |
 | 72 | HIGH | Checks red on every PR and lib push: pillow advisory with no fixed version | four-skills and lib-en-lead  | text below |
 | 73 | HIGH | Daily video is made only as fast as it is posted (Blender 123-171 min, upload every 144 min) | nobody | text below |
 | 2 | MID | A buyer who saved one own thing never sees a new model of ours | four-skills | in the patch |
@@ -90,28 +91,27 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 42 | MID | Each language skill talks about the other one | four-skills | in the patch, a part by hand |
 | 43 | MID | The mistakes log in every brief and every judge question is our workshop diary, with broken sentences | four-skills | in the patch |
 | 44 | MID | build.py turns real commands and file names in the books into nonsense | four-skills | in the patch, a part by hand |
-| 52 | MID | umbrella.js crashes on load (it ships in the English skills) | lib-en-lead | text below |
+| 52 | MID | umbrella.js crashes on load (it ships in the English skills) | lib-en-lead | in the library patch |
 | 57 | MID | The store of 2 films is too thin; a slot is given up while its film is nearly ready | nobody | repaired on this branch |
-| 60 | MID | Watch time is missing for every film after the 200th | nobody | repaired on this branch |
-| 61 | MID | A hanging Instagram kills the job before YouTube, again and again | nobody | repaired on this branch |
-| 62 | MID | A missing Instagram secret also stops YouTube and the queue | nobody | repaired on this branch |
-| 68 | MID | The ORG maker takes its font from the old engine's folder | four-skills | in the patch |
-| 69 | MID | A fix for black Blender finals was never joined | nobody | text below |
-| 70 | MID | A finished ORG video would tell YouTube "altered or synthetic: yes" | four-skills | text below |
+| 61 | MID | Watch time is missing for every film after the 200th | nobody | repaired on this branch |
+| 62 | MID | A hanging Instagram kills the job before YouTube, again and again | nobody | repaired on this branch |
+| 63 | MID | A missing Instagram secret also stops YouTube and the queue | nobody | repaired on this branch |
+| 69 | MID | The ORG maker takes its font from the old engine's folder | four-skills | in the patch |
+| 70 | MID | A finished ORG video would tell YouTube "altered or synthetic: yes" | four-skills | in the patch |
 | 71 | MID | Joining as it is makes main at least 9 times bigger for ever | four-skills, lib-en-lead | text below |
 | 74 | MID | The Hindi drone film has no priority anywhere | four-skills, lib-en-lead | text below |
 | 75 | MID | Free skill proof dies on the free quota | four-skills | text below |
-| 76 | MID | Two paid film proofs run at once; the old one tests a stale commit | four-skills | text below |
+| 76 | MID | Two paid film proofs run at once; the old one tests a stale commit | four-skills | in the patch |
 | 77 | MID | Cloud GPU render (Modal credit) runs on every push of the pull request | four-skills | text below |
 | 6 | LOW | "Change the two names below" in config.yaml: nobody reads them | four-skills | in the patch |
 | 20 | LOW | Four small proven ones | four-skills | in the patch, a part by hand |
 | 32 | LOW | Small Python errors a buyer can see | four-skills | in the patch |
-| 45 | LOW | Claude briefs demand a true story though made-up ones are allowed, and carry our test note | four-skills | text below |
-| 46 | LOW | A book the skill points to tells the AI to have the buyer pay other AIs | four-skills | text below |
-| 53 | LOW | Test scenes and unjudged files are shipped in the skills | four-skills | text below |
-| 63 | LOW | A new film with an old title is written down as posted, but never uploaded | nobody | repaired on this branch |
-| 64 | LOW | Titles over 90 letters are cut, and the check against a second upload then fails | nobody | repaired on this branch |
-| 78 | LOW | "Test mode: no keys used" Make spends Modal credit and can die on it | four-skills | text below |
+| 45 | LOW | Claude briefs demand a true story though made-up ones are allowed, and carry our test note | four-skills | in the patch |
+| 46 | LOW | A book the skill points to tells the AI to have the buyer pay other AIs | four-skills | in the patch |
+| 53 | LOW | Test scenes and unjudged files are shipped in the skills | four-skills | in the patch |
+| 64 | LOW | A new film with an old title is written down as posted, but never uploaded | nobody | repaired on this branch |
+| 65 | LOW | Titles over 90 letters are cut, and the check against a second upload then fails | nobody | repaired on this branch |
+| 78 | LOW | "Test mode: no keys used" Make spends Modal credit and can die on it | four-skills | in the patch |
 | 79 | LOW | Posting job installs unpinned packages beside the upload tokens | nobody | repaired on this branch |
 | 80 | LOW | Typed input is pasted into a shell script that holds API keys | all three | repaired on this branch |
 | 81 | LOW | Every job of Make video starts with a write token | nobody | repaired on this branch |
@@ -615,7 +615,7 @@ Lab: scratchpad/lab/library/ (merged/ = real merge tree a2332e80 + lib versions 
 - held by: both (do at the join)
 
 ### 49. From 1 January 2027 (4 days) the everyday Indian models stop matching   [HIGH]
-- where: wip/lib-en-lead and wip/four-skills sz/ours/models/INDEX.json ("era": [x, 2026], 29 rows on lib, 20 on four); wip/four-skills sz/ours/skills/src/studio.py:1194 (and :22, guide/new_thing.md:18)
+- where: wip/lib-en-lead and wip/four-skills sz/ours/models/INDEX.json ("era": [x, 2026], 9 rows on lib, 20 on four and 20 in its Hindi table); wip/four-skills sz/ours/skills/src/studio.py:1194 (and :22, guide/new_thing.md:18)
 - proof: built Hindi skill, director.match of in_tiffin: year 2026 -> "in_tiffin", year 2027 -> None ("era 1950-2026 (needs 2027)"). Same for tiffin, kettle, jhola, cricket bat, samosa, caps... (YEAR_SLACK = 0).
 - fix (tested: tiffin matches 2027, test_lib_split + test_cast_in pass): in models/INDEX.json replace regex `("era": \[\s*\d{4},\s*)2026(\s*\])` with `\g<1>2030\2`; studio.py:1194 default "1950,2026" -> "1950,2030", same numbers in :22 and new_thing.md.
 - held by: wip/lib-en-lead, wip/four-skills
@@ -704,31 +704,37 @@ Every patch is a git diff against wt/main with a test that fails without it and 
 - fix: patches/at-the-cleanup/posting-without-make.patch (after bridge.patch): the ticker skips a workflow that is gone, the stats step moves into Post, once a day. Tested. Use it only when make-video.yml goes, otherwise the stats run twice.
 - held by: nobody
 
-### 60. Watch time is missing for every film after the 200th   [MID]
+### 60. A good Blender final is thrown away because the small preview begins with a black picture   [HIGH]
+- where: main pipeline/blender_render.py check(), studio.py:748
+- proof: the last 11 Blender finals (26 to 28 Dec): 2 refused, Make 51915047791 "SSIM vs the preview min 0.460 ... least alike at 0s" and 52160289288 "min 0.452 ... 0s, 44s", then "rendering this video with Remotion". The pictures in both logs: the PREVIEW is black at second 0, the Blender final is right. Each refused final is about 10 to 14 machine-hours, the film then gets the lesser picture, and the Make takes longer. The parked repair (PR #95) looks for black pictures in the Blender part only, so it would not have helped here.
+- fix: a moment where only the preview is black is compared 0.1 s later, the floor stays 0.75; a black final still fails, another picture still fails. PR #95 is taken over too (the same black picture can hit the Blender side). 17 tests pass, 2 of them new. Not seen on GitHub yet. Why the browser's first picture is black at all is not found.
+- held by: nobody
+
+### 61. Watch time is missing for every film after the 200th   [MID]
 - where: main pipeline/youtube.py:179 (`ids[:200]`, oldest first)
 - proof: data/analytics.json, films with `yt_avg_view_pct` per 50: 47, 48, 50, 50, 0, 0, 0. So 122 of 322, all the newest, have none, and the idea writer learns from old films only.
 - fix: patches/08-watch-time-for-all-films.patch: asks in groups of 200. Tested with 322.
 - held by: nobody
 
-### 61. A hanging Instagram kills the job before YouTube, again and again   [MID]
+### 62. A hanging Instagram kills the job before YouTube, again and again   [MID]
 - where: main pipeline/instagram.py:214-224 and 250-272; post-video.yml:28 (30 min)
 - proof: 4 ways x 40 checks x 15 s = 41 min of waiting, the job has 30. The try is counted only after all ways, so the next run starts over. Shown with a fake clock. (Not seen live: normal processing takes 3 checks.)
 - fix: patches/05-a-hanging-instagram-leaves-time-for-youtube.patch: no new way after 9 min.
 - held by: nobody
 
-### 62. A missing Instagram secret also stops YouTube and the queue   [MID]
+### 63. A missing Instagram secret also stops YouTube and the queue   [MID]
 - where: main pipeline/common.py:81 (`sys.exit` inside `env()`)
 - proof: SystemExit passes every `except Exception` in publish.py. Test without IG_USER_ID: no YouTube upload, no counted try, the same film for ever.
 - fix: patches/04-a-missing-secret-does-not-stop-the-other-platform.patch: raises RuntimeError. Then YouTube posts and Instagram becomes "by hand" after 2 tries.
 - held by: nobody
 
-### 63. A new film with an old title is written down as posted, but never uploaded   [LOW]
+### 64. A new film with an old title is written down as posted, but never uploaded   [LOW]
 - where: main pipeline/publish.py:115-120
 - proof: history has 3 films (20261127-043518, 20261130-032547, 20261201-044359) with the YouTube id of an older film of the same title.
 - fix: patches/07-same-title-is-not-the-same-film.patch: an id that already belongs to another film does not count. The check after lost state stays.
 - held by: nobody
 
-### 64. Titles over 90 letters are cut, and the check against a second upload then fails   [LOW]
+### 65. Titles over 90 letters are cut, and the check against a second upload then fails   [LOW]
 - where: main pipeline/youtube.py:42-44, publish.py:115
 - proof: the skills allow 100 letters (guide/package.md). A 93-letter title goes up as 90 letters + #shorts, and `_norm` of both is no longer equal. The daily films reach 64 letters at most, so only skill films are hit.
 - fix: patches/09-long-titles-stay-whole.patch. Tested for 20, 90, 92, 93 and 100 letters.
@@ -754,7 +760,7 @@ Not carried: thumbnail.png and the pinned comment (publish.py has no place for t
 
 Base: wt/four = wip/four-skills 5bbca692, wt/lib = 037ed3ef, main f1537dfb. Lab and scripts: lab/inventory/.
 
-### 65. The ORG film maker cannot put its film into the post queue   [BLOCKER]
+### 66. The ORG film maker cannot put its film into the post queue   [BLOCKER]
 - where: wip/four-skills pipeline/sz_make.py:127-138 (film), :461 (main); sz/ours/tools/finish_episode.py:75,84; pipeline/produce.py:183-203; .github/workflows/make-video.yml:47-52,82
 - proof: nothing in sz_make/finish_episode calls produce.queue. produce.queue() on finish_episode's meta.json (upload stubbed): `KeyError 'id'`. Daily job runs pipeline.produce (old kit, make-video.yml:236-238); the ORG maker runs only by hand, contents: read, --test.
 - fix: new adapter, TESTED in lab (row "queued", both files handed to the release, synthetic_youtube False; upload stubbed). Then a scheduled ORG job must call it (not written):
@@ -773,30 +779,24 @@ def queue_org(ep, story):   # pipeline/sz_make.py, after Film.make() passed, nev
 ```
 - held by: wip/four-skills
 
-### 66. Free GitHub cannot draw the ORG final, and the maker only draws on its own machine   [BLOCKER]
+### 67. Free GitHub cannot draw the ORG final, and the maker only draws on its own machine   [BLOCKER]
 - where: wip/four-skills pipeline/sz_make.py:129; sz/ours/tools/render_chunks.sh:18; sz/ours/DECISION_RENDER.md:3; sz/ours/ESTIMATE.md:47-53; config.yaml schedule.every_minutes: 144
 - proof: film() runs render_chunks.sh -> node render_gpu.mjs locally. DECISION_RENDER.md: "Decision: No for the final" on free runners (32-43 h wall per heavy video). The only cloud GPU path, pipeline/render_hosts.py (Modal, paid above its free credit), is never called by sz_make. config asks for 10 uploads a day.
 - fix: owner must choose (no diff): (1) accept the lavapipe sky difference and build a GitHub final backend; or (2) Modal with far fewer films a day; before the old engine is removed. Not tested.
 - held by: wip/four-skills
 
-### 67. The maker's memory is never saved on GitHub, so films will repeat   [HIGH]
+### 68. The maker's memory is never saved on GitHub, so films will repeat   [HIGH]
 - where: wip/four-skills tools/save_state.sh:9; pipeline/look.py:274, variety.py:196, sz_sound.py:104
 - proof: save_state.sh does `git add data` only; the three histories are sz/ours/look_history.json, variety_history.json, history.json (under sz/ours). A runner is thrown away after the run.
 - fix: in the job that will make ORG films (not tested): env `SZ_LOOK_HISTORY: ${{ github.workspace }}/data/sz_look_history.json`, same for SZ_VARIETY_HISTORY and SZ_SOUND_HISTORY; copy sz/ours/look_history.json there once. The episode folder (sz/ws/episodes) also needs saving, or a stopped film cannot go on next run.
 - held by: wip/four-skills
 
-### 68. The ORG maker takes its font from the old engine's folder   [MID]
+### 69. The ORG maker takes its font from the old engine's folder   [MID]
 - where: wip/four-skills sz/ours/tools/add-ours.mjs:17; sz/ours/skills/build.py:255
 - proof: line reads '.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'. Removing kit code/ (96 MB) breaks the maker. toon2d/fonts has the same file (sha1 dd3b4a76 both).
 - fix: TESTED (node --check ok, build ok, shipped add-ours.mjs identical). In add-ours.mjs AND in the swap() string of build.py:255 use
   `path.join(OURS, '..', '..', 'toon2d', 'fonts', 'Poppins-ExtraBold.ttf')`
 - held by: wip/four-skills
-
-### 69. A fix for black Blender finals was never joined   [MID]
-- where: branch Dio/blender-black-frame dfc15259 (PR #95); main pipeline/blender_render.py
-- proof: `grep -c "black_frames|BLACK_Y"` = 0 on main and on wip/four-skills, while config.yaml studio.renderer: blender. Its commit message: 5 of 17 finals redone, about 12 runner-hours each (their number, not re-measured). git merge-tree: clean on main and on four-skills.
-- fix: merge PR #95 (3 files). Not tested beyond the trial merge.
-- held by: nobody (main only)
 
 ### 70. A finished ORG video would tell YouTube "altered or synthetic: yes"   [MID]
 - where: wip/four-skills sz/ours/tools/finish_episode.py:75; pipeline/youtube.py:94
