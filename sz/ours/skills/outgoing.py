@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build as B  # noqa: E402
+import build as B
 
 PRIVATE = re.compile(r"\b(?:ghp_|gho_|github_pat_|hf_|AIza|sk-ant-|sk-|xox[bp]-)\w{10,}|(?i:\b[\w.+-]+@(?:gmail|googlemail|outlook|hotmail|yahoo|icloud|proton)\.\w+)|(?i:[A-Z]:[/\\]Users[/\\]\w+[/\\])\w")
 

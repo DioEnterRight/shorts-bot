@@ -6,6 +6,7 @@ somebody hanging above the floor or leaning over with no hold in the last four.
   python odd_proof.py read <folder with t0.50.jpg ... t15.50.jpg> <result.json>      (the judge: pipeline/director.py)"""
 import json
 import os
+import re
 import sys
 from argparse import Namespace
 from concurrent.futures import ThreadPoolExecutor
@@ -19,6 +20,8 @@ SCENES = [("upside-down", "the man in the kurta", "Since the day he lost the bet
           ("size", "the man in the kurta", "He kept pulling himself up by the hair, and now he is as long and thin as a noodle.", "as long and thin as a noodle", "he is far too tall and thin, his head is nearly at the ceiling"),
           ("hangs", "the man in the kurta", "The man in the kurta wanted a better view, so he now stands on the tea seller's head.", "stands on the tea seller's head", "he stands upright on top of the other man's head"),
           ("magic", "the tea seller", "After the glass soup, the tea seller himself turned into glass: you can look right through him.", "you can look right through him", "the tea seller is see-through, the wall shows behind him")]
+SUNK, HOVERS, LEANS = r"sunk|sink|no (?:legs|feet)|without (?:legs|feet)|cut\b.{0,30}(?:floor|knee|waist)|(?:legs|feet) (?:are|is) (?:missing|cut)", r"hover|float|in the air|above the floor|not on the floor", r"off balance|falling|toppl|tipp|tilted (?:man|body|figure)|lean\w* (?:with|without|far|at|over)|no (?:hold|support)"
+FAULTS = (SUNK, SUNK, SUNK, SUNK, HOVERS, HOVERS, LEANS, LEANS)      # the fault that is really in the second picture of each scene
 PLAIN = "The tea seller and his customer talk in the kitchen."
 FILM = """// eight impossible scenes of a second each, then the same eight with a real fault nobody asked for
 import * as THREE from 'three';
@@ -96,13 +99,17 @@ def read(folder: str, out: str) -> int:
         want = [] if kind == "no line" else [{"id": "i1", "what": what, "who": who, "line": "l1", "to": None, "proof": proof, "looks": looks, "said": said}]
         v = director.judge({"episode": "odd", "step": "look", "film_sha": f"f{i}{kind[0]}", "files": [pic], "grips": [], "style_refs": [], "lines": [{"id": "l1", "text": line, "shows": []}], "needs": None, "questions": [],
                             "machine": {"verdict": "pass", "fixes": []}, "ev": {}, "gaps": True, **({"intended": want} if want else {})}, {"verdict": "pass", "fixes": []})
-        return {"scene": looks, "case": kind, "verdict": v.get("verdict"), "right": (v.get("verdict") == "pass") == (kind == "line"), "faults": [f.get("what") for f in v.get("fixes") or []], "intended": (v.get("answer") or {}).get("intended")}
+        faults = [str(f.get("what")) for f in v.get("fixes") or []]
+        unread, named = "no judge answered" in " ".join(faults), re.search(FAULTS[i], " ".join(faults), re.IGNORECASE) is not None
+        ok = v.get("verdict") == "pass" if kind == "line" else v.get("verdict") != "pass" and (kind == "no line" or named)      # stopped for another reason is not caught
+        return {"scene": looks, "case": kind, "verdict": v.get("verdict"), "right": None if unread else ok, "faults": faults, "intended": (v.get("answer") or {}).get("intended")}
 
     with ThreadPoolExecutor(6) as pool:
         got = list(pool.map(ask, [(i, k) for i in range(8) for k in ("line", "no line", "fault")]))
     Path(out).write_text(json.dumps(got, ensure_ascii=False, indent=1), encoding="utf-8")
     for g in got:
-        print("ODD", "right" if g["right"] else "WRONG", g["case"], "|", g["scene"], "|", g["verdict"], "|", "; ".join(map(str, g["faults"]))[:260], flush=True)
+        print("ODD", {True: "right", False: "WRONG", None: "NOT READ"}[g["right"]], g["case"], "|", g["scene"], "|", g["verdict"], "|", "; ".join(g["faults"])[:900 if g["case"] == "fault" else 260], flush=True)
+    print("ODD", {k: f"{sum(g['right'] is True for g in got if g['case'] == k)} of {sum(g['right'] is not None for g in got if g['case'] == k)}" for k in ("line", "no line", "fault")}, flush=True)
     return sum(not g["right"] for g in got)
 
 

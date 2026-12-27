@@ -40,7 +40,7 @@ Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hind
 | Strict build of all four: 0 leaks, 0 gaps, 0 undecided files | `build.py --strict` |
 | Full test suite on GitHub green for ad8a3cb7 | pull request checks |
 | "See inside" (cut-open things) works from the package alone | seen in a proof film |
-| The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; four odd scenes, first reading 11 of 12, second reading 8 of 12 |
+| The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; eight odd scenes, run 52156722136: with its line 5 of 7 pass, without it 8 of 8 are caught |
 | Eight people from one voice, loudness gap at most 0.4 dB; 14 feelings | `pipeline/persons.py`, `tests/test_persons.py`, `tests/test_story_craft.py` |
 | Three sketches, a fresh reader picks one, then the script: better in 8 of 12 topics, worse in 3 | blind test, `pick_proof.py`, `hear_proof.py` |
 | New stage rule `sunk` (a figure stands in the floor) is named, the same film without the fault is clean | run 52134699741 |
@@ -52,7 +52,10 @@ The craft text alone (without the three sketches) is not proven better for Claud
 
 1. **One whole small film from the package alone, start to end** (Claude English). Runs below.
 2. **Free models up to the look picture** (org-free-hindi, org-free-english). Four keys only; the day's Gemini quota comes back about 08:00 UTC, so a paused run goes on best after that.
-3. **Judge reads the eight impossible scenes** (three times each: with the line, without the line, with a real fault). Goal: clearly above 8 of 12. A weak spot so far: a real fault beside a wanted oddity passes too often.
+3. **The look judge misses a real fault beside a wanted oddity.** Run 52156722136, eight impossible scenes with one real fault each (four sunk in the floor, two hanging above it, two leaning without hold): the fault was named in **2 of 7** pictures (one picture was not read, no judge answered). It often stops the picture, but for another reason. Earlier counts (11 of 12, 8 of 12) took any complaint as caught and were too good; `odd_proof.py` now counts a fault only when it is named, and a picture nobody read as not read.
+   - Next: let a machine rule name what a machine can see (`sunk` does this already; is there one for hanging above the floor and for leaning without hold in `stagecheck.mjs`?), and hand its findings to the judge. An extra question per person did not help (5 of 8 instead of 4 of 8).
+   - The two wanted pictures that were stopped have a fault of the drawing itself: a stair-stepped light edge on the brown ceiling (scene 1), and the long man's head ends well below the ceiling although his text says "nearly at the ceiling" (scene 6). Repair both in `odd_proof.py`, draw with `odd-draw`, look, then read with `odd`.
+   - Find out why no judge answered twice in scene 7 (six readings at once; limit or time?).
 4. **Before/after story test for free models:** `bash sz/ours/skills/proof.sh craft '["craft"]'`.
 5. Free models as judges of real pictures (the session of the video judge works on the same question; ask the user for its result before starting an own test).
 6. Keep pull request 116 mergeable: merge `wip/join-trial` in when it moves, never rebase.
@@ -66,7 +69,6 @@ The craft text alone (without the three sketches) is not proven better for Claud
 | 52124562420 | wip/four-skills | whole small film, older package 258aaffe, started 27 Dec 15:11 UTC, ends by itself by 27 Dec 21:10 UTC | not needed when the newer one is through |
 | 52152669554 | wip/four-skills-proof-film | whole small film, newest package, started 27 Dec 18:29 UTC | `bash sz/ours/skills/proof.sh film '["film"]' 52152669554` |
 | 52152305817 | wip/four-skills-proof-free | free models, both languages, started 27 Dec 18:26 UTC | `bash sz/ours/skills/proof.sh free '["free"]' 52152305817` |
-| 52156722136 | wip/four-skills-proof-odd | the judge reads the eight impossible scenes | start again |
 
 A paused run keeps its state as an artifact for some days (see `retention-days` in the workflow), so go on in time. Sign of life of a film: `gh api repos/DioEnterRight/shorts-bot/commits/<head sha>/statuses` ("film proof").
 
@@ -91,7 +93,7 @@ gh api --allow-escape-sequences repos/DioEnterRight/shorts-bot/actions/jobs/<job
 
 - Start it on the branch `wip/four-skills` and stay on it.
 - `gh` is there and signed in, but only plain REST calls go through: use `gh api`, not `gh pr` or `gh issue`. The two helpers above use `gh api` only.
-- The network is limited to package servers and GitHub by default. When an artifact cannot be fetched, the numbers are in the job's log; for the pictures the user has to allow a wider network for that environment.
+- The network is limited to package servers and GitHub by default. **Job logs and artifacts lie on `*.blob.core.windows.net`.** Reading them needs that address allowed in the environment's network settings (or full network); the user sets that once. Without it only the state of runs and jobs can be read.
 - The machine pauses after idle minutes and loses background watchers and timers. So look at the runs above at the start of every turn. The proofs themselves run on GitHub and do not care.
 - `node_modules` of the kit: `npm ci` in `.claude/skills/animated-shorts-kit/code` (`tools/link_node_modules.mjs` needs a store that only the PC has). Needed only for `-m slow`; GitHub does that anyway.
 - The user's own settings, skills and memory do not come along. What binds this job stands here and in `CLAUDE.md`.
@@ -114,5 +116,5 @@ Everything else, repairs, proofs, packages, pull request, runs without the PC.
 
 ## Log
 
-- 28 Dec 2026: impossible pictures: eight scenes drawn and looked at, all as planned; the judge reads them now. Helpers moved into the repository. Free proof waits as long as a refused model asks for and can be paused. Film proof gives a sign of life.
+- 28 Dec 2026: impossible pictures: eight scenes drawn, looked at and read by the judge: wanted oddities are understood, a real fault beside them is named in 2 of 7 only. Helpers moved into the repository. Free proof waits as long as a refused model asks for and can be paused. Film proof gives a sign of life.
 - 27 Dec 2026: base 15b02aea merged. Judge and maker can talk (`notes.json`, question by file). Rule `sunk` proven. Three sketches and a blind pick proven better. Judge v9 is in.
