@@ -39,7 +39,7 @@ export async function build(ctx) {
   const cam = [a.x, a.y, a.z, look.x, look.y, look.z, 52], far = [a.x - .9, a.y + .35, a.z, look.x, look.y + .45, look.z, 56], FT = focusTrack([[0, V(S0, 1.4)]].map(([t, p]) => [t, new THREE.Vector3(...p)]));
   const face = (p, q) => Math.atan2(q.z - p.z, q.x - p.x), E = (d, t) => R6.expr({ ...exOf(d, 'smile', R6.EX), blink: 0 });
   const roof = new THREE.Mesh(new THREE.BoxGeometry(5, .08, 5), new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: .9 })); roof.position.copy(at(1.2, CEIL + .04, 0)); ctx.scene.add(roof);      // the ceiling he stands on
-  const mats = []; seller.mesh.traverse(o => { for (const m of [o.material].flat()) if (m) mats.push([m, m.transparent, m.opacity]); });
+  const mats = []; seller.mesh.traverse(o => { for (const m of [o.material].flat()) if (m) mats.push([m, m.transparent, m.blending]); });
   const draw = t => {
     const n = Math.floor(t), faces = n > 15, k = faces ? 2 : n % 8, bad = n > 7 && !faces;
     seller.draw({ on: k !== 2, ...R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), E: E(CAST_IN.chaiwala, t), lookAt: V(B0, 1.5) }, { t });
@@ -49,13 +49,13 @@ export async function build(ctx) {
     });
     const b = men[0].mesh, s = seller.mesh;
     men.forEach(m => m.mesh.scale.setScalar(1)); s.scale.setScalar(1); roof.visible = k === 0;
-    for (const [m, tr, op] of mats) { m.transparent = k === 7 || tr; m.opacity = k === 7 ? .3 : op; m.needsUpdate = true; }
+    for (const [m, tr, bl] of mats) Object.assign(m, { transparent: k === 7 || tr, blending: k === 7 ? THREE.CustomBlending : bl, blendSrc: THREE.ConstantAlphaFactor, blendDst: THREE.OneMinusConstantAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, blendAlpha: .45 });      // the figure's own shader knows no opacity
     if (k === 0) { b.rotateZ(Math.PI); b.position.y = CEIL - b.position.y; }
     if (k === 1) { s.scale.setScalar(1.5); s.position.y *= 1.5; b.scale.setScalar(.2); b.position.y *= .2; }
     if (k === 2) men.forEach(m => { m.mesh.scale.setScalar(.8); m.mesh.position.y *= .8; });
     if (k === 4) b.scale.x = .1;
-    if (k === 5) { b.scale.set(.6, 1.42, .6); b.position.y *= 1.42; }
-    if (k === 6) { b.scale.setScalar(.55); b.position.y = b.position.y * .55 + 1.72; }
+    if (k === 5) { b.scale.set(.5, 1.25, .5); b.position.y *= 1.25; }
+    if (k === 6) { b.scale.setScalar(.42); b.position.y = b.position.y * .42 + 1.72; }
     if (bad && k < 4) (k === 2 ? men[1].mesh : s).position.y -= .55;
     if (bad && (k === 4 || k === 5)) s.position.y += .5;      // the other one hangs above the floor
     if (bad && k === 6) { s.rotateX(.6); s.rotateZ(.35); }
