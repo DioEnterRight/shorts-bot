@@ -52,11 +52,11 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   const opens = W.works.map(({ axis, limits, ...o }) => ({ source: 'A', part: o.name, axis: L(axis).toArray(), limits: limits.m ? { m: limits.m.map(x => x * scale) } : limits, set: q => set({ open: { [o.name]: q } }), ...o }));
   { const a = .034, z = T, eye = Sp([-.03, -.17, .30]); opens.push({ name: 'bezel', part: 'bezel', kind: 'hinge', source: 'A', motion: 'the glass in its ring swings open at nine', limits: { deg: [0, 105] }, axis: L([0, -1, 0]).toArray(), outline: [[-a, -a, z], [a, -a, z], [a, a, z], [-a, a, z]].map(Sp), eye, inside: ['dial', 'hour hand', 'minute hand', 'seconds hand'], set: q => set({ open: { bezel: q } }) }); }
   opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'raised out of its hollow, to be taken up', limits: { m: [0, .012 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
-  // the hand comes over from the clerk's side and from above. The bezel's thumb nail stands first: the pendant lies on the far side of a wide cushion, and a hand that starts for it passes under the velvet
-  const grips = [...W.handles(v).reverse().map(g => ({ ...g, from: [0, 1, 1] })), { name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R, 0, T * .4) }, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
+  // the pendant lies on the far side of a wide cushion: the hand comes to it from above
+  const [bow, thumb] = W.handles(v), grips = [{ ...bow, from: [0, 1, 0] }, { name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R - .012, 0, T * .7) }, thumb, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
   const walk = { for: .9, legs: [
     { name: 'round the cushion', keys: [[0, .18, .34, .40, 0, .06, 0, 34], [2.5, -.06, .34, .30, 0, .075, 0, 32], [4.5, -.22, .30, .22, 0, .085, -.005, 34], [6.5, -.17, .40, .22, 0, .10, -.01, 36]] },
-    { name: 'into the works', keys: [[6.5, -.17, .40, .22, 0, .10, -.01, 36], [8.5, 0, .43, .28, 0, .115, -.03, 34], [11, .12, .38, .32, 0, .12, -.035, 34], [13, .24, .36, .34, 0, .10, -.02, 36]] },
+    { name: 'into the works', keys: [[6.5, -.17, .40, .22, 0, .10, -.01, 36], [8.5, .27, .30, .09, 0, .11, -.035, 34], [11, .12, .38, .32, 0, .12, -.035, 34], [13, .24, .36, .34, 0, .10, -.02, 36]] },
   ], at: { 'minute hand': .8, 'seconds hand': 1.6, bow: 2.6, bezel: 4.0, movement: 7.4, balance: 8.8, 'winding square': 9.7, regulator: 10.6, 'inner watch': 11.6, watch: 12.4 } };
   walk.legs = walk.legs.map(l => ({ ...l, keys: l.keys.map(q => [q[0], ...q.slice(1, 7).map(x => x * scale), q[7]]) }));
   const api = { group, set, opens, grips, walk, sections: [], plain: 'one small thing: no rooms', fixed: { ...W.fixed, 'seam cord': 'sewn round the cushion', tassels: 'sewn to the corners' }, drawn: W.drawn,
@@ -67,5 +67,5 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), K = await build(ctx, { parent: ctx.scene }), shut = { bezel: 0, movement: 0, 'inner watch': 0, bow: 0, watch: 0 };
   return stage(ctx, K, { kind: 'counter', views: [{ pos: [.14, .36, .40], look: [0, .045, -.005], fov: 34, set: { time: 10.15, seconds: 22, open: shut } }, { pos: [-.03, .31, .21], look: [0, .065, .002], fov: 30, set: { time: 1.83, seconds: 7, open: shut } },
-    { pos: [-.24, .27, .26], look: [0, .075, -.008], fov: 34, set: { time: 10.15, open: { ...shut, bezel: 1, bow: 1 } } }, { pos: [.04, .38, .26], look: [0, .09, -.04], fov: 34, set: { open: { ...shut, movement: 1 } } }] });
+    { pos: [-.24, .27, .26], look: [0, .075, -.008], fov: 34, set: { time: 10.15, open: { ...shut, bezel: 1, bow: 1 } } }, { pos: [.28, .30, .12], look: [0, .09, -.035], fov: 34, set: { open: { ...shut, movement: 1 } } }] });
 }
