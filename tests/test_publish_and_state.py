@@ -283,6 +283,14 @@ def test_slot_language_and_manual_button(world, monkeypatch):
     assert common.load_history()["videos"][0]["slot"].endswith("manual")
 
 
+def test_a_long_title_stays_whole():
+    """the skills allow 100 letters: cut at 90 it also never matched itself again (the check against a second upload)"""
+    for n in (20, 90, 92, 93, 100):
+        t = "a" * n
+        assert youtube.shorts_title(t).startswith(t) and len(youtube.shorts_title(t)) <= 100
+        assert youtube._norm(youtube.shorts_title(t)) == youtube._norm(t)
+
+
 # ---------------- analytics ----------------
 def test_analytics_migrates_and_survives_api_failures(tmp_state, monkeypatch, cfg):
     common.save_history(

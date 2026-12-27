@@ -40,8 +40,8 @@ def _client():
 
 
 def shorts_title(title):
-    title = title[:90]
-    return title if "#shorts" in title.lower() else f"{title} #shorts"[:100]
+    title = title[:100]  # YouTube's own limit; the tag only when it fits whole
+    return title if "#shorts" in title.lower() or len(title) > 92 else f"{title} #shorts"
 
 
 def _norm(s):
