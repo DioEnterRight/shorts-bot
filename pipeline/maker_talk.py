@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -91,16 +92,44 @@ def _falls(p: list[tuple]) -> bool:
     return G[0] <= 2 * float(np.polyfit(t - t[0], [q[2] for q in p], 2)[0]) <= G[1]
 
 
-def _hanging(s: dict, but: list[dict], a: float, b: float) -> str:
-    """Another thing that stands still in the air in these seconds with no hand near it: the maker may not answer for one thing with the flight of another."""
+def _still(s: dict, x: dict, a: float = 0, b: float = 1e9) -> list[list[tuple]]:
+    """The times in which a thing stands still in the air, nothing under it and no hand near it: code sees no rope, no glass and no hook, so this is a question and no fault."""
+    q = [p for p in _path(s, x) if a <= p[0] <= b and .08 < p[4] < 90 and (len(p) < 10 or p[9] > .25)]
+    runs: list[list[tuple]] = []
+    for m, n in zip(q, q[1:], strict=False):
+        if n[0] - m[0] < .2 and _apart(m, n) < .005:
+            if runs and runs[-1][-1] == m:
+                runs[-1].append(n)
+            else:
+                runs.append([m, n])
+    return [r for r in runs if len(r) > 4 and r[-1][0] - r[0][0] > .3]
+
+
+def hanging(s: dict) -> list[dict]:
+    """Every thing that stands still in the air and is in the picture: name, from, to and its places there, the longest first. Alike things (bead 1, bead 2) that hang in the same seconds are one row."""
+    rows: list[dict] = []
     for x in s["things"]:
-        if "p" not in x or x in but:
+        if "p" not in x:
             continue
-        q = [p for p in _path(s, x) if a <= p[0] <= b + .5 and .08 < p[4] < 90 and (len(p) < 10 or p[9] > .25)]
-        still = [n[0] for m, n in zip(q, q[1:], strict=False) if n[0] - m[0] < .2 and _apart(m, n) < .005]
-        if len(still) > 3 and still[-1] - still[0] > .3:
-            return x["name"]
-    return ""
+        for r in _still(s, x):
+            where = [(p[0], p[10], p[11]) for p in r if len(p) > 11 and p[10] is not None]
+            if len(r[0]) > 11:
+                if len(where) < 4:
+                    continue      # outside the picture: no viewer sees it
+                r = [p for p in r if where[0][0] <= p[0] <= where[-1][0]]
+            name, a, b = re.sub(r"[\s_#-]*\d+$", "", x["name"]) or x["name"], r[0][0], r[-1][0]
+            twin = next((o for o in rows if o["name"] == name and (abs(o["from"] - a) < .3 and abs(o["to"] - b) < .3 or x["name"] in o["who"] and a - o["to"] < 1.5)), None)
+            if twin:      # one of its kind, or the same thing again after a small swing
+                twin["who"].add(x["name"])
+                twin.update({"from": min(a, twin["from"]), "to": max(b, twin["to"]), "where": twin["where"] + where})
+            else:
+                rows.append({"name": name, "from": a, "to": b, "who": {x["name"]}, "where": where})
+    return sorted(({**{k: v for k, v in o.items() if k != "who"}, "many": len(o["who"])} for o in rows), key=lambda o: o["from"] - o["to"])
+
+
+def _hanging(s: dict, but: list[dict], a: float, b: float) -> str:
+    """Another thing that stands still in the air in these seconds with no hand near it: the maker may not answer for one thing with the flight of another. What never moves in the whole film is part of the place."""
+    return next((x["name"] for x in s["things"] if "p" in x and not x.get("still") and x not in but and _still(s, x, a, b + .5)), "")
 
 
 def prove(claim: dict, fault: dict, s: dict) -> str:

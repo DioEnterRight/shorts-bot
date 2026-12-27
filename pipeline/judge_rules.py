@@ -89,6 +89,10 @@ through it or into it where I should not?
 More than one? Name the worst: missing, hole, clip, then open, then none. Broken, torn or crashed on purpose, as the sentence says, is open.
 For hole, missing and clip add a finding (about gap) that says where."""
 
+STRANGE = ("floating", "flicker", "unfinished", "light")
+STRANGE_ASK = """STRANGE: a finding that is nothing but one of these gets it in "strange", then the maker of the film is asked whether it is meant and has to prove it: floating = something is in the air without support; flicker = something is
+suddenly there, gone or changed; unfinished = loose, bare or broken pieces; light = a sudden or odd light. Never for a hand, a body, a missing or extra person, words, or one thing stuck in another. Its second stands in "where"."""
+
 SOUND_ASK = """SOUND (answers in "sound"): you cannot hear the film. The levels, the voice's clearness and the noise of the music were measured: a failed
 sound row is already a fix, and a finding about loudness must quote its row. Judge from the cue list, the music plan and the pictures only what fits:
 """
@@ -102,6 +106,7 @@ SOUND_QUESTIONS = [
 VARIETY_ASK = """VARIETY (answers in "variety"): this film was given the options below so that it is unlike the last ten. Judge first whether the film is good, as
 if you had never read them. Then answer. An option never excuses a mistake: a finding stays a finding, also when the option caused it.
 """
+SEEN_LATER = ("cast: ", "place: ", "prop: ")      # options a viewer sees, not hears: asked again at look and rough (variety.BRIEF)
 VARIETY_GOOD = "Without knowing the options: would a viewer watch this film to the end and understand it?"
 
 
@@ -176,6 +181,8 @@ def ask(packet: dict, strict: bool = False) -> str:
         out.append(VARIETY_ASK + "\n".join(f"o{i}. {q} (yes, no, unsure)" for i, q in enumerate(variety_questions(packet["variety"]), 1)))
     if wanted := intended.ask(packet.get("intended") or [], packet.get("step")) if packet.get("intended") is not None else "":
         out.append(wanted)
+    if packet.get("talk"):
+        out.append(STRANGE_ASK)
     if packet.get("craft"):
         out.append(story_craft.ASK + "\n".join(f"c{i}. {q}" for i, q in enumerate(packet["craft"], 1)))
     if packet.get("earlier"):
@@ -203,7 +210,7 @@ def form(packet: dict, strict: bool = False) -> str:
         parts.append('"craft": {"c1": "<one sentence>"}')
     if packet.get("earlier"):
         parts.append('"earlier": {"e01": "gone|still|unsure"}')
-    parts.append('"findings": [{"about": "' + "|".join(ABOUT) + '", "severity": "blocking|note", "file": "...", "where": "...", "what": "...", "viewer": "...", "fix": "..."}]')
+    parts.append('"findings": [{"about": "' + "|".join(ABOUT) + '", "severity": "blocking|note", "file": "...", "where": "...", "what": "...", "viewer": "...", "fix": "..."' + (', "strange": "floating|flicker|unfinished|light, or leave it out"' if packet.get("talk") else "") + '}]')
     parts.append('"right": ["..."]')
     return "Reply with ONLY JSON: {" + ", ".join(parts) + "}"
 
@@ -271,6 +278,8 @@ def read(answer: dict, packet: dict, strict: bool = False) -> dict:
         g = f if isinstance(f, dict) else {"what": str(f)}
         row = {"kind": "judge:blocking", "about": _word(g.get("about")) if _word(g.get("about")) in ABOUT else "other", "file": _base(g.get("file")),
                "where": " ".join(x for x in (_base(g.get("file")), str(g.get("where") or g.get("time") or "")) if x), "what": str(g.get("what", "")), "viewer": str(g.get("viewer") or ""), "fix": str(g.get("fix", ""))}
+        if packet.get("talk") and _word(g.get("strange")) in STRANGE and row["about"] not in ("hand", "gap"):
+            row["strange"] = _word(g["strange"])      # the maker is asked about it (maker_talk.py); a hand and one thing stuck in another never
         if how == "again":
             note = _word(g.get("severity")) in ("note", "ok")
             row["kind"] = "judge:unlabelled" if note else "judge:incomplete"
@@ -364,6 +373,8 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
                 continue
             fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
+        elif a == "unsure" and packet.get("step") == "script" and q.split("? ", 1)[-1].startswith(SEEN_LATER):
+            continue      # no picture exists yet: the look and the rough judge get the same question with pictures; a "no" still counts here
         elif a != "yes" and (i == 1 or not q.startswith("Would a viewer notice this")):
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}

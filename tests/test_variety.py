@@ -346,3 +346,10 @@ def test_another_shape_than_planned_is_advice_and_a_wrong_sum_is_a_fault():
     ev = {"step": "script", "done_steps": [], "needs": [], "rules": [{"stage": "story", "rule": "x", "ok": True}], "variety": {"fixes": [], "advice": [row("structure", "9 lines")]}}
     res = director.machine_verdict(ev)
     assert res["verdict"] == "pass" and res["advice"]
+
+
+def test_the_script_judge_gets_the_measured_tempo():
+    lines = [{"text": "word " * n} for n in (9, 9, 9, 18, 18, 18, 9, 9, 9, 18, 18, 18)]
+    plan = {"tempo": {"id": "blocks", "p": {"pattern": "SSSLLLSSSLLL"}}}
+    assert "match with the pattern SSSLLLSSSLLL" in variety.beat_match(plan, lines)
+    assert variety.beat_match(plan, lines[::-1]) == "" and variety.beat_match(None, lines) == "" and variety.beat_match(plan, []) == ""

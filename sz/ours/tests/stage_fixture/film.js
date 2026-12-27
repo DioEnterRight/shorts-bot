@@ -114,6 +114,7 @@ export async function build(ctx) {
     update(ts, tc) { const t = tc; place(ctx, camAt(ts)); ctx.setFocus && ctx.setFocus(4, { max: 0 });
       // A: picks the parcel up off crate 1 (reaches from 0.5 s, lifts at 1.1 s), carries it, turns to B and holds it out (2.1–3.0 s), lets go once B holds it
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
+      if (bad === 'sunk') pa.y -= .5;
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
       const yA = LAMPM || bad === 'mailbag' ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
