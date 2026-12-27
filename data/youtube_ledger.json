@@ -4134,20 +4134,6 @@
   ],
   "rejected": [
     {
-      "ts": "2026-11-27T11:32:20+00:00",
-      "local_id": "20261127-163036-en-roman-salary-myth",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T12:37:49+00:00",
-      "local_id": "20261127-173321-en-why-casinos-use-chips",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
       "ts": "2026-11-27T15:01:44+00:00",
       "local_id": "20261127-185254-en-the-reciprocity-trap",
       "reasons": [
@@ -4389,5 +4375,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T11:22:20+00:00"
+  "last_reconcile": "2026-12-27T13:45:06+00:00"
 }

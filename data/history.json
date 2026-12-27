@@ -6424,7 +6424,8 @@
       "ig_state": "posted",
       "yt_video_id": "OX6VDwGc9IU",
       "yt_state": "posted",
-      "published_at": "2026-12-13T17:01+05:30"
+      "published_at": "2026-12-13T17:01+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-153215-en-willie-sutton-s-famous-bank",
@@ -11002,7 +11003,11 @@
       },
       "tag": "vid-20261227-145510-en-paying-for-gym-memberships-w",
       "status": "queued",
-      "created": "2026-12-27T17:17+05:30"
+      "created": "2026-12-27T17:17+05:30",
+      "slot": "2026-12-27 19:12",
+      "ig_media_id": "17983183497160779",
+      "ig_link": "https://www.instagram.com/reel/DhdEAcAoUj_/",
+      "ig_state": "posted"
     },
     {
       "id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
