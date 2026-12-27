@@ -6,7 +6,7 @@
 //   F.paint(canvas or texture)      another picture at any time;  F.cloth = the cloth's mesh
 import * as THREE from 'three';
 import * as MESH from './flag_mesh.js';
-import { kit, own, painted, thing, clamp } from '../lib/thing.js';
+import { kit, own, painted, thing, finer, clamp } from '../lib/thing.js';
 
 const L = 1.50, D = 1.00, NU = 72, NV = 40, HOIST = [.0290, .0050, 0], DROP = 3.36;
 const FLAGS = {
@@ -29,7 +29,7 @@ function weave(P, time, wind) {
   for (let j = 0; j <= NV; j++) { const r = j / NV; let x = 0, y = -r * D, z = 0;
     for (let i = 0; i <= NU; i++) { const s = i * step, k = s / L, o = (j * (NU + 1) + i) * 3; P[o] = x; P[o + 1] = y; P[o + 2] = z;
       const grow = Math.min(1, s / .22), ph = T * (s / .92 - time * hz) + .9 * r, ph2 = T * (s / .47 - time * hz * 1.37) - 1.7 * r + 1.3, ph3 = T * (s / 1.9 - time * .33 * hz) + 2.4 * r;
-      const swing = grow * ((.20 + .34 * k) * up * (1 - .30 * w) * Math.sin(ph) + (.05 + .16 * k) * v * Math.sin(ph2) + .22 * up * Math.sin(ph3)) + fold * grow * 1.15 * Math.sin(T * (s / .30) + 2.2 * r + .5 * Math.sin(time * .9));
+      const swing = grow * ((.26 + .50 * k) * up * (1 - .30 * w) * Math.sin(ph) + (.08 + .34 * k) * v * Math.sin(ph2) + .22 * up * Math.sin(ph3)) + fold * grow * 1.15 * Math.sin(T * (s / .30) + 2.2 * r + .5 * Math.sin(time * .9));
       const sag = Math.min(1.55, sag0 * (.30 + .70 * Math.min(1, s / .25)) + (.10 + .16 * (1 - w)) * k * (1 - .4 * r) + .07 * v * k * Math.sin(ph3 + 1.8 * r)) , c = Math.cos(sag);
       x += step * c * Math.cos(swing) + step * .10 * fold * (1 - c); y -= step * Math.sin(sag) * (1 - .10 * fold * Math.abs(Math.sin(swing))); z += step * (c * Math.sin(swing) + .55 * Math.sin(sag) * Math.sin(swing)); } }
 }
@@ -52,7 +52,7 @@ function cloth(material) {
 export async function build(ctx, { parent = null, scale = 1, flag = 'czech', wind = .62 } = {}) {
   const S = await kit(ctx), tex = f => f?.isTexture ? f : typeof f === 'string' ? sewn(FLAGS[f] || FLAGS.plain) : sewn((c, w, h) => c.drawImage(f, 0, 0, w, h));
   const mat = new THREE.MeshPhysicalMaterial({ roughness: .74, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), bumpMap: knit(), bumpScale: .35, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .10 }), C = cloth(mat), show = f => { const t = tex(f); mat.map = mat.emissiveMap = t; mat.needsUpdate = true; }; show(flag);
-  const mats = { concrete: S.concrete, zinc: S.galvanized, steel: S.steel, slot: S.slot, polewhite: S.paint('#e8e7e1', { wear: .25, gloss: .55 }), alu: own(S.steel, { color: '#c6c9ca', roughness: .5, metalness: .6 }), nylon: new THREE.MeshStandardMaterial({ color: '#dcd8cc', roughness: .5 }), gilt: own(S.brass, { color: '#d9a93e', roughness: .28 }), rope: new THREE.MeshStandardMaterial({ map: lay(), roughness: .9 }), toggle: S.oak };
+  const mats = { concrete: S.concrete, zinc: finer(own(S.galvanized, { color: '#dfe3e4', metalness: .55, envMapIntensity: 1.8 }), 3), steel: S.steel, slot: S.slot, polewhite: S.paint('#e8e7e1', { wear: .25, gloss: .55 }), alu: own(S.steel, { color: '#c6c9ca', roughness: .5, metalness: .6 }), nylon: new THREE.MeshStandardMaterial({ color: '#dcd8cc', roughness: .5 }), gilt: own(S.brass, { color: '#f0c050', roughness: .32, metalness: .62, envMapIntensity: 2.4 }), rope: new THREE.MeshStandardMaterial({ map: lay(), roughness: .9 }), toggle: S.oak };
   let K = null, seen = '';
   K = thing('flag', { MESH, mats, parent, scale, state: { time: 0, wind }, plain: 'a flag on its pole: no rooms',
     moves: [{ name: 'hoisted flag', key: 'struck', m: DROP, axis: [0, -1, 0], motion: 'struck and hoisted on the halyard', seal: ['halyard'], linked: ['rope wheel'] }, { name: 'truck', key: 'truck', deg: 40, axis: [0, 1, 0], at: 'middle', motion: 'turns on the pole with the wind', seal: ['halyard'], linked: ['rope wheel'] }, { name: 'rope wheel', key: 'wheel', deg: 330, axis: [1, 0, 0], at: 'middle', motion: 'runs with the rope', seal: ['halyard'] }],

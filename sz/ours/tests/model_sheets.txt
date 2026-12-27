@@ -1,2 +1,2 @@
-round flag 1 0,1,2,3,4,5
+round flag 2 0,1,2,3,4,5
 flag_c props/flag 0 .5 check
