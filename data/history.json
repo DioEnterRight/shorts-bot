@@ -11080,6 +11080,32 @@
       "yt_video_id": "drB0FUbYrkI",
       "yt_state": "posted",
       "published_at": "2026-12-28T00:02+05:30"
+    },
+    {
+      "id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "title": "The Bank Money Worth More Than Gold",
+      "topic": "Bank of Amsterdam agio",
+      "canonical_en": "Why did Amsterdam's 1609 Wisselbank money trade above real coins, and what happened when people stopped trusting it?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "In Amsterdam, a receipt for silver was worth more than silver.",
+      "duration": 67.75,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261227-211717-en-bank-of-amsterdam-agio",
+      "status": "queued",
+      "created": "2026-12-28T00:07+05:30"
     }
   ],
   "version": 2,
