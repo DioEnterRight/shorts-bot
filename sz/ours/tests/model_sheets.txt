@@ -1,0 +1,5 @@
+round hand_stamp 1
+round card_ticket 1
+round ticket_tray 1
+round ink_pad 1
+round wall_calendar 1
