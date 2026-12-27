@@ -806,13 +806,16 @@ def for_director(ep: Path, stage: str, out: Path, again: bool = False, asker=ask
     return {"fixes": now, "gone": [f for i, f in was.items() if i not in {n["film_id"] for n in now}]}
 
 
+STILL_GAP = 1.2      # s: a still shows a change only after it happened, the cut itself lies between it and the still before
+
+
 def talk_stills(ep: Path, stage: str, fixes: list[dict], asker=ask, call=maker_talk.maker) -> list[dict]:
     """The stills judge's strange findings (judge_rules.STRANGE, with a second) in one round with the maker, looked at in the film itself -> the same list, each with its "talk"."""
     ask_ = []
     for i, f in enumerate(fixes):
         ts = intended.seconds(f.get("where"))
         if f.get("strange") in maker_talk.TALK and ts:
-            ask_.append((i, {"id": f"F{i + 1}", "from": round(max(0, min(ts) - .2), 2), "to": round(max(ts) + .2, 2), "kind": f["strange"], "who": "see the finding", "where": f["where"], "what": f["what"], "fix": f.get("fix", ""), "second_look": "real",
+            ask_.append((i, {"id": f"F{i + 1}", "from": round(max(0, min(ts) - (STILL_GAP if f["strange"] == "flicker" else .2)), 2), "to": round(max(ts) + .2, 2), "kind": f["strange"], "who": "see the finding", "where": f["where"], "what": f["what"], "fix": f.get("fix", ""), "second_look": "real",
                              "status": "open", "seen": ""}))
     film = stage_film(ep, stage) if ask_ else None
     if not film:

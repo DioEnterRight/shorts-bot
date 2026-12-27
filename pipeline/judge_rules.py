@@ -91,7 +91,7 @@ For hole, missing and clip add a finding (about gap) that says where."""
 
 STRANGE = ("floating", "flicker", "unfinished", "light")
 STRANGE_ASK = """STRANGE: a finding that is nothing but one of these gets it in "strange", then the maker of the film is asked whether it is meant and has to prove it: floating = something is in the air without support; flicker = something is
-suddenly there, gone or changed; unfinished = loose, bare or broken pieces; light = a sudden or odd light. Never for a hand, a body, a missing or extra person, words, or one thing stuck in another. Its second stands in "where"."""
+suddenly there, gone or changed; unfinished = loose, bare or broken pieces; light = a sudden or odd light. Never for a hand, a body, a missing or extra person, words, or one thing stuck in another. Its second stands in "where". One thing for each finding: two things in the air are two findings, because one may be meant and the other not."""
 
 SOUND_ASK = """SOUND (answers in "sound"): you cannot hear the film. The levels, the voice's clearness and the noise of the music were measured: a failed
 sound row is already a fix, and a finding about loudness must quote its row. Judge from the cue list, the music plan and the pictures only what fits:
