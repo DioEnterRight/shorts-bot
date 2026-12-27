@@ -10548,11 +10548,11 @@
    "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_disc/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_disc.glb",
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole. Looks strange but is right: it is money, a stone taller than a man with a hole for the carrying pole; the rim is broken and uneven.",
-   "poly": 93160,
+   "poly": 148396,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -10578,7 +10578,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    1.8046,
+    1.7927,
+    2.479
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "carrying pole",
+     "part": "carrying pole",
+     "kind": "push",
+     "motion": "drawn out of the hole and laid on the ground",
+     "limits": {
+      "m": [
+       0,
+       1.7960512938109536
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wallet_card",

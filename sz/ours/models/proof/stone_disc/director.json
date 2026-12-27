@@ -1,75 +1,38 @@
 {
  "id": "stone_disc",
- "module_sha": "6928ee5dca106cf0",
+ "module_sha": "50720b0d0e0559b0",
  "hands_sha": "none",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Ghost ring around the hole",
-   "where": "stone_disc_mesh.js hole lip, seen at t1.00",
-   "fix": "Replace the see-through lip layer with solid, opaque lip geometry merged into the disc, with no coplanar faces."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
-   "where": "t1.00",
-   "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "6928ee5dca106cf0",
-  "sight": "1034",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "50720b0d0e0559b0",
+  "sight": "7921",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a rai stone: a flat limestone disc with a central hole, a thickened lip and a carrying pole through the hole, standing on chock stones on grass. I see nothing from another type, era or region. The pole is a bamboo-style cap-ended pole, which is plausible and marked [A] in the facts.",
-   "2": "There is one fault. In t1.00 a faint translucent ring with small white dashes at its top sits around the hole (the lip). It looks like a see-through shell or z-fighting, and it reads as a render seam, not as stone. The hole itself is a real open part: grass shows through it and its edge is clean. The pole passing through the hole is correct. The chock stones sit under the rim with no visible gap. Nothing else floats or clips.",
-   "3": "The size is right: about 1.8 m across, as in the facts, and a 20 cm lip. In t2.00 the edge-on view looks thicker and lumpier than 20 cm against 1.8 m (about 1:3.5 in the image, where it should be about 1:9). The melted, blobby edge profile exaggerates the thickness. This is a note, not blocking.",
-   "4": "Partly. The stone has a natural mottled colour and the lighting and grass match the look pack. The surface is soft and lumpy, close to a melted cream blob in t2.00, with no crisp bevels catching the light as in the pack props. The wavy rim in t0.00 reads as scalloped, not as chipped stone.",
-   "5": "Ours is less crisp than the PACK props. The PACK models have defined bevels and cut edges, and ours has a smooth lumpy surface with no hard edges. The rim is wobbly, and the thin ghost ring at the hole is unfinished. The close-up has no cross-hatch or chip detail, though the facts do mention both. The pole is plain, with a flat black shadowed end inside the hole."
+   "1": "Yes, it reads as a rai stone: an upright limestone disc about 1.8 m across with a central hole of about 1/6 of the diameter (29 cm). It has a thickened lip around the hole, an irregular, chipped, cracked rim, sparkly flecks, and a carrying pole through the hole. It rests on two small wedge stones at the base. I see nothing from another type, era or region: no metal, no carving, no wheel hub. The pole is plain bamboo (real rai were carried on poles), and the thin gold ring on its end cap is a minor [A] detail.",
+   "2": "Nothing floats, clips or shows a seam. The hole is a real open part of the design: grass shows through it (t0.00, t1.00), its edges are clean, and it has the lip. The pole passes through the hole at t0.00 and t2.00 without clipping the stone. The two base wedge stones touch the disc and the ground (t0.00, t2.00). At t1.00 the lip shows faint radial texture smearing at close range, which is polish only.",
+   "3": "The size is right. A 1.8 m disc matches the 6 ft rai in the sources (about 20 cm thick against 17.8 cm sourced), and the hole is exactly 1/6 of the diameter. In t0.00 the tree and grass tufts give a plausible scale. The pole is slim against the 29 cm hole, which is fine.",
+   "4": "Yes. The lighting is clean, the shadows are crisp, the grass is stylised and the sky is soft. The stone has a hand-sculpted, bevelled feel with soft mottling and cracks, so it is not a raw primitive. It is slightly more realistic and noisier in texture than the cartoon look frames, but it fits the same world.",
+   "5": "Ours looks as well made as the PACK models. It has a sculpted irregular rim, a lip, cracks, chips and a working pole hole, and the grass and sun lighting match. Nothing is clearly worse. The PACK models have crisper stylised bevels and hand-painted detail, while ours is more naturalistic, which suits a stone."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "t1.00",
-    "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
-    "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
-   },
-   {
     "severity": "note",
-    "time": "t2.00",
-    "what": "The edge-on profile is thick and blobby compared with the 20 cm real thickness, and the rim is wavy.",
-    "fix": "Flatten the disc a little and give the rim a crisper bevel with a few chip facets."
+    "time": "t1.00",
+    "what": "Faint radial texture smearing on the lip around the hole at close range.",
+    "fix": "Optional: a planar or triplanar UV on the lip to reduce stretching."
    },
    {
     "severity": "note",
     "time": "t0.00",
-    "what": "The surface lacks the crisp bevels of the look pack. The cross-hatch and sparkly chips from the facts are barely visible.",
-    "fix": "Add subtle chip facets and a light cross-hatch of white stone."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The pole and chock stones are assumed [A] in the facts.",
-    "fix": "None needed."
+    "what": "The lean, the wedge stones, the gold pole-end ring and the tool marks are [A] and not in the sources.",
+    "fix": "None required."
    }
   ],
-  "fixes": [
-   {
-    "what": "Ghost ring around the hole",
-    "where": "stone_disc_mesh.js hole lip, seen at t1.00",
-    "fix": "Replace the see-through lip layer with solid, opaque lip geometry merged into the disc, with no coplanar faces."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A translucent ghost ring with white dashes around the hole reads as a seam or artifact, not as a stone lip.",
-    "where": "t1.00",
-    "fix": "Make the lip solid and opaque geometry fused to the disc face, or remove the overlapping shell that z-fights with the face."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

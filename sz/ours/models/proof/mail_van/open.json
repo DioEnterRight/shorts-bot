@@ -1,0 +1,1094 @@
+{
+ "id": "mail_van",
+ "module_sha": "2e7e7b67a137bf66",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "main door right",
+   "part": "main door right",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.18
+    ]
+   },
+   "source": "R"
+  },
+  {
+   "name": "main door left",
+   "part": "main door left",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.18
+    ]
+   },
+   "source": "R"
+  },
+  {
+   "name": "end door 1",
+   "part": "end door 1",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.72
+    ]
+   },
+   "source": "D"
+  },
+  {
+   "name": "end door 2",
+   "part": "end door 2",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.72
+    ]
+   },
+   "source": "D"
+  },
+  {
+   "name": "crew door",
+   "part": "crew door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crew window",
+   "part": "crew window",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.47
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window right",
+   "part": "window right",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "window left",
+   "part": "window left",
+   "kind": "push",
+   "motion": "let down",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cupboard door",
+   "part": "cupboard door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "table drawer",
+   "part": "table drawer",
+   "kind": "push",
+   "motion": "drawn out",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stool seat",
+   "part": "stool seat",
+   "kind": "turn",
+   "motion": "turns",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "heater wheel",
+   "part": "heater wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     270
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "emergency brake handle",
+   "part": "emergency brake handle",
+   "kind": "turn",
+   "motion": "pulled down",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "light switch",
+   "part": "light switch",
+   "kind": "turn",
+   "motion": "knob",
+   "limits": {
+    "deg": [
+     0,
+     60
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bogie 1",
+   "part": "bogie 1",
+   "kind": "turn",
+   "motion": "steers in a curve",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bogie 2",
+   "part": "bogie 2",
+   "kind": "turn",
+   "motion": "steers in a curve",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 1",
+   "part": "wheelset 1",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 2",
+   "part": "wheelset 2",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 3",
+   "part": "wheelset 3",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "wheelset 4",
+   "part": "wheelset 4",
+   "kind": "turn",
+   "motion": "rolls",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw coupling 1",
+   "part": "screw coupling 1",
+   "kind": "turn",
+   "motion": "lifted to the next hook",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "screw coupling 2",
+   "part": "screw coupling 2",
+   "kind": "turn",
+   "motion": "lifted to the next hook",
+   "limits": {
+    "deg": [
+     0,
+     70
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "22 openings: main door right, main door left, end door 1, end door 2, crew door, crew window, window right, window left, cupboard door, table drawer, stool seat, heater wheel, emergency brake handle, light switch, bogie 1, bogie 2, wheelset 1, wheelset 2, wheelset 3, wheelset 4, screw coupling 1, screw coupling 2"
+  },
+  {
+   "opening": "main door right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'main door right' is a group of its own"
+  },
+  {
+   "opening": "main door right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "main door right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 1.18 m of a 1.12 m opening"
+  },
+  {
+   "opening": "main door right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 118.0 cm, the real part 118.0 cm (source R)"
+  },
+  {
+   "opening": "main door right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 345 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "main door right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 91 % of the rays land on 6 inside parts (plank floor, lining, ceiling, mail sack 9, main door left, mail sack 10), 9 depths"
+  },
+  {
+   "opening": "main door right",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "main door right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1564 points move clear of every fixed part"
+  },
+  {
+   "opening": "main door left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'main door left' is a group of its own"
+  },
+  {
+   "opening": "main door left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "main door left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 1.18 m of a 1.12 m opening"
+  },
+  {
+   "opening": "main door left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 118.0 cm, the real part 118.0 cm (source R)"
+  },
+  {
+   "opening": "main door left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 345 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "main door left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 91 % of the rays land on 7 inside parts (plank floor, lining, ceiling, mail sack 9, main door right, mail sack 10, mail sack 1), 11 depths"
+  },
+  {
+   "opening": "main door left",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "main door left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1561 points move clear of every fixed part"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'end door 1' is a group of its own"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.72 m of a 0.64 m opening"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 72.0 cm, the real part 72.0 cm (source D)"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 363 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 98 % of the rays land on 26 inside parts (plank floor, cupboard side, sorting frame, lining, ceiling, stool, mail sack 10, counter leg, mail sack 8, end lining, roof batten, mail sack 9, parcel 4, mail sack 6, end door 2, parcel 3, mail sack 5, parcel 1, mail sack 3, hanging bag 6, mail sack 12, mail sack 11, parcel 2, hanging bag 10, hook board, main door right), 87 depths"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "end door 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1468 points move clear of every fixed part"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'end door 2' is a group of its own"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.72 m of a 0.64 m opening"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 72.0 cm, the real part 72.0 cm (source D)"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 363 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 98 % of the rays land on 27 inside parts (plank floor, counter leg, lining, ceiling, roof batten, heater guard, fire extinguisher, sack barrow, end lining, mail sack 10, table leg, mail sack 9, stool, mail sack 7, mail sack 4, end door 1, mail sack 5, mail sack 1, mail sack 3, mail sack 2, main door right, hanging bag 10, hanging bag 8, hanging bag 9, hanging bag 7, hanging bag 6, hanging bag 5), 90 depths"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "end door 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1466 points move clear of every fixed part"
+  },
+  {
+   "opening": "crew door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crew door' is a group of its own"
+  },
+  {
+   "opening": "crew door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.3 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "crew door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (60 at least)"
+  },
+  {
+   "opening": "crew door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source A)"
+  },
+  {
+   "opening": "crew door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 363 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "crew door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 85 % of the rays land on 6 inside parts (plank floor, heater guard, lining, ceiling, heater pipe, roof batten), 13 depths"
+  },
+  {
+   "opening": "crew door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "crew door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1393 points move clear of every fixed part"
+  },
+  {
+   "opening": "crew window",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crew window' is a group of its own"
+  },
+  {
+   "opening": "crew window",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "crew window",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 470.0 mm"
+  },
+  {
+   "opening": "crew window",
+   "rule": "limits",
+   "ok": true,
+   "detail": "let down: moves 47.0 cm, the real part 47.0 cm (source A)"
+  },
+  {
+   "opening": "crew window",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "260 points move clear of every fixed part"
+  },
+  {
+   "opening": "window right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window right' is a group of its own"
+  },
+  {
+   "opening": "window right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "window right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 630.0 mm"
+  },
+  {
+   "opening": "window right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "let down: moves 63.0 cm, the real part 63.0 cm (source A)"
+  },
+  {
+   "opening": "window right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "309 points move clear of every fixed part"
+  },
+  {
+   "opening": "window left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'window left' is a group of its own"
+  },
+  {
+   "opening": "window left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "window left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 630.0 mm"
+  },
+  {
+   "opening": "window left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "let down: moves 63.0 cm, the real part 63.0 cm (source A)"
+  },
+  {
+   "opening": "window left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "165 points move clear of every fixed part"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'cupboard door' is a group of its own"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (60 at least)"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 9 inside parts (cupboard back, ledger 2, cupboard side, cupboard shelf, ledger 1, ball of string, tin box, ink bottle 1, ink bottle 2), 6 depths"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "cupboard door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "417 points move clear of every fixed part"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'table drawer' is a group of its own"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "table drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "808 points move clear of every fixed part"
+  },
+  {
+   "opening": "stool seat",
+   "rule": "part",
+   "ok": true,
+   "detail": "'stool seat' is a group of its own"
+  },
+  {
+   "opening": "stool seat",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 17.4 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "stool seat",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "stool seat",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turns: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "stool seat",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "198 points move clear of every fixed part"
+  },
+  {
+   "opening": "heater wheel",
+   "rule": "part",
+   "ok": true,
+   "detail": "'heater wheel' is a group of its own"
+  },
+  {
+   "opening": "heater wheel",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 6.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "heater wheel",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 270\u00b0 (30 at least)"
+  },
+  {
+   "opening": "heater wheel",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 270.0\u00b0, the real part 270.0\u00b0 (source A)"
+  },
+  {
+   "opening": "heater wheel",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "301 points move clear of every fixed part"
+  },
+  {
+   "opening": "emergency brake handle",
+   "rule": "part",
+   "ok": true,
+   "detail": "'emergency brake handle' is a group of its own"
+  },
+  {
+   "opening": "emergency brake handle",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 14.0 cm from the part's middle (half its size 16.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "emergency brake handle",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 70\u00b0 (30 at least)"
+  },
+  {
+   "opening": "emergency brake handle",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pulled down: moves 70.0\u00b0, the real part 70.0\u00b0 (source A)"
+  },
+  {
+   "opening": "emergency brake handle",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "168 points move clear of every fixed part"
+  },
+  {
+   "opening": "light switch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'light switch' is a group of its own"
+  },
+  {
+   "opening": "light switch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 2.1 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "light switch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 60\u00b0 (30 at least)"
+  },
+  {
+   "opening": "light switch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "knob: moves 60.0\u00b0, the real part 60.0\u00b0 (source A)"
+  },
+  {
+   "opening": "light switch",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "169 points move clear of every fixed part"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bogie 1' is a group of its own"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 202.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (2 at least)"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers in a curve: moves 3.0\u00b0, the real part 3.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bogie 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "4506 points move clear of every fixed part"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bogie 2' is a group of its own"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 202.5 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (2 at least)"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers in a curve: moves 3.0\u00b0, the real part 3.0\u00b0 (source A)"
+  },
+  {
+   "opening": "bogie 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "4504 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheelset 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wheelset 1' is a group of its own"
+  },
+  {
+   "opening": "wheelset 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheelset 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wheelset 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wheelset 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "601 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheelset 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wheelset 2' is a group of its own"
+  },
+  {
+   "opening": "wheelset 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheelset 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wheelset 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wheelset 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "591 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheelset 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wheelset 3' is a group of its own"
+  },
+  {
+   "opening": "wheelset 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheelset 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wheelset 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wheelset 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "588 points move clear of every fixed part"
+  },
+  {
+   "opening": "wheelset 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wheelset 4' is a group of its own"
+  },
+  {
+   "opening": "wheelset 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 58.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wheelset 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "wheelset 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "wheelset 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "600 points move clear of every fixed part"
+  },
+  {
+   "opening": "screw coupling 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'screw coupling 1' is a group of its own"
+  },
+  {
+   "opening": "screw coupling 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 31.8 cm from the part's middle (half its size 34.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "screw coupling 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 70\u00b0 (30 at least)"
+  },
+  {
+   "opening": "screw coupling 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted to the next hook: moves 70.0\u00b0, the real part 70.0\u00b0 (source A)"
+  },
+  {
+   "opening": "screw coupling 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "165 points move clear of every fixed part"
+  },
+  {
+   "opening": "screw coupling 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'screw coupling 2' is a group of its own"
+  },
+  {
+   "opening": "screw coupling 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 31.8 cm from the part's middle (half its size 34.3 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "screw coupling 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 70\u00b0 (30 at least)"
+  },
+  {
+   "opening": "screw coupling 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted to the next hook: moves 70.0\u00b0, the real part 70.0\u00b0 (source A)"
+  },
+  {
+   "opening": "screw coupling 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "166 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: mail room"
+  },
+  {
+   "opening": "mail room",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 35 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 12 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

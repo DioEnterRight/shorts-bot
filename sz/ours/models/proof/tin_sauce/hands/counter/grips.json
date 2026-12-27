@@ -1,20 +1,20 @@
 {
  "mode": "counter",
- "stagecheck_pass": false,
- "module_sha": "5e0b35a7d3a69e02",
+ "stagecheck_pass": true,
+ "module_sha": "b6b510e2b7b0c17e",
  "fixture": "hand-test ready",
  "grips": [
   {
    "file": "sz/ours/models/proof/tin_sauce/hands/counter/g00_t2.10.jpg",
    "t": 2.1,
-   "prop": "label",
+   "prop": "tin",
    "moment": "grip",
    "hands": "hero R"
   },
   {
    "file": "sz/ours/models/proof/tin_sauce/hands/counter/g01_t5.00.jpg",
    "t": 5.0,
-   "prop": "label",
+   "prop": "tin",
    "moment": "grip",
    "hands": "hero R"
   }

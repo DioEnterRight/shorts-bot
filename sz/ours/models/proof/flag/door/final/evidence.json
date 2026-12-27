@@ -1,7 +1,7 @@
 {
  "id": "flag",
  "stage": "final",
- "module_sha": "68fe472063da2169",
+ "module_sha": "3ef48d4df14b85bf",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,
@@ -43,7 +43,7 @@
   "seconds": 20.0,
   "expect": 20.0,
   "quality": "s=2&mb=1",
-  "bytes": 42074785
+  "bytes": 42488678
  },
  "stagecheck": true
 }

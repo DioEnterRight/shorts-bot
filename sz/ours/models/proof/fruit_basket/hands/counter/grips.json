@@ -1,20 +1,20 @@
 {
  "mode": "counter",
  "stagecheck_pass": false,
- "module_sha": "1cca9ff9940f7d64",
+ "module_sha": "a97123541e98fe6a",
  "fixture": "hand-test ready",
  "grips": [
   {
    "file": "sz/ours/models/proof/fruit_basket/hands/counter/g00_t2.10.jpg",
    "t": 2.1,
-   "prop": "basket",
+   "prop": "handle",
    "moment": "grip",
    "hands": "hero R"
   },
   {
    "file": "sz/ours/models/proof/fruit_basket/hands/counter/g01_t5.00.jpg",
    "t": 5.0,
-   "prop": "basket",
+   "prop": "handle",
    "moment": "grip",
    "hands": "hero R"
   }
