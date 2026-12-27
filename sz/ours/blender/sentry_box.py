@@ -52,6 +52,9 @@ gable = [(-.575,.059),(.575,.059),(.575,1.852),(0,2.107),(-.575,1.852)]
 # Solid wind stops sit behind the leaves. The cladding breaks at every reveal.
 sheet("entry lining",gable,[front],.046,(0,0,.529),"pine")
 sheet("back lining",gable,[],.046,(0,0,-.575),"pine")
+for j in range(9):
+    board("back lining",((j-4)*.118,.963,-.526),(.1178,1.802,.006),"pine",r=.0012,
+          uv=("grain",.37*j,.13*j,1))
 for s in (-1,1):
     rot=[("Y",90*s)]
     sheet("right lining" if s==1 else "left lining",rect(0,.952,1.064,1.799),
@@ -93,6 +96,9 @@ board("back skirting",(0,.102,-.52),(1.05,.081,.017),"oak")
 # Pitched roof: line the pitched soffit and cut the same flue passage through both skins.
 pitch=math.atan(.445)
 cs,sn=math.cos(pitch),math.sin(pitch)
+for j in range(9):
+    board("back lining",((j-4)*.118,.963,-.526),(.1178,1.802,.006),"pine",r=.0012,
+          uv=("grain",.37*j,.13*j,1))
 for s in (-1,1):
     rot=[("Z",-s*math.degrees(pitch)),("X",-90)]
     for name,y,t,mat in (("ceiling",2.101,.022,"pine"),("felt roof",2.125,.012,"felt")):
@@ -233,9 +239,22 @@ sheet("fire surround",rect(0,.26,.268,.225,.012),[rect(0,.26,.168,.149,.009)],
       .019,(A,0,-.161),"iron",edge=.003)
 for i in range(-4,5):
     board("grate",(A+i*.021,.182,-.268),(.012,.013,.216),"iron",r=.003)
-for i in range(3):
-    S.cyl(.020,.147,(A,.207+(.035 if i==2 else 0),-.217-i*.045),"","coal","X",11,.003,
-          rot=[("Y",i*7-6)])
+fuel = S.node("fuel bed",(A,.189,-.267))
+import random
+rng = random.Random(24)
+with S.part(name="cinders"):
+    for i in range(5):
+        for j in range(5):
+            Q.lump((A+(i-2)*.035,.20,-.192-j*.035),.02,fuel,"ember" if (i+j)%3 else "ash",amp=.35,seed=5*i+j+1,squash=.72,subdiv=2)
+with S.part(name="charcoal"):
+    for i in range(4):
+        for j in range(4):
+            Q.lump((A+(i-1.5)*.041+rng.uniform(-.005,.005),.221+rng.uniform(-.003,.004),-.206-j*.041),
+                   .026,fuel,"coal" if i!=j else "ember",amp=.39,seed=100+i*4+j,squash=.74,subdiv=2)
+    for i in range(3):
+        for j in range(2):
+            Q.lump((A+(i-1)*.048,.249,-.241-j*.047+rng.uniform(-.009,.009)),
+                   .032,fuel,"coal",amp=.36,seed=22+2*i+j,squash=.79,subdiv=2)
 board("baffle",(A,.349,-.244),(.2,.012,.162),"iron")
 sheet("stove crown",rect(0,0,.28,.268,.012),[circle(0,.069,.0382,48)],.024,
       (A,.366,-.282),"iron",rot=[("X",-90)],edge=.003)

@@ -11,3 +11,12 @@ Closed envelope 1.314 × 2.480 × 1.302 m. Use the height of the rain hood as th
 ## Keywords
 
 Procedural architecture for tongue-and-groove cladding and roof, PBR materials and weathering on pine, paint and blackened steel, baked ambient occlusion under the eaves and fittings, stripe decals on the exterior, translucent glazing and emissive light in the lamp.
+
+## r1
+- defects: The upper fuel stick floats and all three glow uniformly like red rods. The stove and logbook disappear into shadow in the doorway. The shelf view cuts off the hooks and most of the bench. Pine knots mirror across the rear corner. The side hinge straps and lamp need a clearer view.
+
+## r2
+- defects: The light burns a spot into the ceiling and the inner door. The embers are uniformly orange and the pull is cropped. Reduce glare, break up the glow with patches of ash and widen the firebox view.
+
+## r3
+- defects: The front view still catches a small reflection above the open door glass. The sides of the furnace stay dark from outside. The close view now shows the full spring grip, the clinker on the grate and the ash patches.
