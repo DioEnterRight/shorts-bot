@@ -25,7 +25,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from pipeline import intended, maker_talk
+from pipeline import intended, maker_talk, story_craft
 
 STAGES = ("rough", "mid", "final")
 FPS, COLS, ROWS = 10, 9, 2                # the motion sheets: one covers 1.8 seconds
@@ -288,7 +288,7 @@ def story_of(ep: Path | None, a: float = 0, b: float = 1e9) -> str:
     for w in tl.get("words") or []:
         x, y = span.get(w.get("line"), (w.get("t0", 0), 0))
         span[w.get("line")] = (min(x, w.get("t0", 0)), max(y, w.get("t1", 0)))
-    out = [f"{span[n['id']][0]:.1f}-{span[n['id']][1]:.1f} s: \"{n.get('text', '')}\"" + (f" (planned: {str(n['picture'])[:200]})" if n.get("picture") else "")
+    out = [f"{span[n['id']][0]:.1f}-{span[n['id']][1]:.1f} s: \"{n.get('text', '')}\"" + (f" (planned: {str(n['picture'])[:200]})" if n.get("picture") else "") + story_craft.asked(n)
            for n in lines if n.get("id") in span and span[n["id"]][1] >= a and span[n["id"]][0] <= b]
     seen = load(Path(ep).resolve().parents[1] / "qc" / Path(ep).name / "watch.json") or []      # tools/stagecheck.mjs
     seen = [f"{w['t0']:.1f}-{w['t1']:.1f} s {w['who']}: {w['msg']}" for w in seen if w["t1"] >= a and w["t0"] <= b]
