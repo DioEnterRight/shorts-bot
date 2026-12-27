@@ -165,7 +165,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   // the wet dark pad of the nose with its two nostrils, and the line of the mouth
   add('nose', nose, new THREE.SphereGeometry(.0235, 40, 28).scale(1.12, .92, .80).translate(0, .4135, .3105));
   for (const s of [-1, 1]) add('nostrils', dark, new THREE.SphereGeometry(.0070, 20, 14).scale(.55, 1, .42).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0138, .4145, .3250));
-  for (const s of [-1, 1]) add('nose', nose, new THREE.TorusGeometry(.0058, .0019, 10, 24, PI * 1.5).rotateZ(s > 0 ? -.4 * PI : .9 * PI).scale(.66, 1.12, 1).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0142, .4145, .3256));
+  for (const s of [-1, 1]) add('nose', nose, new THREE.TorusGeometry(.0055, .00125, 10, 24, PI * 1.2).rotateZ(s > 0 ? -.4 * PI : .9 * PI).scale(.66, 1.12, 1).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0141, .4145, .32515));
   for (const s of [-1, 1]) { const pts = []; for (let i = 0; i <= 8; i++) { const u = 9.0 - i * .26, p = skinAt(u, s > 0 ? -.80 - i * .012 : PI + .80 + i * .012, V(0, 0, 0)), c = centre(u); pts.push(p.add(p.clone().sub(c).normalize().multiplyScalar(.0028))); }
     add('mouth line', lid, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .0017, 8)); }
   // ── the antlers, eight points ──

@@ -1,2 +1,1 @@
-round deer_head 4 0,1,2,3
-round fruit_basket 4 0,1,2,3
+round deer_head 5 0,1,2,3
