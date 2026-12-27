@@ -356,6 +356,12 @@ def modules_of(ep: Path, direct: bool = False) -> list[str]:
     return out
 
 
+def own_builds(ep: Path) -> list[str]:
+    """Modules film.js puts on screen that neither the engine nor our library has: built inside this episode, so nobody has judged them (27 Dec: sets/crush_depot.js was declared as the engine's "depot")."""
+    homes = (ROOT / "sz/pack/plugin/skills/sz-visual/engine", ROOT / "sz/ours/lib/en", ROOT / "sz/ours/lib/hi")
+    return [m for m in modules_of(ep, direct=True) if not any((h / d / f"{m}.js").exists() for h in homes for d in ("props", "sets"))]
+
+
 def story_years(ep: Path) -> list[int]:
     """Years the story names (the voice lines, design.md, the episode meta): when it happens."""
     ep = Path(ep)
@@ -367,7 +373,7 @@ def story_years(ep: Path) -> list[int]:
 
 
 def model_check(needs: list | None, modules: list[str], table: dict | None = None, years: list[int] | None = None, direct: list[str] | None = None,
-                misses: Path | str | None = None) -> list[dict]:
+                misses: Path | str | None = None, own: list[str] | None = None) -> list[dict]:
     """Each need {what, kind, traction|power, year, region, module?, type?, scale?} against the module the film uses for it, exact type
     only (tag_diffs), and every dated model the film puts on screen against the story's years. A need with no model in the film, a
     module the library does not know, a tag that differs (diesel vs steam, UK vs US) or a year outside the era (an 1880s engine in
@@ -409,6 +415,11 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
                         "where": f"film.js module {mod}",
                         "fix": re.sub(r"\s+", " ", f"use or build the exact one: a {_power(n) or ''} {n.get('kind')} of {n.get('region', '')} {n.get('year', '')}").strip()
                         + f" (the library first; else copy the closest module, {f.get('copy_for', mod)}, and model it from real photos)"})
+    for mod in own or []:       # whatever name the need gives it
+        if mod not in table and mod not in used:
+            out.append({"kind": "model:no-facts", "what": f"module {mod} was built inside this episode and is not in the model library", "where": f"film.js module {mod}",
+                        "fix": f"put {mod} through the model pass (sz/ours/models/MODELS.md) and name it in the need, or use the library's model"})
+            used.add(mod)
     for mod in modules if direct is None else direct:   # every dated model film.js puts on screen must fit the story's years, declared or not
         f = table.get(mod)
         if mod in used or not f or not f.get("era") or not years:
@@ -494,7 +505,7 @@ def machine_verdict(ev: dict, strict: bool = False) -> dict:
         if ev["look"].get("doubt"):
             doubts.append(ev["look"]["doubt"])
     fixes += (ev.get("variety") or {}).get("fixes") or []   # 1f5: off its plan, or too close to one of the last 10 films at a step beyond the look
-    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"), ev.get("misses"))
+    fixes += model_check(ev.get("needs"), ev.get("modules") or [], ev.get("facts"), ev.get("years"), ev.get("direct"), ev.get("misses"), ev.get("own"))
     if free_work and step == "script":   # the script step: free work follows a worked example of its niche
         fixes += template_check(ev.get("script"), str((ev.get("script") or {}).get("lang", "en")) if isinstance(ev.get("script"), dict) else "en", bool((ev.get("variety") or {}).get("planned")),
                                 (ev.get("variety") or {}).get("words"))
@@ -1011,7 +1022,7 @@ def evidence(ep: Path, step: str, rows: list, round_: int = 0, work: str | None 
         sc = json.loads((qc / "stagecheck.json").read_text(encoding="utf-8"))
         sc = {"findings": sc.get("findings", []), "cuts": sc.get("cuts", [])}
     ev = {"step": step, "round": round_, "done_steps": done_steps(ep), "rules": rows, "stagecheck": sc,
-          "needs": needs_of(ep), "modules": modules_of(ep), "direct": modules_of(ep, direct=True), "years": story_years(ep), "misses": str(qc / "model_misses.jsonl")}   # needs the library missed
+          "needs": needs_of(ep), "modules": modules_of(ep), "direct": modules_of(ep, direct=True), "own": own_builds(ep), "years": story_years(ep), "misses": str(qc / "model_misses.jsonl")}   # needs the library missed
     if work:
         ev["work"] = work
         if work == "free" and (ep / "lines.json").exists():

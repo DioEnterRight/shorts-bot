@@ -718,3 +718,16 @@ def test_a_year_in_words_is_a_gap_and_no_crash(tmp_path):
     need = {"kind": "train", "power": "electric", "year": "before 2017 (no source gives it)", "region": "India"}
     assert any("year is no single number" in g for g in director.need_gaps(need)) and not director.need_gaps(dict(need, year="2017"))
     assert director.match(need, {"loco": {"kind": "train", "power": "electric", "era": [1990, 2020], "region": "India"}}, log=tmp_path / "m.jsonl")["hit"] is None
+
+
+def test_a_model_built_in_the_episode_cannot_hide_behind_a_library_name(tmp_path):
+    ep = tmp_path / "x"
+    (ep / "sets").mkdir(parents=True)
+    (ep / "props").mkdir()
+    (ep / "sets" / "crush_depot.js").write_text("", encoding="utf-8")
+    (ep / "props" / "loco.js").write_text("", encoding="utf-8")
+    (ep / "film.js").write_text("import * as D from './sets/crush_depot.js';\nimport * as O from './props/loco.js';\n", encoding="utf-8")
+    assert director.own_builds(ep) == ["crush_depot"]
+    need = {"what": "the depot", "kind": "railway depot", "traction": "none", "year": 1896, "region": "US", "module": "depot"}
+    found = director.model_check([need], director.modules_of(ep), own=director.own_builds(ep))
+    assert [f["kind"] for f in found] == ["model:no-facts"] and "crush_depot" in found[0]["what"]

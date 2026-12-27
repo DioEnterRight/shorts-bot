@@ -309,7 +309,7 @@ const wanted = await (async () => { const dir = path.dirname(page), read = async
   const L = await read(opt.lines || path.join(dir, 'lines.json')), B = await read(path.join(dir, '..', '..', 'qc', path.basename(dir), 'intended.json')), F = ['what', 'who', 'line', 'to', 'proof', 'looks'];
   const same = (a, b) => F.every(k => String(a[k] ?? '') === String(b[k] ?? '')), out = [];
   for (const e of B.rows || []) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
-    const m = String(own?.match || e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
+    const m = own?.match && String(e.who).toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.length > 2 && String(own.match).toLowerCase().includes(x)) ? String(own.match) : String(e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
     out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
   return out; })();
 for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);

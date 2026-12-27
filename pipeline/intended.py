@@ -1,7 +1,7 @@
 """What the script wants is right, even when it looks broken (owner, 26 December 2026): a ghost, a cut-open boiler, a man hanging upside down.
 
 "intended" in lines.json: [{"what": one of WHAT, "who": "<person or thing>", "line": "<id>", "to": "<last line id, if it lasts longer>", "proof": "<words of that line>", "looks": "<how it looks when it is right>",
-"match": "<part of the object's name in film.js, for the machine checks>"}]. The words of the proof must stand in the line, and the director's judge must say yes, at the script or at the look, before
+"match": "<part of the object's name in film.js, for the machine checks; it holds a word of who>"}]. The words of the proof must stand in the line, and the director's judge must say yes, at the script or at the look, before
 anything is drawn as a film. Both are kept in qc/<slug>/intended.json. An entry that comes later, or was changed, counts for nothing: nobody can excuse a fault that was found.
 An entry excuses its own kinds of fault, on its own person or thing, in its own seconds. Hands, captions and sound are never excused. What is wanted and cannot be seen clearly is a fault.
 """
