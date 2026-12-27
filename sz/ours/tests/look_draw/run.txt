@@ -1,0 +1,4 @@
+things bash sz/ours/tests/look_draw/drone_stills.sh 0.5,1.5 .8 '&nocap=1&m=things'
+tag bash sz/ours/tests/look_draw/drone_stills.sh 2.0,2.5,2.99 .8 '&nocap=1&m=things'
+lamp bash sz/ours/tests/look_draw/drone_stills.sh 3.2,3.9 .6 '&nocap=1&m=things'
+crowd bash sz/ours/tests/look_draw/drone_stills.sh 4.0,4.5,4.99,5.7,5.99 .6 '&nocap=1&m=things'
