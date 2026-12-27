@@ -25,7 +25,7 @@ export function build(ctx, { scale = 1, n = 60, parent = null } = {}) {
   const by = [1, 2, 3, 4].map(c => { const m = sides.clone(), t = sides.map.clone(); t.repeat.set(1, c / 4); t.needsUpdate = true; m.map = t; return m; });      // the edge lines of a handful of c cards
   const top = new THREE.MeshStandardMaterial({ map: face('ONE PASSAGE'), roughness: .76, envMapIntensity: .55 }), edge = M.matte('#d9c28a', .85);
   const faces = c => [by[c - 1], by[c - 1], edge, by[c - 1], by[c - 1], by[c - 1]];
-  const block = Array.from({ length: 15 }, (_, i) => { const m = mesh(new THREE.BoxGeometry(L, 1, W), faces(4), 'ticket stack', .00045 * Math.sin(i * 7.7), 0, .0004 * Math.sin(i * 4.3 + 1)); m.rotation.y = .012 * Math.sin(i * 5.9); inner.add(m); return m; });
+  const block = Array.from({ length: 15 }, (_, i) => { const m = mesh(new THREE.BoxGeometry(L, 1, W), faces(4), 'ticket stack', .00025 * Math.sin(i * 7.7), 0, .0002 * Math.sin(i * 4.3 + 1)); m.rotation.y = .005 * Math.sin(i * 5.9); inner.add(m); return m; });
   const loose = [[.0006, -.00025, .022], [-.0004, .0002, -.035]].map(([x, z, a], i) => { const m = mesh(new THREE.BoxGeometry(L, T, W), [edge, edge, top, edge, edge, edge], 'ticket ' + (i + 1), x, 0, z); m.rotation.y = a; inner.add(m); return m; });
   const set = ({ n } = {}) => { if (n == null) return api; const k = Math.max(1, Math.min(60, Math.round(n))), solid = Math.max(0, k - 2);
     block.forEach((m, i) => { const c = Math.min(4, solid - 4 * i); m.visible = c > 0; if (c > 0) { m.material = faces(c); m.scale.y = c * T; m.position.y = .005 + (4 * i + c / 2) * T; } });

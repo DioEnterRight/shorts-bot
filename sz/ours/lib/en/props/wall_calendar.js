@@ -75,5 +75,5 @@ export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene });
   const rest = { open: { 'day leaf': 0 } };
   return stage(ctx, O, { kind: 'wall', views: [{ pos: [0, .30, 1.12], look: [0, .27, 0], fov: 34, set: rest }, { pos: [.62, .34, .72], look: [0, .26, 0], fov: 36, set: rest },
-    { pos: [.20, .16, .46], look: [0, .14, 0], fov: 34, set: { open: { 'day leaf': .45 } } }, { pos: [-.12, .36, .56], look: [0, .34, 0], fov: 34, set: rest }] });
+    { pos: [.20, .16, .46], look: [0, .14, 0], fov: 34, set: { open: { 'day leaf': .45 } } }, { pos: [-.22, .40, .88], look: [0, .34, 0], fov: 34, set: rest }] });
 }

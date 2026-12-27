@@ -1,5 +1,9 @@
-round hand_stamp 2
-round card_ticket 2
-round ticket_tray 2
-round ink_pad 2
-round wall_calendar 2
+round hand_stamp 3
+round card_ticket 3
+round ticket_tray 3
+round ink_pad 3
+round wall_calendar 3
+door ink_pad rough
+door wall_calendar rough
+door ink_pad mid
+door wall_calendar mid

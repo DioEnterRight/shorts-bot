@@ -16,7 +16,7 @@ export const face = word => sheet(572, 310, (c, w, h) => {
   c.strokeStyle = '#5a3a20'; c.lineWidth = 3; c.strokeRect(14, 14, w - 28, h - 28);
   c.fillStyle = '#b8343a'; c.fillRect(14, h * .40, w - 28, h * .22);
   c.textAlign = 'center'; c.textBaseline = 'middle';
-  c.fillStyle = '#f7ecd0'; c.font = '700 46px Georgia, serif'; c.fillText(word, w / 2, h * .515, w - 190);
+  c.fillStyle = '#f7ecd0'; c.font = '700 46px Georgia, serif'; c.fillText(word, w / 2, h * .515, w - 230);
   c.fillStyle = '#2e2016'; c.font = '700 30px Georgia, serif'; c.fillText('RAILROAD TICKET', w / 2, h * .19, w - 200);
   c.font = '400 24px Georgia, serif'; c.fillText('Good for one passage', w * .34, h * .73, w * .52); c.fillText('Not transferable', w * .34, h * .85, w * .52);      // (the lower right is left clear for the stamp)
   c.font = '700 28px Georgia, serif'; for (const x of [70, w - 70]) { c.save(); c.translate(x, h * .22); c.fillText('0417', 0, 0, 90); c.restore(); }
@@ -32,7 +32,7 @@ export function build(ctx, { scale = K, word = 'ONE PASSAGE', mark = 0, parent =
     inner.add(mesh(new THREE.BoxGeometry(x1 - x0, T, W), [edge, edge, top, back, edge, edge], name, (x0 + x1) / 2, 0, 0)); };
   piece('handle', -HOLD, HOLD); piece('ticket body', HOLD, L - HOLD);      // (no mesh is named 'card' or 'tray': tools/stagecheck.mjs takes those words for soft, see-through things)
   const ink = new THREE.MeshStandardMaterial({ map: sheet(256, 180, (c, w, h) => { c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(92,48,138,.88)'; c.lineWidth = 12; c.beginPath(); c.ellipse(w / 2, h / 2, w / 2 - 14, h / 2 - 14, 0, 0, 7); c.stroke(); c.fillStyle = 'rgba(92,48,138,.85)'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 38px Georgia, serif'; c.fillText('TICKET', w / 2, h * .38); c.fillText('OFFICE', w / 2, h * .64); c.globalCompositeOperation = 'destination-out'; specks(c, w, h, 700, 'rgba(0,0,0,.6)', 4, 31); }), transparent: true, depthWrite: false, roughness: .9, opacity: 0 });
-  const mk = mesh(new THREE.PlaneGeometry(.019, .0134).rotateX(-Math.PI / 2), ink, 'ticket mark', -HOLD + .79 * L, T / 2 + .00002, .24 * W); mk.castShadow = false; inner.add(mk);
+  const mk = mesh(new THREE.PlaneGeometry(.0172, .0121).rotateX(-Math.PI / 2), ink, 'ticket mark', -HOLD + .815 * L, T / 2 + .00002, .275 * W); mk.castShadow = false; inner.add(mk);
   const set = ({ mark } = {}) => { if (mark != null) ink.opacity = mark > .5 ? 1 : 0; return api; };
   group.userData.set = set;
   const api = { group, set, opens: [], sections: [], plain: 'a card ticket: one thing, no rooms, nothing on it opens', fixed: { handle: 'the held end of the card, one piece with the rest of it' }, drawn: { 'ticket mark': 'violet stamp ink on the card' },
