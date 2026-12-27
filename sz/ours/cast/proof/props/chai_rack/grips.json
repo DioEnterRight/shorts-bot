@@ -1,0 +1,47 @@
+{
+ "who": "chaiwala",
+ "prop": "chai_rack",
+ "prop_module": "sz/ours/cast/in_props.js",
+ "prop_sha": "b0a4ce11a717a199",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "chai rack",
+   "moment": "take",
+   "hands": "chaiwala R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g01_t2.10.jpg",
+   "t": 2.1,
+   "prop": "chai rack",
+   "moment": "carry",
+   "hands": "chaiwala R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g02_t3.00.jpg",
+   "t": 3.0,
+   "prop": "chai rack",
+   "moment": "set down",
+   "hands": "chaiwala R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g03_t3.70.jpg",
+   "t": 3.7,
+   "prop": "chai rack",
+   "moment": "set down",
+   "hands": "chaiwala R"
+  },
+  {
+   "file": "sz/ours/cast/proof/props/chai_rack/grips/g04_t4.00.jpg",
+   "t": 4.0,
+   "prop": "chai rack",
+   "moment": "let go",
+   "hands": "chaiwala R"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "uncle",
+ "stage": "final",
+ "round": 5,
+ "sha": "304688642a07811f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "ced8012812b41bd9",
+  "sight": "7057",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing is weaker than the pack character. The uncle has the same thick black outline, the same soft shading and the same lidded-eye glasses look as the pack CASHIER. He carries more detail than the pack figure: argyle front, ribbed sweater, muffler with striped ends, key ring, pen, laced boots and a dark side-hair patch. Two small differences, neither a fault. He has no eyebrows, where the pack cashier has faint ones. His hands are a white cuff with a skin-coloured fist, where the pack uses white mitts. Both fit the house look.",
+   "2": "Yes. At phone size the bald head with dark sides, the square glasses, the moustache, the green sweater and the maroon muffler all read in half a second. The key ring and pen are too small to see in the scene frames. They do read in the front turnaround, and the facts mark the key ring as the one strong trait. That is a note, not a fix.",
+   "3": "No render fault on the figure. The outline is clean and there are no holes or flicker. The muffler tail shows behind the head and body in the side and back views. In the scene, the box hides the uncle's lower body in frames 1 and 3 and his thin leg reads as behind it. The can handle sits at his fist in all three frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frames 1-3",
+    "what": "The key ring, the strong trait, is not visible in the scene frames. The sweater and box hide it.",
+    "fix": "Optional: in a film shot, turn him toward the camera for a beat so the keys show."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "d139135369c02a6b",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "kurti",
+ "stage": "final",
+ "round": 5,
+ "sha": "070ed6214d46e2c2",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2e6f0026d5183cac",
+  "sight": "7191",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Kurti matches the pack cast in line weight, outline, flat colour, face template (lidded eyes, blush, smile) and the hair gloss. Nothing is weaker in a way a viewer would read as a mistake. Two small gaps against the facts: the turquoise yoke is not distinct, because the dupatta covers the neckline and the print runs unbroken to the collar. The bag is a thin strap and small box, so it reads as a lanyard badge in the front view (it reads as a bag in the side and back views). Both are notes only.",
+   "2": "Yes. In the phone strip the black hair frame, brown face, yellow-striped dupatta with red ends and teal print kurti read at once. Dark hair on the dark outline is the heaviest mass, but the face still holds because the brown skin contrasts with it.",
+   "3": "No hole, edge break or flicker that I can see. Two small things: the pale sparkle on the hair at the right of the forehead in the scene stills is a gloss highlight, not a fault. In the third scene still the dupatta looks slightly see-through over the torso where the print shows through. Neither one blocks."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene still 3 (set-down)",
+    "what": "The dupatta tail looks slightly translucent over the kurti, so the print shows through the yellow.",
+    "fix": "Optional: make the dupatta layer opaque."
+   },
+   {
+    "severity": "note",
+    "time": "side-by-side, front view",
+    "what": "The sling bag reads as a small badge or lanyard, and the yoke is not distinct from the print.",
+    "fix": "Optional: widen the strap, or add a contrasting yoke band under the dupatta."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "1a04267b7eb92c83",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

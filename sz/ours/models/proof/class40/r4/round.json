@@ -1,0 +1,11 @@
+{
+ "angles": 5,
+ "stills": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t7.00.jpg",
+  "t8.00.jpg"
+ ],
+ "note": "rendered with tools/render.mjs on the bench episode ex-models before model_lib.py existed; the sheet is the montage of these stills"
+}

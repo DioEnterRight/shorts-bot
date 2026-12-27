@@ -1,0 +1,70 @@
+{
+ "id": "kettle",
+ "stage": "mid",
+ "round": 4,
+ "sha": "b6641e645aeb2891",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8b286469fac27c2d",
+  "sight": "1682",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads at once as a round aluminium tea kettle: domed lid with a knob, curved spout, wire bail on side rings, and a seam band near the base. In the three rough views nothing floats, passes through another part, or shows a hole. The spout joins the body cleanly and the bail rings sit on the shoulder. Notes only: the finish is a dull grey and could be a little brighter for aluminium, and the spout is short.",
+   "2": "Yes. At 1.4x it is a little over real size. In g01 and g02 it is about a third of the torso width, so it reads clearly on a phone without looking like a toy or a cauldron.",
+   "3": "Yes. He takes it by the bail from the crate (g00), carries it at his side with the bail up into the fist (g01), lowers it onto the crate top (g02), and lets go with the fist still on the bail top (g03). The mid strip shows nothing passing through his body or the crates. The kettle rests on the crate top at the end and he walks off."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "model",
+    "what": "The finish is a flat matte grey and the spout is short. Neither is sourced beyond 'aluminium' and 'curved spout'.",
+    "fix": "Optional: a slightly brighter metal and a longer spout curve. Not required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 4,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "The hand is hidden or absent at the take",
+    "At the take, the right hand is not visible on the kettle. Only a pale-blue cuff shows beside the lid, hidden behind the torso and the kettle, and the bail stands untouched. The kettle sits on the box ",
+    "A second pale-blue cuff or arm end shows behind the kettle, below the holding fist. It is probably the other arm hanging.",
+    "At the let go, the fist floats just above the bail apex with a very small gap. This is acceptable for a release."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "fix",
+   "fixes": [
+    "grip g00: a gap between the hand and the prop",
+    "Take grip has the hand in the air above the bail",
+    "The right hand is at the chest, about one hand-height above the bail. The kettle sits on the crate with air between hand and bail, so the grip moment has no contact."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

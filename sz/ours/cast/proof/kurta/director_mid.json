@@ -1,0 +1,71 @@
+{
+ "id": "kurta",
+ "stage": "mid",
+ "round": 4,
+ "sha": "8be887a6e7bd7168",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7e636ef62a38121d",
+  "sight": "1208",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, almond skin, side-parted black hair, maroon waistcoat, mustard kurta with white motifs and a red zigzag hem, and dark legs with tan shoes all read. The buttons and white handkerchief show in the front view (rough_views, last strip frame). The dark legs still read against the dark box at the end. The ivory hem comes out as a red zigzag and the welt pocket is not visible. These are notes, not fixes.",
+   "2": "Yes. He takes the lamp from the left box by its top handle (1.1 s), carries it hanging with a small swing and normal steps (about 2 s), and sets it on the right box (3.1-4.0 s). I saw no slide, no pop and no pass-through. The lamp sits on the box top, not inside it. The hand stays on the handle until the lamp rests, then lifts away.",
+   "3": "Yes. The hair stays attached and keeps its side parting, and the kurta hem and slit stay in place while he walks. The kurta slit shows the dark pyjama in g04. There is no loose cloth or headwear to detach."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "The welt pocket from the facts is not visible in any view, and the handkerchief shows only in the front view. The hem is red zigzag, not ivory.",
+    "fix": "Optional: add a visible pocket edge, or make the hem ivory with a red trim, if the facts call for it."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Kurta hem",
+    "Add the white handkerchief",
+    "Waistcoat details: buttons, collar, welt pocket",
+    "Let-go hand pose",
+    "At the let-go the hand opens into a V, like a peace sign, with two fingers spread, and floats above the handle. A viewer reads this as an odd gesture.",
+    "The kurta reads wrong. The facts say a mustard kurta to the knee with an ivory embroidered hem and side slits, worn under the waistcoat. Here the mustard shows only as a short band below the maroon, w",
+    "The waistcoat has no buttons and no welt pocket, and it reads as a plain maroon block. The facts say 'buttoned maroon bandhgala waistcoat with a welt pocket'.",
+    "The white folded handkerchief is missing. The facts call it the one strong trait of this character. The maroon waistcoat chest shows nothing in its place."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

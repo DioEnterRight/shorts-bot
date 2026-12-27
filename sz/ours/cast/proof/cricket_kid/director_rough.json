@@ -1,0 +1,72 @@
+{
+ "id": "cricket_kid",
+ "stage": "rough",
+ "round": 4,
+ "sha": "15c0e10b38b02fbf",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "3796fde61051fd9d",
+  "sight": "3845",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Same cast. The head is a round disc with the same heavy ink outline, the same half-lidded smirk and blush, and the same stick limbs. The body is a flat-colour capsule, the hands are mitten fists with a cuff, and the shoes are chunky white boots with the pack's side lacing. Small differences: the curly hair puffs sit out at the ears and the back hair is a solid black disc, while the pack's hair has soft highlight arcs. Both are notes.",
+   "2": "Yes. From the front it reads as a kid in a backwards red cap, a sky-blue tee with orange side panels, navy shorts, a red cuff and white shoes. From the side the bat handle rises above the shoulder and the cap brim points back. From the back the bat blade and the cloth loop are clear. Nothing is missing.",
+   "3": "No. The cap, the loop strap and the bat stay fixed to the body in every view. The strap crosses the chest in front and the bat in back, the same loop in each. One note: in the back and 3/4 views the bat blade overlaps the torso outline and the strap line sits close to the edge, but it still reads as worn.",
+   "4": "Yes. An ordinary boy of today with deep skin. The face is the pack's neutral smirk, with no caricature or deity look. The tee has no lettering, team, number or logo, and the cap has no emblem.",
+   "5": "All eight phases have planted feet, and the lifted foot in the swing phases comes down on the ground line. The knees bend forward and the shoes point in the walking direction. The cap, bat, strap and cuff stay on the body throughout. The two lower-row frames cross the legs a little near the feet, but nothing tears."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "views front, 3/4",
+    "what": "The curly hair puffs sit out beside the ears under the cap. At phone size they could read as earmuffs or headphones.",
+    "fix": "Optional: tuck the puffs closer to the head or add a hair highlight arc so they read as hair."
+   },
+   {
+    "severity": "note",
+    "time": "views back",
+    "what": "The back of the head is a flat black disc. The pack's back hair has highlight arcs, so this is slightly flatter than the cast.",
+    "fix": "Optional: add one or two soft highlight arcs, as on the pack's hair."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "rough_side_by_side.jpg",
+  "rough_walk.jpg",
+  "rough_faces.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "619ede3794a6f8ef",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "e7a3c74877ac5ea5",
+   "verdict": "fix",
+   "fixes": [
+    "Bat handle reads as a grey ribbed bar",
+    "Bat not visible in profile or side walk, and no loop",
+    "Bat angle inconsistent between back views",
+    "The bat blade angle differs between the two back views (vertical vs diagonal) and has no visible loop holding it.",
+    "The bat handle shows as a dark grey ribbed bar by the left shoulder. It reads as an odd strap or radio antenna, not a cricket bat.",
+    "The bat the facts name is missing in profile and in the side walk phases, and the cloth loop is missing there too. It is only on the back and front."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "e4d191c368b69bc8",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "kurta",
+ "stage": "final",
+ "round": 3,
+ "sha": "8be887a6e7bd7168",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dbea4841eaa7bd15",
+  "sight": "2750",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Side by side, our character holds up well against the pack. The line weight, outline, ribbed waistcoat texture, mitten-style hands and boots all match the pack's cast. Slightly weaker points: (a) the hair is a heavier, glossier black helmet than the pack's flatter hair, and it makes the head read a bit large; (b) the kurta stops at the hip, so it does not read as 'to the knee' (the pack body shape forces this); (c) the white pocket square, which is the one strong trait, is a tiny white diamond on the chest in the front turnaround and does not show in the scene frames. None of these is a model error.",
+   "2": "Yes for the costume. The maroon waistcoat over the mustard kurta with the white motifs, the black hair and the sleepy-eyed face all read in half a second in final_phone.jpg. The handkerchief does not read at phone size. The face is clear, with a half-lidded look, blush and a smile.",
+   "3": "No clear fault on the figure. Minor: (a) in the back turnaround there is a darker smudge near the right hem of the kurta that looks like a shadow or overlap artifact, not a design element; (b) in scene frame 1 the legs disappear behind the foreground crate, which is a correct overlap. The lantern hangs from the fist and rests on the crate in frame 3 with no visible gap or clipping at this size."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "turnaround, front",
+    "what": "The folded white handkerchief, the facts' one strong trait, is a very small white diamond. It cannot be seen in the scene or phone frames.",
+    "fix": "Optional: make it about 1.5x larger with a clearer white fold and a small outline, so it reads on a 3/4 chest."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround, back",
+    "what": "A dark patch near the lower right of the kurta back reads like a smudge.",
+    "fix": "Optional: check whether it is the shadow layer or the slit and clean it up."
+   },
+   {
+    "severity": "note",
+    "time": "all views",
+    "what": "The kurta ends at the hip and the hem embroidery is a red zigzag. The facts name an ivory embroidered hem. Both are acceptable within the pack rig.",
+    "fix": "Optional: make the hem band ivory with red stitching."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "c1ecea051ee44392",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

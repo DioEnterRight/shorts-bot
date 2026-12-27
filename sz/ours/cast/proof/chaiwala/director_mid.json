@@ -1,0 +1,93 @@
+{
+ "id": "chaiwala",
+ "stage": "mid",
+ "round": 5,
+ "sha": "e78bdf634d93629f",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+   "where": "3.1-3.7 s",
+   "fix": "Optional: set the lamp's target a few cm further onto the box top."
+  }
+ ],
+ "answer": {
+  "film_sha": "0d5f4662426f3413",
+  "sight": "7533",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the face, deep skin, grey temples, moustache and the check gamcha all stay clear against the cream wall and the teal/cream floor. The faded blue shirt with rolled cuffs, cream apron with stains, pocket and glass-cloth, blue check lungi and brown slip-on shoes all read in the strip and the views. The black outline keeps the body separate from the busy floor. The gamcha ends down the chest show in the front views, and the apron and lungi are visible from the side. No part is lost.",
+   "2": "Yes. In the strip he reaches the lamp on the box (frames 1-2), lifts it, walks with it swinging a little (frames 3-5), turns, lowers it onto the second box and lets go (last frames). Nothing slides or pops, and the lamp never passes through the body or the boxes. At the take (1.1 s) and the carry (2.1 s) the fist sits over the handle top. In the last frame the lamp stands on the box with the hand just released. One small note, not blocking: at 3.1-3.7 s the lamp's base overlaps the box's front edge while it is being lowered, but it settles fully on the top at 4.0 s.",
+   "3": "Yes. The gamcha ends stay on the chest, the hair stays on the head, and the apron and lungi hold their shape through the walk, turn and set-down. Nothing drifts off the body."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.1-3.7 s",
+    "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+    "fix": "Optional: set the lamp's target a few cm further onto the box top."
+   }
+  ],
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The lamp's base hangs slightly over the front edge of the box while it is lowered. This is cosmetic and it ends up fully on the top.",
+    "where": "3.1-3.7 s",
+    "fix": "Optional: set the lamp's target a few cm further onto the box top."
+   }
+  ]
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The held prop is a 'handlamp'. The facts name the chaiwala's own props as the kettle and the chai_rack. The proof does not show either of them.",
+    "The held prop is a handlamp (a can-like body with a bail handle), not the kettle or chai_rack the facts name as his own props. A fixture prop is fine for a grip test, but it is not his tea kit.",
+    "A white glare blob sits on the lamp's top cap in the carry crop (g01). A viewer could read it as a render fault.",
+    "At let-go the fist sits right on the handle apex with almost no clearance. It reads as touching, not as a gap."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "289cd939bb719209",
+   "verdict": "fix",
+   "fixes": [
+    "The prop in the grip test is a grey handlamp. The facts name the kettle and the chai_rack as his own held props, and neither is shown here.",
+    "The fist at 'let go' rests right at the top of the handle loop, with the lamp already standing on the box."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "289cd939bb719209",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

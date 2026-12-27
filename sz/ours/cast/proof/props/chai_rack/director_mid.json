@@ -1,0 +1,72 @@
+{
+ "id": "chai_rack",
+ "stage": "mid",
+ "round": 6,
+ "sha": "b6641e645aeb2891",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b72545c324459b0a",
+  "sight": "5254",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as an Indian tea-boy carrier: a grey wire frame with a curved bail and six glasses of milk tea in a 3x2 layout. The front, three-quarter and side views show nothing missing, floating or passing through another part, and no holes. The bail rises from both long sides and the glasses sit inside the base frame.",
+   "2": "Yes. At 1.4x the rack reads a little over real size in the fist, and the six glasses stay readable at phone size. The fist is not dwarfed and the rack is not oversized.",
+   "3": "Yes. In the strip (take 1.1 s, carry 2.1 s, set-down 3.0-3.7 s, let go 4.0 s) the right hand lifts the rack by the bail and carries it beside the body. The rack is put down on the crate top with the base resting on it. Nothing clips into the body or the crates. At 3.7 s the rack sits at the crate's back edge, which still reads as resting on it. Note only: the bail's top end runs into the fist's edge rather than visibly wrapping through it, so the grip is a little stylised."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [],
+  "fixes": []
+ },
+ "files": [
+  "rough_views.jpg",
+  "mid_strip.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "ad399c1acb7c2eab",
+   "verdict": "fix",
+   "fixes": [
+    "The bail's apex is hidden behind the puppet's fist card. It reads as a grip on the arch top, and the wire stays on the fist at every moment."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "04e050444d48435c",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 3,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail tip ends at the fist's lower-right outline instead of visibly passing through the fingers. It reads as held, because the fist sits right on the bail and there is no gap."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "8e6bc2ec09cda6a8",
+   "verdict": "fix",
+   "fixes": [
+    "The bail's top bar is hidden behind the fist card, so the wire looks like it ends at the fist's edge rather than being wrapped. It reads as a hook-grip hold and not as a gap."
+   ]
+  },
+  {
+   "round": 5,
+   "sha": "b0a4ce11a717a199",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

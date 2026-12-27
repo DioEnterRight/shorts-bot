@@ -1,0 +1,57 @@
+{
+ "id": "uncle",
+ "stage": "mid",
+ "round": 3,
+ "sha": "304688642a07811f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "6e0bf46b2189e3ef",
+  "sight": "3883",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the room's light the bald crown, dark side hair, square glasses, moustache and wheat skin all read. The bottle-green sweater, maroon muffler, grey trousers and brown shoes stay clear against the cream and teal kitchen. The argyle front and pen show only in the last frame, where he faces the camera, and the key ring shows at the belt in the g02 crop. Nothing is lost against the background.",
+   "2": "Yes. He reaches at the start, takes the lamp by its handle from the left box and lifts it clear. He walks with it hanging from his fist, the lamp swinging a little and showing no slide or pop. He sets it on the right box, and it ends squarely on top with the box not clipping it. In the last frame his back leg is raised close to the box face, which looks slightly odd but doesn't pass through anything.",
+   "3": "Yes. The muffler stays on the neck with its front end on the chest in every frame. The side hair stays on the head, and no cloth detaches or flaps loose while he walks."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.0 s and last strip frame",
+    "what": "His back foot is lifted against the front of the box as he stands behind it. It doesn't pass through, but it reads as a slightly odd stance.",
+    "fix": "Optional: plant the back foot flat on the floor after set-down."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "d139135369c02a6b",
+   "verdict": "fix",
+   "fixes": [
+    "A small bright glare dot sits on the cuff and fist edge in g01. It is a specular spot, not a hand fault."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "d139135369c02a6b",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

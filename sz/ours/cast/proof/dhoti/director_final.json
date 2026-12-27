@@ -1,0 +1,72 @@
+{
+ "id": "dhoti",
+ "stage": "final",
+ "round": 5,
+ "sha": "742968b213da4f3d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c546ca49bf74021b",
+  "sight": "5054",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Our Dhoti matches the pack in line weight, outline, shading and gradient fill, and it has its own charm: orange bandhani turban with a tail, white moustache, and a kurta with buttons. Only small things are weaker. The cream dhoti's pleat fan is thin and faint beside the pack's bold patterns (dots, stripes, patches). The indigo shawl shows well in the turnaround but is hidden or tiny in the scene stills. The hands are plain white-cuffed fists, where the pack has chunky gloves.",
+   "2": "Yes. At phone size the orange dotted turban, white moustache and white kurta read at once. The sleepy brow and moustache give a clear grumpy-elder face. The red dhoti border and the shawl are too small to read at that size.",
+   "3": "No hole, flicker or bad overlap that I can point at. The turban tail hangs cleanly over the shoulder. In the scene stills the box hides the legs, and the walking frame's shoes connect to their legs. The grip on the can handle (frames 1 and 2) and the fist on the can top (frame 3) sit on the prop without clipping or a gap. No grip crops were supplied, so I judged these from the scene stills only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene stills",
+    "what": "The indigo shawl named in the facts is not visible in the scene views, only in the turnaround. The cream dhoti with its red border and pleat fan is weakly readable at phone size.",
+    "fix": "Optional: make the shawl cross the chest or hang lower on the camera side, and make the pleat fan and red border bolder. These are polish, not blocking."
+   },
+   {
+    "severity": "note",
+    "time": "turnaround",
+    "what": "The white side tufts by the ears look like the pack's OLD style, but they are smaller than the pack's. This is in line with the facts and is not a mistake.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 2,
+   "sha": "73fe16b197e414f6",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "73fe16b197e414f6",
+   "verdict": "reject",
+   "fixes": [
+    "no judge answered (Claude and the free models failed)"
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "73fe16b197e414f6",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

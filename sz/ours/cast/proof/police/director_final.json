@@ -1,0 +1,61 @@
+{
+ "id": "police",
+ "stage": "final",
+ "round": 3,
+ "sha": "4eba66f2c37337ad",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c4d7349a9be3c0fc",
+  "sight": "4324",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Ours matches the pack captain beside it in line weight, outline, flat colour and charm. The khaki has a pinstripe texture and a gradient like the pack coat. The cap is a richer tan with a cockade, and the face is readable. The moustache, heavy-lidded look and blue cord give it a clear identity. Two small notes, nothing weaker: the cap's gold band is a bit busy, and the lower body is slightly lighter than the pack's flat colour.",
+   "2": "Yes. At phone size the peaked cap, the moustache and the heavy-lidded face read as a police officer at once. The khaki body, the blue cord and the brown belt read straight away too. The cockade is a dot at that size, and that is fine.",
+   "3": "No hole, flicker or wrong overlap that I can point at. In the middle scene frame the lower coat looks very slightly see-through against the fridge edge. It is minor and shows at full size only. The can is drawn in front of the body in the right frame, and that is correct."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "scene frame 2 (walking)",
+    "what": "The lower coat and belt look faintly translucent over the background.",
+    "fix": "Optional: make the body fill opaque at the hem. Not blocking."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The shoulder boards with the red and blue ribbon are small and only read as a ribbon on the chest in the front view. No emblem or lettering appears, as the facts require.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "final_side_by_side.jpg",
+  "final_scene.jpg",
+  "final_phone.jpg"
+ ],
+ "grips": 0,
+ "history": [
+  {
+   "round": 1,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "Whistle cord not visible",
+    "Transparent cap crown and shirt hem",
+    "The cap crown and the torso hem render semi-transparent. The cap interior shows as a pale glassy bowl, and the legs and hem blend through. This is an overlap and render fault that a viewer reads as a ",
+    "The navy whistle cord is missing on every view. The facts name it as the one strong trait."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

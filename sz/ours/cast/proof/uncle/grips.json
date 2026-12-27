@@ -1,0 +1,47 @@
+{
+ "who": "uncle",
+ "prop": "br_handlamp",
+ "prop_module": "sz/ours/props/br_handlamp.js",
+ "prop_sha": "c3c5f29e3c7700f1",
+ "stagecheck_pass": true,
+ "stagecheck": [
+  "STAGECHECK: pass (no findings)"
+ ],
+ "grips": [
+  {
+   "file": "sz/ours/cast/proof/uncle/grips/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "handlamp",
+   "moment": "take",
+   "hands": "uncle R"
+  },
+  {
+   "file": "sz/ours/cast/proof/uncle/grips/g01_t2.10.jpg",
+   "t": 2.1,
+   "prop": "handlamp",
+   "moment": "carry",
+   "hands": "uncle R"
+  },
+  {
+   "file": "sz/ours/cast/proof/uncle/grips/g02_t3.10.jpg",
+   "t": 3.1,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "uncle R"
+  },
+  {
+   "file": "sz/ours/cast/proof/uncle/grips/g03_t3.70.jpg",
+   "t": 3.7,
+   "prop": "handlamp",
+   "moment": "set down",
+   "hands": "uncle R"
+  },
+  {
+   "file": "sz/ours/cast/proof/uncle/grips/g04_t4.00.jpg",
+   "t": 4.0,
+   "prop": "handlamp",
+   "moment": "let go",
+   "hands": "uncle R"
+  }
+ ]
+}

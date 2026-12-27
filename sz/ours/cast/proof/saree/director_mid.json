@@ -1,0 +1,85 @@
+{
+ "id": "saree",
+ "stage": "mid",
+ "round": 4,
+ "sha": "ac971ab0af4ba391",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+   "where": "1.1-4.0 s",
+   "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+  }
+ ],
+ "answer": {
+  "film_sha": "8d01dfe4789b3fec",
+  "sight": "6091",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the kitchen light the face, bindi, jhumkas, black hair with the jasmine bun, green blouse, crimson saree with gold border and pallu all read against the cream wall and teal floor. Dark hair and outline hold against the pale wall and the yellow curtains. The front pleats and the necklace show only in the last strip frame, as the brief allows. Nothing is lost.",
+   "2": "Yes. She reaches the lamp on the first box and lifts it by the handle, with the arm pose changing smoothly (about 1.1-2.0 s). She walks to the second box with the lamp hanging at her side, and her feet step rather than slide. She lowers it onto the box and lets go (about 2.7-4.0 s), then lifts the hand off it. The lamp does not pop and nothing passes through her body. The lamp rests on the box top.",
+   "3": "Yes. The pallu stays on the left shoulder and back, and the bun and jasmine stay on the head through the walk and turns. The skirt hem flares a little in the side-on walk frames and stays attached. The jhumkas stay on the ears."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "1.1-4.0 s",
+    "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+    "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The lamp is the grey test prop and her own hand prop is proved separately. The jasmine and the back pleats show only in the side and back views.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": [
+   {
+    "kind": "judge:blocking",
+    "what": "The grip is a closed fist resting on the apex of the handle arch with the wire running into the fist. It reads as holding the handle. A real hand would wrap fingers around the wire.",
+    "where": "1.1-4.0 s",
+    "fix": "Optional polish only: tuck the wire slightly further into the fist so it reads as a wrap."
+   }
+  ]
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "e65259827c84a468",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand shows as a small cuff and fist at the lamp's side while she sets it down. It does not touch the lamp."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "e65259827c84a468",
+   "verdict": "fix",
+   "fixes": [
+    "The idle left hand shows as a small cuff and fist at the lamp's side while she sets it down. It does not touch the lamp."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "e65259827c84a468",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}

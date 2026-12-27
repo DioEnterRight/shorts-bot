@@ -1,0 +1,108 @@
+{
+ "id": "police",
+ "stage": "mid",
+ "round": 6,
+ "sha": "4eba66f2c37337ad",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "See-through lower coat and trousers in the room render",
+   "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
+   "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+   "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+   "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+  }
+ ],
+ "answer": {
+  "film_sha": "77087b8d9a75afe1",
+  "sight": "1883",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Mostly yes. The face, brown skin, moustache, khaki cap with its plain cockade, navy whistle cord, shoulder board with ribbon, belt and boots all read against the kitchen. The exception is the lower coat and trousers, which turn glassy in the room light. In the mid strip (top row, frames 3-6) the coat below the belt is see-through and the legs and chair show through it. In g01 the tile lines run through the lower coat. In g04 the belt and coat edge near the fist fade into the chair. The rough_views stills are opaque, so this comes from the room render and not from the costume itself.",
+   "2": "Yes. The person takes the lamp, walks with it and sets it down as a person would. In the strip the fist comes to the handle top, lifts it, and the lamp hangs from the fist while they walk. The lamp then lands on the second crate, with the fist still on the handle until the let-go. There is no slide, no pop and nothing through the body. The legs scissor correctly. The only fault is the translucent lower body noted in answer 1.",
+   "3": "Yes. The cap stays on the head through every frame, with only a slight tilt. The side hair stays attached. The coat has no loose cloth to follow."
+  },
+  "hands": {
+   "g00": "ok",
+   "g01": "ok",
+   "g02": "ok",
+   "g03": "ok",
+   "g04": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "See-through lower coat and trousers in the room render",
+    "where": "cast/in_police.js, the torso and lower-body material, 1.1-4.0 s",
+    "fix": "Set the material to opaque with depth write on and no alpha blend. Check that the same costume is opaque in the room light, as it is in rough_views."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The coat below the belt and the trousers look translucent in the room render. Floor tile lines, a leg and the chair show through the torso, so a viewer reads the body as a ghost. The opaque rough_views stills do not have this.",
+    "where": "strip frames 3-6 (carry and walk); g01 t2.1; g04 t4.0",
+    "fix": "Make the torso, coat and trouser card fully opaque in the lit scene (alpha 1, depth write on, no transparent blending or sheen overlay), then re-render the strip and the grip crops."
+   }
+  ]
+ },
+ "files": [
+  "mid_strip.jpg",
+  "rough_views.jpg"
+ ],
+ "grips": 5,
+ "history": [
+  {
+   "round": 1,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "grip g04: a grip no real person would use",
+    "Let-go hand is a peace sign hovering above the lamp",
+    "Navy whistle cord missing",
+    "On let go the hand opens into a two-finger peace/scissor shape and hangs about a hand's height above the lamp handle, with air between hand and prop. No person lets go like that, and the pose is held ",
+    "The facts name a navy whistle cord (the one strong trait), but it is not visible on any angle."
+   ]
+  },
+  {
+   "round": 2,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 3,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "fix",
+   "fixes": [
+    "The navy whistle cord (the one strong trait) is not visible in the side-on carry frames."
+   ]
+  },
+  {
+   "round": 4,
+   "sha": "bc5e9d3c603010b5",
+   "verdict": "pass",
+   "fixes": []
+  },
+  {
+   "round": 5,
+   "sha": "169a14f785df6922",
+   "verdict": "pass",
+   "fixes": []
+  }
+ ]
+}
