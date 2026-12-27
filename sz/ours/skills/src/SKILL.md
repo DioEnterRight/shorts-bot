@@ -54,7 +54,7 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 
 ## 6. One rough, one mid, one final
 Each is drawn once. There is no second rough and no second mid. Every judge names all faults at once; they go on one list from stage to stage, and the final counts only when that list is empty.
-- **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; then `python studio.py draw <video> rough` and `judge <video> rough`.
+- **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; write `maker_notes.json` (what looks strange but is meant, with its proof; the brief says how); then `python studio.py draw <video> rough` and `judge <video> rough`.
 - **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the whole film better, its first seconds in final quality) and `judge <video> mid`.
 - **Final:** repair what the mid's judge named, `python studio.py repairs <video>`, then `draw <video> final` and `judge <video> final`. A fault here costs only its own seconds.
 

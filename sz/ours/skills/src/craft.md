@@ -33,13 +33,19 @@ green door, then rests on it. Last line: the first picture again, the door open,
 <!-- /packet -->
 
 <!-- packet:free_film -->
-PICTURE AND PEOPLE, STEP BY STEP. For every line answer five questions:
+PICTURE AND PEOPLE, STEP BY STEP. For every line answer six questions:
 1 Who acts? ONE person. The others stand still and react 0.3 to 0.8 seconds later (A.react), each a little differently.
 2 Which face? the fool: loud and sure; the calm one: a small smile and something ordinary in the hands; at the answer: first eyes wide, then the mouth, then a look at the other.
 3 Is it about many? One thing three to nine times in a row, one of them different, never nine different things.
 4 Does the line have an "intended" entry? Then make it clearly meant, as its "looks" says. See-inside: show the thing from outside for 1 second, open it on its word, one glowing colour for the inside, then close it again.
 5 An effect? FIRST the style of the whole film (its mood), THEN this line. The list below has the five that fit this mood best. Take one only when the line needs it, most lines need none, and never the same set as the last film.
+6 Would a stranger call something in this line a mistake, although you made it on purpose? Yes: one note in maker_notes.json. No: nothing.
 EXAMPLE (the baker, mood playful, sly): l5 the flour dust in the morning light; no other effect in the whole film.
+THREE SOLVED NOTES (learn the form):
+{"id": "M1", "line": "l7", "shot": "the sack bursts", "from": 24.0, "to": 25.2, "looks": "white pieces fly through the whole picture", "meant": "the flour sack bursts open, the line says so", "proof": "l7: the sack bursts"}
+{"id": "M2", "line": "l5", "shot": "along the prints", "from": 17.1, "to": 19.0, "looks": "the lamp stays at one place while the street moves", "meant": "the policeman carries the lamp and the camera walks beside him", "proof": "film.js lampAt(t) follows the hand, camera key w(5,2)"}
+{"id": "M3", "line": "l4", "shot": "the ghost sweeps", "from": 13.0, "to": 15.5, "looks": "one can see the shelf through the man", "meant": "he is a ghost, only the broom is solid", "proof": "l4: his ghost still sweeps, intended i1"}
+NOT a note: a cut fist, a cup beside the hand, a wrong word, a missing person, a foot in the floor. Repair these.
 <!-- /packet -->
 
 <!-- packet:judge_camera -->

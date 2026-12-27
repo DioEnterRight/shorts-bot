@@ -2,6 +2,8 @@
 over, his friend sits down), drawn tiny. The buyer's and the judge's yes are skipped here on purpose: this test is about the machinery, never about a film's quality.
   <studio>/.venv/python smoke.py <studio folder> [--no-voice]        (from anywhere; the studio needs its full setup)
 """
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -46,6 +48,19 @@ def tells_repair(ep):
         bad = [c for c in S.load(ep / "audio" / "mix_report.json")["checks"] if not c["ok"]]
         assert bad and all(c["fix"] for c in bad)
         return f"told the repair of: {', '.join(c['check'] for c in bad)}"
+
+
+def no_notes(S, ep) -> str:
+    said = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(said):
+            S.c_draw(Namespace(video=NAME, stage="rough"))
+    except SystemExit:
+        if "maker_notes.json is missing" in said.getvalue():
+            return "stopped as it should"
+        print(said.getvalue())
+        raise
+    raise AssertionError("it was drawn without the maker's notes")
 
 
 def opens_and_closes(ep):
@@ -123,6 +138,10 @@ def main() -> int:
             step("the final's sound", tells_repair, ep)
             S.final_sound = lambda ep: None
         if stage != "look":
+            if stage == "rough":
+                step("no draw without the maker's notes", lambda: no_notes(S, ep))
+                S.dump(ep / "maker_notes.json", {"notes": [{"id": "M1", "line": "l1", "shot": "the parcel changes hands", "from": .5, "to": 1.5, "looks": "the parcel seems to float", "meant": "a hand holds it from behind",
+                                                            "proof": "film.js hand track of the fixture"}]})
             step(f"draw the {stage}", lambda stage=stage: S.c_draw(Namespace(video=NAME, stage=stage)))
             brain.HERE["folder"], brain.HERE["open"] = S.qc(ep) / "judge", []
             step(f"read the whole {stage} in parts", lambda stage=stage: S.watch(ep, stage, S.qc(ep) / f"film_judge_{stage}"))

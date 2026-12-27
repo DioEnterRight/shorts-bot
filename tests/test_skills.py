@@ -221,9 +221,11 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
         "f = studio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))['edge']\ns = {'rate': '+18%', 'voice': 'v'}\n"
         "try:\n    f(['a', 'b', 'c'], s, 'en')\nexcept RuntimeError:\n    pass\ngot = f(['a', 'b', 'c'], s, 'en')\nprint(asked, [m for _, m in got])\n"
         "b = studio.craft('film', ep)\nprint('EFFECTS', b.count('Not for: '), 'intended' in b, 'STEP BY STEP' in b, 'eleven questions' in studio.craft('script', ep))\n"
+        "studio.dump(ep / 'timeline.json', {'film_dur': 9.0, 'words': []})\nn = {'id': 'M1', 'line': 'l1', 'shot': 'the sack bursts', 'from': 1, 'to': 2.5, 'looks': 'pieces fly', 'meant': 'it bursts', 'proof': 'l1: it bursts'}\n"
+        "f = studio.notes_faults\nr = [len(f(ep))]\nfor x in ([], [n], [n, n], [dict(n, line='l9')], [dict(n, to=20)], [dict(n, proof='')]):\n    studio.dump(ep / 'maker_notes.json', {'notes': x})\n    r.append(len(f(ep)))\nprint('NOTES', r)\n"
         "studio.dump(ep / 'lines.json', {'lines': [{'id': 'l1', 'text': 'a', 'feel': 'purple'}]})\nstudio.spoken_once(ep, types.SimpleNamespace(speak_edge=say, speak_kokoro=None))\n", encoding="utf-8")
     felt = go("feel_test.py", ok=1)
-    assert "['a', 'b', 'c', 'c'] [[(0.0, 0.5, 'a')], [(0.0, 0.5, 'b')], [(0.0, 0.5, 'c')]]" in felt and "EFFECTS 5 True True True" in felt and "no such feeling: purple" in felt      # what was spoken is kept; five effects, not all
+    assert "['a', 'b', 'c', 'c'] [[(0.0, 0.5, 'a')], [(0.0, 0.5, 'b')], [(0.0, 0.5, 'c')]]" in felt and "EFFECTS 5 True True True" in felt and "NOTES [1, 0, 0, 1, 1, 1, 1]" in felt and "no such feeling: purple" in felt      # what was spoken is kept; five effects, not all
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out

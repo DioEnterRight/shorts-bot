@@ -494,6 +494,37 @@ def for_step(step: str, text: str) -> str:
     return text
 
 
+NOTES = """MAKER'S NOTES, before every draw: you know what is meant, the judge does not. Write `maker_notes.json` beside `film.js`: {"notes": [{"id": "M1", "line": "l4", "shot": "<which picture>", "from": 12.4, "to": 13.9,
+"looks": "<what a stranger would take for a mistake>", "meant": "<what it is, and why the story wants it>", "proof": "<where one can check it: the words of that line, or the function in film.js that does it>"}]}.
+Go through the film line by line and ask: would somebody who does not know the story stop here (things that fly apart, a thing that stands still while the camera moves with it, a mirror, a see-through figure, dust, a jump in
+size)? Nothing like that: {"notes": []}. Never write a note for a hand, a caption, the sound, a wrong word, a person who is missing or one thing stuck in another: these are repaired. What is no accident but a whole shot the script
+wants belongs in "intended" too. The judge looks first without your notes, then reads them once; a note without a proof counts for nothing."""
+
+
+def notes_faults(ep: Path) -> list[str]:
+    """What is wrong with the form of the maker's notes. Whether a note is true is for the judge."""
+    j = load(ep / "maker_notes.json")
+    if not isinstance(j, dict) or not isinstance(j.get("notes"), list):
+        return ['maker_notes.json is missing: {"notes": [...]}, or {"notes": []} when nothing looks strange (the brief says how)']
+    lines, end, out, seen = {x["id"] for x in load(ep / "lines.json")["lines"]}, seconds(ep), [], set()
+    for n, e in enumerate(j["notes"], 1):
+        e = e if isinstance(e, dict) else {}
+        name = str(e.get("id") or f"note {n}")
+        if name in seen:
+            out.append(f"{name}: this id is there twice")
+        seen.add(name)
+        if short := [k for k in ("shot", "looks", "meant", "proof") if len(str(e.get(k) or "").split()) < 2]:
+            out.append(f"{name}: say more in {', '.join(short)}")
+        if e.get("line") not in lines:
+            out.append(f"{name}: there is no line {e.get('line')}")
+        t = [e.get("from"), e.get("to")]
+        if not all(isinstance(x, (int, float)) for x in t) or not 0 <= t[0] < t[1] <= end + .1:
+            out.append(f"{name}: from and to are seconds of the film (0 to {end:.1f}), from before to")
+        elif t[1] - t[0] > 8:
+            out.append(f"{name}: a note covers one moment, at most 8 seconds")
+    return out
+
+
 def craft(part: str, ep: Path) -> str:
     """How strong films are told: the automation's own story craft, effects and "intended" list. Claude gets them as a free menu, a free model as steps with an example (brain/<maker>/RULES.md)."""
     from desk import effects, intended, look, persons, story_craft
@@ -512,7 +543,9 @@ def craft(part: str, ep: Path) -> str:
                 out.append(f"WHAT THE JUDGE OF THE {before.upper()} THOUGHT (no duty, use what makes the film stronger):\n- " + "\n- ".join(said))
         if wanted := [intended.row(e) for e in intended.approved(ep) if "t0" in e]:
             out.append("WANTED BY THE SCRIPT ALTHOUGH IT LOOKS BROKEN (approved; make it clearly meant):\n- " + "\n- ".join(wanted))
-        if not passed(ep, "look"):
+        if passed(ep, "look"):
+            out.append(NOTES)
+        else:
             out.append(intended.MAKER + "\nThis is the last moment to add one: after the look picture nothing can be excused any more. \"match\": a part of the name the thing has in film.js.")
     return "\n\n".join(out)
 
@@ -890,6 +923,8 @@ def c_draw(a) -> int:
     if mark.exists() and st != "final":
         stop(f"the {st} is drawn already, there is no second one: repair its faults in the next stage and look at them with `stills`")
     settle_models(ep, st)
+    if bad := notes_faults(ep):
+        stop("the maker's notes first (they tell the judge what is meant):\n" + "\n".join("- " + x for x in bad))
     d, dur = desk(), seconds(ep)
     S.ensure(ep, WHO)
     if st == "rough":
@@ -922,6 +957,7 @@ def c_draw(a) -> int:
         must("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", parts / "list.txt", "-c", "copy", ep / "out" / "picture.mp4")
         mux(ep, ep / "out" / "picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "final.mp4")
     dump(mark, {"film": d.film_sha(ep), "at": time.strftime("%Y-%m-%d %H:%M")})
+    shutil.copyfile(ep / "maker_notes.json", qc(ep) / f"maker_notes_{st}.json")      # what was written before the draw; nothing is explained away after a fault was found
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ep / "out" / f"{st}.mp4", OUT / ep.name / f"{st}.mp4")
     print(f"{st}: {OUT / ep.name / (st + '.mp4')}")
