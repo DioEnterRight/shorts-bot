@@ -16,3 +16,8 @@ Assumed: [A] that a US ticket of 1896 had the Edmondson size; colour, band, seri
 - sheet: r1/sheet.jpg (GitHub run 52140223244)
 - defects: views so close the card is cut off at both sides; the stamp's violet ring lies across the band's words and both fare lines and reads as a smear.
 - repairs: camera two to three times further; fare lines moved left, the mark smaller and in the clear lower right.
+
+## r2
+- sheet: r2/sheet.jpg (GitHub run 52159265398)
+- defects: the stamp's ring still clips the last letter of the band's words.
+- repairs: ring a little smaller, lower and further right; the band's words narrower.

@@ -59,5 +59,5 @@ export const stamp = ctx => build(ctx).group;
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), O = build(ctx, { parent: ctx.scene });
   return stage(ctx, O, { kind: 'counter', views: [{ pos: [.22, .06, .36], look: [0, -.042, 0], fov: 28, set: { lie: 0 } }, { pos: [.40, -.02, .04], look: [0, -.042, 0], fov: 26, set: { lie: 0 } },
-    { pos: [-.18, .17, .26], look: [0, -.04, 0], fov: 28, set: { lie: 0 } }, { pos: [.06, .05, .40], look: [0, -.05, 0], fov: 26, set: { lie: 1 } }] });
+    { pos: [-.18, .17, .26], look: [0, -.04, 0], fov: 28, set: { lie: 0 } }, { pos: [.07, .07, .56], look: [0, -.05, 0], fov: 26, set: { lie: 1 } }] });
 }

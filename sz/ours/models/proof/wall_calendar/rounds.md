@@ -18,3 +18,9 @@ Assumed: [A] the sheet size inside the 1898 piece's two sizes; the day pad under
 - defects: the nail is a bare black dot, nothing shows what the sheet hangs by.
 - repairs: a brass eyelet round the nail in the top strip.
 - kept: 15 September 1896 on a Tuesday and the month starting on a Tuesday (checked against the grid drawn from the date).
+
+## r2
+- sheet: r2/sheet.jpg (GitHub run 52159265398)
+- defects: the fourth view cuts the printed words off at both sides.
+- repairs: that camera further back.
+- round 1 repair seen: the eyelet and nail read.

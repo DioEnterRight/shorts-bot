@@ -15,3 +15,8 @@ Assumed: [A] all sizes, colours, the gilt lines, the opening angle 109 degrees.
 - sheet: r1/sheet.jpg (GitHub run 52140223244)
 - defects: the cover's lining reads as cream paper strewn with petals; a speckled band down its left side (shadow of the shallow skirt).
 - repairs: bare darker tin with a few soft violet prints where it shuts over the pad; the lining takes no shadow.
+
+## r2
+- sheet: r2/sheet.jpg (GitHub run 52159265398)
+- defects: the lining still glares cream in the front view and its violet spots read as flowers.
+- repairs: much darker tin with fine scratches, no spots.
