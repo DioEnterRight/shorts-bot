@@ -9,9 +9,9 @@ import { goods } from './shop_goods.js';
 const PI = Math.PI, V = (...a) => new THREE.Vector3(...a);
 // each fruit as balls [x, y, z, r] in its own frame (the frame its shape is drawn in)
 const BALLS = {
-  apple: [[0, .034, 0, .0385]], orange: [[0, .037, 0, .038]],
+  apple: [[0, .034, 0, .0385], [.005, .077, .003, .0025]], orange: [[0, .037, 0, .038]],
   lemon: [[-.025, .03, 0, .0245], [0, .03, 0, .0305], [.025, .03, 0, .0245]],
-  pear: [[0, .036, 0, .0372], [.002, .066, 0, .025], [.003, .082, 0, .0155]],
+  pear: [[0, .036, 0, .0372], [.002, .066, 0, .025], [.003, .082, 0, .0155], [.010, .1105, .002, .0035]],
 };
 const COUNT = { apple: 13, orange: 11, pear: 8, lemon: 9 };
 const SHINE = { apple: [.28, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh
@@ -48,6 +48,11 @@ function settle(seed) {
   return fruit;
 }
 
+// the true room the instances take, point by point: the box of a turned box (three's own way) reaches under the basket's floor
+function exact(I, geo) { const p = geo.attributes.position, m = new THREE.Matrix4(), v = V(), box = new THREE.Box3();
+  for (let i = 0; i < I.count; i++) { I.getMatrixAt(i, m); for (let j = 0; j < p.count; j++) box.expandByPoint(v.fromBufferAttribute(p, j).applyMatrix4(m)); }
+  I.boundingBox = box; I.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); }
+
 // where a settled fruit's shape stands: its balls give its axis, its own roll is free
 function pose(f, R) {
   const [first] = f.balls, mid = V(...BALLS[f.kind][0].slice(0, 3)), q = f.q.clone();
@@ -68,7 +73,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
     // the ones on top are seen close: the finer shape; the ones under them, the grocery's heap shape
     for (const [name, list] of [['one_', poses.filter((_, i) => mine[i].balls[0].p.y > .095)], ['fr_', poses.filter((_, i) => mine[i].balls[0].p.y <= .095)]]) {
       if (!list.length) continue;
-      for (const [k, geo] of K.shapes[name + kind]) { const I = new THREE.InstancedMesh(geo, skin(k, K.mats[k]), list.length); list.forEach((m, i) => I.setMatrixAt(i, m)); I.name = `${kind}s`; I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); heap.add(I); }
+      for (const [k, geo] of K.shapes[name + kind]) { const I = new THREE.InstancedMesh(geo, skin(k, K.mats[k]), list.length); list.forEach((m, i) => I.setMatrixAt(i, m)); I.name = `${kind}s`; I.castShadow = I.receiveShadow = true; exact(I, geo); heap.add(I); }
     }
   }
   group.scale.setScalar(scale); group.updateMatrixWorld(true);

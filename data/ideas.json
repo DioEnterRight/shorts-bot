@@ -5673,6 +5673,24 @@
       "video_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
       "status": "produced",
       "created": "2026-12-27T18:38+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
+      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
+      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
+      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "status": "produced",
+      "created": "2026-12-27T21:07+05:30"
     }
   ],
   "backlog": [
@@ -6560,82 +6578,6 @@
       "language": "en",
       "theme": "explainer",
       "added": "2026-12-18T09:05+05:30"
-    },
-    {
-      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
-      "title": "Uniform Wala 👔",
-      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
-      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
-      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
-      "why_care": "Every parent's April bill.",
-      "payoff": "जो यूनिफ़ॉर्म घर में पड़ी थी, उसने ₹21,000 बना दिए।",
-      "visual_moments": [
-        "Cupboard of small shirts",
-        "Washing and ironing line",
-        "Parents queue at his stall in April"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Galat Time Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 200,
-            "unit": "set",
-            "unit_price": 200,
-            "amount": 40000,
-            "seller": "hero",
-            "buyer": "parents"
-          },
-          {
-            "kind": "cost",
-            "amount": 12000,
-            "why": "200 used sets at ₹60"
-          },
-          {
-            "kind": "cost",
-            "amount": 3000,
-            "why": "washing and ironing"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "stall rent"
-          }
-        ],
-        "net": 21000,
-        "context": [
-          {
-            "amount": 60,
-            "why": "price paid per used set"
-          },
-          {
-            "amount": 650,
-            "why": "price of a new set"
-          }
-        ]
-      },
-      "research_basis": "evergreen",
-      "scores": {
-        "curiosity": 6,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
     },
     {
       "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
