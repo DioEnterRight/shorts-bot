@@ -1,4 +1,5 @@
 // lib/see_inside.js: shows the inside of any model while the narrator explains it: the outer shell turns to clear glass with a lit edge (x-ray), or is cut open by a plane; the parts that make it work stay solid.
+// Look at the pack's own kit/xray.js first (a glowing band that sweeps along a train, a truck, a ship). This one is for what the band cannot do: cut a thing open, or show a small or round thing as a whole.
 // A model's library entry names both lists: "inside": { "shell": ['telephone cover', …], "works": ['brass gong', …] } (names of parts; a name also covers every mesh that begins with it, as 'brass gong 1').
 //   import { seeInside } from './lib/see_inside.js';
 //   const X = seeInside(THREE, K, { shell: [...], color = '#9fd8ff', clear = .07, edge = .9 }) → { set, shell, works }      K = what the model's build() gave back (or any group)
