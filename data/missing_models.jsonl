@@ -193,3 +193,6 @@
 {"ts": "2026-12-26T14:52:30Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
 {"ts": "2026-12-26T17:50:26Z", "video": "20261226-231852-en-singer-s-installment-plan", "by": "claude", "asked": "ladder", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
 {"ts": "2026-12-27T09:43:31Z", "video": "20261227-145510-en-paying-for-gym-memberships-w", "by": "claude", "asked": "turnstile", "then": "made/turnstile", "where": "beat 3 prop 1"}
+{"ts": "2026-12-27T11:51:09Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price_tag", "then": "made/price_tag", "where": "beat 14 prop 1"}
+{"ts": "2026-12-27T11:51:21Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag", "then": "made/price_tag", "where": "beat 14 prop 1"}
+{"ts": "2026-12-27T12:15:15Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag on a coat", "then": "made/price_tag_coat", "where": "beat 14 prop 1"}

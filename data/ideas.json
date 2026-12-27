@@ -5655,6 +5655,24 @@
       "video_id": "20261227-145510-en-paying-for-gym-memberships-w",
       "status": "produced",
       "created": "2026-12-27T17:17+05:30"
+    },
+    {
+      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
+      "question": "Why did stores stop letting you haggle?",
+      "hook": "For centuries, nobody knew the real price of anything in a shop.",
+      "angle": "Shows haggling vs the tag in one scene. Wanamaker's Philadelphia store helped popularise one price for everyone. The quote about wasted advertising is skipped because it is disputed.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "two_timelines",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "status": "produced",
+      "created": "2026-12-27T18:38+05:30"
     }
   ],
   "backlog": [
@@ -7097,43 +7115,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
-      "title": "The Shop That Ended Haggling",
-      "question": "Why did stores stop letting you haggle?",
-      "hook": "For centuries, nobody knew the real price of anything in a shop.",
-      "angle": "Shows haggling vs the tag in one scene. Wanamaker's Philadelphia store helped popularise one price for everyone. The quote about wasted advertising is skipped because it is disputed.",
-      "why_care": "It explains why we expect a tag today and how trust is built.",
-      "payoff": "The price tag was a promise before it was a number.",
-      "visual_moments": [
-        "Customer and shopkeeper arguing over a coat, with coins shifting",
-        "A shopkeeper hangs the first tag and the crowd gasps",
-        "Line forming outside the store"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Inventions in Every Shop",
-      "hook_type": "how",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "two_timelines",
-        "hook": "how_question",
-        "tone": "wonder",
-        "ending": "callback"
-      },
-      "research_basis": "quoteinvestigator.com on Wanamaker (the famous ad quote is unconfirmed, so avoid it); fixed prices spread via Quakers and 19th-century department stores, so verify the exact Wanamaker claim and soften to 'helped popularise'",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-27T13:39+05:30"
     }
   ]
 }

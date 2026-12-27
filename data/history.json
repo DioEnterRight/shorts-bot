@@ -11003,6 +11003,32 @@
       "tag": "vid-20261227-145510-en-paying-for-gym-memberships-w",
       "status": "queued",
       "created": "2026-12-27T17:17+05:30"
+    },
+    {
+      "id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "title": "The Shop That Ended Haggling",
+      "topic": "Wanamaker and the fixed price tag",
+      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "how",
+      "hook_line": "For centuries, nobody knew the real price of anything in a shop.",
+      "duration": 73.07,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "two_timelines",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "tag": "vid-20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "status": "queued",
+      "created": "2026-12-27T18:38+05:30"
     }
   ],
   "version": 2,
