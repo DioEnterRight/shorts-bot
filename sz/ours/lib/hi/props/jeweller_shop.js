@@ -106,6 +106,7 @@ export async function build(ctx, { parent = null, scale = 1, name = 'HIRAVATI', 
   const books = [[1.22, F + .100, sz], [1.22, F + .131, sz, 0, .05], [1.45, F + .100, sz, 0, -.04]]; put(block(.200, .0028, .270, .004), mats.red_cloth, 'savings book', [...books, ...up(books, .0262)]); put(block(.190, .0236, .258, .002), own(S.paper, { color: '#e6dcc0' }), 'book pages', up(books, .0027)); put(block(.0045, .0255, .270, .001), mats.red_cloth, 'book spine', books.map(([x, y, z, , a = 0]) => [x - .0985 * Math.cos(a), y + .001, z + .0985 * Math.sin(a), 0, a]));
   // the light of its tubes
   for (const z of [-1.35, -4.05]) { const l = new THREE.PointLight('#fff0d6', 0, 7, 1.5); l.userData.full = 7.5; l.position.set(.25, C - .22, z); K.inner.add(l); lamps.push(l); } const sl = new THREE.PointLight('#ffe2b0', 0, 3, 1.6); sl.userData.full = 2.2; sl.position.set(-.6, 2.15, -.30); K.inner.add(sl); lamps.push(sl);
+  for (const n in K.node) if (/drawer|slide/.test(n)) K.node[n].userData.szFixed = true;   // a drawer hangs in its runners: it never lies on anything
   K.set({}); return K;
 }
 export async function demo(ctx) {
