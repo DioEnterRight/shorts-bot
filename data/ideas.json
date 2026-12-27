@@ -5691,24 +5691,6 @@
       "video_id": "20261227-184044-hi-outgrown-school-uniform-resa",
       "status": "produced",
       "created": "2026-12-27T21:07+05:30"
-    },
-    {
-      "canonical_en": "Why did Amsterdam's 1609 Wisselbank money trade above real coins, and what happened when people stopped trusting it?",
-      "question": "Why was paper money in 1600s Amsterdam worth more than the silver it stood for?",
-      "hook": "In 1609, a receipt for silver was worth more than the silver.",
-      "angle": "The agio mechanism: a merchant carrying a pile of worn, mixed coins vs. a clean bank entry. It ends with the premium vanishing around 1790, once word spread that the city had borrowed heavily from the bank.",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "result_first",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "language": "en",
-      "theme": "explainer",
-      "video_id": "20261227-211717-en-bank-of-amsterdam-agio",
-      "status": "produced",
-      "created": "2026-12-28T00:07+05:30"
     }
   ],
   "backlog": [
@@ -7075,80 +7057,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "Why did the world spend roughly $100 billion or more fixing Y2K, and why can nobody say whether it was needed?",
-      "title": "The Bug That Cost Billions Then Vanished",
-      "question": "If Y2K never crashed anything, was it a hoax or a success?",
-      "hook": "The world spent billions on a disaster that never happened.",
-      "angle": "The prevention paradox, told through one office worker retyping dates. Estimates vary (US Commerce put US spending at about $100 billion), so the video would show a range and not claim an exact total.",
-      "why_care": "It explains why success looks like nothing.",
-      "payoff": "When it works, nobody ever sees the fire.",
-      "visual_moments": [
-        "A clerk's ledger flips from 99 to 00 and the page goes blank",
-        "A giant number counting up above a bank",
-        "Midnight passes and a crowd stares at an unchanged clock"
-      ],
-      "fact_status": "disputed",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Things Look Pointless",
-      "hook_type": "myth_busting",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "myth_flip",
-        "tone": "satirical",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "Computerworld, Commerce Dept (commerce.gov), govexec: $100B US, $308B global estimates; spending effectiveness disputed",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 8
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-28T00:07+05:30"
-    },
-    {
-      "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
-      "title": "Why Menus Hide a Silly Expensive Dish",
-      "question": "Why does a menu include a dish almost nobody buys?",
-      "hook": "The most expensive dish on the menu is not there to be sold.",
-      "angle": "The anchor in a diner scene, with a customer comparing two plates. A video would check the claim against studies before airing and call it a common tactic, not a universal one.",
-      "why_care": "You see menus daily and never knew the trick.",
-      "payoff": "You thought you chose. The menu chose first.",
-      "visual_moments": [
-        "A diner menu with a gold-trimmed steak price",
-        "A customer's eyes sliding from the big price to a cheaper plate",
-        "A waiter delivering the mid-priced plate again and again"
-      ],
-      "fact_status": "disputed",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks Hiding in Plain Sight",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "why_question",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen (not verified by search, so it must be checked before scripting; overlaps with the earlier decoy-pricing idea, so it is the weakest pitch)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-28T00:07+05:30"
     }
   ]
 }
