@@ -1,0 +1,54 @@
+{
+ "id": "clay_pots",
+ "module_sha": "c1e03712c0cbc672",
+ "hands_sha": "08c9c6e212d87138",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c1e03712c0cbc672+08c9c6e212d87138",
+  "sight": "9736",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Five unglazed terracotta round-bottomed pots: a stack of three, one lidded, one open. They have turned rings, a flared rim and a saucer lid with a knob. Straw rings sit under the pots on the ground, and the stacked pots rest on each other's mouths, as the facts allow. No glaze, handle, spout, metal or modern part is visible, so nothing belongs to another type, era or region.",
+   "2": "Nothing floats, clips or shows a seam. The open pot's mouth is a real open part of the design: it has a clean rim and dark inside. The straw rings sit tight under the pots. The stack contacts at t0 and t2 look sound, with each pot's base on the mouth collar below it. The 2.1 s lid lift has a small gap between lid and mouth, which is correct for a lid being raised.",
+   "3": "The size is right. The pots are about 18 cm high, and the stack and the other pots read as water-pot scale beside the counter, the table and the character (2.1 s, 5.0 s). The drawn size of 0.78 x 0.52 x 0.29 m for the set matches the facts.",
+   "4": "Yes. The clay has a warm PBR finish with throwing lines and fine speckle, and the rims, collars and lid catch the light. The straw rings are readable. It sits well with the look_pack frames and is not a stack of raw primitives. Some blotchy shading on the pots in t3 is taste.",
+   "5": "Ours is as well made as the PACK coffee pot. The shapes, rim bevels, lid knob and material are comparable, and the open pot has a dark inside. Nothing is clearly worse. The pack pot has more surface detail, but that is a different type and material."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.1 s",
+    "what": "The saucer lid is lifted with the palm over its top and the knob hidden by the glove. It reads as a lid being taken off.",
+    "fix": "Optional: grip the lid by its knob or rim."
+   },
+   {
+    "severity": "note",
+    "time": "5.0 s",
+    "what": "The fist rests on the mouth of the top pot of the stack, on the rim and not inside it. It reads as a hand on the pot.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The clay shading shows light blotches on the lower pots. This is taste only.",
+    "fix": "Optional: soften the blotches."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

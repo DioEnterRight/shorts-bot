@@ -64,7 +64,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
   const K = thing('umbrella', { MESH, mats, parent, scale, state: {}, plain: 'a thing held in the hand: no rooms',
     moves: [{ name: 'runner', key: 'runner', m: DIM.SHUT - DIM.OPEN, axis: [0, 1, 0], motion: 'pushed up the shaft until the upper catch holds it', linked: ['ribs', 'stretchers', 'canopy'], seal: ['crown', 'tie band', 'stud', 'upper spring', 'lower spring', ...['rib', 'stretcher', 'gore', 'tip'].flatMap(n => [1, 2, 3, 4, 5, 6, 7, 8].map(k => `${n} ${k}`))] }],
     after: (st, node, home, k) => pose(node, home, k('runner')),
-    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: new THREE.Vector3(0, Y0 + .14, 0), along: [0, 1, 0], palm: [-1, 0, -.3], from: [.3, 1, .5] }],
+    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: new THREE.Vector3(0, Y0 + .14, 0), along: [0, 1, 0], palm: [-1, 0, -.3], from: [1, .35, .4] }],
     fixed: { handle: 'the crook is glued on the end of the shaft' }, anchors: { grip: [0, Y0 + .14, 0], runner: [0, NOTCH - DIM.SHUT, 0], notch: [0, NOTCH, 0], ferrule: [0, NOTCH + .0715, 0], crook: [-.041, Y0 + .014, 0] },
     walk: { legs: [{ name: 'round the umbrella, then under it', keys: [[0, .55, .80, 1.65, -.02, .47, 0, 36], [3, 1.25, .60, 1.05, 0, .50, 0, 36], [5, 1.05, .30, .72, 0, .52, 0, 40], [9, .80, .22, .62, 0, .55, 0, 46], [12, -.20, 1.45, 1.55, 0, .62, 0, 40], [14.5, -1.45, .95, .75, 0, .60, 0, 40]] }], at: { runner: 5.6 } } });
   // ── what bends and folds ──

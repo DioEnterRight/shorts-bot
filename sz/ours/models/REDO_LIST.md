@@ -88,7 +88,7 @@ Every model: at least 3 measured rounds, open and walk check, rough and mid on G
 | 49 | `grocery_front` | 5 | none | DONE: corner_grocery (outside) |
 | 50 | `made/tin_sauce` | 3 | decals (label) | exists as grocery_tin_of_*: only a new label |
 | 51 | `blend/barracks_grey` | 2 | none | same model as barracks_wood, grey paint as a setting |
-| 52 | `blend/bench_green` | 2 | none | same model as the bench, green as a setting |
+| 52 | `blend/bench_green` | 2 | none | done 27 December: `park_bench` with `colour: 'green'` (its default); still in `proof/park_bench/side_by_side.jpg` |
 | 53 | `blend/flag_tricolour_v` | 2 | none | same flag, another picture |
 | 54 | `made/wall_clock_big` | 2 | none | bigger size of the same clock |
 | 55 | `blend/basket__fruit` | 1 | subsurface scattering (fruit) | exists as grocery_basket and grocery fruit: only combine |

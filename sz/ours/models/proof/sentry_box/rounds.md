@@ -20,3 +20,5 @@ Procedural architecture for tongue-and-groove cladding and roof, PBR materials a
 
 ## r3
 - defects: The front view still catches a small reflection above the open door glass. The sides of the furnace stay dark from outside. The close view now shows the full spring grip, the clinker on the grate and the ash patches.
+
+Taken over by the library session on 27 December 21:45 (ChatGPT's usage limit). Pictures of r3 seen at full size: very good; nothing that stops it. On to the films.
