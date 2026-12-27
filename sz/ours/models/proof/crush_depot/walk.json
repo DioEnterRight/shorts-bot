@@ -1,0 +1,280 @@
+{
+ "id": "crush_depot",
+ "module_sha": "cad603afce1e1a83",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 28.4,
+ "worked": "10 of 10",
+ "starts": {
+  "ticket shutter": 0.3,
+  "waiting-room door": 2.4,
+  "office door": 10.6,
+  "baggage-room door": 21.2,
+  "freight door": 17,
+  "baggage-room window sash": 23.9,
+  "end window sash": 5,
+  "back window sash": 8.6,
+  "stove door": 7,
+  "telegraph key": 14.9
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "28.4 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "ticket office",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "3.8 s inside, 14 of 18 named parts in the picture"
+  },
+  {
+   "what": "waiting room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "8.2 s inside, 17 of 18 named parts in the picture"
+  },
+  {
+   "what": "baggage room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "4.6 s inside, 8 of 10 named parts in the picture"
+  },
+  {
+   "what": "freight room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "4.4 s inside, 8 of 13 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 19305 rays meet the back of a face"
+  },
+  {
+   "what": "ticket shutter",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.3,
+    1.2
+   ],
+   "box": [
+    [
+     -0.506,
+     -0.197,
+     0.309,
+     0.08
+    ]
+   ]
+  },
+  {
+   "what": "waiting-room door",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.4,
+    3.3
+   ],
+   "box": [
+    [
+     0.75,
+     -0.525,
+     0.777,
+     0.528
+    ],
+    [
+     -0.961,
+     -0.496,
+     -0.675,
+     0.726
+    ]
+   ]
+  },
+  {
+   "what": "office door",
+   "rule": "works",
+   "ok": true,
+   "detail": "10.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    10.6,
+    11.5
+   ],
+   "box": [
+    [
+     -0.488,
+     -0.535,
+     0.549,
+     0.709
+    ],
+    [
+     0.719,
+     -0.696,
+     0.97,
+     0.673
+    ]
+   ]
+  },
+  {
+   "what": "baggage-room door",
+   "rule": "works",
+   "ok": true,
+   "detail": "21.2 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    21.2,
+    22.1
+   ],
+   "box": [
+    [
+     -0.381,
+     -0.893,
+     0.393,
+     0.524
+    ]
+   ]
+  },
+  {
+   "what": "freight door",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.0 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    17,
+    17.9
+   ],
+   "box": [
+    [
+     -0.865,
+     -0.895,
+     0.978,
+     0.609
+    ]
+   ]
+  },
+  {
+   "what": "baggage-room window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "23.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    23.9,
+    24.8
+   ],
+   "box": [
+    [
+     -0.523,
+     -0.295,
+     0.348,
+     0.216
+    ],
+    [
+     -0.098,
+     0.171,
+     0.879,
+     0.865
+    ]
+   ]
+  },
+  {
+   "what": "end window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "5.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    5,
+    5.9
+   ],
+   "box": [
+    [
+     0.785,
+     -0.105,
+     0.968,
+     0.278
+    ],
+    [
+     0.51,
+     0.314,
+     0.777,
+     0.816
+    ]
+   ]
+  },
+  {
+   "what": "back window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.6,
+    9.5
+   ],
+   "box": [
+    [
+     -0.664,
+     -0.221,
+     0.255,
+     0.234
+    ],
+    [
+     0.079,
+     0.059,
+     0.958,
+     0.494
+    ]
+   ]
+  },
+  {
+   "what": "stove door",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7,
+    7.9
+   ],
+   "box": [
+    [
+     -0.502,
+     -0.543,
+     0.014,
+     -0.208
+    ],
+    [
+     0.795,
+     -0.887,
+     0.867,
+     -0.773
+    ]
+   ]
+  },
+  {
+   "what": "telegraph key",
+   "rule": "works",
+   "ok": true,
+   "detail": "14.9 s: seen at 4 of 5 moments, moves 100 % of its way",
+   "t": [
+    14.9,
+    15.8
+   ],
+   "box": [
+    [
+     -0.249,
+     -0.097,
+     -0.133,
+     0.02
+    ]
+   ]
+  }
+ ]
+}

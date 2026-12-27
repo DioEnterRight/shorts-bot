@@ -1,0 +1,650 @@
+{
+ "id": "crush_depot",
+ "module_sha": "cad603afce1e1a83",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "ticket shutter",
+   "part": "ticket_window shutter",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.17
+    ]
+   },
+   "source": "Berg 1893"
+  },
+  {
+   "name": "waiting-room door",
+   "part": "waiting-room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     83
+    ]
+   },
+   "source": "Berg 1893"
+  },
+  {
+   "name": "office door",
+   "part": "office door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     85
+    ]
+   },
+   "source": "Berg 1893"
+  },
+  {
+   "name": "baggage-room door",
+   "part": "baggage-room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     88
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "freight door",
+   "part": "freight door",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     1.92
+    ]
+   },
+   "source": "Berg 1893"
+  },
+  {
+   "name": "baggage-room window sash",
+   "part": "baggage-room window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.63
+    ]
+   },
+   "source": "NPS Kansas"
+  },
+  {
+   "name": "end window sash",
+   "part": "end window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.595
+    ]
+   },
+   "source": "NPS Kansas"
+  },
+  {
+   "name": "back window sash",
+   "part": "back window sash",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     0.595
+    ]
+   },
+   "source": "NPS Kansas"
+  },
+  {
+   "name": "stove door",
+   "part": "stove door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     110
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "telegraph key",
+   "part": "telegraph key",
+   "kind": "turn",
+   "motion": "push",
+   "limits": {
+    "deg": [
+     0,
+     3
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "10 openings: ticket shutter, waiting-room door, office door, baggage-room door, freight door, baggage-room window sash, end window sash, back window sash, stove door, telegraph key"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "part",
+   "ok": true,
+   "detail": "'ticket_window shutter' is a group of its own"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 1.17 m of a 1.07 m opening"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 117.0 cm, the real part 117.0 cm (source Berg 1893)"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 93 % of the rays land on 5 inside parts (counter, room wainscot, office wall, ticket case, card tickets), 5 depths"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "ticket shutter",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "497 points move clear of every fixed part"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'waiting-room door' is a group of its own"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 83\u00b0 (60 at least)"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 83.0\u00b0, the real part 83.0\u00b0 (source Berg 1893)"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 70 % of the rays land on 7 inside parts (depot floor, stove pan, stove, room wainscot, waiting-room wall, window casing, waiting-room ceiling), 25 depths"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "waiting-room door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "485 points move clear of every fixed part"
+  },
+  {
+   "opening": "office door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'office door' is a group of its own"
+  },
+  {
+   "opening": "office door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "office door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 85\u00b0 (60 at least)"
+  },
+  {
+   "opening": "office door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 85.0\u00b0, the real part 85.0\u00b0 (source Berg 1893)"
+  },
+  {
+   "opening": "office door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "office door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 77 % of the rays land on 5 inside parts (depot floor, room wainscot, operator table, office wall, ticket case), 30 depths"
+  },
+  {
+   "opening": "office door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "office door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "485 points move clear of every fixed part"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'baggage-room door' is a group of its own"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 88\u00b0 (60 at least)"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 88.0\u00b0, the real part 88.0\u00b0 (source A)"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 38 % of the rays land on 3 inside parts (plank floor, baggage-room wall, window casing), 26 depths"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "baggage-room door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "489 points move clear of every fixed part"
+  },
+  {
+   "opening": "freight door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'freight door' is a group of its own"
+  },
+  {
+   "opening": "freight door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "freight door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 1.92 m of a 1.83 m opening"
+  },
+  {
+   "opening": "freight door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 192.0 cm, the real part 192.0 cm (source Berg 1893)"
+  },
+  {
+   "opening": "freight door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "freight door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 88 % of the rays land on 5 inside parts (plank floor, baggage pickets, freight-room wall, wall lamp, freight shelf), 21 depths"
+  },
+  {
+   "opening": "freight door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "freight door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "486 points move clear of every fixed part"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'baggage-room window sash' is a group of its own"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.63 m of a 0.63 m opening"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 63.0 cm, the real part 63.0 cm (source NPS Kansas)"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 99 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 99 % of the rays land on 8 inside parts (plank floor, baggage rack, door frame, baggage pickets, baggage-room wall, baggage-room door, freight-room wall, freight door), 42 depths"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "baggage-room window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "353 points move clear of every fixed part"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'end window sash' is a group of its own"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.59 m of a 0.59 m opening"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 59.5 cm, the real part 59.5 cm (source NPS Kansas)"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 99 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 95 % of the rays land on 6 inside parts (depot floor, room wainscot, door casing, office door, waiting-room wall, train board), 12 depths"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "end window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "353 points move clear of every fixed part"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'back window sash' is a group of its own"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 0.59 m of a 0.59 m opening"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 59.5 cm, the real part 59.5 cm (source NPS Kansas)"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 99 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 99 % of the rays land on 12 inside parts (depot floor, stove pan, stove, room wainscot, waiting bench, bench irons, door casing, office door, stovepipe, waiting-room door, window casing, waiting-room wall), 41 depths"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "back window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "353 points move clear of every fixed part"
+  },
+  {
+   "opening": "stove door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'stove door' is a group of its own"
+  },
+  {
+   "opening": "stove door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.7 cm from the part's edge (3.7 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "stove door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 110\u00b0 (60 at least)"
+  },
+  {
+   "opening": "stove door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 110.0\u00b0, the real part 110.0\u00b0 (source A)"
+  },
+  {
+   "opening": "stove door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "stove door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 4 inside parts (stove, stove grate, stove lining, stove coals), 25 depths"
+  },
+  {
+   "opening": "stove door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "stove door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "348 points move clear of every fixed part"
+  },
+  {
+   "opening": "telegraph key",
+   "rule": "part",
+   "ok": true,
+   "detail": "'telegraph key' is a group of its own"
+  },
+  {
+   "opening": "telegraph key",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.8 cm from the part's middle (half its size 8.0 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "telegraph key",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 3\u00b0 (2 at least)"
+  },
+  {
+   "opening": "telegraph key",
+   "rule": "limits",
+   "ok": true,
+   "detail": "push: moves 3.0\u00b0, the real part 3.0\u00b0 (source A)"
+  },
+  {
+   "opening": "telegraph key",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "370 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "4 rooms: ticket office, waiting room, baggage room, freight room"
+  },
+  {
+   "opening": "ticket office",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 16 named things seen (6 at least)"
+  },
+  {
+   "opening": "waiting room",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 18 named things seen (6 at least)"
+  },
+  {
+   "opening": "baggage room",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 10 named things seen (6 at least)"
+  },
+  {
+   "opening": "freight room",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 13 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 12 fixed, 5 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}
