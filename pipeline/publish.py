@@ -114,7 +114,8 @@ def post_youtube(v, meta, video, cfg, history):
             v["yt_state"] = "skipped_limit"
             return f"YouTube refused: {e}"
         target = youtube._norm(meta["title"])
-        hit = next((r for r in recent if youtube._norm(r["title"]) == target), None)
+        others = {x.get("yt_video_id") for x in history["videos"] if x is not v}  # another film of ours with the same title is not this one
+        hit = next((r for r in recent if youtube._norm(r["title"]) == target and r["video_id"] not in others), None)
         if hit:
             log(f"YouTube already has this video ({hit['video_id']}); recording it instead of re-uploading")
             v["yt_video_id"], v["yt_state"] = hit["video_id"], "posted"

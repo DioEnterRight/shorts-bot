@@ -192,6 +192,32 @@ def test_lost_state_does_not_double_post(world, monkeypatch):
     assert video()["ig_media_id"] == "IG_OLD" and video()["yt_video_id"] == "YT_OLD"
 
 
+def test_another_film_with_the_same_title_is_not_this_film(world, monkeypatch):
+    """27 Nov, 30 Nov, 1 Dec: a new film was written down as posted with the id of an older film of the same title"""
+    h = common.load_history()
+    h["videos"].insert(
+        0,
+        {
+            "id": "old",
+            "tag": "vid-old",
+            "status": "published",
+            "created": "2026-11-15T04:00",
+            "published_at": common.now_ist().isoformat(),
+            "title": "T",
+            "yt_video_id": "YT_OLD",
+        },
+    )
+    common.save_history(h)
+    led = publish.yt_guard.empty_ledger()
+    led["uploads"].append({"ts": "2026-11-16T04:00:00+00:00", "video_id": "YT_OLD", "local_id": "old", "source": "this-repo"})
+    publish.yt_guard.save(led)
+    world["yt_recent"].append({"video_id": "YT_OLD", "title": "T #shorts", "published_at": "2026-11-16T04:00:00Z"})
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    publish.main()
+    assert world["yt_upload"] == 1 and common.load_history()["videos"][1]["yt_video_id"] == "YT1"
+
+
 def test_state_saved_even_if_youtube_crashes_process(world, monkeypatch):
     monkeypatch.setattr(instagram, "publish", ig_ok(world))
 
