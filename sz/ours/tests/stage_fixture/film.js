@@ -101,7 +101,7 @@ export async function build(ctx) {
   const lib = !!(BAGM || LAMPM || DESKM), camP0 = DESKM ? at(-1.8, 1.9, .05) : LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.6, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const along = at(0, 0, 1).sub(at(0, 0, 0)).normalize();   // across the frame, from A to B
   // a card 1 mm thick lies on a board over each crate: tools/stagecheck.mjs looks for a prop's support from 1 cm under its top, which on a bare crate is inside the crate (it then reports 'floating')
-  const RY = TKM ? .635 : .62; if (TKM) for (const [i, p] of [[.76, .62, -.50], [.85, .62, .31]].entries()) { const bd = box(.16, .015, .18, '#a9855c', 'desk board ' + (i + 1)); bd.position.copy(at(...p)); ctx.scene.add(bd); }
+  const RY = TKM ? .635 : .62; if (TKM) for (const [i, p] of [[.76, .62, -.50], [.85, .62, .31]].entries()) { const bd = box(.16, .015, .18, '#6b4a2c', 'desk board ' + (i + 1)); bd.position.copy(at(...p)); ctx.scene.add(bd); }
   const ly = TKM ? { yaw: Math.atan2(-along.z, along.x) } : LAMPM || STM ? { yaw: 0 } : {};   // the card runs from its held end toward B   // the lamp: its bail in the plane facing the lens (seen edge-on, the near leg of the bail ran up over the front of the fist), along the line between A and B
   const lx = LAMPM ? .66 : DESKM ? .76 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
   const keys = one ? [{ t: 0, rest: at(lx, RY, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: TOPG ? at(.85, RY, .26) : at(lx, .62, .45), ...ly }]
@@ -137,7 +137,7 @@ export async function build(ctx) {
         else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA, ...LH }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA, ...LH }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().add(V(0, .06, 0)) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().add(V(0, .1, 0)) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB, ...LH }));
         else if (TOPG && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];
@@ -155,7 +155,7 @@ export async function build(ctx) {
       a.draw(SA, { t }); b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
-      if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.1, 1.5)) * (1 - ss(seg(t, 4.1, 4.5))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
+      if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.0, 1.1)) * (1 - ss(seg(t, 4.1, 4.5))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
         parcel.updateWorldMatrix(true, false); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up, face, up.clone().cross(face))).premultiply(parcel.getWorldQuaternion(new THREE.Quaternion()).invert()); card.quaternion.identity().slerp(q, k); }
       if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
       if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
