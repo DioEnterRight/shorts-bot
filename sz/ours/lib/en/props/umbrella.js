@@ -109,6 +109,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const end = run(.965), mid = run(.93), out = new THREE.Vector3(end.p.x, 0, end.p.z).normalize(); stud.position.copy(end.p).addScaledVector(out, .0022 * (1 - w)); stud.quaternion.identity();
   }
   if (!stand) { const gone = []; K.inner.traverse(m => { if (m.isMesh && /^(stand|screw)/.test(m.name)) gone.push(m); }); gone.forEach(m => m.removeFromParent()); K.inner.position.y = -(Y0 + .14) * scale; for (const g of K.grips) g.at.y -= Y0 + .14; }
+  K.node.runner.userData.szFixed = stud.userData.szFixed = true;   // on the shaft and on the tie strap: they move only as it opens
   K.node.canopy = canopy; K.paint = c => { cloth.map = cloth.emissiveMap = dye(c); cloth.needsUpdate = true; };
   K.set({}); K.group.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(K.group, true).getSize(new THREE.Vector3()); K.dims = { W: +s.x.toFixed(4), H: +s.y.toFixed(4), D: +s.z.toFixed(4) };
   return K;
