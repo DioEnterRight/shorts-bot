@@ -106,6 +106,7 @@ SOUND_QUESTIONS = [
 VARIETY_ASK = """VARIETY (answers in "variety"): this film was given the options below so that it is unlike the last ten. Judge first whether the film is good, as
 if you had never read them. Then answer. An option never excuses a mistake: a finding stays a finding, also when the option caused it.
 """
+SEEN_LATER = ("cast: ", "place: ", "prop: ")      # options a viewer sees, not hears: asked again at look and rough (variety.BRIEF)
 VARIETY_GOOD = "Without knowing the options: would a viewer watch this film to the end and understand it?"
 
 
@@ -372,6 +373,8 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
                 continue
             fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
+        elif a == "unsure" and packet.get("step") == "script" and q.split("? ", 1)[-1].startswith(SEEN_LATER):
+            continue      # no picture exists yet: the look and the rough judge get the same question with pictures; a "no" still counts here
         elif a != "yes" and (i == 1 or not q.startswith("Would a viewer notice this")):
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
