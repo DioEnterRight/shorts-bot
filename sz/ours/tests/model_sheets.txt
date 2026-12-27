@@ -1,2 +1,2 @@
-round earth_mound 5 0,1,2,3
+round earth_mound 6 0,1,2,3
 earth_mound_c props/earth_mound 0 .5 check
