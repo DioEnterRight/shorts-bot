@@ -12,7 +12,7 @@ const G = M.G, PI = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z), C = h 
 export const DIM = { W: .48, H: .80, D: .33 };
 
 // ── the neck and head: one skin lofted along a spine from the shield to the nose: [x, y, z, half width, half height] ──
-const SPINE = [[0, .255, .014, .098, .116], [0, .285, .072, .083, .101], [0, .338, .124, .064, .081], [0, .400, .156, .053, .068], [0, .448, .180, .061, .062], [0, .456, .214, .061, .056],
+const SPINE = [[0, .255, .018, .098, .116], [0, .285, .072, .083, .101], [0, .338, .124, .064, .081], [0, .400, .156, .053, .068], [0, .448, .180, .061, .062], [0, .456, .214, .061, .056],
   [0, .443, .250, .044, .045], [0, .428, .279, .033, .035], [0, .418, .300, .029, .030], [0, .413, .312, .022, .023], [0, .411, .320, .006, .006]];
 const N = SPINE.length - 1;
 const cr = (k, u) => { const i = Math.min(N - 1, Math.max(0, Math.floor(u))), t = u - i, p = j => SPINE[Math.max(0, Math.min(N, j))][k], a = p(i - 1), b = p(i), c = p(i + 1), d = p(i + 2);
@@ -20,7 +20,7 @@ const cr = (k, u) => { const i = Math.min(N - 1, Math.max(0, Math.floor(u))), t 
 const centre = u => V(cr(0, u), cr(1, u), cr(2, u));
 // the point of the skin at u along the spine (0..N) and a round it (PI/2 = the top)
 function skinAt(u, a, out = V(0, 0, 0)) {
-  const c = centre(u), tg = centre(Math.min(N, u + .05)).sub(centre(Math.max(0, u - .05))).normalize(), up = V(0, tg.z, -tg.y).normalize(), s = Math.sin(a), co = Math.cos(a);
+  const c = centre(u), tg = centre(Math.min(N, u + .05)).sub(centre(Math.max(0, u - .05))).normalize(), up = V(0, tg.z, -tg.y).normalize().lerp(V(0, 1, 0), 1 - sm(0, 1.4, u)).normalize(), s = Math.sin(a), co = Math.cos(a);
   const rx = Math.max(.001, cr(3, u)), ry = Math.max(.001, cr(4, u));
   // the jaw's flat sides, the deep brisket under the neck, the bony ridge over the eyes
   const jaw = 1 + .10 * Math.exp(-((u - 5) ** 2) / 1.2) * Math.max(0, -s) * Math.abs(co), brow = 1 + .13 * Math.exp(-((u - 5.1) ** 2) / .35) * Math.max(0, s) * Math.abs(co) * 1.6, chest = 1 + .10 * Math.exp(-((u - 1.3) ** 2) / 1.1) * Math.max(0, -s);
@@ -30,7 +30,7 @@ const EYE = s => V(s * .0505, .4665, .2235);
 const mixc = (a, b, t) => a.lerp(b, Math.max(0, Math.min(1, t))), sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // the coat's colour at a place: red-brown grey, dark down the nose, white round the eyes, muzzle, chin and throat
 function coat(u, a, p) {
-  const s = Math.sin(a), c = C('#7d5a3f');
+  const s = Math.sin(a), c = C('#705643');
   mixc(c, C('#5d4331'), sm(.35, .95, s) * (1 - sm(3, 4, u) * .3)); mixc(c, C('#9c7c5e'), sm(.3, .95, -s) * (1 - sm(3.2, 3.9, u)));
   mixc(c, C('#e4dccd'), sm(.45, .85, -s) * sm(2.4, 3.1, u));                                   // throat and chin
   mixc(c, C('#4a372a'), sm(.55, .95, s) * sm(4.6, 5.6, u) * (1 - sm(7.2, 7.9, u)));             // forehead and nose bridge
@@ -68,13 +68,13 @@ function pelt(seed, count) {
     const u = R() * 9.3, a = R() * 2 * PI, r = (cr(3, u) + cr(4, u)) / 2; if (R() > r / .108 + .16) continue;
     skinAt(u, a, p); skinAt(Math.min(N, u + .04), a, pu).sub(p); skinAt(u, a + .04, pa).sub(p);
     const n = V(0, 0, 0).crossVectors(pa, pu).normalize(); if (n.dot(p.clone().sub(centre(u))) < 0) n.negate();
-    if (p.distanceTo(EYE(Math.sign(p.x) || 1)) < .0185) continue;   // no hair over the glass
+    if (p.distanceTo(EYE(Math.sign(p.x) || 1)) < .0212) continue;   // no hair over the glass
     // hair lies back from the nose and down the sides of the neck
     const flow = pu.clone().normalize().negate().addScaledVector(V(0, -1, 0), u < 3 ? .35 : .08), len = hair(u) * (.75 + R() * .5);
     flow.addScaledVector(n, -flow.dot(n)).normalize();
     const c = coat(u, a, p).multiplyScalar(.82 + R() * .42);
     for (let k = 0; k < 3; k++) { const q = p.clone().addScaledVector(V(R() - .5, R() - .5, R() - .5), .0035), d = flow.clone().addScaledVector(n, .22 + R() * .35).addScaledVector(V(R() - .5, R() - .5, R() - .5), .45).normalize();
-      B.put(q.addScaledVector(n, .0003), d, n, len * (.8 + R() * .4), u > 7.4 ? .0012 : .0019, c, 1.18); }
+      if (q.z + d.z * len < .028) d.z = Math.max(0, d.z); B.put(q.addScaledVector(n, .0003), d, n, len * (.8 + R() * .4), u > 7.4 ? .0012 : .0019, c, 1.18); }
     made++;
   }
   return B.geo();
@@ -83,7 +83,7 @@ function pelt(seed, count) {
 // ── an ear: a cupped leaf of two skins, hair on its back ──
 function ear(side, fur) {
   const L = .128, nu = 14, nv = 20, pos = [], col = [], idx = [], R = Lt.rng(side > 0 ? 5 : 6);
-  const at = (i, j, k) => { const s = i / nu * 2 - 1, t = j / nv, w = .036 * Math.pow(Math.sin(PI * Math.min(.985, t * .82 + .10)), .9) * (1 - .25 * t * t), cup = (1 - s * s) * .022 * (1 - t * .6), thick = .0042 * (1 - s * s * .9) * (1 - t * .7) + .0006;
+  const at = (i, j, k) => { const s = i / nu * 2 - 1, t = j / nv, w = .037 * Math.pow(Math.max(0, Math.sin(PI * (.12 + .88 * t))), .8) * (1 - .22 * t * t) + .0006, cup = (1 - s * s) * .022 * (1 - t * .6), thick = .0042 * (1 - s * s * .9) * (1 - t * .7) + .0006;
     return V(s * w, t * L, -cup + (k ? thick : 0) + .012 * t * t); };
   for (const k of [0, 1]) { const base = pos.length / 3; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const p = at(i, j, k), s = i / nu * 2 - 1, t = j / nv; pos.push(p.x, p.y, p.z);
         const c = k ? mixc(C('#d9cbb8'), C('#5d4331'), sm(.55, .9, Math.abs(s)) + sm(.82, 1, t)) : mixc(C('#76543b'), C('#2c2019'), sm(.8, 1, t) + sm(.85, 1, Math.abs(s))); col.push(c.r, c.g, c.b); }
@@ -96,6 +96,8 @@ function ear(side, fur) {
   const nm = new THREE.Matrix3().getNormalMatrix(m);
   for (let i = 0; i < 620; i++) { const s = R() * 1.8 - .9, t = R() * .92 + .03, p = at((s + 1) / 2 * nu, t * nv, 0).applyMatrix4(m), n = V(0, 0, -1).applyMatrix3(nm).normalize(), d = at((s + 1) / 2 * nu, Math.min(nv, t * nv + 1), 0).applyMatrix4(m).sub(p).normalize().addScaledVector(n, .3).normalize();
     fur.put(p.addScaledVector(n, .0004), d, n, .008 + R() * .006, .0016, mixc(C('#7a573d'), C('#2c2019'), sm(.8, 1, t)).multiplyScalar(.85 + R() * .35), 1.15); }
+  for (let i = 0; i < 520; i++) { const s = (R() < .5 ? -1 : 1) * (.25 + R() * .7), t = R() * .85 + .04, p = at((s + 1) / 2 * nu, t * nv, 1).applyMatrix4(m), n = V(0, 0, 1).applyMatrix3(nm).normalize(), d = at((s + 1) / 2 * nu, Math.min(nv, t * nv + 1), 1).applyMatrix4(m).sub(p).normalize().addScaledVector(n, .55).normalize();
+    fur.put(p.addScaledVector(n, .0004), d, n, .010 + R() * .012, .0011, C('#e2d6c2').multiplyScalar(.8 + R() * .3), 1.15); }
   return g;
 }
 
@@ -115,9 +117,9 @@ function bone(pts, r0, r1, seed, { ridge = .10, from = 0, to = 1 } = {}) {
 function antler(s) {
   const X = pts => pts.map(([x, y, z]) => [s * x, y, z]), R = Lt.rng(s > 0 ? 11 : 12), out = [];
   out.push(bone(X([[.028, .500, .186], [.052, .540, .166], [.104, .590, .158], [.168, .634, .172], [.214, .678, .212], [.230, .716, .262], [.206, .748, .300], [.160, .766, .318]]), .0165, .0042, s + 3, { ridge: .14 }));
-  out.push(bone(X([[.046, .531, .171], [.050, .575, .200], [.052, .622, .228], [.046, .664, .240]]), .0092, .0022, s + 4, { from: .28 }));
-  out.push(bone(X([[.102, .589, .158], [.116, .650, .164], [.122, .722, .178], [.116, .7955, .194]]), .0112, .0024, s + 5, { from: .30 }));
-  out.push(bone(X([[.196, .662, .196], [.224, .712, .198], [.232, .760, .210], [.222, .792, .226]]), .0086, .0022, s + 6, { from: .50 }));
+  out.push(bone(X([[.046, .531, .171], [.050, .575, .200], [.052, .622, .228], [.046, .664, .240]]), .0092, .0022, s + 4, { from: .10 }));
+  out.push(bone(X([[.102, .589, .158], [.116, .650, .164], [.122, .722, .178], [.116, .7955, .194]]), .0112, .0024, s + 5, { from: .34 }));
+  out.push(bone(X([[.196, .662, .196], [.224, .712, .198], [.232, .760, .210], [.222, .792, .226]]), .0086, .0022, s + 6, { from: .58 }));
   // the knobbed burr round its foot
   for (let i = 0; i < 22; i++) { const a = i / 22 * 2 * PI, b = new THREE.IcosahedronGeometry(.0042 + R() * .0022, 1).translate(s * .029 + Math.cos(a) * .0165, .503 + Math.sin(a) * .006, .185 + Math.sin(a) * .0155), c = C('#4a3320').multiplyScalar(.8 + R() * .5);
     b.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array.from({ length: b.attributes.position.count }, () => [c.r, c.g, c.b]).flat()), 3)); b.deleteAttribute('uv'); out.push(b); }
@@ -127,7 +129,7 @@ function antler(s) {
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const S = await kit(ctx), group = new THREE.Group(), inner = new THREE.Group(); group.name = inner.name = 'deer head'; inner.scale.setScalar(scale); group.add(inner); if (parent) parent.add(group);
   const hide = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0 }), hairs = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0 }), horn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .52, metalness: 0 });
-  const nose = new THREE.MeshPhysicalMaterial({ color: '#1a120f', roughness: .48, clearcoat: .5, clearcoatRoughness: .35 }), lid = new THREE.MeshStandardMaterial({ color: '#241610', roughness: .7 }), dark = new THREE.MeshStandardMaterial({ color: '#070403', roughness: .9 }),
+  const nose = new THREE.MeshPhysicalMaterial({ color: '#1a130f', roughness: .66, clearcoat: .22, clearcoatRoughness: .5 }), lid = new THREE.MeshStandardMaterial({ color: '#241610', roughness: .7 }), dark = new THREE.MeshStandardMaterial({ color: '#070403', roughness: .9 }),
     glass = new THREE.MeshPhysicalMaterial({ color: '#2b1606', roughness: .03, clearcoat: 1, clearcoatRoughness: .02, envMapIntensity: 1.6 }), pupil = new THREE.MeshPhysicalMaterial({ color: '#050302', roughness: .02, clearcoat: 1, envMapIntensity: 1.6 }),
     walnut = own(S.oak_dark, { color: '#4a2b18' }), walnutIn = own(S.oak, { color: '#7a4b2a' }), iron = own(S.cast_iron), brass = own(S.brass, { roughness: .36, color: '#b8954a', normalMap: null, roughnessMap: null });
   const add = (n, mat, geo, par = inner) => { const m = new THREE.Mesh(geo, mat); m.name = n; m.castShadow = m.receiveShadow = true; par.add(m); return m; };
@@ -144,19 +146,19 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   // ── the head ──
   add('hide', hide, loft(150, 84));
   const fur = blades(); const ears = [ear(-1, fur), ear(1, fur)];
-  add('fur', hairs, pelt(7, 25000)).castShadow = false;
+  add('fur', hairs, pelt(7, 24000)).castShadow = false;
   add('ears', hide, ears[0]); add('ears', hide, ears[1]); add('ear hair', hairs, fur.geo()).castShadow = false;
   for (const s of [-1, 1]) {
     const e = EYE(s), look = V(s * .93, .10, .36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), look);
     add('glass eyes', glass, new THREE.SphereGeometry(.0158, 40, 28).translate(e.x, e.y, e.z));
-    add('glass eyes', pupil, new THREE.SphereGeometry(.0072, 24, 16).scale(1.25, .72, .34).applyQuaternion(q).translate(e.x + look.x * .0145, e.y + look.y * .0145, e.z + look.z * .0145));
-    add('eyelids', lid, new THREE.TorusGeometry(.0135, .0031, 12, 44).scale(1.12, .86, 1).applyQuaternion(q).translate(e.x + look.x * .0092, e.y + look.y * .0092, e.z + look.z * .0092));
+    add('glass eyes', pupil, new THREE.SphereGeometry(.0078, 24, 16).scale(1.3, .72, .16).applyQuaternion(q).translate(e.x + look.x * .0150, e.y + look.y * .0150, e.z + look.z * .0150));
+    add('eyelids', lid, new THREE.TorusGeometry(.0137, .0036, 12, 44).scale(1.12, .86, 1).applyQuaternion(q).translate(e.x + look.x * .0092, e.y + look.y * .0092, e.z + look.z * .0092));
     add('pedicles', hide, (() => { const g = new THREE.CylinderGeometry(.0150, .019, .030, 24, 1, true).rotateZ(-s * .5).translate(s * .024, .495, .186); const c = C('#4a3526'); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(Array.from({ length: g.attributes.position.count }, () => [c.r, c.g, c.b]).flat()), 3)); return g; })());
   }
   // the wet dark pad of the nose with its two nostrils, and the line of the mouth
   add('nose', nose, new THREE.SphereGeometry(.0235, 40, 28).scale(1.12, .92, .80).translate(0, .4135, .3105));
   for (const s of [-1, 1]) add('nostrils', dark, new THREE.SphereGeometry(.0070, 20, 14).scale(.55, 1, .42).applyMatrix4(new THREE.Matrix4().makeRotationZ(s * .55)).translate(s * .0138, .4145, .3262));
-  for (const s of [-1, 1]) { const pts = []; for (let i = 0; i <= 8; i++) { const u = 9.0 - i * .26, p = skinAt(u, s > 0 ? -.62 : PI + .62, V(0, 0, 0)), c = centre(u); pts.push(p.add(p.clone().sub(c).normalize().multiplyScalar(.0028))); }
+  for (const s of [-1, 1]) { const pts = []; for (let i = 0; i <= 8; i++) { const u = 9.0 - i * .26, p = skinAt(u, s > 0 ? -.80 - i * .012 : PI + .80 + i * .012, V(0, 0, 0)), c = centre(u); pts.push(p.add(p.clone().sub(c).normalize().multiplyScalar(.0028))); }
     add('mouth line', lid, new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .0017, 8)); }
   // ── the antlers, eight points ──
   const horns = [...antler(-1), ...antler(1)].map(g => { const x = g.index ? g.toNonIndexed() : g; if (x.attributes.uv) x.deleteAttribute('uv'); return x; });
@@ -166,15 +168,15 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const words = painted(1024, 320, (c, w, h, Rn) => { c.fillStyle = '#c8a457'; c.fillRect(0, 0, w, h); used(c, w, h, Rn, { stains: 18, a: .14, scratches: 60 }); c.strokeStyle = c.fillStyle = '#3a2a10'; c.lineWidth = 7; c.strokeRect(26, 26, w - 52, h - 52); c.lineWidth = 2; c.strokeRect(42, 42, w - 84, h - 84);
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '700 86px Georgia, "Times New Roman", serif'; c.fillText('WHITE-TAILED BUCK', w / 2, h * .38, w - 150); c.font = 'italic 62px Georgia, "Times New Roman", serif'; c.fillText('Birch Hollow  ·  November 1937', w / 2, h * .70, w - 170); }, { seed: 4 });
   words.wrapS = words.wrapT = THREE.ClampToEdgeWrapping;
-  add('brass plate', brass, wood([new THREE.BoxGeometry(.112, .037, .004).translate(0, .098, .0355)]));
-  add('plate face', own(S.brass, { roughness: .42, normalMap: null, roughnessMap: null }, words), new THREE.PlaneGeometry(.108, .0338).translate(0, .098, .03765));
-  for (const s of [-1, 1]) add('screws', iron, wood([new THREE.SphereGeometry(.0032, 16, 10, 0, 2 * PI, 0, PI / 2).rotateX(PI / 2).translate(s * .0505, .098, .0375)]));
+  add('brass plate', brass, wood([new THREE.BoxGeometry(.112, .037, .004).translate(0, .084, .0355)]));
+  add('plate face', own(S.brass, { roughness: .42, normalMap: null, roughnessMap: null }, words), new THREE.PlaneGeometry(.108, .0338).translate(0, .084, .03765));
+  for (const s of [-1, 1]) add('screws', iron, wood([new THREE.SphereGeometry(.0032, 16, 10, 0, 2 * PI, 0, PI / 2).rotateX(PI / 2).translate(s * .0505, .084, .0375)]));
 
   group.updateMatrixWorld(true);
   const k = q => q * scale, key = (t, x, y, z, ly, lz, f) => [t, k(x), k(y), k(z), 0, k(ly), k(lz), f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.85, .50, 1.45, .40, .10, 34), key(2.5, -.25, .48, .95, .42, .18, 30), key(5, .55, .55, .80, .45, .18, 32), key(7.5, .30, .46, .62, .45, .22, 30), key(9.5, 0, .25, .75, .22, .08, 32)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a mounted head on a shield: nothing on it opens', fixed: { 'shield panel': 'glued and screwed onto the board' }, drawn: { 'plate face': 'engraved words' }, walk, grips: [],
-    anchors: { middle: V(0, k(.40), k(.15)), top: V(0, k(.80), k(.19)), eye: V(k(.05), k(.466), k(.224)), plate: V(0, k(.098), k(.038)) }, set: () => api, tick: () => api };
+    anchors: { middle: V(0, k(.40), k(.15)), top: V(0, k(.80), k(.19)), eye: V(k(.05), k(.466), k(.224)), plate: V(0, k(.084), k(.038)) }, set: () => api, tick: () => api };
   api.dims = measure(group); return api;
 }
 export async function demo(ctx) {
