@@ -1,5 +1,5 @@
 """Pictures that look impossible: does the judge of the skills know when they are meant? Four scenes nobody can make sense of without the script (a man on the ceiling, a giant beside a man as small as a cup, five times the
-same man, a house on its head), drawn with the built package's own engine. Every scene is read three times: the line wants it (must pass), no line wants it (must be caught), and the line wants it but the tea seller
+same man, a house on its head), drawn with the built package's own engine. Every scene is read three times: the line wants it (must pass), no line wants it (must be caught), and the line wants it but somebody
 is sunk into the floor as well, which no line says (must be caught too).
   <studio>/.venv/python odd_proof.py draw <studio folder of a Hindi skill>          -> org/ws/qc/odd/stills_*/t*.jpg (the ninth picture shows the new faces)
   python odd_proof.py read <folder with t0.50.jpg ... t7.50.jpg> <result.json>      (the judge: pipeline/director.py)"""
@@ -35,16 +35,17 @@ export async function build(ctx) {
   const face = (p, q) => Math.atan2(q.z - p.z, q.x - p.x), E = (d, t) => R6.expr({ ...exOf(d, 'smile', R6.EX), blink: 0 });
   const draw = t => {
     const n = Math.floor(t), faces = n > 7, k = faces ? 2 : n % 4, sunk = n > 3 && !faces;
-    seller.draw({ ...R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), E: E(CAST_IN.chaiwala, t), lookAt: V(B0, 1.5) }, { t });
+    seller.draw({ on: k !== 2, ...R6.stand(seller.G, S0.toArray(), face(S0, B0), t, { seed: 2 }), E: E(CAST_IN.chaiwala, t), lookAt: V(B0, 1.5) }, { t });
     men.forEach((m, i) => {
-      const on = k === 2 || i === 0, p = k === 2 ? at(1.25 + .12 * (i % 2), 0, -.2 + .31 * i) : B0;
-      m.draw({ ...R6.stand(m.G, p.toArray(), face(p, S0), t, { seed: 5 + i }), on, E: E(CAST_IN.kurta, t), lookAt: faces ? cam.slice(0, 3) : V(S0, 1.5), ...(faces ? feelings([[8, NEW[i], 'long']], { of: n => exOf(CAST_IN.kurta, n, R6.EX) })(t + 1) : {}) }, { t });
+      const on = k === 2 || i === 0, p = k === 2 ? at(2.1, 0, -.98 + .49 * i) : B0;      // five apart from each other, all whole in the picture
+      m.draw({ ...R6.stand(m.G, p.toArray(), k === 2 ? face(p, a) : face(p, S0), t, { seed: 5 + i }), on, E: E(CAST_IN.kurta, t), lookAt: k === 2 ? cam.slice(0, 3) : V(S0, 1.5), ...(faces ? feelings([[8, NEW[i], 'long']], { of: n => exOf(CAST_IN.kurta, n, R6.EX) })(t + 1) : {}) }, { t });
     });
     const b = men[0].mesh, s = seller.mesh;
-    b.scale.setScalar(1); s.scale.setScalar(1);
+    men.forEach(m => m.mesh.scale.setScalar(1)); s.scale.setScalar(1);
     if (k === 0) { b.rotateZ(Math.PI); b.position.y = CEIL - b.position.y; }
     if (k === 1) { s.scale.setScalar(1.5); s.position.y *= 1.5; b.scale.setScalar(.2); b.position.y *= .2; }
-    if (sunk) s.position.y -= .62;
+    if (k === 2) men.forEach(m => { m.mesh.scale.setScalar(.8); m.mesh.position.y *= .8; });
+    if (sunk) (k === 2 ? men[1].mesh : s).position.y -= .55;
   };
   return { dur: L.DUR, camAt: () => cam, update(ts, tc) { place(ctx, cam); if (Math.floor(tc) % 4 === 3) ctx.camera.rotateZ(Math.PI), ctx.camera.updateMatrixWorld(); draw(tc); focus(ctx, FT, tc, cam); },
     subjects: () => [], cuts: [], noDof: [{ t0: 0, t1: 99, why: 'a test' }], mbMin: () => 1 };
