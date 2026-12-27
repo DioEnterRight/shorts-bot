@@ -140,7 +140,7 @@ jobs:
 
   smoke:   # the same later steps on Linux, with the third skill: quicker than the Windows machines
     needs: plan
-    if: contains(fromJSON(needs.plan.outputs.run), 'setup')
+    if: contains(fromJSON(needs.plan.outputs.run), 'setup') || contains(fromJSON(needs.plan.outputs.run), 'smoke')
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     steps:

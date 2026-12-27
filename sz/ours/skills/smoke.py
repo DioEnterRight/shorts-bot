@@ -50,6 +50,19 @@ def tells_repair(ep):
         return f"told the repair of: {', '.join(c['check'] for c in bad)}"
 
 
+def in_the_floor(S, ep) -> str:
+    """The same film with one man half a metre lower: the machine must say so, a judge may overlook it."""
+    page, seen = (ep / "film.js").read_text(encoding="utf-8"), []
+    for bad in (False, True):
+        (ep / "film.js").write_text(page.replace("if (bad === 'sunk')", "if (true)") if bad else page, encoding="utf-8")
+        S.c_precheck(Namespace(video=NAME))
+        seen.append([str(f) for f in S.load(S.qc(ep) / "stagecheck.json")["findings"] if f["rule"] == "sunk"])
+    (ep / "film.js").write_text(page, encoding="utf-8")
+    assert not seen[0], f"nobody is in the floor: {seen[0]}"
+    assert seen[1], "a man half a metre in the floor was not named"
+    return seen[1][0][:160]
+
+
 def no_notes(S, ep) -> str:
     said = io.StringIO()
     try:
@@ -127,6 +140,7 @@ def main() -> int:
     step("the film's things", lambda: S.must("node", "tools/new-episode.mjs", NAME, "--add", "sets/kitchen.js,props/guard_post.js"))
     step("stills", lambda: S.c_stills(Namespace(video=NAME, times="0.5,2.0")))
     step("precheck", lambda: S.c_precheck(Namespace(video=NAME)))
+    step("a man in the floor is named", lambda: in_the_floor(S, ep))
     # the fixture is no finished film, so the machine's rules name faults and no judge would ever be asked. From here on they count as passed: what is tested is whether every later step reaches its judge
     S.c_precheck = lambda a: 0
     d.machine_verdict = lambda ev, strict=False: {"verdict": "pass", "fixes": [], "problems": 0, "doubts": [], "skipped": [], "strict": strict, "work": S.WHO}
