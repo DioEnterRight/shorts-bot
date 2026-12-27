@@ -1,2 +1,3 @@
-round tin_sauce 2 0,1,2,3
-round fruit_basket 2 0,1,2,3
+round tin_sauce 3 0,1,2,3
+round fruit_basket 3 0,1,2,3
+tin_sauce_c props/tin_sauce 0 .5 check
