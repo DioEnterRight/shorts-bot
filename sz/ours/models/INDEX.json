@@ -10779,12 +10779,23 @@
    "source": "built by sz/ours/blender/thumb_ruler.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/thumb_ruler/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/thumb_ruler.glb",
    "triangles": 17676,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "12-inch boxwood rule of 1832-50: 30.48 x 4.2 x 0.3 cm (Winterthur 16535); ours 30.5 x 4.2 x 0.32, the brass slide with its thumb rest is ours [A].",
-   "poly": 17676,
-   "grips": [],
+   "poly": 18634,
+   "grips": [
+    {
+     "name": "end of the rule",
+     "part": "thumb ruler",
+     "kind": "edge",
+     "at": {
+      "x": 0.128,
+      "y": 0.004,
+      "z": 0
+     }
+    }
+   ],
    "film": {
     "set": "small_counter",
     "at": [
@@ -10805,7 +10816,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3068,
+    0.0127,
+    0.0547
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "thumb slide",
+     "part": "thumb slide",
+     "kind": "push",
+     "motion": "pushed along the rule with the thumb",
+     "limits": {
+      "m": [
+       0,
+       0.18
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "house_on_silver",
