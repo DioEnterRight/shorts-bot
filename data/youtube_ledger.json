@@ -3,24 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "video_id": "thmlyaOTWVE",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "video_id": "97ogeZO-y5s",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "video_id": "lsqUgrBnTyM",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T05:18:36+00:00",
       "video_id": "0bbtMzeKgkk",
       "local_id": "20261127-094033-en-the-window-tax",
@@ -1667,18 +1649,6 @@
   ],
   "insert_calls": [
     {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits"
-    },
-    {
       "ts": "2026-11-27T05:18:36+00:00",
       "local_id": "20261127-094033-en-the-window-tax"
     },
@@ -2776,21 +2746,6 @@
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T05:18:36+00:00",
       "local_id": "20261127-094033-en-the-window-tax",
@@ -4426,5 +4381,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T01:44:21+00:00"
+  "last_reconcile": "2026-12-27T04:09:09+00:00"
 }
