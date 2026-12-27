@@ -74,7 +74,7 @@ The checks of the last push are found by its commit: `gh api "repos/DioEnterRigh
 | Run | Branch | What | If it ends "PAUSED" |
 |---|---|---|---|
 | 52124562420 | wip/four-skills | whole small film, older package: ended PAUSED at the look (usage limit), replaced by the next one | do not resume |
-| 52152669554 | wip/four-skills-proof-film | whole small film: ended PAUSED 27 Dec 23:32 UTC at the rough (time, not the limit) after 5 hours; state kept | `bash sz/ours/skills/proof.sh film '["film"]' 52152669554` as soon as under 15 machines are busy |
+| 52191256724 | wip/four-skills-proof-film | whole small film, goes on from 52152669554 (paused at the rough) with the package of 8c3cdb33, started 28 Dec 2026 about 00:05 UTC | `bash sz/ours/skills/proof.sh film '["film"]' 52191256724` |
 | 52187846033 | wip/four-skills-proof-odd | impossible pictures, second reading: done, see Open 3 | |
 | 52152305817 | wip/four-skills-proof-free | free models, both languages, started 27 Dec 18:26 UTC | `bash sz/ours/skills/proof.sh free '["free"]' 52152305817` |
 
