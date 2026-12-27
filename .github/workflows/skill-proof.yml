@@ -205,10 +205,13 @@ jobs:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.run), 'free')
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 355
     strategy:
       fail-fast: false
-      max-parallel: 1      # one after the other: both live on the same free quota
+      max-parallel: 2      # both live on the same free quota: most of the time is waiting for it
       matrix:
         include:
           - skill: org-free-hindi
@@ -232,6 +235,12 @@ jobs:
         run: |
           python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
           python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio"
+      - name: The state of a paused run
+        if: needs.plan.outputs.resume != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ needs.plan.outputs.resume }}
+        run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n "proof-state-${{ matrix.skill }}" -D "$RUNNER_TEMP/state" && tar xzf "$RUNNER_TEMP/state/state.tgz" -C "$RUNNER_TEMP/studio"
       - name: Start FreeLLMAPI inside this job
         env:
           FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
@@ -241,6 +250,15 @@ jobs:
           SKILL: ${{ matrix.skill }}
           BUYER: ${{ matrix.buyer }}
         run: python sz/ours/skills/free_proof.py "$SKILL" "$RUNNER_TEMP/dist/$SKILL" "$RUNNER_TEMP/studio" "$BUYER"
+      - if: always()
+        run: cd "$RUNNER_TEMP/studio" && tar czf "$RUNNER_TEMP/state.tgz" $(ls -d free_state.json org/ws org/ours/variety_history.json last_videos.json 2>/dev/null)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: proof-state-${{ matrix.skill }}
+          path: ${{ runner.temp }}/state.tgz
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -339,6 +357,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      statuses: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -361,6 +380,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FROM: ${{ needs.plan.outputs.resume }}
         run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n proof-film-state -D "$RUNNER_TEMP/state"
+      - name: A sign of life every ten minutes (a status on this commit; a job's log can only be read at its end)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/alive.sh" <<'SH'
+          while sleep 600; do
+            last=$(cd "$RUNNER_TEMP/studio" && find org/ws work OUTPUT PROOF_NOTES.md -type f -printf '%TH:%.5TM %P\n' 2>/dev/null | sort | tail -1)
+            gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context="film proof" -f description="$(echo "$(ls "$RUNNER_TEMP/result" | grep -c '^claude_.*json') sittings, last file: $last" | cut -c1-138)" > /dev/null || true
+          done
+          SH
+          nohup bash "$RUNNER_TEMP/alive.sh" > /dev/null 2>&1 &
       - name: One short, from the questions to the package
         env:
           STATE_DIR: ${{ runner.temp }}/state

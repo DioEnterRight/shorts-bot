@@ -29,24 +29,36 @@ THE SKILL:
 """
 
 
+class Paused(RuntimeError):
+    """The free quota of today is used up: the work so far is kept."""
+
+
+def rest(why: str) -> float:
+    """Seconds a refused model rests: what the refusal names; a model without a key or unknown there is out for good."""
+    if "usable provider key" in why or ("HTTP 4" in why and "HTTP 429" not in why and "HTTP 408" not in why):
+        return 9e6
+    m = re.search(r"reset ~(\d+)\s*([smhd])", why)
+    return max(20, int(m[1]) * {"s": 1, "m": 60, "h": 3600, "d": 86400}[m[2]]) + 5 if m else 300
+
+
 def main(skill: str, folder: str, home: str, buyer: str) -> int:
     cfg, home, log = load_config(), Path(home).resolve(), []
     f = freellm.settings(cfg)
     with urllib.request.urlopen(urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]}), timeout=60) as r:
         there = [m["id"] for m in json.loads(r.read())["data"] if "gpt" not in m["id"].lower()]
     ranked = list(dict.fromkeys(m for want in LIKED for m in there if want in m.lower() and "lite" not in m.lower()))
-    print("free models of today:", ranked, "of", len(there), flush=True)
+    print("free models of today:", ranked, "| the others:", [m for m in there if m not in ranked], flush=True)
     cfg["freellm"]["max_calls_per_video"] = 9999      # refused calls are no calls; the answers are counted below
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
 
     pause, answers = {}, [0]      # model -> not before; a refused model rests, another one goes on
+    last = time.time() + 60 * float(os.environ.get("FREE_MINUTES") or 330)      # after that the work is put away and goes on in a later run
 
     def chat(msgs):
         if answers[0] >= CALLS:
             raise RuntimeError(f"stopped by this proof: {CALLS} answers used")
-        for wait in (0, 120, 420, 600, 900):      # a free key pauses for minutes; a buyer waits too
-            time.sleep(wait)
+        while True:
             for m in ranked:
                 if pause.get(m, 0) > time.time():
                     continue
@@ -56,9 +68,12 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
                     answers[0] += 1
                     return text
                 except RuntimeError as e:
-                    pause[m] = time.time() + (86400 if "usable provider key" in str(e) or "HTTP 4" in str(e) and "HTTP 429" not in str(e) else 600)
-            print("all free models pause, waiting", flush=True)
-        raise RuntimeError("no free model answered for half an hour")
+                    pause[m] = time.time() + rest(str(e))
+            ready = min(pause.values(), default=0)      # a free key pauses for minutes or for the day; a buyer waits too
+            if ready > last:
+                raise Paused(f"every free model rests until {time.strftime('%d %b %H:%M', time.gmtime(ready))} UTC")
+            print(f"all free models rest, {max(0, ready - time.time()) / 60:.0f} minutes", flush=True)
+            time.sleep(max(5, ready - time.time()))
 
     def run(args: list[str]) -> tuple[int, str]:
         p = subprocess.run([str(py), *args], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
@@ -116,30 +131,41 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
 
     system = {"role": "system", "content": RULES + (Path(folder) / "SKILL.md").read_text(encoding="utf-8")}
     talk = [{"role": "user", "content": f"I am the buyer, my answers in advance: {buyer} Pick the voice you suggest. Begin."}]
-    end = "ran out of turns"
+    end, saved = "ran out of turns", home / "free_state.json"
+    if saved.is_file():
+        old = json.loads(saved.read_text(encoding="utf-8"))
+        talk, log, asked, answers = old["talk"], old["log"], old["asked"], old["answers"]
+        print(f"goes on after turn {len(log)}", flush=True)
     used = lambda: sum(int(freellm.month_usage().get(k, 0)) for k in ('prompt_tokens', 'completion_tokens'))
     start = used()
-    for n in range(TURNS):
+    for n in range(len(log), TURNS):
         if used() - start > TOKENS:
             end = f'stopped by this proof: {TOKENS:,} tokens used'
             break
         try:
             raw = chat([system, *talk])
-            j = freellm.extract_json(raw)
-        except ValueError as e:
-            j, raw = {}, f"(no JSON: {e})"
-        got = do(j)
+            try:
+                j = freellm.extract_json(raw)
+            except ValueError as e:
+                j, raw = {}, f"(no JSON: {e})"
+            got = do(j)      # a step that stopped in the middle is asked again in the next run
+        except Paused as e:
+            end = f"PAUSED: {e}"
+            break
         log.append({"turn": n, "asked": j, "got": got[-3000:]})
         print(f"--- {n}: {json.dumps(j, ensure_ascii=False)[:300]}\n    -> {got[-500:]}", flush=True)
         talk += [{"role": "assistant", "content": raw}, {"role": "user", "content": got}]
         if "done" in j:
             end = str(j["done"])
             break
+    saved.write_text(json.dumps({"talk": talk, "log": log, "asked": asked, "answers": answers}, ensure_ascii=False), encoding="utf-8")
     passed = passed_steps()
     voice = [json.loads(p.read_text(encoding="utf-8")) for p in (home / "org/ws/episodes").glob("*/audio/transcript_check.json")]
     res = {"skill": skill, "end": end, "turns": len(log), "script": passed.get("script"), "camera": passed.get("camera"), "look": passed.get("look"), "buyer_wish": bool(asked), "voice_heard": [v["similarity"] for v in voice], "models": freellm.month_usage().get("by_model")}
     (home / "free_proof.json").write_text(json.dumps({"result": res, "log": log}, ensure_ascii=False, indent=1), encoding="utf-8")
     print("RESULT " + json.dumps(res, ensure_ascii=False))
+    if end.startswith("PAUSED"):
+        return 75
     return 0 if len(passed) == 3 and voice and voice[0]["similarity"] >= .99 else 1
 
 
