@@ -10946,7 +10946,7 @@
    "replaces": [],
    "target_m": [
     0.333,
-    0.162,
+    0.15,
     0.229
    ],
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
@@ -10955,7 +10955,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -12135,6 +12135,78 @@
       "t2.00"
      ]
     }
+   }
+  },
+  {
+   "id": "hostel_drone",
+   "what": "Quadcopter a student built in his hostel, broken (snapped arm, a foot and a rotor gone) or mended with a ladle, a table fan's blades, an umbrella rib and cloth, blue tape and a bicycle bell; rotors, hood, battery, bell and lamp work, paper tag to write on (ours, real size)",
+   "module": "sz/ours/lib/hi/props/hostel_drone.js",
+   "episode_path": "props/hostel_drone.js",
+   "demo": "m=props/hostel_drone",
+   "tags": {
+    "kind": "drone",
+    "power": "battery",
+    "era": [
+     2012,
+     2026
+    ],
+    "region": "India",
+    "scale": 1.0
+   },
+   "type": "home-made quadcopter of the 450 to 600 mm class",
+   "copy_for": "sz/ours/lib/hi/props/hostel_drone.js",
+   "needs": [
+    "sz/ours/lib/hi/props/hostel_drone_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.7,
+    0.22,
+    0.7
+   ],
+   "source": "built by sz/ours/blender/hostel_drone.py for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/hostel_drone/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Seen very near: up to about 100,000 triangles and 4 MB.",
+   "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make.",
+   "grips": [],
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "hood"
+    ],
+    "works": [
+     "circuit board",
+     "chips",
+     "speed controller 1",
+     "battery pack",
+     "windings 1"
+    ]
    }
   }
  ]

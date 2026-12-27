@@ -8,12 +8,13 @@ export async function build(ctx, f) {
   // the paint of the wainscot's cap rail, taken from the room itself
   let rail = null; ctx.scene.traverse(q => { if (!rail && q.isMesh && q.material.vertexColors && q.material.color?.getHexString() === '4a352a') rail = q.material; });
   if (!rail) throw new Error('clock_wall: the cap rail of the room was not found');
+  // a deep shelf: with a door open the clock's middle stands out into the room, and what is below that middle must carry it
   const top = f.at[1] - .5908 - .03, shelf = new THREE.Group(); shelf.name = 'clock shelf'; ctx.scene.add(shelf);
   const put = geo => { if (geo.index) geo = geo.toNonIndexed(); M.G.boxUV(geo); geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(1), 3)); const m = new THREE.Mesh(geo, rail); m.name = 'clock shelf'; m.castShadow = m.receiveShadow = true; shelf.add(m); };
-  put(M.G.rbox(.42, .022, .16, .004, 2).translate(f.at[0], top - .011, .08));
+  put(M.G.rbox(.62, .026, .38, .004, 2).translate(f.at[0], top - .013, .19));
   for (const s of [-1, 1]) {   // a small bracket: flat against the wall and under the board, its free edge hollowed
     const p = new THREE.Shape(); p.moveTo(0, 0); p.lineTo(.118, 0); p.lineTo(.118, -.010); p.quadraticCurveTo(.030, -.016, .016, -.062); p.lineTo(0, -.062); p.closePath();
-    put(new THREE.ExtrudeGeometry(p, { depth: .018, bevelEnabled: true, bevelThickness: .002, bevelSize: .002, bevelOffset: -.002, bevelSegments: 2, curveSegments: 24 }).rotateY(-Math.PI / 2).translate(f.at[0] + s * .15 + .009, top - .022, 0));
+    put(new THREE.ExtrudeGeometry(p, { depth: .018, bevelEnabled: true, bevelThickness: .002, bevelSize: .002, bevelOffset: -.002, bevelSegments: 2, curveSegments: 24 }).rotateY(-Math.PI / 2).scale(1.3, 2.3, 2.5).translate(f.at[0] + s * .21 + .012, top - .026, 0));
   }
   return { byOrigin: true, stand: (x, y, z) => ({ p: new THREE.Vector3(x, y, z) }), light: c => shadowAt(ctx, [c.x, c.y, c.z], S.place.half) };
 }
