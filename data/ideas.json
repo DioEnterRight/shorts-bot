@@ -5493,6 +5493,186 @@
       "video_id": "20261226-160930-hi-selling-wedding-mandap-petal",
       "status": "produced",
       "created": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "question": "Why does the British tax year start on a strange date like April 6?",
+      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
+      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "status": "produced",
+      "created": "2026-12-26T20:11+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "status": "produced",
+      "created": "2026-12-26T23:04+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-231852-en-singer-s-installment-plan",
+      "status": "produced",
+      "created": "2026-12-27T00:44+05:30"
+    },
+    {
+      "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
+      "question": "Why does a crossed-out price make a sale feel like a bargain even when it isn't?",
+      "hook": "The sign says half price. The shirt never cost double.",
+      "angle": "A shopper watches a clerk relabel a shirt twice. Anchoring explains how the old price is invented so that the new one feels cheap.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "status": "produced",
+      "created": "2026-12-27T03:01+05:30"
+    },
+    {
+      "canonical_en": "Why do we start diets and savings plans on Mondays, birthdays and January 1 (the fresh start effect)?",
+      "question": "Why do you wait for a special date before changing anything?",
+      "hook": "You didn't start that diet last Thursday. You waited for Monday.",
+      "angle": "Follows one person who stalls on a goal until a calendar page flips. It uses the Dai, Milkman and Riis finding that new weeks, months and birthdays work as fresh starts, and that January 1 is not always the strongest.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-030345-en-the-fresh-start-effect",
+      "status": "produced",
+      "created": "2026-12-27T04:05+05:30"
+    },
+    {
+      "canonical_en": "How did the Bank of England stop paying out gold in 1797 and yet people still accepted its paper notes?",
+      "question": "What happened when a bank stopped giving gold for its paper?",
+      "hook": "In 1797, England's bank refused to hand over gold, and shops still took its paper.",
+      "angle": "Explains why money keeps its value through trust, using the 1797 Restriction Act and the Gillray cartoon that gave the Bank the nickname 'Old Lady of Threadneedle Street'.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-045727-en-the-bank-that-stopped-paying",
+      "status": "produced",
+      "created": "2026-12-27T07:47+05:30"
+    },
+    {
+      "canonical_en": "Why was the FDIC created in 1933, and why did a rumour alone empty banks?",
+      "question": "How can a healthy bank collapse just because people line up?",
+      "hook": "A healthy bank can die because of a whisper.",
+      "angle": "Imagine you stand in a bank line in 1933 and walk through the logic: only some of the money is in the vault, you know it, and so you run. Deposit insurance then removes the reason to run.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "countdown_three",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "status": "produced",
+      "created": "2026-12-27T09:51+05:30"
+    },
+    {
+      "canonical_en": "How did the woman who invented the original Monopoly get paid only $500 when Parker Brothers bought it?",
+      "question": "Who really invented the game of Monopoly?",
+      "hook": "Monopoly was invented to teach people to hate landlords.",
+      "angle": "Lizzie Magie's 1904 Landlord's Game was meant as a lesson against monopolies, and she sold the patent to Parker Brothers in 1935 for $500 while Charles Darrow got the credit.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-123738-en-lizzie-magie-and-the-origin",
+      "status": "produced",
+      "created": "2026-12-27T13:39+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay for gym memberships they don't use (DellaVigna & Malmendier)?",
+      "question": "Why do we pay for a gym we never visit?",
+      "hook": "If you join a gym in January, you will probably overpay.",
+      "angle": "The study found members on monthly contracts paid about $600 a year and averaged 4.3 visits a month. Pay-per-visit would have cost less. The video presents it as a behavior pattern, not advice.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-145510-en-paying-for-gym-memberships-w",
+      "status": "produced",
+      "created": "2026-12-27T17:17+05:30"
+    },
+    {
+      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
+      "question": "Why did stores stop letting you haggle?",
+      "hook": "For centuries, nobody knew the real price of anything in a shop.",
+      "angle": "Shows haggling vs the tag in one scene. Wanamaker's Philadelphia store helped popularise one price for everyone. The quote about wasted advertising is skipped because it is disputed.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "two_timelines",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "status": "produced",
+      "created": "2026-12-27T18:38+05:30"
     }
   ],
   "backlog": [
@@ -6528,191 +6708,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
-      "title": "The Woman Who Invented the Wiper",
-      "question": "Why did companies reject an idea that is on every car?",
-      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
-      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
-      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
-      "payoff": "They said it would distract drivers. Now it is on every car.",
-      "visual_moments": [
-        "A streetcar driver wipes the glass by hand in sleet",
-        "A woman works the lever on a model",
-        "A row of cars with wipers in the rain"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "quote_open",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
-      "title": "The Machine Nobody Could Afford",
-      "question": "How did a machine too pricey to buy sell by the million?",
-      "hook": "A sewing machine cost more than most families earned in months.",
-      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
-      "why_care": "It explains the roots of 'pay a little each month'.",
-      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
-      "visual_moments": [
-        "A family stares at a machine in a shop window",
-        "A clerk hands over a machine for a small coin down",
-        "Rows of identical machines in a hall"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Why It Works",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
-      "title": "The Tax Year That Lost Eleven Days",
-      "question": "Why does the British tax year start on a strange date like April 6?",
-      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
-      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
-      "why_care": "It is a funny bureaucratic fossil that affects millions of payslips today.",
-      "payoff": "Every April, the whole country files its taxes on a date the Treasury refused to give up.",
-      "visual_moments": [
-        "a calendar with eleven pages ripped out",
-        "a clerk guarding a tax chest",
-        "a crowd of puzzled people holding calendars"
-      ],
-      "fact_status": "documented",
-      "category": "weird_history",
-      "format": "explainer",
-      "series": "Strange Rules, Real Reasons",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_rule_maker",
-        "structure": "chain_reaction",
-        "hook": "paradox_fact",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "Documented by UK government and historical sources (1752 Calendar Act, 1800 adjustment). Frame the 'give us our eleven days' riots only as 'legend says'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 8,
-        "visual": 6,
-        "clarity": 7,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-26T16:07+05:30"
-    },
-    {
-      "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
-      "title": "The Crossed-Out Price That Fooled You",
-      "question": "Why does a crossed-out price make a sale feel like a bargain even when it isn't?",
-      "hook": "The sign says half price. The shirt never cost double.",
-      "angle": "A shopper watches a clerk relabel a shirt twice. Anchoring explains how the old price is invented so that the new one feels cheap.",
-      "why_care": "It is the January sales season, and the viewer will see this tomorrow.",
-      "payoff": "The cheapest thing in the store was the pen that crossed out the price.",
-      "visual_moments": [
-        "a clerk crossing out a big price with a red marker",
-        "a split screen of a shirt at two prices",
-        "a crowd stampeding through the doors"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Your Brain Does That",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_skeptic",
-        "structure": "the_experiment",
-        "hook": "paradox_fact",
-        "tone": "satirical",
-        "ending": "still_today"
-      },
-      "research_basis": "Anchoring and reference-price research (Tversky and Kahneman) plus documented 'fake sale' enforcement cases. Pick one and verify its numbers.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-26T16:07+05:30"
-    },
-    {
-      "canonical_en": "Why do we start diets and savings plans on Mondays, birthdays and January 1 (the fresh start effect)?",
-      "title": "Why Your Resolutions Start on Mondays",
-      "question": "Why do you wait for a special date before changing anything?",
-      "hook": "You didn't start that diet last Thursday. You waited for Monday.",
-      "angle": "Follows one person who stalls on a goal until a calendar page flips. It uses the Dai, Milkman and Riis finding that new weeks, months and birthdays work as fresh starts, and that January 1 is not always the strongest.",
-      "why_care": "It is timely after Christmas, and the viewer has done this exact thing.",
-      "payoff": "You still have a Monday every single week.",
-      "visual_moments": [
-        "a calendar page flipping to a clean sheet",
-        "a man tearing up a messy ledger and starting a new one",
-        "a gym door with a queue that shrinks week by week"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Your Brain Does That",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "the_experiment",
-        "hook": "you_did_this",
-        "tone": "dark_funny",
-        "ending": "still_today"
-      },
-      "research_basis": "Wharton Knowledge and NN/g on Dai, Milkman and Riis (2014, Management Science): temporal landmarks raise goal-setting. A 2021 retirement-saving test found mixed results for January 1.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 6,
-        "clarity": 9,
-        "twist": 6
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-26T16:07+05:30"
     },
     {
       "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
