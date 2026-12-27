@@ -1,42 +1,19 @@
 {
  "id": "watch_home",
  "stage": "final",
- "module_sha": "9b6ee5c5fb5e4049",
+ "module_sha": "7d7baa8de06fdc82",
  "film_sha": "04acf6838a38b083",
- "verdict": "pass",
- "judge": "claude",
- "fixes": [],
- "answer": {
-  "film_sha": "9b6ee5c5fb5e4049+04acf6838a38b083+final",
-  "sight": "6043",
-  "verdict": "pass",
-  "pass": true,
-  "answers": {
-   "1": "Yes. The bezel and glass swing about the hinge at nine from about 3.5 to 5 s, and the bow ring swivels at the pendant (about 2.5 to 4.5 s). The movement hinges up at twelve, from about 7 s to its end. At 12 to 12.7 s the inner case lifts straight out of the outer case. None of them slide, shrink or vanish.",
-   "2": "There is a real inside. At 7.85 to 12.7 s you see an engraved gilt plate with scroll and leaf pattern, ruby jewels, blue screws, a cock and a regulator dial with a numbered scale and a square. You also see a winding square, a stack of plates at the rim, the empty inner case and the empty outer case. They sit at different depths. The two empty cases are correct for a pair-case watch.",
-   "3": "No holes or torn faces. The movement is seen from its front and back, and nothing passes through anything. At 4.6 s the glass is transparent and the bow ring passes in front of the dial. That is an open part of the design, not a fault. The lifted inner case at 12.73 s is a clean open cylinder with a lit floor.",
-   "4": "Yes. The dial, the opened bezel and the movement are lit and in focus, and are not hidden. The bow briefly covers part of the dial at 4.6 s, which is acceptable.",
-   "5": "All the motions fit a verge pair-case watch: a hinged bezel, a hinged movement, a bow that swivels, a key-set minute hand and a lift-out inner case. The inner watch, movement, bow, minute hand, winding square, regulator and bezel pairs each show a visible change. In the balance pair, rest and moved look almost the same, so its swing is hard to read (note only).",
-   "6": "No hole, floating part or flat picture standing in for a part. The movement at 7.85 s reads as stacked discs, which matches a plate with a cock. The lifted inner case at 12.73 s is a deliberate door-test pose.",
-   "7": "The side_by_side.jpg image was not among the supplied files, so I could not compare ours with the PACK model. In the other frames the materials, bevels and engraving look well made, and nothing is clearly worse."
-  },
-  "hands": {},
-  "findings": [
-   {
-    "severity": "note",
-    "time": "9.25 s",
-    "what": "The balance pair looks nearly identical at rest and at the end of its travel, so its swing is barely readable.",
-    "fix": "Optional: show the balance at a phase where its spokes have clearly turned."
-   },
-   {
-    "severity": "note",
-    "time": "7.85 s",
-    "what": "The hinge at twelve is not clearly visible when the movement swings out. The fusee and chain are not clearly visible in the crops either, though the facts mention the chain and fusee.",
-    "fix": "Optional polish: show the hinge and the fusee."
-   }
-  ],
-  "fixes": []
- },
+ "verdict": "reject",
+ "judge": "none",
+ "fixes": [
+  {
+   "kind": "judge:none",
+   "what": "no judge answered (Claude and the free models failed)",
+   "where": "judge",
+   "fix": "run the step's judge again when a model answers"
+  }
+ ],
+ "answer": null,
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",
@@ -63,6 +40,7 @@
   "t11.10.jpg",
   "t11.65.jpg",
   "t12.19.jpg",
-  "t12.73.jpg"
+  "t12.73.jpg",
+  "side_by_side.jpg"
  ]
 }

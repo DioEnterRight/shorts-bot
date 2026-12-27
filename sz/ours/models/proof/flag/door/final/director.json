@@ -1,0 +1,70 @@
+{
+ "id": "flag",
+ "stage": "final",
+ "module_sha": "68fe472063da2169",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "68fe472063da2169+5363e5cede8af401+final",
+  "sight": "2538",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing like a door here, so the test is the flag, the truck and the rope wheel. The flag is hoisted and struck on the halyard: it is high at 0.4 s, comes down past the pole top at 4-9 s, and is at half-mast at 13.75 s. The truck arm turns about the pole, and its rope wheel turns with the rope. Nothing slides, shrinks or vanishes.",
+   "2": "This is not a part with an inside. The close views show real parts at different depths: a gold finial ball on a brass neck, a ridged collar, a side arm with a ring, a sheave in a bracket, a two-strand blue and white halyard, and a wooden cleat with a rope tie. At the foot there is a concrete block, a galvanised plate with gussets, bolts and a cloth-flag toggle. None of these is a flat picture or a black hole.",
+   "3": "I found no hole, torn face, back face or part passing through another. The only see-through gaps are the ring on the truck arm and the sheave's axle and rope-wheel holes. Each shows background through clean edges, which is right for a real halyard truck. The flag cloth is closed with stitched hems, and the cloth and halyard do not clip the pole in the frames I opened.",
+   "4": "Yes. The truck, sheave and rope are lit and sharp at 7.08 s. The flag and the foot are clear at 0.42, 13.75 and 19.58 s. Some strip frames are blurred by the camera moves (5-6 s, 16-17 s), where the flag fills the frame; that is a camera choice and not a model fault.",
+   "5": "No pair is wrong. The truck at its far end shows the arm and sheave turned about the pole, which is right for a truck that turns with the wind. The rope wheel shows a small turn of the bolt and holes. The hoisted-flag pair is cropped to the pole top, so the rest cell has the flag at the top left and the moved cell has it gone. That is consistent with the 0-3.36 m travel, and the 4 fps strip confirms the real motion.",
+   "6": "I found no hole, flat stand-in, floating part or part passing through another. The sheave, cleat, toggle, bolts and base plate all sit on the pole or the block. The ring and wheel holes are open parts of the design.",
+   "7": "Ours is as well made as the pack's, and in places better. It has a stitched hem, a bevelled concrete block with a galvanised plate and bolts, a braided rope and a metallic finial. Nothing is clearly worse. The pole shaft is plain, and the ridged collar texture is slightly coarse.",
+   "8": "The pictures match the maker's word. The flag flies in every frame because wind is on. The cloth hangs straight down beside the pole in the strip frames where it has been struck (about 14-16 s) and again at 4-9 s. I see no fault beyond what the maker says."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "7.08 s",
+    "what": "The wooden cleat with a rope tie and the flag corner sit just below the truck while the flag is high. This reads slightly oddly, but it is the toggle point of the halyard.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "6-8 s",
+    "what": "The ridged collar texture under the finial is coarse. Foot, truck and cleat are marked [A] in the facts.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.42.jpg",
+  "t01.25.jpg",
+  "t02.08.jpg",
+  "t02.92.jpg",
+  "t03.75.jpg",
+  "t04.58.jpg",
+  "t05.42.jpg",
+  "t06.25.jpg",
+  "t07.08.jpg",
+  "t07.92.jpg",
+  "t08.75.jpg",
+  "t09.58.jpg",
+  "t10.42.jpg",
+  "t11.25.jpg",
+  "t12.08.jpg",
+  "t12.92.jpg",
+  "t13.75.jpg",
+  "t14.58.jpg",
+  "t15.42.jpg",
+  "t16.25.jpg",
+  "t17.08.jpg",
+  "t17.92.jpg",
+  "t18.75.jpg",
+  "t19.58.jpg"
+ ]
+}

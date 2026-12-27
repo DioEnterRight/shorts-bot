@@ -1,0 +1,29 @@
+{
+ "id": "earth_mound",
+ "module_sha": "dc2633e88c101bc6",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 18,
+ "worked": "0 of 0",
+ "starts": {},
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "18.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "5 of 12285 rays meet the back of a face (crumbs \u00d72, loose crumbs \u00d72, turf 2 \u00d71)"
+  }
+ ]
+}

@@ -1,16 +1,16 @@
 {
  "id": "h4_watch_cushion",
  "stage": "final",
- "module_sha": "48c66347439cb94c",
+ "module_sha": "d7b74457cb274258",
  "film_sha": "04acf6838a38b083",
- "verdict": "fix",
- "judge": "machine",
+ "verdict": "reject",
+ "judge": "none",
  "fixes": [
   {
-   "kind": "door:skipped",
-   "what": "the stage before it (mid) has no pass on this module and film",
-   "where": "proof/h4_watch_cushion/door/final",
-   "fix": "walk the stages in order"
+   "kind": "judge:none",
+   "what": "no judge answered (Claude and the free models failed)",
+   "where": "judge",
+   "fix": "run the step's judge again when a model answers"
   }
  ],
  "answer": null,

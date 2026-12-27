@@ -1,67 +1,18 @@
 {
  "id": "auction_clock",
  "module_sha": "f7d51489b4238f73",
- "hands_sha": "51d98461dd55c606",
- "verdict": "fix",
- "judge": "claude",
+ "hands_sha": "64793eb05785b046",
+ "verdict": "reject",
+ "judge": "none",
  "fixes": [
   {
-   "kind": "judge",
-   "what": "The post or wood card overlaps the hero's head, and the arm outline tears at the post edge.",
-   "where": "hands/counter g01 at 5.0 s; a smaller notch at g00 2.1 s",
-   "fix": "Reposition the holder or the camera so the head and arm stay clear of the post, or put the puppet card in front of the post. Re-render and re-check both grips."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "In the wide half of the grip crop, a flat wooden wedge from the post or its card overlaps the hero's hat and head, and a black sliver of the arm outline is torn off beside the post. It reads as the post clipping through the character. At 2.10 s the same arm edge has a smaller notch.",
-   "where": "5.00 (g01)",
-   "fix": "Move the holder or the camera so the head is clear of the post. Alternatively draw the puppet card in front of the post, or reach from the open side so the arm does not pass behind the post edge. Then re-render g01."
+   "kind": "judge:none",
+   "what": "no judge answered (Claude and the free models failed)",
+   "where": "judge",
+   "fix": "run the step's judge again when a model answers"
   }
  ],
- "answer": {
-  "film_sha": "f7d51489b4238f73+51d98461dd55c606",
-  "sight": "2634",
-  "verdict": "fix",
-  "pass": false,
-  "answers": {
-   "1": "Yes. It is a Dutch auction clock with one falling pointer: a 100-cent dial, 100 at the top, a counterweight disc and a red tip on the pointer, a PARTIJ/LOT drum window, a wooden drum on a stand, and a buyer's pear-push on a cable at the right post. Nothing in the shots belongs to another type, era or region. The bell on top is not in the sources, so it is a note.",
-   "2": "No floating parts or holes in the clock itself. The back view (t2.00) is an open works bay in the drum, with the frame, gears, lot drums, coil and wires all attached and the edges clean. That is a real open part of the design, so it is fine. The pear-push hangs from a yellow bracket on a clipped cable with no gap. The only fault is in the puppet around the grip, not in the model (see findings).",
-   "3": "The size is right. 1.65 x 2.53 m with a dial about 1.5 m across fits a real hall clock. The pear-push is roughly hand-sized next to the figure and reads correctly.",
-   "4": "Yes. The brass rim and wood grain catch the light, the dial type is crisp, and the shapes are readable. It matches the clean PBR look of the two look_pack frames and is not a stack of raw primitives.",
-   "5": "Nothing is clearly worse. Ours has finer bevels, an inside with real parts, and a more detailed dial than the PACK vault_door."
-  },
-  "hands": {
-   "counter-g00": "ok",
-   "counter-g01": "ok"
-  },
-  "findings": [
-   {
-    "severity": "blocking",
-    "time": "5.00 (g01)",
-    "what": "In the wide half of the grip crop, a flat wooden wedge from the post or its card overlaps the hero's hat and head, and a black sliver of the arm outline is torn off beside the post. It reads as the post clipping through the character. At 2.10 s the same arm edge has a smaller notch.",
-    "fix": "Move the holder or the camera so the head is clear of the post. Alternatively draw the puppet card in front of the post, or reach from the open side so the arm does not pass behind the post edge. Then re-render g01."
-   },
-   {
-    "severity": "note",
-    "time": "t0.00",
-    "what": "The bell on top, the shelf with cups and the lot-drum labels are not in the sources. They are plausible and look good.",
-    "fix": "None needed."
-   }
-  ],
-  "fixes": [
-   {
-    "what": "The post or wood card overlaps the hero's head, and the arm outline tears at the post edge.",
-    "where": "hands/counter g01 at 5.0 s; a smaller notch at g00 2.1 s",
-    "fix": "Reposition the holder or the camera so the head and arm stay clear of the post, or put the puppet card in front of the post. Re-render and re-check both grips."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "In the wide half of the grip crop, a flat wooden wedge from the post or its card overlaps the hero's hat and head, and a black sliver of the arm outline is torn off beside the post. It reads as the post clipping through the character. At 2.10 s the same arm edge has a smaller notch.",
-    "where": "5.00 (g01)",
-    "fix": "Move the holder or the camera so the head is clear of the post. Alternatively draw the puppet card in front of the post, or reach from the open side so the arm does not pass behind the post edge. Then re-render g01."
-   }
-  ]
- },
+ "answer": null,
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",

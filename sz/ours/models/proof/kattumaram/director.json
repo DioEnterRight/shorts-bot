@@ -1,34 +1,21 @@
 {
  "id": "kattumaram",
- "module_sha": "130600f8ab64b736",
- "hands_sha": "daaa6539822d0a61",
- "verdict": "fix",
+ "module_sha": "30d37c56f6f111c1",
+ "hands_sha": "5b3b38c6599ce38d",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Paddle shaft end is uncapped and hollow",
-   "where": "paddle shaft, handle end, in kattumaram_mesh.js",
-   "fix": "Add a cap to close the shaft end (disc or rounded knob) and re-render the grip crops."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
-   "where": "2.1 s, 5.0 s (grip crops)",
-   "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "130600f8ab64b736+daaa6539822d0a61",
-  "sight": "5837",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "30d37c56f6f111c1+5b3b38c6599ce38d",
+  "sight": "6883",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. It reads as a three-log Tamil Nadu kattumaram. The logs are lashed with rope and have gaps between them. The hull is banana-bent, the ends are in the air, the bow tapers to a point, and a single-blade paddle lies on top. I see no sail, outrigger, engine, planking or hull shell, so nothing belongs to another type, era or region. In t1.00 the aft ends are blunt and the bow ends are pointed, which fits the real boat.",
-   "2": "One fault: the paddle shaft end is hollow. In the grip crops the shaft runs past the hand and stops in an uncapped tube end with a dark inside (about x690,y1055 on the left crop and the bottom of the right crop). This is a solid part with a missing face. The gaps between the logs are real design, with the ground showing through and clean edges, so they are fine. The rope lashings sit on the logs without gaps. I see no other holes or seams.",
-   "3": "The size looks right. The drawn size is 0.90 x 0.60 x 6.10 m, which matches the facts of a 5.3 m centre log, 4.35 m side logs and a 2 m paddle. The paddle looks about 2 m against the raft. In the grip view the character is a puppet and is not standing beside the raft, so I could not check scale against it.",
-   "4": "Mostly yes. The wood grain is believable, the rope is a well-made twisted braid, and the logs are round with soft edges. It is a little plain and low-contrast against the dirt in the wide stills (t0.00, t2.00), but it reads clearly as a raft.",
-   "5": "Ours is not clearly worse. The PACK pieces are very dense stone and metal props, but our logs and rope are well-made materials. The log end caps and the paddle are slightly less detailed. The only clearly worse thing is the uncapped paddle shaft end."
+   "1": "Yes. It reads as a three-log Tamil Nadu kattumaram. The logs are lashed in a banana curve and touch the ground only in the middle, with both ends raised. The bow tapers to a point and the aft end is broad and blunt, with the logs staggered. There are two rope lashings, and a single-blade paddle lies on the centre log. Nothing on it belongs to another type, era or region: no outrigger, no sail, no hull planking, no engine, no cabin.",
+   "2": "Nothing floats, clips or shows a hole. The gaps between the logs (t0, t1, t2) are the real design, since the logs are only lashed. The ground shows through them, the edges are clean, and no solid part has a missing face. In t2, which is close and from above, the left log looks detached from the other two because the lashing is out of frame. t0, t1 and t3 show it tied, so this is a note only. The paddle shaft end at about (690,1055) in g00 is a clean round cut that disappears behind the log, with no tear.",
+   "3": "Size is right. It is drawn 0.90 x 0.60 x 6.10 m against real centre log 5.3 m, side logs 4.35 m, 0.9 m aft and 0.4 m forward. The logs read about 14 cm thick. The hero's fist matches the 2 m paddle shaft, which reads as a held prop at plausible scale. The boat is long and thin, as it should be.",
+   "4": "Broadly yes. The wood is PBR, with grain, shadows, rope lashing with wrapped coils, and tapered log ends. The shapes read clearly at phone size and the warm tone matches the look pack. It is more rustic than the pack's polished props, but it is not a stack of primitives.",
+   "5": "The PACK doors and posts have crisper bevels, cleaner flat colour, and inset detail such as rivets, arches and keyholes. Ours has softer, rougher log ends, almost no visible bevel catching the light, and a plainer paddle. The log ends in t1 are blunt stubs with no cut-face detail. This is polish only and does not block."
   },
   "hands": {
    "counter-g00": "ok",
@@ -36,37 +23,25 @@
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.1 s, 5.0 s (grip crops)",
-    "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
-    "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
-   },
-   {
-    "severity": "note",
-    "time": "2.1 s, 5.0 s",
-    "what": "The two grip crops are the same image. The hand rests on the shaft with the fingers wrapped around it and no clipping. The puppet body hovers beside the raft with its legs dangling, which is a demo-staging matter and not the model.",
-    "fix": "None needed for the model."
-   },
-   {
     "severity": "note",
     "time": "t2.00",
-    "what": "The paddle lies flat on the centre log, which is fine. Stem rise, rope and the sea patch are marked [A] in the facts and are taste only.",
-    "fix": "None."
-   }
-  ],
-  "fixes": [
-   {
-    "what": "Paddle shaft end is uncapped and hollow",
-    "where": "paddle shaft, handle end, in kattumaram_mesh.js",
-    "fix": "Add a cap to close the shaft end (disc or rounded knob) and re-render the grip crops."
+    "what": "In this close top-down still, the left log looks separate from the other two because no lashing is in frame.",
+    "fix": "Optional: show a lashing in this framing, or keep the camera angle that includes one. No model change needed."
    },
    {
-    "kind": "judge:blocking",
-    "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.",
-    "where": "2.1 s, 5.0 s (grip crops)",
-    "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."
+    "severity": "note",
+    "time": "g00 2.10 s / g01 5.00 s",
+    "what": "The paddle shaft partly covers the fist's thumb lobe. This reads as fingers wrapped under the shaft, not clipping. Both crops look identical.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "Log ends and paddle are less bevelled and detailed than the PACK models. The rope colour and the stem rise are marked [A] in the facts.",
+    "fix": "Optional: bevel the log end caps and add a little more paddle detail."
    }
-  ]
+  ],
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

@@ -1,0 +1,68 @@
+{
+ "id": "earth_mound",
+ "stage": "mid",
+ "module_sha": "dc2633e88c101bc6",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dc2633e88c101bc6+5363e5cede8af401+mid",
+  "sight": "6940",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable: an earth mound has no door, hinge or soft mouth. The test is an orbit, and the mound stays a single solid piece for the whole 0.38-17.62 s with nothing sliding, shrinking or vanishing. The strip2 frame at 18.0 s shows the same.",
+   "2": "Not applicable: it is a closed solid heap of spoil. Its surface has clods, loose stones and a few grey pebbles, yellow-green turves with grass blades, and stray straw stems. None of it reads as an empty shell or a black hole.",
+   "3": "No holes, tears or back faces in any frame from 0.38 s to 17.62 s. The mound's base edge is irregular and sits cleanly on the grass all the way round. The dark pocket beside the turf at 7.88 s is just the turf's cast shadow.",
+   "4": "Yes. In the opening frame at 0.38 s the mound is lit and sharp. The orbit then shows the other faces in shadow, from about 10 s to 15 s. The clods and stones can still be read there, and the dark side is only lighting.",
+   "5": "No motions are listed, and none are expected for a static heap. There is no motion_pairs sheet.",
+   "6": "No hole, see-through wall, flat card or floating part. The turves lie on the slope and the stones are embedded in it. Nothing passes through anything else, and the peaked cone from 7.88 s to 17.62 s is consistent with a 35 degree repose.",
+   "7": "No side_by_side.jpg was in the files I was given, so I could not compare it with the PACK model. On its own, the mound is well made: it has lumpy relief, varied clod and stone sizes, a rough base edge, and turf patches with blade grass that fit the house look. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "10-15 s",
+    "what": "The orbit passes the shaded side, where the soil goes very dark against the bright grass. This is lighting, not a model fault.",
+    "fix": "None needed for the model. In the film, keep the camera on the lit side of the mound."
+   },
+   {
+    "severity": "note",
+    "time": "0.38 s",
+    "what": "The base outline is slightly flat and cut-looking against the lawn when seen from above. It is clean and reads as a heap.",
+    "fix": "Optional: soften the contact edge with a few more loose clods."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

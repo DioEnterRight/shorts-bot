@@ -1,7 +1,7 @@
 {
  "id": "watch_home",
  "stage": "final",
- "module_sha": "9b6ee5c5fb5e4049",
+ "module_sha": "7d7baa8de06fdc82",
  "film_sha": "04acf6838a38b083",
  "opencheck": true,
  "walkcheck": true,
@@ -42,7 +42,7 @@
   "seconds": 13.0,
   "expect": 13.0,
   "quality": "s=2&mb=1",
-  "bytes": 23473135
+  "bytes": 27055338
  },
  "stagecheck": true
 }

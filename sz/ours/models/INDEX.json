@@ -12211,12 +12211,33 @@
    "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/kattumaram/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/kattumaram.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch. Looks strange but is right: the boat is bent like a banana and touches the ground only in its middle, both ends in the air; its logs are only lashed, with gaps between them.",
-   "poly": null,
-   "grips": [],
+   "poly": 38346,
+   "grips": [
+    {
+     "name": "paddle",
+     "part": "paddle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.21,
+      "z": -1
+     }
+    },
+    {
+     "name": "aft lashing",
+     "part": "aft lashing",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.26,
+      "z": -1.75
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12241,7 +12262,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.9112,
+    0.5886,
+    6.1
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "jeweller_shop",
