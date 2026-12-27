@@ -44,15 +44,23 @@ def rest(why: str) -> float:
 def main(skill: str, folder: str, home: str, buyer: str) -> int:
     cfg, home, log = load_config(), Path(home).resolve(), []
     f = freellm.settings(cfg)
-    with urllib.request.urlopen(urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]}), timeout=60) as r:
-        there = [m["id"] for m in json.loads(r.read())["data"] if "gpt" not in m["id"].lower()]
-    ranked = list(dict.fromkeys(m for want in LIKED for m in there if want in m.lower() and "lite" not in m.lower()))
-    print("free models of today:", ranked, "| the others:", [m for m in there if m not in ranked], flush=True)
+    ranked: list[str] = []
+
+    def look_again() -> None:
+        """The models that are ready now, best first. A used-up one is missing in the list until its day begins, so it is read again whenever all others rest."""
+        with urllib.request.urlopen(urllib.request.Request(f["base_url"] + "/models?available=true", headers={"Authorization": "Bearer " + f["key"]}), timeout=60) as r:
+            there = [m["id"] for m in json.loads(r.read())["data"] if "gpt" not in m["id"].lower()]
+        now = list(dict.fromkeys(m for want in LIKED for m in [*there, *ranked] if want in m.lower() and "lite" not in m.lower()))
+        if now != ranked:
+            print("free models now:", now, "| the others:", [m for m in there if m not in now], flush=True)
+            ranked[:] = now
+
+    look_again()
     cfg["freellm"]["max_calls_per_video"] = 9999      # refused calls are no calls; the answers are counted below
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
 
-    pause, answers = {}, [0]      # model -> not before; a refused model rests, another one goes on
+    pause, refused, answers = {}, [0], [0]      # model -> not before; a refused model rests, another one goes on
     last = time.time() + 60 * float(os.environ.get("FREE_MINUTES") or 330)      # after that the work is put away and goes on in a later run
 
     def chat(msgs):
@@ -65,15 +73,20 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
                 cfg["freellm"]["models"] = [m]
                 try:
                     text = freellm.chat(cfg, msgs, budget, attempts=1)
-                    answers[0] += 1
+                    answers[0], refused[0] = answers[0] + 1, 0
                     return text
                 except RuntimeError as e:
-                    pause[m] = time.time() + rest(str(e))
+                    pause[m], refused[0] = time.time() + rest(str(e)), refused[0] + 1
+            look_again()
+            if any(m not in pause for m in ranked):
+                continue
             ready = min(pause.values(), default=0)      # a free key pauses for minutes or for the day; a buyer waits too
+            if refused[0] > 40:      # nobody has answered for hours (28 Dec: 330 minutes, not one turn): give the machine back
+                raise Paused(f"{refused[0]} refusals in a row, start again after 08:00 UTC, when the Gemini day begins")
             if ready > last:
                 raise Paused(f"every free model rests until {time.strftime('%d %b %H:%M', time.gmtime(ready))} UTC")
             print(f"all free models rest, {max(0, ready - time.time()) / 60:.0f} minutes", flush=True)
-            time.sleep(max(5, ready - time.time()))
+            time.sleep(min(600, max(5, ready - time.time())))
 
     def run(args: list[str]) -> tuple[int, str]:
         p = subprocess.run([str(py), *args], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
