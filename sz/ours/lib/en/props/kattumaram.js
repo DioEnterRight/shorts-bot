@@ -44,5 +44,5 @@ export async function demo(ctx) {
   const rest = { loose: 0, paddle: true, water: 0 };
   return stage(ctx, K, { kind: 'yard', views: [
     { pos: [-5.7, 3.9, 8.1], look: [0, .10, .1], fov: 45, set: rest }, { pos: [-3.3, 2.5, -7.2], look: [0, .10, -1.3], fov: 45, set: rest },
-    { pos: [-4.6, 3.8, 3.0], look: [-.25, .10, -.4], fov: 46, set: { ...rest, loose: 1 } }, { pos: [5.4, 3.0, 6.6], look: [0, .12, .2], fov: 45, set: rest }] });
+    { pos: [-4.6, 3.8, 3.0], look: [-.25, .10, -.4], fov: 46, set: { ...rest, loose: 1 } }, { pos: [7.6, 4.4, 9.2], look: [0, .12, .1], fov: 45, set: rest }] });
 }
