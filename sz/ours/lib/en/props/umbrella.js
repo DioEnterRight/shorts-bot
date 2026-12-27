@@ -53,7 +53,7 @@ function wire(np, seg, r, material, name) {   // a round bar through np points, 
 const weave = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#909090'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) { c.fillStyle = (x + y) / 3 % 2 ? `rgb(${150 + R() * 30},${150 + R() * 30},${150 + R() * 30})` : `rgb(${80 + R() * 30},${80 + R() * 30},${80 + R() * 30})`; c.fillRect(x, y, 2, 2); } }, { data: true, seed: 17 });
 const dye = colour => painted(512, 1024, (c, w, h, R) => { c.fillStyle = colour; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 70; i++) { const x = R() * w, y = R() * h, r = 20 + R() * 120, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .6 ? '150,156,176' : '0,0,0'},.06)`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
-  for (const x of [5, 13, w - 13, w - 5]) { c.strokeStyle = 'rgba(150,158,190,.22)'; c.lineWidth = 1.6; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.setLineDash([]); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, h - 12, w, 12); c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); }, { seed: 7 });
+  for (const x of [5, 13, w - 13, w - 5]) { c.strokeStyle = 'rgba(150,158,190,.12)'; c.lineWidth = 1.6; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.setLineDash([]); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, h - 12, w, 12); c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); }, { seed: 7 });
 
 export async function build(ctx, { parent = null, scale = 1, colour = '#161c30', stand = true } = {}) {
   const S = await kit(ctx);
@@ -72,7 +72,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
   const ribs = group('ribs'), struts = group('stretchers'), canopy = group('canopy');
   const dir = k => { const f = DF / 2 + k * DF; return new THREE.Vector3(Math.cos(f), 0, Math.sin(f)); };
   for (let k = 0; k < 8; k++) {
-    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0017 : .0029 - .0006 * v, black, `tip ${k + 1}`));
+    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0015 : .0024 - .0005 * v, black, `tip ${k + 1}`));
     G.push(sheet(NT, NA, .0006, cloth, `gore ${k + 1}`)); ribs.add(R[k], tips[k]); struts.add(T[k]); canopy.add(G[k]);
   }
   crown = sheet(64, 4, .0012, cloth, 'crown', 4, .08); band = sheet(72, 4, .0012, cloth, 'tie band', 1, .05); stud = new THREE.Mesh(new THREE.SphereGeometry(.0052, 24, 16).scale(1, 1, 1), horn); stud.name = 'stud'; canopy.add(crown, band, stud);
@@ -91,14 +91,15 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
       G[k].lay((i, j) => { const t = i / NT, a = mix(TOP, END, j / NA), q = at(C, a), n = .0029, r = q.r + n * Math.cos(q.p), y = NOTCH - q.h + n * Math.sin(q.p);
         const pa = P3(e0, r, y), pb = P3(e1, r, y), p = pa.clone().lerp(pb, t);
         // wound: out in a flat spiral and back just under itself
-        const belly = Math.pow(Math.sin(Math.PI * clamp(Math.pow(a / L, .85))), .8), full = r + (Math.max(r, .0310) - r) * belly + (.0016 * Math.sin(a * 41 + k * 2.1) + .0009 * Math.sin(a * 97 + k * 4.3)) * belly, twist = 1.7 * a / L + .10 * Math.sin(a * 23 + k);
+        const belly = Math.pow(Math.sin(Math.PI * clamp(Math.pow(a / L, .85))), .8), full = r + (Math.max(r, .0310) - r) * belly + (.0016 * Math.sin(a * 41 + k * 2.1) + .0009 * Math.sin(a * 97 + k * 4.3)) * belly, twist = (1.7 * a / L + .10 * Math.sin(a * 23 + k)) * (1 - ss(u / .06));   // gone as soon as the ribs stir: the cloth is sewn to them
         const spir = s => r + (full - r) * Math.pow(s, .8); let fa, rho;
         if (t <= .75) { const s = t / .75; fa = f + s * 1.6 * DF; rho = spir(s) + .0022 * belly * Math.sin(3 * Math.PI * s) * Math.sin(Math.PI * s); } else { const s = (t - .75) / .25; fa = f + (1.6 - .6 * s) * DF; rho = r + (Math.max(r, spir((1.6 - .6 * s) / 1.6) - .0016) - r) * (1 - s * s * s); }
         const wound = new THREE.Vector3(Math.cos(fa + twist) * rho, y, Math.sin(fa + twist) * rho);
         const W = 2 * at(OPEN, a).r * Math.sin(DF / 2), c = pa.distanceTo(pb), h = Math.min(.075, .55 * Math.sqrt(Math.max(0, (W / 2) ** 2 - (c / 2) ** 2))), bow = Math.sin(Math.PI * t);
         // whatever the chord gives up hangs out between the ribs; open there is nothing spare and only a little sag is left
         const hung = p.clone().addScaledVector(mid, h * bow + .26 * h * Math.sin(3 * Math.PI * t) * bow - .011 * bow * (a / L) * Math.cos(q.p)); hung.y -= .011 * bow * (a / L) * Math.sin(q.p);
-        const out = wound.lerp(hung, shutW); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
+        // wound to hung round the shaft, not straight through it: a straight blend cuts inside the ribs and lets them poke out
+        const wa = fa + twist; let da = Math.atan2(hung.z, hung.x) - wa; da = Math.atan2(Math.sin(da), Math.cos(da)); const rr = Math.max(mix(rho, Math.hypot(hung.x, hung.z), shutW), bow < .05 ? r : 0), aa = wa + da * Math.max(shutW, t <= .001 || t >= .999 ? ss(u / .06) : 0); const out = new THREE.Vector3(Math.cos(aa) * rr, mix(wound.y, hung.y, shutW), Math.sin(aa) * rr); if (j === 0) top.push(Math.hypot(out.x, out.z), out.y); return out; }); }
     let rc = 0, yc = 0; for (let i = 0; i < top.length; i += 2) { rc += top[i]; yc += top[i + 1]; } rc /= top.length / 2; yc /= top.length / 2;
     crown.lay((i, j) => { const f = -2 * Math.PI * i / 64, s = j / 4, r = mix(.0068, rc + .0007, s), sc = .0006 * Math.sin(Math.PI * 8 * i / 64) * s; return new THREE.Vector3(Math.cos(f) * r, mix(NOTCH + .0125, yc - .0022, Math.pow(s, 1.5)) + sc, Math.sin(f) * r); });
     // the tie band: round the furled cloth and fastened on its stud; let go it hangs from the first rib inside
@@ -109,6 +110,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
     const end = run(.965), mid = run(.93), out = new THREE.Vector3(end.p.x, 0, end.p.z).normalize(); stud.position.copy(end.p).addScaledVector(out, .0022 * (1 - w)); stud.quaternion.identity();
   }
   if (!stand) { const gone = []; K.inner.traverse(m => { if (m.isMesh && /^(stand|screw)/.test(m.name)) gone.push(m); }); gone.forEach(m => m.removeFromParent()); K.inner.position.y = -(Y0 + .14) * scale; for (const g of K.grips) g.at.y -= Y0 + .14; }
+  K.node.runner.userData.szFixed = stud.userData.szFixed = true;   // on the shaft and on the tie strap: they move only as it opens
   K.node.canopy = canopy; K.paint = c => { cloth.map = cloth.emissiveMap = dye(c); cloth.needsUpdate = true; };
   K.set({}); K.group.updateMatrixWorld(true); const s = new THREE.Box3().setFromObject(K.group, true).getSize(new THREE.Vector3()); K.dims = { W: +s.x.toFixed(4), H: +s.y.toFixed(4), D: +s.z.toFixed(4) };
   return K;
