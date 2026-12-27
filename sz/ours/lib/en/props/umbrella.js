@@ -53,7 +53,7 @@ function wire(np, seg, r, material, name) {   // a round bar through np points, 
 const weave = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#909090'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 3) for (let x = 0; x < w; x += 3) { c.fillStyle = (x + y) / 3 % 2 ? `rgb(${150 + R() * 30},${150 + R() * 30},${150 + R() * 30})` : `rgb(${80 + R() * 30},${80 + R() * 30},${80 + R() * 30})`; c.fillRect(x, y, 2, 2); } }, { data: true, seed: 17 });
 const dye = colour => painted(512, 1024, (c, w, h, R) => { c.fillStyle = colour; c.fillRect(0, 0, w, h);
   for (let i = 0; i < 70; i++) { const x = R() * w, y = R() * h, r = 20 + R() * 120, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R() < .6 ? '150,156,176' : '0,0,0'},.06)`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
-  for (const x of [5, 13, w - 13, w - 5]) { c.strokeStyle = 'rgba(150,158,190,.22)'; c.lineWidth = 1.6; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.setLineDash([]); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, h - 12, w, 12); c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); }, { seed: 7 });
+  for (const x of [5, 13, w - 13, w - 5]) { c.strokeStyle = 'rgba(150,158,190,.12)'; c.lineWidth = 1.6; c.setLineDash([7, 5]); c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } c.setLineDash([]); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, h - 12, w, 12); c.fillRect(0, 0, 3, h); c.fillRect(w - 3, 0, 3, h); }, { seed: 7 });
 
 export async function build(ctx, { parent = null, scale = 1, colour = '#161c30', stand = true } = {}) {
   const S = await kit(ctx);
@@ -72,7 +72,7 @@ export async function build(ctx, { parent = null, scale = 1, colour = '#161c30',
   const ribs = group('ribs'), struts = group('stretchers'), canopy = group('canopy');
   const dir = k => { const f = DF / 2 + k * DF; return new THREE.Vector3(Math.cos(f), 0, Math.sin(f)); };
   for (let k = 0; k < 8; k++) {
-    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0017 : .0029 - .0006 * v, black, `tip ${k + 1}`));
+    R.push(wire(41, 10, .0019, black, `rib ${k + 1}`)); T.push(wire(2, 10, .0015, black, `stretcher ${k + 1}`)); tips.push(wire(6, 14, v => v > .9 ? .0015 : .0024 - .0005 * v, black, `tip ${k + 1}`));
     G.push(sheet(NT, NA, .0006, cloth, `gore ${k + 1}`)); ribs.add(R[k], tips[k]); struts.add(T[k]); canopy.add(G[k]);
   }
   crown = sheet(64, 4, .0012, cloth, 'crown', 4, .08); band = sheet(72, 4, .0012, cloth, 'tie band', 1, .05); stud = new THREE.Mesh(new THREE.SphereGeometry(.0052, 24, 16).scale(1, 1, 1), horn); stud.name = 'stud'; canopy.add(crown, band, stud);

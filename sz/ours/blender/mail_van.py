@@ -274,6 +274,19 @@ for e in (1, -1):
             P.sweep([(e * (HL - .01), 1.110, z), (e * (HL + .478), 1.185, z)], .013, "", "black", 10)
 
 
+def face(at, outer, holes, d0, d1, node, mat, bevel):
+    """a plate with holes in the plane of a door: at(u, y, d) → place"""
+    from mathutils import Matrix, Vector
+    o, x, y = Vector(at(0, 0, d0)), Vector(at(1, 0, d0)), Vector(at(0, 1, d0))
+    z = (Vector(at(0, 0, d1)) - o).normalized()
+    ob = S.plate(outer, holes, d1 - d0, (0, 0, 0), node, mat, bevel, seg=1)
+    m = Matrix((x - o, y - o, z)).transposed()
+    ob.data.transform(Matrix.Translation(o) @ m.to_4x4())
+    if m.determinant() < 0:
+        ob.data.flip_normals()
+    return ob
+
+
 # ── a door that slides inside the body: at(u, y, d) → place, u along its width, d from its inner face outwards ──
 def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
     """w its half width; panes [(u0, u1)] between the heights py; the rail is fixed to the lining, `slide` = how far the leaf runs to -u"""
@@ -283,13 +296,11 @@ def slider(name, at, w, y0, y1, panes, py, turn, slide, axis):
         p, q = at(u0, a, d0), at(u1, b, d1)
         return span(p[0], q[0], a, b, p[2], q[2])
     st, mid = .085, (py[0] - .07 + y0 + .16) / 2
-    f = [bx(-w, -w + st, y0, y1, 0, .040), bx(w - st, w, y0, y1, 0, .040), bx(-w + st - .006, w - st + .006, y1 - .10, y1 - .001, .001, .039), bx(-w + st - .006, w - st + .006, y0 + .001, y0 + .16, .001, .039), bx(-w + st - .006, w - st + .006, py[0] - .08, py[0], .001, .039), bx(-w + st - .006, w - st + .006, mid - .035, mid + .035, .004, .036)]
-    e = [-w + st, *[q for p in panes for q in p], w - st]
-    f += [bx(a - .006 * (a < -w + st + .01), b + .006 * (b > w - st - .01), py[0] - .006, y1 - .094, .0015, .0385) for a, b in zip(e[::2], e[1::2]) if b - a > .004]
-    if py[1] < y1 - .101:
-        f.append(bx(-w + st - .006, w - st + .006, py[1], y1 - .094, .0015, .0385))
+    # one plate with holes, no joints: overlapping boxes left slivers that sparkled as white dots
+    a0, a1 = -w + st, w - st
+    f = [rect(p, q, *py) for p, q in panes] + [rect(a0, a1, a, b) for a, b in ((y0 + .16, mid - .035), (mid + .035, py[0] - .08))]
     with S.part(name=name, longest=.7):
-        boxes(f, N, "door_paint", .004)
+        face(at, rect(-w, w, y0, y1), f, 0, .040, N, "door_paint", .003)
     with S.part(name="door sheet", longest=.7):
         boxes([bx(-w + st - .01, w - st + .01, y0 + .15, py[0] - .07, .016, .026)], N, "door_paint", 0)
     with S.part(name="door pane", longest=.7):
@@ -700,7 +711,7 @@ with S.part(name="hook board", longest=1.0):
 def bag(i, x):
     """an open canvas bag on two hooks: its back against the wall, its mouth a little open"""
     N = S.node(f"hanging bag {i}", (x, 2.50, ZI - .045))
-    seg, rows = 20, []
+    seg, rows = 26, []
     fat = .9 + .22 * math.sin(i * 2.3) ** 2
     for k, (y, w, d) in enumerate(((2.488, .190, .062), (2.42, .188, .064), (2.28, .186, .068), (2.10, .188, .080), (1.92, .186, .092), (1.78, .172, .088), (1.725, .140, .060), (1.715, .07, .03))):
         d = d * (1 if k < 3 else fat)

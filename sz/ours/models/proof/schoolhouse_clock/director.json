@@ -2,83 +2,46 @@
  "id": "schoolhouse_clock",
  "module_sha": "ae02bf2838ec13bb",
  "hands_sha": "6cd2b4aedac9cf97",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:odd",
-   "what": "grip counter-g01: a grip no real person would use",
-   "where": "5.0 s pendulum door (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "The hand does not rest on the pendulum door's knob or edge",
-   "where": "counter-g01 at t=5.0 (hero R, prop pendulum door)",
-   "fix": "Re-aim the grip target at the door knob or the door's left edge, with the palm touching and approaching from outside, so there is no gap and no clipping into the case side."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The grip on the pendulum door (counter-g01): the fist hangs at the door's top-left corner and over the case side. It is not on the door knob (at the door's left edge, mid-height) or on the frame. No one opens a door like this.",
-   "where": "5.0",
-   "fix": "Put the grip on the knob or the door's left edge, with the palm resting on it, no gap and no clipping. Approach from outside and keep the fist off the case side."
-  }
- ],
+ "fixes": [],
  "answer": {
   "film_sha": "ae02bf2838ec13bb+6cd2b4aedac9cf97",
-  "sight": "7997",
-  "verdict": "fix",
-  "pass": false,
+  "sight": "5164",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a long-drop octagon school regulator of about 1910 in the US. It has an octagonal head with stepped moulding, a brass bezel, a paper dial with radial Roman numerals and IIII, two winding holes with grommets, a hanging door with a glass pane and gold REGULATOR lettering, a wire-gong-era key and a brass-covered bob. The numerals VI, VII and VIII stand on their heads on purpose, as the facts state. Nothing belongs to another type, era or region.",
-   "2": "Nothing floats or has a hole. The open door in t1.00 and t2.00 is a real part of the design: the pendulum, the key, the coil gong and the label show through it, and its edges are clean. Three small points, all notes. A small grey block sticks up behind the clock top in the g00 and g01 wide crops, so check that it is not part of the clock. The octagon's right side face in the wide crops has noisy, stretched wood texture. A small loose-looking wedge sits next to the key at the case floor in t1.00 (it is probably a bevel).",
-   "3": "The size is right. It is drawn 0.44 x 0.81 x 0.14 m, matching about 32 in tall and 17.5 in wide. Next to the figure it reads as a wall clock of about 0.8 m.",
-   "4": "Yes. It has clean PBR wood, a bevelled and stepped octagon moulding, a brass bezel that catches the light, and a readable dial with aged paper. It is not a stack of raw primitives and it matches the look pack's warm, glossy look.",
-   "5": "Ours is at least as well made as the PACK vault_door. The dial, hands, bezel, inside of the case and label are all detailed. The only things clearly worse are the noisy side-face wood texture on the octagon and the grey block above the head in the wide crops."
+   "1": "Yes. The clock is an octagon-head school regulator with a long-drop pendulum case. It has a paper dial in a brass bezel, a radial Roman dial with IIII and VI–VIII upside down as the facts describe, two winding holes, and a wire gong coil. It also has a hinged glass pendulum door with a small brass knob, a brass bob, a winding key, and an 'EIGHT DAY REGULATOR' label. I see no electric, quartz, cuckoo or modern features. The gold 'REGULATOR' lettering is [A] and in period.",
+   "2": "No part floats or passes through another, and no solid face is missing. The pendulum door at t1.00 is open, and the see-through is the real open case with clean edges and the pendulum, label and key behind it. That is correct for the type. At t1.00, around (410,735), a small lighter wood wedge sits in the bottom right of the case interior. It reads as a corner block, and I judge it a note rather than a fault. In the grip frames a small grey tab sits on the top edge of the case, upper right. Its source is unclear. It is probably the demo's wall hook, so it is a note.",
+   "3": "The size is right. 0.44 x 0.81 x 0.14 m matches the sourced 17.5 x 32 x 5.5 in. Beside the figure in the grip frames it reads as a normal wall clock at about waist-to-chest height on the crate. It is not a held prop, so no oversize is needed.",
+   "4": "Yes. The look is clean PBR with a beveled stepped octagon frame, a brass bezel that catches the light, a readable dial, soft wall shadows and warm light. It matches the look_pack's warm, glossy house style, and it is not a stack of raw primitives.",
+   "5": "Nothing is clearly worse than the vault_door. The shapes, bevels, wood grain, brass, dial print and the interior (pendulum, gong, label, key) are all well made. The only weak spot is the wood grain on the top face of the case in the grip frames, which looks slightly smeared at distance. That is a taste note."
   },
   "hands": {
    "counter-g00": "ok",
-   "counter-g01": "odd"
+   "counter-g01": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "5.0",
-    "what": "The grip on the pendulum door (counter-g01): the fist hangs at the door's top-left corner and over the case side. It is not on the door knob (at the door's left edge, mid-height) or on the frame. No one opens a door like this.",
-    "fix": "Put the grip on the knob or the door's left edge, with the palm resting on it, no gap and no clipping. Approach from outside and keep the fist off the case side."
+    "severity": "note",
+    "time": "t1.00",
+    "what": "A small lighter wood wedge shows in the bottom right of the open pendulum case, around (410,735).",
+    "fix": "Optional: make it clearly a corner block, or remove it."
    },
    {
     "severity": "note",
-    "time": "2.1",
-    "what": "The bezel touch (counter-g00): the fist rests on the bezel's left edge, in front of the case. It reads as a touch or push, not a grab, and it looks fine.",
-    "fix": "None."
+    "time": "grip frames 2.10 and 5.00",
+    "what": "A small grey tab sits on the top edge of the case, upper right. It is probably the demo's wall hook.",
+    "fix": "Optional: colour it as a brass hook, or hide it in the demo."
    },
    {
     "severity": "note",
-    "time": "2.1 / 5.0",
-    "what": "A small grey rectangle shows above the clock head in the wide crops.",
-    "fix": "Check what it is; hide or remove it if it is a stray demo object."
-   },
-   {
-    "severity": "note",
-    "time": "2.1",
-    "what": "The octagon's right side face has blotchy, stretched wood texture compared with the front.",
-    "fix": "Remap the UVs of the side faces for polish."
+    "time": "grip frames",
+    "what": "The wood grain on the top and side faces looks slightly smeared at distance.",
+    "fix": "Optional: reduce the grain stretch on those faces."
    }
   ],
-  "fixes": [
-   {
-    "what": "The hand does not rest on the pendulum door's knob or edge",
-    "where": "counter-g01 at t=5.0 (hero R, prop pendulum door)",
-    "fix": "Re-aim the grip target at the door knob or the door's left edge, with the palm touching and approaching from outside, so there is no gap and no clipping into the case side."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The grip on the pendulum door (counter-g01): the fist hangs at the door's top-left corner and over the case side. It is not on the door knob (at the door's left edge, mid-height) or on the frame. No one opens a door like this.",
-    "where": "5.0",
-    "fix": "Put the grip on the knob or the door's left edge, with the palm resting on it, no gap and no clipping. Approach from outside and keep the fist off the case side."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

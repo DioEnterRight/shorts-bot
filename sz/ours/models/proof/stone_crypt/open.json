@@ -1,6 +1,6 @@
 {
  "id": "stone_crypt",
- "module_sha": "e96ddccab8baffcb",
+ "module_sha": "913ad723c70f3cd4",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -71,7 +71,7 @@
    "opening": "vault door",
    "rule": "no clip",
    "ok": true,
-   "detail": "309 points move clear of every fixed part"
+   "detail": "507 points move clear of every fixed part"
   },
   {
    "opening": "-",

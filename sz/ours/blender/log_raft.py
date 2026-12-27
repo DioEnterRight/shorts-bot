@@ -160,6 +160,8 @@ for k, x in enumerate(XS):
         zc, cy, skin = Z[i], yc(i), SKIN[i]
 
         def on_log(xx, s, th):
+            if i == 7 and s < 0:
+                th = min(th, 1.1)      # beside the loose log the rope stays on its own log, so that the loose one can be drawn past
             a = math.pi / 2 + s * th
             r = skin(xx, a) + RR * .7
             return (xx, cy + r * math.sin(a), zc + r * math.cos(a))

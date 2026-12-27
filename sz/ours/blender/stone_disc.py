@@ -15,7 +15,7 @@ S.reset()
 R, HOLE, TILT = .90, .145, 7     # radius, the hole's radius at its waist, degrees it leans back
 N = S.node("stone disc", (0, 0, 0))
 rnd = __import__("random").Random(11)
-chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .012 + rnd.random() * .045, rnd.choice((1, -1))) for _ in range(46)]
+chips = [(rnd.random() * 2 * math.pi, .05 + rnd.random() * .11, .010 + rnd.random() * .036, rnd.choice((1, -1)), math.radians(22 + rnd.random() * 40)) for _ in range(46)]      # angle, half width, depth, face it was struck from, slope of the break
 
 
 def thick(q, a=0.0):
@@ -28,8 +28,8 @@ def thick(q, a=0.0):
     return t + deep * .036 * k * k * (3 - 2 * k)
 
 
-def rock(p, a, q, side):
-    """the hand-dressed face: broad waves, tool pits, small pores, blows knocked out of the rim"""
+def rock(p):
+    """the hand-dressed face: broad waves, tool pits, small pores"""
     v = Vector((p[0], p[1], 4 * p[2]))
     # hewn flat by hand with stone and shell adzes: small flat facets, each tilted its own way (smooth waves read as dough). Two neighbours meet on a line, never in a step: a step breaks up into the mesh's squares
 
@@ -41,23 +41,36 @@ def rock(p, a, q, side):
         return q_[0] * (.5 + .5 * f) + q_[1] * (.5 - .5 * f)
     h = .006 * noise.noise(v * 2.1) + hewn(.125, .0170, Vector((3, 1, 7))) + hewn(.050, .0062, Vector((8, 2, 5)))
     h -= .0050 * max(0, noise.noise(v * 31) - .30)      # pores
-    for ca, w, deep, s in chips:
-        d = abs((a - ca + math.pi) % (2 * math.pi) - math.pi) * q
-        if s * side >= 0 and d < w and q > R - .16:
-            k = (1 - (d / w) ** 2) * max(0, min(1, (q - (R - w * 1.15)) / (w * 1.15)))
-            h -= deep * min(1, 1.7 * k) * (.85 + .4 * noise.noise(v * 11))
     return h
 
 
-nA = 336
+def struck(q, z, a):
+    """blows knocked out of the rim: each cuts the rim's corner off along a sloping, hollow, rough break. Points beyond the break move onto it, so no thin blade of rim can stay standing (sinking only one side of the rim left such blades)"""
+    if q < R - .16:
+        return q, z
+    for ca, w, deep, s, slope in chips:
+        d = abs((a - ca + math.pi) % (2 * math.pi) - math.pi) * R / w
+        if d >= 1:
+            continue
+        cq, cz = math.cos(slope), s * math.sin(slope)
+        reach = (R - .05) * cq + math.hypot(.05 * cq, edge * cz)      # how far the whole rim reaches that way
+        v = Vector((math.cos(a) * R, math.sin(a) * R, z * 2 + ca))
+        cut = reach - deep * (1 - d * d) ** .8 * (.9 + .35 * noise.noise(v * 9)) + .0025 * noise.noise(v * 34)
+        over = q * cq + z * cz - cut
+        if over > 0:
+            q, z = q - over * cq, z - over * cz
+    return q, z
+
+
+nA = 400
 prof = []   # (radius, half thickness signed, normal r, normal z)
-nr = 66
+nr = 60
 for i in range(nr + 1):
     q = HOLE + .040 + (R - .050 - HOLE - .040) * i / nr
     prof.append((q, thick(q), 0, 1))
 edge = thick(R - .05)
-for i in range(1, 12):
-    a = math.pi * i / 12
+for i in range(1, 20):
+    a = math.pi * i / 20
     prof.append((R - .05 + .05 * math.sin(a), edge * math.cos(a), math.sin(a), math.cos(a)))
 for i in range(nr, -1, -1):
     q = HOLE + .040 + (R - .050 - HOLE - .040) * i / nr
@@ -75,8 +88,9 @@ for q, z, nq, nz in prof:
         c, s = math.cos(a), math.sin(a)
         out = 1 + .018 * noise.noise(Vector((c * 1.6, s * 1.6, 5))) * (q / R)      # not a true circle: cut by hand
         zz = z * thick(HOLE + .04, a) / ht if q < HOLE + .0399 or (nq < 0) else z      # the hole's rounded edge follows the lip, which is not the same all round: a step there was the ghost ring
-        p = (q * out * c, q * out * s, zz)
-        h = rock(p, a, q, z)
+        q_, zz = struck(q, zz, a)
+        p = (q_ * out * c, q_ * out * s, zz)
+        h = rock(p)
         if q < R - .05 and nz and not nq:
             h += thick(q, a) - thick(q)
         row.append(bm.verts.new((p[0] + h * nq * c, p[1] + h * nq * s, p[2] + h * nz)))

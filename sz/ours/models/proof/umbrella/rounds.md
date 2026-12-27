@@ -21,3 +21,6 @@ Spec ok (58,992 triangles), open and walk pass; hand test passes after the hand'
 ## r3
 Spec ok (58,992 triangles), open and walk pass; half open the folds now hang between the ribs.
 - defects: shut, the crown of cloth at the top is wider than the furled cloth and sits on it like a lid; the bottom ends in a blunt tube with the tips bunched under it; the seam lines are too white; the underside is very dark when open.
+
+## r4
+- defects: seam lines on the furled cloth still too bright; rib tips a thick black bunch. Crown now fits, underside readable. Both changed after this round.

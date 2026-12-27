@@ -1,0 +1,73 @@
+{
+ "id": "earth_mound",
+ "stage": "final",
+ "module_sha": "dc2633e88c101bc6",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "dc2633e88c101bc6+5363e5cede8af401+final",
+  "sight": "3577",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Not applicable. This model has no door or hinged part and the packet 'motions' list is empty. The strip is an orbit of the static mound. Nothing slides, shrinks or vanishes.",
+   "2": "Not applicable. It is a solid spoil heap with no opening. The surface shows clods, small grey stones, thin straw bits and grass turves, each with its own shape and shadow.",
+   "3": "No holes, no see-through faces and no parts passing through each other. I checked the 4 fps strip and the frames at 0.38, 5.62, 10.88 and 17.62 s. The only gaps are dark undercuts beside the turves (5.62 s) and a small dark seam under the left turf at 17.62 s. They read as real soil edges.",
+   "4": "Yes. The mound is lit and in focus from every angle, and the clods and turves read clearly on a phone. The far side is dark in shadow from about 9 to 17 s, but the shape and clods stay readable.",
+   "5": "No motion pairs apply because the mound has no moving parts. Nothing is wrong for the real type.",
+   "6": "No holes, flat stand-in pictures, floating parts or clipping. The turves sit on the slope and the clods are embedded. The silhouette is a pile at about 35 degrees, which matches the facts (30 to 45 degrees, one grave's spoil, 4.2 x 0.95 x 2.7 m).",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare it. By the look_pack alone, the soil, clods and grass turves are as well made as the house look. Nothing is clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.38 s, 17.62 s",
+    "what": "The base edge of the mound is a jagged cut-out line against the grass with no soil blending or scatter. It reads slightly like a sticker.",
+    "fix": "Optional: scatter a few loose clods or a soft dirt skirt at the foot."
+   },
+   {
+    "severity": "note",
+    "time": "17.62 s",
+    "what": "The turf at the lower left shows a small dark seam under its edge, as if it were lifted.",
+    "fix": "Optional: sink its edge a little into the soil."
+   },
+   {
+    "severity": "note",
+    "time": "9 to 17 s",
+    "what": "The shaded side of the mound is very dark and low in contrast next to the bright grass.",
+    "fix": "Optional: lift the fill light a little. This is taste, not a fault."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "t00.38.jpg",
+  "t01.12.jpg",
+  "t01.88.jpg",
+  "t02.62.jpg",
+  "t03.38.jpg",
+  "t04.12.jpg",
+  "t04.88.jpg",
+  "t05.62.jpg",
+  "t06.38.jpg",
+  "t07.12.jpg",
+  "t07.88.jpg",
+  "t08.62.jpg",
+  "t09.38.jpg",
+  "t10.12.jpg",
+  "t10.88.jpg",
+  "t11.62.jpg",
+  "t12.38.jpg",
+  "t13.12.jpg",
+  "t13.88.jpg",
+  "t14.62.jpg",
+  "t15.38.jpg",
+  "t16.12.jpg",
+  "t16.88.jpg",
+  "t17.62.jpg"
+ ]
+}

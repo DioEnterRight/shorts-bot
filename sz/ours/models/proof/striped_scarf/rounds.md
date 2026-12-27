@@ -13,3 +13,6 @@ Spec ok (0.34 x 1.04 x 0.12, 90,536 triangles), open and walk pass.
 ## r2
 Spec ok (108,160 triangles), open and walk pass. Knit now reads as ridges, the fibres no longer bristle.
 - defects: round the neck the corrugated folds give zigzag edges and stripes; over the bar one edge runs slanting across with a sharp notch and the cloth stands clear of the bar; the tassel knots are like skittles and brighter than the cloth; more triangles than a thing in the hand should have.
+
+## r3
+- defects: round the neck it stands as a stiff upright band, not wool; fringe strands thin and wiry; depth 5.6 % short of target (spec fail). Neck now built as one soft round roll, fringe heavier, hanging lengths draped further out.
