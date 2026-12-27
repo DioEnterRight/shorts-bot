@@ -1,4 +1,4 @@
-// props/log_raft.js (Cons & Coins, on the Segment Zero engine): a flat RAFT of nine round logs with their bark, three cross poles roped down over them, a punting pole thrown slantwise on top and one loose log at the front edge that can be drawn out.
+// props/log_raft.js (Cons & Coins, on the Segment Zero engine): a flat RAFT of nine round logs with their bark, three cross poles roped down over them, a punting pole laid along it on the three cross poles and one loose log at the front edge that can be drawn out.
 // Shapes: sz/ours/blender/log_raft.py. Facts: sz/ours/models/proof/log_raft/rounds.md. Takes the place of made/raft_logs.
 // Units: metres, y = 0 the ground under the logs, the logs run along X, +Z = the edge with the loose log. 2.60 x .355 x 1.80.
 //   const K = await build(ctx, { parent, scale = 1, pole = true }) → { group, set, opens, dims, grips, anchors, walk }     K.set({ log: 0..1 })   the loose log is drawn out towards +X
@@ -22,13 +22,18 @@ const rings = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#9c8769';
 const hemp = () => painted(256, 256, (c, w, h, R) => { c.fillStyle = '#6f5b39'; c.fillRect(0, 0, w, h); for (let k = -8; k < 16; k++) { c.strokeStyle = 'rgba(52,38,22,.8)'; c.lineWidth = 8; c.beginPath(); c.moveTo(k * 32, 0); c.lineTo(k * 32 + 256, 256); c.stroke(); c.strokeStyle = 'rgba(168,144,102,.55)'; c.lineWidth = 5; c.beginPath(); c.moveTo(k * 32 + 13, 0); c.lineTo(k * 32 + 269, 256); c.stroke(); }
   for (let i = 0; i < 2000; i++) { c.fillStyle = `rgba(${R() < .5 ? '40,28,14' : '214,190,142'},${.2 + R() * .45})`; c.fillRect(R() * w, R() * h, 2, 2 + R() * 7); } }, { repeat: [40, 14], seed: 9 });
 
+// the punting pole: peeled, pale, its grain running along it (the sweep's u is metres along the pole, v metres round it)
+const peeled = () => painted(1024, 256, (c, w, h, R) => { c.fillStyle = '#9a7a52'; c.fillRect(0, 0, w, h);
+  for (let i = 0; i < 620; i++) { const x = R() * w, y = R() * h, l = 40 + R() * R() * 380, dark = R() < .62; c.strokeStyle = dark ? `rgba(70,48,28,${.10 + R() * .26})` : `rgba(214,184,138,${.12 + R() * .26})`; c.lineWidth = 1 + R() * 3.5; for (const d of [0, -w, -h]) { const X = d === -w ? x - w : x, Y = d === -h ? y - h : y; c.beginPath(); c.moveTo(X, Y); c.bezierCurveTo(X + l * .33, Y + (R() - .5) * 7, X + l * .66, Y + (R() - .5) * 7, X + l, Y + (R() - .5) * 5); c.stroke(); } }
+  used(c, w, h, R, { stains: 34, stain: '74,56,38', a: .26, scratches: 60 }); }, { repeat: [1 / 1.1, 1 / .15], seed: 27 });
+
 export async function build(ctx, { parent = null, scale = 1, pole = true } = {}) {
   const S = await kit(ctx), relief = bark(false), rimM = () => new THREE.MeshStandardMaterial({ color: '#4a3827', roughness: .95 });
   const wrap = own(S.pine_raw, { color: '#ffffff', roughness: .92, envMapIntensity: .55, normalMap: null, roughnessMap: null, bumpMap: relief, bumpScale: 3.5, age: { uAgK: [.7, .2, .3, 1], uAgT: [.08, .1, 0, 0] } }, bark(true));
   const rope = new THREE.MeshStandardMaterial({ map: hemp(), bumpMap: hemp(), bumpScale: 2, roughness: .95, envMapIntensity: .5 });
-  const mats = { bark: wrap, barkend: rimM(), endgrain: new THREE.MeshStandardMaterial({ map: rings(), roughness: .85, envMapIntensity: .6 }), rope, polewood: own(S.oak, { roughness: .6 }) };
+  const mats = { bark: wrap, barkend: rimM(), endgrain: new THREE.MeshStandardMaterial({ map: rings(), roughness: .85, envMapIntensity: .6 }), rope, polewood: new THREE.MeshStandardMaterial({ map: peeled(), bumpMap: peeled(), bumpScale: .6, roughness: .72, envMapIntensity: .55 }) };
   const K = thing('log raft', { MESH, mats, parent, scale, plain: 'logs, poles and rope: no rooms', moves: [{ name: 'loose log', key: 'log', m: .9, axis: [1, 0, 0], motion: 'drawn out from under the cross poles along its length', source: 'A' }],
-    grips: [{ name: 'loose log', part: 'loose log', kind: 'pull', at: new THREE.Vector3(-.15, .185, .855), to: .3 }, { name: 'punt pole handle', part: 'punt pole', kind: 'pull', at: new THREE.Vector3(.14, .322, .828) }],
+    grips: [{ name: 'punt pole handle', part: 'punt pole', kind: 'pull', at: new THREE.Vector3(.14, .32, .83) }],
     anchors: { deck: [0, .31, 0], edge: [0, .1, .9], end: [1.3, .1, 0] },
     walk: { legs: [{ name: 'round the raft', keys: [[0, 2.3, 1.7, 3.0, 0, .12, 0, 38], [2.5, 3.0, 1.3, 1.3, .4, .12, .3, 38], [5.5, 2.9, 1.2, 1.7, .6, .12, .5, 38], [8, 1.0, 1.8, -3.0, 0, .12, 0, 40], [10.5, -3.0, 1.3, -1.2, -.2, .12, 0, 40], [13, -2.4, 1.5, 2.6, 0, .12, 0, 40]] }], at: { 'loose log': 3.4 } } });
   if (!pole) K.node['punt pole'].visible = false;
