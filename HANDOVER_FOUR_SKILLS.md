@@ -31,7 +31,8 @@ Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hind
 - The old reel rules are out. No GPT, no Higgsfield. Say "ORG skill", never the old pack name.
 - At most 15 GitHub jobs at once for all sessions together; start a new proof only while own runs are at 4 or fewer.
 - Speed with every check kept: several commands in one step, silent watchers, no waiting reports, Hindi and English side by side.
-- After a usage limit go on after the reset. A stop from the user always wins.
+- Every 5-hour usage limit (user, 28 Dec): at 95 % used, not earlier and not later, save and stop everything of this job, helpers and judges too. After the reset go on only with what is still yours. A stop from the user always wins.
+- GitHub is shared: the Hindi drone film goes first (28 Dec). Cancel only own runs that a newer own run has replaced, never one of another session. A push that changes only text gets `[skip ci]` in its commit message, so that it takes no machine.
 - Reports to the user: 2 to 5 plain words a line. The last report ends with the lists Used, Skipped, Blocked.
 - Ask the advisor before calling the job done. Never claim a render, a test or a score without the file that proves it.
 - Commits end with `Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>`.
