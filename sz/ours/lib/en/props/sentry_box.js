@@ -42,14 +42,14 @@ export async function build(ctx,{parent=null,scale=1,light=1,embers=.55}={}) {
     pine:own(S.pine_raw,{color:'#ccac7c'}),oak:S.oak,walnut:S.walnut,
     bands:own(S.timber_weathered,{roughness:.68},boards()),
     blue:S.paint('#203853',{wear:.36,gloss:.35}),cream:S.paint('#e9dfc8',{wear:.38,gloss:.38}),
-    zinc:own(S.galvanized,{roughness:.49}),iron:S.cast_iron,blued:S.blued,steel:S.steel,slot:S.slot,
+    zinc:own(S.galvanized,{roughness:.49,normalMap:null,metalness:.56}),iron:own(S.cast_iron,{metalness:.42,roughness:.48,normalScale:new THREE.Vector2(.34,.34)}),blued:S.blued,steel:S.steel,slot:S.slot,
     bronze:own(S.brass,{roughness:.42}),brass:S.brass,ochre:S.paint('#cf9134'),
     tar:own(S.timber_weathered,{color:'#37291f'}),felt:finer(own(S.rubber,{color:'#393c38',roughness:.96}),2),
     glass:own(S.glass,{opacity:.042,color:'#e2ecea',envMapIntensity:.33}),
     mica:own(S.glass,{opacity:.06,color:'#916542',envMapIntensity:.28}),
     grip:S.enamel_black,slate:own(S.pavement,{color:'#625952'}),brick:own(S.clay,{color:'#88533a'}),
     opal:new THREE.MeshStandardMaterial({color:'#fcf3dc',emissive:'#ffdc9c',roughness:.48}),
-    coal:own(S.cast_iron,{color:'#38251f',emissive:'#e14915'}),
+    coal:own(S.cast_iron,{color:'#2f2925',metalness:.06,roughness:.86,emissive:'#9d2612'}), ash:own(S.clay,{color:'#988277'}), ember:own(S.clay,{color:'#8b3823',emissive:'#ff5614'}),
     paper:S.paper,book:own(S.cotton,{color:'#304b41'})
   };
   const K=thing('sentry box',{MESH,parent,scale,mats,state:{light,embers},
@@ -61,13 +61,13 @@ export async function build(ctx,{parent=null,scale=1,light=1,embers=.55}={}) {
        outline:[[.60,1.055,.2665],[.60,1.055,-.1665],[.60,1.635,-.1665],[.60,1.635,.2665]],
        eye:[1.52,1.57,.18],inside:room},
       {name:'firebox door',key:'stove',kind:'hinge',deg:85,axis:[0,-1,0],motion:'swing the glazed iron leaf towards the room',
-       outline:front(.206,.374,.1855,.3345,-.142),eye:[.322,.31,.165],inside:['firebrick','grate','baffle','ash bed','stove back','stove side','sentry box coal']}
+       outline:front(.206,.374,.1855,.3345,-.142),eye:[.322,.31,.165],inside:['firebrick','grate','baffle','ash bed','stove back','stove side','charcoal','cinders']}
     ],
     after(st) {
-      fixture.intensity=.87*st.light;
-      glow.intensity=.055*st.embers;
+      fixture.intensity=2.85*st.light;
+      glow.intensity=.116*st.embers;
       mats.opal.emissiveIntensity=1.55*st.light;
-      mats.coal.emissiveIntensity=1.3*st.embers;
+      mats.coal.emissiveIntensity=.13*st.embers; mats.ember.emissiveIntensity=1.75*st.embers;
     },
     sections:[{name:'guard room',box:[[-.524,.065,-.524],[.524,1.838,.524]],eye:[.015,1.26,.131],parts:room}],
     anchors:{step:[0,.072,.57],seat:[-.362,.52,.02],shelf:[-.205,1.059,-.418],hearth:[.29,.09,-.24]},
@@ -99,8 +99,9 @@ export async function demo(ctx) {
   const closed={door:0,latch:0,sash:0,stove:0};
   return stage(ctx,K,{kind:'yard',sun:[.54,.68,.69],views:[
     {pos:[2.58,1.65,4.53],look:[0,1.19,0],fov:39,set:closed},
-    {pos:[.58,1.47,3.98],look:[0,1.03,.12],fov:45,set:{...closed,latch:1,door:1,sash:.68}},
-    {pos:[.13,1.38,.473],look:[-.13,.95,-.33],fov:76,inside:true,set:{...closed,door:1}},
-    {pos:[.45,.47,.427],look:[.264,.274,-.184],fov:57,inside:true,set:{...closed,door:1,stove:1}}
+    {pos:[-.19,1.38,4.46],look:[0,1.11,.12],fov:44,set:{...closed,latch:1,door:1,sash:.68}},
+    {pos:[.188,1.35,.81],look:[-.13,.99,-.24],fov:73,inside:true,set:{...closed,door:1}},
+    {pos:[.45,.47,.427],look:[.264,.274,-.184],fov:64,inside:true,set:{...closed,door:1,stove:1}},
+    {pos:[-.16,1.31,-.38],look:[.13,1.37,.4],fov:82,inside:true,set:{...closed,sash:1}}
   ]});
 }

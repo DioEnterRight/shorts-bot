@@ -3,66 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-26T19:03:11+00:00",
-      "video_id": "f6U6yHApXf4",
-      "local_id": "20261126-224737-en-the-town-that-taxed-its-own",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-26T21:31:00+00:00",
-      "video_id": "Yz-C4_g_rtc",
-      "local_id": "20261127-014156-en-the-man-who-bought-london-br",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-26T22:33:14+00:00",
-      "video_id": "jlavjGsRAds",
-      "local_id": "20261127-023327-en-the-cake-mix-egg-legend",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "video_id": "hAVtgnkDmao",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "video_id": "thmlyaOTWVE",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "video_id": "97ogeZO-y5s",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "video_id": "lsqUgrBnTyM",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "video_id": "0bbtMzeKgkk",
-      "local_id": "20261127-094033-en-the-window-tax",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T06:35:39+00:00",
-      "video_id": "SpZrxDWlkso",
-      "local_id": "20261127-104819-en-the-bank-holiday-of-1933",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T09:11:49+00:00",
-      "video_id": "zJWSudQ_Jso",
-      "local_id": "20261127-125625-en-the-decoy-effect",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T21:00:47+00:00",
       "video_id": "8QLh_zhX_yY",
       "local_id": "20261128-003407-en-gold-plated-coin-scam",
@@ -1657,49 +1597,63 @@
       "video_id": "VCUDnqRoDXk",
       "local_id": "20261226-150317-en-where-returned-gifts-go",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T16:10:44+00:00",
+      "video_id": "aJxwmh_zZcY",
+      "local_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T18:32:27+00:00",
+      "video_id": "3uW-ck0Lvls",
+      "local_id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T20:57:41+00:00",
+      "video_id": "2lbyekWsTv8",
+      "local_id": "20261226-231852-en-singer-s-installment-plan",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "video_id": "2JEDBUgruGA",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "video_id": "TH0CALIv6lo",
+      "local_id": "20261227-030345-en-the-fresh-start-effect",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T04:19:24+00:00",
+      "video_id": "a82A87jIY_Y",
+      "local_id": "20261227-045727-en-the-bank-that-stopped-paying",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "video_id": "TUO6WU8O1bU",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T09:00:19+00:00",
+      "video_id": "Gx_5YhvDuP8",
+      "local_id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T11:22:20+00:00",
+      "video_id": "DL3w3pNNhmk",
+      "local_id": "20261227-123738-en-lizzie-magie-and-the-origin",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-26T19:03:11+00:00",
-      "local_id": "20261126-224737-en-the-town-that-taxed-its-own"
-    },
-    {
-      "ts": "2026-11-26T21:31:00+00:00",
-      "local_id": "20261127-014156-en-the-man-who-bought-london-br"
-    },
-    {
-      "ts": "2026-11-26T22:33:14+00:00",
-      "local_id": "20261127-023327-en-the-cake-mix-egg-legend"
-    },
-    {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975"
-    },
-    {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits"
-    },
-    {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "local_id": "20261127-094033-en-the-window-tax"
-    },
-    {
-      "ts": "2026-11-27T06:35:39+00:00",
-      "local_id": "20261127-104819-en-the-bank-holiday-of-1933"
-    },
-    {
-      "ts": "2026-11-27T09:11:49+00:00",
-      "local_id": "20261127-125625-en-the-decoy-effect"
-    },
     {
       "ts": "2026-11-27T21:00:47+00:00",
       "local_id": "20261128-003407-en-gold-plated-coin-scam"
@@ -2763,59 +2717,45 @@
     {
       "ts": "2026-12-26T13:48:59+00:00",
       "local_id": "20261226-150317-en-where-returned-gifts-go"
+    },
+    {
+      "ts": "2026-12-26T16:10:44+00:00",
+      "local_id": "20261226-174856-en-why-the-uk-tax-year-starts-o"
+    },
+    {
+      "ts": "2026-12-26T18:32:27+00:00",
+      "local_id": "20261226-202100-en-mary-anderson-and-the-windsh"
+    },
+    {
+      "ts": "2026-12-26T20:57:41+00:00",
+      "local_id": "20261226-231852-en-singer-s-installment-plan"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "local_id": "20261227-030345-en-the-fresh-start-effect"
+    },
+    {
+      "ts": "2026-12-27T04:19:24+00:00",
+      "local_id": "20261227-045727-en-the-bank-that-stopped-paying"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h"
+    },
+    {
+      "ts": "2026-12-27T09:00:19+00:00",
+      "local_id": "20261226-160930-hi-selling-wedding-mandap-petal"
+    },
+    {
+      "ts": "2026-12-27T11:22:20+00:00",
+      "local_id": "20261227-123738-en-lizzie-magie-and-the-origin"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-26T19:03:11+00:00",
-      "local_id": "20261126-224737-en-the-town-that-taxed-its-own",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-26T21:31:00+00:00",
-      "local_id": "20261127-014156-en-the-man-who-bought-london-br",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-26T22:33:14+00:00",
-      "local_id": "20261127-023327-en-the-cake-mix-egg-legend",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-26T23:32:45+00:00",
-      "local_id": "20261127-033132-en-the-pet-rock-craze-of-1975",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T01:59:53+00:00",
-      "local_id": "20261127-053207-en-the-goldsmith-who-lent-other",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T03:00:37+00:00",
-      "local_id": "20261127-065623-en-kodak-buried-the-digital-cam",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T04:08:02+00:00",
-      "local_id": "20261127-083245-hi-why-atm-pins-have-4-digits",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T05:18:36+00:00",
-      "local_id": "20261127-094033-en-the-window-tax",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T06:35:39+00:00",
-      "local_id": "20261127-104819-en-the-bank-holiday-of-1933",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T09:11:49+00:00",
-      "local_id": "20261127-125625-en-the-decoy-effect",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T21:00:47+00:00",
       "local_id": "20261128-003407-en-gold-plated-coin-scam",
@@ -4145,58 +4085,54 @@
       "ts": "2026-12-26T13:48:59+00:00",
       "local_id": "20261226-150317-en-where-returned-gifts-go",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T16:10:44+00:00",
+      "local_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T18:32:27+00:00",
+      "local_id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T20:57:41+00:00",
+      "local_id": "20261226-231852-en-singer-s-installment-plan",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-26T23:31:29+00:00",
+      "local_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T01:44:21+00:00",
+      "local_id": "20261227-030345-en-the-fresh-start-effect",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T04:19:24+00:00",
+      "local_id": "20261227-045727-en-the-bank-that-stopped-paying",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T06:32:58+00:00",
+      "local_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T09:00:19+00:00",
+      "local_id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T11:22:20+00:00",
+      "local_id": "20261227-123738-en-lizzie-magie-and-the-origin",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-26T14:55:02+00:00",
-      "local_id": "20261126-173933-en-yap-rai-stones-and-money-as",
-      "reasons": [
-        "channel cap: 11 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-26T16:45:54+00:00",
-      "local_id": "20261126-204012-en-han-van-meegeren-the-forger",
-      "reasons": [
-        "channel cap: 11 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-26T17:59:14+00:00",
-      "local_id": "20261126-214248-en-the-cash-register-was-built",
-      "reasons": [
-        "channel cap: 11 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-26T20:11:07+00:00",
-      "local_id": "20261127-003518-en-the-ikea-effect",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T10:36:05+00:00",
-      "local_id": "20261127-144522-en-cyber-monday",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T11:32:20+00:00",
-      "local_id": "20261127-163036-en-roman-salary-myth",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T12:37:49+00:00",
-      "local_id": "20261127-173321-en-why-casinos-use-chips",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-27T15:01:44+00:00",
       "local_id": "20261127-185254-en-the-reciprocity-trap",
@@ -4439,5 +4375,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-26T13:48:59+00:00"
+  "last_reconcile": "2026-12-27T13:45:06+00:00"
 }
