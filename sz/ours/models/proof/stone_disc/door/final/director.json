@@ -1,0 +1,88 @@
+{
+ "id": "stone_disc",
+ "stage": "final",
+ "module_sha": "50720b0d0e0559b0",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "50720b0d0e0559b0+5363e5cede8af401+final",
+  "sight": "1351",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no hinged door. The one moving part is the carrying pole. At 0-2 s it sits in the bore, sticking out toward camera. It swings in the bore at 2.5-3.8 s (t03.21 and t03.79 show it angled in the hole, with the near end then the far end toward the lens). At 4.0-4.4 s it points right and is still in the hole. By 5.0 s it is on the ground, and it lies there for the rest of the strip. Only about one cell shows the withdrawal mid-way (strip cell 5.00 and t04.96), so the draw-out itself is thinly sampled. It does not shrink, vanish or cut through the stone face or lip in any frame. A pole drawn out of a hole is the correct motion for this part.",
+   "2": "The inside is the bore, and it is real. It is a tunnel wall about 20 cm deep with a raised lip around the mouth on both faces. Grass is visible through it (t00.88, t10.21). The lit cream wall is clear at t09.62-t10.79. At t13.71 the bore is dark only because it is seen obliquely in shade. It is not a flat picture or a black hole.",
+   "3": "No hole, tear or missing face on the disc apart from the intended bore. The grass seen through the bore is a real open part of the design, with clean rounded edges. The pole passes through the bore without clipping the lip. Chock stones touch the disc rim at t00.29-t03.21 and t07.88, where the left pile bears against the edge. At t11.38-t12.54 and t13.71 two chocks look separated from the disc on screen. The camera angle makes depth ambiguous, so I cannot call it a gap.",
+   "4": "Yes for the opening and the inside. The bore is in focus, lit and unobstructed at 0.3-6 s on the front face. The back face at 8.5-12.5 s is deeply shaded, but the bore wall is still lit and readable at t09.62-t10.79. The pole reads near-black at 0.3-2.0 s, shaded but with its bamboo nodes still visible. It turns golden from 2.5 s.",
+   "5": "The motion pair is correct. The pole is at rest in the bore (left) and lying on the ground (right). That is how a carrying pole works: it is inserted through the hole and withdrawn along its axis. Nothing slides, shrinks or hangs that should not. The pole is marked [A] in the packet.",
+   "6": "No hole, see-through wall, flat stand-in or part passing through another. The only see-through gap is the bore, which is a real part of a rai stone. The disc edge-on at t07.50-t08.00 is thick and lumpy with a clean silhouette. The rim is uneven. Chocks and the disc meet at the ground. No part floats in the frames I can read.",
+   "7": "Ours looks well made overall. The stone has a raised lip, an uneven rim, cracks, mineral specks, moss patches and wedge chocks. Clearly weaker than the PACK models: the surface reads soft and doughy, and the extreme close-up (side_by_side panel 4) is blurry. The pack's bevels and hand-painted edges are crisper. This is polish, not a fault.",
+   "8": "The maker's word explains the stone: a taller-than-a-man disc (1.8 m) with a bore for the pole and a broken, uneven rim, all visible at t07.50 and in side_by_side panel 3. It does not explain two lighting issues. First, the back face reads saturated navy at 8.5-12.5 s, with a very blue shade next to the warm front face and a half-lit chock at t10.21. Second, the pole reads near-black at 0.3-2.0 s. The cracks and specks still read in both, so I take them as shade in the demo rig, not a missing face. They are noted, not blocking."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.5-12.5 s",
+    "what": "The disc's back face and chocks are rendered saturated navy in shade. A phone viewer may read this as blue stone. Cracks and the lit bore wall are still readable.",
+    "fix": "If it shows in the film, add a neutral fill on the shade side. The stage rig is demo-only."
+   },
+   {
+    "severity": "note",
+    "time": "0.3-2.0 s",
+    "what": "The pole reads near-black in shade, then golden from 2.5 s. The bamboo nodes are visible, so it is shade, not a material fault.",
+    "fix": "Optional: lift the pole's shade so the colour holds."
+   },
+   {
+    "severity": "note",
+    "time": "2.5-4.4 s",
+    "what": "The pole swings in the bore, then is drawn out. It reads as a wobble more than a clean axial pull, and only one cell shows the withdrawal. The pole is marked [A].",
+    "fix": "Optional: a straighter draw along the bore axis, sampled across more frames."
+   },
+   {
+    "severity": "note",
+    "time": "11.38-13.71 s",
+    "what": "Two chock stones look separated from the disc on screen from the back angle. Depth is ambiguous, so I cannot confirm a gap.",
+    "fix": "Optional: check from a side view that the chocks bear on the rim."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "The surface is soft and the close-up is blurry compared with the pack's crisp bevels. The sources mention a cross-hatched white-stone pattern, which is not visible.",
+    "fix": "Optional polish: sharper close-up texture and cross-hatch veining."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.29.jpg",
+  "t00.88.jpg",
+  "t01.46.jpg",
+  "t02.04.jpg",
+  "t02.62.jpg",
+  "t03.21.jpg",
+  "t03.79.jpg",
+  "t04.38.jpg",
+  "t04.96.jpg",
+  "t05.54.jpg",
+  "t06.12.jpg",
+  "t06.71.jpg",
+  "t07.29.jpg",
+  "t07.88.jpg",
+  "t08.46.jpg",
+  "t09.04.jpg",
+  "t09.62.jpg",
+  "t10.21.jpg",
+  "t10.79.jpg",
+  "t11.38.jpg",
+  "t11.96.jpg",
+  "t12.54.jpg",
+  "t13.12.jpg",
+  "t13.71.jpg",
+  "side_by_side.jpg"
+ ]
+}

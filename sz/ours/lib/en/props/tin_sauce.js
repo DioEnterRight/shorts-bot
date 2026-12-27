@@ -40,7 +40,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.24, .17, .32, .036, 32), key(2.5, 0, .13, .38, .038, 30), key(5, .26, .18, .28, .038, 32), key(7, .10, .36, .20, .045, 34)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'one sealed tin: nothing on it opens', fixed: {}, drawn: { label: 'a printed paper label glued round the tin' }, walk,
-    grips: [{ name: 'tin', part: 'sauce tin', kind: 'bar', at: V(k(DIM.R), k(DIM.H * .55), 0), along: [0, 1, 0], palm: [-1, 0, 0], from: [1, 0, 0] }],
+    grips: [{ name: 'tin', part: 'sauce tin', kind: 'bar', at: V(k(DIM.R + .012), k(DIM.H * .55), 0), along: [0, 1, 0], palm: [-1, 0, 0], from: [0, 1, .35] }],
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(DIM.H / 2), 0), top: V(0, k(DIM.H), 0) }, set: () => api, tick: () => api };
   return api;
 }
