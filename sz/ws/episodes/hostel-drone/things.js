@@ -211,7 +211,7 @@ function costume(style, col, two) {
 }
 const HAIR = [['#1d181c', '#584c55'], ['#2a1a14', '#6a4a3a'], ['#151320', '#4a4660']];
 export function defOf(girl, n, seed) {
-  const L = girl ? GIRLS : BOYS, [style, col, two, hair, skin] = L[n % L.length], [h, hl] = HAIR[seed % 3], tone = TONE[skin];
+  const L = girl ? GIRLS : BOYS, [style, col, two, hair, skin] = Array.isArray(n) ? n : L[n % L.length], [h, hl] = HAIR[seed % 3], tone = TONE[skin];
   const tie = two, extra = girl && hair === 'longhair' ? braid(h, hl, tie) : null;
   const H = hairDo(hair, h, hl, extra ? { extra } : {}), back = Hd => { if (Hd.back > .5) Hd.frame(c => { c.beginPath(); c.arc(0, 0, .96, 0, TAU); c.fillStyle = h; c.fill(); }); };
   const def = { name: (girl ? 'hostel_girl_' : 'hostel_boy_') + seed, from: 'kid', casual: 1, base: col, brow: h, browMin: 1, legCol: girl ? '#2e2a48' : '#26406c', hairCol: h,

@@ -32,11 +32,13 @@ export function flight(K, L, W, H) {                                            
     { t0: TL_(15) + .15, t1: TLE(15) + .02, on: between(H.pandey, d, .16), side: [22, 14], d: [1.72, 1.42], h: [.10, .04], up: -.02, fov: 48, in: .72 },    // Pandey talks to the drone
     { t0: TL_(16) + .50, t1: K.up + .15, on: t => { const p = d(t); return [p[0] + .9, p[1] - .5, 0]; }, side: [348, 340], d: [7.4, 8.6], h: [-.6, -.2], fov: 62, in: .62 },      // all floors
     { t0: K.up + .75, t1: TL_(17) + .1, on: dUp(-.1, 0), side: [18, 30], d: [3.4, 2.6], h: [-.3, .2], fov: 60, in: .55 },                                    // up with it
-    { t0: K.bell - .35, t1: K.run + .15, on: [-7.52, 11.0, -.3], side: [17, 11], d: [3.7, 3.2], h: [.10, .0], fov: 48, in: .65 },                   // over its back into the room
+    { t0: K.look - .25, t1: K.at + .15, on: [-7.52, 11.0, -.3], side: [17, 11], d: [3.7, 3.2], h: [.10, .0], fov: 48, in: .65 },                   // over its back into the room
     { t0: K.tag + .25, t1: K.yes - .15, on: [TAG[0] - .05, TAG[1] - .04, TAG[2]], side: [14, 9], d: [.95, .80], h: [.06, .03], fov: 46, in: .62 },                                       // the tag
-    { t0: K.yes + .40, t1: K.down - .25, on: H.bit2, side: [8, 14], d: [1.30, 1.15], h: [.06, .04], up: -.02, fov: 44, in: .55 },                            // his smile
-    { t0: K.down + .42, t1: TLE(20) - .55, on: [-5.35, .9, 7.25], side: [212, 206], d: [4.2, 4.6], h: [10.6, 10.2], fov: [40, 34], in: .72 },              // down to the three, then didi with her pot
-    { t0: TLE(20) + .75, t1: DUR, on: H.end, side: [-26, -40], d: [2.1, 2.9], h: [.16, .34], up: [.0, .04], fov: [52, 58], in: 1.05 },                    // back up past all floors to his laugh; it rests there
+    { t0: K.yes + .40, t1: K.down + .30, on: H.bit2, side: [8, 14], d: [1.62, 1.38], h: [.14, .10], up: .0, fov: 44, in: .55 },                            // his smile
+    { t0: K.down + .95, t1: TL_(20) - .15, on: [-5.35, .9, 7.25], side: [212, 208], d: [4.2, 4.4], h: [10.6, 10.4], fov: [40, 36], in: .60 },             // down to the three
+    { t0: TL_(20) + .30, t1: TLE(20) - .20, on: [-5.75, .9, 8.15], side: [208, 205], d: [4.9, 5.2], h: [10.0, 9.4], fov: [30, 27], in: .55 },              // the didi with her pot
+    { t0: TLE(20) + .45, t1: TLE(20) + .85, on: H.wide, side: [6, 10], d: [13.6, 13.0], h: [.3, .4], fov: 62, in: .72 },                                    // the whole hostel cheers, he and the drone among them
+    { t0: TLE(20) + 1.60, t1: DUR, on: H.end, side: [24, 17], d: [3.05, 2.75], h: [.04, .08], up: [.17, .18], fov: [54, 53], in: .72 },                       // and in to his laugh; it rests there
   ];
   const a = ride(fixed(A[0]), A), b = ride(fixed(B[0]), B), n = ride(fixed(N[0]), N), c = ride(fixed(C[0]), C); return t => t < K.c1 ? a(t) : t < K.cn ? b(Math.max(t, K.c1)) : t < K.c2 ? n(Math.max(t, K.cn)) : c(Math.max(t, K.c2));
 }

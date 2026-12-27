@@ -194,7 +194,7 @@ function room(z, I, R, U, pools, T) { const { x0, x1, z0, z1, y } = ROOM, w = x1
 }
 // the window itself: green frame, chest-high closed grill, two glazed wings folded back to the wall
 function heroWindow(z) { const { x, w, y, h } = WIN; for (const s of [-1, 1]) z.box('wood', x + s * (w / 2 - .035), y + h / 2, -.12, .07, h, .2, PAL.frame, .008); z.box('wood', x, y + h - .035, -.12, w - .14, .07, .2, PAL.frame, .008); z.box('conc', x, y - .045, .05, w + .30, .09, .42, PAL.conc, .014); z.box('conc', x, y + h + .10, .006, w + .5, .18, .04, PAL.conc2); z.box('conc', x, y + h + .24, .30, w + .7, .08, .66, PAL.conc, .012); for (const s of [-1, 1]) RUN.add(x + s * .75, y - .09, .006, .4, .8);
-  const top = .53; for (let i = 0; i <= 10; i++) z.box('plain', x + (i / 10 - .5) * (w - .16), y + top / 2, -.03, .02, top, .02, PAL.iron); for (const q of [.05, top]) z.box('plain', x, y + q, -.03, w - .12, .032, .032, PAL.iron, .006); for (let i = 0; i < 5; i++) z.add('plain', new THREE.TorusGeometry(.105, .009, 8, 28), M(x + (i / 5 - .4) * (w - .16), y + top * .53, -.025), '#c9a24a');
+  const top = .34; for (let i = 0; i <= 10; i++) z.box('plain', x + (i / 10 - .5) * (w - .16), y + top / 2, -.03, .02, top, .02, PAL.iron); for (const q of [.05, top]) z.box('plain', x, y + q, -.03, w - .12, .032, .032, PAL.iron, .006); for (let i = 0; i < 5; i++) z.add('plain', new THREE.TorusGeometry(.105, .009, 8, 28), M(x + (i / 5 - .4) * (w - .16), y + top * .53, -.025), '#c9a24a');
   for (const s of [-1, 1]) z.in(M(x + s * w / 2, y + .02, .05, 0, s > 0 ? -.14 : PI + .14, 0), () => glazed(z, w / 2 - .03, h - .04)); }
 
 export async function build(ctx) {
