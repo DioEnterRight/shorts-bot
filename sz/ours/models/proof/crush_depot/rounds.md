@@ -58,3 +58,8 @@ through the office ceiling, the door turned through its jamb, the chair rail ran
   bracket ends in the ledge's front board.
 - through place() from the film's first camera (sheet `depot_place`): sign, grille, boards, window, ticket case and light as in the film's picture; the platform now has its own planks with butt joints.
 - measured: size 11.08 x 6.69 x 14.24 m, 90,490 triangles, all spec rows ok (`r3/spec.json`).
+
+First rough film (module cad603afce1e1a83; opencheck, walkcheck and stagecheck pass), seen close: three things the round's sheets were too far off to show. So round 3 is not the last one:
+- defects: every upward face of the stove shines royal blue (the open sky mirrored in a metal that stands under a ceiling). The boards of the freight door look like a curtain (relief of the grain too deep). The pack's trim has round dark
+  knots that read as holes in the panelled office door, and black lines across the casings.
+- changed: stove, pipe and door in dull iron that mirrors almost nothing; flatter grain on the board doors; own dark brown trim without knots and lines.
