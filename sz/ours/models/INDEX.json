@@ -10955,7 +10955,7 @@
    "glb": null,
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
-   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] handset length, dial size, the works.",
+   "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works.",
    "poly": 40150,
    "grips": [],
    "film": {
@@ -11515,7 +11515,7 @@
      0,
      0
     ],
-    "yaw": 0,
+    "yaw": 180,
     "beside": {
      "pack": [
       [
@@ -11595,12 +11595,33 @@
    "source": "built by sz/ours/blender/ship_cannon.py for Cons & Coins, 2026-12-26; gun: McBride, IJNA 5.3 (1976); carriage parts: Falconer's marine dictionary",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ship_cannon/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ship_cannon.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "One gun of a pair (McBride: the two 6-pounders, nos 18 and 19, are the bow-chase guns). McBride 1976: 6-pounder, bore 3.6 in, 84 in long, metal in calibres, trunnions at 3/7 under the bore, broad arrow. Falconer: carriage parts. [A] all carriage sizes, quoin run, 5 degrees, rope, smoke.",
-   "poly": null,
-   "grips": [],
+   "poly": 96444,
+   "grips": [
+    {
+     "name": "quoin handle",
+     "part": "quoin",
+     "kind": "pull",
+     "at": {
+      "x": 0,
+      "y": 0.395,
+      "z": -1.06
+     }
+    },
+    {
+     "name": "breeching",
+     "part": "breeching rope",
+     "kind": "bar",
+     "at": {
+      "x": 0.2,
+      "y": 0.56,
+      "z": -0.9
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -11633,7 +11654,80 @@
     "works": [
      "vent"
     ]
-   }
+   },
+   "size_m": [
+    0.733,
+    0.7765,
+    2.29
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "gun",
+     "part": "gun",
+     "kind": "turn",
+     "motion": "turns on its trunnions as the quoin is drawn back",
+     "limits": {
+      "deg": [
+       0,
+       5
+      ]
+     },
+     "source": "McBride 1976 the trunnions; Falconer the bed; the angle A"
+    },
+    {
+     "name": "fore truck L",
+     "part": "fore truck L",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "fore truck R",
+     "part": "fore truck R",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "hind truck L",
+     "part": "hind truck L",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    },
+    {
+     "name": "hind truck R",
+     "part": "hind truck R",
+     "kind": "turn",
+     "motion": "rolls on its axletree arm",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "Falconer"
+    }
+   ]
   },
   {
    "id": "log_raft",
