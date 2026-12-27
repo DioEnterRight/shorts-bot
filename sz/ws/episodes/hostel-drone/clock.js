@@ -1,7 +1,7 @@
 // clock.js (hostel-drone): every moment of the film from the word times, the places and the way of the drone. Pure numbers, no engine: picture, camera and sound cues read the same ones.
 // Metres of sets/hostel.js: front at z = 0 along x, yard z 0 … 16, floors every 3.1 m, his window on the top floor at x = -7.8.
 export const F = [0, 3.1, 6.2, 9.3], RING = [6.35, 1.52, 7.92], PAN = [6.35, .80, 7.92], KAB = [6.92, 0, 8.32], BIT = [5.74, 0, 7.30], CART = [8.7, 0, 9.5];
-export const DIDI = [-9.05, 0, .72], WARD = [-5.7, 0, 1.75], SONU = [-2.35, 0, 3.4], NOOK = [1.05, 0, .82], START = [.6, .03, 5.6], HOV = [-7.40, 11.22, 1.02], WINB = [-7.86, 9.3, -.46], TAG = [-7.50, 11.02, .20];
+export const DIDI = [-9.05, 0, .72], WARD = [-5.7, 0, 1.75], SONU = [-2.35, 0, 3.4], NOOK = [1.05, 0, .82], START = [.6, .03, 5.6], HOV = [-7.40, 11.22, 1.02], WINB = [-7.86, 9.3, -.46], TAG = [-7.40, 10.99, 1.20];
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u, sm = u => { u = cl(u); return u * u * (3 - 2 * u); }, seg = (t, a, b) => cl((t - a) / (b - a));
 export function clock(L) {
   const { TL_, TLE, LINE, T, T1, DUR } = L, K = { DUR }, w = (n, i) => T(LINE(n) + i), last = n => (n < 20 ? LINE(n + 1) : L.WORDS.length) - 1;

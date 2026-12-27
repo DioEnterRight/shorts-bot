@@ -1,5 +1,5 @@
 // writes MAKER_NOTES.md for the judge from the film's own clock and the drone's own way: node notes.mjs (again after every change of the voice times). The numbers are read, never typed in.
-import fs from 'node:fs'; import { clock, way, HOV, F, TAG, WINB } from './clock.js';
+import fs from 'node:fs'; import { clock, way, F, TAG } from './clock.js';
 const J = JSON.parse(fs.readFileSync('timeline.json', 'utf8')), W = J.words, LINE = n => W.findIndex(w => w.line === 'l' + n), at = i => W[Math.max(0, Math.min(W.length - 1, i))], T = i => at(i).t0, T1 = i => at(i).t1, N = J.lines.length;
 const L = { WORDS: W, LINE, T, T1, TL_: n => T(LINE(n)), TLE: n => T1(n < N ? LINE(n + 1) - 1 : W.length - 1), DUR: J.film_dur }, K = clock(L), D = way(K, L), f = x => x.toFixed(2), y = t => f(D.pos(t)[1]), { TL_, TLE } = L;
 const R = [
@@ -14,7 +14,7 @@ const R = [
   ['l11-l20', K.go, L.DUR, 'One arm is a kitchen ladle, one foot umbrella cloth, a bicycle bell on top', 'The stolen things are its new parts (line l12 says it)', 'film.js scene 2: drone.mended(1)'],
   ['l14-l15', K.fall, K.up, 'It tips, shakes and sinks; the picture nearly stands still', 'The stumble; the one rest of the camera', `height ${y(K.fall)} at ${f(K.fall)} s, ${y(K.low)} at ${f(K.low)} s, back at ${f(K.up)} s; way.bad() = ${f(D.bad(K.low))}`],
   ['l11-l16', K.go, K.up + .4, 'Lights of a floor go on by themselves', 'Each floor wakes up when the drone passes', `clock.js K.floor ${K.floor.map(f).join(', ')}`],
-  ['l17-l18', K.tag, K.down, 'The tag does not hang straight down, its thread is slanted', 'He draws it to the grill with two fingers', `TAG ${TAG.join(', ')}; drone ${HOV.join(', ')}; he stands at ${WINB.join(', ')}`],
+  ['l17-l18', K.tag - .35, K.down, 'The paper tag appears under the drone only at the window', 'It was tucked under the belly; it drops out when the drone nods', `clock.js K.tag ${f(K.tag)}: drops in .4 s; TAG ${TAG.join(', ')}`],
   ['l18', K.tag, K.down, 'The first word of the tag has a thick red line through it', 'The point of the film: "नहीं" is struck out, "उड़ेगा" is left', 'things.js tag set({ struck: 1 })'],
   ['l19-l20', K.down, TLE(20) + .5, 'People very small, seen steeply from above', `His view from the top floor`, `floor height F[3] = ${F[3]}; camera.js beat at ${f(K.down + .42)} s`]];
 fs.writeFileSync('MAKER_NOTES.md', '# Maker notes for the judge: hostel-drone\n\nWhat looks strange but is meant. An entry explains only its own thing in its own seconds; hands, sound and captions are never excused, and a fault inside these seconds is still a fault.\nThe numbers are plans in the scene data, not proof that the picture shows them: please look.\n\n| shot | from | to | looks strange | why it is meant | number in the scene data |\n|---|---|---|---|---|---|\n' + R.map(r => `| ${r[0]} | ${f(r[1])} | ${f(r[2])} | ${r.slice(3).join(' | ')} |`).join('\n') + '\n');

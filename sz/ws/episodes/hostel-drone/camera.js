@@ -7,16 +7,16 @@ export function flight(K, L, W, H) {                                            
   const { TL_, TLE, DUR } = L, d = t => W.pos(t), dUp = (a, b) => t => { const p = d(t); return [p[0] + a, p[1] + .12, p[2] + b]; }, between = (f, g, k) => t => { const a = f(t), b = g(t); return a.map((v, i) => v + (b[i] - v) * k); };
   const A = [
     { t0: 0, t1: K.let, on: [PAN[0], PAN[1] + .10, PAN[2]], side: [318, 300], d: [1.10, 1.45], h: [.62, .42], up: [.02, .16], fov: 48 },                 // the drone on the pan, his fingers let go
-    { t0: K.let + .55, t1: K.write - .1, on: H.bit, side: [38, 30], d: [1.75, 1.55], h: .05, up: -.16, fov: 50, in: .6 },                                 // his face over it
-    { t0: K.write + .35, t1: K.leave, on: H.tag0, side: [350, 336], d: [.66, .56], h: [.42, .36], fov: 44, in: .55 },                                     // pen and tag
-    { t0: K.leave + .55, t1: K.c1, on: [6.12, 1.12, 8.25], side: [258, 268], d: [3.45, 3.15], h: [.45, .34], up: .06, fov: 60, in: .65 },                 // three heads from behind the cart: note, drone
+    { t0: K.let + .55, t1: K.write - .1, on: H.bit, side: [-14, -24], d: [1.70, 1.50], h: .05, up: -.16, fov: 50, in: .6 },                                 // his face over it
+    { t0: K.write + .35, t1: K.leave, on: H.tag0, side: [-24, -14], d: [.80, .66], h: [.10, .06], fov: 46, in: .45 },                                     // pen and tag
+    { t0: K.leave + .55, t1: K.c1, on: [6.12, 1.12, 8.25], side: [258, 268], d: [3.95, 3.6], h: [.45, .34], up: .06, fov: 60, in: .65 },                 // three heads from behind the cart: note, drone
   ], B = [
     { t0: K.c1, t1: TLE(4) - .25, on: H.trio, side: [38, 24], d: [8.6, 6.2], h: [4.6, 2.3], up: [.6, .8], fov: 56, in: .1 },                             // three shadows along the wall
-    { t0: TL_(5) + .12, t1: TLE(5) - .1, on: H.didi, side: [18, 6], d: [2.5, 2.15], h: [.12, .02], up: -.22, fov: 54, in: .55 },
+    { t0: TL_(5) + .36, t1: TLE(5) - .1, on: H.didi, side: [18, 6], d: [2.5, 2.15], h: [.12, .02], up: -.22, fov: 54, in: .62 },
     { t0: TL_(6) + .18, t1: TLE(6), on: H.ward, side: [22, 14], d: [2.3, 2.15], h: .06, up: -.06, fov: 56, in: .45 },
     { t0: TL_(7) + .32, t1: TLE(7) - .12, on: [SONU[0] + .12, 1.10, SONU[2]], side: [40, 26], d: [2.25, 1.75], h: [.36, .22], up: .06, fov: 56, in: .55 },
     { t0: TL_(8) + .78, t1: TL_(8) + 1.15, on: [-7.85, 10.92, -1.2], side: [2, 0], d: [3.1, 2.6], h: [.42, .36], fov: 56, in: .95 },                       // up the front to his bright window
-    { t0: TL_(8) + 1.65, t1: K.cn, on: H.table, side: [356, 348], d: [1.80, 1.45], h: [.64, .42], up: .02, fov: 58, in: .55 },                    // in over the grill: glasses, stools, his grin
+    { t0: TL_(8) + 1.65, t1: K.cn, on: H.table, side: [356, 348], d: [1.95, 1.55], h: [.62, .42], up: .0, fov: 63, in: .55 },                    // in over the grill: glasses, stools, his grin
   ], N = [
     { t0: K.cn, t1: K.c2, on: [NOOK[0], .98, NOOK[2] - .1], side: [20, -6], d: [2.95, 2.10], h: [.34, .10], up: .06, fov: 56, in: .1 },          // under the stair
   ], C = [
@@ -24,17 +24,19 @@ export function flight(K, L, W, H) {                                            
     { t0: K.go + .42, t1: K.f1 + .05, on: dUp(.05, 0), side: [34, 24], d: [1.75, 2.2], h: [-.45, -.75], up: .06, fov: 62, in: .5 },                        // it lifts past Jaggi's face
     { t0: K.f1 + .35, t1: TL_(12) - .15, on: dUp(.10, -.35), side: [312, 326], d: [2.5, 2.3], h: [-.55, -.25], up: .10, fov: 64, in: .6 },                // beside it, the galleries open behind
     { t0: TL_(12) + .22, t1: TLE(12) - .55, on: dUp(0, 0), side: [-30, 22], d: [1.10, 1.02], h: [.02, .26], fov: 52, in: .5 },                             // round it: ladle, umbrella, bell
-    { t0: TL_(13) + .22, t1: TLE(13) - .30, on: H.desk, side: [8, -3], d: [3.45, 3.0], h: [.62, .50], up: .02, fov: 44, in: .72 },                        // ahead of it to his window
-    { t0: TL_(14) + .30, t1: K.fall + .1, on: dUp(0, -.3), side: [342, 348], d: [2.3, 2.4], h: [.25, .35], fov: 58, in: .75 },
+    { t0: TL_(13) - .02, t1: TL_(13) + .12, on: H.desk, side: 3, d: 3.75, h: .50, up: -.04, fov: 50, in: .62 },                                          // ahead of it to his window
+    { t0: TL_(13) + .55, t1: TLE(13) - .60, on: H.desk, side: [3, -2], d: [2.30, 2.05], h: [.52, .42], up: -.04, fov: 54, in: .42 },                          // in over the grill
+    { t0: TLE(13) - .22, t1: TLE(13) - .14, on: H.desk, side: 0, d: 3.70, h: .50, up: -.04, fov: 52, in: .36 },                                              // and out the same way
+    { t0: TL_(14) + .30, t1: K.fall + .1, on: dUp(0, -.3), side: [342, 348], d: [2.3, 2.4], h: [.25, .35], fov: 58, in: .5 },
     { t0: K.low, t1: TL_(15) - .30, on: dUp(0, -.45), side: [350, 353], d: [2.55, 2.65], h: [.30, .30], fov: 58, in: .5 },                                  // it nearly stands: the breath of the whole hostel
     { t0: TL_(15) + .15, t1: TLE(15) + .02, on: between(H.pandey, d, .16), side: [22, 14], d: [1.72, 1.42], h: [.10, .04], up: -.02, fov: 48, in: .72 },    // Pandey talks to the drone
     { t0: TL_(16) + .50, t1: K.up + .15, on: t => { const p = d(t); return [p[0] + .9, p[1] - .5, 0]; }, side: [348, 340], d: [7.4, 8.6], h: [-.6, -.2], fov: 62, in: .62 },      // all floors
     { t0: K.up + .75, t1: TL_(17) + .1, on: dUp(-.1, 0), side: [18, 30], d: [3.4, 2.6], h: [-.3, .2], fov: 60, in: .55 },                                    // up with it
-    { t0: K.bell - .35, t1: K.run + .15, on: [-7.62, 11.0, -.3], side: [17, 11], d: [3.7, 3.2], h: [.10, .0], fov: 48, in: .65 },                   // over its back into the room
-    { t0: K.tag + .25, t1: K.yes - .15, on: [TAG[0] - .09, TAG[1] - .02, TAG[2] - .04], side: [20, 13], d: [.86, .74], h: [.06, .03], fov: 46, in: .62 },                                       // the tag
+    { t0: K.bell - .35, t1: K.run + .15, on: [-7.52, 11.0, -.3], side: [17, 11], d: [3.7, 3.2], h: [.10, .0], fov: 48, in: .65 },                   // over its back into the room
+    { t0: K.tag + .25, t1: K.yes - .15, on: [TAG[0] - .05, TAG[1] - .04, TAG[2]], side: [14, 9], d: [.95, .80], h: [.06, .03], fov: 46, in: .62 },                                       // the tag
     { t0: K.yes + .40, t1: K.down - .25, on: H.bit2, side: [8, 14], d: [1.30, 1.15], h: [.06, .04], up: -.02, fov: 44, in: .55 },                            // his smile
     { t0: K.down + .42, t1: TLE(20) - .55, on: [-5.35, .9, 7.25], side: [212, 206], d: [4.2, 4.6], h: [10.6, 10.2], fov: [40, 34], in: .72 },              // down to the three, then didi with her pot
-    { t0: TLE(20) + .75, t1: DUR, on: H.end, side: [30, 36], d: [2.15, 2.75], h: [.10, .22], up: [.0, .06], fov: [50, 54], in: 1.05 },                    // back up past all floors to his laugh; it rests there
+    { t0: TLE(20) + .75, t1: DUR, on: H.end, side: [-26, -40], d: [2.1, 2.9], h: [.16, .34], up: [.0, .04], fov: [52, 58], in: 1.05 },                    // back up past all floors to his laugh; it rests there
   ];
   const a = ride(fixed(A[0]), A), b = ride(fixed(B[0]), B), n = ride(fixed(N[0]), N), c = ride(fixed(C[0]), C); return t => t < K.c1 ? a(t) : t < K.cn ? b(Math.max(t, K.c1)) : t < K.c2 ? n(Math.max(t, K.cn)) : c(Math.max(t, K.c2));
 }

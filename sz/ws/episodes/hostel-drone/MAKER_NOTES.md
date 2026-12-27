@@ -16,6 +16,6 @@ The numbers are plans in the scene data, not proof that the picture shows them: 
 | l11-l20 | 17.95 | 44.85 | One arm is a kitchen ladle, one foot umbrella cloth, a bicycle bell on top | The stolen things are its new parts (line l12 says it) | film.js scene 2: drone.mended(1) |
 | l14-l15 | 25.59 | 30.62 | It tips, shakes and sinks; the picture nearly stands still | The stumble; the one rest of the camera | height 8.40 at 25.59 s, 7.10 at 26.21 s, back at 30.62 s; way.bad() = 1.00 |
 | l11-l16 | 17.95 | 31.02 | Lights of a floor go on by themselves | Each floor wakes up when the drone passes | clock.js K.floor 18.30, 18.80, 19.90, 24.69 |
-| l17-l18 | 33.82 | 37.73 | The tag does not hang straight down, its thread is slanted | He draws it to the grill with two fingers | TAG -7.5, 11.02, 0.2; drone -7.4, 11.22, 1.02; he stands at -7.86, 9.3, -0.46 |
+| l17-l18 | 33.47 | 37.73 | The paper tag appears under the drone only at the window | It was tucked under the belly; it drops out when the drone nods | clock.js K.tag 33.82: drops in .4 s; TAG -7.4, 10.99, 1.2 |
 | l18 | 33.82 | 37.73 | The first word of the tag has a thick red line through it | The point of the film: "नहीं" is struck out, "उड़ेगा" is left | things.js tag set({ struck: 1 }) |
 | l19-l20 | 37.73 | 41.85 | People very small, seen steeply from above | His view from the top floor | floor height F[3] = 9.3; camera.js beat at 38.15 s |
