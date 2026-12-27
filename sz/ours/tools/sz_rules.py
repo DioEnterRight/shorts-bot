@@ -554,7 +554,7 @@ def stage_animatic(ep: Path, R: Report):
     if ok and rc:
         (qc / "framecheck.log").write_text(out + f"\nFRAMECHECK: pass ({tip})\n", encoding="utf-8")
     R.add(S, "framecheck", ok, tip or "pass", f"qc/{slug}/framecheck.log")
-    rc, out = node(ep, "tools/render.mjs", page, "--q", "s=.5", "--camcheck", "--strict")
+    rc, out = node(ep, "tools/render.mjs", page, "--q", "s=.1", "--camcheck", "--strict")      # it reads the camera and the focus, never a pixel: the same report as at s=.5
     (qc / "camcheck.log").write_text(out, encoding="utf-8")
     ok, tip = camera_faults(out, rc)
     R.add(S, "camcheck", ok, tip or "pass", f"qc/{slug}/camcheck.log")

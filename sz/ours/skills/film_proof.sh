@@ -72,5 +72,6 @@ if (notes := Path("PROOF_NOTES.md")).exists():
     print("PROOF NOTES\n" + notes.read_text(encoding="utf-8")[:20000])
 print("OUTPUT", *(f"{f.relative_to('OUTPUT')} {f.stat().st_size}" for f in sorted(Path("OUTPUT").rglob("*")) if f.is_file()), sep="\n   ")
 PY
+[ $end = 0 ] || finished > /dev/null || true      # where it stands now
 [ $end = 0 ] || echo "PAUSED or not finished ($end): $(tail -1 "$OUT/next.txt" 2>/dev/null)"
 exit $end

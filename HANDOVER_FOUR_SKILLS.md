@@ -58,7 +58,7 @@ The craft text alone (without the three sketches) is not proven better for Claud
 1. **One whole small film from the package alone, start to end** (Claude English). Runs below.
 2. **Free models up to the look picture** (org-free-hindi, org-free-english). Four keys only; the day's Gemini quota comes back about 08:00 UTC, so a paused run goes on best after that. Seen in run 52138774032: gemma-4-31b (OpenRouter) rests about 2 minutes after a refusal, llama-3.3-70b (OVH) about 29 seconds; glm, deepseek, kimi, minimax and nemotron have no usable key.
 3. **Faults beside a wanted oddity: caught 8 of 8** (run 52163200233, before 2 of 7). The machine names all eight (`sunk`, `float`, `lean`, `sit-on-air` of `stagecheck.mjs`, now also at the look step: row "everybody stands on something" in `sz_rules.py`), the judge alone still 2 of 8. Without a line 8 of 8 are stopped. Wanted oddities pass 5 of 8; read why: one answer left out (the real studio asks again, the proof now does too), "the man in the kurta" wears no visible kurta (now "the customer"), a curtain rod read as a debug line.
-   - Next: `bash sz/ours/skills/proof.sh odd '["odd"]'` with the repaired proof, hope for 7 or 8 of 8.
+   - Second reading (run 52187846033): again 8, 8 and 5 of 8, with other misses. None of them refuses the oddity itself: a complaint about the seller's hand; "he" for a figure that reads as a small woman (the text now says "small as a doll"); the glass man, a real gap in the code: the judge answered "meant i1" and was heard as "not answered", because `magic` did not know see-through (`intended.py`, repaired, test there). One more reading is worth it, not more.
    - "No judge answered" in scene 7 was the proof's own mistake (a kind `hangs` that does not exist), not a limit.
    - The video judge's session changes `stagecheck.mjs`, `director.py`, `judge_rules.py`, `maker_talk.py` too (seen in `wip/full-test`: hanging THINGS are asked by name). People who hang, sink or lean are done here. At the next merge of the base keep both.
 4. **Before/after story test for free models:** `bash sz/ours/skills/proof.sh craft '["craft"]'`.
@@ -74,8 +74,8 @@ The checks of the last push are found by its commit: `gh api "repos/DioEnterRigh
 | Run | Branch | What | If it ends "PAUSED" |
 |---|---|---|---|
 | 52124562420 | wip/four-skills | whole small film, older package: ended PAUSED at the look (usage limit), replaced by the next one | do not resume |
-| 52152669554 | wip/four-skills-proof-film | whole small film, newest package, started 27 Dec 18:29 UTC | `bash sz/ours/skills/proof.sh film '["film"]' 52152669554` |
-| 52187846033 | wip/four-skills-proof-odd | impossible pictures with the repaired proof, started 27 Dec 23:25 UTC | start again |
+| 52152669554 | wip/four-skills-proof-film | whole small film: ended PAUSED 27 Dec 23:32 UTC at the rough (time, not the limit) after 5 hours; state kept | `bash sz/ours/skills/proof.sh film '["film"]' 52152669554` as soon as under 15 machines are busy |
+| 52187846033 | wip/four-skills-proof-odd | impossible pictures, second reading: done, see Open 3 | |
 | 52152305817 | wip/four-skills-proof-free | free models, both languages, started 27 Dec 18:26 UTC | `bash sz/ours/skills/proof.sh free '["free"]' 52152305817` |
 
 A paused run keeps its state as an artifact for some days (see `retention-days` in the workflow), so go on in time. Sign of life of a film: `gh api repos/DioEnterRight/shorts-bot/commits/<head sha>/statuses` ("film proof").
@@ -129,6 +129,7 @@ Everything else, repairs, proofs, packages, pull request, runs without the PC.
 
 ## Log
 
+- 27 Dec 2026, 23:45 UTC (cloud): on the processor one round of the rough's machine rules took 65 minutes; its camera check drew half-size pictures nobody looks at: now tiny ones, same report word for word, 56 to 23 seconds here. The film proof tells its notes, refusals and verdicts in the log.
 - 27 Dec 2026, 20:10 UTC (cloud): the machine names who sinks, hangs or leans at the look picture already; cards that a film moves after the draw are measured where the viewer sees them; stagecheck no longer dies when somebody comes back into a film; a newer skill's setup updates an existing studio and leaves the buyer's own changes (`.shipped.json`). Cloud can draw stills and run the staging fixtures itself.
 - 28 Dec 2026: impossible pictures: eight scenes drawn, looked at and read by the judge: wanted oddities are understood, a real fault beside them is named in 2 of 7 only. Helpers moved into the repository. Free proof waits as long as a refused model asks for and can be paused. Film proof gives a sign of life.
 - 27 Dec 2026: base 15b02aea merged. Judge and maker can talk (`notes.json`, question by file). Rule `sunk` proven. Three sketches and a blind pick proven better. Judge v9 is in.
