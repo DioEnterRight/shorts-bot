@@ -1,0 +1,43 @@
+name: Model sheets
+
+# Pictures and ray checks of the model library on free runners, so the owner's PC does not have to draw them all. Runs only on a push to a wip/model-sheets-*
+# branch (sz/ours/ci/sheets.sh makes it). sz/ours/tests/model_sheets.txt lists what to draw. Read-only: no secrets, no video, no queue, no data/. One job per push.
+on:
+  push:
+    branches: ["wip/model-sheets-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-sheets-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  draw:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          pip install -q --break-system-packages pillow
+          for k in 1 2 3 4 5; do bash sz/ours/setup_ws.sh > setup.log 2>&1 && ok=1 && break; tail -2 setup.log; sleep $((k * 15)); done; [ -n "${ok:-}" ]   # the font server answers 503 now and then
+      - name: Draw
+        run: bash sz/ours/ci/model_sheet.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sheets
+          path: sz/ws/qc/sheets/
+          if-no-files-found: ignore
+          retention-days: 7
