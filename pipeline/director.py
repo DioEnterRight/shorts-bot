@@ -806,7 +806,7 @@ def _reply(text: str | None) -> dict | None:
     return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
 
 
-JUDGE_RULE = "2026-12-28a"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion; 28 Dec: every thing that code measures hanging still is asked by name: what holds it); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-28b"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion; 28 Dec: every thing that code measures hanging still is asked by name: what holds it; the script judge is told the measured tempo, options only a picture shows wait for the pictures); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
@@ -820,6 +820,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["work"] = "free"
     if packet.get("notes"):   # the door-open test: what was asked decides the verdict: another question, another judging
         core["notes"], core["questions"] = packet["notes"], packet.get("questions")
+    if (packet.get("story") or {}).get("tempo"):   # told the measured tempo: another input than a judge who had to guess it
+        core["told"] = packet["story"]["tempo"]
     if packet.get("step") == "model":   # a library model: the facts it is held against (size, sources, motions) are part of the input
         core["lines"] = [(x.get("id"), x.get("text")) for x in packet.get("lines") or []]
     if packet.get("intended"):   # what the script wants although it looks broken: another list, another judging
@@ -1354,6 +1356,8 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     elif "story" in packet and (load_json(ep / "timeline.json") or {}).get("delivery") == "narrator":      # the judge held the owner's own narrator to the stock voice's 230-250 wpm
         packet["story"]["form"] = ("The voice is the owner's private English narrator: 160-185 words a minute (sz/ours/CONTINUITY.md), not 230-250, so 45 s carry 120-140 words. "
                                    "Code has measured it: do not judge the number of words or the pace.")
+    if "story" in packet and (beat := variety.beat_match(variety.load_plan(ep), lines)):      # the judge guessed the tempo that code measures
+        packet["story"]["tempo"] = beat
     packet["variety"] = judge_rules.variety_rows(variety.load_plan(ep), step, str(j.get("lang", "en")) if isinstance(j, dict) else None)
     if (wanted := intended.for_packet(ep, step)) or step == intended.SCRIPT_STEP:
         packet["intended"] = wanted

@@ -26,6 +26,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -191,9 +192,17 @@ def ws_root(ep: Path) -> Path:
     return ep.resolve().parents[1]
 
 
+PC_FULL = ("ERR_NO_BUFFER_SPACE", "ERR_INSUFFICIENT_RESOURCES", "ERR_OUT_OF_MEMORY")   # the PC could not load the page: says nothing about the film
+
+
 def node(ep: Path, *args: str, timeout: int = 3600) -> tuple[int, str]:
-    p = subprocess.run(["node", *args], cwd=ws_root(ep), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
-    return p.returncode, (p.stdout or "") + (p.stderr or "")
+    for last in (False, True):      # a full PC gets twenty seconds and one more try; a fault of the film is reported at once
+        p = subprocess.run(["node", *args], cwd=ws_root(ep), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
+        out = (p.stdout or "") + (p.stderr or "")
+        if last or p.returncode == 0 or not any(w in out for w in PC_FULL):
+            break
+        time.sleep(20)
+    return p.returncode, out
 
 
 def ff(*args: str, timeout: int = 1800) -> tuple[int, str]:
