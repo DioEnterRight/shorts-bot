@@ -1,0 +1,232 @@
+{
+ "size": [
+  1.3133,
+  2.48,
+  1.333
+ ],
+ "min": [
+  -0.6566,
+  0,
+  -0.653
+ ],
+ "max": [
+  0.6566,
+  2.48,
+  0.68
+ ],
+ "triangles": 126140,
+ "meshes": 117,
+ "names": [
+  "ash bed",
+  "ash lip",
+  "back boards",
+  "back lining",
+  "back skirting",
+  "baffle",
+  "bargeboard",
+  "bead",
+  "bench legs",
+  "bench slats",
+  "brackets",
+  "cam tongue",
+  "casement bar",
+  "casement glass",
+  "casement hinge",
+  "casement sash",
+  "casement strap",
+  "cast leaf",
+  "ceiling",
+  "charcoal",
+  "cinders",
+  "cloth spine",
+  "clout nails",
+  "coat hooks",
+  "corner stile",
+  "cornice",
+  "cross tie",
+  "door leaf",
+  "door light",
+  "drip edge",
+  "entry jamb",
+  "entry lining",
+  "fascia bead",
+  "felt roof",
+  "fire hinge",
+  "fire pull",
+  "fire strap",
+  "fire surround",
+  "firebrick",
+  "floorboards",
+  "front boards",
+  "glazing bead",
+  "grate",
+  "hearth",
+  "heat shield",
+  "hinge knuckles",
+  "hinge pins",
+  "hinge tail",
+  "kick strip",
+  "lamp",
+  "latch furniture",
+  "left lining",
+  "lintel",
+  "log covers",
+  "matchboarding",
+  "mica",
+  "muntin",
+  "page block",
+  "pediment",
+  "peg rail",
+  "pencil",
+  "pencil stop",
+  "plinth",
+  "rafter",
+  "reveal",
+  "right lining",
+  "runners",
+  "sash pull",
+  "sash pull foot",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "screw 5",
+  "screw 6",
+  "screw 7",
+  "seat rail",
+  "sentry box iron",
+  "sentry box steel",
+  "sentry box tar",
+  "skirting",
+  "stove back",
+  "stove crown",
+  "stove pipe",
+  "stove side",
+  "strap",
+  "stretcher",
+  "subfloor",
+  "threshold",
+  "vent slats",
+  "weather sill",
+  "weatherboarding",
+  "writing shelf"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "latch spindle",
+   "part": "latch spindle",
+   "kind": "turn",
+   "motion": "turn both handles down on the through spindle",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "entry door",
+   "part": "entry door",
+   "kind": "hinge",
+   "motion": "swing outward on two strap hinges",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "floorboards",
+    "back lining",
+    "left lining",
+    "right lining",
+    "entry lining",
+    "ceiling",
+    "rafter",
+    "bench slats",
+    "bench legs",
+    "writing shelf",
+    "peg rail",
+    "coat hooks",
+    "lamp",
+    "stove pipe",
+    "heat shield",
+    "log covers",
+    "fire surround",
+    "hearth",
+    "stove side",
+    "skirting",
+    "stretcher",
+    "brackets"
+   ]
+  },
+  {
+   "name": "side casement",
+   "part": "side casement",
+   "kind": "hinge",
+   "motion": "swing the sash out from the front stile",
+   "limits": {
+    "deg": [
+     0,
+     82
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "floorboards",
+    "back lining",
+    "left lining",
+    "right lining",
+    "entry lining",
+    "ceiling",
+    "rafter",
+    "bench slats",
+    "bench legs",
+    "writing shelf",
+    "peg rail",
+    "coat hooks",
+    "lamp",
+    "stove pipe",
+    "heat shield",
+    "log covers",
+    "fire surround",
+    "hearth",
+    "stove side",
+    "skirting",
+    "stretcher",
+    "brackets"
+   ]
+  },
+  {
+   "name": "firebox door",
+   "part": "firebox door",
+   "kind": "hinge",
+   "motion": "swing the glazed iron leaf towards the room",
+   "limits": {
+    "deg": [
+     0,
+     85
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "firebrick",
+    "grate",
+    "baffle",
+    "ash bed",
+    "stove back",
+    "stove side",
+    "charcoal",
+    "cinders"
+   ]
+  }
+ ],
+ "sections": [
+  "guard room"
+ ],
+ "spec": null
+}

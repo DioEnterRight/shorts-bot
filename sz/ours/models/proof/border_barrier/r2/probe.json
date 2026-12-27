@@ -1,0 +1,99 @@
+{
+ "size": [
+  4.824,
+  1.2,
+  0.32
+ ],
+ "min": [
+  -2.406,
+  0,
+  -0.16
+ ],
+ "max": [
+  2.418,
+  1.2,
+  0.16
+ ],
+ "triangles": 118310,
+ "meshes": 38,
+ "names": [
+  "balance cheeks",
+  "ballast",
+  "ballast studs",
+  "bearing liners",
+  "boom extrusion",
+  "boom fixing",
+  "catch post",
+  "end shoe",
+  "flange",
+  "foundation studs",
+  "index bolt",
+  "landing rubber",
+  "lock guide",
+  "operating bow",
+  "pedestal",
+  "screw 1",
+  "screw 2",
+  "screw 3",
+  "screw 4",
+  "trunnion"
+ ],
+ "handles": [],
+ "grips": [
+  {
+   "name": "operating grip",
+   "part": "boom",
+   "kind": "bar",
+   "at": {
+    "x": -2.195,
+    "y": 1.186,
+    "z": 0
+   },
+   "along": [
+    1,
+    0,
+    0
+   ],
+   "palm": [
+    0,
+    -1,
+    0
+   ],
+   "from": [
+    0,
+    1,
+    0.5
+   ]
+  }
+ ],
+ "opens": [
+  {
+   "name": "locking pin",
+   "part": "locking pin",
+   "kind": "push",
+   "motion": "pull axially clear of the balance cheek",
+   "limits": {
+    "m": [
+     0,
+     0.032
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "boom",
+   "part": "boom",
+   "kind": "turn",
+   "motion": "press the counterweight handle down until the arm is vertical",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "Manual Arm Barrier installation instructions, pages 4 and 5"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}
