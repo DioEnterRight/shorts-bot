@@ -2,7 +2,7 @@
  "id": "note_fold",
  "stage": "mid",
  "round": 1,
- "sha": "105e214fdc65664c",
+ "sha": "7259ff8dd184fc3f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

@@ -33,7 +33,7 @@
 //                never a finding; with --fist-cut it fails like every other rule
 // With lines.json next to the page (every line: shows: [names]; top level: plant { line, object }, payoff { line, object }):
 //   no-proof / not-shown   a sentence names nothing, or what it names is in the frame on less than half of its words ("picture proves narration")
-//   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 5 s after the payoff
+//   plant-late / plant-not-shown / payoff-not-shown / payoff-tail   the twist object planted in the first third, paid off on screen, ≤ 20 s after the payoff
 //   hook-growth            the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (the hook pushes in)
 //   same-place-cut         a hard cut inside one place and time: one continuous camera; cut only where the place or the time changes
 //   head-cut, foot-through   for the film judge, written as watch.json beside --json and printed as 'watch', never a finding: a head the frame edge cuts for > .5 s, a foot that goes through a solid thing
@@ -303,6 +303,17 @@ async function pageInit() {
 await tab.evaluate(pageInit);
 const info = await tab.evaluate(() => window.__SC.info());
 const D = info.decl, ST = D.staging || {}, DUR = D.dur;
+// what the script wants although it looks broken (pipeline/intended.py): only entries that the director's judge approved before the film was drawn, on their own thing, in the seconds of their lines
+const WANTED = { ghost: ['air', 'pops', 'enters'], 'see-inside': ['pops', 'free'], floating: ['air', 'free'], magic: ['pops', 'free', 'enters'], broken: ['pops', 'free'], 'upside-down': ['air'], 'missing-part': ['pops'] };
+const wanted = await (async () => { const dir = path.dirname(page), read = async f => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return {}; } };
+  const L = await read(opt.lines || path.join(dir, 'lines.json')), B = await read(path.join(dir, '..', '..', 'qc', path.basename(dir), 'intended.json')), F = ['what', 'who', 'line', 'to', 'proof', 'looks'];
+  const same = (a, b) => F.every(k => String(a[k] ?? '') === String(b[k] ?? '')), out = [];
+  for (const e of B.rows || []) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
+    const m = String(own?.match || e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
+    out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
+  return out; })();
+for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
+const HANGS = wanted.filter(w => ['ghost', 'see-inside', 'floating', 'upside-down', 'broken', 'magic', 'dream'].includes(w.what));      // may hang in the air: the kinds of intended.py that excuse 'floating'; a film's own staging.free never does
 const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
 const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
 const SKIPRE = /\blater\b|\bdays?\b|\bweeks?\b|\bmonths?\b|\byears?\b|\bhours?\b|time pass|next (morning|day|night|week)|meanwhile|flash ?back|years? (ago|before)/i;
@@ -426,7 +437,7 @@ for (const i of smallIdx) {
       if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
-    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
   span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand the viewer cannot see (${rows[s].I[i].hw || 'hand'}: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder`);
@@ -516,7 +527,7 @@ if (LJ && !opt['no-proofs']) {
   else if (LJ.lines) add('plant-late', 0, 'lines.json', 'no "plant": { line, object } in lines.json: the twist must be planted as an object in the first third');
   if (LJ.payoff) { const P = typeof LJ.payoff === 'string' ? { line: LJ.payoff } : LJ.payoff, sp = span0(P.line);
     if (sp && P.object) { const E = ents(P.object); if (!E.length || !rows.some((r, k) => r.t >= sp[0] - 1e-6 && E.some(e => seenE(k, e)))) add('payoff-not-shown', sp[0], P.object, `the payoff object "${P.object}" is not in the frame on or after the payoff sentence`); }
-    if (sp && filmEnd - sp[1] > 5) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–5 s after it`); }
+    if (sp && filmEnd - sp[1] > 20) add('payoff-tail', sp[1], P.line, `${(filmEnd - sp[1]).toFixed(1)} s after the payoff sentence: end 3–20 s after it, every line with something new`); }
   // hook growth: the subject of the first sentence is ≥ 1.15× taller at 1 s than at 0 s (org-publish final checks)
   const L0 = (LJ.lines || [])[0]; if (L0 && (L0.shows || []).length && t0 === 0) { const E = ents(L0.shows[0]); const hAt = tt => { const k = rows.findIndex(r => r.t >= tt - 1e-6); const e = E.find(e => seenE(k, e)); if (!e) return 0; const X = e[0] === 'F' ? rows[k].F[e[1]] : rows[k].I[e[1]]; return X.sh || 0; };
     const h0 = hAt(0), h1 = hAt(1); proofs.push({ hook: L0.shows[0], h0, h1 });

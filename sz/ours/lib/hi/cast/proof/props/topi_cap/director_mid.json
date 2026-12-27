@@ -2,7 +2,7 @@
  "id": "topi_cap",
  "stage": "mid",
  "round": 4,
- "sha": "ac5f69da7ce46467",
+ "sha": "a67dd5db200b03c7",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

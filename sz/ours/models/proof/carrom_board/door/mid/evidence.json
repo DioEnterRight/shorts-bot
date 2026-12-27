@@ -1,7 +1,7 @@
 {
  "id": "carrom_board",
  "stage": "mid",
- "module_sha": "14f2c37ef3beb273",
+ "module_sha": "3129927935a087ee",
  "film_sha": "2c27225872192fa8",
  "opencheck": true,
  "walkcheck": true,

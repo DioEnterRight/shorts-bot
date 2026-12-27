@@ -2,7 +2,7 @@
  "id": "barber",
  "stage": "mid",
  "round": 1,
- "sha": "3c4e77481a842461",
+ "sha": "e69087c33d0b9269",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

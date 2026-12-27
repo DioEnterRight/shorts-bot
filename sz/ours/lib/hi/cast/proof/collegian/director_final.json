@@ -2,7 +2,7 @@
  "id": "collegian",
  "stage": "final",
  "round": 6,
- "sha": "a258a12c6ec1c511",
+ "sha": "f6b2d4080dceedeb",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -42,7 +42,7 @@
  "history": [
   {
    "round": 1,
-   "sha": "73e4611de643e6ea",
+   "sha": "b882db53525f5e60",
    "verdict": "fix",
    "fixes": [
     "White glare blob on the hair",
@@ -51,7 +51,7 @@
   },
   {
    "round": 2,
-   "sha": "73e4611de643e6ea",
+   "sha": "b882db53525f5e60",
    "verdict": "fix",
    "fixes": [
     "Hair glare blob",
@@ -60,7 +60,7 @@
   },
   {
    "round": 3,
-   "sha": "73e4611de643e6ea",
+   "sha": "b882db53525f5e60",
    "verdict": "pass",
    "fixes": []
   },

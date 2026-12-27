@@ -29,7 +29,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "8bc6d3a4804d8b0f",
+   "sha": "8bfc05ab265ab898",
    "director_round": 4
   },
   {
@@ -41,7 +41,7 @@
    ],
    "director": "fix",
    "judge": "claude",
-   "sha": "efa426d9a5c3a4c1",
+   "sha": "4b34a274b686e78d",
    "director_round": 6
   },
   {
@@ -50,7 +50,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "efa426d9a5c3a4c1",
+   "sha": "4b34a274b686e78d",
    "director_round": 7
   },
   {
@@ -59,7 +59,7 @@
    "reasons": [],
    "director": "pass",
    "judge": "claude",
-   "sha": "efa426d9a5c3a4c1",
+   "sha": "4b34a274b686e78d",
    "director_round": 5
   }
  ]

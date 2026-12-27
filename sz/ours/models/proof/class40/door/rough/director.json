@@ -1,13 +1,13 @@
 {
  "id": "class40",
  "stage": "rough",
- "module_sha": "ee7930ff779029db",
- "film_sha": "05a53747e9367185",
+ "module_sha": "4a63023059e58fff",
+ "film_sha": "c4acfd0f3ae1ab9f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ee7930ff779029db+05a53747e9367185+rough+25285f77+5c054e4a7439eeb1",
+  "film_sha": "4a63023059e58fff+c4acfd0f3ae1ab9f+rough+25285f77+5c054e4a7439eeb1",
   "sight": "6657",
   "verdict": "pass",
   "pass": true,
@@ -61,7 +61,7 @@
   "verdict": "pass",
   "judge": "claude",
   "answer": {
-   "film_sha": "ee7930ff779029db+05a53747e9367185+rough+25285f77+5c054e4a7439eeb1+walk",
+   "film_sha": "4a63023059e58fff+c4acfd0f3ae1ab9f+rough+25285f77+5c054e4a7439eeb1+walk",
    "sight": "8766",
    "verdict": "pass",
    "pass": true,

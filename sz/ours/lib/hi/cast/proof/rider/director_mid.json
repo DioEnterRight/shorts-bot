@@ -2,7 +2,7 @@
  "id": "rider",
  "stage": "mid",
  "round": 2,
- "sha": "1f5f7ea16d7c0d8f",
+ "sha": "0282b30f6a26b58d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

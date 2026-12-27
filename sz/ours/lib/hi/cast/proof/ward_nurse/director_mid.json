@@ -2,7 +2,7 @@
  "id": "ward_nurse",
  "stage": "mid",
  "round": 1,
- "sha": "8f0ce2f4a2c6247b",
+ "sha": "a2bc1d58b850d277",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

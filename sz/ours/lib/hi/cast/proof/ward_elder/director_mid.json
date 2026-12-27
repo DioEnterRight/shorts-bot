@@ -2,7 +2,7 @@
  "id": "ward_elder",
  "stage": "mid",
  "round": 1,
- "sha": "f0b9efa085005e4c",
+ "sha": "f692b11d2e27c0a9",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

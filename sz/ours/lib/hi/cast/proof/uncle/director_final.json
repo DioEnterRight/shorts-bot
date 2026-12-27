@@ -2,7 +2,7 @@
  "id": "uncle",
  "stage": "final",
  "round": 8,
- "sha": "4094045035fe462b",
+ "sha": "6787fc23fcdec668",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -85,7 +85,7 @@
   },
   {
    "round": 7,
-   "sha": "4094045035fe462b",
+   "sha": "6787fc23fcdec668",
    "verdict": "fix",
    "fixes": [
     "Legs lost against the floor",

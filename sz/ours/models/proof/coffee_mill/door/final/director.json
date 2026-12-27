@@ -1,13 +1,13 @@
 {
  "id": "coffee_mill",
  "stage": "final",
- "module_sha": "4e079e729d65719f",
+ "module_sha": "7c52de3bf88c70b7",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "4e079e729d65719f+2599cd160bb75448+final",
+  "film_sha": "7c52de3bf88c70b7+2599cd160bb75448+final",
   "sight": "9107",
   "verdict": "pass",
   "pass": true,

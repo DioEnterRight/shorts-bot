@@ -2,7 +2,7 @@
  "id": "halwai",
  "stage": "mid",
  "round": 1,
- "sha": "acac622b544de3d0",
+ "sha": "e9b142608475ebac",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

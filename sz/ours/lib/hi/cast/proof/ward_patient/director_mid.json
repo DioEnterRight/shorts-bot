@@ -2,7 +2,7 @@
  "id": "ward_patient",
  "stage": "mid",
  "round": 2,
- "sha": "ea2ee8ddf06fead9",
+ "sha": "1dbd95a6edaf478a",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],

@@ -1,13 +1,13 @@
 {
  "id": "ward_tray",
  "stage": "rough",
- "module_sha": "eb94fff65d964a9a",
+ "module_sha": "48107097f5e0f6e9",
  "film_sha": "0fb2f75a49e0b268",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "eb94fff65d964a9a+0fb2f75a49e0b268+rough",
+  "film_sha": "48107097f5e0f6e9+0fb2f75a49e0b268+rough",
   "sight": "6547",
   "verdict": "pass",
   "pass": true,

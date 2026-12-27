@@ -2,7 +2,7 @@
  "id": "auto_driver",
  "stage": "mid",
  "round": 6,
- "sha": "9fdd9cff1af3ddee",
+ "sha": "ed2daeeab4eaf811",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
@@ -48,7 +48,7 @@
  "history": [
   {
    "round": 1,
-   "sha": "1a1f5ab48f3f2357",
+   "sha": "97878bb611c2f29e",
    "verdict": "fix",
    "fixes": [
     "grip g04: a grip no real person would use",
@@ -60,7 +60,7 @@
   },
   {
    "round": 2,
-   "sha": "1a1f5ab48f3f2357",
+   "sha": "97878bb611c2f29e",
    "verdict": "fix",
    "fixes": [
     "The fist stays at the handle apex after the lamp rests on the box. This is the let-go moment, so it reads as a person about to release."
@@ -68,7 +68,7 @@
   },
   {
    "round": 3,
-   "sha": "1a1f5ab48f3f2357",
+   "sha": "97878bb611c2f29e",
    "verdict": "fix",
    "fixes": [
     "At the let-go the fist stays above the handle apex and the lamp stands on the box. This is acceptable. The hand sits slightly above the handle and not around it, which is stylised, but it is consisten",
@@ -77,7 +77,7 @@
   },
   {
    "round": 4,
-   "sha": "1a1f5ab48f3f2357",
+   "sha": "97878bb611c2f29e",
    "verdict": "pass",
    "fixes": []
   },

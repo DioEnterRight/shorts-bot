@@ -2,7 +2,7 @@
  "id": "key_ring",
  "stage": "mid",
  "round": 2,
- "sha": "4880637983f8b2f2",
+ "sha": "f995111aee29547e",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
