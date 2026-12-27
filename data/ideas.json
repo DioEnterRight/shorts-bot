@@ -5637,6 +5637,24 @@
       "video_id": "20261227-123738-en-lizzie-magie-and-the-origin",
       "status": "produced",
       "created": "2026-12-27T13:39+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay for gym memberships they don't use (DellaVigna & Malmendier)?",
+      "question": "Why do we pay for a gym we never visit?",
+      "hook": "If you join a gym in January, you will probably overpay.",
+      "angle": "The study found members on monthly contracts paid about $600 a year and averaged 4.3 visits a month. Pay-per-visit would have cost less. The video presents it as a behavior pattern, not advice.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-145510-en-paying-for-gym-memberships-w",
+      "status": "produced",
+      "created": "2026-12-27T17:17+05:30"
     }
   ],
   "backlog": [
@@ -7079,43 +7097,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "Why do people pay for gym memberships they don't use (DellaVigna & Malmendier)?",
-      "title": "Why You Pay a Gym to Skip It",
-      "question": "Why do we pay for a gym we never visit?",
-      "hook": "If you join a gym in January, you will probably overpay.",
-      "angle": "The study found members on monthly contracts paid about $600 a year and averaged 4.3 visits a month. Pay-per-visit would have cost less. The video presents it as a behavior pattern, not advice.",
-      "why_care": "It's the right season: this is the week people are about to sign up.",
-      "payoff": "They paid about $17 a visit, when a ten-visit pass cost $10.",
-      "visual_moments": [
-        "A man pays at a front desk and a calendar fills with empty days",
-        "Split screen: monthly card vs a stack of day passes",
-        "A turnstile gathering dust"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Why Smart People Waste Money",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "then_and_now",
-        "structure": "versus",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen/seasonal; AER 2006 study (about $70/month, 4.3 visits). Check exact figures before scripting",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-27T13:39+05:30"
     },
     {
       "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",

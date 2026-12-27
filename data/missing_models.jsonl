@@ -192,3 +192,4 @@
 {"ts": "2026-12-26T14:52:21Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper_model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
 {"ts": "2026-12-26T14:52:30Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
 {"ts": "2026-12-26T17:50:26Z", "video": "20261226-231852-en-singer-s-installment-plan", "by": "claude", "asked": "ladder", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
+{"ts": "2026-12-27T09:43:31Z", "video": "20261227-145510-en-paying-for-gym-memberships-w", "by": "claude", "asked": "turnstile", "then": "made/turnstile", "where": "beat 3 prop 1"}
