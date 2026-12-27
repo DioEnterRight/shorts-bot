@@ -4,6 +4,7 @@
 set -e; cd "$(git rev-parse --show-toplevel)"; R=${REPO:-DioEnterRight/shorts-bot}; HERE=$(git branch --show-current)
 [ -z "$(git status --porcelain)" ] || { echo "commit first"; exit 1; }
 python sz/ours/skills/outgoing.py >&2
+python sz/ours/skills/machines.py >&2 || [ -n "$ANYWAY" ] || { echo "GitHub is full or 5 own proofs run: later (ANYWAY=1 starts it all the same)"; exit 1; }
 git branch -D tmp-proof -q 2>/dev/null || true; git checkout -q -b tmp-proof
 python - "$2" "${3:-0}" <<'P'
 import json, sys

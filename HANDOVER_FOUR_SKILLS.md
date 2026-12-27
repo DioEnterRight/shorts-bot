@@ -85,6 +85,7 @@ A paused run keeps its state as an artifact for some days (see `retention-days` 
 python sz/ours/skills/build.py --strict --out /tmp/skills [--only org-claude-hindi] [--zip]     # the four folders; stops on leaks and undecided files
 python -m pytest -q -m "not slow" tests/test_skills.py tests/test_persons.py tests/test_story_craft.py tests/test_sketches.py tests/test_feeling.py
 python sz/ours/skills/outgoing.py                                   # what a push would add: private words?
+python sz/ours/skills/machines.py                                   # who holds how many GitHub machines; proof.sh asks it and refuses at 15. A push of code takes about 8, so push code seldom
 bash sz/ours/skills/proof.sh <name> '["film"]' [run id]            # one proof on GitHub, without the test suite; prints the run id
 bash sz/ours/skills/watch.sh <run id> film                         # silent until the job has ended; start it in the background
 gh api repos/DioEnterRight/shorts-bot/actions/jobs/<job id>/logs > /tmp/job.log     # only after the job has ended
