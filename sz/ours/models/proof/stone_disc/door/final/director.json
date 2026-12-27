@@ -3,17 +3,78 @@
  "stage": "final",
  "module_sha": "9a73dbebfe557247",
  "film_sha": "5363e5cede8af401",
- "verdict": "reject",
- "judge": "none",
+ "verdict": "fix",
+ "judge": "claude",
  "fixes": [
   {
-   "kind": "judge:none",
-   "what": "no judge answered (Claude and the free models failed)",
-   "where": "judge",
-   "fix": "run the step's judge again when a model answers"
+   "kind": "judge",
+   "what": "Flat, paper-thin slivers and facets along the rim",
+   "where": "sz/ours/lib/en/props/stone_disc_mesh.js, the rim and chip geometry, seen 0.3-2.0 s, 7.3 s, 7.9 s and 13.1 s",
+   "fix": "Make every chip a closed solid with real thickness, or fold it into the rim mesh. Remove loose single-sided planes. Smooth the rim facets so it reads as a broken, uneven but solid edge."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The rim has pale, flat, paper-thin slivers with straight edges, plus faceted flat planes at the edge. They read as a torn or unclosed face, not broken stone.",
+   "where": "0.3-2.0 s bottom right and top right; 7.3 s left edge; 7.9 s and 13.1 s",
+   "fix": "Give the rim chips real thickness, or merge them into the rim mesh. Close or remove loose single-sided planes, and smooth the faceted rim band."
   }
  ],
- "answer": null,
+ "answer": {
+  "film_sha": "9a73dbebfe557247+5363e5cede8af401+final",
+  "sight": "5806",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "There is no hinge on this model. The carrying pole is the working part, and it is drawn out of the hole by sliding along its own axis, which is right for a pole. At 0 to 2 s it lies through the bore. At 2.5 to 3 s it swings out in front of the hole. At 3.5 to 4.5 s it is half out. By 5 s it lies on the grass. It does not shrink, vanish or cut through the lip. The pole is dark at 0 to 2 s only because it sits in the stone's shadow, and it turns gold gradually as it leaves the shadow. The 4.4 s to 5.0 s drop onto the grass is quick but continuous.",
+   "2": "The bore is a real tunnel through a 20 cm thick stone. Its walls are visible, with a raised lip ring around the mouth. In the back-lit views (9 to 11.5 s) the pale inner wall can be seen with grass through the far end. At 0 to 4 s the pole runs through it. A solid stone has no interior beyond the bore, and the bore is not an empty shell or a black hole.",
+   "3": "The hole is a real open part of the design: grass shows through it, its edges are clean and its wall is solid. The fault is at the rim. Pale, flat, paper-thin slivers with straight edges stick out of it. They sit at the bottom right at 0.3, 0.9, 1.5 and 2.0 s, and at the top right at 1.5 to 2.0 s. At 7.3 s a flat ribbon runs down the left edge. At 7.9 s and 13.1 s the edge is built from flat facets. They read as zero-thickness flaps, or a torn skin laid over the rim, rather than chips with thickness. I saw no part passing through another.",
+   "4": "The opening and the bore are lit and in focus at 0 to 7 s and 13.5 s. At 8 to 12 s the back face is lit only from behind and turns near-black navy, so the stone reads as blue and flat. The hole is still readable and a rim highlight shows the form, so I treat this as a look note, not a fault.",
+   "5": "Only the carrying pole is listed. The pair sheet shows it in the hole at rest and lying on the ground at the end of its travel. Sliding out of a bore is right for a pole, and the pole keeps its size and shape. Nothing is wrong for the real type.",
+   "6": "There is no flat picture standing in for a part and nothing floats. The stone rests on its two chock stones and the rocks behind them. Seen from behind at 8 to 13 s, the lower edge sits on or into the rocks, not above them. The only fault is the rim slivers in answer 3.",
+   "7": "Ours is softer and blurrier than the pack's crisp bevels, but a rough natural stone does not need bevels. The surface has good relief, sparkle flecks, a lip ring and chock stones. Clearly worse: the thin flat slivers on the rim, and the faceted rim at 7.9 s, which look low-poly beside the pack's clean edges. The back face lighting is also flat.",
+   "8": "The maker's word explains the hole for the pole, the stone taller than a man, and the uneven rim, which has chips and lumps. It does not explain the flat, zero-thickness slivers: they look like flaps, not broken stone. The cross-hatched white pattern named in the facts is not visible, which is a note only."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "0.3-2.0 s bottom right and top right; 7.3 s left edge; 7.9 s and 13.1 s",
+    "what": "The rim has pale, flat, paper-thin slivers with straight edges, plus faceted flat planes at the edge. They read as a torn or unclosed face, not broken stone.",
+    "fix": "Give the rim chips real thickness, or merge them into the rim mesh. Close or remove loose single-sided planes, and smooth the faceted rim band."
+   },
+   {
+    "severity": "note",
+    "time": "8-12 s",
+    "what": "The back face is near-black navy and loses its stone colour.",
+    "fix": "Add fill light, or warm the shadow side in the demo stage. This is the stage lighting, not the model."
+   },
+   {
+    "severity": "note",
+    "time": "close frames",
+    "what": "The cross-hatched white pattern from Museums Victoria is not visible. The dark slits are assumed tool marks.",
+    "fix": "Optional: add a faint pale hatch on the face."
+   },
+   {
+    "severity": "note",
+    "time": "4.4-5.0 s",
+    "what": "The pole drops from the hole to the ground quickly.",
+    "fix": "Optional: slow the drop slightly."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Flat, paper-thin slivers and facets along the rim",
+    "where": "sz/ours/lib/en/props/stone_disc_mesh.js, the rim and chip geometry, seen 0.3-2.0 s, 7.3 s, 7.9 s and 13.1 s",
+    "fix": "Make every chip a closed solid with real thickness, or fold it into the rim mesh. Remove loose single-sided planes. Smooth the rim facets so it reads as a broken, uneven but solid edge."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The rim has pale, flat, paper-thin slivers with straight edges, plus faceted flat planes at the edge. They read as a torn or unclosed face, not broken stone.",
+    "where": "0.3-2.0 s bottom right and top right; 7.3 s left edge; 7.9 s and 13.1 s",
+    "fix": "Give the rim chips real thickness, or merge them into the rim mesh. Close or remove loose single-sided planes, and smooth the faceted rim band."
+   }
+  ]
+ },
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",

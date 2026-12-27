@@ -14,10 +14,11 @@ from mathutils import Vector, noise
 OUT = Path(sys.argv[-1])
 S.reset()
 g = random.Random(12)
-DIA = [.196, .212, .188, .214, .200, .192, .208, .186, .190]      # from the back edge to the front one; the last is the loose log
+DIA = [.200, .214, .202, .216, .208, .204, .212, .198, .206]      # from the back edge to the front one; the last is the loose log
 LEN = [2.46, 2.56, 2.40, 2.60, 2.50, 2.38, 2.55, 2.44, 2.36]
 OFF = [.02, .012, -.05, 0, .03, -.06, .015, .04, .03]
 RR = .0075
+TOP = .214      # the eight roped logs hang from the straight cross poles: their tops in one line, the thickest touching the ground, the thinner ones up to 2 cm over it
 
 
 def mesh(bm):
@@ -107,8 +108,8 @@ K = 1.800 / (z + .900)
 Z = [-.900 + (v + .900) * K for v in Z]
 for i, (d, ln, off, zc) in enumerate(zip(DIA, LEN, OFF, Z)):
     loose = i == 8
-    node = S.node("loose log", (off, d / 2, zc)) if loose else ""
-    log(off - ln / 2, off + ln / 2, d / 2 + .006, zc, d / 2 - (.006 if loose else .002), "loose log" if loose else f"log {i + 1}", node, i + 1, bumps=.7 if loose else 1.0)
+    node = S.node("loose log", (off, d / 2 - .004, zc)) if loose else ""
+    log(off - ln / 2, off + ln / 2, d / 2 - .004 if loose else TOP - d / 2 + .002, zc, d / 2 - (.006 if loose else .002), "loose log" if loose else f"log {i + 1}", node, i + 1, taper=.06, bumps=.7 if loose else 1.0)
 
 PR = .050
 SINK = .008      # how deep a cross pole beds itself into the bark
@@ -116,25 +117,15 @@ XS = (-.92, .04, .94)
 
 
 def yc(i):
-    return DIA[i] / 2 + .006
+    return TOP - DIA[i] / 2 + .002      # a log's middle line (the eight roped ones)
 
 
 def height(k):
-    """the cross pole's middle line over z: it lies on every log it crosses, bedded 8 mm in; over the loose log it only just clears it, so that the log can be drawn out"""
-    pts = []
-    for i in range(9):
-        top = yc(i) + SKIN[i](XS[k], math.pi / 2)
-        pts.append((Z[i], top + PR - .004 - SINK if i < 8 else top + PR - .001))
-
-    def at(z):
-        if z <= pts[0][0]:
-            return pts[0][1]
-        for (z0, y0), (z1, y1) in zip(pts, pts[1:]):
-            if z <= z1:
-                t = (z - z0) / (z1 - z0)
-                return y0 + (y1 - y0) * t * t * (3 - 2 * t)
-        return pts[-1][1]
-    return at
+    """the cross pole's middle line over z: a straight trunk, level, bedded SINK deep into the mean of the log tops it lies on"""
+    tops = [yc(i) + SKIN[i](XS[k], math.pi / 2) for i in range(8)]
+    y = sum(tops) / 8 + PR - .004 - SINK
+    print("cross pole", k + 1, "under side", round(y - PR + .004, 4), "log tops", round(min(tops), 4), round(max(tops), 4), "loose", round(DIA[8] / 2 - .004 + SKIN[8](XS[k], math.pi / 2), 4))
+    return lambda z: y
 
 
 def thick(k, z):
@@ -182,14 +173,14 @@ for k, x in enumerate(XS):
             for n_, (B, extra) in enumerate(((.020, .011), (.038, .024))):
                 for s in (-1, 1):
                     A = thick(k, zc) + extra
-                    thB = math.asin(B / r0)
-                    pts = [on_log(x - A - .006 * s, s, 1.00 + (thB - 1.00) * q / 5) for q in range(6)]
+                    thB = math.asin(B / r0)      # up out of the groove between two logs, over this log's shoulder, tight to the pole's side and over it
+                    pts = [on_log(x - A - .006 * s, s, 1.45 + (thB - 1.45) * q / 8) for q in range(9)]
                     for q in range(17):
-                        phi = math.radians(222 - (222 + 42) * q / 16)
+                        phi = math.radians(172 - (172 - 8) * q / 16)
                         zz = zc - s * B + 2 * s * B * q / 16
                         bump = RR * .72 * order * math.exp(-((q - 8) / 2.6) ** 2) if order else 0
                         pts.append(on_pole(phi, zz, bump))
-                    pts += [on_log(x + A + .006 * s, -s, thB + (1.00 - thB) * q / 5) for q in range(6)]
+                    pts += [on_log(x + A + .006 * s, -s, thB + (1.45 - thB) * q / 8) for q in range(9)]
                     P.sweep(pts, RR, "", "rope", 7, uv="strip")
                     order += 1
             # the knot and its two ends

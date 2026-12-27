@@ -2,17 +2,53 @@
  "id": "auction_clock",
  "module_sha": "f7d51489b4238f73",
  "hands_sha": "64793eb05785b046",
- "verdict": "reject",
- "judge": "none",
- "fixes": [
-  {
-   "kind": "judge:none",
-   "what": "no judge answered (Claude and the free models failed)",
-   "where": "judge",
-   "fix": "run the step's judge again when a model answers"
-  }
- ],
- "answer": null,
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "f7d51489b4238f73+64793eb05785b046",
+  "sight": "1773",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes, it reads as a Dutch auction clock. It has one round dial of 100 cents with a ring of numbers and a fine tick scale, a single falling pointer with a round counterweight and a red tip, a Dutch 'CENT' label and 'PARTIJ · LOT' lot drums, a brass bell on top and a buyer button on a cable. It is electric (wires, coil and a motor drum in the works, no steam or clockwork parts). Nothing belongs to another era or region. Two points the facts mark as [A], so notes only: the button hangs on a post bracket (the real ones sit on the buyers' desks), and there is no lamp ring (that is not in the sources).",
+   "2": "Nothing floats or tears. The drum is a closed wooden case with a brass rim and an intact dial face. The pointer lies on the dial, and its hub, disc and tip are all attached. The button hangs from a bracket with a gold ring, and its cable runs into the post and the drum. The only see-through view is t3.00, an open view of the works: iron ladder frame, gear with spring, coil, lot drums and wires. It has clean edges and wood borders, the parts sit on the frame, and it is an intended open cutaway of the design, so it is OK. Notes only: the back plate has a rough stucco-like texture, the drums read upside down from behind (correct for a rear view), a small grey stud on the dial rim at about 75 and a small red speck on the right foot pad (t0.00) look slightly stray.",
+   "3": "The size is right. The 1.65 x 2.53 x 0.68 m frame is plausible for a Dutch clock on a stand. In the grip crop the figure's head is level with the drum's lower rim and the button hangs at hand height, which is fine for a held hero prop at 1.3-1.5x.",
+   "4": "Yes. It has PBR wood grain, a bevelled brass rim catching the light, a creamy dial with soft aging, a clear scale and readable numerals. It sits well beside the look_pack frames (warm light, saturated clean materials).",
+   "5": "Ours is as well made as the PACK vault door: it has bevels, brass, wood grain and a detailed interior. Nothing is clearly worse. The stand feet and the bell on top are slightly plainer than the dial, which is taste only."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "5.0 s (counter-g01)",
+    "what": "A small notch where the button's bulb overlaps the glove's lower outline (the known puppet-card fist-notch, SZ3J). It reads as a press on the button head and is tiny at phone size.",
+    "fix": "None needed. If cheap, nudge the hand about 0.5 cm up at the press."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The works show a rough stucco-like back plate, and the lot drums are mirrored when seen from behind.",
+    "fix": "Optional: a smoother back plate texture."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "A grey stud on the dial rim at 75 and a red speck on the right foot pad look stray.",
+    "fix": "Optional: remove them or make them read as a bolt and a levelling pad."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00",
+    "what": "The buyer button is mounted on the post, which is [A] and not sourced.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",

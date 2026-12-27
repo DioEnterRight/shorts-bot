@@ -105,7 +105,7 @@ function ear(side, fur) {
 function bone(pts, r0, r1, seed, { ridge = .17, from = 0, to = 1, flare = 0 } = {}) {
   const curve = new THREE.CatmullRomCurve3(pts.map(p => V(...p)), false, 'centripetal'), nu = Math.round(curve.getLength() * 190) + 6, na = 14, F = curve.computeFrenetFrames(nu, false), pos = [], col = [], idx = [], R = Lt.rng(seed);
   const ph = Array.from({ length: 6 }, () => R() * 2 * PI);
-  for (let i = 0; i <= nu; i++) { const t = i / nu, c = curve.getPointAt(t), end = t > .93 ? Math.max(.08, Math.sqrt(Math.max(0, 1 - ((t - .93) / .07) ** 2))) : 1, r = (r0 + (r1 - r0) * Math.pow(t, .9)) * end * (1 + flare * Math.exp(-9 * t)),   // a tine grows out of the beam with a swelling age = from + (to - from) * t;
+  for (let i = 0; i <= nu; i++) { const t = i / nu, c = curve.getPointAt(t), end = t > .93 ? Math.max(.08, Math.sqrt(Math.max(0, 1 - ((t - .93) / .07) ** 2))) : 1, r = (r0 + (r1 - r0) * Math.pow(t, .9)) * end * (1 + flare * Math.exp(-9 * t)),   /* a tine swells where it grows out */ age = from + (to - from) * t;
     for (let j = 0; j <= na; j++) { const a = j / na * 2 * PI, q = 1 + ridge * (1 - age) * (Math.sin(a * 7 + ph[0] + t * 9) * .6 + Math.sin(a * 3 - t * 31 + ph[1]) * .4) + .05 * Math.sin(t * 83 + a * 2 + ph[2]) * (1 - age) + (Math.abs(Math.sin(i * 127.1 + (j % na) * 311.7 + seed) * 43758.5) % 1 - .5) * .13 * (1 - age);
       const p = c.clone().addScaledVector(F.normals[i], Math.cos(a) * r * q).addScaledVector(F.binormals[i], Math.sin(a) * r * q); pos.push(p.x, p.y, p.z);
       const k = mixc(mixc(C('#3e2a19'), C('#8a6a45'), sm(0, .55, age)), C('#e2d3b4'), sm(.62, 1, age)).multiplyScalar(q < 1 ? .78 + (q - 1) : 1 + (q - 1) * 1.6); col.push(k.r, k.g, k.b); } }
