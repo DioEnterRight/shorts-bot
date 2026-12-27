@@ -28,3 +28,8 @@ Assumed: No source gives a size or the exact turned profile of an 1896 stamp: al
 - sheet: r3/sheet.jpg (GitHub run 52165047787)
 - defects: none that fails the standard; noted, left: under the warm light the faces of the raised letters read paler than the plate around them.
 - round 2 repair seen: the look at the type is whole.
+
+## r4
+- sheet: r4/sheet.jpg (GitHub run 52189835986)
+- defects: none seen.
+- change since r3: the origin (where the fingers close) moved from the middle of the knob to the neck under it, because in the hands test the knob was drawn through the mitten; real clerks hold the neck with the knob in the palm [A].

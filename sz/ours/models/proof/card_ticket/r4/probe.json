@@ -1,0 +1,54 @@
+{
+ "size": [
+  0.0801,
+  0.0011,
+  0.0434
+ ],
+ "min": [
+  0.0076,
+  -0.0006,
+  -0.0217
+ ],
+ "max": [
+  0.0876,
+  0.0006,
+  0.0217
+ ],
+ "triangles": 26,
+ "meshes": 3,
+ "names": [
+  "handle",
+  "ticket body",
+  "ticket mark"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    0.0076,
+    -0.0006,
+    -0.0217
+   ],
+   "max": [
+    0.0316,
+    0.0006,
+    0.0217
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

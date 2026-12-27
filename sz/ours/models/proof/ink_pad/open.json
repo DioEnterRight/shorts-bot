@@ -1,6 +1,6 @@
 {
  "id": "ink_pad",
- "module_sha": "ac0b2d3a32dff695",
+ "module_sha": "72801b106b03cf4f",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": false,
  "opens": [
@@ -35,7 +35,7 @@
    "opening": "ink pad lid",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 0.2 cm from the part's edge (0.7 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 0.2 cm from the part's edge (0.8 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "ink pad lid",
@@ -70,8 +70,8 @@
   {
    "opening": "ink pad lid",
    "rule": "no clip",
-   "ok": false,
-   "detail": "128 points of it pass through pad crimp \u00d780, pad case \u00d748"
+   "ok": true,
+   "detail": "1305 points move clear of every fixed part"
   },
   {
    "opening": "-",

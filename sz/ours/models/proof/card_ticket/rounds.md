@@ -25,3 +25,8 @@ Assumed: [A] that a US ticket of 1896 had the Edmondson size; colour, band, seri
 ## r3
 - sheet: r3/sheet.jpg (GitHub run 52165047787)
 - defects: none seen; the ring of the stamp clears the words of the band.
+
+## r4
+- sheet: r4/sheet.jpg (GitHub run 52189835986)
+- defects: none seen.
+- change since r3: the held end lies 1.4 cm out from the grip, so more of the card shows past a mitten; the fourth look is stamped and no longer over a plank groove.

@@ -25,3 +25,8 @@ Assumed: No source shows an open tray on a counter: the tray, its wood, corners 
 ## r3
 - sheet: r3/sheet.jpg (GitHub run 52165047787)
 - defects: none seen; the handfuls stand a little out of line, as a stack filled by hand does.
+
+## r4
+- sheet: r4/sheet.jpg (GitHub run 52189835986)
+- defects: none seen.
+- drawn again only because card_ticket.js, which it takes its cards from, changed.

@@ -24,3 +24,11 @@ Assumed: [A] the sheet size inside the 1898 piece's two sizes; the day pad under
 - defects: the fourth view cuts the printed words off at both sides.
 - repairs: that camera further back.
 - round 1 repair seen: the eyelet and nail read.
+
+## r4
+- sheet: r4/sheet.jpg (GitHub run 52189835986)
+- defects: two looks are cut at the sides.
+- change since r3: the walk stands further back (walkcheck passes, the leaf is seen as it lifts).
+
+## Open: not saved
+- stagecheck "floating" fails in the door film (door/rough, run 52189835986): the lifted leaf moves the middle of the box by more than 5 cm, so the whole calendar counts as a moved prop, and a thing on a wall has nothing under it. A library film has no way to say that it hangs. It needs that word in stagecheck; the lift is not made smaller to get past it.

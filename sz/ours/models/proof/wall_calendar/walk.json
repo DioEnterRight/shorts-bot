@@ -1,10 +1,10 @@
 {
  "id": "wall_calendar",
- "module_sha": "903321461fde2f57",
+ "module_sha": "0f271f9f9124a5e0",
  "tool_sha": "ddf6a773b340434b",
- "ok": false,
+ "ok": true,
  "seconds": 6.4,
- "worked": "0 of 1",
+ "worked": "1 of 1",
  "starts": {
   "day leaf": 2.4
  },
@@ -30,13 +30,26 @@
   {
    "what": "day leaf",
    "rule": "works",
-   "ok": false,
-   "detail": "2.4 s: seen at 0 of 5 moments, moves 97 % of its way: 2.5 s 0/0 points seen, out of the picture; 2.8 s 0/0 points seen, out of the picture",
+   "ok": true,
+   "detail": "2.4 s: seen at 5 of 5 moments, moves 97 % of its way",
    "t": [
     2.4,
     3.8
    ],
-   "box": []
+   "box": [
+    [
+     -0.75,
+     -0.643,
+     0.744,
+     0.006
+    ],
+    [
+     -0.761,
+     0.023,
+     0.972,
+     0.607
+    ]
+   ]
   }
  ]
 }

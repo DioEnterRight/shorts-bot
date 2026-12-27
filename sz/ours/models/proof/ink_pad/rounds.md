@@ -20,3 +20,11 @@ Assumed: [A] all sizes, colours, the gilt lines, the opening angle 109 degrees.
 - sheet: r2/sheet.jpg (GitHub run 52159265398)
 - defects: the lining still glares cream in the front view and its violet spots read as flowers.
 - repairs: much darker tin with fine scratches, no spots.
+
+## r4
+- sheet: r4/sheet.jpg (GitHub run 52189835986)
+- defects: in two looks the case is cut by the edge of the picture.
+- change since r3: the hinge stands 0.7 mm further back, so the cover no longer passes through the case (opencheck "no clip" passes).
+
+## Open: not saved
+- opencheck "inside" fails (door/rough, run 52189835986): it asks for 2 inside parts at 2 depths, and its depth steps are about 2 cm. A stamp pad has no depth: US patent 676,752 says the box is of less height than the pad, which stands above it. The geometry is not bent and the hinged cover is not declared as a "turn" to get past the rule. It needs a rule for shallow lids in opencheck.
