@@ -11788,7 +11788,7 @@
    "proof": "sz/ours/models/proof/watch_home/",
    "glb": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches. In the hand pictures: the cast's hands are flat mittens without a separate thumb or fingers, and this watch is smaller than a palm, so it lies on the open mitten, shown to the lens.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11942,11 +11942,11 @@
    "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/bombay_taxi/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/bombay_taxi.glb",
    "triangles": 144564,
    "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
    "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India). From the driver's seat the bonnet still stands open: its dark, sunlit underside fills the windscreen, seen through clear glass.",
-   "poly": 144564,
+   "poly": 148020,
    "grips": [],
    "film": {
     "set": "street",
@@ -11997,7 +11997,277 @@
      "rear seat",
      "steering wheel"
     ]
-   }
+   },
+   "size_m": [
+    3.9338,
+    1.4692,
+    1.5032
+   ],
+   "sections": [
+    "cabin"
+   ],
+   "opens": [
+    {
+     "name": "front door right",
+     "part": "front door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window right",
+     "part": "front window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door right",
+     "part": "rear door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window right",
+     "part": "rear window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door left",
+     "part": "front door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window left",
+     "part": "front window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door left",
+     "part": "rear door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window left",
+     "part": "rear window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bonnet",
+     "part": "bonnet",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boot lid",
+     "part": "boot lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "steering wheel",
+     "part": "steering wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gear lever",
+     "part": "gear lever",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "meter flag",
+     "part": "meter flag",
+     "kind": "turn",
+     "motion": "turned down when the cab is hired",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glove box",
+     "part": "glove box",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 1",
+     "part": "wiper 1",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 2",
+     "part": "wiper 2",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 1",
+     "part": "pedal 1",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 2",
+     "part": "pedal 2",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 3",
+     "part": "pedal 3",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "engine fan",
+     "part": "engine fan",
+     "kind": "turn",
+     "motion": "fan",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "ship_cannon",
@@ -12447,12 +12717,23 @@
    "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_crypt/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_crypt.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
-   "poly": null,
-   "grips": [],
+   "poly": 140721,
+   "grips": [
+    {
+     "name": "door ring",
+     "part": "vault door",
+     "kind": "pull",
+     "at": {
+      "x": 0.4,
+      "y": 1.45,
+      "z": 3.07
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12489,7 +12770,30 @@
     "works": [
      "coffin"
     ]
-   }
+   },
+   "size_m": [
+    4.94,
+    5.545,
+    6.7715
+   ],
+   "sections": [
+    "chamber"
+   ],
+   "opens": [
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "swung out on its two pins",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A"
+    }
+   ]
   },
   {
    "id": "kattumaram",
@@ -13131,8 +13435,72 @@
      "lamp"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/sentry_box.glb",
+   "triangles": null,
+   "poly": 126140,
+   "size_m": [
+    1.3133,
+    2.48,
+    1.333
+   ],
+   "grips": [],
+   "sections": [
+    "guard room"
+   ],
+   "opens": [
+    {
+     "name": "latch spindle",
+     "part": "latch spindle",
+     "kind": "turn",
+     "motion": "turn both handles down on the through spindle",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "entry door",
+     "part": "entry door",
+     "kind": "hinge",
+     "motion": "swing outward on two strap hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side casement",
+     "part": "side casement",
+     "kind": "hinge",
+     "motion": "swing the sash out from the front stile",
+     "limits": {
+      "deg": [
+       0,
+       82
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "firebox door",
+     "part": "firebox door",
+     "kind": "hinge",
+     "motion": "swing the glazed iron leaf towards the room",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fruit_basket",
