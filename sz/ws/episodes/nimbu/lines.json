@@ -66,262 +66,299 @@
   {
    "id": "l1",
    "who": "narr",
-   "text": "दीदी का नींबू आज फिर गिरा, और इस बार तो भाग ही गया!",
-   "roman": "Didi ka nimbu aaj phir gira, aur is baar to bhaag hi gaya!",
+   "text": "दीदी के नींबू ने आज नौकरी छोड़ दी!",
+   "roman": "Didi ke nimbu ne aaj naukri chhod di!",
    "shows": [
     "lemon",
     "didi"
    ],
-   "picture": "Didi's finger on the lemon with the red dot; it slips off the slanting board, falls, and this time it rolls away."
+   "picture": "The lemon rocks under didi's finger on the slanting board, slips off, falls, and hops away toward the gate.",
+   "mood": "funny"
   },
   {
    "id": "l2",
-   "who": "didi",
-   "text": "अरे, कोई पकड़ो!",
-   "roman": "Are, koi pakdo!",
+   "who": "narr",
+   "text": "अरे पकड़ो, भागा रे भागा!",
+   "roman": "Are pakdo, bhaaga re bhaaga!",
    "shows": [
     "lemon",
     "didi"
    ],
-   "picture": "Low on the ground behind the lemon; didi leans over the board behind it, a hand at her mouth, calling."
+   "picture": "Low on the ground behind the lemon; didi leans over the board behind it, a hand at her mouth, calling.",
+   "mood": "shocked",
+   "acts": "didi"
   },
   {
    "id": "l3",
    "who": "narr",
-   "text": "सीधा फाटक से बाहर, बाज़ार में!",
-   "roman": "Seedha phaatak se baahar, bazaar mein!",
+   "text": "फाटक पर ज़रा रुका… और टाटा!",
+   "roman": "Phaatak par zara ruka… aur tata!",
    "shows": [
     "lemon",
     "gate"
    ],
-   "picture": "We stand out on the road and look at the old gate: the lemon rolls out of it, past us, and the camera swings after it into the lit bazaar."
+   "picture": "The lemon climbs the little ramp, almost stops on the threshold of the old gate, tips over and is gone into the lit bazaar.",
+   "mood": "funny"
   },
   {
    "id": "l4",
    "who": "narr",
-   "text": "चायवाला झपटा, पर नींबू उँगलियों से निकल गया।",
-   "roman": "Chaiwala jhapta, par nimbu ungliyon se nikal gaya.",
+   "text": "चायवाला झपटा, हाथ में आई सिर्फ़ हवा।",
+   "roman": "Chaiwala jhapta, haath mein aayi sirf hawa.",
    "shows": [
     "chaiwala",
     "lemon"
    ],
-   "picture": "The lemon rolls past the tea stall. The tea man bends and grabs; his fingertips only push it on, faster."
+   "picture": "The lemon rolls past the tea stall. The tea man bends and grabs; his fingertips only push it on, faster.",
+   "mood": "fast"
   },
   {
    "id": "l5",
-   "who": "chaiwala",
-   "text": "अरे, यह तो भाग रहा है!",
-   "roman": "Are, yah to bhaag raha hai!",
+   "who": "narr",
+   "text": "अबे, यह तो मुझसे तेज़ है!",
+   "roman": "Abe, yeh to mujhse tez hai!",
    "shows": [
     "chaiwala",
     "lemon"
    ],
-   "picture": "He looks after it with an open mouth, his empty hand still in the air, then runs."
+   "picture": "He looks after it with an open mouth, his empty hand still in the air, then runs.",
+   "mood": "shocked",
+   "acts": "chaiwala"
   },
   {
    "id": "l6",
-   "who": "kid",
-   "text": "हटो, मेरा कैच!",
-   "roman": "Hato, mera catch!",
+   "who": "narr",
+   "text": "हटो सब, मेरा कैच!",
+   "roman": "Hato sab, mera catch!",
    "shows": [
     "kid",
     "lemon"
    ],
-   "picture": "The lemon in front of the lens; behind it the cricket boy comes running from the other pavement, both hands low, ready for the catch of his life."
+   "picture": "The lemon in front of the lens; behind it the cricket boy comes running from the other pavement, both hands low, ready for the catch of his life.",
+   "mood": "happy",
+   "acts": "kid"
   },
   {
    "id": "l7",
    "who": "narr",
-   "text": "कैच छूटा, ऊपर से ठोकर लग गई।",
-   "roman": "Catch chhoota, oopar se thokar lag gayi.",
+   "text": "कैच छूटा, और लगा छक्का!",
+   "roman": "Catch chhoota, aur laga chhakka!",
    "shows": [
     "kid",
     "lemon"
    ],
-   "picture": "His hands close on nothing and his shoe hits the lemon: it shoots over the road, the camera flies with it."
+   "picture": "The boy's hands close on nothing and his shoe hits the lemon: a six over the whole road, the camera flies with it.",
+   "mood": "fast"
   },
   {
    "id": "l8",
-   "who": "hawaldar",
-   "text": "रुक जा, पुलिस!",
-   "roman": "Ruk ja, police!",
+   "who": "narr",
+   "text": "रुक जा! पुलिस से भागता है?",
+   "roman": "Ruk ja! Police se bhaagta hai?",
    "shows": [
     "hawaldar",
     "lemon"
    ],
-   "picture": "The policeman steps in its way, one hand up as if it were a car."
+   "picture": "The policeman steps in its way, one hand up as if it were a car.",
+   "mood": "angry",
+   "acts": "hawaldar"
   },
   {
    "id": "l9",
    "who": "narr",
-   "text": "नींबू हवलदार की टाँगों के बीच से निकल गया।",
-   "roman": "Nimbu hawaldar ki taangon ke beech se nikal gaya.",
+   "text": "नींबू टाँगों के बीच से निकला, बिना चालान!",
+   "roman": "Nimbu taangon ke beech se nikla, bina chaalaan!",
    "shows": [
     "lemon",
     "hawaldar"
    ],
-   "picture": "Between his boots, the camera right behind it; he turns round after it, his hand still up."
+   "picture": "Between his boots; he bends after it, comes up and stares at us, then runs.",
+   "mood": "funny"
   },
   {
    "id": "l10",
    "who": "narr",
-   "text": "रुका तो सीधे चाचा के जूते पर।",
-   "roman": "Ruka to seedhe chacha ke joote par.",
+   "text": "दम फूला चाचा के जूते पर।",
+   "roman": "Dam phoola chacha ke joote par.",
    "shows": [
     "lemon",
     "chacha"
    ],
-   "picture": "Far down the street, slower and slower, it bumps against an old boot and stops. Up along him: the old uncle looks down over his glasses."
+   "picture": "Far down the street, slower and slower, it bumps against an old boot and stops. Up along him: the old uncle looks down over his glasses.",
+   "mood": "calm"
   },
   {
    "id": "l11",
-   "who": "chacha",
-   "text": "यह किसका नींबू है, भाई?",
-   "roman": "Yah kiska nimbu hai, bhai?",
+   "who": "narr",
+   "text": "यह भगोड़ा किसका है, भाई?",
+   "roman": "Yeh bhagoda kiska hai, bhai?",
    "shows": [
     "chacha",
     "lemon"
    ],
-   "picture": "He holds the lemon up, the red dot to us; behind him the three others come running up, out of breath."
+   "picture": "He holds the lemon up, the red dot to us; behind him the three others come running up, out of breath.",
+   "mood": "explaining",
+   "acts": "chacha"
   },
   {
    "id": "l11b",
-   "who": "kid",
+   "who": "narr",
    "text": "दीदी का!",
    "roman": "Didi ka!",
    "shows": [
     "kid",
     "lemon"
    ],
-   "picture": "The boy, out of breath, knows it at once and points back up the bazaar."
+   "picture": "The boy, out of breath, knows it at once and points back up the bazaar.",
+   "mood": "happy",
+   "acts": "kid"
   },
   {
    "id": "l12",
    "who": "narr",
-   "text": "चारों उसे लौटाने चल दिए।",
-   "roman": "Chaaron use lautane chal diye.",
+   "text": "चारों उसे घर छोड़ने चले।",
+   "roman": "Chaaron use ghar chhodne chale.",
    "shows": [
     "chacha",
     "chaiwala",
     "kid",
     "hawaldar"
    ],
-   "picture": "From behind and above: four people of four sizes walk back up the bazaar in a loose string, the uncle with the lemon in front."
+   "picture": "From behind and above: four people of four sizes walk back up the bazaar in a loose string, the uncle with the lemon in front.",
+   "mood": "story"
   },
   {
    "id": "l13",
    "who": "narr",
-   "text": "फाटक के पीछे दीदी का ठेला खड़ा था।",
-   "roman": "Phaatak ke peeche didi ka thela khada tha.",
+   "text": "फाटक के पीछे दीदी का ठेला।",
+   "roman": "Phaatak ke peeche didi ka thela.",
    "shows": [
     "vegetable cart",
     "didi",
     "gate"
    ],
-   "picture": "The camera rises over the gate: her cart, full of fresh vegetables, alone under the big tree."
+   "picture": "The camera rises over the gate: her cart, full of fresh vegetables, alone under the big tree.",
+   "mood": "calm"
   },
   {
    "id": "l13b",
    "who": "narr",
-   "text": "वहाँ कोई नहीं आता था।",
-   "roman": "Vahaan koi nahin aata tha.",
+   "text": "जहाँ मक्खी भी नहीं आती थी।",
+   "roman": "Jahaan makkhi bhi nahin aati thi.",
    "shows": [
     "vegetable cart",
     "didi"
    ],
-   "picture": "The empty lot round her cart; then the four walk in through the gate."
+   "picture": "The empty lot round her cart; then the four walk in through the gate.",
+   "mood": "sad"
   },
   {
    "id": "l14",
-   "who": "chacha",
-   "text": "अरे, यहाँ भी सब्ज़ी मिलती है?",
-   "roman": "Are, yahaan bhi sabzi milti hai?",
+   "who": "narr",
+   "text": "अरे, यहाँ सब्ज़ी भी मिलती है?",
+   "roman": "Are, yahaan sabzi bhi milti hai?",
    "shows": [
     "chacha",
     "hawaldar",
     "lemon",
     "vegetable cart"
    ],
-   "picture": "At the cart: the uncle looks at the vegetables with wide eyes and passes the lemon into the policeman's hand."
+   "picture": "At the cart: the uncle looks at the vegetables with wide eyes and passes the lemon into the policeman's hand.",
+   "mood": "shocked",
+   "acts": "chacha"
   },
   {
    "id": "l15",
-   "who": "didi",
-   "text": "रोज़ मिलती है, चाचा।",
-   "roman": "Roz milti hai, chacha.",
+   "who": "narr",
+   "text": "सब्ज़ी रोज़ मिलती है, आप नहीं!",
+   "roman": "Sabzi roz milti hai, aap nahin!",
    "shows": [
     "didi",
     "vegetable cart"
    ],
-   "picture": "Didi takes a tomato from the top of the pile and holds it up: fresh, every day."
+   "picture": "Didi takes a tomato from the top of the pile and holds it up: fresh, every day.",
+   "mood": "funny",
+   "acts": "didi"
   },
   {
    "id": "l16",
-   "who": "chaiwala",
+   "who": "narr",
    "text": "दो किलो टमाटर देना!",
    "roman": "Do kilo tamaatar dena!",
    "shows": [
     "chaiwala",
     "vegetable cart"
    ],
-   "picture": "The tea man points at the tomatoes."
+   "picture": "The tea man points at the tomatoes.",
+   "mood": "happy",
+   "acts": "chaiwala"
   },
   {
    "id": "l17",
-   "who": "kid",
-   "text": "मुझे गाजर!",
-   "roman": "Mujhe gaajar!",
+   "who": "narr",
+   "text": "और मुझे गाजर!",
+   "roman": "Aur mujhe gaajar!",
    "shows": [
     "kid",
     "vegetable cart"
    ],
-   "picture": "The boy on his toes at the carrots; didi comes along behind the cart to serve him."
+   "picture": "The boy on his toes at the carrots; didi comes along behind the cart to serve him.",
+   "mood": "happy",
+   "acts": "kid"
   },
   {
    "id": "l18",
    "who": "narr",
-   "text": "अब तो वहाँ लाइन लग गई!",
-   "roman": "Ab to vahaan line lag gayi!",
+   "text": "लो जी, लाइन लग गई!",
+   "roman": "Lo ji, line lag gayi!",
    "shows": [
     "didi",
     "chaiwala",
     "kid",
     "vegetable cart"
    ],
-   "picture": "Over didi's shoulder: she lays the tomato back, and across the cart the customers stand side by side."
+   "picture": "Over didi's shoulder: she lays the tomato back, and across the cart the customers stand side by side.",
+   "mood": "happy"
   },
   {
    "id": "l19",
-   "who": "hawaldar",
-   "text": "दीदी, नींबू पर यह लाल निशान क्यों?",
-   "roman": "Didi, nimbu par yah laal nishaan kyon?",
+   "who": "narr",
+   "text": "दीदी, इस पर लाल निशान क्यों?",
+   "roman": "Didi, is par laal nishaan kyon?",
    "shows": [
     "hawaldar",
     "lemon"
    ],
-   "picture": "The policeman turns the lemon in his fingers and finds the red dot. Close."
+   "picture": "The policeman turns the lemon in his fingers and finds the red dot. Close.",
+   "mood": "scary",
+   "acts": "hawaldar"
   },
   {
    "id": "l20",
-   "who": "didi",
-   "text": "पहचान के लिए, साहब।",
-   "roman": "Pehchaan ke liye, saahab.",
+   "who": "narr",
+   "text": "वर्दी है साहब, ड्यूटी पर था।",
+   "roman": "Vardi hai saahab, duty par tha.",
    "shows": [
     "didi",
     "lemon"
    ],
-   "picture": "Didi takes it from his hand with the calmest face in the bazaar and looks once along the line of customers."
+   "picture": "Didi takes it from his hand with the calmest face in the bazaar and looks once along the line of customers.",
+   "mood": "calm",
+   "acts": "didi"
   },
   {
    "id": "l21",
-   "who": "didi",
-   "text": "कल फिर गिरेगा।",
-   "roman": "Kal phir girega.",
+   "who": "narr",
+   "text": "कल फिर नौकरी छोड़ेगा!",
+   "roman": "Kal phir naukri chhodega!",
    "shows": [
     "lemon",
     "didi"
    ],
-   "picture": "She lays it on the slanting board, the same picture as the first frame, one finger holding it; a small smile. Hold. Nothing after it."
+   "picture": "She lays it on the slanting board, the same picture as the first frame, one finger holding it; a small smile. Hold. Nothing after it.",
+   "mood": "funny",
+   "acts": "didi"
   }
- ]
+ ],
+ "voice": "One narrator tells everything; in the lines marked acts he plays that person with a changed tone, as a storyteller in a bazaar does."
 }
