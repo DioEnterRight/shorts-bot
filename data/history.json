@@ -6492,7 +6492,8 @@
       "ig_state": "posted",
       "yt_video_id": "S8dDlQYQux4",
       "yt_state": "posted",
-      "published_at": "2026-12-13T21:49+05:30"
+      "published_at": "2026-12-13T21:49+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-183325-hi-renting-used-wedding-sherwan",
@@ -6558,7 +6559,8 @@
       "ig_state": "posted",
       "yt_video_id": "B4RcjXYpxmg",
       "yt_state": "posted",
-      "published_at": "2026-12-14T00:02+05:30"
+      "published_at": "2026-12-14T00:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-221726-en-the-1913-monte-carlo-streak",
@@ -11036,8 +11038,74 @@
         "ending": "callback"
       },
       "tag": "vid-20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "status": "published",
+      "created": "2026-12-27T18:38+05:30",
+      "slot": "2026-12-27 21:36",
+      "ig_media_id": "17973331179215823",
+      "ig_link": "https://www.instagram.com/reel/DhdVaRwRlqt/",
+      "ig_state": "posted",
+      "yt_video_id": "vO9z8OHx45A",
+      "yt_state": "posted",
+      "published_at": "2026-12-27T21:46+05:30"
+    },
+    {
+      "id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "title": "Uniform Wala 👔 Chhoti uniform se ₹21,000!",
+      "topic": "Outgrown school uniform resale before the April session",
+      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
+      "duration": 62.47,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261227-184044-hi-outgrown-school-uniform-resa",
+      "status": "published",
+      "created": "2026-12-27T21:07+05:30",
+      "slot": "2026-12-28 00:00",
+      "ig_media_id": "18053433824822486",
+      "ig_link": "https://www.instagram.com/reel/Dhdk-SUg7Bg/",
+      "ig_state": "posted",
+      "yt_video_id": "drB0FUbYrkI",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T00:02+05:30"
+    },
+    {
+      "id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "title": "The Bank Money Worth More Than Gold",
+      "topic": "Bank of Amsterdam agio",
+      "canonical_en": "Why did Amsterdam's 1609 Wisselbank money trade above real coins, and what happened when people stopped trusting it?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "money_explained",
+      "hook_type": "story",
+      "hook_line": "In Amsterdam, a receipt for silver was worth more than silver.",
+      "duration": 67.75,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261227-211717-en-bank-of-amsterdam-agio",
       "status": "queued",
-      "created": "2026-12-27T18:38+05:30"
+      "created": "2026-12-28T00:07+05:30"
     }
   ],
   "version": 2,
