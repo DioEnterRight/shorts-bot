@@ -155,7 +155,7 @@ export function build(ctx) {
   // ── trim round openings ──
   // outside casing: two sides, a head; a window has a sill too. Inside casing on the lining (Z = -WT)
   const cased = (n, F, [a, b, y0, y1], { out = true, inn = true, sill = false, zi = -WT, w = .09 } = {}) => {
-    for (const s of [-1, 1]) { const x = s < 0 ? a - w / 2 : b + w / 2; if (out) put(n, TR, at(bev(w, y1 - y0 + (sill ? 0 : .02), .04), x, (y0 + y1) / 2, .03), F); if (inn) put(n, TR, at(bev(w, y1 - y0, .018), x, (y0 + y1) / 2, zi - .009), F); }
+    for (const s of [-1, 1]) { const x = s < 0 ? a - w / 2 : b + w / 2; if (out) put(n, TR, at(bev(w, y1 - y0 + (sill ? 0 : .02), .0495), x, (y0 + y1) / 2, .0253), F); if (inn) put(n, TR, at(bev(w, y1 - y0, .018), x, (y0 + y1) / 2, zi - .009), F); }
     if (out) put(n, TR, at(bev(b - a + 2 * w + .08, .12, .05, true), (a + b) / 2, y1 + .06, .035), F); if (inn) put(n, TR, at(bev(b - a + 2 * w, .1, .02, true), (a + b) / 2, y1 + .05, zi - .01), F);
     if (sill) { put(n, TR, at(bev(b - a + .2, .05, .16, true), (a + b) / 2, y0 - .025, .03), F); put(n, TR, at(bev(b - a + .22, .035, .09, true), (a + b) / 2, y0 - .0175, zi - .03), F); put(n, TR, at(bev(b - a + .1, .09, .016, true), (a + b) / 2, y0 - .08, zi - .008), F); } };
   // a double-hung sash window: the frame in the wall's depth, the upper sash fixed, the lower one a group that slides up inside it
@@ -189,7 +189,7 @@ export function build(ctx) {
   const odoor = moving('office door', ODOOR[1], 0, OFF.hw + .016, PI); leafOf(odoor, 'office door', ODOOR[1] - ODOOR[0] - .008, ODOOR[2], .04, -1);
 
   // ── the ticket window: casing, drip cap, the counter through the wall, the brass grille with its arched pass, the shutter in its guides ──
-  { const F = FRONT, h = WIN.y1 - WIN.y0; for (const s of [-1, 1]) put('ticket_window casing', TR, at(bev(.1, h + .12, .04), s * (WIN.hw + .05), (WIN.y0 + WIN.y1) / 2 + .06, .035), F);
+  { const F = FRONT, h = WIN.y1 - WIN.y0; for (const s of [-1, 1]) put('ticket_window casing', TR, at(bev(.1, h + .12, .0545), s * (WIN.hw + .05), (WIN.y0 + WIN.y1) / 2 + .06, .0278), F);
     put('ticket_window casing', TR, at(bev(2 * WIN.hw + .3, .12, .05), 0, WIN.y1 + .06, .04), F); put('ticket_window casing', TR, at(bev(2 * WIN.hw + .36, .03, .12), 0, WIN.y1 + .135, .07), F); }
   // one oak top, cut in one piece: the outside ledge, the sill in the wall's opening, the clerk's counter inside
   { const a = WIN.hw + .1, b = COUNTER.hw, s = new THREE.Shape(); [[COUNTER.x0, -a], [FX - .005, -a], [FX - .005, -WIN.hw + .002], [XI0 + .004, -WIN.hw + .002], [XI0 + .004, -b], [COUNTER.x1, -b], [COUNTER.x1, b], [XI0 + .004, b], [XI0 + .004, WIN.hw - .002], [FX - .005, WIN.hw - .002], [FX - .005, a], [COUNTER.x0, a]].forEach(([x, z], i) => i ? s.lineTo(x, z) : s.moveTo(x, z)); s.closePath();
