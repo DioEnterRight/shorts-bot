@@ -5619,6 +5619,24 @@
       "video_id": "20261227-074952-en-why-bank-runs-happened-and-h",
       "status": "produced",
       "created": "2026-12-27T09:51+05:30"
+    },
+    {
+      "canonical_en": "How did the woman who invented the original Monopoly get paid only $500 when Parker Brothers bought it?",
+      "question": "Who really invented the game of Monopoly?",
+      "hook": "Monopoly was invented to teach people to hate landlords.",
+      "angle": "Lizzie Magie's 1904 Landlord's Game was meant as a lesson against monopolies, and she sold the patent to Parker Brothers in 1935 for $500 while Charles Darrow got the credit.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-123738-en-lizzie-magie-and-the-origin",
+      "status": "produced",
+      "created": "2026-12-27T13:39+05:30"
     }
   ],
   "backlog": [
@@ -7061,6 +7079,80 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay for gym memberships they don't use (DellaVigna & Malmendier)?",
+      "title": "Why You Pay a Gym to Skip It",
+      "question": "Why do we pay for a gym we never visit?",
+      "hook": "If you join a gym in January, you will probably overpay.",
+      "angle": "The study found members on monthly contracts paid about $600 a year and averaged 4.3 visits a month. Pay-per-visit would have cost less. The video presents it as a behavior pattern, not advice.",
+      "why_care": "It's the right season: this is the week people are about to sign up.",
+      "payoff": "They paid about $17 a visit, when a ten-visit pass cost $10.",
+      "visual_moments": [
+        "A man pays at a front desk and a calendar fills with empty days",
+        "Split screen: monthly card vs a stack of day passes",
+        "A turnstile gathering dust"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "versus",
+      "series": "Why Smart People Waste Money",
+      "hook_type": "what_if",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen/seasonal; AER 2006 study (about $70/month, 4.3 visits). Check exact figures before scripting",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-27T13:39+05:30"
+    },
+    {
+      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
+      "title": "The Shop That Ended Haggling",
+      "question": "Why did stores stop letting you haggle?",
+      "hook": "For centuries, nobody knew the real price of anything in a shop.",
+      "angle": "Shows haggling vs the tag in one scene. Wanamaker's Philadelphia store helped popularise one price for everyone. The quote about wasted advertising is skipped because it is disputed.",
+      "why_care": "It explains why we expect a tag today and how trust is built.",
+      "payoff": "The price tag was a promise before it was a number.",
+      "visual_moments": [
+        "Customer and shopkeeper arguing over a coat, with coins shifting",
+        "A shopkeeper hangs the first tag and the crowd gasps",
+        "Line forming outside the store"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Inventions in Every Shop",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "two_timelines",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "research_basis": "quoteinvestigator.com on Wanamaker (the famous ad quote is unconfirmed, so avoid it); fixed prices spread via Quakers and 19th-century department stores, so verify the exact Wanamaker claim and soften to 'helped popularise'",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "en",
+      "theme": "explainer",
+      "added": "2026-12-27T13:39+05:30"
     }
   ]
 }
