@@ -1,7 +1,7 @@
 # BIG CHECK, 27 December 2026
 
 Checked: `main` (f1537dfb), `wip/four-skills` (read at 5bbca692, patch made for 409dc363), `wip/lib-en-lead` (037ed3ef), the proof branches, the four built skills, the GitHub runs. `wip/test-video-en` was not on GitHub.
-Nothing on another branch was changed, nothing deleted, nothing posted. **73 faults: 7 blocker, 22 high, 31 mid, 13 low.**
+Nothing on another branch was changed, nothing deleted, nothing posted. **71 faults: 7 blocker, 22 high, 29 mid, 13 low.**
 BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what is only a suspicion stands under "Doubts".
 
 ## What to do with it
@@ -31,8 +31,8 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 8 | BLOCKER | Free skills: after a rough or mid with 3 or more faults the final can never be drawn, and a final can never pass | four-skills | in the patch |
 | 9 | BLOCKER | Claude skills: `judge <video> look` stops with an error on the way SKILL.md gives | four-skills | in the patch |
 | 35 | BLOCKER | The builder breaks the packed meshes of the skills (buyer gets broken things); after the join it also stops | four-skills | in the patch |
-| 54 | BLOCKER | The ORG film maker cannot put its film into the post queue | four-skills | text below |
-| 55 | BLOCKER | Free GitHub cannot draw the ORG final, and the maker only draws on its own machine | four-skills | text below |
+| 53 | BLOCKER | The ORG film maker cannot put its film into the post queue | four-skills | text below |
+| 54 | BLOCKER | Free GitHub cannot draw the ORG final, and the maker only draws on its own machine | four-skills | text below |
 | 3 | HIGH | The Hindi skill carries 108 MB of our proof pictures and GLB copies that nothing opens | four-skills | in the patch |
 | 10 | HIGH | A right answer with its reason counts as "no answer", and the skill then finds that same answer for ever | four-skills | in the patch |
 | 11 | HIGH | After about 4 to 6 films of one mood there is no music left, and the next film cannot be drawn; "another track is taken" also wipes the maker's cue list | four-skills | in the patch |
@@ -47,14 +47,14 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 37 | HIGH | From 1 January 2027 (4 days) the everyday Indian models stop matching | lib-en-lead, four-skills | in the patch, a part by hand |
 | 38 | HIGH | Hindi ward set asks for an English library file: the film's render stops | lib-en-lead | text below |
 | 39 | HIGH | New models are not in the library tables: `studio.py library` does not show them; the Hindi table cannot be synced | lib-en-lead | text below |
-| 43 | HIGH | A net hiccup of seconds throws away a finished 3-hour film | nobody | repaired on this branch |
-| 44 | HIGH | YouTube posts slide 12 min later every day, then one film a week never reaches YouTube | nobody | repaired on this branch |
-| 45 | HIGH | One film whose release is gone blocks all posting for ever | nobody | repaired on this branch |
-| 47 | HIGH | After the cleanup every post would crash: the post step needs the film workshop | four-skills | in the patch |
-| 48 | HIGH | After the cleanup the ticker dies and the numbers stop | nobody | text below |
-| 56 | HIGH | The maker's memory is never saved on GitHub, so films will repeat | four-skills | text below |
-| 62 | HIGH | Checks red on every PR and lib push: pillow advisory with no fixed version | four-skills and lib-en-lead  | text below |
-| 63 | HIGH | Daily video is made only as fast as it is posted (Blender 123-171 min, upload every 144 min) | nobody | text below |
+| 42 | HIGH | A net hiccup of seconds throws away a finished 3-hour film | nobody | repaired on this branch |
+| 43 | HIGH | YouTube posts slide 12 min later every day, then one film a week never reaches YouTube | nobody | repaired on this branch |
+| 44 | HIGH | One film whose release is gone blocks all posting for ever | nobody | repaired on this branch |
+| 46 | HIGH | After the cleanup every post would crash: the post step needs the film workshop | four-skills | in the patch |
+| 47 | HIGH | After the cleanup the ticker dies and the numbers stop | nobody | text below |
+| 55 | HIGH | The maker's memory is never saved on GitHub, so films will repeat | four-skills | text below |
+| 60 | HIGH | Checks red on every PR and lib push: pillow advisory with no fixed version | four-skills and lib-en-lead  | text below |
+| 61 | HIGH | Daily video is made only as fast as it is posted (Blender 123-171 min, upload every 144 min) | nobody | text below |
 | 2 | MID | A buyer who saved one own thing never sees a new model of ours | four-skills | in the patch |
 | 4 | MID | A broken download of the offline voice is called ready for ever | four-skills | in the patch |
 | 5 | MID | A file saved by PowerShell or Notepad makes the studio ask for sources of a made-up story | four-skills | in the patch |
@@ -72,33 +72,31 @@ BLOCKER = a buyer or the bot stops there for sure. Every fault is proved; what i
 | 31 | MID | The mistakes log in every brief and every judge question is our workshop diary, with broken sentences | four-skills | in the patch |
 | 32 | MID | build.py turns real commands and file names in the books into nonsense | four-skills | in the patch, a part by hand |
 | 40 | MID | umbrella.js crashes on load (it ships in the English skills) | lib-en-lead | text below |
-| 41 | MID | GLB files are 40 MB (Hindi) / 97 MB (English) of each skill and only serve as a "was saved" flag | four-skills | in the patch |
-| 46 | MID | The store of 2 films is too thin; a slot is given up while its film is nearly ready | nobody | repaired on this branch |
-| 49 | MID | Watch time is missing for every film after the 200th | nobody | repaired on this branch |
-| 50 | MID | A hanging Instagram kills the job before YouTube, again and again | nobody | repaired on this branch |
-| 51 | MID | A missing Instagram secret also stops YouTube and the queue | nobody | repaired on this branch |
-| 57 | MID | The ORG maker takes its font from the old engine's folder | four-skills | in the patch |
-| 58 | MID | A fix for black Blender finals was never joined | nobody | text below |
-| 59 | MID | A finished ORG video would tell YouTube "altered or synthetic: yes" | four-skills | text below |
-| 60 | MID | four-skills and lib-en-lead clash in 5 files: the join will stop | lib-en-lead | text below |
-| 61 | MID | Joining as it is makes main at least 9 times bigger for ever | four-skills, lib-en-lead | text below |
-| 64 | MID | The Hindi drone film has no priority anywhere | four-skills, lib-en-lead | text below |
-| 65 | MID | Free skill proof dies on the free quota | four-skills | text below |
-| 66 | MID | Two paid film proofs run at once; the old one tests a stale commit | four-skills | text below |
-| 67 | MID | Cloud GPU render (Modal credit) runs on every push of the pull request | four-skills | text below |
+| 45 | MID | The store of 2 films is too thin; a slot is given up while its film is nearly ready | nobody | repaired on this branch |
+| 48 | MID | Watch time is missing for every film after the 200th | nobody | repaired on this branch |
+| 49 | MID | A hanging Instagram kills the job before YouTube, again and again | nobody | repaired on this branch |
+| 50 | MID | A missing Instagram secret also stops YouTube and the queue | nobody | repaired on this branch |
+| 56 | MID | The ORG maker takes its font from the old engine's folder | four-skills | in the patch |
+| 57 | MID | A fix for black Blender finals was never joined | nobody | text below |
+| 58 | MID | A finished ORG video would tell YouTube "altered or synthetic: yes" | four-skills | text below |
+| 59 | MID | Joining as it is makes main at least 9 times bigger for ever | four-skills, lib-en-lead | text below |
+| 62 | MID | The Hindi drone film has no priority anywhere | four-skills, lib-en-lead | text below |
+| 63 | MID | Free skill proof dies on the free quota | four-skills | text below |
+| 64 | MID | Two paid film proofs run at once; the old one tests a stale commit | four-skills | text below |
+| 65 | MID | Cloud GPU render (Modal credit) runs on every push of the pull request | four-skills | text below |
 | 6 | LOW | "Change the two names below" in config.yaml: nobody reads them | four-skills | in the patch |
 | 20 | LOW | Four small proven ones | four-skills | in the patch, a part by hand |
 | 33 | LOW | Claude briefs demand a true story though made-up ones are allowed, and carry our test note | four-skills | text below |
 | 34 | LOW | A book the skill points to tells the AI to have the buyer pay other AIs | four-skills | text below |
-| 42 | LOW | Test scenes and unjudged files are shipped in the skills | four-skills | text below |
-| 52 | LOW | A new film with an old title is written down as posted, but never uploaded | nobody | repaired on this branch |
-| 53 | LOW | Titles over 90 letters are cut, and the check against a second upload then fails | nobody | repaired on this branch |
-| 68 | LOW | "Test mode: no keys used" Make spends Modal credit and can die on it | four-skills | text below |
-| 69 | LOW | Posting job installs unpinned packages beside the upload tokens | nobody | repaired on this branch |
-| 70 | LOW | Typed input is pasted into a shell script that holds API keys | all three | repaired on this branch |
-| 71 | LOW | Every job of Make video starts with a write token | nobody | repaired on this branch |
-| 72 | LOW | A failed model sheet does not say which rule failed | four-skills, lib-en-lead | text below |
-| 73 | LOW | Skill proof does not rerun when most of the skill's source changes | four-skills | text below |
+| 41 | LOW | Test scenes and unjudged files are shipped in the skills | four-skills | text below |
+| 51 | LOW | A new film with an old title is written down as posted, but never uploaded | nobody | repaired on this branch |
+| 52 | LOW | Titles over 90 letters are cut, and the check against a second upload then fails | nobody | repaired on this branch |
+| 66 | LOW | "Test mode: no keys used" Make spends Modal credit and can die on it | four-skills | text below |
+| 67 | LOW | Posting job installs unpinned packages beside the upload tokens | nobody | repaired on this branch |
+| 68 | LOW | Typed input is pasted into a shell script that holds API keys | all three | repaired on this branch |
+| 69 | LOW | Every job of Make video starts with a write token | nobody | repaired on this branch |
+| 70 | LOW | A failed model sheet does not say which rule failed | four-skills, lib-en-lead | text below |
+| 71 | LOW | Skill proof does not rerun when most of the skill's source changes | four-skills | text below |
 
 ## New ideas (none is in the ORG pack)
 
@@ -537,13 +535,7 @@ Lab: scratchpad/lab/library/ (merged/ = real merge tree a2332e80 + lib versions 
 - fix (tested: page READY): move these above `const K = thing('umbrella', {`: `const R = [], T = [], G = [], tips = []; let seen = -1;` and leave only `const dir = ...` at the old place (lab/library/fix_umbrella.diff).
 - held by: wip/lib-en-lead
 
-### 41. GLB files are 40 MB (Hindi) / 97 MB (English) of each skill and only serve as a "was saved" flag   [MID]
-- where: wip/four-skills build.py:239 (`s.put(ROOT / e["glb"] ...`); desk/director.py facts() only asks is_file()
-- proof: no studio command reads them. Lab build without them: same matcher table (83 hi, 146 en); skill 216 -> 177 MB (hi), 266 -> 168 MB (en), 0 leaks.
-- fix (tested with test builds, not with the test suite): lab/library/build_glb.diff: drop unsaved rows at build time, ship "glb": null, swap out the is_file line of facts() in the built director. No check gets looser: the filter moves to the build.
-- held by: wip/four-skills
-
-### 42. Test scenes and unjudged files are shipped in the skills   [LOW]
+### 41. Test scenes and unjudged files are shipped in the skills   [LOW]
 - where: wip/four-skills build.py:228
 - proof: built English skill has corner_grocery_inside_test.js, stage_test.js, swatch_aged.js, see_inside_show.js (nothing imports them); br_pos_van*, sentry_box are in no lib table / waiting for the judge.
 - fix (tested: --strict passes): in that lambda `not r.endswith(("_demo.js", "_test.js", "swatch_aged.js", "see_inside_show.js"))`. br_pos_van: lib lead decides (judge or leave out).
@@ -573,67 +565,67 @@ Every patch is a git diff against wt/main with a test that fails without it and 
 - **Tokens:** all work today. The YouTube refresh token has lived over 4 weeks, so it is not the 7-day test kind. Nothing warns BEFORE a token ends; after it, one "post by hand" issue per film (up to 10 a day). See IDEAS.
 - **Owner's hand:** issue #91 is open since 14 Dec: "Black Friday Was Never About Profit" never went to Instagram (two Meta errors 12 min apart).
 
-### 43. A net hiccup of seconds throws away a finished 3-hour film   [HIGH]
+### 42. A net hiccup of seconds throws away a finished 3-hour film   [HIGH]
 - where: main tools/save_state.sh:16-25
 - proof: Make 50343528131, 18 Dec 20:02:33: `fatal: ... Failed to connect to github.com port 443` then `##[error]Rebase conflict while saving bot state`, exit 1 on the FIRST try. Any failed `git pull` counts as a conflict, so the retry loop is never used. Film `vid-20261218-222748-en-bunko-kelly-and-the-wooden-s` still lies in the releases and in no history; the next slot (19 Dec 02:24) was missed.
 - fix: patches/01-save-state-retries-a-dead-net.patch: only a really open rebase is a conflict; otherwise 7 tries over about 5 min. Tested with real git and a dead pull (3 tests).
 - held by: nobody (same file in wip/four-skills, the patch applies there too)
 
-### 44. YouTube posts slide 12 min later every day, then one film a week never reaches YouTube   [HIGH]
+### 43. YouTube posts slide 12 min later every day, then one film a week never reaches YouTube   [HIGH]
 - where: main config.yaml:197 (`youtube_channel_daily_cap: 10`) with 10 slots a day
 - proof: cap 10 per rolling 24 h = 10 slots a day, so each slot must wait until yesterday's same upload is 24 h old; Post looks every 12 min. Log 25 Dec, slot 19:12: Instagram 19:16, `YouTube waits for the channel cap ... room again at 19:49`, uploaded 20:00. That slot from 20 to 25 Dec: 2, 7, 16, 26, 37, 48 min late. After 60 min the film is skipped on YouTube: 11 and 18 Dec (ledger `rejected`; 4 Dec too). On 26 Dec a missed slot gave one spare, and every later post was on time again.
 - fix: patches/02-youtube-cap-has-one-spare.patch: 11 + a test that the cap is above the slots a day. The repo's own simulation (28 days, 20 seeds): cap 10 = 1.95 skips a week, cap 11 = 0. Still 10 uploads a day; the config note asks for a week without pauses before raising, there was a month.
 - held by: nobody
 
-### 45. One film whose release is gone blocks all posting for ever   [HIGH]
+### 44. One film whose release is gone blocks all posting for ever   [HIGH]
 - where: main pipeline/publish.py:194-196 and 240
 - proof: a half-posted film always goes first; if `gh release download` fails, the run ends before anything is counted. Test with a fake gh: every run dies on the same film, the ready film behind it never posts. (Not seen live yet.)
 - fix: patches/03-a-missing-release-does-not-block-the-queue.patch: after 5 failed runs (about 1 h) the film becomes "blocked" with one issue, the next one posts.
 - held by: nobody. publish.py in wip/four-skills differs near line 241, there the patch needs a hand merge.
 
-### 46. The store of 2 films is too thin; a slot is given up while its film is nearly ready   [MID]
+### 45. The store of 2 films is too thin; a slot is given up while its film is nearly ready   [MID]
 - where: main config.yaml:43 (`make_ahead: 2`), pipeline/schedule.py:21,125 (45 min)
 - proof: 25 Dec: seven Makes in a row of 156-192 min. Post 51835277882 at 00:49 IST: `No video ready for 2026-12-26 00:00`; the film was ready at 00:54.
 - fix: patches/06-a-slow-make-costs-no-slot.patch: make_ahead 3, wait 70 min (hourly slots keep 45). Simulated with the 56 real Make times: 0.61 missed slots a week -> 0.05. Costs one extra film once, not per day. Apply it after the Hindi drone film, it uses the farm in the idle gaps.
 - held by: nobody
 
-### 47. After the cleanup every post would crash: the post step needs the film workshop   [HIGH]
+### 46. After the cleanup every post would crash: the post step needs the film workshop   [HIGH]
 - where: wip/four-skills pipeline/sz_gate.py:70-75, called by pipeline/publish.py:242 for EVERY film
 - proof: post_ok() imports pipeline/director.py, which imports `one_draw` from sz/ours/tools. Run without `sz/`: `ModuleNotFoundError: No module named 'one_draw'` even for a plain film. With `sz/` there it works (tested with exactly the packages the Post job installs).
 - fix: patches/for-wip-four-skills/plain-films-post-without-the-workshop.patch (2 lines: a film that is not `engine: sz` returns before the import). Tested: `(True, 'not an ORG video')` without `sz/`.
 - held by: wip/four-skills
 
-### 48. After the cleanup the ticker dies and the numbers stop   [HIGH]
+### 47. After the cleanup the ticker dies and the numbers stop   [HIGH]
 - where: main tools/ticker.py:24,32,87; .github/workflows/make-video.yml:120-129
 - proof: repo with only the posting files: `python tools/ticker.py --once` -> `FileNotFoundError: ... make-video.yml`. Without the ticker posting hangs on GitHub's cron (4 of 120 starts a day). And the only place that runs `pipeline.analytics` (stats + language per slot) is a step of Make video.
 - fix: patches/at-the-cleanup/posting-without-make.patch (after bridge.patch): the ticker skips a workflow that is gone, the stats step moves into Post, once a day. Tested. Use it only when make-video.yml goes, otherwise the stats run twice.
 - held by: nobody
 
-### 49. Watch time is missing for every film after the 200th   [MID]
+### 48. Watch time is missing for every film after the 200th   [MID]
 - where: main pipeline/youtube.py:179 (`ids[:200]`, oldest first)
 - proof: data/analytics.json, films with `yt_avg_view_pct` per 50: 47, 48, 50, 50, 0, 0, 0. So 122 of 322, all the newest, have none, and the idea writer learns from old films only.
 - fix: patches/08-watch-time-for-all-films.patch: asks in groups of 200. Tested with 322.
 - held by: nobody
 
-### 50. A hanging Instagram kills the job before YouTube, again and again   [MID]
+### 49. A hanging Instagram kills the job before YouTube, again and again   [MID]
 - where: main pipeline/instagram.py:214-224 and 250-272; post-video.yml:28 (30 min)
 - proof: 4 ways x 40 checks x 15 s = 41 min of waiting, the job has 30. The try is counted only after all ways, so the next run starts over. Shown with a fake clock. (Not seen live: normal processing takes 3 checks.)
 - fix: patches/05-a-hanging-instagram-leaves-time-for-youtube.patch: no new way after 9 min.
 - held by: nobody
 
-### 51. A missing Instagram secret also stops YouTube and the queue   [MID]
+### 50. A missing Instagram secret also stops YouTube and the queue   [MID]
 - where: main pipeline/common.py:81 (`sys.exit` inside `env()`)
 - proof: SystemExit passes every `except Exception` in publish.py. Test without IG_USER_ID: no YouTube upload, no counted try, the same film for ever.
 - fix: patches/04-a-missing-secret-does-not-stop-the-other-platform.patch: raises RuntimeError. Then YouTube posts and Instagram becomes "by hand" after 2 tries.
 - held by: nobody
 
-### 52. A new film with an old title is written down as posted, but never uploaded   [LOW]
+### 51. A new film with an old title is written down as posted, but never uploaded   [LOW]
 - where: main pipeline/publish.py:115-120
 - proof: history has 3 films (20261127-043518, 20261130-032547, 20261201-044359) with the YouTube id of an older film of the same title.
 - fix: patches/07-same-title-is-not-the-same-film.patch: an id that already belongs to another film does not count. The check after lost state stays.
 - held by: nobody
 
-### 53. Titles over 90 letters are cut, and the check against a second upload then fails   [LOW]
+### 52. Titles over 90 letters are cut, and the check against a second upload then fails   [LOW]
 - where: main pipeline/youtube.py:42-44, publish.py:115
 - proof: the skills allow 100 letters (guide/package.md). A 93-letter title goes up as 90 letters + #shorts, and `_norm` of both is no longer equal. The daily films reach 64 letters at most, so only skill films are hit.
 - fix: patches/09-long-titles-stay-whole.patch. Tested for 20, 90, 92, 93 and 100 letters.
@@ -659,7 +651,7 @@ Not carried: thumbnail.png and the pinned comment (publish.py has no place for t
 
 Base: wt/four = wip/four-skills 5bbca692, wt/lib = 037ed3ef, main f1537dfb. Lab and scripts: lab/inventory/.
 
-### 54. The ORG film maker cannot put its film into the post queue   [BLOCKER]
+### 53. The ORG film maker cannot put its film into the post queue   [BLOCKER]
 - where: wip/four-skills pipeline/sz_make.py:127-138 (film), :461 (main); sz/ours/tools/finish_episode.py:75,84; pipeline/produce.py:183-203; .github/workflows/make-video.yml:47-52,82
 - proof: nothing in sz_make/finish_episode calls produce.queue. produce.queue() on finish_episode's meta.json (upload stubbed): `KeyError 'id'`. Daily job runs pipeline.produce (old kit, make-video.yml:236-238); the ORG maker runs only by hand, contents: read, --test.
 - fix: new adapter, TESTED in lab (row "queued", both files handed to the release, synthetic_youtube False; upload stubbed). Then a scheduled ORG job must call it (not written):
@@ -678,44 +670,38 @@ def queue_org(ep, story):   # pipeline/sz_make.py, after Film.make() passed, nev
 ```
 - held by: wip/four-skills
 
-### 55. Free GitHub cannot draw the ORG final, and the maker only draws on its own machine   [BLOCKER]
+### 54. Free GitHub cannot draw the ORG final, and the maker only draws on its own machine   [BLOCKER]
 - where: wip/four-skills pipeline/sz_make.py:129; sz/ours/tools/render_chunks.sh:18; sz/ours/DECISION_RENDER.md:3; sz/ours/ESTIMATE.md:47-53; config.yaml schedule.every_minutes: 144
 - proof: film() runs render_chunks.sh -> node render_gpu.mjs locally. DECISION_RENDER.md: "Decision: No for the final" on free runners (32-43 h wall per heavy video). The only cloud GPU path, pipeline/render_hosts.py (Modal, paid above its free credit), is never called by sz_make. config asks for 10 uploads a day.
 - fix: owner must choose (no diff): (1) accept the lavapipe sky difference and build a GitHub final backend; or (2) Modal with far fewer films a day; before the old engine is removed. Not tested.
 - held by: wip/four-skills
 
-### 56. The maker's memory is never saved on GitHub, so films will repeat   [HIGH]
+### 55. The maker's memory is never saved on GitHub, so films will repeat   [HIGH]
 - where: wip/four-skills tools/save_state.sh:9; pipeline/look.py:274, variety.py:196, sz_sound.py:104
 - proof: save_state.sh does `git add data` only; the three histories are sz/ours/look_history.json, variety_history.json, history.json (under sz/ours). A runner is thrown away after the run.
 - fix: in the job that will make ORG films (not tested): env `SZ_LOOK_HISTORY: ${{ github.workspace }}/data/sz_look_history.json`, same for SZ_VARIETY_HISTORY and SZ_SOUND_HISTORY; copy sz/ours/look_history.json there once. The episode folder (sz/ws/episodes) also needs saving, or a stopped film cannot go on next run.
 - held by: wip/four-skills
 
-### 57. The ORG maker takes its font from the old engine's folder   [MID]
+### 56. The ORG maker takes its font from the old engine's folder   [MID]
 - where: wip/four-skills sz/ours/tools/add-ours.mjs:17; sz/ours/skills/build.py:255
 - proof: line reads '.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'. Removing kit code/ (96 MB) breaks the maker. toon2d/fonts has the same file (sha1 dd3b4a76 both).
 - fix: TESTED (node --check ok, build ok, shipped add-ours.mjs identical). In add-ours.mjs AND in the swap() string of build.py:255 use
   `path.join(OURS, '..', '..', 'toon2d', 'fonts', 'Poppins-ExtraBold.ttf')`
 - held by: wip/four-skills
 
-### 58. A fix for black Blender finals was never joined   [MID]
+### 57. A fix for black Blender finals was never joined   [MID]
 - where: branch Dio/blender-black-frame dfc15259 (PR #95); main pipeline/blender_render.py
 - proof: `grep -c "black_frames|BLACK_Y"` = 0 on main and on wip/four-skills, while config.yaml studio.renderer: blender. Its commit message: 5 of 17 finals redone, about 12 runner-hours each (their number, not re-measured). git merge-tree: clean on main and on four-skills.
 - fix: merge PR #95 (3 files). Not tested beyond the trial merge.
 - held by: nobody (main only)
 
-### 59. A finished ORG video would tell YouTube "altered or synthetic: yes"   [MID]
+### 58. A finished ORG video would tell YouTube "altered or synthetic: yes"   [MID]
 - where: wip/four-skills sz/ours/tools/finish_episode.py:75; pipeline/youtube.py:94
 - proof: finish_episode writes no synthetic_youtube; youtube.py: `meta.get("synthetic_youtube", True)`; config.yaml says youtube_synthetic: false.
 - fix: covered by the adapter above (`**produce.disclosure(load_config())`), tested there.
 - held by: wip/four-skills
 
-### 60. four-skills and lib-en-lead clash in 5 files: the join will stop   [MID]
-- where: sz/ours/lib/en/props/{barbed_wire_fence,czech_hedgehog,park_bench}.js; sz/ours/models/proof/corner_grocery/{open,walk}.json
-- proof: `git merge-tree --write-tree wip/four-skills wip/lib-en-lead` -> rc=1, these 5 paths.
-- fix: the lib session joins four-skills into lib-en-lead, takes its own newer models, re-judges those three; rebuild the four skills after. Not tested.
-- held by: wip/lib-en-lead
-
-### 61. Joining as it is makes main at least 9 times bigger for ever   [MID]
+### 59. Joining as it is makes main at least 9 times bigger for ever   [MID]
 - where: the join of wip/four-skills + wip/lib-en-lead into main
 - proof: full clone: main history 80 MB; after a join of both about 1150 MB with history, 727 MB squashed; squashed without any */proof/ folder about 303 MB (proof pictures alone are 423 MB packed).
 - fix: decide before the join: keep proof folders on a side branch or release file, then SQUASH. tests/test_model_library.py and test_lib_split.py read proof files, so they move with it. Not tested.
@@ -743,7 +729,7 @@ def queue_org(ep, story):   # pipeline/sz_make.py, after Film.make() passed, nev
 - One Blender final = 613-845 job minutes; a Remotion final = 126. Today 8 videos.
 - Posting today was on time (slot + 2 to 13 minutes).
 
-### 62. Checks red on every PR and lib push: pillow advisory with no fixed version   [HIGH]
+### 60. Checks red on every PR and lib push: pillow advisory with no fixed version   [HIGH]
 - where: wip/four-skills, wip/lib-en-lead, main .github/workflows/checks.yml:34
 - proof: run 52140137985: `1287 passed` then step "Dependency audit (Python)": `pillow 13.0.0 CVE-2026-137940` (Fix Versions empty), exit 1. Same on 52129777077, 52124090825, 52137000260, 52124567366, 52130692689. PyPI newest pillow = 13.0.0. Not a bug in our code: it is in ImageMath integer divide, and `grep -rn ImageMath *.py` finds nothing.
 - fix (tested with pillow==13.0.0 only: audit passes on four and lib, the guard fails on a planted `ImageMath` import; actionlint ok). It hides one named hole only while ImageMath is unused; owner should know:
@@ -754,67 +740,67 @@ def queue_org(ep, story):   # pipeline/sz_make.py, after Film.make() passed, nev
 ```
 - held by: wip/four-skills and wip/lib-en-lead (main has the same line)
 
-### 63. Daily video is made only as fast as it is posted (Blender 123-171 min, upload every 144 min)   [HIGH]
+### 61. Daily video is made only as fast as it is posted (Blender 123-171 min, upload every 144 min)   [HIGH]
 - where: main config.yaml:34 (`every_minutes: 144`), config.yaml:138 (`renderer: blender`), .github/workflows/render-chunks.yml:33 (`max-parallel: 8`), make-video.yml (`group: shorts-make`, one at a time)
 - proof: today's `make` jobs: Blender 123, 144, 148, 171 min (average 146); Remotion 64, 80. `make_ahead: 2`; data/history.json had 1 queued at 18:43. One slower day or one failed Make and a slot goes out late.
 - fix (not tested; owner picks): render-chunks.yml `max-parallel: 8` -> `12` (24 chunks in 2 waves, not 3: about 25-30 min sooner, same minutes, 4 more machines while it runs). Or config.yaml `renderer: remotion` (half the time, a fifth of the machines, but the final look changes).
 - held by: nobody (main only)
 
-### 64. The Hindi drone film has no priority anywhere   [MID]
+### 62. The Hindi drone film has no priority anywhere   [MID]
 - where: all .github/workflows/*.yml on wt/four, wt/lib, wt/main; sz/ours/ci/sheets.sh (only rule: 4 slots for the library)
 - proof: no workflow, variable or slot rule names it; commit search "drone" = 0 hits. It queues behind whatever is pushed: Checks waited up to 29 min today, Model sheets 21, Post 10.
 - fix (syntax checked with actionlint on model-sheets; skip behaviour not tested): add to the `draw` job of sz/ours/ci/model-sheets.yml and cast-sheets.yml, and to `plan` and `tests` of skill-proof.yml: `if: vars.HOLD_BUILD != 'true'` (combine with `&&` where an `if:` exists). Owner sets the repo variable HOLD_BUILD=true in the web settings while the film renders. A skipped push must be pushed again.
 - held by: wip/four-skills, wip/lib-en-lead
 
-### 65. Free skill proof dies on the free quota   [MID]
+### 63. Free skill proof dies on the free quota   [MID]
 - where: wip/four-skills sz/ours/skills/free_proof.py (chat), secret FREELLMAPI_KEYS
 - proof: run 52138774032 log: `running ... with 4 provider key(s)`, `All models exhausted: 1 route checked ... Add more API keys`, `cooldown reset ~15h`, then `no free model answered for half an hour`. The live bot uses the same secret.
 - fix (not tested): owner adds more free provider keys to the secret (in GitHub settings, never in chat), and the free proof runs once after the quota resets. 989f539a ("patient") already waits longer; running now.
 - held by: wip/four-skills
 
-### 66. Two paid film proofs run at once; the old one tests a stale commit   [MID]
+### 64. Two paid film proofs run at once; the old one tests a stale commit   [MID]
 - where: wip/four-skills .github/workflows/skill-proof.yml:19 (`group: skill-proof-${{ github.sha }}`)
 - proof: run 52124562420 (258aaffe, film job since 15:11) and 52152669554 (39d7327f, film since 18:29) both in_progress at 18:49, both on the owner's Claude quota.
 - fix (actionlint ok): under `film:` add `concurrency: {group: skill-proof-film, cancel-in-progress: false}`. Today: the film session decides whether to cancel 52124562420 (it stops itself by about 20:50).
 - held by: wip/four-skills
 
-### 67. Cloud GPU render (Modal credit) runs on every push of the pull request   [MID]
+### 65. Cloud GPU render (Modal credit) runs on every push of the pull request   [MID]
 - where: wip/four-skills .github/workflows/sz-cloud-render.yml:10-15 (`pull_request: paths:`)
 - proof: commit 5bbca692 changed only tests/test_skills.py, yet run 52140137930 rendered on Modal: GitHub matches paths against the whole PR diff (PR #116 holds sz/ours/gpu/soft.mjs). 8 such runs today, about USD 0.03 each (the file's own number).
 - fix (not tested): replace the trigger by `push: {branches: [...], paths: [same list]}` (push paths look only at the pushed commits), or set the job `if: vars.CLOUD_CHECK == 'true'`.
 - held by: wip/four-skills
 
-### 68. "Test mode: no keys used" Make spends Modal credit and can die on it   [LOW]
+### 66. "Test mode: no keys used" Make spends Modal credit and can die on it   [LOW]
 - where: wip/four-skills .github/workflows/make-video.yml:9 and :176-185
 - proof: step "Cloud GPU render check" has `if: env.TEST == 'true'` with MODAL_TOKEN_ID/SECRET, no `continue-on-error`, and stands before the video is made; its guard refuses at 80 % of the credit.
 - fix (actionlint ok): add `continue-on-error: true` to the step and change the input text to "nothing posted; one small cloud render check".
 - held by: wip/four-skills
 
-### 69. Posting job installs unpinned packages beside the upload tokens   [LOW]
+### 67. Posting job installs unpinned packages beside the upload tokens   [LOW]
 - where: main .github/workflows/post-video.yml:68 (also :59)
 - proof: `pip install -q requests pyyaml google-api-python-client google-auth`, then `python -m pipeline.publish` with IG_PAGE_TOKEN and YT_REFRESH_TOKEN. Every 12 minutes a new release could break or poison posting.
 - fix (versions = PyPI newest today; not run in a post job): `pip install -q requests==2.34.2 pyyaml==6.0.5 google-api-python-client==2.204.1 google-auth==2.63.7`
 - held by: nobody (main only)
 
-### 70. Typed input is pasted into a shell script that holds API keys   [LOW]
+### 68. Typed input is pasted into a shell script that holds API keys   [LOW]
 - where: main .github/workflows/tts-ab.yml:50; wip/four-skills and wip/lib-en-lead :110
 - proof: `TTS_LINEUP="${{ inputs.lineup }}" python tools/tts_ab.py`; lab: input `"; echo INJECTED-RAN; "` ran the echo. Only people with write access can dispatch it.
 - fix (tested): add `LINEUP: ${{ inputs.lineup }}` to the step `env:` and write `TTS_LINEUP="$LINEUP"`.
 - held by: all three
 
-### 71. Every job of Make video starts with a write token   [LOW]
+### 69. Every job of Make video starts with a write token   [LOW]
 - where: main .github/workflows/make-video.yml:31-34 (workflow `permissions: contents/issues/actions: write`), :75-76 (GH_TOKEN for all steps of `make`)
 - proof: `gate` has no own `permissions`, so it installs pyyaml with contents: write; checkout keeps the token on disk; in `make` npm/pip installs and the Claude calls (WebSearch, WebFetch) run with it.
 - fix (actionlint ok): under `gate:` add `permissions: {contents: read, actions: write}` and `persist-credentials: false` on its checkout. Moving GH_TOKEN to single steps needs a test run first.
 - held by: nobody (main only; same on four and lib)
 
-### 72. A failed model sheet does not say which rule failed   [LOW]
+### 70. A failed model sheet does not say which rule failed   [LOW]
 - where: wip/four-skills and lib sz/ours/ci/model_sheet.sh, the `round` line (`tail -3 "$D/round.log"`)
 - proof: runs 52139254714 and 52152896014 show only "open .../sheet.jpg and write the defects" and "exit code 1"; the failed rows are in the artifact only.
 - fix (not tested): after that `tail`, add `grep -B1 -A2 '"ok": false' "$D/round.log" | head -30`
 - held by: wip/four-skills, wip/lib-en-lead
 
-### 73. Skill proof does not rerun when most of the skill's source changes   [LOW]
+### 71. Skill proof does not rerun when most of the skill's source changes   [LOW]
 - where: wip/four-skills .github/workflows/skill-proof.yml:16
 - proof: `paths: ['sz/ours/skills/**', ...]`, while sz/ours/skills/build.py also copies pipeline/, sz/pack, sz/ours/{lib,tools}, the kit and toon2d/fonts (build.py:23-24, :175, :271, :330).
 - fix (not tested; costs Windows machines, so better: run it by hand once before the join): `gh workflow run skill-proof.yml` on the final commit, or add those folders to `paths`.
