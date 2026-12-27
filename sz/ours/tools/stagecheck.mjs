@@ -92,7 +92,7 @@ async function pageInit() {
   // three-mesh-bvh (MIT, sz/ws dependency): bounding-volume trees make the many raycasts per frame cheap on big terrains
   let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); THREE.Mesh.prototype.raycast = bvh.acceleratedRaycast; } catch (e) { console.warn('stagecheck: no three-mesh-bvh, slow raycasts'); }
   const built = new WeakSet(), tree = m => { const g = m.geometry; if (!bvh || !g || built.has(g) || !g.attributes?.position) return; built.add(g); try { g.boundsTree = new bvh.MeshBVH(g); } catch {} };
-  const { ctx, api } = window.SZ, sc = ctx.scene, cam = ctx.camera;
+  const { ctx, api } = (window.ORG || window.SZ), sc = ctx.scene, cam = ctx.camera;
   const FX = /spark|smoke|steam|dust|puff|fx|flash|glow|ray|beam|fog|rain|snow|flake|leaf|leaves|cloud|sky|halo|flare|shadow|decal|caption|ember|fire|flame|bubble|splash/i;
   const SOFT = /grass|hay|straw|foliage|leaf|leaves|bush|reed|weed|flower|fern|card|billboard|fog|smoke|steam|dust|glow|beam|ray|light ?cone|halo|sky|cloud|water|shadow|decal|haze|mist/i;
   const V = () => new THREE.Vector3(), box = new THREE.Box3(), rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0);
@@ -299,7 +299,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, railGrips: api.railGrips || [], dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: (((window.ORG || window.SZ).L && (window.ORG || window.SZ).L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
