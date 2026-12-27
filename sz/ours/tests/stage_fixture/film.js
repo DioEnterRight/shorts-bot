@@ -137,7 +137,7 @@ export async function build(ctx) {
         else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
         else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA, ...LH }));
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA, ...LH }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().addScaledVector(along, .065) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
+        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().add(V(0, .06, 0)) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
         else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB, ...LH }));
         else if (TOPG && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];
@@ -155,6 +155,8 @@ export async function build(ctx) {
       a.draw(SA, { t }); b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
+      if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.1, 1.5)) * (1 - ss(seg(t, 4.1, 4.5))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
+        parcel.updateWorldMatrix(true, false); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up, face, up.clone().cross(face))).premultiply(parcel.getWorldQuaternion(new THREE.Quaternion()).invert()); card.quaternion.identity().slerp(q, k); }
       if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
       if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
       cup.position.copy(at(.3, 0, -.25)); cup.visible = (bad === 'pop' && t >= 2.0) || (bad === 'cutpop' && t >= cutT);
