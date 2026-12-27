@@ -11,14 +11,14 @@ import { kit, own, painted, thing, clamp } from '../lib/thing.js';
 const WIDE = .22, LEN = 1.80, THICK = .0064, NU = 40, NV = 200, NECK = .82, BAR = [.985, .070], FR = .098;
 const V = (x, y, z) => new THREE.Vector3(x, y, z), ss = v => { v = clamp(v); return v * v * (3 - 2 * v); };
 // the way of the scarf's middle line: [place, direction of its width, how wide it lies, how deep its folds are]
-const hook = () => { const [y, z] = BAR, r = .019, K = [], k = (p, w, c, a, roll = 0) => K.push({ p: V(...p), w: V(...w), c, a, roll });
+const hook = () => { const [y, z] = BAR, r = .019, K = [], k = (p, w, c, a, roll = 0) => K.push({ p: V(...p), w: V(...w), c, a, roll, tu: 0 });
   k([-.040, .100, z - r - .004], [1, .03, 0], .200, .006); k([-.038, .30, z - r + .004], [1, .01, .04], .188, .009); k([-.030, .55, z - r - .002], [1, -.01, -.03], .168, .011); k([-.016, .80, z - r], [1, 0, 0], .140, .011); k([-.004, .93, z - r], [1, 0, 0], .124, .005, .5);
   for (let i = 0; i <= 6; i++) { const a = Math.PI * i / 6; k([-.002 + .006 * i / 6, y + r * Math.sin(a), z - r * Math.cos(a)], [1, 0, 0], .126, .0035, .5); }
-  k([.006, .93, z + r + .001], [1, 0, 0], .124, .005, .5); k([.018, .78, z + r + .006], [1, -.02, .03], .145, .012); k([.032, .55, z + r + .002], [1, .01, -.04], .172, .011); k([.040, .33, z + r + .009], [1, 0, .03], .190, .009); k([.043, .145, z + r + .004], [1, -.03, 0], .200, .006); return K; };
-const neck = () => { const K = [], k = (p, w, c, a) => K.push({ p: V(...p), w: V(...w), c, a }), o = (deg, y, rho) => [rho * Math.cos(deg * Math.PI / 180), NECK + y, rho * Math.sin(deg * Math.PI / 180)];
-  k([-.085, .135, .146], [1, 0, 0], .185, .007); k([-.082, .34, .150], [1, .02, 0], .175, .009); k([-.072, .55, .155], [1, .08, 0], .160, .010); k([-.050, .690, .150], [1, .25, 0], .130, .010); k([0, .755, .122], [.55, .8, .05], .098, .006, .8);
-  for (const [d, y] of [[48, -.020], [15, 0], [-25, .012], [-65, .020], [-105, .020], [-145, .014], [-185, .008], [-222, .004]]) k(o(d, y, .0745), [0, 1, 0], .088, .0042, 1);
-  k([-.010, .775, .112], [-.45, .88, .05], .098, .006, .8); k([.045, .715, .162], [1, .35, 0], .125, .010); k([.074, .58, .178], [1, .08, 0], .155, .011); k([.082, .40, .160], [1, -.02, 0], .172, .009); k([.086, .20, .150], [1, 0, 0], .185, .007); return K; };
+  k([.006, .93, z + r + .001], [1, 0, 0], .124, .005, .5); k([.018, .78, z + r + .011], [1, -.02, .03], .145, .012); k([.032, .55, z + r + .007], [1, .01, -.04], .172, .011); k([.040, .33, z + r + .014], [1, 0, .03], .190, .009); k([.043, .145, z + r + .009], [1, -.03, 0], .200, .006); return K; };
+const neck = () => { const K = [], k = (p, w, c, a, roll = 0, tu = 0) => K.push({ p: V(...p), w: V(...w), c, a, roll, tu }), o = (deg, y, rho) => [rho * Math.cos(deg * Math.PI / 180), NECK + y, rho * Math.sin(deg * Math.PI / 180)];
+  k([-.085, .135, .146], [1, 0, 0], .185, .007); k([-.082, .34, .150], [1, .02, 0], .175, .009); k([-.072, .55, .155], [1, .08, 0], .160, .010); k([-.050, .690, .150], [1, .25, 0], .130, .010, 0, .15); k([0, .755, .122], [.55, .8, .05], .098, .006, .8, .7);
+  for (const [d, y] of [[48, -.020], [15, 0], [-25, .012], [-65, .020], [-105, .020], [-145, .014], [-185, .008], [-222, .004]]) k(o(d, y, .083), [0, 1, 0], .060, .002, 1, 1);
+  k([-.010, .775, .112], [-.45, .88, .05], .098, .006, .8, .7); k([.045, .715, .162], [1, .35, 0], .125, .010, 0, .15); k([.074, .58, .178], [1, .08, 0], .155, .011); k([.082, .40, .160], [1, -.02, 0], .172, .009); k([.086, .20, .150], [1, 0, 0], .185, .007); return K; };
 // ── tubes, sheets and ribbons that are laid again for every pose ──
 function sheet(nu, nv, thick, material, name, uvw = 1, uvh = 1) {   // two skins and a rim round them; lay(P) with P(i, j) -> Vector3; the outer skin looks along du × dv
   const n = (nu + 1) * (nv + 1), id = (i, j) => j * (nu + 1) + i, rim = []; for (let i = 0; i < nu; i++) rim.push([i, 0]); for (let j = 0; j < nv; j++) rim.push([nu, j]); for (let i = nu; i > 0; i--) rim.push([i, nv]); for (let j = nv; j > 0; j--) rim.push([0, j]);
@@ -60,9 +60,10 @@ export async function build(ctx, { parent = null, scale = 1, setting = 'hook', f
   cloth = sheet(NU, NV, THICK, wool, 'scarf', 1, 1); K.inner.add(cloth); K.node.scarf = cloth;
   const frames = sway => [...Array(NV + 1).keys()].map(j => { const u = j / NV, t = path.getUtoTmapping(u), x = t * n, i = Math.min(n - 1, Math.floor(x)), f = ss(x - i), a = nodes[i], b = nodes[i + 1], p = path.getPoint(t), T = path.getTangent(t), W = a.w.clone().normalize().lerp(b.w.clone().normalize(), f); W.addScaledVector(T, -W.dot(T)).normalize();
     const s = u * total, fromEnd = Math.min(s, total - s), low = worn ? clamp((NECK - .10 - p.y) / .6) : clamp((BAR[0] - .1 - p.y) / .8); p.x += .040 * sway * low * low; p.z += (worn ? 0 : .0045 * Math.sin(s * 17 + 1) * low) ;
-    return { p, W, N: new THREE.Vector3().crossVectors(W, T).normalize(), c: a.c + (b.c - a.c) * f, a: a.a + (b.a - a.a) * f, roll: a.roll + (b.roll - a.roll) * f, s, fromEnd }; });
+    return { p, W, N: new THREE.Vector3().crossVectors(W, T).normalize(), c: a.c + (b.c - a.c) * f, a: a.a + (b.a - a.a) * f, roll: a.roll + (b.roll - a.roll) * f, tu: a.tu + (b.tu - a.tu) * f, s, fromEnd }; });
   // a point across it: folds as deep as the cloth has to give up width; the end rows lie flat where the fringe is knotted in
-  const across = (F, w) => { const flat = .35 + .65 * ss(F.fromEnd / .12), ph = 2.6 * Math.PI * w + 1.3 * Math.sin(F.s * 4.1) + .7; return F.p.clone().addScaledVector(F.W, w * F.c / 2 + .004 * (1 - F.roll) * Math.sin(F.s * 9 + w * 2)).addScaledVector(F.N, F.a * flat * ((1 - F.roll) * Math.sin(ph) + F.roll * (1.5 * Math.cos(w * Math.PI / 2) - .6)) + .0012 * (1 - F.roll) * Math.sin(F.s * 31 + w * 7)); };
+  const across = (F, w) => { const flat = .35 + .65 * ss(F.fromEnd / .12), ph = 2.6 * Math.PI * w + 1.3 * Math.sin(F.s * 4.1) + .7; const q = F.p.clone().addScaledVector(F.W, w * F.c / 2 + .004 * (1 - F.roll) * Math.sin(F.s * 9 + w * 2)).addScaledVector(F.N, F.a * flat * ((1 - F.roll) * Math.sin(ph) + F.roll * (1.5 * Math.cos(w * Math.PI / 2) - .6)) + .0012 * (1 - F.roll) * Math.sin(F.s * 31 + w * 7));
+    if (!F.tu) return q; const th = w * .95 * Math.PI, rho = .0205 * (1 + .10 * Math.sin(F.s * 37 + th * 2) + .07 * Math.sin(F.s * 71 - th)); return q.lerp(F.p.clone().addScaledVector(F.N, -rho * Math.cos(th)).addScaledVector(F.W, rho * Math.sin(th)), F.tu); };
   function lay(sway) {
     if (!cloth || seen === sway) return; seen = sway; const F = frames(sway); cloth.lay((i, j) => across(F[j], 2 * i / NU - 1));
     const uv = cloth.geometry.attributes.uv; for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) for (const q of [0, (NU + 1) * (NV + 1)]) uv.setXY(q + j * (NU + 1) + i, i / NU, j / NV); uv.needsUpdate = true;
@@ -77,9 +78,9 @@ export async function build(ctx, { parent = null, scale = 1, setting = 'hook', f
   function strands(F) { const store = { p: [], c: [], i: [] }, R = mulberry(5), down = new THREE.Vector3(0, -1, 0);
     for (const [j, j1, s] of [[0, 3, 0], [NV, NV - 3, total]]) for (let k = 0; k < 18; k++) { const w = -.95 + 1.9 * k / 17, root = across(F[j], w), inside = across(F[j1], w), out = root.clone().sub(inside).normalize(), col = new THREE.Color(colourAt(colours, s)).multiplyScalar(.62 + R() * .2), knot = root.clone().addScaledVector(out, .006);
       tube(store, [...Array(7).keys()].map(i => knot.clone().addScaledVector(out, -.008 + .0022 * i)), u => .0012 + .0017 * Math.pow(Math.sin(Math.PI * clamp((u - .28) / .44)), .5), col, 9);
-      for (let q = 0; q < 6; q++) { const long = FR * (.78 + R() * .24), lean = new THREE.Vector3((R() - .5) * .46, 0, (R() - .5) * .30), pts = [knot.clone().addScaledVector(out, .004)];
-        for (let i = 1; i <= 9; i++) { const u = i / 9, d = out.clone().lerp(down, ss(u * 2.2)).addScaledVector(lean, u).normalize(); pts.push(pts[i - 1].clone().addScaledVector(d, long / 9).add(new THREE.Vector3(.0019 * Math.sin(u * (9 + 6 * R()) + q * 2), 0, .0019 * Math.cos(u * (8 + 5 * R()) + q)))); }
-        tube(store, pts, u => .00105 - .00035 * u, col.clone().multiplyScalar(.8 + R() * .45), 4); } }
+      for (let q = 0; q < 6; q++) { const long = FR * (.78 + R() * .24), lean = new THREE.Vector3((R() - .5) * .30, 0, (R() - .5) * .20), pts = [knot.clone().addScaledVector(out, .004)];
+        for (let i = 1; i <= 9; i++) { const u = i / 9, d = out.clone().lerp(down, ss(u * 2.2)).addScaledVector(lean, u).normalize(); pts.push(pts[i - 1].clone().addScaledVector(d, long / 9).add(new THREE.Vector3(.0008 * Math.sin(u * (6 + 4 * R()) + q * 2), 0, .0008 * Math.cos(u * (8 + 5 * R()) + q)))); }
+        tube(store, pts, u => .00135 - .0004 * u, col.clone().multiplyScalar(.8 + R() * .45), 4); } }
     mesh('fringe', store); }
   // loose fibres standing off the wool: what makes its edge soft
   function hairs(F) { const store = { p: [], c: [], i: [] }, R = mulberry(9);

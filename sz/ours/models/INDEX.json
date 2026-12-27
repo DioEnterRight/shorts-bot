@@ -11096,7 +11096,7 @@
    "proof": "sz/ours/models/proof/schoolhouse_clock/",
    "glb": null,
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
-   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII.",
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII. The pendulum door has one small brass knob, at the middle of its left edge; a closed mitten round it hides it wholly, so the fist seen at the door's left edge is on the knob.",
    "film": {
     "set": "clock_wall",
     "at": [
@@ -11297,7 +11297,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/auction_clock/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/auction_clock.glb",
    "budget": "Big piece: up to 150,000 triangles.",
    "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
@@ -11348,7 +11348,167 @@
      "lot wheel 2",
      "lot wheel 3"
     ]
-   }
+   },
+   "poly": 75900,
+   "size_m": [
+    1.6645,
+    2.531,
+    0.68
+   ],
+   "grips": [
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "knob",
+     "at": {
+      "x": 0.825,
+      "y": 1.11,
+      "z": 0
+     }
+    },
+    {
+     "name": "front catch",
+     "part": "front bezel",
+     "kind": "knob",
+     "at": {
+      "x": -0.65,
+      "y": 1.7,
+      "z": 0.16499999999999998
+     }
+    },
+    {
+     "name": "hatch knob",
+     "part": "rear hatch",
+     "kind": "knob",
+     "at": {
+      "x": 0.32799999999999996,
+      "y": 1.7,
+      "z": -0.16499999999999998
+     }
+    }
+   ],
+   "sections": [
+    "works behind the dial"
+   ],
+   "opens": [
+    {
+     "name": "front bezel",
+     "part": "front bezel",
+     "kind": "turn",
+     "motion": "the glass in its ring swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear hatch",
+     "part": "rear hatch",
+     "kind": "hinge",
+     "motion": "swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand",
+     "part": "hand",
+     "kind": "turn",
+     "motion": "falls from a hundred against the clock until a buyer stops it",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "push",
+     "motion": "pressed by a buyer to stop the hand",
+     "limits": {
+      "m": [
+       0,
+       0.006
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "brake lever",
+     "part": "brake lever",
+     "kind": "turn",
+     "motion": "the magnets draw it onto the disc",
+     "limits": {
+      "deg": [
+       0,
+       4
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell hammer",
+     "part": "bell hammer",
+     "kind": "turn",
+     "motion": "strikes the bell",
+     "limits": {
+      "deg": [
+       0,
+       17
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 1",
+     "part": "lot wheel 1",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 2",
+     "part": "lot wheel 2",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 3",
+     "part": "lot wheel 3",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "h4_watch_cushion",
@@ -11555,11 +11715,11 @@
    "source": "built by sz/ours/blender/stone_cross.py for Cons & Coins, 2026-12-26; size and look: antiques-atlas.com listing as155a851",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_cross/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_cross.glb",
    "triangles": null,
    "budget": "Outdoor thing: up to 150,000 triangles.",
    "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. The stone itself is drawn 0.991 x 0.502 x 0.127 m, exactly that; the measured depth of 0.24 m is the trodden earth at its foot, not the stone. [A] back face, earth collar, full height above ground; no initials carved.",
-   "poly": null,
+   "poly": 82204,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -11585,7 +11745,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.5026,
+    0.9987,
+    0.2357
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "bombay_taxi",
@@ -12204,12 +12371,33 @@
    "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/kattumaram/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/kattumaram.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch. Looks strange but is right: the boat is bent like a banana and touches the ground only in its middle, both ends in the air; its logs are only lashed, with gaps between them.",
-   "poly": null,
-   "grips": [],
+   "poly": 38346,
+   "grips": [
+    {
+     "name": "paddle",
+     "part": "paddle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.21,
+      "z": -1
+     }
+    },
+    {
+     "name": "aft lashing",
+     "part": "aft lashing",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.26,
+      "z": -1.75
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12234,7 +12422,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.9112,
+    0.5886,
+    6.1
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "jeweller_shop",
@@ -12706,95 +12901,6 @@
    "triangles": null
   },
   {
-   "id": "mail_van",
-   "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
-   "module": "sz/ours/lib/en/props/mail_van.js",
-   "episode_path": "props/mail_van.js",
-   "demo": "m=props/mail_van",
-   "tags": {
-    "kind": "mail van",
-    "power": "none",
-    "era": [
-     1948,
-     1977
-    ],
-    "region": "UK",
-    "scale": 1.0
-   },
-   "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
-   "copy_for": "sz/ours/lib/en/props/mail_van.js",
-   "target_m": [
-    16.36,
-    3.9,
-    2.9
-   ],
-   "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/mail_van/",
-   "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
-   "needs": [
-    "sz/ours/lib/en/props/mail_van_mesh.js",
-    "sz/ours/lib/thing.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "replaces": [],
-   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
-   "grips": [],
-   "film": {
-    "set": "rail",
-    "at": [
-     270,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "fill": [
-     0.5,
-     0.35
-    ],
-    "beside": {
-     "pack": [
-      [
-       "loco",
-       "0"
-      ],
-      [
-       "cab",
-       "0"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "inside": {
-    "shell": [
-     "body side",
-     "body end",
-     "roof",
-     "main door right",
-     "main door left",
-     "crew door"
-    ],
-    "works": [
-     "wheelset 1",
-     "wheelset 2",
-     "leaf spring",
-     "axle box",
-     "brake block",
-     "vacuum cylinder",
-     "sorting frame",
-     "door rail"
-    ]
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
    "id": "sentry_box",
    "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
    "module": "sz/ours/lib/en/props/sentry_box.js",
@@ -13084,6 +13190,95 @@
       "t1.00"
      ]
     }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "mail_van",
+   "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
+   "module": "sz/ours/lib/en/props/mail_van.js",
+   "episode_path": "props/mail_van.js",
+   "demo": "m=props/mail_van",
+   "tags": {
+    "kind": "mail van",
+    "power": "none",
+    "era": [
+     1948,
+     1977
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
+   "target_m": [
+    16.36,
+    3.9,
+    2.9
+   ],
+   "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/mail_van/",
+   "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
+   "needs": [
+    "sz/ours/lib/en/props/mail_van_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "rail",
+    "at": [
+     270,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "fill": [
+     0.5,
+     0.8
+    ],
+    "beside": {
+     "pack": [
+      [
+       "loco",
+       "0"
+      ],
+      [
+       "cab",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "body side",
+     "body end",
+     "roof",
+     "main door right",
+     "main door left",
+     "crew door"
+    ],
+    "works": [
+     "wheelset 1",
+     "wheelset 2",
+     "leaf spring",
+     "axle box",
+     "brake block",
+     "vacuum cylinder",
+     "sorting frame",
+     "door rail"
+    ]
    },
    "glb": null,
    "triangles": null
