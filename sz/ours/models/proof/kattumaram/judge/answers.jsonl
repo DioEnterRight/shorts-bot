@@ -5,3 +5,4 @@
 {"key": "39de2e2f2604715bae23", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Paddle shaft end is uncapped and hollow", "where": "paddle shaft, handle end, in kattumaram_mesh.js", "fix": "Add a cap to close the shaft end (disc or rounded knob) and re-render the grip crops."}, {"kind": "judge:blocking", "what": "The paddle shaft end beyond the hand is an open hollow tube with a dark inside, i.e. a missing end face.", "where": "2.1 s, 5.0 s (grip crops)", "fix": "Cap the shaft end with a rounded or flat end disc, or a small knob, and check the cap in the grip close-up."}]}
 {"key": "04010cee08fa8a8e98c8", "verdict": "pass", "fixes": []}
 {"key": "5940a5fca5f191061319", "verdict": "pass", "fixes": []}
+{"key": "0c9a604834aa60316576", "verdict": "pass", "fixes": []}

@@ -1,0 +1,73 @@
+{
+ "id": "stone_crypt",
+ "stage": "rough",
+ "module_sha": "e96ddccab8baffcb",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e96ddccab8baffcb+5363e5cede8af401+rough",
+  "sight": "1915",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The door starts shut at 0.69 s. It swings outward and to the left on its hinge side, with the left edge as the pivot, and is a solid slab at every angle (2.06 s, 3.44 s). In motion_pairs it is open at about 105 deg at the end of its travel. It does not slide, shrink or vanish. It still has its panel, strap bands and studs when open. The seen frames are sparse, so smoothness between them is not judged.",
+   "2": "Yes, a real inside at different depths. There are two shelves with brackets and a coffin on each, a coffin on a trestle stand in the middle of the floor, a stone wall plaque with a cross, a hanging candle lantern, a tiled floor with joints, and a ceiling (3.44 s, 4.81 s, 6.19 s, 8.94 s, 13.06 s).",
+   "3": "No hole, tear or pass-through seen. The open doorway shows the interior through the real opening, with clean jamb edges. The door's back face is dark but solid (3.44 s). The only see-through is the doorway itself, which is the real open part of the design. The shelf coffins sit on their shelves and the trestle coffin sits on its stand, with no clipping. At 21.31 s the door leaf is seen from behind against open grass with no wall visible around its bottom. That is a camera view past the building, not a hole.",
+   "4": "Yes. The opening and the inside are lit warm by the lantern and fill light, and sharp enough to read. The coffins, plaque and lantern are all readable. The interior is moody and dark but not black. The door's inner face is very dark (3.44 s), which is acceptable.",
+   "5": "The vault door, hinged swing-out to 105 deg, is right for a heavy lockable receiving-vault door. It rotates about its hinge edge, with no slide. Rest (left) and moved (right) in motion_pairs are consistent. The wide doorway frame, steps and arch stay fixed.",
+   "6": "None found. No flat picture stands in for a part, nothing floats, and no part passes through another. The plaque is a slab set in the wall. The coffin lid has a real stepped shape and bronze trim. Shelf brackets sit on the wall. Stone blocks, the pointed arch with a quatrefoil, columns and 3 steps are all solid.",
+   "7": "side_by_side.jpg was not in the files I was given, so no comparison. On the stills alone, ours is well made: bevelled coffin lids and handles, a pointed arch with a quatrefoil, mossy stone blocks, a tiled floor, wood grain and a candle lantern. The interior is plain, with 3 coffins and no more, which fits the sources."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.44-8.94 s",
+    "what": "The door's inner face is almost black and shows little detail beside the lit stone.",
+    "fix": "Optional: lift the door's inner face a little, or add a visible hinge strap or lock plate on the back."
+   },
+   {
+    "severity": "note",
+    "time": "0.69 s",
+    "what": "The date plaque reads 1879, while the facts say only 16 x 20 ft and a heavy lockable door, so the iron door, steps, lantern and year are all [A].",
+    "fix": "None needed; the facts mark these as assumed."
+   },
+   {
+    "severity": "note",
+    "time": "13.06 s",
+    "what": "There is a sharp bright stone edge at the shelf front.",
+    "fix": "Optional polish only."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.69.jpg",
+  "t02.06.jpg",
+  "t03.44.jpg",
+  "t04.81.jpg",
+  "t06.19.jpg",
+  "t07.56.jpg",
+  "t08.94.jpg",
+  "t10.31.jpg",
+  "t11.69.jpg",
+  "t13.06.jpg",
+  "t14.44.jpg",
+  "t15.81.jpg",
+  "t17.19.jpg",
+  "t18.56.jpg",
+  "t19.94.jpg",
+  "t21.31.jpg",
+  "t22.69.jpg",
+  "t24.06.jpg",
+  "t25.44.jpg",
+  "t26.81.jpg",
+  "t28.19.jpg",
+  "t29.56.jpg",
+  "t30.94.jpg",
+  "t32.31.jpg"
+ ]
+}

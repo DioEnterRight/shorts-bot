@@ -16,6 +16,6 @@
  "replaces": [],
  "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
  "grips": [],
- "film": { "set": "rail", "at": [270, 0, 0], "yaw": 0, "fill": [0.5, 0.35], "beside": { "pack": [["loco", "0"], ["cab", "0"]], "ours": ["t0.00", "t1.00"] } },
+ "film": { "set": "rail", "at": [270, 0, 0], "yaw": 0, "fill": [0.5, 0.8], "beside": { "pack": [["loco", "0"], ["cab", "0"]], "ours": ["t0.00", "t1.00"] } },
  "inside": { "shell": ["body side", "body end", "roof", "main door right", "main door left", "crew door"], "works": ["wheelset 1", "wheelset 2", "leaf spring", "axle box", "brake block", "vacuum cylinder", "sorting frame", "door rail"] }
 }

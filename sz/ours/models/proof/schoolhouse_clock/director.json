@@ -1,0 +1,101 @@
+{
+ "id": "schoolhouse_clock",
+ "module_sha": "ae02bf2838ec13bb",
+ "hands_sha": "a27600dc3e705489",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "hands:gap",
+   "what": "grip counter-g00: a gap between the hand and the prop",
+   "where": "2.4 s bezel (grip, hero R)",
+   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+  },
+  {
+   "kind": "judge",
+   "what": "The bezel floats with no hand on it",
+   "where": "hands/counter g00 at 2.4 s and g01 at 4.9 s",
+   "fix": "Hold the bezel with a visible hand on its rim, or keep it mounted on the clock. Never leave it hanging beside the head."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The bezel is the held prop but no hand touches it. The ring floats next to the head and the hero's hand is not visible anywhere in the crop. The bezel is also detached from the clock.",
+   "where": "2.4 s (counter-g00)",
+   "fix": "Put the hero's hand on the bezel's rim on the camera side, with a visible grip, or leave the bezel on the clock. Keep the holding hand in frame and touching the ring."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The detached bezel ring still hangs in front of the hero's face with no hand on it while the mitten opens the pendulum door. The ring floats on air.",
+   "where": "4.9 s (counter-g01)",
+   "fix": "Put the bezel back on the clock, or have it held or set down on the box before the door grip. Do not leave it hanging in the air."
+  }
+ ],
+ "answer": {
+  "film_sha": "ae02bf2838ec13bb+a27600dc3e705489",
+  "sight": "2147",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes for the clock itself. It is a long-drop octagon school regulator: octagon head, brass bezel, paper dial with Roman numerals and IIII, two wind holes, spade hands, a glazed pendulum door, a wire gong coil, a brass bob, a key and an 'EIGHT DAY REGULATOR' label. All of this is spring-driven and fits US 1885-1950. VI, VII and VIII stand on their heads, which the facts say is correct (radial numerals, IIII). I found nothing from another type, era or region. In the hand-test frames the wood is blotchy, more worn and darker than in r8, which is a taste note only.",
+   "2": "The clock body has no floating part, hole or tear. The open pendulum door (t1.00, t2.00, g01) is a real open part: clean edges, the case interior shows through, and the hinge sits on the right. The one fault is in the hand test (g00 at 2.4 s, g01 at 4.9 s). The gold bezel ring floats beside the hero's head with no hand on it. It is detached from the clock, which stands on the box, and nothing in the frame carries it. Minor note: at t1.00, lower right of the case opening near the key, a bright wedge shape looks like a stray sliver or a floor-edge fragment. Check that it is not a separate loose piece.",
+   "3": "0.44 x 0.81 x 0.14 m matches the real clock (about 32 in tall, 17.5 in wide). Beside the figure on the box it reads as a plausible wall clock, with no scale problem.",
+   "4": "Yes. The r8 frames show a clean PBR look: bevelled case mouldings that catch the light, a grained wood texture, a brass bezel with highlights, a glossy dial and legible type. It sits well beside the look_pack frames. The wood in the demo frames is blotchier and flatter than in r8, a polish note."
+  },
+  "hands": {
+   "counter-g00": "gap",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "2.4 s (counter-g00)",
+    "what": "The bezel is the held prop but no hand touches it. The ring floats next to the head and the hero's hand is not visible anywhere in the crop. The bezel is also detached from the clock.",
+    "fix": "Put the hero's hand on the bezel's rim on the camera side, with a visible grip, or leave the bezel on the clock. Keep the holding hand in frame and touching the ring."
+   },
+   {
+    "severity": "blocking",
+    "time": "4.9 s (counter-g01)",
+    "what": "The detached bezel ring still hangs in front of the hero's face with no hand on it while the mitten opens the pendulum door. The ring floats on air.",
+    "fix": "Put the bezel back on the clock, or have it held or set down on the box before the door grip. Do not leave it hanging in the air."
+   },
+   {
+    "severity": "note",
+    "time": "4.9 s",
+    "what": "The mitten rests on the open pendulum door's free edge on the camera-side face. This grip reads fine.",
+    "fix": "None."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "A bright wedge sliver sits in the case opening beside the key and may be a stray fragment.",
+    "fix": "Check the mesh and remove it if it is a loose piece."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "The bezel floats with no hand on it",
+    "where": "hands/counter g00 at 2.4 s and g01 at 4.9 s",
+    "fix": "Hold the bezel with a visible hand on its rim, or keep it mounted on the clock. Never leave it hanging beside the head."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The bezel is the held prop but no hand touches it. The ring floats next to the head and the hero's hand is not visible anywhere in the crop. The bezel is also detached from the clock.",
+    "where": "2.4 s (counter-g00)",
+    "fix": "Put the hero's hand on the bezel's rim on the camera side, with a visible grip, or leave the bezel on the clock. Keep the holding hand in frame and touching the ring."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The detached bezel ring still hangs in front of the hero's face with no hand on it while the mitten opens the pendulum door. The ring floats on air.",
+    "where": "4.9 s (counter-g01)",
+    "fix": "Put the bezel back on the clock, or have it held or set down on the box before the door grip. Do not leave it hanging in the air."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 2
+}

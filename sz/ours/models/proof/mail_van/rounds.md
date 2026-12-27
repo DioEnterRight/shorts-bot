@@ -26,3 +26,6 @@
 
 ## r1
 - defects: size, open and walk pass (143,787 triangles). Seen at full size: the sacks are cut in flats (24 sides, hard creases at the neck and the cord); the roof lamps too; the timber hoops of the ceiling end in the air before the eaves; white dots along the seams of the doors' frames; the sill plates stand out past the doorway and look like marble; hot streaks on the ceiling, its grime is smeared; the lining reads as bare grey wood, not paint; teak too red; four loose bright dots on the stool; the gangway plate has clouds on it; the end of the van stands all black in the shade; bags, brake handle and the end's gear are in no picture.
+
+## r2
+- defects: size, open and walk pass (149,507 triangles). Seen at full size: sacks, lamps, hoops, sills and lining right now; still white dots along the frames of the sliding doors (bare metal on their thin edges); grey clouds like mould on the cream lining at both ends; the hanging bags show bands; the bogies are one black mass; the film would begin at the end that lies in the shade.

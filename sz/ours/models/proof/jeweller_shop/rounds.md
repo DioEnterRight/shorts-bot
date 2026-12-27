@@ -39,3 +39,8 @@ Pictures of r6 seen: no disc, but the glass is milky.
 - defects: (changed for it) half as rough: clear again, the lamp only a faint soft light on it.
 
 Pictures of r7 seen: clear glass again, no disc.
+
+Middle film: the lamp's disc is back, larger. Third time the same fault: built another way.
+
+## r8
+- defects: (changed for it) the glass leaves out the bare lamps' own mirror picture and keeps the room's.

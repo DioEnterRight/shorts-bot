@@ -9,9 +9,9 @@ import { goods } from './shop_goods.js';
 const PI = Math.PI, V = (...a) => new THREE.Vector3(...a);
 // each fruit as balls [x, y, z, r] in its own frame (the frame its shape is drawn in)
 const BALLS = {
-  apple: [[0, .034, 0, .0385]], orange: [[0, .037, 0, .038]],
+  apple: [[0, .034, 0, .0385], [.005, .077, .003, .0025]], orange: [[0, .037, 0, .038]],
   lemon: [[-.025, .03, 0, .0245], [0, .03, 0, .0305], [.025, .03, 0, .0245]],
-  pear: [[0, .036, 0, .0372], [.002, .066, 0, .025], [.003, .082, 0, .0155]],
+  pear: [[0, .036, 0, .0372], [.002, .066, 0, .025], [.003, .082, 0, .0155], [.010, .1105, .002, .0035]],
 };
 const COUNT = { apple: 13, orange: 11, pear: 8, lemon: 9 };
 const SHINE = { apple: [.28, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh

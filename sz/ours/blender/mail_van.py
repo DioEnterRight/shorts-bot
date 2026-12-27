@@ -692,7 +692,7 @@ with S.part(name="tea mug"):
     P.sweep(P.path([(2.580, TY + .070, -.84), (2.548, TY + .070, -.84), (2.548, TY + .026, -.84), (2.581, TY + .022, -.84)], .016, 5), .0048, MG, "enamel", 10)
     S.lathe([(0, .0605), (.0364, .0605), (.0364, .0655), (0, .0655)], (2.62, TY, -.84), MG, "tea", "Y", 28)
 
-# the bags' side: two boards with hooks, eleven open bags
+# the bags' side: two boards with hooks, ten open bags
 with S.part(name="hook board", longest=1.0):
     S.box(5.98, .110, .020, (-3.90, 2.565, ZI - .010), "", "teak", .005, seg=2, uv=("grain", .7, 0))
 
@@ -700,7 +700,7 @@ with S.part(name="hook board", longest=1.0):
 def bag(i, x):
     """an open canvas bag on two hooks: its back against the wall, its mouth a little open"""
     N = S.node(f"hanging bag {i}", (x, 2.50, ZI - .045))
-    seg, rows = 18, []
+    seg, rows = 20, []
     fat = .9 + .22 * math.sin(i * 2.3) ** 2
     for k, (y, w, d) in enumerate(((2.488, .190, .062), (2.42, .188, .064), (2.28, .186, .068), (2.10, .188, .080), (1.92, .186, .092), (1.78, .172, .088), (1.725, .140, .060), (1.715, .07, .03))):
         d = d * (1 if k < 3 else fat)
@@ -714,10 +714,10 @@ def bag(i, x):
     inn = [[(x + (p[0] - x) * .965, p[1] + e, ZI - .024 - (ZI - .024 - p[2]) * .93 - .003) for p in rows[q]] for q, e in ((0, .002), (1, 0), (2, 0))]
     low = [[(x + (p[0] - x) * .5, p[1] - .02, p[2]) for p in inn[2]]]
     with S.part(name=f"hanging bag {i}"):
-        P.shell([*reversed(rows), *inn, *low], N, "canvas", "round")
+        P.shell([*reversed(rows), *inn, *low], N, "canvas")["soft"] = True
 
 
-BAGS = [-6.58 + .535 * i for i in range(11)]
+BAGS = [-6.56 + .59 * i for i in range(10)]
 for i, x in enumerate(BAGS):
     bag(i + 1, x)
     with S.part(name="bag hook"):

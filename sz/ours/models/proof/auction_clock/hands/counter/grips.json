@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "f7d51489b4238f73",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/auction_clock/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "buyer button",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/auction_clock/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "buyer button",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

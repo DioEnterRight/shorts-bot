@@ -1,113 +1,47 @@
 {
  "id": "stone_crypt",
  "stage": "mid",
- "module_sha": "12fd49126c77fd3b",
+ "module_sha": "e96ddccab8baffcb",
  "film_sha": "5363e5cede8af401",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Gaps between the gable stones and the coping",
-   "where": "0.69 s, 2.06 s, 29.56 s, front gable",
-   "fix": "Fill the stepped gable up to the coping or add a backing wall."
-  },
-  {
-   "kind": "judge",
-   "what": "Light leak at the interior corner and the floor/wall seam",
-   "where": "4.81-14.44 s, left/back wall and floor",
-   "fix": "Seal the seams between the left wall, back wall, floor and shelf so no daylight shows through."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Blue and dark wedge gaps between the stepped gable stones and the raking coping. Sky or roof is visible through the solid gable wall.",
-   "where": "0.69 s, 2.06 s, 29.56 s",
-   "fix": "Fill the stepped gable so it meets the underside of the coping, or add a backing wall behind it."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Bright dashed vertical and floor-line light slits at the left/back wall corner and along the floor/wall and shelf/wall seam. Daylight leaks through a wall seam, so the solid interior wall reads as having a gap.",
-   "where": "4.81-14.44 s (t04.81, t06.19, t08.94, t10.31, t11.69, t13.06, t14.44)",
-   "fix": "Close the corner and floor seams. Overlap or extend the left wall, back wall and floor so no daylight passes, or add a light-blocking skirt or thickness there."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "12fd49126c77fd3b+5363e5cede8af401+mid",
-  "sight": "5874",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "e96ddccab8baffcb+5363e5cede8af401+mid",
+  "sight": "3254",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The iron leaf hangs on the left pins and swings out about 105° (t03.44 shut, t04.81 to t06.19 wide). It turns about the hinge edge and keeps its size and thickness. It does not slide, shrink or vanish. At t28.19 it still stands open and solid.",
-   "2": "Yes, a real inside. Visible: a left wall with two stone shelves on brackets, a closed coffin on each shelf (one high, one low, with handles), a tiled floor, a ceiling, and a hanging candle lantern. The back wall carries a cross plaque. A coffin on a four-legged trestle stands at the back right. Everything sits at different depths and is lit (t06.19, t07.56, t08.94).",
-   "3": "There are two faults. (a) Bright dashed light slits run down the left/back wall corner and along the floor and shelf-wall seam. They are visible at t04.81, t06.19, t08.94, t10.31, t11.69, t13.06 and t14.44. Daylight leaks through a wall seam, so a solid wall reads as broken. (b) At the gable (t00.69, t02.06, t29.56) there are blue and dark wedge gaps between the stepped gable stones and the raking coping. Sky or roof shows through the stone. No part passes through another, and no hole shows in the door.",
-   "4": "Yes. The opening and the interior are lit warmly by the lantern and the door-side light, in focus, and not hidden. The only distraction is the light-leak slits in answer 3. The 0.7 s open view (t06.19) is clear.",
-   "5": "The vault door pair is right for the real type. At rest it sits shut in the arch. At the end of travel it has turned out on its left hinge pins. No part slides or shrinks. The hinge side and travel are assumed, and they are plausible.",
-   "6": "Same two faults as answer 3: the light-leak slits at the interior corner and floor seam, and the gaps at the gable coping. Nothing else floats or is a flat picture. The lantern, shelves, coffins and plaque are solid. The coffin on the trestle has its lower body dropping slightly between the rails. It reads as a cradle, so I treat it as a note.",
-   "7": "side_by_side.jpg was not supplied (the file does not exist), so I did not judge this question. Seen on its own, the build is well made: bevelled coping, a carved quatrefoil, a studded iron door with ring pull and hinges, coursed masonry, and a wood-grain texture on the coffins."
+   "1": "Yes. In the strips the door swings out on its left-hand pins between t4.0 and t6.5 (about 105 deg). Its width stays constant and it does not slide, shrink or vanish. The motion_pairs sheet shows the same thing: shut and flush with a ring handle and two strap hinges at rest, then swung out on the hinge side at the end of travel. I opened one grid frame per second or so, not every strip frame.",
+   "2": "Yes, a real inside at several depths. From t4.8 to t9: a hanging lantern with a lit flame, a wall shelf on stone brackets holding wooden coffins with handles, a coffin lying on a lower shelf, a coffin on a four-legged trestle in the middle of the floor, a stone plaque with a raised cross on the back wall, a tiled floor and a ceiling. It is not an empty shell.",
+   "3": "No hole, tear or back-of-face found. The see-through areas are the open doorway, which shows the interior with clean jamb edges, and the camera's exit to the field at t24.5, which is the open door seen from inside. Door, jamb and steps do not clip. The door's inner face is dark textured iron with no gaps. One minor oddity is noted in the findings: the lid seam on the trestle coffin glows.",
+   "4": "Yes. At t4.8, t6.5 and t8.0 the opening and the inside are lit by the lantern and a cool fill, in focus, and not hidden by the door. The interior is dark but readable. The cross plaque (t17.2), shelves and coffins all read.",
+   "5": "Nothing wrong. A hinged door that swings on its pins (not a slide) is right for a receiving vault with a heavy lockable door. The only part listed is the vault door, and the pair sheet shows hinge-side rotation, with the door's width and the frame unchanged.",
+   "6": "No hole, see-through wall, flat stand-in, floating part or pass-through. The trestle coffin stands on four legs on the floor and the shelf coffins sit on their shelf brackets. The gable, arch and steps are solid and the roof is closed (t30-33). The door edge does not cut the jamb or the steps during the swing.",
+   "7": "Not answerable: side_by_side.jpg was not in the supplied file list, so I could not compare it with the PACK model and I make no claim here."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "4.81-14.44 s (t04.81, t06.19, t08.94, t10.31, t11.69, t13.06, t14.44)",
-    "what": "Bright dashed vertical and floor-line light slits at the left/back wall corner and along the floor/wall and shelf/wall seam. Daylight leaks through a wall seam, so the solid interior wall reads as having a gap.",
-    "fix": "Close the corner and floor seams. Overlap or extend the left wall, back wall and floor so no daylight passes, or add a light-blocking skirt or thickness there."
-   },
-   {
-    "severity": "blocking",
-    "time": "0.69 s, 2.06 s, 29.56 s",
-    "what": "Blue and dark wedge gaps between the stepped gable stones and the raking coping. Sky or roof is visible through the solid gable wall.",
-    "fix": "Fill the stepped gable so it meets the underside of the coping, or add a backing wall behind it."
+    "severity": "note",
+    "time": "t7.5-t11.0",
+    "what": "The seam between lid and body of the trestle coffin glows bright orange, like an emissive strip, and could read as a glowing gap. It is probably the lantern light on a raised lid edge. It is not a hole.",
+    "fix": "Optional: dim the lid-seam highlight, or drop the lid to sit flush on the body."
    },
    {
     "severity": "note",
-    "time": "10.31 s",
-    "what": "The coffin on the trestle has a hot orange strip along its lid edge. It reads as a glowing band. The body also drops slightly between the trestle rails.",
-    "fix": "Optional: soften the lantern highlight and seat the coffin on top of the rails."
+    "time": "t29.5-t33",
+    "what": "The roof reads as saturated electric blue slate, especially in the shaded side view. This is taste, and the facts do not source a roof colour.",
+    "fix": "Optional: use a greyer slate."
    },
    {
     "severity": "note",
-    "time": "2.06 s, 3.44 s",
-    "what": "The facts say the door is lockable, but only a ring pull is visible. There is no lock plate or keyhole.",
-    "fix": "Optional: add a lock plate or keyhole. This is sourced in the facts but not blocking."
-   },
-   {
-    "severity": "note",
-    "time": "4.81-6.19 s",
-    "what": "The door swings out about 105° past the projecting left colonnette. The column is hidden behind the leaf and no clip was seen. The inner face of the leaf is a plain slab.",
-    "fix": "Optional: check the leaf against the colonnette base, and add inner bracing."
-   },
-   {
-    "severity": "note",
-    "time": "29-32 s",
-    "what": "The slate roof is a very saturated blue and the grass is a flat bright green, both more saturated than the look_pack.",
-    "fix": "Optional: desaturate toward the house look."
+    "time": "t0-t3",
+    "what": "The rendering is realistic 3D, not the cartoon style of the look_pack frames. That is normal for a model proof, and the frames carry no figures.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Light leak at the interior corner and the floor/wall seam",
-    "where": "4.81-14.44 s, left/back wall and floor",
-    "fix": "Seal the seams between the left wall, back wall, floor and shelf so no daylight shows through."
-   },
-   {
-    "what": "Gaps between the gable stones and the coping",
-    "where": "0.69 s, 2.06 s, 29.56 s, front gable",
-    "fix": "Fill the stepped gable up to the coping or add a backing wall."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Bright dashed vertical and floor-line light slits at the left/back wall corner and along the floor/wall and shelf/wall seam. Daylight leaks through a wall seam, so the solid interior wall reads as having a gap.",
-    "where": "4.81-14.44 s (t04.81, t06.19, t08.94, t10.31, t11.69, t13.06, t14.44)",
-    "fix": "Close the corner and floor seams. Overlap or extend the left wall, back wall and floor so no daylight passes, or add a light-blocking skirt or thickness there."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Blue and dark wedge gaps between the stepped gable stones and the raking coping. Sky or roof is visible through the solid gable wall.",
-    "where": "0.69 s, 2.06 s, 29.56 s",
-    "fix": "Fill the stepped gable so it meets the underside of the coping, or add a backing wall behind it."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

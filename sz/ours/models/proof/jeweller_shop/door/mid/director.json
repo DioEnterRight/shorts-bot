@@ -1,105 +1,70 @@
 {
  "id": "jeweller_shop",
  "stage": "mid",
- "module_sha": "ba7c85cea5d98458",
+ "module_sha": "953525e227e93768",
  "film_sha": "63e0e90d51fe54ce",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "White glare disc on the counter glass",
-   "where": "counter-tray proof, 23.5-28.0 s",
-   "fix": "Move the camera or lamp off the mirror line to the glass, or cut the specular, so no white disc shows."
-  },
-  {
-   "kind": "judge",
-   "what": "side_by_side.jpg missing",
-   "where": "packet files",
-   "fix": "Supply side_by_side.jpg and rerun the judge for Q7."
+   "what": "Glare blob on the glass counter top",
+   "where": "counter tray view, 23.5-28 s",
+   "fix": "Re-aim the camera or lamp off the reflection angle, or reduce the glass specular, and re-render."
   },
   {
    "kind": "judge:blocking",
-   "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
-   "where": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
-   "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
-   "where": "whole proof",
-   "fix": "Supply side_by_side.jpg and rerun the judge."
+   "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
+   "where": "23.5-28 s (counter tray sheet)",
+   "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
   }
  ],
  "answer": {
-  "film_sha": "ba7c85cea5d98458+63e0e90d51fe54ce+mid",
-  "sight": "3580",
+  "film_sha": "953525e227e93768+63e0e90d51fe54ce+mid",
+  "sight": "9441",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes, each part opens about a real hinge or runner. The front door (4.05 s) swings out on its right-hand hinges, a solid wood-and-glass leaf with a handle bar. The safe door is seen only mid-swing in strip1 at 15.0 s; by 15.5 s it is swung out of frame, so its full travel is not shown. The showcase leaves (18-22 s) turn on their side hinges and pass in front of the camera as thick slabs. The drawers slide out (about 19-21 s). The counter trays slide out (23.5-27.5 s). None shrinks, slides or vanishes.",
-   "2": "Showcase: three glass shelves of cream bust stands with gold necklaces and ruby drops, a dark red back panel and a wooden floor, and a drawer of gold bangles in a ring tray below. Safe (15.5-16.5 s): three steel shelves holding stacked red jewellery boxes with brass clasps, a pile of gold-coloured bars beside a banknote bundle, and two red ledgers. The counter trays hold bead rows, chain loops and ring sets. There is no empty shell and no black hole.",
-   "3": "No hole, missing face or pass-through that I can point at. The glass showcase and counter are transparent by design, and their edges are clean. The trays leave below the glass wall, at drawer level. The balance base sits on the wooden block. One render fault: a white glare disc on the counter glass at 23.5-28.0 s (SZ43, see findings).",
-   "4": "Mostly yes. The showcase and safe interiors are lit and in focus. At 15.75 s the frame crops the open safe door, so the door itself is not seen open in any full-size still. The glare disc at 23.5-28.0 s sits on the tray and ring area the shot is about.",
-   "5": "The motion pairs match the real type. The door hinges and the showcase leaf hinges turn about their edge. The drawers and trays slide straight out. The safe wheel and the stool seat turn about their axes (the stool, being round and symmetric, barely changes). The fan blades are in a different position in the second cell. The balance beam tips only slightly (9 deg), so it is hard to read at that scale. No part moves the wrong way for the type.",
-   "6": "Same as 3: no hole, floating part or pass-through. The stool foot rings are joined to the column by spokes (9.92 s, 7.58 s). The bangle coils sit on a faint glass shelf inside the counter. The dotted weave pattern on the showcase glass (20.4-22 s) reads as glass texture, which is only a note. The only fault is the glare disc.",
-   "7": "side_by_side.jpg was not supplied, so the comparison is not judged. This is not a pass."
+   "1": "Yes, every part pivots or draws out. Front door: hinged on the right jamb, swings outward, hinge pins visible (4.08 s). Showcase doors: hinged at the edge, knob arcs with them (18.5 to 21.6 s). Safe door: swings open from 15.0 to 15.5 s. Drawers and counter trays: slide straight out (19 to 22 s, 23.5 to 28 s). None slides, shrinks or vanishes.",
+   "2": "Yes, there is a real inside. The safe holds three shelves with stacked red jewel boxes, gold bars, a green cash bundle and two red ledgers (15.75 s). The showcase holds necklace busts on glass shelves in front of a maroon back, with a wooden floor and a drawer of gold bangles below (20.42 s). The shop interior has a stepped velvet display, safe, wall clock, rate board, portrait, stools, balance and fan.",
+   "3": "No tear, hole or clipping on any part. Open-door glass, shelf glass and the counter top are real transparent parts with clean edges, as on the real type. The only fault is the glare bloom on the counter glass (SZ43, see findings).",
+   "4": "Mostly yes. The opening and the inside are lit and in focus: safe 15.75 s, showcase 20.42 s, front door 4.08 s. The counter strip is let down by the big white glare blob on the glass top from 23.5 s to 28 s, which sits on the tray and rings.",
+   "5": "All nine pairs are right for the real type. The front door is a hinged swing, the showcase door a hinged swing, the safe door a hinged swing, and the drawers and counter trays draw straight out. The safe wheel and stool seat turn about their axes, the fan blades turn, and the balance beam tips (small but visible). No hinged part slides and no part moves where it could not.",
+   "6": "No hole, see-through solid, flat stand-in or floating part. The transparent areas are glass (door pane, showcase, counter, shelves), which is a real open design. Nothing passes through anything while moving. The black rectangle seen through the showcase glass at 20.0 to 21.5 s is the open drawer's interior, not a hole.",
+   "7": "side_by_side.jpg was not in the files given, so I cannot compare. On its own the model is well made, with bevelled frames, wood grain, terrazzo floor and filled interiors."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
-    "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
-    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
-   },
-   {
-    "severity": "blocking",
-    "time": "whole proof",
-    "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
-    "fix": "Supply side_by_side.jpg and rerun the judge."
+    "time": "23.5-28 s (counter tray sheet)",
+    "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
+    "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
    },
    {
     "severity": "note",
-    "time": "15.5-16.5 s",
-    "what": "The gold bars in the safe read olive or khaki, and the banknote colour is unsourced [A].",
-    "fix": "Optional: warmer gold on the bars."
+    "time": "whole",
+    "what": "The 3D PBR look is more realistic than the flat 2D cartoon look_pack frames. This is a model proof; the film's own look pass will handle the match.",
+    "fix": "none"
    },
    {
     "severity": "note",
-    "time": "20-22 s",
-    "what": "The dotted weave pattern on the showcase glass reads as texture noise.",
-    "fix": "Optional: soften the glass pattern."
-   },
-   {
-    "severity": "note",
-    "time": "27 s",
-    "what": "Trays at full travel hang out with no visible runner.",
-    "fix": "Optional: a short runner line under the tray."
+    "time": "4.08 s",
+    "what": "Era and region read right for a small 1980s Bombay jeweller: ceiling fan, terrazzo floor, rate board, wall clock, steel safe, a sign reading ESTD. 1938. The shop name is invented, as the facts state.",
+    "fix": "none"
    }
   ],
   "fixes": [
    {
-    "what": "White glare disc on the counter glass",
-    "where": "counter-tray proof, 23.5-28.0 s",
-    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the specular, so no white disc shows."
-   },
-   {
-    "what": "side_by_side.jpg missing",
-    "where": "packet files",
-    "fix": "Supply side_by_side.jpg and rerun the judge for Q7."
+    "what": "Glare blob on the glass counter top",
+    "where": "counter tray view, 23.5-28 s",
+    "fix": "Re-aim the camera or lamp off the reflection angle, or reduce the glass specular, and re-render."
    },
    {
     "kind": "judge:blocking",
-    "what": "SZ43 glare blob: a featureless white disc on the counter glass (drifting from the ring tray to the chain-tray bay as the camera moves). A phone viewer reads it as a render fault.",
-    "where": "23.5-28.0 s (t23.92, t25.08, t26.25, t27.42, counter-tray pair)",
-    "fix": "Move the camera or lamp off the mirror line to the glass, or cut the glass specular or glow, so no white disc shows on the counter top."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "side_by_side.jpg (Q7) is missing from the packet, so ours-versus-PACK quality was not judged.",
-    "where": "whole proof",
-    "fix": "Supply side_by_side.jpg and rerun the judge."
+    "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.",
+    "where": "23.5-28 s (counter tray sheet)",
+    "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."
    }
   ]
  },

@@ -1,0 +1,68 @@
+{
+ "id": "h4_watch_cushion",
+ "stage": "rough",
+ "module_sha": "d7b74457cb274258",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "d7b74457cb274258+04acf6838a38b083+rough",
+  "sight": "5439",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 4.60 s the bezel (glass in its ring) swings open about its hinge at nine, with the glass ring tilted up at the left. At 7.85 s the movement is swung up on its hinge at twelve. The pair sheet shows the inner watch lifted clear of the outer case and the watch raised out of its hollow, both without shrinking or vanishing. Nothing slides.",
+   "2": "Yes. With the bezel open you see the cream dial, the Roman numerals, the hands and the minute track. With the movement swung out (9.48-11.10 s) you see a gold engraved plate with a balance and hairspring, a fusee and chain, a ratchet and a small regulator disc with numbers. You also see red jewels, black screws, a winding square and an engraved rim. The outer and inner cases are empty silver bowls, which is right for a pair case.",
+   "3": "No hole, tear or pass-through found. The only see-through parts are the bezel glass, which has a clean ring edge and shows the table behind, and the open hinged bezel. Both are real open parts of the design. The inner case hovers above the outer case in the lift test (7.85 s), as the test intends. The cushion is solid.",
+   "4": "Yes. The openings and the inside are lit, in focus and not hidden. At 4.60 s the bezel ring crosses the dial but the dial still reads. There is a bright glare on the rim at 7.85-9.48 s, but it is only a highlight.",
+   "5": "No wrong motion. The bezel is a hinge swing. The movement is a hinge swing at twelve. The bow swivels about the pendant. The hands turn about the centre arbor. The balance, regulator and winding square turn in place. The inner watch and watch lift straight up. Nothing hinged slides and no part moves where it cannot.",
+   "6": "No hole, flat stand-in or floating part. The inner case and movement hovering in the lift pairs is the demonstrated motion, not a fault. The dial is a thin disc with a gold rim, and the plate has visible depth. No part passes through another.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare. In the stills, the shapes, bevelled rims, brushed silver and gold materials, engraved plate and the red cushion with gold cord and tassel look well made. The only difference I can name is the realistic 3D shading against the flat cartoon look_pack, which is a style note, not a fault.",
+   "8": "The maker's word is consistent with the dial. The numerals are small, black, upright Roman capitals set radially, and they stay legible. I see no mirrored or distorted numerals and no other fault in the dial that the maker's word does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.27-12.73 s",
+    "what": "The model has more realistic shading than the flat cartoon look_pack. The silver case reads slightly plasticky and a rim glare is strong at about 7.85-9.48 s.",
+    "fix": "Optional: soften the specular on the case rim so it sits closer to the house look."
+   },
+   {
+    "severity": "note",
+    "time": "whole",
+    "what": "Details marked [A] in the facts (the cushion size, the dial drawing, the hand shapes, the layout of the works) are assumed, not sourced.",
+    "fix": "None required."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.27.jpg",
+  "t00.81.jpg",
+  "t01.35.jpg",
+  "t01.90.jpg",
+  "t02.44.jpg",
+  "t02.98.jpg",
+  "t03.52.jpg",
+  "t04.06.jpg",
+  "t04.60.jpg",
+  "t05.15.jpg",
+  "t05.69.jpg",
+  "t06.23.jpg",
+  "t06.77.jpg",
+  "t07.31.jpg",
+  "t07.85.jpg",
+  "t08.40.jpg",
+  "t08.94.jpg",
+  "t09.48.jpg",
+  "t10.02.jpg",
+  "t10.56.jpg",
+  "t11.10.jpg",
+  "t11.65.jpg",
+  "t12.19.jpg",
+  "t12.73.jpg"
+ ]
+}

@@ -1,37 +1,43 @@
 {
  "id": "jeweller_shop",
  "stage": "rough",
- "module_sha": "ba7c85cea5d98458",
+ "module_sha": "953525e227e93768",
  "film_sha": "63e0e90d51fe54ce",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ba7c85cea5d98458+63e0e90d51fe54ce+rough",
-  "sight": "6419",
+  "film_sha": "953525e227e93768+63e0e90d51fe54ce+rough",
+  "sight": "3051",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door swings open about its hinge edge (hinges on the right jamb, 4.08 s). The safe door and the showcase doors (9.92 s, 12.25 s) swing on their hinges. None of them slides, shrinks or vanishes.",
-   "2": "Yes, real inside. Safe: three shelves holding stacked red jewellery boxes, gold bars, a cash bundle and two red ledgers (9.92 s). Showcase: glass shelves with necklace busts. Drawers: gold-ring trays. Shop: a counter with trays, stools, a chalkboard rate board, a clock and a safe.",
-   "3": "No hole, missing face, or part passing through another. The glass counter and showcase see-through is real glass with clean edges. The open safe, showcase and drawer interiors are real open parts of the design. One minor note: the rolled-shutter band above the shopfront shows jagged stripes at 4.08 s (not a hole, only slat texture).",
-   "4": "Yes. The safe interior, showcase, drawers and trays are lit, in focus and unobstructed. A specular glare dot on the counter glass at 15.75 s is small and reads as a lamp glint.",
-   "5": "All pairs are right for the real type. Front door, showcase door and safe door are hinged swings. The tray and drawer are drawn out. The safe wheel turns. The stool seat turns (symmetric, so it barely shows). The fan turns. The balance beam tips. The balance and stool pairs are subtle but correct.",
-   "6": "None found. Nothing floats, no flat picture stands in for a part, and no part passes through another. Every see-through gap is glass or an open interior.",
-   "7": "No side_by_side.jpg was in the list, so I could not compare it. On the stills, the shapes, wood grain, terrazzo floor, glass, necklace busts and safe interior are well made, with no clearly worse area."
+   "1": "Yes. In the motion_pairs sheet and the stills, the front door (4.05 s) swings open on a right-side hinge, outward, and the glass pane and frame stay intact. The showcase door (20.65 s) turns about its edge hinge and does not slide or shrink. The safe door (15.25 s) swings fully clear. Drawer 4 (19.85 s) and counter tray 2 (25.05 s) are drawn straight out along their runners. The balance beam tips a little and the fan blades turn.",
+   "2": "Safe interior (9.92 s): three shelves holding stacked red jewellery boxes with clasps, a pile of gold bars, a banded cash bundle and two red ledger books, with the back and side walls at different depths. Showcase (20.42 s): glass shelves with cream bust stands wearing necklaces, a wooden floor and a ring-filled drawer beneath. Drawer (19.85 s): a ring-lined tray with its box walls. Shop interior seen through the open door (4.08 s): counter, red stools, rate board, portrait, safe and fan.",
+   "3": "No hole, tear, missing face or clipping found. The see-through areas are real glass: the front-door pane, the showcase glass and the counter glass top. They have clean frames, and the stock behind them shows through. The open safe is a real box with an open front and a visible back wall. The drawers and trays come out of their slots without passing through the carcass.",
+   "4": "Yes. The safe interior is lit and in focus, with the shelf contents readable. The showcase contents and the ring drawer are lit. The open door shows the shop interior clearly. The counter has a specular glare blob at 25.08 s on the glass top. It reads as a glass reflection and is not a fault.",
+   "5": "No pair is wrong for the type. The front door and showcase doors are hinged and swing. The safe door swings and its wheel turns. Trays and drawers slide out. The stool seats turn, and a 30 degree turn is hard to see on a round seat. The balance beam tilts toward one pan. The fan turns. All of these are right for a 1980s Bombay jeweller.",
+   "6": "None found. Every part is a solid or glass volume with an inside. The signboard, rate board and portrait are wall-mounted, and no flat picture stands in for a part. Nothing floats and nothing passes through another part. The wall frame and shelf above the safe look attached.",
+   "7": "side_by_side.jpg was not among the supplied images, so I can't compare against PACK. On what I can see, ours is well made: bevelled wood panels, a leather-textured stool seat, glass with a frame, and chrome stool rings and safe wheel."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "4.08 s",
-    "what": "The rolled-shutter band above the doorway shows jagged horizontal stripes that could read as a render tear on a phone.",
-    "fix": "Optional: make the shutter slat stripes regular and straight."
+    "time": "4.08",
+    "what": "The rolling shutter slats above the open door look jagged, with uneven stripe edges. They read as a mild texture glitch and not as a hole.",
+    "fix": "Optional: clean the shutter slat geometry or its texture."
    },
    {
     "severity": "note",
-    "time": "whole film",
-    "what": "Room size, sign, shutter, safe, stools and colours are marked [A] in the facts. The fit to a small 1980s Bombay jeweller looks right (ceiling fan, wall clock, chalkboard rate board, blue steel safe).",
+    "time": "20.42",
+    "what": "The showcase glass shows a faint screen-mesh pattern up close.",
+    "fix": "Optional: smooth the glass normal or texture."
+   },
+   {
+    "severity": "note",
+    "time": "2.92",
+    "what": "The Hiravati name, the shutter, the shop room and the 1938 date are assumed [A] in the facts. They look plausible for a Bombay shop of the 1980s.",
     "fix": "None."
    }
   ],

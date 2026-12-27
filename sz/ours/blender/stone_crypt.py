@@ -277,7 +277,9 @@ with S.part(longest=.25):
             S.lathe([(0, 0), (.017, 0), (.014, .008), (0, .012)], (-.52 + i * .132, y, OZ + .139), DR, "iron", "Z", 10)
     for x in (-.56, .56):
         S.box(.06, DT - FL - .10, .012, (x, (FL + DT) / 2, OZ + .130), DR, "iron", .004)
-P.ring([(.052, -.008), (.068, -.008), (.068, .008), (.052, .008)], (.40, FL + 1.00, OZ + .162), DR, "iron", "Z", 28)
+# the ring hangs from its boss and leans out: its lower bar stands 5 cm off the door, room for a hand's fingers behind it
+with S.part(name="door ring", longest=.03):
+    P.sweep([(.40 + .065 * math.cos(2 * math.pi * i / 40), FL + 1.00 + .065 * math.sin(2 * math.pi * i / 40), OZ + .155 + .032 * (1 - math.sin(2 * math.pi * i / 40)) / 2) for i in range(40)], .0085, DR, "iron", 10, closed=True, step=.012)
 with S.part(name="door pull boss", longest=.05):
     S.lathe([(0, 0), (.040, 0), (.034, .014), (.012, .020), (.012, .034), (0, .034)], (.40, FL + 1.068, OZ + .139), DR, "iron", "Z", 16)
 for y in (FL + .25, FL + 1.85):

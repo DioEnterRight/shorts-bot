@@ -9,3 +9,7 @@ Keywords: cloth computed with thickness (folds that keep the knitted width), pro
 ## r1
 Spec ok (0.34 x 1.04 x 0.12, 90,536 triangles), open and walk pass.
 - defects: the folds over the bar are three round sausages; the loose fibres stand out like needles; the knit reads as a grid of dots, not garter ridges; the tassels are too alike with knots like skittles; round the neck the folds are jagged; the bust's wood stripes are louder than the scarf.
+
+## r2
+Spec ok (108,160 triangles), open and walk pass. Knit now reads as ridges, the fibres no longer bristle.
+- defects: round the neck the corrugated folds give zigzag edges and stripes; over the bar one edge runs slanting across with a sharp notch and the cloth stands clear of the bar; the tassel knots are like skittles and brighter than the cloth; more triangles than a thing in the hand should have.
