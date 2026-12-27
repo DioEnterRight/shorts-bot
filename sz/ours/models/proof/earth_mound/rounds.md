@@ -56,3 +56,6 @@ The grave's depth, the heap's outline, the clods, stones, turves and grass. The 
 ## r9
 - defects: none that stops it. Crumbs lie round the foot; the turves' outlines are still a little pointed and they read flat from above; a few crumbs at the rim speckle dark against the ground. Open, walk and spec ok
   (size 4.26 x 0.95 x 2.73 m, 1.5 %); 61,848 triangles.
+
+## Open at the 95 % stop (28 December)
+- defects: not saved. Rough and mid pass on the r9 module; the final is queued on the card (/tmp/both_earth_mound.log ends with "earth_mound: ready to look" when all pass; judges wait while /tmp/claude_stop stands). Then: look at every final at full size, save.

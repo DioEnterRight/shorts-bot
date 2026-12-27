@@ -1,7 +1,7 @@
 {
  "id": "log_raft",
  "stage": "rough",
- "module_sha": "c7d0ae16383ac7d0",
+ "module_sha": "501151eec3f62887",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,

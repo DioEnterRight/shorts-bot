@@ -206,7 +206,7 @@ for s in (1, -1):
     # toplights: a frame in the wall, glass, two bars
     f, g, b = [], [], []
     for a0, a1, b0, b1 in tops:
-        f += [span(a0, a0 + .014, b0, b1, s * ZI, s * (HW - .006)), span(a1 - .014, a1, b0, b1, s * ZI, s * (HW - .006)), span(a0, a1, b0, b0 + .014, s * ZI, s * (HW - .006)), span(a0, a1, b1 - .014, b1, s * ZI, s * (HW - .006))]
+        f += [span(a0, a0 + .014, b0, b1, s * ZI, s * (HW + .0015)), span(a1 - .014, a1, b0, b1, s * ZI, s * (HW + .0015)), span(a0, a1, b0, b0 + .014, s * ZI, s * (HW + .0015)), span(a0, a1, b1 - .014, b1, s * ZI, s * (HW + .0015))]
         g.append(span(a0 + .010, a1 - .010, b0 + .010, b1 - .010, s * 1.318, s * 1.323))
         b += [span(a0 + .01, a1 - .01, q - .005, q + .005, s * 1.262, s * 1.272) for q in (2.927, 2.993)]
     with S.part(name="toplight frame"):

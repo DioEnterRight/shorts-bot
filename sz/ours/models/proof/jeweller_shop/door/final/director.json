@@ -1,0 +1,69 @@
+{
+ "id": "jeweller_shop",
+ "stage": "final",
+ "module_sha": "e94010e480a6c20e",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e94010e480a6c20e+63e0e90d51fe54ce+final",
+  "sight": "3096",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door (about 3.5-4.5 s) swings out on its right-hand hinge and keeps its shape. The safe door (15-16 s) swings open about its hinge. The showcase doors (17-22 s) swing from their side edges. The drawers (19-22 s) and counter trays (23-27 s) draw straight out, which is right for sliding parts. Nothing shrinks, slides sideways or vanishes.",
+   "2": "Safe: three shelves holding stacked red jewel boxes, a pile of gold bars with a banded cash bundle, and two red ledgers. Showcase: glass shelves with necklace busts, a maroon back panel, and a drawer with gold bangles on a velvet tray. Counter: velvet trays with rings and pearl rows. The shop interior is also visible through the open door: terrazzo floor, red stools, a safe, a rate board and a clock. All of it sits at different depths and has its own shape.",
+   "3": "No holes, torn faces or clipping. The only see-through parts are glass: the door pane, the showcase doors and the counter top. They have clean frame edges and the background shows through as it would on the real thing. The trays come out below the glass without touching it.",
+   "4": "Yes. The inside of the safe, showcase and counter is lit and in focus, and nothing covers it. The 4.08 s frame reads clearly through the open door.",
+   "5": "None is wrong. The front, safe and showcase doors turn about their hinges. The drawers and trays slide out. The safe wheel turns, the stool seats turn, the fan blades rotate and the balance beam tips. The wheel and stool changes are hard to see because the parts are round, which is expected.",
+   "6": "No holes, see-through solid walls, flat pictures standing in for parts, floating parts or parts passing through each other. The rings on the counter top are coil rings resting on the display surface, not floating.",
+   "7": "side_by_side.jpg was not among the files supplied, so I cannot compare against PACK. Judging ours alone, it looks well made: wood grain, terrazzo floor, bevelled safe edges, a lettered rate board and a stool base with a footrest ring. I found nothing clearly poor."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "12-13 s",
+    "what": "The wall frame and safe in the corner are close to the camera, so they look large. This is only framing.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "0-4 s",
+    "what": "The 1980s Bombay jeweller reads correctly: shutter above the sign, terrazzo floor, ceiling fan, chalkboard rate board. The facts mark the room, sign and colours [A], so these are assumed, not sourced.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg"
+ ]
+}

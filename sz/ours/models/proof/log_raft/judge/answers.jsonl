@@ -1,3 +1,4 @@
 {"key": "e8f2df208d5f343ef066", "verdict": "pass", "fixes": []}
 {"key": "d9644d79accd4efa626b", "verdict": "pass", "fixes": []}
 {"key": "9e36bca1438ee038212a", "verdict": "pass", "fixes": []}
+{"key": "704b1d111882204b6133", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Floating thin pole leaning on the raft", "where": "log_raft_mesh.js (or the demo stage)", "fix": "Delete the pole, or make it rest on the raft, so that no end is in the air."}, {"kind": "judge:blocking", "what": "A thin straight pole leans diagonally from a cross pole up into the air with nothing under or against its upper end, so it floats. It is not in the model's facts (nine logs, three poles, lashings, loose log) and it looks like a stray part.", "where": "0.27-12.73 s (all frames)", "fix": "Remove it. If it is meant as a punting pole, lay it flat on the logs or make it rest on something. Otherwise delete it, because the facts do not list it."}]}

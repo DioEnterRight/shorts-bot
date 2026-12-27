@@ -1,0 +1,74 @@
+{
+ "id": "umbrella",
+ "stage": "rough",
+ "module_sha": "100fc18784aa1ebb",
+ "film_sha": "89e62d1925883381",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "100fc18784aa1ebb+89e62d1925883381+rough",
+  "sight": "4200",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. At 3.93 s the umbrella is half open, a pleated cone with rib tips just below the hem. By 4.53 s the canopy is fully open. The ribs swing out about the runner and crown, and the cloth fans out with them. Nothing slides, shrinks or vanishes. The sample times are about 0.6 s apart, so I cannot see each frame of the swing.",
+   "2": "Seen from below at 4.53 s and 5.14 s, the inside has the shaft, a brass runner at mid-height, a brass crown notch at the top and thin curved ribs. It also has the stretchers running from runner to ribs and a hanging strap with a small ball. These sit at different depths. It is dark but not a black hole.",
+   "3": "No hole or tear in the cloth. The see-through areas are the gaps between the ribs and stretchers under the canopy, and the background reads through them cleanly, as on a real umbrella. The rib tips below the hem sit at the edge and clip nothing. The canopy edge is slightly wavy at 2.11 s, which looks like cloth rather than a break.",
+   "4": "Mostly. The brass runner, stretchers and strap are readable at 4.53 s and 5.14 s. The underside of the canopy is dark and low in contrast. This is a note: the inside is legible but dim against the bright wall.",
+   "5": "Only the runner is shown (rest and end of travel). In the sheet the left cell is shut with the furled cloth and strap, and the right cell is open with the runner high on the shaft against the crown. This is correct for the type: a sliding runner on the shaft is right for an umbrella, and the ribs hinge. Nothing is wrong. The crop is small and does not show the ribs.",
+   "6": "No hole, no back-of-face, no floating part and no flat stand-in. The crook, ferrule, brass collar, shaft, runner, stretchers, ribs and cloth all connect. The stand's cross-bar sits under the crook, which is expected because the stand is on. Nothing passes through anything.",
+   "7": "Ours holds up. The wooden crook, brass collar and tip, woven cloth texture, strap with stud, pleated furl and wood stand are well made. The cloth shows dark blotchy mottling when open (4.53 to 8.16 s) that reads a little like stains or shading noise. This is polish only.",
+   "8": "The pictures match the maker's word. Shut, the rib tips poke out as small black bristles just below the furled cloth. That is a close fit with the maker's note, though the tips are visible rather than hidden, and it is acceptable. Open, the ribs are curved and the dome is round. I saw nothing the maker's word does not explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "4.53-8.16 s",
+    "what": "Dark blotchy mottling on the open canopy reads a little like stains or noisy lighting.",
+    "fix": "Optional: soften the cloth's AO or shadow noise."
+   },
+   {
+    "severity": "note",
+    "time": "4.53-5.14 s",
+    "what": "The canopy underside is very dark, so the ribs and stretchers are dim.",
+    "fix": "Optional: a touch of fill light when judging the open view."
+   },
+   {
+    "severity": "note",
+    "time": "0.30-3.93 s",
+    "what": "Rib tips show as small black bristles below the furled cloth. This matches the real type closely enough.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.30.jpg",
+  "t00.91.jpg",
+  "t01.51.jpg",
+  "t02.11.jpg",
+  "t02.72.jpg",
+  "t03.32.jpg",
+  "t03.93.jpg",
+  "t04.53.jpg",
+  "t05.14.jpg",
+  "t05.74.jpg",
+  "t06.34.jpg",
+  "t06.95.jpg",
+  "t07.55.jpg",
+  "t08.16.jpg",
+  "t08.76.jpg",
+  "t09.36.jpg",
+  "t09.97.jpg",
+  "t10.57.jpg",
+  "t11.18.jpg",
+  "t11.78.jpg",
+  "t12.39.jpg",
+  "t12.99.jpg",
+  "t13.59.jpg",
+  "t14.20.jpg"
+ ]
+}

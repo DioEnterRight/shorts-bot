@@ -61,3 +61,6 @@ Final seen at full size by the library session: the cross poles hover about a ha
 - defects: none that stops it. The punt pole lies slantwise on the two cross poles, its handle end over the loose log where a kneeling hand closes on it (hand test on GitHub: STAGECHECK pass, both pictures seen).
   The loose log has no grip: a kneeling hero cannot reach a log 20 cm off the ground in the hand test (11 to 19 cm short); it still draws out. Soft: in the close view the pole's underside stands clear of the logs
   (that is where it rests on the cross poles, out of the picture). Open, walk and spec ok.
+
+## Open at the 95 % stop (28 December)
+- defects: not saved. Films not drawn yet for the r8 module: /tmp/both_log_raft.log (films.sh: place check, then rough, mid, final) ends with "log_raft: ready to look" when all pass; judges wait while /tmp/claude_stop stands. Then: look at every final at full size, save.

@@ -41,3 +41,9 @@
 
 ## r6
 - defects: size, open and walk pass (148,909 triangles, 22 of 22 parts). Seen at full size: the dots of the end door are gone, lining clean, bags round. Two white sparks stand on the sills of two toplights from outside, and white lines on the same sills from inside: the lamps mirrored in the glossy paint at a flat angle; the toplight frames get the dull paint of the doors.
+
+## r7
+- defects: size, open and walk pass (148,909 triangles). Seen at full size: the streaks on the sills are gone; a single white dot stands on the sill of the third and of the sixth toplight from outside and a thin white line on the sills inside: the last 6 mm of the hole are still the glossy skin; the dull frame now runs through the whole hole and 1.5 mm out of the skin.
+
+## r8
+- defects: none left that a repair is known for. Size, open and walk pass (148,909 triangles). The white dots on the toplight sills are gone; the thin light line on some sills inside is daylight on the sill.

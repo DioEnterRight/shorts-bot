@@ -1,90 +1,47 @@
 {
  "id": "watch_home",
  "module_sha": "7d7baa8de06fdc82",
- "hands_sha": "b61e0ee35a2a50c8",
- "verdict": "fix",
+ "hands_sha": "de591034a28a823c",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:inside",
-   "what": "grip counter-g00: the hand clips into the prop",
-   "where": "2.1 s outer case (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "hands:inside",
-   "what": "grip counter-g01: the hand clips into the prop",
-   "where": "5.0 s outer case (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "Watch clips into or hides behind the mitten in both grips",
-   "where": "hands/counter g00 (2.10 s), g01 (5.00 s)",
-   "fix": "Offset the watch outward from the mitten face so the whole case and bow show in front of it. Hold by the bow with a visible thumb or finger wrap, or rest it on an open palm. Re-render both grip crops."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The watch lies on the mitten's face and its upper rim and bow dip into or behind the mitten fabric. A dark red fragment shows at the right of the case, and the bow is not visible. It reads as clipping into the hand and as stuck on, not held. The mitten has no thumb or finger wrap.",
-   "where": "2.10 s and 5.00 s (counter-g00, counter-g01)",
-   "fix": "Lift the watch clear of the mitten face by 1 cm or more, along the palm normal. Make sure the bow and rim sit in front of the mitten in depth, so none of the case is hidden behind the fabric. Hold it by the bow or pendant with a thumb or fingers over the case edge, or rest it flat on an open palm with the bow visible. Keep the same grip at 2.1 s and 5.0 s."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "7d7baa8de06fdc82+b61e0ee35a2a50c8",
-  "sight": "7109",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "7d7baa8de06fdc82+de591034a28a823c",
+  "sight": "6622",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly yes. It reads as a silver pair-cased verge: a plain ring bow, an outer case with a hinged bezel, a white/cream enamel dial with Roman numerals set radially (VI to VIII on their heads, as the facts say), a minute track, beetle and poker hands, and an engraved gilt movement with a verge balance cock and a small regulator dial. Nothing is clearly from another era or region. Notes only: the dial is cream or tan rather than the white enamel the facts name. The gold sunburst on the dial centre (t1.00) is not in the facts and is unusual on a London 1772 enamel dial, so it is taste and unsourced. In the open view (t3.00) the gilt movement disc with its ridged rim reads as the movement, and no separate silver inner case is clearly visible. A pair-case should show an inner case inside the outer, so make it readable.",
-   "2": "Nothing floats on the free-standing watch (t0 to t3). The small brass hinge tab at 12 o'clock and the catch at 3 o'clock are real case parts. The empty outer case bowl in t3.00 has clean edges. The bow is a real open ring with the table showing through it and clean edges, so that gap is right. The only fault is in the hand crops: the watch's top rim and bow are swallowed by the mitten, and a dark red fragment sits beside the case. See finding 1.",
-   "3": "The size looks right. In the counter crops the watch is about 1.3x the real 50.5 mm against the mitten and is readable. The mitten is very large against it, which is puppet scale and fine.",
-   "4": "Yes. The metal has bevelled rims that catch the light, and the dial and movement are readable, with engraving and jewels. It sits in the look_pack's world of clean PBR with soft shadows and a warm wood table. It is not a stack of raw primitives.",
-   "5": "Ours looks at least as well made as the PACK coffee pot, with more inner detail (movement, dial rings, bevels). Nothing is clearly worse. The only weaker point is that the outer-case interior in t3.00 is a plain smooth bowl, and that is acceptable."
+   "1": "Yes, it reads as an English pair-cased verge of about 1772. It has a silver outer case and a separate inner bezel ring (t0, t1), a bow and pendant ring, and a beetle hour hand with a poker minute hand. The Roman numerals stand radially with VI, VII and VIII on their heads, as on real verge dials. The Arabic minute track outside them is right for the period. The open view (t2) shows a hinged gilt movement with engraved foliage, a pierced balance cock with spring and a small regulator dial, which is verge-style. Nothing belongs to another type, era or region. Notes only: the dial is cream with a gold sunburst, where the facts say white enamel, and the sunburst is unsourced. The hands are black rather than blued steel.",
+   "2": "Nothing floats, tears or shows a hole. The gap between the inner bezel and the outer case is a real step in the design with clean edges. The lifted movement in t2 hangs on a hinge at the case rim, and the empty case bowl is a real open part. The small gold tab at the bezel top at t0 and t1 reads as a hinge or catch. In t1 the bow ring crosses the lens because of the close camera, which is fine. No seams or unfinished parts.",
+   "3": "The 0.05 x 0.02 x 0.07 m scale matches the 50.5 mm real watch. On the mitten in the grip crops the watch is about 40% of the mitten width, which fits a held hero prop at 1.3-1.5x real size and reads clearly on a phone.",
+   "4": "Yes. The silver has soft bevels that catch the light, the enamel dial and gilt engraved movement are readable, and the shapes are clean PBR. The wood table is more muted and blurred than the look pack's saturated flats, but it works as a backdrop. The cool silver sits well against the warm wood.",
+   "5": "Ours is at least as well made as the coffee_pot. It has bevelled bezels, a detailed dial with a minute track and numerals, and an engraved interior that the pot lacks. Nothing is clearly worse. The silver is slightly flat and grey in the wide shot, which is a taste point."
   },
   "hands": {
-   "counter-g00": "inside",
-   "counter-g01": "inside"
+   "counter-g00": "ok",
+   "counter-g01": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.10 s and 5.00 s (counter-g00, counter-g01)",
-    "what": "The watch lies on the mitten's face and its upper rim and bow dip into or behind the mitten fabric. A dark red fragment shows at the right of the case, and the bow is not visible. It reads as clipping into the hand and as stuck on, not held. The mitten has no thumb or finger wrap.",
-    "fix": "Lift the watch clear of the mitten face by 1 cm or more, along the palm normal. Make sure the bow and rim sit in front of the mitten in depth, so none of the case is hidden behind the fabric. Hold it by the bow or pendant with a thumb or fingers over the case edge, or rest it flat on an open palm with the bow visible. Keep the same grip at 2.1 s and 5.0 s."
+    "severity": "note",
+    "time": "r8 t0-t1",
+    "what": "The dial reads cream with a gold sunburst. The facts say white enamel, and the sunburst is unsourced.",
+    "fix": "Optional: whiten the dial and drop or tone down the sunburst."
    },
    {
     "severity": "note",
-    "time": "t1.00, t2.00",
-    "what": "A white glare haze sits on the table above the bow, probably a specular glint on the glossy wood.",
-    "fix": "Optional: move the key light off the line to the table, as in SZ43."
+    "time": "r8 t2",
+    "what": "The movement shows no fusee or chain, which a verge normally has. The facts do not source the works' layout [A].",
+    "fix": "Optional detail only."
    },
    {
     "severity": "note",
-    "time": "t1.00",
-    "what": "The dial is cream with a gold sunburst, not the plain white enamel in the facts. The sunburst is unsourced [A].",
-    "fix": "Optional: whiten the enamel and drop or reduce the sunburst."
-   },
-   {
-    "severity": "note",
-    "time": "t3.00",
-    "what": "No separate silver inner case is visible around the lifted movement.",
-    "fix": "Optional: show an inner silver case or ring so the pair-case reads."
+    "time": "2.1 s and 5.0 s",
+    "what": "The watch lies face-on on the open mitten, as the facts describe. It rests on the palm with no clipping and no gap. Both crops are identical, with no jump.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Watch clips into or hides behind the mitten in both grips",
-    "where": "hands/counter g00 (2.10 s), g01 (5.00 s)",
-    "fix": "Offset the watch outward from the mitten face so the whole case and bow show in front of it. Hold by the bow with a visible thumb or finger wrap, or rest it on an open palm. Re-render both grip crops."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The watch lies on the mitten's face and its upper rim and bow dip into or behind the mitten fabric. A dark red fragment shows at the right of the case, and the bow is not visible. It reads as clipping into the hand and as stuck on, not held. The mitten has no thumb or finger wrap.",
-    "where": "2.10 s and 5.00 s (counter-g00, counter-g01)",
-    "fix": "Lift the watch clear of the mitten face by 1 cm or more, along the palm normal. Make sure the bow and rim sit in front of the mitten in depth, so none of the case is hidden behind the fabric. Hold it by the bow or pendant with a thumb or fingers over the case edge, or rest it flat on an open palm with the bow visible. Keep the same grip at 2.1 s and 5.0 s."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

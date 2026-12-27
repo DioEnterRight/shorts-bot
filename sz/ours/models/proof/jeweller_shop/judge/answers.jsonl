@@ -4,3 +4,4 @@
 {"key": "ccea684476e5c77861b9", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Glare blob on the glass counter top", "where": "counter tray view, 23.5-28 s", "fix": "Re-aim the camera or lamp off the reflection angle, or reduce the glass specular, and re-render."}, {"kind": "judge:blocking", "what": "SZ43 glare blob: a bright white-yellow bloom on the glass counter top reads as a render fault.", "where": "23.5-28 s (counter tray sheet)", "fix": "Move the proof camera or the lamp so the lamp's glint does not land on the glass. Alternatively lower the lamp's specular or gloss on the counter glass."}]}
 {"key": "9a03bda90c5900ec431c", "verdict": "pass", "fixes": []}
 {"key": "67e7288bdb8928cfc440", "verdict": "pass", "fixes": []}
+{"key": "ac3297910e12e54d1584", "verdict": "pass", "fixes": []}

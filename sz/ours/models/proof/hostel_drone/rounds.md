@@ -20,3 +20,8 @@ Pictures of r3 seen at full size: no fault that stops it; metal reads as metal.
 - defects: (changed for it) the walk flicked the bell while the hood stood open and hid it: now the bell comes first, then the hood.
 
 Pictures of r4 seen: whole, nothing hides or cuts. The bell flick itself is not in these views: to be looked at in the rough film (about .9 s).
+
+## r5
+- defects: (changed for it) the film's judge saw a white sun glint on the floor (13.8 s) and the fan rotor blown to white (15.2 s): rotors duller, the camera goes higher past the sun's side.
+
+Pictures of r5 seen: whole, the rotors keep their colour in the sun. The two glare moments themselves are to be looked at in the rough film.

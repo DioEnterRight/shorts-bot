@@ -1,0 +1,117 @@
+{
+ "id": "hostel_drone",
+ "stage": "rough",
+ "module_sha": "d24becc6d1aa7277",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Glare blobs blown to white on the floor and the fan rotor",
+   "where": "door test t13.81 and t15.23",
+   "fix": "Re-aim the camera or lower the sun glint at those times, then re-render the door test."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
+   "where": "13.81 s",
+   "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
+   "where": "15.23 s",
+   "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
+  }
+ ],
+ "answer": {
+  "film_sha": "d24becc6d1aa7277+04acf6838a38b083+rough",
+  "sight": "1186",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The hood is a domed orange shell with two gold hinges at the back. It tips back about 78 deg about those hinges (t03.19, t05.31, t08.85). It does not slide, shrink or vanish. The battery draws straight out to the back (t11.69, motion_pairs). The bell striker flicks sideways on its pivot. No hand appears, as expected.",
+   "2": "Yes, a real inside at several depths. In the white tray there is a wooden deck. On it stand a green PCB on standoffs, with a blue capacitor and chips. There are four yellow connector/ESC blocks with red, yellow and white wires, a white box, grey corner clamps, and a black antenna wire. Under the tray are black motor blocks and a blue and yellow battery on a strap (t15.23). It is not an empty shell, a flat picture or a black hole.",
+   "3": "No faulty hole found. The open tray with the board visible is the designed opening, with clean edges and the background not showing through any wall. Nothing clips through anything. I saw no face missing from a solid part. The hood is solid on both faces (the orange inside is seen at t03.19).",
+   "4": "Mostly yes. The inside is lit and in focus at t03.19, t05.31 and t08.85. Two frames are blown out by sun glare. At t13.81 the floor at right is a white glow blob, and at t15.23 the teal fan rotor is a white-hot blob. That hides the part and reads as a render fault.",
+   "5": "All five pairs are right for the type. The hood turns about its back hinge. The battery slides out, as a strapped battery does. The rotors turn with their motors, a prop spinning with the same hub and blur shape. The fan rotor turns on its own motor, and the bell striker swings on its pivot. None is a hinged part that slides or a part that cannot move there.",
+   "6": "No hole, back-of-face, flat stand-in or floating part found. The paper tag is a thin card hung by a ring, which is a real thin part. The motor blocks under the tray sit on the arms. The ladle, the fan blades and the umbrella-rib cloth are all solid, attached and 3D.",
+   "7": "side_by_side.jpg was not among the files given, so I cannot compare. On its own, the model is well made. It has bevelled domed hood, brushed metal bell, PCB detail, wood grain and cloth folds on the umbrella. I name nothing as clearly worse.",
+   "8": "The pictures show the repairs. The ladle sits on one front corner (t00.35, t08.85). The three-blade teal table-fan rotor and the umbrella-rib cloth sit on the other (t05.31, t15.23). The bicycle bell is on the hood (t00.35, t08.85, t11.69). The front corners are unlike each other, as stated. Not shown: the broken state (lying on its nose, one arm snapped). It is in no door-test frame, so I could not check it. I found nothing else the word fails to explain except the glare."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "13.81 s",
+    "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
+    "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
+   },
+   {
+    "severity": "blocking",
+    "time": "15.23 s",
+    "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
+    "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
+   },
+   {
+    "severity": "note",
+    "time": "whole test",
+    "what": "The broken pose (on its nose, one arm snapped) is stated in the facts but not shown in the door test.",
+    "fix": "Show it in a later step, or add a frame, so it can be checked."
+   },
+   {
+    "severity": "note",
+    "time": "13.81 s",
+    "what": "The rotor blade is a flat, thin orange blade with a blunt end. It is fine for a toy-drone prop.",
+    "fix": "None."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Glare blobs blown to white on the floor and the fan rotor",
+    "where": "door test t13.81 and t15.23",
+    "fix": "Re-aim the camera or lower the sun glint at those times, then re-render the door test."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
+    "where": "13.81 s",
+    "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
+    "where": "15.23 s",
+    "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.35.jpg",
+  "t01.06.jpg",
+  "t01.77.jpg",
+  "t02.48.jpg",
+  "t03.19.jpg",
+  "t03.90.jpg",
+  "t04.60.jpg",
+  "t05.31.jpg",
+  "t06.02.jpg",
+  "t06.73.jpg",
+  "t07.44.jpg",
+  "t08.15.jpg",
+  "t08.85.jpg",
+  "t09.56.jpg",
+  "t10.27.jpg",
+  "t10.98.jpg",
+  "t11.69.jpg",
+  "t12.40.jpg",
+  "t13.10.jpg",
+  "t13.81.jpg",
+  "t14.52.jpg",
+  "t15.23.jpg",
+  "t15.94.jpg",
+  "t16.65.jpg"
+ ]
+}

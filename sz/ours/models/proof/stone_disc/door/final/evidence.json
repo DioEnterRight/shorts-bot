@@ -1,7 +1,7 @@
 {
  "id": "stone_disc",
  "stage": "final",
- "module_sha": "9a73dbebfe557247",
+ "module_sha": "50720b0d0e0559b0",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,
@@ -42,7 +42,7 @@
   "seconds": 14.0,
   "expect": 14.0,
   "quality": "s=2&mb=1",
-  "bytes": 31266908
+  "bytes": 30951726
  },
  "stagecheck": true
 }
