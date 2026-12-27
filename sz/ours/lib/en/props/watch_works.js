@@ -23,7 +23,7 @@ export function dialPicture(style, seed = 3) {
     circle(.965, 4); circle(.875, 3); circle(.80, 4); circle(.56, 4);
     for (let i = 0; i < 60; i++) { c.save(); c.rotate(i * PI / 30); c.fillRect(-(i % 5 ? 2 : 4), -.875 * u, i % 5 ? 4 : 8, .055 * u); c.restore(); }
     for (let i = 1; i <= 12; i++) { c.save(); c.rotate(i * PI / 6); c.translate(0, -.920 * u); c.font = `700 ${.062 * u}px Georgia, serif`; c.fillText(String(i * 5), 0, 0); c.restore(); }
-    ROMAN.forEach((s, i) => { c.save(); c.rotate(i * PI / 6); c.translate(0, -.682 * u); if (i > 3 && i < 9) c.rotate(PI); c.scale(.66, 1); c.font = `700 ${.190 * u}px Georgia, "Times New Roman", serif`; c.fillText(s, 0, 0); c.restore(); });
+    ROMAN.forEach((s, i) => { c.save(); c.rotate(i * PI / 6); c.translate(0, -.682 * u); c.scale(.66, 1); c.font = `700 ${.190 * u}px Georgia, "Times New Roman", serif`; c.fillText(s, 0, 0); c.restore(); });
     if (style === 'harrison') {   // black acanthus scrolls in the middle of the dial, mirrored in four
       c.lineCap = 'round';
       for (let q = 0; q < 4; q++) for (const f of [1, -1]) { c.save(); c.rotate(q * PI / 2); c.scale(f, 1);

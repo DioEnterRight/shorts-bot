@@ -10958,12 +10958,23 @@
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/old_telephone/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/old_telephone.glb",
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
    "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works. Looks strange but is right: while the wheel turns, its holes show halves of the digits printed on the fixed ring below.",
-   "poly": 40150,
-   "grips": [],
+   "poly": 53630,
+   "grips": [
+    {
+     "name": "handset handle",
+     "part": "handset",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.1375,
+      "z": -0.027
+     }
+    }
+   ],
    "film": {
     "set": "shop_counter",
     "at": [
@@ -10997,7 +11008,54 @@
      "old telephone wire_red",
      "old telephone tin"
     ]
-   }
+   },
+   "size_m": [
+    0.33,
+    0.1482,
+    0.2285
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "handset",
+     "part": "handset",
+     "kind": "push",
+     "motion": "lifted off the cradle",
+     "limits": {
+      "m": [
+       0,
+       0.08
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone dial",
+     "part": "telephone dial",
+     "kind": "turn",
+     "motion": "dialled round to the stop, runs back by itself",
+     "limits": {
+      "deg": [
+       0,
+       328
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone cover",
+     "part": "telephone cover",
+     "kind": "turn",
+     "motion": "tipped up on its rear edge",
+     "limits": {
+      "deg": [
+       0,
+       32
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "schoolhouse_clock",
@@ -11120,12 +11178,33 @@
    "source": "built by sz/ours/blender/mailbox_red.py for Cons & Coins, 2026-12-26; size and dates: USPS Historian, Mail Collection Boxes (2017)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/mailbox_red/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/mailbox_red.glb",
    "triangles": null,
    "budget": "Street thing: up to 150,000 triangles.",
    "facts": "USPS Historian 2017: Style B chosen 1912; No. 2 size 15.5 x 9.5 x 24 in (1923 supply list); coach red ordered 27 Feb 1913, rescinded 10 May 1913 (red is true for spring 1913 only); green 1905-1955 (paint: 'green'). [A] post, height on the post, hinges, travels, inside floor and guard, lock, card words.",
-   "poly": null,
-   "grips": [],
+   "poly": 132288,
+   "grips": [
+    {
+     "name": "lid bar",
+     "part": "letter lid",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 1.5142192565429593,
+      "z": 0.072262454387477
+     }
+    },
+    {
+     "name": "door lock",
+     "part": "collection door",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 1.1380000000000001,
+      "z": 0.127
+     }
+    }
+   ],
    "film": {
     "set": "street",
     "at": [
@@ -11146,7 +11225,41 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.3935,
+    1.5234,
+    0.2432
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "letter lid",
+     "part": "letter lid",
+     "kind": "hinge",
+     "motion": "pulled down by its bar",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "USPS Historian: a lid near the top that pulls down; travel A"
+    },
+    {
+     "name": "collection door",
+     "part": "collection door",
+     "kind": "hinge",
+     "motion": "swung open on its left side with the carrier's key",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A (a collection door with an inside lock: USPS Historian)"
+    }
+   ]
   },
   {
    "id": "auction_clock",
@@ -11276,7 +11389,7 @@
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
    "glb": null,
    "budget": "Hand thing seen close: up to 150,000 triangles.",
-   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off.",
+   "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11361,7 +11474,7 @@
    "proof": "sz/ours/models/proof/watch_home/",
    "glb": null,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11511,7 +11624,7 @@
    "glb": null,
    "triangles": 144564,
    "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
-   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India).",
+   "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India). From the driver's seat the bonnet still stands open: its dark, sunlit underside fills the windscreen, seen through clear glass.",
    "poly": 144564,
    "grips": [],
    "film": {
@@ -11839,12 +11952,33 @@
    "source": "built by sz/ours/blender/clay_pots.py for Cons & Coins, 2026-12-26; size and shape: Asian Civilisations Museum pot C-1124",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/clay_pots/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/clay_pots.glb",
    "triangles": null,
    "budget": "Household things: up to 150,000 triangles.",
    "facts": "A set of five. Measured: one pot, 18 cm high, 22.5 cm across, mouth 13.3 cm (ACM C-1124). [A] the other sizes, the layout, rings, lid, water. Looks strange but is right: round-bottomed pots stand on straw rings and on each other's mouths.",
-   "poly": null,
-   "grips": [],
+   "poly": 82496,
+   "grips": [
+    {
+     "name": "lid knob",
+     "part": "saucer lid",
+     "kind": "knob",
+     "at": {
+      "x": 0.07,
+      "y": 0.22400000000000003,
+      "z": 0.03
+     }
+    },
+    {
+     "name": "top pot lip",
+     "part": "pot C",
+     "kind": "edge",
+     "at": {
+      "x": -0.16,
+      "y": 0.518,
+      "z": 0
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -11865,7 +11999,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.7841,
+    0.5191,
+    0.2915
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "saucer lid",
+     "part": "saucer lid",
+     "kind": "slide",
+     "motion": "pushed across the two lips onto the next pot",
+     "limits": {
+      "m": [
+       0,
+       0.235
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "earth_mound",
@@ -12362,6 +12517,64 @@
    }
   },
   {
+   "id": "striped_scarf",
+   "what": "A knitted woollen scarf with college stripes and knotted fringe, folded over the brass bar of a small oak hall rail; a setting wears it round a neck (ours, real size).",
+   "module": "sz/ours/lib/en/props/striped_scarf.js",
+   "episode_path": "props/striped_scarf.js",
+   "demo": "m=props/striped_scarf",
+   "tags": {
+    "kind": "scarf",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "garter stitch college scarf, 22 x 180 cm, fringed",
+   "target_m": [
+    0.34,
+    1.02,
+    0.12
+   ],
+   "source": "built by sz/ours/blender/striped_scarf.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/striped_scarf/",
+   "facts": "22 cm wide and 180 cm long in garter stitch (Christine Boggis's college scarf, ravelry.com and exeter.ox.ac.uk, read as a search summary). [A] 10 cm knotted fringe, 6 mm knit, the colours, the oak hall rail with its brass bar, the turned bust of setting 'neck'. Looks strange but is right: folded over the bar its two ends are of unequal length, and it is narrower where it bunches on the bar than at its ends.",
+   "needs": [
+    "sz/ours/lib/en/props/striped_scarf_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
    "id": "umbrella",
    "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
    "module": "sz/ours/lib/en/props/umbrella.js",
@@ -12401,81 +12614,13 @@
      "kind": "bar",
      "at": [
       0,
-      0.132,
-      0
-     ]
-    },
-    {
-     "name": "runner",
-     "part": "runner",
-     "kind": "pull",
-     "at": [
-      0,
-      0.332,
+      0.162,
       0
      ]
     }
    ],
    "film": {
     "set": "shop_floor",
-    "at": [
-     0,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "beside": {
-     "pack": [
-      [
-       "coffee_pot",
-       "0,1"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
-   "id": "striped_scarf",
-   "what": "A knitted woollen scarf with college stripes and knotted fringe, folded over the brass bar of a small oak hall rail; a setting wears it round a neck (ours, real size).",
-   "module": "sz/ours/lib/en/props/striped_scarf.js",
-   "episode_path": "props/striped_scarf.js",
-   "demo": "m=props/striped_scarf",
-   "tags": {
-    "kind": "scarf",
-    "power": "none",
-    "era": [
-     1900,
-     2030
-    ],
-    "region": "UK",
-    "scale": 1.0
-   },
-   "type": "garter stitch college scarf, 22 x 180 cm, fringed",
-   "target_m": [
-    0.34,
-    1.02,
-    0.12
-   ],
-   "source": "built by sz/ours/blender/striped_scarf.py for Cons & Coins, 27 December 2026",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/striped_scarf/",
-   "facts": "22 cm wide and 180 cm long in garter stitch (Christine Boggis's college scarf, ravelry.com and exeter.ox.ac.uk, read as a search summary). [A] 10 cm knotted fringe, 6 mm knit, the colours, the oak hall rail with its brass bar, the turned bust of setting 'neck'. Looks strange but is right: folded over the bar its two ends are of unequal length, and it is narrower where it bunches on the bar than at its ends.",
-   "needs": [
-    "sz/ours/lib/en/props/striped_scarf_mesh.js",
-    "sz/ours/lib/thing.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "grips": [],
-   "film": {
-    "set": "shop_wall",
     "at": [
      0,
      0,
@@ -12583,6 +12728,300 @@
      "sorting frame",
      "door rail"
     ]
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "tin_sauce",
+   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
+   "module": "sz/ours/lib/en/props/tin_sauce.js",
+   "episode_path": "props/tin_sauce.js",
+   "demo": "m=props/tin_sauce",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "printed food tin, 8 oz tomato sauce",
+   "copy_for": null,
+   "replaces": [
+    "tin_sauce"
+   ],
+   "target_m": [
+    0.068,
+    0.076,
+    0.068
+   ],
+   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/tin_sauce/",
+   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
+   "needs": [
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "tin",
+     "part": "sauce tin",
+     "kind": "knob",
+     "at": [
+      -0.034,
+      0.042,
+      0
+     ]
+    }
+   ],
+   "budget": 150000,
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "sentry_box",
+   "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
+   "module": "sz/ours/lib/en/props/sentry_box.js",
+   "episode_path": "props/sentry_box.js",
+   "demo": "m=props/sentry_box",
+   "tags": {
+    "kind": "sentry box",
+    "power": "none",
+    "era": [
+     1948,
+     1989
+    ],
+    "region": "Czechoslovakia",
+    "scale": 1
+   },
+   "type": "Enclosed timber sentry hut, square plan with pitched felt roof, winter fit [A]",
+   "target_m": [
+    1.314,
+    2.48,
+    1.302
+   ],
+   "source": "built by sz/ours/blender/sentry_box.py for Cons & Coins, 26 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/sentry_box/",
+   "facts": "[Czech border guard recollections](https://www.vojensko.cz/upload/povidky_roth_pikety_a_veze.pdf) describe a 1.20 m square double-walled watch cabin with felt roof and a separate heated outpost. [Fort Bridger marker](https://www.hmdb.org/m.asp?m=90635) records an enclosed four-foot-square timber sentry hut with door and windows. [4 × 4 gate sentry box dimensional reference](https://coolaliving.ie/product/4x4-timber-apex-shed/) gives 1.190 m base, 1.314 × 1.302 m overall, 2.147 m ridge and .750 × 1.630 m door. [Compact heater size reference](https://cubicminiwoodstoves.com/pages/faqs) gives 11 × 12 × 10.5 in and 3 in flue. [A] A composite ground post, not a documented surviving hut. Period, colour layout, ground installation, casement, iron stove design, 333 mm flue projection above ridge, fittings, furnishings and hinge travels (entry 100°, casement 82°, firebox 85°, latch 45°) are interpretations.",
+   "needs": [
+    "sz/ours/lib/en/props/sentry_box_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": -52,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "felt roof",
+     "front boards",
+     "back boards",
+     "left lining",
+     "right lining",
+     "threshold"
+    ],
+    "works": [
+     "entry door",
+     "side casement",
+     "firebox door",
+     "grate",
+     "firebrick",
+     "stove pipe",
+     "lamp"
+    ]
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "fruit_basket",
+   "what": "The grocery's willow basket full of apples, oranges, pears and lemons lying as they came to rest, with shiny skins.",
+   "module": "sz/ours/lib/en/props/fruit_basket.js",
+   "episode_path": "props/fruit_basket.js",
+   "demo": "m=props/fruit_basket",
+   "tags": {
+    "kind": "basket",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "willow basket with a bound handle, full of fruit",
+   "copy_for": null,
+   "replaces": [
+    "basket__fruit"
+   ],
+   "target_m": [
+    0.405,
+    0.381,
+    0.406
+   ],
+   "source": "the grocery's basket and fruit (shop_goods) combined for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/fruit_basket/",
+   "facts": "[A] the basket is the corner grocery's own, 41 cm across and 38 cm to the top of its handle (spares table); apples 7.7 cm, oranges 7.6 cm, pears 9 cm long, lemons 10 cm long [A]. Looks strange but is right: fruit in a filled basket lies tilted and on its side, not stalk up.",
+   "needs": [
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "basket",
+     "kind": "bar",
+     "at": [
+      0,
+      0.378,
+      0
+     ]
+    }
+   ],
+   "budget": 150000,
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": null,
+   "triangles": null
+  },
+  {
+   "id": "deer_head",
+   "what": "A white-tailed buck's head and neck on a walnut shield, hung on a wall: coat of real hair tufts, glass eyes, rough round eight-point antlers, engraved brass plate (invented words).",
+   "module": "sz/ours/lib/en/props/deer_head.js",
+   "episode_path": "props/deer_head.js",
+   "demo": "m=props/deer_head",
+   "tags": {
+    "kind": "trophy",
+    "power": "none",
+    "era": [
+     1890,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "taxidermy shoulder mount on a wall shield",
+   "copy_for": null,
+   "replaces": [
+    "deer_head"
+   ],
+   "target_m": [
+    0.48,
+    0.8,
+    0.33
+   ],
+   "source": "built for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/deer_head/",
+   "facts": "A vintage 7-point white-tail mount on a wood shield is listed at 19 in wide, 13 in deep, 31.5 in high (chairish.com listing, read as a search summary): 48 x 33 x 80 cm. [A] eight points, shield 30 x 42 cm, coat colours, the plate's words are invented. Looks strange but is right: the eyes stand on the sides of the head, so seen from the front only their edges show; the neck grows out of a flat board.",
+   "needs": [
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "budget": 150000,
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
    },
    "glb": null,
    "triangles": null
