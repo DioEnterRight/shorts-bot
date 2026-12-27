@@ -8,26 +8,26 @@
  ],
  "story": "own",
  "pauses": {
-  "l6": 0.15,
-  "l10": 0.15,
-  "l13": 0.2,
-  "l14": 0.3,
-  "l18": 0.05,
-  "l20": 0.15,
-  "l21": 0.45,
-  "l22": 0.1,
-  "l23": 0.1,
-  "l24": 0.9,
-  "l25": 0.6,
-  "l26": 0.25
+  "l4": 0.15,
+  "l8": 0.15,
+  "l9": 0.2,
+  "l10": 0.3,
+  "l12": 0.05,
+  "l14": 0.15,
+  "l15": 0.45,
+  "l16": 0.1,
+  "l17": 0.1,
+  "l18": 0.9,
+  "l19": 0.6,
+  "l20": 0.25
  },
  "plant": {
-  "line": "l3",
+  "line": "l2",
   "object": "tag"
  },
- "twist": "l18",
+ "twist": "l12",
  "payoff": {
-  "line": "l24",
+  "line": "l18",
   "object": "tag"
  },
  "facts": [
@@ -39,9 +39,9 @@
   "wrong_opinion": "Bittu: it will never fly, and my friends have forgotten me",
   "clue": {
    "thing": "ladle, umbrella and bicycle bell that vanish",
-   "first_line": "l7",
+   "first_line": "l5",
    "pretends_to_be": "a funny row of thefts",
-   "paid_line": "l18"
+   "paid_line": "l12"
   },
   "hero_object": [
    "sold as scrap, one arm snapped",
@@ -53,7 +53,7 @@
    "bittu": "gives up and sulks -> laughs at his window",
    "sonu": "robbed of his bell -> first to cheer"
   },
-  "last_line_picks_up": "the ladle of l7 and \"udega\" of l3"
+  "last_line_picks_up": "the ladle of l5 and \"udega\" of l2"
  },
  "tail": {
   "seconds": 3.5,
@@ -109,10 +109,11 @@
    "feel": "plain",
    "mood": "curious",
    "model_at": "drone@मेहनत",
-   "react": "Bittu looks away"
+   "react": "Bittu looks away",
+   "take": "l1"
   },
   {
-   "id": "l3",
+   "id": "l2",
    "who": "bittu",
    "text": "नहीं! कभी नहीं उड़ेगा।",
    "roman": "Nahin! Kabhi nahin udega.",
@@ -125,10 +126,11 @@
    "feel": "low",
    "mood": "quiet",
    "model_at": "tag@उड़ेगा",
-   "react": "the scrap man shrugs"
+   "react": "the scrap man shrugs",
+   "take": "l3"
   },
   {
-   "id": "l5",
+   "id": "l3",
    "who": "jaggi",
    "text": "भैया! दस रुपये लो, ड्रोन दो!",
    "roman": "Bhaiya! Dus rupaye lo, drone do!",
@@ -142,10 +144,11 @@
    "feel": "quick",
    "mood": "playful",
    "model_at": "note@रुपये",
-   "react": "the scrap man looks from the note to the three and grins"
+   "react": "the scrap man looks from the note to the three and grins",
+   "take": "l5"
   },
   {
-   "id": "l6",
+   "id": "l4",
    "who": "narr",
    "text": "उसी रात, हॉस्टल में चोर!",
    "roman": "Usi raat, hostel mein chor!",
@@ -156,10 +159,11 @@
    "feel": "low",
    "mood": "quiet",
    "model_at": "shadows@चोर",
-   "react": "a cat looks after them"
+   "react": "a cat looks after them",
+   "take": "l6"
   },
   {
-   "id": "l7",
+   "id": "l5",
    "who": "didi",
    "text": "अरे! मेरी कड़छी कौन ले गया?",
    "roman": "Are! Meri kadchhi kaun le gaya?",
@@ -170,10 +174,11 @@
    "feel": "loud",
    "mood": "happy",
    "model_at": "hook@कड़छी",
-   "react": "she looks into her pot"
+   "react": "she looks into her pot",
+   "take": "l7"
   },
   {
-   "id": "l8",
+   "id": "l6",
    "who": "warden",
    "text": "मेरी छतरी?",
    "roman": "Meri chhatri?",
@@ -184,10 +189,11 @@
    "feel": "loud",
    "mood": "happy",
    "model_at": "stand@छतरी",
-   "react": "he looks at his empty hand"
+   "react": "he looks at his empty hand",
+   "take": "l8"
   },
   {
-   "id": "l9",
+   "id": "l7",
    "who": "sonu",
    "text": "मेरी साइकिल की घंटी भी ग़ायब!",
    "roman": "Meri cycle ki ghanti bhi gayab!",
@@ -199,10 +205,11 @@
    "feel": "quick",
    "mood": "playful",
    "model_at": "handlebar@घंटी",
-   "react": "the warden turns to him"
+   "react": "the warden turns to him",
+   "take": "l9"
   },
   {
-   "id": "l10",
+   "id": "l8",
    "who": "narr",
    "text": "और बिट्टू के तीनों दोस्त? वो भी ग़ायब!",
    "roman": "Aur Bittu ke teenon dost? Woh bhi gayab!",
@@ -215,10 +222,11 @@
    "feel": "quiet",
    "mood": "warm",
    "model_at": "stools@दोस्त",
-   "react": "he shrugs, a real little laugh escapes him, he bites into a samosa"
+   "react": "he shrugs, a real little laugh escapes him, he bites into a samosa",
+   "take": "l10"
   },
   {
-   "id": "l13",
+   "id": "l9",
    "who": "rimjhim",
    "text": "शश, जग्गी! बिट्टू को भनक न लगे।",
    "roman": "Shh, Jaggi! Bittu ko bhanak na lage.",
@@ -232,10 +240,11 @@
    "feel": "quiet",
    "mood": "warm",
    "model_at": "rimjhim@शश",
-   "react": "Jaggi quickly covers the bicycle bell with his hand"
+   "react": "Jaggi quickly covers the bicycle bell with his hand",
+   "take": "l13"
   },
   {
-   "id": "l14",
+   "id": "l10",
    "who": "narr",
    "text": "फिर इतवार की शाम… घर्रर्र!",
    "roman": "Phir itvaar ki shaam… gharrr!",
@@ -246,10 +255,11 @@
    "feel": "plain",
    "mood": "curious",
    "model_at": "rotors@घर्रर्र",
-   "react": "a few hostel boys at the doors step back"
+   "react": "a few hostel boys at the doors step back",
+   "take": "l14"
   },
   {
-   "id": "l16",
+   "id": "l11",
    "who": "narr",
    "text": "पहली मंज़िल… दूसरी…",
    "roman": "Pehli manzil… doosri…",
@@ -261,10 +271,11 @@
    "feel": "quick",
    "mood": "playful",
    "model_at": "floor1@पहली",
-   "react": "each floor starts to shout as it passes"
+   "react": "each floor starts to shout as it passes",
+   "take": "l16"
   },
   {
-   "id": "l18",
+   "id": "l12",
    "who": "narr",
    "text": "कड़छी, छतरी, घंटी… चोरी का माल उड़ रहा है!",
    "roman": "Kadchhi, chhatri, ghanti… chori ka maal ud raha hai!",
@@ -278,10 +289,11 @@
    "feel": "quick",
    "mood": "playful",
    "model_at": "ladle@कड़छी",
-   "react": "didi points up with her pot; the warden slaps his forehead and laughs"
+   "react": "didi points up with her pot; the warden slaps his forehead and laughs",
+   "take": "l18"
   },
   {
-   "id": "l19",
+   "id": "l13",
    "who": "bittu",
    "text": "आज इतना शोर क्यों है, यार?",
    "roman": "Aaj itna shor kyon hai, yaar?",
@@ -292,10 +304,11 @@
    "feel": "plain",
    "mood": "curious",
    "model_at": "bittu@शोर",
-   "react": "he pulls out one earphone"
+   "react": "he pulls out one earphone",
+   "take": "l19"
   },
   {
-   "id": "l20",
+   "id": "l14",
    "who": "narr",
    "text": "तीसरी पर… लड़खड़ा गया!",
    "roman": "Teesri par… ladkhada gaya!",
@@ -306,10 +319,11 @@
    "feel": "low",
    "mood": "quiet",
    "model_at": "drone@लड़खड़ा",
-   "react": "Sonu bites into his towel"
+   "react": "Sonu bites into his towel",
+   "take": "l20"
   },
   {
-   "id": "l21",
+   "id": "l15",
    "who": "pandey",
    "text": "बस थोड़ा और, दोस्त… थोड़ा और।",
    "roman": "Bas thoda aur, dost… thoda aur.",
@@ -320,10 +334,11 @@
    "feel": "quiet",
    "mood": "warm",
    "model_at": "pandey@थोड़ा",
-   "react": "Jaggi's hand comes to his shoulder"
+   "react": "Jaggi's hand comes to his shoulder",
+   "take": "l21"
   },
   {
-   "id": "l22",
+   "id": "l16",
    "who": "all",
    "text": "ऊपर!… ऊपर!… ऊपर!",
    "roman": "Oopar! Oopar! Oopar!",
@@ -335,10 +350,11 @@
    "feel": "loud",
    "mood": "happy",
    "model_at": "drone@ऊपर",
-   "react": "the warden shouts too, both fists up"
+   "react": "the warden shouts too, both fists up",
+   "take": "l22"
   },
   {
-   "id": "l23",
+   "id": "l17",
    "who": "narr",
    "text": "चौथी मंज़िल। खिड़की पर टन-टन!",
    "roman": "Chauthi manzil. Khidki par tan-tan!",
@@ -351,10 +367,11 @@
    "feel": "quick",
    "mood": "playful",
    "model_at": "bell@टन",
-   "react": "the tea glass stops half way; his eyebrows shoot up, mouth open in wonder like a child who sees a kite; he hurries over, samosa still in his hand"
+   "react": "the tea glass stops half way; his eyebrows shoot up, mouth open in wonder like a child who sees a kite; he hurries over, samosa still in his hand",
+   "take": "l23"
   },
   {
-   "id": "l24",
+   "id": "l18",
    "who": "bittu",
    "text": "“नहीं”… “उड़ेगा”!",
    "roman": "Nahin… udega!",
@@ -366,10 +383,11 @@
    "feel": "quiet",
    "mood": "warm",
    "model_at": "bittu@उड़ेगा",
-   "react": "only then, below, Jaggi, Pandey and Rimjhim start to bounce, arms round each other"
+   "react": "only then, below, Jaggi, Pandey and Rimjhim start to bounce, arms round each other",
+   "take": "l24"
   },
   {
-   "id": "l25",
+   "id": "l19",
    "who": "bittu",
    "text": "पागल हो… तीनों के तीनों!",
    "roman": "Paagal ho… teenon ke teenon!",
@@ -383,10 +401,11 @@
    "feel": "low",
    "mood": "quiet",
    "model_at": "friends@तीनों",
-   "react": "Jaggi bows like a king, Rimjhim lifts the remote"
+   "react": "Jaggi bows like a king, Rimjhim lifts the remote",
+   "take": "l25"
   },
   {
-   "id": "l26",
+   "id": "l20",
    "who": "didi",
    "text": "उड़ा! उड़ा! अब मेरी कड़छी दो!",
    "roman": "Uda! Uda! Ab meri kadchhi do!",
@@ -399,7 +418,8 @@
    "feel": "loud",
    "mood": "happy",
    "model_at": "didi@उड़ा",
-   "react": "each floor throws up its arms as the camera passes"
+   "react": "each floor throws up its arms as the camera passes",
+   "take": "l26"
   }
  ]
 }
