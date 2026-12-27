@@ -9,6 +9,7 @@
 //                "only two people, then suddenly four"
 //   sit-on-air   a figure sits (hips low, no knee on the ground) with nothing under the hips: "they sat, but there was no chair"
 //   float        a standing figure's feet are off every surface for more than 0.4 s
+//   sunk         a standing figure's feet are under the floor (the surface below the hips lies above both ankles): the legs end in the ground. Judges have overlooked it when something else in the picture was wanted
 //   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
 //   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
 //   hidden-hand  a prop is held off every surface by a hand the viewer cannot see (drawn behind the holder's body, or covered by the prop itself):
@@ -407,14 +408,16 @@ for (let p = 0; p <= pid; p++) {
 const span = (rule, who, ks, msg) => { if (!ks.length) return; let s = ks[0], l = ks[0]; const flush = () => add(rule, rows[s].t, who, `${msg(s, l)} (${rows[s].t.toFixed(2)}–${rows[l].t.toFixed(2)} s)`);
   for (const k of ks.slice(1)) { if (k === l + 1) { l = k; continue; } flush(); s = l = k; } flush(); };
 for (let i = 0; i < info.figs.length; i++) {
-  const nm = info.figs[i], sitK = [], flK = [], thK = [];
+  const nm = info.figs[i], sitK = [], flK = [], thK = [], skK = [];
   rows.forEach((r, k) => { const F = r.F[i]; if (!F.ex) return; if (F.thr && (F.inF || (k > 0 && rows[k - 1].F[i].inF))) thK.push(k); if (!F.inF || F.occ) return; const footY = Math.min(...F.ank) - .06, hh = F.pel[1] - footY, low = hh < .75 * (F.leg + .06) || (F.ff > .22 && hh < .8 * (F.leg + .06));
     const kneel = Math.min(...F.dK) < .16;
     if (low && !kneel && F.dP > .2 && F.dP < 90) sitK.push(k);
     if (!low && Math.min(...F.dA) > .25 && Math.min(...F.dA) < 90 && !allowed(ST.air, nm, r.t)) flK.push(k);
+    if (!low && F.dP < 90 && F.pel[1] - F.dP > Math.max(...F.ank) + .12 && Math.min(...F.dA) > .25 && !allowed(ST.air, nm, r.t)) skK.push(k);
   });
   const held3 = ks => ks.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1));   // at least 0.3 s: not a frame of a sit-down move
   span('sit-on-air', nm, held3(sitK), (s) => `sits with nothing under the hips: the nearest surface is ${rows[s].F[i].dP.toFixed(2)} m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn)`);
+  span('sunk', nm, held3(skK), s => `both feet are ${(rows[s].F[i].pel[1] - rows[s].F[i].dP - Math.max(...rows[s].F[i].ank)).toFixed(2)} m under the surface the figure stands in: put it onto the floor (its pos is the ground point under the hips)`);
   span('float', nm, flK.filter((k, j, a) => (a[j + 3] === k + 3) || (a[j - 3] === k - 3) || (a[j - 1] === k - 1 && a[j + 2] === k + 2) || (a[j - 2] === k - 2 && a[j + 1] === k + 1)), s => `both feet ${Math.min(...rows[s].F[i].dA).toFixed(2)} m above the nearest surface`);
   span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
 }
