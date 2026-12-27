@@ -1,1 +1,2 @@
-round stone_crypt 4 0,1,2,3,4
+round earth_mound 9 0,1,2,3
+earth_mound_c props/earth_mound 0 .5 check
