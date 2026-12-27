@@ -460,6 +460,23 @@ def unsave(mid: str, reason: str) -> int:
     return 0
 
 
+def export_glb(mid: str) -> bool:
+    """The latest export is in the workspace. A round drawn on GitHub leaves none here (or an older one than its module), so export it again:
+    a passed model is never lost for a missing file."""
+    out = WS / "qc" / SLUG / mid / f"{mid}.glb"
+    if out.exists() and out.stat().st_mtime >= max(f.stat().st_mtime for f in director.module_files(ROOT / entry(mid)["module"])):
+        return True
+    out.parent.mkdir(parents=True, exist_ok=True)
+    bench()
+    rc, log = run("node", "../ours/tools/model_probe.mjs", f"episodes/{SLUG}/index.html", f"props/{mid}", "--glb", out.relative_to(WS).as_posix(),
+                  "--out", out.with_suffix(".probe.json").relative_to(WS).as_posix())
+    if rc or not out.exists():
+        print(log)
+        print(f"{mid}: passed, but its .glb could not be exported: run save again")
+        return False
+    return True
+
+
 def save(mid: str) -> int:
     rows = director.model_rows(mid)
     failed = [r for r in rows if not r["ok"] and r["rule"] != "saved"]
@@ -473,6 +490,8 @@ def save(mid: str) -> int:
     probe = json.loads((proof(mid) / f"r{last}" / "probe.json").read_text(encoding="utf-8"))
     glb = director.MODELS / "glb" / f"{mid}.glb"
     glb.parent.mkdir(parents=True, exist_ok=True)
+    if not export_glb(mid):
+        return 1
     shutil.copy2(WS / "qc" / SLUG / mid / f"{mid}.glb", glb)
     data = json.loads(director.INDEX.read_text(encoding="utf-8"))
     for e in data["entries"]:
