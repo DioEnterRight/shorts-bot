@@ -13,7 +13,7 @@
     python sz/ours/tools/lib_film.py smoke                         the test's own test, no pictures: the fixture model passes, planted faults fail
 
 The judging is pipeline/director.py's own: its functions, questions, limits and stage order run as they are. install() adds only three things in memory:
-the registered ids in director.DOOR_PART (which models may be judged), and their own film hash. The three models of the director's table keep theirs.
+the registered ids in director.DOOR_PART (which models may be judged), their own film hash, and grip names read whole. The three models of the director's table keep theirs.
 A plain `python -m pipeline.director door <new id> ...` does not know the registered models and refuses: use the commands above.
 """
 from __future__ import annotations
@@ -107,7 +107,7 @@ def install() -> list[str]:
                     out = re.sub(rf'"{short}"(\s*:)', rf'"{gid}"\1', out)
             return out
 
-        director.model_pass.__defaults__ = tuple(named if d is ask else d for d in director.model_pass.__defaults__)
+        director.ask_claude = named
     ids = [e["id"] for e in director.library() if not problems(e)]
     for mid in ids:
         director.DOOR_PART[mid] = mid

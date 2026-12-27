@@ -52,8 +52,8 @@ export async function build(ctx, { parent = null, scale = 1, time = 10.15 } = {}
   const opens = W.works.map(({ axis, limits, ...o }) => ({ source: 'A', part: o.name, axis: L(axis).toArray(), limits: limits.m ? { m: limits.m.map(x => x * scale) } : limits, set: q => set({ open: { [o.name]: q } }), ...o }));
   { const a = .034, z = T, eye = Sp([-.03, -.17, .30]); opens.push({ name: 'bezel', part: 'bezel', kind: 'hinge', source: 'A', motion: 'the glass in its ring swings open at nine', limits: { deg: [0, 105] }, axis: L([0, -1, 0]).toArray(), outline: [[-a, -a, z], [a, -a, z], [a, a, z], [-a, a, z]].map(Sp), eye, inside: ['dial', 'hour hand', 'minute hand', 'seconds hand'], set: q => set({ open: { bezel: q } }) }); }
   opens.push({ name: 'watch', part: 'watch', kind: 'push', source: 'A', motion: 'raised out of its hollow, to be taken up', limits: { m: [0, .012 * scale] }, axis: [0, 1, 0], set: q => set({ open: { watch: q } }) });
-  // the hand comes over from the clerk's side and from above: the pendant lies on the far side of a wide cushion
-  const grips = [...W.handles(v).map(g => ({ ...g, from: [0, 1, 1] })), { name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R, 0, T * .4) }, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
+  // the pendant lies on the far side of a wide cushion: the hand comes to it from above
+  const [bow, thumb] = W.handles(v), grips = [{ ...bow, from: [0, 1, 0] }, { name: 'case sides', part: 'outer case', kind: 'pull', at: v(-R - .012, 0, T * .7) }, thumb, { name: 'cushion edge', part: 'cushion', kind: 'pull', at: new THREE.Vector3(H2 * .95, SEAM, 0).multiplyScalar(scale) }];
   const walk = { for: .9, legs: [
     { name: 'round the cushion', keys: [[0, .18, .34, .40, 0, .06, 0, 34], [2.5, -.06, .34, .30, 0, .075, 0, 32], [4.5, -.22, .30, .22, 0, .085, -.005, 34], [6.5, -.17, .40, .22, 0, .10, -.01, 36]] },
     { name: 'into the works', keys: [[6.5, -.17, .40, .22, 0, .10, -.01, 36], [8.5, 0, .43, .28, 0, .115, -.03, 34], [11, .12, .38, .32, 0, .12, -.035, 34], [13, .24, .36, .34, 0, .10, -.02, 36]] },
