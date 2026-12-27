@@ -23,21 +23,21 @@ const FLOOR = .0135, wall = y => .142 + .05 * Math.pow(Math.max(0, Math.min(y, .
 function settle(seed) {
   const R = Lt.rng(seed), kinds = Object.entries(COUNT).flatMap(([k, n]) => Array(n).fill(k));
   for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
-  const last = []; for (let i = kinds.length - 1; i >= 0 && last.length < 3; i--) if (kinds[i] === 'pear') last.push(...kinds.splice(i, 1)); kinds.push(...last);   // three pears fall last: they lie on top, side on, their shape in view
+  const last = []; for (let i = kinds.length - 1; i >= 0 && last.length < 3; i--) if (kinds[i] === 'pear') last.push(...kinds.splice(i, 1)); kinds.push(...last);   // three pears are laid on last: they lie on top, side on, their shape in view
   const fruit = kinds.map((kind, i) => {
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - .5) * 1.2, R() * 2 * PI, kind === 'pear' ? (R() < .5 ? -1 : 1) * (.7 + R() * .8) : (R() - .5) * 1.2)), a = R() * 2 * PI, d = Math.sqrt(R()) * .085;
-    const at = V(Math.cos(a) * d, .06 + i * .019, Math.sin(a) * d), mid = V(...BALLS[kind][0].slice(0, 3)), top = i - (kinds.length - 3);
-    if (top >= 0) { q.setFromUnitVectors(V(0, 1, 0), V(top === 0 ? -1 : 1, .25, .3).normalize()); at.set((top - 1) * .065, .08 + i * .019, .06); }
-    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r: r + PAD[kind] }; });
+    const at = V(Math.cos(a) * d, .06 + i * .019, Math.sin(a) * d), mid = V(...BALLS[kind][0].slice(0, 3));
+    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r: r + PAD[kind], light: 1 / (r * r * r) }; });   // a stalk or a neck weighs little: a pear does not stand on its head
     const ties = []; for (let u = 0; u < balls.length; u++) for (let w = u + 1; w < balls.length; w++) ties.push([balls[u], balls[w], balls[u].p.distanceTo(balls[w].p)]);
     return { kind, balls, ties, q };
   });
   const all = fruit.flatMap((f, i) => f.balls.map(b => Object.assign(b, { f: i }))), D = V(), dt = 1 / 240;
+  const live = all.filter(b => b.f < fruit.length - 3);   // the heap; the last three pears are laid on it afterwards
   const solve = () => {
-    for (const f of fruit) for (const [a, b, l] of f.ties) { D.subVectors(b.p, a.p); const d = D.length() || 1e-6; D.multiplyScalar((d - l) / d / 2); a.p.add(D); b.p.sub(D); }
-    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j]; if (a.f === b.f) continue; D.subVectors(b.p, a.p); const need = a.r + b.r, d2 = D.lengthSq(); if (d2 >= need * need) continue;
+    for (const f of fruit) for (const [a, b, l] of f.ties) { D.subVectors(b.p, a.p); const d = D.length() || 1e-6, u = a.light / (a.light + b.light); D.multiplyScalar((d - l) / d); a.p.addScaledVector(D, u); b.p.addScaledVector(D, u - 1); }
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) { const a = live[i], b = live[j]; if (a.f === b.f) continue; D.subVectors(b.p, a.p); const need = a.r + b.r, d2 = D.lengthSq(); if (d2 >= need * need) continue;
       const d = Math.sqrt(d2) || 1e-6; D.multiplyScalar((need - d) / d / 2); a.p.sub(D); b.p.add(D); }
-    for (const b of all) {
+    for (const b of live) {
       if (b.p.y < FLOOR + b.r) { b.p.y = FLOOR + b.r; b.was.x += (b.p.x - b.was.x) * .5; b.was.z += (b.p.z - b.was.z) * .5; }
       const h = Math.hypot(b.p.x, b.p.z);
       if (b.p.y - b.r * .5 < RIM) { const lim = wall(b.p.y) - b.r; if (h > lim && h > 1e-6) { const k = lim / h; b.p.x *= k; b.p.z *= k; } }
@@ -45,10 +45,19 @@ function settle(seed) {
     }
   };
   for (let s = 0; s < 1500; s++) {
-    for (const b of all) { const vx = (b.p.x - b.was.x) * .985, vy = (b.p.y - b.was.y) * .985, vz = (b.p.z - b.was.z) * .985; b.was.copy(b.p); b.p.x += vx; b.p.y += vy - 9.81 * dt * dt; b.p.z += vz; }
+    for (const b of live) { const vx = (b.p.x - b.was.x) * .985, vy = (b.p.y - b.was.y) * .985, vz = (b.p.z - b.was.z) * .985; b.was.copy(b.p); b.p.x += vx; b.p.y += vy - 9.81 * dt * dt; b.p.z += vz; }
     solve(); solve(); solve();
   }
   for (let s = 0; s < 120; s++) solve();
+  // laid on by hand, as a shopkeeper finishes a basket: on their sides (the neck a little down, as a pear lies), each let down into the lowest hollow near its place until it touches
+  const rest = V(...BALLS.pear.at(-1).slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).normalize();
+  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, .8, -.6]].forEach(([x, z, ax, az], n) => {
+    const f = fruit[fruit.length - 3 + n], dir = V(ax, 0, az).normalize().multiplyScalar(.9).setY(-.36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(rest, dir);
+    const off = BALLS.pear.map(b => V(...b.slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).applyQuaternion(q));
+    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r); });
+    let best = null; for (let u = -3; u <= 3; u++) for (let w = -3; w <= 3; w++) { const c = V(x + u * .008, .4, z + w * .008); while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
+    f.q = q; f.balls.forEach((b, k) => b.p.copy(best).add(off[k])); live.push(...f.balls);
+  });
   return fruit;
 }
 
