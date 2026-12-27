@@ -25,6 +25,8 @@ export async function build(ctx, { parent = null, scale = 1, lamp = true } = {})
     slate: own(S.stone, { roughness: .75, normalScale: new THREE.Vector2(.3, .3), age: { uAgK: [.6, .2, .3, 1] } }, slates()), iron: own(S.iron, { color: '#5a4a3c', roughness: .55, envMapIntensity: 1.1 }),
     coffinwood: own(S.oak_dark, { roughness: .6 }, planks('#4a3322')), coffindark: own(S.oak_dark, { roughness: .45 }, planks('#2a1a12')),
     wax: new THREE.MeshStandardMaterial({ color: '#e6dcc0', roughness: .5 }), flame: new THREE.MeshStandardMaterial({ color: '#ffd9a0', emissive: new THREE.Color('#ffb648'), emissiveIntensity: 3.2 }) };
+  // the walls' inner skin casts from both sides: from its back faces alone the sun crept in along the corners
+  for (const m of [mats.lining, mats.flags]) m.shadowSide = THREE.DoubleSide;
   const F = .45, T = 2.55, Z = 2.91 + .128;
   const inside = ['flag 1', 'flag 8', 'flag 9', 'flag 14', 'flag 15', 'flag 20', 'flag 21', 'shelf L1', 'shelf L2', 'shelf R1', 'shelf R2', 'corbel L1', 'corbel L2', 'corbel R1', 'corbel R2', 'coffin 1', 'coffin 2', 'coffin 3', 'coffin 4', 'coffin 5', 'trestle', 'wall stone', 'lantern', 'floor', 'ceiling', 'stone crypt lining', 'stone crypt flags', 'wall R core'];
   const P = (x, y) => [x, y, Z];
