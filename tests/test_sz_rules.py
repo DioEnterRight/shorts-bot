@@ -325,3 +325,27 @@ def test_a_stub_is_no_design(tmp_path):
     for text, ok in (("variety test", False), ("structure end_first, hook crowd " * 40, False), ("The tin key lies on the table, the old man takes it and turns it in the door by lamp light. " * 7, True)):
         (tmp_path / "design.md").write_text(text, encoding="utf-8")
         assert R.designed(tmp_path, lines)[0] is ok, text[:30]
+
+
+def test_the_look_step_names_who_does_not_stand(tmp_path, monkeypatch):
+    """What a machine can see is not left to the judge of the still: it named 2 of 7 such faults beside a wanted oddity (28 December 2026)."""
+    ep = tmp_path / "ws" / "episodes" / "x"
+    ep.mkdir(parents=True)
+    (ep / "lines.json").write_text('{"lines": []}', encoding="utf-8")
+    asked = []
+
+    def node(ep, *args, timeout=0):
+        asked.append(args)
+        return (1, "FAIL sunk          8 s  kurta: both feet are 0.49 m under the surface\nSTAGECHECK: FAIL (sunk 1)") if "stagecheck" in args[0] else (0, "ok")
+
+    monkeypatch.setattr(R, "node", node)
+    monkeypatch.setattr(R.camera_plan, "hints", lambda *a: [])
+    rep = R.Report(ep)
+    R.stage_look(ep, rep)
+    assert len(asked) == 1      # no film yet: nothing to measure
+    for f in ("film.js", "index.html", "timeline.json"):
+        (ep / f).write_text("{}", encoding="utf-8")
+    rep = R.Report(ep)
+    R.stage_look(ep, rep)
+    row = [r for r in rep.rows if r["rule"] == "everybody stands on something"][0]
+    assert not row["ok"] and "kurta: both feet" in row["detail"] and "--listed" in asked[-1] and "sunk" in asked[-1][asked[-1].index("--only") + 1]

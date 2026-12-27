@@ -334,7 +334,7 @@ jobs:
           python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only org-claude-hindi
           python "$RUNNER_TEMP/dist/org-claude-hindi/setup.py" "$RUNNER_TEMP/studio"
           "$RUNNER_TEMP/studio/.venv/bin/python" sz/ours/skills/odd_proof.py draw "$RUNNER_TEMP/studio"
-          mkdir -p "$RUNNER_TEMP/odd" && cp "$RUNNER_TEMP"/studio/org/ws/qc/odd/stills_*/t*.jpg "$RUNNER_TEMP/odd/"
+          mkdir -p "$RUNNER_TEMP/odd" && cp "$RUNNER_TEMP"/studio/org/ws/qc/odd/stills_odd/* "$RUNNER_TEMP/odd/"
       - if: ${{ !contains(fromJSON(needs.plan.outputs.run), 'odd-draw') }}      # new scenes are looked at before the judge reads them
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

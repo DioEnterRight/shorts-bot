@@ -416,12 +416,19 @@ def transcribe(ep: Path) -> int:
     return 0 if res["similarity"] >= SIMILARITY else 1
 
 
+STANDS = "sit-on-air,float,sunk,lean"      # the rules of stagecheck.mjs that one still already shows
+
+
 # ───────────────────────── stage: look (org-visual Step 1) ─────────────────────────
 def stage_look(ep: Path, R: Report):
     rc, out = node(ep, "tools/gate.mjs", ep.name)
     R.add("look", "look targets gate", rc == 0, out.strip().splitlines()[0] if out.strip() else f"exit {rc}", "STATUS.md, refs/REVIEW.md")
     tip = camera_plan.hints(ep, lines_of(ep)[0])   # hints, never a gate (owner: creativity, nothing compulsory)
     R.add("look", "camera plan", True, "hints: " + "; ".join(tip) if tip else "nothing to say", "camera.json")
+    if all((ep / f).exists() for f in ("film.js", "index.html", "timeline.json")):      # what a machine can see is never left to the judge's eye: it named only 2 of 7 such faults beside a wanted oddity (28 Dec)
+        rc, out = node(ep, str(HERE / "stagecheck.mjs"), f"episodes/{ep.name}/index.html", "--fps", "4", "--t1", "10", "--only", STANDS, "--listed", "--no-proofs")
+        bad = [x[5:] for x in out.splitlines() if x.startswith("FAIL ")]
+        R.add("look", "everybody stands on something", rc == 0, "; ".join(" ".join(x.split()) for x in bad)[:900] or (out.strip().splitlines() or [f"exit {rc}"])[-1], "film.js")
 
 
 OURS_FRAMES = Path(__file__).resolve().parents[1] / "look_frames"

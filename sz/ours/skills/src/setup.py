@@ -7,6 +7,8 @@
   python setup.py --offline-voice                      (in the studio) the offline voice, about 120 MB
   add --words-only to a setup for a first script without the drawing engine
 """
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -78,21 +80,35 @@ def install_tools(bad):
     print("Close this window and open a new one, so that the new programs are found.")
 
 
+def bring(ships: dict, target: Path) -> list[str]:
+    """Lays the skill's files into the studio. A newer skill replaces what an earlier setup laid there (.shipped.json knows its mark); what the buyer changed is never touched. -> the files that stay"""
+    book, own = target / ".shipped.json", []
+    was = json.loads(book.read_text(encoding="utf-8")) if book.exists() else {}
+    mark = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+    for rel, f in sorted(ships.items()):
+        d, k, new = target / rel, rel.as_posix(), mark(f)
+        if d.exists() and (now := mark(d)) != new and was.get(k) != now:
+            own.append(k)
+            continue
+        if not d.exists() or now != new:
+            d.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, d)
+        was[k] = new
+    book.write_text(json.dumps(was, indent=0), encoding="utf-8")
+    return own
+
+
 def studio(target: Path, words_only: bool):
     target.mkdir(parents=True, exist_ok=True)
     if (target / "studio.py").exists():
-        print("the studio is there already: only what is missing is added, videos and library stay as they are")
+        print("the studio is there already: its own programs are brought up to date, your videos and everything you changed stay as they are")
     elif any(p.name not in (".claude", ".git") for p in target.iterdir()):
         raise SystemExit(f"{target} is not empty: use a new empty folder")
-    for f in (HERE / "studio").rglob("*"):
-        d = target / f.relative_to(HERE / "studio")
-        if f.is_file() and not d.exists():
-            d.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(f, d)
+    ships = {f.relative_to(HERE / "studio"): f for f in (HERE / "studio").rglob("*") if f.is_file()}
     for n in ("guide", "setup.py", "LICENSE.txt", "CREDITS.txt"):
-        s, d = HERE / n, target / n
-        if s.exists() and not d.exists():
-            shutil.copytree(s, d) if s.is_dir() else shutil.copyfile(s, d)
+        ships.update({f.relative_to(HERE): f for f in ([HERE / n] if (HERE / n).is_file() else (HERE / n).rglob("*")) if f.is_file()})
+    if own := bring(ships, target):
+        print(f"{len(own)} files are not the ones an earlier setup laid there, so they stay: " + ", ".join(own[:12]) + (" ..." if len(own) > 12 else ""))
     venv = target / ".venv"
     py = venv / ("Scripts/python.exe" if WIN else "bin/python")
     if not py.exists():

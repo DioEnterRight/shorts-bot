@@ -10,6 +10,9 @@
 //   sit-on-air   a figure sits (hips low, no knee on the ground) with nothing under the hips: "they sat, but there was no chair"
 //   float        a standing figure's feet are off every surface for more than 0.4 s
 //   sunk         a standing figure's feet are under the floor (the surface below the hips lies above both ankles): the legs end in the ground. Judges have overlooked it when something else in the picture was wanted
+//   lean         somebody stands bent out like a falling board: straight legs, the hips far beside the feet, the head further out still, and no wall, rail, prop or person near enough to hold them
+//                A card that the film moves, turns or resizes after its draw (a giant, somebody on the ceiling) is measured where the viewer sees it, not where its shadow bodies stayed.
+//                --only a,b = only these rules count; --listed = what lines.json wants counts before its judge has said yes (the look step asks that judge right after)
 //   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
 //   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
 //   hidden-hand  a prop is held off every surface by a hand the viewer cannot see (drawn behind the holder's body, or covered by the prop itself):
@@ -203,13 +206,20 @@ async function pageInit() {
       const sh = [3, 4, 5, 6, 7, 8, 9, 10].map(j => segOf(c[j], []));
       const head = c[0].position.clone(), hipL = sh[2][0], kneeL = sh[2][1], ankL = sh[3][1], hipR = sh[6][0], kneeR = sh[6][1], ankR = sh[7][1];
       const palmL = c[13].visible ? c[13].position.clone() : sh[1][1], palmR = c[14].visible ? c[14].position.clone() : sh[5][1];
-      const pel = hipL.clone().add(hipR).multiplyScalar(.5); F.pel = pel.toArray(); F.head = head.toArray();
+      const pel = hipL.clone().add(hipR).multiplyScalar(.5);
+      { const p = V(), q = new THREE.Quaternion(), s = V(), q0 = cam.getWorldQuaternion(new THREE.Quaternion()), base = pel.clone().addScaledVector(V().set(0, 1, 0).applyQuaternion(q0), .3), one = V().set(1, 1, 1);      // cast/figure.js draws the card .3 m above the hips, square to the camera, size 1
+        f.mesh.matrixWorld.decompose(p, q, s); if (ex && (p.distanceTo(base) > .05 || q0.angleTo(q) > .09 || s.distanceTo(one) > .03)) { const W = new THREE.Matrix4().compose(p, q, s).multiply(new THREE.Matrix4().compose(base, q0, one).invert()); for (const v of new Set([...sh.flat(), head, palmL, palmR, pel])) v.applyMatrix4(W); } }
+      F.pel = pel.toArray(); F.head = head.toArray();
       if (ex) { const cp0 = V().setFromMatrixPosition(cam.matrixWorld), cf0 = V().set(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), dz = q => q.clone().sub(cp0).dot(cf0);
         // cast/figure.js draws an arm behind the body when its elbow-hand midpoint is > 3 cm deeper than the body (its 'back' list): that hand and what it holds are covered
         const zMid = dz(c[1].position), behind = (el, ha) => (dz(el) + dz(ha)) / 2 > zMid + .03, rect = projRect(new THREE.Box3().setFromObject(c[1]));
         palms.push({ p: palmL, el: sh[0][1], hid: behind(sh[0][1], sh[1][1]), rect, zb: zMid, who: f.name + ' L' }, { p: palmR, el: sh[4][1], hid: behind(sh[4][1], sh[5][1]), rect, zb: zMid, who: f.name + ' R' });
         const dn = q => { const h = castRay(q.clone().add(V().set(0, .02, 0)), DOWN, 6, null); return h ? h.distance - .02 : 99; };
-        F.dP = dn(pel); F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
+        F.dP = dn(pel); F.fl = pel.y - F.dP; if (F.dP > 90) { const d = dn(head); if (d < 90) F.fl = head.y - d; }      // the floor the figure stands in; hips that are under it already see none: then the head's
+        F.dK = [dn(kneeL), dn(kneeR)]; F.dA = [dn(ankL), dn(ankR)]; F.ank = [ankL.y, ankR.y]; F.leg = hipL.distanceTo(kneeL) + kneeL.distanceTo(ankL); F.ff = Math.hypot((ankL.x + ankR.x) / 2 - pel.x, (ankL.z + ankR.z) / 2 - pel.z);
+        { const e = V().set(ankR.x - ankL.x, 0, ankR.z - ankL.z), k = Math.max(0, Math.min(1, ((pel.x - ankL.x) * e.x + (pel.z - ankL.z) * e.z) / Math.max(1e-6, e.lengthSq()))), o = V().set(pel.x - ankL.x - e.x * k, 0, pel.z - ankL.z - e.z * k), off = o.length(), up = pel.y - (ankL.y + ankR.y) / 2;      // the hips beside the feet
+          if (off > .36 * Math.abs(up) && up > .5 * F.leg && Math.min(hipL.distanceTo(ankL), hipR.distanceTo(ankR)) > .9 * F.leg && (o.normalize(), head.clone().sub(pel).dot(o) > .05)) { const near = (q, d, l) => castRay(q, d, l, null), six = [[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0], [0, -1, 0]].map(d => V().set(...d));
+            F.ln = [pel, pel.clone().lerp(head, .5), head].some(q => near(q, o, .32)) || [palmL, palmR].some(q => six.some(d => near(q, d, .18))) || figs.some((g, j) => j !== fi && (g.prox.visible || g.mesh.visible) && g.mesh.position.distanceTo(f.mesh.position) < .6) ? 0 : +(Math.atan2(off, up) * 180 / Math.PI).toFixed(0); } }
         const fp = inFramePt(head) || inFramePt(pel); F.fr = fp; F.inF = !!fp;
         { const R = c[0].scale.x, h0 = head.clone().project(cam), e = head.clone().add(V().setFromMatrixColumn(cam.matrixWorld, 0).normalize().multiplyScalar(R)).project(cam); if (dz(head) > .1) F.hd = [h0.x, h0.y, Math.abs(e.x - h0.x), Math.abs(e.x - h0.x) * cam.aspect].map(v => +v.toFixed(3)); }
         F.an3 = [ankL.toArray(), ankR.toArray()]; { const p0 = prev && !cutBetween && prev.F[fi]; if (p0 && p0.ex && p0.an3) F.foot = through(new THREE.Vector3(...p0.an3[0]), ankL, null) || through(new THREE.Vector3(...p0.an3[1]), ankR, null) || null; }
@@ -310,9 +320,10 @@ const D = info.decl, ST = D.staging || {}, DUR = D.dur;
 const WANTED = { ghost: ['air', 'pops', 'enters'], 'see-inside': ['pops', 'free'], floating: ['air', 'free'], magic: ['pops', 'free', 'enters'], broken: ['pops', 'free'], 'upside-down': ['air'], 'missing-part': ['pops'] };
 const wanted = await (async () => { const dir = path.dirname(page), read = async f => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return {}; } };
   const L = await read(opt.lines || path.join(dir, 'lines.json')), B = await read(path.join(dir, '..', '..', 'qc', path.basename(dir), 'intended.json')), F = ['what', 'who', 'line', 'to', 'proof', 'looks'];
+  const named = who => info.figs.find(n => n.length > 2 && ` ${String(who).toLowerCase().split(/[^\p{L}\p{N}]+/u).join(' ')} `.includes(` ${n.toLowerCase().replace(/#\d+$/, '')} `));      // "the man in the kurta" is the figure named kurta
   const same = (a, b) => F.every(k => String(a[k] ?? '') === String(b[k] ?? '')), out = [];
-  for (const e of B.rows || []) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
-    const m = own?.match && String(e.who).toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.length > 2 && String(own.match).toLowerCase().includes(x)) ? String(own.match) : String(e.who || ''), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
+  for (const e of [...B.rows || [], ...(opt.listed ? L.intended || [] : [])]) { const own = (L.intended || []).find(x => same(x, e)); if (!own && e.by !== 'judge') continue;
+    const m = own?.match && String(e.who).toLowerCase().split(/[^\p{L}\p{N}]+/u).some(x => x.length > 2 && String(own.match).toLowerCase().includes(x)) ? String(own.match) : (named(e.who) || String(e.who || '')), w = info.words.filter(x => x[2] === e.line || (e.to && x[2] === e.to)); if (m.length < 3 || !w.length) continue;
     out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
   return out; })();
 for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
@@ -408,16 +419,18 @@ for (let p = 0; p <= pid; p++) {
 const span = (rule, who, ks, msg) => { if (!ks.length) return; let s = ks[0], l = ks[0]; const flush = () => add(rule, rows[s].t, who, `${msg(s, l)} (${rows[s].t.toFixed(2)}–${rows[l].t.toFixed(2)} s)`);
   for (const k of ks.slice(1)) { if (k === l + 1) { l = k; continue; } flush(); s = l = k; } flush(); };
 for (let i = 0; i < info.figs.length; i++) {
-  const nm = info.figs[i], sitK = [], flK = [], thK = [], skK = [];
+  const nm = info.figs[i], sitK = [], flK = [], thK = [], skK = [], lnK = [];
   rows.forEach((r, k) => { const F = r.F[i]; if (!F.ex) return; if (F.thr && (F.inF || (k > 0 && rows[k - 1].F[i].inF))) thK.push(k); if (!F.inF || F.occ) return; const footY = Math.min(...F.ank) - .06, hh = F.pel[1] - footY, low = hh < .75 * (F.leg + .06) || (F.ff > .22 && hh < .8 * (F.leg + .06));
     const kneel = Math.min(...F.dK) < .16;
-    if (low && !kneel && F.dP > .2 && F.dP < 90) sitK.push(k);
+    if (F.ln && !allowed(ST.air, nm, r.t) && !(k > 0 && !cutAt[k] && rows[k - 1].F[i].ex && sub3(rows[k - 1].F[i].pel, F.pel) / dt > .3)) lnK.push(k);      // still, not in the middle of a run, a jump or a fall
+    if (low && !F.ln && !kneel && F.dP > .2 && F.dP < 90 && !allowed(HANGS, nm, r.t)) sitK.push(k);
     if (!low && Math.min(...F.dA) > .25 && Math.min(...F.dA) < 90 && !allowed(ST.air, nm, r.t)) flK.push(k);
-    if (!low && F.dP < 90 && F.pel[1] - F.dP > Math.max(...F.ank) + .12 && Math.min(...F.dA) > .25 && !allowed(ST.air, nm, r.t)) skK.push(k);
+    if ((!low || F.dP > 90) && F.fl > -90 && F.fl > Math.max(...F.ank) + .12 && Math.min(...F.dA) > .25 && !allowed(ST.air, nm, r.t)) skK.push(k);
   });
   const held3 = ks => ks.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1));   // at least 0.3 s: not a frame of a sit-down move
   span('sit-on-air', nm, held3(sitK), (s) => `sits with nothing under the hips: the nearest surface is ${rows[s].F[i].dP.toFixed(2)} m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn)`);
-  span('sunk', nm, held3(skK), s => `both feet are ${(rows[s].F[i].pel[1] - rows[s].F[i].dP - Math.max(...rows[s].F[i].ank)).toFixed(2)} m under the surface the figure stands in: put it onto the floor (its pos is the ground point under the hips)`);
+  span('sunk', nm, held3(skK), s => `both feet are ${(rows[s].F[i].fl - Math.max(...rows[s].F[i].ank)).toFixed(2)} m under the surface the figure stands in: put it onto the floor (its pos is the ground point under the hips)`);
+  span('lean', nm, held3(lnK), s => `leans over by ${rows[s].F[i].ln} degrees like a falling board and nothing holds it: put its feet under its hips, or give it a wall, a rail or a hand to lean on`);
   span('float', nm, flK.filter((k, j, a) => (a[j + 3] === k + 3) || (a[j - 3] === k - 3) || (a[j - 1] === k - 1 && a[j + 2] === k + 2) || (a[j - 2] === k - 2 && a[j + 1] === k + 1)), s => `both feet ${Math.min(...rows[s].F[i].dA).toFixed(2)} m above the nearest surface`);
   span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
 }
@@ -480,7 +493,7 @@ for (let h = 0; h < hn.length; h++) {
     const hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t));
     if (hit && P[2] - hit[0] < SURF && P[2] - hit[0] > -.5) inK.push(k);
     if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = Math.hypot(P[1] - rows[k - 1].P[h][1], P[2] - rows[k - 1].P[h][2], P[3] - rows[k - 1].P[h][3]);
-      const nb = [k > 1 && !cutAt[k - 1] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
+      const nb = [k > 1 && !cutAt[k - 1] && rows[k - 2].P[h] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
         k + 1 < rows.length && !cutAt[k + 1] && rows[k + 1].P[h] ? Math.hypot(rows[k + 1].P[h][1] - P[1], rows[k + 1].P[h][2] - P[2], rows[k + 1].P[h][3] - P[3]) : 0];
       if (d0 / dt > SNAP && d0 > .08 && d0 > 3 * Math.max(...nb, .01)) snK.push(k); } });
   const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t)); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
@@ -586,6 +599,7 @@ grips.sort((a, b) => a.t - b.t);
   for (const w of C.warn) console.log(`hint ${w.rule} ${w.t} s: ${w.msg}`);
   console.log(`camera: ${C.places.map(p => `${p.from} s: ${p.secs} s, views over ${p.turned} degrees${p.all_in == null ? '' : `, everybody in the picture ${Math.round(p.all_in * 100)} %`}`).join(' · ')} · followed ${C.lines.filter(l => l.ok).length} of ${C.lines.length} planned · flights ${C.flights.length}`);
   if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(path.join(path.dirname(path.resolve(opt.json)), 'camera_check.json'), JSON.stringify(C, null, 1)); } }
+if (opt.only) { const only = String(opt.only).split(','); out.splice(0, out.length, ...out.filter(o => only.includes(o.rule))); }
 out.sort((a, b) => a.t - b.t || a.rule.localeCompare(b.rule));
 const rulesN = {}; for (const o of out) rulesN[o.rule] = (rulesN[o.rule] || 0) + 1;
 for (const n of info.notes || []) console.log('note: ' + n);

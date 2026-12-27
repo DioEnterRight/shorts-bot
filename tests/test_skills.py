@@ -241,3 +241,23 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
     out = go("run_test.py")
     assert "l2: old two" in out and "l1:" not in out
     assert "WRONG [] [" in out and "270x480" in out
+
+
+def test_a_newer_skill_brings_its_programs_and_leaves_what_the_buyer_changed(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("skill_setup", Path(__file__).resolve().parents[1] / "sz/ours/skills/src/setup.py")
+    setup = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(setup)
+    new, home = tmp_path / "skill", tmp_path / "studio"
+    new.mkdir(), home.mkdir()
+    ships = {Path(n): new / n for n in ("a.py", "b.py", "c.py")}
+    for n in ships.values():
+        n.write_text("1", encoding="utf-8")
+    assert setup.bring(ships, home) == []
+    (home / "b.py").write_text("mine", encoding="utf-8")
+    (home / "video.json").write_text("{}", encoding="utf-8")
+    for n in ships.values():
+        n.write_text("2", encoding="utf-8")
+    assert setup.bring(ships, home) == ["b.py"] and setup.bring(ships, home) == ["b.py"]
+    assert [(home / n).read_text(encoding="utf-8") for n in ("a.py", "b.py", "c.py", "video.json")] == ["2", "mine", "2", "{}"]
