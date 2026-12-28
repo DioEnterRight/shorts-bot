@@ -51,11 +51,11 @@ function settle(seed) {
   for (let s = 0; s < 120; s++) solve();
   // laid on by hand, as a shopkeeper finishes a basket: on their sides (the neck a little down, as a pear lies), each let down into the lowest hollow near its place until it touches
   const rest = V(...BALLS.pear.at(-1).slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).normalize();
-  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, .8, -.6]].forEach(([x, z, ax, az], n) => {
+  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, 1, -.15]].forEach(([x, z, ax, az], n) => {
     const f = fruit[fruit.length - 3 + n], dir = V(ax, 0, az).normalize().multiplyScalar(.9).setY(-.36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(rest, dir);
     const off = BALLS.pear.map(b => V(...b.slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).applyQuaternion(q));
-    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r - .0065); });   // .0065 = the margin both balls carry: here skin must rest on skin
-    let best = null; for (let u = -3; u <= 3; u++) for (let w = -3; w <= 3; w++) { const c = V(x + u * .008, .4, z + w * .008); while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
+    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r - .0095); });   // .0095 = the margin both balls carry and a hair more: skin must rest on skin
+    let best = null; for (let u = -5; u <= 5; u++) for (let w = -5; w <= 5; w++) { const c = V(x + u * .008, .4, z + w * .008); if (Math.hypot(c.x, c.z) > .115) continue; while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
     f.q = q; f.balls.forEach((b, k) => b.p.copy(best).add(off[k])); live.push(...f.balls);
   });
   return fruit;
@@ -106,7 +106,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [0, 1, .35] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
+    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [1, .4, 0] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
