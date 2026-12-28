@@ -1,6 +1,6 @@
 {
  "id": "wall_calendar",
- "module_sha": "0f271f9f9124a5e0",
+ "module_sha": "a41ca1a80613679b",
  "tool_sha": "29d7d9208bb77719",
  "ok": true,
  "opens": [
@@ -53,7 +53,7 @@
    "opening": "day leaf",
    "rule": "no clip",
    "ok": true,
-   "detail": "35 points move clear of every fixed part"
+   "detail": "70 points move clear of every fixed part"
   },
   {
    "opening": "-",

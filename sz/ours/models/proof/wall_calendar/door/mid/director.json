@@ -1,0 +1,63 @@
+{
+ "id": "wall_calendar",
+ "stage": "mid",
+ "module_sha": "a41ca1a80613679b",
+ "film_sha": "1d93a8c11b491cc9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a41ca1a80613679b+1d93a8c11b491cc9+mid",
+  "sight": "9261",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The day leaf (14, Monday) hinges at its top edge under the grey tin strip. At 2.49 s it is flat. At 3.20 s it is seen edge-on, a thin strip of paper at the strip. From 3.91 s it stands up with its bare back to the camera. It turns about the hinge with a clean top edge and does not slide, shrink or vanish. The 15 (Tuesday) leaf is revealed under it. In motion_pairs the leaf at rest (left) and at the end of its travel (right) match the real type, a pad leaf that flips up and over.",
+   "2": "There is no cavity, because a tear-off leaf does not open one. What shows is the next leaf in the pad: a red header 'SEPTEMBER 1896', a large '15', 'TUESDAY', and a red border. Behind the lifted leaf the month grid (7, 14, 21, 28) stays readable. The pad has two tin staple slots, a cast shadow on the sheet, and a grey rail and tile wainscot behind.",
+   "3": "No hole, tear or see-through wall. The lifted leaf's bare back is solid paper with grain, which is right for the back of a leaf. At 4.62 s and 6.04 s the leaf stands on the tin strip without clipping into it. No part passes through another. See finding 1 for the faint double text at 3.20 s.",
+   "4": "Yes. The pad and the leaf are lit by a warm side light, in focus, and not hidden. The shadow of the leaf falls on the sheet. The framing is portrait, and the key parts sit well inside the width.",
+   "5": "The one motion is the day leaf flip, 0-150 deg (A). It turns about its top hinge with no slide or shrink. A tear-off leaf that hinges at the top and lies against the sheet is what a day calendar does. Nothing is wrong.",
+   "6": "None found. There is no floating part and no flat picture standing in for a part. The leaf and the strip meet cleanly. The month sheet is a solid print with a top rod and a bottom rail.",
+   "7": "side_by_side.jpg was not among the files, so I cannot compare it. From the stills alone, the one clearly thin part is the day pad. It looks like a single leaf on a strip, with no visible stack of leaves at its edge."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t03.20.jpg",
+    "where": "3.2 s, top of the 15 leaf, where the 14 leaf is edge-on",
+    "what": "A faint second 'SEPTEMBER 1896' and the top of the '14' overlap the 15 leaf's red header during the turn, so the text looks doubled.",
+    "viewer": "A flicker or ghost of printed words for a frame or two.",
+    "fix": "Either clip the turning leaf's printing at its edge-on angle, or lift the leaf slightly off the 15 leaf so the two prints do not overlap."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "the day pad, whole view",
+    "what": "The pad is drawn as one leaf with a thin edge. No stack of leaves shows at its sides or bottom, though the facts say the pad has many leaves.",
+    "viewer": "It reads as a single card on a strip, not a tear-off pad.",
+    "fix": "Add a few millimetres of stacked leaf edge at the pad's sides and bottom."
+   }
+  ],
+  "right": [
+   "The September 1896 dates are correct: the 14th is a Monday, the 1st a Tuesday, and Sundays are in red.",
+   "The hinge reads clearly: a grey tin strip with two slots, and the leaf turns about it.",
+   "The bare back of the lifted leaf matches real paper, with grain and a cast shadow.",
+   "The lithograph shows a steam passenger train with a tender and coaches, which fits the 1890s American setting and the look pack.",
+   "Light, colour and framing match the look pack's warm, soft style."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}
