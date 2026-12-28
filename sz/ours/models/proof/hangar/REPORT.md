@@ -4,7 +4,7 @@
 - Rounds: r1 to r4, 12 angles each; r4 is on the final module. Sheet: `r4/small.jpg`.
 - Checks: size 0.0 % off, 145,670 of 150,000 triangles, open pass, walk pass, place check ok (meadow 362.5, 21).
 - Not measured, only described in sources: no measured drawing of a small wooden hangar was found. Sizes of trusses, purlins, rails and everything in the workshop and office are assumed (list in `rounds.md`).
-- Weak: shaded back wall nearly black in the test studio (t3); in the meadow it is slate grey and readable (`shade_meadow.jpg`).
+- Weak: shaded back wall nearly black in the test studio (t3); in the meadow it is a dark bluish slate and readable (`shade_meadow.jpg`).
 - Weak: thin bright dashed line under the roof boards at the back gable inside, cause not proven.
 - Not done: no film and no judge (not allowed in this task).
 - Commits: 4dfaa656 (model, rounds, checks) and the one after it (these notes).
