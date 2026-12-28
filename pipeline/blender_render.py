@@ -108,7 +108,8 @@ def compare(picture, preview, every=2.0):
     stats = Path(picture).with_name(Path(picture).stem + "_ssim.txt")
 
     def pick(fps):  # every round(every * fps)-th frame, from frame 0
-        return f"select='not(mod(n\\,{max(1, round(every * fps))}))'"
+        # setpts: the ssim filter pairs by time, and a joined video's timestamps can be a tick early (part length 76 / 30 s)
+        return f"select='not(mod(n\\,{max(1, round(every * fps))}))',setpts=N/TB"
 
     flt = f"[0:v]{pick(fq)},scale={v['width']}:{v['height']}:flags=area[a];[1:v]{pick(fp)}[b];[a][b]ssim=stats_file={stats.name}"
     run(
@@ -136,11 +137,11 @@ def side_by_side(picture, preview, times, out):
                 "error",
                 "-y",
                 "-ss",
-                f"{t:.2f}",
+                f"{max(0, t - 0.01):.2f}",  # just before the frame: its timestamp can be a tick early
                 "-i",
                 preview,
                 "-ss",
-                f"{t:.2f}",
+                f"{max(0, t - 0.01):.2f}",  # just before the frame: its timestamp can be a tick early
                 "-i",
                 picture,
                 "-filter_complex",
