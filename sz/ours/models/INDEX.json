@@ -18884,6 +18884,86 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/spares/workshop.json",
    "glb": null
+  },
+  {
+   "id": "town_hall",
+   "what": "small brick American town hall of about 1898: granite foot, round-arched door and windows, slate hip roof, a front tower with a running clock and an open belfry with a bell; entrance hall with a U-shaped stair, the town clerk's office with a records vault, the meeting hall with a platform, benches and a stove, a gallery, and the clock room behind the dial (ours, real size)",
+   "module": "sz/ours/lib/en/props/town_hall.js",
+   "episode_path": "props/town_hall.js",
+   "demo": "m=props/town_hall",
+   "tags": {
+    "kind": "town hall",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "small New England brick town hall of the 1880s and 1890s, one tall meeting hall behind low front rooms and a gallery",
+   "copy_for": "sz/ours/lib/en/props/town_hall.js",
+   "needs": [
+    "sz/ours/lib/en/props/town_hall_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/see_inside.js"
+   ],
+   "replaces": [
+    "blend/town_hall_brick"
+   ],
+   "target_m": [
+    10.22,
+    15.6,
+    18.0
+   ],
+   "source": "built by sz/ours/blender/town_hall.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/town_hall/",
+   "glb": "sz/ours/models/glb/town_hall.glb",
+   "triangles": null,
+   "budget": "Building of five rooms: up to 240,000 triangles (150,000 and 30,000 for every room after the second).",
+   "facts": "National Register form 96000257 (St. Albans Town Hall, St. Albans Bay, Vermont, 1898): about 30 x 40 ft, common-bond brick on a rock-faced stone foot, slate hip roof with rafter tails, projecting front tower, round-arched windows over raised brick fields, round entrance arch with a drip moulding over double doors, corbelled chimney, small entrance hall, clerk's office with a fireproof records vault, U-shaped stair, half-round boxed trusses. National Register form 83001129 (Brewster Memorial Hall, Wolfeboro, New Hampshire, 1888-90): clock tower on the front, clock face with Roman numerals in a recessed brick arch with a brick hood, sawtooth courses, steps between side walls, hall with a balcony and a stage. Holley Hall timeline, Bristol, Vermont, 1884 (town historical society): clock by a Boston maker, arrow weathervane on the clock tower, meeting hall with a balcony, town meetings held there to this day. National Register forms and a timeline, not measured drawings. [A] the model is no single building; heights, 44 ft depth, wall thickness, dial 1.6 m, clock movement, weights and pendulum, belfry and bell, ladder and hatch, platform, furniture, stove, lamps, colours, all travels of doors. Power none: no engine; the clock is driven by weights and wound by hand, the lamps are electric. Looks strange but is right: the hour four stands as IIII on the dial, as on most tower clocks; the hands seen from the clock room run the other way round; the hall is higher than the front rooms, because the gallery lies over them; the lower half of the hall windows starts high above the benches; the weights hang in a boxed shaft.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t3.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "roof",
+     "ceiling",
+     "wall R"
+    ],
+    "works": [
+     "clock frame",
+     "great wheel",
+     "records vault"
+    ]
+   }
   }
  ]
 }
