@@ -37,6 +37,21 @@ XE = 2.46                                 # eaves
 rnd = random.Random(12)
 
 
+_sweep = P.sweep
+
+
+def _bar(pts, rad, node="", mat="brass", *a, **k):
+    """poles take the logs' picture, whose grain runs along v; ward_parts.sweep has u along the bar"""
+    ob = _sweep(pts, rad, node, mat, *a, **k)
+    if k.get("uv") == "strip" and mat in ("log", "log_in", "pole", "bark"):
+        for q in ob.data.uv_layers.active.data:
+            q.uv = (q.uv[1], q.uv[0])
+    return ob
+
+
+P.sweep = _bar
+
+
 def under(x):
     return YR - SL * abs(x)
 
@@ -172,6 +187,12 @@ for i in range(n):
     c = -DI * (.32 + .36 * ((i * 7) % 5) / 4)
     for a, b in ((-DI - .03, c), (c, .03)):
         bd(w - .003, .03, b - a - .002, (x, F - .015 - rnd.random() * .0012, (a + b) / 2), "floor", name="cabin floor", longest=1.5, bevel=.0025)
+
+# a peeled pole in each corner of the room, over the seam of the two walls
+for sx in (1, -1):
+    for z in (-.012, -DI + .012):
+        with S.part(name="corner pole", longest=.6, wear_from=.7):
+            P.sweep([(sx * (XI - .004), F + (under(XI) - .10 - F) * t, z) for t in (0, .25, .5, .75, 1)], [.040, .041, .039, .040, .038], "", "pole", 12, uv="strip")
 
 # ── the roof: ridge log, purlins, boards down the slope, tar paper ──
 log("z", -4.93, 1.80, (0, YR - .11 * RUN), .110, "ridge log", 501, step=.5, mat="log_in")
@@ -311,11 +332,14 @@ for x in (x0 + T / 2, x1 - T / 2):
     bd(T, yt - .02, .315, (x, (yt + .02) / 2, ZF), "frame", name="door frame", bevel=.004)
 bd(x1 - x0, T, .315, ((x0 + x1) / 2, yt - T / 2 + .008, ZF), "frame", name="door frame", bevel=.004)
 bd(x1 - x0 - .01, F + .012, .312, ((x0 + x1) / 2, (F + .012) / 2, ZF), "frame", name="door sill", bevel=.008, axis=0)
+for x in (x0 - .018, x1 + .018):         # casing boards over the joint of frame and logs
+    bd(.095, yt - .20 + .065, .024, (x, (.20 + yt + .065) / 2, ZF + .1575 + .011), "frame", name="door casing", bevel=.004)
+bd(x1 - x0 + .19, .095, .026, ((x0 + x1) / 2, yt + .020, ZF + .1575 + .012), "frame", name="door casing", bevel=.004)
 a, b, c, d = x0 + T, x1 - T, F + .016, yt - T + .008
 for x in (a + .009, b - .009):
     bd(.018, d - c, .022, (x, (c + d) / 2, .0425), "frame", name="door stop")
 bd(b - a, .018, .022, ((a + b) / 2, d - .009, .0425), "frame", name="door stop")
-DN = S.node("front door", (b, c, -.024))
+DN = S.node("front door", (b, c, -.0365))
 lw = b - a - .006
 for k in range(5):
     bd(lw / 5 - .0012, d - c - .006, .036, (b - .003 - (k + .5) * lw / 5, (c + d) / 2, .010 - .0007 * (k % 2)), "door", DN, "front door", bevel=.004, longest=1.0)
@@ -650,12 +674,14 @@ with S.part(name="tin plate", longest=.3):
     S.lathe([(0, 0), (.080, 0), (.084, .002), (.112, .016), (.118, .018), (.119, .020), (.116, .021), (.110, .0185), (.082, .0045), (0, .0035)], (DX, TH, DZ), DS, "enamel_white", "Y", 44)
 BR = S.node("bread", (DX - .01, TH + .0036, DZ), alone=True)
 with S.part(name="bread", longest=.1, wear_from=.8):
-    n = 11
+    n = 15                                # a tin loaf: flat under it, a round top wider than its foot
     rings = []
     for k in range(n):
         u = k / (n - 1) * 2 - 1
-        q = max(.18, (1 - abs(u) ** 3.2) ** .5)
-        rings.append([(DX - .01 + u * .078, TH + .0036 + max(0, .036 * q + .036 * q * math.sin(g) * (1.0 if math.sin(g) > 0 else 1.0)) * 1.0 + (.036 * (1 - q)) * .4, DZ + .042 * q * math.cos(g) * (1 + .03 * math.sin(k * 2.3))) for g in [TAU * j / 20 for j in range(20)]])
+        q = max(.30, (1 - abs(u) ** 5) ** .5)
+        rings.append([(DX - .01 + .043 * q * math.copysign(abs(math.cos(g)) ** .75, math.cos(g)) * (1.10 if math.sin(g) > 0 else 1),
+                       TH + .0036 + .030 + (.046 * q * math.sin(g) * (1 + .03 * math.sin(k * 1.9)) if math.sin(g) > 0 else .030 * math.copysign(min(1, abs(math.sin(g)) * 1.7), math.sin(g))),
+                       DZ + u * .088) for g in [TAU * t / 24 for t in range(24)]])
     P.shell(rings, BR, "crust")
 KX, KZ = TX - .10, TZ + .02
 BK = S.node("log book", (KX, TH, KZ), alone=True)
@@ -731,13 +757,15 @@ jar(.19, sy[1], HZ + .01, 3, "beans")
 # flour sack and enamel bowls, candle in its stick, basin on top
 FS = S.node("flour sack", (.40, sy[1], HZ + .01), alone=True)
 with S.part(name="flour sack", longest=.1):
-    rings = []
-    for q in range(13):
-        v = q / 12
-        w_ = .105 * (1 - .10 * abs(v * 2 - 1) ** 3) * (1 if v < .78 else 1 - (v - .78) * 2.9)
-        d_ = .062 * (1 if v < .72 else 1 - (v - .72) * 2.6) * min(1, .86 + v * 1.4)
-        rings.append([(.40 + math.copysign(abs(math.cos(g)) ** .6, math.cos(g)) * w_ * (1 + .02 * math.sin(v * 14 + g * 3)), sy[1] + v * .215, HZ + .01 + math.copysign(abs(math.sin(g)) ** .6, math.sin(g)) * d_) for g in [TAU * j / 28 for j in range(28)]])
+    rings = []                            # full below, gathered to a tied neck, the mouth fanned out over it
+    for v, w_, d_ in ((0, .080, .046), (.006, .094, .056), (.03, .104, .064), (.07, .107, .067), (.11, .103, .064), (.14, .092, .057), (.162, .068, .044), (.176, .040, .029), (.184, .023, .019), (.190, .021, .018), (.197, .028, .020), (.212, .043, .024), (.224, .050, .026)):
+        fold = max(0, v - .12) * 1.6
+        rings.append([(.40 + math.copysign(abs(math.cos(g)) ** .8, math.cos(g)) * w_ * (1 + .015 * math.sin(v * 60 + g * 3) + fold * math.cos(g * 9)),
+                       sy[1] + v + (.004 * math.sin(g * 5) if v > .22 else 0), HZ + .01 + math.copysign(abs(math.sin(g)) ** .8, math.sin(g)) * d_ * (1 + fold * math.cos(g * 9))) for g in [TAU * t / 54 for t in range(54)]])
     P.shell(rings, FS, "sack")
+with S.part(name="flour sack", longest=.1):
+    for q in (0, .0045):
+        P.sweep([(.40 + .0245 * math.cos(g), sy[1] + .1845 + q, HZ + .01 + .0215 * math.sin(g)) for g in [TAU * t / 20 for t in range(20)]], .0024, FS, "lace", 6, closed=True)
 for i in range(3):
     nm = S.node(f"bowl {i + 1}", (-.36, sy[0] + i * .020, HZ + .01), alone=True)
     y = sy[0] + i * .020
@@ -791,7 +819,8 @@ for s in (1, -1):
 bd(QW - .044, .014, QD - .044, (QX, QF + .008, QZ), "chest", name="chest floor")
 CL = S.node("chest lid", (QX, QF + QH + .001, QZ - QD / 2 - .004))
 for k in range(3):
-    bd(QW + .03, .024, (QD + .016) / 3 - .0012, (QX, QF + QH + .0135, QZ - QD / 2 + (k + .5) * (QD + .016) / 3), "chest", CL, "chest lid", bevel=.004)
+    bd(QW + .03, .014, (QD + .016) / 3 + .0004, (QX, QF + QH + .0185, QZ - QD / 2 + (k + .5) * (QD + .016) / 3), "chest", CL, "chest lid", bevel=.003)
+bd(QW + .024, .0112, QD + .012, (QX, QF + QH + .0068, QZ + .006), "chest", CL, "chest lid", bevel=.002)   # one whole board under the three: no joint goes through the lid
 for s in (1, -1):
     bd(.055, .020, QD - .075, (QX + s * .28, QF + QH - .0085, QZ), "chest", CL, "chest lid ledge", bevel=.003)
     with S.part(name="chest hinge"):

@@ -1,7 +1,7 @@
 {
  "id": "hostel_drone",
  "stage": "mid",
- "module_sha": "2043e20e1ee54c1c",
+ "module_sha": "3d75a40baefc03be",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,

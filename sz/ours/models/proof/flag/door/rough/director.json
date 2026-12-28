@@ -1,45 +1,45 @@
 {
  "id": "flag",
  "stage": "rough",
- "module_sha": "e62b8281f92b2882",
+ "module_sha": "622aebc5c889e05d",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e62b8281f92b2882+5363e5cede8af401+rough",
-  "sight": "5509",
+  "film_sha": "622aebc5c889e05d+5363e5cede8af401+rough",
+  "sight": "5823",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "No door on this model. The flag is the part that moves. It is hoisted and struck on the halyard: flying at the top at 0.42 s and 2.92 s, near the pole top at 5.42 s, beside the pole at half height at 13.75 s, and brought down to the cleat by 17.92 s. It travels along the pole on the halyard. It does not vanish or shrink, and it stays attached to the rope.",
-   "2": "There is no inside to open. The solid parts are real shapes at different depths. A banded truck cylinder carries a gold ball finial on a brass neck. A sheave bracket holds a rope wheel with bolt holes, and a rope runs in front of the pole. There is an eye bracket on the truck, a cleat with a knotted rope coil, a galvanised foot plate with gussets and bolts, and a concrete block. These show at 7.92 s, 17.92 s and 19.58 s.",
-   "3": "No holes, torn faces or back faces seen. The flag cloth is solid with a stitched hem and both sides coloured, as in the close-ups at 5.42 s and 10.42 s. The only see-through gap is the one between the flag's hoist edge and the pole. The halyard rope spans it, as on a real pole, so it is open by design. Nothing passes through the pole at the 5.42 s, 10.42 s, 13.75 s or 17.92 s frames. The cloth's near edge touches the pole at 10.42 s without clipping.",
-   "4": "Yes. The sheave, truck and cleat are lit and in focus at 7.92 s and 17.92 s. The flag is readable at 0.42 s and 2.92 s: Czech blue wedge, white over red. The 10.42 s and 5.42 s frames are soft foreground, but that is camera focus. The half-mast frame at 13.75 s is a small subject against a hazy mountain background, but still readable.",
-   "5": "All three are right for the real type. The flag is at the top at rest and gone from frame at the end of its travel, as a flag hoisted and struck on a halyard. The truck's arm and eye swing about the pole axis, which fits a masthead truck swivelling with the wind. The rope wheel's bolt holes and axle screw rotate in place, and the rope runs with it. Nothing hinged slides and nothing is unable to move.",
-   "6": "Nothing floating or flat. The flag hangs off the halyard, which is a real attachment. At 0.42 s there is a small visible gap between the halyard and the flag's hoist edge, which is the toggle gap and is plausible. No part passes through another. The truck, sheave and bracket sit on the pole top with contact visible at 7.92 s.",
-   "7": "Ours is comparable or better in the wide shot. There is real depth, soft light, a stitched hem and a bolted foot. The close-up details are worse than the PACK. The sheave and truck bands (7.92 s, motion_pairs) show moire-like ribbing from the banded truck texture. The pole cylinder at 19.58 s has a faint noise grain. Both are minor.",
-   "8": "The pictures match the maker's word. At 13.75 s and 15.42 s the flag hangs down beside the pole in folds, at half height, with no wind. Nothing is left unexplained. At 5.42 s the flag is at the top with its face to the camera, and at 10.42 s the flag is blowing in front of the pole, so wind is on in those frames."
+   "1": "This model has no door. The working parts are the hoist, the truck and the rope wheel. In the rough strip the flag goes from the masthead (0.42 s, 2.92 s) to half-mast (13.75 s) and down to the cleat (16.25 s, 17.92 s). The truck arm turns about the pole axis: in the motion_pairs sheet the right-hand arm at rest swings to a longer left arm, which fits a 40 deg turn. The rope wheel dots rotate between rest and moved. Nothing slides, shrinks or vanishes.",
+   "2": "This is an open frame, not a hollow shell. At the top it has a gold ball finial on a collar, a truck with a short arm and eye, a sheave in a bracket, and a two-strand striped halyard running down the pole. At 17.92 s the halyard is tied off in a figure-eight knot on a small cleat plate. The base (9.58 s) has a bolted steel foot bracket with bolts on a base plate and a concrete block. The flag cloth has a hem and stitching on both faces.",
+   "3": "I saw no hole, missing face or tear. The cloth shows its back face with the hem and stitching intact (5.42 s, 7.08 s). The see-through space between the pole and the hoist edge (2.92 s) is the real gap where the halyard and toggles hold the flag, and the background shows cleanly through it. At 11.25 s and 16.25 s the cloth folds and wraps the pole. It sits in front of the pole and does not pass through it.",
+   "4": "Yes. The truck, sheave and finial are sharp and well lit at 7.08 s and 5.42 s. The cleat and knot are readable at 17.92 s. The foot is clear at 9.58 s. The 5.42 s and 11.25 s frames are soft, but that is depth of field and the subject is still readable.",
+   "5": "None is wrong. The hoisted flag moves along the pole and the pole stays still. The truck is a swivel head that turns on the pole, as on a real flagpole. The rope wheel sits in its bracket and turns on its axle, and the halyard runs over it. Nothing hinged slides and nothing is stuck.",
+   "6": "No hole, see-through wall, flat stand-in or floating part. The toggles and the cleat plate touch the pole. The halyard hangs free beside the pole, as it should. The flag wraps the pole in folds when it is low (16.25 s), with no hard clip through it.",
+   "7": "Ours looks as well made. It has a bolted base plate, a bracket, a rope with twist detail and a stitched hem, which is as much detail as the PACK items. The style differs: ours is more realistic and softer, where PACK is hand-painted. That is a taste note. Nothing is clearly worse.",
+   "8": "The maker's word explains the half-mast and low frames (13.75 s, 16.25 s, 17.92 s): the cloth hangs straight down, twisted and folded beside the pole. The frames show nothing else wrong. At wind they show a normal Czech flag with a blue wedge, white over red, flying right."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "7.92 s / motion_pairs",
-    "what": "The truck bands and rope wheel show fine ribbing or moire at close range. It reads as a texture shimmer on a phone.",
-    "fix": "Optional: soften the band texture or lower its frequency."
+    "time": "11.25 s, 16.25 s",
+    "what": "The flag cloth is thin and folds sharply against the pole. It reads as cloth, not a fault.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "0.42 s",
-    "what": "The flag's hoist edge sits a few cm off the halyard. The facts do not say how the flag is clipped on, so the gap is an assumption.",
-    "fix": "Optional: add small toggles or clips between the halyard and the flag edge."
+    "time": "side_by_side",
+    "what": "Ours is realistic and soft against the stylised PACK. The look matches the scene backdrops.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "13.75 s",
-    "what": "At half-mast the flag top corner sits at the pole with its cloth in front of it. This looks right.",
-    "fix": "None."
+    "time": "5.42 s, 11.25 s",
+    "what": "The backdrop mountains show faceted edges. This is scenery, not the flag model.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

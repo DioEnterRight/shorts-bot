@@ -455,7 +455,7 @@ with S.part(name="teller shelf", longest=1.4):
         B(CX + .09, CX + .52, FL, FL + .74, z - .02, z + .02, "oak")
     for z in (-2.48, -3.72):
         for y0, y1 in ((FL + .60, FL + .62),):
-            B(CX + .1, CX + .5, y0, y1, z - .24, z + .24, "oak")
+            B(CX + .1, CX + .56, y0, y1, z - .24, z + .24, "oak")   # the drawer rests on it when drawn out
         for s in (-1, 1):
             B(CX + .1, CX + .5, FL + .62, FL + .74, z + s * .25 - .008, z + s * .25 + .008, "oak")
 S.node("cash drawer", (CX + .1, FL + .625, -2.48))

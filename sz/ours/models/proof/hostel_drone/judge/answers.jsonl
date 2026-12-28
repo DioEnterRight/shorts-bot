@@ -4,3 +4,5 @@
 {"key": "de9bf2c46ff9d551e7ee", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Sun glare bloom washes out the frame", "where": "door/mid, 14.0-15.2 s", "fix": "Move the camera off the line to the sun in this span and re-render."}, {"kind": "judge:blocking", "what": "A white sun bloom or glare blob blows out the top of the frame and washes out the teal fan rotor and the floor (SZ43). A viewer reads it as a render fault.", "where": "14.0-15.2 s", "fix": "Move the orbit camera off the line to the sun for this span, or re-time the orbit, and re-render the strip."}]}
 {"key": "fa84920e18db8ecdfa4d", "verdict": "pass", "fixes": []}
 {"key": "b463e2a56cd72fcb08ce", "verdict": "pass", "fixes": []}
+{"key": "5554f977803b1b477564", "verdict": "pass", "fixes": []}
+{"key": "e0f965b91df7b6536b14", "verdict": "pass", "fixes": []}

@@ -1,45 +1,45 @@
 {
  "id": "flag",
  "stage": "final",
- "module_sha": "e62b8281f92b2882",
+ "module_sha": "622aebc5c889e05d",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e62b8281f92b2882+5363e5cede8af401+final",
-  "sight": "5771",
+  "film_sha": "622aebc5c889e05d+5363e5cede8af401+final",
+  "sight": "1337",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The flag is struck and hoisted on the halyard: it flies at the top at 0-4 s, comes down past the truck at 5-9 s (the cloth hangs beside the pole), and goes up again at 16-18 s. It moves along the rope and does not slide, shrink or vanish. The truck's 40 deg turn is a rotation about the pole axis (motion_pairs: the yard arm swings round the pole). The rope wheel is a disc with three holes and a hub bolt, and it rotates (the holes are in different places at rest and moved). No hand is expected and none appears.",
-   "2": "This is not a door-type model, so the 'inside' is the working parts. At 7.08 s and 7.92 s I see a gold ball finial on a short neck, a turned truck collar with ring ridges, a yard arm with an eye, a bracket holding a pulley with a bolted hub, a striped halyard rope running down both sides of the wheel, a rope cleat post with a rope hitch at the foot, and a flag hoist clip on the rope. At 18.5-19.5 s I see a base plate with bolts and gussets on a concrete block. They have their own shapes at different depths. It is not an empty shell.",
-   "3": "No hole, tear or missing face in any solid part, and nothing passes through anything while it moves. The cloth is a thin sheet with a stitched hem and is hemmed on both faces: the back of the cloth at 11.25-12.08 s reads as a fold, not a hole. The see-through gaps are the pulley bracket and the loop of rope around the wheel. Both are open parts of the real design, with the sky or field visible and clean edges. At 16.25 s the cloth bunches in front of the pole at its lower end. I read this as folds and see no clipping, so it is a note only.",
-   "4": "Yes. The truck, pulley and rope are well lit and in focus at 7.08-8.75 s. The base plate is clear at 18.75-19.58 s. The strip sheets show everything, and the flag aloft at 0.42 s is clean against the sky. At 9.58-14.58 s the camera looks up at the cloth against a hazy sky, but the pole, the truck and the halyard stay readable.",
-   "5": "None is wrong for the real type. The hoisted flag goes up and down a halyard (at rest it flies, at the end of its travel it is struck out of frame). The truck is a rotating cap that carries the halyard and the flag, and the pair shows it turned 40 deg. The rope wheel turns with the rope, and its holes and bolt have moved between the two cells. The pole stays rigid in all three. Nothing hinged slides and nothing is a part that cannot move there.",
-   "6": "None found. The finial, neck, truck, yard arm, pulley, rope, cleat, pole collar, base plate and cloth are all connected and solid. No part floats: the rope hangs from the pulley and ends at the cleat, and the flag hangs from the halyard clips. The flag hoist edge sits beside the pole, not inside it, and I see no flat picture standing in for a part.",
-   "7": "The side-by-side shows PACK guard_post and vault_door (different types), so I did not compare type or colour. Ours matches the soft-shaded 3D look and is well made: it has the bevelled base plate with bolts, a stitched hem on the flag, a glossy gold ball and a rope with twist. Clearly worse than the PACK: the ground and trees around ours are plain and flat, and it has less surface texture (the pole and truck are smooth). The truck's ring ridges and the rope wheel show moire/aliasing in close-up (7.08 s, and the rope wheel cells in motion_pairs). These are polish points.",
-   "8": "The pictures match the maker's word. From 9 s to 16 s the cloth hangs straight down beside the pole in soft folds, and the hoist edge stays against the halyard. Nothing else looks wrong: the flag is flat-edged and the same size throughout, so the maker's word explains the odd hanging look."
+   "1": "There is no door. The moving parts are the flag, the truck and the rope wheel. The flag is hoisted and struck on the halyard: it is high at 0-4 s, passes the truck at 6-8 s, is at half-mast at 13.75 s, and is down at the cleat at 17-18 s. The truck swings about the pole axis (motion_pairs: the arm and pulley bracket turn round the pole, they do not slide or shrink). The rope wheel is a real round sheave with a rope in its groove.",
+   "2": "Nothing is meant to open, so there is no inside. The masthead is solid and detailed: a gold ball finial, a collar with a ringed truck, a swivel arm with an eye, a sheave with a striped rope, and a rope-wheel plate with three dots (t07.92-t08.50). The base shows a concrete block, a steel base plate, gussets and bolts (strip2 t19.50).",
+   "3": "I found no hole, missing face or tear. The flag cloth is closed and has stitched edges. The halyard rope reaches the flag clip and the cleat. The only see-through parts are the open halyard loop between the pole and the rope, and the eye on the truck arm, which are open by design. The flag passes the pole when it is hoisted (t10-t12). I saw no hard clipping, only the cloth overlapping its own hoist edge.",
+   "4": "Yes. The truck and sheave are lit and in focus at 7-8.5 s. The flag is clear at 0-4 s and 17 s. The half-mast shot at 13.75 s reads cleanly against the sky. The camera goes very close at 17.5-18 s, so the pole fills the frame, but the cleat and rope still read.",
+   "5": "No pair is wrong. The hoisted flag is high at rest and gone from the crop at the end of travel, which is right for a hoisted flag. The truck arm turns about the pole by about 40 degrees, as a masthead truck vane does. The rope wheel turns in place and its rope stripes shift. Nothing hinged slides.",
+   "6": "No hole, floating part or flat stand-in. The ball, collar, arm and sheave all sit on the pole. The halyard hangs from the sheave to the cleat. The flag hangs on the pole side with its hoist edge against the halyard. The dark vertical band on the flag in side_by_side is a soft shadow from the pole or masthead, not a hole.",
+   "7": "Ours is a different type, so I did not compare type or colour. Detail is comparable or better: the ball has a gold reflection, the rope is a twisted two-colour strand, the base has bolts and gussets, and the cloth has stitching and soft folds. Slightly worse: the grass and tree backdrop looks flatter than the PACK stone scenes, and the pole shaft is a plain smooth tube with no seams. These are notes, not faults.",
+   "8": "The maker's word explains the cloth hanging straight down beside the pole in folds at 13.75-15 s and at 17-18 s. It does not need further explaining and the pictures show it. Nothing else is left unexplained. The one possible exception is the dark smear on the flag in side_by_side, which I read as the pole's shadow, so I put it down as a note."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "7.08 s, 7.92 s, motion_pairs rope wheel",
-    "what": "The ring ridges on the truck collar and the rope wheel texture show moire and aliasing when close.",
-    "fix": "Optional: lower the ridge frequency or soften the normal map. Not blocking."
+    "time": "side_by_side OURS",
+    "what": "A dark vertical smear lies across the flag cloth, probably the pole's or masthead's shadow. At phone size it could read as a stain.",
+    "fix": "Optional: move the sun or camera so the pole shadow does not fall across the flag."
    },
    {
     "severity": "note",
-    "time": "16.25 s",
-    "what": "As the flag is hoisted again, the cloth bunches in front of the pole. It reads as a fold and no clipping is visible.",
-    "fix": "Optional: check the hoist edge for clearance from the pole in that pose."
+    "time": "7.92-8.50 s",
+    "what": "The rear face of the truck shows a plate with a white tab and three dots that looks like a small hatch. It is [A] detail and is not in the facts.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "side_by_side",
-    "what": "The pole and ground are plainer than the PACK models, and the cleat, foot and truck are marked [A] in the facts.",
-    "fix": "Optional: more surface texture on the pole and ground. Not required, because the facts do not source these."
+    "time": "17.50-18.00 s",
+    "what": "The camera is so close that the pole fills the frame and the flag is cropped. It is fine as a demo.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

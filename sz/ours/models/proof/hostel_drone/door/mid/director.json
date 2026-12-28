@@ -1,39 +1,39 @@
 {
  "id": "hostel_drone",
  "stage": "mid",
- "module_sha": "2043e20e1ee54c1c",
+ "module_sha": "3d75a40baefc03be",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2043e20e1ee54c1c+5363e5cede8af401+mid",
-  "sight": "3569",
+  "film_sha": "3d75a40baefc03be+5363e5cede8af401+mid",
+  "sight": "5739",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The hood tips back about 78 deg on two small brass hinge barrels at its rear edge (strip 2.5-3.5 s, t03.19). It turns about those hinges and keeps its full shape. It does not slide, shrink or vanish, and it closes the same way at 15-16.65 s.",
-   "2": "There is a real inside, with things at different depths. It has a round white rim bowl, a wood-plank deck, a green flight-controller board on four standoffs with a blue capacitor and chips, four yellow ESC blocks with white leads, an antenna wire, a white receiver box, and wiring into the arm roots. The blue battery sits under the bowl in a strap. Under the hood there is a hollow inner shell, which is correct for a cover. Nothing is an empty shell, a flat picture or a black hole.",
-   "3": "I found no hole, torn face or part passing through another, shut or moving. The only see-through gaps are the open bowl and the arm roots, and both have clean edges and show the grass. The hood's inner face is solid and closed. At t11.69 the battery rear and the hood's underside are solid on every side.",
-   "4": "Yes. The interior is lit and in focus at t03.19, t06.73 and t16.65. The hood's inner face is shaded but readable. At 10-13 s the hood faces the camera and hides the bowl, but that is the camera angle, not a fault. The battery pull-out reads clearly at t11.69.",
-   "5": "All five motions are right for this type. The hood hinges at the rear edge, as a clamshell lid should. The battery slides straight out the back and keeps its shape. The rotor and fan rotor turn on their motor axes; their blades differ between the rest and moved cells and the hubs stay fixed. The bell striker flicks about its pivot on the dome and springs back. Nothing hinged slides and nothing is stuck.",
-   "6": "I found no hole, flat picture standing in for a part, floating part or pass-through. The card and loupe hang from small rings and the hood hinge barrels seat at the rim. The battery drawn out 0.15 m sits on its own shadow on the grass, so it reads as resting there, not floating. The ladle, fan and umbrella cloth are all solid, with open ribs only where a real umbrella has them.",
-   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against the PACK model. Judged against the look_pack frames, the drone has comparable rounded shapes, soft bevels and clean materials (painted shell, brushed metal, cloth, wood deck, PCB). I see nothing clearly worse.",
-   "8": "The pictures support the maker's word. They show a kitchen ladle at one front corner, a teal three-blade table-fan rotor on an umbrella-rib frame with a dark cloth at the other, and a bicycle-bell dome with a striker on the hood. The two front corners are unlike, as the maker says. The 'broken' state (on its nose, one arm snapped) is not in these stills, so I cannot confirm it. Apart from that, nothing is left unexplained by the maker's word."
+   "1": "Yes. The hood is a domed shell on two small brass hinges at its rear edge. It tips back about the hinge from closed (0.35 s) through half open (about 2 s) to near vertical (3.19 s) and stays up. It turns, with no slide, shrink or vanish. The hinge pins stay at the rim the whole time (t03.19, t16.65). The bell, tape and ribs ride on the hood. The battery is a separate pull-out and slides out to the back.",
+   "2": "Yes. Under the hood is a round tray with a white rim. Inside it: a wooden deck, a green circuit board on four standoffs with a blue capacitor and chips, four yellow ESC blocks, a white receiver box, a black antenna wire, white and coloured leads, and grey cable-clip blocks at the arm roots. A blue battery with yellow strap and red/black XT60 lead sits under the tray. The inside is at several depths and is not an empty shell.",
+   "3": "I see no hole, tear or missing face. The hood is closed and solid at rest, and its inside face is a clean orange shell when it is open. The only see-through gaps are the open tray (grass shows past its rim, which suits a home-made open electronics bay) and the gap between the tray and the pulled-out battery. Nothing clips through the hood while it moves. The hood clears the bell and the arm root at every frame I checked.",
+   "4": "Yes. The opening faces the camera at 0.35 s, 3.19 s and 16.65 s. The deck is lit and in focus, and the hood does not cover it once it is up. The strip's orbit passes behind the hood at 7-12 s, where it hides the deck, but that is camera angle and not a model fault. The battery view at 11.69 s is clear and in focus.",
+   "5": "None is wrong. Hood: it hinges and tips back, it does not slide. Battery: it slides straight out to the back by a short distance, as the plan says. Rotor: the orange prop sits on its motor and has turned between the two cells. Fan rotor: the three teal blades turn on their hub. Bell striker: a small lever on the dome that flicks a little and springs back. The bell cells are tiny, but the lever moves.",
+   "6": "No hole, no flat picture standing in for a part, no floating part and no part passing through another. The rotors sit on motor cans, the arms join the tray, and the ladle, the fan on its stand and the umbrella-rib cloth hang from the arms. One note: with the battery out, it hangs in the air below the tray with no rail or tray to carry it. That is a drawn-out state, not a fault.",
+   "7": "side_by_side.jpg is not among the files I was given, so I could not compare it. On the stills alone the model is well made. It has a smooth domed hood with bevelled edges, a metal bell with a reflection, a textured wooden deck, a circuit board with parts, and soft cloth folds on the umbrella-rib cloth. I can name nothing that is clearly worse.",
+   "8": "The pictures back the maker's word for the repairs. I see a ladle bowl on a curved handle at the front-right corner (0.35 s, 16.65 s), a teal three-blade table fan on a stand with the umbrella-rib cloth on the left, and a bicycle bell (a metal dome with a striker) on the hood. The two front corners look different from each other. I see no fault the maker's word does not explain. The broken state (lying on its nose, one arm snapped) is not in these door-open stills, so I could not check it."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "3.05-3.9 s",
-    "what": "The brass hinge barrels sit a few mm off the hood's lower edge while it is tipped back. It reads as hinged at phone size.",
-    "fix": "Optional: seat the barrels flush with the hood edge."
+    "time": "11.05-13.10 s",
+    "what": "The pulled-out battery hangs under the body with no rail or tray under it.",
+    "fix": "Optional: add a short slide rail or tray lip under the strap so the battery reads as supported."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The broken state (on its nose, arm snapped) is not shown in these stills, and side_by_side.jpg was not supplied.",
-    "fix": "Check the broken state in its own proof."
+    "time": "whole door test",
+    "what": "The broken pose (on its nose, one arm snapped) is not shown in these stills, so I could not check it.",
+    "fix": "Check it in the next stage's stills."
    }
   ],
   "fixes": []

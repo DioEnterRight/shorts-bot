@@ -1,0 +1,26 @@
+stagecheck: 0 figures, 4 objects, 288 frames at 10 fps ............
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^workshop$/ 1.4–2.3 · the full-model test works 'front door' by itself
+  free: /^front door \(in workshop\)$/ 1.4–2.3 · the full-model test works 'front door' by itself
+  free: /^workshop$/ 25.1–26 · the full-model test works 'window casement' by itself
+  free: /^window casement \(in workshop\)$/ 25.1–26 · the full-model test works 'window casement' by itself
+  free: /^workshop$/ 21.7–22.599999999999998 · the full-model test works 'vice jaw' by itself
+  free: /^vice jaw \(in workshop\)$/ 21.7–22.599999999999998 · the full-model test works 'vice jaw' by itself
+  free: /^workshop$/ 20.6–21.5 · the full-model test works 'vice handle' by itself
+  free: /^vice handle \(in workshop\)$/ 20.6–21.5 · the full-model test works 'vice handle' by itself
+  free: /^workshop$/ 16.8–17.7 · the full-model test works 'grindstone' by itself
+  free: /^grindstone \(in workshop\)$/ 16.8–17.7 · the full-model test works 'grindstone' by itself
+  free: /^workshop$/ 12.9–13.8 · the full-model test works 'drawer 1' by itself
+  free: /^drawer 1 \(in workshop\)$/ 12.9–13.8 · the full-model test works 'drawer 1' by itself
+  free: /^workshop$/ 13.8–14.700000000000001 · the full-model test works 'drawer 2' by itself
+  free: /^drawer 2 \(in workshop\)$/ 13.8–14.700000000000001 · the full-model test works 'drawer 2' by itself
+  free: /^workshop$/ 11.1–12 · the full-model test works 'drawer 3' by itself
+  free: /^drawer 3 \(in workshop\)$/ 11.1–12 · the full-model test works 'drawer 3' by itself
+  free: /^workshop$/ 12–12.9 · the full-model test works 'drawer 4' by itself
+  free: /^drawer 4 \(in workshop\)$/ 12–12.9 · the full-model test works 'drawer 4' by itself
+  free: /^workshop$/ 9.3–10.200000000000001 · the full-model test works 'drawer 5' by itself
+  free: /^drawer 5 \(in workshop\)$/ 9.3–10.200000000000001 · the full-model test works 'drawer 5' by itself
+  free: /^workshop$/ 10.2–11.1 · the full-model test works 'drawer 6' by itself
+  free: /^drawer 6 \(in workshop\)$/ 10.2–11.1 · the full-model test works 'drawer 6' by itself
+STAGECHECK: pass (no findings)

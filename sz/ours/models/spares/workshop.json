@@ -1,0 +1,603 @@
+{
+ "from": "workshop",
+ "lang": "en",
+ "parts": [
+  {
+   "id": "rip_saw",
+   "what": "rip saw, 26 in, with an open beech handle",
+   "kind": "saw",
+   "size_m": [
+    0.184,
+    0.782,
+    0.025
+   ],
+   "triangles": 2930,
+   "opens": [],
+   "module": "workshop_rip_saw"
+  },
+  {
+   "id": "hand_saw",
+   "what": "panel hand saw, 22 in",
+   "kind": "saw",
+   "size_m": [
+    0.164,
+    0.682,
+    0.025
+   ],
+   "triangles": 2978,
+   "opens": [],
+   "module": "workshop_hand_saw"
+  },
+  {
+   "id": "tenon_saw",
+   "what": "tenon saw, 12 in, with a brass back",
+   "kind": "saw",
+   "size_m": [
+    0.139,
+    0.429,
+    0.025
+   ],
+   "triangles": 3126,
+   "opens": [],
+   "module": "workshop_tenon_saw"
+  },
+  {
+   "id": "coping_saw",
+   "what": "coping saw",
+   "kind": "saw",
+   "size_m": [
+    0.283,
+    0.139,
+    0.031
+   ],
+   "triangles": 992,
+   "opens": [],
+   "module": "workshop_coping_saw"
+  },
+  {
+   "id": "claw_hammer",
+   "what": "claw hammer with an ash shaft",
+   "kind": "hammer",
+   "size_m": [
+    0.134,
+    0.33,
+    0.033
+   ],
+   "triangles": 868,
+   "opens": [],
+   "module": "workshop_claw_hammer"
+  },
+  {
+   "id": "try_square",
+   "what": "try square, rosewood stock with brass",
+   "kind": "square",
+   "size_m": [
+    0.192,
+    0.292,
+    0.018
+   ],
+   "triangles": 628,
+   "opens": [],
+   "module": "workshop_try_square"
+  },
+  {
+   "id": "brace",
+   "what": "carpenter's brace with a 10 in sweep",
+   "kind": "drill",
+   "size_m": [
+    0.182,
+    0.383,
+    0.08
+   ],
+   "triangles": 1936,
+   "opens": [],
+   "module": "workshop_brace"
+  },
+  {
+   "id": "spokeshave",
+   "what": "iron spokeshave",
+   "kind": "plane",
+   "size_m": [
+    0.253,
+    0.047,
+    0.027
+   ],
+   "triangles": 684,
+   "opens": [],
+   "module": "workshop_spokeshave"
+  },
+  {
+   "id": "pincers",
+   "what": "pincers",
+   "kind": "pincers",
+   "size_m": [
+    0.067,
+    0.217,
+    0.024
+   ],
+   "triangles": 592,
+   "opens": [],
+   "module": "workshop_pincers"
+  },
+  {
+   "id": "chalk_line",
+   "what": "chalk line on a wooden reel",
+   "kind": "chalk line",
+   "size_m": [
+    0.068,
+    0.068,
+    0.04
+   ],
+   "triangles": 1104,
+   "opens": [],
+   "module": "workshop_chalk_line"
+  },
+  {
+   "id": "chisel_1in",
+   "what": "bevel-edged chisel, 1 in",
+   "kind": "chisel",
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "triangles": 836,
+   "opens": [],
+   "module": "workshop_chisel_1in"
+  },
+  {
+   "id": "chisel_34in",
+   "what": "bevel-edged chisel, 3/4 in",
+   "kind": "chisel",
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "triangles": 828,
+   "opens": [],
+   "module": "workshop_chisel_34in"
+  },
+  {
+   "id": "chisel_12in",
+   "what": "bevel-edged chisel, 1/2 in",
+   "kind": "chisel",
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "triangles": 828,
+   "opens": [],
+   "module": "workshop_chisel_12in"
+  },
+  {
+   "id": "chisel_14in",
+   "what": "bevel-edged chisel, 1/4 in",
+   "kind": "chisel",
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "triangles": 828,
+   "opens": [],
+   "module": "workshop_chisel_14in"
+  },
+  {
+   "id": "firmer_chisel",
+   "what": "firmer chisel with a long handle",
+   "kind": "chisel",
+   "size_m": [
+    0.03,
+    0.286,
+    0.03
+   ],
+   "triangles": 828,
+   "opens": [],
+   "module": "workshop_firmer_chisel"
+  },
+  {
+   "id": "screwdriver_large",
+   "what": "large screwdriver",
+   "kind": "screwdriver",
+   "size_m": [
+    0.031,
+    0.284,
+    0.031
+   ],
+   "triangles": 656,
+   "opens": [],
+   "module": "workshop_screwdriver_large"
+  },
+  {
+   "id": "screwdriver_small",
+   "what": "small screwdriver",
+   "kind": "screwdriver",
+   "size_m": [
+    0.031,
+    0.239,
+    0.031
+   ],
+   "triangles": 656,
+   "opens": [],
+   "module": "workshop_screwdriver_small"
+  },
+  {
+   "id": "jack_plane",
+   "what": "iron jack plane, 14 in",
+   "kind": "plane",
+   "size_m": [
+    0.359,
+    0.122,
+    0.079
+   ],
+   "triangles": 2144,
+   "opens": [],
+   "module": "workshop_jack_plane"
+  },
+  {
+   "id": "smoothing_plane",
+   "what": "iron smoothing plane, 9 3/4 in",
+   "kind": "plane",
+   "size_m": [
+    0.255,
+    0.122,
+    0.118
+   ],
+   "triangles": 2068,
+   "opens": [],
+   "module": "workshop_smoothing_plane"
+  },
+  {
+   "id": "mallet",
+   "what": "joiner's beech mallet",
+   "kind": "mallet",
+   "size_m": [
+    0.357,
+    0.076,
+    0.215
+   ],
+   "triangles": 340,
+   "opens": [],
+   "module": "workshop_mallet"
+  },
+  {
+   "id": "marking_gauge",
+   "what": "marking gauge",
+   "kind": "marking gauge",
+   "size_m": [
+    0.218,
+    0.072,
+    0.086
+   ],
+   "triangles": 632,
+   "opens": [],
+   "module": "workshop_marking_gauge"
+  },
+  {
+   "id": "folding_rule",
+   "what": "folding boxwood rule, shut",
+   "kind": "rule",
+   "size_m": [
+    0.238,
+    0.007,
+    0.067
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "workshop_folding_rule"
+  },
+  {
+   "id": "glue_pot",
+   "what": "cast-iron glue kettle with its brush",
+   "kind": "glue pot",
+   "size_m": [
+    0.149,
+    0.219,
+    0.148
+   ],
+   "triangles": 1708,
+   "opens": [],
+   "module": "workshop_glue_pot"
+  },
+  {
+   "id": "oil_can",
+   "what": "long-spouted oil can",
+   "kind": "oil can",
+   "size_m": [
+    0.103,
+    0.201,
+    0.094
+   ],
+   "triangles": 704,
+   "opens": [],
+   "module": "workshop_oil_can"
+  },
+  {
+   "id": "oilstone",
+   "what": "oilstone in its wooden box",
+   "kind": "sharpening stone",
+   "size_m": [
+    0.244,
+    0.042,
+    0.096
+   ],
+   "triangles": 152,
+   "opens": [],
+   "module": "workshop_oilstone"
+  },
+  {
+   "id": "auger_bits",
+   "what": "six auger bits in a wooden rest",
+   "kind": "drill bits",
+   "size_m": [
+    0.23,
+    0.037,
+    0.237
+   ],
+   "triangles": 4912,
+   "opens": [],
+   "module": "workshop_auger_bits"
+  },
+  {
+   "id": "files",
+   "what": "four files with ash handles",
+   "kind": "file",
+   "size_m": [
+    0.312,
+    0.025,
+    0.235
+   ],
+   "triangles": 720,
+   "opens": [],
+   "module": "workshop_files"
+  },
+  {
+   "id": "screw_tins",
+   "what": "five round tins of screws and nails, three of them open",
+   "kind": "screws",
+   "size_m": [
+    0.362,
+    0.036,
+    0.256
+   ],
+   "triangles": 4440,
+   "opens": [],
+   "module": "workshop_screw_tins"
+  },
+  {
+   "id": "glass_paper",
+   "what": "glass paper, cork block and pencils",
+   "kind": "sandpaper",
+   "size_m": [
+    0.339,
+    0.049,
+    0.199
+   ],
+   "triangles": 1536,
+   "opens": [],
+   "module": "workshop_glass_paper"
+  },
+  {
+   "id": "sash_cord",
+   "what": "two hanks of sash cord and a ball of string",
+   "kind": "rope",
+   "size_m": [
+    0.399,
+    0.076,
+    0.167
+   ],
+   "triangles": 6152,
+   "opens": [],
+   "module": "workshop_sash_cord"
+  },
+  {
+   "id": "drawing_knife",
+   "what": "drawing knife and a green tool case",
+   "kind": "drawing knife",
+   "size_m": [
+    0.429,
+    0.052,
+    0.19
+   ],
+   "triangles": 360,
+   "opens": [],
+   "module": "workshop_drawing_knife"
+  },
+  {
+   "id": "tin_red",
+   "what": "red paint tin",
+   "kind": "tin",
+   "size_m": [
+    0.098,
+    0.117,
+    0.098
+   ],
+   "triangles": 736,
+   "opens": [],
+   "module": "workshop_tin_red"
+  },
+  {
+   "id": "tin_green",
+   "what": "green paint tin",
+   "kind": "tin",
+   "size_m": [
+    0.082,
+    0.097,
+    0.082
+   ],
+   "triangles": 736,
+   "opens": [],
+   "module": "workshop_tin_green"
+  },
+  {
+   "id": "tin_blue",
+   "what": "blue paint tin",
+   "kind": "tin",
+   "size_m": [
+    0.102,
+    0.127,
+    0.102
+   ],
+   "triangles": 736,
+   "opens": [],
+   "module": "workshop_tin_blue"
+  },
+  {
+   "id": "tin_plain",
+   "what": "plain tin",
+   "kind": "tin",
+   "size_m": [
+    0.112,
+    0.082,
+    0.112
+   ],
+   "triangles": 736,
+   "opens": [],
+   "module": "workshop_tin_plain"
+  },
+  {
+   "id": "screw_jar",
+   "what": "glass jar of screws",
+   "kind": "jar",
+   "size_m": [
+    0.076,
+    0.108,
+    0.076
+   ],
+   "triangles": 1444,
+   "opens": [],
+   "module": "workshop_screw_jar"
+  },
+  {
+   "id": "g_cramp_large",
+   "what": "G-cramp, 6 in",
+   "kind": "clamp",
+   "size_m": [
+    0.028,
+    0.297,
+    0.141
+   ],
+   "triangles": 1388,
+   "opens": [],
+   "module": "workshop_g_cramp_large"
+  },
+  {
+   "id": "g_cramp_small",
+   "what": "G-cramp, 4 in",
+   "kind": "clamp",
+   "size_m": [
+    0.141,
+    0.257,
+    0.028
+   ],
+   "triangles": 1396,
+   "opens": [],
+   "module": "workshop_g_cramp_small"
+  },
+  {
+   "id": "sawing_trestle",
+   "what": "sawing trestle",
+   "kind": "trestle",
+   "size_m": [
+    0.8,
+    0.559,
+    0.384
+   ],
+   "triangles": 692,
+   "opens": [],
+   "module": "workshop_sawing_trestle"
+  },
+  {
+   "id": "offcut_crate",
+   "what": "slatted crate of offcuts",
+   "kind": "crate",
+   "size_m": [
+    0.518,
+    0.664,
+    0.385
+   ],
+   "triangles": 1984,
+   "opens": [],
+   "module": "workshop_offcut_crate"
+  },
+  {
+   "id": "tool_box",
+   "what": "open wooden tool box with a carrying bar",
+   "kind": "tool box",
+   "size_m": [
+    0.56,
+    0.26,
+    0.234
+   ],
+   "triangles": 848,
+   "opens": [],
+   "module": "workshop_tool_box"
+  },
+  {
+   "id": "hanging_lamp",
+   "what": "enamelled hanging lamp",
+   "kind": "lamp",
+   "size_m": [
+    0.312,
+    0.404,
+    0.312
+   ],
+   "triangles": 1764,
+   "opens": [],
+   "module": "workshop_hanging_lamp"
+  },
+  {
+   "id": "grindstone",
+   "what": "treadle grindstone in its stand with a water trough; it turns",
+   "kind": "grindstone",
+   "size_m": [
+    0.88,
+    0.872,
+    0.469
+   ],
+   "triangles": 4616,
+   "opens": [
+    "grindstone"
+   ],
+   "module": "workshop_grindstone"
+  },
+  {
+   "id": "bench",
+   "what": "joiner's bench with a quick-release vice that opens and turns",
+   "kind": "workbench",
+   "size_m": [
+    2.45,
+    0.87,
+    0.943
+   ],
+   "triangles": 7902,
+   "opens": [
+    "vice jaw",
+    "vice handle"
+   ],
+   "module": "workshop_bench"
+  },
+  {
+   "id": "drawer_chest",
+   "what": "chest of six drawers with their contents",
+   "kind": "chest of drawers",
+   "size_m": [
+    1.21,
+    0.86,
+    0.512
+   ],
+   "triangles": 7448,
+   "opens": [
+    "drawer 5",
+    "drawer 6",
+    "drawer 3",
+    "drawer 4",
+    "drawer 1",
+    "drawer 2"
+   ],
+   "module": "workshop_drawer_chest"
+  }
+ ]
+}

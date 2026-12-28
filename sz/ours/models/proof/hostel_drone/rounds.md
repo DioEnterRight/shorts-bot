@@ -31,3 +31,8 @@ Pictures of r5 seen: whole, the rotors keep their colour in the sun. The two gla
 - defects: (changed for it) in the middle film on the meadow the aluminium arms flashed white in the sun (14-15 s): their metal is duller now, as on the flag pole.
 
 Pictures of r6 seen: whole, nothing hides or cuts, the arms read as matt aluminium. Whether they still flash in the low sun is to be seen on film pictures at 13.7-15.2 s, before the films are drawn again.
+
+## r7
+- defects: (changed for it) duller metal was not the cure: on film pictures the left arm, which is the steel ladle, still glowed white at 14.9 s. The shine of arms and ladle now stays under a cap, and the blue tape, the wires and the battery wrap lost their clear coat and keep a soft shine.
+
+Pictures of r7 seen: whole, nothing hides or cuts; arms and ladle read as matt metal, tape and wires as plastic. Film pictures at 0.9, 14.7, 14.9 and 15.2 s seen too: nothing glares any more.

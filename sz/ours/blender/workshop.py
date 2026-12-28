@@ -107,28 +107,30 @@ ROW, Y0 = .14, .125
 def boards(half, holes, place, top):
     i = 0
     while Y0 + i * ROW < top:
-        y = Y0 + i * ROW
-        h = half(y + ROW)
-        cuts = sorted((a, b) for a, b, c, d in holes if y + .02 < d and y + ROW - .02 > c)
-        ends, s = [], -h
-        for a, b in cuts:
-            ends.append((s, a))
+        y, i = Y0 + i * ROW, i + 1
+        h, s = half(y + ROW), None
+        cuts = sorted((a, b, c, d) for a, b, c, d in holes if y < d and y + ROW > c)
+        s = -h
+        for a, b, c, d in cuts:
+            if a - s > .06:
+                place((s + a) / 2, y, a - s)
+            if c - y > .015:                       # the narrow piece under the sill
+                place((a + b) / 2, y, b - a, c - y)
+            if y + ROW - d > .015:                 # and the one over the head
+                place((a + b) / 2, d, b - a, y + ROW - d + .032)
             s = b
-        ends.append((s, h))
-        for a, b in ends:
-            if b - a > .06:
-                place((a + b) / 2, y, b - a)
-        i += 1
+        if h - s > .06:
+            place((s + h) / 2, y, h - s)
 
 
 def lay(n, face):
-    def one(c, y, w):
+    def one(c, y, w, h=.172):
         with S.part(name="weatherboard", longest=1.7):
             m = R.uniform(-.8, .8)
             if n == "z":
-                _box(w, .172, .016, (c, y + .083, face * (ZO + .0145)), "", "weather", 0, [("X", (4.6 + m * .3) * -face)], 1, grain(0))
+                _box(w, h, .016, (c, y + h / 2 - .003, face * (ZO + .0145)), "", "weather", 0, [("X", (4.6 + m * .3) * -face)], 1, grain(0))
             else:
-                _box(.016, .172, w, (face * (XO + .0145), y + .083, c), "", "weather", 0, [("Z", (4.6 + m * .3) * face)], 1, grain(2))
+                _box(.016, h, w, (face * (XO + .0145), y + h / 2 - .003, c), "", "weather", 0, [("Z", (4.6 + m * .3) * face)], 1, grain(2))
     return one
 
 
@@ -147,31 +149,33 @@ for sx in (-1, 1):
 
 # the roof: boards, rafters, ridge, corrugated iron, barge and fascia boards
 ang = math.degrees(math.atan(TAN))
-L = 2.20 / math.cos(math.atan(TAN))
+EV = 2.10                                     # the eaves, from the middle
+L = EV / math.cos(math.atan(TAN))
 nx, ny = math.sin(math.atan(TAN)), math.cos(math.atan(TAN))
 GX = XO + .16
 for s in (-1, 1):
-    mid = (roof_y(0) + roof_y(2.20)) / 2
+    mid = (roof_y(0) + roof_y(EV)) / 2
     with S.part(name="roof boards", longest=.8):
-        _box(2 * GX - .04, .022, L + .012, (0, mid + ny * .011, s * (1.10 + nx * .011)), "", "roof_board", 0, [("X", s * ang)], 1, ("box", 0, 0, True))
+        _box(2 * GX - .04, .022, L + .012, (0, mid + ny * .011, s * (EV / 2 + nx * .011)), "", "roof_board", 0, [("X", s * ang)], 1, ("box", 0, 0, True))
     for i in range(8):
         x = -2.15 + i * 4.30 / 7
-        flat(.046, .096, L - .06, (x, mid - ny * .046, s * (1.10 - nx * .046)), "stud", name="rafter", rot=[("X", s * ang)], longest=.9)
+        flat(.046, .096, L - .06, (x, mid - ny * .046, s * (EV / 2 - nx * .046)), "stud", name="rafter", rot=[("X", s * ang)], longest=.9)
     # corrugated iron, 76 mm waves
     n = int(2 * GX / .076)
 
     def wave(u, v, s=s, n=n):
-        q = (v if s > 0 else 1 - v) * 2.26
+        q = (v if s > 0 else 1 - v) * (EV + .06)
         h = .046 + .009 * math.cos(2 * math.pi * n * u)
         return (-GX + 2 * GX * u, roof_y(0) - q * TAN + h, s * q)
     with S.part(name="iron roof", longest=3):
-        P.surface(wave, n * 5, 1, .0022, "", "roof_iron", lambda u, v: (u * 2 * GX, v * 2.6))
+        P.surface(wave, n * 5, 1, .0022, "", "roof_iron", lambda u, v: (u * 2 * GX, v * 2.5))
     for x in (-GX + .010, GX - .010):
-        flat(.024, .165, L + .03, (x, mid - ny * .040, s * (1.10 - nx * .040)), "trim", name="barge board", rot=[("X", s * ang)], longest=.9)
-    flat(2 * GX, .13, .022, (0, roof_y(2.20) - .038, s * 2.200), "trim", name="fascia board", longest=.9, ax=0)
+        flat(.024, .165, L + .03, (x, mid - ny * .040, s * (EV / 2 - nx * .040)), "trim", name="barge board", rot=[("X", s * ang)], longest=.9)
+    flat(2 * GX, .11, .022, (0, roof_y(EV) - .028, s * EV), "trim", name="fascia board", longest=.9, ax=0)
 flat(2 * X + .03, .15, .030, (0, roof_y(0) - .075, 0), "stud", name="ridge beam", longest=.9, ax=0)
 with S.part(name="iron roof", longest=1.3):
-    S.strip([(roof_y(.20) + .062, -.20), (roof_y(0) + .072, -.05), (roof_y(0) + .086, 0), (roof_y(0) + .072, .05), (roof_y(.20) + .062, .20)][::-1], -GX - .01, GX + .01, "", "roof_iron", 6, "box", .003)
+    cap = [(roof_y(.20) + .062, .20), (roof_y(0) + .072, .05), (roof_y(0) + .086, 0), (roof_y(0) + .072, -.05), (roof_y(.20) + .062, -.20)]
+    P.surface(lambda u, v: ((u * 2 - 1) * (GX + .01), *cap[round(v * 4)]), 6, 4, .003, "", "roof_iron", lambda u, v: (u * 2 * GX, v * .45))
 # plates, posts, rails, ties
 for s in (-1, 1):
     flat(2 * X + .02, .085, .070, (0, PL - .040, s * (Z - .033)), "stud", name="wall plate", longest=.9, ax=0)
@@ -251,7 +255,7 @@ for q in S.PARTS[n0:]:
 # ── the door: ledged and braced, hung to open outward ──
 lining(DX0, DX1, F - .02, DY1, sill=False, name="door frame")
 flat(DX1 - DX0 + .01, .045, ZF - ZI + .02, ((DX0 + DX1) / 2, F - .018, (ZI + ZF) / 2 + .010), "stud", name="door sill", bevel=.006, ax=0)
-AX0, AX1, AY0, AY1, DZ = DX0 + .036 + .004, DX1 - .036 - .004, F + .010, DY1 - .036 - .004, ZO + .000
+AX0, AX1, AY0, AY1, DZ = DX0 + .036 + .004, DX1 - .036 - .004, F + .010, DY1 - .036 - .004, ZO + .050
 for x0, x1, y0, y1 in ((AX0 - .005, AX0 + .015, F, AY1 + .005), (AX1 - .015, AX1 + .005, F, AY1 + .005), (AX0 - .004, AX1 + .004, AY1 - .015, AY1 + .005), (AX0 - .004, AX1 + .004, F - .002, F + .022)):
     flat(x1 - x0, y1 - y0, .030, ((x0 + x1) / 2, (y0 + y1) / 2, DZ - .067), "sash", name="door frame")
 D = S.node("front door", (AX1, (AY0 + AY1) / 2, DZ))
@@ -273,8 +277,8 @@ for y in (LG[0], LG[2]):   # strap hinges
 with S.part(name="door pull"):
     S.plate([(AX0 + .055 + dx, 1.17 + dy) for dx, dy in rect(-.020, .020, -.085, .085)], [], .004, (0, 0, DZ - .001), D, "iron", .0015, None, "box", 1)
     P.sweep(P.path([(AX0 + .055, 1.225, DZ + .002), (AX0 + .055, 1.225, DZ + .040), (AX0 + .055, 1.115, DZ + .040), (AX0 + .055, 1.115, DZ + .002)], .018, 5), .0065, D, "iron", 10)
-    S.box(.032, .10, .020, (AX0 + .022, 1.17, DZ - .034), D, "iron", .003, seg=1)
-    S.cyl(.014, .030, (AX0 + .022, 1.17, DZ - .058), D, "brass", "Z", 18)
+    S.box(.032, .10, .020, (AX0 + .040, 1.17, DZ - .034), D, "iron", .003, seg=1)
+    S.cyl(.014, .030, (AX0 + .040, 1.17, DZ - .058), D, "brass", "Z", 18)
 
 # ══ the joiner's bench under the window ══
 BX0, BX1, BZ0, BT = -2.10, .35, .98, F + .813
@@ -528,7 +532,7 @@ put("pincers", pincers, (.545, TY - .040, BZ + .016))
 pin(.545, TY - .040 - .016, .045, .0060)
 # the lower half: the rack with chisels and screwdrivers
 RY, RX0, RX1 = BY0 + .270, -.420, .660
-CH = [("chisel 1 in", chisel, dict(w=.0254)), ("chisel three quarter in", chisel, dict(w=.0190)), ("chisel half in", chisel, dict(w=.0127)), ("chisel quarter in", chisel, dict(w=.0064)), ("firmer gouge", chisel, dict(w=.0160, h=.150)), ("screwdriver large", driver, dict(w=.0095, L=.170)), ("screwdriver small", driver, dict(w=.0065, L=.125))]
+CH = [("chisel 1 in", chisel, dict(w=.0254)), ("chisel three quarter in", chisel, dict(w=.0190)), ("chisel half in", chisel, dict(w=.0127)), ("chisel quarter in", chisel, dict(w=.0064)), ("firmer chisel", chisel, dict(w=.0160, h=.150)), ("screwdriver large", driver, dict(w=.0095, L=.170)), ("screwdriver small", driver, dict(w=.0065, L=.125))]
 slots, step = [], (RX1 - RX0) / 8
 for i, (name, make, o) in enumerate(CH):
     x = RX0 + (i + 1) * step
@@ -743,6 +747,49 @@ for y in (F + 1.22, F + 1.62):
                 _box(w1 - .004, .0285, Lz, (x - w1 / 2, yy + .0145, -.030 + q.uniform(-.06, .06)), "", ("pine", "ash", "stud", "pine")[i % 4], .002, None, 1, grain(2))
             x -= w1
 
+def broom(nd):
+    """a birch-handled broom hung head down by a cord loop; zero = the nail under the loop"""
+    P.sweep([(0, .0010, 0), (.012, -.012, 0), (.014, -.036, 0), (.004, -.060, 0), (-.004, -.060, 0), (-.014, -.036, 0), (-.012, -.012, 0)], .0022, nd, "string", 8, True)
+    S.lathe([(0, -1.120), (.0125, -1.120), (.0135, -.600), (.0125, -.060), (.0105, -.042), (0, -.038)], (0, 0, 0), nd, "ash", "Y", 20)
+    S.box(.300, .042, .052, (0, -1.135, 0), nd, "beech", .008, seg=2, uv=grain(0))
+    q = random.Random(5)
+    for i in range(23):
+        for j in range(4):
+            x, z = -.135 + i * .01227, -.017 + j * .0113
+            S.cyl(.0052, .120, (x * 1.03 + q.uniform(-.002, .002), -1.212, z * 1.15), nd, "bristle", "Y", 5, 0, .0030, [("Z", x * 34), ("X", -z * 160)])
+
+
+def apron(nd):
+    """a canvas apron hung by its neck band; zero = the peg under the band, its face to -x"""
+    def f(u, v):   # u across, v down
+        w = .115 + (.330 - .115) * min(1, max(0, (v - .24) / .20)) ** .8
+        z = (u - .5) * 2 * w * (.62 - .10 * v)
+        fold = .016 * math.sin(u * 5 * math.pi + v * 1.6) * (.35 + .65 * v) + .010 * math.sin(u * 11 + 2)
+        return (-.030 - fold, -.170 - v * .780, z)
+    P.surface(f, 44, 30, .0022, nd, "canvas", lambda u, v: (u * .6, v * .8))
+    P.sweep([(-.030, -.176, -.070), (-.024, -.090, -.050), (-.016, -.018, -.018), (-.016, .0035, 0), (-.016, -.018, .018), (-.024, -.090, .050), (-.030, -.176, .070)], [.0042] * 7, nd, "canvas", 8)
+
+
+def stool(nd):
+    """a three-legged stool"""
+    S.lathe([(0, .430), (.150, .430), (.160, .436), (.163, .448), (.160, .461), (.150, .467), (0, .464)], (0, 0, 0), nd, "bench", "Y", 40)
+    for i in range(3):
+        a = math.radians(90 + i * 120)
+        c, d = math.cos(a), math.sin(a)
+        P.sweep([(.098 * c, .436, .098 * d), (.112 * c, .330, .112 * d), (.140 * c, .130, .140 * d), (.158 * c, .002, .158 * d)], [.0140, .0185, .0170, .0125], nd, "ash", 14)
+
+
+RX = X - .036 - .0005
+for z, y in ((-.92, F + 1.62), (.76, F + 1.50)):
+    flat(.030, .060, .34, (X - .015, y, z), "stud", name="hook board", ax=2)
+with S.part(name="iron nail"):
+    S.cyl(.0032, .060, (X - .055, F + 1.62, -.92), "", "iron", "X", 10, .0004)
+with S.part(name="wooden peg"):
+    S.cyl(.0080, .080, (X - .066, F + 1.50, .76), "", "beech", "X", 14, .0012)
+put("broom", broom, (X - .064, F + 1.62 + .0032 + .0012, -.92), [("Y", 90)])
+put("canvas apron", apron, (X - .050, F + 1.50 + .0080, .76))
+put("three-legged stool", stool, (1.86, F, .22), [("Y", 20)])
+
 # ══ the cramps on their rail on the left wall ══
 flat(.030, .026, .62, (-X + .070, F + 1.78, .59), "beech", name="cramp rail", ax=2)
 for z in (.32, .86):
@@ -766,9 +813,7 @@ with S.part(name="grindstone stand"):
     A = [(-.250 + .5 * i / n) for i in range(n + 1)]
     arc = [(-math.sqrt(max(0, .262 ** 2 - a * a)) if abs(a) < .25 else -.075, a) for a in A]
     ro = [(GY + min(-.080, y - .012), GZ + z * 1.04) for y, z in arc]
-    ri = [(GY + min(-.080, y), GZ + z) for y, z in arc]
-    for x0, x1 in ((GX0 - .066, GX0 + .066),):
-        S.strip(ro, x0, x1, "", "trough", 2, "box", .004)
+    P.surface(lambda u, v: (GX0 - .066 + .132 * u, *ro[round(v * n)]), 2, n, .004, "", "trough", lambda u, v: (u * .132, v * .7))
     for q1 in (-1, 1):
         pts = [(z, y) for y, z in ro]
         S.plate([(p[0], p[1]) for p in pts], [], .004, (GX0 + q1 * .066 - .002, 0, 0), "", "trough", 0, [("Y", -90)], "box", 1)
@@ -827,7 +872,7 @@ SHV += [(q.uniform(-1.95, .30), F, q.uniform(.42, .93)) for _ in range(20)] + [(
 with S.part(name="wood shaving"):
     for i, (x, y, z) in enumerate(SHV):
         n = len(S.PARTS)
-        shaving("", q.choice((1.3, 1.8, 2.3)), q.uniform(.011, .019), q.uniform(.022, .042), i)
+        shaving("", q.choice((1.2, 1.5, 1.8)), q.uniform(.017, .029), q.uniform(.028, .048), i)
         m = Matrix.Translation(Vector((x, y - .0002, z))) @ Matrix.Rotation(q.random() * 6.28, 4, "Y")
         for p in S.PARTS[n:]:
             p[0].data.transform(m)
@@ -840,4 +885,9 @@ with S.part(name="joiner's tool box"):
     S.cyl(.013, .545, (bx, by + .225, bz), "", "ash", "X", 18)
     for i in range(3):
         box(.40 - .05 * i, .022, .040, (bx - .02, by + .026, bz - .060 + i * .055), "", ("beech", "pine", "ash")[i], .002, 1, ax=0)
+for ob, nd_, mat_, uv_, o_ in S.PARTS:   # no part may be inside out
+    me, c = ob.data, ob.data.vertices[0].co
+    vol = sum((me.vertices[t[0]].co - c).dot((me.vertices[t[i]].co - c).cross(me.vertices[t[i + 1]].co - c)) for t in (tuple(f.vertices) for f in me.polygons) for i in range(1, len(t) - 1))
+    if vol < 0:
+        print("PACK inside out:", nd_, mat_, o_["name"], round(vol * 1e6, 2))
 S.write(OUT / "workshop_mesh.js", longest=.34, reach=.14)

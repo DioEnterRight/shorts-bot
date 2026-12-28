@@ -85,8 +85,9 @@ for y in (F + .30, F + 1.0, F + 1.75):
 
 # ── over the front: the rolled shutter in its box, the signboard's frame, two lamps ──
 flat(2 * X - .02, .30, .26, (0, 2.60, .13), "tin_green", name="shutter box", longest=.35)
+S.box(2 * X - .20, .215, .014, (0, 2.395, .058), "", "tin_green", .002)      # the slats hook into each other: no light of the room comes through
 for i in range(3):
-    S.box(2 * X - .20, .050, .014, (0, 2.445 - i * .050, .070 + .003 * (i % 2)), "", "tin_green", .006)
+    S.box(2 * X - .20, .047, .014, (0, 2.445 - i * .050, .070 + .003 * (i % 2)), "", "tin_green", .004)
 S.box(2 * X - .20, .040, .030, (0, 2.300, .070), "", "tin_green", .006)
 for s in (1, -1):
     flat(.050, 2.30, .060, (s * (X - .055), 1.30, .040), "tin_green", name="shutter rail", longest=.4)

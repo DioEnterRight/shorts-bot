@@ -1,0 +1,106 @@
+{
+ "id": "jeweller_shop",
+ "stage": "rough",
+ "module_sha": "f59f0c235fa2d57a",
+ "film_sha": "63e0e90d51fe54ce",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Torn-looking shutter band",
+   "where": "shop front, under the sign, visible at t04.08",
+   "fix": "Rebuild the shutter housing and slats as clean solid geometry with no coplanar or overlapping faces."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
+   "where": "t04.08 (door open)",
+   "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
+  }
+ ],
+ "answer": {
+  "film_sha": "f59f0c235fa2d57a+63e0e90d51fe54ce+rough",
+  "sight": "8212",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes. The front door swings about its right-hand hinge: at t04.08 it stands open at roughly 80 deg, with the frame and handle intact and the door neither sliding nor shrinking. The safe door (t05.25 and the pairs sheet) swings on its left hinge as a thick slab. The showcase glass doors swing open on their hinges (t13.42).",
+   "2": "Yes. The safe holds three shelves at different depths: stacked red jewellery boxes with clasps, a pile of gold bars beside a banded green cash bundle, and two red ledgers on the floor, all in front of a dark back wall. The showcase holds glass shelves with white busts wearing gold and ruby necklaces. The drawer, once drawn out, shows a box with gold rings in it. The counter trays are drawn out and show ring and chain layouts.",
+   "3": "I see no holes or tears in solid faces. The glass counter top and the showcase glass are real open or transparent parts with clean edges. The one fault is at t04.08, where the roll-shutter band under the sign shows jagged horizontal streaks (about y 180-235). It is smooth at t00.58, so a viewer will read the streaks as a tear or glitch while the door is open.",
+   "4": "Yes. The safe interior, the showcase and the tray drawers are lit, in focus and unobstructed. The front door is readable at t04.08 and shows the interior through its glass.",
+   "5": "None is wrong. The door, showcase door and safe door all turn about hinges. Tray and drawer are drawn straight out. The safe wheel and the stool seat turn about their axes (symmetric, so the stool barely shows it). The fan rotates 30 deg. The balance beam tips with the heavier pan down. The stool and the wheel look nearly identical in the pairs, which is expected for a pure rotation.",
+   "6": "No floating or intersecting parts and no flat pictures standing in for parts. The busts, safe contents and trays are real volumes. The only tear-like artefact is the shutter band streaking at t04.08 (see 3).",
+   "7": "Ours is on par with or better than PACK in bevels, wood grain, glass and interior content (safe contents, busts). It is photoreal rather than the pack's stylised flat look. Nothing is clearly worse. The terrazzo and wall textures are slightly noisy and the glass is grainy at t13.42, which is minor.",
+   "8": "The maker's explanation covers the gold JEWELLERS / Ornaments made to order words appearing to hang in the window in front of the room (t00.58), so that is not a fault. It does not explain two things. First, the round wall clock sits on top of the 'Ornaments made to order' line in side_by_side, so the text is partly hidden. Second, the shutter streaking at t04.08. The skyline at t00.58 (red-brick roofs with chimneys) and the autumn leaves on the road in side_by_side look European or temperate, not Bombay."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t04.08 (door open)",
+    "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
+    "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side, t00.58",
+    "what": "The wall clock overlaps the gold 'Ornaments made to order' text on the window or wall.",
+    "fix": "Move the clock or the text so they do not overlap."
+   },
+   {
+    "severity": "note",
+    "time": "t00.58, side_by_side",
+    "what": "The background skyline (brick roofs with chimneys) and the autumn leaves on the road read as a temperate European street. This is outside the shop model itself.",
+    "fix": "Use Indian-city skyline and street dressing when the shop is staged in the film."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "The shop's photoreal shading is a different look from the stylised look_pack frames.",
+    "fix": "Taste only. Grade or soften it in the film's look step if it clashes."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Torn-looking shutter band",
+    "where": "shop front, under the sign, visible at t04.08",
+    "fix": "Rebuild the shutter housing and slats as clean solid geometry with no coplanar or overlapping faces."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The roll-shutter housing under the sign shows jagged horizontal streaks, like torn or z-fighting slats. It is clean at t00.58.",
+    "where": "t04.08 (door open)",
+    "fix": "Fix the shutter and lintel geometry. Remove the overlapping or coplanar faces behind the sign band and make the shutter box solid and clean from the open-door camera angle."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.58.jpg",
+  "t01.75.jpg",
+  "t02.92.jpg",
+  "t04.08.jpg",
+  "t05.25.jpg",
+  "t06.42.jpg",
+  "t07.58.jpg",
+  "t08.75.jpg",
+  "t09.92.jpg",
+  "t11.08.jpg",
+  "t12.25.jpg",
+  "t13.42.jpg",
+  "t14.58.jpg",
+  "t15.75.jpg",
+  "t16.92.jpg",
+  "t18.08.jpg",
+  "t19.25.jpg",
+  "t20.42.jpg",
+  "t21.58.jpg",
+  "t22.75.jpg",
+  "t23.92.jpg",
+  "t25.08.jpg",
+  "t26.25.jpg",
+  "t27.42.jpg",
+  "side_by_side.jpg"
+ ]
+}

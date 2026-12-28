@@ -1,39 +1,39 @@
 {
  "id": "hostel_drone",
  "stage": "rough",
- "module_sha": "2043e20e1ee54c1c",
+ "module_sha": "3d75a40baefc03be",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2043e20e1ee54c1c+5363e5cede8af401+rough",
-  "sight": "8194",
+  "film_sha": "3d75a40baefc03be+5363e5cede8af401+rough",
+  "sight": "2123",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The egg-shaped hood tips back about 78 deg on two small hinge tabs at the rear rim (3.19 s, 6.73 s, 13.81 s). It turns about the hinge, and the rear edge stays on the tabs. It does not slide, shrink or vanish.",
-   "2": "There is a real inside. A round cream tub holds a wood-grain deck. On the deck are a green flight-controller board standing on four posts, a blue capacitor, four yellow ESC blocks, a white receiver block, white and red wires, an antenna wire, and grey connector blocks at the rim. Under the tub hangs a blue battery strap with a yellow band, and the lens and card hang at the front. These sit at different depths and have their own shapes.",
-   "3": "I found no hole, missing face, torn wall or part passing through another. The hood is a closed solid with a lined orange interior. The cream tub is closed at its sides and floor. The see-through gaps are open parts of the design: the open tub (the opening) and the thin arms with the legs and ladle. Their edges are clean and the grass shows behind them.",
-   "4": "Yes. The opening and the inside are lit and in focus, and nothing covers them at 3.19, 6.73, 9.56, 13.81 and 15.23 s. The battery shot at 11.69 s reads clearly.",
-   "5": "All five motions look right for this home-made drone. The hood is hinged and turns up. The battery slides out of its strap to the back, which is correct for a sliding part. The rotor and fan rotor show the blades at a different angle, so they turn with their motors. The bell striker is a small lever on the hood bell that swings on its pivot (the bell is a bicycle bell). None of them is a hinged thing that slides or a part that cannot move there.",
-   "6": "No hole, flat stand-in, floating part or part passing through another. The hanging card is a real paper sign on a ring. The lens and the ladle sit on their arms. The battery under the belly casts its own shadow and is held by its strap and leads.",
-   "7": "I cannot judge this. side_by_side.jpg was not among the files I was given. In the frames I did see, ours has bevelled rims, a wood-grain deck, wired components, a glossy bell, a fabric umbrella and pitched blades. I saw nothing that looks cheap.",
-   "8": "The pictures show the repairs the maker lists. The ladle hangs on the front-right arm. The three-blade teal fan with the umbrella-rib cloth sits on the left arm. The bicycle bell is on the hood. The two front corners differ: one has an orange prop on a bare arm and a pole leg, the other has the ladle. The broken state (lies on its nose, one arm snapped beside it) is not in any of the frames I opened, so I cannot confirm it. This is a door-open test and does not need it. Nothing else is left unexplained."
+   "1": "Yes. The hood is a shell that tips back on two small hinge tabs at its rear rim. It turns about those hinges (t03.19 almost vertical, t05.31 and t08.15 at an angle, t13.81 seen edge-on) and stays attached. It does not slide, shrink or vanish. The motion_pairs hood pair shows closed against open at about 78 deg.",
+   "2": "Yes, there is a real inside at different depths. It has a wood-grain deck, a green flight-controller board standing on four legs with a blue capacitor, four yellow ESC modules with red/white leads, a small white box, a thin antenna wire, a round buzzer or bell part, grey bracket blocks at the rim, and a blue battery pack under the deck. The hood has an orange underside. It is not an empty shell.",
+   "3": "I see no hole or tear. The see-through gaps are the open hood mouth and the space between the arms. Both show clean edges and the background through them, and both are real open parts of the design. The hood clears the deck as it moves. The ladle, fan and umbrella-rib cloth are separate solid parts and none passes through another.",
+   "4": "Yes. The opening and the inside are lit and in focus at t03.19, t05.31 and t11.69. The inside is not hidden by the hood, and the cardboard sign only covers the front rim at t03.19.",
+   "5": "None is wrong. Hood: hinged and turns, correct. Battery: slides out of its strap to the back, the correct motion for a slide-in pack. Rotor: the blade turns about its motor axis. Fan rotor: the three blades turn about the hub. Bell striker: a small lever flicks and springs back. The pair is a tiny change at that zoom but it is plausible and nothing detaches.",
+   "6": "I see no hole, see-through wall or back of a face. Nothing floats and nothing passes through another part. The ladle bowl hangs on its curved handle from the arm. The umbrella-rib cloth hangs from the fan strut. The battery sits clear of the body when drawn out. The hood's orange back face is a closed solid. The cardboard sign and its lens hang from small rings and are not a hole.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare it and I am not inventing a finding. Against the look_pack frames, ours has similar soft glossy materials, bevels and a visible interior. Nothing looks clearly worse. The grass and floor are plainer than the pack's backgrounds, which is not a model fault.",
+   "8": "The pictures show what the maker says. The ladle (a bowl on a curved handle) is on one front arm. The fan's three teal blades and the umbrella-rib cloth are on another, so the two front corners differ. The bicycle bell is on the hood. The broken state (nose down, one arm snapped) is not in this door test, so I cannot confirm it. I found no fault beyond what the maker's word explains."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "15.23",
-    "what": "A white glare streak on the left orange rotor tip at the edge of frame. It is a specular glint, not geometry.",
-    "fix": "Optional: shift the camera or light a little if it reads as a render fault."
+    "time": "1.35 s",
+    "what": "The bell striker moves very little in the motion pair.",
+    "fix": "Optional: widen the swing a little or zoom in more so it reads. Not blocking."
    },
    {
     "severity": "note",
-    "time": "whole film",
-    "what": "The broken pose (on its nose, one arm snapped) is not shown in the door frames. The facts are marked [A].",
-    "fix": "None for this step. Show the pose in the film stage and check it then."
+    "time": "model",
+    "what": "Colours, the sign and the lens are [A], with no source.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

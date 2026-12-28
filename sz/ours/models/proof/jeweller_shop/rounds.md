@@ -51,3 +51,6 @@ Pictures of r8 seen: glass clear, the room's soft reflection stays, no lamp disc
 - defects: (changed for it) the model judge saw the upright bangles in the counter stand on bare glass with nothing holding them. Every three now sit on a velvet roll between two wooden discs.
 
 Pictures of r9 seen: every three bangles sit on their velvet roll, the discs stand on the glass shelf; all else as before.
+
+## r10
+- defects: (changed for it) the film judge saw broken light streaks across the rolled shutter: the lit room shone through the open joints between the slats. A closed curtain now stands behind them, as real slats hook into each other. On the walk the sixth showcase door opened when the camera saw it edge-on, too small: it opens 0.8 s earlier now, seen at 4 of 5 moments.

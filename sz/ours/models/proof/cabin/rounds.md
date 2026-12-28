@@ -13,3 +13,18 @@
 | wall height, door 0.87 x 1.91, windows 0.78 x 0.70, shutters, stove 0.40 x 0.36 x 0.68, bunk 0.81 x 1.98, table 0.60 x 1.05, shelves, chest, snow 0.24 | [A] | no size found |
 
 **Moves:** door (its latch lifts first), four shutters, stove door, damper, table drawer, chest lid. **Loose:** chair, lamp, lantern, coffee pot, mug, plate, bread, log book, pencil, pillow, folded blanket, boots, pail, snowshoes, axe, shovel, split log, rug, tins, jars, sack, bowls, plates, books, candlestick, jug, basin, tin box.
+
+## Trial (before r1)
+Pictures of the trial seen: all nine views.
+- defects: knots like polka dots; back wall and chest nearly black in the shade; bread looked like a ball; flour sack like a paper bag; chair posts and rafters with grain round them instead of along; stove pipe with zinc flakes; pail blue; rug like bricks; light in the seam of the room's corners; front door 1.2 cm into its frame when it turns; front door counted as an inside thing of its own opening; frost hid the panes from the shutter check; walk stood too near the shut door.
+- fixed: seven knots a picture; more sky light on the outer logs, lighter chest and stove; new loaf and tied sack; grain turned on all poles; corner poles over the seams; hinge line on the inner face of the leaf; walk opens the door from 2 m before it.
+
+## r1
+Pictures of r1 seen: t0, t1, t2, t3, t4, t5, t6, t8.
+- defects: 179,614 triangles, budget 150,000 (snow banks too fine, counted twice for their shadow); 3 rays pass the joints of the chest lid; thin gold rim of sunlight along the back left corner (the shadow map keeps the wall's inner face only); the door frame meets the bulging logs without a casing, a ragged line; room corners still dark.
+- fixed: banks on a 10 cm grid without a second shadow mesh, roof snow with fewer rows; lid boards joined tight; shade sheets in the middle of the walls; casing boards round the door; more lamp light.
+
+## r2
+Pictures of r2 seen: t0, t1, t2, t3, t4, t5, t6, t7.
+- defects: 2 of 441 rays still pass the board joints of the chest lid; a pale soft glare patch on the blue chest front in the film stills. Triangles 148,412 of 150,000, sun rim in the corner gone, door casing in place, corners readable.
+- fixed: the lid is built another way, one whole board under the three planks, so no joint goes through; chest paint without gloss.

@@ -1,63 +1,38 @@
 {
  "id": "flag",
- "module_sha": "e62b8281f92b2882",
+ "module_sha": "622aebc5c889e05d",
  "hands_sha": "none",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Dark vertical band across the flag cloth",
-   "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)",
-   "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
-   "where": "t0.00, t1.00",
-   "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "e62b8281f92b2882",
-  "sight": "9305",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "622aebc5c889e05d",
+  "sight": "4267",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a conical 6 m ground flagpole. It has a slim tapered shaft, a gold ball truck, a square base plate, a two-line halyard outside the pole with clips and a cleat, and a 2:3 Czech flag flying in wind. I see nothing from another type, era or region, and it fits 1920-2026. Czech flag, 1.70 m fly, pole 6.14 m: the proportions match the facts. At t2.00 the no-wind cloth hangs down beside the pole in folds, as the facts say it should.",
-   "2": "Nothing floats and I see no hole or seam. The only see-through gap is the halyard loop beside the pole, which is real and clean on the real type. One fault: a hard-edged dark vertical band crosses the white and red fields on the flying flag (t0.00 at about x=340, t1.00 at about x=400). The cloth around it is flat, so it reads as a stain, smear or tear and not as a fold shadow.",
-   "3": "Yes. The pole is 6.14 m and the flag is about a third of the pole's height, both within the sourced ranges. The base plate is plausible. No figure stands beside it, and none is needed.",
-   "4": "Mostly. The materials are clean PBR, the flag has stitched hems and the sky and grass match the look pack. The pole is a plain shaft with few bevel highlights, so it is slightly plainer than the house look.",
-   "5": "Ours is plainer than the PACK models. The pole shaft and base plate have little bevel or edge highlight and no surface detail. The flag cloth, stitching and halyard hardware are comparable to the PACK models. Only the dark band on the flag is clearly worse."
+   "1": "Yes. It is a tapered pole about 6 m tall on a square base plate, with a gold ball truck on top. An outside halyard (two rope runs with brass clips) carries a Czech 2:3 flag. The flag flies at power wind and hangs in folds at t2.00. I found nothing from another type, era or region. A 1920-2026 Czech flag is consistent. The plain white or cream pole, base plate and halyard are generic and fit any era in range.",
+   "2": "Nothing floats, clips or tears in the three stills. The gap between the pole and the flag's hoist edge is the real halyard offset of an outside-halyard pole. The rope shows the background through it, as a real rope does. The flag's hem and stitching are clean. At t2.00 the hanging cloth and halyard sit clear of the pole. The small cleat low on the pole in t0.00 is tiny but attached.",
+   "3": "Right size. The pole is 6.14 m high and the flag is 1.70 m on the fly, about 28% of pole height, which is inside the sourced quarter-to-third range. The pole's thickness and the base plate look proportionate. No figure stands beside it, but the tree height in t0.00 reads as a real-scale pole.",
+   "4": "Yes. The look is clean PBR with soft light, a rounded gold ball, stitched flag edges and smooth cloth folds. It matches the soft, painterly world of the look_pack (sky, clouds, trees, grass). The pole is a simple primitive, but it reads as a real pole and not as a stack of raw boxes.",
+   "5": "Ours is as well made as the pack models in materials, cloth shading and edge detail. The only clearly lesser part is the pole shaft and base. They are plainer than the pack's riveted, bevelled door and stone, with little bevel or hardware detail. That is a note, not a fault, because the real type is plain."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "t0.00, t1.00",
-    "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
-    "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The pole shaft and square base plate are plain, with little visible bevel or bolt detail next to the pack models. The cleat low on the pole is very small.",
+    "fix": "Optional: add bolt heads on the base plate and a slightly larger cleat for readability. No change is needed to pass."
    },
    {
     "severity": "note",
     "time": "t0.00",
-    "what": "The pole shaft and base plate have few bevel highlights, so they look a little plain next to the PACK models.",
-    "fix": "Optional: add a bevel or highlight on the base plate and collar."
+    "what": "The foot (base plate), truck and cleat are [A] (assumed) in the facts, not sourced.",
+    "fix": "None needed. They are plausible for a ground pole."
    }
   ],
-  "fixes": [
-   {
-    "what": "Dark vertical band across the flag cloth",
-    "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)",
-    "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
-    "where": "t0.00, t1.00",
-    "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

@@ -25,3 +25,7 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 
 ## r5
 - defects: left and small: a faint vertical joint line in the side brick near the rear corner; in the three-quarter view a canopy post hides part of "BANK". The corner wedge is gone. Open, walk, place check and hand test pass, spec ok, 145650 triangles.
+
+## r6
+- after the rough film (cash drawer hung in the air when drawn out; vault nearly black): drawer support board longer, drawer drawn .22 m, lamps in all rooms brighter.
+- defects: banking room a little flat and warm with the stronger lamps; only four of the seven views drawn this round, so vault and office are checked in r7.

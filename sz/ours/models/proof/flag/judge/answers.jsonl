@@ -10,3 +10,7 @@
 {"key": "f04735b40eb0b36cb442", "verdict": "pass", "fixes": []}
 {"key": "fed3945cac1eba22f141", "verdict": "pass", "fixes": []}
 {"key": "245a58521293205de8b7", "verdict": "fix", "fixes": [{"kind": "judge", "what": "Dark vertical band across the flag cloth", "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)", "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."}, {"kind": "judge:blocking", "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.", "where": "t0.00, t1.00", "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."}]}
+{"key": "ff52df5909ab24c6c51b", "verdict": "pass", "fixes": []}
+{"key": "4eba5dcbd5b29141f171", "verdict": "pass", "fixes": []}
+{"key": "3243cf8fa367187d461c", "verdict": "pass", "fixes": []}
+{"key": "52720d7a233b7b268030", "verdict": "pass", "fixes": []}

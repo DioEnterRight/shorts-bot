@@ -24,3 +24,8 @@ Pictures of r4 seen: nothing broken at rest, open and walk check pass. No view o
 - defects: (changed for it) the final film showed a white glare star on the cast collar under the ball at 8.0 s: the cast metal is duller now.
 
 Pictures of r5 seen: pole, cloth, rope and toggles as before. The collar is small in these views: whether the glare is gone is to be looked at in the rough film at 7.5 to 8.5 s.
+
+## r6
+- defects: (changed for it) duller metal was not the cure: on film pictures the collar's flat top still went white at 11-12 s. Its shine now stays under its own brightness. The model judge also saw a hard dark band across the cloth: the sun now shines through the thin cloth, so the folds are soft.
+
+Pictures of r6 seen: pole, cloth, rope and toggles whole; the folds are soft, the light comes through the cloth, no hard band. Film pictures at 0, 1.5, 8.2, 11 and 12 s seen too: the collar no longer glares.
