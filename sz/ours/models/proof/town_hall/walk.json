@@ -1,6 +1,6 @@
 {
  "id": "town_hall",
- "module_sha": "75ae76cafce01899",
+ "module_sha": "c9408dc1e75baaf3",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 70,
@@ -363,23 +363,23 @@
    "what": "pendulum",
    "rule": "works",
    "ok": true,
-   "detail": "67.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "detail": "67.4 s: seen at 4 of 5 moments, moves 97 % of its way",
    "t": [
     67.4,
     68.3
    ],
    "box": [
     [
-     -0.053,
-     -0.986,
-     0.195,
-     0.441
+     0.271,
+     -0.975,
+     0.624,
+     0.423
     ],
     [
-     0.253,
-     -0.988,
-     0.937,
-     0.474
+     0.978,
+     -0.984,
+     0.978,
+     -0.984
     ]
    ]
   },
