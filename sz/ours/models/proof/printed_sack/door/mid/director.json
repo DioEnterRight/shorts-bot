@@ -1,0 +1,63 @@
+{
+ "id": "printed_sack",
+ "stage": "mid",
+ "module_sha": "5d162353ff102c56",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5d162353ff102c56+bae1e91a7a3a24c0+mid",
+  "sight": "7821",
+  "verdict": "pass",
+  "answers": {
+   "1": "This sack has no door. The only moving part is the paper label. At 2.72 s a corner lifts, peels back and curls over, with its soaked underside showing. By 3.50 s it lies flat again, slid down and to the right of its start (motion_pairs: rest left, moved right). It stays attached to the cloth and does not vanish or shrink. Peeling and sliding is how a soaked-off paper label behaves, so I read it as right.",
+   "2": "There is no inside and none is expected: it is a sewn-shut flour sack with a twine-tied end seam. What shows is the underside of the peeled label, blue-grey with dark ghosted print strokes, over the floral cloth beneath it. That is the real hidden part and it reads correctly.",
+   "3": "I see no hole, tear, missing face, see-through wall or clipping. The cloth is closed all round, including the top and the bottom edge. The peeled flap is an intended open part: the cloth shows through it, its edges are clean, and it matches a soaked paper label. The twine at the end tie sits on the seam.",
+   "4": "Yes. At 2.72 s the peel is lit, in focus and centred, and the brand text and print are legible in every frame. The grass is motion-blurred at the start and end of the strip, but the sack stays sharp.",
+   "5": "The only pair is the paper label, at rest and at 2.8 s. At rest it is a flat rectangle. At 2.8 s it has slid down about 2.8 cm and its top-right corner is rounded and lifted slightly. Both match the assumed travel, and nothing moves wrongly for the real type.",
+   "6": "No hole, back of a face, flat stand-in, floating part or pass-through. The label is a thin sheet lying on the cloth with no gap. The print is mapped onto the cloth, and that suits a printed flour sack.",
+   "7": "Ours is as well made as PACK money_bag, and in places better. It has a woven cloth texture, soft shading, a convincing sag and seams, a legible label, and a believable peel with an underside. Nothing is clearly worse. The peeled flap is simple, a flat plane with soft grey strokes, but it reads correctly."
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "strip1.jpg / t00.39.jpg",
+    "where": "0.39-1.17 s, the sack's underside on the grass",
+    "what": "The demo sack has no clear contact shadow on the grass, so it looks slightly hovering. The dark bottom edge is the only grounding.",
+    "viewer": "The sack might read as floating just above the lawn.",
+    "fix": "Add a soft contact shadow or ambient-occlusion blob under the sack in the demo stage. This is a stage detail, not a model fault."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t01.94.jpg vs side_by_side.jpg",
+    "where": "peeled label, 2.72 s vs the side_by_side right cell",
+    "what": "The peeled underside is blue-grey with dark strokes in the strip, but plain cream in the side_by_side cell. The two renders are inconsistent about what the soaked label's back looks like.",
+    "viewer": "No viewer would see both renders side by side, so this is minor.",
+    "fix": "Optional: pick one underside look so the peel matches across stages."
+   }
+  ],
+  "right": [
+   "The floral print and TALLGRASS FLOUR 48 LBS. label are crisp, legible and fit the cartoon pack look.",
+   "The label peels at a corner, curls back with a visible underside, then lies down slid and attached, with no tear.",
+   "The sack shape is soft and plausible: seams, creases and a twine tie at the end, with the cloth closed all round.",
+   "Warm, saturated colours sit well against the look_pack frames."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,16 @@
+stagecheck: 0 figures, 5 objects, 164 frames at 10 fps .......
+places: P0@0.00s · shots: 2 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^mill yard$/ 3.6–4.8 · the full-model test works 'loft leaf left' by itself
+  free: /^loft leaf left \(in mill yard\)$/ 3.6–4.8 · the full-model test works 'loft leaf left' by itself
+  free: /^mill yard$/ 4.8–6 · the full-model test works 'loft leaf right' by itself
+  free: /^loft leaf right \(in mill yard\)$/ 4.8–6 · the full-model test works 'loft leaf right' by itself
+  free: /^mill yard$/ 9.3–10.5 · the full-model test works 'hand truck wheels' by itself
+  free: /^hand truck wheels \(in mill yard\)$/ 9.3–10.5 · the full-model test works 'hand truck wheels' by itself
+  free: /^mill yard$/ 8.1–9.299999999999999 · the full-model test works 'dock door' by itself
+  free: /^dock door \(in mill yard\)$/ 8.1–9.299999999999999 · the full-model test works 'dock door' by itself
+  free: /^mill yard$/ 2.2–3.4000000000000004 · the full-model test works 'hoist hook' by itself
+  free: /^hoist hook \(in mill yard\)$/ 2.2–3.4000000000000004 · the full-model test works 'hoist hook' by itself
+  free: /^mill yard$/ 6.75–7.95 · the full-model test works 'hoist wheel' by itself
+  free: /^hoist wheel \(in mill yard\)$/ 6.75–7.95 · the full-model test works 'hoist wheel' by itself
+STAGECHECK: pass (no findings)

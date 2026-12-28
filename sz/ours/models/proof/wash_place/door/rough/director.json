@@ -1,0 +1,77 @@
+{
+ "id": "wash_place",
+ "stage": "rough",
+ "module_sha": "99732321c1ef7df8",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "99732321c1ef7df8+bae1e91a7a3a24c0+rough",
+  "sight": "1780",
+  "verdict": "pass",
+  "answers": {
+   "1": "There is no door or hinge. The only moving part is the soaked paper label. At rest (t00.26, t04.46) it is a cream tag with a curled corner printed 'TALLGRASS FLOUR 48 LBS.' on the wet sack. By 6.04 s it has come off and stands in the water at the lower left of the sack. It slides down the cloth into the suds, which is how a soaked label behaves. It does not shrink or vanish.",
+   "2": "There is no enclosed inside. The open tub holds suds with bubbles, a corrugated zinc washboard in a wooden frame, the floral printed sack standing in the water, and the label sunk in the foam. The tub has handles on its rim and stands on a plank bench. There is a soap bar and a clothes-peg basket nearby. These sit at different depths and are not an empty shell.",
+   "3": "I found no hole, missing face or part passing through another. The sack's wet lower part shows its print through the water, which is right for wet cloth. The washboard's slats are real gaps with a clean background behind them, as on the real type.",
+   "4": "Yes. The label and the sack face are lit and in focus in t04.46 and t06.04, and nothing covers them. The pairs sheet shows the label in the water clearly.",
+   "5": "The paper label is the only motion. In the pairs sheet it goes from the sack face (left) to sunk in the suds at the lower left (right). That is right for a soaked label. In the moved frame its reverse print reads mirrored ('CHVd'), which is expected for wet paper seen from behind. The travel is assumed (A).",
+   "6": "None. The sack is a solid cloth shape and the tub rim and handles are closed. The label touches the foam and does not float. Nothing passes through anything else.",
+   "7": "Ours is equal to or better than the PACK cellar_dress barrels and sack in bevels, materials and detail. The galvanized tub, wood grain, floral print and suds are all well made. The one weak spot is the hanging flour dress in t12.34. It is flat and paper-thin, and its sack print is jagged and dithered. It is also a different prop from this model."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t12.34.jpg",
+    "where": "12.3 s, flour dress on the left of the line",
+    "what": "The dress's sack print ('LLGR LOU 48 L35') is jagged and dithered, with black aliasing. The skirt is a flat cut-out with no thickness.",
+    "viewer": "On a phone the dress text looks glitchy and the dress looks like cardboard.",
+    "fix": "Filter or supersample the print texture on the dress and give the skirt a little cloth sag or thickness."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t12.34.jpg",
+    "where": "12.3 s, tub",
+    "what": "The tub reads dark navy blue here, but pale galvanized grey in t00.26 and t04.46.",
+    "viewer": "The tub colour seems to change between shots.",
+    "fix": "Keep the zinc tint consistent under the backlit sky."
+   }
+  ],
+  "right": [
+   "The paper label peels and slides into the suds, and its reverse print shows through.",
+   "The floral print sack with its label, suds, zinc washboard and tub handles is well built.",
+   "The wet cloth shows its print through the water.",
+   "The look matches the house look: warm sun, green grass, soft sky."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.26.jpg",
+  "t00.79.jpg",
+  "t01.31.jpg",
+  "t01.84.jpg",
+  "t02.36.jpg",
+  "t02.89.jpg",
+  "t03.41.jpg",
+  "t03.94.jpg",
+  "t04.46.jpg",
+  "t04.99.jpg",
+  "t05.51.jpg",
+  "t06.04.jpg",
+  "t06.56.jpg",
+  "t07.09.jpg",
+  "t07.61.jpg",
+  "t08.14.jpg",
+  "t08.66.jpg",
+  "t09.19.jpg",
+  "t09.71.jpg",
+  "t10.24.jpg",
+  "t10.76.jpg",
+  "t11.29.jpg",
+  "t11.81.jpg",
+  "t12.34.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "id": "print_table",
+ "module_sha": "b7bf8ce50186e6b7",
+ "tool_sha": "552e0fccac7fea9d",
+ "ok": true,
+ "seconds": 12.6,
+ "worked": "3 of 3",
+ "starts": {
+  "print roller": 7,
+  "red ink lid": 1.8,
+  "blue ink lid": 3
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "12.6 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 8640 rays meet the back of a face"
+  },
+  {
+   "what": "print roller",
+   "rule": "works",
+   "ok": true,
+   "detail": "7.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    7,
+    8.8
+   ],
+   "box": [
+    [
+     -0.677,
+     -0.125,
+     0.013,
+     0.21
+    ],
+    [
+     0.326,
+     -0.113,
+     0.994,
+     0.23
+    ]
+   ]
+  },
+  {
+   "what": "red ink lid",
+   "rule": "works",
+   "ok": true,
+   "detail": "1.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    1.8,
+    3.6
+   ],
+   "box": [
+    [
+     -0.671,
+     0.001,
+     -0.457,
+     0.049
+    ],
+    [
+     -0.659,
+     -0.241,
+     -0.319,
+     -0.129
+    ]
+   ]
+  },
+  {
+   "what": "blue ink lid",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3,
+    4.8
+   ],
+   "box": [
+    [
+     0.089,
+     -0.09,
+     0.419,
+     0.006
+    ],
+    [
+     0.606,
+     -0.211,
+     0.881,
+     -0.094
+    ]
+   ]
+  }
+ ]
+}

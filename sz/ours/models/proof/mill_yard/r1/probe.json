@@ -1,0 +1,193 @@
+{
+ "size": [
+  28.59,
+  19.3746,
+  24.59
+ ],
+ "min": [
+  -7.17,
+  -0.4,
+  -19.19
+ ],
+ "max": [
+  21.42,
+  18.9746,
+  5.4
+ ],
+ "triangles": 90063,
+ "meshes": 83,
+ "names": [
+  "barrel hoops",
+  "barrels",
+  "canopy fascia",
+  "canopy irons",
+  "canopy timber",
+  "canopy tin",
+  "dock boards",
+  "dock bumpers",
+  "dock footings",
+  "dock frame",
+  "dock rail",
+  "dock sign",
+  "dock steps",
+  "dust cyclone",
+  "fence boards",
+  "fence posts",
+  "fence rails",
+  "flour spout",
+  "grain silos",
+  "hand truck",
+  "hoist beam",
+  "hoist haul rope",
+  "hoist irons",
+  "hoist rope",
+  "loft frame",
+  "loft posts",
+  "loft sacks",
+  "mill arches",
+  "mill brick",
+  "mill panes",
+  "mill roof",
+  "mill sacks",
+  "mill sashes",
+  "mill sills",
+  "mill stone",
+  "rain pipe",
+  "roller stands",
+  "sack skids",
+  "side sign",
+  "sill streaks",
+  "silo caps",
+  "silo ladders",
+  "spouts",
+  "stock bulb",
+  "stock floor",
+  "stock joists",
+  "stock lamp",
+  "stock partition",
+  "stock posts",
+  "stock sacks",
+  "stock scale",
+  "stock skids",
+  "tin roofs",
+  "tin sheeting",
+  "upper floors",
+  "wall sign",
+  "whitewashed walls"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "loft leaf left",
+   "part": "loft leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "upper floors",
+    "loft posts",
+    "loft sacks",
+    "whitewashed walls",
+    "roller stands",
+    "spouts",
+    "loft frame"
+   ]
+  },
+  {
+   "name": "loft leaf right",
+   "part": "loft leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "upper floors",
+    "loft posts",
+    "loft sacks",
+    "whitewashed walls",
+    "roller stands",
+    "spouts",
+    "loft frame"
+   ]
+  },
+  {
+   "name": "hand truck wheels",
+   "part": "hand truck wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "dock door",
+   "part": "dock door",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     2.52
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stock floor",
+    "stock sacks",
+    "stock partition",
+    "stock joists",
+    "stock posts",
+    "stock lamp",
+    "stock scale",
+    "flour spout",
+    "whitewashed walls"
+   ]
+  },
+  {
+   "name": "hoist hook",
+   "part": "hoist hook",
+   "kind": "push",
+   "motion": "lift",
+   "limits": {
+    "m": [
+     0,
+     6.7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hoist wheel",
+   "part": "hoist wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     2399
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "stock room"
+ ],
+ "spec": null
+}

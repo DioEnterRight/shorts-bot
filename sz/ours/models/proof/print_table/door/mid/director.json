@@ -1,0 +1,79 @@
+{
+ "id": "print_table",
+ "stage": "mid",
+ "module_sha": "b7bf8ce50186e6b7",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b7bf8ce50186e6b7+bae1e91a7a3a24c0+mid",
+  "sight": "7243",
+  "verdict": "pass",
+  "answers": {
+   "1": "The red and blue ink lids both lift straight off the tins and settle on the table beside them (motion_pairs, strip1 at about 2.7 s and 3.9 s). Pressed lids lift off like this, so no hinge is expected. They are neither slid nor shrunk. The roller travels along the cloth on its drum and leaves the flower print behind (7.9 s).",
+   "2": "The red tin shows a pool of red ink once its lid is off, and the blue tin shows blue. Under the table top are two stacks of printed cloth and a stack of blank boards, and a rolled bolt of cloth lies on the lower shelf. The ink tray holds red and blue fields, a wooden stirrer, and a rag. The table has real legs, rails and slats, with no empty shell and no black hole.",
+   "3": "None blocking. The gaps between shelf slats show the background, which fits a slatted bench. The tray's grey rim and the rag look slightly ragged at the red/blue edge (t02.89), but the ink reads as a flat pool, not a hole. The roller at the table end (t12.34) rests over the draped cloth edge without clipping.",
+   "4": "Yes. The tins, tray, roller and shelf stock are lit, in focus and not hidden in the 0.26 s to 12.34 s stills. The tin interiors are visible from the high camera.",
+   "5": "The motions fit the real type. The lids are pressed lids that lift off and lie flat. The hand roller rolls along its drum from the first position to the last and leaves printed cloth behind. Nothing hinged slides, and no part moves where it cannot. The roller is marked as assumed in the facts, which is fine.",
+   "6": "No hole, see-through wall, floating part or part passing through another. The tin lids lie flat on the wood. The printed cloth sits on the table, and the pin dots hold its edge.",
+   "7": "Ours is at least as well made as the PACK stool and brazier. It has weathered wood grain, bolts, metal tin rims, label text, a patterned roller and cloth, and a real inside. Nothing is clearly worse."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t02.89.jpg",
+    "where": "ink tray, top-left, about 2.9 s",
+    "what": "The tray ink has a jagged, torn-looking edge and the rag corner is grey and ragged. The facts do not source this finish.",
+    "viewer": "The red ink could read as torn paper, not liquid.",
+    "fix": "Smooth the ink edge against the tray wall; optional."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t12.34.jpg",
+    "where": "ink tray, top right, about 12.3 s",
+    "what": "There is a bright specular smear on the blue ink and tray rim from the demo-stage sun.",
+    "viewer": "A glare blob on the tray.",
+    "fix": "The film's own lighting decides this. Keep the ink matte if it recurs."
+   }
+  ],
+  "right": [
+   "The ink lids lift off and settle flat beside the tins, and the tins show ink inside.",
+   "The roller prints the flower pattern onto the cloth as it rolls.",
+   "The table has solid construction with a real lower shelf and stock.",
+   "The tin labels (RED No. / BLUE No. PRINTING INK) read clearly.",
+   "Materials and detail are as good as the pack's own models."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.79.jpg",
+  "t01.31.jpg",
+  "t01.84.jpg",
+  "t02.36.jpg",
+  "t02.89.jpg",
+  "t03.41.jpg",
+  "t03.94.jpg",
+  "t04.46.jpg",
+  "t04.99.jpg",
+  "t05.51.jpg",
+  "t06.04.jpg",
+  "t06.56.jpg",
+  "t07.09.jpg",
+  "t07.61.jpg",
+  "t08.14.jpg",
+  "t08.66.jpg",
+  "t09.19.jpg",
+  "t09.71.jpg",
+  "t10.24.jpg",
+  "t10.76.jpg",
+  "t11.29.jpg",
+  "t11.81.jpg",
+  "t12.34.jpg",
+  "side_by_side.jpg"
+ ]
+}
