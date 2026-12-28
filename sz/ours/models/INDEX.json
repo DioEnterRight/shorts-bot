@@ -15632,6 +15632,1512 @@
      ]
     }
    }
+  },
+  {
+   "id": "cabin_chair",
+   "what": "plain wooden kitchen chair (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_chair.js",
+   "episode_path": "props/cabin_chair.js",
+   "demo": "m=props/cabin_chair",
+   "tags": {
+    "kind": "chair",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "plain wooden kitchen chair",
+   "copy_for": "sz/ours/lib/en/props/cabin_chair.js",
+   "grips": [],
+   "poly": 1236,
+   "size_m": [
+    0.439,
+    0.921,
+    0.407
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_coffee_pot",
+   "what": "blue enamel coffee pot (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_coffee_pot.js",
+   "episode_path": "props/cabin_coffee_pot.js",
+   "demo": "m=props/cabin_coffee_pot",
+   "tags": {
+    "kind": "coffee pot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "blue enamel coffee pot",
+   "copy_for": "sz/ours/lib/en/props/cabin_coffee_pot.js",
+   "grips": [],
+   "poly": 1856,
+   "size_m": [
+    0.213,
+    0.2,
+    0.14
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_mug",
+   "what": "white enamel mug with coffee (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_mug.js",
+   "episode_path": "props/cabin_tin_mug.js",
+   "demo": "m=props/cabin_tin_mug",
+   "tags": {
+    "kind": "mug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "white enamel mug with coffee",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_mug.js",
+   "grips": [],
+   "poly": 948,
+   "size_m": [
+    0.117,
+    0.083,
+    0.086
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_plate",
+   "what": "white enamel plate (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_plate.js",
+   "episode_path": "props/cabin_tin_plate.js",
+   "demo": "m=props/cabin_tin_plate",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "white enamel plate",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_plate.js",
+   "grips": [],
+   "poly": 704,
+   "size_m": [
+    0.238,
+    0.021,
+    0.238
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_bread",
+   "what": "loaf of bread (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_bread.js",
+   "episode_path": "props/cabin_bread.js",
+   "demo": "m=props/cabin_bread",
+   "tags": {
+    "kind": "food",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "loaf of bread",
+   "copy_for": "sz/ours/lib/en/props/cabin_bread.js",
+   "grips": [],
+   "poly": 716,
+   "size_m": [
+    0.093,
+    0.077,
+    0.176
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_oil_lamp",
+   "what": "glass oil lamp with a chimney; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_oil_lamp.js",
+   "episode_path": "props/cabin_oil_lamp.js",
+   "demo": "m=props/cabin_oil_lamp",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "glass oil lamp with a chimney; it can be lit",
+   "copy_for": "sz/ours/lib/en/props/cabin_oil_lamp.js",
+   "grips": [],
+   "poly": 2512,
+   "size_m": [
+    0.128,
+    0.36,
+    0.128
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_lantern",
+   "what": "hurricane lantern; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_lantern.js",
+   "episode_path": "props/cabin_lantern.js",
+   "demo": "m=props/cabin_lantern",
+   "tags": {
+    "kind": "lantern",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "hurricane lantern; it can be lit",
+   "copy_for": "sz/ours/lib/en/props/cabin_lantern.js",
+   "grips": [],
+   "poly": 3280,
+   "size_m": [
+    0.19,
+    0.374,
+    0.16
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_candlestick",
+   "what": "enamel candlestick with a candle (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_candlestick.js",
+   "episode_path": "props/cabin_candlestick.js",
+   "demo": "m=props/cabin_candlestick",
+   "tags": {
+    "kind": "candlestick",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel candlestick with a candle",
+   "copy_for": "sz/ours/lib/en/props/cabin_candlestick.js",
+   "grips": [],
+   "poly": 1384,
+   "size_m": [
+    0.143,
+    0.115,
+    0.123
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_log_book",
+   "what": "open patrol log book, unwritten (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_log_book.js",
+   "episode_path": "props/cabin_log_book.js",
+   "demo": "m=props/cabin_log_book",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "open patrol log book, unwritten",
+   "copy_for": "sz/ours/lib/en/props/cabin_log_book.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.16,
+    0.022,
+    0.215
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_pencil",
+   "what": "pencil (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_pencil.js",
+   "episode_path": "props/cabin_pencil.js",
+   "demo": "m=props/cabin_pencil",
+   "tags": {
+    "kind": "pencil",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "pencil",
+   "copy_for": "sz/ours/lib/en/props/cabin_pencil.js",
+   "grips": [],
+   "poly": 60,
+   "size_m": [
+    0.075,
+    0.007,
+    0.132
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_book_1",
+   "what": "cloth-bound book without a title (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_book_1.js",
+   "episode_path": "props/cabin_book_1.js",
+   "demo": "m=props/cabin_book_1",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "cloth-bound book without a title",
+   "copy_for": "sz/ours/lib/en/props/cabin_book_1.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.026,
+    0.185,
+    0.138
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_book_2",
+   "what": "cloth-bound book without a title (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_book_2.js",
+   "episode_path": "props/cabin_book_2.js",
+   "demo": "m=props/cabin_book_2",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "cloth-bound book without a title",
+   "copy_for": "sz/ours/lib/en/props/cabin_book_2.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.034,
+    0.2,
+    0.138
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_book_3",
+   "what": "cloth-bound book without a title (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_book_3.js",
+   "episode_path": "props/cabin_book_3.js",
+   "demo": "m=props/cabin_book_3",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "cloth-bound book without a title",
+   "copy_for": "sz/ours/lib/en/props/cabin_book_3.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.04,
+    0.175,
+    0.138
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_book_4",
+   "what": "cloth-bound book without a title (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_book_4.js",
+   "episode_path": "props/cabin_book_4.js",
+   "demo": "m=props/cabin_book_4",
+   "tags": {
+    "kind": "book",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "cloth-bound book without a title",
+   "copy_for": "sz/ours/lib/en/props/cabin_book_4.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.03,
+    0.19,
+    0.138
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_pillow",
+   "what": "ticking pillow (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_pillow.js",
+   "episode_path": "props/cabin_pillow.js",
+   "demo": "m=props/cabin_pillow",
+   "tags": {
+    "kind": "pillow",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "ticking pillow",
+   "copy_for": "sz/ours/lib/en/props/cabin_pillow.js",
+   "grips": [],
+   "poly": 2272,
+   "size_m": [
+    0.58,
+    0.099,
+    0.38
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_folded_blanket",
+   "what": "folded red wool blanket (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_folded_blanket.js",
+   "episode_path": "props/cabin_folded_blanket.js",
+   "demo": "m=props/cabin_folded_blanket",
+   "tags": {
+    "kind": "blanket",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "folded red wool blanket",
+   "copy_for": "sz/ours/lib/en/props/cabin_folded_blanket.js",
+   "grips": [],
+   "poly": 2096,
+   "size_m": [
+    0.47,
+    0.131,
+    0.29
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_rag_rug",
+   "what": "woven rag rug (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_rag_rug.js",
+   "episode_path": "props/cabin_rag_rug.js",
+   "demo": "m=props/cabin_rag_rug",
+   "tags": {
+    "kind": "rug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "woven rag rug",
+   "copy_for": "sz/ours/lib/en/props/cabin_rag_rug.js",
+   "grips": [],
+   "poly": 3176,
+   "size_m": [
+    0.8,
+    0.014,
+    1.401
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_boot_1",
+   "what": "winter boot with rubber foot and leather leg, one of a pair (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_boot_1.js",
+   "episode_path": "props/cabin_boot_1.js",
+   "demo": "m=props/cabin_boot_1",
+   "tags": {
+    "kind": "boot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "winter boot with rubber foot and leather leg, one of a pair",
+   "copy_for": "sz/ours/lib/en/props/cabin_boot_1.js",
+   "grips": [],
+   "poly": 1704,
+   "size_m": [
+    0.29,
+    0.291,
+    0.094
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_boot_2",
+   "what": "winter boot with rubber foot and leather leg, the other of a pair (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_boot_2.js",
+   "episode_path": "props/cabin_boot_2.js",
+   "demo": "m=props/cabin_boot_2",
+   "tags": {
+    "kind": "boot",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "winter boot with rubber foot and leather leg, the other of a pair",
+   "copy_for": "sz/ours/lib/en/props/cabin_boot_2.js",
+   "grips": [],
+   "poly": 1704,
+   "size_m": [
+    0.29,
+    0.291,
+    0.094
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_1",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_1.js",
+   "episode_path": "props/cabin_tin_1.js",
+   "demo": "m=props/cabin_tin_1",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_1.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_2",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_2.js",
+   "episode_path": "props/cabin_tin_2.js",
+   "demo": "m=props/cabin_tin_2",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_2.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_3",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_3.js",
+   "episode_path": "props/cabin_tin_3.js",
+   "demo": "m=props/cabin_tin_3",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_3.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_4",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_4.js",
+   "episode_path": "props/cabin_tin_4.js",
+   "demo": "m=props/cabin_tin_4",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_4.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.1,
+    0.125,
+    0.1
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_5",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_5.js",
+   "episode_path": "props/cabin_tin_5.js",
+   "demo": "m=props/cabin_tin_5",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_5.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.1,
+    0.125,
+    0.1
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_6",
+   "what": "food tin with a printed fruit label, no words (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_6.js",
+   "episode_path": "props/cabin_tin_6.js",
+   "demo": "m=props/cabin_tin_6",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "food tin with a printed fruit label, no words",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_6.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_jar_1",
+   "what": "glass jar of dried food with a tin lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_jar_1.js",
+   "episode_path": "props/cabin_jar_1.js",
+   "demo": "m=props/cabin_jar_1",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "glass jar of dried food with a tin lid",
+   "copy_for": "sz/ours/lib/en/props/cabin_jar_1.js",
+   "grips": [],
+   "poly": 1076,
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_jar_2",
+   "what": "glass jar of dried food with a tin lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_jar_2.js",
+   "episode_path": "props/cabin_jar_2.js",
+   "demo": "m=props/cabin_jar_2",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "glass jar of dried food with a tin lid",
+   "copy_for": "sz/ours/lib/en/props/cabin_jar_2.js",
+   "grips": [],
+   "poly": 1076,
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_jar_3",
+   "what": "glass jar of dried food with a tin lid (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_jar_3.js",
+   "episode_path": "props/cabin_jar_3.js",
+   "demo": "m=props/cabin_jar_3",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "glass jar of dried food with a tin lid",
+   "copy_for": "sz/ours/lib/en/props/cabin_jar_3.js",
+   "grips": [],
+   "poly": 1076,
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_flour_sack",
+   "what": "tied cloth sack of flour, plain (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_flour_sack.js",
+   "episode_path": "props/cabin_flour_sack.js",
+   "demo": "m=props/cabin_flour_sack",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "tied cloth sack of flour, plain",
+   "copy_for": "sz/ours/lib/en/props/cabin_flour_sack.js",
+   "grips": [],
+   "poly": 1880,
+   "size_m": [
+    0.214,
+    0.228,
+    0.134
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_bowl_1",
+   "what": "enamel bowl (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_bowl_1.js",
+   "episode_path": "props/cabin_bowl_1.js",
+   "demo": "m=props/cabin_bowl_1",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel bowl",
+   "copy_for": "sz/ours/lib/en/props/cabin_bowl_1.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_bowl_2",
+   "what": "enamel bowl (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_bowl_2.js",
+   "episode_path": "props/cabin_bowl_2.js",
+   "demo": "m=props/cabin_bowl_2",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel bowl",
+   "copy_for": "sz/ours/lib/en/props/cabin_bowl_2.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_bowl_3",
+   "what": "enamel bowl (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_bowl_3.js",
+   "episode_path": "props/cabin_bowl_3.js",
+   "demo": "m=props/cabin_bowl_3",
+   "tags": {
+    "kind": "bowl",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel bowl",
+   "copy_for": "sz/ours/lib/en/props/cabin_bowl_3.js",
+   "grips": [],
+   "poly": 616,
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_plate_1",
+   "what": "enamel plate (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_plate_1.js",
+   "episode_path": "props/cabin_plate_1.js",
+   "demo": "m=props/cabin_plate_1",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel plate",
+   "copy_for": "sz/ours/lib/en/props/cabin_plate_1.js",
+   "grips": [],
+   "poly": 392,
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_plate_2",
+   "what": "enamel plate (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_plate_2.js",
+   "episode_path": "props/cabin_plate_2.js",
+   "demo": "m=props/cabin_plate_2",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel plate",
+   "copy_for": "sz/ours/lib/en/props/cabin_plate_2.js",
+   "grips": [],
+   "poly": 392,
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_plate_3",
+   "what": "enamel plate (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_plate_3.js",
+   "episode_path": "props/cabin_plate_3.js",
+   "demo": "m=props/cabin_plate_3",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel plate",
+   "copy_for": "sz/ours/lib/en/props/cabin_plate_3.js",
+   "grips": [],
+   "poly": 392,
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_plate_4",
+   "what": "enamel plate (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_plate_4.js",
+   "episode_path": "props/cabin_plate_4.js",
+   "demo": "m=props/cabin_plate_4",
+   "tags": {
+    "kind": "plate",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel plate",
+   "copy_for": "sz/ours/lib/en/props/cabin_plate_4.js",
+   "grips": [],
+   "poly": 392,
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_stone_jug",
+   "what": "stoneware jug (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_stone_jug.js",
+   "episode_path": "props/cabin_stone_jug.js",
+   "demo": "m=props/cabin_stone_jug",
+   "tags": {
+    "kind": "jug",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "stoneware jug",
+   "copy_for": "sz/ours/lib/en/props/cabin_stone_jug.js",
+   "grips": [],
+   "poly": 1096,
+   "size_m": [
+    0.136,
+    0.214,
+    0.136
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_wash_basin",
+   "what": "enamel wash basin (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_wash_basin.js",
+   "episode_path": "props/cabin_wash_basin.js",
+   "demo": "m=props/cabin_wash_basin",
+   "tags": {
+    "kind": "basin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "enamel wash basin",
+   "copy_for": "sz/ours/lib/en/props/cabin_wash_basin.js",
+   "grips": [],
+   "poly": 768,
+   "size_m": [
+    0.256,
+    0.079,
+    0.256
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_tin_box",
+   "what": "green tin box, closed (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_tin_box.js",
+   "episode_path": "props/cabin_tin_box.js",
+   "demo": "m=props/cabin_tin_box",
+   "tags": {
+    "kind": "box",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "green tin box, closed",
+   "copy_for": "sz/ours/lib/en/props/cabin_tin_box.js",
+   "grips": [],
+   "poly": 360,
+   "size_m": [
+    0.246,
+    0.145,
+    0.169
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_water_pail",
+   "what": "galvanized pail of water with a bail handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_water_pail.js",
+   "episode_path": "props/cabin_water_pail.js",
+   "demo": "m=props/cabin_water_pail",
+   "tags": {
+    "kind": "pail",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "galvanized pail of water with a bail handle",
+   "copy_for": "sz/ours/lib/en/props/cabin_water_pail.js",
+   "grips": [],
+   "poly": 1812,
+   "size_m": [
+    0.29,
+    0.254,
+    0.294
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_split_log",
+   "what": "split piece of firewood (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_split_log.js",
+   "episode_path": "props/cabin_split_log.js",
+   "demo": "m=props/cabin_split_log",
+   "tags": {
+    "kind": "firewood",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "split piece of firewood",
+   "copy_for": "sz/ours/lib/en/props/cabin_split_log.js",
+   "grips": [],
+   "poly": 52,
+   "size_m": [
+    0.421,
+    0.067,
+    0.08
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_axe",
+   "what": "axe (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_axe.js",
+   "episode_path": "props/cabin_axe.js",
+   "demo": "m=props/cabin_axe",
+   "tags": {
+    "kind": "axe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "axe",
+   "copy_for": "sz/ours/lib/en/props/cabin_axe.js",
+   "grips": [],
+   "poly": 344,
+   "size_m": [
+    0.745,
+    0.325,
+    0.031
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_snow_shovel",
+   "what": "snow shovel (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_snow_shovel.js",
+   "episode_path": "props/cabin_snow_shovel.js",
+   "demo": "m=props/cabin_snow_shovel",
+   "tags": {
+    "kind": "shovel",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "snow shovel",
+   "copy_for": "sz/ours/lib/en/props/cabin_snow_shovel.js",
+   "grips": [],
+   "poly": 1288,
+   "size_m": [
+    0.342,
+    1.349,
+    0.34
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_snowshoe_1",
+   "what": "ash and rawhide snowshoe (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_snowshoe_1.js",
+   "episode_path": "props/cabin_snowshoe_1.js",
+   "demo": "m=props/cabin_snowshoe_1",
+   "tags": {
+    "kind": "snowshoe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "ash and rawhide snowshoe",
+   "copy_for": "sz/ours/lib/en/props/cabin_snowshoe_1.js",
+   "grips": [],
+   "poly": 1400,
+   "size_m": [
+    0.289,
+    0.844,
+    0.049
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_snowshoe_2",
+   "what": "ash and rawhide snowshoe (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_snowshoe_2.js",
+   "episode_path": "props/cabin_snowshoe_2.js",
+   "demo": "m=props/cabin_snowshoe_2",
+   "tags": {
+    "kind": "snowshoe",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "ash and rawhide snowshoe",
+   "copy_for": "sz/ours/lib/en/props/cabin_snowshoe_2.js",
+   "grips": [],
+   "poly": 1400,
+   "size_m": [
+    0.289,
+    0.844,
+    0.049
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_front_door",
+   "what": "plank door with ledges, brace, strap hinges and a thumb latch (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_front_door.js",
+   "episode_path": "props/cabin_front_door.js",
+   "demo": "m=props/cabin_front_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "plank door with ledges, brace, strap hinges and a thumb latch",
+   "copy_for": "sz/ours/lib/en/props/cabin_front_door.js",
+   "grips": [],
+   "poly": 2720,
+   "size_m": [
+    0.906,
+    1.906,
+    0.117
+   ],
+   "opens": [
+    "door latch"
+   ],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
+  },
+  {
+   "id": "cabin_window_shutter",
+   "what": "green plank window shutter with strap hinges (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin_window_shutter.js",
+   "episode_path": "props/cabin_window_shutter.js",
+   "demo": "m=props/cabin_window_shutter",
+   "tags": {
+    "kind": "shutter",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "cabin"
+   },
+   "type": "green plank window shutter with strap hinges",
+   "copy_for": "sz/ours/lib/en/props/cabin_window_shutter.js",
+   "grips": [],
+   "poly": 1316,
+   "size_m": [
+    0.395,
+    0.685,
+    0.053
+   ],
+   "opens": [],
+   "source": "a thing of cabin, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/cabin.json",
+   "glb": null
   }
  ]
 }

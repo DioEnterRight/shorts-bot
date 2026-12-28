@@ -36,3 +36,4 @@ Pictures of r3 seen: t0, t1, t2, t3, t4, t5, t6, t7, t8, and three pictures of t
 - film stills after r3 (24, 26, 28, 31 s) seen: stove, chest, bunk clean; the soft pale patch on the chest is the low sun through the side window (rays from chest lid and front toward the sun leave through that window), not gloss.
 - place check: the ground of the film yard rolled up 4 cm under the far corner of the cabin; the yard is now level to 7.2 m; the step log lies 2 cm higher, on the snow.
 - film: rough, mid, final and model judge all pass at the first drawing (module 8bbdca22a65ba256); final strips and side by side seen by the maker.
+- loose things: 47 single modules (cabin_part table), all opencheck and walkcheck pass, one picture of each seen; the lid of the tin box still shines pale in the full sun of the grocery stage.

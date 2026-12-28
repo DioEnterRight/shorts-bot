@@ -1,0 +1,619 @@
+{
+ "from": "cabin",
+ "lang": "en",
+ "parts": [
+  {
+   "id": "chair",
+   "what": "plain wooden kitchen chair",
+   "kind": "chair",
+   "size_m": [
+    0.439,
+    0.921,
+    0.407
+   ],
+   "triangles": 1236,
+   "opens": [],
+   "module": "cabin_chair"
+  },
+  {
+   "id": "coffee_pot",
+   "what": "blue enamel coffee pot",
+   "kind": "coffee pot",
+   "size_m": [
+    0.213,
+    0.2,
+    0.14
+   ],
+   "triangles": 1856,
+   "opens": [],
+   "module": "cabin_coffee_pot"
+  },
+  {
+   "id": "tin_mug",
+   "what": "white enamel mug with coffee",
+   "kind": "mug",
+   "size_m": [
+    0.117,
+    0.083,
+    0.086
+   ],
+   "triangles": 948,
+   "opens": [],
+   "module": "cabin_tin_mug"
+  },
+  {
+   "id": "tin_plate",
+   "what": "white enamel plate",
+   "kind": "plate",
+   "size_m": [
+    0.238,
+    0.021,
+    0.238
+   ],
+   "triangles": 704,
+   "opens": [],
+   "module": "cabin_tin_plate"
+  },
+  {
+   "id": "bread",
+   "what": "loaf of bread",
+   "kind": "food",
+   "size_m": [
+    0.093,
+    0.077,
+    0.176
+   ],
+   "triangles": 716,
+   "opens": [],
+   "module": "cabin_bread"
+  },
+  {
+   "id": "oil_lamp",
+   "what": "glass oil lamp with a chimney; it can be lit",
+   "kind": "lamp",
+   "size_m": [
+    0.128,
+    0.36,
+    0.128
+   ],
+   "triangles": 2512,
+   "opens": [],
+   "module": "cabin_oil_lamp"
+  },
+  {
+   "id": "lantern",
+   "what": "hurricane lantern; it can be lit",
+   "kind": "lantern",
+   "size_m": [
+    0.19,
+    0.374,
+    0.16
+   ],
+   "triangles": 3280,
+   "opens": [],
+   "module": "cabin_lantern"
+  },
+  {
+   "id": "candlestick",
+   "what": "enamel candlestick with a candle",
+   "kind": "candlestick",
+   "size_m": [
+    0.143,
+    0.115,
+    0.123
+   ],
+   "triangles": 1384,
+   "opens": [],
+   "module": "cabin_candlestick"
+  },
+  {
+   "id": "log_book",
+   "what": "open patrol log book, unwritten",
+   "kind": "book",
+   "size_m": [
+    0.16,
+    0.022,
+    0.215
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "cabin_log_book"
+  },
+  {
+   "id": "pencil",
+   "what": "pencil",
+   "kind": "pencil",
+   "size_m": [
+    0.075,
+    0.007,
+    0.132
+   ],
+   "triangles": 60,
+   "opens": [],
+   "module": "cabin_pencil"
+  },
+  {
+   "id": "book_1",
+   "what": "cloth-bound book without a title",
+   "kind": "book",
+   "size_m": [
+    0.026,
+    0.185,
+    0.138
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "cabin_book_1"
+  },
+  {
+   "id": "book_2",
+   "what": "cloth-bound book without a title",
+   "kind": "book",
+   "size_m": [
+    0.034,
+    0.2,
+    0.138
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "cabin_book_2"
+  },
+  {
+   "id": "book_3",
+   "what": "cloth-bound book without a title",
+   "kind": "book",
+   "size_m": [
+    0.04,
+    0.175,
+    0.138
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "cabin_book_3"
+  },
+  {
+   "id": "book_4",
+   "what": "cloth-bound book without a title",
+   "kind": "book",
+   "size_m": [
+    0.03,
+    0.19,
+    0.138
+   ],
+   "triangles": 176,
+   "opens": [],
+   "module": "cabin_book_4"
+  },
+  {
+   "id": "pillow",
+   "what": "ticking pillow",
+   "kind": "pillow",
+   "size_m": [
+    0.58,
+    0.099,
+    0.38
+   ],
+   "triangles": 2272,
+   "opens": [],
+   "module": "cabin_pillow"
+  },
+  {
+   "id": "folded_blanket",
+   "what": "folded red wool blanket",
+   "kind": "blanket",
+   "size_m": [
+    0.47,
+    0.131,
+    0.29
+   ],
+   "triangles": 2096,
+   "opens": [],
+   "module": "cabin_folded_blanket"
+  },
+  {
+   "id": "rag_rug",
+   "what": "woven rag rug",
+   "kind": "rug",
+   "size_m": [
+    0.8,
+    0.014,
+    1.401
+   ],
+   "triangles": 3176,
+   "opens": [],
+   "module": "cabin_rag_rug"
+  },
+  {
+   "id": "boot_1",
+   "what": "winter boot with rubber foot and leather leg, one of a pair",
+   "kind": "boot",
+   "size_m": [
+    0.29,
+    0.291,
+    0.094
+   ],
+   "triangles": 1704,
+   "opens": [],
+   "module": "cabin_boot_1"
+  },
+  {
+   "id": "boot_2",
+   "what": "winter boot with rubber foot and leather leg, the other of a pair",
+   "kind": "boot",
+   "size_m": [
+    0.29,
+    0.291,
+    0.094
+   ],
+   "triangles": 1704,
+   "opens": [],
+   "module": "cabin_boot_2"
+  },
+  {
+   "id": "tin_1",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_1"
+  },
+  {
+   "id": "tin_2",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_2"
+  },
+  {
+   "id": "tin_3",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_3"
+  },
+  {
+   "id": "tin_4",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.1,
+    0.125,
+    0.1
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_4"
+  },
+  {
+   "id": "tin_5",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.1,
+    0.125,
+    0.1
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_5"
+  },
+  {
+   "id": "tin_6",
+   "what": "food tin with a printed fruit label, no words",
+   "kind": "tin",
+   "size_m": [
+    0.076,
+    0.11,
+    0.076
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_tin_6"
+  },
+  {
+   "id": "jar_1",
+   "what": "glass jar of dried food with a tin lid",
+   "kind": "jar",
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "triangles": 1076,
+   "opens": [],
+   "module": "cabin_jar_1"
+  },
+  {
+   "id": "jar_2",
+   "what": "glass jar of dried food with a tin lid",
+   "kind": "jar",
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "triangles": 1076,
+   "opens": [],
+   "module": "cabin_jar_2"
+  },
+  {
+   "id": "jar_3",
+   "what": "glass jar of dried food with a tin lid",
+   "kind": "jar",
+   "size_m": [
+    0.092,
+    0.147,
+    0.092
+   ],
+   "triangles": 1076,
+   "opens": [],
+   "module": "cabin_jar_3"
+  },
+  {
+   "id": "flour_sack",
+   "what": "tied cloth sack of flour, plain",
+   "kind": "sack",
+   "size_m": [
+    0.214,
+    0.228,
+    0.134
+   ],
+   "triangles": 1880,
+   "opens": [],
+   "module": "cabin_flour_sack"
+  },
+  {
+   "id": "bowl_1",
+   "what": "enamel bowl",
+   "kind": "bowl",
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_bowl_1"
+  },
+  {
+   "id": "bowl_2",
+   "what": "enamel bowl",
+   "kind": "bowl",
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_bowl_2"
+  },
+  {
+   "id": "bowl_3",
+   "what": "enamel bowl",
+   "kind": "bowl",
+   "size_m": [
+    0.167,
+    0.057,
+    0.167
+   ],
+   "triangles": 616,
+   "opens": [],
+   "module": "cabin_bowl_3"
+  },
+  {
+   "id": "plate_1",
+   "what": "enamel plate",
+   "kind": "plate",
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "triangles": 392,
+   "opens": [],
+   "module": "cabin_plate_1"
+  },
+  {
+   "id": "plate_2",
+   "what": "enamel plate",
+   "kind": "plate",
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "triangles": 392,
+   "opens": [],
+   "module": "cabin_plate_2"
+  },
+  {
+   "id": "plate_3",
+   "what": "enamel plate",
+   "kind": "plate",
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "triangles": 392,
+   "opens": [],
+   "module": "cabin_plate_3"
+  },
+  {
+   "id": "plate_4",
+   "what": "enamel plate",
+   "kind": "plate",
+   "size_m": [
+    0.198,
+    0.018,
+    0.198
+   ],
+   "triangles": 392,
+   "opens": [],
+   "module": "cabin_plate_4"
+  },
+  {
+   "id": "stone_jug",
+   "what": "stoneware jug",
+   "kind": "jug",
+   "size_m": [
+    0.136,
+    0.214,
+    0.136
+   ],
+   "triangles": 1096,
+   "opens": [],
+   "module": "cabin_stone_jug"
+  },
+  {
+   "id": "wash_basin",
+   "what": "enamel wash basin",
+   "kind": "basin",
+   "size_m": [
+    0.256,
+    0.079,
+    0.256
+   ],
+   "triangles": 768,
+   "opens": [],
+   "module": "cabin_wash_basin"
+  },
+  {
+   "id": "tin_box",
+   "what": "green tin box, closed",
+   "kind": "box",
+   "size_m": [
+    0.246,
+    0.145,
+    0.169
+   ],
+   "triangles": 360,
+   "opens": [],
+   "module": "cabin_tin_box"
+  },
+  {
+   "id": "water_pail",
+   "what": "galvanized pail of water with a bail handle",
+   "kind": "pail",
+   "size_m": [
+    0.29,
+    0.254,
+    0.294
+   ],
+   "triangles": 1812,
+   "opens": [],
+   "module": "cabin_water_pail"
+  },
+  {
+   "id": "split_log",
+   "what": "split piece of firewood",
+   "kind": "firewood",
+   "size_m": [
+    0.421,
+    0.067,
+    0.08
+   ],
+   "triangles": 52,
+   "opens": [],
+   "module": "cabin_split_log"
+  },
+  {
+   "id": "axe",
+   "what": "axe",
+   "kind": "axe",
+   "size_m": [
+    0.745,
+    0.325,
+    0.031
+   ],
+   "triangles": 344,
+   "opens": [],
+   "module": "cabin_axe"
+  },
+  {
+   "id": "snow_shovel",
+   "what": "snow shovel",
+   "kind": "shovel",
+   "size_m": [
+    0.342,
+    1.349,
+    0.34
+   ],
+   "triangles": 1288,
+   "opens": [],
+   "module": "cabin_snow_shovel"
+  },
+  {
+   "id": "snowshoe_1",
+   "what": "ash and rawhide snowshoe",
+   "kind": "snowshoe",
+   "size_m": [
+    0.289,
+    0.844,
+    0.049
+   ],
+   "triangles": 1400,
+   "opens": [],
+   "module": "cabin_snowshoe_1"
+  },
+  {
+   "id": "snowshoe_2",
+   "what": "ash and rawhide snowshoe",
+   "kind": "snowshoe",
+   "size_m": [
+    0.289,
+    0.844,
+    0.049
+   ],
+   "triangles": 1400,
+   "opens": [],
+   "module": "cabin_snowshoe_2"
+  },
+  {
+   "id": "front_door",
+   "what": "plank door with ledges, brace, strap hinges and a thumb latch",
+   "kind": "door",
+   "size_m": [
+    0.906,
+    1.906,
+    0.117
+   ],
+   "triangles": 2720,
+   "opens": [
+    "door latch"
+   ],
+   "module": "cabin_front_door"
+  },
+  {
+   "id": "window_shutter",
+   "what": "green plank window shutter with strap hinges",
+   "kind": "shutter",
+   "size_m": [
+    0.395,
+    0.685,
+    0.053
+   ],
+   "triangles": 1316,
+   "opens": [],
+   "module": "cabin_window_shutter"
+  }
+ ]
+}
