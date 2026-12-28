@@ -11274,12 +11274,15 @@
         "ending": "moral_banner"
       },
       "tag": "vid-20261228-101731-hi-cloth-flags-from-satin-scrap",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T11:39+05:30",
       "slot": "2026-12-28 14:24",
       "ig_media_id": "17923052577259126",
       "ig_link": "https://www.instagram.com/reel/DhfH43Eh7ve/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "ZMrou1waa-I",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T14:36+05:30"
     },
     {
       "id": "20261228-125547-en-j-p-morgan-and-the-panic-of",

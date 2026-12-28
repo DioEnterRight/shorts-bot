@@ -6,8 +6,9 @@
 // film block of a model:  "at": [x, y, z], "yaw": degrees
 //   y >= 0   it stands on the bed: y = its lowest point over the bed. A pier section: [0, 0, 0], its deck 5.50 m over its foot, its land end at z = 6.40: it goes on from the jetty.
 //   y < 0    it floats: -y = how deep its lowest point (the keel) lies under the water. A boat with a draught of .60 m beside the jetty: [9, -0.6, -4]. Nothing is under it, so the film does not measure what it stands on.
-// Water is no solid thing: it answers no ray (piles and hulls go through it, else every one of them would count as "the sea stands inside the model"). In exchange ground(x, z) gives the higher of bed and water, so
-// a camera that dips into the sea is still reported. Waves are 16 cm high in all and are a pure function of the film time.
+// Water is no solid thing: piles and hulls go through it. Its meshes are marked userData.water, and only in the place check (?place=1) their depthWrite is off, because film.js
+// leaves out what is not solid by that sign and would else report the sea as standing inside every model; bed, beach, jetty and cottages stay measured, and the film itself draws the water as it is. ground(x, z) gives the higher of bed and water, so a camera that dips into the sea is
+// still reported. Waves are 16 cm high in all and are a pure function of the film time.
 import * as THREE from 'three';
 import * as SEA from '../sets/sea.js';
 import * as M from '../kit/mat.js';
@@ -27,13 +28,13 @@ const steps = (list) => { const a = []; for (const [from, to, s] of list) for (l
 
 export async function build(ctx) {
   const W = await SEA.world(ctx, 'sea_day', { center: [0, 0], half: 14, near: .05, far: 26000, shallow: { box: [-40, -40, 600, 600], fall: 60, col: [.045, .33, .33] } });
-  W.sea.group.traverse(o => { if (o.isMesh) o.raycast = () => {}; }); W.sea.group.name = 'sea';
+  W.sea.group.traverse(o => { if (!o.isMesh) return; o.userData.water = true; if (ctx.Q.get('place') === '1') o.material.depthWrite = false; }); W.sea.group.name = 'sea';
   const g = new THREE.Group(), R = rng(61); g.name = 'shore'; g.rotation.y = RY; ctx.scene.add(g); g.updateMatrixWorld(true);
   const add = (geo, mat, name, cast = true) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.castShadow = cast; m.receiveShadow = true; g.add(m); return m; };
   { // bed, beach and dunes in one sheet, fine near the jetty
     const xs = steps([[-3000, -300, 150], [-300, -80, 20], [-80, 80, 2], [80, 300, 20], [300, 3000, 150]]), zs = steps([[-700, -120, 58], [-120, 14, 13.4], [14, 100, 1], [100, 260, 16], [260, 900, 80]]), nx = xs.length, p = [], c = [], uv = [], ix = [];
     const sand = lin('#dcc59a'), wet = lin('#a08a66'), deep = lin('#7f7a5c'), grass = lin('#8b9a5a'), scrub = lin('#5c7348');
-    for (const z of zs) for (const x of xs) { const y = bed(x, z) - DEPTH * 0, d = z - line(x), n = fbm(x * .11, z * .11 + 7, 3); p.push(x, y, z); uv.push(x / 2.4, z / 2.4);
+    for (const z of zs) for (const x of xs) { const y = bed(x, z), d = z - line(x), n = fbm(x * .11, z * .11 + 7, 3); p.push(x, y, z); uv.push(x / 2.4, z / 2.4);
       const land = mix(sand, grass, sst(24, 34, d) * sst(.38, .62, n + .25 * sst(30, 60, d)) * sst(4, 9, Math.abs(x))); c.push(...mix(y > .25 ? mix(land, scrub, sst(80, 200, d)) : y > -.1 ? mix(wet, sand, sst(-.1, .25, y)) : mix(wet, deep, sst(-.1, -2, y)), [.9, .85, .75], .06 * n)); }
     for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + nx; ix.push(a, b, a + 1, a + 1, b, b + 1); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); geo.setIndex(ix); geo.computeVertexNormals();
