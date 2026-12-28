@@ -1270,24 +1270,41 @@ def repair_packet(packet: dict, ts: list[float]) -> dict:
     return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], craft=[], talk=False, sound=None)
 
 
+def drawn_already(ep: Path, d: Path, ts: list[float] | None = None) -> list[Path]:
+    """The pictures of this very film that lie in d from an earlier call (a judge who answers by file makes the same command run twice or more: on 28 December 2026 each time cost 30 minutes of the same stills)."""
+    note, got = load_json(d / "of.json") or {}, sorted(d.glob("t*.jpg"))
+    files = [p for p in [Path(ep) / n for n in ("film.js", "index.html", "lines.json", "timeline.json")] + list(Path(ep).rglob("*.js")) if p.is_file()]
+    if not got or note.get("film") != film_sha(ep) or ts is not None and not set(ts) <= set(note.get("at") or []) or min(p.stat().st_mtime for p in got) < max(p.stat().st_mtime for p in files):
+        return []
+    return got
+
+
 def stills(ep: Path, ts: list[float], out: str) -> list[Path]:
     """Stills of the film as it is now in qc/<slug>/<out>/, no captions."""
     rules, d = _rules_mod(), qc_dir(ep) / out
     import shutil
 
+    if got := drawn_already(ep, d, ts):
+        return got
     shutil.rmtree(d, ignore_errors=True)
     rc, log = rules.node(Path(ep), "tools/render.mjs", f"episodes/{Path(ep).name}/index.html", "--q", "s=1&nocap=1", "--stills", ",".join(f"{t:.2f}" for t in ts), "--dir", f"qc/{Path(ep).name}/{out}")
     got = sorted(d.glob("t*.jpg")) if d.exists() else []
     if rc or len(got) < len(set(ts)):
         raise RuntimeError(f"{len(got)} of {len(set(ts))} stills: {log[-300:]}")
+    (d / "of.json").write_text(json.dumps({"film": film_sha(ep), "at": sorted(set(ts))}), encoding="utf-8")
     return got
 
 
 def hook_stills(ep: Path, out: str) -> list[Path]:
-    rules = _rules_mod()
+    rules, d = _rules_mod(), qc_dir(ep) / out
+    t1 = (load_json(Path(ep) / "out" / "hook.json") or {}).get("t1")
+    if got := drawn_already(ep, d, [t1]):
+        return got
     if not hasattr(rules, "lock_stills") or rules.lock_stills(Path(ep), f"qc/{Path(ep).name}/{out}"):
         return []
-    return sorted((qc_dir(ep) / out).glob("t*.jpg"))
+    if d.is_dir():
+        (d / "of.json").write_text(json.dumps({"film": film_sha(ep), "at": [t1]}), encoding="utf-8")
+    return sorted(d.glob("t*.jpg"))
 
 
 def _rel(ep: Path, p) -> str:
@@ -1329,9 +1346,13 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
         by_time = {t: qc / "repair" / f"t{t:.2f}.jpg" for t in ts}
         files = [str(p) for p in shoot(ep, ts, "repair")]
         lines = (load_json(ep / "lines.json") or {}).get("lines") or []
+        # a fault that a judge saw gone on these very pictures is not asked again: a repair elsewhere costs only its own questions
+        look_of = lambda f: hashlib.sha256(b"".join(by_time[t].read_bytes() for t in seen[one_draw.key(f)] if by_time[t].exists())).hexdigest()[:16]
+        gone_at = load_json(qc / "repair_gone.json") or {}
+        ask = [f for f in faults if gone_at.get(one_draw.key(f)) != look_of(f)]
         room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else 60      # a free reader opens eight pictures, the sight check is one of them
         groups: list[list] = []
-        for f in faults:      # no fault is asked about without its pictures, none beyond MAX_EARLIER is left out
+        for f in ask:      # no fault is asked about without its pictures, none beyond MAX_EARLIER is left out
             both = {t for g in [*(groups[-1] if groups else []), f] for t in seen[one_draw.key(g)]}
             if groups and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
                 groups[-1].append(f)
@@ -1351,7 +1372,12 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
             return r
         from pipeline import film_judge
 
-        said_ = film_judge.every(look_at_group, groups)
+        said_ = film_judge.every(look_at_group, groups) if groups else [result]
+        for g, r in zip(groups, said_, strict=False):
+            if all(str(x.get("kind", "")).startswith("earlier:") for x in r["fixes"]) and (r["fixes"] or r["verdict"] == "pass"):      # a real answer, not a missing judge
+                open_ = {str(x.get("where")) for x in r["fixes"]}
+                gone_at.update({one_draw.key(f): look_of(f) for f in g if str(f.get("where")) not in open_})
+        (qc / "repair_gone.json").write_text(json.dumps(gone_at, ensure_ascii=False, indent=1), encoding="utf-8")
         result = dict(next((r for r in said_ if r["verdict"] != "pass"), said_[0]), verdict=worst(*[r["verdict"] for r in said_]), fixes=[f for r in said_ for f in r["fixes"]])
         (qc / "director_repair.json").write_text(json.dumps(dict(result, film_sha=film), ensure_ascii=False, indent=1), encoding="utf-8")
         if result["verdict"] != "pass":

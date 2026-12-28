@@ -246,3 +246,57 @@ def test_the_words_pass_alone_before_the_voice(film):
     reads = lambda prompt, files: json.dumps({"film_sha": None, "verdict": "pass", "findings": [], "answers": {str(i): "yes" for i in range(1, 9)}, "variety": {f"o{i}": "yes" for i in range(1, 9)}})
     res = director.run_step(film, "script", claude=reads, free=None, runner=lambda e, st: seen.append(st) or ok(e, st), primary="claude", worker="claude", words=True)
     assert res["verdict"] == "pass" and seen == ["story"] and "script" not in director.done_steps(film)      # no voice yet: the script step is still open
+
+
+def test_the_same_film_is_not_drawn_again_for_a_judge_who_answers_by_file(film, monkeypatch):
+    """28 Dec 2026: every answer file made the repairs' stills once more, 30 minutes each on a machine without a graphics card."""
+    drawn, d, real = [], director.qc_dir(film) / "repair", director._rules_mod()
+
+    class Rules:
+        film_sha = staticmethod(real.film_sha)
+
+        @staticmethod
+        def node(ep, *a):
+            drawn.append(a[5])
+            d.mkdir(parents=True)
+            for t in a[5].split(","):
+                (d / f"t{t}.jpg").write_bytes(b"x")
+            return 0, ""
+    monkeypatch.setattr(director, "_rules_mod", lambda: Rules)
+    assert director.stills(film, [1.0, 2.0], "repair") == director.stills(film, [1.0, 2.0], "repair") and drawn == ["1.00,2.00"]
+    director.stills(film, [1.0, 3.0], "repair")                        # another moment
+    (film / "film.js").write_text("2", encoding="utf-8")
+    director.stills(film, [1.0, 3.0], "repair")                        # another film
+    assert drawn == ["1.00,2.00", "1.00,3.00", "1.00,3.00"]
+
+
+def test_a_repair_that_was_seen_is_asked_again_only_when_its_picture_changes(film):
+    from PIL import Image
+
+    two = [dict(FAULT), dict(FAULT, file="t7.00.jpg", where="7.0 s, the tray", what="the tray hangs in the air")]
+    step(film, "rough", judge([], {"findings": two}))
+    colour, asked = {3.0: "grey", 7.0: "grey"}, []
+
+    def shoot(ep, ts, out):
+        d = director.qc_dir(film) / out
+        d.mkdir(exist_ok=True)
+        for t in ts:
+            Image.new("RGB", (108, 192), colour.get(t, "grey")).save(d / f"t{t:.2f}.jpg")
+        return sorted(d.glob("*.jpg"))
+    n = len(director.open_faults(film))
+    assert n == 2
+
+    def says(first):      # the first fault is gone, the second still there, then both gone
+        def claude(prompt, files):
+            ids = re.findall(r"(?m)^(e\d\d)\. ", prompt)
+            asked.append(len(ids))
+            return json.dumps({"film_sha": None, "sight": re.search(r"sight_(\d{4})\.png", files[0]).group(1), "verdict": "pass", "findings": [], "earlier": {i: ("still" if first and k else "gone") for k, i in enumerate(ids)}})
+        return claude
+    run = lambda c: director.repairs(film, claude=c, free=None, runner=ok, primary="claude", shoot=shoot, hook=lambda *a: [])
+    assert run(says(True))["verdict"] == "fix"
+    colour[7.0] = "white"
+    assert run(says(False))["verdict"] == "pass" and asked == [2, 1]
+    assert run(says(False))["verdict"] == "pass" and asked == [2, 1]      # nothing new to see
+    colour[3.0] = "black"
+    run(says(False))
+    assert asked == [2, 1, 1]
