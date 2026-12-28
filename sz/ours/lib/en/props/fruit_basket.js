@@ -1,5 +1,5 @@
-// props/fruit_basket.js (Cons & Coins, on the Segment Zero engine): the grocery's woven basket full of its fruit: apples, oranges, pears and lemons lying as they really came to rest. The shapes are the grocery's
-// (shop_goods.js); how they lie is worked out here: each fruit is a few balls joined stiffly, let fall under its own weight into the basket, so that none passes through another or through the willow.
+// props/fruit_basket.js (Cons & Coins, on the Segment Zero engine): a woven willow basket full of the grocery's fruit: apples, oranges, pears and lemons lying as they really came to rest. The fruit shapes and the willow's colour are the
+// grocery's (shop_goods.js); how they lie is worked out here: each fruit is a few balls joined stiffly, let fall under its own weight into the basket, so that none passes through another or through the willow.
 // Units: metres, y = 0 underneath, the handle runs across (x). 0.41 m wide, 0.38 m to the top of the handle. Nothing opens; every fruit is a spare of its own (grocery_apple, grocery_orange ...).
 //   const K = await build(ctx, { parent, scale = 1 }) → { group, set, opens, dims, anchors, walk, grips, tick }
 import * as THREE from 'three';
@@ -66,20 +66,33 @@ function exact(I, geo) { const p = geo.attributes.position, m = new THREE.Matrix
   for (let i = 0; i < I.count; i++) { I.getMatrixAt(i, m); for (let j = 0; j < p.count; j++) box.expandByPoint(v.fromBufferAttribute(p, j).applyMatrix4(m)); }
   I.boundingBox = box; I.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); }
 
-// the grocery's handle is three coarse strands that cross themselves: above the rim it is cut off and bound anew, three smooth strands wound round one another
-function handle(basket) {
-  let mat = null;
-  basket.traverse(o => { if (!o.isMesh) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, P = g.attributes.position, keep = [];
-    for (let i = 0; i < P.count; i += 3) if (Math.max(P.getY(i), P.getY(i + 1), P.getY(i + 2)) <= .2) keep.push(i, i + 1, i + 2);
-    if (keep.length === P.count) return; mat = o.material; const n = new THREE.BufferGeometry();
-    for (const [name, a] of Object.entries(g.attributes)) { const out = new a.array.constructor(keep.length * a.itemSize); keep.forEach((v, j) => { for (let c = 0; c < a.itemSize; c++) out[j * a.itemSize + c] = a.array[v * a.itemSize + c]; }); n.setAttribute(name, new THREE.BufferAttribute(out, a.itemSize, a.normalized)); }
-    o.geometry = n; });
-  const path = new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), N = 160, F = path.computeFrenetFrames(N), len = path.getLength();
-  const H = new THREE.Group(); H.name = 'handle'; basket.add(H);
+// a twisted willow cord: three strands wound round one another along a path
+function cord(G, mat, name, path, N, turns, closed) {
+  const F = path.computeFrenetFrames(N, closed), len = path.getLength();
   for (let k = 0; k < 3; k++) {
-    const pts = []; for (let i = 0; i <= N; i++) { const u = i / N, a = u * 2 * PI * 7 + k * 2 * PI / 3; pts.push(path.getPointAt(u).addScaledVector(F.normals[i], .0048 * Math.cos(a)).addScaledVector(F.binormals[i], .0048 * Math.sin(a))); }
-    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N, .0055, 8), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len, uv.getY(i) * 2 * PI * .0055);
-    const m = new THREE.Mesh(g, mat); m.name = 'handle'; m.castShadow = m.receiveShadow = true; H.add(m); }
+    const pts = []; for (let i = 0; i < (closed ? N : N + 1); i++) { const u = i / N, a = u * 2 * PI * turns + k * 2 * PI / 3; pts.push(path.getPointAt(u).addScaledVector(F.normals[i], .0048 * Math.cos(a)).addScaledVector(F.binormals[i], .0048 * Math.sin(a))); }
+    rod(G, mat, name, new THREE.CatmullRomCurve3(pts, closed), N, .0055, closed, len);
+  }
+}
+function rod(G, mat, name, curve, N, r, closed, len = curve.getLength()) {
+  const g = new THREE.TubeGeometry(curve, N, r, 8, closed), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len, uv.getY(i) * 2 * PI * r);
+  const m = new THREE.Mesh(g, mat); m.name = name; m.castShadow = m.receiveShadow = true; G.add(m); return m;
+}
+
+// the basket, woven as a willow basket is: upright stakes, round rods passing before one and behind the next, the rows breaking joint, a twisted border on top and at the foot, a twisted handle
+function willow(mat) {
+  const W = new THREE.Group(); W.name = 'basket';
+  const at = y => .142 + .05 * Math.pow(Math.max(0, y) / .17, .8), STAKES = 24, on = (a, r, y) => V(Math.cos(a) * r, y, Math.sin(a) * r);
+  for (let i = 0; i < STAKES; i++) { const a = i / STAKES * 2 * PI; rod(W, mat, 'stake', new THREE.CatmullRomCurve3([.008, .04, .09, .135, .178].map(y => on(a, at(y), y))), 24, .004, false); }
+  for (let row = 0; row < 18; row++) { const y = .014 + row * .0092, pts = [];
+    for (let i = 0; i < STAKES * 6; i++) { const a = i / (STAKES * 6) * 2 * PI; pts.push(on(a, at(y) + .0045 * Math.cos(a * STAKES / 2 + row * PI), y)); }
+    rod(W, mat, 'weaver', new THREE.CatmullRomCurve3(pts, true), STAKES * 8, .0054, true); }   // thick enough that no slit opens between the rows
+  const ring = y => new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => on(i / 48 * 2 * PI, at(y), y)), true);
+  cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.0103), 384, 34, true);
+  const floor = new THREE.Mesh(new THREE.CylinderGeometry(.142, .142, .0095, 64), mat); floor.name = 'floor'; floor.position.y = FLOOR - .00475; floor.receiveShadow = true; W.add(floor);
+  const H = new THREE.Group(); H.name = 'handle'; W.add(H);
+  cord(H, mat, 'handle', new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), 160, 7, false);
+  return W;
 }
 
 // where a settled fruit's shape stands: its balls give its axis, its own roll is free
@@ -92,7 +105,8 @@ function pose(f, R) {
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const K = await goods(ctx), group = new THREE.Group(); group.name = 'basket of fruit'; if (parent) parent.add(group);
-  const basket = K.basket(); basket.name = 'basket'; group.add(basket); handle(basket);
+  let mat = null; K.basket().traverse(o => { if (o.isMesh) mat = mat || o.material; });
+  const basket = willow(mat); group.add(basket);
   const heap = new THREE.Group(); heap.name = 'fruit'; group.add(heap);
   const fruit = settle(23), R = Lt.rng(91), shiny = new Map();
   // the skin shines and holds a little light: the grocery's own picture of it, lit from within by itself
@@ -106,7 +120,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [1, .4, 0] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
+    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: V(0, k(.375), 0), along: [1, 0, 0], palm: [0, -1, 0], from: [1, .5, 0] }],   // the top of the handle, the palm down on the willow: the fist stands clear of the rim and the fruit; reached from the side, round what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
