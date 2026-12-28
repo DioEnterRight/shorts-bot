@@ -10548,11 +10548,11 @@
    "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_disc/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_disc.glb",
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole. Looks strange but is right: it is money, a stone taller than a man with a hole for the carrying pole; the rim is broken and uneven.",
-   "poly": 93160,
+   "poly": 148396,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -10578,7 +10578,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    1.8046,
+    1.7927,
+    2.479
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "carrying pole",
+     "part": "carrying pole",
+     "kind": "push",
+     "motion": "drawn out of the hole and laid on the ground",
+     "limits": {
+      "m": [
+       0,
+       1.7960512938109536
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wallet_card",
@@ -12990,11 +13011,11 @@
    "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/earth_mound/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/earth_mound.glb",
    "triangles": null,
    "budget": "Ground thing: up to 150,000 triangles.",
    "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
-   "poly": null,
+   "poly": 61848,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -13020,7 +13041,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    4.2632,
+    0.9527,
+    2.7331
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "stone_crypt",
@@ -13257,7 +13285,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
    "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery.",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -13331,11 +13359,11 @@
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
    "grips": [],
    "film": {
-    "set": "small_counter",
+    "set": "meadow",
     "at": [
      0,
      0,
-     0
+     14
     ],
     "yaw": 0,
     "beside": {
@@ -13627,8 +13655,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/striped_scarf.glb",
+   "triangles": null,
+   "poly": 94672,
+   "size_m": [
+    0.34,
+    1.0348,
+    0.1181
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "umbrella",
@@ -13978,8 +14014,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/deer_head.glb",
+   "triangles": null,
+   "poly": 145630,
+   "size_m": [
+    0.4748,
+    0.7915,
+    0.3293
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "tin_sauce",
@@ -14143,8 +14187,385 @@
      "door rail"
     ]
    },
+   "glb": "sz/ours/models/glb/mail_van.glb",
+   "triangles": null,
+   "poly": 148909,
+   "size_m": [
+    16.36,
+    3.8975,
+    2.889
+   ],
+   "sections": [
+    "mail room"
+   ],
+   "opens": [
+    {
+     "name": "main door right",
+     "part": "main door right",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "main door left",
+     "part": "main door left",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "end door 1",
+     "part": "end door 1",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "end door 2",
+     "part": "end door 2",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "crew door",
+     "part": "crew door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crew window",
+     "part": "crew window",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.47
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window right",
+     "part": "window right",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window left",
+     "part": "window left",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cupboard door",
+     "part": "cupboard door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat",
+     "part": "stool seat",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "heater wheel",
+     "part": "heater wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "emergency brake handle",
+     "part": "emergency brake handle",
+     "kind": "turn",
+     "motion": "pulled down",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "light switch",
+     "part": "light switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 1",
+     "part": "bogie 1",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 2",
+     "part": "bogie 2",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 1",
+     "part": "wheelset 1",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 2",
+     "part": "wheelset 2",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 3",
+     "part": "wheelset 3",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 4",
+     "part": "wheelset 4",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 1",
+     "part": "screw coupling 1",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 2",
+     "part": "screw coupling 2",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "what": "Small one-storey American town bank of about 1901: brick front with three arched bays, date stone, corbelled cornice and tin canopy, double doors, sash windows, a banking room with marble floor, pressed-tin ceiling and a teller counter with brass cage, a strong room with an iron door and deposit boxes, a back office with a fireplace (ours, real size)",
+   "module": "sz/ours/lib/en/props/bank.js",
+   "episode_path": "props/bank.js",
+   "demo": "m=props/bank",
+   "tags": {
+    "kind": "bank",
+    "power": "none",
+    "era": [
+     1900,
+     1940
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "narrow and deep one-storey brick bank on a main street (Plains Bank, Georgia, 1901, HABS GA-2218)",
+   "copy_for": "sz/ours/lib/en/props/bank.js",
+   "needs": [
+    "sz/ours/lib/en/props/bank_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/see_inside.js"
+   ],
+   "replaces": [
+    "bank"
+   ],
+   "target_m": [
+    7.1,
+    6.9,
+    16.1
+   ],
+   "source": "built by sz/ours/blender/bank.py for Cons & Coins, 2026-12-28; size and make-up: HABS GA-2218 written data (Library of Congress)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bank/",
    "glb": null,
-   "triangles": null
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "roof",
+     "ceiling",
+     "wall E"
+    ],
+    "works": [
+     "cage",
+     "safe"
+    ]
+   }
   }
  ]
 }
