@@ -1,5 +1,6 @@
-cp_a props/cabin_lantern 0 .5 check
-cp_b props/cabin_chair 0 .5 check
 cp_c props/cabin_front_door 0 .5 check
-cp_d props/cabin_water_pail 0 .5 check
-cp_e props/cabin_tin_box 0 .5 check
+cp_f props/cabin_window_shutter 0 .5 check
+cp_g props/cabin_axe 0 .5 check
+cp_h props/cabin_oil_lamp 0 .5 check
+cp_i props/cabin_snow_shovel 0 .5 check
+cp_j props/cabin_coffee_pot 0 .5 check
