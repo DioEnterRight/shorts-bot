@@ -725,10 +725,10 @@ def test_a_model_built_in_the_episode_cannot_hide_behind_a_library_name(tmp_path
     ep = tmp_path / "x"
     (ep / "sets").mkdir(parents=True)
     (ep / "props").mkdir()
-    (ep / "sets" / "crush_depot.js").write_text("", encoding="utf-8")
+    (ep / "sets" / "unsaved_depot.js").write_text("", encoding="utf-8")
     (ep / "props" / "loco.js").write_text("", encoding="utf-8")
-    (ep / "film.js").write_text("import * as D from './sets/crush_depot.js';\nimport * as O from './props/loco.js';\n", encoding="utf-8")
-    assert director.own_builds(ep) == ["crush_depot"]
+    (ep / "film.js").write_text("import * as D from './sets/unsaved_depot.js';\nimport * as O from './props/loco.js';\n", encoding="utf-8")
+    assert director.own_builds(ep) == ["unsaved_depot"]
     need = {"what": "the depot", "kind": "railway depot", "traction": "none", "year": 1896, "region": "US", "module": "depot"}
     found = director.model_check([need], director.modules_of(ep), own=director.own_builds(ep))
-    assert [f["kind"] for f in found] == ["model:no-facts"] and "crush_depot" in found[0]["what"]
+    assert [f["kind"] for f in found] == ["model:no-facts"] and "unsaved_depot" in found[0]["what"]

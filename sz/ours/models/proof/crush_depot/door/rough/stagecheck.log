@@ -1,0 +1,25 @@
+stagecheck: 0 figures, 13 objects, 284 frames at 10 fps ............
+camera: 0 s: 28.4 s, views over 280 degrees · followed 0 of 0 planned · flights 0
+places: P0@0.00s · shots: 2 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^depot$/ 0.3–1.2 · the full-model test works 'ticket shutter' by itself
+  free: /^ticket_window shutter \(in depot\)$/ 0.3–1.2 · the full-model test works 'ticket shutter' by itself
+  free: /^depot$/ 2.4–3.3 · the full-model test works 'waiting-room door' by itself
+  free: /^waiting-room door \(in depot\)$/ 2.4–3.3 · the full-model test works 'waiting-room door' by itself
+  free: /^depot$/ 10.6–11.5 · the full-model test works 'office door' by itself
+  free: /^office door \(in depot\)$/ 10.6–11.5 · the full-model test works 'office door' by itself
+  free: /^depot$/ 21.2–22.099999999999998 · the full-model test works 'baggage-room door' by itself
+  free: /^baggage-room door \(in depot\)$/ 21.2–22.099999999999998 · the full-model test works 'baggage-room door' by itself
+  free: /^depot$/ 17–17.9 · the full-model test works 'freight door' by itself
+  free: /^freight door \(in depot\)$/ 17–17.9 · the full-model test works 'freight door' by itself
+  free: /^depot$/ 23.9–24.799999999999997 · the full-model test works 'baggage-room window sash' by itself
+  free: /^baggage-room window sash \(in depot\)$/ 23.9–24.799999999999997 · the full-model test works 'baggage-room window sash' by itself
+  free: /^depot$/ 5–5.9 · the full-model test works 'end window sash' by itself
+  free: /^end window sash \(in depot\)$/ 5–5.9 · the full-model test works 'end window sash' by itself
+  free: /^depot$/ 8.6–9.5 · the full-model test works 'back window sash' by itself
+  free: /^back window sash \(in depot\)$/ 8.6–9.5 · the full-model test works 'back window sash' by itself
+  free: /^depot$/ 7–7.9 · the full-model test works 'stove door' by itself
+  free: /^stove door \(in depot\)$/ 7–7.9 · the full-model test works 'stove door' by itself
+  free: /^depot$/ 14.9–15.8 · the full-model test works 'telegraph key' by itself
+  free: /^telegraph key \(in depot\)$/ 14.9–15.8 · the full-model test works 'telegraph key' by itself
+STAGECHECK: pass (no findings)
