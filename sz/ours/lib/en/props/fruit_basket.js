@@ -16,7 +16,10 @@ const BALLS = {
 // how far each drawn shape stands out of its balls (measured on the meshes): kept clear between fruit
 const PAD = { apple: .0036, orange: .0014, pear: .0019, lemon: .0028 };
 const COUNT = { apple: 13, orange: 11, pear: 8, lemon: 9 };
-const SHINE = { apple: [.28, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh
+// calm(): the shine never gets brighter than the lit skin allows: on the round shoulder of an apple the low sun drew a glowing white ring
+const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('vec3 totalDiffuse =', `{ vec3 cap = ${a.toFixed(3)} * ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) + ${b.toFixed(3)}; reflectedLight.directSpecular = min( reflectedLight.directSpecular, cap ); reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, cap ); }
+	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => `${k} calm ${a} ${b}`; return m; };
+const SHINE = { apple: [.4, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh
 // the willow from inside: its floor, and how wide it is at a height (blender/shop_goods.py, less the rods and their weave)
 const FLOOR = .0135, wall = y => .142 + .05 * Math.pow(Math.max(0, Math.min(y, .178)) / .17, .8) - .0092, RIM = .186;
 
@@ -126,7 +129,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const heap = new THREE.Group(); heap.name = 'fruit'; group.add(heap);
   const fruit = settle(23), R = Lt.rng(91), shiny = new Map();
   // the skin shines and holds a little light: the grocery's own picture of it, lit from within by itself
-  const skin = (kind, m) => { if (!shiny.has(m)) { const c = m.clone(); if (c.map && /^fr_/.test(kind)) { const [rough, glow] = SHINE[kind.slice(3)]; c.roughness = rough; c.envMapIntensity = 1.15; c.emissive = new THREE.Color('#ffffff'); c.emissiveMap = c.map; c.emissiveIntensity = glow; if ('clearcoat' in c) { c.clearcoat = .35; c.clearcoatRoughness = .25; } } shiny.set(m, c); } return shiny.get(m); };
+  const skin = (kind, m) => { if (!shiny.has(m)) { const c = m.clone(); if (c.map && /^fr_/.test(kind)) { const [rough, glow] = SHINE[kind.slice(3)]; c.roughness = rough; c.envMapIntensity = 1.15; c.emissive = new THREE.Color('#ffffff'); c.emissiveMap = c.map; c.emissiveIntensity = glow; if ('clearcoat' in c) { c.clearcoat = kind === 'fr_apple' ? 0 : .35; c.clearcoatRoughness = .25; } if (kind === 'fr_apple') calm(c, .9, .1); } shiny.set(m, c); } return shiny.get(m); };
   for (const kind of Object.keys(COUNT)) {
     const mine = fruit.filter(f => f.kind === kind), poses = mine.map(f => pose(f, R));
     for (const [k, geo] of K.shapes['one_' + kind]) { const I = new THREE.InstancedMesh(geo, skin(k, K.mats[k]), poses.length); poses.forEach((m, i) => I.setMatrixAt(i, m)); I.name = `${kind}s`; I.castShadow = I.receiveShadow = true; exact(I, geo); heap.add(I); }
