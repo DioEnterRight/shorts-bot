@@ -46,7 +46,7 @@ const box = (w, h, d, col, name) => { const m = new THREE.Mesh(new THREE.BoxGeom
 //   ?bad=mailbagin the bag in one hand with the palm at its middle: 'hand-in-prop'; ?bad=lamp the BR hand lamp (props/br_handlamp.js) in one hand by its
 //   handle: it must PASS; ?bad=lampgap the lamp hung 8 cm under the hand: 'hand-gap'.
 // The ticket clerk's held things, one hand by the part named handle, arriving closed like the lamp: ?bad=stamp (props/hand_stamp.js) and ?bad=ticket (props/card_ticket.js) must PASS;
-// ?bad=stampgap | ticketgap hang it 8 cm under the hand: 'hand-gap'.
+// ?bad=stampgap | ticketgap hang it 16 cm (the stamp's knob stands 7 cm over its grip) | 8 cm under the hand: 'hand-gap'.
 // ?bad=nofree: the door is open but nobody throws the sack and nothing declares it free: it must fail 'self-moving' (the owner's "sacks from the air").
 async function vanScene(ctx, bad) {
   const MV = await import('./props/mail_van.js'), TR = await import('./props/train.js');
@@ -87,7 +87,7 @@ export async function build(ctx) {
   const STM = ['stamp', 'stampgap'].includes(bad) ? await import('./props/hand_stamp.js') : null, TKM = ['ticket', 'ticketgap'].includes(bad) ? await import('./props/card_ticket.js') : null, DESKM = STM || TKM, TOPG = !!(LAMPM || DESKM);   // TOPG: taken from above by a closed fist
   const libProp = () => { const inner = BAGM ? BAGM.build(ctx) : (LAMPM || DESKM).build(ctx), g = new THREE.Group();
     if (BAGM) bagGrip = { neck: inner.dims.neck, belly: inner.dims.belly };
-    inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : ['lampgap', 'stampgap', 'ticketgap'].includes(bad) ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
+    inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : bad === 'stampgap' ? -.16 : ['lampgap', 'ticketgap'].includes(bad) ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
     g.add(inner.group); g.name = BAGM ? 'mail bag' : STM ? 'stamp' : TKM ? 'rail ticket' : 'hand lamp'; return g; };
   const parcel = BAGM || LAMPM || DESKM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
   if (bad !== 'bucket' && !BAGM && !LAMPM && !DESKM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
