@@ -2,6 +2,7 @@
 # sheets.sh: pictures and checks of our models on a GitHub runner, without touching this checkout's branch or index.
 #   bash sz/ours/ci/sheets.sh <lane> "<name> <page> <stills> <scale> [check]" ["<line 2>" ...]     push, wait, fetch into sz/ws/qc/sheets/<name>/ (about 5 minutes)
 #   a line "door <id> rough|mid" draws that stage of the full-model test there and puts its evidence into sz/ours/models/proof/<id>/door/<stage>/
+#   one line "door <id> final" alone: the whole film in four parts, joined there (model-final.yml; hours; SPANS_AT_ONCE=1..4 machines)
 #   a line "round <id> <n> [stills]" does one measured round there: proof/<id>/r<n>/, full-size stills and the GLB in sz/ws/qc/ex-models/<id>/
 #   bash sz/ours/ci/sheets.sh <lane> fetch                                                       wait for and fetch the lane's last run again
 # The pushed branch wip/model-sheets-<lane> is origin/main plus the files listed in PUT (as they stand on disk): nothing else of this checkout leaves the PC. Never a force push.
@@ -11,7 +12,8 @@ export MSYS_NO_PATHCONV=1; R=DioEnterRight/shorts-bot; cd "$(git rev-parse --sho
 if [ "$1" != fetch ]; then
   t=$T/a; mkdir -p "$t"; printf '%s\n' "$@" > "$t/list"; export GIT_INDEX_FILE=$t/index; git read-tree origin/main
   put(){ git update-index --add --cacheinfo "100644,$(git hash-object -w --path "$2" "$1"),$2"; }
-  put sz/ours/ci/model-sheets.yml .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
+  w=sz/ours/ci/model-sheets.yml; case "$*" in "door "*" final") w=$t/final.yml; sed "s/max-parallel: 1/max-parallel: ${SPANS_AT_ONCE:-1}/" sz/ours/ci/model-final.yml > "$w";; esac   # one film, alone in its run
+  put "$w" .github/workflows/model-sheets.yml; put sz/ours/ci/model_sheet.sh sz/ours/ci/model_sheet.sh; put "$t/list" sz/ours/tests/model_sheets.txt
   for f in sz/ours/lib/*.js sz/ours/lib/en/props/*.js sz/ours/lib/hi/props/*.js sz/ours/lib/en/sets/*.js sz/ours/lib/hi/sets/*.js sz/ours/lib/tex/*.jpg sz/ours/tools/{add-ours,opencheck,walkcheck,patient}.mjs sz/ws/package.json sz/ws/package-lock.json; do [ -f "$f" ] && put "$f" "$f"; done
   # the full-model test needs its own tools, the director and the library table
   if printf '%s\n' "$@" | grep -Eq '^(door|round) '; then for f in pipeline/*.py sz/__init__.py sz/ours/__init__.py sz/ours/tools/*.{py,mjs} sz/ours/tests/lib_test/{film.js,timeline.json} sz/ours/tests/lib_test/sets/*.js sz/ours/models/INDEX.json; do [ -f "$f" ] && put "$f" "$f"; done; fi
