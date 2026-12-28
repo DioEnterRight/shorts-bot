@@ -10548,11 +10548,11 @@
    "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_disc/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_disc.glb",
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole. Looks strange but is right: it is money, a stone taller than a man with a hole for the carrying pole; the rim is broken and uneven.",
-   "poly": 93160,
+   "poly": 148396,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -10578,7 +10578,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    1.8046,
+    1.7927,
+    2.479
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "carrying pole",
+     "part": "carrying pole",
+     "kind": "push",
+     "motion": "drawn out of the hole and laid on the ground",
+     "limits": {
+      "m": [
+       0,
+       1.7960512938109536
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wallet_card",
@@ -11701,7 +11722,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/h4_watch_cushion.glb",
    "budget": "Hand thing seen close: up to 150,000 triangles.",
    "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
@@ -11746,7 +11767,193 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 131056,
+   "size_m": [
+    0.2979,
+    0.1095,
+    0.2969
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.0848,
+      "z": -0.09512000000000001
+     },
+     "from": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.077,
+      "y": 0.092,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.061200000000000004,
+      "y": 0.11063,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "cushion edge",
+     "part": "cushion",
+     "kind": "pull",
+     "at": {
+      "x": 0.1045,
+      "y": 0.02,
+      "z": 0
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.06
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seconds hand",
+     "part": "seconds hand",
+     "kind": "turn",
+     "motion": "sweeps once a minute",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "watch",
+     "part": "watch",
+     "kind": "push",
+     "motion": "raised out of its hollow, to be taken up",
+     "limits": {
+      "m": [
+       0,
+       0.012
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "watch_home",
@@ -11786,9 +11993,9 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/watch_home/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/watch_home.glb",
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches. In the hand pictures: the cast's hands are flat mittens without a separate thumb or fingers, and this watch is smaller than a palm, so it lies on the open mitten, shown to the lens.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11831,7 +12038,162 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 88580,
+   "size_m": [
+    0.0505,
+    0.0239,
+    0.0728
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.02112,
+      "z": -0.041612
+     }
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.037250000000000005,
+      "y": 0.028,
+      "z": 0
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.026220000000000004,
+      "y": 0.034405500000000006,
+      "z": 0
+     }
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "knob",
+     "at": {
+      "x": -0.01039896,
+      "y": 0.0072,
+      "z": -0.0011998800000000002
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.024
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "stone_cross",
@@ -11942,11 +12304,11 @@
    "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/bombay_taxi/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/bombay_taxi.glb",
    "triangles": 144564,
    "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
    "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India). From the driver's seat the bonnet still stands open: its dark, sunlit underside fills the windscreen, seen through clear glass.",
-   "poly": 144564,
+   "poly": 148020,
    "grips": [],
    "film": {
     "set": "street",
@@ -11997,7 +12359,277 @@
      "rear seat",
      "steering wheel"
     ]
-   }
+   },
+   "size_m": [
+    3.9338,
+    1.4692,
+    1.5032
+   ],
+   "sections": [
+    "cabin"
+   ],
+   "opens": [
+    {
+     "name": "front door right",
+     "part": "front door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window right",
+     "part": "front window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door right",
+     "part": "rear door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window right",
+     "part": "rear window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door left",
+     "part": "front door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window left",
+     "part": "front window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door left",
+     "part": "rear door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window left",
+     "part": "rear window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bonnet",
+     "part": "bonnet",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boot lid",
+     "part": "boot lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "steering wheel",
+     "part": "steering wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gear lever",
+     "part": "gear lever",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "meter flag",
+     "part": "meter flag",
+     "kind": "turn",
+     "motion": "turned down when the cab is hired",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glove box",
+     "part": "glove box",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 1",
+     "part": "wiper 1",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 2",
+     "part": "wiper 2",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 1",
+     "part": "pedal 1",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 2",
+     "part": "pedal 2",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 3",
+     "part": "pedal 3",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "engine fan",
+     "part": "engine fan",
+     "kind": "turn",
+     "motion": "fan",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "ship_cannon",
@@ -12379,11 +13011,11 @@
    "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/earth_mound/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/earth_mound.glb",
    "triangles": null,
    "budget": "Ground thing: up to 150,000 triangles.",
    "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
-   "poly": null,
+   "poly": 61848,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -12409,7 +13041,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    4.2632,
+    0.9527,
+    2.7331
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "stone_crypt",
@@ -12447,12 +13086,23 @@
    "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_crypt/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_crypt.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
-   "poly": null,
-   "grips": [],
+   "poly": 140721,
+   "grips": [
+    {
+     "name": "door ring",
+     "part": "vault door",
+     "kind": "pull",
+     "at": {
+      "x": 0.4,
+      "y": 1.45,
+      "z": 3.07
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12489,7 +13139,30 @@
     "works": [
      "coffin"
     ]
-   }
+   },
+   "size_m": [
+    4.94,
+    5.545,
+    6.7715
+   ],
+   "sections": [
+    "chamber"
+   ],
+   "opens": [
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "swung out on its two pins",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A"
+    }
+   ]
   },
   {
    "id": "kattumaram",
@@ -12612,7 +13285,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
    "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery.",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -12686,11 +13359,11 @@
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
    "grips": [],
    "film": {
-    "set": "small_counter",
+    "set": "meadow",
     "at": [
      0,
      0,
-     0
+     14
     ],
     "yaw": 0,
     "beside": {
@@ -12982,8 +13655,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/striped_scarf.glb",
+   "triangles": null,
+   "poly": 94672,
+   "size_m": [
+    0.34,
+    1.0348,
+    0.1181
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "umbrella",
@@ -13131,8 +13812,72 @@
      "lamp"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/sentry_box.glb",
+   "triangles": null,
+   "poly": 126140,
+   "size_m": [
+    1.3133,
+    2.48,
+    1.333
+   ],
+   "grips": [],
+   "sections": [
+    "guard room"
+   ],
+   "opens": [
+    {
+     "name": "latch spindle",
+     "part": "latch spindle",
+     "kind": "turn",
+     "motion": "turn both handles down on the through spindle",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "entry door",
+     "part": "entry door",
+     "kind": "hinge",
+     "motion": "swing outward on two strap hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side casement",
+     "part": "side casement",
+     "kind": "hinge",
+     "motion": "swing the sash out from the front stile",
+     "limits": {
+      "deg": [
+       0,
+       82
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "firebox door",
+     "part": "firebox door",
+     "kind": "hinge",
+     "motion": "swing the glazed iron leaf towards the room",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fruit_basket",
@@ -13269,8 +14014,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/deer_head.glb",
+   "triangles": null,
+   "poly": 145630,
+   "size_m": [
+    0.4748,
+    0.7915,
+    0.3293
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "tin_sauce",
@@ -13436,6 +14189,86 @@
    },
    "glb": null,
    "triangles": null
+  },
+  {
+   "id": "bank",
+   "what": "Small one-storey American town bank of about 1901: brick front with three arched bays, date stone, corbelled cornice and tin canopy, double doors, sash windows, a banking room with marble floor, pressed-tin ceiling and a teller counter with brass cage, a strong room with an iron door and deposit boxes, a back office with a fireplace (ours, real size)",
+   "module": "sz/ours/lib/en/props/bank.js",
+   "episode_path": "props/bank.js",
+   "demo": "m=props/bank",
+   "tags": {
+    "kind": "bank",
+    "power": "none",
+    "era": [
+     1900,
+     1940
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "narrow and deep one-storey brick bank on a main street (Plains Bank, Georgia, 1901, HABS GA-2218)",
+   "copy_for": "sz/ours/lib/en/props/bank.js",
+   "needs": [
+    "sz/ours/lib/en/props/bank_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/see_inside.js"
+   ],
+   "replaces": [
+    "bank"
+   ],
+   "target_m": [
+    7.1,
+    6.9,
+    16.1
+   ],
+   "source": "built by sz/ours/blender/bank.py for Cons & Coins, 2026-12-28; size and make-up: HABS GA-2218 written data (Library of Congress)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bank/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "roof",
+     "ceiling",
+     "wall E"
+    ],
+    "works": [
+     "cage",
+     "safe"
+    ]
+   }
   }
  ]
 }
