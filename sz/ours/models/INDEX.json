@@ -13359,11 +13359,11 @@
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
    "grips": [],
    "film": {
-    "set": "small_counter",
+    "set": "meadow",
     "at": [
      0,
      0,
-     0
+     14
     ],
     "yaw": 0,
     "beside": {
