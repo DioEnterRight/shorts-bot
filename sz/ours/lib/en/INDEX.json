@@ -1739,17 +1739,6 @@
    "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-spot:workshop",
-   "name": "workshop",
-   "kind": "places",
-   "source": "kit-spot",
-   "path": ".claude/skills/animated-shorts-kit/library/environments/spots.json",
-   "uses": 4,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-character:goldman",
    "name": "goldman",
    "kind": "cast",
@@ -4817,7 +4806,7 @@
    "replaces": [
     "basket__fruit"
    ],
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:deer_head",
@@ -4940,7 +4929,7 @@
    "replaces": [
     "workshop"
    ],
-   "status": "to rebuild"
+   "status": "ready"
   },
   {
    "id": "ours:cabin_chair",
@@ -5832,6 +5821,918 @@
     "region": "US",
     "scale": 1.0,
     "part_of": "cabin"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_rip_saw",
+   "name": "workshop_rip_saw",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_rip_saw.js",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_hand_saw",
+   "name": "workshop_hand_saw",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_hand_saw.js",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tenon_saw",
+   "name": "workshop_tenon_saw",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tenon_saw.js",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_coping_saw",
+   "name": "workshop_coping_saw",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_coping_saw.js",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_claw_hammer",
+   "name": "workshop_claw_hammer",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_claw_hammer.js",
+   "tags": {
+    "kind": "hammer",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_try_square",
+   "name": "workshop_try_square",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_try_square.js",
+   "tags": {
+    "kind": "square",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_brace",
+   "name": "workshop_brace",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_brace.js",
+   "tags": {
+    "kind": "drill",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_spokeshave",
+   "name": "workshop_spokeshave",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_spokeshave.js",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_pincers",
+   "name": "workshop_pincers",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_pincers.js",
+   "tags": {
+    "kind": "pincers",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_chalk_line",
+   "name": "workshop_chalk_line",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_chalk_line.js",
+   "tags": {
+    "kind": "chalk line",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_chisel_1in",
+   "name": "workshop_chisel_1in",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_chisel_1in.js",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_chisel_34in",
+   "name": "workshop_chisel_34in",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_chisel_34in.js",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_chisel_12in",
+   "name": "workshop_chisel_12in",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_chisel_12in.js",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_chisel_14in",
+   "name": "workshop_chisel_14in",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_chisel_14in.js",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_firmer_chisel",
+   "name": "workshop_firmer_chisel",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_firmer_chisel.js",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_screwdriver_large",
+   "name": "workshop_screwdriver_large",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_screwdriver_large.js",
+   "tags": {
+    "kind": "screwdriver",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_screwdriver_small",
+   "name": "workshop_screwdriver_small",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_screwdriver_small.js",
+   "tags": {
+    "kind": "screwdriver",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_jack_plane",
+   "name": "workshop_jack_plane",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_jack_plane.js",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_smoothing_plane",
+   "name": "workshop_smoothing_plane",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_smoothing_plane.js",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_mallet",
+   "name": "workshop_mallet",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_mallet.js",
+   "tags": {
+    "kind": "mallet",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_marking_gauge",
+   "name": "workshop_marking_gauge",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_marking_gauge.js",
+   "tags": {
+    "kind": "marking gauge",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_folding_rule",
+   "name": "workshop_folding_rule",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_folding_rule.js",
+   "tags": {
+    "kind": "rule",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_glue_pot",
+   "name": "workshop_glue_pot",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_glue_pot.js",
+   "tags": {
+    "kind": "glue pot",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_oil_can",
+   "name": "workshop_oil_can",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_oil_can.js",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_oilstone",
+   "name": "workshop_oilstone",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_oilstone.js",
+   "tags": {
+    "kind": "sharpening stone",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_auger_bits",
+   "name": "workshop_auger_bits",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_auger_bits.js",
+   "tags": {
+    "kind": "drill bits",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_files",
+   "name": "workshop_files",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_files.js",
+   "tags": {
+    "kind": "file",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_screw_tins",
+   "name": "workshop_screw_tins",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_screw_tins.js",
+   "tags": {
+    "kind": "screws",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_glass_paper",
+   "name": "workshop_glass_paper",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_glass_paper.js",
+   "tags": {
+    "kind": "sandpaper",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_sash_cord",
+   "name": "workshop_sash_cord",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_sash_cord.js",
+   "tags": {
+    "kind": "rope",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_drawing_knife",
+   "name": "workshop_drawing_knife",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_drawing_knife.js",
+   "tags": {
+    "kind": "drawing knife",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tin_red",
+   "name": "workshop_tin_red",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tin_red.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tin_green",
+   "name": "workshop_tin_green",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tin_green.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tin_blue",
+   "name": "workshop_tin_blue",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tin_blue.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tin_plain",
+   "name": "workshop_tin_plain",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tin_plain.js",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_screw_jar",
+   "name": "workshop_screw_jar",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_screw_jar.js",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_g_cramp_large",
+   "name": "workshop_g_cramp_large",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_g_cramp_large.js",
+   "tags": {
+    "kind": "clamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_g_cramp_small",
+   "name": "workshop_g_cramp_small",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_g_cramp_small.js",
+   "tags": {
+    "kind": "clamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_sawing_trestle",
+   "name": "workshop_sawing_trestle",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_sawing_trestle.js",
+   "tags": {
+    "kind": "trestle",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_offcut_crate",
+   "name": "workshop_offcut_crate",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_offcut_crate.js",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_tool_box",
+   "name": "workshop_tool_box",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_tool_box.js",
+   "tags": {
+    "kind": "tool box",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_hanging_lamp",
+   "name": "workshop_hanging_lamp",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_hanging_lamp.js",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_broom",
+   "name": "workshop_broom",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_broom.js",
+   "tags": {
+    "kind": "broom",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_apron",
+   "name": "workshop_apron",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_apron.js",
+   "tags": {
+    "kind": "apron",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_stool",
+   "name": "workshop_stool",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_stool.js",
+   "tags": {
+    "kind": "stool",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_grindstone",
+   "name": "workshop_grindstone",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_grindstone.js",
+   "tags": {
+    "kind": "grindstone",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_bench",
+   "name": "workshop_bench",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_bench.js",
+   "tags": {
+    "kind": "workbench",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:workshop_drawer_chest",
+   "name": "workshop_drawer_chest",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/workshop_drawer_chest.js",
+   "tags": {
+    "kind": "chest of drawers",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
    },
    "status": "to rebuild"
   }

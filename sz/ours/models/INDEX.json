@@ -17314,6 +17314,1554 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/spares/cabin.json",
    "glb": null
+  },
+  {
+   "id": "workshop_rip_saw",
+   "what": "rip saw, 26 in, with an open beech handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_rip_saw.js",
+   "episode_path": "props/workshop_rip_saw.js",
+   "demo": "m=props/workshop_rip_saw",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "rip saw, 26 in, with an open beech handle",
+   "copy_for": "sz/ours/lib/en/props/workshop_rip_saw.js",
+   "grips": [],
+   "poly": 2930,
+   "size_m": [
+    0.184,
+    0.782,
+    0.025
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_hand_saw",
+   "what": "panel hand saw, 22 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_hand_saw.js",
+   "episode_path": "props/workshop_hand_saw.js",
+   "demo": "m=props/workshop_hand_saw",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "panel hand saw, 22 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_hand_saw.js",
+   "grips": [],
+   "poly": 2978,
+   "size_m": [
+    0.164,
+    0.682,
+    0.025
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tenon_saw",
+   "what": "tenon saw, 12 in, with a brass back (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tenon_saw.js",
+   "episode_path": "props/workshop_tenon_saw.js",
+   "demo": "m=props/workshop_tenon_saw",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "tenon saw, 12 in, with a brass back",
+   "copy_for": "sz/ours/lib/en/props/workshop_tenon_saw.js",
+   "grips": [],
+   "poly": 3126,
+   "size_m": [
+    0.139,
+    0.429,
+    0.025
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_coping_saw",
+   "what": "coping saw (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_coping_saw.js",
+   "episode_path": "props/workshop_coping_saw.js",
+   "demo": "m=props/workshop_coping_saw",
+   "tags": {
+    "kind": "saw",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "coping saw",
+   "copy_for": "sz/ours/lib/en/props/workshop_coping_saw.js",
+   "grips": [],
+   "poly": 992,
+   "size_m": [
+    0.283,
+    0.139,
+    0.031
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_claw_hammer",
+   "what": "claw hammer with an ash shaft (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_claw_hammer.js",
+   "episode_path": "props/workshop_claw_hammer.js",
+   "demo": "m=props/workshop_claw_hammer",
+   "tags": {
+    "kind": "hammer",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "claw hammer with an ash shaft",
+   "copy_for": "sz/ours/lib/en/props/workshop_claw_hammer.js",
+   "grips": [],
+   "poly": 868,
+   "size_m": [
+    0.134,
+    0.33,
+    0.033
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_try_square",
+   "what": "try square, rosewood stock with brass (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_try_square.js",
+   "episode_path": "props/workshop_try_square.js",
+   "demo": "m=props/workshop_try_square",
+   "tags": {
+    "kind": "square",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "try square, rosewood stock with brass",
+   "copy_for": "sz/ours/lib/en/props/workshop_try_square.js",
+   "grips": [],
+   "poly": 628,
+   "size_m": [
+    0.192,
+    0.292,
+    0.018
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_brace",
+   "what": "carpenter's brace with a 10 in sweep (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_brace.js",
+   "episode_path": "props/workshop_brace.js",
+   "demo": "m=props/workshop_brace",
+   "tags": {
+    "kind": "drill",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "carpenter's brace with a 10 in sweep",
+   "copy_for": "sz/ours/lib/en/props/workshop_brace.js",
+   "grips": [],
+   "poly": 1936,
+   "size_m": [
+    0.182,
+    0.383,
+    0.08
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_spokeshave",
+   "what": "iron spokeshave (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_spokeshave.js",
+   "episode_path": "props/workshop_spokeshave.js",
+   "demo": "m=props/workshop_spokeshave",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "iron spokeshave",
+   "copy_for": "sz/ours/lib/en/props/workshop_spokeshave.js",
+   "grips": [],
+   "poly": 684,
+   "size_m": [
+    0.253,
+    0.047,
+    0.027
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_pincers",
+   "what": "pincers (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_pincers.js",
+   "episode_path": "props/workshop_pincers.js",
+   "demo": "m=props/workshop_pincers",
+   "tags": {
+    "kind": "pincers",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "pincers",
+   "copy_for": "sz/ours/lib/en/props/workshop_pincers.js",
+   "grips": [],
+   "poly": 592,
+   "size_m": [
+    0.067,
+    0.217,
+    0.024
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_chalk_line",
+   "what": "chalk line on a wooden reel (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_chalk_line.js",
+   "episode_path": "props/workshop_chalk_line.js",
+   "demo": "m=props/workshop_chalk_line",
+   "tags": {
+    "kind": "chalk line",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "chalk line on a wooden reel",
+   "copy_for": "sz/ours/lib/en/props/workshop_chalk_line.js",
+   "grips": [],
+   "poly": 1104,
+   "size_m": [
+    0.068,
+    0.068,
+    0.04
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_chisel_1in",
+   "what": "bevel-edged chisel, 1 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_chisel_1in.js",
+   "episode_path": "props/workshop_chisel_1in.js",
+   "demo": "m=props/workshop_chisel_1in",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "bevel-edged chisel, 1 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_chisel_1in.js",
+   "grips": [],
+   "poly": 836,
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_chisel_34in",
+   "what": "bevel-edged chisel, 3/4 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_chisel_34in.js",
+   "episode_path": "props/workshop_chisel_34in.js",
+   "demo": "m=props/workshop_chisel_34in",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "bevel-edged chisel, 3/4 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_chisel_34in.js",
+   "grips": [],
+   "poly": 828,
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_chisel_12in",
+   "what": "bevel-edged chisel, 1/2 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_chisel_12in.js",
+   "episode_path": "props/workshop_chisel_12in.js",
+   "demo": "m=props/workshop_chisel_12in",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "bevel-edged chisel, 1/2 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_chisel_12in.js",
+   "grips": [],
+   "poly": 828,
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_chisel_14in",
+   "what": "bevel-edged chisel, 1/4 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_chisel_14in.js",
+   "episode_path": "props/workshop_chisel_14in.js",
+   "demo": "m=props/workshop_chisel_14in",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "bevel-edged chisel, 1/4 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_chisel_14in.js",
+   "grips": [],
+   "poly": 828,
+   "size_m": [
+    0.03,
+    0.276,
+    0.03
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_firmer_chisel",
+   "what": "firmer chisel with a long handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_firmer_chisel.js",
+   "episode_path": "props/workshop_firmer_chisel.js",
+   "demo": "m=props/workshop_firmer_chisel",
+   "tags": {
+    "kind": "chisel",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "firmer chisel with a long handle",
+   "copy_for": "sz/ours/lib/en/props/workshop_firmer_chisel.js",
+   "grips": [],
+   "poly": 828,
+   "size_m": [
+    0.03,
+    0.286,
+    0.03
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_screwdriver_large",
+   "what": "large screwdriver (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_screwdriver_large.js",
+   "episode_path": "props/workshop_screwdriver_large.js",
+   "demo": "m=props/workshop_screwdriver_large",
+   "tags": {
+    "kind": "screwdriver",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "large screwdriver",
+   "copy_for": "sz/ours/lib/en/props/workshop_screwdriver_large.js",
+   "grips": [],
+   "poly": 656,
+   "size_m": [
+    0.031,
+    0.284,
+    0.031
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_screwdriver_small",
+   "what": "small screwdriver (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_screwdriver_small.js",
+   "episode_path": "props/workshop_screwdriver_small.js",
+   "demo": "m=props/workshop_screwdriver_small",
+   "tags": {
+    "kind": "screwdriver",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "small screwdriver",
+   "copy_for": "sz/ours/lib/en/props/workshop_screwdriver_small.js",
+   "grips": [],
+   "poly": 656,
+   "size_m": [
+    0.031,
+    0.239,
+    0.031
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_jack_plane",
+   "what": "iron jack plane, 14 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_jack_plane.js",
+   "episode_path": "props/workshop_jack_plane.js",
+   "demo": "m=props/workshop_jack_plane",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "iron jack plane, 14 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_jack_plane.js",
+   "grips": [],
+   "poly": 2144,
+   "size_m": [
+    0.359,
+    0.122,
+    0.079
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_smoothing_plane",
+   "what": "iron smoothing plane, 9 3/4 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_smoothing_plane.js",
+   "episode_path": "props/workshop_smoothing_plane.js",
+   "demo": "m=props/workshop_smoothing_plane",
+   "tags": {
+    "kind": "plane",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "iron smoothing plane, 9 3/4 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_smoothing_plane.js",
+   "grips": [],
+   "poly": 2068,
+   "size_m": [
+    0.255,
+    0.122,
+    0.118
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_mallet",
+   "what": "joiner's beech mallet (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_mallet.js",
+   "episode_path": "props/workshop_mallet.js",
+   "demo": "m=props/workshop_mallet",
+   "tags": {
+    "kind": "mallet",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "joiner's beech mallet",
+   "copy_for": "sz/ours/lib/en/props/workshop_mallet.js",
+   "grips": [],
+   "poly": 340,
+   "size_m": [
+    0.357,
+    0.076,
+    0.215
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_marking_gauge",
+   "what": "marking gauge (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_marking_gauge.js",
+   "episode_path": "props/workshop_marking_gauge.js",
+   "demo": "m=props/workshop_marking_gauge",
+   "tags": {
+    "kind": "marking gauge",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "marking gauge",
+   "copy_for": "sz/ours/lib/en/props/workshop_marking_gauge.js",
+   "grips": [],
+   "poly": 632,
+   "size_m": [
+    0.218,
+    0.072,
+    0.086
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_folding_rule",
+   "what": "folding boxwood rule, shut (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_folding_rule.js",
+   "episode_path": "props/workshop_folding_rule.js",
+   "demo": "m=props/workshop_folding_rule",
+   "tags": {
+    "kind": "rule",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "folding boxwood rule, shut",
+   "copy_for": "sz/ours/lib/en/props/workshop_folding_rule.js",
+   "grips": [],
+   "poly": 176,
+   "size_m": [
+    0.238,
+    0.007,
+    0.067
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_glue_pot",
+   "what": "cast-iron glue kettle with its brush (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_glue_pot.js",
+   "episode_path": "props/workshop_glue_pot.js",
+   "demo": "m=props/workshop_glue_pot",
+   "tags": {
+    "kind": "glue pot",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "cast-iron glue kettle with its brush",
+   "copy_for": "sz/ours/lib/en/props/workshop_glue_pot.js",
+   "grips": [],
+   "poly": 1708,
+   "size_m": [
+    0.149,
+    0.219,
+    0.148
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_oil_can",
+   "what": "long-spouted oil can (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_oil_can.js",
+   "episode_path": "props/workshop_oil_can.js",
+   "demo": "m=props/workshop_oil_can",
+   "tags": {
+    "kind": "oil can",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "long-spouted oil can",
+   "copy_for": "sz/ours/lib/en/props/workshop_oil_can.js",
+   "grips": [],
+   "poly": 704,
+   "size_m": [
+    0.103,
+    0.201,
+    0.094
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_oilstone",
+   "what": "oilstone in its wooden box (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_oilstone.js",
+   "episode_path": "props/workshop_oilstone.js",
+   "demo": "m=props/workshop_oilstone",
+   "tags": {
+    "kind": "sharpening stone",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "oilstone in its wooden box",
+   "copy_for": "sz/ours/lib/en/props/workshop_oilstone.js",
+   "grips": [],
+   "poly": 152,
+   "size_m": [
+    0.244,
+    0.042,
+    0.096
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_auger_bits",
+   "what": "six auger bits in a wooden rest (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_auger_bits.js",
+   "episode_path": "props/workshop_auger_bits.js",
+   "demo": "m=props/workshop_auger_bits",
+   "tags": {
+    "kind": "drill bits",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "six auger bits in a wooden rest",
+   "copy_for": "sz/ours/lib/en/props/workshop_auger_bits.js",
+   "grips": [],
+   "poly": 4912,
+   "size_m": [
+    0.23,
+    0.037,
+    0.237
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_files",
+   "what": "four files with ash handles (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_files.js",
+   "episode_path": "props/workshop_files.js",
+   "demo": "m=props/workshop_files",
+   "tags": {
+    "kind": "file",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "four files with ash handles",
+   "copy_for": "sz/ours/lib/en/props/workshop_files.js",
+   "grips": [],
+   "poly": 720,
+   "size_m": [
+    0.312,
+    0.025,
+    0.235
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_screw_tins",
+   "what": "five round tins of screws and nails, three of them open (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_screw_tins.js",
+   "episode_path": "props/workshop_screw_tins.js",
+   "demo": "m=props/workshop_screw_tins",
+   "tags": {
+    "kind": "screws",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "five round tins of screws and nails, three of them open",
+   "copy_for": "sz/ours/lib/en/props/workshop_screw_tins.js",
+   "grips": [],
+   "poly": 4440,
+   "size_m": [
+    0.362,
+    0.036,
+    0.256
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_glass_paper",
+   "what": "glass paper, cork block and pencils (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_glass_paper.js",
+   "episode_path": "props/workshop_glass_paper.js",
+   "demo": "m=props/workshop_glass_paper",
+   "tags": {
+    "kind": "sandpaper",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "glass paper, cork block and pencils",
+   "copy_for": "sz/ours/lib/en/props/workshop_glass_paper.js",
+   "grips": [],
+   "poly": 1536,
+   "size_m": [
+    0.339,
+    0.049,
+    0.199
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_sash_cord",
+   "what": "two hanks of sash cord and a ball of string (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_sash_cord.js",
+   "episode_path": "props/workshop_sash_cord.js",
+   "demo": "m=props/workshop_sash_cord",
+   "tags": {
+    "kind": "rope",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "two hanks of sash cord and a ball of string",
+   "copy_for": "sz/ours/lib/en/props/workshop_sash_cord.js",
+   "grips": [],
+   "poly": 6152,
+   "size_m": [
+    0.399,
+    0.076,
+    0.167
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_drawing_knife",
+   "what": "drawing knife and a green tool case (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_drawing_knife.js",
+   "episode_path": "props/workshop_drawing_knife.js",
+   "demo": "m=props/workshop_drawing_knife",
+   "tags": {
+    "kind": "drawing knife",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "drawing knife and a green tool case",
+   "copy_for": "sz/ours/lib/en/props/workshop_drawing_knife.js",
+   "grips": [],
+   "poly": 360,
+   "size_m": [
+    0.429,
+    0.052,
+    0.19
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tin_red",
+   "what": "red paint tin (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tin_red.js",
+   "episode_path": "props/workshop_tin_red.js",
+   "demo": "m=props/workshop_tin_red",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "red paint tin",
+   "copy_for": "sz/ours/lib/en/props/workshop_tin_red.js",
+   "grips": [],
+   "poly": 736,
+   "size_m": [
+    0.098,
+    0.117,
+    0.098
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tin_green",
+   "what": "green paint tin (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tin_green.js",
+   "episode_path": "props/workshop_tin_green.js",
+   "demo": "m=props/workshop_tin_green",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "green paint tin",
+   "copy_for": "sz/ours/lib/en/props/workshop_tin_green.js",
+   "grips": [],
+   "poly": 736,
+   "size_m": [
+    0.082,
+    0.097,
+    0.082
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tin_blue",
+   "what": "blue paint tin (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tin_blue.js",
+   "episode_path": "props/workshop_tin_blue.js",
+   "demo": "m=props/workshop_tin_blue",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "blue paint tin",
+   "copy_for": "sz/ours/lib/en/props/workshop_tin_blue.js",
+   "grips": [],
+   "poly": 736,
+   "size_m": [
+    0.102,
+    0.127,
+    0.102
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tin_plain",
+   "what": "plain tin (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tin_plain.js",
+   "episode_path": "props/workshop_tin_plain.js",
+   "demo": "m=props/workshop_tin_plain",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "plain tin",
+   "copy_for": "sz/ours/lib/en/props/workshop_tin_plain.js",
+   "grips": [],
+   "poly": 736,
+   "size_m": [
+    0.112,
+    0.082,
+    0.112
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_screw_jar",
+   "what": "glass jar of screws (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_screw_jar.js",
+   "episode_path": "props/workshop_screw_jar.js",
+   "demo": "m=props/workshop_screw_jar",
+   "tags": {
+    "kind": "jar",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "glass jar of screws",
+   "copy_for": "sz/ours/lib/en/props/workshop_screw_jar.js",
+   "grips": [],
+   "poly": 1444,
+   "size_m": [
+    0.076,
+    0.108,
+    0.076
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_g_cramp_large",
+   "what": "G-cramp, 6 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_g_cramp_large.js",
+   "episode_path": "props/workshop_g_cramp_large.js",
+   "demo": "m=props/workshop_g_cramp_large",
+   "tags": {
+    "kind": "clamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "G-cramp, 6 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_g_cramp_large.js",
+   "grips": [],
+   "poly": 1388,
+   "size_m": [
+    0.028,
+    0.297,
+    0.141
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_g_cramp_small",
+   "what": "G-cramp, 4 in (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_g_cramp_small.js",
+   "episode_path": "props/workshop_g_cramp_small.js",
+   "demo": "m=props/workshop_g_cramp_small",
+   "tags": {
+    "kind": "clamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "G-cramp, 4 in",
+   "copy_for": "sz/ours/lib/en/props/workshop_g_cramp_small.js",
+   "grips": [],
+   "poly": 1396,
+   "size_m": [
+    0.141,
+    0.257,
+    0.028
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_sawing_trestle",
+   "what": "sawing trestle (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_sawing_trestle.js",
+   "episode_path": "props/workshop_sawing_trestle.js",
+   "demo": "m=props/workshop_sawing_trestle",
+   "tags": {
+    "kind": "trestle",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "sawing trestle",
+   "copy_for": "sz/ours/lib/en/props/workshop_sawing_trestle.js",
+   "grips": [],
+   "poly": 692,
+   "size_m": [
+    0.8,
+    0.559,
+    0.384
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_offcut_crate",
+   "what": "slatted crate of offcuts (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_offcut_crate.js",
+   "episode_path": "props/workshop_offcut_crate.js",
+   "demo": "m=props/workshop_offcut_crate",
+   "tags": {
+    "kind": "crate",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "slatted crate of offcuts",
+   "copy_for": "sz/ours/lib/en/props/workshop_offcut_crate.js",
+   "grips": [],
+   "poly": 1984,
+   "size_m": [
+    0.518,
+    0.664,
+    0.385
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_tool_box",
+   "what": "open wooden tool box with a carrying bar (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_tool_box.js",
+   "episode_path": "props/workshop_tool_box.js",
+   "demo": "m=props/workshop_tool_box",
+   "tags": {
+    "kind": "tool box",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "open wooden tool box with a carrying bar",
+   "copy_for": "sz/ours/lib/en/props/workshop_tool_box.js",
+   "grips": [],
+   "poly": 848,
+   "size_m": [
+    0.56,
+    0.26,
+    0.234
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_hanging_lamp",
+   "what": "enamelled hanging lamp (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_hanging_lamp.js",
+   "episode_path": "props/workshop_hanging_lamp.js",
+   "demo": "m=props/workshop_hanging_lamp",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "enamelled hanging lamp",
+   "copy_for": "sz/ours/lib/en/props/workshop_hanging_lamp.js",
+   "grips": [],
+   "poly": 1764,
+   "size_m": [
+    0.312,
+    0.404,
+    0.312
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_broom",
+   "what": "broom with an ash handle (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_broom.js",
+   "episode_path": "props/workshop_broom.js",
+   "demo": "m=props/workshop_broom",
+   "tags": {
+    "kind": "broom",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "broom with an ash handle",
+   "copy_for": "sz/ours/lib/en/props/workshop_broom.js",
+   "grips": [],
+   "poly": 2380,
+   "size_m": [
+    0.301,
+    1.275,
+    0.055
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_apron",
+   "what": "canvas work apron (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_apron.js",
+   "episode_path": "props/workshop_apron.js",
+   "demo": "m=props/workshop_apron",
+   "tags": {
+    "kind": "apron",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "canvas work apron",
+   "copy_for": "sz/ours/lib/en/props/workshop_apron.js",
+   "grips": [],
+   "poly": 2348,
+   "size_m": [
+    0.378,
+    0.958,
+    0.052
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_stool",
+   "what": "three-legged wooden stool (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_stool.js",
+   "episode_path": "props/workshop_stool.js",
+   "demo": "m=props/workshop_stool",
+   "tags": {
+    "kind": "stool",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "three-legged wooden stool",
+   "copy_for": "sz/ours/lib/en/props/workshop_stool.js",
+   "grips": [],
+   "poly": 724,
+   "size_m": [
+    0.331,
+    0.467,
+    0.326
+   ],
+   "opens": [],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_grindstone",
+   "what": "treadle grindstone in its stand with a water trough; it turns (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_grindstone.js",
+   "episode_path": "props/workshop_grindstone.js",
+   "demo": "m=props/workshop_grindstone",
+   "tags": {
+    "kind": "grindstone",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "treadle grindstone in its stand with a water trough; it turns",
+   "copy_for": "sz/ours/lib/en/props/workshop_grindstone.js",
+   "grips": [],
+   "poly": 4660,
+   "size_m": [
+    0.88,
+    0.872,
+    0.469
+   ],
+   "opens": [
+    "grindstone"
+   ],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_bench",
+   "what": "joiner's bench with a quick-release vice that opens and turns (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_bench.js",
+   "episode_path": "props/workshop_bench.js",
+   "demo": "m=props/workshop_bench",
+   "tags": {
+    "kind": "workbench",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "joiner's bench with a quick-release vice that opens and turns",
+   "copy_for": "sz/ours/lib/en/props/workshop_bench.js",
+   "grips": [],
+   "poly": 14124,
+   "size_m": [
+    2.45,
+    0.87,
+    0.943
+   ],
+   "opens": [
+    "vice jaw",
+    "vice handle"
+   ],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
+  },
+  {
+   "id": "workshop_drawer_chest",
+   "what": "chest of six drawers with their contents (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop_drawer_chest.js",
+   "episode_path": "props/workshop_drawer_chest.js",
+   "demo": "m=props/workshop_drawer_chest",
+   "tags": {
+    "kind": "chest of drawers",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1.0,
+    "part_of": "workshop"
+   },
+   "type": "chest of six drawers with their contents",
+   "copy_for": "sz/ours/lib/en/props/workshop_drawer_chest.js",
+   "grips": [],
+   "poly": 7448,
+   "size_m": [
+    1.21,
+    0.86,
+    0.512
+   ],
+   "opens": [
+    "drawer 5",
+    "drawer 6",
+    "drawer 3",
+    "drawer 4",
+    "drawer 1",
+    "drawer 2"
+   ],
+   "source": "a thing of workshop, the same shapes",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/spares/workshop.json",
+   "glb": null
   }
  ]
 }

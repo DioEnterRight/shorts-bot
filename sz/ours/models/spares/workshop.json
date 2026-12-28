@@ -566,11 +566,11 @@
    "what": "canvas work apron",
    "kind": "apron",
    "size_m": [
-    0.379,
+    0.378,
     0.958,
     0.052
    ],
-   "triangles": 5684,
+   "triangles": 2348,
    "opens": [],
    "module": "workshop_apron"
   },
@@ -596,7 +596,7 @@
     0.872,
     0.469
    ],
-   "triangles": 4616,
+   "triangles": 4660,
    "opens": [
     "grindstone"
    ],
@@ -611,7 +611,7 @@
     0.87,
     0.943
    ],
-   "triangles": 7902,
+   "triangles": 14124,
    "opens": [
     "vice jaw",
     "vice handle"
