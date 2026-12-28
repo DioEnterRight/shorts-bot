@@ -480,15 +480,17 @@ const hn = HANDS.map(key => key.replace(/#\d+$/, ''));
 // a rail, a pull or a lever the hand closes round (declared in railGrips, rule rail-grip; a group's own parts carry its name: 'brake lever 1 knob') is what it holds, not a surface it sinks into: from .4 s before to .4 s after the grip
 const railOf = (nm, w, t) => (D.railGrips || []).some(g => (nm === g.part || nm.startsWith(g.part + ' ')) && `${g.who} ${g.hand}` === w && t >= g.t0 - .4 && t <= g.t1 + .4);
 const onAt = (k, i, w) => !!(rows[k]?.I[i]?.v && rows[k].I[i].hs && rows[k].I[i].hs[w] != null);
+// how far a hand moved between two frames; 0 when it was not there in one of them (it only just came into the film)
+const hop = (a, b) => a && b ? Math.hypot(b[1] - a[1], b[2] - a[2], b[3] - a[3]) : 0;
 for (let h = 0; h < hn.length; h++) {
   const w = hn[h], inK = [], snK = [];
   rows.forEach((r, k) => { const S = r.S && r.S[h], P = r.P[h]; if (!S || !P) return;
     // the first surface under the palm that is not a prop this hand holds (on it now) and not a carried prop (it moves)
     const hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t));
     if (hit && P[2] - hit[0] < SURF && P[2] - hit[0] > -.5) inK.push(k);
-    if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = Math.hypot(P[1] - rows[k - 1].P[h][1], P[2] - rows[k - 1].P[h][2], P[3] - rows[k - 1].P[h][3]);
-      const nb = [k > 1 && !cutAt[k - 1] ? Math.hypot(rows[k - 1].P[h][1] - rows[k - 2].P[h][1], rows[k - 1].P[h][2] - rows[k - 2].P[h][2], rows[k - 1].P[h][3] - rows[k - 2].P[h][3]) : 0,
-        k + 1 < rows.length && !cutAt[k + 1] && rows[k + 1].P[h] ? Math.hypot(rows[k + 1].P[h][1] - P[1], rows[k + 1].P[h][2] - P[2], rows[k + 1].P[h][3] - P[3]) : 0];
+    if (k > 0 && !cutAt[k] && rows[k - 1].P[h]) { const d0 = hop(rows[k - 1].P[h], P);
+      const nb = [k > 1 && !cutAt[k - 1] ? hop(rows[k - 2].P[h], rows[k - 1].P[h]) : 0,
+        k + 1 < rows.length && !cutAt[k + 1] ? hop(P, rows[k + 1].P[h]) : 0];
       if (d0 / dt > SNAP && d0 > .08 && d0 > 3 * Math.max(...nb, .01)) snK.push(k); } });
   const surf = k => { const r = rows[k], S = r.S[h], P = r.P[h], hit = S.find(([y, id, nm]) => !(id >= 0 && moved.has(id) && (onAt(k, id, w) || (r.I[id]?.hd ?? 99) <= HAND)) && !railOf(nm, w, r.t)); return [hit[2] || (hit[1] >= 0 ? info.items[hit[1]].name : 'a surface'), P[2] - hit[0]]; };
   span('hand-in-surface', w, two2(inK), s => { const [nm, cl] = surf(s); return `the palm sinks into ${nm} (its centre ${cl < 0 ? Math.round(-cl * 100) + ' cm under' : Math.round(cl * 100) + ' cm over'} its surface, needs ≥ ${(SURF * 100).toFixed(1)} cm over it): keep the hand above every surface it is near: take and set down from the prop's sides, the fingers clear of the crate or table under it (lib/staging.js track reaches over the surface)`; });
