@@ -369,3 +369,31 @@ def test_no_hand_picture_of_a_prop_whose_middle_is_outside_the_frame(tmp_path, m
     assert "2 hand moments" in said[-1][3] and "2 more outside the picture" in said[-1][3]
     R.grip_sheet(ep, {"grips": [right]}, rep)
     assert len(drawn) == 1 and said[-1][2] is True and "1 more outside" in said[-1][3]
+
+
+def test_a_hand_that_only_just_appeared_does_not_stop_the_staging_check(tmp_path):
+    """28 Dec: a hand missing two frames ago crashed stagecheck.mjs. The jump rule's own lines run here on four frames."""
+    import re
+    import subprocess
+    src = (ROOT / "sz" / "ours" / "tools" / "stagecheck.mjs").read_text(encoding="utf-8")
+    hop = re.search(r"^const hop = .*$", src, re.M).group(0)
+    rule = src[src.index("    if (k > 0 && !cutAt[k] && rows[k - 1].P[h])"):src.index("snK.push(k); }") + len("snK.push(k); }")]
+    js = f"""{hop}
+const run = xs => {{ const rows = xs.map(x => ({{ P: [x === null ? null : [0, x, 0, 0]] }})), cutAt = [], h = 0, dt = 1 / 30, SNAP = 6, snK = [];
+  rows.forEach((r, k) => {{ const P = r.P[h]; if (!P) return;
+{rule} }}); return snK; }};
+console.log(JSON.stringify([run([null, 0, .01, .02]), run([0, .01, .02, null]), run([0, .01, .6, .61]), run([null, 0, .6, .61])]));"""
+    f = tmp_path / "rule.mjs"
+    f.write_text(js, encoding="utf-8")
+    got = subprocess.run(["node", str(f)], capture_output=True, text=True, encoding="utf-8", check=False)
+    assert got.returncode == 0, got.stderr
+    assert json.loads(got.stdout) == [[], [], [2], [2]]
+
+
+def test_every_brief_names_the_cut_limit_of_the_rule():
+    """The staging rule allows three hard cuts; a brief that still says two makes the judge name a fault that is none."""
+    kit = ROOT / ".claude" / "skills" / "animated-shorts-kit" / "brains"
+    for p in [ROOT / "sz" / "ours" / "MISTAKES.md", *(kit / n / "SKILL.md" for n in ("director", "free-en", "free-hi"))]:
+        text = p.read_text(encoding="utf-8").lower()
+        assert "at most 3" in text, p
+        assert "changes, at most 2" not in text and "time, at most 2" not in text and "at most 2 cuts" not in text, p
