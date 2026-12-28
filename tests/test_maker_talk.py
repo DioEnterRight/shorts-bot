@@ -182,6 +182,15 @@ def test_the_stills_judge_talks_too_but_never_about_hands(ep, monkeypatch):
     assert director.settled({"verdict": "fix", "fixes": fixes[:1]}, lie)["verdict"] == "fix" and "scene data" in lie[0]["fix"]
 
 
+def test_a_change_between_two_stills_reaches_back_to_the_cut_before_the_first_one(ep, monkeypatch):
+    monkeypatch.setattr(film_judge, "stage_film", lambda *a: ep / "film.mp4")
+    monkeypatch.setattr(film_judge, "frames", lambda f: [ep / "none" / "f1.jpg"])
+    spans = []
+    monkeypatch.setattr(maker_talk, "talk", lambda ep_, faults, *a: spans.extend((f["kind"], f["from"], f["to"]) for f in faults))
+    film_judge.talk_stills(ep, "rough", [{"strange": k, "where": "key_04_t03.50.jpg 3.5-5.5 s, wall", "what": "x"} for k in ("flicker", "floating")])
+    assert spans == [("flicker", 2.3, 5.7), ("floating", 3.3, 5.7)]
+
+
 def test_the_hanging_things_of_the_real_pair_films_are_all_listed():
     root = Path(__file__).resolve().parents[1] / "sz/ours/tests/judge_pairs"
     names = {}
