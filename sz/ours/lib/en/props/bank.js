@@ -57,13 +57,13 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
   const mats = {
     brick: brick([150, 74, 54], false, 31), brickside: brick([138, 68, 50], true, 37), brickdark: brick([112, 54, 42], false, 41),
     plaster: own(S.plaster, {}), paint: S.paint('#ded8c8', { gloss: .2, wear: .5 }), paintdark: S.paint('#56463a', { gloss: .25 }), sign: S.paint('#18291f', { gloss: .5 }), trim: S.paint('#e4ddcb', { gloss: .4 }), post: S.paint('#d3ccba', { gloss: .25, wear: .6 }),
-    gold: own(S.brass, { color: '#c9a255', roughness: .5 }), brass: own(S.brass, { roughness: .55 }), silver: S.nickel, iron: S.cast_iron, slot: S.slot, steel: own(S.cast_iron, { color: '#69707a', roughness: .6, metalness: .7 }), safeblack: plain('#141618', .5, { metalness: .4 }),
+    gold: own(S.brass, { color: '#c9a255', roughness: .5 }), brass: own(S.brass, { roughness: .55 }), silver: S.nickel, iron: S.cast_iron, slot: S.slot, steel: own(S.cast_iron, { color: '#a9b4b2', roughness: .62, metalness: .25 }), safeblack: plain('#33463f', .5, { metalness: .15 }), signgold: plain('#f0cf7c', .5),
     stone: own(S.concrete, { color: '#cfc7b4' }), concrete: S.concrete, tin: own(S.galvanized, { color: '#8d8a84' }), glass: S.glass, tar: S.tar, terracotta: S.clay,
     door: own(S.oak, { roughness: .42 }), oak: own(S.oak, { roughness: .5 }), walnut: S.oak_dark, bark: S.oak_dark,
     tile: Std({ map: chequer(), roughness: .34, envMapIntensity: .8 }), boards: Std({ map: boards(), roughness: .6 }), rug: Std({ map: carpet(), roughness: .98, envMapIntensity: .3 }),
     ceiling: Std({ map: tin(false), bumpMap: tin(true), bumpScale: 4, roughness: .48, metalness: .25 }), ceilingtrim: plain('#d6d1c2', .5, { metalness: .2 }),
     marble: Std({ map: veined('#e6e2d8', '96,94,96', 51, 1.3), roughness: .24, envMapIntensity: .8 }), marbledark: Std({ map: veined('#6c6a68', '226,222,214', 57, 1), roughness: .22 }),
-    leather: S.leather, paper: plain('#e9e0c6', .9), canvas: plain('#b09b72', .95), soot: plain('#0e0b09', 1),
+    leather: S.leather, paper: plain('#e9e0c6', .9), canvas: plain('#a8987a', .98), soot: plain('#0e0b09', 1),
     frosted: new THREE.MeshPhysicalMaterial({ color: '#dfe8e6', roughness: .62, transparent: true, opacity: .62 }),
     shade: plain('#1d5a3a', .2, { emissive: new THREE.Color('#0d3a22'), emissiveIntensity: .5 }), globe: plain('#f6ecd2', .25, { emissive: new THREE.Color('#ffdc9a'), emissiveIntensity: .9 }),
   };
@@ -107,7 +107,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'the vault', keys: [[21, 2.5, 1.8, -5.1, 1.6, 1.2, -6.1, 58], [22.4, .8, 1.7, -5.2, 2.1, 1.1, -6.1, 56], [25, 1.75, 1.65, -5.5, 1.9, 1.1, -6.8, 56], [27, 1.9, 1.65, -6.5, 2.0, .9, -7.6, 62], [29, 1.9, 1.65, -6.8, 1.6, .5, -7.8, 60], [31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62]] },
       { name: 'back office', keys: [[31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62], [32.4, 1.8, 1.65, -5.5, .4, 1.3, -5.8, 60], [34, -.8, 1.65, -6.4, -1.6, 1.2, -8.8, 56], [36, -1.55, 1.65, -7.6, -1.55, 1.2, -9.0, 58], [38, -1.55, 1.65, -9.3, .2, .9, -11.3, 62], [40, -1.2, 1.65, -10.4, 2.8, .8, -11.3, 64], [42, -1.3, 1.65, -10.9, -2.2, 1.1, -13.5, 62], [44, -1.4, 1.65, -11.2, -2.2, 1.2, -13.5, 60]] }],
       at: { 'front door L': 2.6, 'counter gate': 13.4, 'cash drawer': 17.4, 'vault door': 22.6, 'vault inner door': 25.0, 'safe door': 28.2, 'office door': 35.0, 'rear door': 42.2 } } });
-  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 9, 7], [-1.7, 3.0, -5.9, 10, 8], [1.4, 3.0, -3.4, 8, 7], [2.1, 2.35, -7.45, 9, 5], [.3, 3.0, -11.3, 14, 9]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
+  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 14, 8], [-1.7, 3.0, -5.9, 17, 9], [1.4, 3.0, -3.4, 13, 8], [2.1, 2.35, -7.45, 15, 6], [2.35, .95, -7.0, 4, 4], [.3, 3.0, -11.3, 28, 11]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
 }
 
