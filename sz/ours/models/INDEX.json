@@ -10810,7 +10810,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/ink_pad/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ink_pad.glb",
    "facts": "US patent 424,424 (Laughton, 1890): pads of felt under muslin, sheet-metal covers, preferably hinged. US patent 676,752 (1901) describes the earlier pads: metal cases with edges crimped inward toward the pad, and wooden blocks with a hinged metal cover. [A] every size (73 x 48 mm over the cover), the japanned blue, the gilt lines, the violet ink and the cover's opening angle of 109 degrees.",
    "grips": [],
    "held": false,
@@ -10824,7 +10824,6 @@
      "where": "japanned tin, bare tin, inked cloth"
     }
    ],
-   "status": "not saved yet",
    "film": {
     "set": "shop_counter",
     "at": [
@@ -10844,7 +10843,29 @@
       "t0.00"
      ]
     }
-   }
+   },
+   "poly": 6760,
+   "size_m": [
+    0.0732,
+    0.0601,
+    0.0669
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "ink pad lid",
+     "part": "ink pad lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       109
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wall_calendar",
@@ -10876,7 +10897,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/wall_calendar/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wall_calendar.glb",
    "facts": "A Quebec Central Railway calendar of 1898: a colour lithograph with a passenger train and its full calendar pad, 21 3/8 x 17 in over all, 15 x 11 in visible behind its mat (antiqueadvertising.com). A US calendar of 1896 keeps its twelve tear-away pages (Detroit Historical Society collection). Day tear-off calendars, glued or stapled at one end, are known from the 1870s-1882 (German Wikipedia 'Abreisskalender'). [A] the sheet's size 42 x 54 cm (between the visible and the over-all size of the 1898 piece), the DAY pad on a month sheet and its size 20 x 15 cm, the tin strips, the nail, the printed words and picture, how far a leaf lifts.",
    "grips": [],
    "held": false,
@@ -10890,7 +10911,6 @@
      "where": "printed card and paper, tin"
     }
    ],
-   "status": "not saved yet",
    "film": {
     "set": "wall",
     "at": [
@@ -10910,7 +10930,264 @@
       "t0.00"
      ]
     }
-   }
+   },
+   "poly": 2020,
+   "size_m": [
+    0.42,
+    0.54,
+    0.0113
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "day leaf",
+     "part": "calendar leaf 14",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       150
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "crush_depot",
+   "what": "Small wooden railroad depot of a Texas town, 1896: ticket window with shutter on the platform, ticket office, waiting room, baggage room, freight room; ten parts work (ours, real size)",
+   "module": "sz/ours/lib/en/sets/crush_depot.js",
+   "episode_path": "sets/crush_depot.js",
+   "demo": "m=sets/crush_depot",
+   "tags": {
+    "kind": "railway depot",
+    "power": "none",
+    "era": [
+     1887,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-storey wooden combination depot, board and batten, ticket window on the platform",
+   "copy_for": "sz/ours/lib/en/sets/crush_depot.js",
+   "needs": [
+    "sz/pack/plugin/skills/org-visual/engine/sets/town_kit.js (place() only)"
+   ],
+   "grips": [],
+   "poly": 90490,
+   "size_m": [
+    11.08,
+    6.69,
+    14.24
+   ],
+   "target_m": [
+    11.08,
+    6.69,
+    14.24
+   ],
+   "source": "built for Cons & Coins inside the film Crash at Crush, made whole by sz/ours/models/MODELS.md, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/proof/crush_depot/",
+   "glb": "sz/ours/models/glb/crush_depot.glb",
+   "facts": "Berg 1893 (Buildings and Structures of American Railroads, ch. XIX and appendix) and NPS form 64500223 (Railroad Resources of Kansas): passengers and freight under one roof, waiting room / office / freight and baggage, a picketed corner for baggage, upward sliding ticket panel over an oak shelf on brackets, fixed transom over the outside door, 6 x 7 ft sliding freight door on barn-door hangers, 3 1/2 ft wainscot under plaster, rough-lined freight room, stove on an iron pan, wide bracketed eaves, shingles, low platforms on all sides. A ticket window leading on to a platform is named by Berg; small depots without a bay window by NPS. Size with platform; the building alone 6.0 x 11.0 m (19.7 x 36.1 ft; Berg's plans 16 x 40 and 20 x 44 ft). [A] ochre and brown paint, ticket window 1.10 x 1.07 m with a brass grille (Berg: 20 x 24 in, iron wicket), all heights and room sizes, lamps, train board, check board, racks, hooks, all travels, the end of the era.",
+   "keywords": [
+    {
+     "k": "procedural architecture",
+     "where": "walls with every opening cut, four real rooms"
+    },
+    {
+     "k": "procedural modeling",
+     "where": "brackets, stove, bench irons, lamps"
+    },
+    {
+     "k": "PBR materials",
+     "where": "painted boards, oak counter, brass, iron, plaster, shingles, brick"
+    },
+    {
+     "k": "weathering",
+     "where": "worn paint, the worn patch on the counter"
+    },
+    {
+     "k": "shadow mapping",
+     "where": "the eave's shadow on the front, the sun patch on the counter"
+    },
+    {
+     "k": "global illumination",
+     "where": "a warm bounce light in the ticket office"
+    }
+   ],
+   "film": {
+    "set": "texas_town",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 45.84,
+    "state": {
+     "lamps": 1
+    },
+    "fill": [
+     0.35,
+     0
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t4.00"
+     ]
+    }
+   },
+   "sections": [
+    "ticket office",
+    "waiting room",
+    "baggage room",
+    "freight room"
+   ],
+   "opens": [
+    {
+     "name": "ticket shutter",
+     "part": "ticket_window shutter",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.17
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "waiting-room door",
+     "part": "waiting-room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       83
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "office door",
+     "part": "office door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "baggage-room door",
+     "part": "baggage-room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "freight door",
+     "part": "freight door",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.92
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "baggage-room window sash",
+     "part": "baggage-room window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "end window sash",
+     "part": "end window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.595
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "back window sash",
+     "part": "back window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.595
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "stove door",
+     "part": "stove door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telegraph key",
+     "part": "telegraph key",
+     "kind": "turn",
+     "motion": "push",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    }
+   ]
   }
  ]
 }

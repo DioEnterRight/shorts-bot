@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "8 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'railway depot', 'power': 'none', 'era': [1887, 1910], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [11.08, 6.69, 14.24] m vs target [11.08, 6.69, 14.24] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "90490 triangles (budget 210000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "10 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 8,
+ "size": [
+  11.08,
+  6.69,
+  14.24
+ ],
+ "triangles": 90490
+}
