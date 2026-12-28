@@ -11173,6 +11173,32 @@
       "tag": "vid-20261228-011434-hi-selling-empty-pickle-jars-fr",
       "status": "queued",
       "created": "2026-12-28T03:51+05:30"
+    },
+    {
+      "id": "20261228-035310-en-menu-decoy-dishes",
+      "title": "Why Menus Hide a Silly Expensive Dish",
+      "topic": "Menu decoy dishes",
+      "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "why",
+      "hook_line": "The most expensive dish on this menu isn't there to be sold.",
+      "duration": 62.11,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261228-035310-en-menu-decoy-dishes",
+      "status": "queued",
+      "created": "2026-12-28T05:58+05:30"
     }
   ],
   "version": 2,

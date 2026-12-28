@@ -1,2 +1,1 @@
-hands hand_stamp stamp
 hands card_ticket ticket
