@@ -8286,7 +8286,10 @@
     0.7227
    ],
    "sections": [],
-   "opens": []
+   "opens": [],
+   "replaces": [
+    "blend/fence_barbed"
+   ]
   },
   {
    "id": "czech_hedgehog",
@@ -8356,7 +8359,10 @@
     1.5929
    ],
    "sections": [],
-   "opens": []
+   "opens": [],
+   "replaces": [
+    "blend/czech_hedgehog"
+   ]
   },
   {
    "id": "park_bench",
@@ -8426,7 +8432,11 @@
     0.617
    ],
    "sections": [],
-   "opens": []
+   "opens": [],
+   "replaces": [
+    "blend/bench_wood",
+    "blend/bench_green"
+   ]
   },
   {
    "id": "ward_tube_light",
@@ -13985,6 +13995,9 @@
      },
      "source": "Manual Arm Barrier installation instructions, pages 4 and 5"
     }
+   ],
+   "replaces": [
+    "blend/border_barrier_red"
    ]
   },
   {
@@ -14167,7 +14180,10 @@
     0.1181
    ],
    "sections": [],
-   "opens": []
+   "opens": [],
+   "replaces": [
+    "made/striped_scarf"
+   ]
   },
   {
    "id": "sentry_box",
@@ -14311,6 +14327,9 @@
      },
      "source": "A"
     }
+   ],
+   "replaces": [
+    "blend/sentry_box_czech"
    ]
   },
   {
@@ -14332,7 +14351,7 @@
    "type": "willow basket with a bound handle, full of fruit",
    "copy_for": null,
    "replaces": [
-    "basket__fruit"
+    "blend/basket__fruit"
    ],
    "target_m": [
     0.405,
@@ -14431,7 +14450,7 @@
    "type": "taxidermy shoulder mount on a wall shield",
    "copy_for": null,
    "replaces": [
-    "deer_head"
+    "made/deer_head"
    ],
    "target_m": [
     0.48,
@@ -14501,7 +14520,7 @@
    "type": "printed food tin, 8 oz tomato sauce",
    "copy_for": null,
    "replaces": [
-    "tin_sauce"
+    "made/tin_sauce"
    ],
    "target_m": [
     0.068,
@@ -15348,6 +15367,9 @@
      },
      "source": "A"
     }
+   ],
+   "replaces": [
+    "made/umbrella"
    ]
   },
   {
@@ -15392,7 +15414,7 @@
     "sz/pack/plugin/skills/sz-visual/engine/world/states_winter.js (demo and film set)"
    ],
    "replaces": [
-    "cabin_log_snow_lit"
+    "blend/cabin_log_snow_lit"
    ],
    "budget": "Building: up to 150,000 triangles.",
    "grips": [],

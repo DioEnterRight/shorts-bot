@@ -1420,18 +1420,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/cabin_log_snow_lit",
-   "name": "blend/cabin_log_snow_lit",
-   "kind": "models",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/cabin_log_snow_lit.glb",
-   "thing": "cabin",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/barracks_wood",
    "name": "blend/barracks_wood",
    "kind": "models",
@@ -1490,30 +1478,6 @@
    "status": "to rebuild",
    "action": "rebuild",
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/sentry_box_czech",
-   "name": "blend/sentry_box_czech",
-   "kind": "models",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/buildings/sentry_box_czech.glb",
-   "thing": "sentry",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/czech_hedgehog",
-   "name": "blend/czech_hedgehog",
-   "kind": "models",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/military/czech_hedgehog.glb",
-   "thing": "czech",
-   "uses": 4,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
   },
   {
    "id": "kit-blender:blend/coach_wood_red",
@@ -1588,54 +1552,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-blender:blend/bench_wood",
-   "name": "blend/bench_wood",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/bench_wood.glb",
-   "thing": "bench",
-   "uses": 4,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 4x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/bench_green",
-   "name": "blend/bench_green",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/bench_green.glb",
-   "thing": "bench",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/border_barrier_red",
-   "name": "blend/border_barrier_red",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/border_barrier_red.glb",
-   "thing": "border",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/fence_barbed",
-   "name": "blend/fence_barbed",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/street/fence_barbed.glb",
-   "thing": "fence",
-   "uses": 16,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 16x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-blender:blend/rail_signal",
    "name": "blend/rail_signal",
    "kind": "props",
@@ -1646,18 +1562,6 @@
    "status": "to rebuild",
    "action": "rebuild",
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "kit-blender:blend/basket__fruit",
-   "name": "blend/basket__fruit",
-   "kind": "props",
-   "source": "kit-blender",
-   "path": ".claude/skills/animated-shorts-kit/code/public/models/blend/things/basket__fruit.glb",
-   "thing": "basket",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
   },
   {
    "id": "kit-blender:blend/pots__clay",
@@ -1682,50 +1586,6 @@
    "status": "to rebuild",
    "action": "rebuild",
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/deer_head",
-   "name": "made/deer_head",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/deer_head.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/striped_scarf",
-   "name": "made/striped_scarf",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/striped_scarf.json",
-   "uses": 2,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/tin_sauce",
-   "name": "made/tin_sauce",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/tin_sauce.json",
-   "uses": 3,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 3x; to MODEL_STANDARD, never used as-is"
-  },
-  {
-   "id": "made:made/umbrella",
-   "name": "made/umbrella",
-   "kind": "props",
-   "source": "made",
-   "path": "data/made_models/umbrella.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
   },
   {
    "id": "kit-place:pier",
@@ -4294,6 +4154,9 @@
     "region": "Germany",
     "scale": 1
    },
+   "replaces": [
+    "blend/fence_barbed"
+   ],
    "status": "ready"
   },
   {
@@ -4312,6 +4175,9 @@
     "region": "Czechoslovakia",
     "scale": 1
    },
+   "replaces": [
+    "blend/czech_hedgehog"
+   ],
    "status": "ready"
   },
   {
@@ -4330,6 +4196,10 @@
     "region": "France",
     "scale": 1
    },
+   "replaces": [
+    "blend/bench_wood",
+    "blend/bench_green"
+   ],
    "status": "ready"
   },
   {
@@ -4727,6 +4597,9 @@
     "region": "UK",
     "scale": 1
    },
+   "replaces": [
+    "blend/border_barrier_red"
+   ],
    "status": "ready"
   },
   {
@@ -4767,6 +4640,9 @@
     "region": "UK",
     "scale": 1.0
    },
+   "replaces": [
+    "made/striped_scarf"
+   ],
    "status": "ready"
   },
   {
@@ -4785,6 +4661,9 @@
     "region": "Czechoslovakia",
     "scale": 1
    },
+   "replaces": [
+    "blend/sentry_box_czech"
+   ],
    "status": "ready"
   },
   {
@@ -4804,7 +4683,7 @@
     "scale": 1.0
    },
    "replaces": [
-    "basket__fruit"
+    "blend/basket__fruit"
    ],
    "status": "ready"
   },
@@ -4825,7 +4704,7 @@
     "scale": 1.0
    },
    "replaces": [
-    "deer_head"
+    "made/deer_head"
    ],
    "status": "ready"
   },
@@ -4846,7 +4725,7 @@
     "scale": 1.0
    },
    "replaces": [
-    "tin_sauce"
+    "made/tin_sauce"
    ],
    "status": "ready"
   },
@@ -4887,6 +4766,9 @@
     "region": "UK",
     "scale": 1.0
    },
+   "replaces": [
+    "made/umbrella"
+   ],
    "status": "ready"
   },
   {
@@ -4906,7 +4788,7 @@
     "scale": 1.0
    },
    "replaces": [
-    "cabin_log_snow_lit"
+    "blend/cabin_log_snow_lit"
    ],
    "status": "ready"
   },
