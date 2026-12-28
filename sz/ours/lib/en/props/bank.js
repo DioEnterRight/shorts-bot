@@ -78,7 +78,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
     moves: [
       { name: 'front door L', key: 'doorL', deg: 95, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: 'the two leaves swung together into the banking room', source: 'A', outline: quad(-2.775, -1.565, FL, 2.2, -.135), eye: [-2.2, 1.6, 2.6], inside: lobby },
       { name: 'counter gate', key: 'gate', deg: 95, axis: [0, 1, 0], kind: 'turn', at: 'end', motion: 'a low barred gate in the counter, swung into the tellers\u2019 room', source: 'A' },
-      { name: 'cash drawer', key: 'drawer', m: .26, axis: [1, 0, 0], kind: 'push', motion: 'drawn out of the teller\u2019s shelf', source: 'A' },
+      { name: 'cash drawer', key: 'drawer', m: .22, axis: [1, 0, 0], kind: 'push', motion: 'drawn out of the teller\u2019s shelf', source: 'A' },
       { name: 'vault door', key: 'vault', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: 'the heavy iron door swung out on its two hinges', source: 'HABS GA-2218: a heavy metal door with an inner thin one', outline: quad(1.45, 2.45, FL + .03, 2.14, -6.14), eye: [1.6, 1.65, -4.9], inside: vault },
       { name: 'vault inner door', key: 'inner', deg: 92, axis: [0, -1, 0], kind: 'turn', at: 'end', motion: 'the thin barred door behind it, swung into the vault', source: 'HABS GA-2218; the bars A' },
       { name: 'safe door', key: 'safe', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: hinge, source: 'A', outline: quad(1.37, 1.93, FL + .11, FL + .79, -7.56), eye: [1.6, 1.3, -6.75], inside: ['safe', 'safe papers', 'safe coins'] },
@@ -107,7 +107,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'the vault', keys: [[21, 2.5, 1.8, -5.1, 1.6, 1.2, -6.1, 58], [22.4, .8, 1.7, -5.2, 2.1, 1.1, -6.1, 56], [25, 1.75, 1.65, -5.5, 1.9, 1.1, -6.8, 56], [27, 1.9, 1.65, -6.5, 2.0, .9, -7.6, 62], [29, 1.9, 1.65, -6.8, 1.6, .5, -7.8, 60], [31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62]] },
       { name: 'back office', keys: [[31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62], [32.4, 1.8, 1.65, -5.5, .4, 1.3, -5.8, 60], [34, -.8, 1.65, -6.4, -1.6, 1.2, -8.8, 56], [36, -1.55, 1.65, -7.6, -1.55, 1.2, -9.0, 58], [38, -1.55, 1.65, -9.3, .2, .9, -11.3, 62], [40, -1.2, 1.65, -10.4, 2.8, .8, -11.3, 64], [42, -1.3, 1.65, -10.9, -2.2, 1.1, -13.5, 62], [44, -1.4, 1.65, -11.2, -2.2, 1.2, -13.5, 60]] }],
       at: { 'front door L': 2.6, 'counter gate': 13.4, 'cash drawer': 17.4, 'vault door': 22.6, 'vault inner door': 25.0, 'safe door': 28.2, 'office door': 35.0, 'rear door': 42.2 } } });
-  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 6, 8], [-1.7, 3.0, -5.9, 5, 8], [1.4, 3.0, -3.4, 5, 7], [2.1, 2.35, -7.45, 2.4, 3.2], [.3, 3.0, -11.3, 6, 8]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
+  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 9, 7], [-1.7, 3.0, -5.9, 10, 8], [1.4, 3.0, -3.4, 8, 7], [2.1, 2.35, -7.45, 9, 5], [.3, 3.0, -11.3, 14, 9]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
 }
 

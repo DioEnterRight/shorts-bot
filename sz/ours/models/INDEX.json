@@ -13317,7 +13317,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
    "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room. The glass case of the counter has a pane on top, one towards the customers and one at each end, and none on the seller's side: there it is open between the brass rails, and the four trays are drawn out through that opening, 40 cm under the glass top. Seen from above, the part of a tray still in the case is seen through the glass top, so the top's brass edge crosses the picture of the tray, but nothing passes through glass.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -13601,7 +13601,7 @@
    "source": "built by sz/ours/blender/flag.py for Cons & Coins, 2026-12-27; the cloth is computed in the module",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/flag/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/flag.glb",
    "triangles": null,
    "budget": "Street thing: up to about 100,000 triangles and 4 MB.",
    "facts": "A 6 m pole usually measures 60 to 120 mm; a flag's length is a quarter to a third of the pole's height, 1.83 x .91 m at most (flag makers' guides: hampshireflag.co.uk, flagpoles.co.uk, inchcalculator.com, read 27 December 2026). Czech flag and French tricolour 2:3. Width as it flies at wind .62: 1.70 m from the block's edge to the fly. [A] foot, truck, cleat, rope. Looks strange but is right: without wind the cloth hangs straight down beside the pole in folds.",
@@ -13630,7 +13630,55 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 47912,
+   "size_m": [
+    1.6888,
+    6.144,
+    0.46
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "hoisted flag",
+     "part": "hoisted flag",
+     "kind": "push",
+     "motion": "struck and hoisted on the halyard",
+     "limits": {
+      "m": [
+       0,
+       3.36
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "truck",
+     "part": "truck",
+     "kind": "turn",
+     "motion": "turns on the pole with the wind and takes the halyard and the flag along",
+     "limits": {
+      "deg": [
+       0,
+       40
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rope wheel",
+     "part": "rope wheel",
+     "kind": "turn",
+     "motion": "runs with the rope",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "striped_scarf",
@@ -14688,7 +14736,7 @@
    "glb": null,
    "poly": null,
    "triangles": null,
-   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it. The soft pale patches on the blue chest and on the right wall are the low sun, which shines through the side window and the front window (checked by rays), no gloss.",
    "needs": [
     "sz/ours/lib/en/props/cabin_mesh.js",
     "sz/ours/lib/thing.js",
