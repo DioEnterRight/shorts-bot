@@ -12538,8 +12538,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ticket_stubs/",
-   "glb": null,
-   "status": "building: not through the pass yet",
+   "glb": "sz/ours/models/glb/ticket_stubs.glb",
    "facts": "Card railway tickets of the Edmondson kind: 1 3/16 by 2 1/4 inches and about 1/32 inch thick (search extract, a British standard also used elsewhere); a stub is a bit over half of one. Crash at Crush, 15 September 1896: excursion tickets sold for the day (Wikipedia). [A] that this railroad used card tickets of this form, the print, the red band, the violet stamp, the tear. Drawn 1.4x for the puppets' hands.",
    "grips": [
     {
@@ -12567,7 +12566,15 @@
      "k": "PBR materials",
      "where": "printed card, pale torn core"
     }
-   ]
+   ],
+   "poly": 380,
+   "size_m": [
+    0.3307,
+    0.0485,
+    0.2252
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "crush_field",
