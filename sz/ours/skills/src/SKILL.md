@@ -30,7 +30,7 @@ write whole files, do not explain them.
 Ask these four, one at a time, with your suggestion:
 1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you really read (step 3). A story of their own is fine too and is told as made up.
 2. **Language.** This skill makes {{LANG}} videos only. Another language needs its own skill: say so.
-3. **Voice.** `python studio.py voices --samples` makes an mp3 of each free voice; let them listen. Their own recorded voice: guide/voice.md.
+3. **Voice.** `python studio.py voices --samples` makes an mp3 of each free voice; let them listen (they cannot, or do not care: take the one that fits the story and say which). Their own recorded voice: guide/voice.md.
 4. **Style.** `python studio.py styles`: offer the two or three story styles and moods that fit, or "surprise me".
 
 Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... --mood ...` (video = a short name like lost-watch).
@@ -55,9 +55,12 @@ Then: `python studio.py new <video> --topic "..." --voice edge:... --style ... -
 
 ## 6. One rough, one mid, one final
 Each is drawn once. There is no second rough and no second mid. Every judge names all faults at once; they go on one list from stage to stage, and the final counts only when that list is empty.
-- **Rough:** finish `film.js`; `python studio.py precheck <video>`; look at stills of every line; repair; write `notes.json` (what looks strange but is right; the brief says how); then `python studio.py draw <video> rough` and `judge <video> rough`.
+- **Rough:** finish `film.js`; every thing you built yourself is in the library first (`thing <video> save`, guide/new_thing.md); `python studio.py precheck <video>`; look at stills of every line; repair; write `notes.json` (what looks strange but is right; the brief says how); then `python studio.py draw <video> rough` and `judge <video> rough`.
 - **Mid:** repair what the rough's judge named, look at a still of each place, then `draw <video> mid` (the whole film better, its first seconds in final quality) and `judge <video> mid`.
 - **Final:** repair what the mid's judge named, `python studio.py repairs <video>`, then `draw <video> final` and `judge <video> final`. A fault here costs only its own seconds.
+
+`judge` of a film first measures and draws its own pictures: some minutes with a graphics card, up to an hour without one. Wait for it. Then it asks in rounds (the parts of the film, a second look, questions to
+you, the verdict): run the same command again until it prints the verdict.
 
 Say before every draw how long it will take: measure one still first (seconds per picture x 30 x length of the film). It can be stopped; the final goes on where it stopped.
 

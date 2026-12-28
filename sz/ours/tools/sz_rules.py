@@ -521,6 +521,11 @@ def camera_faults(out: str, rc: int) -> tuple[bool, str]:
         except ValueError:
             got = []
         if not got or int(m[1]) != len(got) or any(not isinstance(x, dict) or x.get("camera") != "standing" for x in got):
+            jumps = sorted({float(t) for x in got if isinstance(x, dict) and str(x.get("camera", "")).startswith("hard cut") for t in x.get("at") or []})
+            if jumps:      # pictures in a row are one jump
+                starts = [t for i, t in enumerate(jumps) if not i or t - jumps[i - 1] > .1]
+                return False, (f"the camera jumps at {', '.join(f'{t:g} s' for t in starts[:8])}: more than .6 m (18 m/s) or 18 degrees from one picture to the next. "
+                               "A fast move: make it slower or longer. A real cut: list it, cuts: [{ t, why }]")
             return False, (out.strip().splitlines() or ["?"])[-1][:160]
     return True, f"hints: {tip}" if tip else ""
 

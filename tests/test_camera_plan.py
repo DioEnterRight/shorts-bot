@@ -110,6 +110,8 @@ def test_taste_is_a_hint_and_a_fault_stays_a_fault():
     assert z.camera_faults(rest, 1)[0] and "standing camera" in z.camera_faults(rest, 1)[1] and z.camera_faults("standing camera: none\nrender ok", 0) == (True, "")
     assert not z.camera_faults(rest.replace("ISSUES (1)", "ISSUES (2)"), 1)[0]
     assert not z.camera_faults('ISSUES (1): [{"camera":"hard cut not in the plan","at":[3]}]', 1)[0] and not z.camera_faults("Page errors:\nx", 1)[0]
+    ok, why = z.camera_faults('ISSUES (1): [{"camera":"hard cut not in the plan","at":[3.0,3.03,3.07,9.5]}]', 1)      # pictures in a row are one jump, and the limit is told
+    assert not ok and "at 3 s, 9.5 s: more than .6 m (18 m/s)" in why
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="needs node")

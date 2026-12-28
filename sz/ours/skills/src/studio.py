@@ -16,7 +16,7 @@
   python studio.py voice <video> [edge:NAME|kokoro:NAME|own] [--second] [--ok l4,l9 --said "..."]
   python studio.py look <video> [--anchor FILE] [--plan]    puts the engine and the library into the video, sets its light picture
   python studio.py stills <video> 0.5,3.2             single pictures, any time
-  python studio.py precheck <video>                   hands, seats and framing, without drawing a film
+  python studio.py precheck <video>                   hands, seats, framing, camera jumps, library things: without drawing a film
   python studio.py draw <video> rough|mid|final       each is drawn ONCE
   python studio.py repairs <video>                    faults of the rough and mid, looked at on stills: opens the way to the final
   python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2026 --region India --what "..."]
@@ -952,9 +952,29 @@ def c_stills(a) -> int:
 
 
 def c_precheck(a) -> int:
-    ep = ep_of(a.video)
-    r = run("node", "../ours/tools/stagecheck.mjs", page(ep), "--json", f"qc/{ep.name}/stagecheck.json", "--stills", f"qc/{ep.name}/stagecheck")
-    return run("node", "tools/framecheck.mjs", page(ep)) or r
+    """All that a machine can name before a film is drawn: hands and seats, framing, the camera's jumps, things that are not in the library. The stage's own rules read them the same way,
+    so nothing of it comes up for the first time after the only rough. Faults are printed, everything else lies in a log."""
+    import org_rules as R
+
+    ep, d, bad = ep_of(a.video), desk(), 0
+    qc(ep).mkdir(parents=True, exist_ok=True)
+    checks = (("stagecheck", ["../ours/tools/stagecheck.mjs", page(ep), "--json", f"qc/{ep.name}/stagecheck.json", "--stills", f"qc/{ep.name}/stagecheck"], None),
+              ("framecheck", ["tools/framecheck.mjs", page(ep)], R.framing),
+              ("camcheck", ["tools/render.mjs", page(ep), "--q", "s=.1", "--camcheck", "--strict"], R.camera_faults))
+    for name, cmd, read in checks:
+        rc, out = R.node(ep, *cmd)
+        log = qc(ep) / f"precheck_{name}.log"
+        log.write_text(out, encoding="utf-8")
+        if read:
+            ok, why = read(out, rc)
+            lines = [] if ok else [f"FAIL {why}"]
+        else:
+            ok, lines = rc == 0, [x for x in out.splitlines() if x.startswith("FAIL ")] or ([] if rc == 0 else out.strip().splitlines()[-6:])
+        bad += not ok
+        print("\n".join([f"{name}: {'pass' if ok else 'FAIL'}   (all of it: {log})", *("  " + x for x in lines)]))
+    things = d.model_check(d.needs_of(ep), d.modules_of(ep), None, d.story_years(ep), d.modules_of(ep, direct=True), None, d.own_builds(ep))
+    print("\n".join([f"things: {'FAIL' if things else 'pass'}", *(f"  FAIL {f['what']}\n       fix: {f['fix']}" for f in things)]))
+    return 1 if bad or things else 0
 
 
 def seconds(ep: Path) -> float:

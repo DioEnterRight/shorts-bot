@@ -9,6 +9,9 @@ The engine is there: renderer, light, people, camera, captions, hands. Drive it,
    short: the face only. mid: the face and the head. long: the whole body goes along (`A.react`, `A.laugh`), and the camera stays near and still.
 3. Times come from the words: `L.T(i)`, `L.LINE(n)`, `L.TL_(n)` of `core/layout.js`, never bare seconds.
 4. Things in hands: `import * as ST from './lib/staging.js'`, `ST.track(...)` with a grip (`sides`, `round`, `handle`); seats: `ST.sitOn`; openings: `ST.doorGate`. Every moving thing has a name (`obj.name`).
+   What stays fixed and is only gripped (a ladder's rail, a door's pull, a lever): `build` also returns `railGrips: [{ who, hand: 'L' or 'R', part: '<its name>', t0, t1 }]`, and the hand closes round it (`lib/boarding.js`).
+   A door or a lever moves because a hand is on it, in the picture. On a ladder a person faces the ladder.
+   Letters on a thing: a font that travels with the film (the caption font, `document.fonts.load` first). The families in `kit/letter.js` are on a Mac only.
 5. Effects: the ones the engine already has stand in your brief, sorted by this film's mood. Never build one again; read the head of its file first. See inside: `import * as XRAY from './kit/xray.js'`, the outside
    first, one glowing colour, then closed again, and it stands in `intended`.
 6. `build(ctx)` also returns `subjects(t)`, `contacts(t)`, `cuts` and `staging`: the checks read them (the rules in your brief say how).

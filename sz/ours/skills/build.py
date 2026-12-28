@@ -52,7 +52,14 @@ OWN = Path.home() / "shorts-bot-local" / "private_names.txt"      # more names t
 OWN_NAMES = re.compile("|".join(re.escape(x.strip()) for x in OWN.read_text(encoding="utf-8").splitlines() if x.strip()) or r"(?!)", re.IGNORECASE) if OWN.exists() else re.compile(r"(?!)")
 
 
+PACKED = re.compile(r"([A-Za-z0-9+/]{200,}={0,2})")      # a 3D shape, a picture or a font packed as letters: "/sz/" in there is data, not our word (28 Dec: six shapes of the library were broken for every buyer)
+
+
 def clean(t: str) -> str:
+    return "".join(x if i % 2 else _words(x) for i, x in enumerate(PACKED.split(t)))
+
+
+def _words(t: str) -> str:
     t = t.replace("\\n", "\\n\x01")      # a word after an escaped line break is a word too
     for a, b in WORDS:
         t = a.sub(b, t)
@@ -213,6 +220,8 @@ def library(s: Skill) -> None:
     s.tree(vis / "engine", "studio/org/pack/plugin/skills/org-visual/engine", lambda r: r in need)
     for d in ("look_pack", "references", "tools", *(("catalog", "templates", "stages") if s.lang == "en" else ("templates", "stages"))):
         s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
+    if s.lang == "en":
+        s.put(vis / "CATALOG.md", "studio/org/pack/plugin/skills/org-visual/CATALOG.md")
     for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
         s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
     story = s.studio / "org/pack/plugin/skills/org-story/references/script.md"
@@ -313,6 +322,8 @@ def leaks(s: Skill) -> list[str]:
     for f in s.dir.rglob("*"):
         if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json" and not re.fullmatch(r"(?i)(?:LICENSE|CREDITS|.*\.license)\.txt", f.name):      # the licence texts name their owner and go in as they are
             t = f.read_text(encoding="utf-8", errors="replace")
+            if f.suffix == ".js":
+                t = PACKED.sub("packed", t)      # letters of a packed shape are no words (clean() leaves them alone); every other file is read whole
             out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t) if not ("outrichguy" in m[0].lower() and "OUTRICHGUY" in t.upper() and re.search(r"(?i)private \| one authorized|org/pack/", t[:200] + t[-900:] + f.as_posix()))]
             out += [f"{f.relative_to(s.dir).as_posix()}: a private name" for _ in OWN_NAMES.finditer(t)][:3]
             if s.other in re.findall(r"ours/lib/(en|hi)/", t) and f.suffix in (".json", ".js"):

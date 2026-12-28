@@ -15,6 +15,14 @@ B = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(B)
 
 
+def test_packed_shapes_leave_the_build_untouched():
+    packed = "QUJD/sz/+SZ+Dio/" * 20
+    assert B.clean(f'export const DATA = "{packed}";  // sz/ours') == f'export const DATA = "{packed}";  // org/ours'
+    for f in sorted((B.OURS / "lib").rglob("*.js")):      # every packed thing of both libraries
+        t = f.read_text(encoding="utf-8")
+        assert B.PACKED.findall(B.clean(t)) == B.PACKED.findall(t), f.name
+
+
 def test_our_own_words_are_rewritten_and_the_rest_stays():
     t = B.clean('python -m pipeline.sz_voice sz/ws/episodes/x "a\\nCons & Coins: b" (owner, 26 Dec) SZ18 size sz.x C:/Users/Asus/a/b.mp4 "sz" / "ours"')
     assert "python -m desk.org_voice org/ws/episodes/x" in t and "\\nthe channel: b" in t and "M18" in t and "sz.x" in t and '"org" / "ours"' in t
@@ -270,3 +278,22 @@ def test_a_newer_skill_brings_its_programs_and_leaves_what_the_buyer_changed(tmp
         n.write_text("2", encoding="utf-8")
     assert setup.bring(ships, home) == ["b.py"] and setup.bring(ships, home) == ["b.py"]
     assert [(home / n).read_text(encoding="utf-8") for n in ("a.py", "b.py", "c.py", "video.json")] == ["2", "mine", "2", "{}"]
+
+
+def test_look_picture_of_a_film_without_a_plan_makes_its_folder(tmp_path, monkeypatch):
+    from pipeline import look
+
+    ep = tmp_path / "ws" / "episodes" / "x"
+    ep.mkdir(parents=True)
+    for n in ("index.html", "film.js"):
+        (ep / n).write_text("x", encoding="utf-8")
+
+    def shot(cmd, **k):
+        out = Path(cmd[cmd.index("--dir") + 1])
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"t{float(look.FRAME_AT):.2f}.jpg").write_bytes(b"jpg")
+        return type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})()
+
+    monkeypatch.setattr(look.subprocess, "run", shot)
+    frames, why = look.own_frames(ep, "abc")
+    assert why is None and frames[0] == ep / "look" / "frame.jpg" and frames[0].read_bytes() == b"jpg"
