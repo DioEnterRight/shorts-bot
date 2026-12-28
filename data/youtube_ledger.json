@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-28T02:36:04+00:00",
-      "video_id": "Dh1HGeGumMQ",
-      "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-28T04:39:31+00:00",
       "video_id": "YjLhm-8ExMM",
       "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day",
@@ -1667,10 +1661,6 @@
   ],
   "insert_calls": [
     {
-      "ts": "2026-11-28T02:36:04+00:00",
-      "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real"
-    },
-    {
       "ts": "2026-11-28T04:39:31+00:00",
       "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day"
     },
@@ -2776,11 +2766,6 @@
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-28T02:36:04+00:00",
-      "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-28T04:39:31+00:00",
       "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day",
@@ -4370,5 +4355,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T01:47:52+00:00"
+  "last_reconcile": "2026-12-28T04:08:39+00:00"
 }
