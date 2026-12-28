@@ -1,2 +1,1 @@
 hands town_hall
-hands hangar
