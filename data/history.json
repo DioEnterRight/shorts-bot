@@ -6898,7 +6898,8 @@
       "ig_state": "posted",
       "yt_video_id": "aLsR08Ut0DY",
       "yt_state": "posted",
-      "published_at": "2026-12-15T00:04+05:30"
+      "published_at": "2026-12-15T00:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-215521-en-counterfeit-detector-pen",
@@ -11410,12 +11411,15 @@
         "ending": "karma_payback"
       },
       "tag": "vid-20261228-195239-en-the-roman-emperor-bought-at",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T21:25+05:30",
       "slot": "2026-12-29 00:00",
       "ig_media_id": "18121410755615306",
       "ig_link": "https://www.instagram.com/reel/DhgJvgRBBio/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "mDqqB4stxsI",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T00:12+05:30"
     },
     {
       "id": "20261228-212751-hi-buying-coolers-in-winter-and",
