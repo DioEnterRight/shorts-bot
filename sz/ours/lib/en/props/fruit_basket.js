@@ -23,19 +23,21 @@ const FLOOR = .0135, wall = y => .142 + .05 * Math.pow(Math.max(0, Math.min(y, .
 function settle(seed) {
   const R = Lt.rng(seed), kinds = Object.entries(COUNT).flatMap(([k, n]) => Array(n).fill(k));
   for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  const last = []; for (let i = kinds.length - 1; i >= 0 && last.length < 3; i--) if (kinds[i] === 'pear') last.push(...kinds.splice(i, 1)); kinds.push(...last);   // three pears are laid on last: they lie on top, side on, their shape in view
   const fruit = kinds.map((kind, i) => {
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler((R() - .5) * 1.2, R() * 2 * PI, kind === 'pear' ? (R() < .5 ? -1 : 1) * (.7 + R() * .8) : (R() - .5) * 1.2)), a = R() * 2 * PI, d = Math.sqrt(R()) * .085;
     const at = V(Math.cos(a) * d, .06 + i * .019, Math.sin(a) * d), mid = V(...BALLS[kind][0].slice(0, 3));
-    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r: r + PAD[kind] }; });
+    const balls = BALLS[kind].map(([x, y, z, r]) => { const p = V(x, y, z).sub(mid).applyQuaternion(q).add(at); return { p, was: p.clone(), r: r + PAD[kind], light: 1 / (r * r * r) }; });   // a stalk or a neck weighs little: a pear does not stand on its head
     const ties = []; for (let u = 0; u < balls.length; u++) for (let w = u + 1; w < balls.length; w++) ties.push([balls[u], balls[w], balls[u].p.distanceTo(balls[w].p)]);
     return { kind, balls, ties, q };
   });
   const all = fruit.flatMap((f, i) => f.balls.map(b => Object.assign(b, { f: i }))), D = V(), dt = 1 / 240;
+  const live = all.filter(b => b.f < fruit.length - 3);   // the heap; the last three pears are laid on it afterwards
   const solve = () => {
-    for (const f of fruit) for (const [a, b, l] of f.ties) { D.subVectors(b.p, a.p); const d = D.length() || 1e-6; D.multiplyScalar((d - l) / d / 2); a.p.add(D); b.p.sub(D); }
-    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j]; if (a.f === b.f) continue; D.subVectors(b.p, a.p); const need = a.r + b.r, d2 = D.lengthSq(); if (d2 >= need * need) continue;
+    for (const f of fruit) for (const [a, b, l] of f.ties) { D.subVectors(b.p, a.p); const d = D.length() || 1e-6, u = a.light / (a.light + b.light); D.multiplyScalar((d - l) / d); a.p.addScaledVector(D, u); b.p.addScaledVector(D, u - 1); }
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) { const a = live[i], b = live[j]; if (a.f === b.f) continue; D.subVectors(b.p, a.p); const need = a.r + b.r, d2 = D.lengthSq(); if (d2 >= need * need) continue;
       const d = Math.sqrt(d2) || 1e-6; D.multiplyScalar((need - d) / d / 2); a.p.sub(D); b.p.add(D); }
-    for (const b of all) {
+    for (const b of live) {
       if (b.p.y < FLOOR + b.r) { b.p.y = FLOOR + b.r; b.was.x += (b.p.x - b.was.x) * .5; b.was.z += (b.p.z - b.was.z) * .5; }
       const h = Math.hypot(b.p.x, b.p.z);
       if (b.p.y - b.r * .5 < RIM) { const lim = wall(b.p.y) - b.r; if (h > lim && h > 1e-6) { const k = lim / h; b.p.x *= k; b.p.z *= k; } }
@@ -43,10 +45,19 @@ function settle(seed) {
     }
   };
   for (let s = 0; s < 1500; s++) {
-    for (const b of all) { const vx = (b.p.x - b.was.x) * .985, vy = (b.p.y - b.was.y) * .985, vz = (b.p.z - b.was.z) * .985; b.was.copy(b.p); b.p.x += vx; b.p.y += vy - 9.81 * dt * dt; b.p.z += vz; }
+    for (const b of live) { const vx = (b.p.x - b.was.x) * .985, vy = (b.p.y - b.was.y) * .985, vz = (b.p.z - b.was.z) * .985; b.was.copy(b.p); b.p.x += vx; b.p.y += vy - 9.81 * dt * dt; b.p.z += vz; }
     solve(); solve(); solve();
   }
   for (let s = 0; s < 120; s++) solve();
+  // laid on by hand, as a shopkeeper finishes a basket: on their sides (the neck a little down, as a pear lies), each let down into the lowest hollow near its place until it touches
+  const rest = V(...BALLS.pear.at(-1).slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).normalize();
+  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, 1, -.15]].forEach(([x, z, ax, az], n) => {
+    const f = fruit[fruit.length - 3 + n], dir = V(ax, 0, az).normalize().multiplyScalar(.9).setY(-.36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(rest, dir);
+    const off = BALLS.pear.map(b => V(...b.slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).applyQuaternion(q));
+    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r - .0095); });   // .0095 = the margin both balls carry and a hair more: skin must rest on skin
+    let best = null; for (let u = -5; u <= 5; u++) for (let w = -5; w <= 5; w++) { const c = V(x + u * .008, .4, z + w * .008); if (Math.hypot(c.x, c.z) > .115) continue; while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
+    f.q = q; f.balls.forEach((b, k) => b.p.copy(best).add(off[k])); live.push(...f.balls);
+  });
   return fruit;
 }
 
@@ -54,6 +65,22 @@ function settle(seed) {
 function exact(I, geo) { const p = geo.attributes.position, m = new THREE.Matrix4(), v = V(), box = new THREE.Box3();
   for (let i = 0; i < I.count; i++) { I.getMatrixAt(i, m); for (let j = 0; j < p.count; j++) box.expandByPoint(v.fromBufferAttribute(p, j).applyMatrix4(m)); }
   I.boundingBox = box; I.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); }
+
+// the grocery's handle is three coarse strands that cross themselves: above the rim it is cut off and bound anew, three smooth strands wound round one another
+function handle(basket) {
+  let mat = null;
+  basket.traverse(o => { if (!o.isMesh) return; const g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry, P = g.attributes.position, keep = [];
+    for (let i = 0; i < P.count; i += 3) if (Math.max(P.getY(i), P.getY(i + 1), P.getY(i + 2)) <= .2) keep.push(i, i + 1, i + 2);
+    if (keep.length === P.count) return; mat = o.material; const n = new THREE.BufferGeometry();
+    for (const [name, a] of Object.entries(g.attributes)) { const out = new a.array.constructor(keep.length * a.itemSize); keep.forEach((v, j) => { for (let c = 0; c < a.itemSize; c++) out[j * a.itemSize + c] = a.array[v * a.itemSize + c]; }); n.setAttribute(name, new THREE.BufferAttribute(out, a.itemSize, a.normalized)); }
+    o.geometry = n; });
+  const path = new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), N = 160, F = path.computeFrenetFrames(N), len = path.getLength();
+  const H = new THREE.Group(); H.name = 'handle'; basket.add(H);
+  for (let k = 0; k < 3; k++) {
+    const pts = []; for (let i = 0; i <= N; i++) { const u = i / N, a = u * 2 * PI * 7 + k * 2 * PI / 3; pts.push(path.getPointAt(u).addScaledVector(F.normals[i], .0048 * Math.cos(a)).addScaledVector(F.binormals[i], .0048 * Math.sin(a))); }
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), N, .0055, 8), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len, uv.getY(i) * 2 * PI * .0055);
+    const m = new THREE.Mesh(g, mat); m.name = 'handle'; m.castShadow = m.receiveShadow = true; H.add(m); }
+}
 
 // where a settled fruit's shape stands: its balls give its axis, its own roll is free
 function pose(f, R) {
@@ -65,7 +92,7 @@ function pose(f, R) {
 
 export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const K = await goods(ctx), group = new THREE.Group(); group.name = 'basket of fruit'; if (parent) parent.add(group);
-  const basket = K.basket(); basket.name = 'basket'; group.add(basket);
+  const basket = K.basket(); basket.name = 'basket'; group.add(basket); handle(basket);
   const heap = new THREE.Group(); heap.name = 'fruit'; group.add(heap);
   const fruit = settle(23), R = Lt.rng(91), shiny = new Map();
   // the skin shines and holds a little light: the grocery's own picture of it, lit from within by itself
@@ -78,8 +105,8 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const box = new THREE.Box3().setFromObject(group, true), size = box.getSize(V());
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
-  const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: {}, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(0, k(.378), 0) }],
+  const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
+    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [1, .4, 0] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
