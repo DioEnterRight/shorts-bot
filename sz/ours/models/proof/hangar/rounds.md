@@ -41,3 +41,8 @@ Pictures of r4 seen: t0.00 to t11.00, joined in r4/small.jpg, and eleven film st
 - gable iron measured in the 17 s still: 46, 45, 43 at the peak, 113, 100, 80 on the lit wall: grey, not blue.
 - better than r3: the desk is one wood, no blue iron in the gable.
 - checks on this module: size 15.3 x 8.654 x 13.15 m (0.0 % off), 145,670 of 150,000 triangles, 18 parts work, open and walk pass, place check ok.
+
+## r5 (4 angles, only the hand places changed, final module)
+Pictures of r5 seen: t0.00 to t3.00.
+- defects: none new. The hand places of the two big doors and the wicket lay up to 15 cm beside their iron pulls, so the test man's fist closed on air; now they lie on the pulls (hand proof: rail-grip pass). Shape, size (15.3 x 8.654 x 13.15 m) and triangles (145,670) are those of r4; the four pictures differ from r4 by 1.2 to 2.7 of 255 on average, the difference of drawing at half size on another machine.
+- better than r4: a hand really holds the door.

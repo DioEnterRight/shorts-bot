@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "114090d5293ed3c6",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/hangar/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "iron pull of hangar door R1",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/hangar/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "iron pull of hangar door R1",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

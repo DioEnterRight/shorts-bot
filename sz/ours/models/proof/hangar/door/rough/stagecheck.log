@@ -1,0 +1,30 @@
+est works 'grinder crank' by itself
+  free: /^hangar$/ 32.1–33 · the full-model test works 'drum tap' by itself
+  free: /^drum tap \(in hangar\)$/ 32.1–33 · the full-model test works 'drum tap' by itself
+  free: /^hangar$/ 17.2–18.099999999999998 · the full-model test works 'hoist trolley' by itself
+  free: /^hoist trolley \(in hangar\)$/ 17.2–18.099999999999998 · the full-model test works 'hoist trolley' by itself
+  free: /^hangar$/ 19.8–20.7 · the full-model test works 'hoist hook' by itself
+  free: /^hoist hook \(in hangar\)$/ 19.8–20.7 · the full-model test works 'hoist hook' by itself
+  free: /^hangar$/ 33.8–34.699999999999996 · the full-model test works 'hall window sash' by itself
+  free: /^hall window sash \(in hangar\)$/ 33.8–34.699999999999996 · the full-model test works 'hall window sash' by itself
+  free: /^hangar$/ 37–37.9 · the full-model test works 'office door' by itself
+  free: /^office door \(in hangar\)$/ 37–37.9 · the full-model test works 'office door' by itself
+  free: /^hangar$/ 41.2–42.1 · the full-model test works 'desk drawer' by itself
+  free: /^desk drawer \(in hangar\)$/ 41.2–42.1 · the full-model test works 'desk drawer' by itself
+  free: /^hangar$/ 44.4–45.3 · the full-model test works 'office window sash' by itself
+  free: /^office window sash \(in hangar\)$/ 44.4–45.3 · the full-model test works 'office window sash' by itself
+FAIL floating      10.2 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (10.20–10.30 s)
+FAIL floating      11.1 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (11.10–11.40 s)
+FAIL floating      11.7 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (11.70–12.90 s)
+FAIL floating      13.2 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (13.20–13.20 s)
+FAIL floating      13.4 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (13.40–14.10 s)
+FAIL floating      14.3 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (14.30–17.10 s)
+FAIL floating      18.2 s  hoist trolley (in hangar): rests 1.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (18.20–20.90 s)
+FAIL floating      23.5 s  bench drawer 1 (in hangar): rests 0.64 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (23.50–25.90 s)
+FAIL floating      24.6 s  bench drawer 2 (in hangar): rests 0.64 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (24.60–25.50 s)
+FAIL floating      27.4 s  vice jaw (in hangar): rests 0.92 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (27.40–28.00 s)
+FAIL floating      27.8 s  bench drawer 1 (in hangar): rests 0.64 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (27.80–28.50 s)
+FAIL floating      28.2 s  bench drawer 2 (in hangar): rests 0.64 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (28.20–28.80 s)
+FAIL floating      28.5 s  bench drawer 3 (in hangar): rests 0.64 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (28.50–30.80 s)
+FAIL floating      42.2 s  desk drawer (in hangar): rests 0.55 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (42.20–46.50 s)
+STAGECHECK: FAIL (floating 14)
