@@ -42,7 +42,7 @@ def adapter():
         a = 90 * k
         HP, HT = con(st(45.3)) + .030, math.degrees(math.atan2(con(st(45.3)) - con(st(46.3)), 1))   # the hinge line stands 3 cm off the skin
         n = S.node(f"adapter panel {k + 1}", pol(HP, st(45.3), a), T)
-        L = ys(st(45.306), st(51.68), 1.1)
+        L = ys(st(45.314), st(51.68), 1.1)
         with S.part(name=f"adapter panel skin"):
             wall([(con(y), y) for y in L], [(con(y) - t, y) for y in L], n, "white_o", "honeycomb", "alu", ("arc", a - 44.96, a + 44.96), 96)
         with S.part(name="adapter panel edge"):
@@ -55,7 +55,7 @@ def adapter():
             for d in (-8, 8):
                 q = tuple(V(pol(HP, st(45.3), a)) + V(pol(1, 0, a + 90)) * (.03 * d))
                 cyl(.022, .3, q, n, "steel", "X", 12, .004, rot=[("Y", 90 - a)])
-                box(.014, .24, .12, tuple(V(pol(con(st(45.42)) + .013, st(45.42), a)) + V(pol(1, 0, a + 90)) * (.03 * d)), n, "steel", .003, rot=[("Z", HT), ("Y", -a)])
+                box(.014, .20, .12, tuple(V(pol(con(st(45.44)) + .013, st(45.44), a)) + V(pol(1, 0, a + 90)) * (.03 * d)), n, "steel", .003, rot=[("Z", HT), ("Y", -a)])
         with S.part(name="adapter panel band"):
             for y, m, h in ((st(51.45), "red_o", .30),):
                 wall([(con(y - h / 2) + .008, y - h / 2), (con(y + h / 2) + .008, y + h / 2)], [(con(y - h / 2) - .004, y - h / 2), (con(y + h / 2) - .004, y + h / 2)], n, m, cut=("arc", a - 44.9, a + 44.9), n=96)

@@ -1,0 +1,68 @@
+{
+ "id": "town_hall",
+ "stage": "rough",
+ "module_sha": "c9408dc1e75baaf3",
+ "film_sha": "7c6884adbc31a322",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c9408dc1e75baaf3+7c6884adbc31a322+rough",
+  "sight": "6916",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Every part turns about its own hinge or axis and none slides, shrinks or vanishes. The front and hall door leaves swing inward together. The office, back and vault doors swing on their hinges. The hatch lifts up into the clock room. The ballot box lid tips back on its hinges. The stove door swings on its pin. The sashes slide up. The bell swings on its axle. The weather arrow turns edge-on at 300 deg.",
+   "2": "There is a real inside. The vault (t10.21) has three shelves with red, green and tan ledgers and black archive boxes with white labels, and a stone-grey back. The hall seen through the open hall doors (t27.71) has a map, a table with chairs, a lectern, benches and a plank floor. The stove shows glowing coals. The hatch shows the ladder and the brick wall of the clock room behind it. The ballot box shows a hollow slatted interior. The belfry (t04.38) holds the bell on a black frame with a rope wheel. The clock room (t65.62) holds the green A-frame movement with gears, barrels, the pendulum and its weights, on a timber bench.",
+   "3": "I found no hole, missing face or part passing through another. The see-through gaps are all real design openings with clean edges: the belfry arches show the sky and hills, the fanlight and door lights show the rooms behind, and the open back door shows the outside. The dark square in the open hatch is the hatch leaf seen from below, not a hole.",
+   "4": "Yes. The opening and the inside are lit, in focus and unhidden in every pair and still. The vault, stove coals, ballot box and hall are bright and readable. The hatch interior is darker but legible.",
+   "5": "No pair is wrong for the real type. Hinged things rotate and sashes slide. The pendulum's 4 deg swing is subtle but visible, and the minute hand shows 30 deg of turn. Weather arrow: the 300 deg end pose is edge-on, which is correct for a vane turning to the wind.",
+   "6": "Nothing is missing, floating or flat. The pendulum rod stands in front of the movement frame as it should. The belfry bell hangs from its frame. The dial, tower and slate roof are solid, with sawtooth brick courses, a brick hood over the arch and the 'TOWN HALL' sign all closed.",
+   "7": "Ours holds up well. The brick bond, stone course, slate roof, raised panel doors, wood grain, ledgers and gears all have bevels and varied materials. I found nothing clearly worse than the pack model.",
+   "8": "The maker's word is consistent with the pictures. The hall reads higher than the front rooms. The tall arched hall windows have high sills (t30.62 area and the hall sash pair). The dial shows Roman numerals, and the lower numeral is cropped at the pair edge, so I cannot confirm IIII (note only). The weights and pendulum stand in the clock room. I found no extra fault the maker's word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "motion_pairs minute hand",
+    "what": "The pair crop cuts off the lower numeral, so the IIII claim cannot be read from it. Nothing in the pictures contradicts it.",
+    "fix": "Optional: frame the 4 o'clock numeral in a still."
+   },
+   {
+    "severity": "note",
+    "time": "motion_pairs pendulum",
+    "what": "The 4 deg swing is hard to see between the two cells.",
+    "fix": "Optional: use a tighter crop on the bob."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t01.46.jpg",
+  "t04.38.jpg",
+  "t07.29.jpg",
+  "t10.21.jpg",
+  "t13.12.jpg",
+  "t16.04.jpg",
+  "t18.96.jpg",
+  "t21.88.jpg",
+  "t24.79.jpg",
+  "t27.71.jpg",
+  "t30.62.jpg",
+  "t33.54.jpg",
+  "t36.46.jpg",
+  "t39.38.jpg",
+  "t42.29.jpg",
+  "t45.21.jpg",
+  "t48.12.jpg",
+  "t51.04.jpg",
+  "t53.96.jpg",
+  "t56.88.jpg",
+  "t59.79.jpg",
+  "t62.71.jpg",
+  "t65.62.jpg",
+  "t68.54.jpg"
+ ]
+}

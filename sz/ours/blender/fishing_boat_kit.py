@@ -219,5 +219,23 @@ def chain(pts, wire, node="", mat="galv", seg=5, n=8):
     return S._add(_mesh(bm), node, mat, angle=70)
 
 
+def hollow(ob, eight):
+    """cut the box with these eight corners (in the order of itertools.product) out of a closed part"""
+    bm = bmesh.new()
+    vs = [bm.verts.new(p) for p in eight]
+    for f in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)):
+        bm.faces.new([vs[i] for i in f])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    cut = bpy.data.objects.new("cut", _mesh(bm))
+    bpy.context.scene.collection.objects.link(cut)
+    m = ob.modifiers.new("cut", "BOOLEAN")
+    m.object, m.operation, m.solver = cut, "DIFFERENCE", "EXACT"
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    ob.modifiers.remove(m)
+    ob.data = me
+    bpy.data.objects.remove(cut)
+
+
 def disc_lathe(prof, at, node="", mat="iron", axis="X", seg=40, bevel=0.0):
     return S.lathe(prof, at, node, mat, axis, seg, bevel)

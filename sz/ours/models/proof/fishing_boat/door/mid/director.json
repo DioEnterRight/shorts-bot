@@ -1,0 +1,123 @@
+{
+ "id": "fishing_boat",
+ "stage": "mid",
+ "module_sha": "68a7e7c034edf021",
+ "film_sha": "16295a29b18846ba",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Flat orange stove fire",
+   "where": "stove, firebox seen with the door open (76.25 s)",
+   "fix": "Replace the flat emissive quad with a grate and coals that have depth."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
+   "where": "76.25 s, stove door pair",
+   "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
+  }
+ ],
+ "answer": {
+  "film_sha": "68a7e7c034edf021+16295a29b18846ba+mid",
+  "sight": "7663",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes for nearly every part. The wheelhouse door (20-22 s) swings on its hinge from shut to about 95°. Both companion doors swing (33-33.5 s). The engine hatch lifts and leans on the aft wall (40.5-43 s). The skylight lids and the hold hatch lids tip over on their hinge edge (24-30 s). The store hatch lays over, the cupboard door swings, and the bunk drawer slides out. None of them slides, shrinks or vanishes. The two side windows lower, but at rest and at end of travel the pair cells look almost the same, so the travel is hard to read. The knife switch pair is unclear: at the end of travel the brown frame is gone and only a cylinder is left.",
+   "2": "The inside is real. The hold hatch shows a boxed hold with frames and slats. The engine hatch shows a ladder and a floor below. The wheelhouse shows a stool, shelf and cups. The engine room shows the green single-cylinder engine, flywheel, belt, pipes, a bench with vice and oil cans, a wrench rack and a gauge panel. Below deck I see the bunks, ladder, shelf, cupboard with bottle, box and mugs, and the stove. One exception is the stove: with its door open it shows only a flat orange rectangle with no grate, coals or depth, so it reads as a picture of fire.",
+   "3": "No part passes through another and no solid face is missing. The see-through propeller aperture in the hull is a real open part of a cutter's design. The background shows through it and its edges are clean at 8.5-12 s. At about 14-15 s its outline looks ragged and notched from the oblique angle, so check that edge. The gap at the foot of the bulwark and the open hatches are as the maker says. The bunk partition boards at 62-67 s cross at odd angles, but I see no hole.",
+   "4": "Mostly yes. The openings and the insides are lit, in focus and not hidden. Weak spots are the knife switch cells, the cabin and lantern switch cells (very dark and small), and the side window pairs.",
+   "5": "All hinged parts turn about their hinge: doors, lids, hatches, boom, rudder, pump handle and levers. The wheel, flywheel, valves and winch shaft turn in place. The companion slide and the drawer slide, which is right for them. The propeller pair is odd: the upper blade has a hard dark band across it, but it reads as pitch twist. The knife switch cell is unclear because the frame disappears.",
+   "6": "No floating part, back of a face or tear is visible in the stills. The one flat stand-in is the orange rectangle in the stove firebox. The white bunk bedding is faceted and flat-shaded, which is crude but not a hole.",
+   "7": "No side_by_side.jpg was in my files, so I cannot compare. On its own the model looks well made: the planking, frames, engine bolts and gauges all have detail. Clearly weaker are the flat-shaded white mattresses and the flat orange stove fire.",
+   "8": "The pictures back most of the maker's word. The bow is on the right at 0 s. The rudder hangs outside the stern at 10-13 s. Both ends are pointed. The propeller has two blades. The hold lids lean on their frame at 29-31 s. The shores lean against the hull. The hull frames show in every room below deck. The net as a heap, the winch with no chain and the blowlamp bulb on the engine top are not clearly visible: at 49.5-51.5 s the engine top shows only a black pipe, with no rusty bulb. Nothing else is unexplained except the flat orange stove glow."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "76.25 s, stove door pair",
+    "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
+    "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
+   },
+   {
+    "severity": "note",
+    "time": "60.5 s, knife switch pair",
+    "what": "At the end of travel the brown frame is not visible and only a cylinder shows, so the motion is hard to read.",
+    "fix": "Frame the end-of-travel cell like the rest cell so the blade and frame both show."
+   },
+   {
+    "severity": "note",
+    "time": "14-15 s",
+    "what": "The edge of the propeller aperture looks ragged and notched from the oblique angle.",
+    "fix": "Check that the aperture edge is a clean cut seen from that angle."
+   },
+   {
+    "severity": "note",
+    "time": "49.5-51.5 s",
+    "what": "The rusty bulb on top of the engine is not seen in the stills.",
+    "fix": "Show the bulb in one still."
+   },
+   {
+    "severity": "note",
+    "time": "64-67 s",
+    "what": "The white bedding is faceted and flat-shaded.",
+    "fix": "Smooth the normals."
+   },
+   {
+    "severity": "note",
+    "time": "16.5 s and 16.75 s pairs",
+    "what": "The side window pairs barely differ, so the travel is hard to read.",
+    "fix": "Show the let-down sash from a clearer angle."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Flat orange stove fire",
+    "where": "stove, firebox seen with the door open (76.25 s)",
+    "fix": "Replace the flat emissive quad with a grate and coals that have depth."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "With the stove door open, the firebox is a flat orange rectangle with no grate, coals or depth. It is a flat picture standing in for a part.",
+    "where": "76.25 s, stove door pair",
+    "fix": "Model a firebox with a grate and coals (a few small glowing lumps at different depths) behind the door, with a dark inner wall around them."
+   }
+  ]
+ },
+ "files": [
+  "motion_pairs1.jpg",
+  "motion_pairs2.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "strip4.jpg",
+  "strip5.jpg",
+  "t01.62.jpg",
+  "t04.88.jpg",
+  "t08.12.jpg",
+  "t11.38.jpg",
+  "t14.62.jpg",
+  "t17.88.jpg",
+  "t21.12.jpg",
+  "t24.38.jpg",
+  "t27.62.jpg",
+  "t30.88.jpg",
+  "t34.12.jpg",
+  "t37.38.jpg",
+  "t40.62.jpg",
+  "t43.88.jpg",
+  "t47.12.jpg",
+  "t50.38.jpg",
+  "t53.62.jpg",
+  "t56.88.jpg",
+  "t60.12.jpg",
+  "t63.38.jpg",
+  "t66.62.jpg",
+  "t69.88.jpg",
+  "t73.12.jpg",
+  "t76.38.jpg"
+ ]
+}

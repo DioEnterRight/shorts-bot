@@ -1,0 +1,75 @@
+{
+ "id": "fishing_boat",
+ "stage": "rough",
+ "module_sha": "68a7e7c034edf021",
+ "film_sha": "16295a29b18846ba",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "68a7e7c034edf021+16295a29b18846ba+rough",
+  "sight": "8146",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The wheelhouse door (20.25 s) swings out about its side hinges and keeps its shape. The skylight lids lift on hinges. The hold hatch lids tip over the coaming and lean on it. The engine hatch lifts and leans on the aft wall. The store hatch lays over. The companion doors swing on hinges and the slide moves forward. The stove, cupboard and bunk drawer all work. Nothing slides, shrinks or vanishes.",
+   "2": "Real, differently shaped things at different depths. Wheelhouse: steering wheel, levers on their box, and the chart table through the glazed door. Engine hatch: a ladder and the deck below. Hold: frames, a floor board and sacks or ballast. Engine room: the green single cylinder, flywheel, red valve wheels, pipes, a toolbox with hammer, and the ribs and planking of the hull. Forecastle: ladder, shelf with mug, clock and book, cupboard with mugs, bottle and red box, stove with kettle, boots, a sack and striped bunks.",
+   "3": "No hole or tear in a solid part. The gap under the bulwark is the scupper gap the maker names. The propeller aperture in the stern (8.1 s, 11.4 s) shows grass through clean edges, as on the real type. The skylight, hold and store hatch openings are real open parts with a visible inside. I saw no clipping while parts move.",
+   "4": "Yes. The openings are lit and in focus: the door at 20 s, the hold at 30.9 s, the engine room at 43.9 s and the forecastle at 56.9 s. The knife switch cell in motion_pairs1 is dark and small, and the forecastle ladder shot is dim, but both are readable.",
+   "5": "None wrong. Hinged parts rotate: the doors, lids, rudder, boom and pump handle. Levers pivot. Valve wheels, flywheel, winch shaft and propeller turn about their axes. The propeller blades turn on the hub, as the maker says. The drawer and the pound board slide, as they should. The two side-window cells barely differ at rest and moved, so the lowering into the wall is hard to see (see note).",
+   "6": "No flat picture stands in for a part. Nothing floats or passes through another part. The stern aperture, the bulwark foot gap and the open hatches are real design. The hull planks, frames and deck read as solid.",
+   "7": "Not checked: no side_by_side.jpg was supplied among the images. From the stills alone, the hull has smooth planked curves, the hardware is bevelled, and the inside has a believable level of detail. Nothing is clearly worse.",
+   "8": "The pictures match the maker's word, and I found nothing it leaves unexplained. The bow is on the right with a pointed hull, and the rudder hangs outside the stern (11.4 s). There are two propeller blades (8.1 s, 11.4 s). The shores lean on the hull (1.6 s, 4.9 s). The bulwark has a gap at its foot (4.9 s). The hatch lids lean on the coaming (pairs sheet). The winch shaft is upright, and the frames show below deck (43.9 s, 56.9 s). The net heap and the wheelhouse side windows set into the wall are visible and consistent."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "pairs 2-3",
+    "what": "The side window right and left pairs show almost no difference between rest and moved, so the pane lowering into the wall is hard to read.",
+    "fix": "Optional: use a tighter crop or a darker backdrop so the pane's travel shows."
+   },
+   {
+    "severity": "note",
+    "time": "pairs 1, last cell",
+    "what": "The knife switch cell is very dark and small.",
+    "fix": "Optional: light it better."
+   },
+   {
+    "severity": "note",
+    "time": "8.1 s",
+    "what": "The propeller aperture is a plain rectangular cut in the stern, which looks a little flat.",
+    "fix": "Optional: round the edges of the cut."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs1.jpg",
+  "motion_pairs2.jpg",
+  "t01.62.jpg",
+  "t04.88.jpg",
+  "t08.12.jpg",
+  "t11.38.jpg",
+  "t14.62.jpg",
+  "t17.88.jpg",
+  "t21.12.jpg",
+  "t24.38.jpg",
+  "t27.62.jpg",
+  "t30.88.jpg",
+  "t34.12.jpg",
+  "t37.38.jpg",
+  "t40.62.jpg",
+  "t43.88.jpg",
+  "t47.12.jpg",
+  "t50.38.jpg",
+  "t53.62.jpg",
+  "t56.88.jpg",
+  "t60.12.jpg",
+  "t63.38.jpg",
+  "t66.62.jpg",
+  "t69.88.jpg",
+  "t73.12.jpg",
+  "t76.38.jpg"
+ ]
+}

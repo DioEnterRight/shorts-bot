@@ -1,0 +1,34 @@
+stagecheck: 0 figures, 14 objects, 700 frames at 10 fps ............................
+places: P0@0.00s · shots: 5 · cuts listed: 4 (0 jump in time)
+declared exceptions:
+  free: /^town hall$/ 10–10.9 · the full-model test works 'front door L' by itself
+  free: /^front door L \(in town hall\)$/ 10–10.9 · the full-model test works 'front door L' by itself
+  free: /^town hall$/ 27.4–28.299999999999997 · the full-model test works 'hall door L' by itself
+  free: /^hall door L \(in town hall\)$/ 27.4–28.299999999999997 · the full-model test works 'hall door L' by itself
+  free: /^town hall$/ 15.4–16.3 · the full-model test works 'office door' by itself
+  free: /^office door \(in town hall\)$/ 15.4–16.3 · the full-model test works 'office door' by itself
+  free: /^town hall$/ 44–44.9 · the full-model test works 'back door' by itself
+  free: /^back door \(in town hall\)$/ 44–44.9 · the full-model test works 'back door' by itself
+  free: /^town hall$/ 20.6–21.5 · the full-model test works 'vault door' by itself
+  free: /^vault door \(in town hall\)$/ 20.6–21.5 · the full-model test works 'vault door' by itself
+  free: /^town hall$/ 62.4–63.3 · the full-model test works 'hatch' by itself
+  free: /^hatch \(in town hall\)$/ 62.4–63.3 · the full-model test works 'hatch' by itself
+  free: /^town hall$/ 23.6–24.5 · the full-model test works 'desk drawer' by itself
+  free: /^desk drawer \(in town hall\)$/ 23.6–24.5 · the full-model test works 'desk drawer' by itself
+  free: /^town hall$/ 25.8–26.7 · the full-model test works 'office window sash' by itself
+  free: /^office window sash \(in town hall\)$/ 25.8–26.7 · the full-model test works 'office window sash' by itself
+  free: /^town hall$/ 37.4–38.3 · the full-model test works 'hall window sash' by itself
+  free: /^hall window sash \(in town hall\)$/ 37.4–38.3 · the full-model test works 'hall window sash' by itself
+  free: /^town hall$/ 33.2–34.1 · the full-model test works 'ballot box lid' by itself
+  free: /^ballot box lid \(in town hall\)$/ 33.2–34.1 · the full-model test works 'ballot box lid' by itself
+  free: /^town hall$/ 41–41.9 · the full-model test works 'stove door' by itself
+  free: /^stove door \(in town hall\)$/ 41–41.9 · the full-model test works 'stove door' by itself
+  free: /^town hall$/ 5–5.9 · the full-model test works 'minute hand' by itself
+  free: /^minute hand \(in town hall\)$/ 5–5.9 · the full-model test works 'minute hand' by itself
+  free: /^town hall$/ 67.4–68.30000000000001 · the full-model test works 'pendulum' by itself
+  free: /^pendulum \(in town hall\)$/ 67.4–68.30000000000001 · the full-model test works 'pendulum' by itself
+  free: /^town hall$/ 2.9–3.8 · the full-model test works 'bell' by itself
+  free: /^bell \(in town hall\)$/ 2.9–3.8 · the full-model test works 'bell' by itself
+  free: /^town hall$/ 0.6–1.5 · the full-model test works 'weather arrow' by itself
+  free: /^weather arrow \(in town hall\)$/ 0.6–1.5 · the full-model test works 'weather arrow' by itself
+STAGECHECK: pass (no findings)

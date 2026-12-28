@@ -85,7 +85,8 @@ def build():
         kx = [-4.95 + .3 * i for i in range(32)] + [4.62]
         top = lambda x: max(L.rabbet(x), .53 + .0 * x) + .12
         wd = lambda x, y: max(.03, min(.10, L.hw(x, y, .02)))      # narrower aft, where the planks draw in
-        loft([[(x, L.rabbet(x) - .06, -.05), (x, L.rabbet(x) + .05, -wd(x, L.rabbet(x) + .05)), (x, top(x), -wd(x, top(x))), (x, top(x), wd(x, top(x))), (x, L.rabbet(x) + .05, wd(x, L.rabbet(x) + .05)), (x, L.rabbet(x) - .06, .05)] for x in kx], "", "frame_oak")
+        low = lambda x: max(L.rabbet(x) - .06, 1.485 if x < -4.6 else 0)      # aft of the deadwood it stays inside the timber over the propeller
+        loft([[(x, low(x), -.05), (x, L.rabbet(x) + .05, -wd(x, L.rabbet(x) + .05)), (x, top(x), -wd(x, top(x))), (x, top(x), wd(x, top(x))), (x, L.rabbet(x) + .05, wd(x, L.rabbet(x) + .05)), (x, low(x), .05)] for x in kx], "", "frame_oak")
         stm = [L.P(1, i / 12)[:2] for i in range(13)]
         loft([[(x - .03, y, -.075), (x - .24, y + .03, -.075), (x - .24, y + .03, .075), (x - .03, y, .075)] for x, y in stm], "", "frame_oak")   # the apron behind the stem
         ps = [(L.post(y), y) for y in (1.45, 1.8, 2.2, 2.7)]

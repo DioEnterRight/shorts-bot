@@ -35,3 +35,10 @@ Pictures of r2 seen: all 17 (grid), t3, t6, t12, t15 and t16 also large.
 - defects: flames and smoke too weak in daylight (t15)
 - defects: through the instrument hatch only the tank roof shows, not the boxes (t9)
 Done: lines led into the pump ends, wiring laid over the bell, lighter copper, stronger flame and thicker smoke, camera level with the boxes.
+
+## r3
+All 17 views, module of commit 01956906 (236,512 triangles). The full open and walk checks ran on this module.
+Pictures of r3 seen: r3/small.jpg, and ten film stills (4, 18, 24, 29, 33, 42, 49, 54, 59, 71 s).
+- defects: adapter panels 2 and 4 brush the adapter skin as they swing (4 and 6 points); one ray meets the open rim of the oxygen tank floor; at 52.8-55.6 s the film shows 87 % open air beside the escape tower. All three get a fix in r4.
+- better than r2: the pumps, the tank walls and the second engine are no longer black; the suction lines run into the pumps.
+- weak, left so: the pump at 24 s is still dark in its middle; the outside wall around the instrument hatch is in shade.

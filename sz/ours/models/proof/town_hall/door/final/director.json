@@ -1,0 +1,78 @@
+{
+ "id": "town_hall",
+ "stage": "final",
+ "module_sha": "c9408dc1e75baaf3",
+ "film_sha": "7c6884adbc31a322",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c9408dc1e75baaf3+7c6884adbc31a322+final",
+  "sight": "9034",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Every door, the hatch, the stove door and the ballot box lid turn about a hinge edge. None slides, shrinks or vanishes. In the strips the front door opens at 10-12 s and the hall door at 27.5-28 s, both leaves swinging into the room. The office door opens at 15-17 s, the vault door at 20-22 s, the back door at 43-45 s, the hatch at 61-63.5 s, and the stove door at 41-41.5 s. The two sashes slide up behind the upper sash, as double-hung sashes do. The weather arrow turns about its spindle and the bell swings on its axle. The pendulum swing is only 4 degrees, so its pair is almost identical, which fits the stated range.",
+   "2": "Yes, every opened part has a real inside. Entrance hall: tiled floor, doormat, umbrella stand, lamp, and the inner hall doors. Vault: shelves with ledgers and black record boxes. Desk drawer: paper inside. Stove: glowing coals. Ballot box: hollow with a slot lid. Hatch: lid pushed up over a ladder shaft with brick behind it. Belfry: bell, yoke, wheel and A-frame at depth. Clock room: green frame with gear trains, barrels, a pendulum rod and a boxed weight shaft with a hanging weight.",
+   "3": "No unwanted holes. The belfry arches (1.5-4.4 s) show sky and hills through them. That is an open belfry with clean edges, so it is right. The clear glass in the windows and doors shows the landscape, which is also right. The raised sashes show grass in the gap, as expected. No part clips through another and no face is missing. Frame t04.38 shows a clean bell and yoke.",
+   "4": "Mostly yes. The openings and insides are lit, in focus and unobstructed. Two weak spots. At 52-54 s the camera looks at a blank stair-landing wall with only a window-light pattern (t53.96), so about 2 s read as empty. At 17-18 s the office door frame fills the right side of the frame for a moment. Neither is a model fault.",
+   "5": "No pair is wrong for the real type. The hinged parts rotate: front, hall, office and back doors, vault door, hatch, ballot lid, stove door. The drawer and sashes slide. The minute hand turns and the hour hand goes with it. The bell swings. The weather arrow turns about its spindle.",
+   "6": "No hole, back-face, flat stand-in or floating part is visible. The pendulum rod hangs in front of the movement at 64-67 s, and the weight sits in its boxed board shaft (t68). The clock frame stands on a bench, and the dial, hands and numerals sit flat on the brick. The hatch opening shows a dark lid, brick and a grey shaft wall, which reads as a real shaft. No part passes through another.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare. I will not invent a finding. From the stills, the bevels, brick courses, mouldings, wood grain and gears look as well made as the house look.",
+   "8": "The pictures show what the maker says. The dial has IIII (t05.00 and t06.00). The hall is tall with a gallery over the front rooms (48.5-58 s), and the hall windows are tall with sills well above the floor and far above the doors (35-40 s). The weights hang in a boxed board shaft (t65-68). Nothing further needs explaining, and I see no fault besides it."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "52-54 s",
+    "what": "About 2 s of blank stair-landing wall and window-light pattern. It reads as empty on a phone.",
+    "fix": "Optional: shorten this stretch of the proof pass or aim the camera at the stair newel and window."
+   },
+   {
+    "severity": "note",
+    "time": "31.5 s",
+    "what": "The back door looks bluer here than the dark green it shows elsewhere. This is only lighting.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "61-63.5 s",
+    "what": "The open hatch is a dark rectangle with a little brick and a plain grey shaft wall. It reads, but the shaft is plain.",
+    "fix": "Optional: add a rafter or a light spill in the shaft."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "strip4.jpg",
+  "t01.46.jpg",
+  "t04.38.jpg",
+  "t07.29.jpg",
+  "t10.21.jpg",
+  "t13.12.jpg",
+  "t16.04.jpg",
+  "t18.96.jpg",
+  "t21.88.jpg",
+  "t24.79.jpg",
+  "t27.71.jpg",
+  "t30.62.jpg",
+  "t33.54.jpg",
+  "t36.46.jpg",
+  "t39.38.jpg",
+  "t42.29.jpg",
+  "t45.21.jpg",
+  "t48.12.jpg",
+  "t51.04.jpg",
+  "t53.96.jpg",
+  "t56.88.jpg",
+  "t59.79.jpg",
+  "t62.71.jpg",
+  "t65.62.jpg",
+  "t68.54.jpg"
+ ]
+}

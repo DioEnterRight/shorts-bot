@@ -104,7 +104,7 @@ def lower():
     L = lambda ss, t=0.0: [(q(s, t) if t == 0 else max(0, q(s) - .05 * (1 if s > 29.55 else 0)), st(s) + (.05 if t and s < 30.4 else 0)) for s in ss]
     with S.part(name="oxygen tank floor"):
         wall(L(lo), L(lo, .05), T, "foam_out", "alu_in", "cut_red", n=80, ends=(1, 1))
-        wall(L(hi), [(max(0, q(s) - .05), st(s) + .001 * (i == 0)) for i, s in enumerate(hi)], T, "foam_out", "alu_in", "cut_red", ("arc", 121.5, 418.5), 80, ends=(1, 0))
+        wall(L(hi), [(max(0, q(s) - .05), st(s) + .001 * (i == 0)) for i, s in enumerate(hi)], T, "foam_out", "alu_in", "cut_red", ("arc", 121.5, 418.5), 80, ends=(1, 1))
     c0 = 31.95
     o, i_ = dome(q(c0) - .053, 1.7, st(c0), 1, .06)
     with S.part(name="tank bulkhead"):

@@ -1,0 +1,78 @@
+{
+ "id": "town_hall",
+ "stage": "mid",
+ "module_sha": "c9408dc1e75baaf3",
+ "film_sha": "7c6884adbc31a322",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c9408dc1e75baaf3+7c6884adbc31a322+mid",
+  "sight": "3101",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Every part turns or slides on its own axis; none shrinks or vanishes. The front door leaves swing in together (10.5-13 s), as do the hall door leaves (27.5-28.5 s). The office door swings on its hinge (15-17 s). The vault door swings out about 100 deg (20.5-21.5 s). The back door swings in about 90 deg (44-45 s). The stove door swings on a pin (41-42 s). The ballot-box lid lifts on its two hinges (33.5-34.5 s). The hatch lifts on a hinge (62-63.5 s). The desk drawer and both sashes slide as they should (23.5-26.5 s and 37-38 s).",
+   "2": "Real insides, not shells. Front door: entrance hall with checker tile floor, doormat, umbrella stand, a pendant lamp and inner double doors. Hall door: benches, a stage with a table, a pulpit, a wall map, windows and a gallery. Vault: shelves with red and brown ledgers and black archive boxes. Stove: glowing coals, with a coal bucket beside it. Desk drawer: a sheet of paper. Ballot box: hollow with panelled walls. Hatch: brick wall of the clock room. Clock room: green A-frame movement with gears, a barrel and a crank, a boxed weight shaft with an iron weight, and a pendulum rod.",
+   "3": "No hole, torn face or clipping found. The see-through gaps are real open parts of the design: the belfry arches (sky and hills through them, clean edges), the open bell mouth, the pierced weather arrow, and the open sash gap with grass behind it. The ballot-box walls are thin but closed. The hatch lid is a dark panel with a visible hinge line, not a hole.",
+   "4": "Yes, the openings and insides are lit, in focus and unobstructed. Weak spots, not faults: plain wall fills the frame at 45.5-46 s and 52.5-54.5 s while the camera moves between stations, and the pendant lamp glare at 14 s and 27 s is a lamp globe, not a render blob.",
+   "5": "All 15 pairs are right for the real type. Hinged parts (doors, vault, hatch, stove door, ballot lid) turn about a hinge. The drawer and sashes slide. The minute hand turns and the hour hand follows it. The bell swings on its axle. The weather arrow turns. The pendulum change is only 4 deg, so it is nearly invisible in the pair sheet, but that is what the motions list says.",
+   "6": "No flat picture stands in for a part, nothing floats, and nothing passes through another part, shut or moving. Hall and office windows show a painted backdrop, which is the film's normal sky and land layer, not a missing face.",
+   "7": "side_by_side.jpg was not among the files I was given, so I could not compare. Judged against the look_pack frames, the 3D rendering matches the film_02 train style: warm light, and wood, brick and slate textures with bevels and mouldings.",
+   "8": "The pictures show what the maker says, and nothing is left unexplained. The dial carries IIII at four. The hall is taller than the front rooms, with the gallery over them. The hall sills sit high and the windows reach far above the doors (35-38 s). The clock weights hang in a boxed board shaft (68-70 s)."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "61.5-63.5 s",
+    "what": "The hatch lid is a very dark panel, so at rest it reads close to a black hole from below.",
+    "fix": "Optional: lighten the lid to the plank or iron tone so it reads as a lid."
+   },
+   {
+    "severity": "note",
+    "time": "36.5-37.5 s",
+    "what": "Small white glints on the hall window glass.",
+    "fix": "None needed; they are sun on glass."
+   },
+   {
+    "severity": "note",
+    "time": "45.5-46 s, 52.5-54.5 s",
+    "what": "The test camera faces blank wall between stations.",
+    "fix": "None needed; this is test-camera transit, not a model fault."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "strip4.jpg",
+  "t01.46.jpg",
+  "t04.38.jpg",
+  "t07.29.jpg",
+  "t10.21.jpg",
+  "t13.12.jpg",
+  "t16.04.jpg",
+  "t18.96.jpg",
+  "t21.88.jpg",
+  "t24.79.jpg",
+  "t27.71.jpg",
+  "t30.62.jpg",
+  "t33.54.jpg",
+  "t36.46.jpg",
+  "t39.38.jpg",
+  "t42.29.jpg",
+  "t45.21.jpg",
+  "t48.12.jpg",
+  "t51.04.jpg",
+  "t53.96.jpg",
+  "t56.88.jpg",
+  "t59.79.jpg",
+  "t62.71.jpg",
+  "t65.62.jpg",
+  "t68.54.jpg"
+ ]
+}

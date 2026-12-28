@@ -14,7 +14,8 @@ WX0, WX1, WZ = -3.04, -1.44, .80            # wheelhouse: aft face, fore face, h
 WF = 2.63                                   # its floor
 EV = 4.46                                   # its eaves
 DOOR = (-2.95, -2.34, 2.78, 4.36)
-SWIN = (-2.03, -1.58, 3.62, 4.22)           # side windows (they slide aft)
+SWIN = (-2.03, -1.58, 3.62, 4.22)           # side windows: the sash goes down its whole height, .60
+SASH = 2.91                                 # the foot of the runners and of the box it goes down into
 FWIN = [(-.70, -.27), (-.215, .215), (.27, .70)]
 MX, BX = 2.25, 2.105                        # mast, and the line the boom swings on
 rf = lambda z: EV + .13 * (1 - min(1, abs(z) / .86) ** 2)
@@ -124,9 +125,9 @@ def house():
                 boards([span(a, b, c, d, s * (WZ + .008), s * (WZ - .058))], "", "teak", .003)
         with S.part(name="side window rail", longest=.9):      # two upright runners and the box the sash goes down into
             for x in (x0 - .045, x1 + .045):
-                boards([span(x - .017, x + .017, 3.06, y1 + .05, s * (WZ - .060), s * (WZ - .094))], "", "teak", .003)
+                boards([span(x - .017, x + .017, SASH, y1 + .05, s * (WZ - .060), s * (WZ - .094))], "", "teak", .003)
         with S.part(name="window box", longest=.5):
-            boards([span(x0 - .062, x1 + .062, 3.06, y0 - .045, s * (WZ - .094), s * (WZ - .106))], "", "teak_boards", .003)
+            boards([span(x0 - .062, x1 + .062, SASH, y0 - .045, s * (WZ - .094), s * (WZ - .106))], "", "teak_boards", .003)
         N = S.node(f"side window {nm}", ((x0 + x1) / 2, (y0 + y1) / 2, s * (WZ - .076)))
         a, b, c, d = x0 - .025, x1 + .025, y0 - .032, y1 + .032
         with S.part(name=f"side window {nm}", longest=.7):

@@ -1,6 +1,7 @@
 """fishing_boat_rooms.py: under the deck of fishing_boat: bulkheads, engine room, fish hold, forecastle, after store."""
 import math
 import random
+from itertools import product
 
 import shapes as S
 import ward_parts as P
@@ -8,7 +9,7 @@ import fishing_boat_lines as L
 from fishing_boat_deck import lamp_fitting, mug
 from fishing_boat_gear import catch, fish_box
 from fishing_boat_hull import BULK, HOLES
-from fishing_boat_kit import PI, V, bar, boards, chain, coil, flange, heads, loft, pipe, pole, rect, sheet, side, skin, slab, span
+from fishing_boat_kit import PI, V, bar, boards, chain, coil, flange, heads, hollow, loft, pipe, pole, rect, sheet, side, skin, slab, span
 
 D, hw = L.deck, L.hw
 under = lambda x, z=0: D(x, z) - .15            # under side of the deck beams
@@ -287,10 +288,16 @@ def engine_room():
             S.lathe([(0, 0), (.0565, 0), (.0565, .001), (0, .001)], (bx - .0235, 1.86, z), "", "dial_volt", "X", 28, uv=("plane", 2, z - .0565, z + .0565, 1, 1.86 - .0565, 1.86 + .0565))
     N = S.node("knife switch", (bx - .022, 1.705, .58))
     with S.part(name="knife switch"):
+        boards([(.014, .090, .003, (bx - .022, 1.745, z)) for z in (.555, .605)], N, "copper", 0)      # two blades on edge, a bar across, a grip
+        P.sweep([(bx - .022, 1.794, .545), (bx - .022, 1.794, .615)], .009, N, "bakelite", 10)
+        P.sweep([(bx - .026, 1.794, .58), (bx - .040, 1.794, .58), (bx - .062, 1.794, .58)], [.006, .008, .011], N, "bakelite", 10)
+        P.sweep([(bx - .022, 1.705, .545), (bx - .022, 1.705, .615)], .004, N, "copper", 8)
+    with S.part(name="switch jaws"):                       # what stays on the slate: the hinge below, the jaws above, two leaves to each blade
         for z in (.555, .605):
-            boards([(.004, .085, .014, (bx - .024, 1.745, z))], N, "copper", .001)
-        P.sweep([(bx - .026, 1.785, .545), (bx - .026, 1.785, .615)], .009, N, "bakelite", 10)
-        P.sweep([(bx - .022, 1.705, .545), (bx - .022, 1.705, .615)], .005, N, "copper", 8)
+            for y, h in ((1.705, .020), (1.768, .022)):
+                S.box(.005, .030, .022, (bx - .0025, y, z), "", "copper", 0, seg=1)
+                for e in (-1, 1):
+                    S.box(.030, h, .0025, (bx - .015, y, z + e * .0042), "", "copper", 0, seg=1)
     # bench on the port side with a vice, spanners on the hull's battens, cans, blowlamp, box of tools, rags
     ex0, ex1 = -2.24, -1.56
     with S.part(name="work bench", longest=.4):
@@ -511,7 +518,7 @@ def forecastle():
     # stove by the bulkhead on the port side: door, plate, pipe through the deck
     sx, sz = 2.875, -.40
     with S.part(name="stove", longest=.3):
-        S.lathe([(0, .10), (.115, .10), (.135, .105), (.135, .125), (.122, .135), (.128, .30), (.122, .44), (.140, .450), (.146, .455), (.146, .472), (.140, .476), (0, .476)], (sx, yf, sz), "", "stove", "Y", 36)
+        drum = S.lathe([(0, .10), (.115, .10), (.135, .105), (.135, .125), (.122, .135), (.128, .30), (.122, .44), (.140, .450), (.146, .455), (.146, .472), (.140, .476), (0, .476)], (sx, yf, sz), "", "stove", "Y", 36)
         for k in range(3):
             t = 2 * PI * k / 3 + .5
             P.sweep([(sx + .10 * math.cos(t), yf + .11, sz + .10 * math.sin(t)), (sx + .14 * math.cos(t), yf + .003, sz + .14 * math.sin(t))], [.016, .011], "", "stove", 8)
@@ -534,9 +541,28 @@ def forecastle():
         P.sweep([c - dt * .062 + dn * .012 + V((0, e, 0)) for e in (-.045, .045)], .006, N, "stove", 8)
         P.sweep([c + dt * .040 + dn * .016, c + dt * .040 + dn * .040], .005, N, "brass", 8)
         S.lathe([(0, -.012), (.008, -.009), (.011, 0), (.008, .009), (0, .012)], c + dt * .040 + dn * .046, N, "brass", "Y", 14)
+    # the fire box: a flat collar round the mouth, a sooty lining, grate bars, ash under them, live coals that rise to the back
+    at = lambda p, q, h: c + dt * p + V((0, q, 0)) + dn * h        # p across, q up, h out of the mouth
+    turn = math.degrees(math.atan2(-dt.x, dt.z))                   # a box turned by -turn about y has its x along dn, its z along dt
+    lump = lambda w, h, d, p, q, o, mat: S.box(w, h, d, at(p, q, o), "", mat, 0, rot=[("Y", -turn)], seg=1)
+    hollow(drum, [at(p, q, h) for h, q, p in product((-.030, .030), (-.042, .042), (-.046, .046))])
+    hollow(drum, [at(p, q, h) for h, q, p in product((-.205, -.024), (-.088, .054), (-.052, .052))])
+    with S.part(name="stove", longest=.3):
+        S.plate(rect(-.066, .066, -.060, .060), [rect(-.046, .046, -.042, .042)], .024, at(0, 0, -.022), "", "stove", .0015, [("Y", 90 - turn)], seg=1)
+        for w, h, d, p, q in ((.178, .005, .102, 0, .0515), (.178, .005, .102, 0, -.0855), (.178, .140, .005, -.0495, -.017), (.178, .140, .005, .0495, -.017)):
+            lump(w, h, d, p, q, -.1145, "firebrick")
+        lump(.005, .140, .102, 0, -.017, -.2025, "firebrick")
+        for i in range(5):
+            lump(.176, .010, .009, -.038 + .019 * i, -.049, -.114, "stove")
+    q = random.Random(11)
     with S.part(name="stove embers"):
-        e = c + dn * -.0
-        skin([[e + dt * p + V((0, q, 0)) + dn * .0025 for q in (-.042, .042)] for p in (-.046, .046)], [[(p, q) for q in (0, 1)] for p in (0, 1)], lambda _: dn, "", "embers")
+        g = [[at(-.047 + .094 * j / 4, -.074 + q.uniform(0, .010), -.027 - .173 * i / 5) for j in range(5)] for i in range(6)]
+        skin(g, [[(.173 * i / 5, .094 * j / 4) for j in range(5)] for i in range(6)], lambda _: (0, 1, 0), "", "cinder")
+        for i in range(27):                    # nine rows of three lumps, each row a little higher than the one before it
+            row, r = i // 3, q.uniform(.017, .025)
+            p, h, u = -.031 + .031 * (i % 3) + q.uniform(-.008, .008), .050 + .0155 * row + q.uniform(-.006, .006), row / 8
+            mat = ("coal", "embers2", "embers", "embers", "coal", "embers2", "embers2", "embers", "coal", "embers")[i * 7 % 10]
+            S.box(r, r * .8, r * .92, at(p, -.034 + .044 * u + q.uniform(0, .008), -h), "", mat, 0, rot=[("Y", q.uniform(0, 90)), ("X", q.uniform(-40, 40)), ("Z", q.uniform(-30, 30))], seg=1)
     N = S.node("kettle", (sx + .02, yf + .476, sz + .03))
     with S.part(name="kettle"):
         x, y, z = sx + .035, yf + .477, sz + .045

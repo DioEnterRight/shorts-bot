@@ -1,6 +1,6 @@
 {
  "id": "rocket",
- "module_sha": "e260130aead11185",
+ "module_sha": "fe51b0200fdcf4a1",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": false,
  "opens": [
@@ -377,8 +377,8 @@
   {
    "opening": "hold-down arm 1",
    "rule": "no clip",
-   "ok": false,
-   "detail": "8 points of it pass through arm stand \u00d78"
+   "ok": true,
+   "detail": "336 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 2",
@@ -390,7 +390,7 @@
    "opening": "hold-down arm 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 58.3 cm from the part's middle (half its size 42.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "hold-down arm 2",
@@ -407,8 +407,8 @@
   {
    "opening": "hold-down arm 2",
    "rule": "no clip",
-   "ok": false,
-   "detail": "10 points of it pass through arm stand \u00d710"
+   "ok": true,
+   "detail": "358 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 3",
@@ -437,8 +437,8 @@
   {
    "opening": "hold-down arm 3",
    "rule": "no clip",
-   "ok": false,
-   "detail": "8 points of it pass through arm stand \u00d78"
+   "ok": true,
+   "detail": "336 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 4",
@@ -450,7 +450,7 @@
    "opening": "hold-down arm 4",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 58.3 cm from the part's middle (half its size 42.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "hold-down arm 4",
@@ -467,8 +467,8 @@
   {
    "opening": "hold-down arm 4",
    "rule": "no clip",
-   "ok": false,
-   "detail": "10 points of it pass through arm stand \u00d710"
+   "ok": true,
+   "detail": "368 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 5",
@@ -497,8 +497,8 @@
   {
    "opening": "hold-down arm 5",
    "rule": "no clip",
-   "ok": false,
-   "detail": "10 points of it pass through arm stand \u00d710"
+   "ok": true,
+   "detail": "432 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 6",
@@ -510,7 +510,7 @@
    "opening": "hold-down arm 6",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 58.3 cm from the part's middle (half its size 42.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "hold-down arm 6",
@@ -527,8 +527,8 @@
   {
    "opening": "hold-down arm 6",
    "rule": "no clip",
-   "ok": false,
-   "detail": "10 points of it pass through arm stand \u00d710"
+   "ok": true,
+   "detail": "463 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 7",
@@ -557,8 +557,8 @@
   {
    "opening": "hold-down arm 7",
    "rule": "no clip",
-   "ok": false,
-   "detail": "10 points of it pass through arm stand \u00d710"
+   "ok": true,
+   "detail": "428 points move clear of every fixed part"
   },
   {
    "opening": "hold-down arm 8",
@@ -570,7 +570,7 @@
    "opening": "hold-down arm 8",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 58.3 cm from the part's middle (half its size 42.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "hold-down arm 8",
@@ -587,8 +587,8 @@
   {
    "opening": "hold-down arm 8",
    "rule": "no clip",
-   "ok": false,
-   "detail": "11 points of it pass through arm stand \u00d711"
+   "ok": true,
+   "detail": "306 points move clear of every fixed part"
   },
   {
    "opening": "outboard engine 1",
@@ -605,8 +605,8 @@
   {
    "opening": "outboard engine 1",
    "rule": "moves",
-   "ok": false,
-   "detail": "turns 8\u00b0 (8 at least)"
+   "ok": true,
+   "detail": "turns 8\u00b0 (7.9 at least)"
   },
   {
    "opening": "outboard engine 1",
@@ -618,7 +618,7 @@
    "opening": "outboard engine 1",
    "rule": "no clip",
    "ok": true,
-   "detail": "1745 points move clear of every fixed part"
+   "detail": "1695 points move clear of every fixed part"
   },
   {
    "opening": "outboard engine 2",
@@ -635,8 +635,8 @@
   {
    "opening": "outboard engine 2",
    "rule": "moves",
-   "ok": false,
-   "detail": "turns 8\u00b0 (8 at least)"
+   "ok": true,
+   "detail": "turns 8\u00b0 (7.9 at least)"
   },
   {
    "opening": "outboard engine 2",
@@ -648,7 +648,7 @@
    "opening": "outboard engine 2",
    "rule": "no clip",
    "ok": true,
-   "detail": "1757 points move clear of every fixed part"
+   "detail": "1705 points move clear of every fixed part"
   },
   {
    "opening": "outboard engine 3",
@@ -665,8 +665,8 @@
   {
    "opening": "outboard engine 3",
    "rule": "moves",
-   "ok": false,
-   "detail": "turns 8\u00b0 (8 at least)"
+   "ok": true,
+   "detail": "turns 8\u00b0 (7.9 at least)"
   },
   {
    "opening": "outboard engine 3",
@@ -678,7 +678,7 @@
    "opening": "outboard engine 3",
    "rule": "no clip",
    "ok": true,
-   "detail": "1749 points move clear of every fixed part"
+   "detail": "1702 points move clear of every fixed part"
   },
   {
    "opening": "outboard engine 4",
@@ -695,8 +695,8 @@
   {
    "opening": "outboard engine 4",
    "rule": "moves",
-   "ok": false,
-   "detail": "turns 8\u00b0 (8 at least)"
+   "ok": true,
+   "detail": "turns 8\u00b0 (7.9 at least)"
   },
   {
    "opening": "outboard engine 4",
@@ -708,7 +708,7 @@
    "opening": "outboard engine 4",
    "rule": "no clip",
    "ok": true,
-   "detail": "1769 points move clear of every fixed part"
+   "detail": "1727 points move clear of every fixed part"
   },
   {
    "opening": "tail hatch",
@@ -737,8 +737,8 @@
   {
    "opening": "tail hatch",
    "rule": "shut",
-   "ok": false,
-   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
   },
   {
    "opening": "tail hatch",
@@ -768,7 +768,7 @@
    "opening": "first stage cutaway",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 3.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.6 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "first stage cutaway",
@@ -792,7 +792,7 @@
    "opening": "first stage cutaway",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 8 inside parts (tank floor dome, fuel tank, slosh ring, slosh ring brace, pressure line, tank outlet, level float, level probe), 14 depths"
+   "detail": "open, 100 % of the rays land on 8 inside parts (tank floor dome, fuel tank, slosh ring, slosh ring brace, pressure line, tank outlet, fuel tank lamp, level probe), 14 depths"
   },
   {
    "opening": "first stage cutaway",
@@ -803,8 +803,8 @@
   {
    "opening": "first stage cutaway",
    "rule": "no clip",
-   "ok": false,
-   "detail": "142 points of it pass through fuel tank \u00d790, cutaway frame \u00d730, tank floor dome \u00d722"
+   "ok": true,
+   "detail": "954 points move clear of every fixed part"
   },
   {
    "opening": "interstage ring",
@@ -834,7 +834,7 @@
    "opening": "interstage ring",
    "rule": "no clip",
    "ok": true,
-   "detail": "40812 points move clear of every fixed part"
+   "detail": "40429 points move clear of every fixed part"
   },
   {
    "opening": "second stage",
@@ -864,7 +864,7 @@
    "opening": "second stage",
    "rule": "no clip",
    "ok": true,
-   "detail": "38314 points move clear of every fixed part"
+   "detail": "37934 points move clear of every fixed part"
   },
   {
    "opening": "second engine",
@@ -882,7 +882,7 @@
    "opening": "second engine",
    "rule": "moves",
    "ok": true,
-   "detail": "turns 7\u00b0 (7 at least)"
+   "detail": "turns 7\u00b0 (6.9 at least)"
   },
   {
    "opening": "second engine",
@@ -894,7 +894,7 @@
    "opening": "second engine",
    "rule": "no clip",
    "ok": true,
-   "detail": "2252 points move clear of every fixed part"
+   "detail": "2320 points move clear of every fixed part"
   },
   {
    "opening": "tank cutaway",
@@ -906,7 +906,7 @@
    "opening": "tank cutaway",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 3.7 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "tank cutaway",
@@ -923,8 +923,8 @@
   {
    "opening": "tank cutaway",
    "rule": "shut",
-   "ok": false,
-   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
   },
   {
    "opening": "tank cutaway",
@@ -941,8 +941,8 @@
   {
    "opening": "tank cutaway",
    "rule": "no clip",
-   "ok": false,
-   "detail": "152 points of it pass through second stage skin \u00d7120, cutaway frame \u00d732"
+   "ok": true,
+   "detail": "950 points move clear of every fixed part"
   },
   {
    "opening": "instrument hatch",
@@ -971,8 +971,8 @@
   {
    "opening": "instrument hatch",
    "rule": "shut",
-   "ok": false,
-   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
   },
   {
    "opening": "instrument hatch",
@@ -1002,7 +1002,7 @@
    "opening": "adapter panel 1",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 328.0 cm from the part's middle (half its size 320.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "adapter panel 1",
@@ -1019,8 +1019,8 @@
   {
    "opening": "adapter panel 1",
    "rule": "no clip",
-   "ok": false,
-   "detail": "46 points of it pass through adapter skin \u00d746"
+   "ok": true,
+   "detail": "947 points move clear of every fixed part"
   },
   {
    "opening": "adapter panel 2",
@@ -1032,7 +1032,7 @@
    "opening": "adapter panel 2",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 328.0 cm from the part's middle (half its size 320.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "adapter panel 2",
@@ -1050,7 +1050,7 @@
    "opening": "adapter panel 2",
    "rule": "no clip",
    "ok": false,
-   "detail": "46 points of it pass through adapter skin \u00d746"
+   "detail": "4 points of it pass through adapter skin \u00d74"
   },
   {
    "opening": "adapter panel 3",
@@ -1062,7 +1062,7 @@
    "opening": "adapter panel 3",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 328.0 cm from the part's middle (half its size 320.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "adapter panel 3",
@@ -1079,8 +1079,8 @@
   {
    "opening": "adapter panel 3",
    "rule": "no clip",
-   "ok": false,
-   "detail": "50 points of it pass through adapter skin \u00d750"
+   "ok": true,
+   "detail": "949 points move clear of every fixed part"
   },
   {
    "opening": "adapter panel 4",
@@ -1092,7 +1092,7 @@
    "opening": "adapter panel 4",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 328.0 cm from the part's middle (half its size 320.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "adapter panel 4",
@@ -1110,7 +1110,7 @@
    "opening": "adapter panel 4",
    "rule": "no clip",
    "ok": false,
-   "detail": "46 points of it pass through adapter skin \u00d746"
+   "detail": "6 points of it pass through adapter skin \u00d76"
   },
   {
    "opening": "service module",
@@ -1140,7 +1140,7 @@
    "opening": "service module",
    "rule": "no clip",
    "ok": true,
-   "detail": "17055 points move clear of every fixed part"
+   "detail": "16882 points move clear of every fixed part"
   },
   {
    "opening": "crew hatch",
@@ -1152,7 +1152,7 @@
    "opening": "crew hatch",
    "rule": "pivot",
    "ok": true,
-   "detail": "the hinge line is 1.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+   "detail": "the hinge line is 1.1 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
   },
   {
    "opening": "crew hatch",
@@ -1169,14 +1169,14 @@
   {
    "opening": "crew hatch",
    "rule": "shut",
-   "ok": false,
-   "detail": "406 of 406 rays pass the shut part (up to 0 cm behind it): a gap"
+   "ok": true,
+   "detail": "no gap: 406 rays stop at the shut part or its frame"
   },
   {
    "opening": "crew hatch",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 18 inside parts (crew hatch, left couch cushion, left couch belt, capsule skin, oxygen hose, left couch frame, cabin floor, equipment bay, arm rest, hand controller, middle couch frame, middle couch cushion, sextant, middle couch belt, right couch frame, right couch cushion, right couch belt, flight plan), 23 depths"
+   "detail": "open, 80 % of the rays land on 16 inside parts (left couch cushion, left couch belt, oxygen hose, left couch frame, cabin floor, equipment bay, arm rest, hand controller, middle couch frame, middle couch cushion, sextant, middle couch belt, right couch frame, right couch cushion, right couch belt, flight plan), 23 depths"
   },
   {
    "opening": "crew hatch",
@@ -1187,8 +1187,8 @@
   {
    "opening": "crew hatch",
    "rule": "no clip",
-   "ok": false,
-   "detail": "132 points of it pass through capsule skin \u00d7101, crew hatch frame \u00d719, escape cover \u00d712"
+   "ok": true,
+   "detail": "626 points move clear of every fixed part"
   },
   {
    "opening": "escape tower",
@@ -1218,7 +1218,7 @@
    "opening": "escape tower",
    "rule": "no clip",
    "ok": true,
-   "detail": "2678 points move clear of every fixed part"
+   "detail": "2581 points move clear of every fixed part"
   },
   {
    "opening": "-",
@@ -1253,8 +1253,8 @@
   {
    "opening": "cabin",
    "rule": "section",
-   "ok": false,
-   "detail": "900 rays from inside: 0 leave the model, 2 meet the back of a face (capsule skin \u00d72), 26 named things seen (6 at least)"
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 26 named things seen (6 at least)"
   },
   {
    "opening": "-",
