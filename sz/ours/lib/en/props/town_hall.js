@@ -15,6 +15,19 @@ const Std = o => new THREE.MeshStandardMaterial(o), V = (x, y, z) => new THREE.V
 const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('vec3 totalDiffuse =', `{ vec3 cap = ${a.toFixed(3)} * ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) + ${b.toFixed(3)}; reflectedLight.directSpecular = min( reflectedLight.directSpecular, cap ); reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, cap ); }
 	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => `${k} calm ${a} ${b}`; return m; };
 
+// Indoors the open sky does not shine: the engine lights every face with the whole sky, through walls and roof, and paint, plaster and metal in the rooms turned blue. (envMapIntensity of a
+// material does nothing here: three reads it only for a material with its own envMap.) Inside the rooms (ROOMS, metres in the building; full up to 3 cm into the walls, none from 13 cm on)
+// the sky's and the soft lights' share keeps its brightness but takes the tone of a room, and its mirror image keeps a third. Outside nothing changes.
+const ROOMS = [[-4.22, .60, -13.05, 4.22, 6.45, -.35], [-1.35, .60, -2.10, 1.35, 9.72, .60]];
+const indoors = (m, U) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), v = a => `vec3(${a.map(x => x.toFixed(3)).join(', ')})`; m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.uniforms.uHall = U; const at = '#include <lights_fragment_maps>';
+  if (!sh.fragmentShader.includes(at)) throw new Error('town_hall: no ' + at);
+  sh.fragmentShader = 'uniform mat4 uHall;\n' + sh.fragmentShader.replace(at, `${at}
+{ vec3 hp = ( uHall * vec4( cameraPosition - transpose( mat3( viewMatrix ) ) * vViewPosition, 1. ) ).xyz; float hd = 1e3;
+${ROOMS.map(b => `hd = min( hd, length( max( max( ${v(b.slice(0, 3))} - hp, hp - ${v(b.slice(3))} ), 0. ) ) );`).join('\n')}
+float hin = 1. - smoothstep( .03, .13, hd ); vec3 hl = vec3( .2126, .7152, .0722 ), ht = vec3( 1.08, 1., .86 );
+irradiance = mix( irradiance, dot( irradiance, hl ) * ht, hin ); iblIrradiance = mix( iblIrradiance, dot( iblIrradiance, hl ) * ht, hin );
+radiance = mix( radiance, .33 * dot( radiance, hl ) * ht, hin ); clearcoatRadiance = mix( clearcoatRadiance, .33 * dot( clearcoatRadiance, hl ) * ht, hin ); }`); }; m.customProgramCacheKey = () => `${k} indoors`; return m; };
+
 // brick in common bond, eight bricks and sixteen courses in 1.8 x 1.2 m: every eighth course is headers
 const bricks = (tone, data, seed) => painted(1024, 1024, (c, w, h, R) => {
   c.fillStyle = data ? '#383838' : '#a89a88'; c.fillRect(0, 0, w, h); const ch = h / 16, bw = w / 8, m = 6;
@@ -61,17 +74,19 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true, time 
   const glow = (e, i) => plain('#f6ecd2', .35, { emissive: new THREE.Color(e), emissiveIntensity: i }), pane = calm(own(S.glass, { opacity: .16, color: '#c3d4d2', envMapIntensity: .7 }), 0, .5);
   const mats = {
     brick: brick([152, 70, 50], 31), brickdark: brick([138, 62, 45], 41), granite: own(S.stone, { color: '#a7a49e' }), rock: own(S.stone, { color: '#8f8d89', roughness: .95 }), limestone: own(S.stone, { color: '#d8cfb8', roughness: .9 }), letters: plain('#2a2019', .6),
-    slate: Std({ map: slates(false), bumpMap: slates(true), bumpScale: 1.2, roughness: .8, envMapIntensity: .25 }), sheath: own(S.pine_raw, { color: '#9c8566' }), lead: dull(S.galvanized, '#6e7478', .8), terracotta: S.clay,
-    trim: own(S.paint('#e3dcc9', { gloss: .3, wear: .25 }), { envMapIntensity: .25 }), cream2: own(S.paint('#d2c8ae', { gloss: .3, wear: .2 }), { envMapIntensity: .25 }), door: S.paint('#2f4a3c', { gloss: .3, wear: .3 }), glass: pane, glassware: calm(own(S.glass, { opacity: .22, color: '#dfeae6' }), 0, 1),
+    slate: Std({ map: slates(false), bumpMap: slates(true), bumpScale: 1.2, roughness: .72, envMapIntensity: .7 }), sheath: own(S.pine_raw, { color: '#9c8566' }), lead: dull(S.galvanized, '#6e7478', .8), terracotta: S.clay,
+    trim: S.paint('#e3dcc9', { gloss: .3, wear: .25 }), cream2: S.paint('#d2c8ae', { gloss: .3, wear: .2 }), door: S.paint('#2f4a3c', { gloss: .3, wear: .3 }), glass: pane, glassware: calm(own(S.glass, { opacity: .22, color: '#dfeae6' }), 0, 1),
     plaster: own(S.plaster, { color: '#d9d2ba' }), ceiling: Std({ map: boards(12, 1.0, [226, 219, 198], 61, { bead: true, grain: .15 }), roughness: .75, envMapIntensity: .5 }), tile: Std({ map: tiles(), roughness: .55, envMapIntensity: .7 }),
     boards: Std({ map: boards(10, 1.1, [150, 106, 64], 14), roughness: .58, envMapIntensity: .7 }), wainscot: Std({ map: boards(12, 1.0, [146, 96, 54], 17, { bead: true }), roughness: .5, envMapIntensity: .7 }), joist: own(S.pine_raw, { color: '#a5855a' }), stud: own(S.pine_raw, { color: '#b18d5e', roughness: .85 }),
     oak: own(S.oak, { color: '#b98a55', roughness: .5 }), oakdark: own(S.oak_dark, { color: '#8a5f3a', roughness: .5 }), oakdoor: own(S.oak, { color: '#a97845', roughness: .46 }), walnut: own(S.walnut, { color: '#6d452b' }),
-    brass: dull(S.brass, '#c09a52', .6), nickel: dull(S.nickel, '#c3c5c4', .6), iron: S.cast_iron, ironpaint: S.paint('#4b6459', { gloss: .25, wear: .25 }), tin: dull(S.galvanized, '#8d918f', .75), pipe: dull(S.cast_iron, '#3d3f41', .7), japan: S.paint('#22262a', { gloss: .3, wear: .3 }), slot: S.slot, coal: plain('#17171a', .7), concrete: own(S.concrete, { color: '#b9b3a6' }),
+    brass: dull(S.brass, '#c09a52', .6), nickel: dull(S.nickel, '#c3c5c4', .6), iron: S.cast_iron, ironpaint: S.paint('#4b6459', { gloss: .25, wear: .25 }), tin: dull(S.galvanized, '#8d918f', .8, { metalness: .35 }), pipe: dull(S.cast_iron, '#3d3f41', .7), japan: S.paint('#22262a', { gloss: .3, wear: .3 }), slot: S.slot, coal: plain('#17171a', .7), concrete: own(S.concrete, { color: '#b9b3a6' }),
     globe: glow('#ffdc9a', .9), shade: plain('#1d5a3a', .3, { emissive: new THREE.Color('#0d3a22'), emissiveIntensity: .5 }), paper: plain('#e9e0c6', .9), bookred: own(S.leather, { color: '#7d3227' }), bookgreen: own(S.leather, { color: '#3c5540' }), bookblue: own(S.leather, { color: '#35475f' }), leather: own(S.leather, { color: '#8b6440' }), ink: plain('#1b1d22', .35),
     china: own(S.enamel_white, { color: '#dcd8cb' }), felt: plain('#33302d', .95), felt2: plain('#6b5a46', .95), cork: own(S.kraft, { color: '#a5794a' }), mat: own(S.kraft, { color: '#6b5236' }),
     notice1: pic(notice('TOWN', 'MEETING', 3)), notice2: pic(notice('NOTICE', 'to all voters', 4)), notice3: pic(notice('TAXES', 'are now due', 5)), map: pic(townMap()), calendar: pic(calendar()),
     dial: S.paint('#e9e3d0', { gloss: .3, wear: .15 }), figures: plain('#1a1714', .6), hands: plain('#17171a', .55), clockbrass: dull(S.brass, '#c4a058', .6), clockgreen: S.paint('#34523f', { gloss: .35, wear: .25 }), steel: dull(S.steel, '#a9adb0', .6), cable: dull(S.steel, '#75777a', .8), bellmetal: plain('#b8a468', .5, { metalness: .15, emissive: new THREE.Color('#b8a468'), emissiveIntensity: .22 }), gilt: dull(S.brass, '#d2a74e', .55),
   };
+  // every material but the panes, each a copy of its own: the surfaces of the kit are shared with other models
+  const hall0 = { value: new THREE.Matrix4() }; for (const n in mats) if (n !== 'glass' && n !== 'glassware') mats[n] = indoors(own(mats[n]), hall0);
   const FL = .60, GF = 3.73, CE = 6.45, CF = 6.70, DY = 8.30;
   const quadZ = (x0, x1, y0, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
   // a name in these lists stands for every thing that begins with it ('bench' = bench 1 .. 8)
@@ -129,6 +144,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true, time 
       { name: 'up the stair to the gallery', keys: [[49.6, -.4, 2.2, -3.55, -2.6, 2.1, -3.5, 62], [51.4, -2.2, 2.2, -3.65, -2.3, 2.6, -1.4, 64], [53.2, -2.25, 3.75, -1.25, -1.6, 3.5, -.45, 66], [54.2, -2.65, 3.8, -.95, -1.35, 3.3, -1.3, 66], [55.2, -3.0, 3.85, -.9, -2.6, 3.95, -2.6, 64], [57, -3.62, 5.0, -3.0, -3.0, 4.9, -5.6, 64], [58.6, -2.6, 5.35, -4.15, 0, 4.0, -10, 66], [60.2, -.1, 5.2, -2.8, -.4, 5.3, 0, 62], [61.8, .1, 4.95, -.9, -.95, 6.3, -1.35, 62], [64, .15, 4.9, -.35, -.95, 6.45, -1.35, 58]] },
       { name: 'the clock room', keys: [[64, .85, 8.55, -1.75, 0, 8.0, -.3, 64], [66, .3, 8.35, -1.8, 0, 7.9, -.4, 62], [68, -.4, 8.3, -1.75, 0, 7.8, -.4, 62], [70, -.8, 8.5, -1.5, .3, 8.0, -.2, 64]] }],
       at: { 'weather arrow': .6, bell: 2.9, 'minute hand': 5.0, 'front door L': 10.0, 'office door': 15.4, 'vault door': 20.6, 'desk drawer': 23.6, 'office window sash': 25.8, 'hall door L': 27.4, 'ballot box lid': 33.2, 'hall window sash': 37.4, 'stove door': 41.0, 'back door': 44.0, hatch: 62.4, pendulum: 67.4 } } });
+  const place = K.inner.updateMatrixWorld; K.inner.updateMatrixWorld = function (force) { place.call(this, force); hall0.value.copy(this.matrixWorld).invert(); };
   K.tick = (t, hours = 10.15) => K.set({ time: hours + t / 3600, swing: Math.sin(t * Math.PI) });
   if (lamps) for (const [x, y, z, i, d] of [[-1.6, 4.0, -7.9, 26, 11], [1.6, 4.0, -7.9, 26, 11], [-.8, 4.1, -11.0, 22, 9], [0, 2.28, -2.2, 8, 6], [2.95, 2.33, -2.2, 9, 6], [-2.10, 2.60, -5.05, 6, 5], [2.0, 2.63, -5.1, 6, 5], [1.5, 4.96, -3.7, 13, 8], [-2.9, 4.6, -1.9, 9, 6], [.45, 8.70, -1.45, 7, 5]]) { const l = new THREE.PointLight('#ffd7a4', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
