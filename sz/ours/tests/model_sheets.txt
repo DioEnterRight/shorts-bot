@@ -1,0 +1,2 @@
+round workshop 9 0,1,2,3
+workshop_c props/workshop 0 .5 check
