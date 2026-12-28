@@ -6763,7 +6763,8 @@
       "ig_state": "posted",
       "yt_video_id": "uPIMKxns9ks",
       "yt_state": "posted",
-      "published_at": "2026-12-14T17:19+05:30"
+      "published_at": "2026-12-14T17:19+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-144859-en-the-deadweight-loss-of-gifts",
@@ -11342,7 +11343,11 @@
       },
       "tag": "vid-20261228-145453-en-why-prices-end-in-9",
       "status": "queued",
-      "created": "2026-12-28T17:30+05:30"
+      "created": "2026-12-28T17:30+05:30",
+      "slot": "2026-12-28 19:12",
+      "ig_media_id": "18125265799997148",
+      "ig_link": "https://www.instagram.com/reel/Dhfo3hDBGpG/",
+      "ig_state": "posted"
     }
   ],
   "version": 2,
