@@ -10548,11 +10548,11 @@
    "source": "built by sz/ours/blender/stone_disc.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_disc/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_disc.glb",
    "triangles": 93160,
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
    "facts": "Rai stones (en.wikipedia.org/wiki/Rai_stones): hole about a sixth of the diameter, the largest 3.6 m x 50 cm; a 6 foot one 17.8 cm thick (Smithsonian, search summary). A flat stone disc, sparkly where chipped (Penn Museum 201355); round, irregular, with a cross-hatched pattern of white stone (Museums Victoria 75560); later stones have a pronounced central lip (Numista). Ours 1.8 m, 20 cm thick at the lip, hole 29 cm. [A] lean, lip's width, tool marks, pole. Looks strange but is right: it is money, a stone taller than a man with a hole for the carrying pole; the rim is broken and uneven.",
-   "poly": 93160,
+   "poly": 148396,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -10578,7 +10578,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    1.8046,
+    1.7927,
+    2.479
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "carrying pole",
+     "part": "carrying pole",
+     "kind": "push",
+     "motion": "drawn out of the hole and laid on the ground",
+     "limits": {
+      "m": [
+       0,
+       1.7960512938109536
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wallet_card",
@@ -10958,12 +10979,23 @@
    "source": "built by sz/ours/blender/old_telephone.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/old_telephone/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/old_telephone.glb",
    "triangles": 40150,
    "budget": "Small table thing seen close: up to about 100,000 triangles and 4 MB.",
    "facts": "GPO type 232 with bell set 15 x 16 x 23 cm, axes not named (Science Museum Group co8417642); dial order and stop as en.wikipedia.org/wiki/Rotary_dial. On its cradle a handset lies with the handle on top and both caps facing DOWN (photographs of the Western Electric 302 and 500 in Wikipedia, seen 26 December 2026), low between the horns. [A] the number card stands still while the finger wheel turns, handset length, dial size, the works. Looks strange but is right: while the wheel turns, its holes show halves of the digits printed on the fixed ring below.",
-   "poly": 40150,
-   "grips": [],
+   "poly": 53630,
+   "grips": [
+    {
+     "name": "handset handle",
+     "part": "handset",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.1375,
+      "z": -0.027
+     }
+    }
+   ],
    "film": {
     "set": "shop_counter",
     "at": [
@@ -10997,7 +11029,54 @@
      "old telephone wire_red",
      "old telephone tin"
     ]
-   }
+   },
+   "size_m": [
+    0.33,
+    0.1482,
+    0.2285
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "handset",
+     "part": "handset",
+     "kind": "push",
+     "motion": "lifted off the cradle",
+     "limits": {
+      "m": [
+       0,
+       0.08
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone dial",
+     "part": "telephone dial",
+     "kind": "turn",
+     "motion": "dialled round to the stop, runs back by itself",
+     "limits": {
+      "deg": [
+       0,
+       328
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telephone cover",
+     "part": "telephone cover",
+     "kind": "turn",
+     "motion": "tipped up on its rear edge",
+     "limits": {
+      "deg": [
+       0,
+       32
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "schoolhouse_clock",
@@ -11036,9 +11115,9 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/schoolhouse_clock/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/schoolhouse_clock.glb",
    "budget": "Wall piece seen close: up to about 150,000 triangles.",
-   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII.",
+   "facts": "Height about 32 in and 12 in dial read on delaneyantiqueclocks.com 220010 (Ansonia school clock, about 1910: paper dial on tin, wire gong, brass-covered bob). Width 17.5 in and depth 5.5 in from a dealer listing seen only as a search summary. [A] inner measures, hinge sides, train layout, pendulum length, lettering, travels. No maker drawn. Looks strange but is right: the Roman numerals stand radially, their feet towards the middle, as on nearly all clocks of this kind, so VI, VII and VIII stand on their heads (turned by 180 degrees, not mirrored), and four is written IIII. The pendulum door has one small brass knob, at the middle of its left edge; a closed mitten round it hides it wholly, so the fist seen at the door's left edge is on the knob.",
    "film": {
     "set": "clock_wall",
     "at": [
@@ -11082,7 +11161,161 @@
      "gong",
      "pendulum"
     ]
-   }
+   },
+   "poly": 53022,
+   "size_m": [
+    0.4445,
+    0.813,
+    0.14
+   ],
+   "grips": [
+    {
+     "name": "bezel catch",
+     "part": "bezel",
+     "kind": "knob",
+     "at": {
+      "x": -0.1675,
+      "y": 0,
+      "z": 0.1355
+     }
+    },
+    {
+     "name": "door knob",
+     "part": "pendulum door",
+     "kind": "knob",
+     "at": {
+      "x": -0.098,
+      "y": -0.385,
+      "z": 0.1405
+     }
+    },
+    {
+     "name": "clock key bow",
+     "part": "clock key",
+     "kind": "pull",
+     "at": {
+      "x": 0.074,
+      "y": -0.5,
+      "z": 0.022
+     }
+    },
+    {
+     "name": "winding square",
+     "part": "winding square 2",
+     "kind": "knob",
+     "at": {
+      "x": 0.043,
+      "y": -0.047,
+      "z": 0.12040000000000001
+     }
+    },
+    {
+     "name": "pendulum bob",
+     "part": "pendulum",
+     "kind": "pull",
+     "at": {
+      "x": 0,
+      "y": -0.41500000000000004,
+      "z": 0.05
+     }
+    }
+   ],
+   "sections": [
+    "clock case"
+   ],
+   "opens": [
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "turn",
+     "motion": "the glass in its ring swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pendulum door",
+     "part": "pendulum door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pendulum",
+     "part": "pendulum",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       3.5
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square 1",
+     "part": "winding square 1",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square 2",
+     "part": "winding square 2",
+     "kind": "turn",
+     "motion": "key",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "clock key",
+     "part": "clock key",
+     "kind": "push",
+     "motion": "slid off its hook",
+     "limits": {
+      "m": [
+       0,
+       0.03
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "mailbox_red",
@@ -11239,7 +11472,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/auction_clock/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/auction_clock.glb",
    "budget": "Big piece: up to 150,000 triangles.",
    "facts": "Dial of 100 cents, pointer runs from high to low, a buyer's button stops it, in use from 1903: nl.wikipedia.org/wiki/Veilingklok (read). [A] every size (no measured size found), the works, the lot drums, the bell, the stand. No maker drawn. [A] width 1.65 with posts outside the drum and the button.",
    "film": {
@@ -11290,7 +11523,167 @@
      "lot wheel 2",
      "lot wheel 3"
     ]
-   }
+   },
+   "poly": 75900,
+   "size_m": [
+    1.6645,
+    2.531,
+    0.68
+   ],
+   "grips": [
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "knob",
+     "at": {
+      "x": 0.825,
+      "y": 1.11,
+      "z": 0
+     }
+    },
+    {
+     "name": "front catch",
+     "part": "front bezel",
+     "kind": "knob",
+     "at": {
+      "x": -0.65,
+      "y": 1.7,
+      "z": 0.16499999999999998
+     }
+    },
+    {
+     "name": "hatch knob",
+     "part": "rear hatch",
+     "kind": "knob",
+     "at": {
+      "x": 0.32799999999999996,
+      "y": 1.7,
+      "z": -0.16499999999999998
+     }
+    }
+   ],
+   "sections": [
+    "works behind the dial"
+   ],
+   "opens": [
+    {
+     "name": "front bezel",
+     "part": "front bezel",
+     "kind": "turn",
+     "motion": "the glass in its ring swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear hatch",
+     "part": "rear hatch",
+     "kind": "hinge",
+     "motion": "swings open on its hinge",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand",
+     "part": "hand",
+     "kind": "turn",
+     "motion": "falls from a hundred against the clock until a buyer stops it",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "buyer button",
+     "part": "buyer button",
+     "kind": "push",
+     "motion": "pressed by a buyer to stop the hand",
+     "limits": {
+      "m": [
+       0,
+       0.006
+      ]
+     },
+     "source": "nl.wikipedia.org/wiki/Veilingklok"
+    },
+    {
+     "name": "brake lever",
+     "part": "brake lever",
+     "kind": "turn",
+     "motion": "the magnets draw it onto the disc",
+     "limits": {
+      "deg": [
+       0,
+       4
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell hammer",
+     "part": "bell hammer",
+     "kind": "turn",
+     "motion": "strikes the bell",
+     "limits": {
+      "deg": [
+       0,
+       17
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 1",
+     "part": "lot wheel 1",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 2",
+     "part": "lot wheel 2",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "lot wheel 3",
+     "part": "lot wheel 3",
+     "kind": "turn",
+     "motion": "turned to the next lot number",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "h4_watch_cushion",
@@ -11329,7 +11722,7 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/h4_watch_cushion/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/h4_watch_cushion.glb",
    "budget": "Hand thing seen close: up to 150,000 triangles.",
    "facts": "Dial 102 mm, overall 165 x 124 x 28 mm, weight 1.45 kg: rmg.co.uk rmgc-object-79142 (read). Pair case 165 x 130 x 60 mm: rmgc-object-609992 (read). The watch, 130 mm across, is the sourced size. [A] the cushion 220 mm and its tassels 39 mm past each side (298 mm over all), the dial drawing, the hand shapes, the layout of the works. Signature left off. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
    "film": {
@@ -11374,7 +11767,193 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 131056,
+   "size_m": [
+    0.2979,
+    0.1095,
+    0.2969
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.0848,
+      "z": -0.09512000000000001
+     },
+     "from": [
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.077,
+      "y": 0.092,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.061200000000000004,
+      "y": 0.11063,
+      "z": 0.012
+     }
+    },
+    {
+     "name": "cushion edge",
+     "part": "cushion",
+     "kind": "pull",
+     "at": {
+      "x": 0.1045,
+      "y": 0.02,
+      "z": 0
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.06
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "seconds hand",
+     "part": "seconds hand",
+     "kind": "turn",
+     "motion": "sweeps once a minute",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "watch",
+     "part": "watch",
+     "kind": "push",
+     "motion": "raised out of its hollow, to be taken up",
+     "limits": {
+      "m": [
+       0,
+       0.012
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "watch_home",
@@ -11414,9 +11993,9 @@
    "source": "built for Cons & Coins on the Segment Zero engine, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/watch_home/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/watch_home.glb",
    "budget": "Small hand thing: up to about 100,000 triangles and 4 MB.",
-   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches.",
+   "facts": "50.5 mm across, white enamel dial, steel beetle and poker hands: antiques-atlas.com silver pair cases verge, London 1772 (read; page does not say which case the 50.5 is). [A] thickness, the works' layout, the silver second dial. No maker drawn. Looks strange but is right: the Roman numerals stand radially, feet to the middle, so VI, VII and VIII are on their heads, as on real verge watches. In the hand pictures: the cast's hands are flat mittens without a separate thumb or fingers, and this watch is smaller than a palm, so it lies on the open mitten, shown to the lens.",
    "film": {
     "set": "small_counter",
     "at": [
@@ -11459,7 +12038,162 @@
      "balance",
      "winding square"
     ]
-   }
+   },
+   "poly": 88580,
+   "size_m": [
+    0.0505,
+    0.0239,
+    0.0728
+   ],
+   "grips": [
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "knob",
+     "at": {
+      "x": 0,
+      "y": 0.02112,
+      "z": -0.041612
+     }
+    },
+    {
+     "name": "case sides",
+     "part": "outer case",
+     "kind": "pull",
+     "at": {
+      "x": -0.037250000000000005,
+      "y": 0.028,
+      "z": 0
+     }
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "edge",
+     "at": {
+      "x": 0.026220000000000004,
+      "y": 0.034405500000000006,
+      "z": 0
+     }
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "knob",
+     "at": {
+      "x": -0.01039896,
+      "y": 0.0072,
+      "z": -0.0011998800000000002
+     }
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "inner watch",
+     "part": "inner watch",
+     "kind": "push",
+     "motion": "lifted out of the outer case",
+     "limits": {
+      "m": [
+       0,
+       0.024
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "movement",
+     "part": "movement",
+     "kind": "turn",
+     "motion": "swung out of the inner case on its hinge at twelve, after the bezel",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bow",
+     "part": "bow",
+     "kind": "turn",
+     "motion": "swivels on the pendant",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "set by a key on its square; the hour hand follows through the motion work",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance",
+     "part": "balance",
+     "kind": "turn",
+     "motion": "swings to and fro on its hairspring",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "winding square",
+     "part": "winding square",
+     "kind": "turn",
+     "motion": "wound with a key: the chain runs off the barrel onto the fusee",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "regulator",
+     "part": "regulator",
+     "kind": "turn",
+     "motion": "turned with a key to make the watch run faster or slower",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bezel",
+     "part": "bezel",
+     "kind": "hinge",
+     "motion": "the glass in its ring swings open at nine",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "stone_cross",
@@ -11497,11 +12231,11 @@
    "source": "built by sz/ours/blender/stone_cross.py for Cons & Coins, 2026-12-26; size and look: antiques-atlas.com listing as155a851",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_cross/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_cross.glb",
    "triangles": null,
    "budget": "Outdoor thing: up to 150,000 triangles.",
    "facts": "Antiques Atlas listing: c.1860 sandstone Latin cross, 39 x 19.75 x 5 in, R.I.P. over a recess, weathered. The stone itself is drawn 0.991 x 0.502 x 0.127 m, exactly that; the measured depth of 0.24 m is the trodden earth at its foot, not the stone. [A] back face, earth collar, full height above ground; no initials carved.",
-   "poly": null,
+   "poly": 82204,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -11527,7 +12261,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.5026,
+    0.9987,
+    0.2357
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "bombay_taxi",
@@ -11563,11 +12304,11 @@
    "source": "built by sz/ours/blender/bombay_taxi.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/bombay_taxi/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/bombay_taxi.glb",
    "triangles": 144564,
    "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
    "facts": "Premier Padmini / Fiat 1100 D: 3905 to 3940 x 1460 x 1470 mm, wheelbase 2340 (en.wikipedia.org/wiki/Premier_Padmini), track 1230 and 1215 (auto-data.net), 13 inch rims; black body, yellow top (autocarpro.in, search summary); a hand-worked meter (nbcnews.com). [A] where the meter sits, every curve of the body, the works, colours inside. No badge or maker drawn. Looks strange but is right: the doors hang on their front edge; the fare meter with its red flag stands outside on the left; the wheel is on the right (India). From the driver's seat the bonnet still stands open: its dark, sunlit underside fills the windscreen, seen through clear glass.",
-   "poly": 144564,
+   "poly": 148020,
    "grips": [],
    "film": {
     "set": "street",
@@ -11618,7 +12359,277 @@
      "rear seat",
      "steering wheel"
     ]
-   }
+   },
+   "size_m": [
+    3.9338,
+    1.4692,
+    1.5032
+   ],
+   "sections": [
+    "cabin"
+   ],
+   "opens": [
+    {
+     "name": "front door right",
+     "part": "front door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window right",
+     "part": "front window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door right",
+     "part": "rear door right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window right",
+     "part": "rear window right",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door left",
+     "part": "front door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front window left",
+     "part": "front window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door left",
+     "part": "rear door left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       66
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear window left",
+     "part": "rear window left",
+     "kind": "push",
+     "motion": "wound down",
+     "limits": {
+      "m": [
+       0,
+       0.12
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bonnet",
+     "part": "bonnet",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boot lid",
+     "part": "boot lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       64
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "steering wheel",
+     "part": "steering wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "gear lever",
+     "part": "gear lever",
+     "kind": "turn",
+     "motion": "lever",
+     "limits": {
+      "deg": [
+       0,
+       34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "meter flag",
+     "part": "meter flag",
+     "kind": "turn",
+     "motion": "turned down when the cab is hired",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "glove box",
+     "part": "glove box",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       80
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 1",
+     "part": "wiper 1",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wiper 2",
+     "part": "wiper 2",
+     "kind": "turn",
+     "motion": "wipes",
+     "limits": {
+      "deg": [
+       0,
+       75
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 1",
+     "part": "pedal 1",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 2",
+     "part": "pedal 2",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "pedal 3",
+     "part": "pedal 3",
+     "kind": "turn",
+     "motion": "pedal",
+     "limits": {
+      "deg": [
+       0,
+       16
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "engine fan",
+     "part": "engine fan",
+     "kind": "turn",
+     "motion": "fan",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "ship_cannon",
@@ -11826,12 +12837,23 @@
    "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; make-up after D. C. Beard's Crusoe raft (Wikisource)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/log_raft/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/log_raft.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "Beard: a raft of straight logs under a foot thick held by cross strips. [A] size 2.6 x 1.8 m, nine logs, three poles, rope lashings, loose log.",
-   "poly": null,
-   "grips": [],
+   "poly": 124428,
+   "grips": [
+    {
+     "name": "punt pole handle",
+     "part": "punt pole",
+     "kind": "pull",
+     "at": {
+      "x": 0.14,
+      "y": 0.32,
+      "z": 0.83
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -11856,7 +12878,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    2.612,
+    0.3487,
+    1.8195
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "loose log",
+     "part": "loose log",
+     "kind": "push",
+     "motion": "drawn out from under the cross poles along its length",
+     "limits": {
+      "m": [
+       0,
+       0.9
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "clay_pots",
@@ -12000,11 +13043,11 @@
    "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/earth_mound/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/earth_mound.glb",
    "triangles": null,
    "budget": "Ground thing: up to 150,000 triangles.",
    "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
-   "poly": null,
+   "poly": 61848,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -12030,7 +13073,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    4.2632,
+    0.9527,
+    2.7331
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "stone_crypt",
@@ -12068,12 +13118,23 @@
    "source": "built by sz/ours/blender/stone_crypt.py for Cons & Coins, 2026-12-26; footprint: NPS note on the Oakdale public vault; look: Park Cemetery vault photograph (Wikimedia Commons)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/stone_crypt/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/stone_crypt.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
-   "poly": null,
-   "grips": [],
+   "poly": 140721,
+   "grips": [
+    {
+     "name": "door ring",
+     "part": "vault door",
+     "kind": "pull",
+     "at": {
+      "x": 0.4,
+      "y": 1.45,
+      "z": 3.07
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12110,7 +13171,30 @@
     "works": [
      "coffin"
     ]
-   }
+   },
+   "size_m": [
+    4.94,
+    5.545,
+    6.7715
+   ],
+   "sections": [
+    "chamber"
+   ],
+   "opens": [
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "swung out on its two pins",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "Wikipedia Receiving vault: a heavy lockable door; hinge side and travel A"
+    }
+   ]
   },
   {
    "id": "kattumaram",
@@ -12146,12 +13230,33 @@
    "source": "built by sz/ours/blender/kattumaram.py for Cons & Coins, 2026-12-26; sizes: FAO BOBP/WP/2 (1980), appendices 3B to 4",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/kattumaram/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/kattumaram.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "BOBP/WP/2: centre log 5.3 m, side logs 4.35 m, 0.9 m broad aft, 0.4 m forward, 14 cm thick, paddle 2 m. A kattumaram, not a castaway's raft. [A] stem piece length and rise, rope, sea patch. Looks strange but is right: the boat is bent like a banana and touches the ground only in its middle, both ends in the air; its logs are only lashed, with gaps between them.",
-   "poly": null,
-   "grips": [],
+   "poly": 38346,
+   "grips": [
+    {
+     "name": "paddle",
+     "part": "paddle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.21,
+      "z": -1
+     }
+    },
+    {
+     "name": "aft lashing",
+     "part": "aft lashing",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.26,
+      "z": -1.75
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12176,7 +13281,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    0.9112,
+    0.5886,
+    6.1
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "jeweller_shop",
@@ -12205,7 +13317,7 @@
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
    "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery.",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -12279,11 +13391,11 @@
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
    "grips": [],
    "film": {
-    "set": "small_counter",
+    "set": "meadow",
     "at": [
      0,
      0,
-     0
+     14
     ],
     "yaw": 0,
     "beside": {
@@ -12387,8 +13499,70 @@
      "landing rubber"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/border_barrier.glb",
+   "triangles": null,
+   "poly": 119526,
+   "size_m": [
+    4.824,
+    1.2,
+    0.32
+   ],
+   "grips": [
+    {
+     "name": "operating grip",
+     "part": "boom",
+     "kind": "bar",
+     "at": {
+      "x": -2.195,
+      "y": 1.186,
+      "z": 0
+     },
+     "along": [
+      1,
+      0,
+      0
+     ],
+     "palm": [
+      0,
+      -1,
+      0
+     ],
+     "from": [
+      0,
+      1,
+      0.5
+     ]
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "locking pin",
+     "part": "locking pin",
+     "kind": "push",
+     "motion": "pull axially clear of the balance cheek",
+     "limits": {
+      "m": [
+       0,
+       0.032
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "boom",
+     "part": "boom",
+     "kind": "turn",
+     "motion": "press the counterweight handle down until the arm is vertical",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "Manual Arm Barrier installation instructions, pages 4 and 5"
+    }
+   ]
   },
   {
    "id": "flag",
@@ -12513,242 +13687,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
-  },
-  {
-   "id": "umbrella",
-   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
-   "module": "sz/ours/lib/en/props/umbrella.js",
-   "episode_path": "props/umbrella.js",
-   "demo": "m=props/umbrella",
-   "tags": {
-    "kind": "umbrella",
-    "power": "human",
-    "era": [
-     1900,
-     2030
-    ],
-    "region": "UK",
-    "scale": 1.0
-   },
-   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
-   "target_m": [
-    0.22,
-    0.93,
-    0.22
+   "glb": "sz/ours/models/glb/striped_scarf.glb",
+   "triangles": null,
+   "poly": 94672,
+   "size_m": [
+    0.34,
+    1.0348,
+    0.1181
    ],
-   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/umbrella/",
-   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
-   "needs": [
-    "sz/ours/lib/en/props/umbrella_mesh.js",
-    "sz/ours/lib/thing.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "grips": [
-    {
-     "name": "handle",
-     "part": "handle",
-     "kind": "bar",
-     "at": [
-      0,
-      0.162,
-      0
-     ]
-    }
-   ],
-   "film": {
-    "set": "shop_floor",
-    "at": [
-     0,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "beside": {
-     "pack": [
-      [
-       "coffee_pot",
-       "0,1"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
-   "id": "mail_van",
-   "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
-   "module": "sz/ours/lib/en/props/mail_van.js",
-   "episode_path": "props/mail_van.js",
-   "demo": "m=props/mail_van",
-   "tags": {
-    "kind": "mail van",
-    "power": "none",
-    "era": [
-     1948,
-     1977
-    ],
-    "region": "UK",
-    "scale": 1.0
-   },
-   "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
-   "copy_for": "sz/ours/lib/en/props/mail_van.js",
-   "target_m": [
-    16.36,
-    3.9,
-    2.9
-   ],
-   "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/mail_van/",
-   "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
-   "needs": [
-    "sz/ours/lib/en/props/mail_van_mesh.js",
-    "sz/ours/lib/thing.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "replaces": [],
-   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
-   "grips": [],
-   "film": {
-    "set": "rail",
-    "at": [
-     270,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "fill": [
-     0.5,
-     0.35
-    ],
-    "beside": {
-     "pack": [
-      [
-       "loco",
-       "0"
-      ],
-      [
-       "cab",
-       "0"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "inside": {
-    "shell": [
-     "body side",
-     "body end",
-     "roof",
-     "main door right",
-     "main door left",
-     "crew door"
-    ],
-    "works": [
-     "wheelset 1",
-     "wheelset 2",
-     "leaf spring",
-     "axle box",
-     "brake block",
-     "vacuum cylinder",
-     "sorting frame",
-     "door rail"
-    ]
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
-   "id": "tin_sauce",
-   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
-   "module": "sz/ours/lib/en/props/tin_sauce.js",
-   "episode_path": "props/tin_sauce.js",
-   "demo": "m=props/tin_sauce",
-   "tags": {
-    "kind": "tin",
-    "power": "none",
-    "era": [
-     1920,
-     1965
-    ],
-    "region": "US",
-    "scale": 1.0
-   },
-   "type": "printed food tin, 8 oz tomato sauce",
-   "copy_for": null,
-   "replaces": [
-    "tin_sauce"
-   ],
-   "target_m": [
-    0.068,
-    0.076,
-    0.068
-   ],
-   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/tin_sauce/",
-   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
-   "needs": [
-    "sz/ours/lib/en/props/shop_goods.js",
-    "sz/ours/lib/en/props/shop_goods_mesh.js",
-    "sz/ours/lib/en/props/shop_goods_labels.js",
-    "sz/ours/lib/en/props/shop_goods_fonts.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "grips": [
-    {
-     "name": "tin",
-     "part": "sauce tin",
-     "kind": "knob",
-     "at": [
-      -0.034,
-      0.042,
-      0
-     ]
-    }
-   ],
-   "budget": 150000,
-   "film": {
-    "set": "small_counter",
-    "at": [
-     0,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "beside": {
-     "pack": [
-      [
-       "coffee_pot",
-       "0,1"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "glb": null,
-   "triangles": null
+   "sections": [],
+   "opens": []
   },
   {
    "id": "sentry_box",
@@ -12827,8 +13775,72 @@
      "lamp"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/sentry_box.glb",
+   "triangles": null,
+   "poly": 126140,
+   "size_m": [
+    1.3133,
+    2.48,
+    1.333
+   ],
+   "grips": [],
+   "sections": [
+    "guard room"
+   ],
+   "opens": [
+    {
+     "name": "latch spindle",
+     "part": "latch spindle",
+     "kind": "turn",
+     "motion": "turn both handles down on the through spindle",
+     "limits": {
+      "deg": [
+       0,
+       45
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "entry door",
+     "part": "entry door",
+     "kind": "hinge",
+     "motion": "swing outward on two strap hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side casement",
+     "part": "side casement",
+     "kind": "hinge",
+     "motion": "swing the sash out from the front stile",
+     "limits": {
+      "deg": [
+       0,
+       82
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "firebox door",
+     "part": "firebox door",
+     "kind": "hinge",
+     "motion": "swing the glazed iron leaf towards the room",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fruit_basket",
@@ -12905,6 +13917,913 @@
    },
    "glb": null,
    "triangles": null
+  },
+  {
+   "id": "deer_head",
+   "what": "A white-tailed buck's head and neck on a walnut shield, hung on a wall: coat of real hair tufts, glass eyes, rough round eight-point antlers, engraved brass plate (invented words).",
+   "module": "sz/ours/lib/en/props/deer_head.js",
+   "episode_path": "props/deer_head.js",
+   "demo": "m=props/deer_head",
+   "tags": {
+    "kind": "trophy",
+    "power": "none",
+    "era": [
+     1890,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "taxidermy shoulder mount on a wall shield",
+   "copy_for": null,
+   "replaces": [
+    "deer_head"
+   ],
+   "target_m": [
+    0.48,
+    0.8,
+    0.33
+   ],
+   "source": "built for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/deer_head/",
+   "facts": "A vintage 7-point white-tail mount on a wood shield is listed at 19 in wide, 13 in deep, 31.5 in high (chairish.com listing, read as a search summary): 48 x 33 x 80 cm. [A] eight points, shield 30 x 42 cm, coat colours, the plate's words are invented. Looks strange but is right: the eyes stand on the sides of the head, so seen from the front only their edges show; the neck grows out of a flat board.",
+   "needs": [
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/en/props/clock_works.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "budget": 150000,
+   "film": {
+    "set": "shop_wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": "sz/ours/models/glb/deer_head.glb",
+   "triangles": null,
+   "poly": 145630,
+   "size_m": [
+    0.4748,
+    0.7915,
+    0.3293
+   ],
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "tin_sauce",
+   "what": "An eight-ounce tin of tomato sauce with its own printed paper label (invented brand BELL ORCHARD): rolled rims, lid, bottom, real size.",
+   "module": "sz/ours/lib/en/props/tin_sauce.js",
+   "episode_path": "props/tin_sauce.js",
+   "demo": "m=props/tin_sauce",
+   "tags": {
+    "kind": "tin",
+    "power": "none",
+    "era": [
+     1920,
+     1965
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "printed food tin, 8 oz tomato sauce",
+   "copy_for": null,
+   "replaces": [
+    "tin_sauce"
+   ],
+   "target_m": [
+    0.068,
+    0.076,
+    0.068
+   ],
+   "source": "built on the grocery's tin shape (shop_goods) for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/tin_sauce/",
+   "facts": "8 oz (227 g) of tomato sauce is packed in a 211 x 300 steel can (redgoldtomatoes.com product sheet HA08, read): 2 11/16 in = 68 mm across, 3 in = 76 mm high. [A] the same can size in 1920-1965; the label and brand are invented.",
+   "needs": [
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "tin",
+     "part": "sauce tin",
+     "kind": "bar",
+     "at": {
+      "x": 0.0329,
+      "y": 0.041800000000000004,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      0
+     ],
+     "from": [
+      1,
+      0,
+      0
+     ]
+    }
+   ],
+   "budget": 150000,
+   "film": {
+    "set": "small_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": "sz/ours/models/glb/tin_sauce.glb",
+   "triangles": null,
+   "poly": 2112,
+   "size_m": [
+    0.0679,
+    0.076,
+    0.0679
+   ],
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "mail_van",
+   "what": "A maroon 50 ft bogie railway mail van of the 1950s and 1960s, whole: sliding load doors on their rails, a crew door, barred windows that drop, end doors in their gangways, bogies with turning wheels; inside a sorting frame with letters, counter, cupboard, table with drawer, stool, open bags on hooks, twelve mail sacks, heater, brake valve and lamps. Fictional railway, lettered MAIL only (ours, real size).",
+   "module": "sz/ours/lib/en/props/mail_van.js",
+   "episode_path": "props/mail_van.js",
+   "demo": "m=props/mail_van",
+   "tags": {
+    "kind": "mail van",
+    "power": "none",
+    "era": [
+     1948,
+     1977
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "LMS 50 ft Post Office Sorting Van, diagram 2052 (drawing D13/3344, 1948), as a van of a fictional railway",
+   "copy_for": "sz/ours/lib/en/props/mail_van.js",
+   "target_m": [
+    16.36,
+    3.9,
+    2.9
+   ],
+   "source": "built by sz/ours/blender/mail_van.py for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/mail_van/",
+   "facts": "Type: 50 ft POS, diagram D2052, drawing D13/3344 of 5 November 1948, lots 1297 and 1433, vans 30280 to 30282 (lmssociety.org.uk/coachDrawings.php). Body of the LMS 50 ft vans of that time: 50 ft x 9 ft 0 in x 12 ft 4 5/8 in = 15.24 x 2.743 x 3.775 m, torpedo ventilators (alextrack.co.uk, LMS passenger brake vans, D2171). 9 ft bogies, riveted, single bolster (modelraildatabase.com, LMS Period III; LMS Society). Inside after railwaywondersoftheworld.com/tpos.html: rack over a long counter with a raised lip on one side, rows of pegs with bags on the other, seats, the door rolled back. Sliding doors inside the body, toplights 0.82 x 0.20 on a 0.98 pitch, door 1.14 wide: measured for the 60 ft sister on photos (proof/br_pos_van/rounds.md). [A] Over buffers 16.36 (53 ft 8 in), over ventilators and wheel flanges 3.90, over steps and rails 2.90, bogie centres 10.21, where each door and window stands, dropping windows, crew door, heater, brake valve, furniture, colours inside, all travels; no lavatory, net or traductor arms. Looks strange but is right: the load doors sit deep in the side because they slide inside the body; the gangways stand off the middle to leave room for the sorting frame; the high narrow windows are there because the sorting frame stands below them.",
+   "needs": [
+    "sz/ours/lib/en/props/mail_van_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "budget": "A vehicle seen close, with its inside: under 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "rail",
+    "at": [
+     270,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "fill": [
+     0.5,
+     0.8
+    ],
+    "beside": {
+     "pack": [
+      [
+       "loco",
+       "0"
+      ],
+      [
+       "cab",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "body side",
+     "body end",
+     "roof",
+     "main door right",
+     "main door left",
+     "crew door"
+    ],
+    "works": [
+     "wheelset 1",
+     "wheelset 2",
+     "leaf spring",
+     "axle box",
+     "brake block",
+     "vacuum cylinder",
+     "sorting frame",
+     "door rail"
+    ]
+   },
+   "glb": "sz/ours/models/glb/mail_van.glb",
+   "triangles": null,
+   "poly": 148909,
+   "size_m": [
+    16.36,
+    3.8975,
+    2.889
+   ],
+   "sections": [
+    "mail room"
+   ],
+   "opens": [
+    {
+     "name": "main door right",
+     "part": "main door right",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "main door left",
+     "part": "main door left",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "end door 1",
+     "part": "end door 1",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "end door 2",
+     "part": "end door 2",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "crew door",
+     "part": "crew door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crew window",
+     "part": "crew window",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.47
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window right",
+     "part": "window right",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window left",
+     "part": "window left",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cupboard door",
+     "part": "cupboard door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat",
+     "part": "stool seat",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "heater wheel",
+     "part": "heater wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "emergency brake handle",
+     "part": "emergency brake handle",
+     "kind": "turn",
+     "motion": "pulled down",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "light switch",
+     "part": "light switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 1",
+     "part": "bogie 1",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 2",
+     "part": "bogie 2",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 1",
+     "part": "wheelset 1",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 2",
+     "part": "wheelset 2",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 3",
+     "part": "wheelset 3",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 4",
+     "part": "wheelset 4",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 1",
+     "part": "screw coupling 1",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 2",
+     "part": "screw coupling 2",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "bank",
+   "what": "Small one-storey American town bank of about 1901: brick front with three arched bays, date stone, corbelled cornice and tin canopy, double doors, sash windows, a banking room with marble floor, pressed-tin ceiling and a teller counter with brass cage, a strong room with an iron door and deposit boxes, a back office with a fireplace (ours, real size)",
+   "module": "sz/ours/lib/en/props/bank.js",
+   "episode_path": "props/bank.js",
+   "demo": "m=props/bank",
+   "tags": {
+    "kind": "bank",
+    "power": "none",
+    "era": [
+     1900,
+     1940
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "narrow and deep one-storey brick bank on a main street (Plains Bank, Georgia, 1901, HABS GA-2218)",
+   "copy_for": "sz/ours/lib/en/props/bank.js",
+   "needs": [
+    "sz/ours/lib/en/props/bank_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js",
+    "sz/ours/lib/see_inside.js"
+   ],
+   "replaces": [
+    "bank"
+   ],
+   "target_m": [
+    7.1,
+    6.9,
+    16.1
+   ],
+   "source": "built by sz/ours/blender/bank.py for Cons & Coins, 2026-12-28; size and make-up: HABS GA-2218 written data (Library of Congress)",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/bank/",
+   "glb": null,
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
+   "poly": null,
+   "grips": [],
+   "film": {
+    "set": "shop_street",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "roof",
+     "ceiling",
+     "wall E"
+    ],
+    "works": [
+     "cage",
+     "safe"
+    ]
+   }
+  },
+  {
+   "id": "umbrella",
+   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
+   "module": "sz/ours/lib/en/props/umbrella.js",
+   "episode_path": "props/umbrella.js",
+   "demo": "m=props/umbrella",
+   "tags": {
+    "kind": "umbrella",
+    "power": "human",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
+   "target_m": [
+    0.22,
+    0.93,
+    0.22
+   ],
+   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/umbrella/",
+   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes. Looks strange but is right: there are 8 gores (count them on the open umbrella); shut, each gore is folded double and wrapped round the shaft, so 16 or more fold ridges show on the furled cloth, as on a real rolled umbrella. Half open (t4.00 to t6.00), the spare cloth of each of the 8 gores hangs out in folds between its two ribs, so one gore shows several lit and dark strips: strips are folds, not gores; the sewn seams and the 8 rib tips along the rim are what to count.",
+   "needs": [
+    "sz/ours/lib/en/props/umbrella_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "handle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.162,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      -0.3
+     ],
+     "from": [
+      1,
+      0.35,
+      0.4
+     ]
+    }
+   ],
+   "film": {
+    "set": "shop_floor",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": "sz/ours/models/glb/umbrella.glb",
+   "triangles": null,
+   "poly": 58992,
+   "size_m": [
+    0.22,
+    0.9285,
+    0.22
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "runner",
+     "part": "runner",
+     "kind": "push",
+     "motion": "pushed up the shaft until the upper catch holds it",
+     "limits": {
+      "m": [
+       0,
+       0.28811377549965217
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "cabin",
+   "what": "small log cabin in snow with its room inside: round peeled logs, snow-laden gable roof over a porch, plank door with a thumb latch, two windows with working shutters and frosted lit panes; inside a burning sheet-iron stove, pole bunk, table with a drawer, chair, shelves, chest of potatoes, lamp and lantern; every loose thing is its own part (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin.js",
+   "episode_path": "props/cabin.js",
+   "demo": "m=props/cabin",
+   "tags": {
+    "kind": "log cabin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-room log patrol cabin with a porch, about 1930",
+   "copy_for": "sz/ours/lib/en/props/cabin.js",
+   "target_m": [
+    6.2,
+    4.35,
+    7.4
+   ],
+   "source": "built by sz/ours/blender/cabin.py for Cons & Coins, 2026-12-28; type and plan after the boundary patrol cabins (1930-32) in the National Register nomination form 'Patrol Cabins, Mount McKinley National Park', ref 64000001",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/cabin/",
+   "glb": null,
+   "poly": null,
+   "triangles": null,
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "needs": [
+    "sz/ours/lib/en/props/cabin_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_snow.js",
+    "sz/ours/lib/snow_yard.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_trees.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/sky_winter.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/states_winter.js (demo and film set)"
+   ],
+   "replaces": [
+    "cabin_log_snow_lit"
+   ],
+   "budget": "Building: up to 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "snow_yard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": -25,
+    "state": {
+     "light": 1,
+     "fire": 1
+    },
+    "fill": [
+     0.35,
+     0.0
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "side wall",
+     "front wall",
+     "back wall",
+     "cabin floor",
+     "roof board",
+     "purlin",
+     "ridge log"
+    ],
+    "works": [
+     "stove ember",
+     "burning log",
+     "stove ash",
+     "stove damper",
+     "door latch"
+    ]
+   }
+  },
+  {
+   "id": "workshop",
+   "what": "small woodworker's workshop of about 1935: weatherboarded shed under corrugated iron, wide window over a joiner's bench, quick-release vice that opens and turns, chest of six drawers with contents, tool board with every tool on its pegs, treadle grindstone that turns, timber rack, shelves, lamp (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop.js",
+   "episode_path": "props/workshop.js",
+   "demo": "m=props/workshop",
+   "tags": {
+    "kind": "workshop",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1
+   },
+   "type": "small woodworker's or fitter's workshop, one room",
+   "copy_for": "sz/ours/lib/en/props/workshop.js",
+   "target_m": [
+    5.22,
+    3.8,
+    4.47
+   ],
+   "source": "built by sz/ours/blender/workshop.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/workshop/",
+   "glb": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars, because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "replaces": [
+    "workshop"
+   ],
+   "needs": [
+    "sz/ours/lib/en/props/workshop_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "poly": 137906,
+   "triangles": 137906,
+   "film": {
+    "set": "courtyard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   }
  ]
 }

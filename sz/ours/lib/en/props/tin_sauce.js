@@ -7,7 +7,7 @@ import * as Lt from '../kit/letter.js';
 import { goods } from './shop_goods.js';
 import { face } from './shop_goods_labels.js';
 
-export const DIM = { R: .034, H: .076 };
+export const DIM = { R: .0329, H: .076 };   // the can's size is taken over its seams: the rolled rims stand 1 mm out
 const PI = Math.PI, V = (...a) => new THREE.Vector3(...a);
 const LABEL = ['BELL ORCHARD', 'TOMATO SAUCE', '#9c2a1a', '#2f5230', '#fbf0d0', '#2c1a12', 'tomato', 'oval'];
 
@@ -38,13 +38,13 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   group.scale.setScalar(scale); group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group, true), size = box.getSize(V());
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
-  const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.13, .10, .17, .036, 32), key(2.5, 0, .085, .20, .038, 30), key(5, .14, .11, .15, .038, 32), key(7, .06, .20, .10, .05, 34)] }], at: {} };
+  const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.24, .17, .32, .036, 32), key(2.5, 0, .13, .38, .038, 30), key(5, .26, .18, .28, .038, 32), key(7, .10, .36, .20, .045, 34)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'one sealed tin: nothing on it opens', fixed: {}, drawn: { label: 'a printed paper label glued round the tin' }, walk,
-    grips: [{ name: 'tin', part: 'sauce tin', kind: 'knob', at: V(k(-DIM.R), k(DIM.H * .55), 0) }],
+    grips: [{ name: 'tin', part: 'sauce tin', kind: 'bar', at: V(k(DIM.R + .012), k(DIM.H * .55), 0), along: [0, 1, 0], palm: [-1, 0, 0], from: [0, 1, .35] }],
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(DIM.H / 2), 0), top: V(0, k(DIM.H), 0) }, set: () => api, tick: () => api };
   return api;
 }
 export async function demo(ctx) {
   const { stage } = await import('../lib/stage.js'), S = await build(ctx, { parent: ctx.scene });
-  return stage(ctx, S, { kind: 'counter', views: [{ pos: [-.085, .095, .19], look: [0, .036, 0], fov: 32 }, { pos: [.005, .06, .165], look: [0, .038, 0], fov: 30 }, { pos: [.15, .12, .10], look: [0, .040, 0], fov: 32 }, { pos: [-.06, .20, .09], look: [0, .05, 0], fov: 34 }] });
+  return stage(ctx, S, { kind: 'counter', views: [{ pos: [-.16, .15, .35], look: [0, .036, 0], fov: 32 }, { pos: [.005, .09, .32], look: [0, .038, 0], fov: 30 }, { pos: [.29, .20, .19], look: [0, .040, 0], fov: 32 }, { pos: [-.11, .36, .17], look: [0, .045, 0], fov: 34 }] });
 }

@@ -3,24 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "video_id": "8QLh_zhX_yY",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T22:00:38+00:00",
-      "video_id": "7FsOjzUJMlk",
-      "local_id": "20261128-013531-en-the-bank-that-printed-mistak",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-27T23:01:39+00:00",
-      "video_id": "yEoyLRrkY9s",
-      "local_id": "20261128-033130-en-invoice-fraud",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-27T23:56:25+00:00",
       "video_id": "NIIJw3hUamA",
       "local_id": "20261128-043316-en-mental-accounting-and-pain-o",
@@ -1657,21 +1639,33 @@
       "video_id": "8t27GtQ33VE",
       "local_id": "20261227-145510-en-paying-for-gym-memberships-w",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T16:16:43+00:00",
+      "video_id": "vO9z8OHx45A",
+      "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "video_id": "drB0FUbYrkI",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "video_id": "srLVB1viv_M",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "video_id": "JkgF8P3sVE8",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam"
-    },
-    {
-      "ts": "2026-11-27T22:00:38+00:00",
-      "local_id": "20261128-013531-en-the-bank-that-printed-mistak"
-    },
-    {
-      "ts": "2026-11-27T23:01:39+00:00",
-      "local_id": "20261128-033130-en-invoice-fraud"
-    },
     {
       "ts": "2026-11-27T23:56:25+00:00",
       "local_id": "20261128-043316-en-mental-accounting-and-pain-o"
@@ -2763,24 +2757,25 @@
     {
       "ts": "2026-12-27T13:54:58+00:00",
       "local_id": "20261227-145510-en-paying-for-gym-memberships-w"
+    },
+    {
+      "ts": "2026-12-27T16:16:43+00:00",
+      "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-27T21:00:47+00:00",
-      "local_id": "20261128-003407-en-gold-plated-coin-scam",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T22:00:38+00:00",
-      "local_id": "20261128-013531-en-the-bank-that-printed-mistak",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-27T23:01:39+00:00",
-      "local_id": "20261128-033130-en-invoice-fraud",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-27T23:56:25+00:00",
       "local_id": "20261128-043316-en-mental-accounting-and-pain-o",
@@ -4145,37 +4140,29 @@
       "ts": "2026-12-27T13:54:58+00:00",
       "local_id": "20261227-145510-en-paying-for-gym-memberships-w",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T16:16:43+00:00",
+      "local_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T18:32:34+00:00",
+      "local_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T21:07:34+00:00",
+      "local_id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "result": "ok"
+    },
+    {
+      "ts": "2026-12-27T23:32:35+00:00",
+      "local_id": "20261228-000840-en-y2k-prevention-paradox",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-27T15:01:44+00:00",
-      "local_id": "20261127-185254-en-the-reciprocity-trap",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T16:07:09+00:00",
-      "local_id": "20261127-203344-en-the-ben-franklin-effect",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T17:16:12+00:00",
-      "local_id": "20261127-214030-en-the-gamble-that-saved-fedex",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-27T18:26:01+00:00",
-      "local_id": "20261127-224655-en-the-1992-bankers-trust-compu",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-28T01:16:06+00:00",
       "local_id": "20261128-052854-en-the-day-blockbuster-laughed",
@@ -4390,5 +4377,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T13:54:58+00:00"
+  "last_reconcile": "2026-12-27T23:32:35+00:00"
 }
