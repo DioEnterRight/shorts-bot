@@ -10696,7 +10696,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/card_ticket/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/card_ticket.glb",
    "facts": "Edmondson card ticket 57.2 x 31.0 x 0.79 mm (1 7/32 x 2 1/4 x 1/32 in), numbered, date-stamped on issue (Wikipedia 'Edmondson railway ticket'). A US card ticket of 1896 reads 'Good for One Passage' (Mount Lowe Railway, mountlowe.org collection). The Crush excursion of 15 September 1896 was sold as train fares (Wikipedia 'Crash at Crush'). [A] that a US railroad's card ticket had exactly the Edmondson size; the buff colour, the red band, the serial 0417, the layout and the stamp mark's shape.",
    "grips": [
     {
@@ -10717,7 +10717,14 @@
      "where": "card with its fibres, matt ink"
     }
    ],
-   "status": "not saved yet"
+   "poly": 26,
+   "size_m": [
+    0.0801,
+    0.0011,
+    0.0434
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ticket_tray",

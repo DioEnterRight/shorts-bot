@@ -30,3 +30,5 @@ Assumed: [A] that a US ticket of 1896 had the Edmondson size; colour, band, seri
 - sheet: r4/sheet.jpg (GitHub run 52189835986)
 - defects: none seen.
 - change since r3: the held end lies 1.4 cm out from the grip, so more of the card shows past a mitten; the fourth look is stamped and no longer over a plank groove.
+
+Hands test and judge (test film changed, not the prop): the ticket stays on its end until the hand has let it go, and the open hand leaves sideways past it. Director: pass (proof/card_ticket/director.json).

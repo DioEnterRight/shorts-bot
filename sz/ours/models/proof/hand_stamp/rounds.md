@@ -33,3 +33,5 @@ Assumed: No source gives a size or the exact turned profile of an 1896 stamp: al
 - sheet: r4/sheet.jpg (GitHub run 52189835986)
 - defects: none seen.
 - change since r3: the origin (where the fingers close) moved from the middle of the knob to the neck under it, because in the hands test the knob was drawn through the mitten; real clerks hold the neck with the knob in the palm [A].
+
+Hands test and judge (test film changed, not the prop): the holder's open hand now leaves sideways past the knob, which stands above the fingers. Director: pass (proof/hand_stamp/director.json).

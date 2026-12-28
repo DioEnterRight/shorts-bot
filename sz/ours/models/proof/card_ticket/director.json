@@ -1,182 +1,95 @@
 {
  "id": "card_ticket",
- "quality": null,
- "advice": [],
- "module_sha": "c13e0d1d796fc931",
- "hands_sha": "47ecc25b444df473",
- "verdict": "fix",
- "judge": "claude",
- "fixes": [
-  {
-   "kind": "gaps:clip",
-   "about": "gap",
-   "what": "t3.00.jpg: one solid thing is stuck in another",
-   "where": "t3.00.jpg",
-   "fix": "move them apart until they only touch"
+ "quality": {
+  "ok": false,
+  "ours": 2.17,
+  "refs": 3.88,
+  "pictures": {
+   "t0.00.jpg": 1.5,
+   "t2.00.jpg": 1.6,
+   "t1.00.jpg": 2.6,
+   "t3.00.jpg": 3.0
   },
+  "below": [
+   "detail",
+   "design",
+   "shape"
+  ],
+  "weakest": [
+   "t0.00.jpg: ticket on table: flat card with no stamp, evenly lit from above, no contact shadow, wood grain stretched -> add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs",
+   "t2.00.jpg: ticket: flat top-down card, evenly lit, almost no contact shadow, smeared plank grain -> lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture"
+  ]
+ },
+ "advice": [
   {
-   "kind": "hands:hidden",
-   "what": "grip ticket-g03: no hand can be seen on the prop: it looks unheld",
-   "where": "2.9 s rail ticket (hands change, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "hands:inside",
-   "what": "grip ticket-g00: the hand clips into the prop",
-   "where": "1.1 s rail ticket (take, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "hands:inside",
-   "what": "grip ticket-g02: the hand clips into the prop",
-   "where": "2.8 s rail ticket (hands change, fireman L, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge:blocking",
-   "about": "hand",
-   "file": "g00_t1.10.jpg",
-   "where": "g00_t1.10.jpg take at 1.1 s, hero R mitten",
-   "what": "A thin buff and red card edge is drawn across and through the mitten, so the ticket is inside the fist. The full card also still lies on the crate under the hand, so the ticket appears twice.",
-   "viewer": "The viewer sees a duplicate ticket and a card stuck in the glove, not a card being picked up.",
-   "fix": "Lower the fist onto the card's long sides. Lift the single card with the hand, with no copy left on the crate and no card edge passing through the mitten."
-  },
-  {
-   "kind": "judge:blocking",
-   "about": "hand",
-   "file": "g02_t2.80.jpg",
-   "where": "g02_t2.80.jpg hands change at 2.8 s, fireman L over hero R",
-   "what": "The ticket is a sliver sunk into the fireman's glove fingers. Jagged red speckle pixels show at the join.",
-   "viewer": "The card looks like it is melting into the glove, and the handover is not readable.",
-   "fix": "Hold the card edge visibly between the two fists, with the receiver's fingers clearly outside it. Remove the speckle where the card edge and the glove overlap."
-  },
-  {
-   "kind": "judge:blocking",
-   "about": "hand",
-   "file": "g03_t2.90.jpg",
-   "where": "g03_t2.90.jpg hands change at 2.9 s",
-   "what": "The ticket cannot be seen at all and both fists overlap. The card is gone for this moment.",
-   "viewer": "The card seems to vanish between the hands and then reappear at 3.0 s.",
-   "fix": "Keep a part of the card visible above the fists through the whole exchange, or turn the pair so the card edge shows."
-  },
-  {
-   "kind": "judge:blocking",
-   "about": "gap",
-   "file": "t3.00.jpg",
-   "where": "t3.00.jpg front edge at x330, y550 where the card meets the plank groove",
-   "what": "The card edge cuts into the table groove with a jagged sawtooth artifact. It is a solid card pushed into a solid table.",
-   "viewer": "The card looks stuck in the table or torn.",
-   "fix": "Raise the card to rest on the planks, or move it so it does not lie over the groove, and clear the z-fighting."
-  },
-  {
-   "kind": "judge:blocking",
+   "kind": "quality:level",
    "about": "model",
-   "file": "t3.00.jpg",
-   "where": "t3.00.jpg whole card, low angle at 3 s",
-   "what": "The 'TICKET OFFICE' stamp seen in t1.00 and t2.00 is gone. The lower right of the card is bare.",
-   "viewer": "The mark appears and then disappears, so the card looks like a different ticket.",
-   "fix": "Draw the stamp as a texture on the card in every pose where it is stamped. Show it from t1 onward, or make sure the card in t3 is a view of the stamped card."
+   "where": "t0.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, design, shape",
+   "what": "built below the pack's own models: t0.00.jpg has 1.5 of 5, every picture needs 2.6 (this model 2.17, the pack 3.88); weakest in detail, design, shape"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: ticket on table: flat card with no stamp, evenly lit from above, no contact shadow, wood grain stretched -> add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs",
+   "where": "t0.00.jpg",
+   "fix": "add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t2.00.jpg: ticket: flat top-down card, evenly lit, almost no contact shadow, smeared plank grain -> lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture",
+   "where": "t2.00.jpg",
+   "fix": "lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture"
   }
  ],
+ "module_sha": "7adc77595d095f9c",
+ "hands_sha": "a78d750233c6816e",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
  "answer": {
-  "film_sha": "c13e0d1d796fc931+47ecc25b444df473",
-  "sight": "4363",
-  "verdict": "fix",
+  "film_sha": "7adc77595d095f9c+a78d750233c6816e",
+  "sight": "9901",
+  "verdict": "pass",
   "answers": {
-   "1": "The type reads as a US buff card railroad ticket: a serial at each end, a red band, 'Good for one passage' and a stamp. Nothing belongs to another type, era or region. Its ratio of about 1.8:1 fits an Edmondson card. The thickness is the exception. In g00 and g06 it looks like a slab of about 3-4 mm, where the real card is 0.79 mm. That is a note.",
-   "2": "The card has no hole or missing face. In t3.00 (v04) the front edge sits in a table groove with a jagged sawtooth at about x330, y550, so the card looks pushed into the seam. In t2.00 and t0.00 the card bridges a plank seam and a dark notch shows under its right edge. The stamp is also missing in t3.00 (see findings).",
-   "3": "The size is right, about 0.08 m and 1.4x real, and the ratio holds. In the carry crops (g01, g04, g05) it shows only as a thin sliver on top of the fist, so it is tiny beside the figure, but that fits a pinched card.",
-   "4": "Mostly yes. The card has clean bevelled edges and a readable layout. The table wood is heavily streaked and smeared and looks stretched. It is rougher than the look_pack's clean surfaces, but this is a note.",
-   "5": "Mostly right. The card is matt and the ink and the red band are flat, as on real card. The table has a glossy streak in t3.00. I could not see card fibres at this size.",
-   "6": "The maker added no extra part or motion. The stamp appears in t1.00 and t2.00 but is absent in t3.00 (see findings)."
+   "1": "Yes. It is a flat buff card of about 2:1 (57x31 mm in the facts) with a border, a serial 0417 at both ends, 'RAILROAD TICKET', a red band reading 'ONE PASSAGE', 'Good for one passage / Not transferable' and a purple 'TICKET OFFICE' date stamp. Nothing electric, plastic, modern or non-US shows. The colour, red band, serial, layout and stamp shape are marked [A] in the facts, so they are notes only.",
+   "2": "Nothing floats, clips or shows a hole or a seam. The card is a closed slab with a thin visible edge. It lies flat on the planks in t0 to t3, and the plank groove behind it is the desk's own. There are no see-through gaps.",
+   "3": "The drawn size is 0.08 x 0.04 m, about 1.4x real, which is right for a held hero prop. Against the mitten fists in the grip crops it reads as a pinchable card.",
+   "4": "Yes. The edges are bevelled and catch light (t2), the print is crisp, and the card sits comfortably beside the pack's clean-PBR look.",
+   "5": "Yes. The card is matt paper with a soft sheen and the ink is flat. The desk wood is clearly glossier, so the two materials do not share one shine.",
+   "6": "No. There is no added part, motion or effect. The stamp and the serial are expected print."
   },
   "hands": {
-   "ticket-g00": "inside",
+   "ticket-g00": "ok",
    "ticket-g01": "ok",
-   "ticket-g02": "inside",
-   "ticket-g03": "hidden",
-   "ticket-g04": "ok",
-   "ticket-g05": "ok",
-   "ticket-g06": "ok"
+   "ticket-g02": "ok",
+   "ticket-g03": "ok",
+   "ticket-g04": "ok"
   },
   "gaps": {
    "v01": "none",
    "v02": "none",
    "v03": "none",
-   "v04": "clip"
+   "v04": "none"
   },
   "findings": [
    {
-    "about": "hand",
-    "severity": "blocking",
-    "file": "g00_t1.10.jpg",
-    "where": "take at 1.1 s, hero R mitten",
-    "what": "A thin buff and red card edge is drawn across and through the mitten, so the ticket is inside the fist. The full card also still lies on the crate under the hand, so the ticket appears twice.",
-    "viewer": "The viewer sees a duplicate ticket and a card stuck in the glove, not a card being picked up.",
-    "fix": "Lower the fist onto the card's long sides. Lift the single card with the hand, with no copy left on the crate and no card edge passing through the mitten."
-   },
-   {
-    "about": "hand",
-    "severity": "blocking",
-    "file": "g02_t2.80.jpg",
-    "where": "hands change at 2.8 s, fireman L over hero R",
-    "what": "The ticket is a sliver sunk into the fireman's glove fingers. Jagged red speckle pixels show at the join.",
-    "viewer": "The card looks like it is melting into the glove, and the handover is not readable.",
-    "fix": "Hold the card edge visibly between the two fists, with the receiver's fingers clearly outside it. Remove the speckle where the card edge and the glove overlap."
-   },
-   {
-    "about": "hand",
-    "severity": "blocking",
-    "file": "g03_t2.90.jpg",
-    "where": "hands change at 2.9 s",
-    "what": "The ticket cannot be seen at all and both fists overlap. The card is gone for this moment.",
-    "viewer": "The card seems to vanish between the hands and then reappear at 3.0 s.",
-    "fix": "Keep a part of the card visible above the fists through the whole exchange, or turn the pair so the card edge shows."
-   },
-   {
-    "about": "model",
-    "severity": "blocking",
-    "file": "t3.00.jpg",
-    "where": "whole card, low angle at 3 s",
-    "what": "The 'TICKET OFFICE' stamp seen in t1.00 and t2.00 is gone. The lower right of the card is bare.",
-    "viewer": "The mark appears and then disappears, so the card looks like a different ticket.",
-    "fix": "Draw the stamp as a texture on the card in every pose where it is stamped. Show it from t1 onward, or make sure the card in t3 is a view of the stamped card."
-   },
-   {
-    "about": "gap",
-    "severity": "blocking",
-    "file": "t3.00.jpg",
-    "where": "front edge at x330, y550 where the card meets the plank groove",
-    "what": "The card edge cuts into the table groove with a jagged sawtooth artifact. It is a solid card pushed into a solid table.",
-    "viewer": "The card looks stuck in the table or torn.",
-    "fix": "Raise the card to rest on the planks, or move it so it does not lie over the groove, and clear the z-fighting."
-   },
-   {
-    "about": "model",
+    "about": "other",
     "severity": "note",
-    "file": "g00_t1.10.jpg, g06_t4.40.jpg",
-    "where": "card on the crate",
-    "what": "The card is drawn as a thick slab, about 3-4 mm against 0.79 mm real.",
-    "viewer": "It looks like a wooden tile, not a card.",
-    "fix": "Thin the card to about 1-1.5 mm, which keeps the 1.4x hero scale."
-   },
-   {
-    "about": "light",
-    "severity": "note",
-    "file": "t0.00.jpg, t2.00.jpg",
-    "where": "table wood",
-    "what": "The wood texture is stretched and streaky. It is blurrier and rougher than the look_pack's clean PBR surfaces.",
-    "viewer": "The table reads as smeared.",
-    "fix": "Use a finer wood grain with less streak stretch."
+    "file": "t0.00.jpg",
+    "where": "0.00 s, the card on the desk",
+    "what": "The stamp is missing at 0 s and appears from 1 s. The colour, red band, serial and stamp shape are [A] assumptions, not sourced.",
+    "viewer": "Nobody would read this as a mistake, since the stamp is applied on issue.",
+    "fix": "No change needed. If the story needs it, show the stamp being applied."
    }
   ],
   "right": [
-   "The buff card, red band, serials and 'ONE PASSAGE' layout read clearly at phone size and fit a US railroad card ticket.",
-   "The card's proportions (about 1.8:1) and its bevelled edges are right.",
-   "g01, g04 and g05 are clean one-fist carries with the card pinched at the top.",
-   "The matt card finish differs from the glossy table."
-  ],
-  "fixes": []
+   "Card proportions, border and typography read as a period railway ticket at phone size",
+   "Matt card against glossy desk wood: the materials are clearly different",
+   "The card sits flat and closed on the desk with a clean edge and a thin visible thickness",
+   "Every grip shows a fist closing on the card's lower edge with no gap and no clipping"
+  ]
  },
  "files": [
   "t0.00.jpg",
@@ -184,5 +97,5 @@
   "t2.00.jpg",
   "t3.00.jpg"
  ],
- "grips": 7
+ "grips": 5
 }
