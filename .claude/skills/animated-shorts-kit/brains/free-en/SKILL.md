@@ -130,7 +130,7 @@ SZ FILM, STRICT (look, rough, mid, final). Use ONLY catalog modules (sz-visual C
    inside it, never a gap, never a hand that jumps to another face. Never set a prop's position or visible in view. ST.camSide.
 2. Every sitter: ST.sitOn(G, seat, yaw) on a real chair, stool, bench, crate or sack. Never R6.sit.
 3. Everyone at a place is seen in the first 1.5 s of the place (one wide look, or the camera goes past them), or walks in. Never show people by a cut.
-4. One camera that TRAVELS, no cut inside a place. A hard cut only when the place or the time changes. At most 2 cuts in the film.
+4. One camera that TRAVELS, no cut inside a place. A hard cut only when the place or the time changes. At most 3 cuts in the film.
    The camera goes with the action. A goal, not a quota: mix the ready moves (the look plan, `ride(base, beats)` in lib/camera_ride.js), invent one
    where the story needs it, stay quiet where that is stronger. A moment the owner loves (an example, no pattern): the hand, then along with
    the struck piece to where it goes. People stand where they would really be, each at their own work. camera.json is your own plan, if it helps.

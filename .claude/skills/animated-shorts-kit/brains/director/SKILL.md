@@ -62,7 +62,7 @@ as the people the lines name. People stand spread through the place, each where 
 <!-- packet:step_rough -->
 STEP rough (the animatic). The staging must be right: everyone at a place
 from its first 1.5 s or walking in; props always in a hand or on a surface, out of containers through open openings;
-seats under every sitter; hands ON every prop (no clipping, no gap, a real grip, no jump); one continuous camera (a cut only for a new place or time, at most 2); every sentence
+seats under every sitter; hands ON every prop (no clipping, no gap, a real grip, no jump); one continuous camera (a cut only for a new place or time, at most 3); every sentence
 shown on its words; MODELS right. Camera and staging are the film's own choice, never a blocking finding by style: is it alive and made
 for this story, or a lazy default (everybody in one frame, one side)? Say so as a note. Read ONCE: name every fault now. stagecheck findings are already fixes.
 <!-- /packet -->

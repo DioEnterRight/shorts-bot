@@ -130,7 +130,7 @@ CHECK: [ ] 120-139 words [ ] Devanagari only [ ] line 1 no year/question [ ] eve
 SZ FILM, STRICT (look, rough, mid, final). Same rules as English: catalog modules or a copy of the closest one only;
 ST.track for every moving prop with a grip: 'sides' (box, both hands), 'round' (sack, both hands at
 its widest), 'handle' (one hand); the hand ON the prop: never inside, no gap, no jump to another face; hand on the camera side; ST.sitOn on a real seat, everyone in the place's first 1.5 s
-or walking in; then the camera TRAVELS and goes with the action (no cut inside a place, at most 2 cuts, only for a new place or time). A goal,
+or walking in; then the camera TRAVELS and goes with the action (no cut inside a place, at most 3 cuts, only for a new place or time). A goal,
 not a quota: mix the ready moves (the look plan, `ride(base, beats)` in lib/camera_ride.js), invent one where the story needs it, stay quiet
 where that is stronger; people stand where they would really be, each at their own work (camera.json = your own plan, if it helps); things leave containers through
 an opened door (ST.doorGate), the model on screen matches "models", every line's "shows" in frame on its words.

@@ -34,7 +34,7 @@ when it is cheap, makes it a machine check. `kind` is the key the director's fix
 
 ## Staging and continuity (steps rough, mid)
 - SZ20 | kind: stagecheck:reveal | what: people revealed by a cut at the same place ("two people, then four") | where: train-robbery 7.75 s, 24.9 s | fix: everyone at a place is in its first 1.5 s or walks in on screen | check: stagecheck:reveal
-- SZ21 | kind: stagecheck:same-place-cut | what: hard cuts inside one place (reverse angles) | where: train-robbery 7.75 s, 9.87 s, 24.64 s | fix: one continuous camera; a cut only where the place or the time changes, at most 2 | check: stagecheck:same-place-cut
+- SZ21 | kind: stagecheck:same-place-cut | what: hard cuts inside one place (reverse angles) | where: train-robbery 7.75 s, 9.87 s, 24.64 s | fix: one continuous camera; a cut only where the place or the time changes, at most 3 | check: stagecheck:same-place-cut
 - SZ22 | kind: rule:one continuous camera | what: 5 hard cuts, 3 inside one place | where: train-robbery | fix: arcs, pans with a brake, a push past a foreground instead of cuts | check: rule:one continuous camera
 - SZ23 | kind: stagecheck:pop | what: props shown or hidden in view (sacks pop in and out, the pile grows by visibility) | where: train-robbery from 9.9 s | fix: props live in ST.track (rest -> hand -> hand -> rest); never set visibility in view | check: stagecheck:pop
 - SZ24 | kind: stagecheck:cut-pop | what: props change between the two sides of a cut | where: train-robbery cuts | fix: same props, same places on both sides of a cut | check: stagecheck:cut-pop
