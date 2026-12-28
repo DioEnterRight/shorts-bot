@@ -11216,6 +11216,32 @@
       "yt_video_id": "Mo-foHTUi70",
       "yt_state": "posted",
       "published_at": "2026-12-28T07:17+05:30"
+    },
+    {
+      "id": "20261228-060418-en-reuter-s-pigeons",
+      "title": "The Pigeons That Beat the Telegraph",
+      "topic": "Reuter's pigeons",
+      "canonical_en": "Paul Reuter used carrier pigeons in 1850 to fill the telegraph gap between Brussels and Aachen",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "Paul Reuter bet his whole business on pigeons, while everyone else trusted the telegraph.",
+      "duration": 68.51,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "tag": "vid-20261228-060418-en-reuter-s-pigeons",
+      "status": "queued",
+      "created": "2026-12-28T10:15+05:30"
     }
   ],
   "version": 2,

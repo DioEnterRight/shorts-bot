@@ -5763,6 +5763,24 @@
       "video_id": "20261228-035310-en-menu-decoy-dishes",
       "status": "produced",
       "created": "2026-12-28T05:58+05:30"
+    },
+    {
+      "canonical_en": "Paul Reuter used carrier pigeons in 1850 to fill the telegraph gap between Brussels and Aachen",
+      "question": "How did a man use pigeons to beat the telegraph at its own game?",
+      "hook": "He bet his business on pigeons while everyone else used the telegraph.",
+      "angle": "A gap in the wires became a business: the fastest news wins money. Ties into early news-for-traders.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261228-060418-en-reuter-s-pigeons",
+      "status": "produced",
+      "created": "2026-12-28T10:15+05:30"
     }
   ],
   "backlog": [
