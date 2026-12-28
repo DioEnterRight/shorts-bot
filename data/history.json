@@ -11437,6 +11437,32 @@
       "tag": "vid-20261228-212751-hi-buying-coolers-in-winter-and",
       "status": "queued",
       "created": "2026-12-28T22:34+05:30"
+    },
+    {
+      "id": "20261228-223637-en-timothy-dexter-and-the-legen",
+      "title": "The Man Who Shipped Coal to Newcastle",
+      "topic": "Timothy Dexter and the legend of the silly shipments",
+      "canonical_en": "Legend says Lord Timothy Dexter of Newburyport shipped warming pans to the West Indies and coal to Newcastle, and still got rich",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "Legend says one merchant shipped warming pans to the tropics, and got rich.",
+      "duration": 78.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "tag": "vid-20261228-223637-en-timothy-dexter-and-the-legen",
+      "status": "queued",
+      "created": "2026-12-28T23:44+05:30"
     }
   ],
   "version": 2,
