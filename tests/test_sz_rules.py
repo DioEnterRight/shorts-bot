@@ -367,3 +367,29 @@ def test_a_page_the_full_pc_could_not_load_is_tried_once_more(monkeypatch, tmp_p
     assert runs(full, (0, "STAGECHECK: PASS", ""))[0] == 0 and len(calls) == 2
     assert runs(full, full)[0] == 1 and len(calls) == 2
     assert runs((1, "STAGECHECK: FAIL a hand is in the wall", ""))[0] == 1 and len(calls) == 1
+
+
+def test_no_hand_picture_of_a_prop_whose_middle_is_outside_the_frame(tmp_path, monkeypatch):
+    """28 Dec: four crops showed the picture's edge, not the prop, and the hands question was failed for them."""
+    ep = episode(tmp_path, GOOD)
+    drawn = []
+
+    def node(ep, tool, page, *a):
+        drawn.append(a[a.index("--stills") + 1])
+        d = R.ws_root(ep) / a[a.index("--dir") + 1]
+        d.mkdir(parents=True, exist_ok=True)
+        for t in drawn[-1].split(","):
+            (d / f"t{t}.jpg").write_bytes(b"x")
+        return 0, ""
+
+    monkeypatch.setattr(R, "node", node)
+    monkeypatch.setattr(R, "ff", lambda *a: Path(a[-1]).write_bytes(b"x"))
+    said = []
+    rep = type("Rep", (), {"add": lambda self, *a: said.append(a)})()
+    g = lambda t, *rect: {"t": t, "rect": list(rect), "prop": "bag", "ev": "take", "hands": ["a"]}
+    inside, edge, right, above = g(1, -.2, .2, -.2, .2), g(2, .7, 1.2, 0, .2), g(3, .9, 1.4, 0, .2), g(4, 0, .2, .95, 1.3)
+    R.grip_sheet(ep, {"grips": [inside, edge, right, above]}, rep)
+    assert drawn == ["1.00,2.00"] and said[-1][2] is True
+    assert "2 hand moments" in said[-1][3] and "2 more outside the picture" in said[-1][3]
+    R.grip_sheet(ep, {"grips": [right]}, rep)
+    assert len(drawn) == 1 and said[-1][2] is True and "1 more outside" in said[-1][3]
