@@ -12837,12 +12837,23 @@
    "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; make-up after D. C. Beard's Crusoe raft (Wikisource)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/log_raft/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/log_raft.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "Beard: a raft of straight logs under a foot thick held by cross strips. [A] size 2.6 x 1.8 m, nine logs, three poles, rope lashings, loose log.",
-   "poly": null,
-   "grips": [],
+   "poly": 124428,
+   "grips": [
+    {
+     "name": "punt pole handle",
+     "part": "punt pole",
+     "kind": "pull",
+     "at": {
+      "x": 0.14,
+      "y": 0.32,
+      "z": 0.83
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12867,7 +12878,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    2.612,
+    0.3487,
+    1.8195
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "loose log",
+     "part": "loose log",
+     "kind": "push",
+     "motion": "drawn out from under the cross poles along its length",
+     "limits": {
+      "m": [
+       0,
+       0.9
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "clay_pots",
@@ -13667,75 +13699,6 @@
    "opens": []
   },
   {
-   "id": "umbrella",
-   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
-   "module": "sz/ours/lib/en/props/umbrella.js",
-   "episode_path": "props/umbrella.js",
-   "demo": "m=props/umbrella",
-   "tags": {
-    "kind": "umbrella",
-    "power": "human",
-    "era": [
-     1900,
-     2030
-    ],
-    "region": "UK",
-    "scale": 1.0
-   },
-   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
-   "target_m": [
-    0.22,
-    0.93,
-    0.22
-   ],
-   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
-   "licence": "own work (Cons & Coins) on the Segment Zero engine",
-   "proof": "sz/ours/models/proof/umbrella/",
-   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes.",
-   "needs": [
-    "sz/ours/lib/en/props/umbrella_mesh.js",
-    "sz/ours/lib/thing.js",
-    "sz/ours/lib/meshpack.js",
-    "sz/ours/lib/aged.js",
-    "sz/ours/lib/stage.js (demo only)"
-   ],
-   "grips": [
-    {
-     "name": "handle",
-     "part": "handle",
-     "kind": "bar",
-     "at": [
-      0,
-      0.162,
-      0
-     ]
-    }
-   ],
-   "film": {
-    "set": "shop_floor",
-    "at": [
-     0,
-     0,
-     0
-    ],
-    "yaw": 0,
-    "beside": {
-     "pack": [
-      [
-       "coffee_pot",
-       "0,1"
-      ]
-     ],
-     "ours": [
-      "t0.00",
-      "t1.00"
-     ]
-    }
-   },
-   "glb": null,
-   "triangles": null
-  },
-  {
    "id": "sentry_box",
    "what": "A one-person striped timber guard hut at full size with an outward swinging door, an opening side light, a bench, a shelf and a working stove door.",
    "module": "sz/ours/lib/en/props/sentry_box.js",
@@ -14068,10 +14031,25 @@
     {
      "name": "tin",
      "part": "sauce tin",
-     "kind": "knob",
-     "at": [
-      -0.033,
-      0.042,
+     "kind": "bar",
+     "at": {
+      "x": 0.0329,
+      "y": 0.041800000000000004,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      0
+     ],
+     "from": [
+      1,
+      0,
       0
      ]
     }
@@ -14098,8 +14076,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/tin_sauce.glb",
+   "triangles": null,
+   "poly": 2112,
+   "size_m": [
+    0.0679,
+    0.076,
+    0.0679
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "mail_van",
@@ -14187,8 +14173,305 @@
      "door rail"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/mail_van.glb",
+   "triangles": null,
+   "poly": 148909,
+   "size_m": [
+    16.36,
+    3.8975,
+    2.889
+   ],
+   "sections": [
+    "mail room"
+   ],
+   "opens": [
+    {
+     "name": "main door right",
+     "part": "main door right",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "main door left",
+     "part": "main door left",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "end door 1",
+     "part": "end door 1",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "end door 2",
+     "part": "end door 2",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "crew door",
+     "part": "crew door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crew window",
+     "part": "crew window",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.47
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window right",
+     "part": "window right",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window left",
+     "part": "window left",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cupboard door",
+     "part": "cupboard door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat",
+     "part": "stool seat",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "heater wheel",
+     "part": "heater wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "emergency brake handle",
+     "part": "emergency brake handle",
+     "kind": "turn",
+     "motion": "pulled down",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "light switch",
+     "part": "light switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 1",
+     "part": "bogie 1",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 2",
+     "part": "bogie 2",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 1",
+     "part": "wheelset 1",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 2",
+     "part": "wheelset 2",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 3",
+     "part": "wheelset 3",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 4",
+     "part": "wheelset 4",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 1",
+     "part": "screw coupling 1",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 2",
+     "part": "screw coupling 2",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "bank",
@@ -14268,6 +14551,278 @@
      "cage",
      "safe"
     ]
+   }
+  },
+  {
+   "id": "umbrella",
+   "what": "A gents' walking umbrella with an elm crook that opens and shuts by its runner: 8 ribs that bow, 8 stretchers, gored cloth that furls, tie band, on a small oak display stand (ours, real size).",
+   "module": "sz/ours/lib/en/props/umbrella.js",
+   "episode_path": "props/umbrella.js",
+   "demo": "m=props/umbrella",
+   "tags": {
+    "kind": "umbrella",
+    "power": "human",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "UK",
+    "scale": 1.0
+   },
+   "type": "gents' manual walking umbrella, 8 steel ribs, wooden crook",
+   "target_m": [
+    0.22,
+    0.93,
+    0.22
+   ],
+   "source": "built by sz/ours/blender/umbrella.py for Cons & Coins, 27 December 2026",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/umbrella/",
+   "facts": "8 ribs of 60 cm, steel shaft 10 mm, shut length about 90 cm, open span 105 cm, elmwood crook (umbrellaworld.co.uk and selfridges.com listings of a gents' walking umbrella, read as search summaries); width over the crook 11 cm (mountainwarehouse.com classic umbrella); rolled cloth about 6.4 cm (hammacher.com). [A] stretcher 27 cm, its joint 23.5 cm down the rib, crook stick 28 mm, spring catches, runner. [A] The oak display stand (22 cm) holds the crook upright in pictures; build with stand:false for a hand. Looks strange but is right: shut, the runner and the rib ends sit inside the furled cloth low down; open, the ribs are curved while shut they are straight; the two spring catches sink into the shaft as the runner passes. Looks strange but is right: there are 8 gores (count them on the open umbrella); shut, each gore is folded double and wrapped round the shaft, so 16 or more fold ridges show on the furled cloth, as on a real rolled umbrella. Half open (t4.00 to t6.00), the spare cloth of each of the 8 gores hangs out in folds between its two ribs, so one gore shows several lit and dark strips: strips are folds, not gores; the sewn seams and the 8 rib tips along the rim are what to count.",
+   "needs": [
+    "sz/ours/lib/en/props/umbrella_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "handle",
+     "kind": "bar",
+     "at": {
+      "x": 0,
+      "y": 0.162,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      -0.3
+     ],
+     "from": [
+      1,
+      0.35,
+      0.4
+     ]
+    }
+   ],
+   "film": {
+    "set": "shop_floor",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "coffee_pot",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "glb": "sz/ours/models/glb/umbrella.glb",
+   "triangles": null,
+   "poly": 58992,
+   "size_m": [
+    0.22,
+    0.9285,
+    0.22
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "runner",
+     "part": "runner",
+     "kind": "push",
+     "motion": "pushed up the shaft until the upper catch holds it",
+     "limits": {
+      "m": [
+       0,
+       0.28811377549965217
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "cabin",
+   "what": "small log cabin in snow with its room inside: round peeled logs, snow-laden gable roof over a porch, plank door with a thumb latch, two windows with working shutters and frosted lit panes; inside a burning sheet-iron stove, pole bunk, table with a drawer, chair, shelves, chest of potatoes, lamp and lantern; every loose thing is its own part (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin.js",
+   "episode_path": "props/cabin.js",
+   "demo": "m=props/cabin",
+   "tags": {
+    "kind": "log cabin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-room log patrol cabin with a porch, about 1930",
+   "copy_for": "sz/ours/lib/en/props/cabin.js",
+   "target_m": [
+    6.2,
+    4.35,
+    7.4
+   ],
+   "source": "built by sz/ours/blender/cabin.py for Cons & Coins, 2026-12-28; type and plan after the boundary patrol cabins (1930-32) in the National Register nomination form 'Patrol Cabins, Mount McKinley National Park', ref 64000001",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/cabin/",
+   "glb": null,
+   "poly": null,
+   "triangles": null,
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "needs": [
+    "sz/ours/lib/en/props/cabin_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_snow.js",
+    "sz/ours/lib/snow_yard.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_trees.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/sky_winter.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/states_winter.js (demo and film set)"
+   ],
+   "replaces": [
+    "cabin_log_snow_lit"
+   ],
+   "budget": "Building: up to 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "snow_yard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": -25,
+    "state": {
+     "light": 1,
+     "fire": 1
+    },
+    "fill": [
+     0.35,
+     0.0
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "side wall",
+     "front wall",
+     "back wall",
+     "cabin floor",
+     "roof board",
+     "purlin",
+     "ridge log"
+    ],
+    "works": [
+     "stove ember",
+     "burning log",
+     "stove ash",
+     "stove damper",
+     "door latch"
+    ]
+   }
+  },
+  {
+   "id": "workshop",
+   "what": "small woodworker's workshop of about 1935: weatherboarded shed under corrugated iron, wide window over a joiner's bench, quick-release vice that opens and turns, chest of six drawers with contents, tool board with every tool on its pegs, treadle grindstone that turns, timber rack, shelves, lamp (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop.js",
+   "episode_path": "props/workshop.js",
+   "demo": "m=props/workshop",
+   "tags": {
+    "kind": "workshop",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1
+   },
+   "type": "small woodworker's or fitter's workshop, one room",
+   "copy_for": "sz/ours/lib/en/props/workshop.js",
+   "target_m": [
+    5.22,
+    3.8,
+    4.47
+   ],
+   "source": "built by sz/ours/blender/workshop.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/workshop/",
+   "glb": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars, because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "replaces": [
+    "workshop"
+   ],
+   "needs": [
+    "sz/ours/lib/en/props/workshop_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "poly": 137906,
+   "triangles": 137906,
+   "film": {
+    "set": "courtyard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
    }
   }
  ]
