@@ -40,3 +40,12 @@ Pictures of r4 seen: outside, open door, right wall with rack, broom, apron and 
 - changed after it: the boards lean more, so each lower edge stands out 15 mm. Good now: paint calm, no green band, right wall furnished.
 
 Pictures of r5 seen: outside, bench and window, open door, right wall.
+
+## r6
+- defects: the iron block of the treadle's pivot stands beside the leg with nothing under it; else calm: laps of the boards read as lines, tools hang, drawers show their things.
+
+Pictures of r6 seen: outside, tool wall, drawers, grindstone, open door.
+
+## film 1 (rough pass, mid pass, final sent back)
+- defects: the final judge took the drawn-out vice jaw for floating: the camera looked steeply down on it, the thin grey bars vanished before an apron of the same wood as the top. Also seen by eye: black empty sky over the roof in the first picture; the iron block of the treadle's pivot had nothing under it.
+- changed after it: the vice is looked at from the side, its bars are thicker (26 and 31 mm) and brighter, the apron is darker wood; the walk begins nearer and lower; the pivot block is a cast foot on the floor.

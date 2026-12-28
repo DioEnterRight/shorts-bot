@@ -86,7 +86,7 @@ with S.part(name="bank sign", longest=1.0):
     B(cx - .62, cx + .62, 2.44, 2.79, -.075, -.045, "sign", bevel=.006)
     for y in (2.455, 2.775):
         B(cx - .62, cx + .62, y - .012, y + .012, -.05, -.032, "gold", bevel=.003)
-    text("BANK", .25, (cx, 2.615, -.045), "", "gold", .008, space=1.25)
+    text("BANK", .25, (cx, 2.615, -.045), "", "signgold", .008, space=1.25)
 
 # ---- side walls, rear wall
 U4 = [2.3, 5.3, 8.3, 11.4]              # the four windows of the east side, metres back from the front face
@@ -572,7 +572,7 @@ with S.part(name="vault walls", longest=1.2):
     B(VX + VW, IX - .016, FL, VH, VZ1, VZ1 + VW, "plaster", bevel=.008)
     B(VX - .03, IX - .016, VH, VH + .22, VZ1 - .02, VZ0 + .02, "plaster", bevel=.012)
     B(VX - .06, IX - .016, VH + .22, VH + .28, VZ1 - .05, VZ0 + .05, "stone", bevel=.014)
-    B(VX + VW, IX - .016, FL, FL + .012, VZ1 + VW, VZ0 - VW, "iron", bevel=.002)
+    B(VX + VW, IX - .016, FL, FL + .012, VZ1 + VW, VZ0 - VW, "concrete", bevel=.002)
 with S.part(name="vault frame", longest=1.4):
     x0, x1, y0, y1 = VD
     for a, b in ((x0 - .1, x0 + .02), (x1 - .02, x1 + .1)):
@@ -646,8 +646,30 @@ with S.part(name="vault shelves", longest=1.9):
 
 
 def bag(x, y, z, s):
-    S.lathe([(0, 0), (.07 * s, 0), (.1 * s, .035 * s), (.095 * s, .11 * s), (.055 * s, .17 * s), (.022 * s, .195 * s), (.04 * s, .23 * s), (.03 * s, .235 * s), (0, .22 * s)], (x, y, z), "", "canvas", "Y", 14)
-    P.sweep([(x + .027 * s * math.cos(t * math.pi / 6), y + .193 * s, z + .027 * s * math.sin(t * math.pi / 6)) for t in range(13)], .006 * s, "", "leather", 6)
+    """a full canvas coin sack: a heavy bottom that lies flat, coins pressing dents and bulges into the cloth, folds running up into a corded neck, a loose ruffled mouth, all of it leaning a little"""
+    seg, lean, turn, ph = 40, g.uniform(-.22, .22), g.uniform(0, 6.28), [g.uniform(0, 6.28) for _ in range(6)]
+    prof = [(.030, 0, 0), (.078, 0, .02), (.100, .010, .05), (.112, .035, .07), (.112, .070, .08), (.102, .105, .09), (.080, .135, .13), (.050, .156, .20), (.027, .170, .22), (.021, .180, .16), (.027, .190, .24), (.044, .207, .34), (.055, .226, .40), (.050, .230, .40), (.030, .206, .30), (.012, .190, .10)]
+    bm, rings = bmesh.new(), []
+    for r, h, fold in prof:
+        ring, up = [], h / .23
+        for i in range(seg):
+            q = 2 * math.pi * i / seg
+            w = fold * (.55 * math.sin(9 * q + ph[0]) + .30 * math.sin(14 * q + ph[1] + 3 * up)) + .075 * (1 - up) * math.sin(2 * q + ph[2] + 2 * up) + .055 * (1 - up) * math.sin(3 * q + ph[3] - 3 * up) + .030 * (1 - up) * math.sin(5 * q + ph[4] + 7 * up)
+            rr = r * (1 + w)
+            ring.append(bm.verts.new((rr * math.cos(q) * 1.10 + lean * h * h * 3.2, h + (.010 * math.sin(3 * q + ph[5]) if r > .04 and h > .2 else 0), rr * math.sin(q) * .92)))
+        rings.append(ring)
+    for u, v in zip(rings, rings[1:]):
+        for i in range(seg):
+            j = (i + 1) % seg
+            bm.faces.new([u[i], v[i], v[j], u[j]])
+    bm.faces.new(rings[0])
+    bm.faces.new(rings[-1][::-1])
+    bmesh.ops.scale(bm, vec=(s, s, s), verts=bm.verts)
+    S._add(S._from_bm(bm), "", "canvas", at=(x, y, z), rot=[("Y", math.degrees(turn))])
+    n = lean * .180 ** 2 * 3.2 * s
+    nx, nz = x + n * math.cos(turn), z - n * math.sin(turn)
+    for dy in (.175, .184):
+        P.sweep([(nx + .0255 * s * math.cos(k * math.pi / 8), y + dy * s, nz + .0235 * s * math.sin(k * math.pi / 8)) for k in range(17)], .0045 * s, "", "leather", 6)
 
 
 with S.part(name="money bags", longest=2.4):

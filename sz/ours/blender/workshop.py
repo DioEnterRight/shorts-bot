@@ -293,7 +293,7 @@ VX = -.08
 VY = BT - .118
 peg = [ring2(BX0 + .22 + i * .27, BT - .10 - .075 * (i % 3), .0115, 12) for i in range(6)]
 with S.part(name="bench apron", longest=.4):
-    S.plate(rect(BX0, BX1, BT - .270, BT), [*peg, ring2(VX, VY, .021, 16), ring2(VX - .072, VY, .0135, 14), ring2(VX + .072, VY, .0135, 14)], .030, (0, 0, BZ0 - .030), "", "bench", .003, None, grain(0), 1)
+    S.plate(rect(BX0, BX1, BT - .270, BT), [*peg, ring2(VX, VY, .021, 16), ring2(VX - .072, VY, .0155, 14), ring2(VX + .072, VY, .0155, 14)], .030, (0, 0, BZ0 - .030), "", "apron", .003, None, grain(0), 1)
 for x in (BX0 + .15, BX1 - .080):
     for z in (BZ0 + .046, 1.685):
         flat(.090, BT - .058 - F, .090, (x, (BT - .058 + F) / 2, z), "bench", name="bench leg", bevel=.005, ax=1)
@@ -317,9 +317,9 @@ with S.part(name="vice jaw"):
     S.plate(smooth([(-.117, -.110), (-.117, -.02), (-.117, -.003), (0, -.003), (.117, -.003), (.117, -.02), (.117, -.110), (.075, -.150), (0, -.168), (-.075, -.150)], 4), [], .026, (VX, BT, JZ - .044), J, "vice", .005, None, "box", 2)
     S.lathe([(0, 0), (.036, 0), (.034, .012), (.027, .022), (.026, .030), (0, .030)], (VX, VY, JZ - .042), J, "vice", "Z", 26, rot=[("Y", 180)])
     for q in (-1, 1):
-        S.cyl(.0105, .385, (VX + q * .072, VY, JZ + .165), J, "steel", "Z", 16)
-        S.cyl(.017, .006, (VX + q * .072, VY, JZ - .046), J, "steel", "Z", 18)
-    S.cyl(.0125, .395, (VX, VY, JZ + .170), J, "steel", "Z", 18)
+        S.cyl(.0130, .385, (VX + q * .072, VY, JZ + .165), J, "bright", "Z", 16)
+        S.cyl(.019, .006, (VX + q * .072, VY, JZ - .046), J, "steel", "Z", 18)
+    S.cyl(.0155, .395, (VX, VY, JZ + .170), J, "bright", "Z", 18)
     S.box(.018, .012, .060, (VX + .040, VY - .028, JZ - .062), J, "steel", .003, seg=1)   # the trigger of the half nut
 H = S.node("vice handle", (VX, VY, JZ - .092), parent=J)
 with S.part(name="vice handle"):
@@ -838,7 +838,8 @@ with S.part(name="treadle"):
     S.cyl(.0060, .060, (TP[0], TP[1], TP[2] + .396), T, "iron", "X", 12)
 with S.part(name="grindstone stand"):
     S.cyl(.0070, .150, (TP[0] - .040, TP[1], TP[2]), "", "iron", "X", 12)
-    box(.030, .060, .050, (TP[0] - .052, TP[1] + .010, TP[2]), "", "iron", .004, 1)
+    box(.030, .155, .050, (TP[0] - .052, F + .0775, TP[2]), "", "iron", .004, 1)      # a cast foot that stands on the floor
+    box(.070, .010, .120, (TP[0] - .052, F + .005, TP[2]), "", "iron", .003, 1)
 ROD = S.node("treadle rod", (GX0 + .236, GY, GZ + .056))
 with S.part(name="treadle rod"):   # made hanging straight down from its pin, .515 long
     S.box(.008, .515, .014, (GX0 + .250, GY - .2575, GZ + .056), ROD, "iron", .002, seg=1)

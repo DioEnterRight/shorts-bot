@@ -1,39 +1,45 @@
 {
  "id": "hostel_drone",
  "stage": "final",
- "module_sha": "3d75a40baefc03be",
+ "module_sha": "471e6ba75a9c9e55",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3d75a40baefc03be+5363e5cede8af401+final",
-  "sight": "1871",
+  "film_sha": "471e6ba75a9c9e55+5363e5cede8af401+final",
+  "sight": "5726",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The hood tips back about its two gold hinge pins at the rear. It starts shut at 0.35 s and is open by about 3 s. It stays one rigid shell that swings through roughly 78 deg and is still turning at 16.65 s. It does not slide, shrink or vanish. The bell striker flicks about its pivot on the dome.",
-   "2": "There is a real inside. A round white-cream bay holds a wood-plank deck. On the deck are a green flight-controller PCB on stand-off legs with chips and a blue capacitor, four yellow ESC blocks joined by white and red/black wires, a white box (receiver or battery pack), and a black antenna wire. Wires run out to the arm roots through grey-white connector blocks. Under the bay hang a blue battery with a yellow strap, and a magnifier lens. It reads as separate parts at different depths, not an empty shell.",
-   "3": "No hole, tear or pass-through on any face. The hood is hollow with a clean rim and a thin orange inner wall. The only see-through gaps are the open bay and the space under the arms, and both are real open parts of the design with clean edges. The beige card behind the teal fan is a flat panel on purpose and reads as the sign.",
-   "4": "Yes. The bay is lit and in focus at 3.19 s, 6.73 s and 11.69 s, and nothing covers it. The hood's inner face is a little dark at 3.19 s. That is shading, not a fault.",
-   "5": "The motion pairs look right. The hood is a hinged lid, shut on the left and tipped back on the right. The battery slides straight out the back on its strap, with the yellow connector trailing. Rotor 4 is a propeller that turns about its motor, and its shadow moves with it. The fan rotor's three blades turn about the hub. The striker lever swings about its pin on the dome. Nothing hinged slides and nothing moves where it cannot.",
-   "6": "None found. There is no floating part and no part passing through another. The battery clears the body when it is drawn out. The hood clears the arms and the antenna while it swings. The ladle, the umbrella cloth and the bell are all attached to their arms or dome.",
-   "7": "I cannot answer from the images listed. side_by_side.jpg was not among them, so nothing is claimed. Judged alone, ours is well made. It has bevelled shells, a glossy hood, a believable PCB, metal-looking arms and clear materials. Nothing looks clearly worse.",
-   "8": "The pictures match what the maker says. The ladle, the umbrella-cloth fan arm with its three teal blades, the orange propeller and the bicycle bell on the dome are all visible. The front corners differ from each other, as claimed. The facts name no hood-hinge or battery-pull fault, and I see none. The broken state (on its nose, one arm snapped) is not in this door-open proof, so I cannot judge it here. Nothing visible is left unexplained."
+   "1": "Yes. The orange hood tips back on two gold hinge pins at the rear rim. The strip shows it closed at 0.35 s, rising from about 2.5 s, and near-vertical at about 3.2 s and 4 s. It swings through the whole range from the 4 fps strip on, and in the strip rows 2-3 its underside turns toward the camera and then its dome. It turns about the hinge. It does not slide, shrink or vanish. The 78 deg end pose in motion_pairs matches. The strip's last frames show it tipping back toward closed.",
+   "2": "There is a real inside at several depths. The hull is a cream bowl with a wood-grain deck. On the deck sit a green circuit board with chips, a blue capacitor and standoff legs, four yellow ESC blocks with white and red/yellow leads, a white receiver box with a black antenna wire, and cable ports where the arms join the bowl. The hood's inside is a lit, ribbed orange shell. Under the hull a blue battery with a yellow strap and an XT60 plug is visible. It is not an empty shell, a flat picture or a black hole.",
+   "3": "No hole, tear or missing face in any solid part. The hood is a closed shell with a visible rim thickness, and the bowl, arms, motors, battery, ladle and fan have clean faces. The see-through gaps are real open design: between the arm tubes and the legs, under the hull around the battery, and the open top of the bowl once the hood is up. Nothing clips through anything while the hood moves. The hood clears the dome bell and the hinge pins. The hanging card and the lens ring are separate parts that do not intersect.",
+   "4": "Yes. At 3.19 s the open bowl is lit and sharp, with board, ESCs and wiring readable. At 11.69 s the battery is clear against the grass. The hood's underside is somewhat dark orange but still readable, and the grass background gives good contrast. The bell and striker are close and clear. Nothing important is hidden.",
+   "5": "All five pairs are right for this type. The hood hinges at the back and ends open. The battery slides out of its strap to the back, which suits a sliding pack. The three-blade orange rotor turns on its motor; the pair shows a changed blade angle. The teal fan rotor turns on its motor. The bell striker is a small arm that pivots on its base at the dome and flicks from drooping to raised, as a bicycle bell's thumb lever does. No hinged part slides and no part moves where it cannot.",
+   "6": "No fault. No flat picture stands in for a part and no part floats. The hanging card is a thin cardboard sheet on a small ring under the lens, so it is a real thin part. The antenna wire hangs from the rim and is thin by design. The ladle, umbrella rib and cloth, fan and bell are all solid 3D. The only slightly questionable look is the pulled-out battery at 11.69 s, which hangs close under the hull with a thin dark gap at its top. It reads as sliding out of its strap and not as floating, so I give it as a note, not a block.",
+   "7": "Ours looks as well made as the PACK model. It has bevelled hull and hood, a rim thickness on the hood, a ribbed hood interior, a metal dome bell with a mirror highlight, an electronics bay with real small parts, and a believable ladle and umbrella. Nothing is clearly worse. One small point: in side_by_side the umbrella cloth reads nearly black and speckled, where in the film it is blue-grey. That is lighting on the dirt scene only.",
+   "8": "The maker's word explains everything seen. The ladle on the front-right arm, the teal three-blade table fan on the front-left arm, the umbrella rib with cloth on the leg, and the bicycle bell with its thumb striker on the hull are all in the pictures, and the front corners are unlike each other. Nothing is left over that it fails to explain. The broken state (it lies on its nose, one arm snapped beside it) is not part of the door-open test, so I did not see it here and cannot judge it from these images."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "3.19 s",
-    "what": "The inside of the open hood is dark and shows little detail.",
-    "fix": "Optional: raise the fill light a little."
+    "time": "11.69 s",
+    "what": "The pulled-out battery hangs just under the hull with a thin dark gap and looks only lightly attached, so it may read as floating on a phone.",
+    "fix": "Optional: show a little of the strap or rail still holding the battery at full travel, or draw it out slightly less."
    },
    {
     "severity": "note",
-    "time": "0-16 s",
-    "what": "The look is a more realistic 3D render than the flat cartoon look_pack. The colours match the house palette and the model reads clearly on a phone.",
-    "fix": "None."
+    "time": "side_by_side",
+    "what": "Umbrella cloth reads near-black and speckled on the dirt scene, unlike the blue-grey seen in the film.",
+    "fix": "Optional: lift its colour a little. Lighting only."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "The broken pose (on its nose, one arm snapped) is not in these images, so I did not judge it.",
+    "fix": "Check it in the stage where that pose is shown."
    }
   ],
   "fixes": []
@@ -64,6 +70,7 @@
   "t14.52.jpg",
   "t15.23.jpg",
   "t15.94.jpg",
-  "t16.65.jpg"
+  "t16.65.jpg",
+  "side_by_side.jpg"
  ]
 }

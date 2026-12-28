@@ -13708,7 +13708,7 @@
    "source": "built by sz/ours/blender/hostel_drone.py for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hostel_drone/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hostel_drone.glb",
    "triangles": null,
    "budget": "Seen very near: up to about 100,000 triangles and 4 MB.",
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
@@ -13745,7 +13745,107 @@
      "battery pack",
      "windings 1"
     ]
-   }
+   },
+   "poly": 90970,
+   "size_m": [
+    0.6919,
+    0.2225,
+    0.6919
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "hood",
+     "part": "hood",
+     "kind": "turn",
+     "motion": "tipped back on its two hinges",
+     "limits": {
+      "deg": [
+       0,
+       78
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery",
+     "part": "battery",
+     "kind": "push",
+     "motion": "drawn out of its strap to the back",
+     "limits": {
+      "m": [
+       0,
+       0.15
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 1",
+     "part": "rotor 1",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fan rotor",
+     "part": "fan rotor",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 3",
+     "part": "rotor 3",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 4",
+     "part": "rotor 4",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell striker",
+     "part": "bell striker",
+     "kind": "turn",
+     "motion": "flicked with the thumb, springs back",
+     "limits": {
+      "deg": [
+       0,
+       32
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "border_barrier",
@@ -15353,7 +15453,7 @@
    "proof": "sz/ours/models/proof/workshop/",
    "glb": null,
    "budget": "Building: up to 150,000 triangles.",
-   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars, because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars (two guide rods and the screw), because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
    "replaces": [
     "workshop"
    ],

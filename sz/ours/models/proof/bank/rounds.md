@@ -37,3 +37,7 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 ## Films and save
 - first rough film failed (cash drawer in the air, vault black); after the fix rough, mid, final and the model pass, saved: 145,650 triangles, GLB 18.0 MB.
 - defects: back office and lower vault dim (safe nearly black); money sacks read as smooth jars; the "BANK" sign sits in porch shadow from the street; a thin row of bright dots by the office door in two rough stills (not seen in the final).
+
+## r8
+- defects: seen in the final film: the vault and the safe were nearly black, the coin sacks looked like clay jars, and the letters BANK could not be read in the shade of the porch. The sacks are cloth with folds, dents and a corded neck now, the vault has a concrete floor and grey-green painted iron, the lamps are stronger with a low one in the vault, and the letters are painted in a light gold.
+- Pictures of r8 seen: front with the date panel, door bay with the sign, side wall, teller counter, vault with the open safe, back office, cut-open view. BANK is readable in the porch shade, the sacks are tied cloth, the safe and its shelves can be seen inside.

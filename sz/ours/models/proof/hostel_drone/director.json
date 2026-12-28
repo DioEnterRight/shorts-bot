@@ -1,75 +1,50 @@
 {
  "id": "hostel_drone",
- "module_sha": "3d75a40baefc03be",
+ "module_sha": "471e6ba75a9c9e55",
  "hands_sha": "none",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "The ladle handle clips into the bowl",
-   "where": "the ladle repair arm, handle end at the bowl (t0.00, t2.00)",
-   "fix": "Attach the handle to the outside of the bowl's rim. The strap must not enter the bowl."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
-   "where": "t0.00, t2.00",
-   "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "3d75a40baefc03be",
-  "sight": "2185",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "471e6ba75a9c9e55",
+  "sight": "5762",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Mostly yes. It reads as a home-made Indian hostel quadcopter: four long thin arms, brushless motors on round mounts, a 2-blade orange prop and a 3-blade teal fan prop, a blue ESC or battery block under the body, loose wires, and a bell and cheap repairs on top. Nothing belongs to another era or region. Two things to watch. The orange pod body is large and soft, like a fairing, and is acceptable as a home-made shell. The broken state (lying on its nose, one arm snapped beside it) is not in any image, so I could not check it.",
-   "2": "Two places. (a) The ladle handle is a flat grey strap that runs down into the bowl and ends inside it, where it overlaps the interior near the rim (t0.00, t2.00). It reads as passing through the rim, not attached to it. This is a fault. (b) The cream tag or card hangs from a small ring and eyelet, but its top edge sits apart from the ring and nothing visible carries it. It reads as floating (t0.00 left, t1.00 right). That is a note, not a fix. The see-through gaps are fine: the arms and the gap under the body show background cleanly, and the ring and eyelet holes are clean. I saw no torn faces.",
-   "3": "Size is believable. The drawn size is 0.70 m, the right class for 450 to 600 mm. No figure is in frame, so the proportions can't be checked against a person. The card (about 0.25 m) and the ladle bowl are slightly large against the 0.43 m motor spacing, but that is acceptable for a hero prop.",
-   "4": "Mostly yes. The shapes are clear and the materials are readable: glossy orange pod, brushed motor bells, taped blue strips, and an aluminium bell with clean highlights. The edges catch the light and the shadows are soft. It is not a stack of raw primitives. The proof ground is photoreal dirt rather than the flat pack look, which doesn't matter for the model. The speckled noise on the black umbrella cloth and the ladle dust looks grainy.",
-   "5": "Ours holds up well against the PACK coffee pot in shapes, bevels and materials. It is clearly worse in three places. The umbrella cloth is a noisy black blob with no folds, and it reads as unfinished. The card is a flat thin plane with no thickness. The ladle strap is a flat ribbon where the pack work has rolled, bevelled edges."
+   "1": "Yes, it reads as a home-made quad of the 450-600 mm class. It has four thin flat arms, a motor with a flange and a prop on each, and a dome body that is clearly a hand-built shell. A blue battery pack with yellow and red leads hangs under the body. Nothing belongs to another type, era or region. There is no wing, no rotor head, no fuel engine and no modern camera gimbal. The bicycle bell on top, the kitchen ladle, the umbrella rib with black cloth, the table-fan blades and the paper sign all fit an Indian hostel build. The ladle and the umbrella rib double as legs. The arms are in the 0.61 m diagonal class. The facts' broken state (lying on its nose, one arm snapped) is not in these three stills, so I could not judge it.",
+   "2": "Nothing floats, clips or shows a hole. The bowl of the ladle is open by design: its rim is clean and the ground shows through it. The open gaps between arms and body are the normal quad layout. In t2.00 the orange blade passes in front of the dome, not through it. Two small looks only: the paper sign is a zero-thickness plane whose eyelet shows no visible cord in t1.00, though in t0.00 it hangs from the black ring. The black umbrella cloth in t1.00 is speckled with grain that reads as noise.",
+   "3": "The scale is right. It is drawn 0.69 m across the blades, with motors 0.43 m apart along a side, so the diagonal is about 0.61 m. That matches the film's wish of 0.70 m and sits at the top of the class. That is the held-hero-prop allowance, and no figure stands beside it to check against. The bell, ladle and sign sit in believable proportion to the body.",
+   "4": "Yes. The lighting, shadows and PBR materials match the look_pack (warm sun, soft shadow, glossy dome, metal bell, matte paper). The dome, blades, ladle and motor can bells catch light on bevelled edges, and the shapes read at phone size. It is not a stack of raw primitives.",
+   "5": "Ours holds up beside the PACK coffee pot in shape, materials and lighting. Two things are weaker. The paper sign is a flat plane with no thickness or edge bevel. The black umbrella cloth is noisy and loses its folds. The ladle strap is also a flat band with little bevel. None of these reads as a fault on a phone."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "t0.00, t2.00",
-    "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
-    "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
-   },
-   {
     "severity": "note",
-    "time": "t0.00, t1.00",
-    "what": "The tag or card looks like it floats: its top edge does not clearly touch the ring that carries it, and it is a zero-thickness plane.",
-    "fix": "Hang it from the ring with a visible loop or string, give it a few mm of thickness, and make its top edge touch the eyelet."
+    "time": "t1.00",
+    "what": "The teal three-blade fan prop has very wide, flat, leaf-like blades. The colour is marked [A] in the facts, so it is not sourced.",
+    "fix": "Optional: narrow the chord a little and give the blades a slight twist and thickness."
    },
    {
     "severity": "note",
     "time": "t1.00",
-    "what": "The black umbrella cloth is speckled with noise and has no folds.",
-    "fix": "Use a smoother material and a few rib folds."
+    "what": "The black umbrella cloth has speckle or grain around it and the folds are hard to read.",
+    "fix": "Optional: cleaner cloth shading and fewer grain particles."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00-t1.00",
+    "what": "The paper sign has zero thickness and its eyelet shows no cord in t1.00. It hangs from the ring in t0.00.",
+    "fix": "Optional: add a thin loop of string and a slight paper thickness."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "The broken pose (on its nose, one arm snapped beside it) is not shown in these stills.",
-    "fix": "Include a broken-state proof frame next time."
+    "what": "The broken state (lies on its nose, one arm snapped beside it) was not among the stills, so I judged only the intact model.",
+    "fix": "Check the broken pose in the film step."
    }
   ],
-  "fixes": [
-   {
-    "what": "The ladle handle clips into the bowl",
-    "where": "the ladle repair arm, handle end at the bowl (t0.00, t2.00)",
-    "fix": "Attach the handle to the outside of the bowl's rim. The strap must not enter the bowl."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The ladle handle ends inside the bowl and overlaps its interior and rim, so it reads as clipping through the bowl.",
-    "where": "t0.00, t2.00",
-    "fix": "Join the handle to the outside of the bowl's rim, or end it at the rim with a rivet plate. It must not cross the rim or enter the bowl cavity."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",

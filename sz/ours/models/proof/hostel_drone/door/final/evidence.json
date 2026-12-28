@@ -1,7 +1,7 @@
 {
  "id": "hostel_drone",
  "stage": "final",
- "module_sha": "3d75a40baefc03be",
+ "module_sha": "471e6ba75a9c9e55",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,
@@ -42,7 +42,7 @@
   "seconds": 17.0,
   "expect": 17.0,
   "quality": "s=2&mb=1",
-  "bytes": 34396410
+  "bytes": 34435024
  },
  "stagecheck": true
 }

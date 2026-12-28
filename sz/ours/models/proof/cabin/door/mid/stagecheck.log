@@ -1,0 +1,24 @@
+stagecheck: 0 figures, 5 objects, 334 frames at 10 fps ..............
+places: P0@0.00s · shots: 1 · cuts listed: 1 (0 jump in time)
+declared exceptions:
+  free: /^cabin$/ 11.6–12.5 · the full-model test works 'door latch' by itself
+  free: /^door latch \(in cabin\)$/ 11.6–12.5 · the full-model test works 'door latch' by itself
+  free: /^cabin$/ 12.6–13.5 · the full-model test works 'front door' by itself
+  free: /^front door \(in cabin\)$/ 12.6–13.5 · the full-model test works 'front door' by itself
+  free: /^cabin$/ 7.2–8.1 · the full-model test works 'front shutter a' by itself
+  free: /^front shutter a \(in cabin\)$/ 7.2–8.1 · the full-model test works 'front shutter a' by itself
+  free: /^cabin$/ 8.2–9.1 · the full-model test works 'front shutter b' by itself
+  free: /^front shutter b \(in cabin\)$/ 8.2–9.1 · the full-model test works 'front shutter b' by itself
+  free: /^cabin$/ 3–3.9 · the full-model test works 'side shutter a' by itself
+  free: /^side shutter a \(in cabin\)$/ 3–3.9 · the full-model test works 'side shutter a' by itself
+  free: /^cabin$/ 3.9–4.8 · the full-model test works 'side shutter b' by itself
+  free: /^side shutter b \(in cabin\)$/ 3.9–4.8 · the full-model test works 'side shutter b' by itself
+  free: /^cabin$/ 22.8–23.7 · the full-model test works 'stove door' by itself
+  free: /^stove door \(in cabin\)$/ 22.8–23.7 · the full-model test works 'stove door' by itself
+  free: /^cabin$/ 25–25.9 · the full-model test works 'stove damper' by itself
+  free: /^stove damper \(in cabin\)$/ 25–25.9 · the full-model test works 'stove damper' by itself
+  free: /^cabin$/ 19.6–20.5 · the full-model test works 'table drawer' by itself
+  free: /^table drawer \(in cabin\)$/ 19.6–20.5 · the full-model test works 'table drawer' by itself
+  free: /^cabin$/ 27.2–28.099999999999998 · the full-model test works 'chest lid' by itself
+  free: /^chest lid \(in cabin\)$/ 27.2–28.099999999999998 · the full-model test works 'chest lid' by itself
+STAGECHECK: pass (no findings)

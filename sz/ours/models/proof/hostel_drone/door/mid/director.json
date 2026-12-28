@@ -1,39 +1,39 @@
 {
  "id": "hostel_drone",
  "stage": "mid",
- "module_sha": "3d75a40baefc03be",
+ "module_sha": "471e6ba75a9c9e55",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3d75a40baefc03be+5363e5cede8af401+mid",
-  "sight": "5739",
+  "film_sha": "471e6ba75a9c9e55+5363e5cede8af401+mid",
+  "sight": "9603",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The hood is a domed shell on two small brass hinges at its rear edge. It tips back about the hinge from closed (0.35 s) through half open (about 2 s) to near vertical (3.19 s) and stays up. It turns, with no slide, shrink or vanish. The hinge pins stay at the rim the whole time (t03.19, t16.65). The bell, tape and ribs ride on the hood. The battery is a separate pull-out and slides out to the back.",
-   "2": "Yes. Under the hood is a round tray with a white rim. Inside it: a wooden deck, a green circuit board on four standoffs with a blue capacitor and chips, four yellow ESC blocks, a white receiver box, a black antenna wire, white and coloured leads, and grey cable-clip blocks at the arm roots. A blue battery with yellow strap and red/black XT60 lead sits under the tray. The inside is at several depths and is not an empty shell.",
-   "3": "I see no hole, tear or missing face. The hood is closed and solid at rest, and its inside face is a clean orange shell when it is open. The only see-through gaps are the open tray (grass shows past its rim, which suits a home-made open electronics bay) and the gap between the tray and the pulled-out battery. Nothing clips through the hood while it moves. The hood clears the bell and the arm root at every frame I checked.",
-   "4": "Yes. The opening faces the camera at 0.35 s, 3.19 s and 16.65 s. The deck is lit and in focus, and the hood does not cover it once it is up. The strip's orbit passes behind the hood at 7-12 s, where it hides the deck, but that is camera angle and not a model fault. The battery view at 11.69 s is clear and in focus.",
-   "5": "None is wrong. Hood: it hinges and tips back, it does not slide. Battery: it slides straight out to the back by a short distance, as the plan says. Rotor: the orange prop sits on its motor and has turned between the two cells. Fan rotor: the three teal blades turn on their hub. Bell striker: a small lever on the dome that flicks a little and springs back. The bell cells are tiny, but the lever moves.",
-   "6": "No hole, no flat picture standing in for a part, no floating part and no part passing through another. The rotors sit on motor cans, the arms join the tray, and the ladle, the fan on its stand and the umbrella-rib cloth hang from the arms. One note: with the battery out, it hangs in the air below the tray with no rail or tray to carry it. That is a drawn-out state, not a fault.",
-   "7": "side_by_side.jpg is not among the files I was given, so I could not compare it. On the stills alone the model is well made. It has a smooth domed hood with bevelled edges, a metal bell with a reflection, a textured wooden deck, a circuit board with parts, and soft cloth folds on the umbrella-rib cloth. I can name nothing that is clearly worse.",
-   "8": "The pictures back the maker's word for the repairs. I see a ladle bowl on a curved handle at the front-right corner (0.35 s, 16.65 s), a teal three-blade table fan on a stand with the umbrella-rib cloth on the left, and a bicycle bell (a metal dome with a striker) on the hood. The two front corners look different from each other. I see no fault the maker's word does not explain. The broken state (lying on its nose, one arm snapped) is not in these door-open stills, so I could not check it."
+   "1": "Yes. In the strip the hood stays shut until about 2.5 s. Then it tips back on two small brass hinge pins at the rear edge, to near vertical by 3.2 s (the 78 deg travel). It turns about the hinge and does not slide, shrink or vanish. It closes again from about 14 s to 16.6 s. The battery slides out of its strap to the back (t11.69). This is the maker's 'drawn out' motion, not a hinge.",
+   "2": "There is a real inside at several depths. A wooden deck lies in a white tray. On it stand a green flight-controller board on four pins, with a blue capacitor and chips. Four yellow ESC blocks have white wires running to the motor arms. A white receiver box has a black antenna wire. Wired motor connectors sit at the arm roots. There is a brass hinge pin at the rear. A round lens with a tag hangs at the front, and a card hangs below it. The underside of the hood is a lit orange shell with visible thickness.",
+   "3": "No hole, tear or pass-through. The hood rim clears the tray at every angle. The only see-through gaps are the open frame between the arms and the open top of the tray once the hood is up. Both are real open design with clean edges and grass behind. The battery bay under the body is a real pocket, and the battery shows its straps, band and XT60 plug.",
+   "4": "Yes. At t03.19 and t06.73 the tray interior is bright and sharp, and the hood interior is lit, not black. At t11.69 the battery and the bell on the hood are clear. At 4.6 to 9 s the hood sits behind the tray as the camera orbits, but it never covers the board.",
+   "5": "All five pairs look right. The hood pair shows a hinged lid that swings up and back. The battery pair shows it pulled straight out to the rear with its plug. The rotor pair shows an orange two-blade prop turned to a new angle on a fixed shaft. The fan rotor pair shows three teal blades turned about the hub on the umbrella-rib arm. The bell striker pair shows a small flick of the striker arm, but the crop is blurry and the move is small. That is only a note.",
+   "6": "No floating or passing-through part, and no flat picture standing in for a part. The ladle, umbrella rib, bell and card are all solid 3D, attached to their arms or the body with visible fixings. The battery at 11.69 s lies at the end of its pull-out but has a shadow and sits under the body line. It does not read as floating. The open tray and arm frame are real open design.",
+   "7": "Ours holds up well against the pack coffee pot. It has bevelled hood and tray rims, glossy metal bell and ladle, a textured wood deck, a detailed circuit board, readable cloth folds on the umbrella and a shaded paper card. Nothing is clearly worse. The grass and ground differ from the pack frame, but that is staging, not the model.",
+   "8": "The pictures show what the maker says. The ladle hangs on the front right arm, curved, with rivets. The umbrella rib with cloth is on the front left arm (t00.35 and the strip). The three-blade table-fan rotor is teal, the others are orange two-blade props, and the bicycle bell with its striker is on the hood. The two front corners are clearly unlike each other. The maker says 'Broken, it lies on its nose and one arm stands snapped beside it.' That broken state is not in these door-open stills, so I cannot confirm it, but it is an [A] state and not a fault here. Everything the maker's word does not cover (the card, the lens, the circuit board) looks deliberate and clean, with no extra fault."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "11.05-13.10 s",
-    "what": "The pulled-out battery hangs under the body with no rail or tray under it.",
-    "fix": "Optional: add a short slide rail or tray lip under the strap so the battery reads as supported."
+    "time": "1.35 s",
+    "what": "The bell striker pair is a tiny, soft crop. The 32 deg flick is hard to read at phone size.",
+    "fix": "Optional: a closer, sharper crop or a bigger travel for the proof. The model is fine."
    },
    {
     "severity": "note",
-    "time": "whole door test",
-    "what": "The broken pose (on its nose, one arm snapped) is not shown in these stills, so I could not check it.",
-    "fix": "Check it in the next stage's stills."
+    "time": "11.05 s",
+    "what": "The battery is not marked with a make, and the colours are assumed [A].",
+    "fix": "None needed. It is an assumed home-made look."
    }
   ],
   "fixes": []
@@ -64,6 +64,7 @@
   "t14.52.jpg",
   "t15.23.jpg",
   "t15.94.jpg",
-  "t16.65.jpg"
+  "t16.65.jpg",
+  "side_by_side.jpg"
  ]
 }

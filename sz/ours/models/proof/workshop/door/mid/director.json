@@ -1,0 +1,76 @@
+{
+ "id": "workshop",
+ "stage": "mid",
+ "module_sha": "46970ff295eba8a9",
+ "film_sha": "f4efa97f7d42b09f",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "46970ff295eba8a9+f4efa97f7d42b09f+mid",
+  "sight": "5911",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door swings outward about its right-hand strap hinges (t01.80 shows the leaf at an angle, with the hinge on the outside face, so an outward swing is correct). The window casement swings about its side hinge (t25.80–t27.00), clear of the mullion and the bench. The vice jaw is drawn out like a drawer, not hinged (t22.20 to t24.00). Six drawers slide out (t10.20–t15.00). Nothing shrinks, slides sideways or vanishes.",
+   "2": "The inside is real. Seen inside: a pegboard with saws, hammer, try square, brace, spokeshave, pincers, fret saw and a rack of chisels; a six-drawer chest with a plane, oil can, black pot and stone on top; shelves with jars and tins; a stool and a trestle; a crate of offcuts; a grindstone on a frame; the bench with mallet, marking gauge and plane; and an apron on a peg. The open drawers hold a green book, a brown block on a pad, matches, a ball of string, a coil of rope and a row of bits on a rail.",
+   "3": "No holes or tears seen. The see-through parts are real openings: the door gap, the window panes and the open drawers. A dark slit under the open drawer at t13.80 reads as carcass shadow. Notes only: a black band above the roof at t00.60 is the demo stage's empty backdrop, not the model. The siding board lines break into dashes on the lower left wall at t00.60.",
+   "4": "Yes. The door opening (t01.80), the open drawers (t12.60–t15.00), the vice (t22.20) and the window (t25.80) are lit and in focus. The sun patches are sharp, as the maker says. Nothing hides them.",
+   "5": "All six pairs are right for the real type. The door and casement turn about a hinge. The vice jaw slides out on bars and does not turn. The handle turns the screw. The grindstone crank turns with the stone (30 degrees in the sheet). The drawer slides out by its own depth. The peg holes and the bars are present (see 8).",
+   "6": "No floating or clipping part seen. The three vice bars (t23.40) join the front jaw to the bench. The rear cheek is a flat plate on the apron face, which reads as the real rear jaw. The grindstone treadle rod runs in front of the top rail, not through it. The windowsill and the drawer carcasses are closed solids.",
+   "7": "Not answerable: side_by_side.jpg was not in the file list and is not on disk (I tried door\\mid\\ and workshop\\). Not seen, so no comparison made. From the stills, the bevels, the wood and cloth materials and the filled interior look carefully made.",
+   "8": "The maker's word is borne out. The vice jaw stands out on steel bars at t23.40. Round peg holes are visible along the deep apron at t19.80 and t21.00; they are sparse and small. The sun patches fall sharp through the window bars. I found nothing else the word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t19.80-t21.00",
+    "what": "The peg holes along the apron are few and small, so they are easy to miss on a phone. The facts say 'rows' of holes.",
+    "fix": "Optional: add more or larger holes in a row."
+   },
+   {
+    "severity": "note",
+    "time": "t00.60",
+    "what": "A black band above the roof (the demo stage has no sky) and broken dashes in the lower siding lines.",
+    "fix": "Optional: sky or backdrop in the demo; check the siding texture."
+   },
+   {
+    "severity": "note",
+    "time": "none",
+    "what": "Q7: side_by_side.jpg was not provided, so I could not compare ours with the PACK model.",
+    "fix": "Include side_by_side.jpg in the next packet if a comparison is wanted."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.60.jpg",
+  "t01.80.jpg",
+  "t03.00.jpg",
+  "t04.20.jpg",
+  "t05.40.jpg",
+  "t06.60.jpg",
+  "t07.80.jpg",
+  "t09.00.jpg",
+  "t10.20.jpg",
+  "t11.40.jpg",
+  "t12.60.jpg",
+  "t13.80.jpg",
+  "t15.00.jpg",
+  "t16.20.jpg",
+  "t17.40.jpg",
+  "t18.60.jpg",
+  "t19.80.jpg",
+  "t21.00.jpg",
+  "t22.20.jpg",
+  "t23.40.jpg",
+  "t24.60.jpg",
+  "t25.80.jpg",
+  "t27.00.jpg",
+  "t28.20.jpg"
+ ]
+}
