@@ -11,7 +11,7 @@
 //   pivot      the part's origin sits on its edge (a leaf that turns about its middle fails), and stays still while it turns
 //   moves      a hinge turns ≥ min degrees, a slide travels ≥ 70 % of the opening's width, a soft mouth widens ≥ 1.6×
 //   shut       shut, no ray through the opening reaches the inside or the far side: no gap (a ray that enters through the part's own window pane does not count)
-//   inside     open, rays through the opening meet ≥ 3 of the named inside parts, ≥ 35 % of the rays land on them, at ≥ 3 different depths (an opening under 20 cm: 2 and 2)
+//   inside     open, rays through the opening meet ≥ 3 of the named inside parts, ≥ 35 % of the rays land on them, at ≥ 3 different depths (an opening under 20 cm: 2 and 2, in steps of 2 cm; a thing under 2 cm deep: steps of 1 mm)
 //   no shell   open, no ray leaves the model without meeting a solid part (a pane of glass may be passed), and none meets the back of a face first
 //   no clip    while it moves, no point of the part passes through a fixed part
 //   a 'turn' (wheel, lever, knob, bogie, fan: at 'middle' | 'end', min degrees) has part, pivot, moves, limits and no clip only; a 'push' (button) the same: it slides along its axis by its limit
@@ -58,7 +58,7 @@ await tab.setViewport({ width: 540, height: 960 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?m=${encodeURIComponent(mod)}&s=.25`);
 await tab.waitForFunction('window.READY === true', { timeout: 180000 }).catch(() => errors.push('timeout waiting for READY'));
 const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) => {
-  const THREE = await import('three'), V = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(...a), api = window.SZ && window.SZ.api, g = api && api.model, A = api && api.api;
+  const THREE = await import('three'), V = a => a && a.isVector3 ? a.clone() : new THREE.Vector3(...a), api = (window.ORG || window.SZ) && (window.ORG || window.SZ).api, g = api && api.model, A = api && api.api;
   if (!g) return { error: 'the demo returned no model (return { model: group, api } from demo(ctx))' };
   const rows = [], add = (opening, rule, ok, detail) => rows.push({ opening, rule, ok: !!ok, detail });
   g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.set(1, 1, 1); g.updateMatrixWorld(true);
@@ -136,12 +136,14 @@ const res = errors.length ? null : await tab.evaluate(async ({ plant, only }) =>
         if (o.kind === 'soft' ? f && inside(f.m) : !f || (f.d > dp + tol && !named(f.m, o.part)) || inside(f.m)) { gaps++; if (f) worst = Math.max(worst, f.d - dp); } }
       add(o.name, 'shut', gaps === 0, gaps ? `${gaps} of ${n} rays pass the shut part (up to ${(worst * 100).toFixed(0)} cm behind it): a gap` : `no gap: ${n} rays stop at the shut part or its frame`); }
     // open: what a viewer meets behind the opening
-    { set(1); let n = 0, leave = 0, shell = 0, on = 0; const met = new Set(), depth = new Set(), shells = new Set(), outs = []; const vis = meshes.filter(shown);
+    { set(1); let n = 0, leave = 0, shell = 0, on = 0; const met = new Set(), depth = new Set(), low = [], up = Q[1].clone().sub(Q[0]).cross(Q[3].clone().sub(Q[0])).normalize(), shells = new Set(), outs = []; const vis = meshes.filter(shown);
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const u = .08 + .84 * i / (N - 1), v = .08 + .84 * j / (N - 1), s = shoot(u, v, vis); n++; const f = s.hs.find(h => !h.back), b = s.hs.find(h => h.back);
         if (!f && !s.hs.length) { const gl = all(eye, s.p.clone().sub(eye).normalize(), FAR, vis).some(h => h.glass); if (!gl) { leave++; outs.push([+u.toFixed(2), +v.toFixed(2)]); } continue; }
         if (b && (!f || b.d < f.d - .004)) { shell++; shells.add(nameOf(b.m)); }
-        if (f) { if (inside(f.m)) { on++; for (const q of o.inside) if (named(f.m, q)) met.add(q); } depth.add(Math.round((f.d - s.p.distanceTo(eye)) * (wide < .2 ? 50 : 10))); } }
-      add(o.name, 'inside', met.size >= (wide < .2 ? 2 : 3) && on >= .35 * n && depth.size >= (wide < .2 ? 2 : 3), `open, ${(100 * on / n).toFixed(0)} % of the rays land on ${met.size} inside parts (${[...met].join(', ') || 'none'}), ${depth.size} depths`);
+        if (f) { if (inside(f.m)) { on++; for (const q of o.inside) if (named(f.m, q)) met.add(q); } depth.add(Math.round((f.d - s.p.distanceTo(eye)) * (wide < .2 ? 50 : 10))); if (inside(f.m)) low.push(Math.abs(s.p.clone().sub(eye).normalize().multiplyScalar(f.d).add(eye).sub(Q[0]).dot(up))); } }
+      // a shallow thing (a pad in its tin: all of it under 2 cm deep) is measured with a finer ruler, 1 mm straight down from the opening; it still needs its 2 depths and 2 parts
+      const flatBox = wide < .2 && depth.size === 1 && low.length > 0 && Math.max(...low) < .02, mm = new Set(low.map(v => Math.round(v * 1000))), deep = flatBox ? mm.size : depth.size;
+      add(o.name, 'inside', met.size >= (wide < .2 ? 2 : 3) && on >= .35 * n && deep >= (wide < .2 ? 2 : 3), `open, ${(100 * on / n).toFixed(0)} % of the rays land on ${met.size} inside parts (${[...met].join(', ') || 'none'}), ${deep} depths${flatBox ? ' (a shallow thing: steps of 1 mm)' : ''}`);
       add(o.name, 'no shell', leave === 0 && shell === 0, leave || shell ? `${leave} rays leave through the model, ${shell} meet the back of a face first (${[...shells].join(', ')}): an empty shell${outs.length ? ', e.g. at ' + JSON.stringify(outs.slice(0, 4)) : ''}` : `every ray meets a real face`); }
     }
     // moving: no point of the part crosses a fixed solid

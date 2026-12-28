@@ -1,4 +1,4 @@
-"""The Segment Zero voice (1v): one narrator per language, spoken line by line, with real word times.
+"""The ORG voice (1v): one narrator per language, spoken line by line, with real word times.
 
   python -m pipeline.sz_voice sz/ws/episodes/<slug> [--engine zonos|gemini|edge|kokoro] [--voice NAME]
 
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from . import story_craft
+from . import persons, story_craft
 from . import voice as kit
 from .common import MODELS, ROOT, load_config, log
 
@@ -101,15 +101,22 @@ def speed(x: np.ndarray, f: float) -> np.ndarray:
     return np.frombuffer(p.stdout, np.float32).copy()
 
 
+def loud(x: np.ndarray) -> float:
+    """How loud a line is for the ear: RMS of its loud frames after the K weighting of BS.1770 (the same line, spoken lower or higher, else seems louder than it is)."""
+    from scipy.signal import lfilter
+
+    x = lfilter([1.53512485958697, -2.69169618940638, 1.19839281085285], [1, -1.69065929318241, .73248077421585], x)
+    x = lfilter([1., -2., 1.], [1, -1.99004745483398, .99007225036621], x)
+    n = int(.02 * SR)
+    r = np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-12)
+    return float(np.sqrt(np.mean(r[r > r.max() * .1] ** 2)))
+
+
 def level(segs: list[np.ndarray]) -> list[np.ndarray]:
-    """Every line at the median line's loudness (RMS of its loud frames), at most 6 dB either way."""
-    def loud(x):
-        n = int(.02 * SR)
-        r = np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-12)
-        return float(np.sqrt(np.mean(r[r > r.max() * .1] ** 2)))
+    """Every line as loud as the median line, at most 12 dB either way."""
     L = [loud(x) for x in segs]
     mid = float(np.median(L))
-    return [x * float(np.clip(mid / v, .5, 2)) for x, v in zip(segs, L)]
+    return [x * float(np.clip(mid / v, .25, 4)) for x, v in zip(segs, L)]
 
 
 # ───────────────────────── word times ─────────────────────────
@@ -362,25 +369,25 @@ def speak(lines: list[str], lang: str, only: str | None = None, engines: dict | 
 
 # ───────────────────────── the episode ─────────────────────────
 def speed_of(ln: dict) -> float:
-    return story_craft.FEEL.get(str(ln.get("feel")), story_craft.FEEL["plain"])[0]
+    return story_craft.feeling(ln)[0]
 
 
-def felt(x: np.ndarray, feel: str | None) -> np.ndarray:
-    """The line with its feeling (story_craft.FEEL): a little slower or quicker, lower or higher, quieter or louder."""
-    quick, pitch, db = story_craft.FEEL.get(str(feel), story_craft.FEEL["plain"])
-    if (quick, pitch, db) == (1.0, 1.0, 0.0):
+def felt(x: np.ndarray, ln: dict) -> np.ndarray:
+    """The line with its feeling (story_craft.feeling): a little slower or quicker, lower or higher. Its loudness stays: every line is equally loud."""
+    quick, pitch, _ = story_craft.feeling(ln)
+    if (quick, pitch) == (1.0, 1.0):
         return x
-    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f"asetrate={round(SR * pitch)},aresample={SR},atempo={quick / pitch:.4f},volume={db}dB",
+    p = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0", "-af", f"asetrate={round(SR * pitch)},aresample={SR},atempo={quick / pitch:.4f}",
                         "-f", "f32le", "pipe:1"], input=np.asarray(x, np.float32).tobytes(), capture_output=True, check=True)
     y = np.frombuffer(p.stdout, np.float32).copy()
     n = round(len(x) / quick)
     return y[:n] if len(y) >= n else np.pad(y, (0, n - len(y)))
 
 
-def pause_before(prev: str, ln: dict, spec: dict, st: dict) -> float:
+def pause_before(prev: str, ln: dict, spec: dict, st: dict, after: float = 0.) -> float:
     if ln["id"] in spec.get("pauses", {}):
         return float(spec["pauses"][ln["id"]])
-    return float(st["gap"] if prev.rstrip()[-1:] in ".!?।…\"" else st["gap"] * .6)
+    return float(st["gap"] if prev.rstrip()[-1:] in ".!?।…\"" else st["gap"] * .6) + after
 
 
 def fit_pace(segs: list, gaps: list[float], words: int, band: tuple[float, float], *, directed=False) -> tuple[list, float, float]:
@@ -423,23 +430,39 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
 
     path = narration.profile() if lang == "en" and engine is None and engines is None and st is None else None
     st = st or settings(lang)
-    lines = spec["lines"]
+    lines, voices = spec["lines"], persons.cast(spec)
     t0 = time.time()
     if path:
         segs, directions, actor = narration.record(path, spec)
         by = ["narrator"] * len(lines)
         st = dict(st, narrator={"actor": actor, "direction": {ln["id"]: d for ln, d in zip(lines, directions)}})
     else:
-        segs, by = speak([x.get("say") or x["text"] for x in lines], lang, engine, engines, st)
+        mine = [i for i, x in enumerate(lines) if not persons.base(voices.get(persons.who(x)))]
+        got, how = speak([lines[i].get("say") or lines[i]["text"] for i in mine], lang, engine, engines, st) if mine else ([], [])
+        segs, by = [None] * len(lines), [how[0] if how else "edge"] * len(lines)
+        for i, s, b in zip(mine, got, how, strict=True):
+            segs[i], by[i] = s, b
+    for p, v in voices.items():      # a person with another good voice
+        if b := persons.base(v):
+            theirs = [i for i, x in enumerate(lines) if persons.who(x) == p]
+            got, _ = speak([lines[i].get("say") or lines[i]["text"] for i in theirs], lang, b[0], engines, {**st, b[0]: {**(st.get(b[0]) or {}), "voice": b[1]}})
+            for i, s in zip(theirs, got, strict=True):
+                segs[i] = s
     spoke = time.time() - t0
-    segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
+    if path:
+        segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
+    if voices:
+        segs = persons.play(segs, lines, voices)
     if not path:
-        segs = [(felt(x, ln.get("feel")), None if m is None else [(a / speed_of(ln), b / speed_of(ln), w) for a, b, w in m]) for (x, m), ln in zip(segs, lines, strict=True)]
-    gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st) for i in range(1, len(lines))]
+        segs = [(felt(x, ln), None if m is None else [(a / speed_of(ln), b / speed_of(ln), w) for a, b, w in m]) for (x, m), ln in zip(segs, lines, strict=True)]
+    if voices or not path:      # after the persons' voices and the feelings: every line equally loud (owner, 27 December 2026)
+        segs = [(x, m) for x, (_, m) in zip(level([x for x, _ in segs]), segs)]
+    gaps = [pause_before(lines[i - 1]["text"], lines[i], spec, st, story_craft.feeling(lines[i - 1])[2]) for i in range(1, len(lines))]
     words = sum(len(x["text"].split()) for x in lines)
     if path:
         gaps = [d["gap"] for d in directions[1:]]
-        segs = [(x * 10 ** (d["gain_db"] / 20), m) for (x, m), d in zip(segs, directions)]
+        if not voices:
+            segs = [(x * 10 ** (d["gain_db"] / 20), m) for (x, m), d in zip(segs, directions)]
         band = band_of("narrator")
         if all(d["style"] in ("warm", "reflective") for d in directions):
             band = (band[0], min(175, band[1]))
@@ -480,13 +503,13 @@ def make(ep: Path, engine: str | None = None, engines: dict | None = None, ear=h
     (ep / "audio").mkdir(parents=True, exist_ok=True)
     sf.write(str(ep / "audio" / "vo.wav"), audio, SR, subtype="PCM_16")
     tl = {"dur": round(len(audio) / SR, 3), "lines": [{"id": x["id"], "text": x["text"]} for x in lines], "words": tw,
-          "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (sz-sound mix.md): music tail, end card
+          "film_dur": round(tw[-1]["t1"] + 1.35, 3)}      # the picture goes on 1.35 s after the last word (org-sound mix.md): music tail, end card
     if path:
         tl["delivery"] = "narrator"
     (ep / "timeline.json").write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     (ep / "kit_timeline.json").write_text(json.dumps(kitl, ensure_ascii=False, indent=1), encoding="utf-8")
     rep = {"lang": lang, "engines": {x["id"]: b for x, b in zip(lines, by)}, "settings": {b: st[b] for b in dict.fromkeys(by)}, "wpm": round(wpm, 1), "tempo": round(f, 3),
-           "dur": tl["dur"], "speak_seconds": round(spoke, 1), "clone": actor if path else CLONE_SLOT}
+           "dur": tl["dur"], "voices": voices, "speak_seconds": round(spoke, 1), "clone": actor if path else CLONE_SLOT}
     (ep / "audio" / "voice.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
     if (first := "narrator" if path else engine or st["order"][0]) not in by or len(set(by)) > 1:      # never quietly another voice than the film was planned with
         rep["fell_back"] = f"{first} -> {'/'.join(dict.fromkeys(by))}"

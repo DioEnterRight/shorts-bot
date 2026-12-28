@@ -1,5 +1,6 @@
 """The strict film judge (pipeline/film_judge.py): one full reading per stage, one weak list, nothing closes without a clear "gone". Offline: a small film and a judge that says what it is told."""
 
+import json
 import re
 import shutil
 import subprocess
@@ -158,3 +159,65 @@ def test_the_free_reader_gets_one_picture_and_closed_questions(film, tmp_path, m
     w = fj.look(film, "rough", tmp_path)
     assert [f["kind"] for f in fj.open_ones(w)] == ["see-through"] and w["stages"][0]["read_by"] == "free"
     assert all(len(f) == 1 and len(p) < 2500 for p, f in asked)
+
+
+def hangs(name, a, b, n=61, still=0):
+    """A thing that stands still in the air between a and b, else it moves."""
+    p = [[1.0 if a <= i / 10 <= b else 1 + i * .1, 2, 0, .9, 1.9, 2.1, .1, .1, 9, .5, .5] for i in range(n)]
+    return {"name": name, "p": p, **({"still": 1} if still else {})}
+
+
+def scene_of(root, *things):
+    ep = root / "ws" / "episodes" / "ep"
+    ep.mkdir(parents=True)
+    qc = root / "ws" / "qc" / "ep"
+    qc.mkdir(parents=True)
+    (qc / "tracks.json").write_text(json.dumps({"t": [i / 10 for i in range(61)], "cuts": [], "things": list(things)}), encoding="utf-8")
+    return ep
+
+
+class Holds(Judge):
+    """Sees nothing by itself; answers the question what holds a thing by the name the maker gave it."""
+    def __init__(self, faults=(), **holds):
+        super().__init__(faults)
+        self.holds = holds
+
+    def __call__(self, prompt, files):
+        if "what holds the things up" not in prompt:
+            return super().__call__(prompt, files)
+        assert all(Path(f).exists() for f in files)
+        rows = re.findall(r'^(H\d+) \((\S+_holds\.jpg), .*? calls it "([^"]+)"', prompt, re.M)
+        assert [Path(f).name for f in files] == [r[1] for r in rows]
+        self.asked.append(("holds", prompt))
+        return {i: {"thing": f"green {n}", "place": "middle", "holds": self.holds.get(n, "unsure"), "why": "open air all round"} for i, _, n in rows}
+
+
+def test_what_hangs_is_asked_by_name_and_only_a_clear_nothing_is_a_fault(film, tmp_path):
+    ep = scene_of(tmp_path, hangs("mug", 2, 4), hangs("lamp", 0, 6, still=1), hangs("jar", 2, 4), hangs("bead 1", 4.5, 5.5), hangs("bead 2", 4.5, 5.5), {"name": "table", "at": [0, 1, 0, 0]})
+    j = Holds(mug="Nothing.", lamp="hook in the ceiling", bead="nothing")
+    w = fj.look(film, "rough", tmp_path / "out", ep, j)
+    asked = "\n".join(p for k, p in j.asked if k == "holds")
+    assert sum(k == "holds" for k, _ in j.asked) == 1 and "2 of them" in asked and '"table"' not in asked
+    assert sorted((f["thing"], f["kind"], f["who"]) for f in w["faults"]) == [("bead", "floating", "green bead"), ("mug", "floating", "green mug")]
+
+
+def test_two_things_that_hang_side_by_side_stay_two_and_a_twin_of_the_free_look_stays_one(film, tmp_path):
+    seen = {"from": 2.2, "to": 3.8, "kind": "floating", "who": "green mug", "where": "middle", "what": "the mug hangs in the air", "fix": "put it down"}
+    w = fj.look(film, "rough", tmp_path / "out", scene_of(tmp_path, hangs("mug", 2, 4), hangs("jar", 2, 4)), Holds([seen], mug="nothing", jar="nothing"))
+    assert sorted(f["thing"] for f in w["faults"]) == ["jar", "mug"] and len(w["faults"]) == 2
+
+
+def test_an_open_answer_is_asked_again_and_then_stops_the_reading(film, tmp_path):
+    class Silent(Holds):
+        def __call__(self, prompt, files):
+            return {} if "what holds the things up" in prompt else super().__call__(prompt, files)
+    with pytest.raises(RuntimeError, match="without an answer"):
+        fj.look(film, "rough", tmp_path / "out", scene_of(tmp_path, hangs("mug", 2, 4)), Silent())
+
+
+def test_the_free_reader_gets_what_holds_it_one_thing_at_a_time(monkeypatch, tmp_path):
+    from pipeline import director
+    got = []
+    monkeypatch.setattr(director, "ask_free", lambda text, files: got.append(text) or '{"thing": "mug", "place": "left", "holds": "nothing", "why": "air"}')
+    j = fj.ask_free(fj.ASK_HOLDS.format(ring="", style="", story="", rows='H1 (H1_holds.jpg, 2.0-4.0 s): the maker calls it "mug"\nH2 (H2_holds.jpg, 1.0-2.0 s): the maker calls it "jar"'), [tmp_path / "H1_holds.jpg", tmp_path / "H2_holds.jpg"])
+    assert set(j) == {"H1", "H2"} and len(got) == 2 and "What holds this thing up?" in got[0] and '"jar"' not in got[0]

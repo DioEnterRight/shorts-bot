@@ -628,6 +628,17 @@ BEAT = {"S": .65, "M": 1.0, "L": 1.35}      # a short, middle and long line agai
 FOLLOWS = .35                               # the least correlation of the lines with the tempo pattern
 
 
+def beat_match(plan: dict | None, lines: list[dict]) -> str:
+    """The measured tempo in one sentence for the script judge; empty without a tempo option or when the lines miss it (off_plan names that)."""
+    pat = (((plan or {}).get("tempo") or {}).get("p") or {}).get("pattern")
+    n = [len(words(x.get("text", ""))) for x in lines]
+    if not pat or not any(n):
+        return ""
+    r = _corr(rhythm(lines), [BEAT[c] for c in pat])
+    return (f"Measured by code: words per line {', '.join(map(str, n))}; match with the pattern {pat} spread over {len(n)} lines {r:.2f} (needs {FOLLOWS}). "
+            "Do not count words again; answer whether the change of gear is heard.") if r >= FOLLOWS else ""
+
+
 def off_plan(plan: dict | None, made: dict | None) -> list[dict]:
     """Did the maker do what the plan says? Only what code can count; whether it is GOOD stays with the judge."""
     out: list[dict] = []

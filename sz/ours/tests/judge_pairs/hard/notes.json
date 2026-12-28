@@ -1,0 +1,38 @@
+[
+ {
+  "by": "camera",
+  "from": 0,
+  "to": 3,
+  "thing": "load",
+  "looks": "it hangs in the air",
+  "why": "it hangs on a thin rope from above",
+  "cause": "rope"
+ },
+ {
+  "by": "models",
+  "from": 3,
+  "to": 6,
+  "thing": "teapot",
+  "looks": "it stands on nothing",
+  "why": "it stands on a glass shelf",
+  "cause": "glass shelf"
+ },
+ {
+  "by": "movement",
+  "from": 6,
+  "to": 8,
+  "thing": "vase shard",
+  "looks": "pieces fly up from the floor",
+  "why": "time runs backwards, the vase becomes whole",
+  "cause": "vase"
+ },
+ {
+  "by": "movement",
+  "from": 10,
+  "to": 12,
+  "thing": "carton bead",
+  "looks": "beads all over the air",
+  "why": "the carton bursts, in slow motion",
+  "cause": "carton"
+ }
+]

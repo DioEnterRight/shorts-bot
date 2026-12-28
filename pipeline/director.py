@@ -682,7 +682,7 @@ QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no o
 QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / unsure rule on what can be read (asked the picture questions, every free script was "unsure" = reject)
     "Does the first sentence open on one odd thing a viewer can see, without a year, \"In\", \"Did you know\" or a question, and without giving the twist away?",
     "Is STORY.plant's object named or shown in its line in the first third, and is the same object in STORY.payoff's line?",
-    "Does the twist come after the middle and before the payoff, with at most one sentence after the payoff line?",
+    "Does the twist come after the middle and before the payoff, and does every sentence after the payoff line bring something new (no repeat, no moral)?",
     "Does every sentence say something its \"shows\" list can prove on screen?",
     "Do all sentences agree with each other (no cause, amount, object or order that another sentence contradicts)?",
     "Is every claim in the script covered by STORY.facts, with nothing invented and nothing stated stronger than the facts say?",
@@ -806,7 +806,7 @@ def _reply(text: str | None) -> dict | None:
     return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
 
 
-JUDGE_RULE = "2026-12-26f"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-28c"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion; 28 Dec: every thing that code measures hanging still is asked by name: what holds it; the script judge is told the measured tempo, options only a picture shows wait for the pictures, lines after the payoff are asked for something new like the 20 s rule of sz_rules, not counted); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
@@ -820,6 +820,8 @@ def input_key(packet: dict, blind: bool = False) -> str:
         core["work"] = "free"
     if packet.get("notes"):   # the door-open test: what was asked decides the verdict: another question, another judging
         core["notes"], core["questions"] = packet["notes"], packet.get("questions")
+    if (packet.get("story") or {}).get("tempo"):   # told the measured tempo: another input than a judge who had to guess it
+        core["told"] = packet["story"]["tempo"]
     if packet.get("step") == "model":   # a library model: the facts it is held against (size, sources, motions) are part of the input
         core["lines"] = [(x.get("id"), x.get("text")) for x in packet.get("lines") or []]
     if packet.get("intended"):   # what the script wants although it looks broken: another list, another judging
@@ -1244,7 +1246,7 @@ def repair_packet(packet: dict, ts: list[float]) -> dict:
     keep = {str(g.get("file")) for g in grips}
     every = {str(g.get("file")) for g in packet.get("grips") or []}
     files = [f for f in packet.get("files") or [] if (str(f) in keep if str(f) in every else at(f) is None or near(float(at(f)[1])))]
-    return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], craft=[], sound=None)
+    return dict(packet, repair=True, grips=grips, files=files, questions=[], gaps=False, variety=[], craft=[], talk=False, sound=None)
 
 
 def stills(ep: Path, ts: list[float], out: str) -> list[Path]:
@@ -1351,9 +1353,16 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     if form and "story" in packet:      # the judge held a film with its own form to the 45 second film's word count
         packet["story"]["form"] = ("This film's shape has its OWN numbers, they replace the usual word count and pace: " + ", ".join(f"{k} {form[k][0]}-{form[k][1]}" for k in ("words", "line_words", "wpm", "quiet"))
                                    + " (quiet = planned moments without words). Code has counted them: do not judge the number of words or the pace.")
+    elif "story" in packet and (load_json(ep / "timeline.json") or {}).get("delivery") == "narrator":      # the judge held the owner's own narrator to the stock voice's 230-250 wpm
+        packet["story"]["form"] = ("The voice is the owner's private English narrator: 160-185 words a minute (sz/ours/CONTINUITY.md), not 230-250, so 45 s carry 120-140 words. "
+                                   "Code has measured it: do not judge the number of words or the pace.")
+    if "story" in packet and (beat := variety.beat_match(variety.load_plan(ep), lines)):      # the judge guessed the tempo that code measures
+        packet["story"]["tempo"] = beat
     packet["variety"] = judge_rules.variety_rows(variety.load_plan(ep), step, str(j.get("lang", "en")) if isinstance(j, dict) else None)
     if (wanted := intended.for_packet(ep, step)) or step == intended.SCRIPT_STEP:
         packet["intended"] = wanted
+    if step in DRAWN:
+        packet["talk"] = True
     if step in story_craft.QUESTIONS:
         packet["craft"] = story_craft.rows(step) + effects.questions(ep, step)
     if step == "final":
@@ -1438,6 +1447,13 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         else:
             result = dict(machine, judge="machine")
         read = step in DRAWN and one_draw.read(result)
+        if read and any(f.get("strange") for f in result["fixes"]) and (film or claude is ask_claude):      # what looks strange on the stills: the maker is asked (pipeline/maker_talk.py)
+            from pipeline import film_judge
+
+            try:
+                result = settled(result, film_judge.talk_stills(ep, step, result["fixes"]))
+            except Exception as e:  # noqa: BLE001 - nobody could be asked: every finding stays
+                print(f"director: the maker was not asked ({str(e)[:160]})")
         seen = None
         if read and (film or claude is ask_claude):      # the stills are read: now the whole film in motion (pipeline/film_judge.py). Its open faults block like any other
             from pipeline import film_judge
@@ -1482,6 +1498,13 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
             worker = who
             writers.append(who)
         rnd += 1
+
+
+def settled(result: dict, talked: list[dict]) -> dict:
+    """The findings after the talk with the maker: what is proven right goes to the notes; a verdict that rested on nothing else is a pass."""
+    right = [f for f in talked if str(f.get("talk", "")).startswith("meant") and "unclear" not in f["talk"]]
+    left = [f for f in talked if f not in right]
+    return dict(result, fixes=left, notes=list(result.get("notes") or []) + right, verdict="pass" if right and not left else result["verdict"])
 
 
 def worker_since(before: dict) -> str:

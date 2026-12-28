@@ -35,6 +35,16 @@ def test_no_word_of_a_reference_is_in_the_menu():
 @pytest.mark.parametrize("feel", story_craft.FEEL)
 def test_a_feeling_changes_the_line_a_little(feel):
     x = np.sin(np.arange(sz_voice.SR) * 2 * np.pi * 200 / sz_voice.SR).astype(np.float32) * .2
-    y, (quick, _, db) = sz_voice.felt(x, feel), story_craft.FEEL[feel]
-    assert abs(len(y) - len(x) / quick) <= 1 and abs(20 * np.log10(np.sqrt((y[2000:-2000] ** 2).mean() / (x[2000:-2000] ** 2).mean())) - db) < 1
+    y, (quick, _) = sz_voice.felt(x, {"feel": feel}), story_craft.FEEL[feel]
+    assert abs(len(y) - len(x) / quick) <= 1 and abs(20 * np.log10(np.sqrt((y[2000:-2000] ** 2).mean() / (x[2000:-2000] ** 2).mean()))) < 1
     assert sz_voice.speed_of({"feel": feel}) == quick and sz_voice.speed_of({"feel": "furious"}) == 1
+
+
+def test_every_feeling_comes_short_mid_and_long_as_the_script_says():
+    for feel, (quick, pitch) in story_craft.FEEL.items():
+        s, m, lo = (story_craft.feeling({"feel": feel, "size": z}) for z in ("short", "mid", "long"))
+        assert m == story_craft.feeling({"feel": feel}) == (quick, pitch, 0)
+        assert feel == "plain" or abs(s[0] - 1) + abs(s[1] - 1) < abs(m[0] - 1) + abs(m[1] - 1) < abs(lo[0] - 1) + abs(lo[1] - 1)
+        assert .85 < lo[0] < 1.15 and lo[2] == (0 if feel == "plain" else story_craft.REST)      # the words stay clear, the face has time
+    said = story_craft.asked({"faces": [{"who": "clerk", "what": "fear", "size": "long", "at": "ghost"}, {"what": "joy", "size": "huge"}]})
+    assert 'clerk fear, long, from "ghost"' in said and "joy" not in said and story_craft.asked({"text": "x"}) == ""

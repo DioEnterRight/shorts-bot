@@ -325,3 +325,21 @@ def test_a_stub_is_no_design(tmp_path):
     for text, ok in (("variety test", False), ("structure end_first, hook crowd " * 40, False), ("The tin key lies on the table, the old man takes it and turns it in the door by lamp light. " * 7, True)):
         (tmp_path / "design.md").write_text(text, encoding="utf-8")
         assert R.designed(tmp_path, lines)[0] is ok, text[:30]
+
+
+def test_a_page_the_full_pc_could_not_load_is_tried_once_more(monkeypatch, tmp_path):
+    ep = tmp_path / "episodes" / "x"
+    ep.mkdir(parents=True)
+    monkeypatch.setattr(R.time, "sleep", lambda s: None)
+    calls = []
+
+    def runs(*answers):
+        left = list(answers)
+        calls.clear()
+        monkeypatch.setattr(R.subprocess, "run", lambda *a, **k: calls.append(1) or R.subprocess.CompletedProcess(a, *left.pop(0)))
+        return R.node(ep, "x.mjs")
+
+    full = (1, "Failed to load resource: net::ERR_NO_BUFFER_SPACE", "")
+    assert runs(full, (0, "STAGECHECK: PASS", ""))[0] == 0 and len(calls) == 2
+    assert runs(full, full)[0] == 1 and len(calls) == 2
+    assert runs((1, "STAGECHECK: FAIL a hand is in the wall", ""))[0] == 1 and len(calls) == 1

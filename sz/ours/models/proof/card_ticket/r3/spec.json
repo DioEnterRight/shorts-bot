@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'railway ticket', 'power': 'none', 'era': [1880, 1900], 'region': 'US', 'scale': 1.4}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.0801, 0.0011, 0.0434] m vs target [0.0801, 0.0011, 0.0434] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "26 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.0801,
+  0.0011,
+  0.0434
+ ],
+ "triangles": 26
+}

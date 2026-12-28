@@ -1,0 +1,62 @@
+{
+ "id": "ink_pad",
+ "stage": "rough",
+ "module_sha": "4e5d2f342c1072e6",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4e5d2f342c1072e6+2599cd160bb75448+rough",
+  "sight": "4010",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The lid turns about its back hinge. At 1.07 s it is shut, at 1.78 s it is part open with its front edge raised, and by 2.49 s it is near vertical. It keeps the same size and shape throughout, with no sliding, shrinking or vanishing. The hinge barrel with brass pin caps is visible at the back from 2.49 s on.",
+   "2": "There is a real inside. A tan wooden block or tray holds a raised violet felt pad with rounded edges, a woven texture and darker ink-worn patches. The lid's underside has a grey speckled paper lining with fibres. The blue japanned case wall surrounds it, and there is a visible gap between the pad and the tray rim. It is not an empty shell.",
+   "3": "No holes, missing faces or clipping seen, shut or moving. The only see-through areas are the gap between the pad and the tray wall, and the space under the raised lid. Both are real open parts of the design, with clean edges. The lid shows its dark blue side flange and underside lining while open, so it is a solid hollow lid. A faint seam line shows at the tray's front-left corner at 3.91 s and 4.62 s. It is a small joint, not a gap.",
+   "4": "Yes. The pad, tray and lid lining are lit and in focus from 2.49 s on. From 3.91 s the camera moves in and the pad fills the frame. The lid's dark underside at 1.78 s is slightly shadowed but still readable.",
+   "5": "The motion_pairs sheet shows one part, the lid, at rest and at the end of its travel. A hinged lid that flips about a back edge to about 109 degrees is right for a hinged-cover pad (patents 424,424 and 676,752). The 109 degrees is assumed, but it is plausible. Nothing slides or cannot move there.",
+   "6": "No floating parts, flat stand-ins or pass-through seen. The lid stays attached at the hinge pin. The pad sits in the tray. The case shows an edge line where the lid meets the base. The only see-through gaps are the open design gaps described in answer 3.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare against the PACK model. I can only say that the bevelled pad, the brass pin caps, the gilt double-line border on the lid and the speckled lining look well made on their own."
+  },
+  "findings": [
+   {
+    "about": "camera",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "0.36 s and 1.07 s, left edge of the frame",
+    "what": "The base's left end is cut off by the frame while the lid is shut.",
+    "viewer": "The pad looks cropped and its full shape cannot be read before it opens.",
+    "fix": "Pull the test camera back or shift it right so the whole case is in frame at rest."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t02.49.jpg",
+    "where": "2.49 s to 3.20 s, lid underside",
+    "what": "The lid's grey speckled lining is flat and dull next to the glossy blue case and the violet pad.",
+    "viewer": "It reads as grey card rather than a tinned-metal cover, which the patents describe.",
+    "fix": "Use a plain blue or metallic inner lid face, or give the lining a slight sheen. The facts do not source the lining, so this is optional."
+   }
+  ],
+  "right": [
+   "The lid rotates about a real back hinge with visible brass pin caps.",
+   "The inside has distinct parts at different depths: tray, raised felt pad, and lid lining.",
+   "The shut lid shows the gilt double border and a clean seam to the base.",
+   "The felt pad has a woven texture and rounded edges, with ink wear patches.",
+   "The model reads as a late-1800s hinged-cover ink pad on the wooden desk."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}

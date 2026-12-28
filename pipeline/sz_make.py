@@ -25,7 +25,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pipeline import director, effects, free_story, intended, judge_rules, look, story_craft, sz_sound, variety
+from pipeline import director, effects, free_story, intended, judge_rules, look, maker_talk, story_craft, sz_sound, variety
 from pipeline.common import log
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -202,9 +202,12 @@ def picture_task(ep: Path, step: str, story: dict, brief: str, fixes: list | Non
     if step in ("look", "rough"):
         out.append(effects.menu(look.moods(director.load_json(ep / "lines.json")), ep.name))
     if step == "look":
+        out.append(story_craft.FACES + "\nThe voice is spoken: leave \"size\" as it is. Lines without \"faces\" get them now, in lines.json; the film then acts them in just that length.")
         out.append(intended.MAKER + "\nThe entries of the script stay as they are; add yours. match: a part of the name the thing has in film.js; it holds a word of who, so name the object that way.")
     elif wanted := intended.approved(ep):
         out.append("WANTED BY THE SCRIPT ALTHOUGH IT LOOKS BROKEN (approved; make it clearly meant, so that nobody takes it for a mistake; nothing can be added now):\n- " + "\n- ".join(intended.row(e) for e in wanted if "t0" in e))
+    if step in ("rough", "mid", "final"):
+        out.append("WHAT LOOKS STRANGE BUT IS RIGHT: write or bring up to date " + maker_talk.NOTES)
     if step in ("rough", "mid") and (tips := camera_tips(ep, step)):
         out.append("ABOUT THE CAMERA (hints for a second look, no duty: keep what is quiet on purpose):\n- " + "\n- ".join(tips))
     if fixes:
@@ -296,7 +299,7 @@ class Film:
     def script(self, brief: str | None = None, fixes: list | None = None) -> str:
         """lines.json: the words, nothing spoken yet."""
         ep, plan = self.ep, variety.load_plan(self.ep)
-        task = script_task(self.story, plan) + DESIGN + "\n\n" + story_craft.SCRIPT + "\n" + story_craft.VOICE + "\n\n" + intended.MAKER
+        task = script_task(self.story, plan) + DESIGN + "\n\n" + story_craft.SCRIPT + "\n" + story_craft.VOICE + "\n" + story_craft.FACES + "\n\n" + intended.MAKER
         if fixes:
             task += "\n\nYOUR LAST ANSWER:\n" + (ep / "lines.json").read_text(encoding="utf-8") + "\n\nFIX EXACTLY THESE, keep the rest:\n- " + "\n- ".join(f if isinstance(f, str) else json.dumps(f, ensure_ascii=False) for f in fixes)
         got, who = answer_json(lambda p: director.write_step("script", p, self.lang, self.primary, self.claude, self.free, niche=self.story["niche"], variety_plan=plan), task)

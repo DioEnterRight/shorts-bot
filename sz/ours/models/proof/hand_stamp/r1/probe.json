@@ -1,0 +1,57 @@
+{
+ "size": [
+  0.0868,
+  0.133,
+  0.056
+ ],
+ "min": [
+  -0.0434,
+  -0.1092,
+  -0.028
+ ],
+ "max": [
+  0.0434,
+  0.0238,
+  0.028
+ ],
+ "triangles": 2668,
+ "meshes": 25,
+ "names": [
+  "ferrule",
+  "handle",
+  "rubber cushion",
+  "rubber type",
+  "screw",
+  "stamp block"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.0237,
+    -0.0784,
+    -0.0237
+   ],
+   "max": [
+    0.0237,
+    0.0238,
+    0.0237
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

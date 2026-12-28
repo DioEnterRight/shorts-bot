@@ -10603,6 +10603,316 @@
    "glb": null
   },
   {
+   "id": "hand_stamp",
+   "what": "Rubber hand stamp of the 1890s: turned wooden handle, brass ferrule, wooden block, soft rubber cushion with raised rubber type (ours, 1.4x, held by the head of its handle)",
+   "module": "sz/ours/lib/en/props/hand_stamp.js",
+   "episode_path": "props/hand_stamp.js",
+   "demo": "m=props/hand_stamp",
+   "tags": {
+    "kind": "hand stamp",
+    "power": "none",
+    "era": [
+     1870,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.4
+   },
+   "type": "US office rubber hand stamp, wooden mount, rubber type on a soft rubber cushion",
+   "copy_for": "sz/ours/lib/en/props/hand_stamp.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.0868,
+    0.133,
+    0.056
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/hand_stamp/",
+   "glb": "sz/ours/models/glb/hand_stamp.glb",
+   "facts": "Rubber hand stamps were in US offices from the 1860s-70s, on wooden mounts (walnut named) (tealdragon.net rubber stamp history; Wikipedia 'Rubber stamp'). US patent 483,343 (1892): a rigid body with a handle, a soft india-rubber cushion on its face, rubber type on the cushion. US patent 621,997 (filed 1895): a hand stamp handle as an enlarged head, a reduced neck and a socket foot, of rubber or wood. [A] the turned profile, the ferrule, the two screws and every size (block 62 x 40 mm, 95 mm high, head 34 mm across). [A] the words on the die.",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "the lathe-turned handle and ferrule, the raised type on the die"
+    },
+    {
+     "k": "PBR materials",
+     "where": "varnished wood, brass, soft and inked rubber"
+    }
+   ],
+   "poly": 15056,
+   "size_m": [
+    0.0868,
+    0.133,
+    0.056
+   ],
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "card_ticket",
+   "what": "Card railroad ticket of the Edmondson size with a red band, printed lines and a violet stamp mark that can appear (ours, 1.4x, held by one end)",
+   "module": "sz/ours/lib/en/props/card_ticket.js",
+   "episode_path": "props/card_ticket.js",
+   "demo": "m=props/card_ticket",
+   "tags": {
+    "kind": "railway ticket",
+    "power": "none",
+    "era": [
+     1880,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.4
+   },
+   "type": "Edmondson-size card railroad ticket",
+   "copy_for": "sz/ours/lib/en/props/card_ticket.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.0801,
+    0.0011,
+    0.0434
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/card_ticket/",
+   "glb": "sz/ours/models/glb/card_ticket.glb",
+   "facts": "Edmondson card ticket 57.2 x 31.0 x 0.79 mm (1 7/32 x 2 1/4 x 1/32 in), numbered, date-stamped on issue (Wikipedia 'Edmondson railway ticket'). A US card ticket of 1896 reads 'Good for One Passage' (Mount Lowe Railway, mountlowe.org collection). The Crush excursion of 15 September 1896 was sold as train fares (Wikipedia 'Crash at Crush'). [A] that a US railroad's card ticket had exactly the Edmondson size; the buff colour, the red band, the serial 0417, the layout and the stamp mark's shape.",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "PBR materials",
+     "where": "card with its fibres, matt ink"
+    }
+   ],
+   "poly": 26,
+   "size_m": [
+    0.0801,
+    0.0011,
+    0.0434
+   ],
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "ticket_tray",
+   "what": "Low wooden tray with a squared stack of card tickets that gets lower as they are sold (ours, real size)",
+   "module": "sz/ours/lib/en/props/ticket_tray.js",
+   "episode_path": "props/ticket_tray.js",
+   "demo": "m=props/ticket_tray",
+   "tags": {
+    "kind": "ticket tray",
+    "power": "none",
+    "era": [
+     1870,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "open wooden tray of Edmondson-size card tickets",
+   "copy_for": "sz/ours/lib/en/props/ticket_tray.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/en/props/card_ticket.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.0692,
+    0.0532,
+    0.043
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ticket_tray/",
+   "glb": "sz/ours/models/glb/ticket_tray.glb",
+   "facts": "Card tickets of the Edmondson size (57.2 x 31.0 x 0.79 mm) were kept in separate stacks by destination and type (Wikipedia 'Edmondson railway ticket'). US patent 86,277 (Brewster, 1869): a railroad ticket case of removable drawers, each holding its stack of tickets. A US depot ticket cabinet of about 1890 holds tickets in a removable rack (harpgallery.com listing). [A] an open tray on the counter, its wood, brass corners and every size; 60 cards when full.",
+   "grips": [],
+   "held": false,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "the tray with its low end, the loose top cards"
+    },
+    {
+     "k": "PBR materials",
+     "where": "varnished wood, brass, card"
+    }
+   ],
+   "poly": 3144,
+   "size_m": [
+    0.0692,
+    0.0524,
+    0.043
+   ],
+   "sections": [],
+   "opens": []
+  },
+  {
+   "id": "ink_pad",
+   "what": "Tin ink pad of the 1890s: metal case with its edge turned in over a cloth-covered felt pad, hinged sheet-metal cover (ours, real size)",
+   "module": "sz/ours/lib/en/props/ink_pad.js",
+   "episode_path": "props/ink_pad.js",
+   "demo": "m=props/ink_pad",
+   "tags": {
+    "kind": "ink pad",
+    "power": "none",
+    "era": [
+     1885,
+     1901
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "hinged-cover tin ink pad with a felt pad under cloth",
+   "copy_for": "sz/ours/lib/en/props/ink_pad.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.0728,
+    0.0595,
+    0.0657
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ink_pad/",
+   "glb": null,
+   "facts": "US patent 424,424 (Laughton, 1890): pads of felt under muslin, sheet-metal covers, preferably hinged. US patent 676,752 (1901) describes the earlier pads: metal cases with edges crimped inward toward the pad, and wooden blocks with a hinged metal cover. [A] every size (73 x 48 mm over the cover), the japanned blue, the gilt lines, the violet ink and the cover's opening angle of 109 degrees.",
+   "grips": [],
+   "held": false,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "the case with its turned-in edge, the cover with rolled edges and hinge barrels"
+    },
+    {
+     "k": "PBR materials",
+     "where": "japanned tin, bare tin, inked cloth"
+    }
+   ],
+   "status": "not saved yet",
+   "film": {
+    "set": "shop_counter",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "old_key",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wall_calendar",
+   "what": "Railroad wall calendar of the 1890s: a lithograph of a passenger train over the month, a pad of tear-off day leaves at its foot (ours, real size)",
+   "module": "sz/ours/lib/en/props/wall_calendar.js",
+   "episode_path": "props/wall_calendar.js",
+   "demo": "m=props/wall_calendar",
+   "tags": {
+    "kind": "wall calendar",
+    "power": "none",
+    "era": [
+     1890,
+     1900
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "advertising wall calendar with a lithograph and a tear-off pad",
+   "copy_for": "sz/ours/lib/en/props/wall_calendar.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.42,
+    0.54,
+    0.0113
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/wall_calendar/",
+   "glb": null,
+   "facts": "A Quebec Central Railway calendar of 1898: a colour lithograph with a passenger train and its full calendar pad, 21 3/8 x 17 in over all, 15 x 11 in visible behind its mat (antiqueadvertising.com). A US calendar of 1896 keeps its twelve tear-away pages (Detroit Historical Society collection). Day tear-off calendars, glued or stapled at one end, are known from the 1870s-1882 (German Wikipedia 'Abreisskalender'). [A] the sheet's size 42 x 54 cm (between the visible and the over-all size of the 1898 piece), the DAY pad on a month sheet and its size 20 x 15 cm, the tin strips, the nail, the printed words and picture, how far a leaf lifts.",
+   "grips": [],
+   "held": false,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "the pad of separate leaves, the bound edges, the nail"
+    },
+    {
+     "k": "PBR materials",
+     "where": "printed card and paper, tin"
+    }
+   ],
+   "status": "not saved yet",
+   "film": {
+    "set": "wall",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "train_order",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00"
+     ]
+    }
+   }
+  },
+  {
    "id": "crush_depot",
    "what": "Small wooden railroad depot of a Texas town, 1896: ticket window with shutter on the platform, ticket office, waiting room, baggage room, freight room; ten parts work (ours, real size)",
    "module": "sz/ours/lib/en/sets/crush_depot.js",

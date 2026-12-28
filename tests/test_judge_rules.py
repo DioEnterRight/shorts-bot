@@ -216,6 +216,15 @@ def test_variety_never_loosens_quality():
     assert jr.variety_questions([]) == [] and "VARIETY" not in jr.ask(PK)
 
 
+def test_what_only_a_picture_shows_is_not_refused_at_the_script():
+    pk = dict(PK, variety=["place: the whole film stays on one roof", "voice: a partner whispers"])
+    say = lambda step, a, b: jr.settle({"verdict": "pass", "variety": {"o1": "yes", "o2": a, "o3": b}}, dict(pk, step=step))["verdict"]
+    assert say("script", "unsure", "yes") == "pass"      # no picture yet: look and rough ask it again
+    assert say("script", "no", "yes") == say("look", "unsure", "yes") == say("script", "yes", "unsure") == "pass"      # an option of the plan is advice here, never a block
+    good = lambda step, a: jr.settle({"verdict": "pass", "variety": {"o1": a, "o2": "yes", "o3": "yes"}}, dict(pk, step=step))["verdict"]
+    assert good("script", "unsure") == good("look", "unsure") == good("script", "no") == "fix"      # the good-film question still counts at every step
+
+
 # ───────────── the caps ─────────────
 @pytest.mark.parametrize("strict", [False, True])
 def test_the_rules_fit_the_judge_brief(strict):
@@ -246,3 +255,10 @@ def test_every_picture_rule_has_a_good_and_a_bad_picture_and_they_are_small():
         assert [n for n in names if n.startswith(rule)], rule
     assert any(n.startswith("gap_ok") for n in names) and any(n.startswith("gap_bad") for n in names) and any(n.startswith("hand_ok") for n in names) and any(n.startswith("hand_bad") for n in names)
     assert sum(p.stat().st_size for p in FIX.iterdir()) < 1_500_000
+
+
+def test_the_script_judge_and_the_code_agree_on_what_may_follow_the_payoff():
+    from pipeline import director
+
+    q = next(q for q in director.QUESTIONS_SCRIPT if "after the payoff line" in q)
+    assert "something new" in q and "at most one" not in q      # sz_rules allows 20 s of it (PAYOFF_TAIL)

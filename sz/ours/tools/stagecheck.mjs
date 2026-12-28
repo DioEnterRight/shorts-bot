@@ -9,8 +9,9 @@
 //                "only two people, then suddenly four"
 //   sit-on-air   a figure sits (hips low, no knee on the ground) with nothing under the hips: "they sat, but there was no chair"
 //   float        a standing figure's feet are off every surface for more than 0.4 s
+//   sunk         a standing figure's feet are under the floor (the surface below the hips lies above both ankles): the legs end in the ground. Judges have overlooked it when something else in the picture was wanted
 //   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
-//   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
+//   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air); a thing that hangs on a wall all the time, its back on it, is not floating
 //   hidden-hand  a prop is held off every surface by a hand the viewer cannot see (drawn behind the holder's body, or covered by the prop itself):
 //                the viewer sees a box hanging in the air
 //                (the far arm of a cast/figure.js puppet is drawn behind the body; carry on the camera side or in both hands)
@@ -91,7 +92,7 @@ async function pageInit() {
   // three-mesh-bvh (MIT, sz/ws dependency): bounding-volume trees make the many raycasts per frame cheap on big terrains
   let bvh = null; try { bvh = await import('/node_modules/three-mesh-bvh/build/index.module.js'); THREE.Mesh.prototype.raycast = bvh.acceleratedRaycast; } catch (e) { console.warn('stagecheck: no three-mesh-bvh, slow raycasts'); }
   const built = new WeakSet(), tree = m => { const g = m.geometry; if (!bvh || !g || built.has(g) || !g.attributes?.position) return; built.add(g); try { g.boundsTree = new bvh.MeshBVH(g); } catch {} };
-  const { ctx, api } = window.SZ, sc = ctx.scene, cam = ctx.camera;
+  const { ctx, api } = (window.ORG || window.SZ), sc = ctx.scene, cam = ctx.camera;
   const FX = /spark|smoke|steam|dust|puff|fx|flash|glow|ray|beam|fog|rain|snow|flake|leaf|leaves|cloud|sky|halo|flare|shadow|decal|caption|ember|fire|flame|bubble|splash/i;
   const SOFT = /grass|hay|straw|foliage|leaf|leaves|bush|reed|weed|flower|fern|card|billboard|fog|smoke|steam|dust|glow|beam|ray|light ?cone|halo|sky|cloud|water|shadow|decal|haze|mist/i;
   const V = () => new THREE.Vector3(), box = new THREE.Box3(), rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0);
@@ -163,6 +164,11 @@ async function pageInit() {
   let _h = 0;
   const inFramePt = q => { const d = q.clone().applyMatrix4(cam.matrixWorldInverse); if (d.z > -.2) return null; const p = q.clone().project(cam); return Math.abs(p.x) <= .98 && Math.abs(p.y) <= .98 ? [(p.x + 1) / 2, (1 - p.y) / 2] : null; };
   let solids = [], statics = [];
+  // hung: the back of the thing touches a wall: four points spread over it all meet an upright face, turned to it, within 3 cm of its box (world axes and the thing's own)
+  const onWall = (bx, e, skip) => { const V3 = (...a) => new THREE.Vector3(...a), c = bx.getCenter(V3()), h = bx.getSize(V3()).multiplyScalar(.5), own = [V3(e[0], 0, e[2]), V3(e[8], 0, e[10])].filter(v => v.lengthSq() > 1e-6).map(v => v.normalize());
+    for (const a of [V3(1, 0, 0), V3(0, 0, 1), ...own]) for (const s of [1, -1]) { const d = a.clone().multiplyScalar(s), side = V3(-d.z, 0, d.x), he = Math.abs(d.x) * h.x + Math.abs(d.z) * h.z, w = Math.abs(side.x) * h.x + Math.abs(side.z) * h.z;
+      if ([[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]].every(([u, v]) => { const q = castRay(c.clone().addScaledVector(side, u * w).add(V3(0, v * h.y, 0)), d, he + .03, skip); return q && q.face && q.face.normal.clone().transformDirection(q.object.matrixWorld).dot(d) < -.95; })) return true; }
+    return false; };
   const castRay = (o, dir, far, skip, list = solids) => { rc.set(o, dir); rc.near = 0; rc.far = far; rc.firstHitOnly = true; const hs = rc.intersectObjects(list, false); for (const h of hs) if (!skip || !skip(h.object)) return h; return null; };
   const occluded = (q, skip) => { const cp = V().setFromMatrixPosition(cam.matrixWorld), d = q.clone().sub(cp), l = d.length(); const h = castRay(cp, d.normalize(), l - .25, skip); return !!h; };
   const through = (a, b, skip) => { const d = b.clone().sub(a), l = d.length(); if (l < .02 || l > 3) return null; const n = d.clone().normalize();
@@ -231,9 +237,11 @@ async function pageInit() {
       if (!hid) { const l = p.distanceTo(cp), h = castRay(cp, p.clone().sub(cp).normalize(), l - .08, m => ms.includes(m)); if (h) hid = 'behind ' + (h.object.name || h.object.parent?.name || 'a wall').slice(0, 50); }
       const q = projRect(new THREE.Box3().setFromCenterAndSize(p, V().set(.5, .5, .5))); return { d: +d.toFixed(4), hid, pr: q.map(v => +Math.max(-1, Math.min(1, v)).toFixed(3)) }; });
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
-    items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
+    items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (bx) { I.y = [bx.min.y, bx.max.y, (bx.max.x - bx.min.x) / 2, (bx.max.z - bx.min.z) / 2]; if (I.c) I.px = inFramePt(V().set(I.c[0], I.c[1], I.c[2]));
+        if (I.v && I.d >= 3.5 && I.d < 14 && Math.max(I.y[1] - I.y[0], I.y[2] * 2, I.y[3] * 2) < 1.5) { const h = castRay(V().set(I.c[0], bx.max.y - .01, I.c[2]), DOWN, 6, o => under(o, it.o)); if (h) I.tg = bx.min.y - (bx.max.y - .01 - h.distance); } }      // far things: for tracks.json only, no rule reads tg
+      if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
-      const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99;
+      const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99; if (I.gap > .08 && I.gap < 90) { const e = it.o.matrixWorld.elements; I.at = [e[12], e[13], e[14]]; I.wl = onWall(bx, e, skip); }
       // hidden: every hand at the prop (within 15 cm, or the nearest) is drawn behind its body; a two-hand hold with one hand in view reads as held
       let hd = 99, near = []; for (const q of palms) { const d = bx.distanceToPoint(q.p); if (d < hd) hd = d; if (d <= .15) near.push(q); } I.hd = hd;
       // a prop that sits behind the holder's body (most of its outline inside the body's) is hidden, not hanging in the air
@@ -296,7 +304,7 @@ async function pageInit() {
   const decl = { cuts: api.cuts || [], staging: api.staging || {}, railGrips: api.railGrips || [], dur: window.DUR };
   // JSON-safe copy of declarations (regexes as strings)
   const js = x => JSON.parse(JSON.stringify(x, (k, v) => v instanceof RegExp ? { re: v.source, fl: v.flags } : v));
-  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: ((window.SZ.L && window.SZ.L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
+  window.__SC = { run, info: () => ({ figs: figs.map(f => f.name), items: items.map(it => ({ name: it.name, fx: it.fx, nm: it.nm, nested: !!it.nested, thin: !!it.thin, round: !!it.round, neck: !!it.neck, handle: !!it.hdl, oc: it.oc || null, osz: it.osz })), decl: js(decl), words: (((window.ORG || window.SZ).L && (window.ORG || window.SZ).L.WORDS) || []).map(w => [w.t0, w.t1, w.line]) }) };
   return true;
 }
 
@@ -349,6 +357,8 @@ const add = (rule, t, who, msg) => out.push({ rule, t: +t.toFixed(2), who, msg }
 const HAND = .15;
 const smallIdx = info.items.map((x, i) => i).filter(i => rows.some(r => r.I[i].v && r.I[i].d < 3.5));
 const moved = new Set(); for (const i of smallIdx) { let first = null; for (const r of rows) { const I = r.I[i]; if (!I.v || !I.c) continue; if (!first) first = I.c; else if (sub3(first, I.c) > .05) { moved.add(i); break; } } }
+// hung on a wall (a calendar whose leaf turns, a picture with a swinging lamp): measured, never declared. Its own origin stays on the spot and its back touches the wall in every frame it is off the ground
+const HUNG = info.items.map((_, i) => { const off = rows.map(r => r.I[i]).filter(I => I && I.v && I.at); return off.length > 0 && off.every(I => I.wl && Math.hypot(...I.at.map((x, k) => x - off[0].at[k])) < .005) && !rows.some(r => r.I[i]?.v && r.I[i].gap <= .08); });
 // vehicles: big objects that move; a prop moving with one rides along (not self-moving, not through)
 const vehMove = k => rows[k].I.map((I, i) => (bigIds.has(i) && k > 0 && I.v && rows[k - 1].I[i].v && I.c && rows[k - 1].I[i].c) ? [I.c[0] - rows[k - 1].I[i].c[0], I.c[1] - rows[k - 1].I[i].c[1], I.c[2] - rows[k - 1].I[i].c[2]] : null);
 // pop / cut-pop
@@ -405,14 +415,16 @@ for (let p = 0; p <= pid; p++) {
 const span = (rule, who, ks, msg) => { if (!ks.length) return; let s = ks[0], l = ks[0]; const flush = () => add(rule, rows[s].t, who, `${msg(s, l)} (${rows[s].t.toFixed(2)}–${rows[l].t.toFixed(2)} s)`);
   for (const k of ks.slice(1)) { if (k === l + 1) { l = k; continue; } flush(); s = l = k; } flush(); };
 for (let i = 0; i < info.figs.length; i++) {
-  const nm = info.figs[i], sitK = [], flK = [], thK = [];
+  const nm = info.figs[i], sitK = [], flK = [], thK = [], skK = [];
   rows.forEach((r, k) => { const F = r.F[i]; if (!F.ex) return; if (F.thr && (F.inF || (k > 0 && rows[k - 1].F[i].inF))) thK.push(k); if (!F.inF || F.occ) return; const footY = Math.min(...F.ank) - .06, hh = F.pel[1] - footY, low = hh < .75 * (F.leg + .06) || (F.ff > .22 && hh < .8 * (F.leg + .06));
     const kneel = Math.min(...F.dK) < .16;
     if (low && !kneel && F.dP > .2 && F.dP < 90) sitK.push(k);
     if (!low && Math.min(...F.dA) > .25 && Math.min(...F.dA) < 90 && !allowed(ST.air, nm, r.t)) flK.push(k);
+    if (!low && F.dP < 90 && F.pel[1] - F.dP > Math.max(...F.ank) + .12 && Math.min(...F.dA) > .25 && !allowed(ST.air, nm, r.t)) skK.push(k);
   });
   const held3 = ks => ks.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1));   // at least 0.3 s: not a frame of a sit-down move
   span('sit-on-air', nm, held3(sitK), (s) => `sits with nothing under the hips: the nearest surface is ${rows[s].F[i].dP.toFixed(2)} m below: give the seat a real chair, stool, bench, crate or sack (lib/staging.js sitOn)`);
+  span('sunk', nm, held3(skK), s => `both feet are ${(rows[s].F[i].pel[1] - rows[s].F[i].dP - Math.max(...rows[s].F[i].ank)).toFixed(2)} m under the surface the figure stands in: put it onto the floor (its pos is the ground point under the hips)`);
   span('float', nm, flK.filter((k, j, a) => (a[j + 3] === k + 3) || (a[j - 3] === k - 3) || (a[j - 1] === k - 1 && a[j + 2] === k + 2) || (a[j - 2] === k - 2 && a[j + 1] === k + 1)), s => `both feet ${Math.min(...rows[s].F[i].dA).toFixed(2)} m above the nearest surface`);
   span('through', nm, thK, s => `walks through solid geometry (${rows[s].F[i].thr.trim()}): open the door, use the doorway, go round`);
 }
@@ -437,7 +449,7 @@ for (const i of smallIdx) {
       if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
-    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !HUNG[i] && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
   span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand the viewer cannot see (${rows[s].I[i].hw || 'hand'}: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder`);
@@ -592,6 +604,10 @@ const noWhy = ['enters', 'pops', 'free', 'air'].flatMap(k => (ST[k] || []).filte
 if (noWhy.length) console.log(`FAIL declared exceptions without a reason: ${noWhy.length}`);
 console.log(`STAGECHECK: ${out.length || noWhy.length ? 'FAIL' : 'pass'} (${Object.entries(rulesN).map(([k, v]) => `${k} ${v}`).join(', ') || 'no findings'})`);
 if (opt.json) { await mkdir(path.dirname(path.resolve(opt.json)), { recursive: true }); await writeFile(opt.json, JSON.stringify({ page, fps: FPS, figs: info.figs, items: info.items.map(x => x.name), items_meta: info.items.map(x => ({ name: x.name, thin: x.thin, round: x.round, osz: x.osz, nested: x.nested })), places: pStart, cuts: cutRep, proofs, grips, holds, fist_cuts: fistCuts, findings: out }, null, 1)); }
+if (opt.json) { const r3 = x => x == null ? null : +(+x).toFixed(3);      // tracks.json: where every thing is at every moment, so that a script can check what the maker says about it (pipeline/maker_talk.py). Per moment: x, y, z of the middle, free air below, lowest, highest, half width, half depth, way to the nearest hand, place in the picture (0-1 from the left and from the top, null = outside); still = it never moves
+  await writeFile(path.join(path.dirname(path.resolve(opt.json)), 'tracks.json'), JSON.stringify({ t: rows.map(r => r3(r.t)), cuts: cuts.map(c => ({ t: c.t, why: c.why })),
+    things: info.items.map((x, i) => { const p = rows.map(r => { const I = r.I[i]; return I.v && I.c ? [r3(I.c[0]), r3(I.c[1]), r3(I.c[2]), r3(Math.min(I.gap ?? I.tg ?? 99, 99)), r3(I.y?.[0] ?? I.c[1]), r3(I.y?.[1] ?? I.c[1]), r3(I.y?.[2] ?? 0), r3(I.y?.[3] ?? 0), r3(Math.min(I.hd ?? 99, 99)), r3(I.px?.[0]), r3(I.px?.[1])] : null; }), a = p.find(Boolean), fix = p.every(q => q && sub3(q, a) < .01);
+      return a ? { name: x.name, ...(fix && !(a[3] > .08 && a[3] < 90) ? { at: a } : { ...(fix ? { still: 1 } : {}), p }) } : null; }).filter(Boolean) })); }
 if (opt.rows) { await mkdir(path.dirname(path.resolve(opt.rows)), { recursive: true }); await writeFile(opt.rows, JSON.stringify({ figs: info.figs, items: info.items.map(x => x.name), rows }, null, 0)); }   // every sampled row (debugging a rule)
 if (opt.stills && out.length) {
   await mkdir(opt.stills, { recursive: true }); const done = new Set();
