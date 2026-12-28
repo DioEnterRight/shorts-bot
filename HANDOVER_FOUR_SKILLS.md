@@ -70,6 +70,23 @@ The craft text alone (without the three sketches) is not proven better for Claud
 7. The pull request's `test` is red at the step "Dependency audit" only (Pillow 13.0.0, CVE-2026-137940, no repaired version yet). Leave it, silence nothing; take the first Pillow above 13.0.0. Red at "pytest" is a real fault.
 8. When all is proven and `main` has everything: `build.py --strict --zip`, buyer test, advisor, last report, "four skills work alone" into the log here.
 
+## The join, tried dry (28 Dec 2026; the real one waits for the user's word)
+
+Branch `wip/join-dry` (commit 3e271976, a trial, never merge it as it is: the lines of work move on). It holds, in this order:
+
+| Step | Branch | Clashes | What to do |
+|---|---|---|---|
+| 1 | `main` | none | only `data/` moved |
+| 2 | `dio/vigilant-edison-7onu99` (117, big check) | `pipeline/publish.py` | keep both: its `try` round the download, then our `post_ok` gate |
+| 3 | `Dio/blender-black-frame` (95) | none | |
+| 4 | `codex/handover-rules` (98) | none | `AGENTS.md` stays ours: the other one is old and names a folder of the PC |
+| 5 | `wip/voice-farm` (112), off by default | none | two test words look like keys: rename them |
+| 6 | `wip/lib-en-lead` (model library) | 20 files | helper `big_check/join/library.py` on the trial branch, its steps stand at its top: three tables entry by entry, old pack name out, proofs moved to the new fingerprints |
+
+Result: strict build 0 leaks in all four; 1413 tests pass, 2 fail, build and tests for one reason only: `wip/lib-en-lead` lists `hangar` and `rocket`, whose files are not there yet (red on that branch too). So: **the library session finishes or takes out these two before the join.**
+Not in the trial: `wip/unique-looks` (100; clash in `lib/look.js`) and `wip/music-from-library` (113; `config.yaml`, `sz_sound.py`): the user decides; 92 and 94 (free runners) wait for the decision where finals are drawn.
+Order around it: `big_check/PLAN_FOR_THE_END.md` on the big check's branch (backup, all sessions stop, `paused: true`, one join, Post once by hand).
+
 ## Runs
 
 The checks of the last push are found by its commit: `gh api "repos/DioEnterRight/shorts-bot/actions/runs?head_sha=<full sha>"`.
@@ -131,6 +148,7 @@ Everything else, repairs, proofs, packages, pull request, runs without the PC.
 
 ## Log
 
+- 28 Dec 2026, 15:35 UTC (cloud): **join tried dry**, see "The join, tried dry". It found one real fault of ours, repaired here: with the big library the writer's brief went over a free model's cap (40,000 letters), because every chisel of the workshop stood in the list of models. Now a place stands there, not its things; and the script brief no longer holds the mistakes of look, mix and upload. 1373 fast tests green. Running: `small` (run 52314968456), can a small model on GitHub's own machine answer the small questions (`small_proof.py`, planted faults).
 - 28 Dec 2026, 13:00 UTC (cloud): **the free skills have a runner of their own**, `free_run.py` (in the built studio folder; source `sz/ours/skills/src/free_run.py`), with `github/free-video.yml`, `github/start_free_models.sh` and `guide/github.md`. The program walks the steps; every question to a model stands alone (no growing chat). Counted offline for one 48 s English video: 85 calls at best, about 155 with three repair rounds (before about 170 and a chat of millions of tokens). Quota empty: saves, prints one PAUSED line, goes on by schedule 08:10 UTC; time over: starts itself again. Proven with a fake model server and a stand-in studio (`tests/test_free_run.py`), **not yet** with a real free model, nor its workflow on GitHub (a schedule runs only from a default branch). `free_proof.py` is now a thin wrapper round it; states of older free runs cannot be resumed. Without a graphics card a film is drawn in small kept pieces; a final that was begun keeps its size of pieces. **Honest limit:** measured here 67 s for one picture of the final on 4 cores, so about 26 hours for a 47 s film: more than a private repository's free minutes; the guide says so and shows the way over the buyer's own computer. Base 577d9c51 merged. 1371 fast tests, strict build of all four green.
 - 28 Dec 2026, about 11:00 UTC (cloud): free providers researched: `sz/ours/skills/src/guide/free_keys.md` (free skills only). The provider sites were not reachable from the cloud, so most numbers come from search summaries; Google's daily numbers are not official. First real numbers: the `MEASURED` line of the next free run.
 - 28 Dec 2026, 10:55 UTC (cloud): buyer test, machine part, run 52274811205: org-claude-english (Windows), org-free-english and org-free-hindi (Linux) green from the zip alone; org-claude-hindi (macOS) still in its last step. Free run 52262328281, English: 26 turns, quota used up; its script was refused four times because every new detail of its OWN made-up story stood in no fact. Repaired: a made-up story is read for contradictions only (`director.OWN_STORY`, `studio.second_reader`); a true story as strictly as before. In work: `free_run.py` (runner of the free skills, a helper in an own worktree), the table of free providers (a helper). Every message to Dio: very short.
