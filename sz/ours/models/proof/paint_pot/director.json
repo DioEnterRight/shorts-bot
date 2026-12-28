@@ -1,0 +1,119 @@
+{
+ "id": "paint_pot",
+ "quality": {
+  "ok": false,
+  "ours": 2.48,
+  "refs": 3.88,
+  "pictures": {
+   "t0.00.jpg": 2.1,
+   "t3.00.jpg": 2.2,
+   "t2.00.jpg": 2.5,
+   "t1.00.jpg": 3.1
+  },
+  "below": [
+   "design",
+   "detail",
+   "shape"
+  ],
+  "weakest": [
+   "t0.00.jpg: crate: one raw block with painted plank lines and no frame -> model separate bevelled boards, corner battens, nails and gaps",
+   "t3.00.jpg: bucket: flat untextured cylinder with crushed black shadow side -> add rim bevel, drips and metal texture, plus fill light so the crate's shadow side keeps its form",
+   "t2.00.jpg: can body: blurry streaked texture that reads as stretched -> use a sharp metal material with real paint drips and a handle and lid groove"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t0.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first design, detail, shape",
+   "what": "built below the pack's own models: t0.00.jpg has 2.1 of 5, every picture needs 2.6 (this model 2.48, the pack 3.88); weakest in design, detail, shape"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: crate: one raw block with painted plank lines and no frame -> model separate bevelled boards, corner battens, nails and gaps",
+   "where": "t0.00.jpg",
+   "fix": "model separate bevelled boards, corner battens, nails and gaps"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t3.00.jpg: bucket: flat untextured cylinder with crushed black shadow side -> add rim bevel, drips and metal texture, plus fill light so the crate's shadow side keeps its form",
+   "where": "t3.00.jpg",
+   "fix": "add rim bevel, drips and metal texture, plus fill light so the crate's shadow side keeps its form"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t2.00.jpg: can body: blurry streaked texture that reads as stretched -> use a sharp metal material with real paint drips and a handle and lid groove",
+   "where": "t2.00.jpg",
+   "fix": "use a sharp metal material with real paint drips and a handle and lid groove"
+  }
+ ],
+ "module_sha": "0ef1c555723abe00",
+ "hands_sha": "b3c41d3f46f6891c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0ef1c555723abe00+b3c41d3f46f6891c",
+  "sight": "9399",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It reads as a late-1800s to 1910s US sign painter's kit: a flat, long-handled brush with a metal ferrule and dark-dipped bristles, a round soldered sheet-metal tin with a rolled rim, a small bail ear and dark paint runs, and a plain nailed plank crate with end cleats. Nothing in it is from another type, era or region. The only mild doubt is the wire bail on the tin. Friction-top cans of the period had none, but paint pots and kettles did, and the facts mark the bail [A].",
+   "2": "Nothing floats or passes through anything. At t0 the brush rests across the tin rim and the tin stands on the crate top. The tin interior is an open top, which is correct. The crate's end face at t0 (lower right) is in deep shadow with a lighter diagonal, so I cannot say whether that is a plank edge or an opening, but it reads as a closed face. At t3 the base boards stick out past the crate bottom with gaps between them. That is a real open part of the design, with clean edges. Note: at t2 the tin and brush are on the ground, and at t3 the tin is back on the crate. That is the demo motion, not a modelling fault.",
+   "3": "The size is plausible. The module is 0.50 x 0.51 x 0.38 m with the tin at about 0.17 m across. The brush and tin are drawn 1.4x for the puppets' hands, as the facts say. In the grip crops the brush is small but clearly readable in the fist.",
+   "4": "Yes. The tin has a rolled rim and bottom bead that catch the light, the brush has a metal ferrule and a varnished handle, and the crate has bevelled plank edges, nail heads and cleats. It sits with the film_02 world of clean PBR with soft sun and shadow. It does not read as raw primitives.",
+   "5": "Yes. The tin is a lathe-turned hollow with a visible interior and rim. The brush has a tapered handle, ferrule and flat bristle block. The crate is individual boards with cleats and nails.",
+   "6": "Yes. The tin is dull grey metal with a satin sheen, the paint runs are darker and glossier, the brush handle is varnished red-brown wood, the ferrule is bright metal, and the crate is matte raw wood. The materials do not share one shine.",
+   "7": "Mostly. The tin has scuffs, smudges, rim wear and paint runs. The crate is clean and bright, with no dust, stains, paint splashes or dirty edges, so it looks newer than the used tin. That is a note, not a fix.",
+   "8": "No. There is no part, motion or surface effect that such a kit would not have. The wire bail is the only questionable item (see answer 1)."
+  },
+  "hands": {
+   "paintbrush-g00": "ok",
+   "paintbrush-g01": "ok",
+   "paintbrush-g02": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg, t3.00.jpg",
+    "where": "crate planks and end cleats, whole crate",
+    "what": "The crate is uniformly clean and bright. It has no dust, scuffs, stains or paint drips, while the tin beside it is worn and spattered.",
+    "viewer": "The crate looks brand new next to a well-used tin.",
+    "fix": "Optional: add a few paint splashes and dirt on the crate top where the tin stands, and darken the edges and the base."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t3.00.jpg",
+    "where": "tin bail, right of the tin",
+    "what": "The thin wire bail is [A] in the facts, and the period friction-top cans in the sources had none.",
+    "viewer": "It reads as a small bucket handle. That is harmless.",
+    "fix": "Not required. Keep it or drop it."
+   }
+  ],
+  "right": [
+   "Hands: the fist closes round the brush handle in all three grip crops and the brush does not jump between holders",
+   "Tin: lathe-turned hollow with rolled rim, worn metal and glossy dark paint runs",
+   "Brush: tapered varnished handle, metal ferrule and a dark-dipped flat bristle block",
+   "Crate: individual planks with cleats and nails, in a PBR look that matches the pack",
+   "Materials: metal, paint and wood each react to the light differently"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 3
+}

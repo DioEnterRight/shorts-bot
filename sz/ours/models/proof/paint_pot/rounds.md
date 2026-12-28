@@ -23,3 +23,8 @@ Assumed: all sizes, the bail, the runs of paint, the crate's form: no source of 
 ## r3
 - defects: the grain on the crate's end boards stands upright though the boards lie level; the pine is a little too orange. Tin, drips, bail, brush are right.
 - repairs: grain along the end boards, greyer pine.
+
+## r4
+- tin, runs of paint, seam, bail with its ears, brush and crate read right; the grain of the end boards lies level now.
+- hands: stagecheck pass, the brush stands in the closed fist, bristles down, and goes over cleanly.
+- No open defect.

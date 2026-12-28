@@ -12456,8 +12456,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/paint_pot/",
-   "glb": null,
-   "status": "building: not through the pass yet",
+   "glb": "sz/ours/models/glb/paint_pot.glb",
    "facts": "P. N. Hasluck, How to Write Signs, Tickets and Posters (trade handbook of the period, scan at antiquepatternlibrary.org): a short-hair filling-in brush with a tin ferrule for the inside of letters, long-hair pencils in quills for their edges. Atkinson, Sign Painting (gutenberg.org 67109): paint mixed and used from pots. US patent 795126 (friction-top can, filed 1904) and US patent 126775 (paint can, lid soldered on): round sheet-metal cans with soldered seams. [A] every size, the bail, the runs of paint; the crate is a plain nailed packing box with two cleats on each end, no source for its form. Brush and tin are drawn 1.4x for the puppets' hands.",
    "grips": [
     {
@@ -12485,7 +12484,15 @@
      "k": "weathering",
      "where": "paint runs, worn boards"
     }
-   ]
+   ],
+   "poly": 16260,
+   "size_m": [
+    0.501,
+    0.511,
+    0.3814
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "ticket_stubs",
@@ -12511,8 +12518,8 @@
    ],
    "target_m": [
     0.328,
-    0.045,
-    0.227
+    0.05,
+    0.228
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
