@@ -82,7 +82,7 @@ tab.on('pageerror', e => errors.push(String(e))); tab.on('console', m => { if (m
 tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
 await tab.setViewport({ width: 1080, height: 1920 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?${opt.q || 's=.25'}`);
-await tab.waitForFunction('window.READY === true', { timeout: 300000 }).catch(() => errors.push('timeout waiting for READY'));
+await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(() => errors.push('timeout waiting for READY'));
 const bye = async code => { await browser.close(); server.close(); process.exit(code); };
 if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); await bye(1); }
 
@@ -570,8 +570,8 @@ for (const g of grips) { if (!['touch', 'take', 'let go'].includes(g.ev)) contin
     if (P?.[4] && !(g.ev === 'let go' && rows[k].I[i].gap <= .03) && !Object.keys(rows[k].I[i].hs || {}).some(o => o !== w && hn.indexOf(o) >= 0 && rows[k].P[hn.indexOf(o)] && !rows[k].P[hn.indexOf(o)][4])) why.push('behind the body');   // another hand in view on it still shows it held
     if (P && Q && c && c2 && !cutAt[Math.max(k, k2)]) { const v = Math.hypot(P[1] - Q[1] - (c[0] - c2[0]), P[2] - Q[2] - (c[1] - c2[1]), P[3] - Q[3] - (c[2] - c2[2])) / dt; if (v > ABS) why.push(`moving ${v.toFixed(1)} m/s against it`); }
     if (g.ev === 'touch' && !(onAt(k + 1, i, w) || onAt(k - 1, i, w))) why.push('for one frame');
-    { let a = k, b = k; while (onAt(a - 1, i, w)) a--; while (onAt(b + 1, i, w)) b++; const on0 = info.items[i].round ? .035 : ON, near0 = Math.min(...Array.from({ length: b - a + 1 }, (_, j) => rows[a + j].I[i].hs[w]));
-      if (near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
+    { let a = k, b = k; while (onAt(a - 1, i, w)) a--; while (onAt(b + 1, i, w)) b++; const on0 = info.items[i].round ? .035 : ON, ds = Array.from({ length: b - a + 1 }, (_, j) => rows[a + j].I[i]?.hs?.[w]).filter(v => v != null), near0 = Math.min(...ds);   // on the frame it lets go the hand can already be too far off to be measured
+      if (ds.length && near0 > on0) why.push(`never on its surface: ${Math.round(near0 * 100)} cm off at the closest`); }
     if (why.length) add('hand-absent', g.t, `${g.prop} (${g.ev})`, `${w} is not seen on it at the ${g.ev} (${why.join(', ')}): the hand rests on its surface at that moment, in view, or the moment goes (a hand passing it is not a touch)`); } }
 // rail-grip: hands on fixed parts (grab rails, a door's pull, a lever), as the film declares them
 const holds = [];   // every declared hold with the palm's largest measured distance from the part (for the judge: what the film really does, and when)

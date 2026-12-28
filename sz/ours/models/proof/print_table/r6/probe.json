@@ -1,0 +1,112 @@
+{
+ "size": [
+  1.8322,
+  1.1398,
+  0.7964
+ ],
+ "min": [
+  -0.9,
+  0,
+  -0.398
+ ],
+ "max": [
+  0.9322,
+  1.1398,
+  0.3984
+ ],
+ "triangles": 37624,
+ "meshes": 22,
+ "names": [
+  "blue",
+  "blue ink label",
+  "drum wood",
+  "edges of the rolled cloth",
+  "folded plain cotton",
+  "folded printed cloth",
+  "handle",
+  "ink tray",
+  "plain cotton",
+  "printed flowers",
+  "rag",
+  "rag2",
+  "raised flowers",
+  "red",
+  "red ink label",
+  "roller brass",
+  "roller steel",
+  "steel",
+  "table frame",
+  "table top"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    -0.7319,
+    1.0349,
+    -0.0198
+   ],
+   "max": [
+    -0.6062,
+    1.1398,
+    0.0198
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "handle",
+   "part": "handle",
+   "kind": "handle",
+   "at": [
+    -0.665,
+    1.0845943726841096,
+    0
+   ],
+   "note": "one hand round the turned handle; it moves with set({ roll }): rollerAt(k)"
+  }
+ ],
+ "opens": [
+  {
+   "name": "print roller",
+   "part": "print roller",
+   "kind": "push",
+   "motion": "rolls along the cloth on its drum",
+   "limits": {
+    "m": [
+     0,
+     1.22
+    ]
+   },
+   "source": "A: the hand roller is made up for the film"
+  },
+  {
+   "name": "red ink lid",
+   "part": "red ink lid",
+   "kind": "push",
+   "motion": "lifted off and laid on the table beside the tins",
+   "limits": {
+    "m": [
+     0,
+     0.13795107828502107
+    ]
+   },
+   "source": "A: a pressed lid of the usual pattern"
+  },
+  {
+   "name": "blue ink lid",
+   "part": "blue ink lid",
+   "kind": "push",
+   "motion": "lifted off and laid on the table beside the tins",
+   "limits": {
+    "m": [
+     0,
+     0.1397828673335899
+    ]
+   },
+   "source": "A: a pressed lid of the usual pattern"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

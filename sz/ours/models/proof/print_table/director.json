@@ -1,0 +1,90 @@
+{
+ "id": "print_table",
+ "quality": {
+  "ok": true,
+  "ours": 4.17,
+  "refs": 2.62,
+  "pictures": {
+   "t0.00.jpg": 3.9,
+   "t1.00.jpg": 3.9,
+   "t3.00.jpg": 4.1,
+   "t2.00.jpg": 4.8
+  },
+  "below": [
+   "design",
+   "shape",
+   "detail"
+  ],
+  "weakest": []
+ },
+ "advice": [],
+ "module_sha": "b7bf8ce50186e6b7",
+ "hands_sha": "5750f3e7c0708301",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b7bf8ce50186e6b7+5750f3e7c0708301",
+  "sight": "2117",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a slatted timber work table with a stretched cloth top held by tacks, a lower shelf with printed and blank stacks and a cloth roll, a tin tray of red and blue ink, tins, and a hand roller with a carved wood drum, a steel frame and a turned handle. I found nothing electric or modern, nothing from another era, and nothing foreign to the region. The roller drum is block-carved wood and not a foam or paint roller, which suits the 1930s.",
+   "2": "No floating parts, no seams and no unfinished parts. In r8/t0.00 the drum sits on the cloth beside the tray, and in t3.00 the cloth runs over the table end into the roll without passing through the rail or slats. The gaps between the shelf slats are an open design: the floor shows through them, the edges are clean, and the slats have thickness.",
+   "3": "Drawn 1.83 x 1.14 x 0.80 m. That is a plausible length for a printing table. The 0.80 m height is on the low side, and the figure's hand reaches the table at a natural height. The roller is drawn a little oversize as a hero prop, which is fine.",
+   "4": "Yes. The model has clean PBR, bevelled and worn timber edges that catch the light, readable shapes, and warm light that matches the look_pack. It is more photographic and grainy than the pack's smooth stylised surfaces, but it is not a stack of raw primitives.",
+   "5": "Yes. The raised flowers wrap around the drum, the handle is turned with a brass ferrule, the cloth is folded in stacks, the tins are cylindrical with labels, and the roller frame is bent steel. None of it is boxes stuck together.",
+   "6": "Yes. Weathered timber, matt cotton, tin, steel and the lacquered red handle each have their own sheen. The ink on the cloth reads as dry and matt, not wet, which is a note only.",
+   "7": "Yes. The table top and legs show grain, scuffs, nail heads and grey wear. The roller handle looks fairly new, which is a note only.",
+   "8": "Yes. The roller casts a soft shadow on the cloth, the table casts shadows on the floor, and window-light patterns fall on the wall. I saw no stripes and nothing floating.",
+   "9": "Nothing that does not belong to this kind of thing. A note only: the roller prints four colours (red, blue, green and yellow) while the tray shows only red and blue inks.",
+   "10": "Ours matches the PACK for shapes, bevels and materials. The timber and the roller are richer than the PACK stool. Nothing is clearly worse. It is a little busier and more photographic in surface than the PACK's clean look."
+  },
+  "hands": {
+   "printroller-g00": "ok",
+   "printroller-g01": "ok",
+   "printroller-g02": "ok",
+   "printroller-g03": "ok"
+  },
+  "gaps": {
+   "v01": "open",
+   "v02": "none",
+   "v03": "none",
+   "v04": "open",
+   "v05": "open"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "r8/t0.00.jpg",
+    "where": "0.00 s, whole table",
+    "what": "The table is 0.80 m high, a little low for a standing print table (about 0.9 m). Its facts are not sourced and the height is not marked [A].",
+    "viewer": "Hardly anyone would notice. It reads as a work bench.",
+    "fix": "Optional: raise the height to about 0.9 m and keep the figure's hand height matching."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "r8/t1.00.jpg",
+    "where": "1.00 s, roller and tray",
+    "what": "The roller prints red, blue, green and yellow flowers, while the tray holds only red and blue ink. The facts list is empty, so none of this is sourced.",
+    "viewer": "Nobody would notice. The print looks like a pretty calico.",
+    "fix": "Optional: add a green and a yellow ink tin to the shelf or table, or leave it as is."
+   }
+  ],
+  "right": [
+   "Roller with its carved flower drum, bent steel frame and turned handle: the hero prop reads clearly.",
+   "Weathered timber table with tacked cloth, a slatted lower shelf and neat stacks: it feels like a real 1930s print shop.",
+   "Warm light, the green wainscot and the shadows fit the look_pack's world.",
+   "The fists close round the handle end in all four grip crops and touch it cleanly."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 4
+}

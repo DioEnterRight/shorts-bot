@@ -1,0 +1,7 @@
+stagecheck: 0 figures, 14 objects, 70 frames at 10 fps ...
+camera: 0 s: 7 s, views over 84 degrees · followed 0 of 0 planned · flights 0
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+declared exceptions:
+  free: /^printed sack$/ 2–3.6 · the full-model test works 'paper label' by itself
+  free: /^paper label \(in printed sack\)$/ 2–3.6 · the full-model test works 'paper label' by itself
+STAGECHECK: pass (no findings)

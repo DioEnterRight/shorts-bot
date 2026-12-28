@@ -1,0 +1,133 @@
+{
+ "id": "mill_yard",
+ "what": "American flour mill of the 1930s with its loading yard: four storeys of red brick, two grain silos, dock with a sliding plank door, hoist, fence, cobbles, dirt lane, hills (ours, real size)",
+ "module": "sz/ours/lib/en/props/mill_yard.js",
+ "episode_path": "props/mill_yard.js",
+ "demo": "m=props/mill_yard",
+ "tags": {
+  "kind": "flour mill",
+  "power": "none",
+  "era": [
+   1920,
+   1950
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "four-storey brick roller flour mill with a loading yard",
+ "copy_for": "sz/ours/lib/en/props/mill_yard.js",
+ "needs": [
+  "sz/ours/lib/en/props/corner_grocery_kit.js",
+  "sz/ours/lib/en/props/corner_grocery_font.js",
+  "sz/ours/lib/en/props/corner_grocery_inside_mesh.js",
+  "sz/ours/lib/en/props/shop_goods.js"
+ ],
+ "place": true,
+ "grips": [],
+ "poly": null,
+ "target_m": [
+  28.59,
+  19.375,
+  24.59
+ ],
+ "size_m": [
+  28.59,
+  19.375,
+  24.59
+ ],
+ "keywords": [
+  {
+   "k": "procedural architecture",
+   "where": "brick walls with real window holes, floors and the stock room behind them"
+  },
+  {
+   "k": "weathering",
+   "where": "painted name, boards, tin, brick"
+  },
+  {
+   "k": "instancing",
+   "where": "sacks, cobbles, fence boards, windows"
+  },
+  {
+   "k": "procedural terrain",
+   "where": "yard, lane with ruts, hills"
+  },
+  {
+   "k": "PBR materials",
+   "where": "brick, timber, tin, iron, cloth, water in the puddles"
+  }
+ ],
+ "items": [
+  {
+   "name": "cotton sack of flour, lying, printed TALLGRASS FLOUR 48 LBS",
+   "id": "mill_flour_sack"
+  },
+  {
+   "name": "round concrete grain silo with a tin cap and a ladder",
+   "id": "mill_grain_silo"
+  },
+  {
+   "name": "sliding plank door on its iron rail",
+   "id": "mill_dock_door"
+  },
+  {
+   "name": "hoist beam with wheel, rope, hook and a sling of three flour sacks",
+   "id": "mill_hoist"
+  },
+  {
+   "name": "worn board fence, one length of 2.4 m",
+   "id": "mill_board_fence"
+  },
+  {
+   "name": "tarred telegraph pole with two arms and glass insulators",
+   "id": "mill_telegraph_pole"
+  },
+  {
+   "name": "corrugated tin canopy on timber posts with a painted name board",
+   "id": "mill_dock_canopy"
+  },
+  {
+   "name": "raised timber loading dock with steps",
+   "id": "mill_loading_dock"
+  },
+  {
+   "name": "cast-iron platform scale with a brass beam",
+   "id": "mill_platform_scale"
+  },
+  {
+   "name": "black enamel cone lamp on its cord; it can be lit",
+   "id": "mill_stock_lamp"
+  },
+  {
+   "name": "red cast-iron roller stand of a flour mill",
+   "id": "mill_roller_stand"
+  },
+  {
+   "name": "tin cyclone that settles the flour dust",
+   "id": "mill_dust_cyclone"
+  },
+  {
+   "name": "wooden pallet",
+   "id": "grocery_pallet"
+  },
+  {
+   "name": "wooden crate",
+   "id": "grocery_wooden_crate"
+  },
+  {
+   "name": "oak barrel",
+   "id": "grocery_barrel"
+  },
+  {
+   "name": "hand truck",
+   "id": "grocery_hand_truck"
+  }
+ ],
+ "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-26",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/mill_yard/",
+ "glb": null,
+ "status": "not saved: the door test film (rough, mid, final) has not been rendered",
+ "facts": "See proof/mill_yard/rounds.md: brick mill with parapets above the roof, four steel silos 45 ft high and 23 ft across, covered loading dock (Minden Flour Milling Company, Nevada, National Register form 78001721); loading doors on the upper floors with a hoist under a hood, the name on the brick (Eureka Flour Mill, Maryland Historical Trust). [A] four storeys, arched window heads, concrete silos 19 ft across, the plan, all travels.",
+ "parts": "sz/ours/models/spares/mill_yard.json"
+}
