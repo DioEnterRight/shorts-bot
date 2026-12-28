@@ -12837,12 +12837,23 @@
    "source": "built by sz/ours/blender/log_raft.py for Cons & Coins, 2026-12-26; make-up after D. C. Beard's Crusoe raft (Wikisource)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/log_raft/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/log_raft.glb",
    "triangles": null,
    "budget": "Big thing: up to 150,000 triangles.",
    "facts": "Beard: a raft of straight logs under a foot thick held by cross strips. [A] size 2.6 x 1.8 m, nine logs, three poles, rope lashings, loose log.",
-   "poly": null,
-   "grips": [],
+   "poly": 124428,
+   "grips": [
+    {
+     "name": "punt pole handle",
+     "part": "punt pole",
+     "kind": "pull",
+     "at": {
+      "x": 0.14,
+      "y": 0.32,
+      "z": 0.83
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -12867,7 +12878,28 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    2.612,
+    0.3487,
+    1.8195
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "loose log",
+     "part": "loose log",
+     "kind": "push",
+     "motion": "drawn out from under the cross poles along its length",
+     "limits": {
+      "m": [
+       0,
+       0.9
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "clay_pots",
