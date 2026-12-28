@@ -21,7 +21,7 @@
 - `intended`: what the script WANTS although it would look broken (a ghost, somebody flying, a thing cut open to show its inside, upside down, bursting ...), each with the words of its line. The judge says yes to it at the script
   or at the look picture; after that nothing can be excused. Nothing of the kind in the story = `[]`. The form stands in the brief.
 - `place`: only for the background sound: amb_street amb_market amb_harbour amb_night amb_rain amb_birds amb_factory amb_station amb_kitchen amb_room amb_wind.
-- A jump in time or place costs one of the film's two hard cuts. Plan them while writing: never more than two jumps in a story.
+- A jump in time or place costs one of the film's three hard cuts. Plan them while writing: never more than three jumps in a story.
 - `shows`: English names of what proves the line on screen. `plant` and `payoff` name the same object, and it is in the `shows` of the plant's line.
 - `models_needed`: every vehicle, machine, building and special thing, as the sources describe it. When it is in the film (look, rough) move its row to `models` and
   put the file's name without .js into `module`: a thing of the library, or your own after `studio.py thing ... save`.
