@@ -33,6 +33,9 @@ function weave(P, time, wind) {
       const sag = Math.min(1.55, sag0 * (.30 + .70 * Math.min(1, s / .25)) + (.10 + .16 * (1 - w)) * k * (1 - .4 * r) + .07 * v * k * Math.sin(ph3 + 1.8 * r)) , c = Math.cos(sag);
       x += step * c * Math.cos(swing) + step * .10 * fold * (1 - c); y -= step * Math.sin(sag) * (1 - .10 * fold * Math.abs(Math.sin(swing))); z += step * (c * Math.sin(swing) + .55 * Math.sin(sag) * Math.sin(swing)); } }
 }
+// thin cloth lets the sun through: a fold turned away from the light glows in its own colour instead of going black
+const thin = m => { m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );', `reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );
+	reflectedLight.directDiffuse += ( .55 * saturate( - dot( geometryNormal, directLight.direction ) ) + .16 * ( 1. - abs( dot( geometryNormal, directLight.direction ) ) ) ) * directLight.color * BRDF_Lambert( material.diffuseColor );`)); }; m.customProgramCacheKey = () => 'thin-cloth-1'; return m; };
 function cloth(material) {
   const n = (NU + 1) * (NV + 1), rim = []; for (let i = 0; i < NU; i++) rim.push([i, 0]); for (let j = 0; j < NV; j++) rim.push([NU, j]); for (let i = NU; i > 0; i--) rim.push([i, NV]); for (let j = NV; j > 0; j--) rim.push([0, j]);
   const G = new THREE.BufferGeometry(), pos = new Float32Array((2 * n + 2 * rim.length) * 3), nor = new Float32Array(pos.length), uv = new Float32Array(pos.length / 3 * 2), ix = [], id = (i, j) => j * (NU + 1) + i;
@@ -49,10 +52,13 @@ function cloth(material) {
   return mesh;
 }
 
+// matt aluminium keeps its shine under its own brightness: against a low sun the flat faces went white
+const calm = m => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('vec3 totalDiffuse =', `{ vec3 cap = .7 * ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) + .03; reflectedLight.directSpecular = min( reflectedLight.directSpecular, cap ); reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, cap ); }
+	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => k + ' calm'; return m; };
 export async function build(ctx, { parent = null, scale = 1, flag = 'czech', wind = .62 } = {}) {
   const S = await kit(ctx), tex = f => f?.isTexture ? f : typeof f === 'string' ? sewn(FLAGS[f] || FLAGS.plain) : sewn((c, w, h) => c.drawImage(f, 0, 0, w, h));
-  const mat = new THREE.MeshPhysicalMaterial({ roughness: .74, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), bumpMap: knit(), bumpScale: .35, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .10 }), C = cloth(mat), show = f => { const t = tex(f); mat.map = mat.emissiveMap = t; mat.needsUpdate = true; }; show(flag);
-  const mats = { concrete: S.concrete, zinc: finer(own(S.galvanized, { color: '#dfe3e4', metalness: .55, envMapIntensity: 1.8 }), 3), steel: S.steel, slot: S.slot, polewhite: S.paint('#e8e7e1', { wear: .25, gloss: .55 }), alu: own(S.steel, { color: '#c6c9ca', roughness: .5, metalness: .6 }), nylon: new THREE.MeshStandardMaterial({ color: '#dcd8cc', roughness: .5 }), gilt: own(S.brass, { color: '#f0c050', roughness: .32, metalness: .62, envMapIntensity: 2.4 }), rope: new THREE.MeshStandardMaterial({ map: lay(), roughness: .9 }), toggle: S.oak };
+  const mat = new THREE.MeshPhysicalMaterial({ roughness: .74, sheen: .35, sheenRoughness: .5, sheenColor: new THREE.Color('#ffffff'), bumpMap: knit(), bumpScale: .35, emissive: new THREE.Color('#ffffff'), emissiveIntensity: .10 }), C = cloth(thin(mat)), show = f => { const t = tex(f); mat.map = mat.emissiveMap = t; mat.needsUpdate = true; }; show(flag);
+  const mats = { concrete: S.concrete, zinc: finer(own(S.galvanized, { color: '#dfe3e4', metalness: .55, envMapIntensity: 1.8 }), 3), steel: S.steel, slot: S.slot, polewhite: S.paint('#e8e7e1', { wear: .25, gloss: .55 }), alu: calm(own(S.steel, { color: '#b9bdbf', roughness: .76, metalness: .35 })), nylon: new THREE.MeshStandardMaterial({ color: '#dcd8cc', roughness: .5 }), gilt: own(S.brass, { color: '#f0c050', roughness: .32, metalness: .62, envMapIntensity: 2.4 }), rope: new THREE.MeshStandardMaterial({ map: lay(), roughness: .9 }), toggle: S.oak };
   // the truck turns on the pole and takes the halyard and the flag with it: the rope is made fast at the cleat, so below the flag it lies in a slow twist round the pole
   let K = null, seen = '', bent = 0; const Y0 = 1.30, Y1 = 4.40, turned = y => clamp((y - Y0) / (Y1 - Y0)), UP = new THREE.Vector3(0, 1, 0), spin = new THREE.Quaternion();
   const twist = (group, a) => { if (a === bent) return; bent = a; group.traverse(m => { if (!m.isMesh || !/^halyard/.test(m.name)) return; const G = m.geometry, base = m.userData.straight ??= { position: G.attributes.position.array.slice(), normal: G.attributes.normal.array.slice() };
