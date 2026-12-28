@@ -26,6 +26,10 @@ write whole files, do not explain them.
 2. Something missing? Tell the buyer what it is for, ask, then `python "<this folder>/setup.py" --install-tools`. (No Python at all: Windows `winget install Python.Python.3.12`, macOS `brew install python@3.13`; 3.14 and newer do not work yet.)
 3. The buyer picks an empty folder. `python "<this folder>/setup.py" "<that folder>"` (5 to 15 minutes, mostly downloads). From here on work inside that folder.
 
+<!-- only:free -->
+The free quota can end in the middle of a video. Nothing is lost: `python studio.py next <video>` says where to go on. More free keys, less waiting: guide/free_keys.md.
+<!-- /only -->
+
 ## 2. Ask (every video)
 Ask these four, one at a time, with your suggestion:
 1. **Topic.** An idea of theirs, or offer three. Any subject. A true story needs two sources that you really read (step 3). A story of their own is fine too and is told as made up.

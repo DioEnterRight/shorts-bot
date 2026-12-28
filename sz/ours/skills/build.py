@@ -336,7 +336,8 @@ def words(s: Skill) -> None:
     s.text("SKILL.md", fill((SRC / "SKILL.md").read_text(encoding="utf-8")))
     s.text("setup.py", (SRC / "setup.py").read_text(encoding="utf-8"))
     for f in sorted((SRC / "guide").glob("*.md")):
-        s.text(f"guide/{f.name}", fill(f.read_text(encoding="utf-8")))
+        if (t := fill(f.read_text(encoding="utf-8"))).strip():      # a guide for the other kind of skill stays out
+            s.text(f"guide/{f.name}", t)
 
 
 def leaks(s: Skill) -> list[str]:
