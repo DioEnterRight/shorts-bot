@@ -60,10 +60,24 @@ def sha256(p: Path) -> str:
     return h.hexdigest()
 
 
+def beside_film(ep: Path) -> list[Path]:
+    """The film's own files beside film.js that it really loads (world.js, camera.js, things.js …), followed from film.js. A dry run or an old copy that
+    nothing loads does not count, and main.js is the engine's. (28 Dec: a film's world.js and camera.js were changed and its hash stayed the same.)"""
+    seen, todo = set(), ["film.js"]
+    while todo:
+        f = ep / todo.pop()
+        for n in re.findall(r"""['"]\./([\w-]+\.m?js)(?:\?[^'"]*)?['"]""", f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else ():
+            if n not in seen and n not in ("film.js", "main.js") and (ep / n).is_file():
+                seen.add(n)
+                todo.append(n)
+    first = [n for n in ("world.js", "camera.js") if n in seen]      # this order is in the records of the films made on 28 Dec
+    return [ep / n for n in first + sorted(seen - set(first))]
+
+
 def film_sha(ep: Path) -> str:
     """sz_rules.film_sha, here once more because this file runs alone on the render account (a test holds the two together)."""
     h, skip = hashlib.sha256(), {"out", "audio", "refs", "node_modules"}
-    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
+    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")] + beside_film(ep)
     mods = sorted(p for p in ep.rglob("*") if p.is_file() and p.suffix in (".js", ".mjs", ".json") and len(p.relative_to(ep).parts) > 1 and p.relative_to(ep).parts[0] not in skip)
     for p in top + mods:
         h.update(p.relative_to(ep).as_posix().encode() + b"\0" + (p.read_bytes() if p.is_file() else b"missing") + b"\0")
@@ -98,12 +112,16 @@ def lean(ep: Path, to: Path) -> Path:
             continue
         if rel.parts[0] == "variety" and p.name != "caption.json":
             continue
+        if rel.as_posix() in ("notes.json", "maker_notes.json", "meta.json", "kit_timeline.json"):      # the maker's own papers: no picture reads them
+            continue
         (to / rel).parent.mkdir(parents=True, exist_ok=True)
         if rel.as_posix() == "lines.json":
             j = json.loads(p.read_text(encoding="utf-8"))
             j = j if isinstance(j, dict) else {"lines": j}
             small = {**{k: j[k] for k in ("lang", "pauses") if k in j}, "lines": [{k: x[k] for k in LEAN if k in x} for x in j.get("lines", [])]}
             (to / rel).write_text(json.dumps(small, ensure_ascii=False), encoding="utf-8")
+        elif p.suffix == ".js" and re.search(rb"\bDio\b", raw := p.read_bytes()):      # a person's name in a remark does not go public
+            (to / rel).write_bytes(re.sub(rb"\bDio\b", b"the owner", raw))
         else:
             shutil.copyfile(p, to / rel)
     return to

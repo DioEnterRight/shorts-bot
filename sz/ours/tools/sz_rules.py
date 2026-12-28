@@ -102,11 +102,25 @@ def sha(path: Path) -> str:
 FILM_SKIP = {"out", "audio", "refs", "node_modules"}
 
 
+def beside_film(ep: Path) -> list[Path]:
+    """The film's own files beside film.js that it really loads (world.js, camera.js, things.js …), followed from film.js. A dry run or an old copy that
+    nothing loads does not count, and main.js is the engine's. (28 Dec: a film's world.js and camera.js were changed and its hash stayed the same.)"""
+    seen, todo = set(), ["film.js"]
+    while todo:
+        f = ep / todo.pop()
+        for n in re.findall(r"""['"]\./([\w-]+\.m?js)(?:\?[^'"]*)?['"]""", f.read_text(encoding="utf-8", errors="replace")) if f.is_file() else ():
+            if n not in seen and n not in ("film.js", "main.js") and (ep / n).is_file():
+                seen.add(n)
+                todo.append(n)
+    first = [n for n in ("world.js", "camera.js") if n in seen]      # this order is in the records of the films made on 28 Dec
+    return [ep / n for n in first + sorted(seen - set(first))]
+
+
 def film_sha(ep: Path) -> str:
-    """One hash of everything that makes the picture: film.js, index.html, lines.json, timeline.json and every .js/.json module of the episode
+    """One hash of everything that makes the picture: film.js, index.html, lines.json, timeline.json, what film.js loads beside itself and every .js/.json module of the episode
     (props/, sets/, cast/, lib/, world/, core/, kit/ …; not out/, audio/, refs/). A sack lives in props/: changing it reopens the gates too."""
     h = hashlib.sha256()
-    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")]
+    top = [ep / n for n in ("film.js", "index.html", "lines.json", "timeline.json")] + beside_film(ep)
     mods = sorted(p for p in ep.rglob("*") if p.is_file() and p.suffix in (".js", ".mjs", ".json") and len(p.relative_to(ep).parts) > 1
                   and p.relative_to(ep).parts[0] not in FILM_SKIP)
     for p in top + mods:
