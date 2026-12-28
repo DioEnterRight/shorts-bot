@@ -1,0 +1,37 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'ticket stub', 'power': 'none', 'era': [1880, 1930], 'region': 'US', 'scale': 1.4}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [0.3172, 0.0451, 0.2272] m vs target [0.328, 0.045, 0.227] (worst 3.3%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "380 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.3172,
+  0.0451,
+  0.2272
+ ],
+ "triangles": 380
+}

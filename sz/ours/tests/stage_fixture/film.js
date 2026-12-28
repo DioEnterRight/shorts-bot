@@ -74,10 +74,13 @@ export async function build(ctx) {
   // set pieces: two crates, a stool, the parcel, a cup (only for pop / cutpop)
   // the bag mode plays in profile: the crate stands between A and B, A lifts the bag off it and holds it out, B takes it and sets it down again
   const CH = bad === 'mailbag' ? .42 : .62;   // the tall bag stands on lower crates: its neck at chest height
+  // held from the first frame, passed from A to B and kept (nothing is set down): HK the model, HL how it lies in the fist: where its own x and y axes point (F = to the lens)
+  const HK = { hat: 'top_hat', hatgap: 'top_hat', paintbrush: 'paint_pot', paintbrushgap: 'paint_pot', stub: 'ticket_stubs', stubgap: 'ticket_stubs' }[bad], HELDM = HK ? await import(`./props/${HK}.js`) : null, BRDM = bad === 'board' ? await import('./props/sign_board.js') : null;
   const crate1 = box(.5, CH, .5, '#8a5a32', 'crate 1'), crate2 = box(.5, CH, .5, '#7b4f2b', 'crate 2');
-  crate1.position.copy(bad === 'mailbag' ? at(1.2, 0, -.05) : at(.6, 0, -.55)); crate2.position.copy(bad === 'mailbag' ? at(2.1, 0, -1.5) : at(['mailbagin', 'lamp', 'lampgap'].includes(bad) || ['stamp', 'stampgap', 'ticket', 'ticketgap'].includes(bad) ? .8 : .86, 0, ['lamp', 'lampgap', 'stamp', 'stampgap', 'ticket', 'ticketgap'].includes(bad) ? .3 : .45)); ctx.scene.add(crate1, crate2); if (bad === 'mailbag') { const mat = box(2.2, .012, 2.6, '#8c5a4a', 'floor mat'); mat.position.copy(at(1.2, 0, 0)); ctx.scene.add(mat); }
+  if (BRDM) crate1.visible = false;   // the board is carried all through, both its side edges and both fists in view: no crate in front of it
+  crate1.position.copy(bad === 'mailbag' ? at(1.2, 0, -.05) : at(.6, 0, -.55)); crate2.position.copy(bad === 'mailbag' ? at(2.1, 0, -1.5) : at(['mailbagin', 'lamp', 'lampgap'].includes(bad) || ['stamp', 'stampgap', 'ticket', 'ticketgap'].includes(bad) ? .8 : .86, 0, ['lamp', 'lampgap', 'stamp', 'stampgap', 'ticket', 'ticketgap'].includes(bad) ? .3 : .45)); if (!HELDM) ctx.scene.add(crate1, crate2); if (bad === 'mailbag') { const mat = box(2.2, .012, 2.6, '#8c5a4a', 'floor mat'); mat.position.copy(at(1.2, 0, 0)); ctx.scene.add(mat); }
   const st = stool(ctx); ST.named(st.group, 'stool'); st.group.position.copy(at(1.55, 0, .45)); if (bad !== 'sit') ctx.scene.add(st.group);
-  const one = ['stamp', 'stampgap', 'ticket', 'ticketgap', 'farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
+  const one = !!HELDM || ['stamp', 'stampgap', 'ticket', 'ticketgap', 'farhand', 'covered', 'midface', 'gap', 'bucket', 'sackin', 'mailbagin', 'lamp', 'lampgap'].includes(bad), round = ['sack', 'sackgap', 'sackin'].includes(bad);   // the planted hand mistakes (and the bucket, the lamp) are carried in one hand
   const pg = { covered: [0, 0, 0], midface: [0, 0, .13], gap: [0, -.2, 0] }[bad] || [0, .11, 0];   // where the parcel sits from its origin (the hand, for 'handle')
   const sackGeo = () => new THREE.SphereGeometry(.5, 24, 16).scale(.38, .3, .32).translate(0, bad === 'sackin' ? 0 : .15, 0);   // a full mail sack, .38 × .30 × .32 m
   // library models (sz/ours/models): the GPO mail bag by its neck and belly (grip 'neck'),
@@ -89,25 +92,27 @@ export async function build(ctx) {
     if (BAGM) bagGrip = { neck: inner.dims.neck, belly: inner.dims.belly };
     inner.group.position.y = bad === 'mailbagin' ? -inner.dims.H / 2 : bad === 'stampgap' ? -.16 : ['lampgap', 'ticketgap'].includes(bad) ? -.08 : 0;   // planted: the palm at the bag's middle (inside it) / the lamp 8 cm under the hand
     g.add(inner.group); g.name = BAGM ? 'mail bag' : STM ? 'stamp' : TKM ? 'rail ticket' : 'hand lamp'; return g; };
-  const parcel = BAGM || LAMPM || DESKM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
-  if (bad !== 'bucket' && !BAGM && !LAMPM && !DESKM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
+  const heldProp = () => { const g = new THREE.Group(), m = BRDM ? BRDM.board(ctx) : HK === 'top_hat' ? HELDM.hat(ctx) : HK === 'paint_pot' ? HELDM.brush(ctx) : HELDM.stub(ctx); g.add(m); g.name = BRDM ? 'sign board' : { top_hat: 'top hat', paint_pot: 'paint brush', ticket_stubs: 'ticket stub' }[HK]; return g; };
+  const parcel = HELDM || BRDM ? heldProp() : BAGM || LAMPM || DESKM ? libProp() : bad === 'bucket' ? bucket() : round ? new THREE.Mesh(sackGeo(), new THREE.MeshStandardMaterial({ color: '#b9a57e', roughness: .95 })) : new THREE.Mesh(new THREE.BoxGeometry(.34, .22, .26).translate(...pg), new THREE.MeshStandardMaterial({ color: '#c9a46a', roughness: .8 }));
+  if (bad !== 'bucket' && !BAGM && !LAMPM && !DESKM && !HELDM && !BRDM) parcel.name = round ? 'sack' : 'parcel'; parcel.castShadow = true; ctx.scene.add(parcel);
   const cup = box(.12, .14, .12, '#2a6fb0', 'cup'); ctx.scene.add(cup); cup.visible = false;
   const a = R6.make(ctx, CAST.hero), b = R6.make(ctx, CAST.fireman), c = bad === 'reveal' ? R6.make(ctx, CAST.stoker) : null;
   const pA = at(bad === 'mailbagin' ? 1.3 : 1.2, 0, bad === 'mailbag' ? -.62 : -.55),
-    pB = at(1.2, 0, bad === 'mailbag' ? .62 : .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
+    pB = at(1.2, 0, bad === 'mailbag' ? .62 : BRDM ? 1.05 : .45), pC = at(-2.0, 0, -1.4);   // side by side across the frame: the handoff is in profile, not along the lens
   const mid = pA.clone().lerp(pB, .5).add(V(0, 1.0, 0));
   // the parcel's life: on crate 1 → A (1.1 s) → B (3.0 s) → on crate 2 (4.5 s), in both hands on its sides (grip 'sides': the parcel drives the hands).
   // The one-hand modes use the camera-side hand (ST.camSide); farhand the other one
-  const lib = !!(BAGM || LAMPM || DESKM), camP0 = DESKM ? at(-1.8, 1.9, .05) : LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.6, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
+  const lib = !!(BAGM || LAMPM || DESKM || HELDM || BRDM), camP0 = BRDM ? at(-1.7, 1.2, -.75) : DESKM || HELDM ? at(-1.8, 1.9, .05) : LAMPM ? at(-2.2, 2.3, .1) : BAGM ? at(-2.3, 1.6, -.15) : at(-2.6, 1.25, .1), sA0 = ST.camSide(pA, yawTo(pA, pB), camP0), sA = bad === 'farhand' ? (sA0 === 'L' ? 'R' : 'L') : sA0, sB = ST.camSide(pB, yawTo(pB, pA), camP0);
   const along = at(0, 0, 1).sub(at(0, 0, 0)).normalize();   // across the frame, from A to B
   // a card 1 mm thick lies on a board over each crate: tools/stagecheck.mjs looks for a prop's support from 1 cm under its top, which on a bare crate is inside the crate (it then reports 'floating')
   const RY = TKM ? .635 : .62; if (TKM) for (const [i, p] of [[.76, .62, -.50], [.85, .62, .31]].entries()) { const bd = box(.16, .015, .18, '#6b4a2c', 'desk board ' + (i + 1)); bd.position.copy(at(...p)); ctx.scene.add(bd); }
   const ly = TKM ? { yaw: Math.atan2(-along.z, along.x) } : LAMPM || STM ? { yaw: 0 } : {};   // the card runs from its held end toward B   // the lamp: its bail in the plane facing the lens (seen edge-on, the near leg of the bail ran up over the front of the fist), along the line between A and B
   const lx = LAMPM ? .66 : DESKM ? .76 : .8;   // the lamp stands on the crate's far half: a hand at rest beside the holder clears it; B sets it down on crate 2 (moved .15 m toward A for the lamp) in front of B, within reach while B faces A, and clear of B's hands at rest
-  const keys = one ? [{ t: 0, rest: at(lx, RY, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: TOPG ? at(.85, RY, .26) : at(lx, .62, .45), ...ly }]
+  const SOLO = HK === 'ticket_stubs';   // a stub as small as a thumb: one person holds it and turns it to the lens (in a pass the two fists cover it)
+  const keys = SOLO ? [{ t: 0, hand: [a, sA] }] : HELDM ? [{ t: 0, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }] : BRDM ? [{ t: -2, hidden: true, why: 'before the film: he comes with the board in his hands' }, { t: -1, by: a }] : one ? [{ t: 0, rest: at(lx, RY, -.55), ...ly }, { t: 1.1, hand: [a, sA] }, { t: 3.0, hand: [b, sB] }, { t: 4.5, rest: TOPG ? at(.85, RY, .26) : at(lx, .62, .45), ...ly }]
     : [{ t: 0, rest: BAGM ? at(1.2, CH, -.12) : at(.6, CH, -.55), ...(BAGM ? { yaw: -yawTo(pA, pB) } : {}) }, { t: 1.1, by: a, across: 'short', near: sA0 }, { t: 3.0, by: b, across: 'short', near: sB }, { t: 4.5, rest: BAGM ? at(1.2, CH, .04) : at(.94, .62, .5), ...(BAGM ? { yaw: -yawTo(pA, pB) } : {}) }];
   const trk = ST.track(ctx, parcel, keys, { skip: m => /^figure/.test(m.name), grip: one ? 'handle' : bad === 'mailbag' ? 'neck' : ['sack'].includes(bad) ? 'round' : 'sides', reach: bad === 'mailbag' ? 1.05 : .8, pass: bad === 'mailbag' ? 1.3 : .9, release: bad === 'mailbag' ? 1.1 : .9, leave: [.3, .5], ...(bad === 'surface' ? { approach: [0, -.25] } : {}), ...(bad === 'mailbag' ? bagGrip : {}) });
-  const camMain = [...camP0.toArray(), ...(lib ? at(1.15, .75, BAGM ? -.02 : .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
+  const camMain = [...camP0.toArray(), ...(BRDM ? at(1.2, .92, -.55) : lib ? at(1.15, .75, BAGM ? -.02 : .05) : at(1.2, .7, .05)).toArray(), 52];   // a library model's grip is on its top: the camera is raised (1f camera otherwise)
   const camRev = [...at(2.9, 1.6, .3).toArray(), ...at(-1.4, .8, -.7).toArray(), 56];
   const cutT = 3.5, useCut = bad === 'reveal' || bad === 'cutpop';
   const camAt = t => { const c0 = useCut && t >= cutT ? camRev : camMain, k = useCut && t >= cutT ? (t - cutT) * .02 : t * .015;   // slow drift
@@ -128,12 +133,12 @@ export async function build(ctx) {
       let pa = pA.clone(); if (bad === 'teleport' && t >= 2.0) pa.add(V(0, 0, 1.0));
       if (bad === 'sunk') pa.y -= .5;
       if (bad === 'float') pa.add(V(0, .5 * ss(seg(t, 1.6, 2.1)) * (1 - ss(seg(t, 2.9, 3.3))), 0));
-      const yA = TOPG || bad === 'mailbag' ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
+      const yA = BRDM ? turn(yawTo(pA, camP0), yawTo(pA, pB), .3 * (1 - ss(seg(t, .8, 1.8)))) : SOLO ? turn(yawTo(pA, pB), yawTo(pA, camP0), .4 * ss(seg(t, .8, 1.8))) : TOPG || HELDM || bad === 'mailbag' ? yawTo(pA, pB) : turn(yawTo(pA, crate1.position), BAGM ? yawTo(pA, pB) : turn(yawTo(pA, pB), yawTo(pA, camP0), .5), ss(seg(t, 1.6, 2.4)));   // turns from the crate to B (the 1f modes: at 3/4 to the camera; the bag: to B, a 3/4 holder turned the round bag in the pass and B's fist slid on it)
       let SA = R6.stand(a.G, pa.toArray(), yA, t, { seed: 1 });
       // B: takes it from A (3.0 s), turns to crate 2 and sets it down (3.8–4.5 s), lets go, sits on the stool (5.0–5.6 s)
       let pb = pB.clone(); if (bad === 'through') pb = pB.clone().lerp(at(4.4, 0, .2), ss(seg(t, .4, 2.2)));
       const yC = yawTo(pB, at(-2.6, 0, .1)), yH = yawTo(pB, pA), yP = yawTo(pB, crate2.position);   // B faces the camera, turns to A for the handoff, to crate 2, back
-      const yB = bad === 'mailbag' ? yH : t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : TOPG || bad === 'mailbag' ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
+      const yB = BRDM ? yawTo(pB, camP0) : bad === 'mailbag' ? yH : t < 2.6 ? turn(yC, yH, ss(seg(t, 2.0, 2.6))) : TOPG || HELDM || bad === 'mailbag' ? yH : t < 3.8 ? turn(yH, yP, ss(seg(t, 3.3, 3.8))) : turn(yP, yC, ss(seg(t, 5.2, 5.8)));
       let SB = R6.stand(b.G, pb.toArray(), yB, t, { seed: 2 });
       if (one) {   // one hand at the parcel's origin (the planted hand mistakes)
         const LH = LAMPM ? { at: [.4, .14, -.27] } : {};   // the lamp is carried further out from the chest (at .27 m its bail's far leg went into the holder's body)
@@ -141,11 +146,14 @@ export async function build(ctx) {
           const to = trk.reach(Math.min(t, 1.05)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sA, ...LH }).hands[sA].mix[1];
           const above = { ...fist, grip: to.clone().add(V(0, .15, 0)) }, up = { ...fist, grip: to.clone().add(V(.3, .1, 0)) };   // up at the holder's side, over, then down onto the handle (a straight reach from the hip passed through and behind the drum)
           SA = A.over(SA, { hands: { [sA]: t < .8 ? { mix: [A.REST, up, ss(seg(t, .6, .8))] } : t < .95 ? { mix: [up, above, ss(seg(t, .8, .95))] } : t < 1.1 ? { mix: [above, fist, ss(seg(t, .95, 1.1))] } : t < 1.25 ? fist : { mix: [fist, carry, ss(seg(t, 1.25, 1.75))] } }, holds: t >= 1.1, hand: sA, vessel: 0, ...(t < 1.3 ? { lookAt: to } : {}) }); }
-        else if (t < 1.5) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
-        else if (t < 2.6) SA = A.over(SA, A.hold({ side: sA, ...LH }));
+        else if (t < 1.5 && !HELDM) SA = A.over(SA, A.take(seg(t, .7, 1.5), { to: trk.reach(Math.min(t, 1.05)), side: sA, ...LH }));
+        else if (t < 2.6 || SOLO) SA = A.over(SA, A.hold({ side: sA, ...LH }));
+        else if (HK === 'top_hat' && t >= 3.0) { const on = { grip: mid, kind: 'open', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, off = { ...on, grip: mid.clone().lerp(pA.clone().setY(mid.y), .72).add(V(0, .26, 0)) };   // the hat: the giver's hand opens and lifts off the brim's edge towards himself and stays up, well clear (sinking, it went through the crown; nearer, it brushed the brim again at 3.3 s)
+          SA = A.over(SA, { hands: { [sA]: { mix: [on, off, ss(seg(t, 2.96, 3.2))] } }, holds: false, hand: sA, vessel: 0 }); }
         else SA = A.over(SA, A.give(Math.max(.04, seg(t, 2.6, 3.4)), { to: mid, side: sA, ...LH }));
-        if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().add(V(0, .1, 0)) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
-        else if (t >= 3.4 && t < 4.1) SB = A.over(SB, A.hold({ side: sB, ...LH }));
+        if (SOLO) { /* nobody takes it */ }
+        else if (t >= 2.6 && t < 3.4) SB = A.over(SB, A.take(seg(t, 2.6, 3.4), { to: LAMPM ? mid.clone().add(V(0, -.04, .065)) : TKM ? mid.clone().add(V(0, .1, 0)) : STM ? mid.clone().add(V(0, -.045, .03)) : mid, side: sB, ...LH }));   // the lamp: B's fist on the bail's shoulder beside A's (at the apex they overlapped), not round A's mitten
+        else if (t >= 3.4 && (t < 4.1 || HELDM)) SB = A.over(SB, A.hold({ side: sB, ...LH }));
         else if (TOPG && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];
           const open = { ...fist, kind: 'open', palmB: [0, -1, .3], grip: to.clone().add(V(0, .03, 0)) }, clear = { ...open, grip: to.clone().add(V(0, .1, 0)) }, off = { ...open, grip: to.clone().add(V(.12, .16, .12)) };
@@ -165,6 +173,9 @@ export async function build(ctx) {
       trk.update(t);
       if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.0, 1.1)) * (1 - ss(seg(t, 4.6, 4.9))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
         parcel.updateWorldMatrix(true, false); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up, face, up.clone().cross(face))).premultiply(parcel.getWorldQuaternion(new THREE.Quaternion()).invert()); card.quaternion.identity().slerp(q, k); }
+      if (HELDM) { const m = parcel.children[0], up = V(0, 1, 0), F = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize(), [x, y] = { top_hat: [V(0, -1, 0), F], paint_pot: [up.clone().cross(F), up], ticket_stubs: [up, F] }[HK];   // the hat hangs by its brim with its crown to the lens, the brush points down and leans sideways in the plane of the fist (leaning to the lens it came out through the fist's face), the stub stands on its held end
+        parcel.updateWorldMatrix(true, false); m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, x.clone().cross(y))).premultiply(parcel.getWorldQuaternion(new THREE.Quaternion()).invert());
+        if (/gap$/.test(bad) || SOLO) m.position.copy(V(0, /gap$/.test(bad) ? -.16 : .034, 0).applyQuaternion(parcel.getWorldQuaternion(new THREE.Quaternion()).invert())); }   // planted: 16 cm under the hand; the stub is pinched at its lower end by the top of the fist (at the palm's middle the mitten swallows it)
       if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
       if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
       cup.position.copy(at(.3, 0, -.25)); cup.visible = (bad === 'pop' && t >= 2.0) || (bad === 'cutpop' && t >= cutT);

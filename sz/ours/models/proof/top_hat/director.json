@@ -1,0 +1,111 @@
+{
+ "id": "top_hat",
+ "quality": {
+  "ok": false,
+  "ours": 3.12,
+  "refs": 3.35,
+  "pictures": {
+   "t2.00.jpg": 2.4,
+   "t3.00.jpg": 3.0,
+   "t1.00.jpg": 3.45,
+   "t0.00.jpg": 3.65
+  },
+  "below": [
+   "detail",
+   "surface",
+   "design"
+  ],
+  "weakest": [
+   "t2.00.jpg: hat on table: it floats with no contact shadow and the black is flat -> ground it with an occlusion shadow under the brim and add a felt texture"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t2.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, surface, design",
+   "what": "built below the pack's own models: t2.00.jpg has 2.4 of 5, every picture needs 2.6 (this model 3.12, the pack 3.35); weakest in detail, surface, design"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t2.00.jpg: hat on table: it floats with no contact shadow and the black is flat -> ground it with an occlusion shadow under the brim and add a felt texture",
+   "where": "t2.00.jpg",
+   "fix": "ground it with an occlusion shadow under the brim and add a felt texture"
+  }
+ ],
+ "module_sha": "6ac8a13b10a0dc13",
+ "hands_sha": "2bf7f01c1415598d",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "6ac8a13b10a0dc13+2bf7f01c1415598d",
+  "sight": "6857",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a black silk plush top hat with a flared crown (wider at the top than at the waist), a rolled bound brim, a grosgrain band with a flat bow, a tan leather sweatband and cream silk lining. I saw nothing from another type, era or region. The wine band is the film's costume and the facts mark it [A].",
+   "2": "Nothing floats, clips or shows a seam. At 3.00 s the hat is upside down and the open crown shows a sweatband and lining. That opening belongs to the real hat, with clean edges and thickness, so it is open. The small cream slit on the sweatband at left at 3.00 s is the bow the facts name, and it reads as a notch.",
+   "3": "It is drawn at 2x real size, above the style's 1.3-1.5x for a held hero prop. The maker says this is to suit the large puppet head. In the grip crops it sits next to a torso and reads as a big hat, but not absurd. This is a note, not a block.",
+   "4": "Yes. It has soft plush with sheen, a rolled brim edge that catches the light, a ribbed band and readable shapes, and it fits the warm light and the green and wood set. Nothing looks like a raw primitive.",
+   "5": "Yes. The crown is a lathed, hollow, flared profile and the brim is one rolled strip with a bound edge. Both read as curves, not boxes.",
+   "6": "Yes. The crown plush is matte with a sheen, the band is ribbed grosgrain, the brim edge is a corded binding, the inner band is leather and the lining is pale silk. Each reacts to light differently.",
+   "7": "No added part, motion or effect. The wine band and the flat bow are marked [A] in the facts."
+  },
+  "hands": {
+   "hat-g00": "ok",
+   "hat-g01": "ok",
+   "hat-g02": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "open"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "1.00 s, the crown profile",
+    "what": "The crown pinches in at the middle and flares strongly to the top and bottom. The sources give a slight flare of 21 7/8 in at the brim and 22 7/8 in at the top. The facts mark this exaggeration as [A].",
+    "viewer": "It reads as a stylised top hat. A few viewers may see an hourglass crown.",
+    "fix": "Optional: ease the waist so the flare is closer to the measured one."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t3.00.jpg",
+    "where": "3.00 s, inside the crown at left",
+    "what": "The small cream bow on the sweatband shows as a white slit. It is not in any source's position or shape.",
+    "viewer": "It may read as a notch in the band.",
+    "fix": "Optional: make the bow wider and flatter so it reads as silk."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "grip_sheet_model.jpg",
+    "where": "all three grips",
+    "what": "The hat is drawn at 2x real size, above the style's 1.3-1.5x for a held hero prop.",
+    "viewer": "A big hat, but it fits the large-headed puppet.",
+    "fix": "Optional: scale toward 1.5x if the hat looks too large in the final framing."
+   }
+  ],
+  "right": [
+   "The silk plush crown reads as real stuff, with a soft sheen and a flared shape.",
+   "The rolled brim with its corded edge catches the light well.",
+   "The hollow inside, with a leather sweatband and cream lining, is clean and finished.",
+   "The hands rest on the brim in all three grips with no clipping and no gap.",
+   "It sits well in the pack's look: warm light, clean shapes and a readable silhouette."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 3
+}

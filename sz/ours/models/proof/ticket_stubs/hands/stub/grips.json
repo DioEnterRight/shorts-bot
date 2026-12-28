@@ -1,0 +1,15 @@
+{
+ "mode": "stub",
+ "stagecheck_pass": true,
+ "module_sha": "247c1e5e808426f4",
+ "fixture": "ok   stub (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/ticket_stubs/hands/stub/g00_t0.00.jpg",
+   "t": 0.0,
+   "prop": "ticket stub",
+   "moment": "touch",
+   "hands": "hero R"
+  }
+ ]
+}
