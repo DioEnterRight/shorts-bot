@@ -111,6 +111,7 @@ export async function build(ctx, { parent = null, scale = 1, lit = 1, exhaust = 
   K.dims = { ...K.dims, H: 68.1, D: 6.6, deck: DECK, foot: s(1.12), capsuleRing: CAPSULE_RING.y };
   // ── flame and smoke: built at the first exhaust over 0 ──
   let fire = null; const low = s(1.12) - .02;
+  for (const n of [...moves.map(m => m.name), 'first stage', 'capsule']) K.node[n].userData.szFixed = true;   // bolted, hinged or held by the stage under them: they move only as the model opens
   node0.fire = st => { K.inner.position.y = st.stand ? 0 : -low * scale; if (!fire && st.exhaust > 0) { fire = plume(); K.node['first stage'].add(fire.group); } fire?.set(st.exhaust, st.time, st.stand); };
   return K.set({});
 }
