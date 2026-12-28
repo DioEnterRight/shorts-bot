@@ -12403,8 +12403,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/sign_board/",
-   "glb": null,
-   "status": "building: not through the pass yet",
+   "glb": "sz/ours/models/glb/sign_board.glb",
    "facts": "P. N. Hasluck, How to Write Signs, Tickets and Posters (a trade handbook of the period, scan at antiquepatternlibrary.org): old yellow pine is best for signboards; boards planed, laid edge to edge face down, ledges not more than 2 ft 6 in apart fixed to the back with strong screws, no glue in the joints. Atkinson, Sign Painting (gutenberg.org 67109, a US handbook, a little later): board signs priced with three coats of paint and lettering. Crash at Crush, 15 September 1896: 20,000 to 25,000 people expected, about 40,000 came (Wikipedia). [A] three boards, every size, the colours, the chalk lines, the figures' form, two screws a board. A British handbook stands in for US practice. The number changed by brush is the film's own story, not a record.",
    "grips": [
     {
@@ -12431,7 +12430,15 @@
      "k": "weathering",
      "where": "cracked paint along the joints, the old figure under the fresh cream"
     }
-   ]
+   ],
+   "poly": 3468,
+   "size_m": [
+    0.9,
+    0.6,
+    0.0493
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "paint_pot",
@@ -12524,9 +12531,9 @@
     "sz/ours/lib/stage.js (demo only)"
    ],
    "target_m": [
-    0.328,
-    0.05,
-    0.228
+    0.33,
+    0.049,
+    0.226
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",

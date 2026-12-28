@@ -21,6 +21,8 @@ Assumed: three boards, all sizes, colours, chalk lines, the form of the figures,
 - repairs: outer and inner line are two closed ellipses. The rest holds: number inside the border, the old figure shows faintly under the cream paint, the 4 follows the brush, battens and clenched nails on the back.
 
 ## r3
-- noughts are whole; number, border, boards and battens are right. No open defect.
+- defects: none seen on the sheet: the noughts are whole; number, border, boards and battens are right.
 
 Note from the film's maker (24.5 s): in the first version the figures ran into the border at both ends. Measured in this version: the figures end 32.2 cm from the middle on both sides, the border begins at 40.6 cm: 8.4 cm of cream on either side (seen in r3).
+- hands, first drawing: the camera cut the board's left side off and a crate stood in front, one fist hardly showed (director: fix). Drawn again with the holder in the middle of the picture, both side edges in view.
+- hands, second drawing: held by both side edges, whole face and number to be seen, stage check passed; director: pass.

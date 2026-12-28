@@ -1,0 +1,135 @@
+{
+ "id": "sign_board",
+ "quality": {
+  "ok": false,
+  "ours": 2.05,
+  "refs": 3.75,
+  "pictures": {
+   "t1.00.jpg": 1.2,
+   "t0.00.jpg": 2.3,
+   "t2.00.jpg": 2.3,
+   "t3.00.jpg": 2.4
+  },
+  "below": [
+   "design",
+   "detail",
+   "shape"
+  ],
+  "weakest": [
+   "t1.00.jpg: sign face: ghosted '2' bleeding through flat cream planks, no edge or bevel visible -> fix the overlapping digit layer, add a bevelled board edge and painted-wood grain",
+   "t0.00.jpg: sign board: thin flat slab, clean cream colour, no grain or edge -> give the board thickness, rounded edges, brushed-paint texture and chipped corners",
+   "t2.00.jpg: sign board: flat clean slab without bevel or wear -> add plank thickness, bevelled edges, paint grain and handling marks"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t1.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first design, detail, shape",
+   "what": "built below the pack's own models: t1.00.jpg has 1.2 of 5, every picture needs 2.6 (this model 2.05, the pack 3.75); weakest in design, detail, shape"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t1.00.jpg: sign face: ghosted '2' bleeding through flat cream planks, no edge or bevel visible -> fix the overlapping digit layer, add a bevelled board edge and painted-wood grain",
+   "where": "t1.00.jpg",
+   "fix": "fix the overlapping digit layer, add a bevelled board edge and painted-wood grain"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: sign board: thin flat slab, clean cream colour, no grain or edge -> give the board thickness, rounded edges, brushed-paint texture and chipped corners",
+   "where": "t0.00.jpg",
+   "fix": "give the board thickness, rounded edges, brushed-paint texture and chipped corners"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t2.00.jpg: sign board: flat clean slab without bevel or wear -> add plank thickness, bevelled edges, paint grain and handling marks",
+   "where": "t2.00.jpg",
+   "fix": "add plank thickness, bevelled edges, paint grain and handling marks"
+  }
+ ],
+ "module_sha": "a559355382a7ff08",
+ "hands_sha": "5a6fa5fa1cdb22d7",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a559355382a7ff08+5a6fa5fa1cdb22d7",
+  "sight": "1830",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The sign is three planed pine boards edge to edge, with two plain ledges screwed across the back. The front is a cream-painted face with a red border and a serif number. I see no motor, hinge, wheel, plastic or modern fitting. The face numerals are a typeset-looking serif, which is a note: the trade handbook says hand lettering.",
+   "2": "Nothing floats or passes through anything. The two seams on the front and the three on the back are thin dark lines, so there is no hole and no background shows through (gap: none). The ledges sit flat on the back boards and cross all three. In t1.00 (the repaint) a pale rectangular patch with a ghost '2' sits behind the new stroke. It is the old figure under fresh paint. It reads as a hard-edged rectangle at close range, which is a note.",
+   "3": "Drawn 0.90 x 0.60 x 0.05 m, which is about 1.3-1.5x a real small sign, so it fits a held hero prop. In the grip crop it is about as wide as the figure's torso and reads as carried with both hands at the lower sides.",
+   "4": "Yes. The pine has a warm grain, the seams catch the light, the painted face is smooth and the border is crisp. It is lit like the look_pack frames (warm light, soft shadow). It is not a stack of raw primitives.",
+   "5": "Mostly yes. Three boards with seams and two ledges give the form. The ledge spacing is about 0.6 m, under the 2 ft 6 in (0.76 m) the source gives. In t3.00 I count about 5-6 small screws per ledge. They read as screws, but slotted heads are not readable at this size, so I can't confirm twelve slotted screws. The knots on the back look slightly like flat ring decals. Both are notes.",
+   "6": "Yes. The painted face is smooth and satin. The raw back is a duller, grainier pine. The screws are small dark metal dots. They do not share one shine.",
+   "7": "Partly. The back looks used, with open seams and knots. The front is very clean at normal distance, with faint grain streaks only. The old-figure ghost shows only mid-repaint in t1.00. This is a note: a 1896 board would show a little more edge wear.",
+   "8": "No added part. The only oddity is the figure changing from 20,000 to 40,000 with no brush in view in the frames I saw. The facts line calls this the film's own story, so it is not a model fault."
+  },
+  "hands": {
+   "board-g00": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "front face, numerals '20,000'",
+    "what": "The numerals look typeset (a clean serif), not hand-lettered as the sign type says.",
+    "viewer": "The sign reads as a printed placard, not a painted trade sign. Few viewers would mind.",
+    "fix": "If wanted, add slight stroke wobble or uneven edges to the lettering."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "whole front face",
+    "what": "The painted front is very clean for a sign that has had its figure repainted. It has no worn edges, stains or cracked paint along the joints.",
+    "viewer": "The board looks brand new.",
+    "fix": "Add light edge wear and faint paint cracks along the two seams."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "mid-frame, around the old '2'",
+    "what": "The ghost patch of the old figure shows as a pale hard-edged rectangle.",
+    "viewer": "It could read as a rendering box, not worn paint.",
+    "fix": "Soften the patch edges so it looks like paint showing through."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t3.00.jpg",
+    "where": "back boards, three knots",
+    "what": "The knots look like flat ring decals. The screw count is about 5-6 per ledge, and slotted heads are not readable. The facts do not source the knots.",
+    "viewer": "Minor. The back still reads as raw pine with ledges.",
+    "fix": "Optional: give the knots a slight depth and blend them into the grain."
+   }
+  ],
+  "right": [
+   "Three-board pine construction with two ledges across all three boards, spaced under the sourced 2 ft 6 in",
+   "Painted cream face with a red border, against a raw pine back: a clear contrast in material",
+   "Seams read as thin dark lines with no see-through gaps",
+   "Held prop reads at the right size, with a fist at its lower side edge",
+   "Warm light and soft shadow match the look_pack"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 1
+}
