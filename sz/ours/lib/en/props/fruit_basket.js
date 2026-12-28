@@ -106,7 +106,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [0, 1, .35] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
+    grips: [{ name: 'handle', part: 'basket', kind: 'bar', at: V(k(.189), k(.245), 0), along: [-.2, 1, 0], palm: [-1, 0, 0], from: [1, .4, 0] }],   // the handle's right side, taken from the side: the hand stays clear of the fruit and of what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
