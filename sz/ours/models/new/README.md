@@ -7,10 +7,10 @@ The lists in section 2 are the ones that count; the library session keeps them u
 
 ## 2. Who builds what
 
-**SAVED, finished (23 of the 60 old ones):** earth_mound, deer_head, stone_disc, h4_watch_cushion, watch_home, stone_crypt, sentry_box, schoolhouse_clock, auction_clock, stone_cross, border_barrier, clay_pots, mailbox_red, thumb_ruler, ship_cannon, domino, czech_hedgehog, barbed_wire_fence, wall_hooks, park_bench, wallet_card, toaster, house_on_silver.
+**SAVED, finished (24 of the 60 old ones):** umbrella, earth_mound, deer_head, stone_disc, h4_watch_cushion, watch_home, stone_crypt, sentry_box, schoolhouse_clock, auction_clock, stone_cross, border_barrier, clay_pots, mailbox_red, thumb_ruler, ship_cannon, domino, czech_hedgehog, barbed_wire_fence, wall_hooks, park_bench, wallet_card, toaster, house_on_silver.
 Also saved, not among the 60: mail_van, bombay_taxi, kattumaram, old_telephone, corner_grocery, cash_register, counter_scale, coffee_mill, carrom_board, hospital_ward with ward_bed, ward_stool, ward_table, ward_tray, ward_tea, class40, gpo_mailbag, br_handlamp.
 
-**THE LIBRARY SESSION'S, started or reserved, do not build:** jeweller_shop, log_raft, bank, flag, umbrella, striped_scarf, cabin, workshop, town_hall, tin_sauce, fruit basket, big wall clock.
+**THE LIBRARY SESSION'S, started or reserved, do not build:** jeweller_shop, log_raft, bank, flag, striped_scarf, cabin, workshop, town_hall, tin_sauce, fruit basket, big wall clock.
 
 **FREE FOR CHATGPT: 20 models.** Work from top to bottom. All go into the English library.
 Measured on the old files: not one of the 19 single models has a picture on its surface (0 textures, flat colours only). The old file is there to see what the films used, never to copy. Path: `.claude/skills/animated-shorts-kit/code/public/models/blend/<file>.glb`.

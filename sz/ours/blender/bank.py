@@ -75,7 +75,7 @@ with S.part(name="front trim", longest=1.4):
 
 # the long panel, the date panel and the sign
 with S.part(name="front panels", longest=1.0):
-    B(-2.5, 2.5, 4.50, 4.76, -.02, .022, "paint", bevel=.008)
+    B(-2.5, 2.5, 4.50, 4.76, -.02, .022, "stone", bevel=.008)
     S.plate(P.rounded(1.75, .34, .13, 5.86, 5), [], .035, (0, 0, -.008), "", "paint", .006, seg=1)
     for y in (5.47, 6.25):
         B(-1.78, 1.78, y - .025, y + .025, -.02, .05, "brick", bevel=.008)
@@ -294,7 +294,7 @@ with S.part(name="marble floor", longest=1.4):
 with S.part(name="board floor", longest=1.4):
     B(-IX, IX, .0, FL, -D + T, ZP, "boards", bevel=0)
 with S.part(name="ceiling", longest=1.4):
-    B(-IX, IX, CE, CE + .03, -D + T, -T, "ceiling", bevel=0)
+    B(-IX - .15, IX + .15, CE, CE + .03, -D + T - .15, -T + .15, "ceiling", bevel=0)      # into the walls: no sun through the joint
     for x0, x1, z0, z1 in ((-IX, -IX + .09, -D + T, -T), (IX - .09, IX, -D + T, -T), (-IX + .09, IX - .09, -T - .09, -T), (-IX + .09, IX - .09, -D + T, -D + T + .09)):
         B(x0, x1, CE - .07, CE, z0, z1, "ceilingtrim", bevel=.025, seg=1)
 with S.part(name="roof", longest=1.9):
@@ -310,6 +310,33 @@ with S.part(name="skirting W", longest=1.9):
     B(IX - .032, IX - .016, FL, FL + .16, -D + T, -T, "oak")
 with S.part(name="wall E skirting", longest=1.9):
     B(-IX + .016, -IX + .032, FL, FL + .16, -D + T, -T, "oak")
+
+# ---- the oak dado round the banking room: boards to 1 m under a cap rail
+def dado(name, ax, face, out, a, b):
+    """boards on the wall face at x or z = face, from a to b along the wall, standing out toward out"""
+    n = max(1, round((b - a) / .14))
+    s = (b - a) / n
+    with S.part(name=name, longest=2.4):
+        for i in range(n):
+            u = a + i * s
+            for lo, hi, d0, d1 in ((u + .004, u + s - .004, 0, .016),):
+                p = sorted((face + out * d0, face + out * d1))
+                if ax == "x":
+                    B(p[0], p[1], FL + .16, 1.02, lo, hi, "oak", bevel=.003, seg=1)
+                else:
+                    B(lo, hi, FL + .16, 1.02, p[0], p[1], "oak", bevel=.003, seg=1)
+        p = sorted((face, face + out * .032))
+        if ax == "x":
+            B(p[0], p[1], 1.02, 1.07, a, b, "walnut", bevel=.008, seg=1)
+        else:
+            B(a, b, 1.02, 1.07, p[0], p[1], "walnut", bevel=.008, seg=1)
+
+
+dado("wall E dado", "x", -IX + .016, 1, ZP, -T - .02)
+dado("dado W front", "x", IX - .016, -1, -6.19, -T - .02)
+dado("dado partition L", "z", ZP, 1, -IX + .05, -2.14)
+dado("dado partition R", "z", ZP, 1, -.96, .71)          # up to the vault
+
 
 # ---- the counter: marble front, ledge, oak cage with glass, grilles and spear points
 CX = -.45                               # the lobby face

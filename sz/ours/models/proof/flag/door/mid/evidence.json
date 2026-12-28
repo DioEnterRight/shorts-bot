@@ -1,7 +1,7 @@
 {
  "id": "flag",
  "stage": "mid",
- "module_sha": "3ef48d4df14b85bf",
+ "module_sha": "e62b8281f92b2882",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,

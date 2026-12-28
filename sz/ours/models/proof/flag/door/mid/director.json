@@ -1,45 +1,45 @@
 {
  "id": "flag",
  "stage": "mid",
- "module_sha": "3ef48d4df14b85bf",
+ "module_sha": "e62b8281f92b2882",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3ef48d4df14b85bf+5363e5cede8af401+mid",
-  "sight": "6334",
+  "film_sha": "e62b8281f92b2882+5363e5cede8af401+mid",
+  "sight": "3517",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "There is no door. The moving parts open and work as the real type does. The flag is struck and hoisted along the halyard (strips 0-20 s). The truck turns on the pole: at t07.92 the bracket arm and rope wheel sit on one side, and in the motion_pairs sheet the arm swings round the pole. The rope wheel turns, and its holes shift between rest and end. Nothing slides, shrinks or vanishes.",
-   "2": "Nothing is meant to open. The detail that is there has real depth: a brass finial ball on a neck, a banded truck cap, an arm with a ring eye, a bracket and a rope wheel with holes and an axle bolt, a two-strand halyard, a toggle, a cleat plate with a coiled rope, a pole collar, and a base plate with bolts on a concrete block. It is not a hollow shell.",
-   "3": "No hole, tear or missing face. Cloth wraps in front of the pole at t12.08-14.58 and the halyard wraps at t14.58, but both sit outside the pole and nothing passes through it. The cloth's hem and stitching stay whole. The gaps between the rope strands and the pole are the real open space of a halyard.",
-   "4": "Yes. The truck, wheel and halyard are well lit and sharp at t07.08 and t07.92. The cleat and coil are clear at t17.92 and t18.75. The foot is clear at t19.58. Only the sun glint on the finial at t07.92 is bright, and it reads as a normal specular highlight.",
-   "5": "No pair is wrong. The hoisted flag is on the pole at rest and gone from the top at the end of its travel, so it has been struck down the halyard. The truck arm turns about the pole. The wheel turns with the rope. All three match a real flagpole.",
-   "6": "No floating part and no flat picture standing in for a part. The toggle at t07.08 touches both rope and cloth. The cleat plate is bolted to the pole. The concrete block sits on the grass with a contact shadow at t19.58.",
-   "7": "Ours is as well made as the pack frames. It has a bevelled concrete block, a hammered-metal base plate with bolts, stitched cloth hems, a metallic finial and a twisted halyard. Slightly worse: the pole top, collar and truck cap look streaky and blue-tinted with horizontal banding (t07.92), and the tree and bush foliage is blocky. Both are polish, not faults.",
-   "8": "The maker's word explains the limp cloth hanging beside the pole in folds, and the cloth wrapping the pole at t12-t14.5. I found no fault besides it. The dark vertical streak on the flying cloth at t02.92 and in side_by_side is a fold shadow, not a hole."
+   "1": "The flag is the part that moves, and it moves as the real type does. It is struck and hoisted on the halyard, so there is no hinge. At 0-4 s it flies at the pole top. It slides down alongside the pole from about 7 to 17 s, folding as it goes (12.08 s shows folded cloth beside the pole). It does not slide through the pole, shrink or vanish. Only a corner is in frame at 14.5-15.5 s because the camera has moved up the pole, and the cloth is back in frame at 16-18 s. The truck turns on the pole and the rope wheel runs, as the packet says.",
+   "2": "This is a pole, not a closed room, so there is no inside to see. The mechanism is solid and has depth: a gold ball finial on a neck, a ribbed truck collar, a bracket arm, a sheave wheel with bolt holes and an axle bolt, and a looped halyard with a braided texture (7.08 and 7.92 s). Lower down are a rope cleat with a figure-eight wrap (18.0 s) and a base plate with bolts on a concrete foot (19.58 s). No black holes and no flat pictures.",
+   "3": "I found no hole, back of a face or tear. The cloth has hemmed edges and stitching, and the cloth is double-sided with the right colours on both faces (12.08 s). The halyard passes over the sheave without clipping. The bracket arm and the sheave are real open parts of the design, with the background showing through cleanly. The flag does not pass through the pole in any frame I opened, including 9.58, 12.08 and 17-18 s.",
+   "4": "Yes. The finial, truck, sheave, cleat and base are lit and in focus in the close-ups (7.92, 9.58, 19.58 s). The flag is readable at 0.42 s. Depth of field blurs the background only.",
+   "5": "Nothing is wrong. The hoisted flag goes from the top of the pole in the rest cell to below the frame in the moved cell, as a struck flag does. The truck's outrigger arm and sheave swing round the pole without leaving it. The rope wheel turns, and the bolt holes sit in different places in the two cells. No hinged part slides, and no part moves where it cannot on a real flagpole.",
+   "6": "No hole, floating part or flat stand-in. The cleat and the rope wrap sit on the pole. The loose rope tail hangs from the cleat. The base plate sits on the foot with its bolts. The two sheets of folded cloth at 11-12.5 s are one folded cloth, not a doubled flag. Nothing passes through anything.",
+   "7": "Ours holds up against the PACK frames. The flag cloth is shaded and stitched, the base plate has bevels and bolts, and the finial reads as metal. Two things are a little worse: the truck collar shows fine ring banding that looks like a stack of discs at close range (7.92 s), and the sheave and rope are soft at the closest crops. Both are polish only.",
+   "8": "The pictures match the maker's word. The cloth hangs down beside the pole in folds from 9.5 to 13 s and again at 15.5-17 s. The folds are cloth-like and do not clip, and I found nothing the explanation leaves out."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "7.08-8.50",
-    "what": "The truck cap and collar show streaky horizontal banding and a blue cast against the white pole.",
-    "fix": "Optional polish: smooth the cap's normal or texture banding."
+    "time": "7.08-7.92 s",
+    "what": "The truck collar shows fine horizontal ring banding that looks like stacked discs at close range.",
+    "fix": "Optional: smooth the collar normals or lower the ring-ridge amplitude."
    },
    {
     "severity": "note",
-    "time": "19.58",
-    "what": "The foot block, plate, truck, cleat and rope are marked [A] in the facts (assumed, not sourced).",
-    "fix": "None needed."
+    "time": "motion_pairs, rope wheel",
+    "what": "The sheave and the rope are soft and low-resolution at close range.",
+    "fix": "Optional polish only."
    },
    {
     "severity": "note",
-    "time": "12.08-14.58",
-    "what": "The cloth gets close to the pole while wrapping it, and it looks doubled at 12.5 s. It reads as folds and does not clip.",
-    "fix": "None needed."
+    "time": "whole door test",
+    "what": "The foot, truck, cleat and rope are marked [A] in the facts, so they are assumed rather than sourced.",
+    "fix": "None. They look plausible for a real flagpole."
    }
   ],
   "fixes": []

@@ -7,3 +7,12 @@
 
 ## Assumed [A]
 Counter 1.07 m high, cage top 2.2 m; door leaves and glazing (the photographed doors are later); marble floor in the banking room, boards at the back; deposit boxes, safe, furniture, lamps; the word "BANK" on the sign (no real bank name); walls 0.33 m thick; side windows 0.95 x 1.75 m.
+
+Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at 4.65 m from the front so the vault door swings clear; oak dado to 1.02 m round the banking room.
+
+## r1
+- defects: front door leaves cut the frame, safe seen from in front of the shut day gate (too little of its inside), office door gap; the rear view was hidden by a tree; "BANK" cut off in the door view; lamp globes faceted. All fixed after this round.
+
+## r2
+- defects: rear view in full shadow (nothing to see); light leaking in triangles at the ceiling joint; banking room walls large and bare; the white band under the date read as a blank sign (now stone). Open and walk check pass, spec ok.
+

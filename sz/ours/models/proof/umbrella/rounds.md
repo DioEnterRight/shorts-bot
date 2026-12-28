@@ -36,3 +36,6 @@ Spec ok (58,992 triangles), open and walk pass; half open the folds now hang bet
 
 ## r7
 - defects: none seen. Rib tips now end at the cloth hem, shut, half open and open (cloth cut to .599 of the .60 m rib, tips drawn back). Seams faint pinstripes when furled.
+
+## hands + model judge
+- defects: none seen. Fist closes on the handle below the brass collar, umbrella lifted off its stand, stand stays on the counter. Hand test STAGECHECK pass, model judge pass, saved.
