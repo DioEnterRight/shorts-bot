@@ -1,8 +1,8 @@
 {
  "id": "rocket",
- "module_sha": "fe51b0200fdcf4a1",
+ "module_sha": "989e695548a32e9e",
  "tool_sha": "c5d8427a7d1eb4d1",
- "ok": false,
+ "ok": true,
  "opens": [
   {
    "name": "hold-down arm 1",
@@ -834,7 +834,7 @@
    "opening": "interstage ring",
    "rule": "no clip",
    "ok": true,
-   "detail": "40429 points move clear of every fixed part"
+   "detail": "40469 points move clear of every fixed part"
   },
   {
    "opening": "second stage",
@@ -864,7 +864,7 @@
    "opening": "second stage",
    "rule": "no clip",
    "ok": true,
-   "detail": "37934 points move clear of every fixed part"
+   "detail": "37974 points move clear of every fixed part"
   },
   {
    "opening": "second engine",
@@ -1049,8 +1049,8 @@
   {
    "opening": "adapter panel 2",
    "rule": "no clip",
-   "ok": false,
-   "detail": "4 points of it pass through adapter skin \u00d74"
+   "ok": true,
+   "detail": "945 points move clear of every fixed part"
   },
   {
    "opening": "adapter panel 3",
@@ -1080,7 +1080,7 @@
    "opening": "adapter panel 3",
    "rule": "no clip",
    "ok": true,
-   "detail": "949 points move clear of every fixed part"
+   "detail": "947 points move clear of every fixed part"
   },
   {
    "opening": "adapter panel 4",
@@ -1109,8 +1109,8 @@
   {
    "opening": "adapter panel 4",
    "rule": "no clip",
-   "ok": false,
-   "detail": "6 points of it pass through adapter skin \u00d76"
+   "ok": true,
+   "detail": "945 points move clear of every fixed part"
   },
   {
    "opening": "service module",
@@ -1241,8 +1241,8 @@
   {
    "opening": "hydrogen tank",
    "rule": "section",
-   "ok": false,
-   "detail": "900 rays from inside: 0 leave the model, 1 meet the back of a face (oxygen tank floor \u00d71), 14 named things seen (6 at least)"
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 14 named things seen (6 at least)"
   },
   {
    "opening": "instrument ring and cone",

@@ -42,3 +42,20 @@ Pictures of r3 seen: r3/small.jpg, and ten film stills (4, 18, 24, 29, 33, 42, 4
 - defects: adapter panels 2 and 4 brush the adapter skin as they swing (4 and 6 points); one ray meets the open rim of the oxygen tank floor; at 52.8-55.6 s the film shows 87 % open air beside the escape tower. All three get a fix in r4.
 - better than r2: the pumps, the tank walls and the second engine are no longer black; the suction lines run into the pumps.
 - weak, left so: the pump at 24 s is still dark in its middle; the outside wall around the instrument hatch is in shade.
+
+## r4 (last, on the final module 989e695548a32e9e, 236,644 triangles)
+All 17 views, drawn again after the last change.
+Pictures of r4 seen: r4/small.jpg, and nine film stills (47-55 s) of the tower, the hatch and the cabin.
+- defects: none left that needs a change.
+- fixed since r3: the adapter panels swing clear, the oxygen tank floor is closed, the film stands nearer at the tower. In the film the tower now leaves before the crew hatch opens: before, its cover rose through the open hatch.
+- the parts carried by the rocket are marked szFixed for the film's stage check.
+
+## Checks on the final module
+Open check pass, walk check pass (26 of 26 parts, 73 s), spec ok (13.3 x 77.2 x 13.3 m, 236,644 of 240,000 triangles), place check ok, film registered, the film's stage check pass without findings. Lamps 43 cm or more from everything.
+
+## Handover
+- Moves: 8 hold-down arms, tail hatch, 4 outer engines, first stage cutaway, tank cutaway, second engine, instrument hatch, crew hatch, 4 adapter panels, escape tower, service module, interstage ring, second stage.
+- Options: `stand: false` hides the stand, `exhaust` 0..1 (0 by default), `capsule: false` leaves the bare ring for space_capsule: diameter 3.91 m, height 65.06 m.
+- Shut the crew hatch before the escape tower goes, or its cover rises through the open hatch.
+- Weak: the fins do not turn (the real type has none that do). The stand is the type's own, 8.2 m high, so not low. The outside wall at the instrument hatch lies in shade. The pump picture at 24 s is dark in its middle. The picture of the cover from outside (t14) shows its hatch opening as a dark square.
+- Not done here: film, judge, save, replacing the old model.
