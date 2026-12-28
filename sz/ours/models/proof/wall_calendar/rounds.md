@@ -30,5 +30,7 @@ Assumed: [A] the sheet size inside the 1898 piece's two sizes; the day pad under
 - defects: two looks are cut at the sides.
 - change since r3: the walk stands further back (walkcheck passes, the leaf is seen as it lifts).
 
-## Open: not saved
-- stagecheck "floating" fails in the door film (door/rough, run 52189835986): the lifted leaf moves the middle of the box by more than 5 cm, so the whole calendar counts as a moved prop, and a thing on a wall has nothing under it. A library film has no way to say that it hangs. It needs that word in stagecheck; the lift is not made smaller to get past it.
+## r5
+- sheet: r5/sheet.jpg (GitHub run 52201195265)
+- defects: two looks are cut at the sides; nothing on the calendar itself.
+- change since r4: the back of a leaf is bare paper (the judge saw the front print mirrored on the lifted leaf). A thing hung on a wall is now measured by what holds it (stagecheck).
