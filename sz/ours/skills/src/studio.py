@@ -334,7 +334,7 @@ def rules(ep: Path, stage: str):
     d = desk()
     h = hashlib.sha256((d.film_sha(ep) + stage).encode())
     for f in (qc(ep) / f"checker_{stage}.json", *(ep / x for x in ("out/hook.mp4", "out/final.mp4", "audio/mix.wav", "audio/mix_hook.wav", "audio/events.json", "audio/music_plan.json"))):
-        h.update(f"{f.name}{f.stat().st_mtime_ns if f.exists() else 0}".encode())
+        h.update(f"{f.name}{int(f.stat().st_mtime) if f.exists() else 0}{f.stat().st_size if f.exists() else 0}".encode())      # whole seconds: a studio packed and unpacked on another machine keeps no finer ones
     keep, now = qc(ep) / f"rules_{stage}.json", h.hexdigest()
     old = load(keep, {})
     if old.get("key") == now:
@@ -797,6 +797,12 @@ def judge_camera(ep: Path, d) -> dict:
     return d.judge(pk, machine, **judges(), store=qc(ep) / "director_camera_answers.jsonl", primary=WHO)
 
 
+def counted_right(ep: Path, d) -> bool:
+    """Everything a machine counts in the script is right: only then a reader is asked (a wrong number of words once cost a free model's call first)."""
+    ok, rep = rules(ep, "story")
+    return ok and d.machine_verdict(d.evidence(ep, "script", rep["rows"], 0, WHO))["verdict"] == "pass"
+
+
 def c_judge(a) -> int:
     from desk import brain
 
@@ -815,11 +821,11 @@ def c_judge(a) -> int:
             res = judge_camera(ep, d)
             res.update(round=0, worker=WHO, work=WHO)
             d.write_record(ep, step, res, d.film_sha(ep))
-        elif step == "script" and WHO == "free" and rules(ep, "story")[0] and (weak := second_reader(ep)):
+        elif step == "script" and WHO == "free" and counted_right(ep, d) and (weak := second_reader(ep)):
             res = {"verdict": "fix", "judge": "second reader", "fixes": weak, "notes": []}
         else:
             res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
-        if d.only_unanswered(res):      # every named row is a question the reader left open: the same words would find the same answer file for ever
+        if left_open := d.only_unanswered(res):      # every named row is a question the reader left open: the same words would find the same answer file for ever
             brain.forget()
         if step == "script":
             dump(qc(ep) / "script_machine.json", res.get("fixes") if res.get("judge") == "machine" else [])
@@ -838,7 +844,10 @@ def c_judge(a) -> int:
     if step == "final" and res["verdict"] == "pass":
         dump(qc(ep) / "director_final.json", dict(load(qc(ep) / "director_final.json"), film=film_mark(ep)))
         note_last(ep)
-    return told(ep, step, res)
+    rc = told(ep, step, res)
+    if left_open and rc and not (step in ("rough", "mid") and passed(ep, step)):
+        print("The reader left a question open, nothing else is named. Run the same command again and give it to another fresh reader; open again: make that place clear.")
+    return rc
 
 
 def readers(ep: Path, stage: str) -> tuple:
@@ -1054,7 +1063,32 @@ def page(ep: Path) -> str:
     return f"episodes/{ep.name}/index.html"
 
 
+def piece() -> float:
+    """Seconds of film in one kept piece of the best quality. Without a graphics card one picture of it takes a minute or more: a piece of three seconds would be longer than many machines stay on."""
+    return .5 if os.environ.get("ORG_GPU_FLAGS") == " " else 3
+
+
 def draw(ep: Path, q: str, t0: float, t1: float, out: Path) -> None:
+    """One film. With a graphics card in one go; without one in pieces that are kept, so that the same command goes on where it was stopped."""
+    ch = piece() if q == FULL else 3
+    if os.environ.get("ORG_GPU_FLAGS") != " " or t1 - t0 <= ch + .01:
+        return draw_one(ep, q, t0, t1, out)
+    d = out.parent / f"{out.stem}_{desk().film_sha(ep)[:12]}"      # another film, other pieces
+    d.mkdir(parents=True, exist_ok=True)
+    n = max(1, int(-(-(t1 - t0 - 1 / 60) // ch)))
+    for i in range(n):
+        if not (f := d / f"c{i:03d}.mp4").exists():
+            draw_one(ep, q, t0 + i * ch, min(t1, t0 + (i + 1) * ch), f)
+            print(f"{out.stem}: piece {i + 1} of {n}", flush=True)
+    join(d, n, out)
+
+
+def join(d: Path, n: int, out: Path) -> None:
+    (d / "list.txt").write_text("".join(f"file 'c{i:03d}.mp4'\n" for i in range(n)), encoding="utf-8")
+    must("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", d / "list.txt", "-c", "copy", out)
+
+
+def draw_one(ep: Path, q: str, t0: float, t1: float, out: Path) -> None:
     tmp = out.with_suffix(".part.mp4")
     out.parent.mkdir(parents=True, exist_ok=True)
     must("node", "../ours/gpu/render_gpu.mjs", page(ep), "--q", q, "--t0", f"{t0:.3f}", "--t1", f"{t1:.3f}", "--out", tmp.relative_to(WS).as_posix())
@@ -1170,7 +1204,8 @@ def c_draw(a) -> int:
         if run(sys.executable, TOOLS / "org_rules.py", ep, "--assert", "gate-b"):
             stop(f"the final waits for the repairs of the mid: python studio.py repairs {ep.name}")
         final_sound(ep)
-        ch, parts = 3, ep / "out" / "chunks"
+        parts = ep / "out" / "chunks"
+        ch = load(parts / "film.json", {}).get("form", {}).get("ch") or piece()      # a final that was begun keeps its size of pieces: another size would draw all of them again
         parts.mkdir(parents=True, exist_ok=True)
         must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
         n = max(1, int(-(-(dur - 1 / 60) // ch)))      # a rest of less than half a picture is no chunk: it would be a film without a picture
@@ -1178,8 +1213,7 @@ def c_draw(a) -> int:
             f = parts / f"c{i:03d}.mp4"
             if not f.exists() or not f.stat().st_size:
                 draw(ep, FULL, i * ch, min(dur, (i + 1) * ch), f)
-        (parts / "list.txt").write_text("".join(f"file 'c{i:03d}.mp4'\n" for i in range(n)), encoding="utf-8")
-        must("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", parts / "list.txt", "-c", "copy", ep / "out" / "picture.mp4")
+        join(parts, n, ep / "out" / "picture.mp4")
         mux(ep, ep / "out" / "picture.mp4", ep / "audio" / "mix.wav", ep / "out" / "final.mp4")
     dump(mark, {"film": d.film_sha(ep), "at": time.strftime("%Y-%m-%d %H:%M")})
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)

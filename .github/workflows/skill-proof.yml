@@ -314,23 +314,25 @@ jobs:
         run: |
           python sz/ours/skills/build.py --out "$RUNNER_TEMP/dist" --only ${{ matrix.skill }}
           python "$RUNNER_TEMP/dist/${{ matrix.skill }}/setup.py" "$RUNNER_TEMP/studio"
-      - name: The state of a paused run
+      - name: The state of a paused run (one of the runner free_run.py; the states of the old chat driver, up to run 52262328281, are not read)
         if: needs.plan.outputs.resume != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           FROM: ${{ needs.plan.outputs.resume }}
-        run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n "proof-state-${{ matrix.skill }}" -D "$RUNNER_TEMP/state" && tar xzf "$RUNNER_TEMP/state/state.tgz" -C "$RUNNER_TEMP/studio"
-      - name: Start FreeLLMAPI inside this job
+          SKILL: ${{ matrix.skill }}
+        run: gh run download "$FROM" -R "$GITHUB_REPOSITORY" -n "proof-state-$SKILL" -D "$RUNNER_TEMP/state" && cd "$RUNNER_TEMP/studio" && python free_run.py --unpack "$RUNNER_TEMP/state/state.tgz"
+      - name: Start the free models as a buyer does, with the skill's own script
         env:
-          FREELLMAPI_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
-        run: bash tools/start_freellmapi.sh
+          FREE_KEYS: ${{ secrets.FREELLMAPI_KEYS }}
+          SKILL: ${{ matrix.skill }}
+        run: bash "$RUNNER_TEMP/dist/$SKILL/github/start_free_models.sh"
       - name: The free model at work
         env:
           SKILL: ${{ matrix.skill }}
           BUYER: ${{ matrix.buyer }}
         run: python sz/ours/skills/free_proof.py "$SKILL" "$RUNNER_TEMP/dist/$SKILL" "$RUNNER_TEMP/studio" "$BUYER"
       - if: always()
-        run: cd "$RUNNER_TEMP/studio" && tar czf "$RUNNER_TEMP/state.tgz" $(ls -d free_state.json org/ws org/ours/variety_history.json last_videos.json 2>/dev/null)
+        run: cd "$RUNNER_TEMP/studio" && python free_run.py --pack "$RUNNER_TEMP/state.tgz"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
