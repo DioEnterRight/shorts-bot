@@ -3,7 +3,9 @@
 //   → { group, dims, anchors { middle, top }, set, opens, sections, fixed, drawn, grips, walk }    metres, real size, y = 0 under it, x = z = 0 in its middle; how the table is read: lib/spare_kit.js
 import { spares } from '../lib/spare_kit.js';
 const PI = Math.PI, one = (what, kind, name, more = {}) => ({ what, kind, from: 'cabin', take: [name], ...more });
-const sources = { cabin: async (ctx, o) => (await import('./cabin.js')).build(ctx, { ...o, snow: false, room: 1 }) };
+// what works in the cabin and is a loose leaf here, off its pintles
+const LOOSE = 'a loose leaf, taken off its frame: it is moved whole', LEAF = Object.fromEntries(['front door', 'door ledge', 'door hinge', 'door brace', 'door pull', 'front shutter a', 'shutter', 'shutter ledge', 'shutter batten', 'shutter hinge', 'shutter pull'].map(n => [n, LOOSE]));
+const sources = { cabin: async (ctx, o) => { const K = await (await import('./cabin.js')).build(ctx, { ...o, snow: false, room: 1 }); return { ...K, fixed: { ...K.fixed, ...LEAF } }; } };
 const many = (id, n, f) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${id}_${i + 1}`, f(i + 1)]));
 export const PARTS = {
   chair: one('plain wooden kitchen chair', 'chair', 'chair'),
