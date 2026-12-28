@@ -10810,7 +10810,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/ink_pad/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/ink_pad.glb",
    "facts": "US patent 424,424 (Laughton, 1890): pads of felt under muslin, sheet-metal covers, preferably hinged. US patent 676,752 (1901) describes the earlier pads: metal cases with edges crimped inward toward the pad, and wooden blocks with a hinged metal cover. [A] every size (73 x 48 mm over the cover), the japanned blue, the gilt lines, the violet ink and the cover's opening angle of 109 degrees.",
    "grips": [],
    "held": false,
@@ -10824,7 +10824,6 @@
      "where": "japanned tin, bare tin, inked cloth"
     }
    ],
-   "status": "not saved yet",
    "film": {
     "set": "shop_counter",
     "at": [
@@ -10844,7 +10843,29 @@
       "t0.00"
      ]
     }
-   }
+   },
+   "poly": 6760,
+   "size_m": [
+    0.0732,
+    0.0601,
+    0.0669
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "ink pad lid",
+     "part": "ink pad lid",
+     "kind": "hinge",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       109
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "wall_calendar",
@@ -10876,7 +10897,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/wall_calendar/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/wall_calendar.glb",
    "facts": "A Quebec Central Railway calendar of 1898: a colour lithograph with a passenger train and its full calendar pad, 21 3/8 x 17 in over all, 15 x 11 in visible behind its mat (antiqueadvertising.com). A US calendar of 1896 keeps its twelve tear-away pages (Detroit Historical Society collection). Day tear-off calendars, glued or stapled at one end, are known from the 1870s-1882 (German Wikipedia 'Abreisskalender'). [A] the sheet's size 42 x 54 cm (between the visible and the over-all size of the 1898 piece), the DAY pad on a month sheet and its size 20 x 15 cm, the tin strips, the nail, the printed words and picture, how far a leaf lifts.",
    "grips": [],
    "held": false,
@@ -10890,7 +10911,6 @@
      "where": "printed card and paper, tin"
     }
    ],
-   "status": "not saved yet",
    "film": {
     "set": "wall",
     "at": [
@@ -10910,7 +10930,29 @@
       "t0.00"
      ]
     }
-   }
+   },
+   "poly": 2020,
+   "size_m": [
+    0.42,
+    0.54,
+    0.0113
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "day leaf",
+     "part": "calendar leaf 14",
+     "kind": "turn",
+     "motion": "flip",
+     "limits": {
+      "deg": [
+       0,
+       150
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "crush_depot",
