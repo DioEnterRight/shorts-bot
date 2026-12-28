@@ -1651,6 +1651,12 @@
       "video_id": "i9E9SDFfaFo",
       "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T14:06:44+00:00",
+      "video_id": "s9yM5tnOmWQ",
+      "local_id": "20261228-145453-en-why-prices-end-in-9",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2753,6 +2759,10 @@
     {
       "ts": "2026-12-28T11:31:25+00:00",
       "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of"
+    },
+    {
+      "ts": "2026-12-28T14:06:44+00:00",
+      "local_id": "20261228-145453-en-why-prices-end-in-9"
     }
   ],
   "attempts": [
@@ -4130,6 +4140,11 @@
       "ts": "2026-12-28T11:31:25+00:00",
       "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T14:06:44+00:00",
+      "local_id": "20261228-145453-en-why-prices-end-in-9",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4312,5 +4327,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T13:54:43+00:00"
+  "last_reconcile": "2026-12-28T14:06:44+00:00"
 }

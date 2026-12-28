@@ -6797,7 +6797,8 @@
       "ig_state": "posted",
       "yt_video_id": "iv4-ftV_Pks",
       "yt_state": "posted",
-      "published_at": "2026-12-14T19:26+05:30"
+      "published_at": "2026-12-14T19:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
@@ -11342,12 +11343,15 @@
         "ending": "callback"
       },
       "tag": "vid-20261228-145453-en-why-prices-end-in-9",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T17:30+05:30",
       "slot": "2026-12-28 19:12",
       "ig_media_id": "18125265799997148",
       "ig_link": "https://www.instagram.com/reel/Dhfo3hDBGpG/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "s9yM5tnOmWQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T19:36+05:30"
     }
   ],
   "version": 2,
