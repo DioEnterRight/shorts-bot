@@ -46,3 +46,8 @@ Pictures of r4 seen: t0.00 to t11.00, joined in r4/small.jpg, and eleven film st
 Pictures of r5 seen: t0.00 to t3.00.
 - defects: none new. The hand places of the two big doors and the wicket lay up to 15 cm beside their iron pulls, so the test man's fist closed on air; now they lie on the pulls (hand proof: rail-grip pass). Shape, size (15.3 x 8.654 x 13.15 m) and triangles (145,670) are those of r4; the four pictures differ from r4 by 1.2 to 2.7 of 255 on average, the difference of drawing at half size on another machine.
 - better than r4: a hand really holds the door.
+
+## r6 (4 angles, only a mark in the module changed, final module)
+- defects: rough and mid film (29 December, 01:20) stopped at the stage check: drawn-out drawers, vice jaw and hoist trolley were taken for loose things in the air. They hang in runners, on the bench and on the beam, so they now carry the mark szFixed, as in workshop, pier and cabin. Nothing visible changed.
+Pictures of r6 seen: t0.00 to t3.00 are pixel for pixel those of r5 (measured difference 0), which were looked at.
+Checks on this module: hand proof pass, open pass, walk pass.
