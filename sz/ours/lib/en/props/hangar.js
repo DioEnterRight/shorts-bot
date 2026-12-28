@@ -16,16 +16,17 @@ const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.custom
 	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => `${k} calm ${a} ${b}`; return m; };
 
 // Indoors the open sky does not shine through walls and roof (the cure found for town_hall.js): inside the hall (ROOMS, metres in the building; full up to 3 cm into the walls, none from 13 cm on) the sky's and the
-// soft lights' share keeps its brightness but takes the tone of a room, and its mirror image keeps a third. Outside nothing changes.
+// soft lights' share keeps its brightness but takes the tone of a room, and its mirror image keeps a third. Outside it is half of that: shade under the eaves stays cool,
+// but not navy blue. What is only seen from outside (rooms = false) takes the outside share everywhere, so that no room's edge draws itself on the gable.
 const ROOMS = [[-6.06, .10, -10.93, 6.06, 3.80, .02], [-3.6, 3.80, -10.93, 3.6, 5.20, -.03], [-6.06, 3.80, -10.93, 6.06, 4.02, -.03], [-1.6, 5.20, -10.93, 1.6, 5.92, -.03], [-4.9, 4.02, -10.93, 4.9, 4.55, -.03]];
-const indoors = (m, U) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), v = a => `vec3(${a.map(x => x.toFixed(3)).join(', ')})`; m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.uniforms.uHall = U; const at = '#include <lights_fragment_maps>';
+const indoors = (m, U, rooms = true) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), v = a => `vec3(${a.map(x => x.toFixed(3)).join(', ')})`; m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.uniforms.uHall = U; const at = '#include <lights_fragment_maps>';
   if (!sh.fragmentShader.includes(at)) throw new Error('hangar: no ' + at);
   sh.fragmentShader = 'uniform mat4 uHall;\n' + sh.fragmentShader.replace(at, `${at}
 { vec3 hp = ( uHall * vec4( cameraPosition - transpose( mat3( viewMatrix ) ) * vViewPosition, 1. ) ).xyz; float hd = 1e3;
 ${ROOMS.map(b => `hd = min( hd, length( max( max( ${v(b.slice(0, 3))} - hp, hp - ${v(b.slice(3))} ), 0. ) ) );`).join('\n')}
-float hin = 1. - smoothstep( .03, .13, hd ); vec3 hl = vec3( .2126, .7152, .0722 ), ht = vec3( 1.17, 1., .70 );
+float hin = ${rooms ? 'max( .5, 1. - smoothstep( .03, .13, hd ) )' : '.5'}; vec3 hl = vec3( .2126, .7152, .0722 ), ht = vec3( 1.08, 1., .82 );
 irradiance = mix( irradiance, dot( irradiance, hl ) * ht, hin ); iblIrradiance = mix( iblIrradiance, dot( iblIrradiance, hl ) * ht, hin );
-radiance = mix( radiance, .33 * dot( radiance, hl ) * ht, hin ); clearcoatRadiance = mix( clearcoatRadiance, .33 * dot( clearcoatRadiance, hl ) * ht, hin ); }`); }; m.customProgramCacheKey = () => `${k} indoors`; return m; };
+radiance = mix( radiance, .33 * dot( radiance, hl ) * ht, hin ); clearcoatRadiance = mix( clearcoatRadiance, .33 * dot( clearcoatRadiance, hl ) * ht, hin ); }`); }; m.customProgramCacheKey = () => `${k} indoors ${rooms}`; return m; };
 
 // boards along V, n of them in du metres
 const boards = (n, du, tone, seed, { bead = false, grain = 1 } = {}) => painted(1024, 1024, (c, w, h, R) => { const s = w / n;
@@ -34,6 +35,10 @@ const boards = (n, du, tone, seed, { bead = false, grain = 1 } = {}) => painted(
     c.fillStyle = 'rgba(24,14,6,.8)'; c.fillRect(i * s, 0, 3.5, h); if (bead) { c.fillStyle = 'rgba(40,24,10,.35)'; c.fillRect(i * s + s * .5, 0, 2.5, h); } }
   used(c, w, h, R, { stains: 34, stain: '40,26,14', a: .12, scratches: bead ? 30 : 160 }); }, { repeat: rep(du, du), seed });
 
+// a big picture laid mirrored beside itself: no edge shows on a wide floor
+const mirrored = t => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true; return t; };
+// the zinc flowers of the sheets, k times smaller (about 16 mm)
+const finer = (m, k) => { for (const q of ['normalMap', 'roughnessMap']) { m[q] = m[q].clone(); m[q].repeat.multiplyScalar(k); m[q].needsUpdate = true; } m.normalScale = m.normalScale.clone().multiplyScalar(.6); return m; };
 const card = (w, h, draw, seed, ground = '#e9dfc2') => painted(w, h, (c, W, H, R) => { c.fillStyle = ground; c.fillRect(0, 0, W, H); draw(c, W, H, R); used(c, W, H, R, { stains: 16, a: .12, scratches: 24 }); }, { seed });
 const lines = (c, x, y, w, n, dy, R, ink = '#4a4034') => { c.fillStyle = ink; for (let i = 0; i < n; i++) { let u = x; const e = x + w * (i === n - 1 ? .6 : 1); while (u < e) { const l = Math.min(e - u, 8 + R() * 34); c.fillRect(u, y + i * dy, l, Math.max(2, dy * .22)); u += l + 7; } } };
 const sign = (w, h, words, ground, ink, seed, size = .56) => card(w, h, (c, W, H) => { c.strokeStyle = ink; c.lineWidth = H * .035; c.strokeRect(H * .07, H * .07, W - H * .14, H - H * .14); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${H * size}px "Arial Narrow", Arial, sans-serif`; c.fillText(words, W / 2, H * .53, W * .86); }, seed, ground);
@@ -54,20 +59,20 @@ const clockface = () => card(512, 512, (c, w) => { const m = w / 2; c.fillStyle 
 const logpage = () => card(1024, 660, (c, w, h, R) => { c.strokeStyle = 'rgba(120,60,50,.6)'; c.lineWidth = 2; for (const x of [90, 250, 330, 440, 600, 760, 850, 960]) { c.beginPath(); c.moveTo(x, 40); c.lineTo(x, h - 30); c.stroke(); } c.strokeStyle = 'rgba(70,90,120,.45)'; for (let y = 90; y < h - 30; y += 30) { c.beginPath(); c.moveTo(30, y); c.lineTo(w - 30, y); c.stroke(); }
   for (let y = 100; y < h * .72; y += 30) for (const [x, l] of [[34, 50], [100, 130], [260, 60], [345, 80], [612, 130], [770, 70], [865, 80]]) if (y < h * .5 || x < 500) lines(c, x, y, l * (.6 + R() * .4), 1, 30, R, '#2c3550'); }, 24);
 const sockcloth = () => painted(512, 512, (c, w, h, R) => { c.fillStyle = '#c8632c'; c.fillRect(0, 0, w, h); c.fillStyle = '#ddd3bd'; for (const y of [.2, .6]) c.fillRect(0, h * y, w, h * .2); for (let i = 0; i < 1400; i++) { c.fillStyle = `rgba(${R() < .5 ? '60,34,20' : '255,240,220'},.06)`; c.fillRect(R() * w, R() * h, 40, 1); } c.fillStyle = 'rgba(60,34,20,.4)'; for (const x of [.25, .75]) c.fillRect(w * x, 0, 3, h); used(c, w, h, R, { stains: 40, stain: '70,60,50', a: .2, scratches: 0 }); }, { seed: 25 });
-// dark spots of oil and pale worn ways on the hall's floor: a picture of 6 x 6 m
+// dark spots of oil and pale worn ways on the hall's floor: a picture of 7.3 x 7.3 m
 const slab = () => painted(1024, 1024, (c, w, h, R) => { c.fillStyle = '#a39d92'; c.fillRect(0, 0, w, h); for (let i = 0; i < 5200; i++) { c.fillStyle = `rgba(${R() < .5 ? '80,74,66' : '205,200,190'},${.05 + R() * .16})`; const q = 1 + R() * 3; c.fillRect(R() * w, R() * h, q, q); }
   used(c, w, h, R, { stains: 46, stain: '86,78,66', a: .20, scratches: 0 }); used(c, w, h, R, { stains: 16, stain: '214,208,196', a: .20, scratches: 60 });
-  for (let i = 0; i < 30; i++) { const x = R() * w, y = R() * h, r = 5 + R() * R() * 46; for (let k = 0; k < 5; k++) { const a = R() * 7, d = R() * r * .6, g = c.createRadialGradient(x + Math.cos(a) * d, y + Math.sin(a) * d, 0, x + Math.cos(a) * d, y + Math.sin(a) * d, r); g.addColorStop(0, 'rgba(38,32,26,.34)'); g.addColorStop(.7, 'rgba(46,38,30,.18)'); g.addColorStop(1, 'rgba(46,38,30,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h); } } }, { repeat: rep(6, 6), seed: 26 });
+  for (let i = 0; i < 7; i++) { const x = R() * w, y = R() * h, r = 8 + R() * 26, dark = .05 + R() * .09; for (let k = 0; k < 9; k++) { const a = R() * 7, d = R() * r * 1.5, q = r * (.35 + R() * .8); for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { const u = x + ox + Math.cos(a) * d, v = y + oy + Math.sin(a) * d; if (u < -q || u > w + q || v < -q || v > h + q) continue; const g = c.createRadialGradient(u, v, 0, u, v, q); g.addColorStop(0, `rgba(58,50,42,${dark})`); g.addColorStop(.6, `rgba(58,50,42,${dark * .8})`); g.addColorStop(1, 'rgba(58,50,42,0)'); c.fillStyle = g; c.fillRect(u - q, v - q, 2 * q, 2 * q); } } } }, { repeat: rep(7.3, 7.3), seed: 26 });
 
 export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}) {
   const S = await kit(ctx), plain = (color, roughness, o = {}) => Std({ color, roughness, ...o }), pic = (map, o = {}) => Std({ map, roughness: .88, ...o }), dull = (base, color, r = .72, o = {}) => own(base, { color, roughness: r, ...o });
   const glow = (e, i) => plain('#f6ecd2', .35, { emissive: new THREE.Color(e), emissiveIntensity: i }), wood = (color, r) => own(S.pine_raw, r ? { color, roughness: r } : { color }), P = (hex, gloss = .3, wear = .3) => S.paint(hex, { gloss, wear }), W = (hex, gloss = .25, wear = .4) => S.paint_wood(hex, { gloss, wear });
   const mats = {
-    ironout: P('#8a9294', .15, .35), ironin: dull(S.galvanized, '#9aa0a0', .8), roofiron: dull(S.galvanized, '#8b9192', .78), concrete: Std({ map: slab(), roughness: .92 }), tar: plain('#26231f', .9), rail: dull(S.steel, '#7d7e7e', .6), slot: S.slot,
-    timber: wood('#8a7256'), pine: wood('#a88a62', .85), truss: wood('#98795a'), boltiron: dull(S.cast_iron, '#4a4a4a', .7), deck: Std({ map: boards(6, 1.1, [158, 126, 88], 14), roughness: .85 }), trim: W('#c3c4ba'), sash: W('#c9c9bf'),
-    glass: calm(own(S.glass, { opacity: .16, color: '#c3d4d2' }), 0, .5), glassware: calm(own(S.glass, { opacity: .22, color: '#dfeae6' }), 0, 1), brass: dull(S.brass, '#b08d4c', .6), leaf: W('#7b8587', .2, .5), leafframe: W('#646d6f', .2, .5), ironwork: dull(S.cast_iron, '#3c3d3e', .72), letters: W('#24292d', .3, .3),
+    ironout: P('#8d9597', .15, .22), ironin: finer(dull(S.galvanized, '#9aa0a0', .8), 2.4), roofiron: dull(S.galvanized, '#8b9192', .78), concrete: Std({ map: mirrored(slab()), roughness: .92 }), tar: plain('#26231f', .9), rail: dull(S.steel, '#7d7e7e', .6), slot: S.slot,
+    timber: wood('#7f7264'), pine: wood('#94836c', .85), truss: wood('#85766a'), boltiron: dull(S.cast_iron, '#4a4a4a', .7), deck: Std({ map: boards(6, 1.1, [138, 121, 98], 14), roughness: .85 }), trim: W('#c3c4ba'), sash: W('#c9c9bf'),
+    glass: calm(own(S.glass, { opacity: .16, color: '#c3d4d2' }), 0, .5), glassware: calm(own(S.glass, { opacity: .22, color: '#dfeae6' }), 0, 1), brass: dull(S.brass, '#b08d4c', .6), leaf: W('#828c8e', .2, .28), leafframe: W('#646d6f', .2, .3), ironwork: P('#3b3c3d', .5, .3), letters: W('#24292d', .3, .3),
     enamel: own(S.enamel_white, { color: '#d9d8cc', side: THREE.DoubleSide }), globe: glow('#ffdc9a', .9), mast: P('#b7bab4', .3, .35), sock: pic(sockcloth(), { side: THREE.DoubleSide }),
-    benchtop: wood('#7a5c3e', .8), board: wood('#94754f', .85), tinred: P('#8a3428', .35, .4), tingreen: P('#3f5a48', .35, .4), tinplate: dull(S.galvanized, '#a5a8a4', .62), steel: dull(S.steel, '#8f9294', .55), blacksteel: P('#2b2d2f', .35, .4), ash: own(S.oak, { color: '#b99567', roughness: .7 }), rag: own(S.cotton, { color: '#a8a08c' }), paper: plain('#e4dbc2', .92), emery: plain('#4f4540', .97),
+    benchtop: wood('#6d5a48', .8), board: wood('#85745c', .85), tinred: P('#8a3428', .35, .4), tingreen: P('#3f5a48', .35, .4), tinplate: dull(S.galvanized, '#a5a8a4', .62), steel: dull(S.steel, '#8f9294', .55), blacksteel: P('#2b2d2f', .35, .4), ash: own(S.oak, { color: '#b99567', roughness: .7 }), rag: own(S.cotton, { color: '#a8a08c' }), paper: plain('#e4dbc2', .92), emery: plain('#4f4540', .97),
     viceiron: P('#40535c', .3, .5), stone: own(S.stone, { color: '#8b8b86' }), alu: dull(S.galvanized, '#b4b6b3', .55), rubber: S.rubber, rope: own(S.cotton, { color: '#b59a68' }), blackpaint: P('#24272a', .35, .35), drumgrey: P('#5f6a70', .3, .5), drumgreen: P('#46584a', .3, .5), drumred: P('#7c3a2e', .3, .5),
     firered: P('#a5281e', .4, .35), firewood: W('#93261d', .3, .4), signwhite: pic(sign(1040, 340, 'NO SMOKING', '#e2dcc8', '#9a261c', 31)), signred: pic(sign(720, 240, 'FIRE', '#9a261c', '#ece3cc', 32, .66)), propwood: own(S.walnut, { color: '#94603a', roughness: .42 }), chockyellow: W('#c39a35', .25, .5), bristle: plain('#4a3a28', .97), cloth: own(S.cotton, { color: '#cdc4a8' }),
     hoistbeam: P('#4d565a', .25, .45), hoistred: P('#8f3a2a', .35, .45), cable: plain('#26221e', .8),
@@ -76,7 +81,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
     leather: own(S.leather, { color: '#6e4a2c' }), cork: own(S.kraft, { color: '#a5794a' }), signwhite2: P('#dcd8cb', .4, .25),
   };
   // every material but the panes, each a copy of its own: the surfaces of the kit are shared with other models
-  const hall0 = { value: new THREE.Matrix4() }; for (const n in mats) if (n !== 'glass' && n !== 'glassware') mats[n] = indoors(own(mats[n]), hall0);
+  const hall0 = { value: new THREE.Matrix4() }; for (const n in mats) if (n !== 'glass' && n !== 'glassware') mats[n] = indoors(own(mats[n]), hall0, !['ironout', 'roofiron', 'letters'].includes(n));
   const FL = .10, quadZ = (x0, x1, y0, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], X0 = -2.20, HUB = 3.355, HZ = -5.49;
   // a name in these lists stands for every thing that begins with it ('oil drum' = oil drum 1 .. 3)
   const ALL = [...new Set([...MESH.HEAD.parts.map(p => p.name), ...Object.keys(MESH.HEAD.nodes)].filter(Boolean))], ex = L => [...new Set(L.flatMap(n => [n, ...ALL.filter(a => a.startsWith(n + ' '))]))];
@@ -132,7 +137,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       hand.setMatrixAt(i, M4.compose(V(x - r, y, 0), Q.setFromEuler(E.set(0, i % 2 ? Math.PI / 2 : 0, a, 'ZYX')), ONE)); } hand.instanceMatrix.needsUpdate = true; };
   const set0 = K.set; K.set = (p = {}) => { const { doors, ...o } = p; if (doors != null) o.open = { ...Object.fromEntries(['L1', 'L2', 'R1', 'R2'].map(n => ['hangar door ' + n, doors])), ...o.open }; set0(o); return K; }; K.set();
   const place = K.inner.updateMatrixWorld; K.inner.updateMatrixWorld = function (force) { place.call(this, force); hall0.value.copy(this.matrixWorld).invert(); };
-  if (lamps) for (const [x, y, z, i, d] of [[-2.9, 2.80, -2.683, 22, 11], [2.9, 2.80, -2.683, 22, 11], [-2.9, 2.80, -8.173, 18, 9], [1.3, 2.80, -8.173, 18, 9], [-3.48, 2.32, -9.72, 7, 5], [4.3, 1.82, -9.36, 6, 5]]) { const l = new THREE.PointLight('#ffd7a4', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
+  if (lamps) for (const [x, y, z, i, d] of [[-2.9, 2.80, -2.683, 22, 11], [2.9, 2.80, -2.683, 22, 11], [-2.9, 2.80, -8.173, 18, 9], [1.3, 2.80, -8.173, 18, 9], [-3.48, 2.32, -9.72, 7, 5], [4.3, 1.82, -9.36, 6, 5]]) { const l = new THREE.PointLight('#ffe3c0', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
 }
 
@@ -141,9 +146,9 @@ export async function demo(ctx) {
   const none = Object.fromEntries(K.opens.map(o => [o.name, 0])), st = (o = {}, doors = 0) => ({ open: { ...none, ...Object.fromEntries(['L1', 'L2', 'R1', 'R2'].map(n => ['hangar door ' + n, doors])), ...o } });
   return stage(ctx, K, { kind: 'yard', views: [
     { pos: [-12.5, 3.6, 15.5], look: [.2, 3.3, -3.0], fov: 46, set: st() }, { pos: [4.6, 2.3, 17.5], look: [0, 3.2, -2.0], fov: 50, set: st({}, 1) },
-    { pos: [3.6, 1.8, 5.2], look: [.9, 1.75, .2], fov: 48, set: st({ 'wicket door': .75 }) }, { pos: [14.5, 5.6, -18.5], look: [0, 3.2, -6.0], fov: 46, set: st({ windsock: .3 }) },
+    { pos: [3.6, 1.8, 5.2], look: [.9, 1.75, .2], fov: 48, set: st({ 'wicket door': .75 }) }, { pos: [-10.8, 4.4, -18.2], look: [0, 3.0, -6.0], fov: 46, set: st({ windsock: .3 }) },
     { pos: [.6, 1.9, -.6], look: [-.5, 2.3, -10.0], fov: 78, inside: true, half: 10, set: st() }, { pos: [-1.0, 1.9, -9.0], look: [.6, 2.1, 0], fov: 80, inside: true, half: 10, set: st({}, 1) },
-    { pos: [-2.4, 1.95, -7.9], look: [-3.9, 1.2, -10.4], fov: 66, inside: true, half: 8, set: st({ 'bench drawer 1': .9, 'bench drawer 2': .5, 'vice jaw': 1 }) }, { pos: [3.0, 1.95, -8.35], look: [4.7, 1.15, -10.2], fov: 84, inside: true, half: 6, set: st({ 'office door': 1, 'desk drawer': 1 }) },
+    { pos: [-2.4, 1.95, -7.9], look: [-3.9, 1.2, -10.4], fov: 66, inside: true, half: 8, set: st({ 'bench drawer 1': .9, 'bench drawer 2': .5, 'vice jaw': 1 }) }, { pos: [5.55, 2.0, -8.40], look: [4.15, 1.05, -10.3], fov: 88, inside: true, half: 6, set: st({ 'office door': 1, 'desk drawer': 1 }) },
     { pos: [3.4, 1.9, -2.2], look: [-1.4, 3.6, -5.6], fov: 72, inside: true, half: 10, set: st({ 'hoist trolley': .45, 'hoist hook': .6 }) }, { pos: [-3.6, 1.9, -4.6], look: [5.6, 1.5, -5.4], fov: 74, inside: true, half: 10, set: st({ 'hall window sash': 1 }) },
     { pos: [.9, 1.9, -7.2], look: [.0, 1.3, -10.6], fov: 72, inside: true, half: 8, set: st({ 'drum tap': 1 }) }, { pos: [1.6, 1.9, -5.2], look: [-5.8, 1.5, -4.6], fov: 76, inside: true, half: 10, set: st({}, 1) }] });
 }
