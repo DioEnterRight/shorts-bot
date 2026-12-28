@@ -20,12 +20,12 @@ export function build(ctx, { scale = 1, lid = 1, parent = null } = {}) {
   // the case: floor, four walls, the edge turned in over the pad
   box(inner, .070, .0015, .045, japan, 'pad case', 0, .00075, 0);
   for (const s of [-1, 1]) { box(inner, .070, .012, .001, japan, 'pad case', 0, .006, s * .022); box(inner, .001, .012, .043, japan, 'pad case', s * .0345, .006, 0);
-    box(inner, .068, .0008, .003, tin, 'pad crimp', 0, .012, s * .0205, .0003); box(inner, .003, .0008, .038, tin, 'pad crimp', s * .0325, .012, 0, .0003); }
-  inner.add(mesh(new THREE.BoxGeometry(.062, .0095, .037), M.matte('#b9a98a', .95), 'pad filling', 0, .0062, 0));
+    box(inner, .068, .0008, .0055, tin, 'pad crimp', 0, .012, s * .01925, .0003); box(inner, .0055, .0008, .033, tin, 'pad crimp', s * .03125, .012, 0, .0003); }
+  inner.add(mesh(new THREE.BoxGeometry(.056, .0095, .032), M.matte('#b9a98a', .95), 'pad filling', 0, .0062, 0));
   // the pad: felt under muslin, soaked violet, darker and glossier where the stamp has come down
   const cloth = paint(640, 390, (c, w, h) => { c.fillStyle = '#4a2a6c'; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 5) { c.fillStyle = 'rgba(20,4,40,.28)'; c.fillRect(0, y, w, 2); } for (let x = 0; x < w; x += 5) { c.fillStyle = 'rgba(160,120,200,.13)'; c.fillRect(x, 0, 2, h); }
     for (let i = 0; i < 26; i++) { const x = w * .5 + Math.sin(i * 7.1) * w * .2, y = h * .5 + Math.sin(i * 3.7) * h * .18; const g = c.createRadialGradient(x, y, 4, x, y, 70); g.addColorStop(0, 'rgba(26,6,52,.22)'); g.addColorStop(1, 'rgba(26,6,52,0)'); c.fillStyle = g; c.fillRect(x - 70, y - 70, 140, 140); } specks(c, w, h, 1300, 'rgba(200,170,230,.18)', 2, 17); }, { roughness: .72 });
-  inner.add(mesh(G.rbox(.064, .0035, .039, .0015), cloth, 'ink felt', 0, .01275, 0));
+  inner.add(mesh(G.rbox(.057, .0035, .033, .0015), cloth, 'ink felt', 0, .01275, 0));
   // the case's two hinge barrels
   const barrel = (to, x, y, z, len, name) => to.add(mesh(new THREE.CylinderGeometry(.0016, .0016, len, 16).rotateZ(Math.PI / 2), japan, name, x, y, z));
   for (const x of [-.027, 0, .027]) barrel(inner, x, HY, HZ, .008, 'hinge');
@@ -51,7 +51,7 @@ export function build(ctx, { scale = 1, lid = 1, parent = null } = {}) {
   const set = (p = {}) => { if (p.lid != null) { st.lid = p.lid; delete st.open['ink pad lid']; } if (p.open) Object.assign(st.open, p.open); pose(); return api; };
   const V = p => p.map(v => v * scale);
   const opens = [{ name: 'ink pad lid', part: 'ink pad lid', kind: 'hinge', motion: 'flip', limits: { deg: [0, OPEN] }, source: 'A', axis: [-1, 0, 0], set: k => set({ open: { 'ink pad lid': k } }),
-    outline: [[-.035, .0155, .0225], [.035, .0155, .0225], [.035, .0155, -.0225], [-.035, .0155, -.0225]].map(V), eye: V([0, .068, .21]), inside: ['ink felt', 'pad crimp'] }];
+    outline: [[-.035, .0155, .0225], [.035, .0155, .0225], [.035, .0155, -.0225], [-.035, .0155, -.0225]].map(V), eye: V([0, .20, .10]), inside: ['ink felt', 'pad crimp'] }];
   // the walk: in from the front right as the cover lifts, then round to the left and close over the pad
   const k = (t, p, l, fov) => [t, ...V(p), ...V(l), fov];
   const walk = { for: 1.2, at: { 'ink pad lid': 1.4 }, legs: [{ name: 'round the pad', keys: [k(0, [.15, .09, .19], [0, .012, 0], 30), k(2.6, [.04, .12, .21], [0, .025, -.008], 30), k(4.6, [-.14, .10, .14], [0, .022, -.008], 30), k(6.4, [-.06, .13, .10], [0, .014, 0], 28)] }] };
