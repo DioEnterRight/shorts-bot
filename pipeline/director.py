@@ -682,7 +682,7 @@ QUESTIONS_FREE = [   # closed yes/no questions: the free judge answers yes, no o
 QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / unsure rule on what can be read (asked the picture questions, every free script was "unsure" = reject)
     "Does the first sentence open on one odd thing a viewer can see, without a year, \"In\", \"Did you know\" or a question, and without giving the twist away?",
     "Is STORY.plant's object named or shown in its line in the first third, and is the same object in STORY.payoff's line?",
-    "Does the twist come after the middle and before the payoff, with at most one sentence after the payoff line?",
+    "Does the twist come after the middle and before the payoff, and does every sentence after the payoff line bring something new (no repeat, no moral)?",
     "Does every sentence say something its \"shows\" list can prove on screen?",
     "Do all sentences agree with each other (no cause, amount, object or order that another sentence contradicts)?",
     "Is every claim in the script covered by STORY.facts, with nothing invented and nothing stated stronger than the facts say?",
@@ -806,7 +806,7 @@ def _reply(text: str | None) -> dict | None:
     return dict({k: a for k, a in v.items() if k not in out}, answers=ans) if ans else v
 
 
-JUDGE_RULE = "2026-12-28b"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion; 28 Dec: every thing that code measures hanging still is asked by name: what holds it; the script judge is told the measured tempo, options only a picture shows wait for the pictures); a verdict given under another rule is never merged with a new one
+JUDGE_RULE = "2026-12-28c"   # what the judge is asked and which findings block (23 Dec: a finding names a fault; 25 Dec: closed questions of judge_rules, picked model keywords; 26 Dec: each film is read once, its named faults are asked again; the camera's style is a suggestion; 28 Dec: every thing that code measures hanging still is asked by name: what holds it; the script judge is told the measured tempo, options only a picture shows wait for the pictures, lines after the payoff are asked for something new like the 20 s rule of sz_rules, not counted); a verdict given under another rule is never merged with a new one
 
 
 def input_key(packet: dict, blind: bool = False) -> str:
