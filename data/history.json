@@ -11378,6 +11378,32 @@
       "tag": "vid-20261228-173300-en-lloyd-s-lutine-bell",
       "status": "queued",
       "created": "2026-12-28T19:50+05:30"
+    },
+    {
+      "id": "20261228-195239-en-the-roman-emperor-bought-at",
+      "title": "The Roman Emperor Bought at Auction",
+      "topic": "The Roman Emperor Bought at Auction",
+      "canonical_en": "In 193 AD the Praetorian Guard auctioned the Roman Empire to Didius Julianus, who ruled for about 66 days before being killed",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Rome's empire was once sold to the highest bidder.",
+      "duration": 76.45,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261228-195239-en-the-roman-emperor-bought-at",
+      "status": "queued",
+      "created": "2026-12-28T21:25+05:30"
     }
   ],
   "version": 2,
