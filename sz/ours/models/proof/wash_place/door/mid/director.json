@@ -1,0 +1,88 @@
+{
+ "id": "wash_place",
+ "stage": "mid",
+ "module_sha": "99732321c1ef7df8",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "99732321c1ef7df8+bae1e91a7a3a24c0+mid",
+  "sight": "3653",
+  "verdict": "pass",
+  "answers": {
+   "1": "This model has no door. The one moving part is the paper label, and it moves as listed. At 4.46 s its corner peels and curls over the print. At about 5.0 s it has slid down the wet cloth and lies crumpled and tilted in the foam (motion_pairs right cell, strips at 4.5–6.0 s). It slides, which is correct for a soaked label. It does not shrink or vanish before it leaves frame at about 6.5 s.",
+   "2": "There is no cavity to open. The tub does have a real inside. I see the corrugated metal washboard with its wooden frame, the floral flour sack standing on it, and the soapy water with foam heaps and bubbles. Under the water line the sack's print shows through faintly. The loose label floats in the foam.",
+   "3": "I found no hole, torn face or part passing through another. The sack shows a pale ghost of its flowers where it is under the water (t04.46, lower sack edge). That reads as wet cloth seen through water, so it is not a tear. The washboard's corrugated face showing between its frame uprights is a real open part of a washboard.",
+   "4": "Yes. In t03.94–t06.04 the tub, sack, label and washboard are lit, sharp and unobstructed. In the wide shots (t00.26, t12.34) the tub reads small and the washboard goes dark. That is distance only.",
+   "5": "No pair is wrong. The only motion pair is the paper label, at rest and then moved. It slides about 0.16 m down the cloth into the water, and the source is the North Dakota State Museum blog, with the travel assumed. A soaked label sliding off is plausible for a 1930s flour sack.",
+   "6": "No. I saw no flat picture standing in for a part, no floating part and no clipping. The dress sleeves, skirt and pegs hang from the line as they should. The label is a thin paper piece lying in foam, not a hole.",
+   "7": "The pack's cellar barrel and crate are cleaner, with smooth bevels and even wood grain. Ours is worse in one place: the tub's galvanised surface is noisy and faceted, with a speckled polygon texture (t04.46, tub wall). In the other parts ours is at least as well made. The washboard wood, flower print, label, foam and dress have more detail than the pack's props."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t04.46.jpg",
+    "where": "4.46 s, tub wall below the foam",
+    "what": "The galvanised tub surface is a noisy, faceted, speckled texture. It looks like low-poly shading, not smooth rolled-edge zinc.",
+    "viewer": "The tub looks rough and low quality next to the clean sack and print.",
+    "fix": "Smooth the tub normals, or use a finer, softer metal normal map with a stronger rim highlight."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t12.34.jpg",
+    "where": "12.34 s, dress on the line",
+    "what": "The dress's flour print is cropped to 'LLGR / LOUR / 48 LBS' because the bodice is narrow. The text also changes from the 'TALLGRASS' wordmark on the sacks beside it.",
+    "viewer": "The brand reads as clipped. Most viewers will still take it as a dress made from a flour sack.",
+    "fix": "Centre and scale the wordmark to fit inside the bodice and skirt panels."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "side_by_side.jpg",
+    "where": "OURS cells vs strip1.jpg",
+    "what": "The look is realistic PBR with a dirt ground in the side-by-side, and green meadow in the strip. The look_pack is a flat cartoon. The ground and sky also change between proof renders.",
+    "viewer": "The scene could feel like a different film from the house look.",
+    "fix": "Fix one ground and sky for this scene, and soften the PBR toward the pack's flatter colour."
+   }
+  ],
+  "right": [
+   "The paper label peels at its corner, slides down the wet cloth and settles crumpled in the foam. It never slides through the tub.",
+   "The floral flour sack on the corrugated washboard in a tub of foam reads clearly as a wash place.",
+   "The washboard, wooden frame, tub handles, bench and basket are all present, and I saw no clipping or holes.",
+   "The sack's wet fabric shows its print through, as the brief says.",
+   "The clothesline with its pegs, the pole and the flour-sack towels and dress are consistent with a 1930s US farm wash day."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.79.jpg",
+  "t01.31.jpg",
+  "t01.84.jpg",
+  "t02.36.jpg",
+  "t02.89.jpg",
+  "t03.41.jpg",
+  "t03.94.jpg",
+  "t04.46.jpg",
+  "t04.99.jpg",
+  "t05.51.jpg",
+  "t06.04.jpg",
+  "t06.56.jpg",
+  "t07.09.jpg",
+  "t07.61.jpg",
+  "t08.14.jpg",
+  "t08.66.jpg",
+  "t09.19.jpg",
+  "t09.71.jpg",
+  "t10.24.jpg",
+  "t10.76.jpg",
+  "t11.29.jpg",
+  "t11.81.jpg",
+  "t12.34.jpg",
+  "side_by_side.jpg"
+ ]
+}

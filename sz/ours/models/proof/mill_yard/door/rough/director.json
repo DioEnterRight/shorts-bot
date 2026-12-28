@@ -1,0 +1,78 @@
+{
+ "id": "mill_yard",
+ "stage": "rough",
+ "module_sha": "0442acbc104c9697",
+ "film_sha": "e59f47b8ae35a209",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0442acbc104c9697+e59f47b8ae35a209+rough",
+  "sight": "2697",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The loft leaves (left and right) swing about their outer hinge edges. The right leaf reads as a thin sliver at about 90° (t05.81). The dock door slides sideways on its top rail with the black hangers (t08.54 to t10.59). The door keeps its size and doesn't vanish. The hook with its sack sling rises along the rope. These match the type: hinged shutters, a sliding barn-style dock door, and a hoist under a hood.",
+   "2": "Yes. Behind the loft leaf (t05.81) there is an arched-bay room with a dark ceiling, a pale back wall and a stack of Tallgrass Flour sacks at a different depth. Behind the dock door there is a plank-walled warehouse with beams, a hanging lamp, stacked sacks on pallets, a post, a wooden floor, and a far arched window showing a tree (t10.59 to t16.06). It is a real room, not a shell.",
+   "3": "No hole, tear or missing face that I can see. The see-through gaps are the loft window and the dock opening, which are real open parts. They have clean brick jambs and sills, with the room visible through them. I saw no part passing through another, and no sack clipping through the sling or the door.",
+   "4": "Yes. The loft window interior is lit enough to read the arches and sacks (t05.81). The dock interior is warm and clear, with the lamp glow (t08.54, t10.59). The deepest dock frames (t14.69, t16.06) are darker but still readable, and the left wall at t16.06 is a flat dark blue that is acceptable.",
+   "5": "All of them are plausible. The loft leaves swing, the dock door slides, the hoist hook lifts the sacks (rest 2.8 s versus raised) and the hoist wheel turns. The wheel pair is nearly the same picture, because the disc is symmetric and the 30° turn is hard to see. The hand-truck wheel pair also looks the same for the same reason. Neither is wrong. The motions are marked A (assumed) in the facts.",
+   "6": "No. I saw no flat picture standing in for a part, no floating part and no clipping. The sack sling and rope hang from the hook correctly. The sacks are solid, and the dark hoist beam at the top is a real projecting part.",
+   "7": "Ours is not clearly worse. The brick texture, arched window heads with sills, signage, the timber dock with its bracing and the plank interior all look as well made as the pack's tiger tank, or better. The only weak spot is slightly flat, repeated sack stacks."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t03.07.jpg",
+    "where": "3 s, rope below the hanging sacks",
+    "what": "The hoist rope ends in a loose loop dangling past the ground-floor window sill.",
+    "viewer": "The rope end may look untidy or like a stray cable.",
+    "fix": "Optional: shorten the rope tail or tie it off on a cleat."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "motion_pairs.jpg",
+    "where": "hoist wheel and hand truck wheels cells",
+    "what": "The rest and moved cells look almost identical, because the parts are round and symmetric.",
+    "viewer": "The turn can't be read in the proof sheet.",
+    "fix": "Optional: add a spoke or hub mark so the turn shows."
+   }
+  ],
+  "right": [
+   "Brick facade with arched window heads and sills, in a period-correct four-storey Maryland/Nevada style",
+   "Loft leaves hinge at the outer edge, with a real room behind them",
+   "Sliding dock door on black rail hangers, clean brick jamb, lit warehouse inside",
+   "Hoist hood, rope and sack sling lift the load as a connected assembly",
+   "Tallgrass Flour name on the brick and sacks, as the facts say"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.34.jpg",
+  "t01.02.jpg",
+  "t01.71.jpg",
+  "t02.39.jpg",
+  "t03.07.jpg",
+  "t03.76.jpg",
+  "t04.44.jpg",
+  "t05.12.jpg",
+  "t05.81.jpg",
+  "t06.49.jpg",
+  "t07.17.jpg",
+  "t07.86.jpg",
+  "t08.54.jpg",
+  "t09.22.jpg",
+  "t09.91.jpg",
+  "t10.59.jpg",
+  "t11.27.jpg",
+  "t11.96.jpg",
+  "t12.64.jpg",
+  "t13.32.jpg",
+  "t14.01.jpg",
+  "t14.69.jpg",
+  "t15.37.jpg",
+  "t16.06.jpg",
+  "side_by_side.jpg"
+ ]
+}

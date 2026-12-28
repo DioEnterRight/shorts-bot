@@ -589,7 +589,7 @@ def own_frames(ep: Path, film: str) -> tuple[list[Path], str | None]:
         p.unlink()
     try:
         r = subprocess.run(["node", "tools/render.mjs", f"episodes/{ep.name}/index.html", "--q", "s=.5&nocap=1", "--stills", ",".join([FRAME_AT, *times]), "--dir", str(out)], cwd=ep.parents[1],
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False, timeout=600)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", check=False, timeout=1800)
         got = sorted(out.glob("t*.jpg"), key=lambda p: abs(float(p.stem[1:]) - float(FRAME_AT)))
         if r.returncode or not got:
             return [], f"the look frame could not be shot: {(r.stdout + r.stderr)[-300:]}"

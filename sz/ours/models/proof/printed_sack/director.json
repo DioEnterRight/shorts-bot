@@ -1,0 +1,92 @@
+{
+ "id": "printed_sack",
+ "quality": {
+  "ok": true,
+  "ours": 3.52,
+  "refs": 3.21,
+  "pictures": {
+   "t3.00.jpg": 2.8,
+   "t1.00.jpg": 3.2,
+   "t2.00.jpg": 4.0,
+   "t0.00.jpg": 4.1
+  },
+  "below": [
+   "detail",
+   "design",
+   "shape"
+  ],
+  "weakest": []
+ },
+ "advice": [],
+ "module_sha": "5d162353ff102c56",
+ "hands_sha": "23cac6f3f6d185dc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "5d162353ff102c56+23cac6f3f6d185dc",
+  "sight": "9944",
+  "verdict": "pass",
+  "answers": {
+   "1": "Judged on the tags alone, because the facts line is empty. It reads as a full cotton flour sack of the 1930s, a pillow shape with a paper label on the flower print and a slab-serif name print on the plain one. 48 lbs, the US label style and the print-sack flowers fit 1920-1950 US. I see no feature of another type, era or region. The wheat emblem, the brand name and the flower colours are unsourced, so they are notes only.",
+   "2": "Nothing floats or passes through anything. The peeled label corner at t2.00 is a real open flap with a shadow on the cloth. Under the label's curled corner at t3.00 the dark patch is a shadow in a crease, not a hole. The scrap rests on the table beside the left sack with a shadow, it does not float. The faceted top silhouette and the missing closure seam are polish notes, and the model is not unfinished.",
+   "3": "Size is right. It is drawn at 0.60 x 0.26 x 0.42 m, and beside the figures in the grip crops it reads as a 48 lb sack. It is drawn at about 1.0x, not hero-prop size, so it could be a little bigger. That is a note, nobody would miss it.",
+   "4": "Yes. The cotton has a weave and the paper label catches the light. The bevelled print edges, the warm light and the readable shapes sit well with the look_pack frames. It is not a stack of raw primitives.",
+   "5": "Mostly yes. The full sack is a bulged, soft body, and the empty sacks are bent sheets with wavy edges. The peeled label flap is nearly a straight-edged triangle and reads slightly like a card. That is a note.",
+   "6": "Yes. The cotton is matte with a weave, the label paper is a different, flatter finish, and the string ear reads as a twisted cord. Each surface has its own sheen.",
+   "7": "Yes. The sack grounds on the floor with a soft contact shadow. The label flap shadows the cloth, and the scrap shadows the table. I see no striped or floating shadow.",
+   "8": "None. I see no part, motion or effect that a flour sack never has.",
+   "9": "PACK's money bag has a tied neck, folds and an open top with contents. Ours has no closure seam and a faceted top silhouette, and the print scale differs between top and front on the name-print sack. These are notes. Ours is well built (weave, print, label) and not clearly worse."
+  },
+  "hands": {
+   "printsack-g00": "ok",
+   "printsack-g01": "ok",
+   "printsack-g02": "ok",
+   "printsack-g03": "ok",
+   "printsack-g04": "ok",
+   "printsack-g05": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "open",
+   "v04": "none",
+   "v05": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "front face, lower edge, and left end",
+    "what": "The name print is cut by the sack's edges. The front '48 LBS.' runs under the bottom curve, the left-end text is sliced mid-word, and the print scale differs between top and front.",
+    "viewer": "The print looks slightly cropped around the corner, which a viewer may read as a printing slip.",
+    "fix": "Shift the print up and scale it so '48 LBS.' sits fully on the front face."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t2.00.jpg",
+    "where": "peeled label corner, centre left",
+    "what": "The peeled corner is a nearly straight-edged triangle with a flat look.",
+    "viewer": "It reads as a flat card laid on the cloth, not bent paper.",
+    "fix": "Add a slight curl along the peel line and bend the corner."
+   }
+  ],
+  "right": [
+   "Flower print with the paper label reads as a 1930s printed flour sack",
+   "Cotton weave and the soft, bulged pillow form",
+   "Contact shadows on the floor and the table",
+   "Two-end holds with fists touching the sack in g01, g04 and g05",
+   "Empty sacks as bent, wavy sheets with the scrap resting on the table"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 6
+}

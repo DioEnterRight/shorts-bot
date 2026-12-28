@@ -2649,16 +2649,16 @@
     "sz/ours/lib/en/props/corner_grocery_goods.js (furnish: goods and machines; with it shop_goods.js, cash_register.js, counter_scale.js, coffee_mill.js)"
    ],
    "grips": [],
-   "poly": null,
+   "poly": 143540,
    "size_m": [
-    9.187,
+    9.1868,
     4.9,
     13.872
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-23",
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/proof/corner_grocery/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/corner_grocery.glb",
    "parts": "sz/ours/models/spares/corner_grocery.json",
    "replaces": [
     "grocery_inside",
@@ -2699,7 +2699,143 @@
     4.9,
     13.87
    ],
-   "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000)."
+   "budget": "150,000 for a building of two rooms: the shop with its fittings. Stocked by furnish() a film draws about 960,000 triangles (goods about 660,000, the three machines 162,000).",
+   "sections": [
+    "sales floor",
+    "stock room"
+   ],
+   "opens": [
+    {
+     "name": "awning arms",
+     "part": "awning arms",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       72
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door",
+     "part": "rear door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "A-board rear leaf",
+     "part": "A-board rear leaf",
+     "kind": "turn",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       19
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stock room door",
+     "part": "stock room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 1",
+     "part": "refrigerator door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 2",
+     "part": "refrigerator door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "refrigerator door 3",
+     "part": "refrigerator door 3",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rolling ladder",
+     "part": "rolling ladder",
+     "kind": "push",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       2.5
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand truck wheels",
+     "part": "hand truck wheels",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "cash_register",
@@ -11188,6 +11324,990 @@
      "source": "A"
     }
    ]
+  },
+  {
+   "id": "printed_sack",
+   "what": "Cotton flour sack of an invented mill: plain with a big black name, or flowers all over with a small paper label that peels off; also empty and as a dress scrap (ours, real size)",
+   "module": "sz/ours/lib/en/props/printed_sack.js",
+   "episode_path": "props/printed_sack.js",
+   "demo": "m=props/printed_sack",
+   "tags": {
+    "kind": "printed sack",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "48 lb cotton flour sack of the 1930s, name print or flower print",
+   "copy_for": "sz/ours/lib/en/props/printed_sack.js",
+   "needs": [
+    "sz/ours/lib/en/props/printed_sack_print.js",
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    0.602,
+    0.259,
+    0.418
+   ],
+   "source": "built for Cons & Coins on the maker sack_flour of props/shop_goods.js, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/proof/printed_sack/",
+   "glb": "sz/ours/models/glb/printed_sack.glb",
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "label, empty sack, scrap: bent sheets, not flat cards"
+    },
+    {
+     "k": "PBR materials",
+     "where": "cotton with its weave, label paper, string"
+    },
+    {
+     "k": "shadow mapping",
+     "where": "label on the cloth, sack on the floor"
+    }
+   ],
+   "poly": 5164,
+   "size_m": [
+    0.602,
+    0.2591,
+    0.4193
+   ],
+   "grips": [
+    {
+     "name": "sides",
+     "part": "printed sack",
+     "kind": "round",
+     "at": [
+      -0.29,
+      0.12,
+      0
+     ],
+     "note": "both hands at its two short ends, half way up"
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "paper label",
+     "part": "paper label",
+     "kind": "push",
+     "motion": "soaked loose at a corner, peeled back, then slides down the sack as the paper lies back",
+     "limits": {
+      "m": [
+       0,
+       0.028
+      ]
+     },
+     "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
+    }
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     300,
+     0,
+     70
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "money_bag",
+       "0,2"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "print_table",
+   "what": "Mill printing table: worn timber, plain cotton stretched along it, a hand roller with raised flowers that prints up to its own line, ink tray, two ink tins with lids, rags (ours, real size)",
+   "module": "sz/ours/lib/en/props/print_table.js",
+   "episode_path": "props/print_table.js",
+   "demo": "m=props/print_table",
+   "tags": {
+    "kind": "printing table",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "cloth printing table with a hand roller, 1930s (made up for the film)",
+   "copy_for": "sz/ours/lib/en/props/print_table.js",
+   "needs": [
+    "sz/ours/lib/en/props/printed_sack.js",
+    "sz/ours/lib/en/props/printed_sack_print.js",
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    1.835,
+    1.143,
+    0.797
+   ],
+   "source": "built for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/proof/print_table/",
+   "glb": "sz/ours/models/glb/print_table.glb",
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "raised flowers bent round the drum, turned handle, folded cloth, tins"
+    },
+    {
+     "k": "PBR materials",
+     "where": "weathered timber, cotton, tin, steel frame, wet ink"
+    },
+    {
+     "k": "weathering",
+     "where": "table top and legs, roller handle"
+    },
+    {
+     "k": "shadow mapping",
+     "where": "roller on the cloth"
+    }
+   ],
+   "poly": 37624,
+   "size_m": [
+    1.8322,
+    1.1398,
+    0.796
+   ],
+   "grips": [
+    {
+     "name": "handle",
+     "part": "handle",
+     "kind": "handle",
+     "at": [
+      -0.665,
+      1.0845943726841096,
+      0
+     ],
+     "note": "one hand round the turned handle; it moves with set({ roll }): rollerAt(k)"
+    }
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "print roller",
+     "part": "print roller",
+     "kind": "push",
+     "motion": "rolls along the cloth on its drum",
+     "limits": {
+      "m": [
+       0,
+       1.22
+      ]
+     },
+     "source": "A: the hand roller is made up for the film"
+    },
+    {
+     "name": "red ink lid",
+     "part": "red ink lid",
+     "kind": "push",
+     "motion": "lifted off and laid on the table beside the tins",
+     "limits": {
+      "m": [
+       0,
+       0.1383157619362306
+      ]
+     },
+     "source": "A: a pressed lid of the usual pattern"
+    },
+    {
+     "name": "blue ink lid",
+     "part": "blue ink lid",
+     "kind": "push",
+     "motion": "lifted off and laid on the table beside the tins",
+     "limits": {
+      "m": [
+       0,
+       0.13904765370188737
+      ]
+     },
+     "source": "A: a pressed lid of the usual pattern"
+    }
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     300,
+     0,
+     70
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "wash_place",
+   "what": "Yard wash place: galvanized tub with moving water and suds, washboard with a wet flowered sack whose paper label soaks off, soap, peg basket, two posts and a sagging line with sacks, a sack dress and a sheet in the wind (ours, real size)",
+   "module": "sz/ours/lib/en/props/wash_place.js",
+   "episode_path": "props/wash_place.js",
+   "demo": "m=props/wash_place",
+   "tags": {
+    "kind": "wash place",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "tub, washboard and clothes line of a 1930s yard",
+   "copy_for": "sz/ours/lib/en/props/wash_place.js",
+   "needs": [
+    "sz/ours/lib/en/props/printed_sack.js",
+    "sz/ours/lib/en/props/printed_sack_print.js",
+    "sz/ours/lib/en/props/shop_goods.js",
+    "sz/ours/lib/en/props/shop_goods_mesh.js",
+    "sz/ours/lib/en/props/shop_goods_labels.js",
+    "sz/ours/lib/en/props/shop_goods_fonts.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [],
+   "target_m": [
+    5.224,
+    2.001,
+    1.704
+   ],
+   "source": "built for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/proof/wash_place/",
+   "glb": "sz/ours/models/glb/wash_place.glb",
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "tub lathe, ribbed zinc, dress, pegs"
+    },
+    {
+     "k": "PBR materials",
+     "where": "galvanized tub, cotton, timber, soap"
+    },
+    {
+     "k": "wind simulation",
+     "where": "the washing on the line, each cloth with its own phase"
+    },
+    {
+     "k": "instancing",
+     "where": "suds and pegs"
+    },
+    {
+     "k": "shadow mapping",
+     "where": "washing, tub on the bench"
+    },
+    {
+     "k": "translucency",
+     "where": "washing on the line and the back of the paper label: a little daylight comes through"
+    }
+   ],
+   "poly": 31788,
+   "size_m": [
+    5.2235,
+    2.001,
+    1.7035
+   ],
+   "grips": [],
+   "sections": [],
+   "opens": [
+    {
+     "name": "paper label",
+     "part": "paper label",
+     "kind": "push",
+     "motion": "soaked loose, slides down the wet cloth into the water",
+     "limits": {
+      "m": [
+       0,
+       0.16
+      ]
+     },
+     "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
+    }
+   ],
+   "film": {
+    "set": "meadow",
+    "at": [
+     300,
+     0,
+     70
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "cellar_dress",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mill_yard",
+   "what": "American flour mill of the 1930s with its loading yard: four storeys of red brick, two grain silos, dock with a sliding plank door, hoist, fence, cobbles, dirt lane, hills (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_yard.js",
+   "episode_path": "props/mill_yard.js",
+   "demo": "m=props/mill_yard",
+   "tags": {
+    "kind": "flour mill",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "four-storey brick roller flour mill with a loading yard",
+   "copy_for": "sz/ours/lib/en/props/mill_yard.js",
+   "needs": [
+    "sz/ours/lib/en/props/corner_grocery_kit.js",
+    "sz/ours/lib/en/props/corner_grocery_font.js",
+    "sz/ours/lib/en/props/corner_grocery_inside_mesh.js",
+    "sz/ours/lib/en/props/shop_goods.js"
+   ],
+   "place": true,
+   "grips": [],
+   "poly": 85221,
+   "target_m": [
+    28.59,
+    19.375,
+    24.59
+   ],
+   "size_m": [
+    28.59,
+    19.3746,
+    24.59
+   ],
+   "keywords": [
+    {
+     "k": "procedural architecture",
+     "where": "brick walls with real window holes, floors and the stock room behind them"
+    },
+    {
+     "k": "weathering",
+     "where": "painted name, boards, tin, brick"
+    },
+    {
+     "k": "instancing",
+     "where": "sacks, cobbles, fence boards, windows"
+    },
+    {
+     "k": "procedural terrain",
+     "where": "yard, lane with ruts, hills"
+    },
+    {
+     "k": "PBR materials",
+     "where": "brick, timber, tin, iron, cloth, water in the puddles"
+    }
+   ],
+   "items": [
+    {
+     "name": "cotton sack of flour, lying, printed TALLGRASS FLOUR 48 LBS",
+     "id": "mill_flour_sack"
+    },
+    {
+     "name": "round concrete grain silo with a tin cap and a ladder",
+     "id": "mill_grain_silo"
+    },
+    {
+     "name": "sliding plank door on its iron rail",
+     "id": "mill_dock_door"
+    },
+    {
+     "name": "hoist beam with wheel, rope, hook and a sling of three flour sacks",
+     "id": "mill_hoist"
+    },
+    {
+     "name": "worn board fence, one length of 2.4 m",
+     "id": "mill_board_fence"
+    },
+    {
+     "name": "tarred telegraph pole with two arms and glass insulators",
+     "id": "mill_telegraph_pole"
+    },
+    {
+     "name": "corrugated tin canopy on timber posts with a painted name board",
+     "id": "mill_dock_canopy"
+    },
+    {
+     "name": "raised timber loading dock with steps",
+     "id": "mill_loading_dock"
+    },
+    {
+     "name": "cast-iron platform scale with a brass beam",
+     "id": "mill_platform_scale"
+    },
+    {
+     "name": "black enamel cone lamp on its cord; it can be lit",
+     "id": "mill_stock_lamp"
+    },
+    {
+     "name": "red cast-iron roller stand of a flour mill",
+     "id": "mill_roller_stand"
+    },
+    {
+     "name": "tin cyclone that settles the flour dust",
+     "id": "mill_dust_cyclone"
+    },
+    {
+     "name": "wooden pallet",
+     "id": "grocery_pallet"
+    },
+    {
+     "name": "wooden crate",
+     "id": "grocery_wooden_crate"
+    },
+    {
+     "name": "oak barrel",
+     "id": "grocery_barrel"
+    },
+    {
+     "name": "hand truck",
+     "id": "grocery_hand_truck"
+    }
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-26",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/proof/mill_yard/",
+   "glb": "sz/ours/models/glb/mill_yard.glb",
+   "facts": "See proof/mill_yard/rounds.md: brick mill with parapets above the roof, four steel silos 45 ft high and 23 ft across, covered loading dock (Minden Flour Milling Company, Nevada, National Register form 78001721); loading doors on the upper floors with a hoist under a hood, the name on the brick (Eureka Flour Mill, Maryland Historical Trust). [A] four storeys, arched window heads, concrete silos 19 ft across, the plan, all travels.",
+   "parts": "sz/ours/models/spares/mill_yard.json",
+   "film": {
+    "set": "ownland",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "beside": {
+     "pack": [
+      [
+       "tiger_workshop",
+       "0,1"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   },
+   "sections": [
+    "stock room"
+   ],
+   "opens": [
+    {
+     "name": "loft leaf left",
+     "part": "loft leaf left",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "loft leaf right",
+     "part": "loft leaf right",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hand truck wheels",
+     "part": "hand truck wheels",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "dock door",
+     "part": "dock door",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       2.52
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hoist hook",
+     "part": "hoist hook",
+     "kind": "push",
+     "motion": "lift",
+     "limits": {
+      "m": [
+       0,
+       6.7
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "hoist wheel",
+     "part": "hoist wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       2399
+      ]
+     },
+     "source": "A"
+    }
+   ]
+  },
+  {
+   "id": "mill_flour_sack",
+   "what": "cotton sack of flour, lying, printed TALLGRASS FLOUR 48 LBS (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_flour_sack.js",
+   "episode_path": "props/mill_flour_sack.js",
+   "demo": "m=props/mill_flour_sack",
+   "tags": {
+    "kind": "sack",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "cotton sack of flour, lying, printed TALLGRASS FLOUR 48 LBS",
+   "copy_for": "sz/ours/lib/en/props/mill_flour_sack.js",
+   "grips": [],
+   "poly": 216,
+   "size_m": [
+    0.56,
+    0.2,
+    0.382
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_grain_silo",
+   "what": "round concrete grain silo with a tin cap and a ladder (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_grain_silo.js",
+   "episode_path": "props/mill_grain_silo.js",
+   "demo": "m=props/mill_grain_silo",
+   "tags": {
+    "kind": "grain silo",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "round concrete grain silo with a tin cap and a ladder",
+   "copy_for": "sz/ours/lib/en/props/mill_grain_silo.js",
+   "grips": [],
+   "poly": 4828,
+   "size_m": [
+    6.24,
+    17.95,
+    6.24
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_dock_door",
+   "what": "sliding plank door on its iron rail (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_dock_door.js",
+   "episode_path": "props/mill_dock_door.js",
+   "demo": "m=props/mill_dock_door",
+   "tags": {
+    "kind": "door",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "sliding plank door on its iron rail",
+   "copy_for": "sz/ours/lib/en/props/mill_dock_door.js",
+   "grips": [],
+   "poly": 3648,
+   "size_m": [
+    5.41,
+    2.847,
+    0.19
+   ],
+   "opens": [
+    "dock door"
+   ],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_hoist",
+   "what": "hoist beam with wheel, rope, hook and a sling of three flour sacks (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_hoist.js",
+   "episode_path": "props/mill_hoist.js",
+   "demo": "m=props/mill_hoist",
+   "tags": {
+    "kind": "hoist",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "hoist beam with wheel, rope, hook and a sling of three flour sacks",
+   "copy_for": "sz/ours/lib/en/props/mill_hoist.js",
+   "grips": [],
+   "poly": 6404,
+   "size_m": [
+    2.381,
+    6.298,
+    2.98
+   ],
+   "opens": [
+    "hoist hook",
+    "hoist wheel"
+   ],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_board_fence",
+   "what": "worn board fence, one length of 2.4 m (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_board_fence.js",
+   "episode_path": "props/mill_board_fence.js",
+   "demo": "m=props/mill_board_fence",
+   "tags": {
+    "kind": "fence",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "worn board fence, one length of 2.4 m",
+   "copy_for": "sz/ours/lib/en/props/mill_board_fence.js",
+   "grips": [],
+   "poly": 392,
+   "size_m": [
+    2.419,
+    2.182,
+    0.191
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_telegraph_pole",
+   "what": "tarred telegraph pole with two arms and glass insulators (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_telegraph_pole.js",
+   "episode_path": "props/mill_telegraph_pole.js",
+   "demo": "m=props/mill_telegraph_pole",
+   "tags": {
+    "kind": "telegraph pole",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "tarred telegraph pole with two arms and glass insulators",
+   "copy_for": "sz/ours/lib/en/props/mill_telegraph_pole.js",
+   "grips": [],
+   "poly": 1612,
+   "size_m": [
+    2.1,
+    8.9,
+    0.355
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_dock_canopy",
+   "what": "corrugated tin canopy on timber posts with a painted name board (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_dock_canopy.js",
+   "episode_path": "props/mill_dock_canopy.js",
+   "demo": "m=props/mill_dock_canopy",
+   "tags": {
+    "kind": "canopy",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "corrugated tin canopy on timber posts with a painted name board",
+   "copy_for": "sz/ours/lib/en/props/mill_dock_canopy.js",
+   "grips": [],
+   "poly": 4526,
+   "size_m": [
+    9.62,
+    3.472,
+    3.171
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_loading_dock",
+   "what": "raised timber loading dock with steps (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_loading_dock.js",
+   "episode_path": "props/mill_loading_dock.js",
+   "demo": "m=props/mill_loading_dock",
+   "tags": {
+    "kind": "loading dock",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "raised timber loading dock with steps",
+   "copy_for": "sz/ours/lib/en/props/mill_loading_dock.js",
+   "grips": [],
+   "poly": 3388,
+   "size_m": [
+    6.14,
+    1.2,
+    4.029
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_platform_scale",
+   "what": "cast-iron platform scale with a brass beam (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_platform_scale.js",
+   "episode_path": "props/mill_platform_scale.js",
+   "demo": "m=props/mill_platform_scale",
+   "tags": {
+    "kind": "scale",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "cast-iron platform scale with a brass beam",
+   "copy_for": "sz/ours/lib/en/props/mill_platform_scale.js",
+   "grips": [],
+   "poly": 588,
+   "size_m": [
+    0.815,
+    1.39,
+    0.825
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_stock_lamp",
+   "what": "black enamel cone lamp on its cord; it can be lit (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_stock_lamp.js",
+   "episode_path": "props/mill_stock_lamp.js",
+   "demo": "m=props/mill_stock_lamp",
+   "tags": {
+    "kind": "lamp",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "black enamel cone lamp on its cord; it can be lit",
+   "copy_for": "sz/ours/lib/en/props/mill_stock_lamp.js",
+   "grips": [],
+   "poly": 432,
+   "size_m": [
+    0.41,
+    0.765,
+    0.41
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_roller_stand",
+   "what": "red cast-iron roller stand of a flour mill (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_roller_stand.js",
+   "episode_path": "props/mill_roller_stand.js",
+   "demo": "m=props/mill_roller_stand",
+   "tags": {
+    "kind": "mill machine",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "red cast-iron roller stand of a flour mill",
+   "copy_for": "sz/ours/lib/en/props/mill_roller_stand.js",
+   "grips": [],
+   "poly": 504,
+   "size_m": [
+    1.34,
+    1.36,
+    0.845
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
+  },
+  {
+   "id": "mill_dust_cyclone",
+   "what": "tin cyclone that settles the flour dust (ours, real size)",
+   "module": "sz/ours/lib/en/props/mill_dust_cyclone.js",
+   "episode_path": "props/mill_dust_cyclone.js",
+   "demo": "m=props/mill_dust_cyclone",
+   "tags": {
+    "kind": "mill machine",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US",
+    "scale": 1.0,
+    "part_of": "mill_yard"
+   },
+   "type": "tin cyclone that settles the flour dust",
+   "copy_for": "sz/ours/lib/en/props/mill_dust_cyclone.js",
+   "grips": [],
+   "poly": 308,
+   "size_m": [
+    1.227,
+    3.5,
+    1.24
+   ],
+   "opens": [],
+   "source": "a thing of mill_yard, the same shapes",
+   "licence": "own work (Cons & Coins) on the ORG engine",
+   "proof": "sz/ours/models/spares/mill_yard.json",
+   "glb": null
   }
  ]
 }

@@ -1375,7 +1375,7 @@ def step_packet(ep: Path, step: str, ev: dict, machine: dict) -> dict:
     elif step == "look":   # a planned film: its own frame (shot now if there is none of this film); refs/ then holds the style anchor, another film's picture
         from pipeline import look
 
-        if look.load_plan(ep) is not None:
+        if look.load_plan(ep) is not None or (ep / "film.js").exists():   # a film that is built is judged on its own frames, never on another picture in refs/
             own, missing = look.own_frames(ep, film_sha(ep))
             files = [str(p) for p in own]
         else:

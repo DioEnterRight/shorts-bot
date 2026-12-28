@@ -1,0 +1,352 @@
+{
+ "id": "mill_yard",
+ "module_sha": "0442acbc104c9697",
+ "tool_sha": "ee3b0f70f3de7548",
+ "ok": true,
+ "opens": [
+  {
+   "name": "loft leaf left",
+   "part": "loft leaf left",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "loft leaf right",
+   "part": "loft leaf right",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hand truck wheels",
+   "part": "hand truck wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "dock door",
+   "part": "dock door",
+   "kind": "slide",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     2.52
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hoist hook",
+   "part": "hoist hook",
+   "kind": "push",
+   "motion": "lift",
+   "limits": {
+    "m": [
+     0,
+     6.7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hoist wheel",
+   "part": "hoist wheel",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     2399
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "6 openings: loft leaf left, loft leaf right, hand truck wheels, dock door, hoist hook, hoist wheel"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "part",
+   "ok": true,
+   "detail": "'loft leaf left' is a group of its own"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.5 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (60 at least)"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 88 % of the rays land on 4 inside parts (loft frame, upper floors, whitewashed walls, loft sacks), 30 depths"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "loft leaf left",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "360 points move clear of every fixed part"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "part",
+   "ok": true,
+   "detail": "'loft leaf right' is a group of its own"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.5 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (60 at least)"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 89 % of the rays land on 4 inside parts (upper floors, loft sacks, whitewashed walls, loft frame), 24 depths"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "loft leaf right",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "360 points move clear of every fixed part"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hand truck wheels' is a group of its own"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 10.9 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hand truck wheels",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "362 points move clear of every fixed part"
+  },
+  {
+   "opening": "dock door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'dock door' is a group of its own"
+  },
+  {
+   "opening": "dock door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "dock door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 2.52 m of a 2.40 m opening"
+  },
+  {
+   "opening": "dock door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "slide: moves 252.0 cm, the real part 252.0 cm (source A)"
+  },
+  {
+   "opening": "dock door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "dock door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 77 % of the rays land on 5 inside parts (stock floor, stock partition, stock joists, stock posts, stock sacks), 43 depths"
+  },
+  {
+   "opening": "dock door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "dock door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "333 points move clear of every fixed part"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hoist hook' is a group of its own"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 6700.0 mm"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lift: moves 670.0 cm, the real part 670.0 cm (source A)"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "538 points move clear of every fixed part"
+  },
+  {
+   "opening": "hoist wheel",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hoist wheel' is a group of its own"
+  },
+  {
+   "opening": "hoist wheel",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 17.8 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hoist wheel",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 2399\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hoist wheel",
+   "rule": "limits",
+   "ok": true,
+   "detail": "wheel: moves 2399.3\u00b0, the real part 2399.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hoist wheel",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "179 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "1 rooms: stock room"
+  },
+  {
+   "opening": "stock room",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 11 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 2 fixed, 4 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

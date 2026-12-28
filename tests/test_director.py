@@ -631,7 +631,9 @@ def test_the_look_step_judges_the_films_own_frame_not_the_anchor(tmp_path, monke
     assert sent() == []                                    # no frame of this film: nothing to judge, never the anchor, never a pass
     res = director.judge(director.step_packet(ep, "look", ev, m), m, claude=answer("pass"), free=None)
     assert res["verdict"] == "fix" and "judge:no-evidence" in kinds(res) and "no browser" in str(res["fixes"])
-    (ep / "look" / "plan.json").unlink()   # no look plan (the image-tool route): refs/ is this film's own look target, as before
+    (ep / "look" / "plan.json").unlink()   # no look plan, but the film is built: still its own frame (refs/ held samples of another scene, flour film, 28 Dec)
+    assert sent() == []
+    (ep / "film.js").unlink()   # nothing built yet (the image-tool route): refs/ is this film's own look target, as before
     assert sorted(sent()) == ["char_01_hero.jpg", "grey_harbour.high.jpg"]
 
 

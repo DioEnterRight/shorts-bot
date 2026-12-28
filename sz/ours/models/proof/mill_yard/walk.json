@@ -1,0 +1,186 @@
+{
+ "id": "mill_yard",
+ "module_sha": "0442acbc104c9697",
+ "tool_sha": "8268bd6570849563",
+ "ok": true,
+ "seconds": 16.4,
+ "worked": "6 of 6",
+ "starts": {
+  "loft leaf left": 3.6,
+  "loft leaf right": 4.8,
+  "hand truck wheels": 9.3,
+  "dock door": 8.1,
+  "hoist hook": 2.2,
+  "hoist wheel": 6.75
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "16.4 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "stock room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "3.6 s inside, 9 of 11 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "6 of 11205 rays meet the back of a face (mill sashes \u00d76)"
+  },
+  {
+   "what": "loft leaf left",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.6,
+    4.8
+   ],
+   "box": [
+    [
+     -0.204,
+     0.067,
+     -0.011,
+     0.402
+    ],
+    [
+     -0.349,
+     0.006,
+     -0.227,
+     0.48
+    ]
+   ]
+  },
+  {
+   "what": "loft leaf right",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.8,
+    6
+   ],
+   "box": [
+    [
+     0,
+     -0.012,
+     0.275,
+     0.489
+    ],
+    [
+     0.317,
+     -0.273,
+     0.4,
+     0.477
+    ]
+   ]
+  },
+  {
+   "what": "hand truck wheels",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.3,
+    10.5
+   ],
+   "box": [
+    [
+     0.108,
+     -0.313,
+     0.461,
+     -0.185
+    ],
+    [
+     0.418,
+     -0.536,
+     0.929,
+     -0.312
+    ]
+   ]
+  },
+  {
+   "what": "dock door",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.1,
+    9.3
+   ],
+   "box": [
+    [
+     -0.879,
+     -0.335,
+     0.379,
+     0.428
+    ],
+    [
+     -0.162,
+     -0.162,
+     0.54,
+     0.749
+    ]
+   ]
+  },
+  {
+   "what": "hoist hook",
+   "rule": "works",
+   "ok": true,
+   "detail": "2.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    2.2,
+    3.4
+   ],
+   "box": [
+    [
+     -0.285,
+     -0.787,
+     -0.103,
+     0.926
+    ],
+    [
+     -0.213,
+     0.169,
+     -0.029,
+     1
+    ]
+   ]
+  },
+  {
+   "what": "hoist wheel",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.75,
+    7.95
+   ],
+   "box": [
+    [
+     -0.087,
+     -0.009,
+     -0.015,
+     0.105
+    ],
+    [
+     -0.054,
+     0.032,
+     0.034,
+     0.161
+    ]
+   ]
+  }
+ ]
+}
