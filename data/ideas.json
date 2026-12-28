@@ -5889,6 +5889,24 @@
       "video_id": "20261228-212751-hi-buying-coolers-in-winter-and",
       "status": "produced",
       "created": "2026-12-28T22:34+05:30"
+    },
+    {
+      "canonical_en": "Legend says Lord Timothy Dexter of Newburyport shipped warming pans to the West Indies and coal to Newcastle, and still got rich",
+      "question": "Did the merchant everyone mocked really get rich on the world's silliest shipments?",
+      "hook": "Legend says one man sent warming pans to the tropics, and got rich.",
+      "angle": "A legend story framed honestly as legend. Three absurd shipments in a row, with townsfolk laughing at each.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261228-223637-en-timothy-dexter-and-the-legen",
+      "status": "produced",
+      "created": "2026-12-28T23:44+05:30"
     }
   ],
   "backlog": [
@@ -7404,43 +7422,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "Legend says Lord Timothy Dexter of Newburyport shipped warming pans to the West Indies and coal to Newcastle, and still got rich",
-      "title": "The Man Who Shipped Coal to Newcastle",
-      "question": "Did the merchant everyone mocked really get rich on the world's silliest shipments?",
-      "hook": "Legend says one man sent warming pans to the tropics, and got rich.",
-      "angle": "A legend story framed honestly as legend. Three absurd shipments in a row, with townsfolk laughing at each.",
-      "why_care": "A funny story about luck and contrarian bets, with a clear line between documented fact and legend.",
-      "payoff": "Legend says the town laughed at three ships, and every ship came back full.",
-      "visual_moments": [
-        "Three ships loaded with warming pans, mittens and coal while townsfolk point and laugh",
-        "Sailors in sunlit tropics using the pans as molasses ladles",
-        "A grinning merchant in a big house covered in statues"
-      ],
-      "fact_status": "legend",
-      "category": "weird_history",
-      "format": "story",
-      "series": "Legend Says",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "the_rival",
-        "structure": "countdown_three",
-        "hook": "countdown_tease",
-        "tone": "absurd_deadpan",
-        "ending": "legend_says"
-      },
-      "research_basis": "evergreen. Dexter was a real merchant, but the shipment stories are largely anecdotal, so the script must frame them as legend.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 8,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-28T21:25+05:30"
     },
     {
       "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
