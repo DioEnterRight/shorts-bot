@@ -77,7 +77,8 @@ one new helper for each, several at the same time. When every answer file is the
 <!-- /only -->
 <!-- only:free -->
 Start a new helper, or a new chat, and give it only that sentence. A film is read in parts: then it prints several files, one new helper for each, several at the same time. For pictures it must be a model that can see pictures. Paste its JSON into the answer file if it cannot write files. Then run the same command again.
-No helper and no second chat? Then ask the buyer to open one. Never answer it yourself. Only when the studio says "THE JUDGE ASKS YOU" you answer, as the maker, honestly.
+No helper and no second chat? With free keys (guide/free_keys.md) `python free_run.py --topic "..."` walks all these steps alone, a fresh call for every judge, and stops where the buyer must say yes; without any computer of the buyer's: guide/github.md.
+Else ask the buyer to open one. Never answer it yourself. Only when the studio says "THE JUDGE ASKS YOU" you answer, as the maker, honestly.
 <!-- /only -->
 
 Three repairs of one step at most. Still a "fix"? Then the idea of that part is wrong: tell the buyer in one sentence, make the named part new and simpler, and ask again.

@@ -338,11 +338,6 @@ def words(s: Skill) -> None:
     for f in sorted((SRC / "guide").glob("*.md")):
         if (t := fill(f.read_text(encoding="utf-8"))).strip():      # a guide for the other kind of skill stays out
             s.text(f"guide/{f.name}", t)
-    if s.who == "free":      # the runner without an AI program, and how it runs on GitHub
-        s.text("studio/free_run.py", (SRC / "free_run.py").read_text(encoding="utf-8"))
-        image = re.search(r"(?m)^[^#\s]\S*@sha256:[0-9a-f]{64}$", (ROOT / "freellmapi.lock").read_text(encoding="utf-8"))[0]
-        for f in ("free-video.yml", "start_free_models.sh"):
-            s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8").replace("{{IMAGE}}", image))
 
 
 def leaks(s: Skill) -> list[str]:
@@ -427,11 +422,21 @@ def tidy(s: Skill) -> None:
         f.write_text("\n".join(out), encoding="utf-8", newline="\n")
 
 
+def alone(s: Skill) -> None:
+    """Free skills only: the runner that needs no AI program, and how it runs on GitHub."""
+    if s.who != "free":
+        return
+    s.text("studio/free_run.py", (SRC / "free_run.py").read_text(encoding="utf-8"))
+    image = re.search(r"(?m)^[^#\s]\S*@sha256:[0-9a-f]{64}$", (ROOT / "freellmapi.lock").read_text(encoding="utf-8"))[0]
+    for f in ("free-video.yml", "start_free_models.sh"):
+        s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8").replace("{{IMAGE}}", image))
+
+
 def build(sid: str, out: Path) -> Skill:
     s = Skill(sid, out)
     if s.dir.exists():
         shutil.rmtree(s.dir)      # only ever a folder this program made (out/<skill id>)
-    for step in (desk, brains, library, rules, sound, words, tidy):
+    for step in (desk, brains, library, rules, sound, words, alone, tidy):
         step(s)
     return s
 

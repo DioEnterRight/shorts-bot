@@ -59,6 +59,7 @@ def mind(t: str) -> str:
     if "You are a strict reader" in t:
         return json.dumps({i: {"clear": "yes", "invents": "no", "why": ""} for i in re.findall(r"(?m)^(l\d+) \(", t)})
     if t.startswith("Write the script"):
+        assert "CHECKED BY THE MACHINE" in t and "item of 15 to 40 words" in t      # brief and guide stand in the question itself
         return file("design.md", DESIGN) + file("lines.json", script())
     if t.startswith("Write the camera plan"):
         return file("camera.json", CAMERA)
@@ -208,6 +209,7 @@ def test_an_empty_quota_keeps_everything_and_says_so_in_one_line(home, server, c
     assert len(again) == len(set(again)) and asked < set(again)
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     said = F.paused(time.time() + 3600, "script", "hi")
+    assert F.paused(0, "script", "en", "the voice does not answer").startswith("PAUSED: the voice does not answer. It goes on by itself on ")
     assert "by itself on" in said and "about 1:40 PM India time" in said and "RUKA HUA" in said and "\n" not in said
 
 
@@ -293,6 +295,13 @@ def test_files_and_places_are_read_and_nothing_is_guessed():
     assert F.json_of('<think>{"no": 1}</think>```json\n{"a": "x\ny"}\n``` done') == {"a": "x\ny"}
     with pytest.raises(ValueError):
         F.json_of('{"a": [1, ')
+
+
+def test_a_reader_who_leaves_a_question_out_is_asked_again_before_the_studio_sees_it():
+    q = ('x\nQUESTIONS:\n1. good?\n2. held?\n\nSEE\nv01 = a.jpg\n\no1. watched?\n\nEARLIER\ne01. l1: floats\n\nPACKET:\n{"grips": [{"id": "g01"}]}\n\nReply with ONLY JSON: {"answers": {}, "hands": {}, "gaps": {}, "variety": {}, "earlier": {}}')
+    full = {"answers": {"1": "yes", "2": "no: l2"}, "hands": {"g01": "ok"}, "gaps": {"v01": "none"}, "variety": {"o1": "yes"}, "earlier": {"e01": "gone"}}
+    assert F.left_out(q, full) == "" and F.left_out(q, full | {"gaps": {}, "answers": {"1": "yes"}}) == "no answer to answers: 2; gaps: v01"
+    assert F.left_out("F1 (cup.jpg, floats)\nReply with ONLY JSON", {}) == "no answer to F1" and F.left_out("tell me", {"a": 1}) == ""
 
 
 def test_a_long_answer_that_was_cut_off_is_finished_not_begun_again(server, monkeypatch, tmp_path):
@@ -403,7 +412,7 @@ def test_the_later_steps_go_round_to_the_package(server, monkeypatch, tmp_path, 
         if "hand-gap" in t:
             return "=== CHANGE film.js\n<<<<<<<\nlet a = 'BAD';\n=======\nlet a = 'floats';\n>>>>>>>\n=== END"
         if "Before it is drawn you look" in t:
-            looked.append(t.count("picture "))
+            looked.append(len(re.findall(r"(?m)^picture \d+: l", t)))
             return '{"faults": []}'
         if "- l2: floats" in t:
             return "=== CHANGE film.js\n<<<<<<<\n'floats'\n=======\n'held'\n>>>>>>>\n=== END"
@@ -426,6 +435,7 @@ def test_a_draw_that_is_longer_than_the_machine_stays_on_is_stopped_in_time(monk
     monkeypatch.setattr(F, "HOME", tmp_path)
     (tmp_path / "config.yaml").write_text("lang: en\n", encoding="utf-8")
     (tmp_path / "studio.py").write_text("import subprocess, sys, time\nsubprocess.Popen([sys.executable, '-c', 'import time; time.sleep(3); open(\"late\", \"w\")'])\ntime.sleep(30)", encoding="utf-8")
+    monkeypatch.setattr(F, "nap", lambda s: time.sleep(.5))
     t = time.time()
     with pytest.raises(F.End) as e:
         F.Run({}, F.options([]), t + 1).studio("draw", "x", "final")
@@ -471,10 +481,29 @@ def test_the_workflow_a_buyer_gets():
     assert subprocess.run(["bash", "-n", str(SRC / "github/start_free_models.sh")], check=False).returncode == 0
 
 
+@pytest.mark.parametrize(("state", "ended", "env", "wanted"), [
+    ("", "", {}, "go=no"), ("", "", {"TOPIC": "a bird"}, "go=yes new=yes open="), ("2026-12-28T10:00:00Z 7", "2026-12-27T10:00:00Z 5", {}, "go=yes new=no open=7"), ("2026-12-27T10:00:00Z 7", "2026-12-27T10:00:09Z 7", {}, "go=no"),
+    ("2026-12-27T10:00:00Z 7", "2026-12-27T10:00:09Z 7", {"AGAIN": "true"}, "go=yes new=no open=7"), ("2026-12-28T10:00:00Z 7", "", {"TOPIC": "a bird"}, "go=yes new=no open=7"), ("2026-12-28T10:00:00Z 7", "", {"TOPIC": "a bird", "GIVE_UP": "true"}, "go=yes new=yes open=")])
+def test_the_workflow_finds_the_unfinished_video(tmp_path, state, ended, env, wanted):
+    import os
+
+    import yaml
+
+    step = yaml.safe_load((SRC / "github/free-video.yml").read_text(encoding="utf-8"))["jobs"]["video"]["steps"][0]
+    gh = tmp_path / "gh"
+    gh.write_text(f'#!/bin/sh\ncase "$2" in *free-video-state*) echo "{state}";; *) echo "{ended}";; esac\n', encoding="utf-8")
+    gh.chmod(0o755)
+    out = tmp_path / "out"
+    out.write_text("", encoding="utf-8")
+    r = subprocess.run(["bash", "-eo", "pipefail", "-c", step["run"]], capture_output=True, text=True, check=False, env={"PATH": f"{tmp_path}:{os.environ['PATH']}", "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": str(out), "GITHUB_STEP_SUMMARY": str(tmp_path / "sum"), "TOPIC": "", "AGAIN": "false", "GIVE_UP": "false"} | env)
+    assert r.returncode == 0 and out.read_text(encoding="utf-8").split() == wanted.split(), r.stderr
+
+
 def test_the_runner_is_in_the_free_skills_only(skill, tmp_path):
     B = module(ROOT / "sz/ours/skills/build.py", "skills_build_who")
     assert (skill.studio / "free_run.py").exists() and (skill.dir / "github/free-video.yml").exists() and "@sha256:" in (skill.dir / "github/start_free_models.sh").read_text(encoding="utf-8") and (skill.dir / "guide/github.md").exists()
     assert B.leaks(skill) == []
     c = B.Skill("org-claude-english", tmp_path)
     B.words(c)
+    B.alone(c)
     assert not (c.studio / "free_run.py").exists() and not (c.dir / "github").exists() and not (c.dir / "guide/github.md").exists()

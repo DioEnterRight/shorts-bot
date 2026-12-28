@@ -85,6 +85,19 @@ def bare(t: str) -> str:
     return (m[1] if m else t).strip("\n") + "\n"
 
 
+def left_out(q: str, j: dict) -> str:
+    """Which numbered questions of a judge's file have no answer. The studio takes a gap in the answers for a no and keeps it for this film, so the reader is asked again before it sees them."""
+    if "\nQUESTIONS:\n" in q and "\nPACKET:" in q:
+        asked, packet = q.split("\nQUESTIONS:\n", 1)[1].split("\nPACKET:", 1)
+        want = {"answers": re.findall(r"(?m)^(\d+)\. ", asked) + [f"w{n}" for n in re.findall(r"(?m)^W(\d+)\. ", asked)], "gaps": re.findall(r"(?m)^(v\d+) = ", asked), "hands": re.findall(r'"id": "(g\d+)"', packet),
+                "sound": re.findall(r"(?m)^(s\d+)\. ", asked), "variety": re.findall(r"(?m)^(o\d+)\. ", asked), "earlier": re.findall(r"(?m)^(e\d+)\. ", asked)}
+        form = packet.rsplit("Reply with ONLY JSON:", 1)[-1]
+        lost = [f"{k}: {', '.join(gone)}" for k, ids in want.items() if f'"{k}"' in form and (gone := [i for i in dict.fromkeys(ids) if not str((j.get(k) if isinstance(j.get(k), dict) else {}).get(i) or "").strip()])]
+    else:
+        lost = [i for i in dict.fromkeys(re.findall(r"(?m)^([FHil]\d+) \(", q)) if i not in j] if "Reply with ONLY JSON" in q else []
+    return "no answer to " + "; ".join(lost) if lost else ""
+
+
 def files_of(text: str) -> tuple[dict, bool]:
     """-> ({name: its whole text, or a list of (old, new)}, is the answer cut off?)"""
     t, out = re.sub(r"<think>.*?</think>", "", text or "", flags=re.DOTALL).replace("\r\n", "\n"), {}
@@ -193,7 +206,7 @@ class Models:
         if said:
             print("; ".join(said), flush=True)
         if not self.there:
-            raise End(75, "no free model is ready", time.time() + 3600)
+            raise End(75, "the free quota is used up: no free model is ready", time.time() + 3600)
 
     @staticmethod
     def name(n: int, m: str) -> str:
@@ -218,6 +231,8 @@ class Models:
             if time.time() > self.last:
                 raise End(76, "the time of this machine is over")
             first, then = self.order(role, bool(pics), len(text))
+            if not first and not then and len(self.gone) >= len(self.there):
+                raise End(2, "every free model refused for good: the keys are wrong, or they belong to other providers. guide/free_keys.md tells how they are made.")
             if not first and not then:
                 raise End(1, "none of the free models that are there can read pictures. Add a free Google key (guide/free_keys.md), then: python free_run.py" if pics else "none of the free models that are there takes a question this long")
             now, back = time.time(), lambda some: min((self.rest.get(m, 0) for m in some), default=9e12)
@@ -228,9 +243,9 @@ class Models:
                 continue
             soon = back([*first, *then])
             if now - since > 3600:
-                raise End(75, "no free model answered for an hour", soon)
+                raise End(75, "the free quota is used up: no free model answered for an hour", soon)
             if soon > self.last:
-                raise End(75, "every free model rests", soon)
+                raise End(75, "the free quota is used up: every free model rests", soon)
             if soon - now > 60:
                 print(f"all free models rest, {(soon - now) / 60:.0f} minutes", flush=True)
             nap(min(600, max(1, soon - now)))
@@ -352,7 +367,12 @@ class Run:
                 if os.name == "nt":
                     subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True, check=False)
                 else:
-                    os.killpg(p.pid, signal.SIGKILL)
+                    os.killpg(p.pid, signal.SIGTERM)      # asked first: the drawing program closes its own browser then, killed at once it would leave it running
+                    nap(8)
+                    try:
+                        os.killpg(p.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
                 p.wait()
                 raise End(76, "the time of this machine is over") from None
             f.seek(0)
@@ -480,7 +500,7 @@ class Run:
             if sight and str(j.get("sight", "")).strip() != sight:
                 self.pool.distrust(self.pool.latest, pics=True)
                 return "the number in the first picture was not copied into sight"
-            return ""
+            return left_out(t, j)
         j = self.ask_json(role, t, pics, fresh=True, right=right)
         to.write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
         self.save()
@@ -490,6 +510,7 @@ class Run:
         """check() -> (level, faults): faults "" = passed, level = how far it came. Repairs that bring nothing end in one fresh start, then in a plain sentence. No check is ever skipped."""
         s = self.st.setdefault("steps", {}).setdefault(step, {})
         new = lambda: {"best": None, "calls": 0, "all": 0}
+        n = s.setdefault("n", 0)      # counts on for ever: after a fresh start the same words would else find the old answer
         if not s.get("begun"):
             write("")
             s.update(begun=True, fresh=0, **new())
@@ -507,10 +528,12 @@ class Run:
                 if s["fresh"]:
                     s["stuck"] = faults[-1500:]
                     raise End(1, f"STUCK at the {step}: {s['all']} repairs and a fresh start did not bring it through. What is still named:\n{faults[-1500:]}\nAnother try: python free_run.py --again. Or another topic.")
-                (fresh or write)(f"\n\nAN EARLIER TRY DID NOT PASS. What was named at its end; go another, simpler way so that none of it can happen:\n{faults[-3000:]}")
+                s["n"] = n = n + 1
+                (fresh or write)(f"\n\nAN EARLIER TRY DID NOT PASS (start {n}). What was named at its end; go another, simpler way so that none of it can happen:\n{faults[-3000:]}")
                 s.update(fresh=1, **new())
             else:
-                fix(faults, s["all"] + 1)
+                s["n"] = n = n + 1
+                fix(faults, n)
                 s.update(calls=s["calls"] + 1, all=s["all"] + 1)
             self.save()
 
@@ -578,7 +601,7 @@ class Run:
             self.studio("brief", self.v, "script")
             self.st["anyway"] = bool(note)      # a new script has other lines on purpose
             told = "" if self.st.get("sources") else ' No sources were given: it is a made-up story, "story": "own".'
-            self.shape = self.make(f"Write the script of one short film: first design.md, then lines.json, both in one answer. The BRIEF is the rule, guide/script.md shows the form.{told} Count the words of your lines before you answer.{note}", names, rules())
+            self.shape = self.make(f"Write the script of one short film: first design.md, then lines.json, both in one answer. The BRIEF is the rule, guide/script.md shows the form.{told} Tell it with models that exist wherever that is as true; at most two rows of models_needed may be things that must be built, each costs many hours. Count the words of your lines before you answer.{note}", names, rules())
 
         def fix(faults, n):
             self.kept = self.text("lines.json")
@@ -644,9 +667,9 @@ class Run:
                 raise End(75, "the free online voice you chose does not answer", time.time() + 3600)
             subprocess.run([sys.executable, "setup.py", "--offline-voice"], cwd=HOME, check=False)      # nobody chose the voice: the studio's own way out is the offline one
             offline = re.search(r"studio\.py voice \S+ (kokoro:\S+)", out)
-            rc, out = self.studio("voice", self.v, offline[1] if offline else "")
+            _, out = self.studio("voice", self.v, offline[1] if offline else "")
         if "Every line named above is open" in out:      # a better listener first; nobody may wave a word through
-            rc, out = self.studio("voice", self.v, "--second")
+            _, out = self.studio("voice", self.v, "--second")
         if self.next() != "voice":
             return
         if not re.search(r"Every line named above is open|has a slip|shorten the script", out):
@@ -691,45 +714,52 @@ class Run:
     def there(self, f: str) -> bool:
         return any((d / f).is_file() for d in (self.ep, WS / "engine"))
 
-    def do_things(self) -> None:
-        """One question: which people, places and things of the library play, and what has to be built. Then every missing thing, one at a time, with its own judge."""
-        if not self.st.get("cast"):
-            need = [m for m in (load(self.ep / "lines.json", {}) or {}).get("models_needed") or [] if isinstance(m, dict)]
+    def in_library(self, m: dict) -> str:
+        """The library's model for a row of models_needed. The director takes an exact match only (kind, traction, region, year), so code looks, not a model."""
+        low = lambda x: str(x).strip().lower()
+        for e in (load(HOME / "org/ours/models/INDEX.json", {}) or {}).get("entries", []):
+            t = e.get("tags") or {}
+            era = t.get("era") or [0, 0]
+            if (low(t.get("kind")), low(t.get("power")), low(t.get("region"))) == (low(m.get("kind")), low(m.get("traction")), low(m.get("region"))) and era[0] <= m["year"] <= era[1]:
+                return e["id"]
+        return ""
 
-            def right(j) -> str:
-                if not isinstance(j.get("use"), list) or not j["use"]:
+    def do_things(self) -> None:
+        """One question: which people and places of the library play, and how the things look that it lacks. Then every missing thing, one at a time, with its own judge."""
+        j = load(self.ep / "lines.json", {}) or {}
+        need = [dict(m, year=int((re.search(r"\d{4}", str(m.get("year"))) or ["2000"])[0]), traction=m.get("traction") or "none", region=m.get("region") or "any") for m in j.get("models_needed") or [] if isinstance(m, dict)]
+        has = {str(m.get("what")): self.in_library(m) for m in need}
+        missing = [m for m in need if not has[str(m.get("what"))]]
+        if not self.st.get("cast"):
+            def right(c) -> str:
+                if not isinstance(c.get("use"), list) or not c["use"]:
                     return '"use" is the list of library files'
-                if lost := [f for f in j["use"] if not self.there(str(f))]:
+                if lost := [f for f in c["use"] if not self.there(str(f))]:
                     return f"not in the library: {', '.join(map(str, lost))}"
-                rows, build = j.get("models") or [], j.get("build") or []
-                if lost := [str(m.get("what")) for m in need if m.get("what") not in [r.get("what") for r in rows if isinstance(r, dict)]]:
-                    return "no row in models for: " + ", ".join(lost)
-                if len(build) > 3:
-                    return "at most three things are built, the story's most important ones"
-                if bad := [str(b.get("file")) for b in build if not re.fullmatch(r"(?:props|sets)/[a-z0-9_]+\.js", str(b.get("file"))) or self.there(str(b.get("file"))) or not re.fullmatch(r"\d{4},\d{4}", str(b.get("era")))]:
-                    return f'"file" is a new name like props/old_lock.js and "era" two years like 1900,1950; not so: {", ".join(bad)}'
-                names = {Path(f).stem for f in [*j["use"], *(b["file"] for b in build)]}
-                if lost := [str(r.get("module")) for r in rows if r.get("module") not in names]:
-                    return f'"module" is the name of a file in "use" or "build", without .js; not so: {", ".join(lost)}'
+                build = [b for b in c.get("build") or [] if isinstance(b, dict)]
+                if lost := [str(m.get("what")) for m in missing if m.get("what") not in [b.get("what") for b in build]]:
+                    return "no row in build for: " + ", ".join(lost)
+                if bad := [str(b.get("file")) for b in build if not re.fullmatch(r"(?:props|sets)/[a-z0-9_]+\.js", str(b.get("file"))) or self.there(str(b.get("file")))]:
+                    return f'"file" is a new name like props/old_lock.js; not so: {", ".join(bad)}'
                 return ""
-            self.st["cast"] = self.ask_json("write", "Choose what plays in this short film. Take the library wherever it is as true; build something only when a line needs it and the library has nothing near, at most three things. "
+            c = self.ask_json("write", "Choose what plays in this short film: the people, the place and the things of the library that are as true as the story wants. Small things that are only held or lie about are made in film.js later, name only library files here.\n"
                 "Answer with ONE JSON object:\n"
-                '{"use": ["cast/<file>.js", "sets/<file>.js", "props/<file>.js"], "models": [{"what": "<word for word a row of models_needed>", "module": "<file name without .js>"}], '
-                '"build": [{"file": "props/<new_name>.js", "near": "<the closest library file, or empty>", "kind": "...", "what": "...", "power": "none", "era": "1900,1950", "region": "...", "facts": "<size in metres, material, parts that move; [A] = assumed>"}]}\n'
-                f"One row in models for every one of these: {json.dumps(need, ensure_ascii=False)}\n\n########## design.md\n{self.text('design.md')}\n\n########## lines.json\n{self.text('lines.json')}\n\n########## THE LOOK PLAN\n{self.text('look/plan.json', 6000)}"
-                f"\n\n########## THE LIBRARY\n{self.library()}", right=right)
-            self.st["own"] = [b["file"] for b in self.st["cast"].get("build") or []]
+                '{"use": ["cast/<file>.js", "sets/<file>.js", "props/<file>.js"], "build": [{"what": "<word for word>", "file": "props/<new_name>.js", "near": "<the closest library file, or empty>", "facts": "<size in metres, material, parts that move; [A] = assumed>"}]}\n'
+                f"One row in build for each of these, the library has none of them: {json.dumps(missing, ensure_ascii=False)}\nThese models are there, put their files into use: {json.dumps([x for x in has.values() if x])}\n\n########## design.md\n{self.text('design.md')}"
+                f"\n\n########## lines.json\n{self.text('lines.json')}\n\n########## THE LOOK PLAN\n{self.text('look/plan.json', 6000)}\n\n########## THE LIBRARY\n{self.library()}", right=right)
+            rows = {str(m.get("what")): m for m in missing}
+            c["build"] = [dict(b, **{k: rows[b["what"]].get(k) for k in ("kind", "region")}, power=rows[b["what"]]["traction"], era=f"{rows[b['what']]['year'] - 30},{rows[b['what']]['year'] + 30}") for b in c.get("build") or [] if b.get("what") in rows]
+            self.st.update(cast=c, own=[b["file"] for b in c["build"]])
             self.save()
-        for b in self.st["cast"].get("build") or []:
+        for b in self.st["cast"]["build"]:
             if b["file"] not in self.st.setdefault("built", []):
                 self.build(b)
                 self.st["built"].append(b["file"])
                 self.save()
-        j = load(self.ep / "lines.json", {})      # the rows go to "models" when their module is there
-        by = {r["what"]: r["module"] for r in self.st["cast"].get("models") or []}
-        if ready := [m for m in j.get("models_needed") or [] if isinstance(m, dict) and m.get("what") in by]:
-            j["models"] = [*(j.get("models") or []), *(dict(m, module=by[m["what"]]) for m in ready)]
-            j["models_needed"] = [m for m in j["models_needed"] if m not in ready]
+        by = {k: v for k, v in has.items() if v} | {b["what"]: Path(b["file"]).stem for b in self.st["cast"]["build"]}
+        if need:      # the rows go to "models" when their module is there
+            j["models"] = [*(j.get("models") or []), *(dict(m, module=by[str(m.get("what"))]) for m in need if str(m.get("what")) in by)]
+            j["models_needed"] = [m for m in need if str(m.get("what")) not in by]
             (self.ep / "lines.json").write_text(json.dumps(j, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def build(self, b: dict) -> None:
@@ -811,7 +841,7 @@ class Run:
         self.do_things()
 
         def write(note):
-            self.shape = self.make("Write film.js of this short film up to its first scene, in its real light: the place, the people, the camera of the first lines, and all that build(ctx) must return. The whole file. Use only names that the HOW TO USE parts show."
+            self.shape = self.make("Write film.js of this short film up to its first scene, in its real light: the place, the people, the camera of the first lines, and all that build(ctx) must return. The whole file. Use only names that the HOW TO USE parts show. Every name in \"shows\" of lines.json is the name (obj.name) of a thing or person in the scene."
                                    + note, ["film.js"], [("film.js AS IT IS NOW, the starting page: copy its form", self.text("film.js")), *self.film_parts("look", True)])
 
         def check():
@@ -856,9 +886,11 @@ class Run:
     def drawn(self, stage: str) -> bool:
         return (self.qc / f"drawn_{stage}.json").exists()
 
+    SIMPLER = " Several repairs did not help: take the named part out and build it new, in the simplest way that still shows the line."
+
     def do_film(self, stage: str) -> None:
         """Rough, mid and final up to the draw, and for the final its judge too: a fault of the final costs only its own seconds, so it goes round here."""
-        first = "Now finish the film. The first scene has passed its judge: keep it. Send the WHOLE film.js for all lines to the end, and notes.json (what looks strange but is right; [] when nothing does)."
+        first = "Now finish the film. The first scene has passed its judge: keep it. Send the WHOLE film.js for all lines to the end, and notes.json (what looks strange but is right; [] when nothing does). Every name in \"shows\" of lines.json is the name (obj.name) of a thing or person in the scene, in the picture on its line."
 
         def write(note):
             if stage == "rough":
@@ -871,7 +903,7 @@ class Run:
                 self.film_fix(stage, m[0], 0)
 
         def fresh(note):
-            self.film_fix(stage, note, 99, " Several repairs did not help: take the named part out and build it new, in the simplest way that still shows the line.") if stage != "rough" else write(note)
+            self.film_fix(stage, note, 0, self.SIMPLER) if stage != "rough" else write(note)
 
         def check():
             if bad := self.form_faults():
@@ -906,7 +938,8 @@ class Run:
     def fails(out: str) -> str:
         """The faults of a precheck or a draw: its FAIL rows and what the studio says at the end, not the log."""
         rows = [x for x in out.splitlines() if re.match(r"\s*(?:FAIL |fix: |- |\w+: FAIL)", x) or "Error" in x]
-        return ("\n".join(rows)[-7000:] + "\n" + out.strip()[-900:]).strip()
+        end = [x for x in out.strip().splitlines()[-4:] if x not in rows]
+        return "\n".join([*(x[:600] for x in rows[:45]), *end])[:9000].strip()
 
     def captions(self) -> None:
         """The numbers of the plan's captions: a copy, no work for a model."""
@@ -915,10 +948,14 @@ class Run:
             (self.ep / "variety" / "caption.json").write_text(json.dumps(p["p"], ensure_ascii=False, indent=1), encoding="utf-8")
 
     def do_read(self, stage: str) -> None:
-        """The one reading of the rough or the mid: what it names is repaired in the next stage."""
-        self.judged("judge", self.v, stage)
-        if self.next() == f"judge {stage}":
-            raise End(1, f"STUCK: the {stage} was drawn, but no free reader gave a verdict that can be used. Another try: python free_run.py --again")
+        """The one reading of the rough or the mid. What the judge names is repaired in the next stage; what the machine names before he reads is repaired here, the film is not drawn again for it."""
+        def check():
+            if bad := self.form_faults():
+                return 0, "- " + "\n- ".join(bad)
+            _, out = self.judged("judge", self.v, stage)
+            return 1 + self.level(out), "" if self.next() != f"judge {stage}" else self.named(out)
+        hard = lambda note: self.film_fix(stage, note, 0, self.SIMPLER) if note else None
+        self.work(f"reading of the {stage}", check, hard, lambda faults, n: self.film_fix(stage, faults, n))
 
     def do_package(self) -> None:
         self.studio("brief", self.v, "final")
@@ -955,7 +992,7 @@ class Run:
     def next(self) -> str:
         """The studio itself says where the video stands."""
         for n in range(1, 6):
-            rc, out = self.studio("next", self.v)
+            _, out = self.studio("next", self.v)
             said = out.split("NEXT: ", 1)[-1]
             said = re.sub(r"judge \S+ (rough|mid|final)", r"judge \1", said)
             if "NEXT: " in out:
@@ -1017,8 +1054,8 @@ def unpack(f: Path) -> int:
     return 0
 
 
-def paused(ready: float, done: str, lang: str) -> str:
-    """One plain line. On GitHub the schedule (08:10 UTC, ten minutes after Google's new free day) goes on by itself; elsewhere nobody starts it but the buyer."""
+def paused(ready: float, done: str, lang: str, why: str = "") -> str:
+    """One plain line; why: when it is not the quota. On GitHub the schedule (08:10 UTC, ten minutes after Google's new free day) goes on by itself; elsewhere nobody starts it but the buyer."""
     now, tz = dt.datetime.now(dt.UTC), dt.timezone(dt.timedelta(hours=5, minutes=30))
     at = max(now + dt.timedelta(minutes=5), dt.datetime.fromtimestamp(min(ready, 4e9), dt.UTC)) if ready else now + dt.timedelta(hours=1)
     auto = os.environ.get("GITHUB_ACTIONS") == "true"
@@ -1026,8 +1063,8 @@ def paused(ready: float, done: str, lang: str) -> str:
         at = at.replace(hour=8, minute=10, second=0) + dt.timedelta(days=int((at.hour, at.minute) >= (8, 10)))
     t = at.astimezone(tz)
     when = f"{t.day} {t:%b} about {t.hour % 12 or 12}:{t:%M} {t:%p} India time"
-    en = f"PAUSED: the free quota is used up. It goes on {'by itself ' if auto else ''}on {when}{'' if auto else ', when you run python free_run.py again'}. Done so far: {done}. Nothing is lost."
-    hi = f"RUKA HUA: aaj ka free quota khatam ho gaya. {t.day} {t:%b} ko lagbhag {t.hour % 12 or 12}:{t:%M} {t:%p} (India) {'par apne aap aage chalega' if auto else 'ke baad python free_run.py phir se chalao'}. Ab tak ban gaya: {done}. Kuch bhi nahi khoya."
+    en = f"PAUSED: {why or 'the free quota is used up'}. It goes on {'by itself ' if auto else ''}on {when}{'' if auto else ', when you run python free_run.py again'}. Done so far: {done}. Nothing is lost."
+    hi = f"RUKA HUA: {'kuch der ke liye' if why else 'aaj ka free quota khatam ho gaya'}. {t.day} {t:%b} ko lagbhag {t.hour % 12 or 12}:{t:%M} {t:%p} (India) {'par apne aap aage chalega' if auto else 'ke baad python free_run.py phir se chalao'}. Ab tak ban gaya: {done}. Kuch bhi nahi khoya."
     return en + (f" | {hi}" if lang == "hi" else "")
 
 
@@ -1062,7 +1099,7 @@ def main(argv: list[str] | None = None) -> int:
         elif not st.get("video"):
             raise End(2, 'there is no video yet: python free_run.py --topic "..."')
         if opt.again:
-            st["steps"] = {k: {a: b for a, b in s.items() if a == "begun"} | {"best": None, "calls": 0, "all": 0, "fresh": 0} for k, s in st.get("steps", {}).items()}
+            st["steps"] = {k: {a: b for a, b in s.items() if a in ("begun", "n")} | {"best": None, "calls": 0, "all": 0, "fresh": 0} for k, s in st.get("steps", {}).items()}
             st["unread"] = {}
         run.go()
         done = st.get("at") == "done"
@@ -1072,7 +1109,7 @@ def main(argv: list[str] | None = None) -> int:
         code, line = e.code, e.line
         if code == 75:
             print(e.line, flush=True)
-            line = paused(e.ready, run.so_far(), run.lang)
+            line = paused(e.ready, run.so_far(), run.lang, "" if e.line.startswith("the free quota") else " ".join(e.line.split())[:200].rstrip("."))
         elif code == 76:
             if not run.moved():
                 code, line = 1, f"STUCK at the {run.step}: one command takes longer than this machine stays on ({run.so_far()} done). Go on on a computer with a graphics card: guide/github.md."
