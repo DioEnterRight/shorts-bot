@@ -19047,12 +19047,124 @@
      0.9
     ],
     "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
      "ours": [
       "t0.00",
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 128314,
+   "size_m": [
+    6.5257,
+    9.52,
+    12.9191
+   ],
+   "sections": [
+    "ticket booth"
+   ],
+   "opens": [
+    {
+     "name": "gate",
+     "part": "gate",
+     "kind": "turn",
+     "motion": "swings in over the deck",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ticket window",
+     "part": "ticket window",
+     "kind": "slide",
+     "motion": "its lower sash slides up",
+     "limits": {
+      "m": [
+       0,
+       0.46
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "booth door",
+     "part": "booth door",
+     "kind": "hinge",
+     "motion": "swings out over the deck",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cash drawer",
+     "part": "cash drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ticket roll 1",
+     "part": "ticket roll 1",
+     "kind": "turn",
+     "motion": "turns as tickets are pulled off",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ticket roll 2",
+     "part": "ticket roll 2",
+     "kind": "turn",
+     "motion": "turns as tickets are pulled off",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ticket roll 3",
+     "part": "ticket roll 3",
+     "kind": "turn",
+     "motion": "turns as tickets are pulled off",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "fishing_boat",
@@ -19145,6 +19257,180 @@
     ]
    },
    "glb": "sz/ours/models/glb/fishing_boat.glb",
+   "triangles": null
+  },
+  {
+   "id": "hangar",
+   "what": "small grey American aircraft hangar of about 1930: timber frame clad in corrugated iron, open plank trusses, four big sliding doors on two rails that stack at the sides, a small door in one of them, sliding windows, a windsock that turns on its mast; inside a clear floor for a small biplane, a workshop side with bench, vice, drawers, grinder and tool board, oil drums, a chain hoist on a beam, and a small office with a store above it (ours, real size)",
+   "module": "sz/ours/lib/en/props/hangar.js",
+   "episode_path": "props/hangar.js",
+   "demo": "m=props/hangar",
+   "tags": {
+    "kind": "hangar",
+    "power": "none",
+    "era": [
+     1930,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "small wooden workshop or private hangar of about 1930, 40 x 36 ft, plank trusses, sheet metal outside",
+   "copy_for": "sz/ours/lib/en/props/hangar.js",
+   "needs": [
+    "sz/ours/lib/en/props/hangar_mesh.js",
+    "sz/ours/lib/en/props/hand_kit.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js"
+   ],
+   "replaces": [
+    "blend/hangar_grey"
+   ],
+   "target_m": [
+    15.3,
+    8.65,
+    13.15
+   ],
+   "source": "built by sz/ours/blender/hangar.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/hangar/",
+   "glb": "sz/ours/models/glb/hangar.glb",
+   "triangles": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "National Register form 98000630 (Albany Municipal Airport, Oregon, workshop hangar of 1930): conventional wood trusses and framing with sheet metal outside, 40 by 36 feet; the big hangar of 1929 beside it: 2x6 studs and braces, 2x10 purlins, X-braces between the trusses, plank roof. National Register form 100004675 (Johnson Flying Service Hangar, McCall, Idaho): sliding doors with four leaves, two to each side, on barn door rollers on metal track above, stored on leaves' rails that run past the building; wooden letters on the gable. National Register form of Bryce Canyon Airport Hangar, Utah: double-hung windows in rows, bolted plank trusses, galvanized iron roof, offices joined on. National Register form of Felts Field, Spokane: floor guides in the concrete, windows and a door for people in the sliding panels. Forms with descriptions, not measured drawings. [A] the model is no single building; opening 9.75 x 3.35 m clear (a biplane of 8.5 to 9.1 m span and 2.7 m height goes in), truss pattern, roof slope, corrugation of 3 in, colours, windsock and mast, workshop, hoist, office, store and all contents, all travels. Power none: no engine; the lamps are electric, the hoist and the grinder are worked by hand. Looks strange but is right: the door rails run far past the building at both sides on posts of their own, because the open leaves stand there; the walls inside are bare iron between the studs; the office has a ceiling of its own under the open roof and things are stored on top of it.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     305,
+     0,
+     62
+    ],
+    "yaw": 0,
+    "fill": [
+     1.6,
+     0.3
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t4.00"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rocket",
+   "what": "A white rocket with red fins and bands, whole: a crewed two-stage launcher of the 1960s, 68 m high, on a low stand with eight hold-down arms; eight engines with pumps and pipes, tanks with domes and baffles behind two hinged cutaway doors, ring between the stages, upper engine, instrument ring, cone that opens like a flower, service module, capsule with cabin for three, escape tower; stages part, flame and smoke as an option",
+   "module": "sz/ours/lib/en/props/rocket.js",
+   "episode_path": "props/rocket.js",
+   "demo": "m=props/rocket",
+   "tags": {
+    "kind": "rocket",
+    "power": "rocket",
+    "era": [
+     1966,
+     1975
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "American Saturn IB with crew capsule, two stages, white dress, flown 1968 to 1975",
+   "copy_for": "sz/ours/lib/en/props/rocket.js",
+   "target_m": [
+    13.3,
+    76.95,
+    13.3
+   ],
+   "source": "built by sz/ours/blender/rocket.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/rocket/",
+   "facts": "Type: the American Saturn IB, two stages, flown 1966 to 1975 (the crew capsule on it 1968 to 1975), here all in white as it stood in its later years. 68.1 m high; first stage 24.44 m long, 6.53 m thick, 12.0 m over its eight fins, nine tanks (one thick one in the middle for liquid oxygen, round it four for oxygen and four for paraffin), eight engines of which the four outer ones swing; second stage 17.8 m long, 6.6 m thick, one tank for liquid hydrogen over one for liquid oxygen with one common dome between them, one engine; instrument ring 0.91 m high (en.wikipedia.org S-IB and Saturn IB, NASA SP-4012 volume 3); capsule 3.91 m thick at its foot, side hatch 0.74 x 0.86 m, service module 4.5 m long with an engine bell 3.9 m long (en.wikipedia.org Apollo command and service module); eight hold-down arms on a square concrete stand with a round hole and a steel flame wedge under it (NASA Moonport). The name METEOR is invented; no flag, no agency. All else is [A]: exact places and sizes of pipes, pumps, boxes, bottles, lamps, baffles and hatches, tank diameters 1.78 and 2.67 m, engine angles 8 and 7 degrees, all travels, the two hinged cutaway doors in the tanks (they do not exist on a real rocket, they are there to show the inside), the red bands, the colours inside, the stand's stairs and rails. The stand is cut down: the real one stood beside a steel tower 95 m high. Its engines burn paraffin and hydrogen with liquid oxygen; the lamps inside are electric work lamps. The capsule sits on a clean ring 3.91 m in diameter, 65.06 m over the ground (56.21 m over the rocket's own foot): set capsule = false and put another one there. The fins are fixed and have no rudders: the real type has none, it steers with its outer engines. Looks strange but is right: the first stage is not one barrel but eight thin tanks round a thick one; the eight fins are small; the upper engine hides inside the ring between the stages; the wall of the hydrogen tank is yellow foam inside; the cone under the service module opens like a flower with four leaves; the capsule is under a cover and the rocket on the very top is there to pull it away from danger; the men lie on their backs, so the couches lie on the floor and the board hangs over them; the bells of the inner engines stand closer together than those of the outer ones.",
+   "needs": [
+    "sz/ours/lib/en/props/rocket_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/rocket_white_red"
+   ],
+   "budget": "A vehicle seen close, with its inside: 150,000 triangles, 30,000 more for each of three sections past the second = under 240,000.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     365,
+     0,
+     28
+    ],
+    "yaw": 0,
+    "fill": [
+     1.2,
+     0.6
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    },
+    "state": {
+     "lit": 0
+    }
+   },
+   "inside": {
+    "shell": [
+     "tail skin",
+     "top skirt",
+     "ring skin",
+     "second stage skin",
+     "second stage band",
+     "tank cutaway",
+     "instrument ring skin",
+     "adapter skin",
+     "adapter panel",
+     "service module skin",
+     "capsule skin",
+     "escape cover"
+    ],
+    "works": [
+     "outboard engine bell",
+     "suction line",
+     "fuel tank",
+     "slosh ring",
+     "second engine bell",
+     "tank bulkhead",
+     "cold helium bottle",
+     "instrument box",
+     "service tank",
+     "space engine bell",
+     "main board"
+    ]
+   },
+   "glb": "sz/ours/models/glb/rocket.glb",
    "triangles": null
   }
  ]

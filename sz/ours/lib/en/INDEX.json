@@ -1588,17 +1588,6 @@
    "reason": "scripts name it 2x; to MODEL_STANDARD, never used as-is"
   },
   {
-   "id": "kit-place:pier",
-   "name": "pier",
-   "kind": "places",
-   "source": "kit-place",
-   "path": ".claude/skills/animated-shorts-kit/library/environments/places.json",
-   "uses": 1,
-   "status": "to rebuild",
-   "action": "rebuild",
-   "reason": "scripts name it 1x; to MODEL_STANDARD, never used as-is"
-  },
-  {
    "id": "kit-character:goldman",
    "name": "goldman",
    "kind": "cast",
@@ -6616,6 +6605,111 @@
     "scale": 1.0,
     "part_of": "workshop"
    },
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:town_hall",
+   "name": "town_hall",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/town_hall.js",
+   "tags": {
+    "kind": "town hall",
+    "power": "none",
+    "era": [
+     1900,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/town_hall_brick"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:pier",
+   "name": "pier",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/pier.js",
+   "tags": {
+    "kind": "pier",
+    "power": "none",
+    "era": [
+     1895,
+     2030
+    ],
+    "region": "US",
+    "scale": 1
+   },
+   "replaces": [
+    "pier"
+   ],
+   "status": "ready"
+  },
+  {
+   "id": "ours:fishing_boat",
+   "name": "fishing_boat",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/fishing_boat.js",
+   "tags": {
+    "kind": "boat",
+    "power": "diesel",
+    "era": [
+     1930,
+     1965
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/boat_fishing_blue"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:hangar",
+   "name": "hangar",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/hangar.js",
+   "tags": {
+    "kind": "hangar",
+    "power": "none",
+    "era": [
+     1930,
+     2030
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/hangar_grey"
+   ],
+   "status": "to rebuild"
+  },
+  {
+   "id": "ours:rocket",
+   "name": "rocket",
+   "kind": "models",
+   "source": "ours",
+   "path": "sz/ours/lib/en/props/rocket.js",
+   "tags": {
+    "kind": "rocket",
+    "power": "rocket",
+    "era": [
+     1966,
+     1975
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "replaces": [
+    "blend/rocket_white_red"
+   ],
    "status": "to rebuild"
   }
  ]

@@ -1,0 +1,18 @@
+stagecheck: 0 figures, 6 objects, 365 frames at 10 fps ...............
+places: P0@0.00s · shots: 4 · cuts listed: 3 (0 jump in time)
+declared exceptions:
+  free: /^pier$/ 5.2–6.1000000000000005 · the full-model test works 'gate' by itself
+  free: /^gate \(in pier\)$/ 5.2–6.1000000000000005 · the full-model test works 'gate' by itself
+  free: /^pier$/ 10.9–11.8 · the full-model test works 'ticket window' by itself
+  free: /^ticket window \(in pier\)$/ 10.9–11.8 · the full-model test works 'ticket window' by itself
+  free: /^pier$/ 16–16.9 · the full-model test works 'booth door' by itself
+  free: /^booth door \(in pier\)$/ 16–16.9 · the full-model test works 'booth door' by itself
+  free: /^pier$/ 21–21.9 · the full-model test works 'cash drawer' by itself
+  free: /^cash drawer \(in pier\)$/ 21–21.9 · the full-model test works 'cash drawer' by itself
+  free: /^pier$/ 25.3–26.2 · the full-model test works 'ticket roll 1' by itself
+  free: /^ticket roll 1 \(in pier\)$/ 25.3–26.2 · the full-model test works 'ticket roll 1' by itself
+  free: /^pier$/ 26–26.9 · the full-model test works 'ticket roll 2' by itself
+  free: /^ticket roll 2 \(in pier\)$/ 26–26.9 · the full-model test works 'ticket roll 2' by itself
+  free: /^pier$/ 26.7–27.599999999999998 · the full-model test works 'ticket roll 3' by itself
+  free: /^ticket roll 3 \(in pier\)$/ 26.7–27.599999999999998 · the full-model test works 'ticket roll 3' by itself
+STAGECHECK: pass (no findings)

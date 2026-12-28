@@ -1,0 +1,59 @@
+{
+ "id": "pier",
+ "module_sha": "9b25ad9154b0b95f",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9b25ad9154b0b95f",
+  "sight": "1654",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a US timber pleasure pier, one section, with a hip-roofed ticket booth. The round piles, three to a bent, have crossed braces, a plank deck, white rails, lamp posts, benches, a life ring and a litter-bin barrel. The booth has a sliding sash window, a price board, an electric bulb and a ticket-roll holder with a cash drawer. Nothing in it belongs to another type, era or region. The prices in cents, the 10 A.M. to 10 P.M. sign, the straw boater and the July calendar all fit a US pier of about 1905. The red scalloped trim and the finial are [A] taste, not faults.",
+   "2": "No hole, tear or floating part. The see-through gaps are all real open parts of the design with clean edges. These are the thin plank gaps showing water, the open ticket sash, the open booth door showing the interior, the open ladder gate, and the braces ending in the water. At t3 the gate swings inward over the deck and the two black hand-hold irons sit on the outside. Nothing clips through anything. The ladder at t2 runs from the deck edge down into the water. Only the lower rung ends sit in water, which is normal. Seams are clean.",
+   "3": "The size is right. The booth is about 2.4 m high inside, with a stool, a counter and a door of normal height. The piles are 12 to 13 in, the rail is about 1.09 m, and the bench and lamps are in scale. No figure stands beside it, but the proportions read correctly.",
+   "4": "Yes. The model has clean PBR materials, bevelled and weathered plank edges, readable silhouettes and a strong colour palette that matches the look pack's saturated sea, sky and warm light. It is not a stack of raw primitives. The interior props are detailed: a ticket roll holder with three colours, a cash drawer with coin bowls, a ledger, a calendar, a hat, a bucket and a broom.",
+   "5": "Ours is as well made as the pack models. It has equal or better detail, with bevels, wood grain, barnacles, weed and a lived-in interior. Nothing is clearly worse. The pack models have a softer, painterly, chunky look. Ours is slightly more photoreal and more cluttered with fine detail. That is a taste note, not a fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The sea is very saturated and the cloud shadows on the sky look a bit flat, which is a slight departure from the look pack's softer tones.",
+    "fix": "Optional: soften the water saturation a little in the film's grade. No model change is needed."
+   },
+   {
+    "severity": "note",
+    "time": "t4-t6",
+    "what": "The ticket-roll holder, the wall calendar, the hat and the bucket are [A] props. The facts source only the holder and the drawer.",
+    "fix": "None. They are not sourced but fit the era."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The red scalloped trim and the 'TICKETS' sign colours are [A].",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t10.00.jpg",
+  "t11.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "t8.00.jpg",
+  "t9.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

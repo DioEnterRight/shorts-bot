@@ -1,0 +1,71 @@
+{
+ "id": "pier",
+ "stage": "mid",
+ "module_sha": "9b25ad9154b0b95f",
+ "film_sha": "32d58b0d3dbf6adc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9b25ad9154b0b95f+32d58b0d3dbf6adc+mid",
+  "sight": "4545",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The gate (about 5-8 s) turns about its hinge side, with the two black strap hinges on the post, and swings in over the deck. It does not slide or shrink. The booth door (about 15-17.5 s) swings out over the deck about its hinge edge. The ticket window's lower sash slides up behind the upper one (about 10-12.5 s), as the maker says. The cash drawer comes straight out of the desk (about 20-22 s).",
+   "2": "Yes, the booth has a real inside. I see a pendant lamp with a bulb, a window with a shingled house and a pier rail beyond, a desk with a ledger and pencil, a small white stack of tickets and a mug. I also see a bar stool, a shelf with a labelled box, a wall shelf with a blue lantern, the three coloured ticket rolls on a rack, and a calendar. The drawer holds four wooden bowls of coins and a green-lined ticket tray.",
+   "3": "Nothing is broken. The see-through gaps are all real open parts. They are the open gate and the railing bars with water behind them, the open ticket window (two panes in view, clean edges, as the maker says), and the open door. The thin gaps between the deck planks and between the wall boards are clean. I saw no missing face, tear, back-face or clipping, shut or moving.",
+   "4": "Yes. The opening and the inside are lit, in focus and not hidden. The sunlight falls on the desk and drawer, and the lamp, desk, stool and drawer contents are all readable. The booth interior is a little darker at 15-17 s, but it is still readable. The fixed camera at 28-31 s hides nothing.",
+   "5": "None are wrong for the real type. The gate is hinged and swings in. The window sash slides, which is right for a sash. The door is hinged and swings out. The drawer slides straight out. The ticket roll pair shows almost no change at 30 degrees because the roll is a plain cylinder, so that pair proves little. It is not wrong.",
+   "6": "No hole, see-through wall, flat stand-in, floating part or pass-through. The piles, braces and ladder at 31-36 s are solid. The ladder stands off the piles and hangs outside the rail. The braces run down into the water, as the maker says.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare. Seen alone, the shapes, bevels, wood grain, inside fittings and weathered planks are well made, and the look matches the pack's warm, saturated house style.",
+   "8": "The maker's word explains the green piles with a salt line, the braces into the water, the inward gate with its bent irons, the two-pane window and the barrel. I saw nothing besides it that is a fault. The one point I cannot confirm is that the second section (no end rail, no booth) was not in these frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "pair 5 (27.15 s)",
+    "what": "The ticket roll at 30 degrees looks the same as at rest, because the roll is a plain cylinder with no visible mark.",
+    "fix": "Optional: add a tick, a printed number or a torn end to the roll so its turning can be seen."
+   },
+   {
+    "severity": "note",
+    "time": "15-16.5 s",
+    "what": "The closed booth door and its wall are dark on the shaded side. Readable, but heavy.",
+    "fix": "Optional: lift the fill light a little."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.76.jpg",
+  "t02.28.jpg",
+  "t03.80.jpg",
+  "t05.32.jpg",
+  "t06.84.jpg",
+  "t08.36.jpg",
+  "t09.89.jpg",
+  "t11.41.jpg",
+  "t12.93.jpg",
+  "t14.45.jpg",
+  "t15.97.jpg",
+  "t17.49.jpg",
+  "t19.01.jpg",
+  "t20.53.jpg",
+  "t22.05.jpg",
+  "t23.57.jpg",
+  "t25.09.jpg",
+  "t26.61.jpg",
+  "t28.14.jpg",
+  "t29.66.jpg",
+  "t31.18.jpg",
+  "t32.70.jpg",
+  "t34.22.jpg",
+  "t35.74.jpg"
+ ]
+}

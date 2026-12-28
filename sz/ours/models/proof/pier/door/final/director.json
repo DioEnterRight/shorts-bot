@@ -1,0 +1,71 @@
+{
+ "id": "pier",
+ "stage": "final",
+ "module_sha": "9b25ad9154b0b95f",
+ "film_sha": "32d58b0d3dbf6adc",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "9b25ad9154b0b95f+32d58b0d3dbf6adc+final",
+  "sight": "8556",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The gate (4.5–8 s) turns about its black hinge straps and swings in over the deck, and the maker said that. The ticket window's lower sash rises behind the upper one (10.5–12 s), and you see two panes. The booth door (14.5–16.5 s) swings out about its hinge side and shows the interior. The cash drawer (21–23.5 s) is drawn out. Nothing slides sideways, shrinks or vanishes. I read the strips and the motion_pairs sheet. I did not open the 28 single-frame files, because the strips already cover those times.",
+   "2": "Real inside. Booth: a lamp bulb on a shade, a framed window with a view of the shore and houses, a counter with a drawer, a pale shelf with a brown box under it, a round wooden stool, a bottle set, a cup, a ledger, a lantern on a bracket shelf with a box, a July calendar and a red bucket. Drawer: green and white compartments with four round coin trays. Counter: three ticket rolls (yellow, blue, red) on wooden cradles, with tickets hanging out. Different depths, different shapes, no empty shell.",
+   "3": "No hole, tear or pass-through found. The see-through gaps are all real open parts of the design. The gate leaf and the rail show the sea through their bars, with clean edges. The open booth door and the open window sash show the interior. Between the planks the water shows, as the maker said. The deck ends cleanly at the gate opening. The lower sash goes up behind the upper one and does not clip it.",
+   "4": "Yes. Window, door and drawer are lit and in focus. The interior is bright warm wood against cool green walls. The door hinge is on the shaded side but you can still read it. Camera passes at 11.5–12 s and 14.5 s are close but readable.",
+   "5": "Every pair is right for the real type. The gate is a hinged leaf swinging in about 95 degrees, and the right-hand cell shows it turned with its diagonal brace. The window's lower sash goes up. The door is hinged and swings out. The drawer slides straight out and shows its trays. The ticket roll turns on its axle; at 30 degrees the change is slight but its cradle and axle stay fixed.",
+   "6": "No floating part and no flat picture standing in for a part. The ladder hangs from the deck edge and reaches into the water, and its bent iron hand holds are visible. The braces cross and go into the water. Piles stand in the water with green growth, barnacles and a pale salt line. The bench, life ring, lamp post and bucket are all solid.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare. On its own the model looks well made: wood grain on the deck, counter, floor and wall panels, bevelled sash frames, scalloped red trim, barnacled piles and bent iron fittings.",
+   "8": "The pictures show what the maker describes. Green piles with barnacles and a pale line show at 33–36 s. The braces end past the outer piles. The ladder hangs outside the rail with its gate. The two panes show when the window is open. The little barrel is a litter bin, and the second section is left out. I found nothing the maker's word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "26–27 s (pair cell)",
+    "what": "The ticket roll's 30-degree turn is barely visible in the pair sheet. The rolls are plain colour with only the loose tickets for detail.",
+    "fix": "Optional: add a printed stripe or number on the roll so the turn reads."
+   },
+   {
+    "severity": "note",
+    "time": "7–8 s",
+    "what": "With the gate open, the sea shows past the deck edge. It is stylised and bright, and it matches the look pack.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.76.jpg",
+  "t02.28.jpg",
+  "t03.80.jpg",
+  "t05.32.jpg",
+  "t06.84.jpg",
+  "t08.36.jpg",
+  "t09.89.jpg",
+  "t11.41.jpg",
+  "t12.93.jpg",
+  "t14.45.jpg",
+  "t15.97.jpg",
+  "t17.49.jpg",
+  "t19.01.jpg",
+  "t20.53.jpg",
+  "t22.05.jpg",
+  "t23.57.jpg",
+  "t25.09.jpg",
+  "t26.61.jpg",
+  "t28.14.jpg",
+  "t29.66.jpg",
+  "t31.18.jpg",
+  "t32.70.jpg",
+  "t34.22.jpg",
+  "t35.74.jpg"
+ ]
+}
