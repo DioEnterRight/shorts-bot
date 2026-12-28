@@ -5835,6 +5835,24 @@
       "video_id": "20261228-145453-en-why-prices-end-in-9",
       "status": "produced",
       "created": "2026-12-28T17:30+05:30"
+    },
+    {
+      "canonical_en": "How did Lloyd's of London come to pay for the gold lost on HMS Lutine in 1799, and why does it still ring a bell?",
+      "question": "Why does a famous insurance market still ring a bell from a sunken ship?",
+      "hook": "A ship sank with a million pounds of gold, and the insurers paid every penny.",
+      "angle": "A bell salvaged from a wreck explains how trust, not size, built the insurance market. Sources disagree on the recovery year (1857 or 1858), so the script should skip it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "status": "produced",
+      "created": "2026-12-28T19:50+05:30"
     }
   ],
   "backlog": [

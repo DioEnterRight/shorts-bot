@@ -11352,6 +11352,32 @@
       "yt_video_id": "s9yM5tnOmWQ",
       "yt_state": "posted",
       "published_at": "2026-12-28T19:36+05:30"
+    },
+    {
+      "id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "title": "The Bell That Rang for Sunken Gold",
+      "topic": "Lloyd's Lutine Bell",
+      "canonical_en": "How did Lloyd's of London come to pay for the gold lost on HMS Lutine in 1799, and why does it still ring a bell?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A ship's gold was lost at sea, and the insurers paid every penny.",
+      "duration": 62.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261228-173300-en-lloyd-s-lutine-bell",
+      "status": "queued",
+      "created": "2026-12-28T19:50+05:30"
     }
   ],
   "version": 2,
