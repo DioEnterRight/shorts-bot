@@ -321,8 +321,6 @@ const wanted = await (async () => { const dir = path.dirname(page), read = async
     out.push({ what: e.what, match: m, t0: Math.min(...w.map(x => x[0])) - .4, t1: Math.max(...w.map(x => x[1])) + .4, why: `line ${e.line}: ${e.proof}` }); }
   return out; })();
 for (const w of wanted) for (const k of WANTED[w.what] || []) (ST[k] ||= []).push(w);
-// hung on a wall (a calendar whose leaf turns, a picture with a swinging lamp): measured, never declared. Its own origin stays on the spot and its back touches the wall in every frame it is off the ground
-const HUNG = info.items.map((_, i) => { const off = rows.map(r => r.I[i]).filter(I => I && I.v && I.at); return off.length > 0 && off.every(I => I.wl && Math.hypot(...I.at.map((x, k) => x - off[0].at[k])) < .005) && !rows.some(r => r.I[i]?.v && r.I[i].gap <= .08); });
 const HANGS = wanted.filter(w => ['ghost', 'see-inside', 'floating', 'upside-down', 'broken', 'magic', 'dream'].includes(w.what));      // may hang in the air: the kinds of intended.py that excuse 'floating'; a film's own staging.free never does
 const t0 = +(opt.t0 || 0), t1 = Math.min(DUR, +(opt.t1 || DUR)), dt = 1 / FPS;
 const ts = []; for (let t = t0; t <= t1 - 1e-6; t += dt) ts.push(+t.toFixed(4));
@@ -359,6 +357,8 @@ const add = (rule, t, who, msg) => out.push({ rule, t: +t.toFixed(2), who, msg }
 const HAND = .15;
 const smallIdx = info.items.map((x, i) => i).filter(i => rows.some(r => r.I[i].v && r.I[i].d < 3.5));
 const moved = new Set(); for (const i of smallIdx) { let first = null; for (const r of rows) { const I = r.I[i]; if (!I.v || !I.c) continue; if (!first) first = I.c; else if (sub3(first, I.c) > .05) { moved.add(i); break; } } }
+// hung on a wall (a calendar whose leaf turns, a picture with a swinging lamp): measured, never declared. Its own origin stays on the spot and its back touches the wall in every frame it is off the ground
+const HUNG = info.items.map((_, i) => { const off = rows.map(r => r.I[i]).filter(I => I && I.v && I.at); return off.length > 0 && off.every(I => I.wl && Math.hypot(...I.at.map((x, k) => x - off[0].at[k])) < .005) && !rows.some(r => r.I[i]?.v && r.I[i].gap <= .08); });
 // vehicles: big objects that move; a prop moving with one rides along (not self-moving, not through)
 const vehMove = k => rows[k].I.map((I, i) => (bigIds.has(i) && k > 0 && I.v && rows[k - 1].I[i].v && I.c && rows[k - 1].I[i].c) ? [I.c[0] - rows[k - 1].I[i].c[0], I.c[1] - rows[k - 1].I[i].c[1], I.c[2] - rows[k - 1].I[i].c[2]] : null);
 // pop / cut-pop
