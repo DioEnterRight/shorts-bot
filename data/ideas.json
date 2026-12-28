@@ -5817,6 +5817,42 @@
       "video_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
       "status": "produced",
       "created": "2026-12-28T14:08+05:30"
+    },
+    {
+      "canonical_en": "Why does a price ending in 9 sell more, and what did the real catalog study find?",
+      "question": "Why do shop prices end in 9, and does it really work?",
+      "hook": "A price went up and the item sold more.",
+      "angle": "Anderson and Simester's catalog test, where a $39 dress outsold $34 and $44, shows that a price ending is a signal as much as a cost.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-145453-en-why-prices-end-in-9",
+      "status": "produced",
+      "created": "2026-12-28T17:30+05:30"
+    },
+    {
+      "canonical_en": "How did Lloyd's of London come to pay for the gold lost on HMS Lutine in 1799, and why does it still ring a bell?",
+      "question": "Why does a famous insurance market still ring a bell from a sunken ship?",
+      "hook": "A ship sank with a million pounds of gold, and the insurers paid every penny.",
+      "angle": "A bell salvaged from a wreck explains how trust, not size, built the insurance market. Sources disagree on the recovery year (1857 or 1858), so the script should skip it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "status": "produced",
+      "created": "2026-12-28T19:50+05:30"
     }
   ],
   "backlog": [
@@ -7404,43 +7440,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "Why does a price ending in 9 sell more, and what did the real catalog study find?",
-      "title": "The Number That Sells Without Telling You",
-      "question": "Why do shop prices end in 9, and does it really work?",
-      "hook": "A price went up and the item sold more.",
-      "angle": "Anderson and Simester's catalog test, where a $39 dress outsold $34 and $44, shows that a price ending is a signal as much as a cost.",
-      "why_care": "You'll notice it everywhere in your next shop.",
-      "payoff": "A single digit won, and nobody noticed the dress cost more.",
-      "visual_moments": [
-        "Three dress tags on a shop rack at $34, $39 and $44, with customers drifting to the middle one",
-        "A shopper's eyes jumping to the left digit",
-        "A cash register that rings loudest at the 9 price"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Why Prices Look Like That",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_brain",
-        "structure": "myth_bust",
-        "hook": "paradox_fact",
-        "tone": "cautionary",
-        "ending": "callback"
-      },
-      "research_basis": "evergreen; Anderson & Simester 2003, 'Effects of $9 Price Endings on Retail Sales'. Verify figures before scripting.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-28T14:08+05:30"
     }
   ]
 }
