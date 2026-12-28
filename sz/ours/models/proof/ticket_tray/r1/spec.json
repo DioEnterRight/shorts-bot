@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'ticket tray', 'power': 'none', 'era': [1870, 1900], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.0692, 0.0524, 0.043] m vs target [0.0692, 0.0532, 0.043] (worst 1.5%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "2976 triangles (budget 150000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.0692,
+  0.0524,
+  0.043
+ ],
+ "triangles": 2976
+}

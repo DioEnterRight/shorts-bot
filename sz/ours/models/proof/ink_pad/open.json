@@ -1,0 +1,95 @@
+{
+ "id": "ink_pad",
+ "module_sha": "72801b106b03cf4f",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": false,
+ "opens": [
+  {
+   "name": "ink pad lid",
+   "part": "ink pad lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     109
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "1 openings: ink pad lid"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'ink pad lid' is a group of its own"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.2 cm from the part's edge (0.8 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 109\u00b0 (60 at least)"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "flip: moves 109.0\u00b0, the real part 109.0\u00b0 (source A)"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "inside",
+   "ok": false,
+   "detail": "open, 86 % of the rays land on 1 inside parts (ink felt), 1 depths"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "ink pad lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1305 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "a counter thing: a shallow tin with a cover, no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 0 fixed, 0 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

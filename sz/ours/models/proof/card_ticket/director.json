@@ -1,0 +1,101 @@
+{
+ "id": "card_ticket",
+ "quality": {
+  "ok": false,
+  "ours": 2.17,
+  "refs": 3.88,
+  "pictures": {
+   "t0.00.jpg": 1.5,
+   "t2.00.jpg": 1.6,
+   "t1.00.jpg": 2.6,
+   "t3.00.jpg": 3.0
+  },
+  "below": [
+   "detail",
+   "design",
+   "shape"
+  ],
+  "weakest": [
+   "t0.00.jpg: ticket on table: flat card with no stamp, evenly lit from above, no contact shadow, wood grain stretched -> add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs",
+   "t2.00.jpg: ticket: flat top-down card, evenly lit, almost no contact shadow, smeared plank grain -> lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t0.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, design, shape",
+   "what": "built below the pack's own models: t0.00.jpg has 1.5 of 5, every picture needs 2.6 (this model 2.17, the pack 3.88); weakest in detail, design, shape"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: ticket on table: flat card with no stamp, evenly lit from above, no contact shadow, wood grain stretched -> add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs",
+   "where": "t0.00.jpg",
+   "fix": "add the office stamp, curl and wear, angle a key light for a contact shadow, fix the grain UVs"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t2.00.jpg: ticket: flat top-down card, evenly lit, almost no contact shadow, smeared plank grain -> lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture",
+   "where": "t2.00.jpg",
+   "fix": "lift a corner, add creases, light it from the side so it casts a shadow, retile the wood texture"
+  }
+ ],
+ "module_sha": "7adc77595d095f9c",
+ "hands_sha": "a78d750233c6816e",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7adc77595d095f9c+a78d750233c6816e",
+  "sight": "9901",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a flat buff card of about 2:1 (57x31 mm in the facts) with a border, a serial 0417 at both ends, 'RAILROAD TICKET', a red band reading 'ONE PASSAGE', 'Good for one passage / Not transferable' and a purple 'TICKET OFFICE' date stamp. Nothing electric, plastic, modern or non-US shows. The colour, red band, serial, layout and stamp shape are marked [A] in the facts, so they are notes only.",
+   "2": "Nothing floats, clips or shows a hole or a seam. The card is a closed slab with a thin visible edge. It lies flat on the planks in t0 to t3, and the plank groove behind it is the desk's own. There are no see-through gaps.",
+   "3": "The drawn size is 0.08 x 0.04 m, about 1.4x real, which is right for a held hero prop. Against the mitten fists in the grip crops it reads as a pinchable card.",
+   "4": "Yes. The edges are bevelled and catch light (t2), the print is crisp, and the card sits comfortably beside the pack's clean-PBR look.",
+   "5": "Yes. The card is matt paper with a soft sheen and the ink is flat. The desk wood is clearly glossier, so the two materials do not share one shine.",
+   "6": "No. There is no added part, motion or effect. The stamp and the serial are expected print."
+  },
+  "hands": {
+   "ticket-g00": "ok",
+   "ticket-g01": "ok",
+   "ticket-g02": "ok",
+   "ticket-g03": "ok",
+   "ticket-g04": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "other",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0.00 s, the card on the desk",
+    "what": "The stamp is missing at 0 s and appears from 1 s. The colour, red band, serial and stamp shape are [A] assumptions, not sourced.",
+    "viewer": "Nobody would read this as a mistake, since the stamp is applied on issue.",
+    "fix": "No change needed. If the story needs it, show the stamp being applied."
+   }
+  ],
+  "right": [
+   "Card proportions, border and typography read as a period railway ticket at phone size",
+   "Matt card against glossy desk wood: the materials are clearly different",
+   "The card sits flat and closed on the desk with a clean edge and a thin visible thickness",
+   "Every grip shows a fist closing on the card's lower edge with no gap and no clipping"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 5
+}

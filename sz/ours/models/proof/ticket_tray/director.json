@@ -1,0 +1,80 @@
+{
+ "id": "ticket_tray",
+ "quality": {
+  "ok": true,
+  "ours": 2.81,
+  "refs": 3.56,
+  "pictures": {
+   "t1.00.jpg": 2.7,
+   "t3.00.jpg": 2.75,
+   "t2.00.jpg": 2.85,
+   "t0.00.jpg": 2.95
+  },
+  "below": [
+   "detail",
+   "design",
+   "shape"
+  ],
+  "weakest": []
+ },
+ "advice": [],
+ "module_sha": "404887c5186e48aa",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "404887c5186e48aa",
+  "sight": "1210",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a low open wooden tray with a lowered end, holding a stack of Edmondson-proportioned card tickets (about 1.8:1). I found no steam, electric, modern or non-US feature. The plain screwed brass corner plates and the simple printed card ('RAILROAD TICKET', 'ONE PASSAGE', 0417) suit 1870-1900 US. The brass plates and the card text are [A] and not sourced, so they are notes only.",
+   "2": "Nothing floats or passes through anything. The tray sits on the counter with a contact shadow in t0, t1 and t3. The cards sit inside it. The open top and the lowered end are a real part of the design: clean edges, wood with thickness, and the cards visible inside. Small note: in t1 the right edge of the tall stack touches or slightly overlaps the inner face of the right wall. This looks like card width equal to the inner width and nobody would read it as a fault.",
+   "3": "The size is right. It is drawn 70 x 50 x 40 mm, which matches a 57 mm ticket in a snug tray. The stack is about 47 mm tall for 60 cards (0.79 mm each is about 47 mm), which is consistent. No figure stands beside it, so it cannot be compared to a hand. In frame it reads as a small desk prop.",
+   "4": "Yes. It has clean PBR, bevelled rims that catch the light, and a readable silhouette. The warm tone and soft light match the look_pack's world. The brass and card read as separate materials.",
+   "5": "Mostly yes. The tray has bevelled rims and a real lowered end (visible in t1 and t3). The cards are individual slabs with slight offsets and loose top cards (t2, t3), so they are not one block. The tray wood shows stepped, ribbed horizontal banding on the sides (t0, t3), which looks a little like stacked strips rather than one profiled board. That is a note only.",
+   "6": "Yes. Varnished wood has a broad soft sheen, the brass is clearly more specular and yellow, and the card is matte cream. The three do not share one shine.",
+   "7": "No. I found no added part, motion or surface effect that such a tray never has."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "open"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0 s, tray front and left side walls",
+    "what": "The wood grain on the tray sides is stepped like stacked strips, so the walls read a little as layered slats instead of one smooth board.",
+    "viewer": "The tray walls look slightly ribbed and CG, but nobody would take it for a fault.",
+    "fix": "Soften the grain normal strength or the strip contrast on the side walls."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "1 s, right inner wall at the stack's top-right",
+    "what": "The card stack is as wide as the tray's inner width, so its right edge touches the right wall.",
+    "viewer": "It may look like the cards are pressed into the wall. It is not a clear mistake.",
+    "fix": "Make the stack 1-2 mm narrower than the inner width."
+   }
+  ],
+  "right": [
+   "Open tray with a real lowered end and a clean open interior (t3)",
+   "Edmondson-proportioned cards, full stack with loose top cards offset",
+   "Brass corner plates with screws as a separate shiny material from the wood and card",
+   "Tray sits on the counter with a contact shadow; no floating or hole",
+   "Size 70 x 50 x 40 mm and 60 cards are consistent with the sources"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 0
+}
