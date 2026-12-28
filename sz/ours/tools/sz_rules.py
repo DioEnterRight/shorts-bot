@@ -517,6 +517,11 @@ def framing(out: str, rc: int) -> tuple[bool, str]:
     return True, f"hints: {taste} moments with a big face or a back to the camera"
 
 
+def camcheck(page: str) -> list[str]:
+    """The camera check's command. It reads the camera and the focus, never a pixel, so undrawn.mjs draws none: the same report, minutes sooner without a graphics card."""
+    return ["--import", "../ours/tools/undrawn.mjs", "tools/render.mjs", page, "--q", "s=.1", "--camcheck", "--strict"]
+
+
 def camera_faults(out: str, rc: int) -> tuple[bool, str]:
     """render.mjs --camcheck, taste taken out: a camera that rests is a choice, told as a hint. A cut nobody listed, a frame without focus and a page error are faults."""
     tip = "; ".join(x.split("\u2190")[0].strip()[:160] for x in out.splitlines() if x.startswith("frame barely changes") or (x.startswith("standing camera") and "none" not in x))
@@ -574,7 +579,7 @@ def stage_animatic(ep: Path, R: Report):
     if ok and rc:
         (qc / "framecheck.log").write_text(out + f"\nFRAMECHECK: pass ({tip})\n", encoding="utf-8")
     R.add(S, "framecheck", ok, tip or "pass", f"qc/{slug}/framecheck.log")
-    rc, out = node(ep, "tools/render.mjs", page, "--q", "s=.1", "--camcheck", "--strict")      # it reads the camera and the focus, never a pixel: the same report as at s=.5
+    rc, out = node(ep, *camcheck(page))
     (qc / "camcheck.log").write_text(out, encoding="utf-8")
     ok, tip = camera_faults(out, rc)
     R.add(S, "camcheck", ok, tip or "pass", f"qc/{slug}/camcheck.log")

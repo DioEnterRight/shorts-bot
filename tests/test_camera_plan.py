@@ -149,3 +149,11 @@ def test_two_pictures_without_anything_in_common_are_no_move():
     rng = np.random.default_rng(4)
     for b in (np.full_like(a, 255), rng.integers(0, 255, a.shape).astype(np.float32), np.roll(a, 53, 1)):
         assert np.isfinite(look._global(a, b)).all()
+
+
+def test_the_camera_check_draws_no_picture():
+    """Its report reads the camera and the focus only; without a graphics card the drawing took 126 of 157 s for a film of 12 s."""
+    import sz_rules as z
+    cmd = z.camcheck("episodes/x/index.html")
+    pre = (ROOT / "sz/ws" / cmd[cmd.index("--import") + 1]).resolve()
+    assert pre.is_file() and "--camcheck" in cmd and f'"{pre.name}"' in (ROOT / "sz/ours/skills/build.py").read_text(encoding="utf-8")

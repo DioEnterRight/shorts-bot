@@ -1131,7 +1131,7 @@ def c_precheck(a) -> int:
     qc(ep).mkdir(parents=True, exist_ok=True)
     checks = (("stagecheck", ["../ours/tools/stagecheck.mjs", page(ep), "--json", f"qc/{ep.name}/stagecheck.json", "--stills", f"qc/{ep.name}/stagecheck"], None),
               ("framecheck", ["tools/framecheck.mjs", page(ep)], R.framing),
-              ("camcheck", ["tools/render.mjs", page(ep), "--q", "s=.1", "--camcheck", "--strict"], R.camera_faults))
+              ("camcheck", R.camcheck(page(ep)), R.camera_faults))
     for name, cmd, read in checks:
         rc, out = R.node(ep, *cmd)
         if rc and re.search(r"TargetCloseError|Target closed|Protocol error", out):      # the browser died, that is no fault of the film
