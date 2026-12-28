@@ -89,7 +89,9 @@ jobs:
         if: steps.find.outputs.go == 'yes'
         env:
           FREE_KEYS: ${{ secrets.FREE_KEYS }}
-        run: bash "$SKILL/github/start_free_models.sh"
+        run: |
+          bash "$SKILL/github/start_free_models.sh"
+          bash "$SKILL/github/start_local_model.sh" || true      # a helper only: without it the video goes on all the same
       - name: Make the video
         id: make
         if: steps.find.outputs.go == 'yes'

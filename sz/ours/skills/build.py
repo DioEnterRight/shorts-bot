@@ -428,7 +428,7 @@ def alone(s: Skill) -> None:
         return
     s.text("studio/free_run.py", (SRC / "free_run.py").read_text(encoding="utf-8"))
     image = re.search(r"(?m)^[^#\s]\S*@sha256:[0-9a-f]{64}$", (ROOT / "freellmapi.lock").read_text(encoding="utf-8"))[0]
-    for f in ("free-video.yml", "start_free_models.sh"):
+    for f in ("free-video.yml", "start_free_models.sh", "start_local_model.sh"):
         s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8").replace("{{IMAGE}}", image))
 
 

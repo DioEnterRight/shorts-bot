@@ -251,6 +251,27 @@ def test_small_questions_never_take_the_best_model_while_a_small_one_is_ready(se
     assert who("write") == "gemini-3.5-flash-lite"
 
 
+def test_the_small_model_of_the_machine_itself_helps_with_small_questions_only(server, monkeypatch):
+    local = Server("qwen3.5:9b")
+    monkeypatch.setenv("FREE_ENDPOINTS", json.dumps([{"base_url": local.url, "key": "none", "models": ["qwen3.5:9b"], "small": True}]))
+    p, _ = pool(monkeypatch)
+    server.think = local.think = lambda t: "{}"
+    who = lambda role, q="q": (p.ask(role, q, [], True, "s"), p.latest)[1]
+    assert who("small") == "gemini-3.5-flash-lite" and not local.log
+    p.rest["gemini-3.5-flash-lite"] = F.time.time() + 5000
+    local.refuse = lambda *a: (404, "model not found")      # it still loads
+    assert who("small") == "gemini-3.8-flash" and "qwen3.5:9b@2" not in p.gone
+    local.refuse = lambda *a: None
+    p.rest.pop("qwen3.5:9b@2")
+    assert who("small") == "qwen3.5:9b@2" and who("small", "q" * 30000) == "gemini-3.8-flash"
+    n = len(local.log)
+    p.rest |= dict.fromkeys(("gemini-3.8-flash", "qwen3.5-397b"), F.time.time() + 50000)
+    with pytest.raises(F.End) as e:      # it never writes or judges a film
+        who("judge")
+    assert e.value.code == 75 and len(local.log) == n
+    local.http.shutdown()
+
+
 def test_pictures_never_go_twice_to_a_model_that_cannot_read_them(server, monkeypatch, tmp_path):
     p, st = pool(monkeypatch)
     pic = tmp_path / "a.png"

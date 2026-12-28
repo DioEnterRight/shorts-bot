@@ -12,6 +12,7 @@ alone: it carries the brief and the files it is about, never a growing chat (one
   python free_run.py --pack state.tgz | --unpack state.tgz                 the unfinished video as one file, for another computer
 
 The models: FREELLM_BASE_URL and FREELLM_API_KEY (a gateway in front of all free keys, github/start_free_models.sh), or FREE_ENDPOINTS = [{"base_url": "...", "key": "...", "models": ["..."]}].
+"small": true in an endpoint = its models answer the small questions only, when no other small model is ready (github/start_local_model.sh).
 FREE_MINUTES = how long this machine stays on (330 when nothing is said).
 Ends with 0 done, 1 stuck (it says where), 2 used wrongly, 3 the buyer is asked, 75 the free quota is used up, 76 the time of this machine is over. After 75 and 76 the same command goes on.
 """
@@ -177,6 +178,7 @@ class Models:
         if not self.ends:
             raise End(2, "No free models are named. guide/free_keys.md tells how to get free keys, guide/github.md how to use them.")
         self.there: dict[str, tuple[int, str]] = {}
+        self.aide: set[str] = set()     # a small model on this machine: small questions only, after all others
         self.extra: list[str] = []      # a buyer's own list counts, also when we do not know the names
         self.gone: set[str] = set()     # refused for good, in this run
         self.misses: dict[str, int] = {}
@@ -193,7 +195,9 @@ class Models:
         said = []
         for n, e in enumerate(self.ends):
             ids = e.get("models")
-            if ids:
+            if ids and e.get("small"):
+                self.aide |= {self.name(n, m) for m in ids}
+            elif ids:
                 self.extra += [self.name(n, m) for m in ids if self.name(n, m) not in self.extra]
             else:
                 try:
@@ -205,7 +209,7 @@ class Models:
             self.there |= {self.name(n, m): (n, m) for m in ids if not NEVER.search(m)}
         if said:
             print("; ".join(said), flush=True)
-        if not self.there:
+        if not set(self.there) - self.aide:
             raise End(75, "the free quota is used up: no free model is ready", time.time() + 3600)
 
     @staticmethod
@@ -215,13 +219,16 @@ class Models:
     def order(self, role: str, pics: bool, size: int) -> tuple[list[str], list[str]]:
         """(who is asked, who is asked only when none of those is back soon). Small questions go to the small models first, so the best quota is kept; Flash-Lite writes and judges only as the last one
         before a pause: every check stays, so it lets nothing weak through."""
-        can = [m for m in self.there if m not in self.gone and not (pics and self.knows(m).get("blind")) and size < self.knows(m).get("letters", 9e9)]
+        can = [m for m in self.there if m not in self.gone and m not in self.aide and not (pics and self.knows(m).get("blind")) and size < self.knows(m).get("letters", 9e9)]
         pick = lambda want: list(dict.fromkeys(m for w in want for m in can if w in m.lower()))
         lite = [m for m in can if "lite" in m.lower()]
         best = [m for m in dict.fromkeys([*pick(BEST), *(x for x in self.extra if x in can)]) if m not in lite]
         small = [*lite, *(m for m in pick(SMALL) if m not in lite)]
         first, then = (small, best) if role == "small" else (best, small)
         then = [m for m in then if m not in first]
+        if role == "small" and not pics and size < 24000:      # what its memory holds; it was measured on these questions alone (sketches, second reader)
+            then = [*(m for m in self.aide if m not in self.gone), *then]      # before the best ones: their quota is for the writing
+            first = first or then
         return (first, then) if first or then else (can, [])
 
     def ask(self, role: str, text: str, pics: list[Path], as_json: bool, step: str) -> tuple[str, bool]:
@@ -231,7 +238,7 @@ class Models:
             if time.time() > self.last:
                 raise End(76, "the time of this machine is over")
             first, then = self.order(role, bool(pics), len(text))
-            if not first and not then and len(self.gone) >= len(self.there):
+            if not first and not then and not set(self.there) - self.gone - self.aide:
                 raise End(2, "every free model refused for good: the keys are wrong, or they belong to other providers. guide/free_keys.md tells how they are made.")
             if not first and not then:
                 raise End(1, "none of the free models that are there can read pictures. Add a free Google key (guide/free_keys.md), then: python free_run.py" if pics else "none of the free models that are there takes a question this long")
@@ -256,7 +263,7 @@ class Models:
         k, e, began = self.knows(m), self.ends[n], time.time()
         see = [{"type": "image_url", "image_url": {"url": f"data:image/{'png' if p.suffix == '.png' else 'jpeg'};base64,{base64.b64encode(p.read_bytes()).decode()}"}} for p in pics]
         mode = as_json and not k.get("no_json_mode")
-        body = {"model": mid, "messages": [{"role": "user", "content": [{"type": "text", "text": text}, *see] if see else text}], "temperature": .5, "max_tokens": min(ROOM[role], k.get("room", 10**6))} | ({"response_format": {"type": "json_object"}} if mode else {})
+        body = {"model": mid, "messages": [{"role": "user", "content": [{"type": "text", "text": text}, *see] if see else text}], "temperature": .5, "max_tokens": min(ROOM[role], k.get("room", 10**6))} | ({"response_format": {"type": "json_object"}} if mode else {}) | ({"reasoning_effort": "none"} if m in self.aide else {})
         c = self.st.setdefault("count", {}).setdefault(step, {"calls": 0, "in": 0, "out": 0, "seconds": 0, "refused": {}})
         try:
             req = urllib.request.Request(e["base_url"] + "/chat/completions", data=json.dumps(body).encode(), method="POST", headers={"Content-Type": "application/json", "Authorization": "Bearer " + str(e.get("key", ""))})
@@ -285,7 +292,9 @@ class Models:
     def refused(self, m: str, why: str, size: int, pics: bool, mode: bool) -> None:
         k, code = self.knows(m), int((re.match(r"HTTP (\d+)", why) or (0, 0))[1])
         low = why.lower()
-        if mode and "response_format" in why:      # the gateway says it with 429 too
+        if m in self.aide:      # it still loads, or the drawing needs the machine: later again
+            self.rest[m] = time.time() + 300
+        elif mode and "response_format" in why:      # the gateway says it with 429 too
             k["no_json_mode"] = True
         elif code in (400, 413, 422, 429) and re.search(r"max_tokens|max_completion_tokens", low) and k.get("room", 10**6) > 4000:
             k["room"] = max(4000, min(ROOM["write"], k.get("room", 10**6)) // 2)
