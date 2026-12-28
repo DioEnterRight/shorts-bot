@@ -144,12 +144,12 @@ with S.part(name="stair steps", longest=1.4):
         y = FL + RS * (i + 1)
         B(F1[0], F1[1], y - RS, y - .032, z, z + .02, "trim", bevel=0)
         if i < 8:
-            B(F1[0] - .02, F1[1], y - .032, y, z - .028, z + .252, "oak", bevel=.010)
+            B(F1[0], F1[1], y - .032, y, z - .028, z + .252, "oak", bevel=.010)
         z = ZL - .25 * i
         y = YL + RS * (i + 1)
         B(F2[0], F2[1], y - RS, y - .032, z - .02, z, "trim", bevel=0)
         if i < 8:
-            B(F2[0], F2[1] + .02, y - .032, y, z - .252, z + .028, "oak", bevel=.010)
+            B(F2[0], F2[1], y - .032, y, z - .252, z + .028, "oak", bevel=.010)
     B(-IX + PT, -TX - PT, YL - .032, YL, ZL - .028, -T - PT, "oak", bevel=.008)
     B(-IX, -TX, GF - .032, GF, WELL - .06, WELL + .028, "oak", bevel=.008)
 with S.part(name="stair sides", longest=.9):

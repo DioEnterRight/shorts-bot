@@ -40,8 +40,8 @@ const boards = (n, du, tone, seed, { bead = false, grain = 1, data = false } = {
   if (!data) used(c, w, h, R, { stains: 34, stain: '40,26,14', a: .12, scratches: bead ? 30 : 160 }); }, { repeat: rep(du, du), seed, data });
 
 // the entrance floor: red and buff tiles laid on the diagonal with small dark ones between
-const tiles = () => painted(1024, 1024, (c, w, h, R) => { const n = 4, s = w / n; c.fillStyle = '#3b3430'; c.fillRect(0, 0, w, h);
-  for (let j = -1; j <= 2 * n; j++) for (let i = -1; i <= n; i++) { const x = i * s + (((j % 2) + 2) % 2) * s / 2 + s / 2, y = j * s / 2, v = .86 + R() * .24, t = j % 2 ? [190, 168, 128] : [140, 66, 48]; c.fillStyle = `rgb(${t.map(q => q * v).join(',')})`; const r = s / 2 - 4; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.fill(); }
+const tiles = () => painted(1024, 1024, (c, w, h, R) => { const n = 4, s = w / n; c.fillStyle = '#3b3430'; c.fillRect(0, 0, w, h); const V = Array.from({ length: 2 * n * n }, () => .86 + R() * .24);      // one shade for a tile and for its other half over the picture's edge
+  for (let j = -1; j <= 2 * n; j++) for (let i = -1; i <= n; i++) { const x = i * s + (((j % 2) + 2) % 2) * s / 2 + s / 2, y = j * s / 2, v = V[(j + 2 * n) % (2 * n) * n + (i + n) % n], t = j % 2 ? [190, 168, 128] : [140, 66, 48]; c.fillStyle = `rgb(${t.map(q => q * v).join(',')})`; const r = s / 2 - 4; c.beginPath(); c.moveTo(x, y - r); c.lineTo(x + r, y); c.lineTo(x, y + r); c.lineTo(x - r, y); c.fill(); }
   used(c, w, h, R, { stains: 60, stain: '70,54,40', a: .16, scratches: 160 }); }, { repeat: rep(1.2, 1.2), seed: 12 });
 
 const card = (w, h, draw, seed) => painted(w, h, (c, W, H, R) => { c.fillStyle = '#e9dfc2'; c.fillRect(0, 0, W, H); draw(c, W, H, R); used(c, W, H, R, { stains: 16, a: .12, scratches: 24 }); }, { seed });
@@ -70,7 +70,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true, time 
     globe: glow('#ffdc9a', .9), shade: plain('#1d5a3a', .3, { emissive: new THREE.Color('#0d3a22'), emissiveIntensity: .5 }), paper: plain('#e9e0c6', .9), bookred: own(S.leather, { color: '#7d3227' }), bookgreen: own(S.leather, { color: '#3c5540' }), bookblue: own(S.leather, { color: '#35475f' }), leather: own(S.leather, { color: '#8b6440' }), ink: plain('#1b1d22', .35),
     china: own(S.enamel_white, { color: '#dcd8cb' }), felt: plain('#33302d', .95), felt2: plain('#6b5a46', .95), cork: own(S.kraft, { color: '#a5794a' }), mat: own(S.kraft, { color: '#6b5236' }),
     notice1: pic(notice('TOWN', 'MEETING', 3)), notice2: pic(notice('NOTICE', 'to all voters', 4)), notice3: pic(notice('TAXES', 'are now due', 5)), map: pic(townMap()), calendar: pic(calendar()),
-    dial: S.paint('#e9e3d0', { gloss: .3, wear: .15 }), figures: plain('#1a1714', .6), hands: plain('#17171a', .55), clockbrass: dull(S.brass, '#c4a058', .6), clockgreen: S.paint('#34523f', { gloss: .35, wear: .25 }), steel: dull(S.steel, '#a9adb0', .6), cable: dull(S.steel, '#75777a', .8), bellmetal: dull(S.brass, '#8f7a4c', .62), gilt: dull(S.brass, '#d2a74e', .55),
+    dial: S.paint('#e9e3d0', { gloss: .3, wear: .15 }), figures: plain('#1a1714', .6), hands: plain('#17171a', .55), clockbrass: dull(S.brass, '#c4a058', .6), clockgreen: S.paint('#34523f', { gloss: .35, wear: .25 }), steel: dull(S.steel, '#a9adb0', .6), cable: dull(S.steel, '#75777a', .8), bellmetal: plain('#b8a468', .5, { metalness: .15, emissive: new THREE.Color('#b8a468'), emissiveIntensity: .22 }), gilt: dull(S.brass, '#d2a74e', .55),
   };
   const FL = .60, GF = 3.73, CE = 6.45, CF = 6.70, DY = 8.30;
   const quadZ = (x0, x1, y0, y1, z) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
@@ -140,10 +140,11 @@ export async function demo(ctx) {
   const { seeInside } = await import('../lib/see_inside.js'); let X = null;      // made only for the last picture: its edge meshes are not the model's
   const F = await stage(ctx, K, { kind: 'yard', views: [
     { pos: [-12.5, 3.4, 20.0], look: [0, 6.6, -2.0], fov: 44, set: st() }, { pos: [-1.9, 1.9, 8.6], look: [0, 2.75, .9], fov: 50, set: st({ 'front door L': 1 }) },
-    { pos: [4.6, 9.6, 9.6], look: [0, 10.9, -.4], fov: 44, set: st({ bell: .6 }) }, { pos: [-15.5, 6.0, -21.0], look: [0, 4.6, -7.5], fov: 44, set: st() },
+    { pos: [4.6, 9.6, 9.6], look: [0, 10.9, -.4], fov: 44, set: st({ bell: .6 }) }, { pos: [-14.5, 5.5, -15.8], look: [-2.4, 4.9, -6.5], fov: 56, set: st() },
     { pos: [.2, 2.55, -4.75], look: [-.35, 2.5, -12.0], fov: 74, inside: true, half: 10, set: st() }, { pos: [1.9, 3.3, -12.6], look: [-.9, 3.0, -5.5], fov: 72, inside: true, half: 10, set: st({ 'hall door L': 1 }) },
-    { pos: [2.0, 2.45, -.75], look: [3.25, 1.5, -3.4], fov: 68, inside: true, half: 10, set: st({ 'vault door': .9, 'desk drawer': 1 }) }, { pos: [-.5, 2.35, -3.75], look: [-2.9, 2.35, -1.9], fov: 74, inside: true, half: 10, set: st() },
-    { pos: [.95, 8.75, -1.85], look: [-.1, 8.0, -.25], fov: 66, inside: true, half: 10, set: st() }, { pos: [17.0, 13.5, 5.0], look: [.2, 4.2, -5.8], fov: 46, set: st() }] });
+    { pos: [2.45, 2.5, -.6], look: [4.0, 1.35, -2.55], fov: 84, inside: true, half: 10, set: st({ 'vault door': .9, 'desk drawer': 1 }) }, { pos: [1.25, 2.35, -.95], look: [-1.5, 1.75, -3.6], fov: 78, inside: true, half: 10, set: st() },
+    { pos: [.95, 8.75, -1.85], look: [-.1, 8.0, -.25], fov: 66, inside: true, half: 10, set: st() }, { pos: [17.0, 13.5, 5.0], look: [.2, 4.2, -5.8], fov: 46, set: st() },
+    { pos: [-1.86, 2.3, -3.95], look: [-3.35, 2.25, -1.6], fov: 86, inside: true, half: 10, set: st() }, { pos: [1.15, 2.15, -9.75], look: [3.42, 1.45, -10.1], fov: 72, inside: true, half: 10, set: st({ 'stove door': 1 }) }] });
   const up = F.update.bind(F);
-  return { ...F, update(t) { up(t); const on = Math.floor(t + 1e-6) === 9; if (on && !X) X = seeInside(THREE, K, { shell: ['roof', 'ceiling', 'wall R', 'window hall R1', 'window hall R2', 'window hall R3', 'window gallery R', 'window office side', 'hall sash', 'office sash', 'casing hall R1', 'casing hall R2', 'casing hall R3', 'casing gallery R', 'casing office side', 'chimney', 'trusses', 'eave courses'] }); if (X) X.set({ xray: on ? 1 : 0 }); } };
+  return { ...F, update(t) { up(t); const on = Math.floor(t + 1e-6) === 9; if (on && !X) X = seeInside(THREE, K, { shell: ['roof', 'ceiling', 'wall R', 'arch bricks hall R1', 'arch bricks hall R2', 'arch bricks hall R3', 'arch bricks gallery R', 'arch bricks office side', 'hood R1', 'hood R2', 'hood R3', 'hood x1 2.2', 'brick fields', 'window hall R1', 'window hall R2', 'window hall R3', 'window gallery R', 'window office side', 'hall sash', 'office sash', 'casing hall R1', 'casing hall R2', 'casing hall R3', 'casing gallery R', 'casing office side', 'chimney', 'trusses', 'eave courses'] }); if (X) X.set({ xray: on ? 1 : 0 }); } };
 }

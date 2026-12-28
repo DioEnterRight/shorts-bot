@@ -10,3 +10,26 @@
 The model is no single building: front of 30 ft (9.14 m), brickwork, windows, entry, stair, vault and roof after St. Albans, the hall with a gallery at the level of the front door after Holley Hall, the clock in its arch after Wolfeboro.
 All heights (eaves 6.55 m, tower brickwork 9.9 m, top 15.6 m), depth 13.4 m (44 ft), wall .35 m, dial 1.6 m wide, movement, weights, pendulum of about one metre, belfry and bell (.70 m wide), hatch and ladder, platform, furniture, stove, lamps (electric globes), colours, all travels without a source in the entry.
 
+## r1 (ten pictures, module of 234,464 triangles)
+Pictures of r1 seen: all ten, the sheet and eight of them larger.
+- defects: the rear corner view stands inside a tree of the meadow and shows leaves; the stair view stares at the plaster beside the opening, no stair to be seen; the office view cuts the clerk's desk off; the inner face of the vault door is a bare slab without bolts; the bell is a black shape in the belfry; in the cut-open view five brick arches of the ghosted wall stay solid and float.
+- good: front, lettering, dial (ten past ten), slate, both hall views, clock movement; no black plate, no hot lamp.
+
+## r2 (ten pictures, module of 235,544 triangles)
+Pictures of r2 seen: all ten, the sheet and five of them larger.
+- defects: the office view stands inside the top shelf of the bookcase; the rear view looks at the back wall in full shade, nearly black; the bell is still black in the shade of the belfry; two rows of hood bricks and two brick fields of the ghosted wall still float in the cut-open view; the entrance floor shows wedge-shaped shade in its tiles (grime baked on too few points); no picture of the stair or of the stove.
+- changed since r1: rear view free of leaves, bolt work on the inner face of the vault door, the way to the stair and the hall doors seen from the entrance.
+
+## r3 (twelve pictures, module of 238,348 triangles)
+Pictures of r3 seen: all twelve, each at 500 px wide or more, belfry, stair and tile floor larger.
+- defects: the ends of the treads stick 2 mm through the string of the upper flight as thin light strokes; the bell is still a dark shape in the shaded belfry; half tiles of another shade in the entrance floor (the two halves of a tile over the picture's edge had two shades, not grime as thought in r2); a bench hides the stove in its picture.
+- good: rear view in the light, office with desk and vault, bolt work, stair, cut-open view without floating bricks.
+
+## r4 (twelve pictures, module of 235,544 triangles)
+Pictures of r4 seen: all twelve, each at 500 px wide.
+- defects: the bell is still only a dark shape under the arches (its aged paint takes grime from the stand and the roof over it).
+- good: treads end inside the string, tiles of one shade each, the stove with its hearth and coal bucket free to see, office, stair, hall, clock.
+
+## r5 (twelve pictures, module of 235,544 triangles; opencheck and walkcheck pass on this same module)
+Pictures of r5 seen: all twelve on one sheet (r5/small.jpg), the belfry larger.
+- defects: none that needs a change. Small and left: the bell reads now but looks flat, it hangs in full shade; the shaded side of the cut-open view is dark; the lamp in the entrance hall is bright.

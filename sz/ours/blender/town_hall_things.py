@@ -297,6 +297,13 @@ with S.part(name="vault door", longest=.9):
         a = math.radians(90 + 120 * i)
         P.sweep([at(VF, um, vm, .066), at(VF, um + .10 * math.cos(a), vm + .10 * math.sin(a), .072)], [.012, .009], "vault door", "nickel", 8)
         S.lathe([(0, -.016), (.011, -.011), (.016, 0), (.011, .011), (0, .016)], at(VF, um + .105 * math.cos(a), vm + .105 * math.sin(a), .072), "vault door", "nickel", "Y", 12)
+    bx(VF, u0 + .20, u0 + .40, v0 + .34, v1 - .34, -.030, -.0155, "ironpaint", "vault door", .003)     # inside: the plate over the bolt work, four round bolts and the bar that draws them
+    for i in range(4):
+        v = v0 + .42 + (v1 - v0 - .84) * i / 3
+        rod(VF, u0 + .30, v, -.036, -.030, .016, "nickel", "vault door", 12)
+        P.sweep([at(VF, u0 + .065, v, -.034), at(VF, u0 + .22, v, -.034)], .015, "vault door", "nickel", 12)
+        bx(VF, u0 + .10, u0 + .14, v - .026, v + .026, -.052, -.0155, "ironpaint", "vault door", .003)
+    bx(VF, u0 + .165, u0 + .19, v0 + .38, v1 - .38, -.054, -.046, "nickel", "vault door", .002)
     for v in (v0 + .25, v1 - .25):
         S.cyl(.013, .14, at(VF, u1 - .004, v, .046), "vault door", "ironpaint", "Y", 12, .002)
 # ledgers and deed boxes on the shelves of the vault
