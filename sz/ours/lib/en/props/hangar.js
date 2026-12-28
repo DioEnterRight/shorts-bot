@@ -18,15 +18,17 @@ const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.custom
 // Indoors the open sky does not shine through walls and roof (the cure found for town_hall.js): inside the hall (ROOMS, metres in the building; full up to 3 cm into the walls, none from 13 cm on) the sky's and the
 // soft lights' share keeps its brightness but takes the tone of a room, and its mirror image keeps a third. Outside it is half of that: shade under the eaves stays cool,
 // but not navy blue. What is only seen from outside (rooms = false) takes the outside share everywhere, so that no room's edge draws itself on the gable.
-const ROOMS = [[-6.06, .10, -10.93, 6.06, 3.80, .02], [-3.6, 3.80, -10.93, 3.6, 5.20, -.03], [-6.06, 3.80, -10.93, 6.06, 4.02, -.03], [-1.6, 5.20, -10.93, 1.6, 5.92, -.03], [-4.9, 4.02, -10.93, 4.9, 4.55, -.03]];
+const ROOMS = [[-6.06, .10, -10.93, 6.06, 3.80, .02], [-6.06, 3.80, -10.93, 6.06, 6.75, -.03]];   // the wall room and the roof room
+const ROOF = [6.747, .4167, .9231];   // the two slopes of the roof boards that cut the roof room off: height at the ridge, fall per metre, cosine
 const indoors = (m, U, rooms = true) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(), v = a => `vec3(${a.map(x => x.toFixed(3)).join(', ')})`; m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.uniforms.uHall = U; const at = '#include <lights_fragment_maps>';
   if (!sh.fragmentShader.includes(at)) throw new Error('hangar: no ' + at);
   sh.fragmentShader = 'uniform mat4 uHall;\n' + sh.fragmentShader.replace(at, `${at}
 { vec3 hp = ( uHall * vec4( cameraPosition - transpose( mat3( viewMatrix ) ) * vViewPosition, 1. ) ).xyz; float hd = 1e3;
 ${ROOMS.map(b => `hd = min( hd, length( max( max( ${v(b.slice(0, 3))} - hp, hp - ${v(b.slice(3))} ), 0. ) ) );`).join('\n')}
+hd = max( hd, ( hp.y - ${ROOF[0].toFixed(3)} + ${ROOF[1].toFixed(4)} * abs( hp.x ) ) * ${ROOF[2].toFixed(4)} );
 float hin = ${rooms ? 'max( .5, 1. - smoothstep( .03, .13, hd ) )' : '.5'}; vec3 hl = vec3( .2126, .7152, .0722 ), ht = vec3( 1.08, 1., .82 );
 irradiance = mix( irradiance, dot( irradiance, hl ) * ht, hin ); iblIrradiance = mix( iblIrradiance, dot( iblIrradiance, hl ) * ht, hin );
-radiance = mix( radiance, .33 * dot( radiance, hl ) * ht, hin ); clearcoatRadiance = mix( clearcoatRadiance, .33 * dot( clearcoatRadiance, hl ) * ht, hin ); }`); }; m.customProgramCacheKey = () => `${k} indoors ${rooms}`; return m; };
+radiance = mix( radiance, .33 * dot( radiance, hl ) * ht, hin ); clearcoatRadiance = mix( clearcoatRadiance, .33 * dot( clearcoatRadiance, hl ) * ht, hin ); }`); }; m.customProgramCacheKey = () => `${k} indoors2 ${rooms}`; return m; };
 
 // boards along V, n of them in du metres
 const boards = (n, du, tone, seed, { bead = false, grain = 1 } = {}) => painted(1024, 1024, (c, w, h, R) => { const s = w / n;
@@ -107,7 +109,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'office window sash', key: 'officesash', m: .55, axis: [0, 1, 0], kind: 'push', motion: 'the lower sash slid up behind the upper one', source: 'NR form, Bryce Canyon Airport Hangar: double-hung windows', seal: ['office window', 'office window frame'] },
     ],
     grips: [
-      { name: 'big door pull R', part: 'hangar door R1', kind: 'pull', at: V(2.30, 1.25, .30) }, { name: 'big door pull L', part: 'hangar door L1', kind: 'pull', at: V(-2.30, 1.25, .30) }, { name: 'wicket latch', part: 'wicket door', kind: 'pull', at: V(.98, 1.20, .30) },
+      { name: 'big door pull R', part: 'hangar door R1', kind: 'pull', at: V(1.32, 1.18, .28) }, { name: 'big door pull L', part: 'hangar door L1', kind: 'pull', at: V(-.17, 1.18, .28) }, { name: 'wicket latch', part: 'wicket door', kind: 'pull', at: V(.991, 1.16, .278) },
       { name: 'office door knob', part: 'office door', kind: 'knob', at: V(3.82, 1.08, -8.10) }, { name: 'grinder handle', part: 'grinder crank', kind: 'crank', at: V(-2.50, 1.25, -10.22) }, { name: 'hoist hand chain', part: 'hoist trolley', kind: 'pull', at: V(X0 + .111, 1.75, HZ - .066) }, { name: 'hoist hook', part: 'hoist hook', kind: 'handle', at: V(X0 + .04, 2.70, HZ) },
     ],
     anchors: { front: [0, 3.6, .3], middle: [0, FL, -4.2], bench: [-3.9, .96, -9.9], office: [4.3, 1.5, -9.3], hook: [X0 + .04, 2.63, HZ], sock: [1.2, 8.2, -.55], wicket: [.6, FL, .9] },
@@ -127,6 +129,8 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'the workshop', keys: [[21.0, -1.8, 1.8, -6.6, -3.4, 1.3, -10.3, 58], [22.4, -3.0, 1.9, -8.2, -4.0, .8, -10.1, 56], [23.6, -3.0, 1.9, -8.2, -3.7, .8, -10.1, 56], [24.8, -2.9, 1.9, -8.2, -3.1, .8, -10.1, 56], [26.2, -4.4, 1.6, -9.0, -5.05, 1.1, -10.05, 50], [27.6, -4.4, 1.6, -9.0, -5.05, 1.1, -10.05, 50], [29.0, -2.1, 1.6, -9.2, -2.55, 1.12, -10.2, 48], [30.4, -2.0, 1.6, -9.2, -2.55, 1.12, -10.2, 48], [32.0, -.15, 1.05, -8.8, -.4, .64, -9.7, 44], [33.2, -.1, 1.0, -8.8, -.4, .64, -9.7, 44]] },
       { name: 'the window, the office', keys: [[33.2, 2.6, 1.8, -4.0, 6.0, 1.8, -4.1, 54], [35.0, 2.9, 1.8, -4.0, 6.0, 1.8, -4.1, 54], [36.6, 3.3, 1.7, -5.4, 3.5, 1.3, -8.1, 56], [38.2, 3.5, 1.7, -6.2, 3.5, 1.3, -8.1, 58], [39.6, 3.56, 1.6, -8.1, 4.2, 1.3, -10.2, 62], [40.8, 4.4, 1.75, -8.75, 4.85, .85, -10.1, 62], [42.4, 4.5, 1.7, -8.75, 4.91, .8, -10.1, 62], [44.0, 3.75, 1.65, -8.9, 5.8, 1.6, -9.5, 60], [45.6, 3.75, 1.65, -9.0, 5.8, 1.65, -9.5, 60], [47.2, 4.9, 1.65, -8.9, 3.2, 1.6, -10.4, 62]] }],
       at: { windsock: .8, 'wicket door': 4.7, 'hangar door R2': 6.8, 'hangar door R1': 8.4, 'hangar door L2': 11.3, 'hangar door L1': 12.9, 'hoist trolley': 17.2, 'hoist hook': 19.8, 'bench drawer 1': 22.5, 'bench drawer 2': 23.6, 'bench drawer 3': 24.7, 'vice jaw': 26.4, 'grinder crank': 29.2, 'drum tap': 32.1, 'hall window sash': 33.8, 'office door': 37.0, 'desk drawer': 41.2, 'office window sash': 44.4 } } });
+  // carried by runners, by the bench and by the beam: they never lie on anything, so they are no loose things (tools/stagecheck.mjs)
+  for (const n of ['bench drawer 1', 'bench drawer 2', 'bench drawer 3', 'desk drawer', 'vice jaw', 'hoist trolley', 'hoist hook']) K.node[n].userData.szFixed = true;
   // the two chains: links of one shape set out along their ways; the load chain has as many as hang between the block and the hook, the hand chain is endless and runs over its wheel
   const M4 = new THREE.Matrix4(), E = new THREE.Euler(), Q = new THREE.Quaternion(), ONE = V(1, 1, 1), chain = (n, max) => { const o = K.node['copy ' + n], m = o.isMesh ? o : o.getObjectByProperty('isMesh', true), I = new THREE.InstancedMesh(m.geometry, m.material, max); I.name = n; I.castShadow = I.receiveShadow = true; I.frustumCulled = false; I.position.copy(o.position); o.parent.add(I); o.removeFromParent(); delete K.node['copy ' + n]; return I; };
   const load = chain('load link', 34), hand = chain('hand link', 56), r = .111, side = (56 * .08 - 2 * Math.PI * r) / 2;

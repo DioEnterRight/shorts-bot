@@ -18926,7 +18926,98 @@
    "triangles": null,
    "budget": "Building of five rooms: up to 240,000 triangles (150,000 and 30,000 for every room after the second).",
    "facts": "National Register form 96000257 (St. Albans Town Hall, St. Albans Bay, Vermont, 1898): about 30 x 40 ft, common-bond brick on a rock-faced stone foot, slate hip roof with rafter tails, projecting front tower, round-arched windows over raised brick fields, round entrance arch with a drip moulding over double doors, corbelled chimney, small entrance hall, clerk's office with a fireproof records vault, U-shaped stair, half-round boxed trusses. National Register form 83001129 (Brewster Memorial Hall, Wolfeboro, New Hampshire, 1888-90): clock tower on the front, clock face with Roman numerals in a recessed brick arch with a brick hood, sawtooth courses, steps between side walls, hall with a balcony and a stage. Holley Hall timeline, Bristol, Vermont, 1884 (town historical society): clock by a Boston maker, arrow weathervane on the clock tower, meeting hall with a balcony, town meetings held there to this day. National Register forms and a timeline, not measured drawings. [A] the model is no single building; heights, 44 ft depth, wall thickness, dial 1.6 m, clock movement, weights and pendulum, belfry and bell, ladder and hatch, platform, furniture, stove, lamps, colours, all travels of doors. Power none: no engine; the clock is driven by weights and wound by hand, the lamps are electric. Looks strange but is right: the hour four stands as IIII on the dial, as on most tower clocks; the hall is higher than the front rooms, because the gallery lies over them; the sills of the hall windows stand 1.15 m over the floor and the windows reach far above the doors; the clock weights hang in boxed shafts of boards.",
-   "grips": [],
+   "grips": [
+    {
+     "name": "front door handle L",
+     "part": "front door L",
+     "kind": "pull",
+     "at": {
+      "x": -0.052,
+      "y": 1.5499999999999998,
+      "z": 0.762
+     }
+    },
+    {
+     "name": "front door handle R",
+     "part": "front door R",
+     "kind": "pull",
+     "at": {
+      "x": 0.052,
+      "y": 1.5499999999999998,
+      "z": 0.762
+     }
+    },
+    {
+     "name": "hall door handle L",
+     "part": "hall door L",
+     "kind": "pull",
+     "at": {
+      "x": -0.052,
+      "y": 1.5499999999999998,
+      "z": -4.124
+     }
+    },
+    {
+     "name": "hall door handle R",
+     "part": "hall door R",
+     "kind": "pull",
+     "at": {
+      "x": 0.052,
+      "y": 1.5499999999999998,
+      "z": -4.124
+     }
+    },
+    {
+     "name": "office door knob",
+     "part": "office door",
+     "kind": "knob",
+     "at": {
+      "x": 1.49,
+      "y": 1.56,
+      "z": -3.15
+     }
+    },
+    {
+     "name": "back door handle",
+     "part": "back door",
+     "kind": "pull",
+     "at": {
+      "x": 3.11,
+      "y": 1.5499999999999998,
+      "z": -13.12
+     }
+    },
+    {
+     "name": "vault turnstile",
+     "part": "vault door",
+     "kind": "knob",
+     "at": {
+      "x": 3.27,
+      "y": 1.62,
+      "z": -3.34
+     }
+    },
+    {
+     "name": "hatch ring",
+     "part": "hatch",
+     "kind": "pull",
+     "at": {
+      "x": -0.93,
+      "y": 6.615,
+      "z": -1.12
+     }
+    },
+    {
+     "name": "gavel handle",
+     "part": "gavel",
+     "kind": "handle",
+     "at": {
+      "x": -0.43,
+      "y": 1.7399999999999998,
+      "z": -11.7
+     }
+    }
+   ],
    "film": {
     "set": "meadow",
     "at": [
@@ -18992,7 +19083,217 @@
      "great wheel",
      "records vault"
     ]
-   }
+   },
+   "poly": 234582,
+   "size_m": [
+    10.223,
+    15.6,
+    18
+   ],
+   "sections": [
+    "entrance hall",
+    "clerk’s office",
+    "meeting hall",
+    "gallery",
+    "clock room"
+   ],
+   "opens": [
+    {
+     "name": "front door L",
+     "part": "front door L",
+     "kind": "hinge",
+     "motion": "the two leaves swung together into the entrance hall",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "NRHP 96000257: two doors under a round arch with arched lights"
+    },
+    {
+     "name": "hall door L",
+     "part": "hall door L",
+     "kind": "hinge",
+     "motion": "the two leaves swung together into the hall",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "NRHP 96000257: double doors behind the entrance hall"
+    },
+    {
+     "name": "office door",
+     "part": "office door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the office",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "NRHP 96000257: panelled doors; one leaf A"
+    },
+    {
+     "name": "back door",
+     "part": "back door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the hall",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "the iron door of the records vault, swung out into the office",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "NRHP 96000257: a built-in fireproof records vault; its door A"
+    },
+    {
+     "name": "hatch",
+     "part": "hatch",
+     "kind": "hinge",
+     "motion": "the hatch over the ladder, pushed up into the clock room",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "Holley Hall, Bristol VT: stairs and ladders up to the clock; the hatch A"
+    },
+    {
+     "name": "desk drawer",
+     "part": "desk drawer",
+     "kind": "push",
+     "motion": "drawn out of the clerk’s desk",
+     "limits": {
+      "m": [
+       0,
+       0.25
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "office window sash",
+     "part": "office window sash",
+     "kind": "push",
+     "motion": "the lower sash slid up behind the upper one",
+     "limits": {
+      "m": [
+       0,
+       0.6
+      ]
+     },
+     "source": "NRHP 96000257: double-hung sash"
+    },
+    {
+     "name": "hall window sash",
+     "part": "hall window sash",
+     "kind": "push",
+     "motion": "the lower sash slid up behind the upper one",
+     "limits": {
+      "m": [
+       0,
+       1.1
+      ]
+     },
+     "source": "NRHP 96000257: double-hung sash"
+    },
+    {
+     "name": "ballot box lid",
+     "part": "ballot box lid",
+     "kind": "turn",
+     "motion": "lifted on its two hinges",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stove door",
+     "part": "stove door",
+     "kind": "turn",
+     "motion": "swung on its hinge pin",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "minute hand",
+     "part": "minute hand",
+     "kind": "turn",
+     "motion": "one turn is an hour; the hour hand and the wheels go with it",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "NRHP 83001129: a wooden clock face with Roman figures; the gearing A"
+    },
+    {
+     "name": "pendulum",
+     "part": "pendulum",
+     "kind": "turn",
+     "motion": "swings, two seconds there and back",
+     "limits": {
+      "deg": [
+       0,
+       4
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell",
+     "part": "bell",
+     "kind": "turn",
+     "motion": "swung on its axle by the rope",
+     "limits": {
+      "deg": [
+       0,
+       38
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "weather arrow",
+     "part": "weather arrow",
+     "kind": "turn",
+     "motion": "turns with the wind",
+     "limits": {
+      "deg": [
+       0,
+       300
+      ]
+     },
+     "source": "Holley Hall: a pierced arrow over the four letters of the compass"
+    }
+   ]
   },
   {
    "id": "pier",
@@ -19378,8 +19679,8 @@
     ],
     "yaw": 0,
     "fill": [
-     1.2,
-     0.6
+     0.5,
+     0.8
     ],
     "beside": {
      "pack": [
@@ -19398,7 +19699,7 @@
      ]
     },
     "state": {
-     "lit": 0
+     "lit": 1
     }
    },
    "inside": {

@@ -5853,6 +5853,60 @@
       "video_id": "20261228-173300-en-lloyd-s-lutine-bell",
       "status": "produced",
       "created": "2026-12-28T19:50+05:30"
+    },
+    {
+      "canonical_en": "In 193 AD the Praetorian Guard auctioned the Roman Empire to Didius Julianus, who ruled for about 66 days before being killed",
+      "question": "What happened to the man who bought the Roman Empire at an auction?",
+      "hook": "In 193 AD, the Roman Empire went to the highest bidder.",
+      "angle": "A bidding war told like a cheap garage sale, with a guaranteed bad ending for the winner. A rare ancient story about winning a price war and losing everything else.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261228-195239-en-the-roman-emperor-bought-at",
+      "status": "produced",
+      "created": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
+      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
+      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-212751-hi-buying-coolers-in-winter-and",
+      "status": "produced",
+      "created": "2026-12-28T22:34+05:30"
+    },
+    {
+      "canonical_en": "Legend says Lord Timothy Dexter of Newburyport shipped warming pans to the West Indies and coal to Newcastle, and still got rich",
+      "question": "Did the merchant everyone mocked really get rich on the world's silliest shipments?",
+      "hook": "Legend says one man sent warming pans to the tropics, and got rich.",
+      "angle": "A legend story framed honestly as legend. Three absurd shipments in a row, with townsfolk laughing at each.",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261228-223637-en-timothy-dexter-and-the-legen",
+      "status": "produced",
+      "created": "2026-12-28T23:44+05:30"
     }
   ],
   "backlog": [
@@ -7149,78 +7203,6 @@
       "added": "2026-12-26T17:47+05:30"
     },
     {
-      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
-      "title": "Cooler Wala ❄️",
-      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
-      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
-      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
-      "why_care": "It shows what buying at the wrong time costs you, with prices anyone can check.",
-      "payoff": "सही वक़्त पर ख़रीदना — आधा मुनाफ़ा!",
-      "visual_moments": [
-        "Dusty coolers in a shop's back room",
-        "Repairing pumps and swapping pads",
-        "Queue of buyers on the first hot day"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Seasonal Gap Businesses",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "dukaandaar",
-        "structure": "pehle_aur_baad",
-        "hook": "taana_open",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 20,
-            "unit": "cooler",
-            "unit_price": 3200,
-            "amount": 64000,
-            "seller": "hero",
-            "buyer": "families and shops"
-          },
-          {
-            "kind": "cost",
-            "amount": 36000,
-            "why": "20 used coolers at ₹1,800"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "repair parts and paint"
-          }
-        ],
-        "net": 22000,
-        "context": [
-          {
-            "amount": 6500,
-            "why": "price of a new cooler"
-          }
-        ],
-        "stock": {
-          "unit": "cooler",
-          "total": 20,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen (off-season buying)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-28T11:39+05:30"
-    },
-    {
       "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
       "title": "Thonga Wala 📰",
       "question": "रद्दी अख़बार से एक लड़का महीने में ₹28,000 कैसे कमाता है?",
@@ -7440,6 +7422,117 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
+      "title": "The Man Who Sold Rocks for Christmas",
+      "question": "How did a man sell plain rocks as pets and make a fortune in one holiday season?",
+      "hook": "A rock sold for $3.95, and customers called it a bargain.",
+      "angle": "Frames it as a joke that was really a packaging and story lesson. The manual and the box were the product.",
+      "why_care": "Teaches that people pay for a story and an experience, not only for the object.",
+      "payoff": "He sold over a million rocks, and the ground outside was free.",
+      "visual_moments": [
+        "Friends laughing at a man in a bar who describes his rock pets",
+        "A cardboard box with air holes and a tiny manual stacked to the ceiling",
+        "Trucks loading crates of rocks while the laughing friends watch"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Laughed At, Then Paid",
+      "hook_type": "paradox",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "triumphant_underdog",
+        "ending": "number_punch"
+      },
+      "research_basis": "evergreen; the 1975 launch and the roughly 1.5 million units sold are widely reported. Keep the unit count approximate in the script.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "After the 1911 theft of the Mona Lisa from the Louvre, crowds queued to look at the empty spot on the wall",
+      "title": "The Empty Wall Everyone Came to See",
+      "question": "How did a stolen painting get more visitors than it ever had on the wall?",
+      "hook": "A museum lost its most famous painting, and crowds lined up to see the empty wall.",
+      "angle": "Focuses on the odd reaction of the crowd and the two years the painting sat in a trunk. The theft is told lightly, with no how-to detail.",
+      "why_care": "Shows how loss and absence can make something more valuable than ever.",
+      "payoff": "For two years, the empty wall was the main attraction.",
+      "visual_moments": [
+        "Visitors in 1911 clustering around four bare hooks on a gallery wall",
+        "A workman in a smock carrying a wrapped panel out under his arm",
+        "A trunk opened in a small rented room to reveal the painting"
+      ],
+      "fact_status": "documented",
+      "category": "true_crime",
+      "format": "story",
+      "series": "Heists With a Twist",
+      "hook_type": "how",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "how_question",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen; well documented. The theft was in August 1911 and the painting was recovered in 1913 in Florence. Keep it non-graphic and avoid method detail.",
+      "scores": {
+        "curiosity": 8,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "The 1973 Dr. Fox lecture: an actor gave a meaningless but confident talk and educated audiences rated it highly",
+      "title": "The Fake Professor Nobody Doubted",
+      "question": "Why did a room full of experts praise a lecture that said nothing?",
+      "hook": "You have nodded along to someone who sounded smart, and you did it today.",
+      "angle": "A short experiment story with a clear skeptic (the researchers) who staged it and a funny reveal.",
+      "why_care": "Teaches viewers to separate confidence from content, which matters for scams too.",
+      "payoff": "They were all nodding, and none of them knew what at.",
+      "visual_moments": [
+        "A lecture hall of serious people nodding at a smiling man with a pointer",
+        "Notebooks filling with ratings full of stars",
+        "The curtain pulled back to reveal an actor in a professor's coat"
+      ],
+      "fact_status": "documented",
+      "category": "psychology",
+      "format": "story",
+      "series": "Psychology Experiments, Cartoon Edition",
+      "hook_type": "why",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "research_basis": "evergreen; the 1973 study (Naftulin, Ware and Donnelly) is real but methodologically criticised. The script should call it a small, famous study, not proof.",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 8,
+        "twist": 7
+      },
+      "language": "en",
+      "theme": "story",
+      "added": "2026-12-28T21:25+05:30"
     }
   ]
 }

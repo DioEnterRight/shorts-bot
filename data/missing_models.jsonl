@@ -202,3 +202,8 @@
 {"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "border gate 1850", "then": "made/border_gate_1850", "where": "beat 4 prop 1"}
 {"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "pigeon flying", "then": "made/pigeon_flying", "where": "beat 7 prop 1"}
 {"ts": "2026-12-28T12:05:25Z", "video": "20261228-173300-en-lloyd-s-lutine-bell", "by": "claude", "asked": "bell", "then": "made/bell", "where": "beat 8 prop 1"}
+{"ts": "2026-12-28T14:25:29Z", "video": "20261228-195239-en-the-roman-emperor-bought-at", "by": "claude", "asked": "crown", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 1 prop 2"}
+{"ts": "2026-12-28T17:08:25Z", "video": "20261228-223637-en-timothy-dexter-and-the-legen", "by": "claude", "asked": "warming_pan", "then": "made/warming_pan", "where": "beat 1 prop 1"}
+{"ts": "2026-12-28T17:08:25Z", "video": "20261228-223637-en-timothy-dexter-and-the-legen", "by": "claude", "asked": "statue", "then": "made/statue", "where": "beat 10 prop 1"}
+{"ts": "2026-12-28T17:08:38Z", "video": "20261228-223637-en-timothy-dexter-and-the-legen", "by": "claude", "asked": "warming pan", "then": "made/warming_pan", "where": "beat 1 prop 1"}
+{"ts": "2026-12-28T17:28:45Z", "video": "20261228-223637-en-timothy-dexter-and-the-legen", "by": "claude", "asked": "palm tree", "then": "made/palm_tree", "where": "beat 7 prop 1"}
