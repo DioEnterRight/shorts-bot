@@ -5907,6 +5907,24 @@
       "video_id": "20261228-223637-en-timothy-dexter-and-the-legen",
       "status": "produced",
       "created": "2026-12-28T23:44+05:30"
+    },
+    {
+      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
+      "question": "How did a man sell plain rocks as pets and make a fortune in one holiday season?",
+      "hook": "A rock sold for $3.95, and customers called it a bargain.",
+      "angle": "Frames it as a joke that was really a packaging and story lesson. The manual and the box were the product.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "triumphant_underdog",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261229-010638-en-the-pet-rock",
+      "status": "produced",
+      "created": "2026-12-29T03:44+05:30"
     }
   ],
   "backlog": [
@@ -7422,43 +7440,6 @@
       "language": "hi",
       "theme": "explainer",
       "added": "2026-12-28T11:39+05:30"
-    },
-    {
-      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
-      "title": "The Man Who Sold Rocks for Christmas",
-      "question": "How did a man sell plain rocks as pets and make a fortune in one holiday season?",
-      "hook": "A rock sold for $3.95, and customers called it a bargain.",
-      "angle": "Frames it as a joke that was really a packaging and story lesson. The manual and the box were the product.",
-      "why_care": "Teaches that people pay for a story and an experience, not only for the object.",
-      "payoff": "He sold over a million rocks, and the ground outside was free.",
-      "visual_moments": [
-        "Friends laughing at a man in a bar who describes his rock pets",
-        "A cardboard box with air holes and a tiny manual stacked to the ceiling",
-        "Trucks loading crates of rocks while the laughing friends watch"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Paid",
-      "hook_type": "paradox",
-      "variants": {
-        "perspective": "the_founder",
-        "structure": "ticking_clock",
-        "hook": "impossible_object",
-        "tone": "triumphant_underdog",
-        "ending": "number_punch"
-      },
-      "research_basis": "evergreen; the 1975 launch and the roughly 1.5 million units sold are widely reported. Keep the unit count approximate in the script.",
-      "scores": {
-        "curiosity": 8,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-28T21:25+05:30"
     },
     {
       "canonical_en": "After the 1911 theft of the Mona Lisa from the Louvre, crowds queued to look at the empty spot on the wall",

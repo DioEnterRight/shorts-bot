@@ -11480,6 +11480,32 @@
       "yt_video_id": "qrKtBoH_Q-8",
       "yt_state": "posted",
       "published_at": "2026-12-29T02:49+05:30"
+    },
+    {
+      "id": "20261229-010638-en-the-pet-rock",
+      "title": "The Man Who Sold Rocks for Christmas",
+      "topic": "The Pet Rock",
+      "canonical_en": "How the Pet Rock, an ordinary rock in a cardboard box with a manual, sold well over a million units at $3.95 in 1975",
+      "language": "en",
+      "theme": "story",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A plain rock sold for three dollars ninety-five, and customers called it a bargain.",
+      "duration": 66.97,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "triumphant_underdog",
+        "ending": "number_punch"
+      },
+      "tag": "vid-20261229-010638-en-the-pet-rock",
+      "status": "queued",
+      "created": "2026-12-29T03:44+05:30"
     }
   ],
   "version": 2,
