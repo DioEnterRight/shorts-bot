@@ -5871,6 +5871,24 @@
       "video_id": "20261228-195239-en-the-roman-emperor-bought-at",
       "status": "produced",
       "created": "2026-12-28T21:25+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
+      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
+      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-212751-hi-buying-coolers-in-winter-and",
+      "status": "produced",
+      "created": "2026-12-28T22:34+05:30"
     }
   ],
   "backlog": [
@@ -7165,78 +7183,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
-      "title": "Cooler Wala ❄️",
-      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
-      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
-      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
-      "why_care": "It shows what buying at the wrong time costs you, with prices anyone can check.",
-      "payoff": "सही वक़्त पर ख़रीदना — आधा मुनाफ़ा!",
-      "visual_moments": [
-        "Dusty coolers in a shop's back room",
-        "Repairing pumps and swapping pads",
-        "Queue of buyers on the first hot day"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Seasonal Gap Businesses",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "dukaandaar",
-        "structure": "pehle_aur_baad",
-        "hook": "taana_open",
-        "tone": "mazedaar_desi",
-        "ending": "moral_banner"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 20,
-            "unit": "cooler",
-            "unit_price": 3200,
-            "amount": 64000,
-            "seller": "hero",
-            "buyer": "families and shops"
-          },
-          {
-            "kind": "cost",
-            "amount": 36000,
-            "why": "20 used coolers at ₹1,800"
-          },
-          {
-            "kind": "cost",
-            "amount": 6000,
-            "why": "repair parts and paint"
-          }
-        ],
-        "net": 22000,
-        "context": [
-          {
-            "amount": 6500,
-            "why": "price of a new cooler"
-          }
-        ],
-        "stock": {
-          "unit": "cooler",
-          "total": 20,
-          "lost": 0
-        }
-      },
-      "research_basis": "evergreen (off-season buying)",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-28T11:39+05:30"
     },
     {
       "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",

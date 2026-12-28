@@ -11411,6 +11411,32 @@
       "tag": "vid-20261228-195239-en-the-roman-emperor-bought-at",
       "status": "queued",
       "created": "2026-12-28T21:25+05:30"
+    },
+    {
+      "id": "20261228-212751-hi-buying-coolers-in-winter-and",
+      "title": "Cooler Wala: January mein cooler kyun?",
+      "topic": "Buying coolers in winter and selling them in the first heat",
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "जनवरी में कूलर ख़रीदना? पागल है ये! सबने कहा, पर उसने 60 दिन में ₹22,000 कमाए।",
+      "duration": 68.53,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: farm: Preview chunks not done after 60 min (2/3 ready)",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261228-212751-hi-buying-coolers-in-winter-and",
+      "status": "queued",
+      "created": "2026-12-28T22:34+05:30"
     }
   ],
   "version": 2,
