@@ -10,9 +10,9 @@ The lists in section 2 are the ones that count; the library session keeps them u
 **SAVED, finished (32 of the 60 old ones):** workshop, bank, fruit_basket, cabin, flag, tin_sauce, log_raft, striped_scarf, umbrella, earth_mound, deer_head, stone_disc, h4_watch_cushion, watch_home, stone_crypt, sentry_box, schoolhouse_clock, auction_clock, stone_cross, border_barrier, clay_pots, mailbox_red, thumb_ruler, ship_cannon, domino, czech_hedgehog, barbed_wire_fence, wall_hooks, park_bench, wallet_card, toaster, house_on_silver.
 Also saved, not among the 60: hostel_drone, jeweller_shop, mail_van, bombay_taxi, kattumaram, old_telephone, corner_grocery, cash_register, counter_scale, coffee_mill, carrom_board, hospital_ward with ward_bed, ward_stool, ward_table, ward_tray, ward_tea, class40, gpo_mailbag, br_handlamp.
 
-**THE LIBRARY SESSION'S, started or reserved, do not build:** town_hall, fruit basket, big wall clock.
+**THE LIBRARY SESSION'S, started or reserved, do not build:** pier, fishing_boat (both taken 28 December 14:45), town_hall, fruit basket, big wall clock.
 
-**FREE FOR CHATGPT: 20 models.** Work from top to bottom. All go into the English library.
+**FREE FOR CHATGPT: every row without a mark.** Work from top to bottom; the library session takes rows from the end upwards (Dio, 28 December) and marks each one here and with `new/<id>.json` before it starts. All go into the English library.
 Measured on the old files: not one of the 19 single models has a picture on its surface (0 textures, flat colours only). The old file is there to see what the films used, never to copy. Path: `.claude/skills/animated-shorts-kit/code/public/models/blend/<file>.glb`.
 No real size was looked up yet for any of them. That is your first step. "Type" is a suggestion; check it.
 
@@ -36,8 +36,8 @@ No real size was looked up yet for any of them. That is your first step. "Type" 
 | 16 | `space_capsule` | air/capsule_vostok | 14,034 | hatch, seat, instrument panel inside | anisotropic metal, emissive lighting |
 | 17 | `rocket` | air/rocket_white_red | 27,628 | stages part, fins, nozzles, tanks inside | decals |
 | 18 | `hangar` | buildings/hangar_grey | 19,830 | sliding doors, trusses, a workshop side | volumetric light |
-| 19 | `fishing_boat` | sea/boat_fishing_blue | 46,878 | wheelhouse, winch, nets, hold with a hatch, engine | water, glass |
-| 20 | `pier` | place "pier" in `.claude/skills/animated-shorts-kit/library/environments/places.json` | not one file | plank deck, piles, rails, ticket booth with an inside; the roller coasters last | instancing, water, fog |
+| 19 | `fishing_boat` (**TAKEN by the library session, 28 December: do not build**) | sea/boat_fishing_blue | 46,878 | wheelhouse, winch, nets, hold with a hatch, engine | water, glass |
+| 20 | `pier` (**TAKEN by the library session, 28 December: do not build**) | place "pier" in `.claude/skills/animated-shorts-kit/library/environments/places.json` | not one file | plank deck, piles, rails, ticket booth with an inside; the roller coasters last | instancing, water, fog |
 
 Before you begin one: `git pull --rebase origin wip/lib-en-lead`, look whether `sz/ours/blender/<id>.py` or `sz/ours/models/new/<id>.json` exists. If yes, somebody has it: take the next one. Then write your `<id>.json` first and share it at once. That is how you claim it.
 
