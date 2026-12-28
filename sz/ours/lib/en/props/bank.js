@@ -117,7 +117,7 @@ export async function demo(ctx) {
   const THREE_ = await import('three'), { seeInside } = await import('../lib/see_inside.js'); let X = null;      // made only for the last picture: its edge meshes are not the model's
   const F = await stage(ctx, K, { kind: 'yard', views: [
     { pos: [-10.5, 3.6, 13.5], look: [0, 3.0, -1.5], fov: 40, set: st() }, { pos: [-1.6, 1.8, 6.4], look: [-1.5, 2.0, 0], fov: 48, set: st({ 'front door L': 1 }) },
-    { pos: [-5.0, 3.0, -21.5], look: [-.6, 2.6, -12.0], fov: 44, set: st() }, { pos: [-2.4, 2.15, -.75], look: [.3, 1.15, -4.0], fov: 68, inside: true, set: st() },
+    { pos: [-14.5, 4.2, -18.0], look: [-1.0, 2.4, -9.0], fov: 42, set: st() }, { pos: [-2.4, 2.15, -.75], look: [.3, 1.15, -4.0], fov: 68, inside: true, set: st() },
     { pos: [1.05, 1.8, -4.55], look: [2.05, 1.05, -7.1], fov: 52, inside: true, set: st({ 'vault door': 1, 'vault inner door': 1, 'safe door': 1 }) }, { pos: [-2.4, 2.3, -9.15], look: [.7, .9, -12.0], fov: 70, inside: true, set: st({ 'rear door': .6 }) },
     { pos: [-13.0, 12.5, 6.0], look: [.2, 1.4, -7.2], fov: 46, set: st() }] });
   const up = F.update.bind(F);

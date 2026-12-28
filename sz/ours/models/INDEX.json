@@ -14187,8 +14187,305 @@
      "door rail"
     ]
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/mail_van.glb",
+   "triangles": null,
+   "poly": 148909,
+   "size_m": [
+    16.36,
+    3.8975,
+    2.889
+   ],
+   "sections": [
+    "mail room"
+   ],
+   "opens": [
+    {
+     "name": "main door right",
+     "part": "main door right",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "main door left",
+     "part": "main door left",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.18
+      ]
+     },
+     "source": "R"
+    },
+    {
+     "name": "end door 1",
+     "part": "end door 1",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "end door 2",
+     "part": "end door 2",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.72
+      ]
+     },
+     "source": "D"
+    },
+    {
+     "name": "crew door",
+     "part": "crew door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "crew window",
+     "part": "crew window",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.47
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window right",
+     "part": "window right",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window left",
+     "part": "window left",
+     "kind": "push",
+     "motion": "let down",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cupboard door",
+     "part": "cupboard door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat",
+     "part": "stool seat",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "heater wheel",
+     "part": "heater wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "emergency brake handle",
+     "part": "emergency brake handle",
+     "kind": "turn",
+     "motion": "pulled down",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "light switch",
+     "part": "light switch",
+     "kind": "turn",
+     "motion": "knob",
+     "limits": {
+      "deg": [
+       0,
+       60
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 1",
+     "part": "bogie 1",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bogie 2",
+     "part": "bogie 2",
+     "kind": "turn",
+     "motion": "steers in a curve",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 1",
+     "part": "wheelset 1",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 2",
+     "part": "wheelset 2",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 3",
+     "part": "wheelset 3",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "wheelset 4",
+     "part": "wheelset 4",
+     "kind": "turn",
+     "motion": "rolls",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 1",
+     "part": "screw coupling 1",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "screw coupling 2",
+     "part": "screw coupling 2",
+     "kind": "turn",
+     "motion": "lifted to the next hook",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "bank",
