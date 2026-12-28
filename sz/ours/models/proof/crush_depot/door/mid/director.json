@@ -1,0 +1,80 @@
+{
+ "id": "crush_depot",
+ "stage": "mid",
+ "module_sha": "10cff9f555546dd3",
+ "film_sha": "d098f8bfa706f100",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "10cff9f555546dd3+d098f8bfa706f100+mid",
+  "sight": "8022",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. All ten parts move as the real type does. The ticket shutter slides up (0.75 s to 1.5 s). The waiting-room door (2.5 s to 3 s), office door (10.5 s to 11.5 s) and baggage-room door (21 s to 21.5 s) turn about their hinge edges. The freight door slides sideways on its barn-door hangers (17 s to 17.5 s) and keeps its full size. The three window sashes slide up, and the stove door swings on its hinge. Nothing shrinks or vanishes.",
+   "2": "Yes, there are real insides. Waiting room: pot-belly stove with a pipe to the ceiling, slatted bench with iron ends, timetable frame, wainscot, plank floor, window. Ticket office: shelf on brackets with coloured books, a table with the telegraph key, wall lamp, TRAINS board (NORTH, SOUTH, ON TIME). Freight and baggage room: shelving racks, picket-slat partition, lamp, rough plank lining, window. Inside the stove there is a dark cavity with an orange grate. Depths differ and none of it is a flat picture or an empty shell.",
+   "3": "No hole, missing face or clipping seen. The see-through areas are all real design: the ticket grille and opening, the open doors and sashes, and the picket-slat baggage corner (the facts name a picketed corner). Their edges are clean.",
+   "4": "Yes. Openings and insides are lit warmly and are in focus, and nothing hides them. The closed ticket shutter reads as a dark panel behind the grille. The telegraph key detail is small but readable.",
+   "5": "None is wrong. The pairs show the ticket shutter sliding up, three doors swinging on their hinges, the freight door sliding off its track, three sashes sliding up and the stove door hinged open. The telegraph key's 3 degree push is barely visible, but it is assumed anyway and not a fault.",
+   "6": "None found. No floating parts, no flat stand-ins and no parts passing through one another. The ticket sign, the brackets, the door hangers and the stove all sit on their supports.",
+   "7": "Ours has the same warm, soft-lit look and the interior is fuller than the pack props. It is clearly plainer in surface and bevel detail than the PACK stone and vault models. The stove body and pipe are a flat greyish-mauve with little metal sheen. The plank and wall materials are smooth with few edge bevels. The exterior roof shingles and walls are less detailed than the pack's stonework."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t07.69.jpg",
+    "where": "7.5 s, under the stove",
+    "what": "The facts name a stove on an iron pan. A flat maroon rug sits under the stove instead of an iron pan or plate.",
+    "viewer": "A viewer reads a rug under a stove. Nobody would call it a mistake, but it is not the sourced detail.",
+    "fix": "Replace the rug with a dark iron floor plate under the stove."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t07.69.jpg",
+    "where": "7.5 s, stove body",
+    "what": "The stove is a flat mauve-grey with little metal look beside the pack's richer materials.",
+    "viewer": "It reads as a plain clay or plastic pot rather than cast iron.",
+    "fix": "Use a darker, glossier iron material with a little edge wear."
+   }
+  ],
+  "right": [
+   "Ticket shutter slides cleanly and the grille and shelf read as a period depot",
+   "Freight door slides on visible barn-door hangers at the right size",
+   "All three window sashes slide up cleanly with the sky and fence visible through them",
+   "Insides are staged at several depths (stove, bench, shelves, telegraph, racks) and are lit and readable",
+   "Wainscot, plaster, bracketed eaves and shingles fit a small 1890s Kansas depot, in the look pack's warm world"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.59.jpg",
+  "t01.77.jpg",
+  "t02.96.jpg",
+  "t04.14.jpg",
+  "t05.33.jpg",
+  "t06.51.jpg",
+  "t07.69.jpg",
+  "t08.88.jpg",
+  "t10.06.jpg",
+  "t11.24.jpg",
+  "t12.42.jpg",
+  "t13.61.jpg",
+  "t14.79.jpg",
+  "t15.97.jpg",
+  "t17.16.jpg",
+  "t18.34.jpg",
+  "t19.52.jpg",
+  "t20.71.jpg",
+  "t21.89.jpg",
+  "t23.07.jpg",
+  "t24.26.jpg",
+  "t25.44.jpg",
+  "t26.62.jpg",
+  "t27.81.jpg",
+  "side_by_side.jpg"
+ ]
+}

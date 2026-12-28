@@ -14,6 +14,7 @@ folder sz/ours/models/proof/<id>/. Runs from anywhere; needs the workspace sz/ws
     python sz/ours/tools/model_lib.py door <id> rough|mid|final   the evidence of one stage of the door-open test film (tests/door_test): opencheck,
                                         stagecheck, the stage's pictures -> proof/<id>/door/<stage>/. Judged by: python -m pipeline.director door <id> <stage>
                                         A model with a 'film' block in its entry (lib_film.py) takes the generic film (tests/lib_test); judged by: python sz/ours/tools/lib_film.py door <id> <stage>
+    python sz/ours/tools/model_lib.py span <id> <i> <n>   part i of n of the final film, for GitHub (ci/model-final.yml); `door <id> final` joins the parts
     python sz/ours/tools/model_lib.py check <id>      the machine rows of the director's model pass (pipeline.director model_rows)
     python sz/ours/tools/model_lib.py save <id>       after the director's pass (python -m pipeline.director model <id>): the GLB, poly
                                         count, size and grips of the last round into the library entry (sz/ours/models/INDEX.json)
@@ -279,6 +280,51 @@ def motion_pairs(mid: str, wk: dict, stage: str, dst: Path, slug: str = DOOR) ->
         sheet.save(dst / f"{pre}motion_pairs{n // per + 1 if len(pairs) > per else ''}.jpg", quality=88)
 
 
+def final_blur(seconds: float) -> str:
+    return "mb=1" if seconds > 12 else "mb=6&mbmax=32&sh=.7"   # a walk film over 12 s: full size, but no motion blur (six passes a frame would take a working day)
+
+
+def span(mid: str, i: int, n: int) -> int:
+    """Part i of n of a registered model's final film, for a runner that cannot draw all of it in one job: the same page, query and frame times
+    as the whole film. `door <id> final` in the same run joins the parts it finds in sz/ws/qc/spans/<part>/ instead of drawing the film."""
+    e, reg = entry(mid), lib_film.registered(mid)
+    if not reg or mid in director.WALK_PART or not 0 <= i < n:
+        raise SystemExit("span: only a registered model with one film, and 0 <= i < n")
+    secs, part = float(walking(mid).get("seconds") or 0), director.DOOR_PART[mid]
+    lib_film.episode([e])
+    total = round(secs * 30)
+    a, b = total * i // n, total * (i + 1) // n
+    d = WS / "qc" / "spans" / part
+    d.mkdir(parents=True, exist_ok=True)
+    q = f"s=2&{final_blur(secs)}&nocap=1&part={part}"
+    rc, out = run("node", "tools/render.mjs", f"episodes/{lib_film.SLUG}/index.html", "--q", q, "--t0", repr(a / 30), "--t1", repr(b / 30), "--out", f"qc/spans/{part}/{i}.mp4", timeout=20000)
+    print(out[-1500:])
+    if rc:
+        return 1
+    (d / f"{i}.json").write_text(json.dumps({"i": i, "n": n, "from": a, "to": b, "q": q, "module_sha": director.module_sha(e), "film_sha": director.door_film_sha(mid)}) + "\n", encoding="utf-8")
+    return 0
+
+
+def joined(part: str, mp4: Path) -> int:
+    """Joins the parts span() made into mp4, without encoding again. -> how many (0 = there are none). A part of another module, film or query, a missing one or one with a wrong frame count stops the test."""
+    d = WS / "qc" / "spans" / part
+    rows = sorted((json.loads(f.read_text(encoding="utf-8")) for f in d.glob("*.json")), key=lambda r: r["i"])
+    if not rows:
+        return 0
+    mid = next(m for m, p in director.DOOR_PART.items() if p == part)
+    want, at = (director.module_sha(entry(mid)), director.door_film_sha(mid)), 0
+    for k, r in enumerate(rows):
+        rc, info = run("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(d / f"{k}.mp4"))
+        if r["i"] != k or r["n"] != len(rows) or r["from"] != at or r["q"] != rows[0]["q"] or (r["module_sha"], r["film_sha"]) != want or rc or int(info.strip().strip(",")) != r["to"] - r["from"]:
+            raise SystemExit(f"span {k} of {part} does not fit: {r} {info}")
+        at = r["to"]
+    (d / "list.txt").write_text("".join(f"file '{k}.mp4'\n" for k in range(len(rows))), encoding="utf-8")
+    rc, out = run("ffmpeg", "-y", "-v", "error", "-f", "concat", "-i", str(d / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(mp4))
+    if rc or not mp4.exists():
+        raise SystemExit(out)
+    return len(rows)
+
+
 def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pre: str = "", slug: str = DOOR) -> tuple[bool, dict | None, list[str]]:
     """One film of the door test at one stage: stagecheck, then its pictures into dst (names prefixed with pre). -> (stagecheck passed, the rendered film's facts, files)"""
     from PIL import Image
@@ -299,13 +345,15 @@ def film_stage(part: str, stage: str, stills: str, dst: Path, seconds: float, pr
 
     if stage == "final":
         mp4 = qc / f"{part}.mp4"
-        blur = "mb=1" if long_ else "mb=6&mbmax=32&sh=.7"   # a walk film over 12 s: full size, but no motion blur (six passes a frame would take a working day)
-        rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&{blur}&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=28800)
-        if rc or not mp4.exists():
-            raise SystemExit(out)
+        blur = final_blur(seconds)
+        spans = joined(part, mp4)
+        if not spans:
+            rc, out = run("node", "tools/render.mjs", page, "--q", f"s=2&{blur}&nocap=1&part={part}", "--out", f"{rel}/{part}.mp4", timeout=28800)
+            if rc or not mp4.exists():
+                raise SystemExit(out)
         rc, info = run("ffprobe", "-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=width,height,nb_read_packets,duration", "-of", "json", str(mp4))
         v = json.loads(info)["streams"][0]
-        film = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "expect": seconds, "quality": f"s=2&{blur}", "bytes": mp4.stat().st_size}
+        film = {"file": mp4.name, "width": v["width"], "height": v["height"], "frames": int(v["nb_read_packets"]), "seconds": round(float(v["duration"]), 2), "expect": seconds, "quality": f"s=2&{blur}", "bytes": mp4.stat().st_size, **({"spans": spans} if spans else {})}
         fps = 2 if long_ else 4
         run("ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-vf", f"fps={fps},scale=480:-2", str(qc / "f%03d.jpg"))
         for i, f in enumerate(sorted(qc.glob("f*.jpg"))):
@@ -498,6 +546,8 @@ def main(argv: list[str]) -> int:
         return 0
     if len(argv) == 3 and argv[0] == "door" and argv[2] in director.DOOR_STAGES:
         return door(argv[1], argv[2])
+    if len(argv) == 4 and argv[0] == "span":
+        return span(argv[1], int(argv[2]), int(argv[3]))
     if len(argv) == 2 and argv[0] == "check":
         rows = director.model_rows(argv[1])
         for r in rows:

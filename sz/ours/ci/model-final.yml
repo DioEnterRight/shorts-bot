@@ -1,0 +1,90 @@
+name: Model sheets
+
+# The final film of one registered model (sz/ours/ci/sheets.sh <lane> "door <id> final"): sheets.sh puts this file in the place of model-sheets.yml on the
+# lane's branch. A runner needs about 25 s for a full-size frame, so a 28 s film (6 hours) does not fit one job: four jobs draw a quarter each
+# (model_lib.py span), the last one joins them and makes the evidence (model_lib.py door <id> final). SPANS_AT_ONCE (sheets.sh) = machines at once.
+on:
+  push:
+    branches: ["wip/model-sheets-*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-sheets-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  span:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        i: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --break-system-packages pillow
+          for k in 1 2 3 4 5; do bash sz/ours/setup_ws.sh > setup.log 2>&1 && ok=1 && break; tail -2 setup.log; sleep $((k * 15)); done; [ -n "${ok:-}" ]   # the font server answers 503 now and then
+      - name: Draw a quarter of the film
+        run: |
+          read -r _ id _ < sz/ours/tests/model_sheets.txt
+          mkdir -p "sz/ours/models/proof/$id"
+          python3 sz/ours/tools/model_lib.py span "$id" ${{ matrix.i }} 4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: span-${{ matrix.i }}
+          path: sz/ws/qc/spans/
+          if-no-files-found: error
+          retention-days: 7
+  draw:
+    needs: span
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+      - name: Chrome (software WebGL on a GPU-less runner)
+        run: |
+          chmod +x sz/ours/ci/chrome.sh
+          echo "CHROME_PATH=$GITHUB_WORKSPACE/sz/ours/ci/chrome.sh" >> "$GITHUB_ENV"
+      - name: Workspace from sz/pack
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q --break-system-packages pillow
+          for k in 1 2 3 4 5; do bash sz/ours/setup_ws.sh > setup.log 2>&1 && ok=1 && break; tail -2 setup.log; sleep $((k * 15)); done; [ -n "${ok:-}" ]   # the font server answers 503 now and then
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: span-*
+          path: sz/ws/qc/spans/
+          merge-multiple: true
+      - name: Join and check
+        run: |
+          rc=0; bash sz/ours/ci/model_sheet.sh || rc=$?
+          read -r _ id _ < sz/ours/tests/model_sheets.txt
+          find sz/ws/qc -path '*/final/*.mp4' -not -path '*/sheets/*' -exec cp {} "sz/ws/qc/sheets/door_${id}_final/" \;
+          exit $rc
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sheets
+          path: sz/ws/qc/sheets/
+          if-no-files-found: ignore
+          retention-days: 7

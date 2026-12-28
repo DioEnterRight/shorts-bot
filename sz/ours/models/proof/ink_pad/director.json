@@ -1,0 +1,113 @@
+{
+ "id": "ink_pad",
+ "quality": {
+  "ok": false,
+  "ours": 2.02,
+  "refs": 3.73,
+  "pictures": {
+   "t1.00.jpg": 1.9,
+   "t3.00.jpg": 2.0,
+   "t0.00.jpg": 2.1,
+   "t2.00.jpg": 2.1
+  },
+  "below": [
+   "detail",
+   "design",
+   "light"
+  ],
+  "weakest": [
+   "t1.00.jpg: lid top: large bare flat panel with only thin gold lines, and the box looks like it floats -> add a bevelled lid edge, corner wear and an embossed emblem, and add a contact shadow under the base",
+   "t3.00.jpg: cushion: a dark smudge spreads across a large bare purple area -> remove the blotch, add tufting or stitching, and bevel the gold liner edges",
+   "t0.00.jpg: purple cushion: a dark blotch looks like a texture error, and the outer shell is a raw box -> fix the cushion shading, round the shell edges and add trim and a clasp"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t1.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, design, light",
+   "what": "built below the pack's own models: t1.00.jpg has 1.9 of 5, every picture needs 2.6 (this model 2.02, the pack 3.73); weakest in detail, design, light"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t1.00.jpg: lid top: large bare flat panel with only thin gold lines, and the box looks like it floats -> add a bevelled lid edge, corner wear and an embossed emblem, and add a contact shadow under the base",
+   "where": "t1.00.jpg",
+   "fix": "add a bevelled lid edge, corner wear and an embossed emblem, and add a contact shadow under the base"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t3.00.jpg: cushion: a dark smudge spreads across a large bare purple area -> remove the blotch, add tufting or stitching, and bevel the gold liner edges",
+   "where": "t3.00.jpg",
+   "fix": "remove the blotch, add tufting or stitching, and bevel the gold liner edges"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: purple cushion: a dark blotch looks like a texture error, and the outer shell is a raw box -> fix the cushion shading, round the shell edges and add trim and a clasp",
+   "where": "t0.00.jpg",
+   "fix": "fix the cushion shading, round the shell edges and add trim and a clasp"
+  }
+ ],
+ "module_sha": "58e9090a15364ace",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "58e9090a15364ace",
+  "sight": "8992",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It reads as a hinged-cover tin ink pad: a japanned blue-black case, a hinged lid with a barrel hinge, and a violet cloth-covered felt pad in a tray. I see nothing electric, plastic or modern, and nothing from another region. The gilt double line on the lid suits a US pad of the 1890s. The bright brass-gold tray around the pad (t0, t3) is the one doubtful part: bare tin would be greyer. It is not sourced, so it is a note.",
+   "2": "Nothing floats, clips or has a hole. The lid is solid, with a thick edge and a closing seam, and it stands open at a steep angle. The hinge barrel and the pad sit cleanly in the case, and the pad has bevelled, rolled edges. The only openings are the lid opening and the gap around the pad, and both belong to the design.",
+   "3": "Drawn 0.07 x 0.06 x 0.07 m, which matches the real 73 x 48 mm pad. No figure stands beside it. It is not held, so no hero-prop scaling applies.",
+   "4": "Yes. It has PBR-style shading, soft bevels that catch the light, readable shapes, and a warm wood desk with a green wall behind it. That matches the look_pack's clean, warm, slightly stylised look.",
+   "5": "Yes. The lid has a turned-down rim and a hinge barrel. The case has a visible lip and a seam between lid and base. The pad has a rounded cushion edge. It is not boxes stuck together.",
+   "6": "Yes. The japanned tin is a glossy dark blue-black, the tray is a brushed metal, the cloth is a matte weave with ink stains, and the lid liner is a matte speckled paper. Each surface reacts to light differently.",
+   "7": "No added part, motion or effect. The cream speckled liner inside the lid (t0) looks like paper. It is not in the sources, so it is a note."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "open",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0 s, tray around the pad and the inside of the lid",
+    "what": "The tray around the pad is a warm brass-gold. The inside of the lid is a cream speckled paper-like liner. Neither is in the facts, which cover the felt, the muslin and the sheet-metal cover.",
+    "viewer": "The tray could read as a brass fitting. A paper-lined lid is unusual for tin pads, but nobody would call it a mistake.",
+    "fix": "Optional: make the tray bare grey tin, and make the lid interior japanned or bare tin."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "1 s, under the front edge of the case",
+    "what": "The case's bottom edge shows a dark gap and shadow against the desk. The case looks slightly lifted at the lower left.",
+    "viewer": "The pad might look as if it hovers a little above the desk.",
+    "fix": "Check that the case base sits flush on the desk plane and add a contact shadow."
+   }
+  ],
+  "right": [
+   "The closed lid has clean gilt double lines and a crisp seam between lid and base (t1).",
+   "The side view shows a believable hinge barrel and a thick lid edge at a steep open angle (t2).",
+   "The violet cloth has a convincing weave and worn ink patches (t0, t3).",
+   "The materials are distinct: glossy japanned tin, brushed tray, matte cloth.",
+   "The warm desk-and-wall setting fits the look_pack's world."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 0
+}
