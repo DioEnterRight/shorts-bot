@@ -1,3 +1,1 @@
-round ink_pad 5
-door ink_pad rough
-door ink_pad mid
+door ink_pad final
