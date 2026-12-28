@@ -1663,6 +1663,12 @@
       "video_id": "Vbzj0FEA0mw",
       "local_id": "20261228-173300-en-lloyd-s-lutine-bell",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T18:42:50+00:00",
+      "video_id": "mDqqB4stxsI",
+      "local_id": "20261228-195239-en-the-roman-emperor-bought-at",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2773,6 +2779,10 @@
     {
       "ts": "2026-12-28T16:19:15+00:00",
       "local_id": "20261228-173300-en-lloyd-s-lutine-bell"
+    },
+    {
+      "ts": "2026-12-28T18:42:50+00:00",
+      "local_id": "20261228-195239-en-the-roman-emperor-bought-at"
     }
   ],
   "attempts": [
@@ -4160,23 +4170,14 @@
       "ts": "2026-12-28T16:19:15+00:00",
       "local_id": "20261228-173300-en-lloyd-s-lutine-bell",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T18:42:50+00:00",
+      "local_id": "20261228-195239-en-the-roman-emperor-bought-at",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-28T16:54:05+00:00",
-      "local_id": "20261128-202725-en-grocery-store-music-trick",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-28T17:50:01+00:00",
-      "local_id": "20261128-222620-en-cardiff-giant-hoax",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-28T18:54:47+00:00",
       "local_id": "20261128-232256-en-the-movie-that-sold-more-car",
@@ -4328,5 +4329,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T16:19:15+00:00"
+  "last_reconcile": "2026-12-28T18:42:50+00:00"
 }
