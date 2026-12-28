@@ -1,0 +1,29 @@
+{
+ "mode": "hat",
+ "stagecheck_pass": true,
+ "module_sha": "6ac8a13b10a0dc13",
+ "fixture": "ok   hat (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/top_hat/hands/hat/g00_t0.00.jpg",
+   "t": 0.0,
+   "prop": "top hat",
+   "moment": "touch",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/top_hat/hands/hat/g01_t2.80.jpg",
+   "t": 2.8,
+   "prop": "top hat",
+   "moment": "hands change",
+   "hands": "fireman L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/top_hat/hands/hat/g02_t3.10.jpg",
+   "t": 3.1,
+   "prop": "top hat",
+   "moment": "hands change",
+   "hands": "fireman L"
+  }
+ ]
+}

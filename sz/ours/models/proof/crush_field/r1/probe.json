@@ -1,0 +1,48 @@
+{
+ "size": [
+  2141.1162,
+  60.3549,
+  1532.4842
+ ],
+ "min": [
+  -1080.3945,
+  -4,
+  -710.3359
+ ],
+ "max": [
+  1060.7217,
+  56.3549,
+  822.1483
+ ],
+ "triangles": 96297,
+ "meshes": 22,
+ "names": [
+  "ballast stones",
+  "crowd far bodies",
+  "crowd far brims",
+  "crowd far dresses",
+  "crowd far hats",
+  "crowd far heads",
+  "crowd far parasols",
+  "far hills",
+  "far trees",
+  "field grass",
+  "grass tufts",
+  "rail joints",
+  "rope line",
+  "rope posts",
+  "tent flags",
+  "tent poles",
+  "tent ropes",
+  "tent town",
+  "track ballast",
+  "track rail",
+  "track spikes",
+  "track ties"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

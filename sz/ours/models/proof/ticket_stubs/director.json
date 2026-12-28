@@ -1,0 +1,94 @@
+{
+ "id": "ticket_stubs",
+ "quality": {
+  "ok": true,
+  "ours": 3.09,
+  "refs": 3.46,
+  "pictures": {
+   "t3.00.jpg": 2.8,
+   "t0.00.jpg": 3.0,
+   "t2.00.jpg": 3.25,
+   "t1.00.jpg": 3.3
+  },
+  "below": [
+   "design",
+   "detail",
+   "shape"
+  ],
+  "weakest": []
+ },
+ "advice": [],
+ "module_sha": "247c1e5e808426f4",
+ "hands_sha": "39326425abfe04d9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "247c1e5e808426f4+39326425abfe04d9",
+  "sight": "2398",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It reads as a US card railway ticket stub of the 1880-1930 kind: buff card, red RETURN band, CRUSH / TEXAS, 'Good for one passage only on day of issue', a violet date ring, and a torn edge. I see nothing powered, modern, or from another region. The only difference from the facts is proportion: the uncut card at the bottom right of t2.00 reads about 1.5:1, where an Edmondson card is about 1.9:1.",
+   "2": "Nothing floats, passes through another card, or shows a hole. I checked the stack and loose stub in t2.00, the heap's top cards in t3.00 at low angle, and the overlaps in t1.00. Cards rest on each other and the table. The plain buff backs on the heap are the real back of a card. The torn edges are clean and show a paler core. The only see-through areas are the gaps between loose cards in the heap, which is correct for a pile.",
+   "3": "Plausible. It is drawn 1.4x for a held hero prop, and in the grip crop the stub is a small card on the fist. The facts say a stub is a bit over half a card, but the stubs here look like roughly 75-85% of a card (landscape about 1.5-1.7:1). I count this as a note, not a blocker.",
+   "4": "Yes. The cards have bevelled edges that catch the light, printed faces, and a varied heap. They sit well beside the look_pack's clean, saturated models and read clearly.",
+   "5": "Mostly. The torn edge is a stepped, irregular profile with a paler core. It reads as a tear and not as boxes stuck together. The tear is more a stepped zigzag than a slope through the thickness.",
+   "6": "Yes. The heap varies in size, rotation, and tint, and the two stacks offset their cards. Nothing looks like a tiled copy.",
+   "7": "Yes. The printed face is matte and slightly specular, and the torn core is paler and rougher than the printed face. Nothing here is metal, wood, or plastic that shines like the others. The table's wood differs from the card.",
+   "8": "No. It adds no extra part, motion, or effect. The printed text and the violet ring are assumed [A] and are only a note.",
+   "hands": "see hands"
+  },
+  "hands": {
+   "stub-g00": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t2.00.jpg",
+    "where": "loose stub at the lower left and the full card at the lower right, around 10-24 s of the proof",
+    "what": "Proportions are wider than the facts: the uncut card reads about 1.5:1 against the sourced 1 3/16 x 2 1/4 in (about 1.9:1). The stubs keep roughly 75-85% of the card, not 'a bit over half'.",
+    "viewer": "Nobody on a phone would see this. It reads as a torn ticket.",
+    "fix": "Optionally lengthen the card to 1.9:1 and tear off about 45% for the stub."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t3.00.jpg",
+    "where": "lower right, the table",
+    "what": "A blown-out white glare patch on the demo table, like SZ43. It is on the stage table and not on the model.",
+    "viewer": "It looks like a render fault in the corner.",
+    "fix": "Move the camera off the line to the sun in the demo, if this frame is used."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "heap edges",
+    "what": "Card edges look thicker than 1/32 in even at 1.4x. This is a stylised bevel.",
+    "viewer": "Cards look slightly like tiles up close.",
+    "fix": "Optionally thin the edge a little."
+   }
+  ],
+  "right": [
+   "The red RETURN band, CRUSH / TEXAS print, and violet ring read clearly and fit the 1890s US railroad ticket.",
+   "The torn edges are irregular with a pale core, and the heap is varied in size, turn and tint.",
+   "Cards rest on each other and on the table with no clipping or floating.",
+   "The stub sits on the mitten with no air between them.",
+   "The warm, clean PBR look matches the look_pack."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 1
+}

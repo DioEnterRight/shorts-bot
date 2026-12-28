@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "4 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'paint tin', 'power': 'none', 'era': [1880, 1920], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [0.501, 0.511, 0.3814] m vs target [0.5, 0.5053, 0.38] (worst 1.1%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "16260 triangles (budget 25000)"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "1 grip points ['handle'], part named handle present"
+  }
+ ],
+ "angles": 4,
+ "size": [
+  0.501,
+  0.511,
+  0.3814
+ ],
+ "triangles": 16260
+}

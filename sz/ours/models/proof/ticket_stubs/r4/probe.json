@@ -1,0 +1,69 @@
+{
+ "size": [
+  0.3283,
+  0.0494,
+  0.2285
+ ],
+ "min": [
+  -0.1425,
+  0,
+  -0.0978
+ ],
+ "max": [
+  0.1858,
+  0.0494,
+  0.1307
+ ],
+ "triangles": 380,
+ "meshes": 7,
+ "names": [
+  "handle",
+  "stub body",
+  "ticket_stubs heap",
+  "ticket_stubs pile",
+  "ticket_stubs pile b"
+ ],
+ "handles": [
+  {
+   "name": "handle",
+   "min": [
+    0.0696,
+    0,
+    0.0584
+   ],
+   "max": [
+    0.1021,
+    0.0013,
+    0.106
+   ]
+  },
+  {
+   "name": "handle",
+   "min": [
+    0.1276,
+    0,
+    0.0746
+   ],
+   "max": [
+    0.1635,
+    0.0013,
+    0.1231
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "kind": "handle",
+   "name": "handle",
+   "part": "handle",
+   "at": [
+    0.0112,
+    0,
+    0
+   ]
+  }
+ ],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}
