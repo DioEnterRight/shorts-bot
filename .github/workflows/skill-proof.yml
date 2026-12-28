@@ -355,6 +355,30 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  small:   # can a small model that runs on the machine itself answer the small questions of the free runner? (planted faults, sz/ours/skills/small_proof.py)
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'small')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Models without any key or account
+        run: |
+          docker run -d --name local -e OLLAMA_CONTEXT_LENGTH=12000 -p 127.0.0.1:11434:11434 ollama/ollama:latest >/dev/null
+          for _ in $(seq 60); do curl -fsS http://127.0.0.1:11434/api/version && break; sleep 2; done
+          # one after the other: the disk and the memory hold only one well
+          for m in gemma4:e4b qwen3.5:9b qwen3.5:4b qwen3:8b gemma3:12b; do
+            docker exec local ollama pull "$m" >/dev/null 2>&1 || { echo "SMALL $m: is not there"; continue; }
+            SMALL_MORE='{"reasoning_effort":"none"}' SMALL_OUT="small_${m//[:.]/_}.json" timeout 45m python sz/ours/skills/small_proof.py http://127.0.0.1:11434/v1 "$m" || echo "SMALL $m: too slow"
+            docker exec local ollama rm "$m" >/dev/null
+          done
+
   craft:   # the same topics written with and without the story craft, read by somebody who does not know which is which
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.run), 'craft')
