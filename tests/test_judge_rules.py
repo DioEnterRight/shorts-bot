@@ -255,3 +255,10 @@ def test_every_picture_rule_has_a_good_and_a_bad_picture_and_they_are_small():
         assert [n for n in names if n.startswith(rule)], rule
     assert any(n.startswith("gap_ok") for n in names) and any(n.startswith("gap_bad") for n in names) and any(n.startswith("hand_ok") for n in names) and any(n.startswith("hand_bad") for n in names)
     assert sum(p.stat().st_size for p in FIX.iterdir()) < 1_500_000
+
+
+def test_the_script_judge_and_the_code_agree_on_what_may_follow_the_payoff():
+    from pipeline import director
+
+    q = next(q for q in director.QUESTIONS_SCRIPT if "after the payoff line" in q)
+    assert "something new" in q and "at most one" not in q      # sz_rules allows 20 s of it (PAYOFF_TAIL)
