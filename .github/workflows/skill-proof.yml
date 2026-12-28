@@ -384,7 +384,7 @@ jobs:
         run: |
           cat > "$RUNNER_TEMP/alive.sh" <<'SH'
           while sleep 600; do
-            last=$(cd "$RUNNER_TEMP/studio" && find org/ws work OUTPUT PROOF_NOTES.md -type f -printf '%TH:%TM %P\n' 2>/dev/null | sort | tail -1)
+            last=$(cd "$RUNNER_TEMP/studio" && find org/ws work OUTPUT PROOF_NOTES.md -type f -printf '%TF %TH:%TM %P\n' 2>/dev/null | sort | tail -1 | cut -c6-)
             gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f context="film proof" -f description="$(echo "$(ls "$RUNNER_TEMP/result" | grep -c '^claude_.*json') sittings, last file: $last" | cut -c1-138)" > /dev/null || true
           done
           SH
