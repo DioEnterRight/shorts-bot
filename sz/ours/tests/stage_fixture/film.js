@@ -116,10 +116,10 @@ export async function build(ctx) {
   const sitAt = bad === 'sit' ? null : st.group;
   // hung | hungoff: a sheet with a page that turns up, on a board: its back on it (pass) or 30 cm in front of it (it must fail 'floating')
   const HUNG = ['hung', 'hungoff'].includes(bad), poster = new THREE.Group(), page = new THREE.Group();
-  if (HUNG) { const board = box(1.4, 2.2, .1, '#d8cfbd', 'board'); board.position.copy(at(-.7, 0, -1.7)); board.rotation.y = .3; ctx.scene.add(board);
+  if (HUNG) { const board = box(1.4, 2.2, .1, '#d8cfbd', 'board'); board.position.copy(at(3, 0, .2)); board.rotation.y = -Math.PI / 2; ctx.scene.add(board);
     poster.name = 'poster'; const sheet = box(.42, .54, .012, '#efe6d0', 'poster sheet'); poster.add(sheet); page.name = 'poster page'; page.position.set(0, .5, .008);
     const leaf = new THREE.Mesh(new THREE.BoxGeometry(.36, .4, .002).translate(0, -.2, 0), new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .9 })); leaf.name = 'poster leaf'; page.add(leaf); poster.add(page);
-    poster.rotation.y = .3; poster.position.copy(board.position).add(V(0, 1.2, bad === 'hung' ? .0565 : .3565).applyAxisAngle(V(0, 1, 0), .3)); ctx.scene.add(poster); }
+    poster.rotation.y = -Math.PI / 2; poster.position.copy(board.position).add(V(0, 1.2, bad === 'hung' ? .0565 : .3565).applyAxisAngle(V(0, 1, 0), -Math.PI / 2)); ctx.scene.add(poster); }
   return {
     dur: L.DUR, camAt, cuts: useCut ? [{ t: cutT, why: 'fixture: reverse angle in the same room (no time jump)' }] : [], noDof: [],
     staging: { establish: 1.5 },
