@@ -60,7 +60,7 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
 
-    pause, refused, answers = {}, [0], [0]      # model -> not before; a refused model rests, another one goes on
+    pause, heard, answers = {}, [time.time()], [0]      # model -> not before; a refused model rests, another one goes on
     last = time.time() + 60 * float(os.environ.get("FREE_MINUTES") or 330)      # after that the work is put away and goes on in a later run
 
     def chat(msgs):
@@ -73,16 +73,16 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
                 cfg["freellm"]["models"] = [m]
                 try:
                     text = freellm.chat(cfg, msgs, budget, attempts=1)
-                    answers[0], refused[0] = answers[0] + 1, 0
+                    answers[0], heard[0] = answers[0] + 1, time.time()
                     return text
                 except RuntimeError as e:
-                    pause[m], refused[0] = time.time() + rest(str(e)), refused[0] + 1
+                    pause[m] = time.time() + rest(str(e))
             look_again()
             if any(m not in pause for m in ranked):
                 continue
             ready = min(pause.values(), default=0)      # a free key pauses for minutes or for the day; a buyer waits too
-            if refused[0] > 40:      # nobody has answered for hours (28 Dec: 330 minutes, not one turn): give the machine back
-                raise Paused(f"{refused[0]} refusals in a row, start again after 08:00 UTC, when the Gemini day begins")
+            if time.time() - heard[0] > 3600:      # an hour without one answer: give the machine back (counted refusals gave up after minutes: one round over all models is 16 of them)
+                raise Paused(f"no answer for an hour, start again after 08:00 UTC, when the Gemini day begins")
             if ready > last:
                 raise Paused(f"every free model rests until {time.strftime('%d %b %H:%M', time.gmtime(ready))} UTC")
             print(f"all free models rest, {max(0, ready - time.time()) / 60:.0f} minutes", flush=True)
@@ -91,6 +91,15 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
     def run(args: list[str]) -> tuple[int, str]:
         p = subprocess.run([str(py), *args], cwd=home, check=False, capture_output=True, text=True, encoding="utf-8", errors="replace", env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         return p.returncode, (p.stdout + p.stderr)[-60000:]
+
+    def asked_json(msgs: list) -> dict:
+        """A judge's answer. One without JSON is asked again: on 28 Dec such an answer ended the whole proof after 14 good turns."""
+        for _ in range(4):
+            try:
+                return freellm.extract_json(chat(msgs))
+            except ValueError as e:
+                print(f"a judge answered without JSON ({e}), asked again", flush=True)
+        raise Paused("a judge answered four times without JSON")
 
     def judged(args: list[str]) -> str:
         """The command; every question for a fresh judge goes to a new chat that sees only that file."""
@@ -102,7 +111,7 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
             for q in map(Path, asks):
                 text, pics = q.read_text(encoding="utf-8") + "\n\nYou cannot write files: answer with the JSON object itself.", sorted(q.with_name(q.name.split(".")[0]).glob("*.*"))
                 see = [{"type": "image_url", "image_url": {"url": f"data:image/{'png' if p.suffix == '.png' else 'jpeg'};base64,{base64.b64encode(p.read_bytes()).decode()}"}} for p in pics]
-                j = freellm.extract_json(chat([{"role": "user", "content": [{"type": "text", "text": text + "\nThe pictures are attached in this order: " + ", ".join(p.name for p in pics)}, *see] if see else text}]))
+                j = asked_json([{"role": "user", "content": [{"type": "text", "text": text + "\nThe pictures are attached in this order: " + ", ".join(p.name for p in pics)}, *see] if see else text}])
                 q.with_name(q.name.replace(".ask.md", ".answer.json")).write_text(json.dumps(j, ensure_ascii=False), encoding="utf-8")
         return out
 
@@ -140,6 +149,8 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
                 asked.append(1)
                 return "The buyer says: " + WISH
             return "The buyer says: yes, go on. (I have listened to nothing; a line that is named stays open.)"
+        if j:      # a free maker often sends the content of the file alone
+            return 'NOTHING WAS WRITTEN: the content alone is no step. Send it again as {"write": "path of the file", "text": "its whole content"}.'
         return "Answer with one of the five JSON forms."
 
     system = {"role": "system", "content": RULES + (Path(folder) / "SKILL.md").read_text(encoding="utf-8")}
@@ -149,6 +160,9 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
         old = json.loads(saved.read_text(encoding="utf-8"))
         talk, log, asked, answers = old["talk"], old["log"], old["asked"], old["answers"]
         print(f"goes on after turn {len(log)}", flush=True)
+    def keep() -> None:
+        saved.write_text(json.dumps({"talk": talk, "log": log, "asked": asked, "answers": answers}, ensure_ascii=False), encoding="utf-8")
+
     used = lambda: sum(int(freellm.month_usage().get(k, 0)) for k in ('prompt_tokens', 'completion_tokens'))
     start = used()
     for n in range(len(log), TURNS):
@@ -168,10 +182,11 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
         log.append({"turn": n, "asked": j, "got": got[-3000:]})
         print(f"--- {n}: {json.dumps(j, ensure_ascii=False)[:300]}\n    -> {got[-500:]}", flush=True)
         talk += [{"role": "assistant", "content": raw}, {"role": "user", "content": got}]
+        keep()
         if "done" in j:
             end = str(j["done"])
             break
-    saved.write_text(json.dumps({"talk": talk, "log": log, "asked": asked, "answers": answers}, ensure_ascii=False), encoding="utf-8")
+    keep()
     passed = passed_steps()
     voice = [json.loads(p.read_text(encoding="utf-8")) for p in (home / "org/ws/episodes").glob("*/audio/transcript_check.json")]
     res = {"skill": skill, "end": end, "turns": len(log), "script": passed.get("script"), "camera": passed.get("camera"), "look": passed.get("look"), "buyer_wish": bool(asked), "voice_heard": [v["similarity"] for v in voice], "models": freellm.month_usage().get("by_model")}

@@ -97,6 +97,8 @@ def test_free_work_is_stricter_whoever_judges():
     assert res["verdict"] == "reject"
     res = director.judge(pk, director.machine_verdict(e), claude=answer("pass", answers=dict(free_answers(), w2="no"), hands=hands_ok(e)), free=None)
     assert res["verdict"] == "fix" and "judge:no" in kinds(res)
+    res = director.judge(pk, director.machine_verdict(e), claude=answer("pass", answers=dict(free_answers(), w2="no: l7, nobody holds the key"), hands=hands_ok(e)), free=None)      # the place goes to the maker too
+    assert any(f["kind"] == "judge:no" and f["what"].endswith("The judge: l7, nobody holds the key") for f in res["fixes"]) and director.reason("yes") == director.reason(None) == ""
     assert "FREE-MODEL WORK" in director.judge_prompt(pk, False) and "FREE-MODEL WORK" not in director.judge_prompt(packet(ev), False)
 
 

@@ -196,6 +196,8 @@ def form(packet: dict, strict: bool = False) -> str:
     parts = ['"film_sha": "<packet film_sha>"', '"sight": "<the number>"', '"verdict": "pass|fix|reject"', '"answers": {"<n>": "..."}']
     if packet.get("work") == "free" and not strict and not packet.get("repair"):
         parts[-1] = '"answers": {"<n>": "...", "w1": "yes|no|unsure: why", ... one for every W question}'
+    elif strict:
+        parts[-1] = '"answers": {"<n>": "yes, or no|unsure: the line or place and what is wrong there"}'
     if packet.get("grips"):
         parts.append('"hands": {"<grip id>": "' + "|".join(HAND_WORDS) + '"}')
     if packet.get("gaps") and views(packet, strict):

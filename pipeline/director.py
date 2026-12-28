@@ -581,7 +581,7 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         ans = model.get("answers") or {}
         qs = QUESTIONS_FREE if model.get("_questions") is None else model["_questions"]
         unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) not in ("yes", "no")]
-        extra += [{"kind": "judge:no", "what": q, "where": "judge (free work)", "fix": "fix what the question names"}
+        extra += [{"kind": "judge:no", "what": q + reason(ans.get(f"w{i}")), "where": "judge (free work)", "fix": "fix what the question names"}
                   for i, q in enumerate(qs, 1) if said(ans.get(f"w{i}")) == "no"]
         if unsure or doubt:
             extra.append({"kind": "doubt", "what": f"free-model work: judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)", "where": "judge",
@@ -591,7 +591,7 @@ def combine(machine: dict, model: dict | None, strict: bool, round_: int = 0, gr
         ans = model.get("answers") or {}
         qs = model.get("_questions") or []
         unsure = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) not in ("yes", "no")]
-        noes = [q for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
+        noes = [q + reason(ans.get(str(i))) for i, q in enumerate(qs, 1) if said(ans.get(str(i))) == "no"]
         extra += [{"kind": "judge:no", "what": q, "where": "free judge", "fix": "fix what the question names"} for q in noes]
         if unsure or doubt or mv not in VERDICTS:
             extra.append({"kind": "doubt", "what": f"free judge unsure or no answer on {len(unsure)} question(s) and {len(doubt)} grip crop(s)" + (" and no verdict" if mv not in VERDICTS else ""),
@@ -620,6 +620,12 @@ def said(answer) -> str:
     The word must stand alone or before a punctuation mark: "no people sit here" is no closed answer."""
     m = re.match(r"\s*(yes|no|unsure)\s*(?:$|[:.,;(\u2013\u2014-])", str(answer or "").lower())
     return m.group(1) if m else ""
+
+
+def reason(answer) -> str:
+    """What a judge wrote behind its closed word. A bare question names no place: a free maker then wrote its whole script again (28 Dec)."""
+    why = str(answer or "").strip()[len(said(answer)):].strip(" :.,;-\u2013\u2014()")
+    return f" The judge: {why}" if why else ""
 
 
 def only_unanswered(result: dict) -> bool:

@@ -222,7 +222,8 @@ def test_a_free_maker_swaps_what_does_not_fit_and_repairs_only_the_named_lines(t
     go("studio.py", "new", "ride", "--topic", "one keeper and a lost umbrella", "--voice", "edge:en-GB-RyanNeural", "--style", "object_road", "--mood", "playful")
     brief = home / "work/ride/brief_script.md"
     go("studio.py", "brief", "ride", "script")
-    assert "WORDS OF EACH LINE" in brief.read_text(encoding="utf-8")
+    said = brief.read_text(encoding="utf-8")
+    assert "WORDS OF EACH LINE" in said and '"story": "own"' in said and "heist, scam, loophole" in said and "all lines together have" in said      # the machine's own counts stand in the brief
     assert "how many people" in go("studio.py", "swap", "ride", "cast", ok=1)
     options = json.loads((home / "org/ours/variety/cast.json").read_text(encoding="utf-8"))["options"]
     seen = {json.loads((home / "org/ws/episodes/ride/variety/plan.json").read_text(encoding="utf-8"))["cast"]["id"]}

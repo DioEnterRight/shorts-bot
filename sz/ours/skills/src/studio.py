@@ -657,9 +657,26 @@ def craft(part: str, ep: Path) -> str:
 
 
 def hooked(vp: dict, words: list) -> list:
-    """Line 1 has the hook's own length."""
+    """Line 1 has the hook's own length; the other lines, the longest or shortest first, take the difference: the sum stays inside the counted limit."""
     h = ((vp.get("hook") or {}).get("p") or {}).get("words")
-    return [min(max(words[0], h[0]), h[1]), *words[1:]] if h else words
+    if not h:
+        return words
+    out = [min(max(words[0], h[0]), h[1]), *words[1:]]
+    while len(out) > 1 and (gap := sum(words) - sum(out)):
+        i = (min if gap > 0 else max)(range(1, len(out)), key=out.__getitem__)
+        out[i] += 1 if gap > 0 else -1
+    return out
+
+
+def counted(ep: Path, d, vp) -> list[str]:
+    """What the script step counts before a judge reads, in the maker's words."""
+    out = ['a made-up story says "story": "own", "sources": ["own story"], and "facts" lists everything that happens in it; a true story needs two pages really read: python studio.py source ' + ep.name + " <https address>"]
+    if WHO == "free":
+        from desk import variety
+
+        lo, hi = (variety.own(vp) or {}).get("words") or d.TEMPLATE_WORDS[LANG]
+        out += [f'"niche" is one of these words and no other: {", ".join(d.TEMPLATE_PLANT)} (the nearest one, for any subject)', f"all lines together have {lo} to {hi} words"]
+    return out
 
 
 def c_brief(a) -> int:
@@ -696,6 +713,8 @@ def c_brief(a) -> int:
             "THE LAST TEN VIDEOS (make this one unlike them):\n" + ("\n".join("- " + x for x in last_videos()) or "- none yet")]
     if faults:
         head.append("NAMED BY THE JUDGE IN THE STAGE BEFORE, repair these first:\n" + "\n".join(f"- {f.get('where')}: {f.get('what')} -> {f.get('fix')}" for f in faults))
+    if a.step == "script":      # both free models forgot the kind of story and one invented a niche (28 Dec): three turns lost before a judge had read a word
+        t += "\n\nCHECKED BY THE MACHINE BEFORE ANYBODY READS IT, all in lines.json:\n" + "\n".join("- " + x for x in counted(ep, d, variety.load_plan(ep)))
     if a.step in FILES:
         t += "\n\nWRITE NOW, in org/ws/episodes/" + ep.name + "/, in this order: " + "; ".join(f"{i}. {n} ({w})" for i, (n, w, _) in enumerate(FILES[a.step], 1)) + f". Then: python studio.py judge {ep.name} {a.step}"
     f = work(ep) / f"brief_{a.step}.md"
