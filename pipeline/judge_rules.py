@@ -77,7 +77,7 @@ person would hold this thing there. A grip crop is cut close on purpose: never r
 - hidden: no hand can be seen on it, so the thing looks as if it carries itself. One hand clearly holding it is enough: then it is not hidden.
 - unsure: you cannot tell. The figures have simple fists: a closed fist round a handle is ok, drawn fingers are not needed."""
 
-GAPS_ASK = """SEE-THROUGH: answer EVERY picture below with ONE word in "gaps". Look at each solid thing (box, wall, vehicle, furniture, roof) and ask: can I see
+GAPS_ASK = """SEE-THROUGH: answer EVERY picture below with ONE word in "gaps"; behind hole, missing and clip name the thing ("clip: pillow in the seat"). Look at each solid thing (box, wall, vehicle, furniture, roof) and ask: can I see
 through it or into it where I should not?
 - none: every solid thing is closed; nothing to report.
 - open: there is an opening and it belongs there (an open door, lid or window, a rack, a fence, spokes): its edges are straight and clean, the
@@ -126,7 +126,7 @@ def _base(f) -> str:
     return re.split(r"[\\/]", str(f or "").strip())[-1]
 
 
-NOT_VIEWS = re.compile(r"^(?:\d\d_)?(?:sight_\d{4}\.png|grip_sheet_\w+\.jpg|g\d{2,}_)")
+NOT_VIEWS = re.compile(r"^(?:\d\d_)?(?:sight_\d{4}\.png|grip_sheet_\w+\.jpg|g\d{2,}_|strip_|.*_grid\.)")      # a strip is too small to see a gap, a grid picture is its own picture once more
 
 
 def views(packet: dict, strict: bool = False) -> list[dict]:
@@ -364,7 +364,12 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
     for v in views(packet, strict) if packet.get("gaps") else []:
         a = closed(said.get(v["id"], said.get(v["file"])), GAP_WORDS)
         if a in GAP_SAYS:
-            fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
+            thing = _word(said.get(v["id"], said.get(v["file"])))[len(a):].strip(" :.,;()-\u2013\u2014")
+            one = next((f for f in fixes if f["kind"] == f"gaps:{a}" and f["thing"] == thing), None)
+            if one:      # the same fault in five pictures is one fault: on 28 Dec a pillow counted 11 times and turned "fix" into "reject"
+                one["where"] += ", " + v["file"]
+            else:
+                fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": GAP_SAYS[a][0] + (f": {thing}" if thing else ""), "thing": thing, "where": v["file"], "fix": GAP_SAYS[a][1]})
         elif a not in GAP_OK and not intended.opening(a, answer, packet.get("intended") or [], v["file"]):
             doubt("gaps:unanswered", f"{v['file']}: the judge did not say whether a solid thing can be seen through", v["file"])
     fixes += intended.fixes(answer, packet.get("intended") or [])

@@ -314,3 +314,10 @@ def test_the_books_of_a_skill_agree_with_its_rules(tmp_path, name):
     assert "studio.py thing ..." not in read("org/ours/MODEL_STANDARD.md").split("## 7.")[1].split("- **")[0] and "acting.md" not in read("org/ours/LOOK_LIBRARY.md")
     r = subprocess.run([sys.executable, "studio.py", "new", "x", "--topic", "t", "--mood", "angry"], check=False, cwd=s.studio, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 1 and "no mood 'angry'" in r.stdout + r.stderr and not (s.studio / "org/ws/episodes/x").exists()
+    ep = s.studio / "org/ws/episodes/w"
+    ep.mkdir(parents=True)
+    (ep / "answers.json").write_text('{"topic": "t", "voice": "own", "style": "surprise", "mood": []}', encoding="utf-8")
+    (ep / "timeline.json").write_text(json.dumps({"words": [{"i": 0, "w": "One", "t0": 0.1, "t1": 0.4, "line": "l1"}, {"i": 1, "w": "lever", "t0": 0.5, "t1": 0.9, "line": "l2"}]}), encoding="utf-8")
+    code = "import studio as S; from pathlib import Path; print(S.spoken_at(S.ep_of('w'), 'FAIL hand-gap 0.70 s: x'), S.c_words(type('A', (), {'video': 'w'})))"
+    r = subprocess.run([sys.executable, "-c", code], check=False, cwd=s.studio, capture_output=True, text=True, encoding="utf-8")
+    assert "1 lever 0.50" in r.stdout and '(word 1 "lever", l2) 0' in r.stdout, r.stdout + r.stderr

@@ -202,6 +202,8 @@ def brains(s: Skill) -> None:
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
     use = {k: re.sub(r"\blib/(?:en|hi)/INDEX\.json", "org/ours/lib/INDEX.json", v) for k, v in use.items()}      # a skill has one library only
     use["sz_film"] = re.sub(r" ?Same rules as English: catalog modules or a copy of\s+the closest one\s+only", " A library thing or a copy of the closest one only", use["sz_film"].replace(" same engine and rules as English;", ""))
+    if s.who == "claude":      # the rule allows 20 seconds, the brief said 5
+        use["sz_script"] = swap(use["sz_script"], ("end at most 5 s later", "then at most 20 s more, and only while every line brings something new"))
     if s.who == "claude":      # the channel tells true stories only; a buyer may bring his own
         use = {k: swap(v, ("A true micro-history with a twist on", "A story, true or the buyer's own, with a twist on")) if k == "sz_script" else v for k, v in use.items()}
     if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels

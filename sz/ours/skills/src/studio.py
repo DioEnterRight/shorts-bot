@@ -15,6 +15,7 @@
   python studio.py approve <video> script|look|final "<the buyer's own words>"
   python studio.py voice <video> [edge:NAME|kokoro:NAME|own] [--second] [--ok l4,l9 --said "..."]
   python studio.py look <video> [--anchor FILE] [--plan]    puts the engine and the library into the video, sets its light picture
+  python studio.py words <video>                      every spoken word with its number and its second (film.js is written by them)
   python studio.py stills <video> 0.5,3.2             single pictures, any time
   python studio.py precheck <video>                   hands, seats, framing, camera jumps, library things: without drawing a film
   python studio.py draw <video> rough|mid|final       each is drawn ONCE
@@ -1063,6 +1064,25 @@ def c_stills(a) -> int:
     return 0
 
 
+def c_words(a) -> int:
+    ep, line = ep_of(a.video), None
+    tl = load(ep / "timeline.json") or stop(f"there is no voice yet: python studio.py voice {a.video}")
+    for i, w in enumerate(tl["words"]):
+        if w.get("line") != line:
+            line = w.get("line")
+            print(f"\n{line}:", end="")
+        print(f"  {w.get('i', i)} {w['w']} {w['t0']:.2f}", end="")
+    print(f"\n\nthe last word ends at {tl['words'][-1]['t1']:.2f} s")
+    return 0
+
+
+def spoken_at(ep: Path, text: str) -> str:
+    """" (word 57 "lever", l9)" for the first second a fault names: the film is written by words, not by seconds."""
+    words, m = (load(ep / "timeline.json", {}) or {}).get("words") or [], re.search(r"(\d+\.\d+)(?:-[\d.]+)? ?s\b", text)
+    at = [(i, w) for i, w in enumerate(words) if m and w["t0"] <= float(m[1])]
+    return f"   (word {at[-1][1].get('i', at[-1][0])} \"{at[-1][1]['w']}\", {at[-1][1].get('line')})" if at else ""
+
+
 def c_precheck(a) -> int:
     """All that a machine can name before a film is drawn: hands and seats, framing, the camera's jumps, things that are not in the library. The stage's own rules read them the same way,
     so nothing of it comes up for the first time after the only rough. Faults are printed, everything else lies in a log."""
@@ -1075,6 +1095,8 @@ def c_precheck(a) -> int:
               ("camcheck", ["tools/render.mjs", page(ep), "--q", "s=.1", "--camcheck", "--strict"], R.camera_faults))
     for name, cmd, read in checks:
         rc, out = R.node(ep, *cmd)
+        if rc and re.search(r"TargetCloseError|Target closed|Protocol error", out):      # the browser died, that is no fault of the film
+            rc, out = R.node(ep, *cmd)
         log = qc(ep) / f"precheck_{name}.log"
         log.write_text(out, encoding="utf-8")
         if read:
@@ -1083,7 +1105,7 @@ def c_precheck(a) -> int:
         else:
             ok, lines = rc == 0, [x for x in out.splitlines() if x.startswith("FAIL ")] or ([] if rc == 0 else out.strip().splitlines()[-6:])
         bad += not ok
-        print("\n".join([f"{name}: {'pass' if ok else 'FAIL'}   (all of it: {log})", *("  " + x for x in lines)]))
+        print("\n".join([f"{name}: {'pass' if ok else 'FAIL'}   (all of it: {log})", *("  " + x + spoken_at(ep, x) for x in lines)]))
     things = d.model_check(d.needs_of(ep), d.modules_of(ep), None, d.story_years(ep), d.modules_of(ep, direct=True), None, d.own_builds(ep))
     print("\n".join([f"things: {'FAIL' if things else 'pass'}", *(f"  FAIL {f['what']}\n       fix: {f['fix']}" for f in things)]))
     return 1 if bad or things else 0
@@ -1333,6 +1355,7 @@ def main() -> int:
     add("source", c_source, "video", "url", file={"default": None})
     add("swap", c_swap, "video", "slot", people={"type": int, "default": 0})
     add("voice", c_voice, "video", ("voice", one), ok={"default": None}, said={"default": None}, second={"action": "store_true"})
+    add("words", c_words, "video")
     add("look", c_look, "video", anchor={"default": None}, plan={"action": "store_true"})
     add("stills", c_stills, "video", "times")
     add("precheck", c_precheck, "video")
