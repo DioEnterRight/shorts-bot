@@ -1,7 +1,7 @@
 {
  "id": "bank",
  "stage": "mid",
- "module_sha": "64556480bbb75a49",
+ "module_sha": "12e71b53bb639b3e",
  "film_sha": "1b7b38d57aa744cc",
  "opencheck": true,
  "walkcheck": true,

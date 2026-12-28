@@ -58,3 +58,13 @@ Pictures of r7 seen: bench with the vice drawn out, grindstone with its foot on 
 ## film 2 (rough pass, mid sent back)
 - defects: the judge does not see the peg holes of the bench's apron: six of 23 mm, as brown as the board.
 - changed after it: two staggered rows of 32 mm holes with dark bottoms, two beech pegs standing in them.
+
+## r8
+- defects: none left that needs a change.
+
+Pictures of r8 seen: the bench: two rows of dark holes, two pegs, vice on its bars, top and apron of different wood.
+
+## r9
+- defects: the final film (r8) showed a white disc under the roof and white stars on the window panes: the lamp's light sat 5 cm under its own enamel shade and burnt it out, the bulb glowed too strongly for daylight, and the panes mirrored the sun without a limit. The light shines down out of the shade now, the bulb is weaker, the panes' shine is capped. Nothing else is changed.
+
+Pictures of r9 seen: the house from the street, tool board with grindstone and rack, bench under the window, chest with four drawers open. The lamp is an enamel shade with its bulb, no white disc; no star on the panes; the rest as in r8.

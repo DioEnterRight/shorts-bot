@@ -1,107 +1,54 @@
 {
  "id": "fruit_basket",
- "module_sha": "38c74e631c88be51",
- "hands_sha": "fd8da50829024d95",
- "verdict": "fix",
+ "module_sha": "e298077569ed517c",
+ "hands_sha": "7b7b73e425262413",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "hands:odd",
-   "what": "grip counter-g00: a grip no real person would use",
-   "where": "2.1 s handle (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "hands:odd",
-   "what": "grip counter-g01: a grip no real person would use",
-   "where": "5.0 s handle (grip, hero R)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
-  },
-  {
-   "kind": "judge",
-   "what": "Hero R hand is on the basket rim and fruit, not on the handle",
-   "where": "hands/counter g00 (2.1 s) and g01 (5.0 s)",
-   "fix": "Re-aim the grip to the handle's top arc, palm on the wood, fingers wrapped, with no overlap of the rim or fruit. Re-render both grip crops."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Grip crop counter-g00 (prop 'handle'). The red fist sits at the left basket rim and pear, below and beside the handle's left foot, not on the handle arc. It overlaps the rim and fruit, so it reads as pressed into the basket's side. No person carries a basket like this.",
-   "where": "2.10 s",
-   "fix": "Put the grip on the handle's top arc or its apex, with the palm resting on it and the fingers wrapped over it. Keep the fist clear of the rim and fruit. Raise the hero R target so the arm hangs the basket from the handle."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "Grip crop counter-g01 (prop 'handle'). The hand is in the same place as g00, on the rim and left side instead of the handle. The held basket sits on the counter, so the hand is neither lifting nor resting on the handle.",
-   "where": "5.00 s",
-   "fix": "Use the same handle-top grip for the whole hold. Make the hand touch the handle, not the rim. Check that the grip contacts are at most 1 cm from the handle mesh."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "38c74e631c88be51+fd8da50829024d95",
-  "sight": "8120",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "e298077569ed517c+7b7b73e425262413",
+  "sight": "5493",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes, it reads as a US grocery willow basket: round body, twisted bound handle, apples, oranges, pears and lemons piled and tilted. Nothing in the basket or fruit belongs to another type, era or region. The only mismatch is the hand grip on the handle (see hands).",
-   "2": "Nothing floats. The basket wall is stacked slats with dark notches and jagged edges in the macro views (r5/t1.00, t2.00, and the right half of the g00 crop at about x1470-1600, y1210-1240), where orange shows through. That is acceptable for wicker but it reads as planks, not weave, and the rim is visibly faceted (r5/t3.00). Both are notes. The twisted handle is clean and its feet meet the rim. The one real fault is the grip.",
-   "3": "The size is right. The basket is 0.41 m and about 4-5 apples span the rim. Next to the puppet it reads as a normal hand-carried grocery basket, and the 1.3-1.5x hero allowance is fine.",
-   "4": "It fits the look_pack: PBR fruit with striped skins and speckle, warm key light and soft shadow, readable shapes. The wicker texture is a little flat and low-poly next to the glossy fruit, which is a note."
+   "1": "Yes. It is a round basket with a twisted, bound handle, full of apples, oranges, pears and a few lemons at the bottom. No part belongs to another type, era or region. There is no engine, no plastic, no modern label and no brand. The fruit lies tilted and on its side, which the facts say is correct. Note only: the body reads as a coiled or twined rope weave more than a rod-woven willow basket. It is still a believable US grocery basket, so this is taste, not a fix.",
+   "2": "Nothing floats and nothing passes through anything. The fruit sits inside the rim and the handle ends are anchored in the weave (r14 t0.00, t3.00). The gaps between the weave rows show dark behind them. That is the open weave of a real basket, with clean edges, so it is right. The twisted handle meets the rim cleanly. I see no hole, tear or missing face.",
+   "3": "Right. It is drawn 0.41 x 0.38 m. The fruit is plausible against it: apples about 7.7 cm, pears longer, oranges about the apple's size. Against the figure in the grip crops it reads as a normal shopping basket.",
+   "4": "Yes. The weave has bevelled rope highlights, the fruit has PBR skins with stripes and speckles, and the shapes read clearly. It is more detailed and slightly more realistic than the flat house colours, but it matches the film_02 train and sand locomotive's glossy PBR props. It is not a stack of raw primitives.",
+   "5": "Ours is at least as well made as the PACK coffee_pot. Shapes, bevels, materials and the inside view of the fruit are all good. Nothing is clearly worse."
   },
   "hands": {
-   "counter-g00": "odd",
-   "counter-g01": "odd"
+   "counter-g00": "ok",
+   "counter-g01": "ok"
   },
   "findings": [
    {
-    "severity": "blocking",
-    "time": "2.10 s",
-    "what": "Grip crop counter-g00 (prop 'handle'). The red fist sits at the left basket rim and pear, below and beside the handle's left foot, not on the handle arc. It overlaps the rim and fruit, so it reads as pressed into the basket's side. No person carries a basket like this.",
-    "fix": "Put the grip on the handle's top arc or its apex, with the palm resting on it and the fingers wrapped over it. Keep the fist clear of the rim and fruit. Raise the hero R target so the arm hangs the basket from the handle."
-   },
-   {
-    "severity": "blocking",
-    "time": "5.00 s",
-    "what": "Grip crop counter-g01 (prop 'handle'). The hand is in the same place as g00, on the rim and left side instead of the handle. The held basket sits on the counter, so the hand is neither lifting nor resting on the handle.",
-    "fix": "Use the same handle-top grip for the whole hold. Make the hand touch the handle, not the rim. Check that the grip contacts are at most 1 cm from the handle mesh."
+    "severity": "note",
+    "time": "r14 t0.00 / t2.00",
+    "what": "The weave reads as coiled rope rather than split-willow rods.",
+    "fix": "Optional: add more vertical stakes and flatter rods for a more literal willow look."
    },
    {
     "severity": "note",
-    "time": "r5/t1.00, t2.00",
-    "what": "The weave is stacked flat slats with jagged notches. Fruit shows through at macro distance.",
-    "fix": "If time allows, round the slat ends and add a visible stake or rib so the gaps read as wicker."
+    "time": "hands counter t2.10 / t5.00",
+    "what": "The fist covers the handle with the handle running behind it on both sides, which is how a real grip looks. The grip does not change between 2.1 s and 5.0 s.",
+    "fix": "None."
    },
    {
     "severity": "note",
-    "time": "r5/t3.00",
-    "what": "The rim and top view are polygon-faceted.",
-    "fix": "Raise the radial segment count."
+    "time": "facts",
+    "what": "The size and the fruit mix are marked [A] in the facts, so they are assumptions. They look right.",
+    "fix": "None."
    }
   ],
-  "fixes": [
-   {
-    "what": "Hero R hand is on the basket rim and fruit, not on the handle",
-    "where": "hands/counter g00 (2.1 s) and g01 (5.0 s)",
-    "fix": "Re-aim the grip to the handle's top arc, palm on the wood, fingers wrapped, with no overlap of the rim or fruit. Re-render both grip crops."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Grip crop counter-g00 (prop 'handle'). The red fist sits at the left basket rim and pear, below and beside the handle's left foot, not on the handle arc. It overlaps the rim and fruit, so it reads as pressed into the basket's side. No person carries a basket like this.",
-    "where": "2.10 s",
-    "fix": "Put the grip on the handle's top arc or its apex, with the palm resting on it and the fingers wrapped over it. Keep the fist clear of the rim and fruit. Raise the hero R target so the arm hangs the basket from the handle."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "Grip crop counter-g01 (prop 'handle'). The hand is in the same place as g00, on the rim and left side instead of the handle. The held basket sits on the counter, so the hand is neither lifting nor resting on the handle.",
-    "where": "5.00 s",
-    "fix": "Use the same handle-top grip for the whole hold. Make the hand touch the handle, not the rim. Check that the grip contacts are at most 1 cm from the handle mesh."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",
   "t2.00.jpg",
-  "t3.00.jpg"
+  "t3.00.jpg",
+  "side_by_side.jpg"
  ],
  "grips": 2
 }

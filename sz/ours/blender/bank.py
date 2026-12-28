@@ -582,9 +582,10 @@ with S.part(name="vault frame", longest=1.4):
     for y in (FL + .28, FL + 1.72):
         S.cyl(.032, .15, (x1 + .045, y, VZ0 + .075), "", "steel", "Y", 16, .006)
 S.node("vault door", (x1 + .045, FL, VZ0 + .075))
-with S.part(name="vault door", longest=1.2):
+with S.part(name="vault door", longest=.16):   # fine faces: with corners only, the grime baked in the corners ran over the whole plate
     n = "vault door"
     B(x0 - .02, x1 + .02, y0 + .022, y1 - .0, VZ0 + .037, VZ0 + .115, "steel", n, .012, 2)
+with S.part(name="vault door", longest=1.2):
     for a, b in ((x0 + .07, x0 + .1), (x1 - .1, x1 - .07)):
         B(a, b, y0 + .14, y1 - .12, VZ0 + .11, VZ0 + .127, "steel", n, .006)
     for a, b in ((y0 + .14, y0 + .17), (y1 - .15, y1 - .12)):
@@ -618,7 +619,8 @@ with S.part(name="vault inner door", longest=1.4):
         B(a, b, FL + .016, y1 + .03, z0, z1, "steel", n, .004)
     for a, b in ((FL + .016, FL + .12), (FL + .98, FL + 1.06), (y1 - .05, y1 + .03)):
         B(x0 + .04, x1 - .04, a, b, z0 + .002, z1 - .002, "steel", n, .004)
-    B(x0 + .035, x1 - .035, FL + .115, FL + .985, z0 + .01, z1 - .01, "steel", n, .001)
+    with S.part(name="vault inner door", longest=.12):
+        B(x0 + .035, x1 - .035, FL + .115, FL + .985, z0 + .01, z1 - .01, "steel", n, .001)
     for k in range(1, 8):
         x = x0 + .04 + (x1 - x0 - .08) * k / 8
         P.sweep([(x, FL + 1.055, (z0 + z1) / 2), (x, y1 - .045, (z0 + z1) / 2)], .009, n, "steel", 8)

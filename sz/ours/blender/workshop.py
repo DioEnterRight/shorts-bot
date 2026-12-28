@@ -291,14 +291,14 @@ with S.part(name="bench top"):
         flat(BX1 - BX0, .058, z1 - z0, ((BX0 + BX1) / 2, BT - .029, (z0 + z1) / 2), "bench", name="bench top", longest=.4, bevel=.004, ax=0)
 VX = -.08
 VY = BT - .118
-PEGS = [(x, BT - .105 - .090 * j) for j in range(2) for i in range(13) for x in [BX0 + .24 + i * .17 + j * .085] if abs(x - VX) > .19 and x < BX1 - .09]   # two rows of peg holes, 32 mm
-peg = [ring2(x, y, .016, 18) for x, y in PEGS]
-with S.part(name="bench apron", longest=.4):
+PEGS = [(x, BT - .105 - .090 * j) for j in range(2) for i in range(13) for x in [BX0 + .24 + i * .17 + j * .085] if x < VX - .19]   # two rows of peg holes, 32 mm
+peg = [ring2(x, y, .016, 14) for x, y in PEGS]
+with S.part(name="bench apron", longest=.16):
     S.plate(rect(BX0, BX1, BT - .270, BT), [*peg, ring2(VX, VY, .021, 16), ring2(VX - .072, VY, .0155, 14), ring2(VX + .072, VY, .0155, 14)], .030, (0, 0, BZ0 - .030), "", "apron", .003, None, grain(0), 1)
-for x, y in PEGS:                              # the bottoms of the holes, dark with age
+for y in (BT - .105, BT - .195):               # the bottoms of the holes, dark with age: one strip behind each row, ended before the vice
     with S.part(name="bench apron"):
-        S.cyl(.022, .004, (x, y, BZ0 + .0015), "", "hole", "Z", 14)
-for x, y in (PEGS[4], PEGS[-3]):               # two pegs stand in their holes: long boards rest on them
+        S.box(1.74, .044, .004, (-1.09, y, BZ0 + .0015), "", "hole", 0, seg=1)
+for x, y in (PEGS[7], PEGS[-4]):               # two pegs stand in their holes: long boards rest on them
     with S.part(name="bench peg"):
         S.lathe([(0, -.112), (.0125, -.110), (.0150, -.104), (.0152, .0), (0, .0)], (x, y, BZ0 - .001), "", "beech", "Z", 22)
 for x in (BX0 + .15, BX1 - .080):
@@ -777,7 +777,7 @@ def apron(nd):
         z = (u - .5) * 2 * w * (.62 - .10 * v)
         fold = .016 * math.sin(u * 5 * math.pi + v * 1.6) * (.35 + .65 * v) + .010 * math.sin(u * 11 + 2)
         return (-.030 - fold, -.170 - v * .780, z)
-    P.surface(f, 44, 30, .0022, nd, "canvas", lambda u, v: (u * .6, v * .8))
+    P.surface(f, 32, 16, .0022, nd, "canvas", lambda u, v: (u * .6, v * .8))
     P.sweep([(-.030, -.176, -.070), (-.024, -.090, -.050), (-.016, -.018, -.018), (-.016, .0035, 0), (-.016, -.018, .018), (-.024, -.090, .050), (-.030, -.176, .070)], [.0042] * 7, nd, "canvas", 8)
 
 

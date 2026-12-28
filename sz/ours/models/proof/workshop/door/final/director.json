@@ -1,71 +1,77 @@
 {
  "id": "workshop",
  "stage": "final",
- "module_sha": "46970ff295eba8a9",
+ "module_sha": "dd1523de8be884b3",
  "film_sha": "f4efa97f7d42b09f",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
    "kind": "judge",
-   "what": "Vice jaw reads as floating when drawn out",
-   "where": "workshop_mesh.js vice quick-release jaw, 22.2 s",
-   "fix": "Show three visible steel bars from the bench apron to the jaw at full travel."
+   "what": "White glare disc and window-glass glints",
+   "where": "window / roof area, 23.5-26 s",
+   "fix": "Remove or turn it into a real fixture, and soften the glint so no white blob shows."
   },
   {
    "kind": "judge:blocking",
-   "what": "With the vice jaw drawn out, the cheek plate and jaw look detached from the bench. The three steel bars the maker describes are hardly visible, so the jaw looks like it hovers.",
-   "where": "22.2 s (t22.20) and the motion_pairs vice jaw cell",
-   "fix": "Make the three steel bars visible and sized to show between the bench and the jaw at full travel, with their bench ends fixed in the apron. Also let the sun or camera angle show them in the drawn-out cell."
+   "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
+   "where": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
+   "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
   }
  ],
  "answer": {
-  "film_sha": "46970ff295eba8a9+f4efa97f7d42b09f+final",
-  "sight": "5061",
+  "film_sha": "dd1523de8be884b3+f4efa97f7d42b09f+final",
+  "sight": "2535",
   "verdict": "fix",
   "pass": false,
   "answers": {
-   "1": "Yes. The front door swings about its right-hand strap hinges, opening wide by 1.8 s and fully by 28 s. The window casement swings out about its side hinge (25.5-26.5 s). Six drawers slide out straight like drawers, and the vice jaw draws out. Nothing shrinks or vanishes.",
-   "2": "Yes. Through the door (1.8 s) you see the tool board, chisel rack, shelves and chest of drawers. The open drawer (12.45 s, t12.60) holds a book, a green box, a pencil bundle and a tin of nails. The room has rafters, a bench, a grindstone and a stool.",
-   "3": "The room and chest are solid, with no holes or tears and nothing passing through. The one thing I can't clear is the vice jaw drawn out (22.2 s, t22.20): the cheek plate stands out from the bench face and its bars are barely visible, so it reads as floating (see findings). The black band above the roof at 0.6 s is the demo's empty background, not part of the model.",
-   "4": "Yes. The door opening, drawers, window and vice are lit and in focus. The sun patches fall on the bench top and floor. The door gap at 1.8 s is narrow but readable.",
-   "5": "The door, casement, drawer and handle moves are right for the real type, and each is a hinged or sliding part that moves correctly. The grindstone's 30 degree turn is plausible. The vice jaw is the weak one: it moves out, but the three bars the maker describes are not visible in the moved cell.",
-   "6": "No holes, torn faces or flat stand-ins on the room, chest, grindstone, window or door. The one doubt is the vice jaw, which reads as floating when drawn out. No part passes through another.",
-   "7": "side_by_side.jpg was not among the images I was given, so I can't judge it.",
-   "8": "The maker's word covers the sun patches (barred window, 20-26 s) and the vice drawn out like a drawer. It does not cover the three steel bars being nearly invisible at 22.2 s, so the jaw looks unsupported. I also can't clearly see rows of round peg holes along the bench's front apron in the vice shots. Only a few small dots show on the floor and apron. That is an [A] detail, so it is a note."
+   "1": "Yes. The front door swings on its hinge: strip1 0 to 1.5 s and t01.80 show a leaf turning about its right-hand strap hinge, with a handle and a latch plate. The window casement swings on its right-hand stile hinge (t25.80, strip2 24.5 to 26 s). The leaf turns with its panes in perspective and does not slide, shrink or vanish. The vice jaw slides out on bars and the drawers slide out. Both of those are meant to slide.",
+   "2": "Yes. Behind the door are the tool board with saws, chisels, brace and pincers, shelves with tins, the chest of drawers, a stool and the plank walls and roof beams. The open drawers hold a green book, a tan box, pencils and a tin of nails. Under the front jaw of the vice are three grey steel bars. The room has real depth.",
+   "3": "I found no hole and no part passing through another. The gap under the vice jaw shows the bench apron behind the bars, which is correct for a quick-release jaw. The open drawer cavities show planks behind and floor to the side, which reads as a real open design. One fault: a hard white disc at the top right of the frame at about 25.5 to 26 s, with no fixture. There are also star-shaped white glints on the window glass at about 23.5 to 25 s. They read as glare blobs, which is mistake SZ43.",
+   "4": "Mostly yes. The vice jaw, the drawers, the casement and the door gap are lit, in focus and readable. The grindstone is lit. Two things: the inside face of the door is nearly black-green at about 27 s, and the white disc at the top right of the window frame at 25.5 to 26 s draws the eye.",
+   "5": "None is wrong for the real type. The door and the casement turn about their hinge edges. The vice jaw is drawn out straight on its bars. The handle turns about the screw axis. The drawers slide straight out. The grindstone turns, but a 30 degree turn of a plain disc is almost invisible; the crank shows it. That is only a note.",
+   "6": "I see no hole, no missing face, no floating part and no part passing through another. The see-through gaps are real design: the window panes, the open door gap and the space under the vice jaw between the bars. Only the white glare disc and glints from Q3 are a fault.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare. Judged alone, the bevels, the wood grain, the iron vice and the drawer insides look well made. The grindstone trough looks flat, with a dark hex-pattern texture.",
+   "8": "The maker's word is shown by the pictures. In t12.60 the front jaw stands out on three steel bars. Two wooden pegs stand out of the round holes in the deep apron (t22.20, t25.80). The sunlight falls in sharp patches through the window bars. It does not explain the white disc at the top right, the window-glass glints or the near-black inside of the door."
   },
   "hands": {},
   "findings": [
    {
     "severity": "blocking",
-    "time": "22.2 s (t22.20) and the motion_pairs vice jaw cell",
-    "what": "With the vice jaw drawn out, the cheek plate and jaw look detached from the bench. The three steel bars the maker describes are hardly visible, so the jaw looks like it hovers.",
-    "fix": "Make the three steel bars visible and sized to show between the bench and the jaw at full travel, with their bench ends fixed in the apron. Also let the sun or camera angle show them in the drawn-out cell."
+    "time": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
+    "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
+    "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
    },
    {
     "severity": "note",
-    "time": "0.0-0.6 s",
-    "what": "A black band shows above the roof in the demo frame.",
-    "fix": "Fill the background with sky for the demo. This is not a model fault."
+    "time": "27 s",
+    "what": "The inside face of the door is almost black-green and the door looks very dark.",
+    "fix": "Optionally lift the inner door colour or add fill light."
    },
    {
     "severity": "note",
-    "time": "20-23 s",
-    "what": "The peg-hole rows on the joiner's bench apron are not clearly readable. The facts source the holes, but only a few dots show.",
-    "fix": "Optional: make the round peg holes more visible along the front board."
+    "time": "16-19 s",
+    "what": "The grindstone trough underneath is a flat dark grey with a hexagon pattern. A 30 degree turn of the plain stone face barely reads.",
+    "fix": "Optionally add a visible rim to the stone or a trough shape so the turn reads."
+   },
+   {
+    "severity": "note",
+    "time": "model",
+    "what": "The colours, emblems and small tools are marked [A] in the facts. The corrugated roof and the green shiplap are assumed.",
+    "fix": "None required."
    }
   ],
   "fixes": [
    {
-    "what": "Vice jaw reads as floating when drawn out",
-    "where": "workshop_mesh.js vice quick-release jaw, 22.2 s",
-    "fix": "Show three visible steel bars from the bench apron to the jaw at full travel."
+    "what": "White glare disc and window-glass glints",
+    "where": "window / roof area, 23.5-26 s",
+    "fix": "Remove or turn it into a real fixture, and soften the glint so no white blob shows."
    },
    {
     "kind": "judge:blocking",
-    "what": "With the vice jaw drawn out, the cheek plate and jaw look detached from the bench. The three steel bars the maker describes are hardly visible, so the jaw looks like it hovers.",
-    "where": "22.2 s (t22.20) and the motion_pairs vice jaw cell",
-    "fix": "Make the three steel bars visible and sized to show between the bench and the jaw at full travel, with their bench ends fixed in the apron. Also let the sun or camera angle show them in the drawn-out cell."
+    "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
+    "where": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
+    "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
    }
   ]
  },

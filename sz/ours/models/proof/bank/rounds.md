@@ -41,3 +41,12 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 ## r8
 - defects: seen in the final film: the vault and the safe were nearly black, the coin sacks looked like clay jars, and the letters BANK could not be read in the shade of the porch. The sacks are cloth with folds, dents and a corded neck now, the vault has a concrete floor and grey-green painted iron, the lamps are stronger with a low one in the vault, and the letters are painted in a light gold.
 - Pictures of r8 seen: front with the date panel, door bay with the sign, side wall, teller counter, vault with the open safe, back office, cut-open view. BANK is readable in the porch shade, the sacks are tied cloth, the safe and its shelves can be seen inside.
+
+## r9
+- defects: the mid film (r8) showed the lower panel of the vault's inner door as a black hole and the vault door too dark: both plates had points only at their corners, so the grime baked in the corners ran over the whole face. Both plates now have fine faces (blender/bank.py). The round's angles do not show the door from in front; the rough film at 22 to 27 s is the proof.
+- Pictures of r9 seen: front, banking room with counter and cage, vault with open safe, sacks and cash boxes, back office with rug, desk and fireplace; all as in r8, nothing broken.
+
+## r10
+- defects: the final film (r9) showed the vault's inner door burnt white at 30 s, when it stands open: the low light by the safe hung 20 cm from its plate. The light stands 50 cm off now, in the middle of the vault, and is weaker. Nothing else is changed.
+
+Pictures of r10 seen: front with the date panel and BANK, banking room, vault with the open safe, back office: as in r9, nothing broken, the vault is evenly lit. Both hand pictures seen: the fist closes round the brass door handle. The vault's inner door standing open is judged in the film.

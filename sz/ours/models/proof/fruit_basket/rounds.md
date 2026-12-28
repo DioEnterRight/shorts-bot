@@ -32,3 +32,11 @@
 - Current at that sha: open pass, walk pass, hand test pass (crop looked at: fist on the handle, clear of rim and fruit). r13 (four angles) fetched, spec ok True, pictures not yet looked at.
 - Open: look at r13; rough + mid films are drawing on GitHub (lanes r-fruit-basket, m-fruit-basket; fetch with sz/ours/ci/sheets.sh <lane> fetch), then judges, final on the card, beside, model judge. Old films in proof/fruit_basket/door are stale. No save yet.
 - Pictures of r13 seen: whole basket on the table, apple close, pear and rim close, from above; woven willow, rope rim, the fruit lies in the basket and rests on each other. Hand picture seen: fist closed on the left shoulder of the handle, clear of rim and fruit.
+
+## r13 final film, seen in motion
+- defects: seen from above (6 s) the low sun draws a glowing white ring round the shoulder of every apple; both judges passed it, I did not. Apple skin: no clear coat, rougher (.28 to .4), shine capped by the lit colour. Next: r14. The still pictures of a round never show the ring (it needs the film's low angle), the rough film at 5.83 s does: that picture is the proof, before and after.
+- The model judge read r12 (one angle) because r13 had no heading of its own starting with '## r13'.
+
+## r14
+- defects: none left that I can see. The ring is gone (rough film t05.83, before and after compared); the apples shine a little softer than in r13, the pears and oranges are unchanged.
+- Pictures of r14 seen: whole basket on the table, apples close, pear and rope rim close, from above, and the hand picture (fist on the handle's shoulder, clear of rim and fruit).

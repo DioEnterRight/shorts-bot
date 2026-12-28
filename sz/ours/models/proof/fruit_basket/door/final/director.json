@@ -1,0 +1,60 @@
+{
+ "id": "fruit_basket",
+ "stage": "final",
+ "module_sha": "e298077569ed517c",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e298077569ed517c+04acf6838a38b083+final",
+  "sight": "5562",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "There is no door or hinged part. The basket has a fixed twisted handle and no 'motions' are listed. The film is an orbit and a descent around the basket from 0 to 6.6 s. Nothing slides, shrinks or vanishes. The test doesn't apply here, so there is nothing to fault.",
+   "2": "Yes. The basket holds a real pile at different depths. I see striped red apples with calyx dimples and stems, orange-yellow oranges with a stalk dimple, and green-yellow pears with stems and speckles. Yellow-green lemons show low at the left and at the bottom (t05.83-t06.61). Under them is a woven wall and rim, and the inside of the basket shows between the fruit at the 6 s top-down views.",
+   "3": "I found no holes, no see-through walls and no backs of faces. The weave is closed from every angle. The only gap is the handle arch, where the background shows through with clean edges. That is the real open shape of a basket handle. The fruit touches and overlaps its neighbours and the rim without any visible tear.",
+   "4": "Yes. The frames from 0.39 s to 6.61 s are lit warmly with soft shadows, and the fruit and the weave are sharp. The camera drops from a side view to a top-down view, so the inside is fully readable at the end. Nothing hides the opening.",
+   "5": "Not applicable. There are no motion pairs and no moving parts, and the packet lists none.",
+   "6": "No hole, see-through wall or flat stand-in. The fruit is solid 3D with shading and stems. The handle is a twisted rope that reaches the rim at both ends, and it does not float. I saw no part passing through another. At 0.39-1.17 s the right pear sits next to the handle foot, but it reads as in front of the handle, not inside it.",
+   "7": "No side_by_side.jpg was in my file list, so I could not compare it. On the frames I did see, the weave, the twisted handle, the fruit skins and the lighting all look carefully made, with no flat or low-effort parts.",
+   "8": "The pictures match the maker's word. Pears and apples lie tilted and on their sides, and some pear stems point out sideways, as a heaped basket would look. I found nothing the maker's word does not explain. Minor taste note: the realistic fruit is a little more photoreal than the stylised look_pack frames."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0.39-1.17 s",
+    "what": "The right pear overlaps the handle's right foot at the rim. It reads as in front of the handle, not clipping, but it is close.",
+    "fix": "Optional: nudge the pear 1-2 cm inward if a closer check shows contact."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The fruit and wood are more photoreal than the look_pack's flat cartoon-3D mix. The packet marks colours and emblems as [A], so this is taste and not a fault.",
+    "fix": "None required."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The door-open test has no part to open. The basket has a fixed handle and the packet lists no motions.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

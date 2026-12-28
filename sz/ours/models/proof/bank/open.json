@@ -1,6 +1,6 @@
 {
  "id": "bank",
- "module_sha": "64556480bbb75a49",
+ "module_sha": "12e71b53bb639b3e",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -270,7 +270,7 @@
    "opening": "vault door",
    "rule": "no clip",
    "ok": true,
-   "detail": "1064 points move clear of every fixed part"
+   "detail": "1047 points move clear of every fixed part"
   },
   {
    "opening": "vault inner door",
@@ -300,7 +300,7 @@
    "opening": "vault inner door",
    "rule": "no clip",
    "ok": true,
-   "detail": "330 points move clear of every fixed part"
+   "detail": "329 points move clear of every fixed part"
   },
   {
    "opening": "safe door",

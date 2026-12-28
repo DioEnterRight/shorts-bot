@@ -1,73 +1,42 @@
 {
  "id": "workshop",
  "stage": "mid",
- "module_sha": "259072c533a37f80",
+ "module_sha": "dd1523de8be884b3",
  "film_sha": "f4efa97f7d42b09f",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Peg holes missing on the bench's front apron",
-   "where": "workshop_mesh.js, joiner's bench apron",
-   "fix": "Add a row of round peg holes along the front apron, dark and readable at phone size."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The joiner's bench front apron has no rows of round peg holes, though the facts name 'a deep front apron with peg holes' and the maker says it has them. The board reads as plain grain.",
-   "where": "20.0-24.0 s, t22.20",
-   "fix": "Drill a visible row of round holes (about 20 mm, evenly spaced) along the front apron, dark inside and big enough to read on a phone."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "259072c533a37f80+f4efa97f7d42b09f+mid",
-  "sight": "3171",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "dd1523de8be884b3+f4efa97f7d42b09f+mid",
+  "sight": "1445",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The door swings on its hinge from 1.8 to 2.0 s, and the hinge strap and handle stay attached. The casement swings about its edge from 25 to 27 s. The vice jaw draws out on its bars. The vice handle turns the screw. The grindstone turns, and the 6 drawers draw out like drawers. Nothing slides, shrinks or vanishes.",
-   "2": "Door: a shed interior with a roof frame, a tool board with saws, chisels and a brace, shelves with pots, a chest of drawers and a stool. Drawer: a green book, a brown pad with a block, a bundle of matches, and nails or screws in a jar. Window: trees and sky behind it.",
-   "3": "Gaps that are right: the three steel bars under the drawn-out vice jaw, with the bench and floor behind them, and the open window and door. Possible fault: with the drawers open (12.6 s), the carcass shows wall planks where its back should be. It could be a missing back panel, but it may also be wall-coloured boards, so I treat it as a note. I saw no tears in solid faces.",
-   "4": "Yes. The drawer, vice, window and grindstone are lit, in focus and unobstructed. The sun patches through the window bars are sharp and the vice is clear at 22.2 s.",
-   "5": "All six pairs are plausible for the real type. The door and casement are hinged and rotate. The vice jaw slides out on its guide rods. The handle turns the screw. The grindstone turns. The drawers slide.",
-   "6": "No floating parts or parts passing through others. The wall-like boards behind the opened drawers are the only doubt (see 3). The grindstone's stone sits in a trough, which looks fine.",
-   "7": "side_by_side.jpg was not in my file list, so I could not compare. Ours is well made: bevels, wood grain, hinge straps, knobs and a drawer interior with objects.",
-   "8": "The vice jaw on three steel bars, drawn out like a drawer, and the sharp sun patches are both shown and explained. The pictures do not show the peg holes the maker describes. The bench's front apron is plain grain at 20.5-23.5 s. Only a couple of dots are visible at the right, at 22.2 s."
+   "1": "Yes. The front door swings on its hinge side from closed (0.6-1.5 s) to open (2.0 s). At 2.0 s the slab is edge-on with the inner pull handle showing, and it does not slide or shrink. The window casement swings on a side hinge from 24.6 s to 27 s, with the pane turning in perspective. The six drawers slide straight out. The vice jaw slides out on its bars.",
+   "2": "The door opens onto a real room: roof rafters, a tool board with saws, chisels and a brace, shelves with tins, a chest of drawers, a stool and a floorboard floor. The drawers hold a green book, a box, matches, a tin lid and small tools. The vice shows grey guide rods between the jaws. The grindstone stands in its frame with its crank and treadle.",
+   "3": "I found no holes, tears or parts passing through each other. The see-through gaps are all real open parts: the gap between the vice jaws shows the guide bars, the open drawers show their boxes, the window shows the outside through its panes, and the open doorway shows the exterior. The bench has an open lower shelf and legs, as a real bench does, with clean edges.",
+   "4": "Yes. Sun patches fall on the bench, vice and floor. The open drawers are lit and readable at 12.6-15 s, and the vice at 22.2 s is clear and in focus. The window view is blurred on purpose as depth of field. The door interior at 2 s is a little busy but readable.",
+   "5": "All six pairs are right for the real type. The door and casement turn about their hinges. The vice jaw draws out about 0.2 m on its bars and the cheek stays parallel. The vice handle turns on the screw. The drawers slide out level. The grindstone turns, and its crank has moved at 30 degrees. None slides, shrinks or cannot move.",
+   "6": "No. Every part is a solid 3D part. The jaw, bench, drawers, door and casement are all solid with no missing face, no flat picture standing in for a part, and nothing floating. The pegs are seated in the apron holes. The chest of drawers and the grindstone frame sit on the floor.",
+   "7": "I did not open side_by_side.jpg, so I cannot compare. The stills look well made: bevelled bench and drawer edges, varied wood grain, a metal vice with bolts and knobs, and a visible interior. Nothing is clearly worse.",
+   "8": "The pictures match the maker's word. The front jaw stands out on three steel bars (two guide rods and the screw). The deep front apron has rows of round holes with two wooden pegs standing out of them, and the sun falls in sharp patches through the window bars. Nothing is left unexplained."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "20.0-24.0 s, t22.20",
-    "what": "The joiner's bench front apron has no rows of round peg holes, though the facts name 'a deep front apron with peg holes' and the maker says it has them. The board reads as plain grain.",
-    "fix": "Drill a visible row of round holes (about 20 mm, evenly spaced) along the front apron, dark inside and big enough to read on a phone."
+    "severity": "note",
+    "time": "21-23 s",
+    "what": "Everything in the model is [A] except the facts listed. The colours, the chest of drawers and its contents, the window grid and the pegs are assumed.",
+    "fix": "None needed."
    },
    {
     "severity": "note",
-    "time": "12.6 s",
-    "what": "With the drawers open, the cavity between them shows wall-textured boards where a back panel would be. It may read as a see-through chest.",
-    "fix": "Add a visible back panel or dividers in the carcass if it is not already there."
-   },
-   {
-    "severity": "note",
-    "time": "0.6 s",
-    "what": "The corrugated roof edge and the siding with its random seams look fine. The materials and the house look match the look_pack in spirit.",
-    "fix": "none"
+    "time": "17-19 s",
+    "what": "Grindstone rotation is hard to read in the pair sheet, but the crank position changes.",
+    "fix": "Optional: add a visible mark on the stone face so its turn reads."
    }
   ],
-  "fixes": [
-   {
-    "what": "Peg holes missing on the bench's front apron",
-    "where": "workshop_mesh.js, joiner's bench apron",
-    "fix": "Add a row of round peg holes along the front apron, dark and readable at phone size."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The joiner's bench front apron has no rows of round peg holes, though the facts name 'a deep front apron with peg holes' and the maker says it has them. The board reads as plain grain.",
-    "where": "20.0-24.0 s, t22.20",
-    "fix": "Drill a visible row of round holes (about 20 mm, evenly spaced) along the front apron, dark inside and big enough to read on a phone."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

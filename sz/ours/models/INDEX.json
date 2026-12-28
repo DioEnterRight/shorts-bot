@@ -14355,11 +14355,26 @@
    "grips": [
     {
      "name": "handle",
-     "part": "basket",
+     "part": "hand hold",
      "kind": "bar",
-     "at": [
-      0,
-      0.378,
+     "at": {
+      "x": 0.138,
+      "y": 0.334,
+      "z": 0
+     },
+     "along": [
+      1,
+      -0.8,
+      0
+     ],
+     "palm": [
+      -0.8,
+      -1,
+      0
+     ],
+     "from": [
+      1,
+      0.1,
       0
      ]
     }
@@ -14386,8 +14401,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/fruit_basket.glb",
+   "triangles": null,
+   "poly": 120880,
+   "size_m": [
+    0.4099,
+    0.385,
+    0.4088
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "deer_head",

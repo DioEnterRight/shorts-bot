@@ -1,44 +1,56 @@
 {
  "id": "bank",
  "stage": "final",
- "module_sha": "a513f3a51eac1f9b",
+ "module_sha": "12e71b53bb639b3e",
  "film_sha": "1b7b38d57aa744cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "a513f3a51eac1f9b+1b7b38d57aa744cc+final",
-  "sight": "2327",
+  "film_sha": "12e71b53bb639b3e+1b7b38d57aa744cc+final",
+  "sight": "2860",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. Every part opens about a hinge and none slides, shrinks or vanishes. The front door's two leaves swing inward (3-4.5 s). The counter gate swings into the tellers' room (13-14 s). The vault door swings out on its side hinge (22-24 s). The thin barred inner door swings in behind it (24-26 s). The safe door swings on its left hinge (28-29.5 s). The office door swings into the back office (33-35.5 s). The rear door swings inward on its hinge edge (42-43.5 s). The cash drawer pulls out of the teller's shelf along its rail (17-18.5 s). The rest and end frames in motion_pairs agree.",
-   "2": "Yes, each opening has a real inside. Front door: a checkered-tile banking hall, caged teller windows, a pendant lamp and a stool. Cash drawer: a tray with brass coin cups. Vault: rows of small safe-deposit boxes on the side wall, two shelves holding sacks and black cash cases, and a small safe on the floor. Safe: a shelf with three coins and two banknote bundles. Office door: a wood floor, a red rug and the rear door beyond. Rear door: lawn, trees and sky.",
-   "3": "No hole, torn face or clipping seen. The see-through gaps are all real design: the glazed front door and teller windows, the vault's barred inner door with the shelves behind it, the four-light rear door and the sash windows. Their edges are clean. The office door has a pale frosted or reflective pane that reads as glass reflecting a window. The wide dark lower band on the rear door's glass at 41.5 s is a reflection, not a gap. The door leaves stay clear of the jambs while they move.",
-   "4": "Mostly yes. The front door, gate, cash drawer, office door and rear door are lit and in focus. The vault door (22-23.5 s) and the safe door (28-29.5 s) are dark but readable: the brass handle and dial, the deposit boxes, the safe's coins and bundles and the bright shelves all show. Note, not blocking: the vault floor and safe body fall almost to black, so a brighter fill would help.",
-   "5": "All eight pairs are right for this type. The front door has two leaves swung in, which suits a double entry door. The counter gate is a low barred gate swung on its post. The cash drawer comes out straight. The vault door swings out on a side hinge and the thin barred inner door swings in behind it, which matches the HABS fact of a heavy door with a thin inner one. The safe door, office door and rear door each turn on their hinge edge. None slides or cannot move where it is.",
-   "6": "No hole, see-through wall, floating part, flat stand-in or part passing through another. The shelves, sacks, cases and small safe sit on their supports. The door leaves clear their frames. The moved pairs match the rest frames, apart from the open part.",
-   "7": "Not judged: side_by_side.jpg was not in the files I was given, so I cannot name anything as clearly worse. Everything else I saw is well made: bevelled counter marble, panelled doors, the door furniture, and the tin ceiling and ironwork in the corridor strip. The one weak material is the sacks, which are plain low-poly cream bags."
+   "1": "Yes. I judged this from the strips, motion_pairs and side_by_side. I did not open the 28 single t*.jpg frames, because the strips hold the same times. Front door, 2.5-4.0 s: both leaves swing inward about their side hinges. Counter gate, 13.0-14.0 s: it swings on a post hinge into the tellers' room. Cash drawer, 17.9 s: it slides out on its runners. Vault door, 22.5-25.5 s: it swings out on its hinge edge. Vault inner door, 25.0-26.5 s: it swings into the vault. Safe door, 28.0-29.5 s: it swings about its right-hand hinge. Office door, 34.0-35.5 s: it swings into the back office. Rear door, 42.0-43.5 s: it swings in about its hinge, with the lower panel and a handle visible. None of them slide, shrink or vanish.",
+   "2": "There is a real inside in every opening. Front door: a checkerboard hall, a pendant lamp, the tin ceiling, the counter with its caged teller windows, wainscot and a stool. Cash drawer: a tray with round tokens or stoppers. Vault: pigeonhole deposit boxes, a shelf with cash boxes and sacks, a green safe and a barred inner door. Safe: a shelf with three round coin rolls and two bricks, one pale and one brown. Back office: a rug, a desk with a lamp and papers, a chair and a brick fireplace. Rear door: a lawn and trees.",
+   "3": "I found no missing face, hole or tear. The see-through parts are all real design openings with clean edges and the background behind them: the barred inner vault door, the iron-barred teller cages, the glazed upper panels of the front and office doors, and the open rear door. Nothing clips through anything. The pale teller-cage glass and the milky office-door glass read as frosted, which is acceptable.",
+   "4": "Mostly yes. The front hall, counter, safe interior, vault interior and rear door are lit and in focus. Two soft spots. At 30.5-31.0 s the inside of the vault door is blown out to a bright yellow glare. At 3.0 s the right front leaf's inner face is almost black. Neither hides the opening or the mechanism.",
+   "5": "None is wrong in motion_pairs. The front doors, gate, vault door, vault inner door, safe, office door and rear door are all hinged and turn about the hinge side. The cash drawer is the only part that slides, and it should. The vault door ends clearly open, 0-100 deg. The inner barred door has a solid lower panel and bars above, which suits a vault gate.",
+   "6": "No holes, floating parts, flat pictures standing in for parts, or pass-throughs. The brick fireplace, deposit boxes, clock, windows and lamps are all solid and sit on their supports. The see-through gaps are the same real design openings as in answer 3.",
+   "7": "Ours is as well made as the pack models, or better. It has real brick courses, a corbelled cornice, a date panel, a tin canopy, a tin ceiling, a checkerboard floor, and a working vault, safe and drawer. The pack models are stylised and ours is realistic, so ours sits darker than the bright pack look. Clearly worse: the vault door's grey surface texture is blotchy and low-resolution at 21-22 s, and the BANK sign is hard to read in shadow."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "22-23.5 s, 28-29.5 s",
-    "what": "The vault door and the safe interior are very dark. The shapes read, but the opening is not clearly lit.",
-    "fix": "Add a soft fill or warm point light inside the vault and the safe so the deposit boxes and coins show clearly."
+    "time": "21.0-22.5 s",
+    "what": "The grey vault door texture looks blotchy and blocky, almost pixelated, up close.",
+    "fix": "Optional: a finer or cleaner steel texture."
    },
    {
     "severity": "note",
-    "time": "33.5-35.5 s",
-    "what": "The office door's pane is pale and milky and reads close to a flat white panel. Reflections of the window show through, so it is not a hole.",
-    "fix": "Optional: make the pane slightly more transparent, or add a faint mullion, so it reads as glass."
+    "time": "30.5-31.0 s",
+    "what": "The vault door's inner face is overexposed to a yellow glare.",
+    "fix": "Optional: lower the key light on that face or its specular."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "The sacks and cases are plain and low-poly. They are not in the sourced facts, so this is not a requirement.",
-    "fix": "Optional polish only."
+    "time": "3.0 s",
+    "what": "The inner face of the right front leaf is nearly black, which reads as an unlit back face.",
+    "fix": "Optional: lift the fill light on the door's inner face."
+   },
+   {
+    "severity": "note",
+    "time": "0.0-0.9 s",
+    "what": "The facts say two four-light front windows. They look like a larger grid, and the shade hides part of them. I can't confirm the pane count.",
+    "fix": "Optional: check that the front windows are four-light."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The model is realistic and dark orange, while the look_pack is bright, flat and stylised. It is a library model, so this is taste only.",
+    "fix": "None required."
    }
   ],
   "fixes": []
@@ -71,6 +83,7 @@
   "t37.58.jpg",
   "t39.42.jpg",
   "t41.25.jpg",
-  "t43.08.jpg"
+  "t43.08.jpg",
+  "side_by_side.jpg"
  ]
 }
