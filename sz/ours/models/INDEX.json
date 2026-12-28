@@ -14031,10 +14031,25 @@
     {
      "name": "tin",
      "part": "sauce tin",
-     "kind": "knob",
-     "at": [
-      -0.033,
-      0.042,
+     "kind": "bar",
+     "at": {
+      "x": 0.0329,
+      "y": 0.041800000000000004,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      0
+     ],
+     "from": [
+      1,
+      0,
       0
      ]
     }
@@ -14061,8 +14076,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/tin_sauce.glb",
+   "triangles": null,
+   "poly": 2112,
+   "size_m": [
+    0.0679,
+    0.076,
+    0.0679
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "mail_van",

@@ -1,0 +1,48 @@
+{
+ "id": "tin_sauce",
+ "module_sha": "b6b510e2b7b0c17e",
+ "hands_sha": "7263616d3f8d94fa",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b6b510e2b7b0c17e+7263616d3f8d94fa",
+  "sight": "9197",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a plain steel 211x300 style can with a double-seamed top, a rolled chime top and bottom, concentric rings on the lid and a paper label wrapped around the body. It has no pull-tab, no easy-open ring and no barcode, so nothing in it is modern or from another region. The label (Bell Orchard, tomato sauce, a cream side panel with '8 OZ' text, green and red) reads as a US printed tin of the period. The brand and label art are invented, as the facts say. Nothing in it belongs to another type, era or region.",
+   "2": "No floating parts, holes or seams. The lid, rim and base chime are closed and solid. The label edge and the cream side panel are clean, and the text clipped at the wrap edge ('SAUC') is just the curve of the can. Nothing is see-through, so there is no OPEN OR BROKEN case.",
+   "3": "The drawn size is 0.07 x 0.08 x 0.07 m, which matches the sourced 68 x 76 mm. In the hands crops it is about the size of the figure's mitten. That is right for the real can. A held hero prop would normally be 1.3-1.5x, so it could go bigger if the film needs it to read on a phone (note only).",
+   "4": "Yes. It has clean PBR steel with bevelled rims that catch the light, a readable printed label, and a soft shadow on the wood. It sits comfortably next to the look_pack frames (the clean 3D props against the flat, outlined puppets).",
+   "5": "Nothing is clearly worse. Ours matches or beats the PACK coffee pot in bevels, material variety (metal rim, ringed lid, printed paper) and surface detail. The inside cannot be judged because the can is closed, as the real type is."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "2.1 s, 5.0 s",
+    "what": "In both grip crops the tin is small next to the mitten. The mitten covers its left side and rests against it at table level, with no visible gap and no clipping. The grip is the same in both crops, so there is no jump.",
+    "fix": "Optional: scale the tin up 1.3-1.5x if it must read as a hero prop on a phone."
+   },
+   {
+    "severity": "note",
+    "time": "0-3 s",
+    "what": "The brand 'Bell Orchard', the label art and the label colours are invented. The facts say so.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}

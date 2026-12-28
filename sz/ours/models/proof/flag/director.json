@@ -1,59 +1,68 @@
 {
  "id": "flag",
- "module_sha": "68fe472063da2169",
+ "module_sha": "e62b8281f92b2882",
  "hands_sha": "none",
  "verdict": "fix",
  "judge": "claude",
  "fixes": [
   {
-   "kind": "model-rule:rounds",
-   "what": "rounds with a sheet of >= 3 angles and a defect list: [1, 2] (3 at least)",
-   "where": "proof/flag",
-   "fix": "make the 'rounds' row pass (sz/ours/models/MODELS.md)"
+   "kind": "judge",
+   "what": "Dark vertical band across the flag cloth",
+   "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)",
+   "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
+   "where": "t0.00, t1.00",
+   "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
   }
  ],
  "answer": {
-  "film_sha": "68fe472063da2169",
-  "sight": "5957",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "e62b8281f92b2882",
+  "sight": "9305",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes. In t0 it is a ground-mounted pole of about 6 m. It has a gold ball finial, a truck with a pulley and a lanyard on the outside, and a rope tied to a cleat on a wall plate (t3, t4). It has a bolted base plate on a concrete footing (t5). The flag is a Czech 2:3 with stitched hems. In t2 it hangs straight down in folds (the facts say that is right when there is no wind), and in t0 and t1 it flies. Nothing in the images belongs to another type, era or region: there is no steam, rail or horse part, and no modern electric part. The one thing I cannot confirm is the taper. The pole reads as a slim round tube in t0 and t3, so 'conical' is hard to see at 6 m. That is a note, not a fault.",
-   "2": "No float, no pass-through, no hole. The halyard runs outside the pole as it should. The two rope lines in t2 and t3 are open gaps with the background visible and clean edges. They match the real type. The flag's hoist edge sits off the pole in t2 and t3, which is correct for flag clips on an outside halyard. In t0 and t1 a dark vertical smear crosses the flag at the fly. It is a deep fold shadow, not a tear, because the cloth stays continuous either side of it. A phone viewer could still read it as a smudge.",
-   "3": "The size is right. The pole is 6.14 m, the flag about 1.7 m wide at 2:3, inside the 1.83 m maximum from the facts, and the pole thickness looks right. No figure stands beside it, and none is needed for a ground prop.",
-   "4": "Yes. It has PBR materials, a bevelled base plate with bolts, a gold finial with a highlight, a pulley with a rope in two tones, and stitched hems on the flag. It sits well in the sunny, soft-focus look of film_02. It is not a stack of raw primitives.",
-   "5": "Ours is a little plainer than the PACK models. The flag cloth is smooth with few secondary wrinkles. The pole is a plain tube with a light wood-grain streak and no visible taper seam. The base-plate texture is slightly noisy and hexagonal. None of this is clearly worse, so it is a note only."
+   "1": "Yes, it reads as a conical 6 m ground flagpole. It has a slim tapered shaft, a gold ball truck, a square base plate, a two-line halyard outside the pole with clips and a cleat, and a 2:3 Czech flag flying in wind. I see nothing from another type, era or region, and it fits 1920-2026. Czech flag, 1.70 m fly, pole 6.14 m: the proportions match the facts. At t2.00 the no-wind cloth hangs down beside the pole in folds, as the facts say it should.",
+   "2": "Nothing floats and I see no hole or seam. The only see-through gap is the halyard loop beside the pole, which is real and clean on the real type. One fault: a hard-edged dark vertical band crosses the white and red fields on the flying flag (t0.00 at about x=340, t1.00 at about x=400). The cloth around it is flat, so it reads as a stain, smear or tear and not as a fold shadow.",
+   "3": "Yes. The pole is 6.14 m and the flag is about a third of the pole's height, both within the sourced ranges. The base plate is plausible. No figure stands beside it, and none is needed.",
+   "4": "Mostly. The materials are clean PBR, the flag has stitched hems and the sky and grass match the look pack. The pole is a plain shaft with few bevel highlights, so it is slightly plainer than the house look.",
+   "5": "Ours is plainer than the PACK models. The pole shaft and base plate have little bevel or edge highlight and no surface detail. The flag cloth, stitching and halyard hardware are comparable to the PACK models. Only the dark band on the flag is clearly worse."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "t0, t1",
-    "what": "A dark vertical fold shadow on the flag at the fly reads as a smudge on a phone.",
-    "fix": "Optional: soften the shadow or ease the fold depth."
+    "severity": "blocking",
+    "time": "t0.00, t1.00",
+    "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
+    "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
    },
    {
     "severity": "note",
-    "time": "t0, t3",
-    "what": "The taper of the pole is barely visible, so it reads as a cylinder.",
-    "fix": "Optional: increase the taper, for example about 20% narrower at the top than at the base."
-   },
-   {
-    "severity": "note",
-    "time": "proof/flag",
-    "what": "The machine's 'rounds' check failed. Only rounds 1 and 2 are recorded, and 3 are needed. This is a process gap, not a visible fault.",
-    "fix": "Record a third round with the defect list in MODELS.md before you post."
+    "time": "t0.00",
+    "what": "The pole shaft and base plate have few bevel highlights, so they look a little plain next to the PACK models.",
+    "fix": "Optional: add a bevel or highlight on the base plate and collar."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Dark vertical band across the flag cloth",
+    "where": "flag mesh, white and red fields at wind .62 (t0.00, t1.00)",
+    "fix": "Find the source of the band (a self-shadow, a normal-map artefact or a shadow-casting part). Fix it so shading comes only from real folds, then re-render the r5 stills."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "A hard-edged dark vertical band across the flying flag reads as a stain or tear, not a cloth fold.",
+    "where": "t0.00, t1.00",
+    "fix": "Remove the stray shadow or smear. Let the shadow follow the cloth's folds with a soft edge, or make the fold geometry match the band."
+   }
+  ]
  },
  "files": [
   "t0.00.jpg",
   "t1.00.jpg",
   "t2.00.jpg",
-  "t3.00.jpg",
-  "t4.00.jpg",
-  "t5.00.jpg",
   "side_by_side.jpg"
  ],
  "grips": 0

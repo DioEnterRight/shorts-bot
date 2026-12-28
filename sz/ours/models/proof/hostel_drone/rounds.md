@@ -25,3 +25,9 @@ Pictures of r4 seen: whole, nothing hides or cuts. The bell flick itself is not 
 - defects: (changed for it) the film's judge saw a white sun glint on the floor (13.8 s) and the fan rotor blown to white (15.2 s): rotors duller, the camera goes higher past the sun's side.
 
 Pictures of r5 seen: whole, the rotors keep their colour in the sun. The two glare moments themselves are to be looked at in the rough film.
+
+
+## r6
+- defects: (changed for it) in the middle film on the meadow the aluminium arms flashed white in the sun (14-15 s): their metal is duller now, as on the flag pole.
+
+Pictures of r6 seen: whole, nothing hides or cuts, the arms read as matt aluminium. Whether they still flash in the low sun is to be seen on film pictures at 13.7-15.2 s, before the films are drawn again.

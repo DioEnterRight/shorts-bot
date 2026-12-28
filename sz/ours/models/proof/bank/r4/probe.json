@@ -1,0 +1,416 @@
+{
+ "size": [
+  7.1097,
+  6.945,
+  16.44
+ ],
+ "min": [
+  -3.555,
+  0,
+  -14.02
+ ],
+ "max": [
+  3.5547,
+  6.945,
+  2.42
+ ],
+ "triangles": 145650,
+ "meshes": 217,
+ "names": [
+  "arch 1",
+  "arch 2",
+  "arch 3",
+  "bank sign",
+  "banker chair",
+  "banker desk",
+  "banker things",
+  "bench",
+  "board floor",
+  "cage back",
+  "cage front",
+  "cage lobby side",
+  "canopy frame",
+  "canopy posts",
+  "canopy roof",
+  "cash drawer",
+  "cashier chair",
+  "cashier desk",
+  "ceiling",
+  "check desk",
+  "counter back return",
+  "counter front return",
+  "counter gate",
+  "counter gate post",
+  "counter lobby side",
+  "dado W front",
+  "dado partition L",
+  "dado partition R",
+  "deposit boxes",
+  "desk things",
+  "drawer -3.7",
+  "filing cabinet",
+  "fireplace",
+  "front door L",
+  "front door L handle",
+  "front door R",
+  "front door R handle",
+  "front door frame",
+  "front panels",
+  "front plaster",
+  "front sill 1",
+  "front sill 2",
+  "front threshold",
+  "front trim",
+  "front wall",
+  "front window 1",
+  "front window 2",
+  "lamp",
+  "ledgers",
+  "lobby things",
+  "mantel things",
+  "marble floor",
+  "money bags",
+  "office door",
+  "partition",
+  "pavement",
+  "rear door",
+  "rear door frame",
+  "rear door handle",
+  "rear lintels",
+  "rear plaster",
+  "rear sill",
+  "rear wall",
+  "rear window",
+  "roof",
+  "rug",
+  "safe",
+  "safe coins",
+  "safe door",
+  "safe papers",
+  "skirting W",
+  "stool",
+  "teller shelf",
+  "vault dial",
+  "vault door",
+  "vault frame",
+  "vault inner door",
+  "vault lamp",
+  "vault shelves",
+  "vault walls",
+  "visitor chair",
+  "wall E brick",
+  "wall E coat hooks",
+  "wall E dado",
+  "wall E hangings",
+  "wall E head 1",
+  "wall E head 2",
+  "wall E head 3",
+  "wall E head 4",
+  "wall E head board 1",
+  "wall E head board 2",
+  "wall E head board 3",
+  "wall E head board 4",
+  "wall E plaster",
+  "wall E skirting",
+  "wall E tie rods",
+  "wall E window 1",
+  "wall E window 2",
+  "wall E window 3",
+  "wall E window 4",
+  "wall W brick",
+  "wall W plaster"
+ ],
+ "handles": [
+  {
+   "name": "front door L handle",
+   "min": [
+    -2.277,
+    0.944,
+    -0.2238
+   ],
+   "max": [
+    -2.233,
+    1.336,
+    -0.0462
+   ]
+  },
+  {
+   "name": "front door R handle",
+   "min": [
+    -2.107,
+    0.944,
+    -0.2238
+   ],
+   "max": [
+    -2.063,
+    1.336,
+    -0.0462
+   ]
+  },
+  {
+   "name": "rear door handle",
+   "min": [
+    -1.772,
+    0.944,
+    -13.6838
+   ],
+   "max": [
+    -1.728,
+    1.336,
+    -13.5062
+   ]
+  }
+ ],
+ "grips": [
+  {
+   "name": "front door handle L",
+   "part": "front door L",
+   "kind": "pull",
+   "at": {
+    "x": -2.255,
+    "y": 1.21,
+    "z": -0.059
+   }
+  },
+  {
+   "name": "front door handle R",
+   "part": "front door R",
+   "kind": "pull",
+   "at": {
+    "x": -2.085,
+    "y": 1.21,
+    "z": -0.059
+   }
+  },
+  {
+   "name": "counter gate rail",
+   "part": "counter gate",
+   "kind": "bar",
+   "at": {
+    "x": 2.58,
+    "y": 1.255,
+    "z": -4.6
+   }
+  },
+  {
+   "name": "cash drawer knob",
+   "part": "cash drawer",
+   "kind": "knob",
+   "at": {
+    "x": 0.084,
+    "y": 0.8,
+    "z": -2.48
+   }
+  },
+  {
+   "name": "vault wheel",
+   "part": "vault door",
+   "kind": "knob",
+   "at": {
+    "x": 2.008,
+    "y": 1.278,
+    "z": -6.038
+   }
+  },
+  {
+   "name": "safe handle",
+   "part": "safe door",
+   "kind": "pull",
+   "at": {
+    "x": 1.58,
+    "y": 0.49,
+    "z": -7.502
+   }
+  },
+  {
+   "name": "office door knob",
+   "part": "office door",
+   "kind": "knob",
+   "at": {
+    "x": -1.12,
+    "y": 1.05,
+    "z": -8.73
+   }
+  },
+  {
+   "name": "rear door handle",
+   "part": "rear door",
+   "kind": "pull",
+   "at": {
+    "x": -1.75,
+    "y": 1.21,
+    "z": -13.519
+   }
+  }
+ ],
+ "opens": [
+  {
+   "name": "front door L",
+   "part": "front door L",
+   "kind": "hinge",
+   "motion": "the two leaves swung together into the banking room",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "marble floor",
+    "ceiling",
+    "wall E plaster",
+    "front plaster",
+    "counter lobby side",
+    "cage lobby side",
+    "check desk",
+    "bench",
+    "partition",
+    "lobby things",
+    "wall W plaster"
+   ]
+  },
+  {
+   "name": "counter gate",
+   "part": "counter gate",
+   "kind": "turn",
+   "motion": "a low barred gate in the counter, swung into the tellers\u2019 room",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "cash drawer",
+   "part": "cash drawer",
+   "kind": "push",
+   "motion": "drawn out of the teller\u2019s shelf",
+   "limits": {
+    "m": [
+     0,
+     0.26
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vault door",
+   "part": "vault door",
+   "kind": "hinge",
+   "motion": "the heavy iron door swung out on its two hinges",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "HABS GA-2218: a heavy metal door with an inner thin one",
+   "inside": [
+    "deposit boxes",
+    "safe",
+    "money bags",
+    "vault shelves",
+    "vault walls",
+    "marble floor",
+    "vault inner door"
+   ]
+  },
+  {
+   "name": "vault inner door",
+   "part": "vault inner door",
+   "kind": "turn",
+   "motion": "the thin barred door behind it, swung into the vault",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "HABS GA-2218; the bars A"
+  },
+  {
+   "name": "safe door",
+   "part": "safe door",
+   "kind": "hinge",
+   "motion": "swung on its hinges",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "safe",
+    "safe papers",
+    "safe coins"
+   ]
+  },
+  {
+   "name": "office door",
+   "part": "office door",
+   "kind": "hinge",
+   "motion": "swung on its hinges, into the back office",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "board floor",
+    "rug",
+    "banker desk",
+    "banker chair",
+    "visitor chair",
+    "banker things",
+    "filing cabinet",
+    "fireplace",
+    "mantel things",
+    "rear plaster",
+    "wall W plaster",
+    "wall E plaster",
+    "lamp"
+   ]
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "swung on its hinges, into the back office",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "HABS GA-2218: a four-light panelled door",
+   "inside": [
+    "board floor",
+    "rug",
+    "banker desk",
+    "banker chair",
+    "visitor chair",
+    "banker things",
+    "filing cabinet",
+    "fireplace",
+    "mantel things",
+    "partition",
+    "rear plaster",
+    "wall W plaster",
+    "wall E plaster",
+    "lamp"
+   ]
+  }
+ ],
+ "sections": [
+  "banking room",
+  "vault",
+  "back office"
+ ],
+ "spec": null
+}

@@ -16,3 +16,12 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 ## r2
 - defects: rear view in full shadow (nothing to see); light leaking in triangles at the ceiling joint; banking room walls large and bare; the white band under the date read as a blank sign (now stone). Open and walk check pass, spec ok.
 
+
+## r3
+- defects: under the canopy the bare tin read as crumpled foil; a lit wedge in the banking room ceiling corner (roof slab stopped at the wall faces); thin dark joint lines up the chimney; the vault view hid most of the safe behind the door jamb. Open and walk check pass, spec ok.
+
+## r4
+- defects: the lit wedge in the banking room corner stayed: it is the edge of the view's 5 m shadow box (half: 10 now). Canopy boards, chimney and the vault view are right. Open and walk check pass, spec ok, 145650 triangles.
+
+## r5
+- defects: left and small: a faint vertical joint line in the side brick near the rear corner; in the three-quarter view a canopy post hides part of "BANK". The corner wedge is gone. Open, walk, place check and hand test pass, spec ok, 145650 triangles.
