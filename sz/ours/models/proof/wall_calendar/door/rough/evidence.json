@@ -1,0 +1,22 @@
+{
+ "id": "wall_calendar",
+ "stage": "rough",
+ "module_sha": "67be8e4ad3f7d84e",
+ "film_sha": "1d93a8c11b491cc9",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ],
+ "holds": [],
+ "stagecheck": true
+}

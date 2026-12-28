@@ -1,0 +1,62 @@
+{
+ "id": "ink_pad",
+ "stage": "mid",
+ "module_sha": "58e9090a15364ace",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "58e9090a15364ace+2599cd160bb75448+mid",
+  "sight": "9725",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The lid is shut and stays shut to about 1.5 s. From 2.0 s it swings up about a back hinge. Two brass hinge pins show at the back corners. The strip shows it swinging through about 30, 80 and 100 degrees to a final lean-back near 109. It does not slide, shrink or vanish, and the lid keeps its size and thickness.",
+   "2": "Yes. Inside there is a tin-coloured tray with a rim, a gap around the pad, and a raised violet felt pad with rounded edges and a woven texture. The pad has darker inked blotches. The lid's underside is a speckled grey-green lining, and the hinge barrel is visible at the back. These sit at different depths, so it is not an empty shell or a flat picture.",
+   "3": "No hole, missing face or pass-through that I could see, shut or moving. The only see-through gap is the narrow opening between the raised lid and the tray, which is the real open part of the design. The lid has a visible skirt and edges, and the tray walls are closed on all sides.",
+   "4": "Yes. In the t02.49 to t06.04 stills the pad and tray are lit and sharp, and nothing hides them. The lid casts a soft shadow on the table. At 1.78 s the lid is only slightly open, so the inside is dark there, which is correct for that moment.",
+   "5": "The lid is the only moving part. It is a hinged flip, as on the 1890 and 1901 patents' hinged-cover pads. It turns about the back edge: the right-hand pair image shows the lid raised with the pad exposed and the hinge in the same place. Nothing slides.",
+   "6": "No. Nothing floats and nothing passes through anything. The pad sits in the tray with a clean gap, and the lid skirt closes over the tray when shut. There is no flat picture standing in for a part.",
+   "7": "I did not get side_by_side.jpg among the images, so I cannot judge this. In the stills ours is well made: bevelled rim, felt weave, gilt double line, hinge pins and a speckled lining. I can't name anything clearly worse."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t04.62.jpg",
+    "where": "lid underside, 2.5 to 6 s",
+    "what": "The lid's inner face is an unlit-looking flat grey-green speckled panel. A japanned lid is normally blue or tin on the inside. The facts do not source its colour.",
+    "viewer": "It reads as a dull grey card or mirror, not a lacquered metal lid.",
+    "fix": "Optional: give the inside a tin or japanned blue sheen. The facts do not require this."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t05.33.jpg",
+    "where": "pad top, 5 to 6 s",
+    "what": "The ink blotches on the felt are blurred, dark smudges, and they are [A]. Real pads show a more even stain.",
+    "viewer": "The pad could read as stained by two dark thumbprints.",
+    "fix": "Optional: make the stain softer and more even over the pad."
+   }
+  ],
+  "right": [
+   "The lid hinges about a visible back pin and keeps its shape through the whole 0 to 109 degree swing.",
+   "The pad, tray rim and lid lining are different shapes at different depths, so the inside is real.",
+   "The closed pad's gilt double line and blue japanned edge read clearly.",
+   "The lid's shadow on the table and the lighting match the warm house look."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}

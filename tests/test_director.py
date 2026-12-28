@@ -96,6 +96,7 @@ def test_the_wrong_train_is_caught_by_the_facts_table_alone():
     assert director.model_check([{"what": "a 1905 freight", "kind": "train", "traction": "steam", "year": 1905, "region": "US"}], ["freight"]) == []
     assert director.model_check(None, ["express"])[0]["kind"] == "model:no-needs"
     assert director.model_check([], ["express"]) == []   # declared: nothing to check, no years named
+    assert director.model_check([{"what": "the people", "kind": "people", "traction": "none", "year": 1896, "region": "US", "module": "own_cast", "file": "cast/own_cast.js"}], []) == []   # people are the cast, no model
     assert [f["kind"] for f in director.model_check([], ["express"], years=[1963])] == ["model:era"]   # undeclared, but the story says 1963
     assert director.model_check([], ["town", "train", "cab"], years=[1963], direct=["town"]) == []   # helpers a module pulls in do not count
     assert director.model_check([], ["express"], years=[1890]) == []

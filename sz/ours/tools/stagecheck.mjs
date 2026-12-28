@@ -14,7 +14,7 @@
 //                A card that the film moves, turns or resizes after its draw (a giant, somebody on the ceiling) is measured where the viewer sees it, not where its shadow bodies stayed.
 //                --only a,b = only these rules count; --listed = what lines.json wants counts before its judge has said yes (the look step asks that judge right after)
 //   self-moving  a prop moves with no hand on it ("the sacks came out of the air", notes flying up from a table by themselves)
-//   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air)
+//   floating     a handled prop rests in the air (put down above the ground, a pile in mid-air); a thing that hangs on a wall all the time, its back on it, is not floating
 //   hidden-hand  a prop is held off every surface by a hand the viewer cannot see (drawn behind the holder's body, or covered by the prop itself):
 //                the viewer sees a box hanging in the air
 //                (the far arm of a cast/figure.js puppet is drawn behind the body; carry on the camera side or in both hands)
@@ -167,6 +167,11 @@ async function pageInit() {
   let _h = 0;
   const inFramePt = q => { const d = q.clone().applyMatrix4(cam.matrixWorldInverse); if (d.z > -.2) return null; const p = q.clone().project(cam); return Math.abs(p.x) <= .98 && Math.abs(p.y) <= .98 ? [(p.x + 1) / 2, (1 - p.y) / 2] : null; };
   let solids = [], statics = [];
+  // hung: the back of the thing touches a wall: four points spread over it all meet an upright face, turned to it, within 3 cm of its box (world axes and the thing's own)
+  const onWall = (bx, e, skip) => { const V3 = (...a) => new THREE.Vector3(...a), c = bx.getCenter(V3()), h = bx.getSize(V3()).multiplyScalar(.5), own = [V3(e[0], 0, e[2]), V3(e[8], 0, e[10])].filter(v => v.lengthSq() > 1e-6).map(v => v.normalize());
+    for (const a of [V3(1, 0, 0), V3(0, 0, 1), ...own]) for (const s of [1, -1]) { const d = a.clone().multiplyScalar(s), side = V3(-d.z, 0, d.x), he = Math.abs(d.x) * h.x + Math.abs(d.z) * h.z, w = Math.abs(side.x) * h.x + Math.abs(side.z) * h.z;
+      if ([[-.6, -.6], [.6, -.6], [-.6, .6], [.6, .6]].every(([u, v]) => { const q = castRay(c.clone().addScaledVector(side, u * w).add(V3(0, v * h.y, 0)), d, he + .03, skip); return q && q.face && q.face.normal.clone().transformDirection(q.object.matrixWorld).dot(d) < -.95; })) return true; }
+    return false; };
   const castRay = (o, dir, far, skip, list = solids) => { rc.set(o, dir); rc.near = 0; rc.far = far; rc.firstHitOnly = true; const hs = rc.intersectObjects(list, false); for (const h of hs) if (!skip || !skip(h.object)) return h; return null; };
   const occluded = (q, skip) => { const cp = V().setFromMatrixPosition(cam.matrixWorld), d = q.clone().sub(cp), l = d.length(); const h = castRay(cp, d.normalize(), l - .25, skip); return !!h; };
   const through = (a, b, skip) => { const d = b.clone().sub(a), l = d.length(); if (l < .02 || l > 3) return null; const n = d.clone().normalize();
@@ -246,7 +251,7 @@ async function pageInit() {
         if (I.v && I.d >= 3.5 && I.d < 14 && Math.max(I.y[1] - I.y[0], I.y[2] * 2, I.y[3] * 2) < 1.5) { const h = castRay(V().set(I.c[0], bx.max.y - .01, I.c[2]), DOWN, 6, o => under(o, it.o)); if (h) I.tg = bx.min.y - (bx.max.y - .01 - h.distance); } }      // far things: for tracks.json only, no rule reads tg
       if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
-      const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99;
+      const top = bx.max.y - .01, h = castRay(V().set(c.x, top, c.z), DOWN, 6, skip); I.gap = h ? bx.min.y - (top - h.distance) : 99; if (I.gap > .08 && I.gap < 90) { const e = it.o.matrixWorld.elements; I.at = [e[12], e[13], e[14]]; I.wl = onWall(bx, e, skip); }
       // hidden: every hand at the prop (within 15 cm, or the nearest) is drawn behind its body; a two-hand hold with one hand in view reads as held
       let hd = 99, near = []; for (const q of palms) { const d = bx.distanceToPoint(q.p); if (d < hd) hd = d; if (d <= .15) near.push(q); } I.hd = hd;
       // a prop that sits behind the holder's body (most of its outline inside the body's) is hidden, not hanging in the air
@@ -363,6 +368,8 @@ const add = (rule, t, who, msg) => out.push({ rule, t: +t.toFixed(2), who, msg }
 const HAND = .15;
 const smallIdx = info.items.map((x, i) => i).filter(i => rows.some(r => r.I[i].v && r.I[i].d < 3.5));
 const moved = new Set(); for (const i of smallIdx) { let first = null; for (const r of rows) { const I = r.I[i]; if (!I.v || !I.c) continue; if (!first) first = I.c; else if (sub3(first, I.c) > .05) { moved.add(i); break; } } }
+// hung on a wall (a calendar whose leaf turns, a picture with a swinging lamp): measured, never declared. Its own origin stays on the spot and its back touches the wall in every frame it is off the ground
+const HUNG = info.items.map((_, i) => { const off = rows.map(r => r.I[i]).filter(I => I && I.v && I.at); return off.length > 0 && off.every(I => I.wl && Math.hypot(...I.at.map((x, k) => x - off[0].at[k])) < .005) && !rows.some(r => r.I[i]?.v && r.I[i].gap <= .08); });
 // vehicles: big objects that move; a prop moving with one rides along (not self-moving, not through)
 const vehMove = k => rows[k].I.map((I, i) => (bigIds.has(i) && k > 0 && I.v && rows[k - 1].I[i].v && I.c && rows[k - 1].I[i].c) ? [I.c[0] - rows[k - 1].I[i].c[0], I.c[1] - rows[k - 1].I[i].c[1], I.c[2] - rows[k - 1].I[i].c[2]] : null);
 // pop / cut-pop
@@ -455,7 +462,7 @@ for (const i of smallIdx) {
       if (js.length) { I.hj = js.map(([w, d]) => `${w} ${Math.round(d * 100)} cm`).join(', '); jmK.push(k); } }
     if (moved.has(i) && I.gpl && ((I.gap > .03 && I.gap < 90) || I.gtop)) gpK.push(k);   // held off its support, or a hand pressed on its top while setting it down
     if (moved.has(i) && I.hd <= HAND && (I.hsd ?? 0) > .045 && I.gap > .03 && I.gap < 90 && !allowed(ST.free, nm, r.t)) gapK.push(k);
-    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
+    if (sp < .1 && moved.has(i) && I.hd > .25 && I.gap > .08 && I.gap < 90 && !HUNG[i] && !allowed(HANGS, nm, r.t)) { const N = rows[k + 1]?.I[i]; if (N && N.v && N.c && sub3(N.c, I.c) / dt < .1) flK.push(k); }
   });
   span('self-moving', nm, mvK, s => `moves ${(sub3(rows[s].I[i].c, rows[s - 1].I[i].c) / dt).toFixed(1)} m/s with no hand on it (nearest hand ${rows[s].I[i].hd.toFixed(2)} m): carry it (A.inHand / lib/staging.js carry) or declare it free with a reason`);
   span('hidden-hand', nm, hhK.filter((k, j, a) => (a[j + 2] === k + 2) || (a[j - 2] === k - 2) || (a[j - 1] === k - 1 && a[j + 1] === k + 1)), s => `is held off the ground by a hand the viewer cannot see (${rows[s].I[i].hw || 'hand'}: behind the body, or inside the prop): it reads as hanging in the air. Rest it on the camera-side hand (lib/staging.js track), in both hands, or turn the holder`);
