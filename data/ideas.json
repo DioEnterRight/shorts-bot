@@ -5925,6 +5925,24 @@
       "video_id": "20261229-010638-en-the-pet-rock",
       "status": "produced",
       "created": "2026-12-29T03:44+05:30"
+    },
+    {
+      "canonical_en": "Why do New Year's resolutions about money fail by mid-January, and what does the 'what-the-hell effect' do to a budget?",
+      "question": "Why does one small slip make you give up your whole plan?",
+      "hook": "If you blow one day of your budget, you will probably blow the rest.",
+      "angle": "The 'what-the-hell effect' is shown with one piggy bank and one cake. A real study framed it, and the fix is a small rule instead of a big promise.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261229-034622-en-the-what-the-hell-effect-and",
+      "status": "produced",
+      "created": "2026-12-29T04:44+05:30"
     }
   ],
   "backlog": [

@@ -11506,6 +11506,32 @@
       "tag": "vid-20261229-010638-en-the-pet-rock",
       "status": "queued",
       "created": "2026-12-29T03:44+05:30"
+    },
+    {
+      "id": "20261229-034622-en-the-what-the-hell-effect-and",
+      "title": "Why One Slip Ruins the Whole Budget",
+      "topic": "The what-the-hell effect and budgets",
+      "canonical_en": "Why do New Year's resolutions about money fail by mid-January, and what does the 'what-the-hell effect' do to a budget?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "self_improvement",
+      "hook_type": "what_if",
+      "hook_line": "If you blow one day of your budget, you'll probably blow the rest.",
+      "duration": 71.55,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "the_experiment",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "tag": "vid-20261229-034622-en-the-what-the-hell-effect-and",
+      "status": "queued",
+      "created": "2026-12-29T04:44+05:30"
     }
   ],
   "version": 2,
