@@ -6864,7 +6864,8 @@
       "ig_state": "posted",
       "yt_video_id": "C8QieVTanSE",
       "yt_state": "posted",
-      "published_at": "2026-12-14T22:02+05:30"
+      "published_at": "2026-12-14T22:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-193334-en-why-deposited-checks-are-hel",
@@ -11410,7 +11411,11 @@
       },
       "tag": "vid-20261228-195239-en-the-roman-emperor-bought-at",
       "status": "queued",
-      "created": "2026-12-28T21:25+05:30"
+      "created": "2026-12-28T21:25+05:30",
+      "slot": "2026-12-29 00:00",
+      "ig_media_id": "18121410755615306",
+      "ig_link": "https://www.instagram.com/reel/DhgJvgRBBio/",
+      "ig_state": "posted"
     },
     {
       "id": "20261228-212751-hi-buying-coolers-in-winter-and",
