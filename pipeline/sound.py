@@ -59,7 +59,12 @@ def mix(voice_wav, sfx_events, mood, sfx_db=-10.0):
     music = np.pad(music, ((0, n - len(music)), (0, 0)))
     sfx = np.zeros((n, 2))
     for t, name in sfx_events:
-        A.place(sfx, A.SFX[name](), float(t), 0.8)
+        if isinstance(name, dict) and "library_id" in name:
+            from .sound_library import reviewed_audio
+            clip = reviewed_audio(name, sr)
+        else:
+            clip = A.SFX[name]()
+        A.place(sfx, clip, float(t), 0.8)
     env = A.lp(np.abs(voice).mean(1), 6, 1)
     gate = env > np.percentile(env[env > 0], 40) * 0.5
     vref = np.sqrt(np.mean(voice[gate] ** 2))
@@ -81,13 +86,25 @@ def mix(voice_wav, sfx_events, mood, sfx_db=-10.0):
     return voice + music + sfx
 
 
+def master(x):
+    """The finished mix at -14 LUFS with its true peak under -1.5 dBTP, both measured on the result: a mix outside -14 +-1 LUFS or over -1 dBTP stops here."""
+    from .sz_loud import limit, lufs, true_peak
+
+    for _ in range(4):      # the limiter takes a little loudness away: level again
+        x = limit(x * 10 ** ((-14.0 - lufs(x)) / 20), -1.5)
+    got, peak = lufs(x), true_peak(x)
+    log(f"sound: master {got:.1f} LUFS, true peak {peak:.1f} dBTP")
+    if not (-15.0 <= got <= -13.0 and peak <= -1.0):
+        raise RuntimeError(f"master at {got:.1f} LUFS, true peak {peak:.1f} dBTP (want -14 +-1 and at most -1)")
+    return x
+
+
 def finish(picture, voice_wav, sfx_events, mood, cfg, out):
     """silent picture + voice -> final mp4 with the mix at -14 LUFS"""
     st = cfg["studio"]
     work = out.parent
-    raw = work / "mix_raw.wav"
-    sf.write(raw, mix(voice_wav, sfx_events, mood, float(st.get("sfx_db", -10))).astype(np.float32), A.SR)
-    A.loudness(str(raw), str(work / "mix.wav"), -14.0)
+    x = mix(voice_wav, sfx_events, mood, float(st.get("sfx_db", -10)))
+    sf.write(work / "mix.wav", master(x), A.SR, subtype="PCM_16")
     run(
         [
             "ffmpeg",
