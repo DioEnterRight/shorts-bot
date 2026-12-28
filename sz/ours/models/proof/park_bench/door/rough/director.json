@@ -1,13 +1,13 @@
 {
  "id": "park_bench",
  "stage": "rough",
- "module_sha": "f0cebba96b83b32b",
+ "module_sha": "c07aa3616624b0e5",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "f0cebba96b83b32b+5363e5cede8af401+rough",
+  "film_sha": "c07aa3616624b0e5+5363e5cede8af401+rough",
   "sight": "8093",
   "verdict": "pass",
   "pass": true,

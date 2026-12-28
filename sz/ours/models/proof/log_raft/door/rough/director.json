@@ -1,13 +1,13 @@
 {
  "id": "log_raft",
  "stage": "rough",
- "module_sha": "932da80c911c7e2b",
+ "module_sha": "05fb72fb85067ecc",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "932da80c911c7e2b+5363e5cede8af401+rough",
+  "film_sha": "05fb72fb85067ecc+5363e5cede8af401+rough",
   "sight": "1342",
   "verdict": "pass",
   "pass": true,

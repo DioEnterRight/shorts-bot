@@ -1,13 +1,13 @@
 {
  "id": "kattumaram",
  "stage": "final",
- "module_sha": "30d37c56f6f111c1",
+ "module_sha": "8afad7bc6da441f4",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "30d37c56f6f111c1+5363e5cede8af401+final",
+  "film_sha": "8afad7bc6da441f4+5363e5cede8af401+final",
   "sight": "6369",
   "verdict": "pass",
   "pass": true,

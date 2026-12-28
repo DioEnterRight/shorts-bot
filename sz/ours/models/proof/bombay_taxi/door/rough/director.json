@@ -1,13 +1,13 @@
 {
  "id": "bombay_taxi",
  "stage": "rough",
- "module_sha": "2722526d29e9c141",
+ "module_sha": "3884c3a183443dcf",
  "film_sha": "6fbb77a445df3bab",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2722526d29e9c141+6fbb77a445df3bab+rough",
+  "film_sha": "3884c3a183443dcf+6fbb77a445df3bab+rough",
   "sight": "6173",
   "verdict": "pass",
   "pass": true,

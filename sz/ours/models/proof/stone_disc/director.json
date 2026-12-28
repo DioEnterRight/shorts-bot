@@ -1,12 +1,12 @@
 {
  "id": "stone_disc",
- "module_sha": "50720b0d0e0559b0",
+ "module_sha": "29c0321ff09bf011",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "50720b0d0e0559b0",
+  "film_sha": "29c0321ff09bf011",
   "sight": "7921",
   "verdict": "pass",
   "pass": true,

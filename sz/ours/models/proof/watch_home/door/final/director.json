@@ -1,13 +1,13 @@
 {
  "id": "watch_home",
  "stage": "final",
- "module_sha": "7d7baa8de06fdc82",
+ "module_sha": "8dd149f7df1da66f",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "7d7baa8de06fdc82+04acf6838a38b083+final",
+  "film_sha": "8dd149f7df1da66f+04acf6838a38b083+final",
   "sight": "8861",
   "verdict": "pass",
   "pass": true,

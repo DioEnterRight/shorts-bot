@@ -1,12 +1,12 @@
 {
  "id": "barbed_wire_fence",
- "module_sha": "fc973a344604b121",
+ "module_sha": "9815832d03646bf9",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fc973a344604b121",
+  "film_sha": "9815832d03646bf9",
   "sight": "5239",
   "verdict": "pass",
   "pass": true,

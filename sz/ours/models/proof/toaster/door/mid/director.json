@@ -1,13 +1,13 @@
 {
  "id": "toaster",
  "stage": "mid",
- "module_sha": "fc56a56ff12b51ed",
+ "module_sha": "070e5038805f03e1",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fc56a56ff12b51ed+2599cd160bb75448+mid",
+  "film_sha": "070e5038805f03e1+2599cd160bb75448+mid",
   "sight": "8750",
   "verdict": "pass",
   "pass": true,

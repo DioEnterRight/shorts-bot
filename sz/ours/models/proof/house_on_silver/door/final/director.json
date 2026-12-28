@@ -1,13 +1,13 @@
 {
  "id": "house_on_silver",
  "stage": "final",
- "module_sha": "8e57c117dadf48b7",
+ "module_sha": "1c8d937e312d29f4",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "8e57c117dadf48b7+2599cd160bb75448+final",
+  "film_sha": "1c8d937e312d29f4+2599cd160bb75448+final",
   "sight": "4297",
   "verdict": "pass",
   "pass": true,

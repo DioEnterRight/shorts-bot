@@ -1,13 +1,13 @@
 {
  "id": "stone_crypt",
  "stage": "rough",
- "module_sha": "913ad723c70f3cd4",
+ "module_sha": "22cc9533a56e1c83",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "913ad723c70f3cd4+5363e5cede8af401+rough",
+  "film_sha": "22cc9533a56e1c83+5363e5cede8af401+rough",
   "sight": "6015",
   "verdict": "pass",
   "pass": true,

@@ -1,12 +1,12 @@
 {
  "id": "toaster",
- "module_sha": "fc56a56ff12b51ed",
- "hands_sha": "e0d8a763ac3e6243",
+ "module_sha": "070e5038805f03e1",
+ "hands_sha": "170219c11f99de05",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fc56a56ff12b51ed+e0d8a763ac3e6243",
+  "film_sha": "070e5038805f03e1+170219c11f99de05",
   "sight": "3581",
   "verdict": "pass",
   "pass": true,

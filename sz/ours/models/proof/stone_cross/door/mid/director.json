@@ -1,13 +1,13 @@
 {
  "id": "stone_cross",
  "stage": "mid",
- "module_sha": "645031ab41c4b38d",
+ "module_sha": "ebf1f2993be03f93",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "645031ab41c4b38d+5363e5cede8af401+mid",
+  "film_sha": "ebf1f2993be03f93+5363e5cede8af401+mid",
   "sight": "3188",
   "verdict": "pass",
   "pass": true,

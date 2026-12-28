@@ -40,7 +40,9 @@
    "youtube",
    "yt_guard",
    "qc",
-   "branding"
+   "branding",
+   "skill_film",
+   "voice_farm"
   ],
   "sz/ours/tools/": [
    "checker_claude.py",
@@ -71,7 +73,9 @@
    "cast_lib.py",
    "cast_round.py",
    "sheet.py",
-   "pack_simplify.mjs"
+   "pack_simplify.mjs",
+   "place_check.py",
+   "second_maker.sh"
   ]
  },
  "why": {

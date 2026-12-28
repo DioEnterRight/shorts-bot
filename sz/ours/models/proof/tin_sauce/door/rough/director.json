@@ -1,13 +1,13 @@
 {
  "id": "tin_sauce",
  "stage": "rough",
- "module_sha": "b6b510e2b7b0c17e",
+ "module_sha": "cb3d81d2cf21f068",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b6b510e2b7b0c17e+04acf6838a38b083+rough",
+  "film_sha": "cb3d81d2cf21f068+04acf6838a38b083+rough",
   "sight": "2883",
   "verdict": "pass",
   "pass": true,

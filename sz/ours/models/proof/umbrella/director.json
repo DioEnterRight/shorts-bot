@@ -1,12 +1,12 @@
 {
  "id": "umbrella",
- "module_sha": "e31ae836b3c9bb43",
- "hands_sha": "e6e65fdef1bbdf39",
+ "module_sha": "44f7f5b7da87eaee",
+ "hands_sha": "30246205c3b9bda9",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e31ae836b3c9bb43+e6e65fdef1bbdf39",
+  "film_sha": "44f7f5b7da87eaee+30246205c3b9bda9",
   "sight": "7884",
   "verdict": "pass",
   "pass": true,

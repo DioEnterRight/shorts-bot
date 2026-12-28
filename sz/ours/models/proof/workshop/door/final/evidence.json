@@ -1,7 +1,7 @@
 {
  "id": "workshop",
  "stage": "final",
- "module_sha": "33d65f3f894cbf3a",
+ "module_sha": "32b55f6338bc57d4",
  "film_sha": "f4efa97f7d42b09f",
  "opencheck": true,
  "walkcheck": true,

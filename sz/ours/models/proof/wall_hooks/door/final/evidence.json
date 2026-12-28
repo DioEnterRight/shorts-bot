@@ -1,7 +1,7 @@
 {
  "id": "wall_hooks",
  "stage": "final",
- "module_sha": "dd7569c94e54be71",
+ "module_sha": "4e5a33a12bec65a3",
  "film_sha": "177b0e7dff1dae5a",
  "opencheck": true,
  "walkcheck": true,

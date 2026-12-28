@@ -1,13 +1,13 @@
 {
  "id": "ship_cannon",
  "stage": "rough",
- "module_sha": "949148f3cfd4ca8e",
+ "module_sha": "ee7b72acf8ec4ce1",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "949148f3cfd4ca8e+5363e5cede8af401+rough",
+  "film_sha": "ee7b72acf8ec4ce1+5363e5cede8af401+rough",
   "sight": "2339",
   "verdict": "pass",
   "pass": true,

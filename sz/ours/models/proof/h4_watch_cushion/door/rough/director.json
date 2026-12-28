@@ -1,13 +1,13 @@
 {
  "id": "h4_watch_cushion",
  "stage": "rough",
- "module_sha": "d7b74457cb274258",
+ "module_sha": "cab8b839677ab2e3",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "d7b74457cb274258+04acf6838a38b083+rough",
+  "film_sha": "cab8b839677ab2e3+04acf6838a38b083+rough",
   "sight": "5439",
   "verdict": "pass",
   "pass": true,

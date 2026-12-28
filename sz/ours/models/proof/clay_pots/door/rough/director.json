@@ -1,13 +1,13 @@
 {
  "id": "clay_pots",
  "stage": "rough",
- "module_sha": "c1e03712c0cbc672",
+ "module_sha": "ac3c06fca28a77f3",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c1e03712c0cbc672+5363e5cede8af401+rough",
+  "film_sha": "ac3c06fca28a77f3+5363e5cede8af401+rough",
   "sight": "6293",
   "verdict": "pass",
   "pass": true,

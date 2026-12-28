@@ -1,12 +1,12 @@
 {
  "id": "schoolhouse_clock",
- "module_sha": "ae02bf2838ec13bb",
- "hands_sha": "6cd2b4aedac9cf97",
+ "module_sha": "3d6c821834be9a1d",
+ "hands_sha": "0e59d44f3bdb8928",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "ae02bf2838ec13bb+6cd2b4aedac9cf97",
+  "film_sha": "3d6c821834be9a1d+0e59d44f3bdb8928",
   "sight": "5164",
   "verdict": "pass",
   "pass": true,

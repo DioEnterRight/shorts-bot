@@ -1,13 +1,13 @@
 {
  "id": "workshop",
  "stage": "mid",
- "module_sha": "33d65f3f894cbf3a",
+ "module_sha": "32b55f6338bc57d4",
  "film_sha": "f4efa97f7d42b09f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "33d65f3f894cbf3a+f4efa97f7d42b09f+mid",
+  "film_sha": "32b55f6338bc57d4+f4efa97f7d42b09f+mid",
   "sight": "3808",
   "verdict": "pass",
   "pass": true,

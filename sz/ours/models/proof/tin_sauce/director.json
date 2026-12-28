@@ -1,12 +1,12 @@
 {
  "id": "tin_sauce",
- "module_sha": "b6b510e2b7b0c17e",
- "hands_sha": "7263616d3f8d94fa",
+ "module_sha": "cb3d81d2cf21f068",
+ "hands_sha": "c071dcae81d2c43d",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "b6b510e2b7b0c17e+7263616d3f8d94fa",
+  "film_sha": "cb3d81d2cf21f068+c071dcae81d2c43d",
   "sight": "9197",
   "verdict": "pass",
   "pass": true,

@@ -1,13 +1,13 @@
 {
  "id": "deer_head",
  "stage": "rough",
- "module_sha": "2027810548c4402a",
+ "module_sha": "8829a1f8d824f518",
  "film_sha": "177b0e7dff1dae5a",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2027810548c4402a+177b0e7dff1dae5a+rough",
+  "film_sha": "8829a1f8d824f518+177b0e7dff1dae5a+rough",
   "sight": "5870",
   "verdict": "pass",
   "pass": true,

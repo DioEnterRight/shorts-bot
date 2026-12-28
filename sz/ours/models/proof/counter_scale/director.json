@@ -1,12 +1,12 @@
 {
  "id": "counter_scale",
- "module_sha": "fbbab36a965a78f1",
+ "module_sha": "e3536f7754c49675",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fbbab36a965a78f1",
+  "film_sha": "e3536f7754c49675",
   "sight": "4295",
   "verdict": "pass",
   "pass": true,

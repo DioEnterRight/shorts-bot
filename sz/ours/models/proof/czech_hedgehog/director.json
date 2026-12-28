@@ -1,12 +1,12 @@
 {
  "id": "czech_hedgehog",
- "module_sha": "71c3f6ef1b438cf8",
+ "module_sha": "dc66e1b792ce7716",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "71c3f6ef1b438cf8",
+  "film_sha": "dc66e1b792ce7716",
   "sight": "4161",
   "verdict": "pass",
   "pass": true,

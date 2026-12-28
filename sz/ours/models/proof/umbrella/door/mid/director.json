@@ -1,13 +1,13 @@
 {
  "id": "umbrella",
  "stage": "mid",
- "module_sha": "e31ae836b3c9bb43",
+ "module_sha": "44f7f5b7da87eaee",
  "film_sha": "89e62d1925883381",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e31ae836b3c9bb43+89e62d1925883381+mid",
+  "film_sha": "44f7f5b7da87eaee+89e62d1925883381+mid",
   "sight": "3055",
   "verdict": "pass",
   "pass": true,

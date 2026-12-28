@@ -1,13 +1,13 @@
 {
  "id": "earth_mound",
  "stage": "final",
- "module_sha": "3d073f0c860da24c",
+ "module_sha": "281020842b0a08d9",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "3d073f0c860da24c+5363e5cede8af401+final",
+  "film_sha": "281020842b0a08d9+5363e5cede8af401+final",
   "sight": "7245",
   "verdict": "pass",
   "pass": true,

@@ -1,12 +1,12 @@
 {
  "id": "thumb_ruler",
- "module_sha": "fc855f7ee746a5bc",
- "hands_sha": "bef02253ffc7029a",
+ "module_sha": "2ca65e9c80ecf416",
+ "hands_sha": "355fa975f8223af9",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fc855f7ee746a5bc+bef02253ffc7029a",
+  "film_sha": "2ca65e9c80ecf416+355fa975f8223af9",
   "sight": "2495",
   "verdict": "pass",
   "pass": true,

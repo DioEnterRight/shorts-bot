@@ -1,13 +1,13 @@
 {
  "id": "barbed_wire_fence",
  "stage": "mid",
- "module_sha": "fc973a344604b121",
+ "module_sha": "9815832d03646bf9",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "fc973a344604b121+5363e5cede8af401+mid",
+  "film_sha": "9815832d03646bf9+5363e5cede8af401+mid",
   "sight": "3539",
   "verdict": "pass",
   "pass": true,

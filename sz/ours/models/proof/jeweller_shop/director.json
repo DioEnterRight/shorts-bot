@@ -1,12 +1,12 @@
 {
  "id": "jeweller_shop",
- "module_sha": "0ab199299fe1b0f5",
+ "module_sha": "bdd7e91d5c29f777",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "0ab199299fe1b0f5",
+  "film_sha": "bdd7e91d5c29f777",
   "sight": "7544",
   "verdict": "pass",
   "pass": true,

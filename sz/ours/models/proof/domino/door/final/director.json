@@ -1,13 +1,13 @@
 {
  "id": "domino",
  "stage": "final",
- "module_sha": "190459badf457a8d",
+ "module_sha": "610fc83b5e1c43dc",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "190459badf457a8d+04acf6838a38b083+final",
+  "film_sha": "610fc83b5e1c43dc+04acf6838a38b083+final",
   "sight": "9442",
   "verdict": "pass",
   "pass": true,

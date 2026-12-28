@@ -1,12 +1,12 @@
 {
  "id": "park_bench",
- "module_sha": "f0cebba96b83b32b",
+ "module_sha": "c07aa3616624b0e5",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "f0cebba96b83b32b",
+  "film_sha": "c07aa3616624b0e5",
   "sight": "3527",
   "verdict": "pass",
   "pass": true,

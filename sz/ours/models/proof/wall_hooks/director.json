@@ -1,12 +1,12 @@
 {
  "id": "wall_hooks",
- "module_sha": "dd7569c94e54be71",
+ "module_sha": "4e5a33a12bec65a3",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "dd7569c94e54be71",
+  "film_sha": "4e5a33a12bec65a3",
   "sight": "8669",
   "verdict": "pass",
   "pass": true,

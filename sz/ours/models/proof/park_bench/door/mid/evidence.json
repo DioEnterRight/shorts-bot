@@ -1,7 +1,7 @@
 {
  "id": "park_bench",
  "stage": "mid",
- "module_sha": "f0cebba96b83b32b",
+ "module_sha": "c07aa3616624b0e5",
  "film_sha": "5363e5cede8af401",
  "opencheck": true,
  "walkcheck": true,

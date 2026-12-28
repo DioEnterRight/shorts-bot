@@ -1,12 +1,12 @@
 {
  "id": "auction_clock",
- "module_sha": "f7d51489b4238f73",
- "hands_sha": "64793eb05785b046",
+ "module_sha": "64bf78c0b4ed4084",
+ "hands_sha": "52fade4646711a48",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "f7d51489b4238f73+64793eb05785b046",
+  "film_sha": "64bf78c0b4ed4084+52fade4646711a48",
   "sight": "1773",
   "verdict": "pass",
   "pass": true,

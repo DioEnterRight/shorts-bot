@@ -1,12 +1,12 @@
 {
  "id": "mailbox_red",
- "module_sha": "a74212c7e3ed6922",
- "hands_sha": "6e5a5f7f37002f31",
+ "module_sha": "6efe9749fbcb3ef3",
+ "hands_sha": "1738f4734651f474",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "a74212c7e3ed6922+6e5a5f7f37002f31",
+  "film_sha": "6efe9749fbcb3ef3+1738f4734651f474",
   "sight": "2808",
   "verdict": "pass",
   "pass": true,

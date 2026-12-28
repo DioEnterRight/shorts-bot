@@ -1,13 +1,13 @@
 {
  "id": "bank",
  "stage": "mid",
- "module_sha": "e445939d2df475ba",
+ "module_sha": "782d9736be2181f8",
  "film_sha": "1b7b38d57aa744cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e445939d2df475ba+1b7b38d57aa744cc+mid",
+  "film_sha": "782d9736be2181f8+1b7b38d57aa744cc+mid",
   "sight": "6151",
   "verdict": "pass",
   "pass": true,

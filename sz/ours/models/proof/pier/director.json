@@ -1,12 +1,12 @@
 {
  "id": "pier",
- "module_sha": "9b25ad9154b0b95f",
+ "module_sha": "60fac06872d58c72",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "9b25ad9154b0b95f",
+  "film_sha": "60fac06872d58c72",
   "sight": "1654",
   "verdict": "pass",
   "pass": true,

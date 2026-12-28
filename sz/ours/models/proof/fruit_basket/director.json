@@ -1,12 +1,12 @@
 {
  "id": "fruit_basket",
- "module_sha": "e298077569ed517c",
- "hands_sha": "7b7b73e425262413",
+ "module_sha": "2d4256c089bf7200",
+ "hands_sha": "3016292486f57366",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e298077569ed517c+7b7b73e425262413",
+  "film_sha": "2d4256c089bf7200+3016292486f57366",
   "sight": "5493",
   "verdict": "pass",
   "pass": true,

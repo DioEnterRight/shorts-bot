@@ -1,13 +1,13 @@
 {
  "id": "hostel_drone",
  "stage": "rough",
- "module_sha": "471e6ba75a9c9e55",
+ "module_sha": "2031e79ae8db72f9",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "471e6ba75a9c9e55+5363e5cede8af401+rough",
+  "film_sha": "2031e79ae8db72f9+5363e5cede8af401+rough",
   "sight": "3453",
   "verdict": "pass",
   "pass": true,

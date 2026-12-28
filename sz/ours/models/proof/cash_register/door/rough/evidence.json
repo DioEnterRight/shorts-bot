@@ -1,7 +1,7 @@
 {
  "id": "cash_register",
  "stage": "rough",
- "module_sha": "4b1481053b354484",
+ "module_sha": "8286423889d7b9ed",
  "film_sha": "2599cd160bb75448",
  "opencheck": true,
  "walkcheck": true,

@@ -1,7 +1,7 @@
 {
  "id": "mail_van",
  "stage": "mid",
- "module_sha": "2e7e7b67a137bf66",
+ "module_sha": "0f17fc58bfedfd7a",
  "film_sha": "0a2e40c22acded35",
  "opencheck": true,
  "walkcheck": true,

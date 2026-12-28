@@ -1,12 +1,12 @@
 {
  "id": "watch_home",
- "module_sha": "7d7baa8de06fdc82",
- "hands_sha": "de591034a28a823c",
+ "module_sha": "8dd149f7df1da66f",
+ "hands_sha": "82bb60a55e65705e",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "7d7baa8de06fdc82+de591034a28a823c",
+  "film_sha": "8dd149f7df1da66f+82bb60a55e65705e",
   "sight": "6622",
   "verdict": "pass",
   "pass": true,

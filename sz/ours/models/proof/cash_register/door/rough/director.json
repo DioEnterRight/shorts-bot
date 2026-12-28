@@ -1,13 +1,13 @@
 {
  "id": "cash_register",
  "stage": "rough",
- "module_sha": "4b1481053b354484",
+ "module_sha": "8286423889d7b9ed",
  "film_sha": "2599cd160bb75448",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "4b1481053b354484+2599cd160bb75448+rough",
+  "film_sha": "8286423889d7b9ed+2599cd160bb75448+rough",
   "sight": "9469",
   "verdict": "pass",
   "pass": true,

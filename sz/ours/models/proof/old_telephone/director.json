@@ -1,12 +1,12 @@
 {
  "id": "old_telephone",
- "module_sha": "625e2faa42a7c097",
- "hands_sha": "1606c7c5d862138f",
+ "module_sha": "874d9c2db0eac460",
+ "hands_sha": "f28cdf991340405b",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "625e2faa42a7c097+1606c7c5d862138f",
+  "film_sha": "874d9c2db0eac460+f28cdf991340405b",
   "sight": "5350",
   "verdict": "pass",
   "pass": true,

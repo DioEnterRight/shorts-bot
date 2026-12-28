@@ -1,13 +1,13 @@
 {
  "id": "stone_disc",
  "stage": "mid",
- "module_sha": "50720b0d0e0559b0",
+ "module_sha": "29c0321ff09bf011",
  "film_sha": "5363e5cede8af401",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "50720b0d0e0559b0+5363e5cede8af401+mid",
+  "film_sha": "29c0321ff09bf011+5363e5cede8af401+mid",
   "sight": "9428",
   "verdict": "pass",
   "pass": true,

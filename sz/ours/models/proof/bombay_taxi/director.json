@@ -1,12 +1,12 @@
 {
  "id": "bombay_taxi",
- "module_sha": "2722526d29e9c141",
+ "module_sha": "3884c3a183443dcf",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "2722526d29e9c141",
+  "film_sha": "3884c3a183443dcf",
   "sight": "2584",
   "verdict": "pass",
   "pass": true,

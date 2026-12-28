@@ -1,12 +1,12 @@
 {
  "id": "striped_scarf",
- "module_sha": "e8fc747550ebf392",
+ "module_sha": "aa541e7b41cfafc9",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e8fc747550ebf392",
+  "film_sha": "aa541e7b41cfafc9",
   "sight": "1934",
   "verdict": "pass",
   "pass": true,

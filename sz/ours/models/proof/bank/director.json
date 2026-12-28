@@ -1,12 +1,12 @@
 {
  "id": "bank",
- "module_sha": "e445939d2df475ba",
- "hands_sha": "8f6166da739ccf10",
+ "module_sha": "782d9736be2181f8",
+ "hands_sha": "1e8b9c8af46151c2",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "e445939d2df475ba+8f6166da739ccf10",
+  "film_sha": "782d9736be2181f8+1e8b9c8af46151c2",
   "sight": "5404",
   "verdict": "pass",
   "pass": true,

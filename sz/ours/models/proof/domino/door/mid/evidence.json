@@ -1,7 +1,7 @@
 {
  "id": "domino",
  "stage": "mid",
- "module_sha": "190459badf457a8d",
+ "module_sha": "610fc83b5e1c43dc",
  "film_sha": "04acf6838a38b083",
  "opencheck": true,
  "walkcheck": true,

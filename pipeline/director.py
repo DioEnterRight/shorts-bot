@@ -50,6 +50,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 from pipeline import effects, intended, judge_rules, story_craft
@@ -140,10 +141,11 @@ def library_packet(lang: str = "en") -> str:
     """The big models that exist, for the writer of a story: a "models" row passes only with the library's own words (until 26 December 2026 the writer never saw them, so no film of the
     automatic maker could pass its script). Short, because a free model's brief has a cap: places, vehicles and machines of this language's stories; parts and small props are no models."""
     rows: dict[tuple, list[str]] = {}
+    many = Counter(e["id"].split("_")[0] for e in library())      # a place brings its things with it (workshop_chisel, cabin_bowl: over ten of one name): the place is the model, not each spoon
     for e in library():
         i, f = e["id"], facts().get(e["id"])
-        size = e.get("target_m") or []
-        if not f or "_" in i and i.split("_")[0] in ("grocery", "ward") or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
+        size = e.get("target_m") or e.get("size_m") or []
+        if not f or "_" in i and (i.split("_")[0] in ("grocery", "ward") or many[i.split("_")[0]] > 10 and not e.get("target_m")) or size and max(size) < .7 or (str(f.get("region")) == "India") != (lang == "hi") and str(f.get("region")) != "any":
             continue
         rows.setdefault((str(f.get("kind")), str(_power(f)), "-".join(map(str, f.get("era") or ["any"])), str(f.get("region"))), []).append(i)
     text = "\n".join(f"{k}|{p}|{e}|{r}|{', '.join(v[:3])}" for (k, p, e, r), v in sorted(rows.items()))
@@ -183,7 +185,10 @@ def step_brief(step: str, lang: str = "en", claude: bool = True, needs: list | N
     if sound and step != "script":
         parts.append(sound)
     parts.append(sz_gate.rules_packet(lang))
-    parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + mistakes_packet())
+    known = mistakes_packet()
+    if step == "script":      # the picture's look, the mix and the upload are not the writer's: the library's list needs that room in a free model's brief
+        known = re.sub(r"(?ms)^## (?:Look|Sound, final, publish) \(.*?(?=^## |\Z)", "", known).rstrip()
+    parts.append("MISTAKES ALREADY MADE (read first, never repeat):\n" + known)
     if needs:
         parts.append("MODELS THE SCRIPT NEEDS (type, traction, era, region; the picture must match):\n" + json.dumps(needs, ensure_ascii=False, indent=1))
     return "\n\n".join(x for x in parts if x)

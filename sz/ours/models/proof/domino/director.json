@@ -1,12 +1,12 @@
 {
  "id": "domino",
- "module_sha": "190459badf457a8d",
+ "module_sha": "610fc83b5e1c43dc",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "190459badf457a8d",
+  "film_sha": "610fc83b5e1c43dc",
   "sight": "4572",
   "verdict": "pass",
   "pass": true,

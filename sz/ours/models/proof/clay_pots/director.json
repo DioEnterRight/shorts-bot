@@ -1,12 +1,12 @@
 {
  "id": "clay_pots",
- "module_sha": "c1e03712c0cbc672",
- "hands_sha": "08c9c6e212d87138",
+ "module_sha": "ac3c06fca28a77f3",
+ "hands_sha": "b0cfbad996960bd1",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "c1e03712c0cbc672+08c9c6e212d87138",
+  "film_sha": "ac3c06fca28a77f3+b0cfbad996960bd1",
   "sight": "9736",
   "verdict": "pass",
   "pass": true,
