@@ -63,3 +63,18 @@ Changed since r3: a full rudder (35 degrees) was exactly 2 turns of the wheel, s
 
 Checks on this module: spec ok; open pass; walk pass, 34 of 34 parts in 78 s. Film page drawn at 11.70 s and 0.45 s and 1.0 s after the start of each of the 34 openings (65 moments): no lib_test line; before the change the same page said 'steering wheel' at 11.70 s.
 Also drawn 0.15 s after the start of each opening (32 moments, where the old fault showed): no lib_test line.
+
+## r5 after the mid film (8 views: 0, 1, 2, 5, 6, 7, 8, 11; 209,760 triangles, module 1cd3a6d2b0e152ac)
+Pictures of r5 seen: small.jpg (all 8 views), film_old_new.jpg (film stills old over new at 6.8, 14.5, 16.5, 60.5, 60.95, 75.55, 76.25 and 76.8 s, with close cuts), hands/counter (both grip crops).
+- defects: none that needs a change.
+
+Changed since r4:
+- Stove: the flat orange sheet is gone. The body is cut open: a collar round the mouth, a dark fire brick lining 18 cm deep, five grate bars, an ash bed under them, 27 coals (black, red, orange) in nine rows that rise to the back. The camera goes in to it (75.9 to 78 s) and the door opens at 75.5 s, so it stands nearly open at 76.25 s; the bunk drawer opens before it, at 74.75 s. With the door shut no glow shows (75.55 s).
+- Knife switch: the blades lay flat and were seen on their thin side only when pulled out. They stand on edge now, with a cross bar, a grip and fixed clips on the slate; the camera looks from the side (60.7 to 62 s).
+- Propeller aperture: a strip of bare oak (the keelson) hung 3 cm below its upper edge; it is lifted away. The notched line on the aft face of the post at 14 to 15 s is the shadow of the propeller: with the blades turned a quarter it moved with them, and in view 1 the edge is straight. Left as it is.
+- Side windows: the sash falls its whole height (.60 m, was .46) and the runners and the box in the wall go down with it; the right one opens at 6.3 s, where the camera passes its side.
+- Hand places: kinds bar, pull and knob only, each on its piece, the wheelhouse door handle first.
+
+Checks on this module: spec ok; open pass; walk pass, 34 of 34 parts in 78 s; hand test (counter) stagecheck pass; place check ok; film registered. The film stills were drawn before the last two edits of the module (hand places, one line in `fixed`), which draw nothing.
+
+Film page under the stage check (780 frames, place=1) on this module: pass, no findings; no sliding part is called floating.

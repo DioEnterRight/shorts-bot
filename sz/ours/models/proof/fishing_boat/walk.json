@@ -1,13 +1,13 @@
 {
  "id": "fishing_boat",
- "module_sha": "68a7e7c034edf021",
+ "module_sha": "1cd3a6d2b0e152ac",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 78,
  "worked": "34 of 34",
  "starts": {
   "wheelhouse door": 19.8,
-  "side window right": 16.3,
+  "side window right": 6.3,
   "side window left": 16.05,
   "engine hatch": 40.3,
   "skylight lid right": 23.55,
@@ -35,8 +35,8 @@
   "fuel pump lever": 44.8,
   "vice handle": 52.3,
   "pound board": 62.15,
-  "bunk drawer": 76.55,
-  "stove door": 75.8,
+  "bunk drawer": 74.75,
+  "stove door": 75.5,
   "cupboard door": 72.55,
   "cabin light switch": 39.05,
   "lantern switch": 39.3
@@ -64,7 +64,7 @@
    "what": "engine room",
    "rule": "rooms",
    "ok": true,
-   "detail": "19.0 s inside, 30 of 31 named parts in the picture"
+   "detail": "19.0 s inside, 31 of 31 named parts in the picture"
   },
   {
    "what": "fish hold",
@@ -112,17 +112,23 @@
    "what": "side window right",
    "rule": "works",
    "ok": true,
-   "detail": "16.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "detail": "6.3 s: seen at 3 of 5 moments, moves 97 % of its way",
    "t": [
-    16.3,
-    17.2
+    6.3,
+    7.2
    ],
    "box": [
     [
-     0.049,
-     0.045,
-     0.284,
-     0.063
+     -0.312,
+     0.632,
+     -0.175,
+     0.641
+    ],
+    [
+     0.222,
+     0.524,
+     0.463,
+     0.526
     ]
    ]
   },
@@ -130,7 +136,7 @@
    "what": "side window left",
    "rule": "works",
    "ok": true,
-   "detail": "16.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "detail": "16.1 s: seen at 5 of 5 moments, moves 97 % of its way",
    "t": [
     16.05,
     16.95
@@ -138,15 +144,15 @@
    "box": [
     [
      -0.678,
-     0.429,
-     -0.67,
-     0.43
+     0.426,
+     -0.383,
+     0.435
     ],
     [
-     -0.027,
-     -0.071,
-     0.429,
-     -0.044
+     -0.026,
+     -0.153,
+     0.427,
+     -0.126
     ]
    ]
   },
@@ -467,10 +473,10 @@
      0.293
     ],
     [
-     0.586,
-     0.027,
-     0.994,
-     0.679
+     0.439,
+     0.011,
+     0.993,
+     0.655
     ]
    ]
   },
@@ -488,13 +494,13 @@
      -1,
      -0.458,
      -0.907,
-     -0.222
+     -0.198
     ],
     [
-     -0.803,
+     -0.78,
      -0.471,
      -0.593,
-     -0.202
+     -0.185
     ]
    ]
   },
@@ -629,10 +635,10 @@
    ],
    "box": [
     [
-     -0.116,
-     -0.051,
-     0.156,
-     -0.01
+     -0.009,
+     -0.239,
+     0.468,
+     -0.054
     ]
    ]
   },
@@ -721,13 +727,13 @@
     [
      -0.984,
      0.117,
-     -0.752,
+     -0.755,
      0.212
     ],
     [
-     -0.199,
-     0.111,
-     0.214,
+     -0.197,
+     0.11,
+     0.221,
      0.179
     ]
    ]
@@ -760,23 +766,23 @@
    "what": "bunk drawer",
    "rule": "works",
    "ok": true,
-   "detail": "76.5 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "detail": "74.8 s: seen at 5 of 5 moments, moves 97 % of its way",
    "t": [
-    76.55,
-    77.45
+    74.75,
+    75.65
    ],
    "box": [
     [
-     0.929,
-     -0.672,
-     0.929,
-     -0.672
+     0.546,
+     -0.996,
+     0.992,
+     -0.131
     ],
     [
-     0.502,
-     -0.865,
-     0.917,
-     -0.317
+     0.256,
+     -0.772,
+     0.942,
+     -0.001
     ]
    ]
   },
@@ -784,23 +790,23 @@
    "what": "stove door",
    "rule": "works",
    "ok": true,
-   "detail": "75.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "detail": "75.5 s: seen at 5 of 5 moments, moves 97 % of its way",
    "t": [
-    75.8,
-    76.7
+    75.5,
+    76.4
    ],
    "box": [
     [
-     0.752,
-     -0.668,
-     0.999,
-     -0.52
+     -0.163,
+     -0.161,
+     0.211,
+     0.012
     ],
     [
-     0.654,
-     -0.586,
-     0.778,
-     -0.409
+     0.223,
+     -0.369,
+     0.459,
+     -0.008
     ]
    ]
   },
@@ -815,16 +821,16 @@
    ],
    "box": [
     [
-     0.271,
-     0.578,
-     0.43,
-     0.985
+     0.47,
+     0.51,
+     0.586,
+     0.902
     ],
     [
-     -0.993,
-     -0.115,
-     -0.359,
-     0.538
+     -0.998,
+     -0.141,
+     -0.284,
+     0.624
     ]
    ]
   },

@@ -1,6 +1,6 @@
 {
  "id": "fishing_boat",
- "module_sha": "68a7e7c034edf021",
+ "module_sha": "1cd3a6d2b0e152ac",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -25,7 +25,7 @@
    "limits": {
     "m": [
      0,
-     0.46
+     0.6
     ]
    },
    "source": "A"
@@ -38,7 +38,7 @@
    "limits": {
     "m": [
      0,
-     0.46
+     0.6
     ]
    },
    "source": "A"
@@ -311,7 +311,7 @@
    "limits": {
     "deg": [
      0,
-     70
+     100
     ]
    },
    "source": "A"
@@ -518,13 +518,13 @@
    "opening": "side window right",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 460.0 mm"
+   "detail": "goes in 600.0 mm"
   },
   {
    "opening": "side window right",
    "rule": "limits",
    "ok": true,
-   "detail": "let down: moves 46.0 cm, the real part 46.0 cm (source A)"
+   "detail": "let down: moves 60.0 cm, the real part 60.0 cm (source A)"
   },
   {
    "opening": "side window right",
@@ -548,13 +548,13 @@
    "opening": "side window left",
    "rule": "moves",
    "ok": true,
-   "detail": "goes in 460.0 mm"
+   "detail": "goes in 600.0 mm"
   },
   {
    "opening": "side window left",
    "rule": "limits",
    "ok": true,
-   "detail": "let down: moves 46.0 cm, the real part 46.0 cm (source A)"
+   "detail": "let down: moves 60.0 cm, the real part 60.0 cm (source A)"
   },
   {
    "opening": "side window left",
@@ -1280,25 +1280,25 @@
    "opening": "knife switch",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 4.2 cm from the part's middle (half its size 4.7 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 5.0 cm from the part's middle (half its size 5.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "knife switch",
    "rule": "moves",
    "ok": true,
-   "detail": "turns 70\u00b0 (30 at least)"
+   "detail": "turns 100\u00b0 (30 at least)"
   },
   {
    "opening": "knife switch",
    "rule": "limits",
    "ok": true,
-   "detail": "pulled out: moves 70.0\u00b0, the real part 70.0\u00b0 (source A)"
+   "detail": "pulled out: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
   },
   {
    "opening": "knife switch",
    "rule": "no clip",
    "ok": true,
-   "detail": "226 points move clear of every fixed part"
+   "detail": "206 points move clear of every fixed part"
   },
   {
    "opening": "fuel valve",
@@ -1556,7 +1556,7 @@
    "opening": "cupboard door",
    "rule": "no clip",
    "ok": true,
-   "detail": "453 points move clear of every fixed part"
+   "detail": "452 points move clear of every fixed part"
   },
   {
    "opening": "cabin light switch",
@@ -1652,7 +1652,7 @@
    "opening": "-",
    "rule": "whole",
    "ok": true,
-   "detail": "every part named like one that works does, or is listed: 20 fixed, 6 drawn"
+   "detail": "every part named like one that works does, or is listed: 21 fixed, 5 drawn"
   },
   {
    "opening": "-",
