@@ -9,10 +9,9 @@ def hole_in(names, grow=0):
 
 
 # ---- plaster
-with S.part(name="wall L plaster", longest=2.0):
-    pl(WL, rect(T, D - T, FL, CE), holes(LEFT), 0, PT, "plaster", bevel=0)
-with S.part(name="wall R plaster", longest=2.0):
-    pl(WR, rect(T, D - T, FL, CE), holes(RIGHT), 0, PT, "plaster", bevel=0)
+for F, side, nm in ((WL, LEFT, "wall L plaster"), (WR, RIGHT, "wall R plaster")):
+    with S.part(name=nm, longest=2.6):
+        grid(pl(F, rect(T, D - T, FL, CE), holes(side), 0, PT, "plaster", bevel=0), F, SIDE, [FL + (CE - FL) * i / 4 for i in (1, 2, 3)])
 with S.part(name="front plaster", longest=2.0):
     for a, b in ((-IX, -TX), (TX, IX)):
         pl(WF, rect(a, b, FL, CE), holes(FRONT, (a, b)), 0, PT, "plaster", bevel=0)

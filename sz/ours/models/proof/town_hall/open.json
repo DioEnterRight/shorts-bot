@@ -1,6 +1,6 @@
 {
  "id": "town_hall",
- "module_sha": "b794cf0f583f97c0",
+ "module_sha": "75ae76cafce01899",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -481,7 +481,7 @@
    "opening": "hatch",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 95 % of the rays land on 3 inside parts (tower wall L, clock weights, clock room ceiling), 31 depths"
+   "detail": "open, 95 % of the rays land on 4 inside parts (tower wall L, weight shaft, clock weights, clock room ceiling), 30 depths"
   },
   {
    "opening": "hatch",
@@ -625,7 +625,7 @@
    "opening": "stove door",
    "rule": "pivot",
    "ok": true,
-   "detail": "the axis is 9.5 cm from the part's middle (half its size 10.6 cm; declared to turn about its end), the pivot moved 0.0 cm"
+   "detail": "the axis is 11.4 cm from the part's middle (half its size 12.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
   },
   {
    "opening": "stove door",
@@ -643,7 +643,7 @@
    "opening": "stove door",
    "rule": "no clip",
    "ok": true,
-   "detail": "426 points move clear of every fixed part"
+   "detail": "569 points move clear of every fixed part"
   },
   {
    "opening": "minute hand",

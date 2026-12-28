@@ -195,7 +195,13 @@ with S.part(name="clock frame", longest=.5):
                 [[(-.29, .15), (-.03, .15), (-.03, .42), (-.215, .42)], [(.03, .15), (.29, .15), (.215, .42), (.03, .42)], [(-.20, .48), (-.03, .48), (-.03, .66), (-.155, .66)], [(.03, .48), (.20, .48), (.155, .66), (.03, .66)]], .024, (0, MY, z), "", "clockgreen", .004, seg=1)
     for x, y in ((-.34, .12), (.34, .12), (-.15, .80), (.15, .80)):
         S.cyl(.014, MZ0 - MZ1, (x, MY + y, (MZ0 + MZ1) / 2), "", "clockgreen", "Z", 12, .001)
-    B(-.05, .05, MY + .86, MY + .96, MZ1 - .14, MZ1 - .01, "clockgreen", bevel=.006)     # the pendulum's cock
+    zb = MZ1 - .012                        # the pendulum's cock: a foot screwed to the back frame, two cheeks, a pin that the rod hangs from
+    B(-.055, .055, MY + .775, MY + .905, zb - .010, zb, "clockgreen", bevel=.002)
+    for sx in (-1, 1):
+        S.plate([(-zb + .008, MY + .79), (-zb + .008, MY + .90), (-zb + .070, MY + .918), (-zb + .104, MY + .918), (-zb + .110, MY + .885), (-zb + .080, MY + .872)], [], .007, (sx * .0255 - .0035, 0, 0), "", "clockgreen", .001, [("Y", 90)], seg=1)
+        for v in (.795, .885):
+            S.cyl(.007, .006, (sx * .042, MY + v, zb - .013), "", "steel", "Z", 8, 0)
+    S.cyl(.006, .070, (0, MY + .90, MZ1 - .10), "", "steel", "X", 10, 0)
     for x in (-.17, .17):                  # the bearings of the two winding drums
         for z in (MZ0 - .012, MZ1 - .012):
             S.cyl(.030, .030, (x, MY + .30, z + .012), "", "clockbrass", "Z", 16, .003)
@@ -226,7 +232,7 @@ with S.part(name="minute shaft", longest=.6):
     B(-.62, .62, DY - .06, DY + .06, TZ - TT - .030, TZ - TT - .001, "stud", bevel=.005)
 with S.part(name="clock weights", longest=.6):
     for x, z in ((-1.02, -.35), (1.02, -.35)):
-        S.lathe([(0, 0), (.095, 0), (.10, .008), (.10, .50), (.095, .508), (0, .508)], (x, CF + .62, z), "", "iron", "Y", 24)
+        S.lathe([(0, 0), (.095, 0), (.10, .008), (.10, .50), (.095, .508), (0, .508)], (x, CF + .62, z), "", "stoveiron", "Y", 24)
         S.lathe([(0, 0), (.012, 0), (.012, .07), (0, .07)], (x, CF + 1.128, z), "", "steel", "Y", 10)
         P.sweep([(x, CF + 1.19, z), (x, CC - .22, z)], .005, "", "cable", 6)
         s = 1 if x > 0 else -1
@@ -234,14 +240,22 @@ with S.part(name="clock weights", longest=.6):
         S.lathe([(0, -.014), (.060, -.014), (.066, -.010), (.054, 0), (.066, .010), (.060, .014), (0, .014)], (x - s * .065, CC - .21, z), "", "iron", "Z", 22)
         for d in (-.022, .022):
             B(x - s * .065 - .02, x - s * .065 + .02, CC - .24, CC - .06, z + d - .004, z + d + .004, "iron", bevel=.002)
-with S.part(name="weight shaft", longest=.8):     # a boarded box round each weight's fall
-    for x in (-1.02, 1.02):
-        s = 1 if x > 0 else -1
-        a, b = sorted((x - s * .16, s * TI))
-        for z in (-.55, -.15):
-            B(a, b, CF, CF + .55, z - .012, z + .012, "stud", bevel=.003)
-        q0, q1 = sorted((x - s * .16, x - s * .184))
-        B(q0, q1, CF, CF + .55, -.562, -.138, "stud", bevel=.003)
+with S.part(name="weight shaft", longest=4):     # a boarded box round each weight's whole fall, floor to pulley, with a tall sight slot to the winder's side
+    Y1 = CC - .27                          # the rope leaves over the top of the inner side
+    for s in (-1, 1):
+        def V(p0, p1, y0, y1, z0, z1):
+            B(*sorted((s * p0, s * p1)), y0, y1, z0, z1, "stud", bevel=0)
+        for p in (.856, 1.180):            # the two sides, three boards each
+            for i in range(3):
+                V(p, p + .020, CF, Y1 if p < 1 else CC - .06, -.530 + .1215 * i, -.530 + .1215 * i + .1175)
+        V(.856, 1.200, CF, CC - .06, -.168, -.148)     # the side to the dial
+        V(.856, .912, CF, Y1, -.552, -.532)            # to the winder: two stiles, boards below and above the slot, a rail
+        V(1.144, 1.200, CF, Y1, -.552, -.532)
+        V(.914, 1.142, CF, CF + .40, -.552, -.532)
+        V(.914, 1.142, CF + 1.75, Y1, -.552, -.532)
+        for y in (CF + .37, CF + 1.72):
+            V(.850, 1.206, y, y + .07, -.566, -.553)
+        V(.850, 1.206, CF, CF + .09, -.566, -.553)
 with S.part(name="clock room ceiling", longest=.8):
     B(-TI - .05, TI + .05, CC, CC + .04, TB + .05, TZ - .08, "stud", bevel=0)
     for z in (-1.7, -1.0, -.3, .35):

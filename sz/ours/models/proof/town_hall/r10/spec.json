@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "12 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'town hall', 'power': 'none', 'era': [1900, 2030], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [10.223, 15.6, 18] m vs target [10.22, 15.6, 18.0] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "234582 triangles (budget 240000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "15 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "9 grip points (not hand-held)"
+  }
+ ],
+ "angles": 12,
+ "size": [
+  10.223,
+  15.6,
+  18
+ ],
+ "triangles": 234582
+}

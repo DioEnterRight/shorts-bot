@@ -194,6 +194,27 @@ def hat(name, x, y, z, mat, tilt):
 hat("hat 1", -3.06, 2.33, -4.36, "felt", -72)
 hat("hat 2", -2.52, 2.33, -4.36, "felt2", -72)
 
+def hollow(ob, size, at):
+    """cut a box out of a closed part"""
+    import bpy
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    bmesh.ops.scale(bm, vec=size, verts=bm.verts)
+    bmesh.ops.translate(bm, vec=at, verts=bm.verts)
+    me = bpy.data.meshes.new("cut")
+    bm.to_mesh(me)
+    bm.free()
+    cut = bpy.data.objects.new("cut", me)
+    bpy.context.scene.collection.objects.link(cut)
+    m = ob.modifiers.new("cut", "BOOLEAN")
+    m.object, m.operation, m.solver = cut, "DIFFERENCE", "EXACT"
+    bpy.context.view_layer.update()
+    me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    ob.modifiers.remove(m)
+    ob.data = me
+    bpy.data.objects.remove(cut)
+
+
 # ---- the stove, its pipe into the chimney breast on the right wall
 SX, SZ = 3.42, -10.05
 with S.part(name="stove hearth", longest=.8):
@@ -202,24 +223,38 @@ with S.part(name="stove", longest=1.0):
     y = FL + .025
     for a in range(4):
         t = math.radians(45 + 90 * a)
-        P.sweep([(SX + .24 * math.cos(t), y, SZ + .24 * math.sin(t)), (SX + .20 * math.cos(t), y + .10, SZ + .20 * math.sin(t)), (SX + .15 * math.cos(t), y + .19, SZ + .15 * math.sin(t))], [.022, .026, .030], "", "iron", 8)
-    S.lathe([(0, .16), (.21, .16), (.225, .18), (.225, .21), (.20, .23), (.215, .30), (.245, .40), (.265, .50), (.268, .58), (.25, .68), (.215, .78), (.19, .84), (.215, .86), (.24, .88), (.24, .905), (.20, .93), (.10, .955), (.03, .965), (.03, .985), (.02, 1.0), (0, 1.0)], (SX, y, SZ), "", "iron", "Y", 30)
+        P.sweep([(SX + .24 * math.cos(t), y, SZ + .24 * math.sin(t)), (SX + .20 * math.cos(t), y + .10, SZ + .20 * math.sin(t)), (SX + .15 * math.cos(t), y + .19, SZ + .15 * math.sin(t))], [.022, .026, .030], "", "stoveiron", 8)
+    barrel = S.lathe([(0, .16), (.21, .16), (.225, .18), (.225, .21), (.20, .23), (.215, .30), (.245, .40), (.265, .50), (.268, .58), (.25, .68), (.215, .78), (.19, .84), (.215, .86), (.24, .88), (.24, .905), (.20, .93), (.10, .955), (.03, .965), (.03, .985), (.02, 1.0), (0, 1.0)], (SX, y, SZ), "", "stoveiron", "Y", 30)
+    hollow(barrel, (.30, .150, .184), (SX - .145, FL + .52, SZ))      # the fire door's mouth goes right into the belly
     S.cyl(.075, 3.55, (SX, y + .93 + 1.775, SZ), "", "pipe", "Y", 18, .002)
     for v in (1.6, 2.7, 3.8):
         S.cyl(.080, .03, (SX, y + v, SZ), "", "pipe", "Y", 18, .004)
     ye = y + .93 + 3.55
     P.sweep(P.path([(SX, ye - .04, SZ), (SX, ye + .12, SZ), (IX - .30, ye + .12, SZ)], .08, 6), .075, "", "pipe", 16)
     S.cyl(.12, .012, (IX - .305, ye + .12, SZ), "", "pipe", "X", 24, .003)
-S.node("stove door", (SX - .305, FL + .52, SZ + .100))
+HZ = SZ + .122                           # the hinge, on the side of the coal hod
+S.node("stove door", (SX - .306, FL + .52, HZ))
 with S.part(name="stove door", longest=.08):
-    S.box(.018, .17, .20, (SX - .296, FL + .52, SZ), "stove door", "iron", .006, None, 2)
+    S.box(.014, .190, .226, (SX - .297, FL + .52, SZ), "stove door", "stoveiron", .005, None, 2)
+    S.plate(rect(-.100, .100, -.082, .082), [rect(-.080, .080, -.062, .062)], .008, (SX - .312, FL + .52, SZ), "stove door", "stoveiron", .003, [("Y", 90)], seg=1)
     for i in range(3):
-        S.box(.008, .012, .11, (SX - .308, FL + .48 + .035 * i, SZ), "stove door", "slot", .002)
-    S.cyl(.008, .19, (SX - .306, FL + .52, SZ + .104), "stove door", "iron", "Y", 10, .001)
-    P.sweep([(SX - .304, FL + .52, SZ - .075), (SX - .335, FL + .52, SZ - .085), (SX - .339, FL + .47, SZ - .085)], .007, "stove door", "nickel", 8)
-with S.part(name="stove", longest=1.0):     # the mouth behind the door: a short iron box with embers of coal
-    S.plate(rect(-.105, .105, -.09, .09), [rect(-.085, .085, -.07, .07)], .060, (SX - .286, FL + .52, SZ), "", "iron", .003, [("Y", 90)], seg=1)
-    S.box(.004, .15, .18, (SX - .250, FL + .52, SZ), "", "coal", 0)
+        S.box(.006, .012, .11, (SX - .3035, FL + .485 + .035 * i, SZ), "stove door", "slot", .002)
+    for v in (-.060, .060):
+        S.cyl(.009, .040, (SX - .306, FL + .52 + v, HZ), "stove door", "nickel", "Y", 12, .001)
+    P.sweep([(SX - .310, FL + .52, SZ - .090), (SX - .340, FL + .52, SZ - .098), (SX - .344, FL + .47, SZ - .098)], .008, "stove door", "nickel", 8)
+with S.part(name="stove", longest=1.0):     # the mouth: a proud frame, then a fire box lined with fire brick, a bed of live coals in it
+    S.plate(rect(-.122, .122, -.102, .102), [rect(-.092, .092, -.075, .075)], .064, (SX - .288, FL + .52, SZ), "", "stoveiron", .004, [("Y", 90)], seg=2)
+    x0, x1, y0, y1 = SX - .235, SX + .004, FL + .446, FL + .594
+    B(x0, x1, y0, y0 + .012, SZ - .091, SZ + .091, "firebrick", bevel=0)
+    B(x0, x1, y1 - .010, y1, SZ - .091, SZ + .091, "firebrick", bevel=0)
+    for e in (-1, 1):
+        B(x0, x1, y0, y1, SZ + e * .086 - .005, SZ + e * .086 + .005, "firebrick", bevel=0)
+    B(x1 - .010, x1, y0, y1, SZ - .091, SZ + .091, "firebrick", bevel=0)
+    q = random.Random(7)
+    for i in range(26):                    # hot in the middle, ash grey and black at the edge
+        u, v = q.uniform(-1, 1), q.uniform(-1, 1)
+        r = q.uniform(.034, .052)
+        S.box(r, r * .75, r * .9, (SX - .125 + .098 * u, FL + .464 + .020 * (1 - v * v) + .030 * (u + 1) / 2 + q.uniform(0, .006), SZ + .064 * v), "", "embers2" if u * u + v * v < .35 else "embers" if q.random() < .55 else "coal", .010, [("Y", q.uniform(0, 90)), ("X", q.uniform(-45, 45)), ("Z", q.uniform(-30, 30))], 1)
 with S.part(name="coal hod", longest=1.0):
     S.lathe([(0, 0), (.11, 0), (.115, .01), (.15, .26), (.146, .26), (.108, .012), (0, .012)], (SX - .30, FL + .025, SZ + .33), "", "tin", "Y", 22)
     for i in range(14):

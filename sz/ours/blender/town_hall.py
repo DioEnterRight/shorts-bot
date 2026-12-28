@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import bmesh
+import bpy
 import shapes as S
 import ward_parts as P
 from hb_parts import text
@@ -52,6 +53,26 @@ def pl(F, pts, holes, d0, d1, mat, node="", bevel=.003):
     if F[0] == "z":
         return S.plate(pts, holes, abs(d1 - d0), (0, 0, lo), node, mat, bevel, seg=1)
     return S.plate(pts, holes, abs(d1 - d0), (lo, 0, 0), node, mat, bevel, [("Y", 90)], seg=1)
+
+
+def grid(ob, F, us, vs):
+    """cut a big flat plate along whole lines first: the export then halves no edge, which left triangles of no width at all (a graphics card may draw such a needle anywhere)"""
+    ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))   # the bevel first: a bevel over cut edges folds
+    ob.modifiers.clear()
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    cuts = [((u, 0, 0), (1, 0, 0)) if F[0] == "z" else ((0, 0, -u), (0, 0, 1)) for u in us] + [((0, v, 0), (0, 1, 0)) for v in vs]
+    for co, no in cuts:
+        bmesh.ops.bisect_plane(bm, geom=[*bm.verts, *bm.edges, *bm.faces], dist=1e-4, plane_co=co, plane_no=no)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=2e-4)
+    bmesh.ops.triangulate(bm, faces=bm.faces)
+    for _ in range(6):   # a corner on the line between two others (an arch's crown): turn the long edge over into the triangle beside it
+        thin = {max(f.edges, key=lambda e: e.calc_length()) for f in bm.faces if f.calc_area() < 1e-5 * max(e.calc_length() for e in f.edges)}
+        if not thin:
+            break
+        bmesh.ops.rotate_edges(bm, edges=list(thin), use_ccw=False)
+    bm.to_mesh(ob.data)
+    bm.free()
 
 
 def rod(F, u, v, d0, d1, r, mat, node="", seg=12):
@@ -117,6 +138,7 @@ def holes(face, clip=None):
 
 # ---- the brick walls: an outer skin with round-arched recesses, an inner one with the openings
 SK = .07
+SIDE = (2.2, 3.7, 5.2, HU[0], 7.85, HU[1], 10.05, HU[2], 12.3)   # where the side walls are cut: through every arch's crown and between
 for tag, s in (("L", -1), ("R", 1)):
     a, b = sorted((s * TX, s * HX))
     c = s * 3.11
@@ -124,16 +146,17 @@ for tag, s in (("L", -1), ("R", 1)):
         pl(FRONT, rect(a, b, 0, WT), [arch(c, RECESS, 1.2, 5.1)], -SK, 0, "brick")
         pl(FRONT, rect(a, b, 0, WT), holes(FRONT, (a, b)), -T, -SK, "brickdark")
     side = LEFT if s < 0 else RIGHT
-    with S.part(name=f"wall {tag} brick", longest=2.2):
-        pl(side, rect(T, D - T, 0, WT), [arch(u, 1.75, 1.2, 4.62) for u in HU] + [arch(2.2, RECESS, 1.2, 5.1)], -SK, 0, "brick")
-        pl(side, rect(T, D - T, 0, WT), holes(side), -T, -SK, "brickdark")
+    cut = SIDE, [WT * i / 4 for i in (1, 2, 3)]
+    with S.part(name=f"wall {tag} brick", longest=3):
+        grid(pl(side, rect(T, D - T, 0, WT), [arch(u, 1.75, 1.2, 4.62) for u in HU] + [arch(2.2, RECESS, 1.2, 5.1)], -SK, 0, "brick"), side, *cut)
+        grid(pl(side, rect(T, D - T, 0, WT), holes(side), -T, -SK, "brickdark"), side, *cut)
     with S.part(name=f"tower wall {tag}", longest=2.0):
         tw = ("x", s * TX, s)
         pl(tw, rect(-TZ + TT, -TB - TT, 0, BT), [arch(.75, .6, 8.0, 8.9)], -TT, 0, "brick")
 with S.part(name="back wall", longest=2.2):
     pl(BACK, rect(-HX, HX, 0, WT), [*holes(BACK), rect(*DOORB)], -T, 0, "brick")
 with S.part(name="tower front", longest=1.6):
-    pl(TOWER, rect(-TX, TX, 0, BT), [[(-.92, 0), (.92, 0), *head(0, 1.84, 2.66, .92)], arch(0, 1.6, 4.4, 5.55), arch(0, 2.0, 7.0, DY, 1.0, 28)], -SK, 0, "brick")
+    pl(TOWER, [(-TX, 0), (-.92, 0), *head(0, 1.84, 2.66, .92)[::-1], (.92, 0), (TX, 0), (TX, BT), (-TX, BT)], [arch(0, 1.6, 4.4, 5.55), arch(0, 2.0, 7.0, DY, 1.0, 28)], -SK, 0, "brick")
     pl(TOWER, rect(-TX, TX, 0, BT), [arch(0, 1.6, FL, 2.66), arch(0, 1.3, 4.60, 5.55), [(.5 * math.cos(q * math.pi / 14), DY + .5 * math.sin(q * math.pi / 14)) for q in range(28)]], -TT, -SK, "brickdark")
 with S.part(name="tower back", longest=2.0):
     pl(("z", TB, -1), rect(-TX, TX, CE, BT), [], -TT, 0, "brick")
