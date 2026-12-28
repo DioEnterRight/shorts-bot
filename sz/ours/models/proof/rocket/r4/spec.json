@@ -4,7 +4,7 @@
   {
    "rule": "angles",
    "ok": true,
-   "detail": "17 angles rendered (3 at least)"
+   "detail": "19 angles rendered (3 at least)"
   },
   {
    "rule": "tags",
@@ -32,7 +32,7 @@
    "detail": "0 grip points (not hand-held)"
   }
  ],
- "angles": 17,
+ "angles": 19,
  "size": [
   13.3,
   77.2,

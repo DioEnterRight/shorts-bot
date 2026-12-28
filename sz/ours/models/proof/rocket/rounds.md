@@ -43,11 +43,12 @@ Pictures of r3 seen: r3/small.jpg, and ten film stills (4, 18, 24, 29, 33, 42, 4
 - better than r2: the pumps, the tank walls and the second engine are no longer black; the suction lines run into the pumps.
 - weak, left so: the pump at 24 s is still dark in its middle; the outside wall around the instrument hatch is in shade.
 
-## r4 (last, on the final module 989e695548a32e9e, 236,644 triangles)
-All 17 views, drawn again after the last change.
+## r4 (last, on the final module 6446a96e2a68f987, 236,644 triangles)
+All 19 views, drawn again after the last change (new: t16 without the stand, t17 the bare capsule ring).
 Pictures of r4 seen: r4/small.jpg, and nine film stills (47-55 s) of the tower, the hatch and the cabin.
 - defects: none left that needs a change.
 - fixed since r3: the adapter panels swing clear, the oxygen tank floor is closed, the film stands nearer at the tower. In the film the tower now leaves before the crew hatch opens: before, its cover rose through the open hatch.
+- fixed: with `stand: false` the rocket stood 1.10 m deep in the ground; now its bells stand at y = 0 (measured on the mesh).
 - the parts carried by the rocket are marked szFixed for the film's stage check.
 
 ## Checks on the final module
@@ -55,7 +56,8 @@ Open check pass, walk check pass (26 of 26 parts, 73 s), spec ok (13.3 x 77.2 x 
 
 ## Handover
 - Moves: 8 hold-down arms, tail hatch, 4 outer engines, first stage cutaway, tank cutaway, second engine, instrument hatch, crew hatch, 4 adapter panels, escape tower, service module, interstage ring, second stage.
-- Options: `stand: false` hides the stand, `exhaust` 0..1 (0 by default), `capsule: false` leaves the bare ring for space_capsule: diameter 3.91 m, height 65.06 m.
+- Options: `stand: false` hides the stand, `exhaust` 0..1 (0 by default), `capsule: false` leaves the bare ring for space_capsule: diameter 3.91 m, seat at 65.06 m; the rim round it reaches 65.35 m, inside radius 1.46 to 1.955 m at the foot. The open, walk, place and stage checks ran with stand and capsule on; the two options were seen in t16 and t17 only.
 - Shut the crew hatch before the escape tower goes, or its cover rises through the open hatch.
-- Weak: the fins do not turn (the real type has none that do). The stand is the type's own, 8.2 m high, so not low. The outside wall at the instrument hatch lies in shade. The pump picture at 24 s is dark in its middle. The picture of the cover from outside (t14) shows its hatch opening as a dark square.
+- `model_lib.py check rocket` still says FAIL for three rows that belong to the lead: the door-open film, the judge, the save.
+- Weak: the type flew 1966-1975, not about 1960. The fins do not turn (the real type has none that do). The stand is the type's own, 8.2 m high, so not low. The outside wall at the instrument hatch lies in shade. The pump picture at 24 s is dark in its middle. The picture of the cover from outside (t14) shows its hatch opening as a dark square.
 - Not done here: film, judge, save, replacing the old model.
