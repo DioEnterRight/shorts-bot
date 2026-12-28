@@ -14031,10 +14031,25 @@
     {
      "name": "tin",
      "part": "sauce tin",
-     "kind": "knob",
-     "at": [
-      -0.033,
-      0.042,
+     "kind": "bar",
+     "at": {
+      "x": 0.0329,
+      "y": 0.041800000000000004,
+      "z": 0
+     },
+     "along": [
+      0,
+      1,
+      0
+     ],
+     "palm": [
+      -1,
+      0,
+      0
+     ],
+     "from": [
+      1,
+      0,
       0
      ]
     }
@@ -14061,8 +14076,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/tin_sauce.glb",
+   "triangles": null,
+   "poly": 2112,
+   "size_m": [
+    0.0679,
+    0.076,
+    0.0679
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "mail_van",
@@ -14635,6 +14658,172 @@
      "source": "A"
     }
    ]
+  },
+  {
+   "id": "cabin",
+   "what": "small log cabin in snow with its room inside: round peeled logs, snow-laden gable roof over a porch, plank door with a thumb latch, two windows with working shutters and frosted lit panes; inside a burning sheet-iron stove, pole bunk, table with a drawer, chair, shelves, chest of potatoes, lamp and lantern; every loose thing is its own part (ours, real size)",
+   "module": "sz/ours/lib/en/props/cabin.js",
+   "episode_path": "props/cabin.js",
+   "demo": "m=props/cabin",
+   "tags": {
+    "kind": "log cabin",
+    "power": "none",
+    "era": [
+     1900,
+     1999
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "one-room log patrol cabin with a porch, about 1930",
+   "copy_for": "sz/ours/lib/en/props/cabin.js",
+   "target_m": [
+    6.2,
+    4.35,
+    7.4
+   ],
+   "source": "built by sz/ours/blender/cabin.py for Cons & Coins, 2026-12-28; type and plan after the boundary patrol cabins (1930-32) in the National Register nomination form 'Patrol Cabins, Mount McKinley National Park', ref 64000001",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/cabin/",
+   "glb": null,
+   "poly": null,
+   "triangles": null,
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "needs": [
+    "sz/ours/lib/en/props/cabin_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_snow.js",
+    "sz/ours/lib/snow_yard.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/kit/winter_trees.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/sky_winter.js (demo and film set)",
+    "sz/pack/plugin/skills/sz-visual/engine/world/states_winter.js (demo and film set)"
+   ],
+   "replaces": [
+    "cabin_log_snow_lit"
+   ],
+   "budget": "Building: up to 150,000 triangles.",
+   "grips": [],
+   "film": {
+    "set": "snow_yard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": -25,
+    "state": {
+     "light": 1,
+     "fire": 1
+    },
+    "fill": [
+     0.35,
+     0.0
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   },
+   "inside": {
+    "shell": [
+     "side wall",
+     "front wall",
+     "back wall",
+     "cabin floor",
+     "roof board",
+     "purlin",
+     "ridge log"
+    ],
+    "works": [
+     "stove ember",
+     "burning log",
+     "stove ash",
+     "stove damper",
+     "door latch"
+    ]
+   }
+  },
+  {
+   "id": "workshop",
+   "what": "small woodworker's workshop of about 1935: weatherboarded shed under corrugated iron, wide window over a joiner's bench, quick-release vice that opens and turns, chest of six drawers with contents, tool board with every tool on its pegs, treadle grindstone that turns, timber rack, shelves, lamp (ours, real size)",
+   "module": "sz/ours/lib/en/props/workshop.js",
+   "episode_path": "props/workshop.js",
+   "demo": "m=props/workshop",
+   "tags": {
+    "kind": "workshop",
+    "power": "none",
+    "era": [
+     1920,
+     1950
+    ],
+    "region": "US/Europe",
+    "scale": 1
+   },
+   "type": "small woodworker's or fitter's workshop, one room",
+   "copy_for": "sz/ours/lib/en/props/workshop.js",
+   "target_m": [
+    5.22,
+    3.8,
+    4.47
+   ],
+   "source": "built by sz/ours/blender/workshop.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/workshop/",
+   "glb": null,
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars, because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "replaces": [
+    "workshop"
+   ],
+   "needs": [
+    "sz/ours/lib/en/props/workshop_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "poly": 137906,
+   "triangles": 137906,
+   "film": {
+    "set": "courtyard",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 180,
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    }
+   }
   }
  ]
 }
