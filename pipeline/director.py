@@ -699,10 +699,16 @@ QUESTIONS_SCRIPT = [   # the script step has no pictures: the same yes / no / un
 ]
 
 
+OWN_STORY = "The story is made up (STORY.own), so a new detail is no fault: does no line go against another line or against STORY.facts?"
+
+
 def questions_of(packet: dict) -> list[str]:
     if packet.get("repair"):      # the film was read once already: only what was named is asked again
         return []
-    return QUESTIONS_SCRIPT if packet.get("step") == "script" else QUESTIONS_FREE
+    if packet.get("step") != "script":
+        return QUESTIONS_FREE
+    own = isinstance(packet.get("story"), dict) and packet["story"].get("own")
+    return [OWN_STORY if own and "STORY.facts" in q else q for q in QUESTIONS_SCRIPT]
 
 
 GRIP_FILE = re.compile(r"^(g\d{2,})_")

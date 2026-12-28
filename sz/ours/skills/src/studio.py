@@ -192,6 +192,8 @@ def desk():
                 pk["variety"] = [r for r in pk.get("variety") or [] if not r.startswith(("cast", "place", "prop"))]
                 if "story" in pk and (pages := said_there(ep, load(ep / "lines.json", {}) or {})):
                     pk["story"]["source_texts"] = pages
+                if "story" in pk and (load(ep / "lines.json") or {}).get("story") == "own":
+                    pk["story"]["own"] = "made up by the buyer: a new detail is no fault, only what goes against another line or these facts"
                 if "story" in pk and (was := judged_before(ep, pk["lines"])):
                     pk["story"]["judged_before"] = was
             return pk
@@ -580,11 +582,14 @@ def second_reader(ep: Path) -> list[dict]:
 
     j = load(ep / "lines.json")
     q = free_story.READ.format(facts="\n".join(f"{i}. {f}" for i, f in enumerate(j.get("facts") or [], 1)), language="spoken Hindi" if LANG == "hi" else "English", lines=free_story.shown(j))
+    own = j.get("story") == "own"
+    if own:      # on 28 Dec a free model lost four rounds because its own made-up details stood in no fact
+        q = re.sub(r"(?m)^invents: .*$", "invents: yes = it goes against a fact or against another line. no = everything else: this story is made up, a new detail is no fault.", q)
     got = json.loads(re.search(r"\{.*\}", brain.ask(q, []), re.DOTALL)[0])
     out = []
     for x in j["lines"]:
         r = got.get(x["id"]) if isinstance(got.get(x["id"]), dict) else {}
-        bad = [w for k, v, w in (("clear", "no", "not a sentence people say, or nobody knows what is meant"), ("invents", "yes", "it says more than the facts")) if str(r.get(k, "")).lower().startswith(v)]
+        bad = [w for k, v, w in (("clear", "no", "not a sentence people say, or nobody knows what is meant"), ("invents", "yes", "it goes against the story itself" if own else "it says more than the facts")) if str(r.get(k, "")).lower().startswith(v)]
         if bad:
             out.append({"where": x["id"], "what": "; ".join(bad) + f": {r.get('why', '')}", "fix": "write this one line again, all others stay as they are"})
     return out
