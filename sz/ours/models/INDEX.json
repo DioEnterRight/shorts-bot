@@ -13011,11 +13011,11 @@
    "source": "built by sz/ours/blender/earth_mound.py for Cons & Coins, 2026-12-26; slope: Wikipedia Angle of repose",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/earth_mound/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/earth_mound.glb",
    "triangles": null,
    "budget": "Ground thing: up to 150,000 triangles.",
    "facts": "Soil rests at 30 to 45 degrees (Wikipedia). [A] 35 degrees, the spoil of one grave (about 3.7 cubic metres), outline, clods, turves, grass.",
-   "poly": null,
+   "poly": 61848,
    "grips": [],
    "film": {
     "set": "meadow",
@@ -13041,7 +13041,14 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    4.2632,
+    0.9527,
+    2.7331
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "stone_crypt",

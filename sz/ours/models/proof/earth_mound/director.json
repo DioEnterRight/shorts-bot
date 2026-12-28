@@ -7,28 +7,35 @@
  "fixes": [],
  "answer": {
   "film_sha": "3d073f0c860da24c",
-  "sight": "5955",
+  "sight": "5106",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It is a loose, clod-strewn spoil mound of brown loam with stones and a few grass turves on the flanks. The outline is a long ridge, about 35 degrees at the flanks. No machine, tool, or other type, era or region feature is visible, and nothing marks it to a place. The grave itself is not in the frames, which is fine for a spoil heap.",
-   "2": "No floating parts and no holes. The turves lie on the slopes. In the close view (t1.00), the left turf's lower-left edge has a dark shadow gap under it. That is the lip of a slab lying on loam and reads as natural. The mound edge meets the lawn cleanly, with no seam or tear in the skirt. It looks finished from all four angles.",
-   "3": "The size is plausible: 4.2 x 2.7 m footprint and 0.95 m high, for about 3.7 m3 of grave spoil. No figure stands beside it. In the wide shots it sits believably against the lawn grass and trees. It is not a held prop, so no scale-up applies.",
-   "4": "Yes. It has a clean PBR look with readable clods, a soft light and shadow, and a grass-turf and lawn palette that fits the look_pack's warm, saturated world. It is not a stack of primitives. It is more detailed than the flat-toon figures, but it matches the set-dressing and landscape quality of the train frame."
+   "1": "Yes. It reads as a spoil heap of dug loam: a low, ridged earth mound with clods, small stones and a few cut turves on the slope and at the base, on a grass field. The 35 degree slope fits the facts. I see nothing from another type, era or region: no tool, no cross, no stonework, no machinery. A grave pit or headstone is not part of the module, so a viewer needs the story to supply the grave.",
+   "2": "No floating parts, no holes, and no part passes through another. The mound is a solid with a continuous surface in every angle (t0, t1, t2, t3). One thing is worth a note. In the close shot (t1.00) the two turf patches at the base have a dark shadowed slit along one edge (left patch, right side; right patch, left side). It reads as a freshly cut turf lying on the soil with a shadow lip, not as a hole through the mound. It is not visible at normal distance (t0, t2, t3). The mound edge also meets the ground cleanly.",
+   "3": "The size is right: 4.2 x 0.95 x 2.7 m is a plausible spoil heap for one grave (about 3.7 m3). In t2 the heap is about 1 m tall against a tree and shrubs, which reads as a believable person-height-or-lower mound. No figure stands beside it, so the check is by proportion only. A heap this size works as a background or beside-the-grave prop. It is not a held prop.",
+   "4": "Mostly yes. The lighting, the soft shadows, the grass tufts and the tree and bush set are consistent with the look_pack's clean 3D world. The shapes read at once on a phone: a brown mound, a green field, clear silhouette. It is a bit more realistic and noisier in texture than the smooth, stylised pack frames (film_01, film_02). The clod and stone detail is faceted but not raw primitives. I treat that as a note, not a fault.",
+   "5": "Ours holds up well against the PACK models. The pack models (stone guard_post, vault_door) have crisp bevels, metal and stone materials, and graphic shapes. Ours has a rich, finished soil texture, varied clods, stones and shadows, and grass that sits in the scene. What is clearly worse: the turf patches look like flat cut-out slabs with hard outlines and dark seams (t1.00) and could be blended into the soil more. The soil colour is a single brown with little variation across the heap. Neither is blocking."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "t1.00",
-    "what": "The turf slabs are very flat and uniformly green, and the left one shows a dark under-lip gap. This is taste, not a fault.",
-    "fix": "Optional: add a little soil crumble along the turf edges and vary the turf tint."
+    "time": "t1.00 (close shot)",
+    "what": "Turf patches at the base have a dark slit along one edge and look like flat slabs with hard outlines, not turves tucked into the earth.",
+    "fix": "Optional polish: soften the turf edge, lower it slightly into the soil, add small crumbs along its edge to hide the seam."
    },
    {
     "severity": "note",
-    "time": "t0.00-t3.00",
-    "what": "The 'rests at 35 degrees' fact is [A], and the mound is lower and rounder at the ends than a steep heap. Nothing sources a stricter shape.",
-    "fix": "None needed."
+    "time": "all",
+    "what": "The soil texture is a bit more realistic and noisy than the smooth look_pack style, and the colour varies little across the heap.",
+    "fix": "Optional: slightly more colour variation (darker damp base, lighter dry crown) and a touch of bevel-like softening on the big clods."
+   },
+   {
+    "severity": "note",
+    "time": "all",
+    "what": "There is no grave and no figure in the proof, so the scale and the grave pairing are judged only by proportion.",
+    "fix": "None needed for the module. Check the size beside the grave and the figure in the film."
    }
   ],
   "fixes": []
@@ -37,7 +44,8 @@
   "t0.00.jpg",
   "t1.00.jpg",
   "t2.00.jpg",
-  "t3.00.jpg"
+  "t3.00.jpg",
+  "side_by_side.jpg"
  ],
  "grips": 0
 }
