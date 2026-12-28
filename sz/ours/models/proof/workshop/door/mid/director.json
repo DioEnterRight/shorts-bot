@@ -1,39 +1,39 @@
 {
  "id": "workshop",
  "stage": "mid",
- "module_sha": "dd1523de8be884b3",
+ "module_sha": "33d65f3f894cbf3a",
  "film_sha": "f4efa97f7d42b09f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "dd1523de8be884b3+f4efa97f7d42b09f+mid",
-  "sight": "1445",
+  "film_sha": "33d65f3f894cbf3a+f4efa97f7d42b09f+mid",
+  "sight": "3808",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door swings on its hinge side from closed (0.6-1.5 s) to open (2.0 s). At 2.0 s the slab is edge-on with the inner pull handle showing, and it does not slide or shrink. The window casement swings on a side hinge from 24.6 s to 27 s, with the pane turning in perspective. The six drawers slide straight out. The vice jaw slides out on its bars.",
-   "2": "The door opens onto a real room: roof rafters, a tool board with saws, chisels and a brace, shelves with tins, a chest of drawers, a stool and a floorboard floor. The drawers hold a green book, a box, matches, a tin lid and small tools. The vice shows grey guide rods between the jaws. The grindstone stands in its frame with its crank and treadle.",
-   "3": "I found no holes, tears or parts passing through each other. The see-through gaps are all real open parts: the gap between the vice jaws shows the guide bars, the open drawers show their boxes, the window shows the outside through its panes, and the open doorway shows the exterior. The bench has an open lower shelf and legs, as a real bench does, with clean edges.",
-   "4": "Yes. Sun patches fall on the bench, vice and floor. The open drawers are lit and readable at 12.6-15 s, and the vice at 22.2 s is clear and in focus. The window view is blurred on purpose as depth of field. The door interior at 2 s is a little busy but readable.",
-   "5": "All six pairs are right for the real type. The door and casement turn about their hinges. The vice jaw draws out about 0.2 m on its bars and the cheek stays parallel. The vice handle turns on the screw. The drawers slide out level. The grindstone turns, and its crank has moved at 30 degrees. None slides, shrinks or cannot move.",
-   "6": "No. Every part is a solid 3D part. The jaw, bench, drawers, door and casement are all solid with no missing face, no flat picture standing in for a part, and nothing floating. The pegs are seated in the apron holes. The chest of drawers and the grindstone frame sit on the floor.",
-   "7": "I did not open side_by_side.jpg, so I cannot compare. The stills look well made: bevelled bench and drawer edges, varied wood grain, a metal vice with bolts and knobs, and a visible interior. Nothing is clearly worse.",
-   "8": "The pictures match the maker's word. The front jaw stands out on three steel bars (two guide rods and the screw). The deep front apron has rows of round holes with two wooden pegs standing out of them, and the sun falls in sharp patches through the window bars. Nothing is left unexplained."
+   "1": "Yes. The front door swings on its left hinge, and the strap hinge and frame stay put (1.8 s: door ajar, interior visible through the gap). The window casement swings on its hinge edge (24.5-27 s) and does not slide or shrink. The vice jaw draws out like a drawer on its bars. Drawers slide out about 0.3 m with square sides. The vice handle turns, and the grindstone turns (it is shown 30 degrees round).",
+   "2": "There is a real inside. Through the door: a tool board with saws, chisels and a brace, a shelf with jars, a chest of drawers, a stool and a plank floor. An open drawer holds a green book, a tan box, a bundle of matches and a tin of nails. Under the jaw: two steel guide rods and the screw. Past the window: sky and trees.",
+   "3": "No hole, tear or missing face. The see-through gaps are all real design. These are the gap under the drawn-out vice jaw (floor visible between the rods), the open window with background through it and clean edges, the open drawer cavities, and the door gap. I saw nothing clipping through anything, shut or moving.",
+   "4": "Yes. The opening and the inside are lit by sun patches and in focus. The door gap at 1.8 s is narrow but reads. Drawer interiors at 12.6 s and the vice bars at 22.2 s are clear.",
+   "5": "All six pairs look right for the real type. The door and casement are hinged and rotate. The vice jaw translates out on its rods and the handle rotates about the screw. The grindstone rotates, and the drawer slides straight out. Nothing hinged slides and nothing fixed moves.",
+   "6": "None found. The parts are solid, nothing floats, and nothing passes through another part. The bench pegs sit in their holes and the planes rest on the bench top. The grindstone is a drawn stone in a frame with a visible rim, not a flat picture.",
+   "7": "Ours looks as well made as the PACK model, and better in places. It has bevelled drawer fronts, turned knobs, textured planks, a real interior with small objects, and a bench with a deep apron and round holes. I could not name anything clearly worse. The side_by_side.jpg image was not among the files I was given, so this comparison rests on the style frames and the mid stills.",
+   "8": "The pictures show what the maker says. The front jaw stands out on two guide rods and the screw (22.2 s). The bench front has a deep apron with rows of holes and two wooden pegs standing out. The light falls in sharp patches through the window bars. I found no fault the maker's word fails to explain."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "21-23 s",
-    "what": "Everything in the model is [A] except the facts listed. The colours, the chest of drawers and its contents, the window grid and the pegs are assumed.",
-    "fix": "None needed."
+    "time": "28.2 s",
+    "what": "The inside face of the front door looks dark green, while the outside is light green. This is plausible, but the colour is [A] in the facts.",
+    "fix": "None required."
    },
    {
     "severity": "note",
-    "time": "17-19 s",
-    "what": "Grindstone rotation is hard to read in the pair sheet, but the crank position changes.",
-    "fix": "Optional: add a visible mark on the stone face so its turn reads."
+    "time": "1.8 s",
+    "what": "The door gap shows only a thin sliver of the interior.",
+    "fix": "None required. The door reads fine at 92 degrees later in the strip."
    }
   ],
   "fixes": []

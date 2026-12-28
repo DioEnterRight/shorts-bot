@@ -1,21 +1,21 @@
 {
  "id": "bank",
- "module_sha": "a513f3a51eac1f9b",
- "hands_sha": "f74155e782edf3bb",
+ "module_sha": "e445939d2df475ba",
+ "hands_sha": "8f6166da739ccf10",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "a513f3a51eac1f9b+f74155e782edf3bb",
-  "sight": "3682",
+  "film_sha": "e445939d2df475ba+8f6166da739ccf10",
+  "sight": "5404",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. It is a narrow, deep, one-storey red brick bank with a flat roof behind parapets and a corbelled cornice. It has a brick date panel reading 1901 and three front bays in a round-arched blind arcade. The door is in the west (left) bay and the other two bays have four-light windows. The east side has sash windows with brick arches. Inside are a pressed-tin ceiling, caged teller windows and a counter, a vault with thick walls halfway back, and a back room with a brick fireplace. A tin canopy on posts covers the front. Nothing belongs to another type, era or region. The checkerboard tile floor, globe lamps and rug are all [A] and period-plausible.",
-   "2": "No floating parts, holes or unfinished faces. The see-through glass in the doors and windows is real glazing with clean edges. The ghosted walls in the t6.00 cutaway are an intentional section view. The vault shows a small safe with its door open, on feet, with jugs and cases on the shelves. Notes only: (a) a small translucent rectangle on the ground behind the building in t6.00, near the hedge, looks like a cutaway helper and not part of the model; (b) the wall visible on the left in t0.00 has an arched window, but the facts name windows only on the east side. I could not tell which wall that is, so I did not block on it.",
-   "3": "The size is plausible. The door is about 2.2 m, the 14 ft tin ceiling reads right against the cage and counter, and the posts and canopy are in scale. The drawn module is 7.10 x 6.90 x 16.10 m, against the real 23 x 45 ft (about 7 x 13.7 m) plus the canopy. The front parapet and date panel look slightly tall at roughly 6 m or more, but it is not clearly wrong. The mitten on the door pull is in scale with the handle.",
-   "4": "Yes. The brick has varied courses, the bevelled sills and cornice catch the light, and the shapes read clearly. The tin ceiling, counter panels and cage have real depth, and the interior is lit properly. It is a little more photoreal and weathered than the look_pack's stylised frames (cracked counter, scratched floor), but it is clean PBR and not a stack of primitives.",
-   "5": "Ours looks as well made as the PACK models: the bevels, materials and an interior you can see into. I found nothing clearly worse. The PACK models are more stylised and chunky, and ours is more realistic, which is a style difference and not a flaw."
+   "1": "Yes. It reads as a narrow, deep, one-storey red-brick US bank of 1901. Seen in the stills: flat roof behind a parapet, corbelled brick cornice, a brick date panel reading 1901, a door in the west bay, two four-light windows, a blind round-arched arcade (visible under the canopy), and a canopy on posts. Inside: caged teller windows with spear finials, a pressed-tin ceiling, a checkerboard floor, a vault, and a back room with a brick fireplace and an east sash window. I found no feature of another type, era or region. The canopy roofing looks like dark shingle rather than tin. That is a taste note, not a block. The vault door and thin inner door, the rear window and the rear door are not in the stills I was given, so I could not check them.",
+   "2": "Nothing floats and nothing passes through anything else. The see-through gaps are real open parts of the design: glazed windows and door, and the teller cages, where the background shows through with clean edges. I saw no holes, tears or missing faces. Small notes: a stray black glyph-like mark on the west side wall near the top (t0.00), and the green safe in the vault is simple.",
+   "3": "The size is right. The 7.11 m width matches the real 23 ft (about 7.0 m). The 16.44 m depth is longer than the real 45 ft (about 13.7 m), probably because it includes the canopy and porch. The door and porch posts read as human scale beside the figure, and the 14 ft ceiling looks right.",
+   "4": "Yes. It has clean PBR brick, bevelled trim and canopy edges, readable shapes and warm light that match the look_pack. The ground is plain but fine.",
+   "5": "Ours is as well made as the PACK models in shapes, bevels and materials. The brick, woodwork, tin ceiling and cage windows are richer than the PACK stone. The one clearly plainer part is the flat-shaded green safe in the vault. It is a small prop, so this is a note."
   },
   "hands": {
    "counter-g00": "ok",
@@ -25,38 +25,35 @@
    {
     "severity": "note",
     "time": "t0.00",
-    "what": "The left wall shows an arched window, but the facts source windows only on the east side (four sash windows, plus a rear window).",
-    "fix": "If that wall is the west one, confirm the window is intended, or remove it. Not blocking."
-   },
-   {
-    "severity": "note",
-    "time": "t6.00",
-    "what": "A small translucent rectangle sits on the ground behind the building, near the hedge, in the cutaway view.",
-    "fix": "Hide the helper panel if it is not part of the model."
+    "what": "A small black glyph-like mark on the west side wall reads as a stray mark.",
+    "fix": "Optional: remove it, or make it an obvious tie-rod plate."
    },
    {
     "severity": "note",
     "time": "t0.00",
-    "what": "The tin canopy reads as dark shingle or asphalt and not pressed tin. The front parapet looks slightly tall.",
-    "fix": "Optional polish: a tin-like canopy material, and trim the parapet height a little."
+    "what": "The canopy roofing looks like dark shingle. The facts say tin.",
+    "fix": "Optional: use a lighter, ribbed tin look."
    },
    {
     "severity": "note",
-    "time": "t2.00-t4.00",
-    "what": "The floor tile, lamps, rug and furniture are [A] (not in the sources). They look fine and period-plausible.",
-    "fix": "None."
+    "time": "t4.00",
+    "what": "The green safe in the vault is flat-shaded and plain next to the rest of the module.",
+    "fix": "Optional: add bevels, a dial and a handle."
+   },
+   {
+    "severity": "note",
+    "time": "n/a",
+    "what": "The vault's iron door, the thin inner door and the rear door and window are not visible in the stills I was given, so I could not check them. The 16.44 m drawn depth is longer than the real 45 ft (about 13.7 m); the porch and canopy probably account for it.",
+    "fix": "Optional: add a still showing them."
    }
   ],
   "fixes": []
  },
  "files": [
   "t0.00.jpg",
-  "t1.00.jpg",
-  "t2.00.jpg",
   "t3.00.jpg",
   "t4.00.jpg",
   "t5.00.jpg",
-  "t6.00.jpg",
   "side_by_side.jpg"
  ],
  "grips": 2

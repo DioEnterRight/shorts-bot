@@ -1,44 +1,44 @@
 {
  "id": "bank",
  "stage": "mid",
- "module_sha": "12e71b53bb639b3e",
+ "module_sha": "e445939d2df475ba",
  "film_sha": "1b7b38d57aa744cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "12e71b53bb639b3e+1b7b38d57aa744cc+mid",
-  "sight": "3016",
+  "film_sha": "e445939d2df475ba+1b7b38d57aa744cc+mid",
+  "sight": "6151",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes, all eight parts open about their hinges. The front door leaves swing inward together (strip1 ~5.5-7 s). The counter gate swings about its post (~13-14 s). The cash drawer slides out about 0.2 m (17.8-18.5 s). The vault door swings out on its hinges (~21-25 s). The thin inner barred door swings into the vault (~24.5-26 s). The safe door swings on its hinge (~28-30 s). The office door swings into the back room (~35-36 s). The rear door swings open (~42-44 s). None slides, shrinks or vanishes. The motion_pairs sheet shows the same.",
-   "2": "There is a real inside, with named things at different depths. The banking room has a checkerboard floor, a pressed-tin ceiling, a pendant globe lamp, caged teller windows with spear finials, brass wicket arches, a counter with a drawer, stools and a ledger. The vault has safe-deposit boxes, shelves with money bags and black strong-boxes, and a green safe. The open safe holds shelves, coin stacks and bundles. The back room has a table, a lamp, paper, a chair, a rug, a brick fireplace and a sash window.",
-   "3": "I found no hole, torn face or part clipping through another. The see-through gaps are all real open parts of the design. These are the caged teller bars with glass, the vault inner bars with the deposit boxes behind, the door lights and the rear window panes. Their edges are clean. In the front-door cell the dark window on the left reads as a reflective pane, not a hole. At 13.75 s the gate's brass top rail ends behind the camera-side post, which is correct depth ordering.",
-   "4": "Mostly yes. The doors, the vault, the safe and the back room are lit and in focus. The vault door's outer face (~20-22 s) is dark with blotchy aging, but its dial and handle read. The front-door interior at 6-7 s is clear. The BANK sign sits in hard shadow and is near-black (0.9-2.75 s).",
-   "5": "None is wrong. The front doors, counter gate, vault door, vault inner door, safe door, office door and rear door all turn about vertical hinges. The cash drawer slides out of the shelf, as a drawer should. The vault door swings outward and the thin inner door swings in, matching HABS. The rest and moved cells agree with the motions list.",
-   "6": "None found. All parts are solid and attached. Nothing floats, and no flat picture stands in for a part. The vault door shows real thickness at its edge (~21 s). The safe interior has real shelves and objects. The fireplace firebox is dark but has a visible depth.",
-   "7": "Ours looks as well made. It has real brick, mortar and a corbelled cornice. Its materials are varied: wood grain, marble counter, tile, aged iron. Its inside is far richer than the PACK models. The only weaker spots are the slightly flat, dark front-awning shadows and the dark BANK sign. Nothing is clearly worse."
+   "1": "Yes. All eight parts open about a hinge and none slide, shrink or vanish. Front door: both leaves swing inward together (strip1 3.0-4.0 s). Counter gate: swings on its post (13-14 s). Cash drawer: slides straight out (17.5-18.5 s). Vault door: swings out on its side hinges (20-23 s). Inner barred door: swings into the vault (25-26.5 s). Safe door: swings on its right-hand hinge (28-30 s). Office door: swings inward (35-36 s). Rear door: swings inward on its hinges (42-44 s).",
+   "2": "Yes, each opening has a real inside. Front door: checkerboard floor, teller cages with spiked tops, counter, stools, pendant lamp and the office door at the back. Vault: shelves with money sacks and black cash cases, a green safe, and a wall of numbered deposit boxes. Safe: a shelf with three gold coin stacks and two bars, one white and one brown. Cash drawer: coin cups. Office: desk, paper, green lamp, chair, rug and a brick fireplace. Rear door: grass and trees beyond the frame.",
+   "3": "I see no real fault. The see-through parts are design: the glazed door lights, the barred teller cages, the vault inner door (bars above a solid lower panel) and the glazed office door. They show the background through clean edges, as on a 1901 bank. Nothing clips through anything while the parts move. The black rectangle at the top left of the vault frame at 22.5 s is a lintel or sign seen up close, not a hole. The rear door opening shows a hard dark shadow on the lawn, which is lighting and not a gap.",
+   "4": "Yes. The pairs sheet and the half-second stills show each opening lit and in focus, and nothing hides it. The only dim spot is the arch and sign area above the front door at 0.9 s, which is in cast shadow. That is a note, not a fault.",
+   "5": "No pair is wrong. Door pairs: the rest and moved cells show hinged rotation about the correct edge. Drawer pair: the drawer is pulled out along its rail. The vault door swings out and the thin inner door swings in, as the HABS facts describe. The degrees are assumed [A] but look plausible.",
+   "6": "No holes, torn faces, flat stand-in pictures or floating parts. The stools, tables, safe, shelves and sacks all rest on the floor. The brick fireplace, window and 1901 panel are solid.",
+   "7": "Ours is as well made as the pack. The brick, tile floor, wood grain, riveted vault door, brass dial and handles, and the barred cages all have bevels and real materials. Nothing is clearly worse. The packs are stylised and ours is realistic, but film_02 mixes the same two looks."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0.9-2.75 s",
-    "what": "The BANK sign sits in the awning shadow and is nearly black. It reads poorly on a phone.",
-    "fix": "Optional: lighten the sign face or give it a gold or cream lettering colour. The word BANK is marked [A] in the facts."
+    "time": "0.9-1.5 s",
+    "what": "The arches and BANK sign sit in deep cast shadow, so the sign reads dark on dark on a phone.",
+    "fix": "Optional: lift the sign lettering or choose a shot with sun on the sign."
    },
    {
     "severity": "note",
-    "time": "37-41 s",
-    "what": "The green banker's lamp is an electric-era piece. It is plausible for 1901 and is not in the sources.",
-    "fix": "No fix needed. It is an [A] detail."
+    "time": "25.5 s",
+    "what": "The inner vault door's back face is overexposed and near-white for a moment.",
+    "fix": "Optional: tone down the specular or lamp on that face."
    },
    {
     "severity": "note",
-    "time": "30-31.5 s",
-    "what": "The inner face of the vault door is blown out to a bright cream highlight.",
-    "fix": "Optional: lower the key light on that face."
+    "time": "whole model",
+    "what": "Counter and cage sizes, floor, furniture, lamps, door leaves and the BANK word are assumed [A] in the facts.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

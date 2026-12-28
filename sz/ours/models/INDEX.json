@@ -15008,7 +15008,7 @@
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
-   "poly": 145650,
+   "poly": 158914,
    "grips": [
     {
      "name": "front door handle L",
@@ -15112,7 +15112,7 @@
      ],
      "ours": [
       "t0.00",
-      "t1.00"
+      "t3.00"
      ]
     }
    },
@@ -15614,9 +15614,9 @@
    "source": "built by sz/ours/blender/workshop.py for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/workshop/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/workshop.glb",
    "budget": "Building: up to 150,000 triangles.",
-   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars (two guide rods and the screw), because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board along its front with two rows of round holes, and two wooden pegs stand out of them to carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars (two guide rods and the screw), because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board along its front with two rows of round holes, and two wooden pegs stand out of them to carry long work; the light falls in sharp patches because it is the sun through the window's bars. The tag power 'none' means that no engine or animal drives the thing; it says nothing about electric light. The room is of 1920 to 1950 and has one electric bulb under an enamel shade on its flex. The grey thing with the long bent neck on the chest of drawers is an oil can: a round tin body and a thin spout, no lamp, no cable.",
    "replaces": [
     "workshop"
    ],
@@ -15628,7 +15628,7 @@
     "sz/ours/lib/stage.js (demo only)"
    ],
    "grips": [],
-   "poly": 137906,
+   "poly": 149600,
    "triangles": 137906,
    "film": {
     "set": "courtyard",
@@ -15654,7 +15654,160 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "size_m": [
+    5.22,
+    3.7996,
+    4.4712
+   ],
+   "sections": [
+    "workshop"
+   ],
+   "opens": [
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "window casement",
+     "part": "window casement",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       70
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vice jaw",
+     "part": "vice jaw",
+     "kind": "push",
+     "motion": "drawn out by its quick release",
+     "limits": {
+      "m": [
+       0,
+       0.2
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vice handle",
+     "part": "vice handle",
+     "kind": "turn",
+     "motion": "turns the screw",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "grindstone",
+     "part": "grindstone",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 1",
+     "part": "drawer 1",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 2",
+     "part": "drawer 2",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 3",
+     "part": "drawer 3",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 4",
+     "part": "drawer 4",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 5",
+     "part": "drawer 5",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 6",
+     "part": "drawer 6",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "cabin_chair",

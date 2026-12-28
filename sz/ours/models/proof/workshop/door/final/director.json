@@ -1,79 +1,42 @@
 {
  "id": "workshop",
  "stage": "final",
- "module_sha": "dd1523de8be884b3",
+ "module_sha": "33d65f3f894cbf3a",
  "film_sha": "f4efa97f7d42b09f",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "White glare disc and window-glass glints",
-   "where": "window / roof area, 23.5-26 s",
-   "fix": "Remove or turn it into a real fixture, and soften the glint so no white blob shows."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
-   "where": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
-   "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "dd1523de8be884b3+f4efa97f7d42b09f+final",
-  "sight": "2535",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "33d65f3f894cbf3a+f4efa97f7d42b09f+final",
+  "sight": "3800",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The front door swings on its hinge: strip1 0 to 1.5 s and t01.80 show a leaf turning about its right-hand strap hinge, with a handle and a latch plate. The window casement swings on its right-hand stile hinge (t25.80, strip2 24.5 to 26 s). The leaf turns with its panes in perspective and does not slide, shrink or vanish. The vice jaw slides out on bars and the drawers slide out. Both of those are meant to slide.",
-   "2": "Yes. Behind the door are the tool board with saws, chisels, brace and pincers, shelves with tins, the chest of drawers, a stool and the plank walls and roof beams. The open drawers hold a green book, a tan box, pencils and a tin of nails. Under the front jaw of the vice are three grey steel bars. The room has real depth.",
-   "3": "I found no hole and no part passing through another. The gap under the vice jaw shows the bench apron behind the bars, which is correct for a quick-release jaw. The open drawer cavities show planks behind and floor to the side, which reads as a real open design. One fault: a hard white disc at the top right of the frame at about 25.5 to 26 s, with no fixture. There are also star-shaped white glints on the window glass at about 23.5 to 25 s. They read as glare blobs, which is mistake SZ43.",
-   "4": "Mostly yes. The vice jaw, the drawers, the casement and the door gap are lit, in focus and readable. The grindstone is lit. Two things: the inside face of the door is nearly black-green at about 27 s, and the white disc at the top right of the window frame at 25.5 to 26 s draws the eye.",
-   "5": "None is wrong for the real type. The door and the casement turn about their hinge edges. The vice jaw is drawn out straight on its bars. The handle turns about the screw axis. The drawers slide straight out. The grindstone turns, but a 30 degree turn of a plain disc is almost invisible; the crank shows it. That is only a note.",
-   "6": "I see no hole, no missing face, no floating part and no part passing through another. The see-through gaps are real design: the window panes, the open door gap and the space under the vice jaw between the bars. Only the white glare disc and glints from Q3 are a fault.",
-   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare. Judged alone, the bevels, the wood grain, the iron vice and the drawer insides look well made. The grindstone trough looks flat, with a dark hex-pattern texture.",
-   "8": "The maker's word is shown by the pictures. In t12.60 the front jaw stands out on three steel bars. Two wooden pegs stand out of the round holes in the deep apron (t22.20, t25.80). The sunlight falls in sharp patches through the window bars. It does not explain the white disc at the top right, the window-glass glints or the near-black inside of the door."
+   "1": "Yes. The front door swings about its hinge side in the 4 fps strip (about 1.5 s: the leaf turns, its edge and the black strap hinges stay in place, nothing slides or shrinks). The window casement swings in (25.5-26.5 s), pivoting on its side. The drawers pull straight out. The vice jaw draws out on its bars. The handle and the grindstone turn. I opened the motion pairs, both strips and the frames at 0.6, 12.6 and 22.2 s. I did not open the other frames one by one.",
+   "2": "Yes. The open door shows a plank interior: roof rafters, a tool board with saws, chisels and a brace, shelves with tins, a stool, the chest of drawers and a bench. The open drawers hold a green book, a brown box, pencils, a tin of nails and a tray. The open vice shows three grey steel bars (two guide rods and the screw) between the fixed and moving jaws.",
+   "3": "No hole or tear that I could point at. The see-through gaps are real design: the open window (sky and trees behind, clean frame), the bench's peg holes with two pegs standing in them, the open door, and the vice's bar gap (the bench front is visible behind the bars). Under the opened drawers at 12.6 s you can see the floor and the carcass edge. That reads as an empty drawer slot, not a missing face, but a back panel would help (see the note).",
+   "4": "Yes. The sunlit patches fall on the bench, the vice and the floor, and the opened drawers, vice and window are in focus and not hidden. The vice jaw at 22.2 s reads clearly, and so does the drawer interior at 12.6 s.",
+   "5": "All six pairs are right for the type. The door and casement are hinged and swing, not slide. The vice jaw slides out on its bars like a quick-release jaw. The handle turns the screw. The grindstone turns on its axle (the pair shows it rotated 30 degrees). The drawer pulls out on its runners.",
+   "6": "No floating part, flat picture or part passing through another that I could see. The vice jaw, handle, pegs, mallet and plane sit on the bench. The chest contents sit inside the drawers. The grindstone rests in its frame with a trough under it. One doubt is in the note.",
+   "7": "Ours looks well made: planks with grain and knots, bevelled bench top, turned drawer knobs, a rounded vice casting with ball-ended handle, hex-pattern wet-stone trough, cloth apron. I saw nothing clearly worse. I did not open side_by_side.jpg, so I cannot compare it with the PACK model.",
+   "8": "The pictures show what the maker says. At 22.2 s the front jaw stands out on three steel bars. The bench has a deep front board with round peg holes, and two wooden pegs stand out of them. The light falls in sharp patches through the window bars. Nothing remains unexplained by that."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
-    "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
-    "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
+    "severity": "note",
+    "time": "12.6 s",
+    "what": "With drawers 3 and 4 open, the floor and carcass edge show through the slot under the upper open drawer. It may be an empty slot, but I cannot tell whether the chest has a back or inner divider.",
+    "fix": "Optional: check the chest carcass has a back panel and drawer-slot dividers so nothing reads as see-through."
    },
    {
     "severity": "note",
-    "time": "27 s",
-    "what": "The inside face of the door is almost black-green and the door looks very dark.",
-    "fix": "Optionally lift the inner door colour or add fill light."
-   },
-   {
-    "severity": "note",
-    "time": "16-19 s",
-    "what": "The grindstone trough underneath is a flat dark grey with a hexagon pattern. A 30 degree turn of the plain stone face barely reads.",
-    "fix": "Optionally add a visible rim to the stone or a trough shape so the turn reads."
-   },
-   {
-    "severity": "note",
-    "time": "model",
-    "what": "The colours, emblems and small tools are marked [A] in the facts. The corrugated roof and the green shiplap are assumed.",
-    "fix": "None required."
+    "time": "whole",
+    "what": "Items the facts mark [A] (colours, the green door, the grindstone, the chest, the apron) are not sourced.",
+    "fix": "None needed."
    }
   ],
-  "fixes": [
-   {
-    "what": "White glare disc and window-glass glints",
-    "where": "window / roof area, 23.5-26 s",
-    "fix": "Remove or turn it into a real fixture, and soften the glint so no white blob shows."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A hard-edged white disc with a halo sits at the top right of the frame, with no lamp or fixture. It reads as a render glare blob (SZ43). Round star glints sit on the window panes at about 23.5 to 25 s.",
-    "where": "25.5-26.0 s (strip2, t25.80 top right); glints on glass 23.5-25 s",
-    "fix": "Remove the disc, or make it a real lamp or fixture with a body. Soften or remove the specular glint on the window glass, or move the camera off the sun's reflection line."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

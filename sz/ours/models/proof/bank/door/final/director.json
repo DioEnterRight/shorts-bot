@@ -1,56 +1,44 @@
 {
  "id": "bank",
  "stage": "final",
- "module_sha": "12e71b53bb639b3e",
+ "module_sha": "e445939d2df475ba",
  "film_sha": "1b7b38d57aa744cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "12e71b53bb639b3e+1b7b38d57aa744cc+final",
-  "sight": "2860",
+  "film_sha": "e445939d2df475ba+1b7b38d57aa744cc+final",
+  "sight": "7400",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. I judged this from the strips, motion_pairs and side_by_side. I did not open the 28 single t*.jpg frames, because the strips hold the same times. Front door, 2.5-4.0 s: both leaves swing inward about their side hinges. Counter gate, 13.0-14.0 s: it swings on a post hinge into the tellers' room. Cash drawer, 17.9 s: it slides out on its runners. Vault door, 22.5-25.5 s: it swings out on its hinge edge. Vault inner door, 25.0-26.5 s: it swings into the vault. Safe door, 28.0-29.5 s: it swings about its right-hand hinge. Office door, 34.0-35.5 s: it swings into the back office. Rear door, 42.0-43.5 s: it swings in about its hinge, with the lower panel and a handle visible. None of them slide, shrink or vanish.",
-   "2": "There is a real inside in every opening. Front door: a checkerboard hall, a pendant lamp, the tin ceiling, the counter with its caged teller windows, wainscot and a stool. Cash drawer: a tray with round tokens or stoppers. Vault: pigeonhole deposit boxes, a shelf with cash boxes and sacks, a green safe and a barred inner door. Safe: a shelf with three round coin rolls and two bricks, one pale and one brown. Back office: a rug, a desk with a lamp and papers, a chair and a brick fireplace. Rear door: a lawn and trees.",
-   "3": "I found no missing face, hole or tear. The see-through parts are all real design openings with clean edges and the background behind them: the barred inner vault door, the iron-barred teller cages, the glazed upper panels of the front and office doors, and the open rear door. Nothing clips through anything. The pale teller-cage glass and the milky office-door glass read as frosted, which is acceptable.",
-   "4": "Mostly yes. The front hall, counter, safe interior, vault interior and rear door are lit and in focus. Two soft spots. At 30.5-31.0 s the inside of the vault door is blown out to a bright yellow glare. At 3.0 s the right front leaf's inner face is almost black. Neither hides the opening or the mechanism.",
-   "5": "None is wrong in motion_pairs. The front doors, gate, vault door, vault inner door, safe, office door and rear door are all hinged and turn about the hinge side. The cash drawer is the only part that slides, and it should. The vault door ends clearly open, 0-100 deg. The inner barred door has a solid lower panel and bars above, which suits a vault gate.",
-   "6": "No holes, floating parts, flat pictures standing in for parts, or pass-throughs. The brick fireplace, deposit boxes, clock, windows and lamps are all solid and sit on their supports. The see-through gaps are the same real design openings as in answer 3.",
-   "7": "Ours is as well made as the pack models, or better. It has real brick courses, a corbelled cornice, a date panel, a tin canopy, a tin ceiling, a checkerboard floor, and a working vault, safe and drawer. The pack models are stylised and ours is realistic, so ours sits darker than the bright pack look. Clearly worse: the vault door's grey surface texture is blotchy and low-resolution at 21-22 s, and the BANK sign is hard to read in shadow."
+   "1": "Yes, all eight parts open about their hinges and none slides, shrinks or vanishes. The front door's two leaves swing inward from about 3 s. The counter gate swings round its post at about 13-14 s. The cash drawer pulls out from the teller's shelf at about 18 s. The vault door swings out at about 22-25 s. The thin barred inner door swings into the vault at about 25-27 s. The safe door swings on its right-hand hinge at about 28-29 s. The office door swings at about 35 s. The rear door swings inward at about 42-43 s. The motion_pairs sheet shows each part at rest and then moved, and each moved view is a rotation or a pull-out.",
+   "2": "All of them show a real inside. The front door opens on a chequered-tile banking hall, a teller cage with brass spikes, stools, a back door and a hanging lamp. The cash drawer holds brass-knobbed compartments. The vault door opens on safe-deposit boxes with numbered drawers, shelves with cash bags and black cases, and a green safe. The safe holds a shelf with coin stacks and two bundles. The office door opens on a plank floor, a rug, a desk with a lamp and paper, a ladder-back chair and a brick fireplace. The rear door opens on the lawn and trees.",
+   "3": "I found no hole, torn face or part passing through another. The see-through gaps are all real open parts of a bank: the vault's barred inner door, the teller cage grilles, the glazed door panes, and the open front and rear doorways. Each has clean edges and the background shows through. The safe's overhanging lid slab sits well over the body at 28.4 s, but its edges are closed and it reads as a heavy lid.",
+   "4": "Yes. The opening and the inside are lit warmly and in focus in every strip frame and in the full frames I opened (24.75 s, 28.42 s, 43.08 s). Nothing important is hidden. The vault door's face is dark and grimy, but it reads as aged iron. The two leaves of the front door look dark at 3-3.5 s because of the shadow and their inner faces, which is not a fault.",
+   "5": "No wrong motion. Every hinged part rotates and the drawer is the only slider. The motion_pairs sheet shows the front door leaves swung in, the gate swung into the tellers' room, the drawer drawn out, the vault door swung out with the barred door behind it, the inner door swung in, the safe door open on its hinge, the office door open to the back room, and the rear door swung in with the lawn behind it. Each matches a real 1901 bank, and the degrees agree with the packet.",
+   "6": "No hole, no see-through solid wall, no flat picture standing in for a part, no floating part and no clipping. The vault inner door has a solid lower panel with bars above, which is an accepted design for such doors. The front door and office door glass is milky, which reads as frosted pane.",
+   "7": "Ours holds up well against the PACK models. The brick, the date panel, the tin ceiling, the tile floor, the grain on the doors and the green safe are all well made, with bevelled frames, hinges, brass fittings and a real inside. The PACK models are stylised and chunkier, with rivets and glow effects. Nothing in ours is clearly worse. Small points that are not faults: the safe's lid slab and the milky glass are plain, and the shelf items are simple shapes."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "21.0-22.5 s",
-    "what": "The grey vault door texture looks blotchy and blocky, almost pixelated, up close.",
-    "fix": "Optional: a finer or cleaner steel texture."
+    "time": "3.0-3.5 s",
+    "what": "The inner faces of the front door leaves look very dark in the shadow while they swing in.",
+    "fix": "Optional: lift the fill light on the door's inner faces."
    },
    {
     "severity": "note",
-    "time": "30.5-31.0 s",
-    "what": "The vault door's inner face is overexposed to a yellow glare.",
-    "fix": "Optional: lower the key light on that face or its specular."
+    "time": "28.4 s",
+    "what": "The safe's lid slab overhangs the body at the front, so it looks a little like a separate plate.",
+    "fix": "Optional: tighten the overhang."
    },
    {
     "severity": "note",
-    "time": "3.0 s",
-    "what": "The inner face of the right front leaf is nearly black, which reads as an unlit back face.",
-    "fix": "Optional: lift the fill light on the door's inner face."
-   },
-   {
-    "severity": "note",
-    "time": "0.0-0.9 s",
-    "what": "The facts say two four-light front windows. They look like a larger grid, and the shade hides part of them. I can't confirm the pane count.",
-    "fix": "Optional: check that the front windows are four-light."
-   },
-   {
-    "severity": "note",
-    "time": "whole film",
-    "what": "The model is realistic and dark orange, while the look_pack is bright, flat and stylised. It is a library model, so this is taste only.",
-    "fix": "None required."
+    "time": "all",
+    "what": "The facts mark the door leaves, furniture, lamps and the word BANK as assumed [A], so these details are unsourced.",
+    "fix": "None needed."
    }
   ],
   "fixes": []
