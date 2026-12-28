@@ -6932,7 +6932,8 @@
       "ig_state": "posted",
       "yt_video_id": "ue778eqPpnw",
       "yt_state": "posted",
-      "published_at": "2026-12-15T02:38+05:30"
+      "published_at": "2026-12-15T02:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-012625-en-layaway",
@@ -11470,8 +11471,15 @@
         "ending": "legend_says"
       },
       "tag": "vid-20261228-223637-en-timothy-dexter-and-the-legen",
-      "status": "queued",
-      "created": "2026-12-28T23:44+05:30"
+      "status": "published",
+      "created": "2026-12-28T23:44+05:30",
+      "slot": "2026-12-29 02:24",
+      "ig_media_id": "18125708890968714",
+      "ig_link": "https://www.instagram.com/reel/DhgaRl4I6H7/",
+      "ig_state": "posted",
+      "yt_video_id": "qrKtBoH_Q-8",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T02:49+05:30"
     }
   ],
   "version": 2,
