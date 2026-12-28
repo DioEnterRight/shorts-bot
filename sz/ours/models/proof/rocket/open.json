@@ -1,0 +1,1272 @@
+{
+ "id": "rocket",
+ "module_sha": "e260130aead11185",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": false,
+ "opens": [
+  {
+   "name": "hold-down arm 1",
+   "part": "hold-down arm 1",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 2",
+   "part": "hold-down arm 2",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 3",
+   "part": "hold-down arm 3",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 4",
+   "part": "hold-down arm 4",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 5",
+   "part": "hold-down arm 5",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 6",
+   "part": "hold-down arm 6",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 7",
+   "part": "hold-down arm 7",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 8",
+   "part": "hold-down arm 8",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 1",
+   "part": "outboard engine 1",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 2",
+   "part": "outboard engine 2",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 3",
+   "part": "outboard engine 3",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 4",
+   "part": "outboard engine 4",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "tail hatch",
+   "part": "tail hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "first stage cutaway",
+   "part": "first stage cutaway",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "interstage ring",
+   "part": "interstage ring",
+   "kind": "push",
+   "motion": "the stages part: the ring goes up with the second stage",
+   "limits": {
+    "m": [
+     0,
+     2
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "second stage",
+   "part": "second stage",
+   "kind": "push",
+   "motion": "drawn out of the ring",
+   "limits": {
+    "m": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "second engine",
+   "part": "second engine",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "tank cutaway",
+   "part": "tank cutaway",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "instrument hatch",
+   "part": "instrument hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 1",
+   "part": "adapter panel 1",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 2",
+   "part": "adapter panel 2",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 3",
+   "part": "adapter panel 3",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 4",
+   "part": "adapter panel 4",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "service module",
+   "part": "service module",
+   "kind": "push",
+   "motion": "the spacecraft leaves the cone",
+   "limits": {
+    "m": [
+     0,
+     4.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crew hatch",
+   "part": "crew hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "escape tower",
+   "part": "escape tower",
+   "kind": "push",
+   "motion": "thrown off with its cover",
+   "limits": {
+    "m": [
+     0,
+     6
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "26 openings: hold-down arm 1, hold-down arm 2, hold-down arm 3, hold-down arm 4, hold-down arm 5, hold-down arm 6, hold-down arm 7, hold-down arm 8, outboard engine 1, outboard engine 2, outboard engine 3, outboard engine 4, tail hatch, first stage cutaway, interstage ring, second stage, second engine, tank cutaway, instrument hatch, adapter panel 1, adapter panel 2, adapter panel 3, adapter panel 4, service module, crew hatch, escape tower"
+  },
+  {
+   "opening": "hold-down arm 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 1' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 59.6 cm from the part's middle (half its size 65.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 1",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "8 points of it pass through arm stand \u00d78"
+  },
+  {
+   "opening": "hold-down arm 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 2' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 2",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "10 points of it pass through arm stand \u00d710"
+  },
+  {
+   "opening": "hold-down arm 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 3' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 59.6 cm from the part's middle (half its size 65.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 3",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "8 points of it pass through arm stand \u00d78"
+  },
+  {
+   "opening": "hold-down arm 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 4' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 4",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "10 points of it pass through arm stand \u00d710"
+  },
+  {
+   "opening": "hold-down arm 5",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 5' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 5",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 59.6 cm from the part's middle (half its size 65.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 5",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 5",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 5",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "10 points of it pass through arm stand \u00d710"
+  },
+  {
+   "opening": "hold-down arm 6",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 6' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 6",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 6",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 6",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 6",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "10 points of it pass through arm stand \u00d710"
+  },
+  {
+   "opening": "hold-down arm 7",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 7' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 7",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 59.6 cm from the part's middle (half its size 65.2 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 7",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 7",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 7",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "10 points of it pass through arm stand \u00d710"
+  },
+  {
+   "opening": "hold-down arm 8",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hold-down arm 8' is a group of its own"
+  },
+  {
+   "opening": "hold-down arm 8",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 57.1 cm from the part's middle (half its size 43.4 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "hold-down arm 8",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 35\u00b0 (30 at least)"
+  },
+  {
+   "opening": "hold-down arm 8",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lets go: moves 35.0\u00b0, the real part 35.0\u00b0 (source A)"
+  },
+  {
+   "opening": "hold-down arm 8",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "11 points of it pass through arm stand \u00d711"
+  },
+  {
+   "opening": "outboard engine 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'outboard engine 1' is a group of its own"
+  },
+  {
+   "opening": "outboard engine 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 119.3 cm from the part's middle (half its size 130.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "outboard engine 1",
+   "rule": "moves",
+   "ok": false,
+   "detail": "turns 8\u00b0 (8 at least)"
+  },
+  {
+   "opening": "outboard engine 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers: moves 8.0\u00b0, the real part 8.0\u00b0 (source A)"
+  },
+  {
+   "opening": "outboard engine 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1745 points move clear of every fixed part"
+  },
+  {
+   "opening": "outboard engine 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'outboard engine 2' is a group of its own"
+  },
+  {
+   "opening": "outboard engine 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 119.3 cm from the part's middle (half its size 130.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "outboard engine 2",
+   "rule": "moves",
+   "ok": false,
+   "detail": "turns 8\u00b0 (8 at least)"
+  },
+  {
+   "opening": "outboard engine 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers: moves 8.0\u00b0, the real part 8.0\u00b0 (source A)"
+  },
+  {
+   "opening": "outboard engine 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1757 points move clear of every fixed part"
+  },
+  {
+   "opening": "outboard engine 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'outboard engine 3' is a group of its own"
+  },
+  {
+   "opening": "outboard engine 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 119.3 cm from the part's middle (half its size 130.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "outboard engine 3",
+   "rule": "moves",
+   "ok": false,
+   "detail": "turns 8\u00b0 (8 at least)"
+  },
+  {
+   "opening": "outboard engine 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers: moves 8.0\u00b0, the real part 8.0\u00b0 (source A)"
+  },
+  {
+   "opening": "outboard engine 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1749 points move clear of every fixed part"
+  },
+  {
+   "opening": "outboard engine 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'outboard engine 4' is a group of its own"
+  },
+  {
+   "opening": "outboard engine 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 119.3 cm from the part's middle (half its size 130.8 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "outboard engine 4",
+   "rule": "moves",
+   "ok": false,
+   "detail": "turns 8\u00b0 (8 at least)"
+  },
+  {
+   "opening": "outboard engine 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers: moves 8.0\u00b0, the real part 8.0\u00b0 (source A)"
+  },
+  {
+   "opening": "outboard engine 4",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1769 points move clear of every fixed part"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'tail hatch' is a group of its own"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "shut",
+   "ok": false,
+   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 15 inside parts (flame curtain, inner engine pipe, inner engine bell, outboard engine bell, outboard engine gimbal, tail skin, engine mount, thrust barrel, thrust beam, suction line, inner engine gimbal, heat shield, inner engine pump, nitrogen bottle, tail rib), 34 depths"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "tail hatch",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "293 points move clear of every fixed part"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "part",
+   "ok": true,
+   "detail": "'first stage cutaway' is a group of its own"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 3.0 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 8 inside parts (tank floor dome, fuel tank, slosh ring, slosh ring brace, pressure line, tank outlet, level float, level probe), 14 depths"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "first stage cutaway",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "142 points of it pass through fuel tank \u00d790, cutaway frame \u00d730, tank floor dome \u00d722"
+  },
+  {
+   "opening": "interstage ring",
+   "rule": "part",
+   "ok": true,
+   "detail": "'interstage ring' is a group of its own"
+  },
+  {
+   "opening": "interstage ring",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "interstage ring",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 2000.0 mm"
+  },
+  {
+   "opening": "interstage ring",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the stages part: the ring goes up with the second stage: moves 200.0 cm, the real part 200.0 cm (source A)"
+  },
+  {
+   "opening": "interstage ring",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "40812 points move clear of every fixed part"
+  },
+  {
+   "opening": "second stage",
+   "rule": "part",
+   "ok": true,
+   "detail": "'second stage' is a group of its own"
+  },
+  {
+   "opening": "second stage",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "second stage",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 8000.0 mm"
+  },
+  {
+   "opening": "second stage",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of the ring: moves 800.0 cm, the real part 800.0 cm (source A)"
+  },
+  {
+   "opening": "second stage",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "38314 points move clear of every fixed part"
+  },
+  {
+   "opening": "second engine",
+   "rule": "part",
+   "ok": true,
+   "detail": "'second engine' is a group of its own"
+  },
+  {
+   "opening": "second engine",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 158.5 cm from the part's middle (half its size 167.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "second engine",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 7\u00b0 (7 at least)"
+  },
+  {
+   "opening": "second engine",
+   "rule": "limits",
+   "ok": true,
+   "detail": "steers: moves 7.0\u00b0, the real part 7.0\u00b0 (source A)"
+  },
+  {
+   "opening": "second engine",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2252 points move clear of every fixed part"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "part",
+   "ok": true,
+   "detail": "'tank cutaway' is a group of its own"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 3.7 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "shut",
+   "ok": false,
+   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 11 inside parts (oxygen tank floor, oxygen slosh ring, tank bulkhead, second stage skin, cold helium bottle, hydrogen tank roof, hydrogen slosh ring, hydrogen fill pipe, oxygen outlet, hydrogen probe, oxygen fill pipe), 53 depths"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "tank cutaway",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "152 points of it pass through second stage skin \u00d7120, cutaway frame \u00d732"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'instrument hatch' is a group of its own"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.4 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 105\u00b0 (60 at least)"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 105.0\u00b0, the real part 105.0\u00b0 (source A)"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "shut",
+   "ok": false,
+   "detail": "441 of 441 rays pass the shut part (up to 0 cm behind it): a gap"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 10 inside parts (hydrogen tank roof, second stage skin, cold plate, instrument box, instrument cable, adapter skin, instrument ring skin, tank manhole, coolant pipe, gyro platform), 22 depths"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "instrument hatch",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "400 points move clear of every fixed part"
+  },
+  {
+   "opening": "adapter panel 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'adapter panel 1' is a group of its own"
+  },
+  {
+   "opening": "adapter panel 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "adapter panel 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (30 at least)"
+  },
+  {
+   "opening": "adapter panel 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "opens like a flower: moves 45.0\u00b0, the real part 45.0\u00b0 (source A)"
+  },
+  {
+   "opening": "adapter panel 1",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "46 points of it pass through adapter skin \u00d746"
+  },
+  {
+   "opening": "adapter panel 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'adapter panel 2' is a group of its own"
+  },
+  {
+   "opening": "adapter panel 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "adapter panel 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (30 at least)"
+  },
+  {
+   "opening": "adapter panel 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "opens like a flower: moves 45.0\u00b0, the real part 45.0\u00b0 (source A)"
+  },
+  {
+   "opening": "adapter panel 2",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "46 points of it pass through adapter skin \u00d746"
+  },
+  {
+   "opening": "adapter panel 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'adapter panel 3' is a group of its own"
+  },
+  {
+   "opening": "adapter panel 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "adapter panel 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (30 at least)"
+  },
+  {
+   "opening": "adapter panel 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "opens like a flower: moves 45.0\u00b0, the real part 45.0\u00b0 (source A)"
+  },
+  {
+   "opening": "adapter panel 3",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "50 points of it pass through adapter skin \u00d750"
+  },
+  {
+   "opening": "adapter panel 4",
+   "rule": "part",
+   "ok": true,
+   "detail": "'adapter panel 4' is a group of its own"
+  },
+  {
+   "opening": "adapter panel 4",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 327.1 cm from the part's middle (half its size 320.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "adapter panel 4",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 45\u00b0 (30 at least)"
+  },
+  {
+   "opening": "adapter panel 4",
+   "rule": "limits",
+   "ok": true,
+   "detail": "opens like a flower: moves 45.0\u00b0, the real part 45.0\u00b0 (source A)"
+  },
+  {
+   "opening": "adapter panel 4",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "46 points of it pass through adapter skin \u00d746"
+  },
+  {
+   "opening": "service module",
+   "rule": "part",
+   "ok": true,
+   "detail": "'service module' is a group of its own"
+  },
+  {
+   "opening": "service module",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "service module",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 4500.0 mm"
+  },
+  {
+   "opening": "service module",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the spacecraft leaves the cone: moves 450.0 cm, the real part 450.0 cm (source A)"
+  },
+  {
+   "opening": "service module",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "17055 points move clear of every fixed part"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "part",
+   "ok": true,
+   "detail": "'crew hatch' is a group of its own"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 1.2 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 100\u00b0 (60 at least)"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swing: moves 100.0\u00b0, the real part 100.0\u00b0 (source A)"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "shut",
+   "ok": false,
+   "detail": "406 of 406 rays pass the shut part (up to 0 cm behind it): a gap"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 95 % of the rays land on 18 inside parts (crew hatch, left couch cushion, left couch belt, capsule skin, oxygen hose, left couch frame, cabin floor, equipment bay, arm rest, hand controller, middle couch frame, middle couch cushion, sextant, middle couch belt, right couch frame, right couch cushion, right couch belt, flight plan), 23 depths"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "crew hatch",
+   "rule": "no clip",
+   "ok": false,
+   "detail": "132 points of it pass through capsule skin \u00d7101, crew hatch frame \u00d719, escape cover \u00d712"
+  },
+  {
+   "opening": "escape tower",
+   "rule": "part",
+   "ok": true,
+   "detail": "'escape tower' is a group of its own"
+  },
+  {
+   "opening": "escape tower",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "escape tower",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 6000.0 mm"
+  },
+  {
+   "opening": "escape tower",
+   "rule": "limits",
+   "ok": true,
+   "detail": "thrown off with its cover: moves 600.0 cm, the real part 600.0 cm (source A)"
+  },
+  {
+   "opening": "escape tower",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2678 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "5 rooms: engine bay, ring between the stages, hydrogen tank, instrument ring and cone, cabin"
+  },
+  {
+   "opening": "engine bay",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 22 named things seen (6 at least)"
+  },
+  {
+   "opening": "ring between the stages",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 18 named things seen (6 at least)"
+  },
+  {
+   "opening": "hydrogen tank",
+   "rule": "section",
+   "ok": false,
+   "detail": "900 rays from inside: 0 leave the model, 1 meet the back of a face (oxygen tank floor \u00d71), 14 named things seen (6 at least)"
+  },
+  {
+   "opening": "instrument ring and cone",
+   "rule": "section",
+   "ok": true,
+   "detail": "900 rays from inside: 0 leave the model, 0 meet the back of a face, 17 named things seen (6 at least)"
+  },
+  {
+   "opening": "cabin",
+   "rule": "section",
+   "ok": false,
+   "detail": "900 rays from inside: 0 leave the model, 2 meet the back of a face (capsule skin \u00d72), 26 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 10 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

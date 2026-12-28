@@ -1,0 +1,558 @@
+{
+ "id": "rocket",
+ "module_sha": "e260130aead11185",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": false,
+ "seconds": 58.5,
+ "worked": "12 of 26",
+ "starts": {
+  "hold-down arm 2": 3.05,
+  "hold-down arm 3": 8.55,
+  "hold-down arm 5": 12.65,
+  "hold-down arm 6": 12.75,
+  "hold-down arm 7": 13.45,
+  "hold-down arm 8": 14.05,
+  "outboard engine 1": 5.55,
+  "outboard engine 2": 4.15,
+  "outboard engine 3": 12.85,
+  "outboard engine 4": 14.05,
+  "tail hatch": 9.55,
+  "first stage cutaway": 19.45,
+  "interstage ring": 43.65,
+  "second stage": 43.75,
+  "second engine": 28.85,
+  "tank cutaway": 34.95,
+  "instrument hatch": 40.45,
+  "adapter panel 1": 43.65,
+  "adapter panel 2": 44.25,
+  "adapter panel 3": 48.95,
+  "adapter panel 4": 43.65,
+  "service module": 54.95,
+  "crew hatch": 52.95,
+  "escape tower": 56.95
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": false,
+   "detail": "5 moments too close or through: 51.60 s adapter panel skin (3.9 cm, camera 1.53,67.13,4.54); 51.65 s adapter panel skin (0.0 cm, camera 1.49,67.12,4.50); 51.70 s adapter panel skin (0.0 cm, camera 1.46,67.11,4.47); 51.75 s adapter panel edge (0.0 cm, camera 1.42,67.10,4.43); 51.80 s adapter panel edge (0.0 cm, camera 1.39,67.09,4.40)"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": false,
+   "detail": "an empty picture: 51.0-51.6 s (adapter panel skin fills 88 %)"
+  },
+  {
+   "what": "engine bay",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "4.6 s inside, 20 of 26 named parts in the picture"
+  },
+  {
+   "what": "ring between the stages",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "4.0 s inside, 17 of 21 named parts in the picture"
+  },
+  {
+   "what": "hydrogen tank",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "2.0 s inside, 9 of 18 named parts in the picture"
+  },
+  {
+   "what": "instrument ring and cone",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "2.0 s inside, 14 of 19 named parts in the picture"
+  },
+  {
+   "what": "cabin",
+   "rule": "rooms",
+   "ok": false,
+   "detail": "2.0 s inside, 0 of 27 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "4 of 39555 rays meet the back of a face (instrument ring skin \u00d72, thrust cone \u00d71, second stage skin \u00d71)"
+  },
+  {
+   "what": "hold-down arm 1",
+   "rule": "works",
+   "ok": false,
+   "detail": "never in the picture: no moment found for it"
+  },
+  {
+   "what": "hold-down arm 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.05,
+    3.95
+   ],
+   "box": [
+    [
+     0.5,
+     -0.233,
+     0.967,
+     -0.105
+    ],
+    [
+     0.685,
+     -0.088,
+     0.994,
+     -0.023
+    ]
+   ]
+  },
+  {
+   "what": "hold-down arm 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.55,
+    9.45
+   ],
+   "box": [
+    [
+     -0.255,
+     -0.725,
+     0.275,
+     -0.529
+    ],
+    [
+     -0.303,
+     -0.531,
+     0.335,
+     -0.195
+    ]
+   ]
+  },
+  {
+   "what": "hold-down arm 4",
+   "rule": "works",
+   "ok": false,
+   "detail": "never in the picture: no moment found for it"
+  },
+  {
+   "what": "hold-down arm 5",
+   "rule": "works",
+   "ok": false,
+   "detail": "12.7 s: seen at 0 of 5 moments, moves 97 % of its way: 12.7 s 0/68 points seen, behind engine mount; 12.9 s 0/68 points seen, behind engine mount",
+   "t": [
+    12.65,
+    13.55
+   ],
+   "box": []
+  },
+  {
+   "what": "hold-down arm 6",
+   "rule": "works",
+   "ok": false,
+   "detail": "12.8 s: seen at 0 of 5 moments, moves 97 % of its way: 12.8 s 0/70 points seen, behind tail skin; 13.0 s 0/70 points seen, behind tail skin",
+   "t": [
+    12.75,
+    13.65
+   ],
+   "box": []
+  },
+  {
+   "what": "hold-down arm 7",
+   "rule": "works",
+   "ok": false,
+   "detail": "13.4 s: seen at 0 of 5 moments, moves 97 % of its way: 13.5 s 0/0 points seen, out of the picture; 13.7 s 0/0 points seen, out of the picture",
+   "t": [
+    13.45,
+    14.35
+   ],
+   "box": []
+  },
+  {
+   "what": "hold-down arm 8",
+   "rule": "works",
+   "ok": false,
+   "detail": "14.1 s: seen at 0 of 5 moments, moves 97 % of its way: 14.1 s 0/0 points seen, out of the picture; 14.3 s 0/69 points seen, behind suction line",
+   "t": [
+    14.05,
+    14.95
+   ],
+   "box": []
+  },
+  {
+   "what": "outboard engine 1",
+   "rule": "works",
+   "ok": false,
+   "detail": "5.5 s: seen at 0 of 5 moments, moves 97 % of its way: 5.6 s 3/63 points seen, mostly hidden; 5.8 s 5/63 points seen, mostly hidden",
+   "t": [
+    5.55,
+    6.45
+   ],
+   "box": [
+    [
+     0.439,
+     -0.725,
+     0.55,
+     -0.604
+    ],
+    [
+     0.444,
+     -0.811,
+     0.572,
+     -0.535
+    ]
+   ]
+  },
+  {
+   "what": "outboard engine 2",
+   "rule": "works",
+   "ok": false,
+   "detail": "4.2 s: seen at 0 of 5 moments, moves 97 % of its way: 4.2 s 1/62 points seen, behind fin; 4.4 s 1/63 points seen, behind fin",
+   "t": [
+    4.15,
+    5.05
+   ],
+   "box": [
+    [
+     -0.558,
+     -0.531,
+     -0.558,
+     -0.531
+    ]
+   ]
+  },
+  {
+   "what": "outboard engine 3",
+   "rule": "works",
+   "ok": false,
+   "detail": "12.8 s: seen at 0 of 5 moments, moves 97 % of its way: 12.9 s 0/8 points seen, behind inner engine bell; 13.1 s 0/10 points seen, behind inner engine bell",
+   "t": [
+    12.85,
+    13.75
+   ],
+   "box": [
+    [
+     0.236,
+     0.091,
+     0.236,
+     0.091
+    ]
+   ]
+  },
+  {
+   "what": "outboard engine 4",
+   "rule": "works",
+   "ok": false,
+   "detail": "14.1 s: seen at 1 of 5 moments, moves 97 % of its way: 14.1 s 0/10 points seen, behind inner engine bell; 14.3 s 11/63 points seen, mostly hidden",
+   "t": [
+    14.05,
+    14.95
+   ],
+   "box": [
+    [
+     -0.526,
+     -0.099,
+     -0.189,
+     0.035
+    ]
+   ]
+  },
+  {
+   "what": "tail hatch",
+   "rule": "works",
+   "ok": true,
+   "detail": "9.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    9.55,
+    10.45
+   ],
+   "box": [
+    [
+     -0.661,
+     -0.428,
+     0.632,
+     0.52
+    ],
+    [
+     -0.975,
+     -0.478,
+     -0.655,
+     0.592
+    ]
+   ]
+  },
+  {
+   "what": "first stage cutaway",
+   "rule": "works",
+   "ok": true,
+   "detail": "19.4 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    19.45,
+    20.35
+   ],
+   "box": [
+    [
+     -0.946,
+     -0.978,
+     0.601,
+     0.115
+    ]
+   ]
+  },
+  {
+   "what": "interstage ring",
+   "rule": "works",
+   "ok": true,
+   "detail": "43.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    43.65,
+    44.55
+   ],
+   "box": [
+    [
+     -0.658,
+     -0.998,
+     0.774,
+     0.996
+    ],
+    [
+     -0.979,
+     -0.998,
+     0.992,
+     0.996
+    ]
+   ]
+  },
+  {
+   "what": "second stage",
+   "rule": "works",
+   "ok": true,
+   "detail": "43.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    43.75,
+    44.65
+   ],
+   "box": [
+    [
+     -0.66,
+     -0.992,
+     0.779,
+     1
+    ],
+    [
+     -0.979,
+     -1,
+     0.888,
+     0.992
+    ]
+   ]
+  },
+  {
+   "what": "second engine",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.85,
+    29.75
+   ],
+   "box": [
+    [
+     -0.689,
+     -0.792,
+     0.659,
+     0.273
+    ],
+    [
+     -0.956,
+     -0.782,
+     0.389,
+     0.21
+    ]
+   ]
+  },
+  {
+   "what": "tank cutaway",
+   "rule": "works",
+   "ok": true,
+   "detail": "35.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    34.95,
+    35.85
+   ],
+   "box": [
+    [
+     -0.822,
+     -0.935,
+     0.545,
+     0.981
+    ],
+    [
+     -0.985,
+     -0.926,
+     -0.808,
+     0.916
+    ]
+   ]
+  },
+  {
+   "what": "instrument hatch",
+   "rule": "works",
+   "ok": true,
+   "detail": "40.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    40.45,
+    41.35
+   ],
+   "box": [
+    [
+     -0.192,
+     -0.231,
+     0.357,
+     0.12
+    ],
+    [
+     0.431,
+     -0.258,
+     0.942,
+     0.189
+    ]
+   ]
+  },
+  {
+   "what": "adapter panel 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "43.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    43.65,
+    44.55
+   ],
+   "box": [
+    [
+     0.079,
+     -0.5,
+     0.588,
+     0.319
+    ],
+    [
+     0.348,
+     0.592,
+     0.992,
+     0.983
+    ]
+   ]
+  },
+  {
+   "what": "adapter panel 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "44.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    44.25,
+    45.15
+   ],
+   "box": [
+    [
+     -0.591,
+     0.419,
+     0.129,
+     0.987
+    ],
+    [
+     -0.724,
+     0.715,
+     0.158,
+     0.97
+    ]
+   ]
+  },
+  {
+   "what": "adapter panel 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "49.0 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    48.95,
+    49.85
+   ],
+   "box": [
+    [
+     -0.617,
+     0.273,
+     -0.319,
+     0.304
+    ],
+    [
+     -0.989,
+     0.147,
+     -0.47,
+     0.578
+    ]
+   ]
+  },
+  {
+   "what": "adapter panel 4",
+   "rule": "works",
+   "ok": false,
+   "detail": "43.6 s: seen at 1 of 5 moments, moves 97 % of its way: 43.7 s 0/66 points seen, behind adapter panel skin; 43.9 s 7/66 points seen, mostly hidden",
+   "t": [
+    43.65,
+    44.55
+   ],
+   "box": [
+    [
+     0.156,
+     0.799,
+     0.476,
+     0.996
+    ]
+   ]
+  },
+  {
+   "what": "service module",
+   "rule": "works",
+   "ok": false,
+   "detail": "55.0 s: seen at 0 of 5 moments, moves 97 % of its way: 55.0 s 2/2 points seen, out of the picture; 55.2 s 1/1 points seen, out of the picture",
+   "t": [
+    54.95,
+    55.85
+   ],
+   "box": [
+    [
+     0.218,
+     0.318,
+     0.472,
+     0.981
+    ]
+   ]
+  },
+  {
+   "what": "crew hatch",
+   "rule": "works",
+   "ok": false,
+   "detail": "53.0 s: seen at 0 of 5 moments, moves 97 % of its way: 53.0 s 0/0 points seen, out of the picture; 53.2 s 0/0 points seen, out of the picture",
+   "t": [
+    52.95,
+    53.85
+   ],
+   "box": []
+  },
+  {
+   "what": "escape tower",
+   "rule": "works",
+   "ok": false,
+   "detail": "57.0 s: seen at 0 of 5 moments, moves 97 % of its way: 57.0 s 0/0 points seen, out of the picture; 57.2 s 0/0 points seen, out of the picture",
+   "t": [
+    56.95,
+    57.85
+   ],
+   "box": []
+  }
+ ]
+}

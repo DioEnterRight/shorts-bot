@@ -1,0 +1,657 @@
+{
+ "size": [
+  13.3,
+  77.2,
+  13.3
+ ],
+ "min": [
+  -6.65,
+  -0.25,
+  -6.65
+ ],
+ "max": [
+  6.65,
+  76.95,
+  6.65
+ ],
+ "triangles": 239126,
+ "meshes": 392,
+ "names": [
+  "adapter band",
+  "adapter lamp",
+  "adapter panel band",
+  "adapter panel edge",
+  "adapter panel hinge",
+  "adapter panel skin",
+  "adapter skin",
+  "arm rest",
+  "arm stand",
+  "attitude nozzle",
+  "board dial",
+  "board screen",
+  "board switch",
+  "brake rocket",
+  "cabin floor",
+  "cabin lamp",
+  "cable duct",
+  "cable loom",
+  "capsule ring",
+  "capsule seam",
+  "capsule skin",
+  "capsule window",
+  "capsule window rim",
+  "centre tank",
+  "cold helium bottle",
+  "cold plate",
+  "control box",
+  "coolant pipe",
+  "crew hatch frame",
+  "crew hatch hinge",
+  "crew hatch lever",
+  "crew hatch skin",
+  "crew hatch window",
+  "cutaway catch",
+  "cutaway frame",
+  "cutaway hinge",
+  "cutaway skin",
+  "deck lining",
+  "deflector frame",
+  "engine control box",
+  "engine mount",
+  "engine start bottle",
+  "engine wiring",
+  "equipment bay",
+  "escape cover",
+  "escape cover band",
+  "escape nose",
+  "escape nozzle",
+  "escape rocket",
+  "fin",
+  "fin root",
+  "fire bottle",
+  "fire wall",
+  "flame curtain",
+  "flame deflector",
+  "flight plan",
+  "food locker",
+  "fuel cell",
+  "fuel tank",
+  "fuel tank lamp",
+  "gas spreader",
+  "gimbal jack",
+  "gyro platform",
+  "hand controller",
+  "heat shield",
+  "heat shield bottom",
+  "helium bottle",
+  "hold-down arm",
+  "hold-down lug",
+  "hydrogen fill pipe",
+  "hydrogen line",
+  "hydrogen probe",
+  "hydrogen pump",
+  "hydrogen slosh ring",
+  "hydrogen tank roof",
+  "inner engine bell",
+  "inner engine gimbal",
+  "inner engine pipe",
+  "inner engine pump",
+  "instrument box",
+  "instrument cable",
+  "instrument hatch frame",
+  "instrument hatch skin",
+  "instrument ring flange",
+  "instrument ring skin",
+  "left couch belt",
+  "left couch cushion",
+  "left couch frame",
+  "level float",
+  "level probe",
+  "main board",
+  "middle couch belt",
+  "middle couch cushion",
+  "middle couch frame",
+  "name letters",
+  "nitrogen bottle",
+  "outboard engine bell",
+  "outboard engine gimbal",
+  "outboard engine pipe",
+  "outboard engine pump",
+  "outer pipe",
+  "oxygen fill pipe",
+  "oxygen hose",
+  "oxygen line",
+  "oxygen outlet",
+  "oxygen probe",
+  "oxygen pump",
+  "oxygen slosh ring",
+  "oxygen tank",
+  "oxygen tank floor",
+  "oxygen tank lamp",
+  "pressure line",
+  "radiator",
+  "right couch belt",
+  "right couch cushion",
+  "right couch frame",
+  "ring cable",
+  "ring flange",
+  "ring lamp",
+  "ring rib",
+  "ring skin",
+  "seal plate",
+  "second engine bell",
+  "second engine gimbal",
+  "second stage band",
+  "second stage skin",
+  "service helium bottle",
+  "service module band",
+  "service module floor",
+  "service module skin",
+  "service tank",
+  "sextant",
+  "skirt rib",
+  "slosh ring",
+  "slosh ring brace",
+  "space engine bell",
+  "space engine pipe",
+  "stand deck",
+  "stand ladder",
+  "stand leg",
+  "stand rail",
+  "steering thruster",
+  "suction line",
+  "support pad",
+  "support post",
+  "swing ram",
+  "tail hatch frame",
+  "tail hatch latch",
+  "tail hatch skin",
+  "tail rib",
+  "tail ring",
+  "tail skin",
+  "tank band",
+  "tank bulkhead",
+  "tank cutaway catch",
+  "tank cutaway hinge",
+  "tank cutaway rib",
+  "tank cutaway skin",
+  "tank deck",
+  "tank floor dome",
+  "tank lamp",
+  "tank manhole",
+  "tank outlet",
+  "tank ring frame",
+  "tank strap",
+  "tank top dome",
+  "thrust barrel",
+  "thrust beam",
+  "thrust cone",
+  "thruster fairing",
+  "thruster nozzle",
+  "top ring",
+  "top skirt",
+  "top skirt rib",
+  "tower leg",
+  "tower strut",
+  "tunnel hatch",
+  "tunnel ring",
+  "water ring",
+  "water tank",
+  "work lamp"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "hold-down arm 1",
+   "part": "hold-down arm 1",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 2",
+   "part": "hold-down arm 2",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 3",
+   "part": "hold-down arm 3",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 4",
+   "part": "hold-down arm 4",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 5",
+   "part": "hold-down arm 5",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 6",
+   "part": "hold-down arm 6",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 7",
+   "part": "hold-down arm 7",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hold-down arm 8",
+   "part": "hold-down arm 8",
+   "kind": "turn",
+   "motion": "lets go",
+   "limits": {
+    "deg": [
+     0,
+     35
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 1",
+   "part": "outboard engine 1",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 2",
+   "part": "outboard engine 2",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 3",
+   "part": "outboard engine 3",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "outboard engine 4",
+   "part": "outboard engine 4",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "tail hatch",
+   "part": "tail hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "inner engine bell",
+    "inner engine gimbal",
+    "inner engine pump",
+    "inner engine pipe",
+    "outboard engine bell",
+    "outboard engine gimbal",
+    "outboard engine pump",
+    "outboard engine pipe",
+    "suction line",
+    "thrust barrel",
+    "thrust beam",
+    "engine mount",
+    "fire wall",
+    "heat shield",
+    "tail skin",
+    "tail rib",
+    "gimbal jack",
+    "control box",
+    "nitrogen bottle",
+    "cable loom",
+    "flame curtain",
+    "work lamp",
+    "centre tank",
+    "fuel tank",
+    "oxygen tank"
+   ]
+  },
+  {
+   "name": "first stage cutaway",
+   "part": "first stage cutaway",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "fuel tank",
+    "tank floor dome",
+    "tank top dome",
+    "slosh ring",
+    "slosh ring brace",
+    "level probe",
+    "pressure line",
+    "level float",
+    "tank outlet",
+    "fuel tank lamp"
+   ]
+  },
+  {
+   "name": "interstage ring",
+   "part": "interstage ring",
+   "kind": "push",
+   "motion": "the stages part: the ring goes up with the second stage",
+   "limits": {
+    "m": [
+     0,
+     2
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "second stage",
+   "part": "second stage",
+   "kind": "push",
+   "motion": "drawn out of the ring",
+   "limits": {
+    "m": [
+     0,
+     8
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "second engine",
+   "part": "second engine",
+   "kind": "turn",
+   "motion": "steers",
+   "limits": {
+    "deg": [
+     0,
+     7
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "tank cutaway",
+   "part": "tank cutaway",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "second stage skin",
+    "hydrogen tank roof",
+    "tank ring frame",
+    "hydrogen slosh ring",
+    "cold helium bottle",
+    "hydrogen probe",
+    "hydrogen fill pipe",
+    "gas spreader",
+    "tank bulkhead",
+    "tank lamp",
+    "oxygen tank floor",
+    "oxygen slosh ring",
+    "oxygen probe",
+    "oxygen fill pipe",
+    "oxygen outlet",
+    "cutaway frame",
+    "oxygen tank lamp"
+   ]
+  },
+  {
+   "name": "instrument hatch",
+   "part": "instrument hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     105
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "instrument ring skin",
+    "instrument box",
+    "cold plate",
+    "coolant pipe",
+    "instrument cable",
+    "gyro platform",
+    "adapter skin",
+    "adapter band",
+    "adapter lamp",
+    "adapter panel skin",
+    "adapter panel edge",
+    "space engine bell",
+    "space engine pipe",
+    "hydrogen tank roof",
+    "tank manhole",
+    "service module floor",
+    "second stage skin",
+    "instrument hatch frame"
+   ]
+  },
+  {
+   "name": "adapter panel 1",
+   "part": "adapter panel 1",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 2",
+   "part": "adapter panel 2",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 3",
+   "part": "adapter panel 3",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "adapter panel 4",
+   "part": "adapter panel 4",
+   "kind": "turn",
+   "motion": "opens like a flower",
+   "limits": {
+    "deg": [
+     0,
+     45
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "service module",
+   "part": "service module",
+   "kind": "push",
+   "motion": "the spacecraft leaves the cone",
+   "limits": {
+    "m": [
+     0,
+     4.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "crew hatch",
+   "part": "crew hatch",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "cabin floor",
+    "left couch frame",
+    "left couch cushion",
+    "left couch belt",
+    "middle couch frame",
+    "middle couch cushion",
+    "middle couch belt",
+    "right couch frame",
+    "right couch cushion",
+    "right couch belt",
+    "main board",
+    "board dial",
+    "board switch",
+    "board screen",
+    "equipment bay",
+    "sextant",
+    "food locker",
+    "water tank",
+    "oxygen hose",
+    "fire bottle",
+    "flight plan",
+    "cabin lamp",
+    "tunnel hatch",
+    "arm rest",
+    "hand controller"
+   ]
+  },
+  {
+   "name": "escape tower",
+   "part": "escape tower",
+   "kind": "push",
+   "motion": "thrown off with its cover",
+   "limits": {
+    "m": [
+     0,
+     6
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "engine bay",
+  "ring between the stages",
+  "hydrogen tank",
+  "instrument ring and cone",
+  "cabin"
+ ],
+ "spec": null
+}
