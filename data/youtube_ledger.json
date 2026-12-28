@@ -4179,27 +4179,6 @@
   ],
   "rejected": [
     {
-      "ts": "2026-11-28T18:54:47+00:00",
-      "local_id": "20261128-232256-en-the-movie-that-sold-more-car",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-28T19:59:00+00:00",
-      "local_id": "20261129-002743-en-alves-dos-reis-portuguese-ba",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
-      "ts": "2026-11-28T20:53:11+00:00",
-      "local_id": "20261129-012937-en-the-great-tea-heist",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
-    {
       "ts": "2026-11-29T06:01:47+00:00",
       "local_id": "20261129-104337-en-the-museum-of-nothing",
       "reasons": [
@@ -4329,5 +4308,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T18:42:50+00:00"
+  "last_reconcile": "2026-12-28T20:57:07+00:00"
 }
