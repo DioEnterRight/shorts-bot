@@ -19053,6 +19053,99 @@
      ]
     }
    }
+  },
+  {
+   "id": "fishing_boat",
+   "what": "A blue wooden motor fishing boat, whole: a Danish cutter of the 1930s, 12.2 m, with planked hull, frames, keel, rudder, two-bladed propeller; wheelhouse, engine room with a hot-bulb engine, fish hold with ice pounds, forecastle with bunks and stove; winch, mast, boom, net, floats, anchor, lamps; it stands in timber chocks that can be hidden. Invented letters QX 47, no name (ours, real size).",
+   "module": "sz/ours/lib/en/props/fishing_boat.js",
+   "episode_path": "props/fishing_boat.js",
+   "demo": "m=props/fishing_boat",
+   "tags": {
+    "kind": "boat",
+    "power": "diesel",
+    "era": [
+     1930,
+     1965
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "type": "Danish oak motor cutter with sharp stern and wheelhouse aft, about 1932, single-cylinder hot-bulb engine",
+   "copy_for": "sz/ours/lib/en/props/fishing_boat.js",
+   "target_m": [
+    12.51,
+    8.11,
+    5.01
+   ],
+   "source": "built by sz/ours/blender/fishing_boat.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/fishing_boat/",
+   "facts": "Type: a Danish cutter of 1932, 12.20 m long, 4.20 m wide, 1.65 m deep, oak, first painted all blue (oostendevooranker.be, Vesterhavet NG63); 2.5 in planks on heavy sawn oak frames, high bulwark on oak stanchions with a heavy cap rail, pine deck, wheelhouse and engine room aft, two-stroke engine straight on the shaft without a gear box, two-bladed propeller of variable pitch (woodenships.co.uk, Danish boat of 1941); such cutters were at work in 1943 (visitdenmark.com, cutter Elisabeth K571). It is a boat of the North Sea and the Baltic: on a coast of Brittany, Spain or Portugal its size and age are right, not its local type. QX 47 is invented: no port is listed as QX. The boat has no name. All else is [A]: the lines of the hull, the rooms, the engine of about 30 hp and every part and pipe of it, pitch gear, winch, steering wires, hatches, all travels, colours inside, furniture and gear. The flywheel is smaller (0.67 m) than on real engines of this kind (about 1 m). The lamps in the four rooms are electric, from a dynamo on a belt and a battery; the red, green and white lamps outside are lanterns with bulbs on the same battery. The blue, the red bottom and the white line are paint. It stands on its keel on timber blocks with six shores: set chocks = false for scenes afloat and put the model 1.90 m lower than the water; its rooms lie below that line and a set's sheet of water runs through them, so keep the hatches shut or the camera outside when it floats. Looks strange but is right: the bow is on the right-hand side and the rudder hangs outside the stern; both ends of the hull are pointed; the propeller has only two blades and turns when the engine turns, ahead and astern alike, because its blades turn on their hub instead; the engine is one single tall cylinder with a rusty iron bulb on top that is heated with a blowlamp to start; the winch has no chain, an upright shaft drives it through the deck; the hatch lids of the hold lean on the side of their frame; the bulwark has a gap along its foot where the water runs off; the shores lean against the hull and are not nailed to it; the net lies as a heap; one window in each side of the wheelhouse goes down into the wall; the floor of the forecastle is narrow because the hull is, and the frames of the hull show in every room below deck.",
+   "needs": [
+    "sz/ours/lib/en/props/fishing_boat_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/boat_fishing_blue"
+   ],
+   "budget": "A vehicle seen close, with its inside: 150,000 triangles, 30,000 more for each of two sections past the second = under 210,000.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     365,
+     0,
+     28
+    ],
+    "yaw": 0,
+    "fill": [
+     1.2,
+     0.6
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    },
+    "state": {
+     "lit": 0
+    }
+   },
+   "inside": {
+    "shell": [
+     "hull planking",
+     "bottom planking",
+     "water line",
+     "inner planking",
+     "wheelhouse side",
+     "side lining"
+    ],
+    "works": [
+     "engine crankcase",
+     "engine cylinder",
+     "flywheel",
+     "propeller shaft",
+     "fuel tank",
+     "pound board",
+     "bunk"
+    ]
+   },
+   "glb": "sz/ours/models/glb/fishing_boat.glb",
+   "triangles": null
   }
  ]
 }

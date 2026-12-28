@@ -1,0 +1,880 @@
+{
+ "id": "fishing_boat",
+ "module_sha": "3429be77432be971",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 78,
+ "worked": "34 of 34",
+ "starts": {
+  "wheelhouse door": 19.8,
+  "side window right": 16.3,
+  "side window left": 16.05,
+  "engine hatch": 40.3,
+  "skylight lid right": 23.55,
+  "skylight lid left": 27.05,
+  "hold hatch lid right": 28.8,
+  "hold hatch lid left": 29.05,
+  "store hatch": 18.15,
+  "companion slide": 32.8,
+  "companion door right": 32.55,
+  "companion door left": 33.05,
+  "steering wheel": 34.15,
+  "rudder": 11.55,
+  "pitch lever": 34.15,
+  "fuel lever": 34.15,
+  "flywheel": 56.8,
+  "propeller": 8.05,
+  "winch shaft": 27.55,
+  "winch clutch lever": 24.3,
+  "winch brake lever": 28.05,
+  "boom": 4.05,
+  "deck pump handle": 14.8,
+  "knife switch": 60.05,
+  "fuel valve": 45.05,
+  "cooling water valve": 47.8,
+  "fuel pump lever": 44.8,
+  "vice handle": 52.3,
+  "pound board": 62.15,
+  "bunk drawer": 76.55,
+  "stove door": 75.8,
+  "cupboard door": 72.55,
+  "cabin light switch": 39.05,
+  "lantern switch": 39.3
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "78.0 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "wheelhouse",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "9.0 s inside, 16 of 19 named parts in the picture"
+  },
+  {
+   "what": "engine room",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "19.0 s inside, 30 of 31 named parts in the picture"
+  },
+  {
+   "what": "fish hold",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "6.0 s inside, 19 of 23 named parts in the picture"
+  },
+  {
+   "what": "forecastle",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "10.0 s inside, 22 of 23 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "0 of 52785 rays meet the back of a face"
+  },
+  {
+   "what": "wheelhouse door",
+   "rule": "works",
+   "ok": true,
+   "detail": "19.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    19.8,
+    20.7
+   ],
+   "box": [
+    [
+     0.689,
+     -0.273,
+     0.993,
+     0.577
+    ],
+    [
+     0.363,
+     -0.477,
+     0.971,
+     0.521
+    ]
+   ]
+  },
+  {
+   "what": "side window right",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.3,
+    17.2
+   ],
+   "box": [
+    [
+     0.049,
+     0.045,
+     0.284,
+     0.063
+    ]
+   ]
+  },
+  {
+   "what": "side window left",
+   "rule": "works",
+   "ok": true,
+   "detail": "16.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    16.05,
+    16.95
+   ],
+   "box": [
+    [
+     -0.678,
+     0.429,
+     -0.67,
+     0.43
+    ],
+    [
+     -0.027,
+     -0.071,
+     0.429,
+     -0.044
+    ]
+   ]
+  },
+  {
+   "what": "engine hatch",
+   "rule": "works",
+   "ok": true,
+   "detail": "40.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    40.3,
+    41.2
+   ],
+   "box": [
+    [
+     -0.468,
+     -0.177,
+     0.771,
+     0.471
+    ],
+    [
+     -0.096,
+     -0.556,
+     0.867,
+     -0.047
+    ]
+   ]
+  },
+  {
+   "what": "skylight lid right",
+   "rule": "works",
+   "ok": true,
+   "detail": "23.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    23.55,
+    24.45
+   ],
+   "box": [
+    [
+     0.266,
+     -0.072,
+     0.973,
+     0.157
+    ],
+    [
+     -0.376,
+     0.122,
+     0.761,
+     0.278
+    ]
+   ]
+  },
+  {
+   "what": "skylight lid left",
+   "rule": "works",
+   "ok": true,
+   "detail": "27.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    27.05,
+    27.95
+   ],
+   "box": [
+    [
+     -0.602,
+     0.254,
+     -0.594,
+     0.294
+    ],
+    [
+     -0.998,
+     0.403,
+     -0.902,
+     0.574
+    ]
+   ]
+  },
+  {
+   "what": "hold hatch lid right",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.8,
+    29.7
+   ],
+   "box": [
+    [
+     0.338,
+     -0.522,
+     0.999,
+     0.061
+    ],
+    [
+     -0.646,
+     -0.949,
+     0.831,
+     -0.279
+    ]
+   ]
+  },
+  {
+   "what": "hold hatch lid left",
+   "rule": "works",
+   "ok": true,
+   "detail": "29.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    29.05,
+    29.95
+   ],
+   "box": [
+    [
+     0.315,
+     0.266,
+     0.991,
+     0.357
+    ]
+   ]
+  },
+  {
+   "what": "store hatch",
+   "rule": "works",
+   "ok": true,
+   "detail": "18.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    18.15,
+    19.05
+   ],
+   "box": [
+    [
+     -0.478,
+     -0.51,
+     0.406,
+     -0.201
+    ],
+    [
+     -0.262,
+     -0.361,
+     0.439,
+     -0.05
+    ]
+   ]
+  },
+  {
+   "what": "companion slide",
+   "rule": "works",
+   "ok": true,
+   "detail": "32.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    32.8,
+    33.7
+   ],
+   "box": [
+    [
+     0.546,
+     0.493,
+     0.978,
+     0.732
+    ],
+    [
+     -0.017,
+     0.401,
+     0.882,
+     0.746
+    ]
+   ]
+  },
+  {
+   "what": "companion door right",
+   "rule": "works",
+   "ok": true,
+   "detail": "32.5 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    32.55,
+    33.45
+   ],
+   "box": [
+    [
+     0.128,
+     -0.266,
+     0.712,
+     0.265
+    ]
+   ]
+  },
+  {
+   "what": "companion door left",
+   "rule": "works",
+   "ok": true,
+   "detail": "33.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    33.05,
+    33.95
+   ],
+   "box": [
+    [
+     0.192,
+     0.278,
+     0.552,
+     0.61
+    ],
+    [
+     -0.99,
+     -0.045,
+     -0.577,
+     0.391
+    ]
+   ]
+  },
+  {
+   "what": "steering wheel",
+   "rule": "works",
+   "ok": true,
+   "detail": "34.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    34.15,
+    35.05
+   ],
+   "box": [
+    [
+     -0.887,
+     -0.408,
+     0.778,
+     0.226
+    ],
+    [
+     -0.997,
+     -0.404,
+     0.492,
+     0.215
+    ]
+   ]
+  },
+  {
+   "what": "rudder",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.55,
+    12.45
+   ],
+   "box": [
+    [
+     -0.232,
+     -0.521,
+     0.012,
+     0.914
+    ],
+    [
+     -0.472,
+     -0.487,
+     0.376,
+     0.991
+    ]
+   ]
+  },
+  {
+   "what": "pitch lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "34.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    34.15,
+    35.05
+   ],
+   "box": [
+    [
+     0.649,
+     -0.456,
+     0.811,
+     -0.336
+    ],
+    [
+     0.36,
+     -0.376,
+     0.458,
+     -0.031
+    ]
+   ]
+  },
+  {
+   "what": "fuel lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "34.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    34.15,
+    35.05
+   ],
+   "box": [
+    [
+     0.885,
+     -0.484,
+     0.977,
+     -0.424
+    ],
+    [
+     0.579,
+     -0.366,
+     0.689,
+     -0.047
+    ]
+   ]
+  },
+  {
+   "what": "flywheel",
+   "rule": "works",
+   "ok": true,
+   "detail": "56.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    56.8,
+    57.7
+   ],
+   "box": [
+    [
+     0.27,
+     -0.226,
+     0.69,
+     0.293
+    ],
+    [
+     0.586,
+     0.027,
+     0.994,
+     0.679
+    ]
+   ]
+  },
+  {
+   "what": "propeller",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.1 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.05,
+    8.95
+   ],
+   "box": [
+    [
+     -1,
+     -0.458,
+     -0.907,
+     -0.222
+    ],
+    [
+     -0.803,
+     -0.471,
+     -0.593,
+     -0.202
+    ]
+   ]
+  },
+  {
+   "what": "winch shaft",
+   "rule": "works",
+   "ok": true,
+   "detail": "27.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    27.55,
+    28.45
+   ],
+   "box": [
+    [
+     -0.264,
+     -0.52,
+     0.546,
+     0.434
+    ],
+    [
+     -0.827,
+     -0.47,
+     0.292,
+     0.48
+    ]
+   ]
+  },
+  {
+   "what": "winch clutch lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "24.3 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    24.3,
+    25.2
+   ],
+   "box": [
+    [
+     0.982,
+     0.195,
+     0.995,
+     0.206
+    ],
+    [
+     0.22,
+     -0.24,
+     0.775,
+     0.092
+    ]
+   ]
+  },
+  {
+   "what": "winch brake lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "28.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    28.05,
+    28.95
+   ],
+   "box": [
+    [
+     0.203,
+     -0.162,
+     0.719,
+     0.374
+    ],
+    [
+     -0.116,
+     -0.088,
+     0.731,
+     0.219
+    ]
+   ]
+  },
+  {
+   "what": "boom",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.05,
+    4.95
+   ],
+   "box": [
+    [
+     -0.534,
+     0.255,
+     0.42,
+     0.968
+    ],
+    [
+     -0.186,
+     0.359,
+     0.79,
+     0.95
+    ]
+   ]
+  },
+  {
+   "what": "deck pump handle",
+   "rule": "works",
+   "ok": true,
+   "detail": "14.8 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    14.8,
+    15.7
+   ],
+   "box": [
+    [
+     -0.921,
+     0.341,
+     -0.274,
+     0.43
+    ],
+    [
+     0.555,
+     -0.114,
+     0.684,
+     -0.047
+    ]
+   ]
+  },
+  {
+   "what": "knife switch",
+   "rule": "works",
+   "ok": true,
+   "detail": "60.0 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    60.05,
+    60.95
+   ],
+   "box": [
+    [
+     -0.116,
+     -0.051,
+     0.156,
+     -0.01
+    ]
+   ]
+  },
+  {
+   "what": "fuel valve",
+   "rule": "works",
+   "ok": true,
+   "detail": "45.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    45.05,
+    45.95
+   ],
+   "box": [
+    [
+     0.672,
+     0.023,
+     0.809,
+     0.094
+    ],
+    [
+     0.829,
+     0.028,
+     0.969,
+     0.097
+    ]
+   ]
+  },
+  {
+   "what": "cooling water valve",
+   "rule": "works",
+   "ok": true,
+   "detail": "47.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    47.8,
+    48.7
+   ],
+   "box": [
+    [
+     0.411,
+     0.085,
+     0.558,
+     0.119
+    ],
+    [
+     0.847,
+     0.073,
+     0.998,
+     0.107
+    ]
+   ]
+  },
+  {
+   "what": "fuel pump lever",
+   "rule": "works",
+   "ok": true,
+   "detail": "44.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    44.8,
+    45.7
+   ],
+   "box": [
+    [
+     -0.835,
+     -0.369,
+     -0.766,
+     -0.329
+    ],
+    [
+     -0.993,
+     -0.466,
+     -0.539,
+     -0.363
+    ]
+   ]
+  },
+  {
+   "what": "vice handle",
+   "rule": "works",
+   "ok": true,
+   "detail": "52.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    52.3,
+    53.2
+   ],
+   "box": [
+    [
+     -0.984,
+     0.117,
+     -0.752,
+     0.212
+    ],
+    [
+     -0.199,
+     0.111,
+     0.214,
+     0.179
+    ]
+   ]
+  },
+  {
+   "what": "pound board",
+   "rule": "works",
+   "ok": true,
+   "detail": "62.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    62.15,
+    63.05
+   ],
+   "box": [
+    [
+     0.058,
+     -0.344,
+     0.486,
+     0.044
+    ],
+    [
+     0.905,
+     0.209,
+     0.982,
+     0.454
+    ]
+   ]
+  },
+  {
+   "what": "bunk drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "76.5 s: seen at 4 of 5 moments, moves 97 % of its way",
+   "t": [
+    76.55,
+    77.45
+   ],
+   "box": [
+    [
+     0.929,
+     -0.672,
+     0.929,
+     -0.672
+    ],
+    [
+     0.502,
+     -0.865,
+     0.917,
+     -0.317
+    ]
+   ]
+  },
+  {
+   "what": "stove door",
+   "rule": "works",
+   "ok": true,
+   "detail": "75.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    75.8,
+    76.7
+   ],
+   "box": [
+    [
+     0.752,
+     -0.668,
+     0.999,
+     -0.52
+    ],
+    [
+     0.654,
+     -0.586,
+     0.778,
+     -0.409
+    ]
+   ]
+  },
+  {
+   "what": "cupboard door",
+   "rule": "works",
+   "ok": true,
+   "detail": "72.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    72.55,
+    73.45
+   ],
+   "box": [
+    [
+     0.271,
+     0.578,
+     0.43,
+     0.985
+    ],
+    [
+     -0.993,
+     -0.115,
+     -0.359,
+     0.538
+    ]
+   ]
+  },
+  {
+   "what": "cabin light switch",
+   "rule": "works",
+   "ok": true,
+   "detail": "39.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    39.05,
+    39.95
+   ],
+   "box": [
+    [
+     -0.237,
+     -0.067,
+     -0.114,
+     0.026
+    ],
+    [
+     -0.74,
+     -0.023,
+     -0.583,
+     0.06
+    ]
+   ]
+  },
+  {
+   "what": "lantern switch",
+   "rule": "works",
+   "ok": true,
+   "detail": "39.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    39.3,
+    40.2
+   ],
+   "box": [
+    [
+     0.239,
+     -0.053,
+     0.349,
+     0.034
+    ],
+    [
+     -0.996,
+     0.498,
+     -0.851,
+     0.602
+    ]
+   ]
+  }
+ ]
+}
