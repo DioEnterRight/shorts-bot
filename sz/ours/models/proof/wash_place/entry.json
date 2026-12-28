@@ -1,0 +1,66 @@
+{
+ "id": "wash_place",
+ "what": "Yard wash place: galvanized tub with moving water and suds, washboard with a wet flowered sack whose paper label soaks off, soap, peg basket, two posts and a sagging line with sacks, a sack dress and a sheet in the wind (ours, real size)",
+ "module": "sz/ours/lib/en/props/wash_place.js",
+ "episode_path": "props/wash_place.js",
+ "demo": "m=props/wash_place",
+ "tags": {
+  "kind": "wash place",
+  "power": "none",
+  "era": [
+   1920,
+   1950
+  ],
+  "region": "US",
+  "scale": 1.0
+ },
+ "type": "tub, washboard and clothes line of a 1930s yard",
+ "copy_for": "sz/ours/lib/en/props/wash_place.js",
+ "needs": [
+  "sz/ours/lib/en/props/printed_sack.js",
+  "sz/ours/lib/en/props/printed_sack_print.js",
+  "sz/ours/lib/en/props/shop_goods.js",
+  "sz/ours/lib/en/props/shop_goods_mesh.js",
+  "sz/ours/lib/en/props/shop_goods_labels.js",
+  "sz/ours/lib/en/props/shop_goods_fonts.js",
+  "sz/ours/lib/aged.js",
+  "sz/ours/lib/meshpack.js",
+  "sz/ours/lib/stage.js (demo only)"
+ ],
+ "replaces": [],
+ "target_m": [
+  5.224,
+  2.001,
+  1.704
+ ],
+ "source": "built for Cons & Coins, 2026-12-26",
+ "licence": "own work (Cons & Coins) on the ORG engine",
+ "proof": "sz/ours/models/proof/wash_place/",
+ "glb": null,
+ "keywords": [
+  {
+   "k": "procedural modeling",
+   "where": "tub lathe, ribbed zinc, dress, pegs"
+  },
+  {
+   "k": "PBR materials",
+   "where": "galvanized tub, cotton, timber, soap"
+  },
+  {
+   "k": "wind simulation",
+   "where": "the washing on the line, each cloth with its own phase"
+  },
+  {
+   "k": "instancing",
+   "where": "suds and pegs"
+  },
+  {
+   "k": "shadow mapping",
+   "where": "washing, tub on the bench"
+  },
+  {
+   "k": "translucency",
+   "where": "washing on the line and the back of the paper label: a little daylight comes through"
+  }
+ ]
+}

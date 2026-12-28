@@ -1,0 +1,163 @@
+{
+ "id": "print_table",
+ "module_sha": "b8835af5f1c1ae60",
+ "tool_sha": "cd00c385fa855c3b",
+ "ok": true,
+ "opens": [
+  {
+   "name": "print roller",
+   "part": "print roller",
+   "kind": "push",
+   "motion": "rolls along the cloth on its drum",
+   "limits": {
+    "m": [
+     0,
+     1.22
+    ]
+   },
+   "source": "A: the hand roller is made up for the film"
+  },
+  {
+   "name": "red ink lid",
+   "part": "red ink lid",
+   "kind": "push",
+   "motion": "lifted off and laid on the table beside the tins",
+   "limits": {
+    "m": [
+     0,
+     0.1383157619362306
+    ]
+   },
+   "source": "A: a pressed lid of the usual pattern"
+  },
+  {
+   "name": "blue ink lid",
+   "part": "blue ink lid",
+   "kind": "push",
+   "motion": "lifted off and laid on the table beside the tins",
+   "limits": {
+    "m": [
+     0,
+     0.13904765370188737
+    ]
+   },
+   "source": "A: a pressed lid of the usual pattern"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "3 openings: print roller, red ink lid, blue ink lid"
+  },
+  {
+   "opening": "print roller",
+   "rule": "part",
+   "ok": true,
+   "detail": "'print roller' is a group of its own"
+  },
+  {
+   "opening": "print roller",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "print roller",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 1220.0 mm"
+  },
+  {
+   "opening": "print roller",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolls along the cloth on its drum: moves 122.0 cm, the real part 122.0 cm (source A: the hand roller is made up for the film)"
+  },
+  {
+   "opening": "print roller",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "838 points move clear of every fixed part"
+  },
+  {
+   "opening": "red ink lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'red ink lid' is a group of its own"
+  },
+  {
+   "opening": "red ink lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "red ink lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 138.3 mm"
+  },
+  {
+   "opening": "red ink lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted off and laid on the table beside the tins: moves 13.8 cm, the real part 13.8 cm (source A: a pressed lid of the usual pattern)"
+  },
+  {
+   "opening": "red ink lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "290 points move clear of every fixed part"
+  },
+  {
+   "opening": "blue ink lid",
+   "rule": "part",
+   "ok": true,
+   "detail": "'blue ink lid' is a group of its own"
+  },
+  {
+   "opening": "blue ink lid",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "blue ink lid",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 139.0 mm"
+  },
+  {
+   "opening": "blue ink lid",
+   "rule": "limits",
+   "ok": true,
+   "detail": "lifted off and laid on the table beside the tins: moves 13.9 cm, the real part 13.9 cm (source A: a pressed lid of the usual pattern)"
+  },
+  {
+   "opening": "blue ink lid",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "290 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "one table with its tools: no rooms"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 2 fixed, 3 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}

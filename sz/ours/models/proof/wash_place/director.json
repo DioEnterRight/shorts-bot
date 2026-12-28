@@ -1,0 +1,124 @@
+{
+ "id": "wash_place",
+ "quality": {
+  "ok": false,
+  "ours": 3.11,
+  "refs": 3.21,
+  "pictures": {
+   "t4.00.jpg": 2.4,
+   "t0.00.jpg": 2.45,
+   "t3.00.jpg": 2.65,
+   "t2.00.jpg": 3.95,
+   "t1.00.jpg": 4.1
+  },
+  "below": [
+   "detail",
+   "design",
+   "shape"
+  ],
+  "weakest": [
+   "t4.00.jpg: sheet on line: hangs as a flat rectangle with no fold where the pegs hold it -> add a sag between pegs, creases and a weighted hem",
+   "t0.00.jpg: clothesline sheets: flat rigid planes, and the flour sacks hang as identical copies -> add sag, wind folds and a different hang for each item"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t4.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, design, shape",
+   "what": "built below the pack's own models: t4.00.jpg has 2.4 of 5, every picture needs 2.6 (this model 3.11, the pack 3.21); weakest in detail, design, shape"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t4.00.jpg: sheet on line: hangs as a flat rectangle with no fold where the pegs hold it -> add a sag between pegs, creases and a weighted hem",
+   "where": "t4.00.jpg",
+   "fix": "add a sag between pegs, creases and a weighted hem"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: clothesline sheets: flat rigid planes, and the flour sacks hang as identical copies -> add sag, wind folds and a different hang for each item",
+   "where": "t0.00.jpg",
+   "fix": "add sag, wind folds and a different hang for each item"
+  }
+ ],
+ "module_sha": "7b0124e2743652b9",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7b0124e2743652b9",
+  "sight": "1756",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It has a galvanized zinc tub with a ribbed side and two ring handles, a wood-framed zinc washboard, a wire clothesline between two wooden posts, a wooden bench, a peg basket, a bar of soap, a sheet, and a flour-sack dress and flour sacks hung with pegs. It is a bare dirt yard with a hedge and trees. Nothing in it belongs to another type, era or region: no plastic, no electric washer, no modern detergent box. The 'Tallgrass Flour 48 lbs.' print suits a 1930s US feed-sack dress.",
+   "2": "Nothing floats, passes through another part or shows a hole. The wet flour sack leans on the washboard and sits in the suds. At t2.00 its printed label is folded and warped, with a dark diagonal streak across it (a cast shadow or the line). That reads as a crease, not a tear, so I count it as a note only. The zinc ribs in the washboard are an open part of the design and are clean.",
+   "3": "The sizes look right. The tub is about 60 cm across and sits on a bench about 70 cm high. The line is at about 1.7 m, and the dress is child-sized, which fits a sack dress. No figure stands beside it.",
+   "4": "Yes. It matches the pack's clean PBR look, with warm sunlight, soft shadows, bevelled planks, and stylized trees and hedge. It is not a stack of raw primitives.",
+   "5": "Yes. The tub is a lathe form with a rolled rim and ribbed bands, and the dress has a gathered skirt, puffed sleeves and a collar. The washboard has a real frame and ridges.",
+   "6": "Yes. The zinc is a dull metal, the bench is weathered wood, the cloth is matte, the soap is waxy, and the suds look wet. Each surface reacts to light in its own way.",
+   "7": "Partly. The sheet and the dress hang with soft folds and slightly different shapes, but I could not see motion in the stills. The cloth shadows on the ground differ from each other, so there is some per-cloth variation.",
+   "8": "Yes. The suds are lumps of different sizes in the tub. The pegs in the basket and the grass tufts differ in size and angle.",
+   "9": "Yes. The sheet, dress, line and posts cast long, soft shadows on the ground, and the tub and bench cast shadows too. Nothing is striped or floating. The ground shadows are large but consistent with the low sun.",
+   "10": "Yes. The sheet is a warm cream where the sun comes through it. The wet label shows its print through the cloth. Nothing is black from behind.",
+   "11": "No. Every part belongs to a 1930s wash place.",
+   "12": "Ours looks as well made as the pack's. The pack's barrels and crates have cleaner bevels and a more consistent hand-painted look. Our tub's zinc has a faceted, crumpled texture that is slightly noisier than the pack's wood."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none",
+   "v05": "none",
+   "v06": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t2.00.jpg",
+    "where": "2.0 s, label on the wet flour sack in the tub",
+    "what": "The label is folded and warped, and a dark diagonal streak crosses the 'GRASS / UR' lettering.",
+    "viewer": "It could read as a crease, a tear or a stuck-on patch rather than a wet label.",
+    "fix": "Flatten the label a little and keep the branch or line shadow off the lettering."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0.0 s, sheet on the line, left",
+    "what": "The leaf shadows on the sheet make dark smudges that look like dirt stains.",
+    "viewer": "The sheet looks stained, not like clean washing in the sun.",
+    "fix": "Lighten or soften the leaf shadows on the sheet."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "1.0 s, zinc side of the tub",
+    "what": "The ribbed zinc looks faceted and lumpy, more like crumpled foil than a pressed tub.",
+    "viewer": "The surface looks slightly noisy up close.",
+    "fix": "Smooth the normal noise and keep the horizontal bands."
+   }
+  ],
+  "right": [
+   "The wash place matches the 1930s US yard in era, region and type.",
+   "The flour-sack dress with its print and pegs reads clearly at 3.0 s.",
+   "The tub, washboard, bench, soap and peg basket all sit on solid ground with matching shadows.",
+   "The warm light and the trees fit the look_pack's style.",
+   "The sheet, dress and flour sacks share one clean line, and each has a different shape."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

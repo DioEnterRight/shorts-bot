@@ -1,0 +1,55 @@
+{
+ "id": "wash_place",
+ "module_sha": "7b0124e2743652b9",
+ "tool_sha": "800b403c18627ad8",
+ "ok": true,
+ "seconds": 12.6,
+ "worked": "1 of 1",
+ "starts": {
+  "paper label": 3.8
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "12.6 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "one thing on its own: open air round it"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "5 of 8640 rays meet the back of a face (pegs on the line \u00d74, peg basket \u00d71)"
+  },
+  {
+   "what": "paper label",
+   "rule": "works",
+   "ok": true,
+   "detail": "3.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    3.8,
+    5.6
+   ],
+   "box": [
+    [
+     -0.199,
+     -0.242,
+     0.389,
+     -0.009
+    ],
+    [
+     -0.363,
+     -0.439,
+     -0.189,
+     -0.285
+    ]
+   ]
+  }
+ ]
+}

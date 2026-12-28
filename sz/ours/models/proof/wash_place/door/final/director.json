@@ -1,0 +1,70 @@
+{
+ "id": "wash_place",
+ "stage": "final",
+ "module_sha": "7b0124e2743652b9",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "7b0124e2743652b9+bae1e91a7a3a24c0+final",
+  "sight": "2952",
+  "verdict": "pass",
+  "answers": {
+   "1": "There is no door or hinge on this model. The only moving part is the soaked paper label. In the 4.46 s frame its corner curls up off the sack. In the 4.7 s motion pair it has slid down the wet cloth to the foam line. It slides and does not vanish, which fits a soaked-off label that slides down the cloth.",
+   "2": "This is not an openable part. What is there has real depth: the floral flour sack stands in the tub against a ribbed zinc washboard with a wooden frame, in soap foam with bubbles. The tub has a rolled rim and handles, and the bench carries a soap bar and a clothespin basket.",
+   "3": "I found no hole, missing face or tear. The washboard's ribbed panel shows between its frame rails, which is how a real washboard is built. The sack sits in the foam without clipping. The label is the only thing to watch, see the note.",
+   "4": "Yes. At 4.0 to 5.5 s the sack, label and foam are lit, in focus and unobstructed. The hanging cloth at the top is defocused and soft. That reads as a close-up background, not a fault.",
+   "5": "The paper label slides down the cloth into the foam. The pair shows it at rest on the sack, then lower and tilted at the foam line. That is right for a soaked label, and the 0-0.16 m travel is marked assumed (A).",
+   "6": "None found. I saw no floating part, no flat picture standing in for a part, and no part passing through another. The label sits on the sack face, and its lower end goes under the foam.",
+   "7": "Ours looks as well made as the PACK model. It has a bevelled washboard frame, a hammered zinc tub, wood grain on the bench, a woven basket, and sack print and label text that stay crisp. I see nothing clearly worse."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "strip1.jpg (t04.50 to t05.50 cells)",
+    "where": "4.5-5.5 s, lower-left of the sack in the tub",
+    "what": "The slid label turns dark and shows mirrored or rotated, partly unreadable text. At 4.5-5.0 s it sits right at the sack's left edge, so it could look as if it hangs off the cloth.",
+    "viewer": "A viewer may take it for a stray dark scrap, not a soaked label going under the foam.",
+    "fix": "Optional: keep the label's lower slide inside the sack's width and a bit lighter, so it reads as paper on the cloth."
+   }
+  ],
+  "right": [
+   "The flowered flour-sack print with the crisp TALLGRASS FLOUR 48 LBS. label",
+   "The washboard, zinc tub and foam, with the sack standing in it",
+   "The clothesline row with the sack towel and the dress cut from the sack print, in the house's bright, soft style",
+   "The wet label's print showing through the foam",
+   "The slow camera move from wide to tub and back out"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.79.jpg",
+  "t01.31.jpg",
+  "t01.84.jpg",
+  "t02.36.jpg",
+  "t02.89.jpg",
+  "t03.41.jpg",
+  "t03.94.jpg",
+  "t04.46.jpg",
+  "t04.99.jpg",
+  "t05.51.jpg",
+  "t06.04.jpg",
+  "t06.56.jpg",
+  "t07.09.jpg",
+  "t07.61.jpg",
+  "t08.14.jpg",
+  "t08.66.jpg",
+  "t09.19.jpg",
+  "t09.71.jpg",
+  "t10.24.jpg",
+  "t10.76.jpg",
+  "t11.29.jpg",
+  "t11.81.jpg",
+  "t12.34.jpg",
+  "side_by_side.jpg"
+ ]
+}

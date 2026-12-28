@@ -1,0 +1,50 @@
+{
+ "mode": "printsack",
+ "stagecheck_pass": true,
+ "module_sha": "4dbd52eebc794380",
+ "fixture": "ok   printsack (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g00_t1.10.jpg",
+   "t": 1.1,
+   "prop": "printed sack",
+   "moment": "take",
+   "hands": "hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g01_t2.00.jpg",
+   "t": 2.0,
+   "prop": "printed sack",
+   "moment": "carry",
+   "hands": "hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g02_t2.90.jpg",
+   "t": 2.9,
+   "prop": "printed sack",
+   "moment": "hands change",
+   "hands": "fireman L, fireman R, hero L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g03_t3.10.jpg",
+   "t": 3.1,
+   "prop": "printed sack",
+   "moment": "hands change",
+   "hands": "fireman L, fireman R"
+  },
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g04_t3.80.jpg",
+   "t": 3.8,
+   "prop": "printed sack",
+   "moment": "carry",
+   "hands": "fireman L, fireman R"
+  },
+  {
+   "file": "sz/ours/models/proof/printed_sack/hands/printsack/g05_t4.50.jpg",
+   "t": 4.5,
+   "prop": "printed sack",
+   "moment": "set down",
+   "hands": "fireman L, fireman R"
+  }
+ ]
+}

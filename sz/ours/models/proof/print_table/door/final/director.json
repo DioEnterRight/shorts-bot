@@ -1,0 +1,69 @@
+{
+ "id": "print_table",
+ "stage": "final",
+ "module_sha": "b8835af5f1c1ae60",
+ "film_sha": "bae1e91a7a3a24c0",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b8835af5f1c1ae60+bae1e91a7a3a24c0+final",
+  "sight": "2176",
+  "verdict": "pass",
+  "answers": {
+   "1": "The test opens the two ink tins, not a hinged door. In motion_pairs and the strip (about 2.4 to 4.5 s) each pressed lid lifts straight off the tin and lies on the table beside it. That is right for a pressed lid. Neither lid slides, shrinks or vanishes. The print roller rolls along the cloth on its drum, and the printed pattern grows behind it.",
+   "2": "Inside the red tin there is a flat red ink surface under the rim. Inside the blue tin there is blue ink. The ink tray beside them holds red and blue ink with a wooden divider stick. The lower shelf holds stacks of printed cloth and blank cloth, and a rolled bolt of cloth. This is a real, filled inside, not an empty shell.",
+   "3": "I found no hole, no see-through wall, no back-facing face and no part passing through another. The tin rims, the roller frame and the shelf boards are clean. The cloth drapes over the table edge in the last seconds without tearing. The gap between the roller handle frame and the drum is the real open design of a hand roller.",
+   "4": "Yes. The tins and the open ink are lit and in focus in t02.36 and in the motion_pairs close-ups. Nothing covers them.",
+   "5": "None of the three motions is wrong. The tin lids lift straight off a pressed tin, which is right. The roller travels along the cloth and its pattern appears on the cloth behind it. That matches a hand roller. The motion data is marked A (assumed).",
+   "6": "None found. The roller sits on the cloth and does not float or sink into it. The tin lids lie flat on the table. The shelf stacks sit on the boards.",
+   "7": "Ours holds up well beside the PACK model. It has bevelled tin rims, a printed label with a handle clip, worn wood grain, metal rivets and a detailed floral print. Nothing is clearly worse."
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t07.61.jpg",
+    "where": "7.6 s, roller drum",
+    "what": "The drum pattern is dark navy and maroon, while the cloth it prints is bright red and blue. In t07.61.jpg the inked drum reads darker than the print it leaves.",
+    "viewer": "A viewer may wonder why the print is brighter than the roller that made it.",
+    "fix": "Optional: brighten the drum pattern toward the print colours."
+   }
+  ],
+  "right": [
+   "The ink tin lids lift off cleanly and lie beside the tins, with real ink inside",
+   "The roller prints progressively behind itself and rests on the cloth",
+   "The shelf stacks, the ink tray and the weathered wood match the look pack's warm, stylised style",
+   "The legible tin labels (RED No. / BLUE No., PRINTING INK) and the clean silhouettes read well on a phone"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.26.jpg",
+  "t00.79.jpg",
+  "t01.31.jpg",
+  "t01.84.jpg",
+  "t02.36.jpg",
+  "t02.89.jpg",
+  "t03.41.jpg",
+  "t03.94.jpg",
+  "t04.46.jpg",
+  "t04.99.jpg",
+  "t05.51.jpg",
+  "t06.04.jpg",
+  "t06.56.jpg",
+  "t07.09.jpg",
+  "t07.61.jpg",
+  "t08.14.jpg",
+  "t08.66.jpg",
+  "t09.19.jpg",
+  "t09.71.jpg",
+  "t10.24.jpg",
+  "t10.76.jpg",
+  "t11.29.jpg",
+  "t11.81.jpg",
+  "t12.34.jpg",
+  "side_by_side.jpg"
+ ]
+}

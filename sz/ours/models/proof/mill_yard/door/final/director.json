@@ -1,0 +1,88 @@
+{
+ "id": "mill_yard",
+ "stage": "final",
+ "module_sha": "0442acbc104c9697",
+ "film_sha": "e59f47b8ae35a209",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "0442acbc104c9697+e59f47b8ae35a209+final",
+  "sight": "8641",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. In the motion pairs and at 4.2-5.8 s both loft shutter leaves swing open about their side hinges: the left leaf opens first, then the right, and neither slides, shrinks or vanishes. The dock door is a hanging barn-type door on a top rail with black hangers, and it slides sideways about 2.5 m (7.9-9.2 s) as it should. The hoist hook lifts the sack net from the dock to the loft window.",
+   "2": "Dock door open: a plank-walled room with a wood floor, stacks of TALLGRASS FLOUR sacks on pallets at several depths, a hanging blue enamel lamp, ceiling joists, a timber post and a back brick wall with an arched window (11-16 s). Loft window open: a pale blue inner wall, a window recess and a cream side reveal behind the leaves (5.8 s). At 4.4 s the opening is dark, but the next frames show it is a room, not a black hole.",
+   "3": "No hole, tear or part passing through another. The see-through openings are the real loft window and dock doorway, with clean masonry edges and a lit room behind. The shutters show a blue inner face and a green outer face, which is believable for painted shutters. The overhead wires in front of the facade are thin lines in front of the wall, not a gap in it.",
+   "4": "Yes. The dock opening is warmly lit and in focus, and the lamp, sacks and floor read clearly. The loft opening is readable once the leaves are wide (5.1-5.8 s); at 4.4 s it is darker but not hidden.",
+   "5": "None is wrong. The loft leaves turn about their hinges, the dock door slides and the hook lifts, as on a real mill. The wheel pairs are hard to compare. The 30-degree turn of the hand truck wheels and of the hoist wheel is almost invisible in the sheet because the wheels are plain discs.",
+   "6": "No hole, see-through wall or floating part. The sack net hangs from the hook on its rope, the hand truck stands on the dock floor and the lamp hangs from the joists. No part clips another. The hand truck sits close to the dock post at 8.5 s but does not touch it.",
+   "7": "Nothing is clearly worse. Ours has a fine brick texture, arched stone lintels and sills, a corrugated canopy, weathered planks and a detailed sack stack, and it matches the pack's soft cartoon-realistic look. Its detail is richer than the pack tank's. The hoist wheel is the plainest part: a flat blue disc."
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t04.44.jpg",
+    "where": "4.4 s, loft window opening beside the left leaf",
+    "what": "With the left leaf only part open, the window shows a dark interior and the overhead wires cut across the sack net and the window.",
+    "viewer": "A busy, dark spot for a moment, but it reads as a window and not as a defect.",
+    "fix": "Optional: brighten the loft room's fill light a little at that moment, or move the wires out of the hoist path."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "motion_pairs.jpg",
+    "where": "hoist wheel and hand truck wheels cells",
+    "what": "A 30-degree turn is not visible on these plain discs and wheels, so the pair sheet cannot prove they turn.",
+    "viewer": "Nothing visible; the wheel motion is not readable.",
+    "fix": "Optional: add a spoke, a mark or a bolt pattern to the hoist wheel so its rotation shows."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "strip1.jpg",
+    "where": "overhead wires across the facade (0-6 s) and the electric dock lamp (11-13 s)",
+    "what": "The facts do not source overhead wires or an electric lamp, and both date the mill to the electric era.",
+    "viewer": "Fine for a 1900s-1910s mill; a viewer would not notice.",
+    "fix": "No change needed; check that the story year allows electric light."
+   }
+  ],
+  "right": [
+   "Loft leaves swing on side hinges with clean frames and a different colour on each face.",
+   "The dock door is a rail-hung sliding door with hangers and diagonal bracing, and it fits a US brick flour mill.",
+   "The dock interior has real depth: pallets, sack stacks, a lamp, joists, a post and a lit floor.",
+   "The brick facade has arched window heads, parapets, the name on the brick and a canopy over the loading dock, as the facts list.",
+   "The hoist rope, net and sacks are continuous, with no pop or jump."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "t00.34.jpg",
+  "t01.02.jpg",
+  "t01.71.jpg",
+  "t02.39.jpg",
+  "t03.07.jpg",
+  "t03.76.jpg",
+  "t04.44.jpg",
+  "t05.12.jpg",
+  "t05.81.jpg",
+  "t06.49.jpg",
+  "t07.17.jpg",
+  "t07.86.jpg",
+  "t08.54.jpg",
+  "t09.22.jpg",
+  "t09.91.jpg",
+  "t10.59.jpg",
+  "t11.27.jpg",
+  "t11.96.jpg",
+  "t12.64.jpg",
+  "t13.32.jpg",
+  "t14.01.jpg",
+  "t14.69.jpg",
+  "t15.37.jpg",
+  "t16.06.jpg",
+  "side_by_side.jpg"
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "size": [
+  5.2235,
+  2.001,
+  1.7035
+ ],
+ "min": [
+  -2.6118,
+  0,
+  -0.76
+ ],
+ "max": [
+  2.6118,
+  2.001,
+  0.9435
+ ],
+ "triangles": 30948,
+ "meshes": 31,
+ "names": [
+  "bar of soap",
+  "bubbles",
+  "clothes line",
+  "collar",
+  "dress back",
+  "dress front",
+  "empty sack 1 back",
+  "empty sack 1 front",
+  "empty sack 2 back",
+  "empty sack 2 front",
+  "line posts",
+  "peg basket",
+  "pegs in the basket",
+  "pegs on the line",
+  "ribbed zinc",
+  "sheet",
+  "sleeve",
+  "suds",
+  "tub handles",
+  "waist band",
+  "wash bench",
+  "wash tub",
+  "washboard frame",
+  "water",
+  "wet flower sack"
+ ],
+ "handles": [
+  {
+   "name": "tub handles",
+   "min": [
+    -1.5972,
+    0.4913,
+    0.5528
+   ],
+   "max": [
+    -0.9028,
+    0.5584,
+    0.6872
+   ]
+  }
+ ],
+ "grips": [],
+ "opens": [
+  {
+   "name": "paper label",
+   "part": "paper label",
+   "kind": "push",
+   "motion": "soaked loose, slides down the wet cloth into the water",
+   "limits": {
+    "m": [
+     0,
+     0.17
+    ]
+   },
+   "source": "paper labels that soak off: North Dakota State Museum blog; the travel is assumed (A)"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}
