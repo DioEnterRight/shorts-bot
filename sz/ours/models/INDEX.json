@@ -12339,8 +12339,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/top_hat/",
-   "glb": null,
-   "status": "building: not through the pass yet",
+   "glb": "sz/ours/models/glb/top_hat.glb",
    "facts": "A man's hat of about 1890 at The Museum at FIT: black silk plush, flared crown, grosgrain trim, the brim rolled at the sides. Connecticut Historical Society top hats: crown 21 7/8 in round at the brim and 22 7/8 in at the top, brim edge bound with black grosgrain, leather sweatband 2 1/4 in wide with a small cream silk bow at the back, cream silk lining, hat band about 1 1/4 in (search extracts). [A] the crown's height, the brim's width and thickness, the flat bow. [A] drawn about 2x to fit the puppet's large head, so it flares more than the measured one; the wine band is the film's costume, real bands were black.",
    "grips": [
     {
@@ -12364,7 +12363,15 @@
      "k": "PBR materials",
      "where": "silk plush with sheen, ribbed ribbon, leather, silk lining"
     }
-   ]
+   ],
+   "poly": 21464,
+   "size_m": [
+    0.5456,
+    0.26,
+    0.5456
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "sign_board",
