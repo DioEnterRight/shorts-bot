@@ -287,3 +287,56 @@ def test_one_film_one_renderer(ep):
     (d / "renderer.json").write_text(json.dumps(["1.2.3", "20.0"]), encoding="utf-8")
     with pytest.raises(ra.Stopped, match="RENDERER HAS CHANGED"):
         ra.order(ep, tell=lambda *a: None, stage="mid")
+
+
+def test_the_hash_covers_the_films_own_files_beside_film_js(ep):
+    import sys
+
+    sys.path.insert(0, str(ROOT / "sz" / "ours" / "tools"))
+    import sz_rules
+
+    def both():
+        assert ra.film_sha(ep) == sz_rules.film_sha(ep)
+        return ra.film_sha(ep)
+
+    (ep / "film.js").write_text("import { SET } from './world.js';\nimport './main.js';", encoding="utf-8")
+    (ep / "world.js").write_text("export * from './things.js?v=2';", encoding="utf-8")
+    for n in ("things.js", "main.js", "film_dry.js"):
+        (ep / n).write_text("1", encoding="utf-8")
+    seen = {both()}
+    for n in ("world.js", "things.js"):                                  # loaded by the film, straight or through another file
+        (ep / n).write_text((ep / n).read_text(encoding="utf-8") + "\n// moved", encoding="utf-8")
+        seen.add(both())
+    assert len(seen) == 3
+    for n in ("film_dry.js", "main.js"):                                 # a dry run nothing loads; the engine's own file
+        (ep / n).write_text("2", encoding="utf-8")
+    assert both() in seen
+
+
+def test_the_makers_papers_and_names_stay_on_the_pc(ep, tmp_path):
+    for n in ("notes.json", "maker_notes.json", "meta.json", "kit_timeline.json"):
+        (ep / n).write_text("{}", encoding="utf-8")
+    (ep / "props" / "sack.js").write_text("// Dio: lower\nexport const audio = 1;", encoding="utf-8")
+    to = ra.lean(ep, tmp_path / "lean")
+    assert not [p.name for p in to.glob("*.json") if p.name != "timeline.json"]
+    assert (to / "props" / "sack.js").read_text(encoding="utf-8") == "// the owner: lower\nexport const audio = 1;"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="needs node")
+@pytest.mark.parametrize("name", ["SZ", "ORG"])
+@pytest.mark.parametrize("both", [False, True])
+def test_the_frame_counter_knows_both_names_of_the_engine(name, both, tmp_path):
+    """28 Dec: a final stopped before its first frame, because the counter waited for window.ORG and the page published window.ORG."""
+    js = tmp_path / "t.cjs"
+    js.write_text(f"""
+const any = () => new Proxy(function () {{}}, {{ get: (t, k) => k === Symbol.toPrimitive ? () => 0 : k === 'prototype' ? {{}} : any(), apply: () => any(), construct: () => any(), set: () => true }});
+globalThis.window = globalThis; window.__SZMODE = 'count'; globalThis.document = {{ createElement: any, querySelectorAll: () => [] }};
+for (const n of ['HTMLCanvasElement', 'CanvasRenderingContext2D', 'OffscreenCanvas', 'OffscreenCanvasRenderingContext2D', 'HTMLImageElement', 'ImageBitmap', 'CanvasGradient', 'CanvasPattern']) globalThis[n] = class {{ getContext() {{ return any(); }} }};
+(0, eval)(require('fs').readFileSync({json.dumps(str(ROOT / 'sz/ours/ci/fingerprint.js'))}, 'utf8'));
+const h = {{ ctx: {{ scene: {{}}, render() {{ throw new Error('drawn'); }} }} }};
+window.{name} = h; if ({json.dumps(both)}) window.{'ORG' if name == 'SZ' else 'SZ'} = h;
+window.{name}.ctx.render(0, 0, 2); window.{name}.ctx.render(0, 1, 2);
+console.log(window.__SZFP.subs, window.__SZHOOK || 'hooked', window.ORG === window.ORG);
+""", encoding="utf-8")
+    r = subprocess.run(["node", str(js)], capture_output=True, text=True, check=False)
+    assert r.stdout.strip() == "2 hooked true", r.stdout + r.stderr[-600:]

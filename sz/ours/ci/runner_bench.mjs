@@ -133,7 +133,8 @@ await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 // installed before the page's scripts: wraps ctx.render the moment main.js publishes window.ORG (before its first frame)
 const hook = mode => {
   let v;
-  Object.defineProperty(window, 'SZ', { configurable: true, enumerable: true, get() { return v; }, set(x) {
+  for (const name of ['SZ', 'ORG']) Object.defineProperty(window, name, { configurable: true, enumerable: true, get() { return v; }, set(x) {
+    if (v === x) return;
     v = x;
     try {
       const ctx = x.ctx, orig = ctx.render;
