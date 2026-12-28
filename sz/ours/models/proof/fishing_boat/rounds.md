@@ -54,3 +54,11 @@ Pictures of r3 seen: small1.jpg, small2.jpg, small3.jpg (all 13), views 0, 1, 9,
 Changed since r2: the deck beams end inside the planks; less grime on the boards; views 0 and 12 stand further off; the sky no longer colours the rooms (own boxes in `indoors()`); the cabin switch turns the lamps over, and the film starts with them off; flywheel and propeller turn 340 degrees in the film, so that the check sees that they are coupled; keys of the walk at the left window, the lantern and the knife switch.
 
 Checks on that module: spec ok; open pass; walk pass, 34 of 34 parts in 78 s; place check ok.
+
+## r4 wheel ratio (6 views: 0, 1, 2, 5, 6, 11; 208,998 triangles)
+Pictures of r4 seen: small.jpg (all 6 views).
+- defects: none that needs a change.
+
+Changed since r3: a full rudder (35 degrees) was exactly 2 turns of the wheel, so the wheel looked unmoved and the film stopped at 11.70 s. It is 1.9 turns now (one turn = 18.4 degrees of rudder). Nothing else changed.
+
+Checks on this module: spec ok; open pass; walk pass, 34 of 34 parts in 78 s. Film page drawn at 11.70 s and 0.45 s and 1.0 s after the start of each of the 34 openings (65 moments): no lib_test line; before the change the same page said 'steering wheel' at 11.70 s.

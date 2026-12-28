@@ -96,7 +96,9 @@ export async function build(ctx, { parent = null, scale = 1, lit = 1, lanterns =
     after: (st, node, home, k) => {
       const c = k('cabin light switch'), on = st.lit * (1 - c) + (1 - st.lit) * c, nav = Math.max(st.lanterns, k('lantern switch')); for (const l of lights) l.intensity = l.userData.full * on; opal.emissiveIntensity = 2.0 * on;
       for (const n in lamps) lamps[n].emissiveIntensity = 5 * nav; for (const n in coloured) coloured[n].emissiveIntensity = (n === 'glass_clear' ? .25 : .9) * nav;
-      const h = Math.max(-35, Math.min(35, st.helm + 35 * k('rudder') + 17.5 * k('steering wheel'))); node.rudder.quaternion.setFromAxisAngle(RA, h * RAD); node['steering wheel'].quaternion.setFromAxisAngle(X, h / 17.5 * 360 * RAD);
+      // one turn of the wheel moves the rudder HELM_TURN degrees: full rudder is 1.9 turns, never a whole number, or the wheel looks unmoved there and the film's check does not see the coupling
+      const HELM_TURN = 35 / 1.9;
+      const h = Math.max(-35, Math.min(35, st.helm + 35 * k('rudder') + HELM_TURN * k('steering wheel'))); node.rudder.quaternion.setFromAxisAngle(RA, h * RAD); node['steering wheel'].quaternion.setFromAxisAngle(X, h / HELM_TURN * 360 * RAD);
       v.copy(TE).sub(home.rudder).applyQuaternion(node.rudder.quaternion).add(home.rudder); for (const n of ['right', 'left']) { const w = node[`steering wire ${n}`], d = v.clone().sub(home[`steering wire ${n}`]), l = d.length(); w.quaternion.setFromUnitVectors(back, d.normalize()); w.scale.set(l, 1, 1); }
       const e = st.engine + 340 * RAD * (k('flywheel') + k('propeller')); for (const n of ['flywheel', 'propeller', 'propeller shaft']) node[n].quaternion.setFromAxisAngle(X, e); node['dynamo pulley'].quaternion.setFromAxisAngle(X, e * .335 / .046);
       const p = clamp(st.pitch + k('pitch lever')); node['pitch lever'].quaternion.setFromAxisAngle(Z, -55 * RAD * p); node['pitch crank'].quaternion.setFromAxisAngle(Z, -14 * RAD * p); node['pitch rod'].position.y = home['pitch rod'].y - .105 * Math.sin(14 * RAD * p); node['pitch sleeve'].position.x = home['pitch sleeve'].x - .19 * Math.sin(14 * RAD * p);

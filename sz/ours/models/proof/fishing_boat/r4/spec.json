@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "6 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'boat', 'power': 'diesel', 'era': [1930, 1965], 'region': 'Europe', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [12.5139, 8.106, 5.0084] m vs target [12.51, 8.11, 5.01] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "208998 triangles (budget 210000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "34 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "6 grip points (not hand-held)"
+  }
+ ],
+ "angles": 6,
+ "size": [
+  12.5139,
+  8.106,
+  5.0084
+ ],
+ "triangles": 208998
+}
