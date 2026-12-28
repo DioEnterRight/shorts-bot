@@ -197,3 +197,7 @@
 {"ts": "2026-12-27T11:51:21Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag", "then": "made/price_tag", "where": "beat 14 prop 1"}
 {"ts": "2026-12-27T12:15:15Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag on a coat", "then": "made/price_tag_coat", "where": "beat 14 prop 1"}
 {"ts": "2026-12-27T22:24:34Z", "video": "20261228-035310-en-menu-decoy-dishes", "by": "claude", "asked": "ruler_big", "then": "made/ruler_big", "where": "beat 7 prop 2"}
+{"ts": "2026-12-28T00:57:42Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "border_gate_1850", "then": "made/border_gate_1850", "where": "beat 4 prop 1"}
+{"ts": "2026-12-28T00:57:42Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "pigeon_flying", "then": "made/pigeon_flying", "where": "beat 7 prop 1"}
+{"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "border gate 1850", "then": "made/border_gate_1850", "where": "beat 4 prop 1"}
+{"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "pigeon flying", "then": "made/pigeon_flying", "where": "beat 7 prop 1"}

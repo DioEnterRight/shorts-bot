@@ -13,9 +13,12 @@ const F = .15, X = 2.30, Z = 1.80, PL = 2.40, V3 = (...a) => new THREE.Vector3(.
 // the treadle gear in the plane y, z: axle, the treadle's pivot, the crank's throw, the treadle's arm, the rod
 const AX = [F + .640, -.42], PV = [F + .125, -.42 - .340], THROW = .056, ARM = .396, ROD = .515;
 
+// a pane keeps a soft shine: the low sun put a white star on it
+const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('vec3 totalDiffuse =', `{ vec3 cap = ${a.toFixed(3)} * ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) + ${b.toFixed(3)}; reflectedLight.directSpecular = min( reflectedLight.directSpecular, cap ); reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, cap ); }
+	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => `${k} calm ${a} ${b}`; return m; };
 export async function build(ctx, { parent = null, scale = 1, lights = 1 } = {}) {
   const S = await kit(ctx), wood = (base, color, o = {}) => own(base, { color, roughness: .82, ...o }), dull = (base, color, r = .72, o = {}) => own(base, { color, roughness: r, envMapIntensity: .7, ...o });
-  const pane = own(S.glass, { opacity: .035, color: '#e8f2ee', envMapIntensity: .4 }), bulb = new THREE.MeshStandardMaterial({ color: '#fff3d8', emissive: '#ffdca0', emissiveIntensity: 1.6, roughness: .5 });
+  const pane = calm(own(S.glass, { opacity: .035, color: '#e8f2ee', envMapIntensity: .4 }), 0, 3), bulb = new THREE.MeshStandardMaterial({ color: '#fff3d8', emissive: '#ffdca0', emissiveIntensity: .7, roughness: .5 });
   const mats = {
     wall: S.planks(wood(S.pine_raw, '#d8cdb4', { roughness: .92 }), { w: .145, len: 0, gap: .004, bevel: .006, tone: .16 }), sheath: S.timber_weathered, weather: own(S.paint('#5f7364', { wear: .08, gloss: .12 }), { age: { uAgT: [.03, .03, 0, .3], uAgK: [.04, .08, .3, 1] } }), trim: S.paint_wood('#d9d2bf', { wear: .35, gloss: .15 }), sash: S.paint_wood('#cfc8b2', { wear: .35, gloss: .15 }), door: S.paint_wood('#3f5a4e', { wear: .4, gloss: .14 }),
     brick: S.brick, stone: S.stone, floor: S.planks(wood(S.pine_raw, '#a07d55', { roughness: .92 }), { w: .150, len: 2.4, gap: .004, bevel: .004, tone: .25 }), roof_board: S.planks(wood(S.pine_raw, '#b79a72', { roughness: .9 }), { w: .16, len: 0, gap: .003, bevel: .004, tone: .3 }), roof_iron: S.paint('#8d8a83', { wear: .12, gloss: .14 }), stud: wood(S.pine_raw, '#a98556'),
@@ -37,7 +40,7 @@ export async function build(ctx, { parent = null, scale = 1, lights = 1 } = {}) 
       const py = AX[0] - THROW * Math.sin(a), pz = AX[1] + THROW * Math.cos(a), dy = PV[0] - py, dz = PV[1] - pz, d = Math.hypot(dy, dz), q = (ROD * ROD - ARM * ARM + d * d) / (2 * d), h = Math.sqrt(Math.max(0, ROD * ROD - q * q)), uy = dy / d, uz = dz / d;
       const jy = py + uy * q - uz * h, jz = pz + uz * q + uy * h, ky = py + uy * q + uz * h, kz = pz + uz * q - uy * h, [y, z] = jz > kz ? [jy, jz] : [ky, kz];
       node['treadle rod'].position.set(home['treadle rod'].x, py, pz); node['treadle rod'].rotation.set(Math.atan2(-(z - pz), -(y - py)), 0, 0); node.treadle.rotation.set(Math.atan2(-(y - PV[0]), z - PV[1]), 0, 0);
-      for (const l of lamps) l.intensity = l.userData.full * st.lights; bulb.emissiveIntensity = .1 + 1.5 * st.lights; },
+      for (const l of lamps) l.intensity = l.userData.full * st.lights; bulb.emissiveIntensity = .1 + .6 * st.lights; },
     sections: [{ name: 'workshop', box: [[-X + .05, F + .04, -Z + .07], [X - .05, PL - .02, Z - .05]], eye: [.55, 1.62, .10], parts: ['floor boards', 'back wall', 'left wall', 'right wall', 'front wall', 'roof boards', 'rafter', 'tie beam', 'bench top', 'tool board', 'drawer chest', 'grindstone', 'window frame', 'front door', 'timber rack', 'wall shelf'] }],
     fixed: { 'window frame': 'built', 'window pane': 'set in its light', 'window board': 'built', 'door frame': 'built', 'door sill': 'built', 'door ledge': 'part of the door', 'door brace': 'part of the door', 'door pull': 'part of the door', 'door step': 'laid', 'drawer chest': 'its drawers open', 'hanging lamp': 'hung', 'lamp bulb': 'screwed in' },
     drawn: { 'canvas apron': 'cloth', 'wood shaving': 'a shaving is that thin', 'glass paper': 'sheets of paper' },
@@ -49,7 +52,7 @@ export async function build(ctx, { parent = null, scale = 1, lights = 1 } = {}) 
       [24.8, .15, 1.60, -.30, -.85, 1.45, 1.75, 58], [26.6, -.15, 1.60, -.25, -.85, 1.50, 1.80, 58], [28.8, .10, 1.62, -.45, 1.95, 1.45, -.50, 60]] }],
       at: { 'front door': 1.4, 'drawer 5': 9.3, 'drawer 6': 10.2, 'drawer 3': 11.1, 'drawer 4': 12.0, 'drawer 1': 12.9, 'drawer 2': 13.8, grindstone: 16.8, 'vice handle': 20.6, 'vice jaw': 21.7, 'window casement': 25.1 } } });
   delete K.plain;
-  const l = new THREE.PointLight('#ffdfb0', 0, 6, 1.7); l.userData.full = 2.2; l.position.set(-.80, F + 1.80, .35); K.inner.add(l); lamps.push(l);
+  const l = new THREE.SpotLight('#ffdfb0', 0, 6, 1.3, .7, 1.7); l.userData.full = 2.2; l.position.set(-.80, F + 1.84, .35); l.target.position.set(-.80, F, .35); K.inner.add(l, l.target); lamps.push(l);   // down out of the shade: a light 5 cm under the enamel burnt it to a white disc
   for (let i = 1; i < 7; i++) K.node[`drawer ${i}`].userData.szFixed = true;   // a drawer hangs in its runners: it never lies on anything
   for (const n of ['vice jaw', 'treadle', 'treadle rod', 'grindstone']) K.node[n].userData.szFixed = true;   // carried by the bench and by the stand
   K.group.traverse(o => { if (o.name === 'weatherboard') o.traverse(m => { m.castShadow = false; }); });   // they lie on the sheathing, which casts the wall's shadow: their own 16 mm laps only made patches

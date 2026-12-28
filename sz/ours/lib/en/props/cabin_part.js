@@ -5,7 +5,11 @@ import { spares } from '../lib/spare_kit.js';
 const PI = Math.PI, one = (what, kind, name, more = {}) => ({ what, kind, from: 'cabin', take: [name], ...more });
 // what works in the cabin and is a loose leaf here, off its pintles
 const LOOSE = 'a loose leaf, taken off its frame: it is moved whole', LEAF = Object.fromEntries(['front door', 'door ledge', 'door hinge', 'door brace', 'door pull', 'front shutter a', 'shutter', 'shutter ledge', 'shutter batten', 'shutter hinge', 'shutter pull'].map(n => [n, LOOSE]));
-const sources = { cabin: async (ctx, o) => { const K = await (await import('./cabin.js')).build(ctx, { ...o, snow: false, room: 1 }); return { ...K, fixed: { ...K.fixed, ...LEAF } }; } };
+const sources = { cabin: async (ctx, o) => { const K = await (await import('./cabin.js')).build(ctx, { ...o, snow: false, room: 1 }); const soft = new Set(); K.group.traverse(m => { if (!m.isMesh || !m.material?.isMeshStandardMaterial || soft.has(m.material)) return;
+    // alone in the full sun: no white mirror on tin and enamel, and the zinc's crystals no deeper than a breath
+    const zinc = /^(water pail|lantern)/.test(m.name) && m.material.metalness > .1, shiny = /^(coffee pot|tin box|candlestick|wash basin|tin mug|tin plate|bowl|plate)/.test(m.name); if (!zinc && !shiny) return; soft.add(m.material);
+    if (shiny) { m.material.roughness = Math.max(m.material.roughness, 1); m.material.envMapIntensity *= .5; } if (zinc) { m.material.normalScale?.multiplyScalar(.15); m.material.bumpScale *= .15; } });
+  return { ...K, fixed: { ...K.fixed, ...LEAF } }; } };
 const many = (id, n, f) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`${id}_${i + 1}`, f(i + 1)]));
 export const PARTS = {
   chair: one('plain wooden kitchen chair', 'chair', 'chair'),
