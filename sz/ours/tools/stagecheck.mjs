@@ -221,7 +221,8 @@ async function pageInit() {
       if (!hid) { const hd = c[0].position, e = n(hd), r = n(hd.clone().add(V().set(0, .25, 0))), rr = Math.abs(r.y - e.y), as = cam.aspect; if (z > dz(hd) + .05 && Math.hypot((P2.x - e.x) * as, P2.y - e.y) < rr) hid = 'behind the head'; }
       if (!hid && z > dz(c[1].position) + .05) { const b = projRect(new THREE.Box3().setFromObject(c[1])), mx = (b[1] - b[0]) * .12; if (P2.x > b[0] + mx && P2.x < b[1] - mx && P2.y > b[2] && P2.y < b[3]) hid = 'behind the body'; }
       if (!hid) { const l = p.distanceTo(cp), h = castRay(cp, p.clone().sub(cp).normalize(), l - .08, m => ms.includes(m)); if (h) hid = 'behind ' + (h.object.name || h.object.parent?.name || 'a wall').slice(0, 50); }
-      const q = projRect(new THREE.Box3().setFromCenterAndSize(p, V().set(.5, .5, .5))); return { d: +d.toFixed(4), hid, pr: q.map(v => +Math.max(-1, Math.min(1, v)).toFixed(3)) }; });
+      const q = projRect(new THREE.Box3().setFromCenterAndSize(p, V().set(.5, .5, .5))); const hx = Math.max(.02, Math.min((q[1] - q[0]) / 2, 1 - Math.abs(P2.x))), hy = Math.max(.02, Math.min((q[3] - q[2]) / 2, 1 - Math.abs(P2.y)));
+      return { d: +d.toFixed(4), hid, pr: [P2.x - hx, P2.x + hx, P2.y - hy, P2.y + hy].map(v => +v.toFixed(3)) }; });   // cut evenly on both sides at the picture's edge: the crop's middle stays the fist
     // items, pass B (small things only): nearest hand, support below, occlusion, path through solids
     items.forEach((it, i) => { const I = row.I[i], bx = boxes[i]; if (!bx || I.d >= 3.5) return; const c = new THREE.Vector3(...I.c), skip = o => under(o, it.o);
       // support: the first solid under the prop's centre, searched from its top (a spike driven into a tie, a sack half in a pile rest on them)
