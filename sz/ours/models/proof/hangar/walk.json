@@ -1,0 +1,486 @@
+{
+ "id": "hangar",
+ "module_sha": "8b43460cf3d3bfbd",
+ "tool_sha": "ddf6a773b340434b",
+ "ok": true,
+ "seconds": 47.2,
+ "worked": "18 of 18",
+ "starts": {
+  "windsock": 0.8,
+  "hangar door R2": 6.8,
+  "hangar door L2": 11.3,
+  "hangar door R1": 8.4,
+  "hangar door L1": 12.9,
+  "wicket door": 4.7,
+  "bench drawer 1": 22.5,
+  "bench drawer 2": 23.6,
+  "bench drawer 3": 24.7,
+  "vice jaw": 26.4,
+  "grinder crank": 29.2,
+  "drum tap": 32.1,
+  "hoist trolley": 17.2,
+  "hoist hook": 19.8,
+  "hall window sash": 33.8,
+  "office door": 37,
+  "desk drawer": 41.2,
+  "office window sash": 44.4
+ },
+ "rows": [
+  {
+   "what": "-",
+   "rule": "clear",
+   "ok": true,
+   "detail": "47.2 s, never within 5 cm of a part"
+  },
+  {
+   "what": "-",
+   "rule": "blank",
+   "ok": true,
+   "detail": "no picture filled by one part (over 80 %) for half a second"
+  },
+  {
+   "what": "hall",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "28.4 s inside, 51 of 80 named parts in the picture"
+  },
+  {
+   "what": "office",
+   "rule": "rooms",
+   "ok": true,
+   "detail": "7.6 s inside, 23 of 38 named parts in the picture"
+  },
+  {
+   "what": "-",
+   "rule": "backs",
+   "ok": true,
+   "detail": "3 of 31995 rays meet the back of a face (roof iron \u00d73)"
+  },
+  {
+   "what": "windsock",
+   "rule": "works",
+   "ok": true,
+   "detail": "0.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    0.8,
+    1.7
+   ],
+   "box": [
+    [
+     -0.223,
+     0.038,
+     0.594,
+     0.142
+    ],
+    [
+     -0.312,
+     0.074,
+     -0.13,
+     0.282
+    ]
+   ]
+  },
+  {
+   "what": "hangar door R2",
+   "rule": "works",
+   "ok": true,
+   "detail": "6.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    6.8,
+    7.7
+   ],
+   "box": [
+    [
+     -0.971,
+     -0.459,
+     -0.063,
+     0.303
+    ],
+    [
+     -0.067,
+     -0.464,
+     0.894,
+     0.309
+    ]
+   ]
+  },
+  {
+   "what": "hangar door L2",
+   "rule": "works",
+   "ok": true,
+   "detail": "11.3 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    11.3,
+    12.2
+   ],
+   "box": [
+    [
+     0.244,
+     -0.449,
+     0.948,
+     0.296
+    ],
+    [
+     -0.874,
+     -0.461,
+     0.146,
+     0.304
+    ]
+   ]
+  },
+  {
+   "what": "hangar door R1",
+   "rule": "works",
+   "ok": true,
+   "detail": "8.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    8.4,
+    9.3
+   ],
+   "box": [
+    [
+     -0.867,
+     -0.462,
+     -0.352,
+     0.361
+    ],
+    [
+     -0.028,
+     -0.467,
+     0.953,
+     0.364
+    ]
+   ]
+  },
+  {
+   "what": "hangar door L1",
+   "rule": "works",
+   "ok": true,
+   "detail": "12.9 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    12.9,
+    13.8
+   ],
+   "box": [
+    [
+     0.273,
+     -0.464,
+     0.943,
+     0.363
+    ],
+    [
+     -0.955,
+     -0.469,
+     -0.415,
+     0.366
+    ]
+   ]
+  },
+  {
+   "what": "wicket door",
+   "rule": "works",
+   "ok": true,
+   "detail": "4.7 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    4.7,
+    5.6
+   ],
+   "box": [
+    [
+     -0.347,
+     -0.408,
+     0.321,
+     0.43
+    ],
+    [
+     -0.57,
+     -0.624,
+     -0.312,
+     0.382
+    ]
+   ]
+  },
+  {
+   "what": "bench drawer 1",
+   "rule": "works",
+   "ok": true,
+   "detail": "22.5 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    22.5,
+    23.4
+   ],
+   "box": [
+    [
+     -0.367,
+     -0.071,
+     0.349,
+     0.085
+    ],
+    [
+     -0.92,
+     -0.193,
+     0.032,
+     0.083
+    ]
+   ]
+  },
+  {
+   "what": "bench drawer 2",
+   "rule": "works",
+   "ok": true,
+   "detail": "23.6 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    23.6,
+    24.5
+   ],
+   "box": [
+    [
+     -0.063,
+     -0.131,
+     0.817,
+     0.047
+    ],
+    [
+     -0.998,
+     -0.203,
+     0.021,
+     0.055
+    ]
+   ]
+  },
+  {
+   "what": "bench drawer 3",
+   "rule": "works",
+   "ok": true,
+   "detail": "24.7 s: seen at 3 of 5 moments, moves 97 % of its way",
+   "t": [
+    24.7,
+    25.6
+   ],
+   "box": [
+    [
+     0.02,
+     -0.091,
+     0.909,
+     0.006
+    ]
+   ]
+  },
+  {
+   "what": "vice jaw",
+   "rule": "works",
+   "ok": true,
+   "detail": "26.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    26.4,
+    27.3
+   ],
+   "box": [
+    [
+     0.087,
+     -0.369,
+     0.691,
+     0.058
+    ],
+    [
+     0.155,
+     -0.386,
+     0.759,
+     0.01
+    ]
+   ]
+  },
+  {
+   "what": "grinder crank",
+   "rule": "works",
+   "ok": true,
+   "detail": "29.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    29.2,
+    30.1
+   ],
+   "box": [
+    [
+     -0.473,
+     -0.02,
+     -0.164,
+     0.233
+    ],
+    [
+     0.082,
+     -0.139,
+     0.496,
+     0.138
+    ]
+   ]
+  },
+  {
+   "what": "drum tap",
+   "rule": "works",
+   "ok": true,
+   "detail": "32.1 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    32.1,
+    33
+   ],
+   "box": [
+    [
+     -0.607,
+     -0.001,
+     -0.208,
+     0.086
+    ],
+    [
+     -0.276,
+     -0.061,
+     -0.068,
+     0.052
+    ]
+   ]
+  },
+  {
+   "what": "hoist trolley",
+   "rule": "works",
+   "ok": true,
+   "detail": "17.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    17.2,
+    18.1
+   ],
+   "box": [
+    [
+     -0.522,
+     -0.05,
+     -0.402,
+     0.238
+    ],
+    [
+     0.35,
+     -0.057,
+     0.449,
+     0.241
+    ]
+   ]
+  },
+  {
+   "what": "hoist hook",
+   "rule": "works",
+   "ok": true,
+   "detail": "19.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    19.8,
+    20.7
+   ],
+   "box": [
+    [
+     -0.044,
+     0.159,
+     0.034,
+     0.25
+    ],
+    [
+     -0.021,
+     -0.268,
+     0.063,
+     -0.168
+    ]
+   ]
+  },
+  {
+   "what": "hall window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "33.8 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    33.8,
+    34.7
+   ],
+   "box": [
+    [
+     -0.628,
+     -0.384,
+     0.181,
+     -0.006
+    ],
+    [
+     -0.749,
+     -0.084,
+     0.092,
+     0.307
+    ]
+   ]
+  },
+  {
+   "what": "office door",
+   "rule": "works",
+   "ok": true,
+   "detail": "37.0 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    37,
+    37.9
+   ],
+   "box": [
+    [
+     -0.225,
+     -0.781,
+     0.677,
+     0.578
+    ],
+    [
+     -0.392,
+     -0.7,
+     -0.143,
+     0.653
+    ]
+   ]
+  },
+  {
+   "what": "desk drawer",
+   "rule": "works",
+   "ok": true,
+   "detail": "41.2 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    41.2,
+    42.1
+   ],
+   "box": [
+    [
+     -0.294,
+     -0.123,
+     0.395,
+     0.015
+    ],
+    [
+     -0.249,
+     -0.299,
+     0.701,
+     0.038
+    ]
+   ]
+  },
+  {
+   "what": "office window sash",
+   "rule": "works",
+   "ok": true,
+   "detail": "44.4 s: seen at 5 of 5 moments, moves 97 % of its way",
+   "t": [
+    44.4,
+    45.3
+   ],
+   "box": [
+    [
+     -0.571,
+     -0.369,
+     0.417,
+     0.102
+    ],
+    [
+     -0.594,
+     0.026,
+     0.4,
+     0.497
+    ]
+   ]
+  }
+ ]
+}

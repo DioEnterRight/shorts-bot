@@ -19298,14 +19298,14 @@
    "glb": "sz/ours/models/glb/hangar.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
-   "facts": "National Register form 98000630 (Albany Municipal Airport, Oregon, workshop hangar of 1930): conventional wood trusses and framing with sheet metal outside, 40 by 36 feet; the big hangar of 1929 beside it: 2x6 studs and braces, 2x10 purlins, X-braces between the trusses, plank roof. National Register form 100004675 (Johnson Flying Service Hangar, McCall, Idaho): sliding doors with four leaves, two to each side, on barn door rollers on metal track above, stored on leaves' rails that run past the building; wooden letters on the gable. National Register form of Bryce Canyon Airport Hangar, Utah: double-hung windows in rows, bolted plank trusses, galvanized iron roof, offices joined on. National Register form of Felts Field, Spokane: floor guides in the concrete, windows and a door for people in the sliding panels. Forms with descriptions, not measured drawings. [A] the model is no single building; opening 9.75 x 3.35 m clear (a biplane of 8.5 to 9.1 m span and 2.7 m height goes in), truss pattern, roof slope, corrugation of 3 in, colours, windsock and mast, workshop, hoist, office, store and all contents, all travels. Power none: no engine; the lamps are electric, the hoist and the grinder are worked by hand. Looks strange but is right: the door rails run far past the building at both sides on posts of their own, because the open leaves stand there; the walls inside are bare iron between the studs; the office has a ceiling of its own under the open roof and things are stored on top of it.",
+   "facts": "National Register form 98000630 (Albany Municipal Airport, Oregon, workshop hangar of 1930): conventional wood trusses and framing with sheet metal outside, 40 by 36 feet; the big hangar of 1929 beside it: 2x6 studs and braces, 2x10 purlins, X-braces between the trusses, plank roof. National Register form 100004675 (Johnson Flying Service Hangar, McCall, Idaho): sliding doors with four leaves, two to each side, on barn door rollers on metal track above, stored on rails that run past the building; wooden letters on the gable. National Register form of Bryce Canyon Airport Hangar, Utah: double-hung windows in rows, bolted plank trusses, galvanized iron roof, offices joined on. National Register form of Felts Field, Spokane: floor guides in the concrete, windows and a door for people in the sliding panels. Forms with descriptions, not measured drawings. [A] the model is no single building; opening 9.75 x 3.35 m clear (a biplane of 8.5 to 9.1 m span and 2.7 m height goes in), truss pattern, roof slope, corrugation of 3 in, colours, windsock and mast, workshop, hoist, office, store and all contents, all travels. Power none: no engine; the lamps are electric, the hoist and the grinder are worked by hand. Looks strange but is right: the door rails run far past the building at both sides on posts of their own, because the open leaves stand there; the walls inside are bare iron between the studs; the office has a ceiling of its own under the open roof and things are stored on top of it.",
    "grips": [],
    "film": {
     "set": "meadow",
     "at": [
-     305,
-     0,
-     62
+     362.5,
+     0.005,
+     21
     ],
     "yaw": 0,
     "fill": [

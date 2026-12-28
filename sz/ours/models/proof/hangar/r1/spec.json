@@ -1,0 +1,42 @@
+{
+ "ok": true,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "12 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'hangar', 'power': 'none', 'era': [1930, 2030], 'region': 'US', 'scale': 1.0}"
+  },
+  {
+   "rule": "size",
+   "ok": true,
+   "detail": "measured [15.3, 8.654, 13.15] m vs target [15.3, 8.65, 13.15] (worst 0.0%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "145670 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "18 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "7 grip points (not hand-held)"
+  }
+ ],
+ "angles": 12,
+ "size": [
+  15.3,
+  8.654,
+  13.15
+ ],
+ "triangles": 145670
+}

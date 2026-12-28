@@ -1,0 +1,928 @@
+{
+ "id": "hangar",
+ "module_sha": "8b43460cf3d3bfbd",
+ "tool_sha": "c5d8427a7d1eb4d1",
+ "ok": true,
+ "opens": [
+  {
+   "name": "windsock",
+   "part": "windsock",
+   "kind": "turn",
+   "motion": "swings round its mast with the wind",
+   "limits": {
+    "deg": [
+     0,
+     300
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hangar door R2",
+   "part": "hangar door R2",
+   "kind": "slide",
+   "motion": "pushed along the rail on two rollers till it stands beside the opening",
+   "limits": {
+    "m": [
+     0,
+     2.52
+    ]
+   },
+   "source": "NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building"
+  },
+  {
+   "name": "hangar door L2",
+   "part": "hangar door L2",
+   "kind": "slide",
+   "motion": "pushed along the rail on two rollers till it stands beside the opening",
+   "limits": {
+    "m": [
+     0,
+     2.52
+    ]
+   },
+   "source": "NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building"
+  },
+  {
+   "name": "hangar door R1",
+   "part": "hangar door R1",
+   "kind": "slide",
+   "motion": "pushed along the rail on two rollers till it stands beside the opening",
+   "limits": {
+    "m": [
+     0,
+     4.955
+    ]
+   },
+   "source": "NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building"
+  },
+  {
+   "name": "hangar door L1",
+   "part": "hangar door L1",
+   "kind": "slide",
+   "motion": "pushed along the rail on two rollers till it stands beside the opening",
+   "limits": {
+    "m": [
+     0,
+     4.955
+    ]
+   },
+   "source": "NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building"
+  },
+  {
+   "name": "wicket door",
+   "part": "wicket door",
+   "kind": "hinge",
+   "motion": "the small door in the big leaf, swung out on its strap hinges",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "NRHP, Felts Field: a door for people in a sliding leaf; its make A"
+  },
+  {
+   "name": "bench drawer 1",
+   "part": "bench drawer 1",
+   "kind": "push",
+   "motion": "drawn out of its case under the bench top",
+   "limits": {
+    "m": [
+     0,
+     0.36
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bench drawer 2",
+   "part": "bench drawer 2",
+   "kind": "push",
+   "motion": "drawn out of its case under the bench top",
+   "limits": {
+    "m": [
+     0,
+     0.36
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "bench drawer 3",
+   "part": "bench drawer 3",
+   "kind": "push",
+   "motion": "drawn out of its case under the bench top",
+   "limits": {
+    "m": [
+     0,
+     0.36
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "vice jaw",
+   "part": "vice jaw",
+   "kind": "push",
+   "motion": "screwed out by its handle",
+   "limits": {
+    "m": [
+     0,
+     0.1
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "grinder crank",
+   "part": "grinder crank",
+   "kind": "turn",
+   "motion": "turned by hand; the stone runs six times as fast",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "drum tap",
+   "part": "drum tap",
+   "kind": "turn",
+   "motion": "a quarter turn opens it",
+   "limits": {
+    "deg": [
+     0,
+     90
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hoist trolley",
+   "part": "hoist trolley",
+   "kind": "push",
+   "motion": "rolled along its beam under the middle truss",
+   "limits": {
+    "m": [
+     0,
+     4
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hoist hook",
+   "part": "hoist hook",
+   "kind": "push",
+   "motion": "let down by the hand chain: the wheel turns and pays out the load chain",
+   "limits": {
+    "m": [
+     0,
+     1.2
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hall window sash",
+   "part": "hall window sash",
+   "kind": "push",
+   "motion": "the lower sash slid up behind the upper one",
+   "limits": {
+    "m": [
+     0,
+     0.55
+    ]
+   },
+   "source": "NR form, Bryce Canyon Airport Hangar: double-hung windows"
+  },
+  {
+   "name": "office door",
+   "part": "office door",
+   "kind": "hinge",
+   "motion": "swung on its hinges, into the office",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "desk drawer",
+   "part": "desk drawer",
+   "kind": "push",
+   "motion": "drawn out of the desk",
+   "limits": {
+    "m": [
+     0,
+     0.3
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "office window sash",
+   "part": "office window sash",
+   "kind": "push",
+   "motion": "the lower sash slid up behind the upper one",
+   "limits": {
+    "m": [
+     0,
+     0.55
+    ]
+   },
+   "source": "NR form, Bryce Canyon Airport Hangar: double-hung windows"
+  }
+ ],
+ "rows": [
+  {
+   "opening": "-",
+   "rule": "declared",
+   "ok": true,
+   "detail": "18 openings: windsock, hangar door R2, hangar door L2, hangar door R1, hangar door L1, wicket door, bench drawer 1, bench drawer 2, bench drawer 3, vice jaw, grinder crank, drum tap, hoist trolley, hoist hook, hall window sash, office door, desk drawer, office window sash"
+  },
+  {
+   "opening": "windsock",
+   "rule": "part",
+   "ok": true,
+   "detail": "'windsock' is a group of its own"
+  },
+  {
+   "opening": "windsock",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 103.7 cm from the part's middle (half its size 107.1 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "windsock",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 300\u00b0 (30 at least)"
+  },
+  {
+   "opening": "windsock",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swings round its mast with the wind: moves 300.0\u00b0, the real part 300.0\u00b0 (source A)"
+  },
+  {
+   "opening": "windsock",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "372 points move clear of every fixed part"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hangar door R2' is a group of its own"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 2.52 m of a 2.40 m opening"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pushed along the rail on two rollers till it stands beside the opening: moves 252.0 cm, the real part 252.0 cm (source NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building)"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 406 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 91 % of the rays land on 24 inside parts (floor slab, wall iron inside, braces, girts, hall lamp 4, truss chords, hoist beam, truss webs, tool box, posts, loft ladder, hall lamp 2, gable chords, office wall outside, office door, roof boards, purlins, sawhorse 2, tail plane on the trestles, knee braces, sawhorse 1, studs, window R3 frame, wall plate), 48 depths"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hangar door R2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1989 points move clear of every fixed part"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hangar door L2' is a group of its own"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 2.52 m of a 2.40 m opening"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pushed along the rail on two rollers till it stands beside the opening: moves 252.0 cm, the real part 252.0 cm (source NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building)"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 406 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 95 % of the rays land on 32 inside parts (floor slab, wall sill, studs, long ladder, window L3 frame, knee braces, wall plate, truss chords, step ladder, braces, roof boards, posts, gable chords, wall iron inside, girts, window B1 frame, window B1, purlins, bench drawer 1, tool board, truss webs, bench drawer 2, work stool, hoist beam, bench drawer 3, hall lamp 3, hall lamp 1, oil drum 1, warning board, oil drum 2, hoist trolley, window B2), 43 depths"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hangar door L2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1989 points move clear of every fixed part"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hangar door R1' is a group of its own"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 4.96 m of a 2.50 m opening"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pushed along the rail on two rollers till it stands beside the opening: moves 495.5 cm, the real part 495.5 cm (source NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building)"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 399 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 93 % of the rays land on 20 inside parts (floor slab, oil drum 1, wall iron inside, warning board, girts, truss chords, oil drum 2, window B2 frame, oil drum 3, window B2, studs, braces, hall lamp 4, truss webs, loft ladder, gable chords, office wall outside, roof boards, office door, hall lamp 2), 41 depths"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hangar door R1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "3698 points move clear of every fixed part"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hangar door L1' is a group of its own"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "a slide does not turn (0.0\u00b0)"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "travels 4.96 m of a 2.50 m opening"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "pushed along the rail on two rollers till it stands beside the opening: moves 495.5 cm, the real part 495.5 cm (source NR 100004675: four leaves on barn door rollers, two to each side, on rails that run past the building)"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 396 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 94 % of the rays land on 28 inside parts (floor slab, wall iron inside, bench drawer 1, tool board, girts, truss chords, hall lamp 1, roof boards, truss webs, engine cylinder, bench drawer 2, bench lamp, work stool, hall lamp 3, floor joints, bench drawer 3, gable chords, posts, hoist trolley, bench legs, oil drum 1, warning board, oil drum 2, oil drum 3, window B2, window B2 frame, braces, hall lamp 4), 39 depths"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "hangar door L1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2076 points move clear of every fixed part"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'wicket door' is a group of its own"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.9 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 95\u00b0 (85 at least)"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the small door in the big leaf, swung out on its strap hinges: moves 95.0\u00b0, the real part 95.0\u00b0 (source NRHP, Felts Field: a door for people in a sliding leaf; its make A)"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 363 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 96 % of the rays land on 10 inside parts (floor slab, wall iron inside, wall plate, window B2 frame, oil drum 3, window B2, braces, hall lamp 4, posts, loft ladder), 25 depths"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "wicket door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1336 points move clear of every fixed part"
+  },
+  {
+   "opening": "bench drawer 1",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bench drawer 1' is a group of its own"
+  },
+  {
+   "opening": "bench drawer 1",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "bench drawer 1",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 360.0 mm"
+  },
+  {
+   "opening": "bench drawer 1",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of its case under the bench top: moves 36.0 cm, the real part 36.0 cm (source A)"
+  },
+  {
+   "opening": "bench drawer 1",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1099 points move clear of every fixed part"
+  },
+  {
+   "opening": "bench drawer 2",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bench drawer 2' is a group of its own"
+  },
+  {
+   "opening": "bench drawer 2",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "bench drawer 2",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 360.0 mm"
+  },
+  {
+   "opening": "bench drawer 2",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of its case under the bench top: moves 36.0 cm, the real part 36.0 cm (source A)"
+  },
+  {
+   "opening": "bench drawer 2",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1690 points move clear of every fixed part"
+  },
+  {
+   "opening": "bench drawer 3",
+   "rule": "part",
+   "ok": true,
+   "detail": "'bench drawer 3' is a group of its own"
+  },
+  {
+   "opening": "bench drawer 3",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "bench drawer 3",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 360.0 mm"
+  },
+  {
+   "opening": "bench drawer 3",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of its case under the bench top: moves 36.0 cm, the real part 36.0 cm (source A)"
+  },
+  {
+   "opening": "bench drawer 3",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1146 points move clear of every fixed part"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "part",
+   "ok": true,
+   "detail": "'vice jaw' is a group of its own"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 100.0 mm"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "limits",
+   "ok": true,
+   "detail": "screwed out by its handle: moves 10.0 cm, the real part 10.0 cm (source A)"
+  },
+  {
+   "opening": "vice jaw",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "401 points move clear of every fixed part"
+  },
+  {
+   "opening": "grinder crank",
+   "rule": "part",
+   "ok": true,
+   "detail": "'grinder crank' is a group of its own"
+  },
+  {
+   "opening": "grinder crank",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 6.2 cm from the part's middle (half its size 7.5 cm; declared to turn about its end), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "grinder crank",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 360\u00b0 (30 at least)"
+  },
+  {
+   "opening": "grinder crank",
+   "rule": "limits",
+   "ok": true,
+   "detail": "turned by hand; the stone runs six times as fast: moves 360.0\u00b0, the real part 360.0\u00b0 (source A)"
+  },
+  {
+   "opening": "grinder crank",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "194 points move clear of every fixed part"
+  },
+  {
+   "opening": "drum tap",
+   "rule": "part",
+   "ok": true,
+   "detail": "'drum tap' is a group of its own"
+  },
+  {
+   "opening": "drum tap",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the axis is 0.0 cm from the part's middle (half its size 4.7 cm; declared to turn about its middle), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "drum tap",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 90\u00b0 (30 at least)"
+  },
+  {
+   "opening": "drum tap",
+   "rule": "limits",
+   "ok": true,
+   "detail": "a quarter turn opens it: moves 90.0\u00b0, the real part 90.0\u00b0 (source A)"
+  },
+  {
+   "opening": "drum tap",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "114 points move clear of every fixed part"
+  },
+  {
+   "opening": "hoist trolley",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hoist trolley' is a group of its own"
+  },
+  {
+   "opening": "hoist trolley",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hoist trolley",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 4000.0 mm"
+  },
+  {
+   "opening": "hoist trolley",
+   "rule": "limits",
+   "ok": true,
+   "detail": "rolled along its beam under the middle truss: moves 400.0 cm, the real part 400.0 cm (source A)"
+  },
+  {
+   "opening": "hoist trolley",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "2017 points move clear of every fixed part"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hoist hook' is a group of its own"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 1200.0 mm"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "limits",
+   "ok": true,
+   "detail": "let down by the hand chain: the wheel turns and pays out the load chain: moves 120.0 cm, the real part 120.0 cm (source A)"
+  },
+  {
+   "opening": "hoist hook",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "312 points move clear of every fixed part"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'hall window sash' is a group of its own"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 550.0 mm"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the lower sash slid up behind the upper one: moves 55.0 cm, the real part 55.0 cm (source NR form, Bryce Canyon Airport Hangar: double-hung windows)"
+  },
+  {
+   "opening": "hall window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "346 points move clear of every fixed part"
+  },
+  {
+   "opening": "office door",
+   "rule": "part",
+   "ok": true,
+   "detail": "'office door' is a group of its own"
+  },
+  {
+   "opening": "office door",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "the hinge line is 0.7 cm from the part's edge (6.0 at most), the pivot moved 0.0 cm"
+  },
+  {
+   "opening": "office door",
+   "rule": "moves",
+   "ok": true,
+   "detail": "turns 92\u00b0 (85 at least)"
+  },
+  {
+   "opening": "office door",
+   "rule": "limits",
+   "ok": true,
+   "detail": "swung on its hinges, into the office: moves 92.0\u00b0, the real part 92.0\u00b0 (source A)"
+  },
+  {
+   "opening": "office door",
+   "rule": "shut",
+   "ok": true,
+   "detail": "no gap: 441 rays stop at the shut part or its frame"
+  },
+  {
+   "opening": "office door",
+   "rule": "inside",
+   "ok": true,
+   "detail": "open, 94 % of the rays land on 10 inside parts (office floor, book cupboard, office wall inside, wall chart, office skirting, desk, letter tray, office window frame, office chair, office window), 20 depths"
+  },
+  {
+   "opening": "office door",
+   "rule": "no shell",
+   "ok": true,
+   "detail": "every ray meets a real face"
+  },
+  {
+   "opening": "office door",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "419 points move clear of every fixed part"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "part",
+   "ok": true,
+   "detail": "'desk drawer' is a group of its own"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 300.0 mm"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "limits",
+   "ok": true,
+   "detail": "drawn out of the desk: moves 30.0 cm, the real part 30.0 cm (source A)"
+  },
+  {
+   "opening": "desk drawer",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "1017 points move clear of every fixed part"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "part",
+   "ok": true,
+   "detail": "'office window sash' is a group of its own"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "pivot",
+   "ok": true,
+   "detail": "it slides along its axis (0.0 mm beside it)"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "moves",
+   "ok": true,
+   "detail": "goes in 550.0 mm"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "limits",
+   "ok": true,
+   "detail": "the lower sash slid up behind the upper one: moves 55.0 cm, the real part 55.0 cm (source NR form, Bryce Canyon Airport Hangar: double-hung windows)"
+  },
+  {
+   "opening": "office window sash",
+   "rule": "no clip",
+   "ok": true,
+   "detail": "346 points move clear of every fixed part"
+  },
+  {
+   "opening": "-",
+   "rule": "sections",
+   "ok": true,
+   "detail": "2 rooms: hall, office"
+  },
+  {
+   "opening": "hall",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 49 named things seen (6 at least)"
+  },
+  {
+   "opening": "office",
+   "rule": "section",
+   "ok": true,
+   "detail": "1800 rays from inside: 0 leave the model, 0 meet the back of a face, 31 named things seen (6 at least)"
+  },
+  {
+   "opening": "-",
+   "rule": "whole",
+   "ok": true,
+   "detail": "every part named like one that works does, or is listed: 4 fixed, 9 drawn"
+  },
+  {
+   "opening": "-",
+   "rule": "flat face",
+   "ok": true,
+   "detail": "no opaque plane but the listed paint and paper"
+  }
+ ]
+}
