@@ -1,0 +1,22 @@
+{
+ "mode": "counter",
+ "stagecheck_pass": true,
+ "module_sha": "c9408dc1e75baaf3",
+ "fixture": "hand-test ready",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/town_hall/hands/counter/g00_t2.10.jpg",
+   "t": 2.1,
+   "prop": "front door L",
+   "moment": "grip",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/town_hall/hands/counter/g01_t5.00.jpg",
+   "t": 5.0,
+   "prop": "front door L",
+   "moment": "grip",
+   "hands": "hero R"
+  }
+ ]
+}

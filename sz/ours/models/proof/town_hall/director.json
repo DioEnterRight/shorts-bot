@@ -1,0 +1,62 @@
+{
+ "id": "town_hall",
+ "module_sha": "c9408dc1e75baaf3",
+ "hands_sha": "b12fa00bb904ef86",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "c9408dc1e75baaf3+b12fa00bb904ef86",
+  "sight": "1163",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a small New England brick town hall: a front clock tower with a belfry, a slate hip roof on rafter tails, round-arched windows over raised brick fields, a round entrance arch with a drip moulding, and a stone foot. Inside are a tall meeting hall, a gallery, a stage and benches. It also has a clerk's office with a vault (t4), a U-shaped stair (t10) and boxed clock-weight shafts (t7). The dial at t1 uses Roman numerals. I see nothing from another type, era or region. Electric globe lamps and a coal stove are right for the era.",
+   "2": "I found no float, hole or seam. The belfry arches, the open entrance door with the interior behind it, and the open vault door are real open parts of the design, with clean edges. The t8 cutaway is the deliberate see_inside view: the glass roof and wall are a proof view, not a tear in a solid part. One dark smudge on the closed door leaf in t0 (about x340, y750) is small and reads as a shadow. I could not see the roof from above or the back, so I cannot confirm the corbelled chimney from the facts. The stove pipe at t11 exits through the roof. Stated as a note, not a fault.",
+   "3": "The size is right. The model is drawn 10.22 x 15.6 x 18 m. The door, the tall hall windows and the 1.15 m sills all read as correct against the figure at the door.",
+   "4": "Yes. It has clean PBR brick, stone and slate, bevelled cornices and sills, and warm interior light. It reads as a finished, readable build and not as raw primitives.",
+   "5": "Ours holds up beside the pack models. The pack is chunkier and more stylised, and ours is more realistic. Nothing is clearly worse. The brick, window frames, interior woodwork and clock mechanism are well made."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "A small dark smudge on the closed green door leaf looks like a stray shadow.",
+    "fix": "Optional: check that it is only a shadow."
+   },
+   {
+    "severity": "note",
+    "time": "t3 / t0",
+    "what": "The corbelled chimney named in the facts is not visible from the angles shown, and I cannot confirm it exists.",
+    "fix": "Optional: show the chimney on one still, or confirm it is on the rear or ridge."
+   },
+   {
+    "severity": "note",
+    "time": "t8.00",
+    "what": "The see-through cutaway roof and wall are the proof view, not a fault.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t10.00.jpg",
+  "t11.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "t7.00.jpg",
+  "t8.00.jpg",
+  "t9.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}
