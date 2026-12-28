@@ -25,3 +25,17 @@ def test_a_model_without_json_mode_is_asked_without_it(monkeypatch):
     monkeypatch.setattr(freellm, "_record", lambda *a: None)
     monkeypatch.setattr(freellm, "settings", lambda cfg: {"models": ["m"]})
     assert freellm.chat({}, [], type("B", (), {"spend": lambda s: None})(), attempts=1) == "{}" and seen == [True, False]
+
+
+def test_the_tally_tells_answers_from_refusals():
+    import importlib.util
+    import time
+
+    spec = importlib.util.spec_from_file_location("free_proof", Path(__file__).parents[1] / "sz/ours/skills/free_proof.py")
+    fp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fp)
+    book: dict = {}
+    fp.tally(book, "m", time.time() - 2, pics=True)
+    fp.tally(book, "m", time.time(), "m: HTTP 429 all resting")
+    fp.tally(book, "m", time.time(), "m: HTTP 502 (timeout x1)")
+    assert book["m"]["answers"] == book["m"]["with_pictures"] == 1 and book["m"]["seconds"] >= 2 and book["m"]["refused"] == {"used up or resting": 1, "timeout": 1}

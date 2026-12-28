@@ -41,6 +41,16 @@ def rest(why: str) -> float:
     return max(20, int(m[1]) * {"s": 1, "m": 60, "h": 3600, "d": 86400}[m[2]]) + 5 if m else 300
 
 
+def tally(book: dict, model: str, began: float, why: str = "", pics: bool = False) -> None:
+    """What each free model really gave today: answers, seconds, pictures read, and what it said when it stopped. The table in guide/free_keys.md rests on it."""
+    b = book.setdefault(model, {"answers": 0, "with_pictures": 0, "seconds": 0, "refused": {}, "last_answer": None})
+    if not why:
+        b.update(answers=b["answers"] + 1, with_pictures=b["with_pictures"] + pics, seconds=round(b["seconds"] + time.time() - began, 1), last_answer=time.strftime("%H:%M", time.gmtime()))
+        return
+    kind = next((k for k, w in (("no key", "usable provider key"), ("no JSON mode", "response_format"), ("timeout", "timeout"), ("used up or resting", "HTTP 429"), ("used up or resting", "rate_limited")) if w in why), "error of the provider")
+    b["refused"][kind] = b["refused"].get(kind, 0) + 1
+
+
 def main(skill: str, folder: str, home: str, buyer: str) -> int:
     cfg, home, log = load_config(), Path(home).resolve(), []
     f = freellm.settings(cfg)
@@ -60,6 +70,7 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
     budget = freellm.Budget(cfg)
     py = next(p for p in (home / ".venv/bin/python", home / ".venv/Scripts/python.exe") if p.exists())
 
+    book: dict = {}
     pause, heard, answers = {}, [time.time()], [0]      # model -> not before; a refused model rests, another one goes on
     last = time.time() + 60 * float(os.environ.get("FREE_MINUTES") or 330)      # after that the work is put away and goes on in a later run
 
@@ -70,12 +81,14 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
             for m in ranked:
                 if pause.get(m, 0) > time.time():
                     continue
-                cfg["freellm"]["models"] = [m]
+                cfg["freellm"]["models"], began = [m], time.time()
                 try:
                     text = freellm.chat(cfg, msgs, budget, attempts=1)
+                    tally(book, m, began, pics=isinstance(msgs[-1]["content"], list))
                     answers[0], heard[0] = answers[0] + 1, time.time()
                     return text
                 except RuntimeError as e:
+                    tally(book, m, began, str(e))
                     pause[m] = time.time() + rest(str(e))
             look_again()
             if any(m not in pause for m in ranked):
@@ -191,6 +204,7 @@ def main(skill: str, folder: str, home: str, buyer: str) -> int:
     voice = [json.loads(p.read_text(encoding="utf-8")) for p in (home / "org/ws/episodes").glob("*/audio/transcript_check.json")]
     res = {"skill": skill, "end": end, "turns": len(log), "script": passed.get("script"), "camera": passed.get("camera"), "look": passed.get("look"), "buyer_wish": bool(asked), "voice_heard": [v["similarity"] for v in voice], "models": freellm.month_usage().get("by_model")}
     (home / "free_proof.json").write_text(json.dumps({"result": res, "log": log}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("MEASURED " + json.dumps(book))
     print("RESULT " + json.dumps(res, ensure_ascii=False))
     if end.startswith("PAUSED"):
         return 75
