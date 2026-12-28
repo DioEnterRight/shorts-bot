@@ -6864,7 +6864,8 @@
       "ig_state": "posted",
       "yt_video_id": "C8QieVTanSE",
       "yt_state": "posted",
-      "published_at": "2026-12-14T22:02+05:30"
+      "published_at": "2026-12-14T22:02+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-193334-en-why-deposited-checks-are-hel",
@@ -6897,7 +6898,8 @@
       "ig_state": "posted",
       "yt_video_id": "aLsR08Ut0DY",
       "yt_state": "posted",
-      "published_at": "2026-12-15T00:04+05:30"
+      "published_at": "2026-12-15T00:04+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-215521-en-counterfeit-detector-pen",
@@ -6930,7 +6932,8 @@
       "ig_state": "posted",
       "yt_video_id": "ue778eqPpnw",
       "yt_state": "posted",
-      "published_at": "2026-12-15T02:38+05:30"
+      "published_at": "2026-12-15T02:38+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261215-012625-en-layaway",
@@ -11376,8 +11379,107 @@
         "ending": "ironic_twist"
       },
       "tag": "vid-20261228-173300-en-lloyd-s-lutine-bell",
+      "status": "published",
+      "created": "2026-12-28T19:50+05:30",
+      "slot": "2026-12-28 21:36",
+      "ig_media_id": "18098640053701658",
+      "ig_link": "https://www.instagram.com/reel/Dhf5UE0Ru1g/",
+      "ig_state": "posted",
+      "yt_video_id": "Vbzj0FEA0mw",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T21:49+05:30"
+    },
+    {
+      "id": "20261228-195239-en-the-roman-emperor-bought-at",
+      "title": "The Roman Emperor Bought at Auction",
+      "topic": "The Roman Emperor Bought at Auction",
+      "canonical_en": "In 193 AD the Praetorian Guard auctioned the Roman Empire to Didius Julianus, who ruled for about 66 days before being killed",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "paradox",
+      "hook_line": "Rome's empire was once sold to the highest bidder.",
+      "duration": 76.45,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "ticking_clock",
+        "hook": "impossible_object",
+        "tone": "absurd_deadpan",
+        "ending": "karma_payback"
+      },
+      "tag": "vid-20261228-195239-en-the-roman-emperor-bought-at",
+      "status": "published",
+      "created": "2026-12-28T21:25+05:30",
+      "slot": "2026-12-29 00:00",
+      "ig_media_id": "18121410755615306",
+      "ig_link": "https://www.instagram.com/reel/DhgJvgRBBio/",
+      "ig_state": "posted",
+      "yt_video_id": "mDqqB4stxsI",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T00:12+05:30"
+    },
+    {
+      "id": "20261228-212751-hi-buying-coolers-in-winter-and",
+      "title": "Cooler Wala: January mein cooler kyun?",
+      "topic": "Buying coolers in winter and selling them in the first heat",
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "जनवरी में कूलर ख़रीदना? पागल है ये! सबने कहा, पर उसने 60 दिन में ₹22,000 कमाए।",
+      "duration": 68.53,
+      "storyboard": "auto",
+      "studio_error": "RuntimeError: farm: Preview chunks not done after 60 min (2/3 ready)",
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261228-212751-hi-buying-coolers-in-winter-and",
       "status": "queued",
-      "created": "2026-12-28T19:50+05:30"
+      "created": "2026-12-28T22:34+05:30"
+    },
+    {
+      "id": "20261228-223637-en-timothy-dexter-and-the-legen",
+      "title": "The Man Who Shipped Coal to Newcastle",
+      "topic": "Timothy Dexter and the legend of the silly shipments",
+      "canonical_en": "Legend says Lord Timothy Dexter of Newburyport shipped warming pans to the West Indies and coal to Newcastle, and still got rich",
+      "language": "en",
+      "theme": "story",
+      "category": "weird_history",
+      "hook_type": "story",
+      "hook_line": "Legend says one merchant shipped warming pans to the tropics, and got rich.",
+      "duration": 78.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_rival",
+        "structure": "countdown_three",
+        "hook": "countdown_tease",
+        "tone": "absurd_deadpan",
+        "ending": "legend_says"
+      },
+      "tag": "vid-20261228-223637-en-timothy-dexter-and-the-legen",
+      "status": "published",
+      "created": "2026-12-28T23:44+05:30",
+      "slot": "2026-12-29 02:24",
+      "ig_media_id": "18125708890968714",
+      "ig_link": "https://www.instagram.com/reel/DhgaRl4I6H7/",
+      "ig_state": "posted",
+      "yt_video_id": "qrKtBoH_Q-8",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T02:49+05:30"
     }
   ],
   "version": 2,
