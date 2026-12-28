@@ -10632,7 +10632,7 @@
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hand_stamp/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hand_stamp.glb",
    "facts": "Rubber hand stamps were in US offices from the 1860s-70s, on wooden mounts (walnut named) (tealdragon.net rubber stamp history; Wikipedia 'Rubber stamp'). US patent 483,343 (1892): a rigid body with a handle, a soft india-rubber cushion on its face, rubber type on the cushion. US patent 621,997 (filed 1895): a hand stamp handle as an enlarged head, a reduced neck and a socket foot, of rubber or wood. [A] the turned profile, the ferrule, the two screws and every size (block 62 x 40 mm, 95 mm high, head 34 mm across). [A] the words on the die.",
    "grips": [
     {
@@ -10657,7 +10657,14 @@
      "where": "varnished wood, brass, soft and inked rubber"
     }
    ],
-   "status": "not saved yet"
+   "poly": 15056,
+   "size_m": [
+    0.0868,
+    0.133,
+    0.056
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "card_ticket",

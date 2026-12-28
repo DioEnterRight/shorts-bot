@@ -1,40 +1,57 @@
 {
  "id": "hand_stamp",
- "quality": null,
- "advice": [],
- "module_sha": "66f892686ea1845a",
- "hands_sha": "9b3811ae40b2f008",
- "verdict": "fix",
- "judge": "claude",
- "fixes": [
+ "quality": {
+  "ok": false,
+  "ours": 3.5,
+  "refs": 3.02,
+  "pictures": {
+   "t3.00.jpg": 1.9,
+   "t1.00.jpg": 3.8,
+   "t0.00.jpg": 4.0,
+   "t2.00.jpg": 4.3
+  },
+  "below": [
+   "detail",
+   "design",
+   "surface"
+  ],
+  "weakest": [
+   "t3.00.jpg: sign: flat slab with mirrored text, speckled noise fill, no stand -> fix the text direction, add a beveled frame and a stand or easel, give the face a painted-wood or enamel material"
+  ]
+ },
+ "advice": [
   {
-   "kind": "hands:inside",
-   "what": "grip stamp-g06: the hand clips into the prop",
-   "where": "4.6 s stamp (let go, fireman L)",
-   "fix": "hold it ON its surface the way a person does (lib/staging.js track: grip 'sides', 'round' or 'handle'; one pair of faces per holder)"
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t3.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first detail, design, surface",
+   "what": "built below the pack's own models: t3.00.jpg has 1.9 of 5, every picture needs 2.6 (this model 3.5, the pack 3.02); weakest in detail, design, surface"
   },
   {
-   "kind": "judge:blocking",
-   "about": "hand",
-   "file": "g06_t4.60.jpg",
-   "where": "g06_t4.60.jpg 4.6 s, the fireman's left glove letting go of the stamp on the desk",
-   "what": "The glove has come down over the stamp and the ball head is no longer visible. Only a stub of the handle shows under the glove, so the knob has sunk into the hand. At 4.5 s the knob was clearly in front of the glove.",
-   "viewer": "The stamp's head looks swallowed by the glove, and the stamp appears to lose its top.",
-   "fix": "Release upward and away. Keep the glove above and clear of the knob top (a 1-2 cm gap, no overlap), and keep the knob drawn in front of the glove for the whole let-go."
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t3.00.jpg: sign: flat slab with mirrored text, speckled noise fill, no stand -> fix the text direction, add a beveled frame and a stand or easel, give the face a painted-wood or enamel material",
+   "where": "t3.00.jpg",
+   "fix": "fix the text direction, add a beveled frame and a stand or easel, give the face a painted-wood or enamel material"
   }
  ],
+ "module_sha": "66f892686ea1845a",
+ "hands_sha": "3f0d6faf5cd4865c",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
  "answer": {
-  "film_sha": "66f892686ea1845a+9b3811ae40b2f008",
-  "sight": "7521",
-  "verdict": "fix",
+  "film_sha": "66f892686ea1845a+3f0d6faf5cd4865c",
+  "sight": "5823",
+  "verdict": "pass",
   "answers": {
-   "1": "Yes, it reads as a US office hand stamp of 1870-1900. It has a turned walnut handle with a ball head, a brass ferrule, two brass slot screws, a wooden block and a red rubber cushion. The die text is mirrored, as a real die is. Nothing belongs to another type, era or region. The one soft spot is the die lettering: pixel-grid capitals in flat pink with speckle read as a digital bitmap, not raised inked rubber type. The words are [A], so this is a note.",
-   "2": "No part floats and there is no hole or seam. In t1.00 the cushion sits on the desk with no gap. In t2.00 the pale edge beside the ferrule is a highlight, not a seam. There are no see-through gaps. The only fault is in the hands crops: at 4.6 s the knob disappears into the glove (finding 1).",
-   "3": "The size is right for a held hero prop: 0.09 x 0.13 x 0.06 m, about 1.4x. Beside the mitts in the grip crops it reads small but plausible.",
-   "4": "Yes. Bevelled block edges catch the light and the wood has grain. The brass ferrule, red cushion and varnished handle each have their own shine. It sits well in the look_pack world.",
-   "5": "Yes. The handle is a real lathe profile: ball head, collar, waisted neck and a flared ferrule seat. The block is bevelled. It is not boxes stuck together.",
-   "6": "Yes. Varnished walnut is glossy with visible grain, the brass is bright with a clear specular, the block wood is satin, and the red rubber is matte. They do not share one shine.",
-   "7": "No added part, motion or effect. The pink speckle on the die face is a small texture slip."
+   "1": "Yes. It is a US office hand stamp: a turned walnut-look ball head, a reduced neck, a brass ferrule, a wooden block with two slotted brass screws, and a red rubber cushion with a type die under it. The burl-grain finish and the brass collar fit the 1870-1900 era. It has no feature of another type, era or region: no ink pad, no spring, no rotary or self-inking parts, no plastic. The packet's [A] items (screws, ferrule, wording) are not sourced, but they are plausible.",
+   "2": "Nothing floats, passes through another part or shows a hole. In t0.00 and t2.00 the neck sits inside the brass ferrule, and the pale crescent on the right in t2.00 is the ferrule's inner wall. The sliver by the screw in t1.00 is a highlight on a proud screw head. The red cushion and the dark die edge sit flush under the block. The block is closed on every face I can see.",
+   "3": "The size is right for a held hero prop. It is about 0.09 x 0.13 x 0.06 m, 1.4x real. In the grip crops the ball head is about the size of the fist's knuckle area and the block is roughly a fist wide. It reads as a hand stamp and not as a toy.",
+   "4": "Yes. It is clean PBR with bevelled block edges that catch the light, a lathe profile with a bead under the ball, a brass torus ring and domed screw heads. It matches the glossy, lit 3D look of film_02. It does not look like a stack of primitives.",
+   "5": "Yes. The handle has a proper turned profile: ball, bead, waisted neck and flare. The ferrule is a ring with a rim, and the block has a rounded edge profile. The die is seen only in t3.00 as a flat, speckled pink face with blocky pixel lettering inside a raised-looking frame. I cannot see raised type walls or relief at that angle, so the lettering reads as a print. This is a note, not a blocker.",
+   "6": "Mostly yes. The varnished wood is glossy with grain, the brass is a warm metallic yellow, and the rubber is matte red. The block in t1.00 reads paler and flatter than in t0.00 and t2.00 because of the front light. That is a lighting note, not a material fault.",
+   "7": "No. The maker added no part, motion or effect that a hand stamp never has. The pink speckle on the die looks like ink grain, which is within a small texture slip."
   },
   "hands": {
    "stamp-g00": "ok",
@@ -43,7 +60,7 @@
    "stamp-g03": "ok",
    "stamp-g04": "ok",
    "stamp-g05": "ok",
-   "stamp-g06": "inside"
+   "stamp-g06": "ok"
   },
   "gaps": {
    "v01": "none",
@@ -53,30 +70,30 @@
   },
   "findings": [
    {
-    "about": "hand",
-    "severity": "blocking",
-    "file": "g06_t4.60.jpg",
-    "where": "4.6 s, the fireman's left glove letting go of the stamp on the desk",
-    "what": "The glove has come down over the stamp and the ball head is no longer visible. Only a stub of the handle shows under the glove, so the knob has sunk into the hand. At 4.5 s the knob was clearly in front of the glove.",
-    "viewer": "The stamp's head looks swallowed by the glove, and the stamp appears to lose its top.",
-    "fix": "Release upward and away. Keep the glove above and clear of the knob top (a 1-2 cm gap, no overlap), and keep the knob drawn in front of the glove for the whole let-go."
-   },
-   {
     "about": "model",
     "severity": "note",
     "file": "t3.00.jpg",
-    "where": "die face, 'TICKET OFFICE'",
-    "what": "The lettering is a pixel-grid bitmap in flat pink with speckle. It reads as a digital pixel font, not raised rubber type inked on a cushion. The words are [A] anyway.",
-    "viewer": "The text looks like a modern screen font on an old stamp.",
-    "fix": "Use a serif or slab capital outline, raised a little, in dark ink on a cleaner pad."
+    "where": "the whole die face at 3.0 s",
+    "what": "The type reads as flat pink print on a speckled field. No raised walls or shadow show on the letters at this angle. The wording 'TICKET OFFICE' and the pixel font are [A] and not in the sources.",
+    "viewer": "A viewer sees a printed label, not rubber type standing proud of a cushion. This is minor and the face is seen briefly.",
+    "fix": "Optional: add a little relief to the letters, such as a thin darker side wall or a stronger grazing-light shadow. Keep the mirrored text, which is correct."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "upper left of the ball head, and the whole block",
+    "what": "A white bloom sits on the upper left of the knob. The block is much paler than in t0.00 and t2.00.",
+    "viewer": "The bloom could read as a glare blob, and the pale block as a different wood.",
+    "fix": "Move the key light a few degrees off the knob's highlight. Match the block's wood tint to the other stills."
    }
   ],
   "right": [
-   "The turned walnut handle with its ball head, waisted neck and brass ferrule reads as a real period stamp.",
-   "Materials are clearly separated: varnished wood, brass, satin block wood and matte red rubber.",
-   "The red cushion sits flush on the desk in every view with no gap.",
-   "In 1.1-4.5 s the knob stays in front of the glove and the block hangs below it, so the stamp reads as held at its neck.",
-   "The die text is mirrored, as it should be on a real stamp face."
+   "Turned handle profile with ball, bead, waisted neck and brass ferrule reads as a real period hand stamp from every angle.",
+   "Two slotted brass screws and bevelled block edges give clean PBR detail that fits the look pack.",
+   "Red rubber cushion and dark die edge sit flush under the block with no gaps.",
+   "Mirrored die lettering is correct for a stamp.",
+   "Hand grips from take to let go keep one grip, with the knob above the fist and the block below, and show no gap and no clipping."
   ]
  },
  "files": [
