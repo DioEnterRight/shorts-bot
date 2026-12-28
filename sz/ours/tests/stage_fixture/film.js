@@ -142,7 +142,7 @@ export async function build(ctx) {
         else if (TOPG && t >= 4.1) {   // the lamp: the fist stays closed on the handle until the lamp stands, then opens and withdraws toward B, in view, and stays by the chest (a hand dropped to rest beside the lamp read as touching it)
           const to = trk.reach(Math.min(t, 4.45)).add(V(0, -.02, 0)), fist = { grip: to, kind: 'fist', palmB: [0, -1, 0], dirB: [1, 0, .1], poleB: [-.3, .8, -.7] }, carry = A.hold({ side: sB, ...LH }).hands[sB].mix[1];
           const open = { ...fist, kind: 'open', palmB: [0, -1, .3], grip: to.clone().add(V(0, .03, 0)) }, clear = { ...open, grip: to.clone().add(V(0, .1, 0)) }, off = { ...open, grip: to.clone().add(V(.12, .16, .12)) };
-          if (STM) { open.grip = to.clone().add(V(.08, 0, .05)); clear.grip = to.clone().add(V(.13, .07, .1)); }   // the stamp's knob stands above the fingers: the open hand goes out sideways, not up through it   // opens as it rises off the bail, then up and back toward B, clear of the lamp
+          if (DESKM) { open.grip = to.clone().add(V(.08, 0, .05)); clear.grip = to.clone().add(V(.13, .07, .1)); }   // the stamp's knob and the standing card are above the fingers: the open hand goes out sideways, not up through them   // opens as it rises off the bail, then up and back toward B, clear of the lamp
           SB = A.over(SB, { hands: { [sB]: t < 4.45 ? { mix: [carry, fist, ss(seg(t, 4.1, 4.45))] } : t < 4.55 ? fist : t < 4.65 ? { mix: [fist, open, ss(seg(t, 4.55, 4.65))] } : t < 4.75 ? { mix: [open, clear, ss(seg(t, 4.65, 4.75))] } : t < 5.0 ? { mix: [clear, off, ss(seg(t, 4.75, 5.0))] } : off }, holds: t < 4.5, hand: sB, vessel: 0 }); }
         else if (t >= 4.1 && t < 4.9) SB = A.over(SB, A.give(Math.max(.04, seg(t, 4.1, 4.9)), { to: trk.reach(Math.min(t, 4.45)), side: sB, ...LH }));
       }
@@ -156,7 +156,7 @@ export async function build(ctx) {
       a.draw(SA, { t }); b.draw(SB, { t });
       if (c) c.draw(R6.stand(c.G, pC.toArray(), yawTo(pC, pB), t, { seed: 3 }), { t });
       trk.update(t);
-      if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.0, 1.1)) * (1 - ss(seg(t, 4.1, 4.5))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
+      if (TKM) { const card = parcel.children[0], k = ss(seg(t, 1.0, 1.1)) * (1 - ss(seg(t, 4.6, 4.9))), up = V(0, 1, 0), face = ctx.camera.position.clone().sub(parcel.position).setY(0).normalize();   // a ticket in the fingers stands on its held end, its face to the lens (flat, it drew as a line across the fist and hid behind B's)
         parcel.updateWorldMatrix(true, false); const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(up, face, up.clone().cross(face))).premultiply(parcel.getWorldQuaternion(new THREE.Quaternion()).invert()); card.quaternion.identity().slerp(q, k); }
       if (bad === 'selfmove' && t > 1.9 && t < 3.2) parcel.position.copy(at(.8, .62, -.55).lerp(at(.8, .62, .45), ss(seg(t, 2.0, 3.0))).setY(at(0, .62, 0).y));
       if (bad === 'floating' && t >= 4.5) parcel.position.y += .4;
