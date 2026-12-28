@@ -40,7 +40,7 @@ Read the terms yourself before you agree. Add no billing anywhere. Never paste a
 2. Make a key on the API keys page. Add no money. Your limits: https://z.ai/manage-apikey/rate-limits
 
 ## Where the keys go
-On GitHub: your repository, "Settings", "Secrets and variables", "Actions", "New repository secret", name `FREELLMAPI_KEYS`, value one line (your own keys between the quotes):
+On GitHub: your repository, "Settings", "Secrets and variables", "Actions", "New repository secret", name `FREE_KEYS`, value one line (your own keys between the quotes):
 
 `[{"platform":"google","key":"..."},{"platform":"cloudflare","key":"accountid:token"},{"platform":"openrouter","key":"..."},{"platform":"zhipu","key":"..."}]`
 
