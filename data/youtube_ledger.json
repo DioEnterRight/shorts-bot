@@ -1645,6 +1645,12 @@
       "video_id": "ZMrou1waa-I",
       "local_id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T11:31:25+00:00",
+      "video_id": "i9E9SDFfaFo",
+      "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2743,6 +2749,10 @@
     {
       "ts": "2026-12-28T09:06:43+00:00",
       "local_id": "20261228-101731-hi-cloth-flags-from-satin-scrap"
+    },
+    {
+      "ts": "2026-12-28T11:31:25+00:00",
+      "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of"
     }
   ],
   "attempts": [
@@ -4115,16 +4125,14 @@
       "ts": "2026-12-28T09:06:43+00:00",
       "local_id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T11:31:25+00:00",
+      "local_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-28T11:27:16+00:00",
-      "local_id": "20261128-152838-en-the-emperor-who-taxed-men-s",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-28T12:28:25+00:00",
       "local_id": "20261128-162646-en-the-1784-british-hat-tax",
@@ -4318,5 +4326,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T11:20:44+00:00"
+  "last_reconcile": "2026-12-28T11:31:25+00:00"
 }

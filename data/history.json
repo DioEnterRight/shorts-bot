@@ -11308,12 +11308,15 @@
         "ending": "roles_reversed"
       },
       "tag": "vid-20261228-125547-en-j-p-morgan-and-the-panic-of",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T14:08+05:30",
       "slot": "2026-12-28 16:48",
       "ig_media_id": "18088779227720858",
       "ig_link": "https://www.instagram.com/reel/DhfYVyghlve/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "i9E9SDFfaFo",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T17:01+05:30"
     }
   ],
   "version": 2,
