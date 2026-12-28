@@ -42,8 +42,9 @@ Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hind
 | What | Proof |
 |---|---|
 | Every step after the camera plan runs from the package alone (24 steps), clean Windows Hindi and English, clean Linux | run 52140130675, commit 5bbca692 |
+| Setup on clean Windows, Hindi and English, with the newest setup.py | run 52231776563 |
 | Strict build of all four: 0 leaks, 0 gaps, 0 undecided files | `build.py --strict` |
-| Full test suite, smoke and both listeners on GitHub green for 7856d7bf (after the merge of base 947a0c06) | run 52224232326 |
+| Full test suite, smoke and both listeners on GitHub green with the big check's repairs (base b1deedf5 merged) | run 52234600917 |
 | "See inside" (cut-open things) works from the package alone | seen in a proof film |
 | The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; eight odd scenes, run 52156722136: with its line 5 of 7 pass, without it 8 of 8 are stopped (any complaint counts here) |
 | Eight people from one voice, loudness gap at most 0.4 dB; 14 feelings | `pipeline/persons.py`, `tests/test_persons.py`, `tests/test_story_craft.py` |
