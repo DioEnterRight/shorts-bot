@@ -615,14 +615,18 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: boo
     qc = ws_root(ep) / "qc" / slug
     for d in ("grips", "grips_full"):
         shutil.rmtree(qc / d, ignore_errors=True)
-    gs, seen = [], set()
+    gs, seen, out_of_view = [], set(), set()
     for g in sj.get("grips") or []:
-        k = f"{float(g['t']):.2f}"
+        k, (x0, x1, y0, y1) = f"{float(g['t']):.2f}", g["rect"]
+        if abs(x0 + x1) > 2 or abs(y0 + y1) > 2:   # the prop's middle lies outside the picture at that moment: a crop would show something else
+            out_of_view.add((k, g.get("prop")))
+            continue
         if k not in seen and len(gs) < 16:
             seen.add(k)
             gs.append({**g, "t": float(k)})
+    left = f"; {len(out_of_view)} more outside the picture, not cropped" if out_of_view else ""
     if not gs:
-        R.add(S, "grip sheet", True, "no prop is held: nothing to crop")
+        R.add(S, "grip sheet", True, f"no prop is held in the picture: nothing to crop{left}")
         return
     rc, _ = node(ep, "tools/render.mjs", page, "--q", q, "--stills", ",".join(f"{g['t']:.2f}" for g in gs), "--dir", f"qc/{slug}/grips_full")
     (qc / "grips").mkdir(parents=True, exist_ok=True)
@@ -648,7 +652,7 @@ def grip_sheet(ep: Path, sj: dict, R: Report, q: str = "s=1&nocap=1", close: boo
         if dst.exists():
             out.append({"file": str(dst), "t": g["t"], "prop": g["prop"], "moment": g["ev"], "hands": g["hands"]})
     (qc / "grips" / "grips.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
-    R.add(S, "grip sheet", rc == 0 and len(out) == len(gs), f"{len(out)} hand moments cropped at full size for the checker (take, carry, pass, set down, let go)", f"qc/{slug}/grips")
+    R.add(S, "grip sheet", rc == 0 and len(out) == len(gs), f"{len(out)} hand moments cropped at full size for the checker (take, carry, pass, set down, let go){left}", f"qc/{slug}/grips")
 
 
 def checker(ep: Path, stage: str, R: Report):
