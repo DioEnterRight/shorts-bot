@@ -1,39 +1,39 @@
 {
  "id": "fruit_basket",
  "stage": "rough",
- "module_sha": "38c74e631c88be51",
+ "module_sha": "dfaae1e520944235",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "38c74e631c88be51+04acf6838a38b083+rough",
-  "sight": "9539",
+  "film_sha": "dfaae1e520944235+04acf6838a38b083+rough",
+  "sight": "2154",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "There is no door or opening part on this model. The test film is a camera orbit from 0.39 s to 6.61 s that rises from side view to near top-down. The handle is fixed, which is right for a corner-grocery basket. Nothing opens, slides, shrinks or vanishes.",
-   "2": "Seen from above (5.06-6.61 s) the basket has a real inside. The inner woven wall shows between the fruit, and apples, oranges and pears sit at different depths with stems and calyx dimples. Pale lemon-like fruit lies low at the rim (about 6.61 s, bottom left). The inside is full fruit, not an empty shell or a black hole.",
-   "3": "I found no hole, missing face, see-through wall or tear. The only gaps are between the fruit, and the dark weave of the inner wall shows through them, which is correct for a filled basket. Fruit rests on or against the rim at 0.39-4.28 s (pears overhanging the left and right rim) without cutting through it. The handle meets the rim cleanly at both ends.",
-   "4": "Yes. The fruit and rim are well lit by warm sun and in focus on every frame. The handle and the inside are not hidden. A shadow from the window falls across the back wall at 0.39-1.94 s, but the basket stays readable.",
-   "5": "The model lists no motions and the test film moves nothing, so there are no motion_pairs to check. I found nothing wrong.",
-   "6": "None. The handle is a twisted-rope solid and every fruit is a full solid. I saw no flat pictures, floating parts or parts passing through each other. The pears at 1.94-4.28 s balance on apples, which is plausible for a heaped basket.",
-   "7": "No side_by_side.jpg was in my image list, so I did not see it and cannot compare. In the stills the weave is slightly faceted, with a polygonal silhouette at the base (3.50-4.28 s). The fruit shading is richer than the basket. I treat that as a note only.",
-   "8": "The maker's word explains the tilted fruit: pears on their sides, apples at angles with the calyx toward the side, and oranges tilted. The stills show nothing beyond that. Pears look a little large next to the apples, but they are nearer the camera, so this is a note and not a fault."
+   "1": "Not applicable. A fruit basket has no door or hinged part, and the twisted handle is fixed. The packet's 'motions' list is empty and nothing moves, slides, shrinks or vanishes in the 0.39-6.61 s stills (the camera orbits).",
+   "2": "There is a real inside. I see a woven coil rim, red striped apples with stems and calyx dimples, oranges with navel dimples, speckled green-yellow pears with stalks, and yellow lemons low on the left. They sit at different depths. The far inner basket wall shows between the fruit at 4.28-6.61 s. No empty shell, flat picture or black hole.",
+   "3": "No hole, see-through wall, back of a face or part passing through another. The only gaps are the open handle arch, which shows the green panelling or floor behind it with clean edges (real design), and small dark gaps between the fruit, which look like real shadows. The weave has no tears. The fruit rests on other fruit with no visible clipping.",
+   "4": "Yes. The opening and the fruit are lit warm from the side, sharp, and not hidden. From 5.83 s the camera looks down into the basket and the whole fruit layer is readable.",
+   "5": "The motion_pairs sheets were not in my image list and the 'motions' list is empty. The model has no moving parts, so nothing can be wrong here.",
+   "6": "No hole, see-through wall, back of a face, flat stand-in, floating part or pass-through. Every fruit is supported by the basket or by fruit under it. The handle's two ends meet the rim. The only gap is the open handle arch, which is real design.",
+   "7": "side_by_side.jpg was not in my image list, so I could not compare. On its own the basket is well made: a coiled and twisted weave with an uneven edge, a twisted rope handle, speckled and glossy fruit materials, and a believable inside. I see nothing clearly worse.",
+   "8": "The maker's word explains the pears lying on their sides and the apples and oranges tilted at odd angles (7.7 cm apples, 9 cm pears, 10 cm lemons). I see nothing besides it that it does not explain. Basket size and handle look right for a 41 x 38 cm grocery basket."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "3.50-4.28 s",
-    "what": "The basket's lower silhouette is slightly faceted (low-poly) and the weave texture is coarse. It is not a hole or a fault.",
-    "fix": "Optional polish: more segments on the basket's lower wall."
+    "time": "0.39-6.61 s",
+    "what": "The render is more photoreal and glossier than the cartoon puppets of the look_pack, though close to the 3D props there (the train). The red-apple highlights are strong.",
+    "fix": "None required. Optionally soften the specular on the apples."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "There is no door in this model, so the door-open test shows an orbit with no opening mechanism. side_by_side.jpg was not provided.",
-    "fix": "None required."
+    "time": "0.39-6.61 s",
+    "what": "The lemons are barely visible (low left) and the basket emblem or label is not shown. The facts do not source either.",
+    "fix": "None."
    }
   ],
   "fixes": []

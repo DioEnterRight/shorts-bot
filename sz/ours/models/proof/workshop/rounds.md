@@ -49,3 +49,12 @@ Pictures of r6 seen: outside, tool wall, drawers, grindstone, open door.
 ## film 1 (rough pass, mid pass, final sent back)
 - defects: the final judge took the drawn-out vice jaw for floating: the camera looked steeply down on it, the thin grey bars vanished before an apron of the same wood as the top. Also seen by eye: black empty sky over the roof in the first picture; the iron block of the treadle's pivot had nothing under it.
 - changed after it: the vice is looked at from the side, its bars are thicker (26 and 31 mm) and brighter, the apron is darker wood; the walk begins nearer and lower; the pivot block is a cast foot on the floor.
+
+## r7
+- defects: none left that needs a change; the shavings are thick little curls, which is a matter of taste.
+
+Pictures of r7 seen: bench with the vice drawn out, grindstone with its foot on the floor; of the second rough film: door, grindstone, bench, vice open and shut, window. The three bars of the vice are plain to see, no black sky.
+
+## film 2 (rough pass, mid sent back)
+- defects: the judge does not see the peg holes of the bench's apron: six of 23 mm, as brown as the board.
+- changed after it: two staggered rows of 32 mm holes with dark bottoms, two beech pegs standing in them.

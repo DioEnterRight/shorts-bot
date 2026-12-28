@@ -291,9 +291,16 @@ with S.part(name="bench top"):
         flat(BX1 - BX0, .058, z1 - z0, ((BX0 + BX1) / 2, BT - .029, (z0 + z1) / 2), "bench", name="bench top", longest=.4, bevel=.004, ax=0)
 VX = -.08
 VY = BT - .118
-peg = [ring2(BX0 + .22 + i * .27, BT - .10 - .075 * (i % 3), .0115, 12) for i in range(6)]
+PEGS = [(x, BT - .105 - .090 * j) for j in range(2) for i in range(13) for x in [BX0 + .24 + i * .17 + j * .085] if abs(x - VX) > .19 and x < BX1 - .09]   # two rows of peg holes, 32 mm
+peg = [ring2(x, y, .016, 18) for x, y in PEGS]
 with S.part(name="bench apron", longest=.4):
     S.plate(rect(BX0, BX1, BT - .270, BT), [*peg, ring2(VX, VY, .021, 16), ring2(VX - .072, VY, .0155, 14), ring2(VX + .072, VY, .0155, 14)], .030, (0, 0, BZ0 - .030), "", "apron", .003, None, grain(0), 1)
+for x, y in PEGS:                              # the bottoms of the holes, dark with age
+    with S.part(name="bench apron"):
+        S.cyl(.022, .004, (x, y, BZ0 + .0015), "", "hole", "Z", 14)
+for x, y in (PEGS[4], PEGS[-3]):               # two pegs stand in their holes: long boards rest on them
+    with S.part(name="bench peg"):
+        S.lathe([(0, -.112), (.0125, -.110), (.0150, -.104), (.0152, .0), (0, .0)], (x, y, BZ0 - .001), "", "beech", "Z", 22)
 for x in (BX0 + .15, BX1 - .080):
     for z in (BZ0 + .046, 1.685):
         flat(.090, BT - .058 - F, .090, (x, (BT - .058 + F) / 2, z), "bench", name="bench leg", bevel=.005, ax=1)

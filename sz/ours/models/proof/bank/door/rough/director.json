@@ -1,50 +1,44 @@
 {
  "id": "bank",
  "stage": "rough",
- "module_sha": "a513f3a51eac1f9b",
+ "module_sha": "64556480bbb75a49",
  "film_sha": "1b7b38d57aa744cc",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "a513f3a51eac1f9b+1b7b38d57aa744cc+rough",
-  "sight": "9681",
+  "film_sha": "64556480bbb75a49+1b7b38d57aa744cc+rough",
+  "sight": "2486",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. I checked each part in the motion_pairs sheet and the stills. The front door's two leaves swing inward about their side hinges, and the stills at 0.92 s and 2.75 s show them shut and then the interior behind. The counter gate swings about its post. The vault door shows its hinge edge and two hinge knuckles at 22.9 s. The inner barred door swings into the vault. The safe door hangs on two visible hinges at 28.4 s. The office door and rear door (35.75 s, 43.08 s) swing about their jambs. None of them slides, shrinks or vanishes. The cash drawer is a slide on the real type, so that is correct.",
-   "2": "Yes, there is a real inside. Front door, open: a checkerboard floor, a clock on the wall, a writing desk with a stool, a panelled back door, a teller counter with a cage, a pendant lamp and a pressed-tin ceiling. Cash drawer, out: a tray with coins. Vault, open: shelves with sacks and black cash cases, a floor safe, and a wall of numbered deposit boxes. Safe, open: a shelf with three gold coin stacks and a flat packet. Office: a plank floor, a rug, and the rear door at the far end. Rear door, open: a lawn, trees and sky.",
-   "3": "I saw no hole, missing face or part passing through another. The see-through parts are all real open design: the glazed front door and its windows, the teller cage bars, the barred inner vault door, and the glazed rear door. Each has clean edges and shows the room behind it, as on the real type.",
-   "4": "Mostly. The front door, counter gate, cash drawer, office and rear door are lit and readable. The vault door at 22.9 s, the vault inner door and the safe are very dark. They can still be read: the hinge knuckles, the shelves behind the bars, and the safe's dials and coins. This is a note rather than a blocker, because the test film is rough and a final grade would lift the vault.",
-   "5": "All eight are right for the real type. The two front-door leaves, the counter gate, the vault door (swung out), the inner vault door (swung in), the safe door, the office door and the rear door are hinged and rotate about their edges. The cash drawer slides straight out about 0.22 m. I saw no hinged part that slides and no part that cannot move where it is.",
-   "6": "Same as 3. I saw no hole, no flat picture standing in for a part, no floating part and no clipping. The glass panes and bars are real open design.",
-   "7": "I have not seen side_by_side.jpg: it is not in the file list, so I cannot judge this question. From the stills, the model is well made: bevelled stone counter cap, panelled doors, brick arches, a pressed-tin ceiling and a hammered iron vault door. Nothing looks clearly worse."
+   "1": "Yes. All eight parts swing about their hinges and none slides, shrinks or vanishes. The front door's two leaves swing inward (3.05 s). The counter gate, vault door (23 s), vault inner door (25 s), safe door (28 s), office door (35 s) and rear door (43 s) each pivot on their hinge edge. The cash drawer slides straight out, which is right for a drawer.",
+   "2": "Yes. The vault holds wall-to-wall rows of numbered safe-deposit boxes, shelves with tied cash sacks and black handled cases, and a green safe with a gold-edged panel, dial and handle. The open safe shows a shelf with three gold cylinders and two bundles. The open cash drawer holds small round pieces. Behind the front door are a checkered tile floor, a teller counter, a stool and the back office door. The office door opens onto a plank floor, a red rug and the rear door. The rear door opens onto lawn, trees and sky.",
+   "3": "No hole or tear in any solid part. The see-through areas are real design: the front-door glass lights, the vault inner door's bars, the rear door's four-light panes and the arched teller-cage grille. Each has clean edges and shows a real interior or exterior behind it. Nothing passes through anything else. The dark smudged kick plates at the foot of the front doors (2.75 s) read as dirty brass, not a hole.",
+   "4": "Yes. The openings and the inside are lit warm and readable, and the vault interior, safe, office corridor and rear door are all clear. The vault door's outer face (22.9 s) is dim, and the inner door's lower solid panel (24.75 s) is quite dark. Both are still readable.",
+   "5": "All correct for the real type. The front door and rear door are hinged on a vertical edge. The counter gate is a hinged barred gate. The vault door is a heavy plate on two hinges that opens outward, with the thin barred inner door behind it. The safe door is hinged on the right with visible barrel hinges. The office door is hinged. The cash drawer is a straight pull-out. No part slides that should hinge.",
+   "6": "No hole, back of a face, flat picture or floating part. The brick facade, arched blind arcade, 1901 panel, canopy on posts and BANK sign are solid. The open doors show real thickness and frames. The glazing, grille and bars are real open parts of the design.",
+   "7": "Ours is as well made as the PACK models. It has per-brick texture, bevelled stone sills and cornice, wood grain, an aged floor, hinges and handles, and a furnished inside. The PACK pieces are more stylised and cartoony, with a different type and look, so nothing in ours is clearly worse. The 1901 date panel and the facts (one storey, flat roof, round-arched arcade, tin canopy on posts) are matched."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "22.92-28.42 s",
-    "what": "The vault door, inner door and safe are underlit and nearly black in the rough stills.",
-    "fix": "Put a fill light in the vault in the look/final stage, with a spot on the vault and safe interiors."
+    "time": "2.75 s",
+    "what": "The dark kick plates at the foot of the front doors look smudged and muddy.",
+    "fix": "Optional: give them a cleaner brass or metal sheen."
+   },
+   {
+    "severity": "note",
+    "time": "22.92-24.75 s",
+    "what": "The vault door's outer face and the inner door's solid lower panel are very dark compared with the rest of the interior.",
+    "fix": "Optional: a little more fill light on the vault door."
    },
    {
     "severity": "note",
     "time": "0.92 s",
-    "what": "The BANK sign is too dark to read in the rough still. Its wording is [A], assumed rather than sourced.",
-    "fix": "Light the sign in the final stage."
-   },
-   {
-    "severity": "note",
-    "time": "35.75 s",
-    "what": "A row of white dots at the right edge of the frame, at the rug and wall, reads as a render speck.",
-    "fix": "Check the light or mesh at that spot."
-   },
-   {
-    "severity": "note",
-    "time": "all",
-    "what": "The look is photoreal 3D, not the flat cartoon of the look_pack frames. This is the intended model proof stage, and the model sits in the same warm light.",
-    "fix": "None."
+    "what": "The sign letters BANK and the colours are [A] in the facts (not from the sources).",
+    "fix": "None needed."
    }
   ],
   "fixes": []
@@ -74,6 +68,7 @@
   "t37.58.jpg",
   "t39.42.jpg",
   "t41.25.jpg",
-  "t43.08.jpg"
+  "t43.08.jpg",
+  "side_by_side.jpg"
  ]
 }

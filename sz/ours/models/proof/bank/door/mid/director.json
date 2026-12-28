@@ -1,47 +1,78 @@
 {
  "id": "bank",
  "stage": "mid",
- "module_sha": "a513f3a51eac1f9b",
+ "module_sha": "64556480bbb75a49",
  "film_sha": "1b7b38d57aa744cc",
- "verdict": "pass",
+ "verdict": "fix",
  "judge": "claude",
- "fixes": [],
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Vault inner door lower panel is a black void and the vault door face is too dark",
+   "where": "vault door and vault inner door, 22.5–26.5 s",
+   "fix": "Light and texture the solid panel and door face so they read as steel, with bevels and rivets. Add light inside the vault doorway."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The solid lower half of the vault inner door is rendered near-pure black with no detail. It reads as a hole or void in a solid part, and the vault door face is also too dark.",
+   "where": "23.0–26.5 s; motion_pairs vault door and vault inner door cells",
+   "fix": "Light the inner door and give its lower panel a visible steel material (dark grey-blue with edge bevels, rivets or a frame, and a lock plate). Raise the vault's fill light so the door's inside face and the inner door both read. The commit log already says the vault is still too dark."
+  }
+ ],
  "answer": {
-  "film_sha": "a513f3a51eac1f9b+1b7b38d57aa744cc+mid",
-  "sight": "6436",
-  "verdict": "pass",
-  "pass": true,
+  "film_sha": "64556480bbb75a49+1b7b38d57aa744cc+mid",
+  "sight": "7557",
+  "verdict": "fix",
+  "pass": false,
   "answers": {
-   "1": "Yes, all 8 parts open about a hinge and none slides, shrinks or vanishes. The front door's two leaves swing inward together (about 3-5 s). The counter gate swings on its post (13-16 s). The cash drawer slides straight out (17-19 s), which is right for a drawer. The vault door swings out on its hinges (21-23.5 s). The inner barred door swings into the vault (24-26.5 s). The safe door swings (28-30 s). The office door swings (35-36 s). The rear door swings into the room, with its hinge edge fixed (42-43.5 s).",
-   "2": "The open parts show real depth. Behind the front door: the checkered floor, the teller cage with spiked top rail, a pendant lamp, the pressed-tin ceiling and the back-office door. Cash drawer: a tray with coin stacks. Vault: a wall of small box drawers behind bars, shelves with grain sacks and black cash boxes, and a freestanding safe. Safe: three gold coin stacks and two bundles of notes on a shelf. Office: a table with paper and a green lamp, a chair, a rug, a brick fireplace and a sash window. Rear door: a lawn, trees and sky. None of these is an empty shell, a flat picture or a black hole.",
-   "3": "No hole or tear in a solid part. The see-through areas are all real design: the glazed front-door panes, the teller-cage glass and bars, the barred inner vault door, and the glazed office and rear door panels. Each has clean edges and shows a plausible background. I saw no part passing through another, shut or in motion.",
-   "4": "Mostly yes. The front door, counter, drawer, office and rear door are well lit and in focus. The vault door and the safe interior are very dark (21.5-26 s and 28-31 s): the vault door's outer face and the leaf swinging past are near black, and the safe door is dark. The sacks, bars, coins and notes can still be made out. This is a taste or exposure note, not a fault.",
-   "5": "No pair is wrong. The front door, counter gate, vault door, inner door, safe door, office door and rear door all rotate about a side hinge, and the cash drawer slides out about 0.2 m. The vault door swings out and the inner door swings in, as the facts say. The rear door opens into the back office as the motions list says.",
-   "6": "No hole, back-of-face, flat stand-in, floating part or part passing through another. The leaves are solid with visible thickness. The drawer, doors and cage are attached. The glazed and barred gaps are real open design.",
-   "7": "I can't answer this: side_by_side.jpg was not among the listed images, so I could not compare. Nothing in the door-test stills looks badly made. The brick, the checkered tile, the panelled doors, the counter bevels and the stool are all well made."
+   "1": "Every part opens about a hinge and none slides, shrinks or vanishes. The front door leaves swing inward together (about 6.5–7.5 s). The counter gate swings into the tellers' room (13–14.5 s). The cash drawer slides straight out, which is right for a drawer (17.5–18.5 s). The vault door swings out on its left hinges (20–23 s). The inner barred door swings into the vault (23–26 s). The safe door swings on its left hinge (28–31 s). The office door and rear door swing on their hinges (about 35 s and 42–44 s). I opened the strips and motion_pairs, not the individual t*.jpg stills.",
+   "2": "There is a real inside. The banking room has a checker floor, a pressed-tin ceiling, a hanging lamp, a caged teller line with brass arches, a stool and a writing table. The vault holds safe-deposit box walls, shelves with money bags and black cash boxes, and a green safe. The safe has coin stacks and two bricks on shelves. The back office has a desk, a chair, a lamp, a rug, a brick fireplace and a sash window. It is not an empty shell. The one weak spot is the vault inner door's lower half (see 4).",
+   "3": "No missing faces or tears. The see-through areas are real design: glazed door lights, the teller grille and glass, the barred upper inner door, and the open rear-door view to the lawn. I saw no part passing through another. One suspect spot: the inner vault door's lower panel renders as a flat black slab, so it reads as a hole.",
+   "4": "Mostly yes. Two problems. First, the vault inner door's solid lower half (23.0–26.5 s, and the motion_pairs vault door and inner door cells) is near-pure black with no shading or edge detail. It reads as a black void, not a steel plate. Second, at rest the vault door face is very dark and murky. Minor notes: the BANK sign is mostly swallowed by a hard shadow at 3–6 s, and the office door glass is blown out to flat white (34–36 s).",
+   "5": "All eight pairs match their motions. The front door, vault door, safe door, office door and rear door each show a hinged leaf at a different angle, not a slide. The gate swings, and the drawer slides straight out with its contents visible. The inner vault door moves correctly, but its lower half is black in both the rest and moved cells.",
+   "6": "One blocking item: the black lower panel of the vault inner door reads as a hole. Everything else is clean. The lawn behind the open rear door shows a hard black building shadow, but it is plainly a shadow and reads as correct.",
+   "7": "Ours is realistic and noisy where the PACK is clean and stylised. Worse for ours: the vault steel is a dark smudge with no bevels or rivet read, and the inner door's lower panel is a featureless black slab. The floor-tile crack texture and the wood grain are busy and noisy next to the PACK's smooth shapes. The building exterior, the brass hardware, the safe and the back office are as well made as the PACK or better."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "note",
-    "time": "21.5-26 s, 28-31 s",
-    "what": "The vault door's outer face and the safe interior are very dark on a phone. The mechanism still reads.",
-    "fix": "Optional: add a fill light inside the vault and safe so the door thickness and handles show."
+    "severity": "blocking",
+    "time": "23.0–26.5 s; motion_pairs vault door and vault inner door cells",
+    "what": "The solid lower half of the vault inner door is rendered near-pure black with no detail. It reads as a hole or void in a solid part, and the vault door face is also too dark.",
+    "fix": "Light the inner door and give its lower panel a visible steel material (dark grey-blue with edge bevels, rivets or a frame, and a lock plate). Raise the vault's fill light so the door's inside face and the inner door both read. The commit log already says the vault is still too dark."
    },
    {
     "severity": "note",
-    "time": "all",
-    "what": "Not every listed image was opened (the t*.jpg frames, the 4 fps strips and motion_pairs were). The three strips contain the same frames and show the same content.",
-    "fix": "None."
+    "time": "3–6 s",
+    "what": "A hard shadow covers the BANK sign, so the word is barely readable. The BANK sign is [A] in the facts.",
+    "fix": "Optional: shift the sun or the camera so the sign is lit."
    },
    {
     "severity": "note",
-    "time": "n/a",
-    "what": "side_by_side.jpg was not provided, so Q7 was not judged.",
-    "fix": "Include it in the next packet."
+    "time": "34–36 s",
+    "what": "The office door glazing is blown out to flat white.",
+    "fix": "Optional: lower the exposure of the glass, or show a hint of the room behind it."
+   },
+   {
+    "severity": "note",
+    "time": "side_by_side",
+    "what": "Our realistic textures are busier than the stylised look_pack frames.",
+    "fix": "Optional: soften the floor crack and wood grain noise."
    }
   ],
-  "fixes": []
+  "fixes": [
+   {
+    "what": "Vault inner door lower panel is a black void and the vault door face is too dark",
+    "where": "vault door and vault inner door, 22.5–26.5 s",
+    "fix": "Light and texture the solid panel and door face so they read as steel, with bevels and rivets. Add light inside the vault doorway."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The solid lower half of the vault inner door is rendered near-pure black with no detail. It reads as a hole or void in a solid part, and the vault door face is also too dark.",
+    "where": "23.0–26.5 s; motion_pairs vault door and vault inner door cells",
+    "fix": "Light the inner door and give its lower panel a visible steel material (dark grey-blue with edge bevels, rivets or a frame, and a lock plate). Raise the vault's fill light so the door's inside face and the inner door both read. The commit log already says the vault is still too dark."
+   }
+  ]
  },
  "files": [
   "motion_pairs.jpg",
@@ -71,6 +102,7 @@
   "t37.58.jpg",
   "t39.42.jpg",
   "t41.25.jpg",
-  "t43.08.jpg"
+  "t43.08.jpg",
+  "side_by_side.jpg"
  ]
 }

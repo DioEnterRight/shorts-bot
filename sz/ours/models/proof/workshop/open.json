@@ -1,6 +1,6 @@
 {
  "id": "workshop",
- "module_sha": "46970ff295eba8a9",
+ "module_sha": "259072c533a37f80",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -279,7 +279,7 @@
    "opening": "vice jaw",
    "rule": "no clip",
    "ok": true,
-   "detail": "865 points move clear of every fixed part"
+   "detail": "1079 points move clear of every fixed part"
   },
   {
    "opening": "vice handle",

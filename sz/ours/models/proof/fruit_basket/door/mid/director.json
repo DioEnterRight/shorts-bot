@@ -1,39 +1,39 @@
 {
  "id": "fruit_basket",
  "stage": "mid",
- "module_sha": "38c74e631c88be51",
+ "module_sha": "dfaae1e520944235",
  "film_sha": "04acf6838a38b083",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "38c74e631c88be51+04acf6838a38b083+mid",
-  "sight": "7414",
+  "film_sha": "dfaae1e520944235+04acf6838a38b083+mid",
+  "sight": "7087",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "There is no door or hinged part on this model, and the packet lists no motions. The strip (0–7 s) is a camera orbit and tilt-down, and nothing slides, shrinks or vanishes. The twisted handle stays fixed, rooted at both sides of the rim.",
-   "2": "The basket has a real inside and is not an empty shell. From t≈5–6.6 s the top-down views show the inner woven wall with its ribs, and a heap of fruit at several depths: red striped apples with calyx dimples, oranges with navel dots, pears lying on their sides with stalks out, and yellow-green lemons at the bottom and sides.",
-   "3": "I see no hole, tear, missing face or see-through wall. The rim is a faceted woven band, and the gaps between the weave ribs are shallow and clean. Fruit rests on other fruit and does not poke through the wall. The pear stalks are free, thin and clean. The handle ends meet the rim without a gap.",
-   "4": "Yes. The sun is warm and low, and the fruit is bright and sharp in every frame. The green wall behind gives good contrast, and the handle shadow falls cleanly. The interior is fully readable from t≈4.5 s on.",
-   "5": "Not applicable: no motions are listed, and no motion_pairs sheets were in my image list. Nothing is wrong, since the type has no working part.",
-   "6": "No hole, flat card, floating part or part passing through another is visible. Fruit sits tilted in the heap, and the fruit nearest the rim sits just above it, as a filled basket would. At t00.39 and t01.17 an apple is cropped at the left frame edge, which is framing only and not a fault.",
-   "7": "I could not compare against side_by_side.jpg, which was not in the images I was given. Judged against the look pack, the fruit is richer than the basket. The basket is the weaker part: its rim and wall are visibly faceted (a low-poly polygon silhouette) and the weave is a repeated stripe texture, not modelled strands. The twisted handle is good. This is polish only and not blocking.",
-   "8": "The maker's word explains the tilted, on-their-side pears and the mixed orientations. The pictures match it: pears lie diagonally with stalks sideways, and apples show their calyx dimples at varied angles. Nothing else is unexplained. One minor note: a few yellow-green items at the lower left of t00.39 read ambiguously and look banana-like. They are probably the 10 cm lemons, half hidden, so no fix is needed."
+   "1": "No door or lid is expected. The basket has only a fixed twisted handle and an open top. The strip is a camera orbit from 0 to 7 s, and the handle stays rigid and attached on both sides at every step. Nothing slides, shrinks or vanishes.",
+   "2": "The inside is real and has depth. I see red striped apples with calyx dimples, oranges with pitted peel, and pears with spots and stalks lying tilted on their sides. Yellow lemons sit low at the bottom (around 5.5-7 s). The rim's inner wall and the weave of the inside show between the fruit at 6.0-7.0 s. At the 7 s top-down angle the fruit is a packed pile, not a flat picture or a black hole.",
+   "3": "I found no hole, torn face or part passing through another. The only see-through spaces are the open top and the gap under the handle arch. The background shows through them with clean edges, as on a real handled basket. The weave has gaps, but they are thin, and the strands are twisted rope with an overlapping pattern. I saw no missing faces.",
+   "4": "Yes. Warm sun lights the fruit and rim, and the fruit is sharp in every frame. The lower weave goes darker on the shaded side at 3.5-5.0 s, but it is still readable. Nothing hides the inside.",
+   "5": "There are no motion pairs and the motions list is empty, because nothing on this model works. That is correct for a basket.",
+   "6": "There is no hole, no see-through wall, no flat stand-in and no floating part. Fruit rests on other fruit, the stalks touch the neighbouring fruit, and the handle ends meet the rim. At t=0.39 the pear lies on an apple, and that is plausible. I saw no clipping through the rim or the handle.",
+   "7": "No PACK/OURS side_by_side.jpg was in my image list, so I could not compare the two. On its own, the basket is well made. It has coiled rope rims, a twisted handle, a woven body, and fruit with speckles, stripes, stalks and calyxes. I saw nothing clearly weak. The fruit is more photoreal than the flat toon characters in the look_pack, but the train frame in the look_pack is similarly rendered, so it fits.",
+   "8": "The pictures match the maker's word. Pears lie on their sides with stalks angled out, apples sit calyx-up or tilted, and oranges are scattered between them. The packing is believable for a filled basket. Nothing else looks wrong. The sizes look right against a 41 cm basket, and the only lemons are low in the pile."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "0–4 s",
-    "what": "The basket rim and wall are visibly faceted, with a polygonal outline and repeated stripe weave. It looks less refined than the fruit.",
-    "fix": "Optional: add more rim segments and a bevel on the weave bands."
+    "time": "3.5-5.0 s",
+    "what": "The shaded side of the lower weave is dark and a bit muddy.",
+    "fix": "Optional: lift the fill light a little. Not needed to post."
    },
    {
     "severity": "note",
-    "time": "0.39 s",
-    "what": "Yellow-green elongated shapes at the lower left, partly hidden behind an apple, could read as bananas instead of lemons.",
-    "fix": "Optional: bring a lemon with its pointed tips into view."
+    "time": "all",
+    "what": "The lemons are only seen at the bottom of the pile (5.5-7 s), and the model is the grocery's own basket. Both are assumed in the facts [A], not sourced.",
+    "fix": "None needed."
    }
   ],
   "fixes": []

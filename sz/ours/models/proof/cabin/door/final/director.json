@@ -1,0 +1,70 @@
+{
+ "id": "cabin",
+ "stage": "final",
+ "module_sha": "8bbdca22a65ba256",
+ "film_sha": "4641b2dfb8434b57",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "8bbdca22a65ba256+4641b2dfb8434b57+final",
+  "sight": "4874",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Each part turns about its own hinge and none slides, shrinks or vanishes. The front door swings open at about 12.5-13 s and the rear-view door at 32-33 s. The front shutters open from 4-9 s, the side shutters in the 4 fps strips and the motion_pairs sheet. The stove door drops open at 23-25 s and the chest lid lifts on a back hinge at 27-28.5 s. The table drawer slides out along its runners at 20-21 s, as a drawer should. The stove damper handle turns about its rod.",
+   "2": "Yes, the inside is real and has depth. Seen through the open door and shutters: a hanging lit lantern, a shelf with jars, a sack and a box, a bunk with pillow and red folded blanket, a grey-blue chest, a striped rug, a bucket and boots. Inside the cabin: a stove with kettle on a brick hearth, a crate of split wood, a table with lamp, plate, mug and drawer, a chair, a shelf with bowls, plates, a candle, books and a jug, snowshoes on the wall, and a window with a snowy view. When open, the stove holds glowing embers and the chest holds a loaf.",
+   "3": "No hole, tear or pass-through found. The door recess shows a dark gap beside the shut door (12-12.5 s), but it reads as a real reveal between door and frame. The shutters open onto the frosted window pane, which is a real glazed part. The log ends are rounded and overlap cleanly at the corner. The open front door shows the sky and porch boards, as it should.",
+   "4": "Mostly yes. The door, shutter, stove, drawer and chest openings are lit and in focus, and the inside is not hidden. The one weak spot is the door latch pair: the latch sits in deep shadow and is small, so its lift is hard to read. This is a note, not a fault, because the latch is a minor part.",
+   "5": "No part is wrong for the real type. The door and shutters are hinged and swing. The latch lifts on its pivot. The stove door drops on a bottom hinge and the damper turns as a quarter-turn disc. The chest lid is hinged at the back and the drawer slides straight out. The sheet shows each at rest (left) and moved (right), and every one moves as on a real cabin.",
+   "6": "No hole, see-through wall, flat stand-in part or floating part. The firewood, stump and axe on the porch rest on the boards. The stove pipe passes cleanly up through the wall corner. The chest loaf sits inside the chest. Nothing passes through another part.",
+   "7": "No side_by_side.jpg was in my file list, so I could not compare it. From the look_pack frames, ours is in the same stylised, warm-lit house look and has bevelled logs, framed shutters and detailed inside props. I name nothing as clearly worse.",
+   "8": "The maker's word is borne out by the pictures. The log ends are rounded and battered (t00.70, strip1 at 2-4 s). The snow is thin round the stove pipe. The pale patches on the blue chest and the right wall match low sun coming through the windows. I see no other fault the word fails to explain."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "12.05 s (door latch pair)",
+    "what": "The latch is small and in deep shadow, so the lift is barely visible on a phone.",
+    "fix": "Optional: add a little light, or a closer camera, on the latch for the motion proof."
+   },
+   {
+    "severity": "note",
+    "time": "whole strip",
+    "what": "The look matches the house look (warm sun, soft snow, green shutters). The stove damper and the latch are dark-toned, which is a taste point only.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.70.jpg",
+  "t02.09.jpg",
+  "t03.48.jpg",
+  "t04.87.jpg",
+  "t06.26.jpg",
+  "t07.65.jpg",
+  "t09.05.jpg",
+  "t10.44.jpg",
+  "t11.83.jpg",
+  "t13.22.jpg",
+  "t14.61.jpg",
+  "t16.00.jpg",
+  "t17.40.jpg",
+  "t18.79.jpg",
+  "t20.18.jpg",
+  "t21.57.jpg",
+  "t22.96.jpg",
+  "t24.35.jpg",
+  "t25.75.jpg",
+  "t27.14.jpg",
+  "t28.53.jpg",
+  "t29.92.jpg",
+  "t31.31.jpg",
+  "t32.70.jpg"
+ ]
+}

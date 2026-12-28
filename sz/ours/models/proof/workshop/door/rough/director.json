@@ -1,45 +1,39 @@
 {
  "id": "workshop",
  "stage": "rough",
- "module_sha": "46970ff295eba8a9",
+ "module_sha": "259072c533a37f80",
  "film_sha": "f4efa97f7d42b09f",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "46970ff295eba8a9+f4efa97f7d42b09f+rough",
-  "sight": "6321",
+  "film_sha": "259072c533a37f80+f4efa97f7d42b09f+rough",
+  "sight": "7952",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The front door turns about its right-hand strap hinges (t01.80, open about 90 deg, hinge straps and edge stay put). The window casement swings out about its hinge side (t25.80 and the motion_pairs sheet). The vice jaw is drawn out like a drawer, not swung. The drawers slide straight out. Nothing slides, shrinks or vanishes when it should turn.",
-   "2": "A real inside. Door open (1.8 s): a chest of drawers, a tool rack and shelves. Drawer 4 (12.45 s): a green book, a tan cloth or pad with a small block on it, a pencil bundle. Other drawers: twine, a tin of nails, a row of chisels or files. The room (3.0-7.8 s): pegboard with 3 saws, a hammer, a try square, a brace, a spokeshave, pliers, a bow saw and a chisel rack. Also a shelf with jars and tins, a stool, a log crate, rafters and an apron on a peg (28.2 s). The grindstone sits on a trestle with a treadle.",
-   "3": "No hole, torn face or clipping found, shut or moving. The see-through gaps are real openings: the open door shows the interior, the open casement shows sky and trees, and the open drawers have open tops with clean edges. The wooden cheek left flush on the bench when the vice jaw is out (22.2 s) is a solid plate with clean edges, not a hole.",
-   "4": "Yes. The door opening shows a lit interior strip (1.8 s), the drawers are lit and sharp (10.2-13.8 s), and the vice, grindstone and window are clear. Sun patches fall on the bench top. The top of the 0.6 s still is black sky; that is stage background, not a model fault.",
-   "5": "The motion pairs are right for the type. The door and casement hinge. The vice jaw slides out on bars (22.15 s), and the handle turns the screw. The grindstone turns and its crank moves. The drawer slides out by about 0.3 m. None of them is a hinged part that slides or a part that cannot move there.",
-   "6": "None found. No floating part, no flat picture standing in for a part, no part through another. The 3D tools, jars, grindstone, bench pegs and stool are all solid. The hanging apron is a simple smooth panel, which is fine for a hung leather apron.",
-   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare it. On the stills alone the model looks well made: it has bevelled drawer knobs, a cast-iron pot, a jack plane with a lever cap, a visible vice screw and handle, and a quick-release jaw with bars. The grindstone's trough has an odd faceted hex-tile look (see note).",
-   "8": "The maker's word explains the vice jaw on three bars. At 22.2 s I count three round bars from the jaw into the bench front, so it matches. Peg holes in the apron: at 21.0 s I see small round peg stubs and dots along the apron, which is consistent. The sun-through-the-window patches are visible on the bench top and sill. Nothing else needs a fix. The only unexplained items are the grindstone trough texture and the black stage sky, both notes."
+   "1": "Yes. The front door (1.8 s) swings on its left-edge hinge with the strap hinges and latch handle turning with it, and the frame stays whole. The casement (25.8 s and pairs) swings open about its side hinge. Nothing slides, shrinks or vanishes. The drawer slides out about 0.3 m on its runners, which is right for a drawer. The vice jaw slides out on its bars, as the maker says a quick-release does.",
+   "2": "The open door shows a real interior. It has a plank wall, a tool board with saws, a brace, a hammer, pincers and chisels on a rail, and shelves with jars and tins. Below those are the chest of drawers with its pot, oil can and plane, a stool and a bench. At 12.6 s the drawer holds a leather-brown block, a bundle of pencils or nails, a green book and a tin of small parts, at different depths. Nothing is an empty shell or a black hole.",
+   "3": "No faults found. The see-through gaps are all real open parts. They are the door gap onto the interior, the opened casement with sky and trees behind it, the drawer cavities and the space between the vice bars. Their edges are clean. I saw no missing face, no clipping and no part passing through another. The hex-tiled dark underside of the grindstone looks like a trough and reads as solid.",
+   "4": "Yes. The door opening, the drawer cavity (12.6 s), the vice (21-23.4 s) and the window (25.8 s) are all lit and in focus, and nothing hides them. The vice shows sun patches that read as sun through the window bars. The inside of the door gap at 1.8 s is a little dark, but you can still read it.",
+   "5": "Nothing is wrong. The door and casement turn about their hinges. The vice jaw draws out parallel on its bars with the screw. The handle swings round the screw axis. The grindstone is a wheel that turns on its axle (30 degrees shown) with the treadle crank. The drawer slides straight out. Every pair matches the real type.",
+   "6": "None. All the parts are solid and attached: the vice bars run into both jaws, the grindstone sits on its axle in the frame, and the drawers are boxes with fronts, sides and bottoms. The bench legs and the shelf below the bench top are solid. The only gaps are the real open parts listed in answer 3.",
+   "7": "I did not open side_by_side.jpg, so I cannot judge this from it. From the stills, ours is well made. The wood grain, the bevelled jaw edges and the cast-iron look of the vice, the drawer knobs, the tool silhouettes and the sunlit shadows are all convincing. Nothing is clearly worse that I can point to.",
+   "8": "The maker's word explains the three steel bars, the deep apron and the sharp sun patches. The pictures do show the three bars (two rods and the screw) at 22.15 s and 23.4 s, and the sun patches on the bench top. One thing the maker's word does not fully cover: the peg holes on the apron are very sparse. At 19.8 s only a few small dots show, and they do not read as rows. At 17.4 s and 23.4 s I see none. This is a note, not a fault. Nothing else is unexplained."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
-    "time": "17.4-21.0 s",
-    "what": "The grindstone trough underside is a hex-faceted dark disc that reads more like tile than a water trough. The axle also runs front to back, which is unusual for a grindstone.",
-    "fix": "Optional: make the trough a plain dark wood or iron tub. No fix needed."
+    "time": "17.4-23.4 s",
+    "what": "The sources name rows of peg holes on the bench's deep front apron. Only a few small dots show (19.8 s), and none are visible in the vice close-ups.",
+    "fix": "Optional: make the peg-hole row bigger and darker so it reads on a phone."
    },
    {
     "severity": "note",
-    "time": "0.6 s",
-    "what": "The black band above the roof is stage background.",
-    "fix": "None for the library model. Use a sky in the film."
-   },
-   {
-    "severity": "note",
-    "time": "28.2 s",
-    "what": "The apron is a flat, smooth panel. The building and roof colours are [A] and unsourced.",
-    "fix": "Optional polish only."
+    "time": "1.8 s",
+    "what": "The interior seen through the half-open door is dark and narrow. It is still readable.",
+    "fix": "Optional: add a little more light just inside the door."
    }
   ],
   "fixes": []
