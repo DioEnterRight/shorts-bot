@@ -1,0 +1,68 @@
+{
+ "id": "hostel_drone",
+ "stage": "rough",
+ "module_sha": "2043e20e1ee54c1c",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2043e20e1ee54c1c+5363e5cede8af401+rough",
+  "sight": "8194",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The egg-shaped hood tips back about 78 deg on two small hinge tabs at the rear rim (3.19 s, 6.73 s, 13.81 s). It turns about the hinge, and the rear edge stays on the tabs. It does not slide, shrink or vanish.",
+   "2": "There is a real inside. A round cream tub holds a wood-grain deck. On the deck are a green flight-controller board standing on four posts, a blue capacitor, four yellow ESC blocks, a white receiver block, white and red wires, an antenna wire, and grey connector blocks at the rim. Under the tub hangs a blue battery strap with a yellow band, and the lens and card hang at the front. These sit at different depths and have their own shapes.",
+   "3": "I found no hole, missing face, torn wall or part passing through another. The hood is a closed solid with a lined orange interior. The cream tub is closed at its sides and floor. The see-through gaps are open parts of the design: the open tub (the opening) and the thin arms with the legs and ladle. Their edges are clean and the grass shows behind them.",
+   "4": "Yes. The opening and the inside are lit and in focus, and nothing covers them at 3.19, 6.73, 9.56, 13.81 and 15.23 s. The battery shot at 11.69 s reads clearly.",
+   "5": "All five motions look right for this home-made drone. The hood is hinged and turns up. The battery slides out of its strap to the back, which is correct for a sliding part. The rotor and fan rotor show the blades at a different angle, so they turn with their motors. The bell striker is a small lever on the hood bell that swings on its pivot (the bell is a bicycle bell). None of them is a hinged thing that slides or a part that cannot move there.",
+   "6": "No hole, flat stand-in, floating part or part passing through another. The hanging card is a real paper sign on a ring. The lens and the ladle sit on their arms. The battery under the belly casts its own shadow and is held by its strap and leads.",
+   "7": "I cannot judge this. side_by_side.jpg was not among the files I was given. In the frames I did see, ours has bevelled rims, a wood-grain deck, wired components, a glossy bell, a fabric umbrella and pitched blades. I saw nothing that looks cheap.",
+   "8": "The pictures show the repairs the maker lists. The ladle hangs on the front-right arm. The three-blade teal fan with the umbrella-rib cloth sits on the left arm. The bicycle bell is on the hood. The two front corners differ: one has an orange prop on a bare arm and a pole leg, the other has the ladle. The broken state (lies on its nose, one arm snapped beside it) is not in any of the frames I opened, so I cannot confirm it. This is a door-open test and does not need it. Nothing else is left unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "15.23",
+    "what": "A white glare streak on the left orange rotor tip at the edge of frame. It is a specular glint, not geometry.",
+    "fix": "Optional: shift the camera or light a little if it reads as a render fault."
+   },
+   {
+    "severity": "note",
+    "time": "whole film",
+    "what": "The broken pose (on its nose, one arm snapped) is not shown in the door frames. The facts are marked [A].",
+    "fix": "None for this step. Show the pose in the film stage and check it then."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.35.jpg",
+  "t01.06.jpg",
+  "t01.77.jpg",
+  "t02.48.jpg",
+  "t03.19.jpg",
+  "t03.90.jpg",
+  "t04.60.jpg",
+  "t05.31.jpg",
+  "t06.02.jpg",
+  "t06.73.jpg",
+  "t07.44.jpg",
+  "t08.15.jpg",
+  "t08.85.jpg",
+  "t09.56.jpg",
+  "t10.27.jpg",
+  "t10.98.jpg",
+  "t11.69.jpg",
+  "t12.40.jpg",
+  "t13.10.jpg",
+  "t13.81.jpg",
+  "t14.52.jpg",
+  "t15.23.jpg",
+  "t15.94.jpg",
+  "t16.65.jpg"
+ ]
+}

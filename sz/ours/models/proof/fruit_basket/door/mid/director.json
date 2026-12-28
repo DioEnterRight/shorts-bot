@@ -1,102 +1,42 @@
 {
  "id": "fruit_basket",
  "stage": "mid",
- "module_sha": "1cca9ff9940f7d64",
+ "module_sha": "38c74e631c88be51",
  "film_sha": "04acf6838a38b083",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Handle mesh twisted and crossing on the right side",
-   "where": "shop_goods.js basket handle",
-   "fix": "Rebuild it as one smooth swept ribbon with more segments, no twist, and ends seated on the rim."
-  },
-  {
-   "kind": "judge",
-   "what": "Pears missing from the fruit",
-   "where": "shop_goods.js fruit set",
-   "fix": "Add real pear-shaped fruit, 9 cm long, mixed into the pile."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The facts name pears (9 cm long), but no pear-shaped fruit is visible. The green and yellow-green fruit is round like an apple.",
-   "where": "0.39-6.61 s",
-   "fix": "Build the pears with a narrow neck, a wide base and a short stalk, 9 cm long, and show a few at the rim."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The handle's right arm has an X-shaped fold or crossing of the ribbon. It reads as a self-intersecting or twisted mesh, a part passing through itself, rather than a woven handle.",
-   "where": "3.50-4.28 s (and 5.06 s)",
-   "fix": "Rebuild the handle as one continuous swept band with no twist, with clean ends attached to the rim. Add more segments so the arc is smooth."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "1cca9ff9940f7d64+04acf6838a38b083+mid",
-  "sight": "8620",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "38c74e631c88be51+04acf6838a38b083+mid",
+  "sight": "7414",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "There is no door or hinged part on a fruit basket, and none is expected. The only motion is the camera orbit from 0 s to 7 s, and nothing slides, shrinks or vanishes. The handle is fixed, as on the real basket. N/A.",
-   "2": "There is a real inside. The basket is filled with apples (red, striped, calyx dimples), lemons (nipple tips), oranges (pitted skin) and green-yellow fruit. The fruit is stacked at different depths, and the top-down views at 6.0 s and 6.61 s show layers of fruit down into the basket. It is not an empty shell or a black hole. The fruit reads as piled and tilted, as the maker says.",
-   "3": "There is no hole or missing face. The gaps between the weave rows, and between the handle and the wall behind it, are real open parts of the design with clean edges. One fault is the handle at 3.50 s and 4.28 s. Its right arm looks folded, with an X crossing of the ribbon, and it reads as a twisted or self-intersecting mesh. The handle's ends are also faceted and low-poly.",
-   "4": "Yes. The fruit and the weave are lit by warm sun, sharp, and not hidden. The handle, the basket and the fruit are clear at phone size.",
-   "5": "No motions are listed, and there are no motion pairs to judge. Nothing is wrong for the real type.",
-   "6": "No hole, no see-through wall, and no flat picture standing in for a part. The fruit rests on other fruit and on the basket, with no floating part. The only fault is the handle's twisted join (see 3). The basket base at 3.5 s to 4.28 s sits on the table with a weak contact shadow, which is a minor point.",
-   "7": "I could not check this: side_by_side.jpg is not among the files I was given. Judged against the two look_pack frames instead, the fruit is well made, with glossy striped apples and pitted oranges. The basket is clearly worse. Its silhouette and rim are visibly polygonal (about 12 flat facets), and the handle is a faceted, kinked ribbon. The weave is a stretched texture on stacked bands, with no individual strands or bevels. It looks less finished than the fruit.",
-   "8": "The maker's word explains the tilted and sideways fruit, and the pictures show it (apples with calyx facing out, lemons on their sides). It does not explain the faceted handle with its twisted crossing at the right end. It also does not explain the missing pear shape: the facts name pears 9 cm long, but I see no pear-shaped fruit. The green-yellow fruit all looks like round apples."
+   "1": "There is no door or hinged part on this model, and the packet lists no motions. The strip (0–7 s) is a camera orbit and tilt-down, and nothing slides, shrinks or vanishes. The twisted handle stays fixed, rooted at both sides of the rim.",
+   "2": "The basket has a real inside and is not an empty shell. From t≈5–6.6 s the top-down views show the inner woven wall with its ribs, and a heap of fruit at several depths: red striped apples with calyx dimples, oranges with navel dots, pears lying on their sides with stalks out, and yellow-green lemons at the bottom and sides.",
+   "3": "I see no hole, tear, missing face or see-through wall. The rim is a faceted woven band, and the gaps between the weave ribs are shallow and clean. Fruit rests on other fruit and does not poke through the wall. The pear stalks are free, thin and clean. The handle ends meet the rim without a gap.",
+   "4": "Yes. The sun is warm and low, and the fruit is bright and sharp in every frame. The green wall behind gives good contrast, and the handle shadow falls cleanly. The interior is fully readable from t≈4.5 s on.",
+   "5": "Not applicable: no motions are listed, and no motion_pairs sheets were in my image list. Nothing is wrong, since the type has no working part.",
+   "6": "No hole, flat card, floating part or part passing through another is visible. Fruit sits tilted in the heap, and the fruit nearest the rim sits just above it, as a filled basket would. At t00.39 and t01.17 an apple is cropped at the left frame edge, which is framing only and not a fault.",
+   "7": "I could not compare against side_by_side.jpg, which was not in the images I was given. Judged against the look pack, the fruit is richer than the basket. The basket is the weaker part: its rim and wall are visibly faceted (a low-poly polygon silhouette) and the weave is a repeated stripe texture, not modelled strands. The twisted handle is good. This is polish only and not blocking.",
+   "8": "The maker's word explains the tilted, on-their-side pears and the mixed orientations. The pictures match it: pears lie diagonally with stalks sideways, and apples show their calyx dimples at varied angles. Nothing else is unexplained. One minor note: a few yellow-green items at the lower left of t00.39 read ambiguously and look banana-like. They are probably the 10 cm lemons, half hidden, so no fix is needed."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "3.50-4.28 s (and 5.06 s)",
-    "what": "The handle's right arm has an X-shaped fold or crossing of the ribbon. It reads as a self-intersecting or twisted mesh, a part passing through itself, rather than a woven handle.",
-    "fix": "Rebuild the handle as one continuous swept band with no twist, with clean ends attached to the rim. Add more segments so the arc is smooth."
-   },
-   {
-    "severity": "blocking",
-    "time": "0.39-6.61 s",
-    "what": "The facts name pears (9 cm long), but no pear-shaped fruit is visible. The green and yellow-green fruit is round like an apple.",
-    "fix": "Build the pears with a narrow neck, a wide base and a short stalk, 9 cm long, and show a few at the rim."
-   },
-   {
     "severity": "note",
-    "time": "all",
-    "what": "The basket body and rim are visibly polygonal, and the weave is a stretched texture. It looks less finished than the fruit.",
-    "fix": "Optional: raise the segment count on the body and rim, and bevel the rim bands."
+    "time": "0–4 s",
+    "what": "The basket rim and wall are visibly faceted, with a polygonal outline and repeated stripe weave. It looks less refined than the fruit.",
+    "fix": "Optional: add more rim segments and a bevel on the weave bands."
    },
    {
     "severity": "note",
     "time": "0.39 s",
-    "what": "An orange at the left edge pokes past the rim line and the handle foot. This is plausible for a heaped basket.",
-    "fix": "None needed."
+    "what": "Yellow-green elongated shapes at the lower left, partly hidden behind an apple, could read as bananas instead of lemons.",
+    "fix": "Optional: bring a lemon with its pointed tips into view."
    }
   ],
-  "fixes": [
-   {
-    "what": "Handle mesh twisted and crossing on the right side",
-    "where": "shop_goods.js basket handle",
-    "fix": "Rebuild it as one smooth swept ribbon with more segments, no twist, and ends seated on the rim."
-   },
-   {
-    "what": "Pears missing from the fruit",
-    "where": "shop_goods.js fruit set",
-    "fix": "Add real pear-shaped fruit, 9 cm long, mixed into the pile."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The handle's right arm has an X-shaped fold or crossing of the ribbon. It reads as a self-intersecting or twisted mesh, a part passing through itself, rather than a woven handle.",
-    "where": "3.50-4.28 s (and 5.06 s)",
-    "fix": "Rebuild the handle as one continuous swept band with no twist, with clean ends attached to the rim. Add more segments so the arc is smooth."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The facts name pears (9 cm long), but no pear-shaped fruit is visible. The green and yellow-green fruit is round like an apple.",
-    "where": "0.39-6.61 s",
-    "fix": "Build the pears with a narrow neck, a wide base and a short stalk, 9 cm long, and show a few at the rim."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "strip1.jpg",

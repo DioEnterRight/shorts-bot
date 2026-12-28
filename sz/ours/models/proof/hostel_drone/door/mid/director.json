@@ -2,72 +2,41 @@
  "id": "hostel_drone",
  "stage": "mid",
  "module_sha": "2043e20e1ee54c1c",
- "film_sha": "04acf6838a38b083",
- "verdict": "fix",
+ "film_sha": "5363e5cede8af401",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Sun glare bloom washes out the frame",
-   "where": "door/mid, 14.0-15.2 s",
-   "fix": "Move the camera off the line to the sun in this span and re-render."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "A white sun bloom or glare blob blows out the top of the frame and washes out the teal fan rotor and the floor (SZ43). A viewer reads it as a render fault.",
-   "where": "14.0-15.2 s",
-   "fix": "Move the orbit camera off the line to the sun for this span, or re-time the orbit, and re-render the strip."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "2043e20e1ee54c1c+04acf6838a38b083+mid",
-  "sight": "3460",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "2043e20e1ee54c1c+5363e5cede8af401+mid",
+  "sight": "3569",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The hood is two brass hinges at the back of the base ring. It tips back about 78 deg between 2.5 s and 4.0 s with its lower edge staying at the hinge line. At 8-9 s it stands edge-on with a clean rim. It does not slide, shrink or vanish.",
-   "2": "There is a real inside. A wooden deck sits in a white oval tray. On it are a green PCB on four standoffs with chips and a blue capacitor, four yellow ESC/connector blocks, a white box, white and red/yellow wires, grey connectors at the arm roots, and a black antenna wire. The underside of the hood is a deep orange bowl. A battery hangs in a strap under the tray.",
-   "3": "I found no hole, see-through wall or back-of-face. The only see-through gaps are the open tray and the gaps between arms, which are real open design. Nothing clips through anything when the hood moves. One note: the black wire from the hinge tab at 11-14 s trails down to the table or battery and is a little odd.",
-   "4": "Yes, mostly. The opening and the inside are lit and in focus from 3 s to 9 s and from 15 s to 17 s. The exception is 14.0-15.2 s, where a blown-out sun bloom washes out the top of the frame and the green fan rotor. This is the SZ43 glare fault.",
-   "5": "All five pairs are right for the type. The hood hinges up about 78 deg on its back hinges. The battery slides out of its strap to the back about 15 cm. The orange rotor and the teal fan rotor turn about their own motor axes. The bell striker lever swings on its pivot like a bicycle bell. None of them slides when it should hinge.",
-   "6": "I found none. The fan hub, ladle foot and umbrella foot are solid and attached. The ribbed umbrella cloth is closed and the ladle is a closed bowl. No part floats. The tape and the paper tag are attached to the hood and the body.",
-   "7": "side_by_side.jpg was not in my image list, so I cannot compare. I did not invent a finding.",
-   "8": "The maker's word is explained by the pictures. The kitchen ladle is the front-right foot at 0.35 s. The table fan's three teal blades, a motor and an umbrella rib with black ribbed cloth make the other front corner at 5.3 s. The bicycle bell is the hood-top bell with its striker. The two front corners do differ. The broken state (nose down, one arm snapped) is not shown in these stills, so I cannot confirm it. Apart from the glare at 14-15 s, I found nothing the maker's word does not explain."
+   "1": "Yes. The hood tips back about 78 deg on two small brass hinge barrels at its rear edge (strip 2.5-3.5 s, t03.19). It turns about those hinges and keeps its full shape. It does not slide, shrink or vanish, and it closes the same way at 15-16.65 s.",
+   "2": "There is a real inside, with things at different depths. It has a round white rim bowl, a wood-plank deck, a green flight-controller board on four standoffs with a blue capacitor and chips, four yellow ESC blocks with white leads, an antenna wire, a white receiver box, and wiring into the arm roots. The blue battery sits under the bowl in a strap. Under the hood there is a hollow inner shell, which is correct for a cover. Nothing is an empty shell, a flat picture or a black hole.",
+   "3": "I found no hole, torn face or part passing through another, shut or moving. The only see-through gaps are the open bowl and the arm roots, and both have clean edges and show the grass. The hood's inner face is solid and closed. At t11.69 the battery rear and the hood's underside are solid on every side.",
+   "4": "Yes. The interior is lit and in focus at t03.19, t06.73 and t16.65. The hood's inner face is shaded but readable. At 10-13 s the hood faces the camera and hides the bowl, but that is the camera angle, not a fault. The battery pull-out reads clearly at t11.69.",
+   "5": "All five motions are right for this type. The hood hinges at the rear edge, as a clamshell lid should. The battery slides straight out the back and keeps its shape. The rotor and fan rotor turn on their motor axes; their blades differ between the rest and moved cells and the hubs stay fixed. The bell striker flicks about its pivot on the dome and springs back. Nothing hinged slides and nothing is stuck.",
+   "6": "I found no hole, flat picture standing in for a part, floating part or pass-through. The card and loupe hang from small rings and the hood hinge barrels seat at the rim. The battery drawn out 0.15 m sits on its own shadow on the grass, so it reads as resting there, not floating. The ladle, fan and umbrella cloth are all solid, with open ribs only where a real umbrella has them.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against the PACK model. Judged against the look_pack frames, the drone has comparable rounded shapes, soft bevels and clean materials (painted shell, brushed metal, cloth, wood deck, PCB). I see nothing clearly worse.",
+   "8": "The pictures support the maker's word. They show a kitchen ladle at one front corner, a teal three-blade table-fan rotor on an umbrella-rib frame with a dark cloth at the other, and a bicycle-bell dome with a striker on the hood. The two front corners are unlike, as the maker says. The 'broken' state (on its nose, one arm snapped) is not in these stills, so I cannot confirm it. Apart from that, nothing is left unexplained by the maker's word."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "14.0-15.2 s",
-    "what": "A white sun bloom or glare blob blows out the top of the frame and washes out the teal fan rotor and the floor (SZ43). A viewer reads it as a render fault.",
-    "fix": "Move the orbit camera off the line to the sun for this span, or re-time the orbit, and re-render the strip."
-   },
-   {
     "severity": "note",
-    "time": "11-14.5 s",
-    "what": "A thin black antenna wire runs from the hinge tab down to the table or battery in a straight line. It looks slightly stiff.",
-    "fix": "Optional: give it a little slack or tuck it in."
+    "time": "3.05-3.9 s",
+    "what": "The brass hinge barrels sit a few mm off the hood's lower edge while it is tipped back. It reads as hinged at phone size.",
+    "fix": "Optional: seat the barrels flush with the hood edge."
    },
    {
     "severity": "note",
     "time": "all",
-    "what": "Everything is [A] (a home-made one-off), so the colours and parts are taste. The build quality is good: bevels, materials and cloth look fine and fit the look pack.",
-    "fix": "None."
+    "what": "The broken state (on its nose, arm snapped) is not shown in these stills, and side_by_side.jpg was not supplied.",
+    "fix": "Check the broken state in its own proof."
    }
   ],
-  "fixes": [
-   {
-    "what": "Sun glare bloom washes out the frame",
-    "where": "door/mid, 14.0-15.2 s",
-    "fix": "Move the camera off the line to the sun in this span and re-render."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "A white sun bloom or glare blob blows out the top of the frame and washes out the teal fan rotor and the floor (SZ43). A viewer reads it as a render fault.",
-    "where": "14.0-15.2 s",
-    "fix": "Move the orbit camera off the line to the sun for this span, or re-time the orbit, and re-render the strip."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",

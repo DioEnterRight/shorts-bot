@@ -1,0 +1,53 @@
+{
+ "id": "tin_sauce",
+ "stage": "final",
+ "module_sha": "b6b510e2b7b0c17e",
+ "film_sha": "04acf6838a38b083",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "b6b510e2b7b0c17e+04acf6838a38b083+final",
+  "sight": "3772",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Nothing opens, and nothing should. The model is a sealed 211x300 tomato-sauce can, and the facts list no motions. The test film is a slow 360° turn from 0 to 6.75 s, plus a tilt to a top-down view. Nothing slides, shrinks or vanishes while it turns.",
+   "2": "There is no door, so no inside is expected, and a sealed can is correct for the type. Its solid parts are the rolled top rim, a recessed lid panel with a central boss, stepped concentric rings, a steel body band above and below the paper label, and a rolled bottom rim.",
+   "3": "I found no hole, tear, missing face or part passing through another. The label wraps fully around the can, and the seam panel with small print shows at 3.5-5.5 s. The lid is closed and solid at 5.8-6.75 s. The warped reflections on the lid at 3.5-4.3 s are metal highlights, not geometry faults. I also found no gaps or floating parts.",
+   "4": "Yes. The can is lit, in focus and unobstructed on every frame. The sun glints on the rim. The table is slightly soft behind it but that is only depth of field. The label text reads cleanly at phone size.",
+   "5": "The packet lists no motions, and no motion_pairs sheets were provided. A sealed can has no moving parts, so nothing is wrong there.",
+   "6": "There are no holes, see-through walls, flat pictures standing in for parts, floating parts or clipping. The can sits on the table with a contact shadow and a bottom rim reflection. At 5.06 s and 5.83 s the base looks slightly light against the table, but the shadow keeps it grounded. I read that as a note, not a fault.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare against the PACK model. On its own the can looks well made: a beveled rolled rim, a recessed lid with concentric rings, brushed steel, a printed label with a vignette and small text. I see nothing clearly worse."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "0-6.75 s",
+    "what": "The label brand 'Bell Orchard' and the artwork are invented, which the facts mark [A]. The size matches the source: 68 x 76 mm, drawn 0.07 x 0.08 m.",
+    "fix": "None needed."
+   },
+   {
+    "severity": "note",
+    "time": "3.5-4.3 s",
+    "what": "Strong warped specular reflections on the lid look slightly noisy.",
+    "fix": "Optional: smooth the lid normal map."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.39.jpg",
+  "t01.17.jpg",
+  "t01.94.jpg",
+  "t02.72.jpg",
+  "t03.50.jpg",
+  "t04.28.jpg",
+  "t05.06.jpg",
+  "t05.83.jpg",
+  "t06.61.jpg"
+ ]
+}

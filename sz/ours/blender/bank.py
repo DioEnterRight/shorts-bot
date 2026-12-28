@@ -267,6 +267,9 @@ with S.part(name="canopy roof", longest=1.4):
     S.box(2 * HX + .04, .012, CL, (0, (CY0 + CY1) / 2, CZ / 2), "", "tin", .003, [("X", ANG)], 1)
     for i in range(17):
         S.box(.022, .032, CL, (-HX + .03 + (2 * HX - .06) * i / 16, (CY0 + CY1) / 2 + .02, CZ / 2), "", "tin", .006, [("X", ANG)], 1)
+    for k in range(17):                # painted sheathing boards under the tin
+        z = (k + .5) * CZ / 17
+        S.box(2 * HX + .02, .014, CL / 17 - .007, (0, slope_y(z) - .015, z), "", "post", .003, [("X", ANG)], 1)
 with S.part(name="canopy frame", longest=1.4):
     for i in range(9):
         S.box(.055, .1, CL - .12, (-HX + .12 + (2 * HX - .24) * i / 8, (CY0 + CY1) / 2 - .06, CZ / 2), "", "post", .004, [("X", ANG)], 1)
@@ -299,7 +302,7 @@ with S.part(name="ceiling", longest=1.4):
         B(x0, x1, CE - .07, CE, z0, z1, "ceilingtrim", bevel=.025, seg=1)
 with S.part(name="roof", longest=1.9):
     RL = D - 2 * T
-    S.box(2 * IX, .09, math.hypot(RL, .2), (0, 4.66, -D / 2), "", "tar", .004, [("X", -math.degrees(math.atan(.2 / RL)))], 1)
+    S.box(2 * IX + .3, .09, math.hypot(RL + .3, .2), (0, 4.66, -D / 2), "", "tar", .004, [("X", -math.degrees(math.atan(.2 / RL)))], 1)
     B(2.55, 3.17, 4.6, 5.95, -11.6, -11.0, "brickside", bevel=.006)
     B(2.5, 3.22, 5.95, 6.05, -11.66, -10.94, "stone", bevel=.012)
     for z in (-11.45, -11.15):
@@ -731,9 +734,9 @@ with S.part(name="filing cabinet", longest=1.9):
         P.sweep([(x + .25, y + .11, z - .06), (x + .28, y + .11, z - .045), (x + .28, y + .11, z + .045), (x + .25, y + .11, z + .06)], .007, "", "brass", 7)
 with S.part(name="fireplace", longest=1.2):
     z0, z1 = -11.85, -10.75
-    B(IX - .34, IX - .016, FL, CE, z0, z0 + .2, "brick", bevel=.006)
-    B(IX - .34, IX - .016, FL, CE, z1 - .2, z1, "brick", bevel=.006)
-    B(IX - .34, IX - .016, FL + .82, CE, z0 + .2, z1 - .2, "brick", bevel=.004)
+    B(IX - .34, IX - .016, FL, CE, z0, z0 + .2, "brick", bevel=0)          # no bevel: it drew dark joint lines
+    B(IX - .34, IX - .016, FL, CE, z1 - .2, z1, "brick", bevel=0)
+    B(IX - .34, IX - .016, FL + .82, CE, z0 + .2, z1 - .2, "brick", bevel=0)
     B(IX - .08, IX - .016, FL, FL + .82, z0 + .2, z1 - .2, "soot", bevel=0)
     B(IX - .62, IX - .34, FL, FL + .035, z0, z1, "brickside", bevel=.006)
     B(IX - .46, IX - .016, FL + 1.15, FL + 1.21, z0 - .1, z1 + .1, "walnut", bevel=.014, seg=2)
