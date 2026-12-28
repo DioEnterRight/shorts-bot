@@ -5745,6 +5745,24 @@
       "video_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
       "status": "produced",
       "created": "2026-12-28T03:51+05:30"
+    },
+    {
+      "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
+      "question": "Why does a menu include a dish almost nobody buys?",
+      "hook": "The most expensive dish on the menu is not there to be sold.",
+      "angle": "The anchor in a diner scene, with a customer comparing two plates. A video would check the claim against studies before airing and call it a common tactic, not a universal one.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-035310-en-menu-decoy-dishes",
+      "status": "produced",
+      "created": "2026-12-28T05:58+05:30"
     }
   ],
   "backlog": [
@@ -7039,43 +7057,6 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
-    },
-    {
-      "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
-      "title": "Why Menus Hide a Silly Expensive Dish",
-      "question": "Why does a menu include a dish almost nobody buys?",
-      "hook": "The most expensive dish on the menu is not there to be sold.",
-      "angle": "The anchor in a diner scene, with a customer comparing two plates. A video would check the claim against studies before airing and call it a common tactic, not a universal one.",
-      "why_care": "You see menus daily and never knew the trick.",
-      "payoff": "You thought you chose. The menu chose first.",
-      "visual_moments": [
-        "A diner menu with a gold-trimmed steak price",
-        "A customer's eyes sliding from the big price to a cheaper plate",
-        "A waiter delivering the mid-priced plate again and again"
-      ],
-      "fact_status": "disputed",
-      "category": "psychology",
-      "format": "explainer",
-      "series": "Tricks Hiding in Plain Sight",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "what_if",
-        "hook": "why_question",
-        "tone": "dark_funny",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen (not verified by search, so it must be checked before scripting; overlaps with the earlier decoy-pricing idea, so it is the weakest pitch)",
-      "scores": {
-        "curiosity": 6,
-        "originality": 4,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 5
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-28T00:07+05:30"
     }
   ]
 }
