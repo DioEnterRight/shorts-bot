@@ -71,13 +71,23 @@ function cord(G, mat, name, path, N, turns, closed, hold = null) {
   const F = path.computeFrenetFrames(N, closed), len = path.getLength();
   for (let k = 0; k < 3; k++) {
     const pts = []; for (let i = 0; i < (closed ? N : N + 1); i++) { const u = i / N, a = u * 2 * PI * turns + k * 2 * PI / 3; pts.push(path.getPointAt(u).addScaledVector(F.normals[i], .0048 * Math.cos(a)).addScaledVector(F.binormals[i], .0048 * Math.sin(a))); }
-    if (!hold) { rod(G, mat, name, new THREE.CatmullRomCurve3(pts, closed), N, .0055, closed, len); continue; }
-    for (const [i0, i1, into, n] of [[0, hold.from, G, name], [hold.from, hold.to, hold.group, hold.group.name], [hold.to, N, G, name]]) rod(into, mat, n, new THREE.CatmullRomCurve3(pts.slice(i0, i1 + 1)), i1 - i0, .0055, false, len * (i1 - i0) / N);
+    const whole = rod(G, mat, name, new THREE.CatmullRomCurve3(pts, closed), N, .0055, closed, len);
+    if (!hold) continue;
+    for (const [i0, i1, into, n] of [[0, hold.from, G, name], [hold.from, hold.to, hold.group, hold.group.name], [hold.to, N, G, name]]) part(into, whole, n, i0, i1);
+    whole.removeFromParent();
   }
 }
 function rod(G, mat, name, curve, N, r, closed, len = curve.getLength()) {
   const g = new THREE.TubeGeometry(curve, N, r, 8, closed), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len, uv.getY(i) * 2 * PI * r);
   const m = new THREE.Mesh(g, mat); m.name = name; m.castShadow = m.receiveShadow = true; G.add(m); return m;
+}
+
+// the rings i0..i1 of a finished tube as a mesh of their own (the same vertices at the cut, so no crack opens there)
+function part(G, whole, name, i0, i1) {
+  const g = whole.geometry, ring = 9, out = new THREE.BufferGeometry();
+  for (const [k, a] of Object.entries(g.attributes)) out.setAttribute(k, new THREE.BufferAttribute(a.array.slice(i0 * ring * a.itemSize, (i1 + 1) * ring * a.itemSize), a.itemSize));
+  out.setIndex(Array.from(g.index.array.slice(0, (i1 - i0) * 48)));
+  const m = new THREE.Mesh(out, whole.material); m.name = name; m.castShadow = m.receiveShadow = true; G.add(m);
 }
 
 const HOLD = V(.138, .334, 0);   // where the handle is taken: its right shoulder, above the fruit and the rim
