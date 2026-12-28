@@ -13316,8 +13316,8 @@
    "source": "built by sz/ours/blender/jeweller_shop.py for Cons & Coins, 2026-12-26",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/jeweller_shop/",
-   "glb": null,
-   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room.",
+   "glb": "sz/ours/models/glb/jeweller_shop.glb",
+   "facts": "Counters 90 to 106 cm high and 50 to 60 cm deep (makers' lists, search summaries): ours 95 x 56 cm. The room of a small Bombay jeweller of the 1980s: no size found, so the room (3.6 x 5.1 x 2.9 m), front, sign, shutter, showcases, safe, stools, balance, lamps, travels and colours are [A]. The name is invented; it is not the shop of the 1987 robbery. Looks strange but is right: the golden words JEWELLERS and Ornaments made to order are gold leaf on the clear shop window, so from the street they seem to hang in the air before the room. The glass case of the counter has a pane on top, one towards the customers and one at each end, and none on the seller's side: there it is open between the brass rails, and the four trays are drawn out through that opening, 40 cm under the glass top. Seen from above, the part of a tray still in the case is seen through the glass top, so the top's brass edge crosses the picture of the tray, but nothing passes through glass.",
    "needs": [
     "sz/ours/lib/hi/props/jeweller_shop_mesh.js",
     "sz/ours/lib/thing.js",
@@ -13350,7 +13350,330 @@
       "t2.00"
      ]
     }
-   }
+   },
+   "poly": 137028,
+   "size_m": [
+    3.9,
+    3.42,
+    5.78
+   ],
+   "sections": [
+    "shop"
+   ],
+   "opens": [
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       86
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 1",
+     "part": "counter tray 1",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 2",
+     "part": "counter tray 2",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 3",
+     "part": "counter tray 3",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter tray 4",
+     "part": "counter tray 4",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.34
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 1",
+     "part": "showcase door 1",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 1",
+     "part": "drawer 1",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 2",
+     "part": "showcase door 2",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 2",
+     "part": "drawer 2",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 3",
+     "part": "showcase door 3",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 3",
+     "part": "drawer 3",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 4",
+     "part": "showcase door 4",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 4",
+     "part": "drawer 4",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 5",
+     "part": "showcase door 5",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 5",
+     "part": "drawer 5",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "showcase door 6",
+     "part": "showcase door 6",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "drawer 6",
+     "part": "drawer 6",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.24
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "safe door",
+     "part": "safe door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       84
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "safe wheel",
+     "part": "safe wheel",
+     "kind": "turn",
+     "motion": "wheel",
+     "limits": {
+      "deg": [
+       0,
+       270
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 1",
+     "part": "stool seat 1",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 2",
+     "part": "stool seat 2",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stool seat 3",
+     "part": "stool seat 3",
+     "kind": "turn",
+     "motion": "turns",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "balance beam",
+     "part": "balance beam",
+     "kind": "turn",
+     "motion": "tips to the heavier pan",
+     "limits": {
+      "deg": [
+       0,
+       9
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "ceiling fan",
+     "part": "ceiling fan",
+     "kind": "turn",
+     "motion": "fan",
+     "limits": {
+      "deg": [
+       0,
+       360
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "hostel_drone",
@@ -13385,7 +13708,7 @@
    "source": "built by sz/ours/blender/hostel_drone.py for Cons & Coins, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/hostel_drone/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/hostel_drone.glb",
    "triangles": null,
    "budget": "Seen very near: up to about 100,000 triangles and 4 MB.",
    "facts": "Wish of the drone film: .70 m across, home-made. Ours .69 m over its turning blades, motors .43 m apart along a side. [A] all of it: a thing of its own, no real make. Looks strange but is right: a kitchen ladle, a table fan's three blades, an umbrella rib with cloth and a bicycle bell are its repairs, on purpose; the two front corners are therefore unlike each other. Broken, it lies on its nose and one arm stands snapped beside it.",
@@ -13422,7 +13745,107 @@
      "battery pack",
      "windings 1"
     ]
-   }
+   },
+   "poly": 90970,
+   "size_m": [
+    0.6919,
+    0.2225,
+    0.6919
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "hood",
+     "part": "hood",
+     "kind": "turn",
+     "motion": "tipped back on its two hinges",
+     "limits": {
+      "deg": [
+       0,
+       78
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "battery",
+     "part": "battery",
+     "kind": "push",
+     "motion": "drawn out of its strap to the back",
+     "limits": {
+      "m": [
+       0,
+       0.15
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 1",
+     "part": "rotor 1",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "fan rotor",
+     "part": "fan rotor",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 3",
+     "part": "rotor 3",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rotor 4",
+     "part": "rotor 4",
+     "kind": "turn",
+     "motion": "turns with its motor",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "bell striker",
+     "part": "bell striker",
+     "kind": "turn",
+     "motion": "flicked with the thumb, springs back",
+     "limits": {
+      "deg": [
+       0,
+       32
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "border_barrier",
@@ -14558,12 +14981,93 @@
    "source": "built by sz/ours/blender/bank.py for Cons & Coins, 2026-12-28; size and make-up: HABS GA-2218 written data (Library of Congress)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/bank/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/bank.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
-   "poly": null,
-   "grips": [],
+   "poly": 145650,
+   "grips": [
+    {
+     "name": "front door handle L",
+     "part": "front door L",
+     "kind": "pull",
+     "at": {
+      "x": -2.255,
+      "y": 1.21,
+      "z": -0.059
+     }
+    },
+    {
+     "name": "front door handle R",
+     "part": "front door R",
+     "kind": "pull",
+     "at": {
+      "x": -2.085,
+      "y": 1.21,
+      "z": -0.059
+     }
+    },
+    {
+     "name": "counter gate rail",
+     "part": "counter gate",
+     "kind": "bar",
+     "at": {
+      "x": 2.58,
+      "y": 1.255,
+      "z": -4.6
+     }
+    },
+    {
+     "name": "cash drawer knob",
+     "part": "cash drawer",
+     "kind": "knob",
+     "at": {
+      "x": 0.084,
+      "y": 0.8,
+      "z": -2.48
+     }
+    },
+    {
+     "name": "vault wheel",
+     "part": "vault door",
+     "kind": "knob",
+     "at": {
+      "x": 2.008,
+      "y": 1.278,
+      "z": -6.038
+     }
+    },
+    {
+     "name": "safe handle",
+     "part": "safe door",
+     "kind": "pull",
+     "at": {
+      "x": 1.58,
+      "y": 0.49,
+      "z": -7.502
+     }
+    },
+    {
+     "name": "office door knob",
+     "part": "office door",
+     "kind": "knob",
+     "at": {
+      "x": -1.12,
+      "y": 1.05,
+      "z": -8.73
+     }
+    },
+    {
+     "name": "rear door handle",
+     "part": "rear door",
+     "kind": "pull",
+     "at": {
+      "x": -1.75,
+      "y": 1.21,
+      "z": -13.519
+     }
+    }
+   ],
    "film": {
     "set": "shop_street",
     "at": [
@@ -14599,7 +15103,123 @@
      "cage",
      "safe"
     ]
-   }
+   },
+   "size_m": [
+    7.1097,
+    6.945,
+    16.44
+   ],
+   "sections": [
+    "banking room",
+    "vault",
+    "back office"
+   ],
+   "opens": [
+    {
+     "name": "front door L",
+     "part": "front door L",
+     "kind": "hinge",
+     "motion": "the two leaves swung together into the banking room",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter gate",
+     "part": "counter gate",
+     "kind": "turn",
+     "motion": "a low barred gate in the counter, swung into the tellers’ room",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cash drawer",
+     "part": "cash drawer",
+     "kind": "push",
+     "motion": "drawn out of the teller’s shelf",
+     "limits": {
+      "m": [
+       0,
+       0.22
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "the heavy iron door swung out on its two hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "HABS GA-2218: a heavy metal door with an inner thin one"
+    },
+    {
+     "name": "vault inner door",
+     "part": "vault inner door",
+     "kind": "turn",
+     "motion": "the thin barred door behind it, swung into the vault",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "HABS GA-2218; the bars A"
+    },
+    {
+     "name": "safe door",
+     "part": "safe door",
+     "kind": "hinge",
+     "motion": "swung on its hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "office door",
+     "part": "office door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the back office",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door",
+     "part": "rear door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the back office",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "HABS GA-2218: a four-light panelled door"
+    }
+   ]
   },
   {
    "id": "umbrella",
@@ -14833,7 +15453,7 @@
    "proof": "sz/ours/models/proof/workshop/",
    "glb": null,
    "budget": "Building: up to 150,000 triangles.",
-   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars, because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
+   "facts": "Joiner's bench: about .81 m high and .76 m wide, legs not under 3 1/2 in, a deep front apron with peg holes (Mechanic's Companion, 1812, and articles on it; search summaries): ours .81 x .76 m, 2.45 m long [A]. Quick-release woodworking vice: 9 in jaws, a trigger lets the jaw slide out like a drawer, wooden cheeks flush with the bench top (dealers' lists; search summaries). Jack plane 14 in, smoothing plane 9 3/4 in with a 2 in iron; rip saw 26 in, panel saw 22 in, tenon saw 12 in; chisels 1/4, 1/2, 3/4, 1 in (search summaries). All else is [A]: the room (4.6 x 3.6 m, .15 m above the ground), window, door, roof, colours, chest of drawers, grindstone, rack, small tools, travels. Looks strange but is right: the front jaw of the vice stands out from the bench on three steel bars (two guide rods and the screw), because a quick-release jaw is drawn out like a drawer; an old joiner's bench has a deep board with rows of round holes along its front, for pegs that carry long work; the light falls in sharp patches because it is the sun through the window's bars.",
    "replaces": [
     "workshop"
    ],
