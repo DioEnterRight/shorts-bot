@@ -97,6 +97,24 @@ def test_check_passes_the_same_video_and_fails_a_broken_one(tmp_path, capsys):
     assert not blender_render.check(good, junk) and not blender_render.check(junk, preview)  # never raises: Remotion renders
 
 
+def test_a_black_first_picture_of_the_preview_costs_no_good_final(tmp_path):
+    """26 and 28 Dec 2026: the preview's first frame was black, the Blender final was right and was thrown away"""
+
+    def first_black(path):
+        out = path.with_name(path.stem + "_dark.mp4")
+        flt = "drawbox=color=black:t=fill:enable='eq(n,0)'"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf", flt, "-pix_fmt", "yuv420p", str(out)], check=True)
+        return out
+
+    preview = _clip(tmp_path / "preview.mp4", "testsrc2", "540x960")
+    good = _clip(tmp_path / "good.mp4", "testsrc2", "1080x1920")
+    other = _clip(tmp_path / "other.mp4", "smptebars", "1080x1920")
+    dark = first_black(preview)
+    assert blender_render.compare(good, dark)[0][1] < blender_render.GUARD_SSIM and blender_render.check(good, dark)
+    assert not blender_render.check(other, dark)  # another picture a tenth of a second later: no excuse
+    assert not blender_render.check(first_black(good), preview)  # a black final still fails
+
+
 def test_a_video_too_long_for_the_chunk_time_limit_goes_to_remotion(monkeypatch):
     monkeypatch.delenv("STUDIO_RENDERER", raising=False)
     calls = _calls(monkeypatch, 6, frames=71 * 30)
@@ -142,6 +160,33 @@ def test_range_runs_dump_then_blender_then_final_pass(monkeypatch, tmp_path):
     assert out.read_bytes() == b"mp4"
     assert seen == [("dump", 1, (4, 5)), ("blender", 4), ("final", "100%", (4, 5), True)]
     assert not (tmp_path / "blender_chunk_0").exists()  # dumps + EXRs are cleaned up
+
+
+def test_a_black_first_frame_gets_one_more_final_pass(monkeypatch, tmp_path):
+    """frame 0 came out black in 5 of 17 finals (13-15 Dec 2026) and each time the whole Blender render was thrown away"""
+    lead = "color=c=black:s=108x192:r=30:d=0.034[b];testsrc2=s=108x192:r=30:d=1[t];[b][t]concat=n=2"
+
+    def clip(path, graph):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", graph, "-pix_fmt", "yuv420p", str(path)], check=True)
+
+    clip(tmp_path / "x.mp4", lead)
+    assert blender_render.black_frames(tmp_path / "x.mp4")[0] == 0 and len(blender_render.black_frames(tmp_path / "x.mp4")) <= 2
+    for graphs, passes in (([lead, "testsrc2=s=108x192:r=30:d=1"], 2), (["testsrc2=s=108x192:r=30:d=1"], 1), ([lead, lead], 2)):
+        todo, n = list(graphs), []
+
+        def fake_render(vid, comp, out, timeout, frames=None, env=None, concurrency="100%", todo=todo, n=n):
+            if "REMOTION_SCENE_DUMP" in env:
+                (out.parent / "f0.json").write_text("{}")
+                (out.parent / "f0.glb").write_bytes(b"x")
+            else:
+                n.append(1)
+                clip(out, todo.pop(0))
+            return out
+
+        monkeypatch.setattr(studio, "render", fake_render)
+        monkeypatch.setattr(blender_render, "blender", lambda folder, s, t: (folder / "f0.exr").write_bytes(b"e") and {})
+        blender_render.render_range("v", "Video", (0, 0), tmp_path / "chunk_0.mp4", 600, 4)
+        assert len(n) == passes  # never more than one extra pass
 
 
 def test_a_missing_blender_frame_fails_the_chunk(monkeypatch, tmp_path):

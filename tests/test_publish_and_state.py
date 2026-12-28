@@ -161,6 +161,17 @@ def test_instagram_retries_then_single_manual_notice(world, monkeypatch):
     assert video()["status"] == "published" and world["yt_upload"] == 1
 
 
+def test_a_missing_instagram_secret_does_not_stop_youtube(world, monkeypatch):
+    """sys.exit inside env() slipped past every `except Exception`: no YouTube, no counted try, the queue stood still"""
+    monkeypatch.delenv("IG_USER_ID", raising=False)
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    for _ in range(2):
+        with pytest.raises(SystemExit):
+            publish.main()
+    v = video()
+    assert v["yt_state"] == "posted" and v["ig_state"] == "manual_notified" and v["status"] == "published"
+
+
 def test_private_youtube_upload_is_not_treated_as_posted(world, monkeypatch):
     monkeypatch.setattr(instagram, "publish", ig_ok(world))
     monkeypatch.setattr(youtube, "upload", yt_ok(world, privacy="private"))
@@ -180,6 +191,32 @@ def test_lost_state_does_not_double_post(world, monkeypatch):
     publish.main()
     assert world["ig_publish"] == 0 and world["yt_upload"] == 0
     assert video()["ig_media_id"] == "IG_OLD" and video()["yt_video_id"] == "YT_OLD"
+
+
+def test_another_film_with_the_same_title_is_not_this_film(world, monkeypatch):
+    """27 Nov, 30 Nov, 1 Dec: a new film was written down as posted with the id of an older film of the same title"""
+    h = common.load_history()
+    h["videos"].insert(
+        0,
+        {
+            "id": "old",
+            "tag": "vid-old",
+            "status": "published",
+            "created": "2026-11-15T04:00",
+            "published_at": common.now_ist().isoformat(),
+            "title": "T",
+            "yt_video_id": "YT_OLD",
+        },
+    )
+    common.save_history(h)
+    led = publish.yt_guard.empty_ledger()
+    led["uploads"].append({"ts": "2026-11-16T04:00:00+00:00", "video_id": "YT_OLD", "local_id": "old", "source": "this-repo"})
+    publish.yt_guard.save(led)
+    world["yt_recent"].append({"video_id": "YT_OLD", "title": "T #shorts", "published_at": "2026-11-16T04:00:00Z"})
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    publish.main()
+    assert world["yt_upload"] == 1 and common.load_history()["videos"][1]["yt_video_id"] == "YT1"
 
 
 def test_state_saved_even_if_youtube_crashes_process(world, monkeypatch):
@@ -212,6 +249,28 @@ def test_no_video_waits_for_make_then_is_one_red_run_and_one_issue(world, monkey
     assert len(world["issues"]) == 1 and common.load_history()["missed_slots"]
 
 
+def test_a_film_whose_release_is_gone_does_not_block_the_queue(world, monkeypatch):
+    monkeypatch.setattr(instagram, "publish", ig_ok(world))
+    monkeypatch.setattr(youtube, "upload", yt_ok(world))
+    h = common.load_history()
+    h["videos"].insert(0, {"id": "gone", "tag": "vid-gone", "status": "queued", "created": "2026-11-15T04:00", "language": "hi", "slot": "2026-11-15 04:00"})
+    common.save_history(h)
+    real = publish.run
+
+    def run(cmd, **kw):
+        if "vid-gone" in cmd and "download" in cmd:
+            raise RuntimeError("Command failed (1): release not found")
+        return real(cmd, **kw)
+
+    monkeypatch.setattr(publish, "run", run)
+    for _ in range(publish.GET_TRIES):
+        with pytest.raises(SystemExit):
+            publish.main()
+    publish.main()  # the next film posts
+    assert [v["status"] for v in common.load_history()["videos"]] == ["blocked", "published"] and world["ig_publish"] == 1
+    assert len(world["issues"]) == 1
+
+
 def test_slot_language_and_manual_button(world, monkeypatch):
     monkeypatch.setattr(instagram, "publish", ig_ok(world))
     monkeypatch.setattr(youtube, "upload", yt_ok(world))
@@ -223,6 +282,14 @@ def test_slot_language_and_manual_button(world, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["publish", "--now"])
     publish.main()  # manual button: oldest ready one, no slot needed
     assert common.load_history()["videos"][0]["slot"].endswith("manual")
+
+
+def test_a_long_title_stays_whole():
+    """the skills allow 100 letters: cut at 90 it also never matched itself again (the check against a second upload)"""
+    for n in (20, 90, 92, 93, 100):
+        t = "a" * n
+        assert youtube.shorts_title(t).startswith(t) and len(youtube.shorts_title(t)) <= 100
+        assert youtube._norm(youtube.shorts_title(t)) == youtube._norm(t)
 
 
 # ---------------- analytics ----------------

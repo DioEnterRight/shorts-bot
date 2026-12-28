@@ -18,7 +18,7 @@ import datetime as dt
 import re
 
 TIME = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
-WAIT_FOR_MAKE = dt.timedelta(minutes=45)  # a slot with nothing ready waits this long for the running Make before it is missed
+WAIT_FOR_MAKE = dt.timedelta(minutes=70)  # a slot with nothing ready waits this long for the running Make before it is missed
 
 
 def _hm(t, what):
@@ -122,7 +122,7 @@ def waiting(cfg, history, sid, now):
     if any(v.get("status") == "queued" for v in history["videos"]):
         return False
     start = dt.datetime.strptime(sid, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo)
-    return now - start < min(WAIT_FOR_MAKE, late(cfg))
+    return now - start < min(WAIT_FOR_MAKE, late(cfg) * 3 / 4)  # hourly slots: 45 min
 
 
 def work_now(cfg, history, now):

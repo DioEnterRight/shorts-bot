@@ -1,0 +1,105 @@
+diff --git a/.github/workflows/post-video.yml b/.github/workflows/post-video.yml
+index fd373d0..2e26963 100644
+--- a/.github/workflows/post-video.yml
++++ b/.github/workflows/post-video.yml
+@@ -59,13 +59,15 @@ jobs:
+           pip install -q pyyaml
+           python -m pipeline.skill_film take || echo "::warning::could not look for films that a skill sent"   # they join the queue here
+           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.scheduled }}" != "true" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else python -m pipeline.schedule; fi
++          # the numbers of YouTube + Instagram, once a day from 04:00 India time (they were a step of Make video)
++          python -c "import json, datetime as d; t = d.datetime.now(d.timezone(d.timedelta(hours=5.5))); u = json.load(open('data/analytics.json')).get('updated', '')[:10]; print('stats=' + str(t.hour >= 4 and u < f'{t:%Y-%m-%d}').lower())" >> "$GITHUB_OUTPUT"
+ 
+       - name: Install ffmpeg
+         if: steps.gate.outputs.due == 'true'
+         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+ 
+       - name: Install
+-        if: steps.gate.outputs.due == 'true'
++        if: steps.gate.outputs.due == 'true' || steps.gate.outputs.stats == 'true'
+         run: pip install -q requests==2.34.2 pyyaml==6.0.5 google-api-python-client==2.204.1 google-auth==2.63.7   # pinned: this job holds the upload tokens; update deliberately
+ 
+       - name: Post to Instagram + YouTube
+@@ -78,6 +80,17 @@ jobs:
+         if: steps.gate.outputs.due == 'true'
+         run: python -m pipeline.publish ${{ github.event_name == 'workflow_dispatch' && !inputs.scheduled && '--now' || '' }}
+ 
++      - name: Collect stats from Instagram / YouTube (+ weekly audience languages)
++        if: always() && steps.gate.outputs.stats == 'true'
++        continue-on-error: true
++        env:
++          IG_USER_ID: ${{ secrets.IG_USER_ID }}
++          IG_PAGE_TOKEN: ${{ secrets.IG_PAGE_TOKEN }}
++          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
++          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
++          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
++        run: python -m pipeline.analytics
++
+       - name: Save memory
+         if: always()
+         run: |
+diff --git a/tests/test_ticker.py b/tests/test_ticker.py
+index 06bc2bb..e9f90fc 100644
+--- a/tests/test_ticker.py
++++ b/tests/test_ticker.py
+@@ -43,6 +43,14 @@ def test_post_cron_follows_the_slots():
+         assert any((c - m) % 60 <= 5 for c in crons), f"post-video.yml: no cron within 5 min after the :{m:02d} UTC slots"
+ 
+ 
++def test_it_goes_on_when_the_daily_make_is_gone(tmp_path, monkeypatch):
++    d = tmp_path / ".github" / "workflows"
++    d.mkdir(parents=True)
++    (d / "post-video.yml").write_text((ticker.ROOT / ".github" / "workflows" / "post-video.yml").read_text(encoding="utf-8"), encoding="utf-8")
++    monkeypatch.setattr(ticker, "ROOT", tmp_path)
++    assert list(ticker.here()) == ["post-video.yml"]
++
++
+ def test_a_cron_it_cannot_stand_in_for_fails_loudly(tmp_path, monkeypatch):
+     (tmp_path / ".github" / "workflows").mkdir(parents=True)
+     (tmp_path / ".github" / "workflows" / "x.yml").write_text('on:\n  schedule:\n    - cron: "0 9 * * 1"\n')
+diff --git a/tests/test_workflows_and_config.py b/tests/test_workflows_and_config.py
+index 8816379..d72858b 100644
+--- a/tests/test_workflows_and_config.py
++++ b/tests/test_workflows_and_config.py
+@@ -52,7 +52,7 @@ def test_idle_post_runs_stop_at_the_gate():
+     st = steps(load("post-video.yml"))
+     gate = next(i for i, x in enumerate(st) if x.get("id") == "gate")
+     assert "pipeline.schedule" in st[gate]["run"]
+-    assert all(x.get("if") == "steps.gate.outputs.due == 'true'" for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
++    assert all("steps.gate.outputs." in x.get("if", "") for x in st[gate + 1 :] if "save_state" not in x.get("run", ""))
+ 
+ 
+ def test_post_takes_in_the_films_of_the_skills_before_it_looks_for_a_due_slot():
+diff --git a/tools/ticker.py b/tools/ticker.py
+index 87ac1c8..20880c9 100644
+--- a/tools/ticker.py
++++ b/tools/ticker.py
+@@ -39,6 +39,11 @@ def minutes(workflow):
+     return sorted(set(out))
+ 
+ 
++def here():
++    """the workflows this repo has (without the daily Make only Post is left)"""
++    return {wf: i for wf, i in WORKFLOWS.items() if (ROOT / ".github" / "workflows" / wf).exists()}
++
++
+ def last_due(now, mins):
+     """the latest cron time (UTC, whole minute) at or before now - GRACE"""
+     t = (now - GRACE).replace(second=0, microsecond=0)
+@@ -62,7 +67,7 @@ def last_start(repo, workflow):
+ def check(repo, ref, now, done):
+     """start every workflow whose last cron time passed with no run since. done = (workflow, cron time) already handled;
+     a failed lookup or dispatch stays out of it and is tried again next minute"""
+-    for wf, inputs in WORKFLOWS.items():
++    for wf, inputs in here().items():
+         due = last_due(now, minutes(wf))
+         if (wf, due) in done:
+             continue
+@@ -84,7 +89,7 @@ def utcnow():
+ 
+ def main(argv):
+     repo, ref = os.environ["GITHUB_REPOSITORY"], os.environ.get("GITHUB_REF_NAME") or "main"
+-    for wf in WORKFLOWS:
++    for wf in here():
+         print(f"{wf}: cron minutes {minutes(wf)}", flush=True)  # fails fast on a cron the ticker cannot read
+     once = argv[:1] == ["--once"]
+     run_for = dt.timedelta(minutes=0 if once else float(argv[0]) if argv else 345)

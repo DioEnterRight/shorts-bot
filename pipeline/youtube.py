@@ -40,8 +40,8 @@ def _client():
 
 
 def shorts_title(title):
-    title = title[:90]
-    return title if "#shorts" in title.lower() else f"{title} #shorts"[:100]
+    title = title[:100]  # YouTube's own limit; the tag only when it fits whole
+    return title if "#shorts" in title.lower() or len(title) > 92 else f"{title} #shorts"
 
 
 def _norm(s):
@@ -168,20 +168,21 @@ def stats(videos):
         from googleapiclient.discovery import build
 
         ya = build("youtubeAnalytics", "v2", credentials=_creds(), cache_discovery=False)
-        rep = (
-            ya.reports()
-            .query(
-                ids="channel==MINE",
-                startDate="2020-01-01",
-                endDate=dt.datetime.now(dt.UTC).date().isoformat(),
-                metrics="averageViewPercentage,averageViewDuration,subscribersGained",
-                dimensions="video",
-                filters="video==" + ",".join(ids[:200]),
+        for chunk in [ids[i : i + 200] for i in range(0, len(ids), 200)]:  # 200 a question; the newest films are the last ones
+            rep = (
+                ya.reports()
+                .query(
+                    ids="channel==MINE",
+                    startDate="2020-01-01",
+                    endDate=dt.datetime.now(dt.UTC).date().isoformat(),
+                    metrics="averageViewPercentage,averageViewDuration,subscribersGained",
+                    dimensions="video",
+                    filters="video==" + ",".join(chunk),
+                )
+                .execute()
             )
-            .execute()
-        )
-        for row in rep.get("rows", []):
-            out.setdefault(row[0], {}).update({"yt_avg_view_pct": round(row[1], 1), "yt_avg_view_sec": row[2], "yt_subs_gained": row[3]})
+            for row in rep.get("rows", []):
+                out.setdefault(row[0], {}).update({"yt_avg_view_pct": round(row[1], 1), "yt_avg_view_sec": row[2], "yt_subs_gained": row[3]})
     except Exception as e:  # noqa: BLE001
         log(f"YouTube Analytics skipped: {e}", "WARN")
     return out
