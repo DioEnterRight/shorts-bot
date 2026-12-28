@@ -95,7 +95,7 @@ NEED_TAGS = ("kind", "power", "year", "region")   # what every lines.json "model
 MODEL_REJECT = ("model:mismatch", "model:era", "model:missing", "model:no-facts")   # a wrong or missing model: the director rejects the step
 JUDGE_TIMEOUT = 1800                    # seconds for one Claude judge call (images read one by one)
 JUDGE_BRIEF_CAP = 24000                 # characters of fixed brief per judge call (free models' context; the evidence comes on top)
-YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-4]\d)\b")
+YEAR = re.compile(r"(?<![\d$\u20b9x\u00d7])(?<!x )(1[5-9]\d\d|20[0-4]\d)\b(?:(?<=\b[Ii]n \d{4})|(?<=\b[Ss]ince \d{4})|(?!\s*(?:x\b|\u00d7|px\b|%|\u0930\u0941\u092a|rupees|dollars|pounds|euros|people|men\b|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|days|hours)))")      # 1500 rupees, 1080 x 1920: no year
 
 PACKET = re.compile(r"<!-- packet:(\w+) -->\n(.*?)<!-- /packet -->", re.DOTALL)
 
@@ -540,7 +540,7 @@ def hand_fixes(grips: list, answers: dict | None, strict: bool) -> list[dict]:
     answers = answers or {}
     for g in grips or []:
         gid = g.get("id")
-        a = str(answers.get(gid, "unsure")).strip().lower()
+        a = judge_rules.closed(answers.get(gid, "unsure"), judge_rules.HAND_WORDS)
         a = a if a in judge_rules.HAND_WORDS else "unsure"
         if a == "ok":
             continue
@@ -919,7 +919,7 @@ def judge(packet: dict, machine: dict, claude=ask_claude, free=ask_free, round_:
                 v["verdict"] = "pass" if v["pass"] else "fix"
             v = judge_rules.complete(v, shown, call)
             hard = strict or packet.get("work") == "free"
-            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(str(a).strip().lower() == "no" for a in (v.get("answers") or {}).values())
+            others = sum(f["kind"] != "doubt" for f in hand_fixes(grips, v.get("hands"), hard)) + sum(said(a) == "no" for a in (v.get("answers") or {}).values())
             got = judge_rules.settle(v, shown, strict, others)
             if not got.pop("readable"):
                 v, err = None, "the answer names no file, place or subject for what it found"
@@ -1214,6 +1214,8 @@ def dress(packet: dict, out_dir: Path) -> dict:
     pk = dict(packet, grips=grips_of(packet))
     crops = [g["file"] for g in pk["grips"]]
     files = [f for f in pk.get("files") or [] if f not in crops] + crops
+    if pk.get("work") == "free":      # the first eight are all a free reader gets: no picture twice (its grid copy goes last)
+        files.sort(key=lambda f: "_grid" in Path(str(f)).name)
     sheet = grip_sheet(pk["grips"], Path(out_dir) / f"grip_sheet_{pk.get('step')}.jpg") if pk["grips"] else None
     if sheet:
         files = [str(sheet), *files]
@@ -1271,6 +1273,10 @@ def hook_stills(ep: Path, out: str) -> list[Path]:
     return sorted((qc_dir(ep) / out).glob("t*.jpg"))
 
 
+def _rel(ep: Path, p) -> str:
+    return Path(p).resolve().relative_to(Path(ep).resolve().parents[1]).as_posix()
+
+
 def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: str | None = None, look_at: bool = True, shoot=stills, hook=hook_stills) -> dict:
     """The film was repaired after a stage was read: does it hold, without drawing it again? The machine rules on the film as it is now, then a judge on stills of every named moment
     (gone, still, unsure). -> a result like run_step's. A pass writes qc/<slug>/mid_repaired.json, by which Gate B opens for the final (look_at False: the machine rules alone)."""
@@ -1290,6 +1296,15 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
         return {"verdict": "pass", "judge": "machine", "fixes": []}
     qc, film, faults = qc_dir(ep), film_sha(ep), open_faults(ep)
     seen = {one_draw.key(f): fault_times(ep, f) for f in faults}
+    # the repair of a later place often moves the opening too. Gate B wants it the same as in the judged mid, or named and repaired: so the opening is shown to the judge as well
+    t1 = float((load_json(ep / "out" / "hook.json") or {}).get("t1", 0))
+    hook(ep, "hook_now")
+    pairs = [(p, qc / "hook_now" / p.name) for p in sorted((qc / "hook_judged").glob("t*.jpg"))]
+    if pairs and not any(t <= t1 for v in seen.values() for t in v) and not all("SAME" in _rules_mod().node(ep, "tools/diff.mjs", _rel(ep, a), _rel(ep, b))[1] for a, b in pairs):
+        moved = {"kind": "judge:hook", "about": "other", "where": f"0.0-{t1:.1f} s, the opening", "what": "the opening was changed after it was judged (gone = it is good as it is now; still = something in it is plainly wrong)",
+                 "fix": "the opening holds as it is now"}
+        faults = [*faults, moved]
+        seen[one_draw.key(moved)] = sorted({float(b.stem[1:].split("_")[0]) for _, b in pairs})
     result = {"verdict": "pass", "judge": "machine", "fixes": []}
     by_time: dict = {}
     if faults:
@@ -1297,19 +1312,34 @@ def repairs(ep: Path, claude=ask_claude, free=ask_free, runner=None, primary: st
         by_time = {t: qc / "repair" / f"t{t:.2f}.jpg" for t in ts}
         files = [str(p) for p in shoot(ep, ts, "repair")]
         lines = (load_json(ep / "lines.json") or {}).get("lines") or []
-        packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": files, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
-                        "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
-                        "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in faults])}, qc / "judge_repair")
-        for _ in range(2):
-            result = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
-            if not only_unanswered(result):
-                break
+        room = judge_rules.FREE_IMAGES - 1 if (primary or first("judge")) == "free" else 60      # a free reader opens eight pictures, the sight check is one of them
+        groups: list[list] = []
+        for f in faults:      # no fault is asked about without its pictures, none beyond MAX_EARLIER is left out
+            both = {t for g in [*(groups[-1] if groups else []), f] for t in seen[one_draw.key(g)]}
+            if groups and len(both) <= room and len(groups[-1]) < judge_rules.MAX_EARLIER:
+                groups[-1].append(f)
+            else:
+                groups.append([f])
+
+        def look_at_group(g):
+            ts_ = {t for f in g for t in seen[one_draw.key(f)]}
+            mine = [p for p in files if any(abs(float(Path(p).stem[1:]) - t) < .006 for t in ts_)]
+            packet = dress({"episode": ep.name, "step": "rough", "stage": "repair", "film_sha": film, "files": mine, "grips": [], "style_refs": [], "lines": lines, "needs": None, "questions": [],
+                            "machine": {"verdict": "pass", "fixes": []}, "repair": True, "gaps": False, **({"work": "free"} if work == "free" else {}),
+                            "earlier": judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in g])}, qc / "judge_repair")
+            for _ in range(2):
+                r = judge(packet, {"verdict": "pass", "fixes": [], "problems": 0}, claude, free, primary=primary)
+                if not only_unanswered(r):
+                    break
+            return r
+        from pipeline import film_judge
+
+        said_ = film_judge.every(look_at_group, groups)
+        result = dict(next((r for r in said_ if r["verdict"] != "pass"), said_[0]), verdict=worst(*[r["verdict"] for r in said_]), fixes=[f for r in said_ for f in r["fixes"]])
         (qc / "director_repair.json").write_text(json.dumps(dict(result, film_sha=film), ensure_ascii=False, indent=1), encoding="utf-8")
         if result["verdict"] != "pass":
             return result
-    hook(ep, "hook_now")
-    rel = lambda p: Path(p).resolve().relative_to(ep.resolve().parents[1]).as_posix()
-    t1 = float((load_json(ep / "out" / "hook.json") or {}).get("t1", 0))
+    rel = lambda p: _rel(ep, p)
     rec = {"judged_film": (record(ep, "mid") or {}).get("film_sha"), "film": film, "checks": {k: f"qc/{ep.name}/{k}.log" for k in ("stagecheck", "framecheck")},
            "hook": {"same": [[rel(p), rel(qc / "hook_now" / p.name)] for p in sorted((qc / "hook_judged").glob("t*.jpg"))],
                     "repaired": sorted({str(f.get("where", "")).strip() for f in faults if any(t <= t1 for t in seen[one_draw.key(f)])})},
@@ -1418,7 +1448,10 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
         return dict(old, already_read=True)
     again_final = shelve_final(ep) if step == "final" else []
     # a drawn step: what the stages before it showed is asked here by name
-    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_faults(ep, step)]) if step in DRAWN else []
+    open_now = open_faults(ep, step) if step in DRAWN else []
+    # a free reader opens eight pictures: what `repairs` has shown him as gone, on this very film, is not asked again without a picture
+    shut = [one_draw.key(f) for f in open_now if f.get("about") != "film"] if step == "final" and worker == "free" and (load_json(qc_dir(ep) / "mid_repaired.json") or {}).get("film") == film_sha(ep) else []
+    earlier = judge_rules.earlier_rows([dict(f, kind="judge:blocking") for f in open_now if one_draw.key(f) not in shut])
     while True:
         work = "free" if work == "free" else work_of(ep, step, worker)   # sticky: once free work is in the step, a Claude fix round keeps the free rules
         if step == "look" and work == "free" and look.load_plan(ep) is None:
@@ -1468,7 +1501,7 @@ def run_step(ep: Path, step: str, maker=None, claude=ask_claude, free=ask_free, 
                                                                                                  "fix": "ask the film judge again"}]), False
         if read:
             words = (result.get("answer") or {}).get("earlier")
-            result["gone"] = [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules._word(words.get(e["id"])) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
+            result["gone"] = shut + [one_draw.key(e) for e in earlier if isinstance(words, dict) and judge_rules.closed(words.get(e["id"]), judge_rules.EARLIER_WORDS) == "gone"] + [one_draw.key(f) for f in (seen or {}).get("gone", [])]
         result.update(round=rnd, worker=worker, work=work, workers=sorted(set(writers)))
         write_record(ep, kept, result, film_sha(ep))
         if step in CHECKER_STAGE and result.get("judge") in ("claude", "free-strict", "none"):

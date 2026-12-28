@@ -249,11 +249,11 @@ def noisy(m: dict) -> bool:
     return bool(s) and (s["hiss"] > L["hiss"] or s["hum"] > L["hum"] or s["swell"] > L["swell"] or s["notes"] < L["notes"])
 
 
-def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None) -> list[str]:
+def shortlist(script: dict, seed: str, last: list[dict], idx: dict, n: int = 3, tried=(), want: list[str] | None = None, rest: int = WINDOW) -> list[str]:
     """n tracks: the script's moods and language first, none of the last ten films', the longest rested first among equals."""
     want, hi = want or look.moods(script), str(script.get("lang", "en")) == "hi"
     heard = lambda f: f.get("tracks") or [f["music"]]
-    used = {t for f in last[-WINDOW:] for t in heard(f)}
+    used = {t for f in last[len(last) - min(rest, len(last)):] for t in heard(f)}
     ago = {t: len(last) - 1 - k for k, f in enumerate(last) for t in heard(f)}
     rnd = random.Random(f"{seed}|{script.get('niche')}")
     rows = []
@@ -428,24 +428,27 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
         # Match the final mix gate before offering a track to either chooser.
         # Prefer the main mood, then continue a fitting cue over a needless cut.
         moods = p["moods"][:3]
-        ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods)
-        fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
-        # Only fetch a recording if the local library cannot cover this scene.
-        fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
-                                 moods[0] not in idx["music"][t]["moods"], t not in gone))
-        for t in fits:
-            m = idx["music"][t]
-            try:
-                cut = cut_part(m, p, mp)
-            except ValueError as e:
-                errors.append(str(e))
-                continue
-            if "url" in m and cands:
-                break
-            if "url" in m and not usable(m):
-                continue
-            cands.append((t, cut))
-            if len(cands) == 3 or t in gone:
+        for rest in (WINDOW, 6, 3, 1, 0):      # nothing left that fits: the tracks rest a shorter time. Mood, noise and length stay as strict
+            ranked = shortlist(script, ep.name, last, idx, len(idx["music"]), tried, moods, rest)
+            fits = [t for t in ranked if set(moods).intersection(idx["music"][t]["moods"])]
+            # Only fetch a recording if the local library cannot cover this scene.
+            fits.sort(key=lambda t: ("url" in idx["music"][t] and t not in gone,
+                                     moods[0] not in idx["music"][t]["moods"], t not in gone))
+            for t in fits:
+                m = idx["music"][t]
+                try:
+                    cut = cut_part(m, p, mp)
+                except ValueError as e:
+                    errors.append(str(e))
+                    continue
+                if "url" in m and cands:
+                    break
+                if "url" in m and not usable(m):
+                    continue
+                cands.append((t, cut))
+                if len(cands) == 3 or t in gone:
+                    break
+            if cands:
                 break
         if not cands:
             detail = "; ".join(errors[:3]) or "no eligible track after noise, availability and rotation checks"
@@ -469,6 +472,8 @@ def plan(ep: Path, work: str = "claude", choose=None, again: bool = False, idx: 
         out["tried"] = tried
     dump(f, out)
     dump(ep / "audio" / "music_plan.json", dict(mp, id=tid))
+    if again and old and (ep / "audio" / "events.json").exists():      # only the music changes: the maker's corrected cue list stays
+        return out
     ev = draft_events(script, tl, mp, idx, last, ep.name)
     if own:     # the approvals belong to the real library, not to a list handed in
         ev = sound_approved.choose(ev, tl, last, idx, SR, rest=WINDOW, starts=starts)
@@ -582,11 +587,11 @@ def _mix_cue(e: dict, idx: dict, base: Path, voice: float) -> tuple[np.ndarray, 
         x, lead = cue_sound(e, s, base, voice)
         return x, lead, s["sha256"]
 
-    from .sound_library import reviewed_audio
     if not {"verdict", "sample_sha256"} & e.keys():     # a cue of the bot's own choice names the sound only; the approval lies in the registry
         row = sound_approved.find(e["library_id"])
         x, digest = sound_approved.audio(row, SR), row["sample_sha256"]
     else:
+        from .sound_library import reviewed_audio      # only the automation has it; the skills play the approved sounds
         x, digest = reviewed_audio(e, SR), e["sample_sha256"]
     if x.ndim == 1:
         x = np.repeat(x[:, None], 2, axis=1)

@@ -51,8 +51,18 @@ def ask(prompt, files, to="judge"):
     raise Waiting(question.resolve(), answer.resolve())
 
 
-def forget():
-    """The answers used in this run could not be read as a verdict: ask again next time."""
+def answer_of(prompt, files) -> Path:
+    key = hashlib.sha256((prompt + "|".join(f.name for f in [Path(f) for f in files if Path(f).exists()][: HERE["most"]])).encode("utf-8")).hexdigest()[:12]
+    return Path(HERE["folder"]) / f"{key}.answer.json"
+
+
+def forget(one: Path | None = None):
+    """The answers used in this run could not be read as a verdict: ask again next time. one: only this answer."""
+    if one:
+        if one.exists():
+            one.replace(one.with_suffix(".refused"))
+        HERE["answers"] = [a for a in HERE["answers"] if a != one]
+        return
     for a in HERE["answers"]:
         if a.exists():
             a.replace(a.with_suffix(".refused"))

@@ -54,7 +54,13 @@ BOOKISH = {"तथा": "और", "एवं": "और", "हेतु": "के
            "भोजन": "खाना", "जल": "पानी", "गृह": "घर", "मार्ग": "रास्ता", "पुनः": "फिर", "शीघ्र": "जल्दी", "अनुसार": "हिसाब से", "कार्य": "काम", "स्थान": "जगह", "समस्या": "मुसीबत", "समाधान": "हल", "परिणामस्वरूप": "इसलिए"}
 
 
+COUNTED = "रुपये|रुपए|रुपयों|रूपये|पैसे|लोग|लोगों|आदमी|किलो|मीटर|किलोमीटर|फ़ुट|फुट|लीटर|साल|दिन|घंटे|बार|rupees|dollars|pounds|euros|people|men|women|workers|soldiers|miles|metres|meters|feet|kilos|tons|litres|gallons|days|hours|times|boxes|bags|bottles|copies|cars|houses"
+YEAR_SAID = rf"(?<![\d०-९])(?:1[5-9]\d\d|20\d\d|१[५-९][०-९]{{2}}|२०[०-९]{{2}})(?![\d०-९])(?:(?!\s+(?:{COUNTED})(?![\wऀ-ॿ]))|(?<=\b[Ii]n \d{{4}})|(?<=\b[Ss]ince \d{{4}})|(?<=\b[Bb]y \d{{4}})|(?<=सन् [\d०-९]{{4}}))"      # "1500 रुपये" and "2000 people" count something, they are no year
+BURNT = re.compile(r"(?<![ऀ-ॿ])जल(?=\s+(?:गय|गई|गए|रह|उठ|जा|कर|चुक|पड़))")      # जल गई, जल रहा: it burns, no word for water
+
+
 def bookish(text: str) -> list[str]:
+    text = BURNT.sub(" ", text)
     said = " " + " ".join(re.findall(r"[ऀ-ॣॱ-ॿ]+", text)) + " "
     return [w for w in BOOKISH if f" {w} " in said]
 
@@ -301,7 +307,7 @@ def stage_story(ep: Path, R: Report):
     fw = (first.split() or [""])[0].strip(",.।").lower()
     bad_open = re.match(r"^[\d०-९]{4}$", fw) or fw in P["openers"] or first.rstrip().rstrip("।").endswith("?")
     R.add(S, "first words", not bad_open, f'"{first[:60]}": not a year, {P["openers_text"]} or a question ({lang})')
-    years = re.findall(r"\b1[5-9]\d\d\b|\b20\d\d\b|[१][५-९][०-९]{2}|२०[०-९]{2}", text)
+    years = re.findall(YEAR_SAID, text)
     if lang == "hi":   # channels/hindi rule 2: the voice line is Devanagari only (no Latin letters, no ₹, no decimal numbers) or Hindi TTS spells it out
         latin = re.findall(r"[A-Za-z]+", text)
         R.add(S, "Devanagari voice", not latin and "₹" not in text and not re.search(r"\d[.,]\d", text),
@@ -730,12 +736,12 @@ def build_packet(ep: Path, stage: str) -> tuple[dict | None, str]:
         return None, f"the key stills show film {shot}, the episode is now {film_sha(ep)}: run the animatic stage again before the checker"
     vid = {"hook": ep / "out" / "hook.mp4", "final": ep / "out" / "final.mp4"}.get(stage)
     if vid and vid.exists():
-        strip = pk / "strip_6fps.jpg"
-        ff("-y", "-i", str(vid), "-vf", "fps=6,scale=180:-1,tile=12x12", "-frames:v", "1", str(strip))
+        strip, secs = pk / "strip_6fps.jpg", float((probe(vid).get("format") or {}).get("duration") or 60)
+        ff("-y", "-i", str(vid), "-vf", f"fps=6,scale={180 if secs <= 30 else 120}:-1,tile=12x{max(1, -int(-secs * 6 // 12))}", "-frames:v", "1", str(strip))      # as many rows as the film has: 12x12 ended at 24 s
         files.append(str(strip))
         if stage == "final":
             mute = pk / "mute_2fps.jpg"
-            ff("-y", "-i", str(vid), "-vf", "fps=2,scale=270:-1,tile=8x8", "-frames:v", "1", str(mute))
+            ff("-y", "-i", str(vid), "-vf", f"fps=2,scale={270 if secs <= 32 else 180}:-1,tile=8x{max(1, -int(-secs * 2 // 8))}", "-frames:v", "1", str(mute))
             files.append(str(mute))
     qs = QUESTIONS_FINAL if stage == "final" else QUESTIONS
     lines, _ = lines_of(ep)

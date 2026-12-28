@@ -12,7 +12,7 @@ work it out? Then take a person or a thing out of the story.
 6 AFTER IT: what new thing does each later line bring? A line that repeats is taken out.
 7 LAST LINE: which word or thing from the first lines comes back? This is "payoff".
 8 INSIDE: ask it for every line: does this line explain an inside, or how something works? Yes: one entry in "intended" with "what": "see-inside".
-9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended".
+9 UNREAL: ask it for every line: does this line say something that would look broken or impossible in a picture (a ghost, flying, a giant, upside down, bursting, a missing part, vanishing, a dream)? Yes: one entry in "intended". "what" is exactly one of: ghost, see-inside, floating, frozen, size, upside-down, broken, missing-part, magic, dream.
 10 FEELING, first the voice: every line gets "feel": plain, quiet, low, quick, loud, sad, glad, angry, afraid, surprised, wonder, tired, proud or tender. Most are plain. The wrong opinion = loud. The answer to it = quiet.
 The answer seen = low, with 0.5 before it in "pauses". The last line = plain. Then "size", one question: how big is this moment? A small thing by the way = short. A thought = mid. The one moment the film is about = long.
 Then the faces: who is seen in this line, which face, which length, on which word? "faces": [{"who": "policeman", "what": "surprise", "size": "long", "at": "prints"}]. Never the same feeling with the same length in two lines in a row. At

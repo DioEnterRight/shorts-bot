@@ -15,6 +15,6 @@ export async function demo(ctx) { const { stage } = await import('../lib/stage.j
 ```
    `kind`: counter, wall, floor, yard, street, field. The camera's distance fits the size of the thing.
 4. `python studio.py thing <video> shoot props/<name>.js`, open the pictures, repair until you would not notice it among the library's own.
-5. `python studio.py thing <video> judge props/<name>.js --kind "pressure cooker" --era 1960,2026 --region India --what "steel pressure cooker" --keywords "clearcoat=the lid; weathering=the base" --facts "..."` and a fresh judge.
+5. `python studio.py thing <video> judge props/<name>.js --kind "pressure cooker" --era 1960,2030 --region India --what "steel pressure cooker" --keywords "clearcoat=the lid; weathering=the base" --facts "..."` and a fresh judge.
    `--quality` also asks how well it is built beside the library's own things (advice only).
 6. `python studio.py thing <video> save props/<name>.js`: from now on every video can use it. Put its name into `models` of lines.json.

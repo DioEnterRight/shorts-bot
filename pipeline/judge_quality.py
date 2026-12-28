@@ -56,7 +56,7 @@ def score_round(files: list, refs: list, call, seed: str) -> dict:
         for n, f in names.items():      # one size for all: a sharper picture is no better model
             with Image.open(f) as im:
                 im.convert("RGB").resize((WIDTH, round(im.height * WIDTH / im.width))).save(tmp / n, quality=90)
-        j = _parse(call(ASK + "\n\nFILES: " + ", ".join(names), [str(tmp / n) for n in names]))
+        j = _parse(call(ASK + f"\n\nROUND {seed.rsplit('|', 1)[-1]}, FILES: " + ", ".join(names), [str(tmp / n) for n in names]))      # the round is named: a skill keeps an answer by its words
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     ok = lambda v: isinstance(v, dict) and all(type(v.get(k)) in (int, float) and 1 <= v[k] <= 5 for k in KEYS)

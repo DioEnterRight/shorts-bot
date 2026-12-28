@@ -350,6 +350,7 @@ jobs:
   film:
     needs: plan
     if: contains(fromJSON(needs.plan.outputs.run), 'film')
+    concurrency: {group: skill-proof-film, cancel-in-progress: false}      # one whole film at a time: two at once ate the same quota
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     permissions:

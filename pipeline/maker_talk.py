@@ -269,7 +269,7 @@ def maker(prompt: str) -> dict:
     return j if isinstance(j, dict) else {}
 
 
-def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
+def talk(ep: Path | None, faults: list[dict], viewer, call=None) -> None:
     """One round. viewer(rows, told) -> {id: {looks} or, told the maker's reason, {sees}}. A fault that is proven AND looks right gets second_look "no"; everything else stays."""
     faults = [f for f in faults if f["kind"] in TALK]
     if not ep or not faults:
@@ -279,7 +279,7 @@ def talk(ep: Path | None, faults: list[dict], viewer, call=maker) -> None:
         print("maker talk: no scene data (qc/<slug>/tracks.json), nobody is asked, every fault stays")
         return
     try:
-        said = ask_maker(ep, faults, s, call)
+        said = ask_maker(ep, faults, s, call or maker)      # looked up now: the skills put their own maker here
     except Exception as e:  # noqa: BLE001 - nobody answers for the maker: every fault stays
         print(f"maker talk: no answer ({str(e)[:120]})")
         return

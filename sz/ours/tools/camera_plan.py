@@ -51,7 +51,7 @@ def problems(plan: dict | None, lines: list[dict]) -> list[str]:
     ids, rows, out = [x["id"] for x in lines], {}, []
     for r in plan.get("lines") or []:
         if isinstance(r, dict):
-            rows[r.get("line")] = r
+            rows[str(r.get("line"))] = r
     if lack := [i for i in ids if i not in rows]:
         out.append(f"no camera row for {', '.join(lack)}")
     for i in (i for i in ids if i in rows):
@@ -75,7 +75,7 @@ def problems(plan: dict | None, lines: list[dict]) -> list[str]:
     if lost := [i for i in ids if not any(i in (p.get("lines") or []) for p in places)]:
         out.append(f"{', '.join(lost)} belong to no place")
     for n, p in enumerate(places, 1):
-        here, who = [i for i in ids if i in (p.get("lines") or [])], p.get("people") or {}
+        here, who = [i for i in ids if i in (p.get("lines") or [])], p["people"] if isinstance(p.get("people"), dict) else {}
         if len(here) >= 4 and (s := arc([rows[i]["side"] for i in here])) < SIDES:
             out.append(f"place {n}: every view lies within {s:.0f} degrees, {SIDES} wanted: the action is seen from one seat; stand on other sides of it")
         if len(who) < 3:

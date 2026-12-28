@@ -63,7 +63,7 @@ def open_faults(qc: Path, before: str | None = None) -> list[dict]:
 def times(f: dict, spans: dict[str, tuple[float, float]], dur: float) -> list[float]:
     """The seconds at which a fault is to be seen: the times its place names, else its line, else the middle of four lines."""
     t = f"{f.get('file') or ''} {f.get('where') or ''}"
-    out = [float(x) for x in re.findall(r"\bt(\d+\.\d+)", t)]
+    out = [float(x) for x in re.findall(r"(?:\b|_)t(\d+\.\d+)", t)]
     for a, b in re.findall(r"(\d+(?:\.\d+)?)(?:\s*(?:-|\u2013|to|and)\s*(\d+(?:\.\d+)?))?\s*(?:s|seconds)\b", t):
         out += [float(a), (float(a) + float(b)) / 2, float(b)] if b else [float(a)]
     if not out:

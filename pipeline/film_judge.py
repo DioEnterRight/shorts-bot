@@ -207,6 +207,19 @@ def ask_claude(prompt: str, files: list) -> dict:
     return j
 
 
+def every(one, jobs: list) -> list:
+    """All jobs at once, each to its end. (ex.map throws the waiting ones away when the first one raises: a skill's reader then got 5 to 7 of 20 questions a turn.)"""
+    with cf.ThreadPoolExecutor(LANES) as ex:
+        fs = [ex.submit(one, j) for j in jobs]
+    return [f.result() for f in fs]
+
+
+def about(j: dict, f: dict) -> dict:
+    """The answer about one fault; a bare word instead of an object ({"F1": "real"}) is its "says"."""
+    v = j.get(f["id"])
+    return v if isinstance(v, dict) else {"says": str(v or "none")}
+
+
 def run(*cmd: str) -> bytes:
     r = subprocess.run([str(c) for c in cmd], capture_output=True, check=False)
     if r.returncode:
@@ -432,7 +445,7 @@ def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
             return
         p = sheet(ser, 6, tmp / f"{f['id']}.jpg")
         try:
-            v = asker(ASK_CHECK.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}"), [p]).get(f["id"]) or {}
+            v = about(asker(ASK_CHECK.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}"), [p]), f)
         except Exception as e:  # noqa: BLE001 - no answer: it stays open
             print(f"film judge: no third look ({str(e)[:120]})")
             return
@@ -442,8 +455,7 @@ def look_closer(film, faults: list[dict], tmp: Path, asker) -> None:
             f["second_look"] = "no"
         elif f["third_look"] == "unsure":
             f["status"] = "small"
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        list(ex.map(one, faults))
+    every(one, faults)
 
 
 def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None:
@@ -456,15 +468,14 @@ def excuse(film, faults: list[dict], rows: list[dict], tmp: Path, asker) -> None
         p = sheet(ser, 3, tmp / f"{f['id']}_meant.jpg")
         said = f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['kind']}, {f['who']}, {f['where']}): {f['what']}\n  wanted: " + "\n  wanted: ".join(map(intended.row, have))
         try:
-            v = asker(intended.ASK_MEANT.format(style=STYLE, rows=said), [p]).get(f["id"]) or {}
+            v = about(asker(intended.ASK_MEANT.format(style=STYLE, rows=said), [p]), f)
         except Exception as e:  # noqa: BLE001 - no answer: it stays a fault
             print(f"film judge: not asked whether it is meant ({str(e)[:120]})")
             return
         f["meant"] = str(v.get("says", "none")).lower()
         if f["meant"] == "meant":
             f.update(second_look="no", seen=f"wanted by the script: {v.get('what', '')}")
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        list(ex.map(one, faults))
+    every(one, faults)
 
 
 def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker, told: bool = False) -> dict:
@@ -476,8 +487,7 @@ def fresh_eyes(film, faults: list[dict], ep: Path | None, tmp: Path, asker, told
             return asker(maker_talk.ASK_TOLD.format(style=STYLE, rows=f"{f['id']} ({p.name}, {f['from']:.2f}-{f['to']:.2f} s, {f['who']}): {maker_talk.reason(f)}"), [p]).get(f["id"]) or {}
         said = " ".join(re.findall(r'"([^"]+)"', story_of(ep, f["from"] - 1, f["to"] + 1))[:3])
         return asker(maker_talk.ASK_VIEWER.format(style=STYLE, said=f"The voice says meanwhile: {said}" if said else "", rows=f"{f['id']} ({p.name})"), [p]).get(f["id"]) or {}
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        return dict(zip([f["id"] for f in faults], ex.map(one, faults), strict=True))
+    return dict(zip([f["id"] for f in faults], every(one, faults), strict=True))
 
 
 def not_shown(film, rows: list[dict], tmp: Path, asker) -> list[dict]:
@@ -547,14 +557,13 @@ def look_again(film: list[Path], faults: list[dict], tmp: Path, asker) -> None:
             print(f"film judge: no second look ({str(e)[:120]})")
             j = {}
         for f in group:
-            v = j.get(f["id"]) or {}
+            v = about(j, f)
             f["second_look"] = str(v.get("says", "none")).lower()
             f["seen"] = str(v.get("what", ""))
             f["noticed"] = str(v.get("noticed", "")).lower()
             f["status"] = "small" if f["noticed"] == "frame" and not heavy(f) or f["kind"] == "sound" else "open"      # nobody hears a picture: a sound named by eye is a hint
     groups = [faults[i: i + 4] for i in range(0, len(faults), 4)]
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        list(ex.map(one, groups))
+    every(one, groups)
 
 
 def held(film: list[Path], ep: Path | None, dur: float, tmp: Path, asker) -> list[dict]:
@@ -645,8 +654,7 @@ def read_film(film: Path, pics: list[Path], stage: str, ep: Path | None, tmp: Pa
                 if turn:
                     raise
                 print(f"film judge: asked again ({str(e)[:120]})")
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        got = list(ex.map(one, jobs))
+    got = every(one, jobs)
     faults: list[dict] = []
     for j in got:
         for f in (clean(x, dur) for x in j["faults"] if isinstance(x, dict)):
@@ -710,15 +718,14 @@ def ask_gone(source: Path | list, faults: list[dict], out: Path, stage: str, tmp
             print(f"film judge: open faults not answered ({str(e)[:120]})")
             j = {}
         for f in group:
-            v = j.get(f["id"]) or {}
+            v = about(j, f)
             says = str(v.get("says", "")).lower()
             if f["where"] == "in the mix":      # measured, so measured again
                 says = "still" if any(d["from"] == f["from"] for d in loud) else "gone"
             f.setdefault("asked", []).append({"stage": stage, "says": says or "none", "what": str(v.get("what", ""))})
             if says == "gone":
                 f["status"] = "gone"
-    with cf.ThreadPoolExecutor(LANES) as ex:
-        list(ex.map(one, [faults[i: i + 4] for i in range(0, len(faults), 4)]))
+    every(one, [faults[i: i + 4] for i in range(0, len(faults), 4)])
 
 
 def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, again: bool = False) -> dict:
@@ -740,7 +747,7 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
         mixed = any(f["where"] == "in the mix" for f in before)      # stills of a repair say nothing about the sound, and one listening is enough unless a word was covered
         loud = drowned(ep) if mixed or not again else []
         ask_gone(pics, before, out, f"{stage}{sum(s['stage'] == stage for s in w['stages']) or ''}", tmp, asker, loud)
-        new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] != "gone")]
+        new = [f for f in new if not any(near(o, f) for o in w["faults"] if o["status"] == "open")]      # a small one from before hides nothing: it may be a big one now
         top = max([int(f["id"][1:]) for f in w["faults"]], default=0)
         for i, f in enumerate(new, top + 1):
             f.update(id=f"F{i}", found=stage, status="open")
@@ -760,6 +767,12 @@ def look(film: Path, stage: str, out: Path, ep: Path | None = None, asker=ask, a
             f.update(id=f"F{i}", found=stage, status="open" if sure else "small", second_look="real" if sure else "unsure", noticed="careful", seen="heard in the mix" if sure else "measured in the stems")
             sheet(at(pics, moments(f, 6), 620), 3, tmp / f"F{i}.jpg")
         new += have
+        for o in [o for o in w["faults"] if o["status"] == "small"]:
+            same = [f for f in new if f["second_look"] != "no" and near(o, f)]
+            if any(f["status"] == "open" for f in same):
+                o["status"] = "gone"      # it stands on the list as the new, bigger one
+            else:
+                new = [f for f in new if f not in same]
         dropped = [f for f in new if f["second_look"] == "no"]
         for f in (keep := [f for f in new if f["second_look"] != "no"]):
             d = out / "before" / f["id"]

@@ -19,7 +19,7 @@
   python studio.py precheck <video>                   hands, seats, framing, camera jumps, library things: without drawing a film
   python studio.py draw <video> rough|mid|final       each is drawn ONCE
   python studio.py repairs <video>                    faults of the rough and mid, looked at on stills: opens the way to the final
-  python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2026 --region India --what "..."]
+  python studio.py thing <video> shoot|judge|save props/x.js [--kind ... --power none --era 1950,2030 --region India --what "..."]
   python studio.py package <video> [--channel @name]  thumbnail, title, description: checks them and fills OUTPUT/<video>/
 """
 from __future__ import annotations
@@ -52,7 +52,10 @@ def pencil() -> None:
     if not f.exists():
         import setup
 
-        f.write_text("none" if setup.drawing_device()[1] is False else "card", encoding="utf-8")
+        what, real = setup.drawing_device()
+        f.write_text("card" if real else "none", encoding="utf-8")
+        if real is None:
+            print(f"{what} whether it has a graphics card: the processor draws, slowly but surely. It has one? Write the word card into {f}")
     if f.read_text(encoding="utf-8").strip() == "none" or os.environ.get("ORG_SOFT") == "1":
         os.environ["NODE_OPTIONS"] = f"{os.environ.get('NODE_OPTIONS', '')} --import={(ROOT / 'org' / 'ours' / 'gpu' / 'soft.mjs').as_uri()}".strip()
         os.environ["ORG_GPU_FLAGS"] = " "
@@ -62,6 +65,7 @@ OURS, WS = ROOT / "org" / "ours", ROOT / "org" / "ws"
 TOOLS, OUT = OURS / "tools", ROOT / "OUTPUT"
 CFG = {k: v.strip() for k, v in re.findall(r"(?m)^(skill|lang): *(.+)$", (ROOT / "config.yaml").read_text(encoding="utf-8"))}
 LANG = CFG["lang"]
+CHANNEL = (re.search(r'handle: *"?(@[\w.-]+)', (ROOT / "config.yaml").read_text(encoding="utf-8")) or ("", ""))[1].replace("@mychannel", "")      # the buyer's own, once written there
 os.environ.setdefault("ORG_ASR_MODEL", "large-v3-turbo" if LANG == "hi" else "small.en")      # chosen by measuring four listeners on a right voice (6, 2, 1 and 2 of 13 Hindi lines wrongly named)
 os.environ.setdefault("ORG_WHISPER_WORDS", os.environ["ORG_ASR_MODEL"])      # the final's sound check hears with the same one, the setup has it
 WHO = "free" if "-free-" in CFG["skill"] else "claude"
@@ -87,12 +91,46 @@ def dump(p: Path, d) -> None:
     p.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def plain(ep: Path) -> None:
+    """Windows editors and PowerShell put a mark before a text (UTF-8 with BOM) or write UTF-16; the checkers read plain UTF-8 only and would say that the file is missing."""
+    for f in [*ep.glob("*.json"), *ep.glob("*.md"), *ep.glob("*.js")]:
+        b = f.read_bytes()
+        code = "utf-8-sig" if b.startswith(b"\xef\xbb\xbf") else "utf-16" if b[:2] in (b"\xff\xfe", b"\xfe\xff") else ""
+        if code:
+            f.write_bytes(b.decode(code, "replace").replace("\r\n", "\n").encode("utf-8"))
+
+
+def script_form(ep: Path) -> str:
+    """What is wrong with the form of lines.json, in words ("" = nothing, or no readable file: written() says that). Every command reads this file, a wrong form stopped all of them, `next` too."""
+    j = load(ep / "lines.json")
+    if j is None:
+        return ""
+    rows = j.get("lines") if isinstance(j, dict) else None
+    if not isinstance(rows, list) or not rows or not all(isinstance(x, dict) and isinstance(x.get("id"), str) and isinstance(x.get("text"), str) for x in rows):
+        return 'it is one object with "lines": a list of objects, each with "id" and "text" ({"lang": "' + LANG + '", "lines": [{"id": "l1", "text": "...", "shows": ["..."]}], ...})'
+    if len({x["id"] for x in rows}) < len(rows):
+        return "two lines have the same id"
+    if str(j.get("lang", "en")) != LANG:
+        return f'"lang": "{LANG}" is missing or another one: the rules of the wrong language would be asked'
+    if odd := [k for k in ("models", "models_needed") if not isinstance(j.get(k) or [], list) or not all(isinstance(m, dict) for m in j.get(k) or [])]:
+        return f'{" and ".join(odd)}: a list of objects like {{"what": "...", "kind": "...", "module": "build"}}'
+    p = j.get("pauses") or {}
+    if not isinstance(p, dict) or not all(isinstance(v, (int, float)) for v in p.values()):
+        return '"pauses" is {"<line id>": <seconds, a number>}'
+    if LANG == "hi" and (odd := [f"{x['id']} ({len(str(x.get('roman') or '').split())} for {len(x['text'].split())})" for x in rows if len(str(x.get("roman") or "").split()) != len(x["text"].split())]):
+        return '"roman" has exactly one word for each Devanagari word; not so in ' + ", ".join(odd)
+    return ""
+
+
 def ep_of(slug: str, there: bool = True) -> Path:
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
         stop("a video's name has small letters, digits and hyphens only, for example lost-watch")
     ep = WS / "episodes" / slug
     if there and not (ep / "answers.json").exists():
         stop(f"there is no video '{slug}' yet: python studio.py new {slug} --topic \"...\"")
+    plain(ep)
+    if there and (bad := script_form(ep)):
+        stop(f"org/ws/episodes/{slug}/lines.json has a wrong form: {bad}. Its form: guide/script.md. Repair that place, then run the same command again")
     return ep
 
 
@@ -168,6 +206,7 @@ def desk():
         judge_rules.closed_fixes = closed_fixes
 
         director.step_packet = step_packet
+        variety.BRIEF = variety.BRIEF | {"final": tuple(s for s in variety.BRIEF["final"] if s != "slot")}      # the buyer uploads
         variety.GATES = {"script": tuple(g for g in variety.GATES["script"] if g != "voice"), "mid": ("caption",), "final": ("music", "cues")}      # the buyer chooses the voice
     return director
 
@@ -268,7 +307,19 @@ def judges() -> dict:
     from desk import brain
 
     brain.HERE["most"] = 8 if WHO == "free" else None
-    return {"claude": brain.ask if WHO == "claude" else None, "free": brain.ask if WHO == "free" else None}
+
+    def whole(prompt, files):
+        """A free judge's answer that leaves numbered questions out is no verdict. Kept, the same file would be read again for ever, and its "reject" would stay on this input."""
+        t = brain.ask(prompt, files)
+        asked = re.findall(r"(?m)^(\d+)\. ", prompt.split("\n\nQUESTIONS:\n", 1)[1].split("\n\n", 1)[0]) if "\n\nQUESTIONS:\n" in prompt else []
+        said = json.loads(re.search(r"\{.*\}", t, re.DOTALL)[0]).get("answers")
+        if asked and not (isinstance(said, dict) and all(str(said.get(n) or "").strip() for n in asked)):
+            f = brain.HERE["answers"].pop()
+            f.replace(f.with_suffix(".refused"))
+            print("The last answer left questions out: a fresh reader is needed who answers every numbered question.")
+            return brain.ask(prompt, files)
+        return t
+    return {"claude": brain.ask if WHO == "claude" else None, "free": whole if WHO == "free" else None}
 
 
 def rules(ep: Path, stage: str):
@@ -298,6 +349,10 @@ def lines_sha(ep: Path) -> str:
 def passed(ep: Path, step: str) -> bool:
     r = load(qc(ep) / f"director_{step}.json", {}) or {}
     if step == "script" and r.get("lines_sha") != lines_sha(ep):
+        return False
+    if step == "camera" and {str(x.get("line")) for x in (load(ep / "camera.json", {}) or {}).get("lines") or [] if isinstance(x, dict)} != {x["id"] for x in (load(ep / "lines.json", {}) or {}).get("lines", [])}:
+        return False      # the script got another line since, and the plan has no camera for it
+    if step == "final" and r.get("film") != film_mark(ep):      # drawn again after the judge's pass: nobody has seen this one
         return False
     if step == "final" and desk().open_faults(ep):      # one list from stage to stage: a final counts only when it is empty
         return False
@@ -446,14 +501,14 @@ def c_new(a) -> int:
     ready = load(OURS / "sound" / "voices.json")[LANG]["choices"]
     if eng != "own" and nm not in ready.get(eng, {}):
         stop(f"no voice '{a.voice}': python studio.py voices")
-    ep.mkdir(parents=True)
+    ep.mkdir(parents=True, exist_ok=True)      # a `new` that was stopped in the middle, or a file written before it
     work(ep).mkdir(parents=True, exist_ok=True)
     mood = [m.strip() for m in (a.mood or "").split(",") if m.strip()]
-    dump(ep / "answers.json", {"topic": a.topic, "voice": a.voice, "style": a.style, "mood": mood, "lang": LANG})
     d = desk()
     d.start_video(ep)
-    if WHO == "free":      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)
+    if WHO == "free" or (a.style != "surprise" and "own" in shapes[a.style]["p"]):      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)
         variety.plan_episode(ep, LANG, WHO, {"niche": a.niche, "mood": mood or ["curious"], "topic": a.topic}, structure=None if a.style == "surprise" else a.style)
+    dump(ep / "answers.json", {"topic": a.topic, "voice": a.voice, "style": a.style, "mood": mood, "lang": LANG})      # last: this file says that the video is there
     print(f"'{a.video}' is ready.")
     return c_next(a)
 
@@ -601,6 +656,12 @@ def craft(part: str, ep: Path) -> str:
     return "\n\n".join(out)
 
 
+def hooked(vp: dict, words: list) -> list:
+    """Line 1 has the hook's own length."""
+    h = ((vp.get("hook") or {}).get("p") or {}).get("words")
+    return [min(max(words[0], h[0]), h[1]), *words[1:]] if h else words
+
+
 def c_brief(a) -> int:
     from desk import look, variety
 
@@ -608,7 +669,7 @@ def c_brief(a) -> int:
     j = load(ep / "lines.json", {}) or {}
     ans = load(ep / "answers.json")
     if a.step == "script":
-        t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=j.get("niche"), variety_plan=variety.load_plan(ep))
+        t = d.step_brief("script", LANG, WHO == "claude", seed=ep.name, niche=None, variety_plan=variety.load_plan(ep))
         from desk import sketches
 
         t = "\n\n".join(x for x in (sketches.chosen(load(ep / "story.json")), craft("script", ep), t) if x)
@@ -628,7 +689,7 @@ def c_brief(a) -> int:
     if a.step == "script" and (vp := variety.load_plan(ep)) and "tempo" in vp and "lines" in (vp.get("structure") or {}).get("p", {}):
         n = vp["structure"]["p"]["lines"][0]
         t += (f"\n\nWORDS OF EACH LINE ({n} lines, this is the TEMPO of the plan worked out; two words more or less are fine): "
-              + ", ".join(f"l{i} {w}" for i, w in enumerate(variety.beat_words(vp["tempo"]["p"]["pattern"], n, 130 if LANG == "hi" else 180), 1))
+              + ", ".join(f"l{i} {w}" for i, w in enumerate(hooked(vp, variety.beat_words(vp["tempo"]["p"]["pattern"], n, 130 if LANG == "hi" else 180)), 1))
               + f"\nAn option that this story has no person, rule or thing for: python studio.py swap {ep.name} angle|hook|tempo|voice|cast|place|prop gives another one. Never bend the story to an option.")
     faults = d.open_faults(ep) if a.step in ("mid", "final") else []
     head = [f"# {a.step.upper()} of {ep.name}", f"Topic: {ans['topic']}", f"Style: {ans['style']}  Mood: {', '.join(ans['mood']) or 'choose what the story needs'}",
@@ -731,6 +792,8 @@ def c_judge(a) -> int:
             res = {"verdict": "fix", "judge": "second reader", "fixes": weak, "notes": []}
         else:
             res = d.run_step(ep, step, runner=rules, primary=WHO, worker=WHO, film=watch, **judges())
+        if d.only_unanswered(res):      # every named row is a question the reader left open: the same words would find the same answer file for ever
+            brain.forget()
         if step == "script":
             dump(qc(ep) / "script_machine.json", res.get("fixes") if res.get("judge") == "machine" else [])
         if step == "script" and res.get("judge") not in ("none", "machine"):
@@ -746,6 +809,7 @@ def c_judge(a) -> int:
     except brain.Waiting as w:
         return waiting(w, f"python studio.py judge {ep.name} {step}")
     if step == "final" and res["verdict"] == "pass":
+        dump(qc(ep) / "director_final.json", dict(load(qc(ep) / "director_final.json"), film=film_mark(ep)))
         note_last(ep)
     return told(ep, step, res)
 
@@ -756,8 +820,14 @@ def readers(ep: Path, stage: str) -> tuple:
 
     sha = hashlib.sha256((ep / "out" / f"{stage}.mp4").read_bytes()).hexdigest()[:12]
 
+    once: set = set()
+
     def asked(prompt, files, **to):
-        return json.loads(re.search(r"\{.*\}", brain.ask(f"(film {sha})\n{prompt}", files, **to), re.DOTALL)[0])
+        q = f"(film {sha})\n{prompt}"
+        if q in once:      # asked twice in one run: that one answer could not be used, only it is asked anew
+            brain.forget(brain.answer_of(q, files))
+        once.add(q)
+        return json.loads(re.search(r"\{.*\}", brain.ask(q, files, **to), re.DOTALL)[0])
 
     maker_talk.maker = lambda prompt: asked(prompt, [], to="maker")
     return asked, maker_talk.maker
@@ -809,6 +879,14 @@ def c_approve(a) -> int:
     d = load(ep / "approvals.json", {}) or {}
     d[a.step] = {"words": a.words, "at": time.strftime("%Y-%m-%d %H:%M"), "lines_sha": lines_sha(ep)} | ({"film": film_mark(ep)} if a.step == "final" else {})
     dump(ep / "approvals.json", d)
+    if a.step == "script" and WHO == "free":      # these worked examples are used up: the next video gets others
+        from desk import look, variety
+
+        plan = variety.load_plan(ep)
+        if not variety.own(plan):
+            look.note_example(LANG, look.example_for(LANG, ep.name, None))
+        if plan:
+            variety.note_shown(plan, "script", LANG)
     return c_next(a)
 
 
@@ -877,6 +955,8 @@ def c_voice(a) -> int:
         named(ep, run(sys.executable, "-m", "desk.hear", ep, *(["--ok", a.ok, "--said", a.said or ""] if a.ok else ["--second"]), cwd=ROOT))
         return c_next(a)
     if a.voice:
+        if a.voice != "own" and a.voice.partition(":")[0] not in ("edge", "kokoro"):
+            stop("no such voice: python studio.py voices")
         ans["voice"] = a.voice
         dump(ep / "answers.json", ans)
     eng, _, nm = ans["voice"].partition(":")
@@ -889,7 +969,10 @@ def c_voice(a) -> int:
         stop(f"{e} (lines.json: \"who\" and \"voices\", see the script brief)")
     if eng == "own":
         st["own"] = {}
-        V.make(ep, "own", engines={"own": own_voice(ep)}, st=st)
+        try:
+            V.make(ep, "own", engines={"own": own_voice(ep)}, st=st)
+        except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as e:
+            stop(f"your recordings could not be used: {str(e)[:300]}\nguide/voice.md says how they are named. Then: python studio.py voice {ep.name} own")
     elif eng in ("edge", "kokoro"):
         if nm:
             if nm not in st["choices"][eng]:
@@ -897,11 +980,17 @@ def c_voice(a) -> int:
             st[eng]["voice"] = nm
         try:
             V.make(ep, eng, engines=spoken_once(ep, V), st=st)
+        except (ValueError, KeyError, TypeError) as e:      # the voice answered, the script has a slip: waiting never helps
+            stop(f"lines.json has a slip: {str(e)[:300]}\nRepair that place, then: python studio.py voice {ep.name}")
         except Exception as e:  # noqa: BLE001 - a buyer needs the way out, not our error list
+            if "no voice could speak" not in str(e):
+                stop(f"the listener could not be loaded: {str(e)[:200]}\nIt comes once from huggingface.co and needs the internet. Then: python studio.py voice {ep.name}")
             stop(f"the voice could not be made: {str(e)[:200]}\n" + ("The free online service does not answer now. Wait a few minutes and run the same command again, the lines spoken so far are kept, or take an offline voice: python setup.py --offline-voice, then "
                                                                     f"python studio.py voice {ep.name} kokoro:{next(iter(st['choices']['kokoro']))}" if eng == "edge" else "Is the offline voice there? python setup.py --offline-voice"))
     else:
         stop("no such voice: python studio.py voices")
+    if (long := seconds(ep) + 3.4) > 89:      # marks.measure refuses it, and would say so only when everything is drawn
+        stop(f"the film would be {long:.0f} s long with its end card, 89 s is the most: shorten the script, judge it again, then the voice again")
     print("the voice is made; now it is heard once and compared with the script (up to 10 minutes on a slow computer: let it run in the background)", flush=True)
     named(ep, run(sys.executable, "-m", "desk.hear", ep, cwd=ROOT))
     OUT.joinpath(ep.name).mkdir(parents=True, exist_ok=True)
@@ -915,6 +1004,8 @@ def c_look(a) -> int:
 
     ep = ep_of(a.video)
     need(ep, "camera")
+    if a.anchor and a.anchor.startswith("look_frames/") and not (OURS / a.anchor).is_file():      # else another light is taken without a word, and the film is measured against it
+        stop(f"there is no light picture {a.anchor}: python studio.py styles names them, for example look_frames/{next(iter(sorted(p.name for p in (OURS / 'look_frames').glob(Path(a.anchor).name.split('.')[0] + '*'))), 'sun_shafts.level.jpg')}")
     if not (ep / "main.js").exists():
         import look_film
 
@@ -1034,7 +1125,7 @@ def c_draw(a) -> int:
         ch, parts = 3, ep / "out" / "chunks"
         parts.mkdir(parents=True, exist_ok=True)
         must(sys.executable, TOOLS / "chunk_keep.py", ep, dur, ch)
-        n = int(-(-dur // ch))
+        n = max(1, int(-(-(dur - 1 / 60) // ch)))      # a rest of less than half a picture is no chunk: it would be a film without a picture
         for i in range(n):
             f = parts / f"c{i:03d}.mp4"
             if not f.exists() or not f.stat().st_size:
@@ -1059,6 +1150,9 @@ def c_repairs(a) -> int:
         res = d.repairs(ep, runner=rules, primary=WHO, **judges())
     except brain.Waiting as w:
         return waiting(w, f"python studio.py repairs {ep.name}")
+    if any(str(f.get("kind")) == "doubt" or str(f.get("kind")).endswith(":unanswered") for f in res.get("fixes") or []):      # the reader could not say it: the same words would find the same answer file for ever
+        brain.forget()
+        print("The reader left a question open. Run the same command again and give it to another fresh reader; still open: draw that place so that it is clearly seen.")
     for f in res.get("fixes") or []:
         print(f"- {f.get('where')}: {f.get('what')}\n    fix: {f.get('fix')}")
     print(f"REPAIRS: {res['verdict']}")
@@ -1082,6 +1176,8 @@ def c_thing(a) -> int:
     if a.do == "judge":
         if not a.kind:
             stop("say what it is: --kind \"pressure cooker\" --power none --era 1960,2026 --region India --what \"...\"")
+        if not re.fullmatch(r"\d{4},\d{4}", a.era):
+            stop("--era is two years: --era 1960,2026")
         entry = {"id": mid, "what": a.what or a.kind, "type": a.what or a.kind, "module": f"org/ours/lib/{LANG}/{a.module}", "episode_path": a.module, "demo": f"m={a.module.removesuffix('.js')}",
                  "tags": {"kind": a.kind, "power": a.power, "era": [int(x) for x in a.era.split(",")], "region": a.region, "scale": a.scale}, "copy_for": f"org/ours/lib/{LANG}/{a.module}", "grips": [], "opens": [],
                  "facts": a.facts or "[A] = assumed", "source": f"own work, made for {ep.name}", "licence": "own work",
@@ -1126,6 +1222,9 @@ def c_package(a) -> int:
     ep = ep_of(a.video)
     need(ep, "final!")
     j = load(ep / "thumb.json")
+    box = lambda b: isinstance(b, list) and len(b) == 4 and all(isinstance(v, (int, float)) for v in b)
+    if j and not (isinstance(j, dict) and isinstance(j.get("t"), (int, float)) and box(j.get("hero")) and box(j.get("prop")) and isinstance(j.get("words"), str)):
+        stop('thumb.json has a wrong form: {"t": 12.4, "hero": [x, y, w, h], "prop": [x, y, w, h], "words": "ONE *WORD*", "option": "..."}, numbers without quotation marks (guide/package.md)')
     if not j or not (ep / "UPLOAD.md").exists() or not (ep / "meta.json").exists():
         stop("write thumb.json, UPLOAD.md and meta.json first: guide/package.md")
     d = f"qc/{ep.name}/thumb"
@@ -1135,7 +1234,7 @@ def c_package(a) -> int:
     if j.get("option") not in kinds and (j.get("option") or not (ep / "variety" / "plan.json").exists()):
         stop("choose the thumbnail's layout, \"option\" in thumb.json: " + "; ".join(f"{k} ({o['what']})" for k, o in kinds.items()))
     opt = ["--option", j["option"]] if j.get("option") else []
-    must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], *opt)
+    must(sys.executable, TOOLS / "thumb.py", ep, "--still", still, "--hero", ",".join(map(str, j["hero"])), "--prop", ",".join(map(str, j["prop"])), "--words", j["words"], "--mark", a.channel, *opt)
     if run(sys.executable, TOOLS / "org_rules.py", ep, "--stage", "publish"):
         return 1
     from desk import marks
@@ -1218,9 +1317,9 @@ def main() -> int:
     add("precheck", c_precheck, "video")
     add("draw", c_draw, "video", ("stage", {"choices": ("rough", "mid", "final")}))
     add("repairs", c_repairs, "video")
-    add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2026"},
+    add("thing", c_thing, "video", ("do", {"choices": ("shoot", "judge", "save")}), "module", kind={"default": ""}, power={"default": "none"}, era={"default": "1950,2030"},
         region={"default": "India" if LANG == "hi" else "any"}, what={"default": ""}, facts={"default": ""}, keywords={"default": ""}, scale={"type": float, "default": 1.0}, quality={"action": "store_true"})
-    add("package", c_package, "video", channel={"default": ""})
+    add("package", c_package, "video", channel={"default": CHANNEL})
     a = ap.parse_args()
     if a.fn in (c_look, c_stills, c_precheck, c_draw, c_repairs, c_thing, c_package) or (a.fn is c_judge and a.step not in ("script", "camera")):
         pencil()

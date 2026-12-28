@@ -39,7 +39,7 @@ def _json(p: Path):
 
 
 def _plain(s) -> str:
-    return " ".join(re.findall(r"[\w\u0900-\u097f]+", str(s or "").lower()))
+    return " ".join(re.findall(r"[\w\u0900-\u0963\u0966-\u097f]+", str(s or "").lower()))
 
 
 def key(e: dict) -> str:

@@ -36,7 +36,11 @@ def alike(a: str, b: str) -> bool:
         return all(alike(i, j) for i, j in zip(v, w, strict=True))
     if LANG != "hi":
         return a.replace(" ", "") == b.replace(" ", "")
+    if any(c.isdigit() for c in a + b):      # a digit has no sound here: 40 and 90 were "the same sound"
+        return a.replace(" ", "") == b.replace(" ", "")
     x, y = "".join(map(sounds, v)), "".join(map(sounds, w))
+    if not x or not y:
+        return a == b
     if len(v) == len(w) == 1 and x and y and x != y:
         vowel = lambda s: s[-1] if s[-1] in "aeiou" else ""
         if vowel(x) and vowel(y) and vowel(x) != vowel(y) or x[0] != y[0] or len(min(x, y, key=len)) < 3:      # मेरा, तेरा: the start too. बोला, बोली: the end is the meaning. A very short word is right or wrong
@@ -61,11 +65,13 @@ def listen(name: str, vo: Path, tl: dict, lines: list, R) -> dict:
     from scipy.signal import resample_poly
 
     model = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=max(4, (os.cpu_count() or 4) - 2))
+    digits = [i for t, i in model.hf_tokenizer.get_vocab().items() if any(c in "0123456789" for c in t) and not t.startswith("<|")]      # चालीस, not 40 (as desk/org_voice.py hear does it)
     a, sr = sf.read(str(vo), dtype="float32", always_2d=True)
     a, heard = resample_poly(a.mean(axis=1), 16000, sr).astype("float32"), {}
     for x in lines:
         t0, t1 = R.line_span(tl, x["id"])
-        segs, _ = model.transcribe(a[int(max(0, t0 - .15) * 16000):int((t1 + .25) * 16000)], language=LANG, beam_size=5, condition_on_previous_text=False)
+        segs, _ = model.transcribe(a[int(max(0, t0 - .15) * 16000):int((t1 + .25) * 16000)], language=LANG, beam_size=5, condition_on_previous_text=False,
+                                   suppress_tokens=[-1] if any(c.isdigit() for c in x["text"]) else [-1, *digits])
         heard[x["id"]] = " ".join(s.text for s in segs)
     return heard
 

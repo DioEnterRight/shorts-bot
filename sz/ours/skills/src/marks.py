@@ -87,7 +87,7 @@ def card(channel: str, question: str, t: float) -> Image.Image:
 
 
 def probe(film: Path) -> dict:
-    return json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(film)], check=True, capture_output=True, text=True).stdout)
+    return json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_format", "-show_streams", "-of", "json", str(film)], check=True, capture_output=True).stdout.decode("utf-8", "replace"))
 
 
 def apply(film: Path, out: Path, channel: str, question: str) -> None:

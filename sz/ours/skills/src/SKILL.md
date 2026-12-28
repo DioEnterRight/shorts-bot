@@ -23,7 +23,7 @@ write whole files, do not explain them.
 
 ## 1. Set up (once)
 1. `python "<this folder>/setup.py" --check` tells what this computer has.
-2. Something missing? Tell the buyer what it is for, ask, then `python "<this folder>/setup.py" --install-tools`. (No Python at all: Windows `winget install Python.Python.3.12`, macOS `brew install python`.)
+2. Something missing? Tell the buyer what it is for, ask, then `python "<this folder>/setup.py" --install-tools`. (No Python at all: Windows `winget install Python.Python.3.12`, macOS `brew install python@3.13`; 3.14 and newer do not work yet.)
 3. The buyer picks an empty folder. `python "<this folder>/setup.py" "<that folder>"` (5 to 15 minutes, mostly downloads). From here on work inside that folder.
 
 ## 2. Ask (every video)

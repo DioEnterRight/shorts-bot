@@ -37,6 +37,7 @@ DOCS = ("CHARACTER_STANDARD.md", "LOOK_LIBRARY.md", "MISTAKES.md", "MODEL_KEYWOR
 WORDS = [
     (r"C:/Users/Asus/[^\s\"'`)\]]*", ""), (r"[A-Z]:/(?:s6|backup|tmp)[^\s\"'`)\]]*", ""),
     (r"\s*\((?:owner|Dio)[^()\n]{0,80}\)", ""), (r"\bDio's own words\b", "the rule"), (r"\bDio's\b", "the maker's"), (r"\bDio\b", "the maker"),
+    (r"(?i)\bthe \*{0,2}cons ?& ?coins\*{0,2}(?= (?:hindi )?channel)", "the"),
     (r"\bCONS & COINS\b", "MY CHANNEL"), (r"(?i)\bcons ?(?:&|and|-and-) ?coins(?:-sz)?\b", "the channel"), (r"(?i)segment ?zero\w*", "ORG"),
     (r"\bSZ(?=[0-9])", "M"), (r"\bSZ_", "ORG_"), (r"\bSZ\b", "ORG"), (r"szjudge_", "judge_"),
     (r"(?<![A-Za-z0-9])sz_(?=[a-z])", "org_"), (r"(?<![A-Za-z0-9_])sz/", "org/"), (r"([\"'])sz\1", r"\1org\1"), (r"\bsz-(?=[a-z*])", "org-"), (r"\bsz\.ours", "org.ours"), (r"sfx/sz\b", "sfx/org"),
@@ -199,6 +200,9 @@ def brains(s: Skill) -> None:
     craft = dict(PACKET.findall((SRC / "craft.md").read_text(encoding="utf-8")))
     use |= {f"sz_craft_{k}": craft[f"free_{k}"] for k in ("script", "camera", "film") if s.who == "free"}      # Claude reads the menu in desk/story_craft.py
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
+    use = {k: re.sub(r"\blib/(?:en|hi)/INDEX\.json", "org/ours/lib/INDEX.json", v) for k, v in use.items()}      # a skill has one library only
+    if s.who == "claude":      # the channel tells true stories only; a buyer may bring his own
+        use = {k: swap(v, ("A true micro-history with a twist on", "A story, true or the buyer's own, with a twist on")) if k == "sz_script" else v for k, v in use.items()}
     if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels
         use["sz_script"] += "\n" + own["hindi"].strip()
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
@@ -219,11 +223,11 @@ def library(s: Skill) -> None:
     vis = PACK / "plugin" / "skills" / "org-visual"
     s.tree(vis / "engine", "studio/org/pack/plugin/skills/org-visual/engine", lambda r: r in need)
     for d in ("look_pack", "references", "tools", *(("catalog", "templates", "stages") if s.lang == "en" else ("templates", "stages"))):
-        s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r != "nb.mjs")
-    if s.lang == "en":
-        s.put(vis / "CATALOG.md", "studio/org/pack/plugin/skills/org-visual/CATALOG.md")
+        s.tree(vis / d, f"studio/org/pack/plugin/skills/org-visual/{d}", lambda r: r not in ("nb.mjs", "look-targets.md", "feedback.md"))      # these two books send the reader to paid picture and voice services and to files that are not here
     for sk in ("org-setup", "org-story", "org-sound", "org-publish"):
         s.tree(PACK / "plugin" / "skills" / sk, f"studio/org/pack/plugin/skills/{sk}", lambda r: r not in ("SKILL.md", "references/connectors.md"))
+    if s.lang == "en":      # studio.py library points to it
+        s.put(vis / "CATALOG.md", "studio/org/pack/plugin/skills/org-visual/CATALOG.md")
     story = s.studio / "org/pack/plugin/skills/org-story/references/script.md"
     t = story.read_text(encoding="utf-8")
     near = "A lighthouse keeper switched off his own light on the stormiest night of the year."      # too near to a film that somebody else has made
@@ -234,8 +238,12 @@ def library(s: Skill) -> None:
     # ours: the helpers of the engine and this language's things only
     for f in sorted((OURS / "lib").glob("*.js")):
         s.put(f, f"studio/org/ours/lib/{f.name}")
-    s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith("_demo.js"))
+    s.tree(half, f"studio/org/ours/lib/{s.lang}", lambda r: r != "INDEX.json" and not r.endswith(("_demo.js", "_test.js", "swatch_aged.js", "see_inside_show.js")) and not r.startswith("cast/proof/"))
     s.tree(OURS / "lib" / "tex", "studio/org/ours/lib/tex")
+    ward = s.studio / "org/ours/lib/hi/sets/hospital_ward.js"
+    lamp = "await import('../props/grocery_part.js').catch(() => null)"
+    if s.lang == "hi" and lamp in (w := ward.read_text(encoding="utf-8")):      # the lamp over the board is a part of the English grocery: a file that is not there ends the drawing of the whole film. Without it until the ward has its own lamp
+        ward.write_text(w.replace(lamp, "null"), encoding="utf-8", newline="\n")
     if s.lang == "hi":      # every film starts from the engine's film.js; the engine's own one is an English story
         s.text("studio/org/pack/plugin/skills/org-visual/engine/film.js", (SRC / "film_start_hi.js").read_text(encoding="utf-8"))
         s.tree(OURS / "sets", "studio/org/ours/sets", lambda r: not r.endswith("_demo.js"))
@@ -243,9 +251,10 @@ def library(s: Skill) -> None:
     s.text("studio/org/ours/lib/INDEX.json", json.dumps({"about": f"The only library of this skill ({s.lang}).", "entries": [dict(e, path=clean(e["path"])) for e in lib["entries"] if e["path"].startswith("sz/") and here(e["path"])]}, ensure_ascii=False, indent=1))
     m = json.loads((OURS / "models" / "INDEX.json").read_text(encoding="utf-8"))
     m["entries"] = [e for e in m["entries"] if here(e["module"])]
-    for e in m["entries"]:      # our proof folders are not shipped; a saved model keeps its GLB
-        if e.get("glb"):
-            s.put(ROOT / e["glb"], f"studio/{clean(e['glb'])}")
+    for e in m["entries"]:      # our proof folders and the GLB copies are not shipped, a film uses the .js; a build that is not saved yet keeps its row as it is, so that desk/director.py facts() leaves it out
+        if (ROOT / str(e.get("glb") or "none")).is_file() or not str(e.get("proof", "")).startswith("sz/ours/models/proof/"):
+            e.pop("glb", None)
+            e.pop("proof", None)
     s.text("studio/org/ours/models/INDEX.json", clean(json.dumps(m, ensure_ascii=False, indent=1)))
     s.put(OURS / "models" / "MODELS.md", "studio/org/ours/models/MODELS.md", lambda t: "> Building a thing goes by guide/new_thing.md: `python studio.py thing`.\n\n" + book(t))
     s.tree(OURS / "models" / "quality_refs", "studio/org/ours/models/quality_refs")
@@ -254,6 +263,7 @@ def library(s: Skill) -> None:
 
 def book(t: str) -> str:
     """The workshop's own programs are not in the skill: a buyer's AI that reads their commands would run them. One command does it here."""
+    t = re.sub(r"python -m (?:pipeline|desk)\.look plan <episode>", "python studio.py look <video> --plan", t)
     return re.sub(r"(?:PYTHONUTF8=1 )?(?:python|node|bash) (?:-m (?:pipeline|desk)\.\w+|(?:sz|org)/ours/tools/[\w.]+|tools/(?:cast|bat|model|spares)\w*\.\w+)[^`\n|]*", "python studio.py thing ...", t)
 
 
@@ -261,7 +271,7 @@ def rules(s: Skill) -> None:
     for t in TOOLS:
         edit = None
         if t == "add-ours.mjs":
-            edit = lambda x: swap(x, ("path.join(OURS, '..', '..', ...'.claude/skills/animated-shorts-kit/code/public/fonts/Poppins-ExtraBold.ttf'.split('/'))", "path.join(OURS, 'fonts', 'Poppins-ExtraBold.ttf')"))
+            edit = lambda x: swap(x, ("path.join(OURS, '..', '..', 'toon2d', 'fonts', 'Poppins-ExtraBold.ttf')", "path.join(OURS, 'fonts', 'Poppins-ExtraBold.ttf')"))
         elif t == "sz_rules.py":
             edit = lambda x: x.replace("sz/ours/requirements-sz.txt", "requirements.txt")
         elif t == "thumb.py":
@@ -273,14 +283,22 @@ def rules(s: Skill) -> None:
     for d in DOCS:
         edit = None
         if d == "MISTAKES.md":      # how our own bot went wrong is no buyer's business
-            edit = lambda t: re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t)
+            edit = lambda t: "# Mistakes already made\n\nRead at the start of every video. `check` names what catches each one.\n\n" + re.sub(r" \| where: [^|]*(?=\|)", " ", re.sub(r"(?m)^- .*\| kind: process:.*\n", "", t[t.index("## "):]))
+        elif d == "RULES_PACKET.md":
+            keep = "VOICE: 160-185 words a minute" if s.lang == "hi" else "VOICE: 230-250 words a minute"
+            edit = lambda t: re.sub(r"VOICE: 230-250 wpm \(stock English\), 160-185 wpm \(private English narrator or Hindi\)", keep, t if s.lang == "hi" else re.sub(r"(?s)<!-- packet:sz-rules-hi -->.*?<!-- /packet:sz-rules-hi -->\n?", "", t))
         elif d in ("CHARACTER_STANDARD.md", "MODEL_STANDARD.md", "LOOK_LIBRARY.md"):
             edit = lambda t: note + book(t)
         s.put(OURS / d, f"studio/org/ours/{d}", edit)
     s.put(ROOT / "toon2d" / "fonts" / "Poppins-ExtraBold.ttf", "studio/org/ours/fonts/Poppins-ExtraBold.ttf")
     s.put(ROOT / "toon2d" / "fonts" / "OFL-Poppins.txt", "studio/org/ours/fonts/OFL-Poppins.txt")
     for f in sorted((OURS / "variety").glob("*.json")):
-        d = json.loads(f.read_text(encoding="utf-8"))
+        raw = f.read_text(encoding="utf-8").replace("Cons & Coins", "@yourchannel")      # the buyer's own line
+        raw = re.sub(r"Render a clean still \(nocap=1&s=2\), measure the boxes of hero and prop, run sz/ours/tools/thumb\.py: it does the layout\.", "Write thumb.json (guide/package.md): studio.py package does the layout.", raw)
+        if s.lang == "en":
+            raw = re.sub(r" ?\(Hindi[ :][^()]*\)", "", re.sub(r" ?In Hindi[^.\"]*\.", "", raw)).replace(", English (Hindi):", ":")
+            raw = re.sub(r"(\d+/\d+) \(\d+/\d+\)", r"\1", raw)
+        d = json.loads(raw)
         if "options" in d:      # one language only: its options, its worked examples
             d["options"] = {k: dict(o, worked={s.lang: o["worked"][s.lang]} if isinstance(o.get("worked"), dict) and s.lang in o["worked"] else o.get("worked")) for k, o in d["options"].items() if s.lang in (o.get("langs") or [s.lang])}
         s.text(f"studio/org/ours/variety/{f.name}", clean(json.dumps(d, ensure_ascii=False, indent=1)))

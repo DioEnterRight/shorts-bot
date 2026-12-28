@@ -576,7 +576,7 @@
   },
   "ping_pong": {
    "what": "Short, long, short, long all the way: a call and an answer.",
-   "how": "Alternate: every odd line short, every even line long. The short line asks or states, the long line answers. Line 1 is a statement, never a question. Pause after the first line. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
+   "how": "Short and long lines take turns (with a brief, the words of each line stand at its end). The short line asks or states, the long line answers. Line 1 is a statement, never a question. Pause after the first line. Words S/L by line count, English (Hindi): 11: 13/20 (8/16); 12: 10/20 (7/15); 13: 9/19 (7/14); 14: 8/18 (6/12); 15: 8/17 (6/12).",
    "not": "Two short or two long lines in a row break the swing.",
    "from": "org-story script.md, Structure tools: micro-hooks in the viewer's voice",
    "langs": [

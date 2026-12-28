@@ -17,12 +17,29 @@ import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+for _s in (sys.stdout, sys.stderr):
+    if hasattr(_s, "reconfigure"):      # a test catches the output in something else
+        _s.reconfigure(encoding="utf-8", errors="replace")      # Windows: a folder with Hindi letters stopped the last line of a finished setup
 WIN, MAC = os.name == "nt", sys.platform == "darwin"
 PROGRAMS = {   # program: (what for, Windows, macOS, Linux)
+    "python": ("3.11, 3.12 or 3.13: runs the studio", "Python.Python.3.12", "python@3.13", "python3.12"),
     "node": ("draws the film", "OpenJS.NodeJS.LTS", "node", "nodejs"),
     "ffmpeg": ("joins picture and sound", "Gyan.FFmpeg", "ffmpeg", "ffmpeg"),
     "chrome": ("the drawing window", "Google.Chrome", "--cask google-chrome", "google-chrome-stable"),
 }
+
+
+def python():
+    """A Python for the studio: 3.11, 3.12 or 3.13. The free listener and the offline voice have no package for a newer one yet (tried 27 December 2026: nothing on 3.15, no offline voice on 3.14)."""
+    if (3, 11) <= sys.version_info[:2] <= (3, 13):
+        return sys.executable
+    for v in ("3.13", "3.12", "3.11"):
+        ask = ["py", f"-{v}"] if WIN else [f"python{v}"]
+        if at := shutil.which(ask[0]):
+            r = subprocess.run([at, *ask[1:], "-c", "import sys; print(sys.executable)"], capture_output=True, text=True, check=False)
+            if not r.returncode and r.stdout.strip():
+                return r.stdout.strip()
+    return None
 
 
 def chrome():
@@ -47,14 +64,13 @@ def drawing_device():
 
 def missing(out=print):
     rows, bad = [], []
-    rows.append(("Python 3.11 or newer", sys.version_info >= (3, 11), sys.version.split()[0]))
     for p, (why, *_rest) in PROGRAMS.items():
-        at = chrome() if p == "chrome" else shutil.which(p)
+        at = chrome() if p == "chrome" else python() if p == "python" else shutil.which(p)
         ok = bool(at)
         if p == "node" and ok:
             v = subprocess.run([at, "--version"], capture_output=True, text=True, check=False).stdout.strip()
             ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 20, v
-        rows.append((f"{p} ({why})", ok, at or "not found"))
+        rows.append((f"{p} ({why})", ok, at or f"not found{', this one is ' + sys.version.split()[0] if p == 'python' else ''}"))
         bad += [] if ok else [p]
     free = shutil.disk_usage(Path.cwd()).free / 1e9
     rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
@@ -80,6 +96,9 @@ def install_tools(bad):
     print("Close this window and open a new one, so that the new programs are found.")
 
 
+LISTS = ("org/ours/lib/INDEX.json", "org/ours/models/INDEX.json")      # the library's tables: the buyer's own saved things stand in them too
+
+
 def bring(ships: dict, target: Path) -> list[str]:
     """Lays the skill's files into the studio. A newer skill replaces what an earlier setup laid there (.shipped.json knows its mark); what the buyer changed is never touched. -> the files that stay"""
     book, own = target / ".shipped.json", []
@@ -87,6 +106,12 @@ def bring(ships: dict, target: Path) -> list[str]:
     mark = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()[:16]
     for rel, f in sorted(ships.items()):
         d, k, new = target / rel, rel.as_posix(), mark(f)
+        if d.exists() and k in LISTS and was.get(k) != mark(d) != new:      # one own thing saved: without this no new model of ours would ever stand in the buyer's table
+            ours, theirs = (json.loads(x.read_text(encoding="utf-8")) for x in (f, d))
+            have = {e["id"] for e in ours["entries"]}
+            ours["entries"] += [e for e in theirs["entries"] if e["id"] not in have and (e["id"].startswith("own:") or str(e.get("source", "")).startswith("own work, made for "))]
+            d.write_text(json.dumps(ours, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+            continue
         if d.exists() and (now := mark(d)) != new and was.get(k) != now:
             own.append(k)
             continue
@@ -111,8 +136,8 @@ def studio(target: Path, words_only: bool):
         print(f"{len(own)} files are not the ones an earlier setup laid there, so they stay: " + ", ".join(own[:12]) + (" ..." if len(own) > 12 else ""))
     venv = target / ".venv"
     py = venv / ("Scripts/python.exe" if WIN else "bin/python")
-    if not py.exists():
-        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+    if not py.exists() or subprocess.run([str(py), "-m", "pip", "--version"], capture_output=True, check=False).returncode:      # also one that was stopped half made
+        subprocess.run([python(), "-m", "venv", "--clear", str(venv)], check=True)
     print("Python packages (a few minutes the first time) ...")
     subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "--disable-pip-version-check", "-r", str(target / "requirements.txt")], check=True)
     ears = "large-v3-turbo" if "lang: hi" in (target / "config.yaml").read_text(encoding="utf-8") else "small.en"
@@ -135,7 +160,9 @@ def offline_voice():
     d.mkdir(exist_ok=True)
     for local, remote in (("kokoro.onnx", "kokoro-v1.0.int8.onnx"), ("voices.bin", "voices-v1.0.bin")):
         if not (d / local).exists():
-            urllib.request.urlretrieve("https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/" + remote, d / local)
+            part = d / f"{local}.part"      # a download that breaks off never gets the real name
+            urllib.request.urlretrieve("https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/" + remote, part)
+            part.replace(d / local)
     py = HERE / ".venv" / ("Scripts/python.exe" if WIN else "bin/python")
     subprocess.run([str(py), "-m", "pip", "install", "-q", "--no-cache-dir", "kokoro-onnx==0.6.1"], check=True)
     print("offline voice ready: python studio.py voices")
@@ -155,6 +182,9 @@ def main(argv):
         install_tools(bad)
         return 0
     words = "--words-only" in argv
+    if all(a.startswith("--") for a in argv):
+        print("name the empty folder for the studio: python setup.py \"<folder>\"" + (" --words-only" if words else ""))
+        return 2
     if [b for b in bad if not (words and b in ("node", "chrome"))]:
         print("First the missing programs: ask the buyer, then run setup.py --install-tools")
         return 1

@@ -220,6 +220,15 @@ def _word(v) -> str:
     return str(v if v is not None else "").strip().lower()
 
 
+def closed(v, words: tuple) -> str:
+    """The word of a closed answer, also when the judge adds its reason ("gone: the hand is closed now"): the first word, when a stop or nothing follows it. Anything else stays as it is = no answer."""
+    w = _word(v)
+    m = re.match(r"\s*([a-z]+)\s*(?:$|[:.,;(\u2013\u2014-])", w)
+    if not m or m[1] not in words or (m[1] in ("ok", "yes", "gone", "none", "on-purpose") and re.search(r"\b(?:but|except|however|although|though|still|only|almost|mostly|partly|unless)\b", w)):
+        return w      # "ok, but the thumb is gone" is no ok: the question stays open
+    return m[1]
+
+
 def _known(name, packet: dict) -> bool:
     """Does this name a picture or file the judge was given? A packet without files (a text-only check) accepts every name."""
     have = {_base(f) for f in (packet.get("files") or [])} | {_base(g.get("file")) for g in packet.get("grips") or []} | {str(g.get("id")) for g in packet.get("grips") or []}
@@ -351,7 +360,7 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
 
     said = answer.get("gaps") if isinstance(answer.get("gaps"), dict) else {}
     for v in views(packet, strict) if packet.get("gaps") else []:
-        a = _word(said.get(v["id"], said.get(v["file"])))
+        a = closed(said.get(v["id"], said.get(v["file"])), GAP_WORDS)
         if a in GAP_SAYS:
             fixes.append({"kind": f"gaps:{a}", "about": "gap", "what": f"{v['file']}: {GAP_SAYS[a][0]}", "where": v["file"], "fix": GAP_SAYS[a][1]})
         elif a not in GAP_OK and not intended.opening(a, answer, packet.get("intended") or [], v["file"]):
@@ -359,19 +368,19 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
     fixes += intended.fixes(answer, packet.get("intended") or [])
     said = answer.get("sound") if isinstance(answer.get("sound"), dict) else {}
     for i, q in enumerate(SOUND_QUESTIONS if packet.get("sound") else [], 1):
-        a = _word(said.get(f"s{i}"))
+        a = closed(said.get(f"s{i}"), YES_NO)
         if a == "no":
             fixes.append({"kind": "judge:no", "about": "sound", "what": q, "where": f"sound s{i}", "fix": "change the cue or the track the judge names (audio/)"})
         elif a != "yes":
             doubt("sound:unanswered", f"sound question {i} is not answered: {q}", f"sound s{i}")
     said = answer.get("variety") if isinstance(answer.get("variety"), dict) else {}
     for i, q in enumerate(variety_questions(packet.get("variety") or []), 1):
-        a = _word(said.get(f"o{i}"))
+        a = closed(said.get(f"o{i}"), YES_NO)
         if a == "no":
             story = i == 1 or not q.startswith("Would a viewer notice this")      # the good-film question and the ones asked word for word
             if not story:      # an option of the plan that did not come through: advice (the answer stays in the record), never a block
                 continue
-            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q, "where": f"variety o{i}",
+            fixes.append({"kind": "judge:no", "about": "story" if story else "variety", "what": q + (f" The judge: {said[f'o{i}']}" if len(str(said[f"o{i}"])) > 3 else ""), "where": f"variety o{i}",
                           "fix": "make the film clear and worth watching first" if i == 1 else "write the lines the judge names again until the answer is yes" if story else "carry the option out so that a viewer notices it; every quality rule stays as it is"})
         elif a == "unsure" and packet.get("step") == "script" and q.split("? ", 1)[-1].startswith(SEEN_LATER):
             continue      # no picture exists yet: the look and the rough judge get the same question with pictures; a "no" still counts here
@@ -379,7 +388,7 @@ def closed_fixes(answer: dict, packet: dict, strict: bool = False) -> tuple[list
             doubt("variety:unanswered", f"variety question {i} is not answered: {q}", f"variety o{i}")
     said = answer.get("earlier") if isinstance(answer.get("earlier"), dict) else {}
     for e in packet.get("earlier") or []:
-        a = _word(said.get(e["id"]))
+        a = closed(said.get(e["id"]), EARLIER_WORDS)
         if a == "still":
             fixes.append({"kind": "earlier:still", "about": e["about"], "what": f"still there: {e['what']}", "where": e["where"], "fix": e["fix"]})
         elif a != "gone":
