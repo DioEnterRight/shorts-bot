@@ -76,13 +76,13 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
 
   const K = thing('bank', { MESH, mats, parent, scale, plain: undefined,
     moves: [
-      { name: 'front door L', key: 'doorL', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: 'the two leaves swung together into the banking room', source: 'A', outline: quad(-2.775, -1.565, FL, 2.2, -.135), eye: [-2.2, 1.6, 2.6], inside: lobby },
+      { name: 'front door L', key: 'doorL', deg: 95, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: 'the two leaves swung together into the banking room', source: 'A', outline: quad(-2.775, -1.565, FL, 2.2, -.135), eye: [-2.2, 1.6, 2.6], inside: lobby },
       { name: 'counter gate', key: 'gate', deg: 95, axis: [0, 1, 0], kind: 'turn', at: 'end', motion: 'a low barred gate in the counter, swung into the tellers\u2019 room', source: 'A' },
-      { name: 'cash drawer', key: 'drawer', m: .26, axis: [1, 0, 0], kind: 'push', motion: 'drawn out of the teller\u2019s shelf', source: 'A' },
+      { name: 'cash drawer', key: 'drawer', m: .22, axis: [1, 0, 0], kind: 'push', motion: 'drawn out of the teller\u2019s shelf', source: 'A' },
       { name: 'vault door', key: 'vault', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: 'the heavy iron door swung out on its two hinges', source: 'HABS GA-2218: a heavy metal door with an inner thin one', outline: quad(1.45, 2.45, FL + .03, 2.14, -6.14), eye: [1.6, 1.65, -4.9], inside: vault },
       { name: 'vault inner door', key: 'inner', deg: 92, axis: [0, -1, 0], kind: 'turn', at: 'end', motion: 'the thin barred door behind it, swung into the vault', source: 'HABS GA-2218; the bars A' },
-      { name: 'safe door', key: 'safe', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: hinge, source: 'A', outline: quad(1.37, 1.93, FL + .11, FL + .79, -7.56), eye: [1.6, 1.3, -6.5], inside: ['safe', 'safe papers', 'safe coins'] },
-      { name: 'office door', key: 'office', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: hinge + ', into the back office', source: 'A', outline: quad(-2.05, -1.05, FL, FL + 2.12, -8.805), eye: [-1.4, 1.65, -7.2], inside: office },
+      { name: 'safe door', key: 'safe', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: hinge, source: 'A', outline: quad(1.37, 1.93, FL + .11, FL + .79, -7.56), eye: [1.6, 1.3, -6.75], inside: ['safe', 'safe papers', 'safe coins'] },
+      { name: 'office door', key: 'office', deg: 100, axis: [0, 1, 0], kind: 'hinge', min: 90, motion: hinge + ', into the back office', source: 'A', outline: quad(-2.05, -1.05, FL, FL + 2.12, -8.805), eye: [-1.4, 1.65, -7.2], inside: office.filter(n => n !== 'partition') },
       { name: 'rear door', key: 'rear', deg: 100, axis: [0, -1, 0], kind: 'hinge', min: 90, motion: hinge + ', into the back office', source: 'HABS GA-2218: a four-light panelled door', outline: [[-1.66, FL, -13.595], [-2.54, FL, -13.595], [-2.54, 2.24, -13.595], [-1.66, 2.24, -13.595]], eye: [-2.0, 1.6, -15.6], inside: office },
     ],
     grips: [
@@ -93,7 +93,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
     ],
     anchors: { front: [0, 3.4, .1], date: [0, 5.86, .1], counter: [-.5, 1.3, -3.1], cage: [-.35, 2.0, -3.1], vault: [1.95, 1.3, -6.1], safe: [1.65, .6, -7.6], office: [.3, 1.0, -11.3] },
     // the right leaf goes with the left one, the other way round
-    after: (st, node, home, k) => { node['front door R'].quaternion.setFromAxisAngle(V(0, -1, 0), 100 * THREE.MathUtils.DEG2RAD * k('front door L')); },
+    after: (st, node, home, k) => { node['front door R'].quaternion.setFromAxisAngle(V(0, -1, 0), 95 * THREE.MathUtils.DEG2RAD * k('front door L')); },
     fixed: { 'front door R': 'the other leaf of the front door: it swings with the left one', 'front window 1': 'one fixed sash', 'front window 2': 'one fixed sash', 'wall E window 1': 'sashes shut', 'wall E window 2': 'sashes shut', 'wall E window 3': 'sashes shut', 'wall E window 4': 'sashes shut', 'rear window': 'sashes shut',
       'front panels': 'brickwork', 'front door frame': 'the frame', 'rear door frame': 'the frame', 'counter gate post': 'a marble post', 'drawer -3.7': 'the second teller\u2019s drawer, locked' },
     sections: [
@@ -107,7 +107,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'the vault', keys: [[21, 2.5, 1.8, -5.1, 1.6, 1.2, -6.1, 58], [22.4, .8, 1.7, -5.2, 2.1, 1.1, -6.1, 56], [25, 1.75, 1.65, -5.5, 1.9, 1.1, -6.8, 56], [27, 1.9, 1.65, -6.5, 2.0, .9, -7.6, 62], [29, 1.9, 1.65, -6.8, 1.6, .5, -7.8, 60], [31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62]] },
       { name: 'back office', keys: [[31, 1.85, 1.65, -6.5, 3.0, 1.0, -7.6, 62], [32.4, 1.8, 1.65, -5.5, .4, 1.3, -5.8, 60], [34, -.8, 1.65, -6.4, -1.6, 1.2, -8.8, 56], [36, -1.55, 1.65, -7.6, -1.55, 1.2, -9.0, 58], [38, -1.55, 1.65, -9.3, .2, .9, -11.3, 62], [40, -1.2, 1.65, -10.4, 2.8, .8, -11.3, 64], [42, -1.3, 1.65, -10.9, -2.2, 1.1, -13.5, 62], [44, -1.4, 1.65, -11.2, -2.2, 1.2, -13.5, 60]] }],
       at: { 'front door L': 2.6, 'counter gate': 13.4, 'cash drawer': 17.4, 'vault door': 22.6, 'vault inner door': 25.0, 'safe door': 28.2, 'office door': 35.0, 'rear door': 42.2 } } });
-  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 6, 8], [-1.7, 3.0, -5.9, 5, 8], [1.4, 3.0, -3.4, 5, 7], [2.1, 2.35, -7.45, 2.4, 3.2], [.3, 3.0, -11.3, 6, 8]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
+  if (lamps) for (const [x, y, z, i, d] of [[-1.7, 3.0, -2.6, 9, 7], [-1.7, 3.0, -5.9, 10, 8], [1.4, 3.0, -3.4, 8, 7], [2.1, 2.35, -7.45, 9, 5], [.3, 3.0, -11.3, 14, 9]]) { const l = new THREE.PointLight('#ffd29a', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
 }
 
@@ -116,9 +116,9 @@ export async function demo(ctx) {
   const none = Object.fromEntries(K.opens.map(o => [o.name, 0])), st = o => ({ open: { ...none, ...o } });
   const THREE_ = await import('three'), { seeInside } = await import('../lib/see_inside.js'); let X = null;      // made only for the last picture: its edge meshes are not the model's
   const F = await stage(ctx, K, { kind: 'yard', views: [
-    { pos: [-10.5, 3.6, 13.5], look: [0, 3.0, -1.5], fov: 40, set: st() }, { pos: [-2.4, 1.9, 6.6], look: [-.9, 2.2, 0], fov: 46, set: st({ 'front door L': 1 }) },
-    { pos: [-15.5, 6.0, -20.5], look: [-.4, 2.2, -7.5], fov: 44, set: st() }, { pos: [-2.4, 2.15, -.75], look: [.3, 1.15, -4.0], fov: 68, inside: true, set: st() },
-    { pos: [.1, 1.9, -4.95], look: [2.2, 1.0, -6.7], fov: 56, inside: true, set: st({ 'vault door': 1, 'vault inner door': 1, 'safe door': 1 }) }, { pos: [-2.4, 2.3, -9.15], look: [.7, .9, -12.0], fov: 70, inside: true, set: st({ 'rear door': .6 }) },
+    { pos: [-10.5, 3.6, 13.5], look: [0, 3.0, -1.5], fov: 40, set: st() }, { pos: [-1.6, 1.8, 6.4], look: [-1.5, 2.0, 0], fov: 48, set: st({ 'front door L': 1 }) },
+    { pos: [-14.5, 4.2, -18.0], look: [-1.0, 2.4, -9.0], fov: 42, set: st() }, { pos: [-2.4, 2.15, -.75], look: [.3, 1.15, -4.0], fov: 68, inside: true, half: 10, set: st() },
+    { pos: [2.1, 1.75, -4.9], look: [1.55, .9, -7.8], fov: 52, inside: true, half: 10, set: st({ 'vault door': 1, 'vault inner door': 1, 'safe door': 1 }) }, { pos: [-2.4, 2.3, -9.15], look: [.7, .9, -12.0], fov: 70, inside: true, half: 10, set: st({ 'rear door': .6 }) },
     { pos: [-13.0, 12.5, 6.0], look: [.2, 1.4, -7.2], fov: 46, set: st() }] });
   const up = F.update.bind(F);
   return { ...F, update(t) { up(t); const on = Math.floor(t + 1e-6) === 6; if (on && !X) X = seeInside(THREE_, K, { shell: ['roof', 'ceiling', 'wall E'] }); if (X) X.set({ xray: on ? 1 : 0 }); } };
