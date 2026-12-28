@@ -2,13 +2,13 @@
  "id": "ticket_tray",
  "quality": {
   "ok": true,
-  "ours": 2.77,
-  "refs": 3.62,
+  "ours": 2.81,
+  "refs": 3.56,
   "pictures": {
    "t1.00.jpg": 2.7,
-   "t3.00.jpg": 2.7,
-   "t2.00.jpg": 2.8,
-   "t0.00.jpg": 2.9
+   "t3.00.jpg": 2.75,
+   "t2.00.jpg": 2.85,
+   "t0.00.jpg": 2.95
   },
   "below": [
    "detail",
@@ -18,56 +18,56 @@
   "weakest": []
  },
  "advice": [],
- "module_sha": "9968e861d09f277d",
+ "module_sha": "404887c5186e48aa",
  "hands_sha": "none",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "9968e861d09f277d",
-  "sight": "5667",
+  "film_sha": "404887c5186e48aa",
+  "sight": "1210",
   "verdict": "pass",
   "answers": {
-   "1": "Yes. It is an open, low-walled wooden tray with a low end and brass corner plates, holding Edmondson-proportion cards (about 57 x 31 mm, a stack of 0.79 mm cards). Nothing is electric, no lid or drawer, no modern part. The red 'ONE PASSAGE' band and the '0417' numbers fit an 1870-1900 US railroad card. The brass corners and the exact card print are [A] per the facts. Real Edmondson tickets were often kept on edge, but the cited sources say 'stacks', so the flat stack is fine.",
-   "2": "No floating parts, no clipping, no hole. The low end of the tray (t0 right side, t1 front, t3 right) is an open part of the design: edges are clean, the wood has thickness, and the cards and desk show behind it. The brass corner plates sit on the rim. The card edges show thin layers with no gaps. The tray looks finished.",
-   "3": "The size is right. It is drawn 0.07 x 0.05 x 0.04 m, which matches 57 mm cards in a tray. No figure stands beside it. It is a counter prop, not a held hero prop, so no 1.3-1.5x enlargement is needed.",
-   "4": "Yes. It has clean PBR, a soft bevel on the rim and base catching light, readable warm shapes, and the same warm key light as the look pack. It is less stylised than the pack's props but sits in the same lit-3D world.",
-   "5": "Yes. The tray has a rounded rim, a base moulding and a low end, so it is profiled rather than boxes stuck together. The cards are thin separate sheets with slight offsets, so the loose top cards read as loose.",
-   "6": "Yes. The varnished wood has a soft sheen, the brass plates are bright and metallic, and the card is matte cream with a printed face. Each surface reacts differently to the light.",
-   "7": "No. The maker added no foreign part, motion or surface effect. The card count differs between frames (t0 full, t2 about 10, t3 about 3), which reads as a deliberate fill-level demo."
+   "1": "Yes. It is a low open wooden tray with a lowered end, holding a stack of Edmondson-proportioned card tickets (about 1.8:1). I found no steam, electric, modern or non-US feature. The plain screwed brass corner plates and the simple printed card ('RAILROAD TICKET', 'ONE PASSAGE', 0417) suit 1870-1900 US. The brass plates and the card text are [A] and not sourced, so they are notes only.",
+   "2": "Nothing floats or passes through anything. The tray sits on the counter with a contact shadow in t0, t1 and t3. The cards sit inside it. The open top and the lowered end are a real part of the design: clean edges, wood with thickness, and the cards visible inside. Small note: in t1 the right edge of the tall stack touches or slightly overlaps the inner face of the right wall. This looks like card width equal to the inner width and nobody would read it as a fault.",
+   "3": "The size is right. It is drawn 70 x 50 x 40 mm, which matches a 57 mm ticket in a snug tray. The stack is about 47 mm tall for 60 cards (0.79 mm each is about 47 mm), which is consistent. No figure stands beside it, so it cannot be compared to a hand. In frame it reads as a small desk prop.",
+   "4": "Yes. It has clean PBR, bevelled rims that catch the light, and a readable silhouette. The warm tone and soft light match the look_pack's world. The brass and card read as separate materials.",
+   "5": "Mostly yes. The tray has bevelled rims and a real lowered end (visible in t1 and t3). The cards are individual slabs with slight offsets and loose top cards (t2, t3), so they are not one block. The tray wood shows stepped, ribbed horizontal banding on the sides (t0, t3), which looks a little like stacked strips rather than one profiled board. That is a note only.",
+   "6": "Yes. Varnished wood has a broad soft sheen, the brass is clearly more specular and yellow, and the card is matte cream. The three do not share one shine.",
+   "7": "No. I found no added part, motion or surface effect that such a tray never has."
   },
   "gaps": {
-   "v01": "open",
-   "v02": "open",
+   "v01": "none",
+   "v02": "none",
    "v03": "none",
    "v04": "open"
   },
   "findings": [
    {
-    "about": "light",
+    "about": "model",
     "severity": "note",
-    "file": "t0.00.jpg, t3.00.jpg",
-    "where": "lower third, the desk in the foreground",
-    "what": "The desk top shows blotchy, blocky reflection noise in the foreground.",
-    "viewer": "It could read as a texture or render glitch next to the clean tray.",
-    "fix": "Lower the desk's roughness variation, or blur the glossy reflection in the foreground."
+    "file": "t0.00.jpg",
+    "where": "0 s, tray front and left side walls",
+    "what": "The wood grain on the tray sides is stepped like stacked strips, so the walls read a little as layered slats instead of one smooth board.",
+    "viewer": "The tray walls look slightly ribbed and CG, but nobody would take it for a fault.",
+    "fix": "Soften the grain normal strength or the strip contrast on the side walls."
    },
    {
     "about": "model",
     "severity": "note",
-    "file": "t0.00.jpg, t1.00.jpg",
-    "where": "tray side walls",
-    "what": "The wood grain on the tray is fine horizontal stripes, so it looks like stacked layers rather than a plank.",
-    "viewer": "It reads slightly like corrugated plastic up close.",
-    "fix": "Use a softer, lower-contrast grain along the length of the board."
+    "file": "t1.00.jpg",
+    "where": "1 s, right inner wall at the stack's top-right",
+    "what": "The card stack is as wide as the tray's inner width, so its right edge touches the right wall.",
+    "viewer": "It may look like the cards are pressed into the wall. It is not a clear mistake.",
+    "fix": "Make the stack 1-2 mm narrower than the inner width."
    }
   ],
   "right": [
-   "Open tray with a low end and rounded rim profile",
-   "Brass corner plates catching light, clearly different from the wood",
-   "Thin cream cards with a readable red ONE PASSAGE band and number",
-   "Correct size and proportions for Edmondson cards",
-   "Tray and cards sit cleanly on the desk with a grounded shadow"
+   "Open tray with a real lowered end and a clean open interior (t3)",
+   "Edmondson-proportioned cards, full stack with loose top cards offset",
+   "Brass corner plates with screws as a separate shiny material from the wood and card",
+   "Tray sits on the counter with a contact shadow; no floating or hole",
+   "Size 70 x 50 x 40 mm and 60 cards are consistent with the sources"
   ]
  },
  "files": [
