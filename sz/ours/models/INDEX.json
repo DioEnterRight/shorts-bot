@@ -15353,8 +15353,8 @@
    "source": "built by sz/ours/blender/cabin.py for Cons & Coins, 2026-12-28; type and plan after the boundary patrol cabins (1930-32) in the National Register nomination form 'Patrol Cabins, Mount McKinley National Park', ref 64000001",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/cabin/",
-   "glb": null,
-   "poly": null,
+   "glb": "sz/ours/models/glb/cabin.glb",
+   "poly": 148488,
    "triangles": null,
    "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it. The soft pale patches on the blue chest and on the right wall are the low sun, which shines through the side window and the front window (checked by rays), no gloss.",
    "needs": [
@@ -15423,7 +15423,147 @@
      "stove damper",
      "door latch"
     ]
-   }
+   },
+   "size_m": [
+    6.185,
+    4.4075,
+    7.47
+   ],
+   "sections": [
+    "room"
+   ],
+   "opens": [
+    {
+     "name": "door latch",
+     "part": "door latch",
+     "kind": "turn",
+     "motion": "lifted",
+     "limits": {
+      "deg": [
+       0,
+       14
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front door",
+     "part": "front door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front shutter a",
+     "part": "front shutter a",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       168
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "front shutter b",
+     "part": "front shutter b",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       168
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side shutter a",
+     "part": "side shutter a",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       168
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "side shutter b",
+     "part": "side shutter b",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       168
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stove door",
+     "part": "stove door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       105
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "stove damper",
+     "part": "stove damper",
+     "kind": "turn",
+     "motion": "turned",
+     "limits": {
+      "deg": [
+       0,
+       90
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "table drawer",
+     "part": "table drawer",
+     "kind": "push",
+     "motion": "drawn out",
+     "limits": {
+      "m": [
+       0,
+       0.3
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "chest lid",
+     "part": "chest lid",
+     "kind": "hinge",
+     "motion": "lifted",
+     "limits": {
+      "deg": [
+       0,
+       84
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "workshop",
