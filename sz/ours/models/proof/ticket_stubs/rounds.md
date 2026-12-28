@@ -14,3 +14,7 @@ Assumed: that this railroad's tickets were cards of this form, print, band, stam
 ## r1
 - defects: the heap is a tower 37 cm high with air between the stubs: every stub rested on the one highest point below it. Stubs, tear, print and piles are right.
 - repairs: twelve places tried for each stub, the one with the least air under it is taken; card may press a little into the edges below; the heap is now a low mound of about 4.5 cm.
+
+## r2
+- defects: the heap is a low mound now, print, tear and piles are right; but here and there the red corner of a lower stub comes through the face of the one on top.
+- repairs: a place where edges would come through counts against it, stubs lie flatter (11° at most); the heap keeps its height of about 4.5 cm.

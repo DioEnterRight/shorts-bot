@@ -12510,9 +12510,9 @@
     "sz/ours/lib/stage.js (demo only)"
    ],
    "target_m": [
-    0.3,
-    0.04,
-    0.2
+    0.328,
+    0.045,
+    0.227
    ],
    "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",

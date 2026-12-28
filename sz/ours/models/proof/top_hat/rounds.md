@@ -37,3 +37,7 @@ Assumed: crown height, brim width and thickness, the bow on the band [A]. The wi
 ## r4
 - defects: brim and wall are black now; the tip is still brown with faint rings where the light falls flat on it.
 - repairs: no nap lines on the tip, darker cloth there.
+
+## r5
+- the rings on the crown's top are gone and it stays black, with only the warm light of the window on it; plush, ribbon, bound brim, leather sweatband and pale lining as before.
+- No open defect.

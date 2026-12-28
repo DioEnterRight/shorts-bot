@@ -22,3 +22,5 @@ Assumed: three boards, all sizes, colours, chalk lines, the form of the figures,
 
 ## r3
 - noughts are whole; number, border, boards and battens are right. No open defect.
+
+Note from the film's maker (24.5 s): in the first version the figures ran into the border at both ends. Measured in this version: the figures end 32.2 cm from the middle on both sides, the border begins at 40.6 cm: 8.4 cm of cream on either side (seen in r3).

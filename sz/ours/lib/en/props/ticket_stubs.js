@@ -45,10 +45,10 @@ export function heap(ctx, { n = 150, r = .1, seed = 3 } = {}) {
     // twelve places are tried for every stub, it lies where it leaves the least air under it; the later ones nearer the middle, so the heap rises to a low mound
     for (let t = 0; t < 12; t++) { const e = i * 12 + t, a = rnd(seed * 31 + e * 7.1) * 6.283, q = rnd(seed * 17 + e * 3.3) ** .6 * (1 - .3 * i / n), x = Math.cos(a) * q * (r - .012), z = Math.sin(a) * q * (r - .012) * .8, yaw = rnd(e * 9.3 + seed) * 6.283, c = Math.cos(yaw), s = Math.sin(yaw), cells = [];
       for (let u = -STUB.w / 2; u <= STUB.w / 2 + 1e-6; u += STUB.w / 16) for (let v = -STUB.d / 2; v <= STUB.d / 2 + 1e-6; v += STUB.d / 14) { const px = x + u * c + v * s, pz = z - u * s + v * c, k = (Math.round(pz / C) + R) * W + Math.round(px / C) + R; cells.push([px - x, pz - z, k]); }
-      // the plane it comes to rest on: the slope of what lies below, no steeper than 17°; card gives a little, so a quarter of it may press into the edges below
+      // the plane it comes to rest on: the slope of what lies below, no steeper than 11°; card gives a little, so a quarter of it may press into the edges below
       let sx = 0, sz = 0, xx = 0, zz = 0, mean = 0; for (const [p, w, k] of cells) mean += H[k] / cells.length; for (const [p, w, k] of cells) { sx += p * (H[k] - mean); sz += w * (H[k] - mean); xx += p * p; zz += w * w; }
-      let gx = sx / xx, gz = sz / zz; const g = Math.hypot(gx, gz); if (g > .3) { gx *= .3 / g; gz *= .3 / g; }
-      const need = cells.map(([p, w, k]) => H[k] - gx * p - gz * w).sort((A, B) => A - B), y = Math.max(0, need[Math.floor(.75 * (need.length - 1))]), low = Math.min(...cells.map(([p, w]) => y + gx * p + gz * w)), yy = y - Math.min(0, low), cost = (yy - mean) * 1.5 + yy;
+      let gx = sx / xx, gz = sz / zz; const g = Math.hypot(gx, gz); if (g > .2) { gx *= .2 / g; gz *= .2 / g; }
+      const need = cells.map(([p, w, k]) => H[k] - gx * p - gz * w).sort((A, B) => A - B), y = Math.max(0, need[Math.floor(.75 * (need.length - 1))]), low = Math.min(...cells.map(([p, w]) => y + gx * p + gz * w)), yy = y - Math.min(0, low), through = cells.reduce((a, [p, w, k]) => a + (H[k] > yy + gx * p + gz * w + STUB.h ? 1 : 0), 0) / cells.length, cost = (yy - mean) * 1.5 + yy + .04 * through;   // edges that would come through its face count against a place
       if (!best || cost < best.cost) best = { cost, x, z, yaw, gx, gz, y: yy, cells }; }
     const { x, z, yaw, gx, gz, y, cells } = best; for (const [p, w, k] of cells) H[k] = Math.max(H[k], y + gx * p + gz * w + STUB.h);
     nrm.set(-gx, 1, -gz).normalize(); o.position.set(x, y + STUB.h / 2, z); o.quaternion.setFromUnitVectors(up, nrm).multiply(q1.setFromAxisAngle(up, yaw)); if (rnd(i * 5.9 + seed) < .24) o.rotateX(Math.PI); o.updateMatrix(); m.setMatrixAt(i, o.matrix);
@@ -70,7 +70,7 @@ export function stub(ctx, i = 1) {
 export function build(ctx, { scale = 1, parent = null } = {}) {
   const { group, inner } = rig('ticket_stubs', scale, parent), H = heap(ctx), A = pile(ctx, { n: 14, seed: 5 }), B = pile(ctx, { n: 9, seed: 8 }), a = stub(ctx, 1), b = stub(ctx, 2);
   B.name = 'ticket_stubs pile b'; H.position.set(-.03, 0, 0); A.position.set(.12, 0, -.05); B.position.set(.125, 0, .02); a.position.set(.075, 0, .085); a.rotation.y = .25; b.position.set(.135, 0, .095); b.rotation.y = -.35; inner.add(H, A, B, a, b);
-  const set = () => api, api = { group, set, opens: [], sections: [], plain: 'pieces of card', fixed: {}, drawn: {}, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [STUB.hold, 0, 0] }], dims: { w: .3 * scale, h: .04 * scale, d: .2 * scale } };
+  const set = () => api, api = { group, set, opens: [], sections: [], plain: 'pieces of card', fixed: {}, drawn: {}, grips: [{ kind: 'handle', name: 'handle', part: 'handle', at: [STUB.hold, 0, 0] }], dims: { w: .328 * scale, h: .045 * scale, d: .227 * scale } };
   return api;
 }
 
