@@ -5313,6 +5313,546 @@
       "video_id": "20261225-160424-en-delivery-trucks-avoiding-lef",
       "status": "produced",
       "created": "2026-12-25T19:14+05:30"
+    },
+    {
+      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
+      "question": "Why would a store add an overpriced product it did not expect to sell?",
+      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
+      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-191604-en-decoy-pricing-and-the-willia",
+      "status": "produced",
+      "created": "2026-12-25T22:11+05:30"
+    },
+    {
+      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
+      "question": "Why do we spend money we find more easily than money we earned?",
+      "hook": "If you find twenty dollars, you'll probably waste it.",
+      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
+      "variants": {
+        "perspective": "the_mark",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261225-221343-en-the-house-money-effect",
+      "status": "produced",
+      "created": "2026-12-26T00:54+05:30"
+    },
+    {
+      "canonical_en": "Why the day after Christmas is called Boxing Day: the competing theories of alms boxes and servants' Christmas boxes",
+      "question": "What is actually in the box in Boxing Day?",
+      "hook": "Boxing Day has no boxing, and historians still argue about the box.",
+      "angle": "A seasonal short framed as a historical mystery with two rival theories, both about money in boxes.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "countdown_three",
+        "hook": "myth_flip",
+        "tone": "absurd_deadpan",
+        "ending": "open_question"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-005635-en-why-boxing-day-is-called-box",
+      "status": "produced",
+      "created": "2026-12-26T03:35+05:30"
+    },
+    {
+      "canonical_en": "Why is an airline's loyalty program worth more than parts of the airline itself?",
+      "question": "How can frequent flyer miles be worth billions to an airline that loses money on flights?",
+      "hook": "In 2020, an airline borrowed billions against its miles.",
+      "angle": "Follows one coffee purchase on a credit card. The bank buys miles from the airline, so the airline earns money without flying anyone. In 2020, United and others used their loyalty programs as collateral for multi-billion-dollar loans.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "why_mechanism",
+        "hook": "impossible_object",
+        "tone": "cozy_clever",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-033715-en-airline-loyalty-programs-as",
+      "status": "produced",
+      "created": "2026-12-26T04:53+05:30"
+    },
+    {
+      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
+      "question": "Could a thin wire really stop a wild longhorn?",
+      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
+      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "what_happened_next"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-045722-en-the-barbed-wire-demonstratio",
+      "status": "produced",
+      "created": "2026-12-26T07:36+05:30"
+    },
+    {
+      "canonical_en": "Why did Sweden switch from driving on the left to the right in a single night in 1967, and what happened to accidents?",
+      "question": "What happened when Sweden changed which side of the road everyone drove on, overnight?",
+      "hook": "At 4:50 in the morning, every driver in Sweden switched sides.",
+      "angle": "The surprise is that accidents dropped at first because drivers were terrified and drove carefully. The effect faded over about two years.",
+      "variants": {
+        "perspective": "the_witness",
+        "structure": "before_after",
+        "hook": "countdown_tease",
+        "tone": "bittersweet",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-073848-en-sweden-s-dagen-h-road-switch",
+      "status": "produced",
+      "created": "2026-12-26T08:52+05:30"
+    },
+    {
+      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
+      "question": "मटर के छिलकों का कौन ख़रीदार है?",
+      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
+      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261226-085410-hi-selling-free-pea-pods-to-dai",
+      "status": "produced",
+      "created": "2026-12-26T11:30+05:30"
+    },
+    {
+      "canonical_en": "Why do stores want you to pay with a tap or a card, and why do you notice the 'pain of paying' less?",
+      "question": "Why does paying with a tap feel like free money?",
+      "hook": "Handing over cash hurts. Tapping a card barely stings.",
+      "angle": "Pain of paying (Prelec and Loewenstein 1998), shown as a diner counting out cash coin by coin versus tapping once, where the wallet feels full either way. This is a different mechanism from the already-made card bidding video.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "what_if",
+        "hook": "what_if_you",
+        "tone": "cautionary",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-125510-en-pain-of-paying-tap-versus-ca",
+      "status": "produced",
+      "created": "2026-12-26T15:01+05:30"
+    },
+    {
+      "canonical_en": "Why do many returned Christmas gifts never go back on the shelf, and what happens to them?",
+      "question": "What really happens to the gift you take back after Christmas?",
+      "hook": "That sweater you returned never went back on the shelf.",
+      "angle": "We follow one returned item from the counter to the back warehouse and a liquidation pallet. The twist is that handling a return can cost more than the item is worth.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "chain_reaction",
+        "hook": "strange_action",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-150317-en-where-returned-gifts-go",
+      "status": "produced",
+      "created": "2026-12-26T16:07+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old collects flower petals from wedding mandap decorations after the night's ceremony and sells them to incense and potpourri makers, netting ₹25,000 in 45 days (R1)",
+      "question": "शादी के बाद फेंके गए फूलों से कमाई कैसे होती है?",
+      "hook": "इस लड़के ने शादी के फूलों से 45 दिन में ₹25,000 कमा लिए!",
+      "angle": "Every wedding-season morning, decorators throw away bags of petals; the hero finds buyers who need exactly that.",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "story",
+      "video_id": "20261226-160930-hi-selling-wedding-mandap-petal",
+      "status": "produced",
+      "created": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "Why does the UK tax year start on April 6, and what does it have to do with the 11 days Britain dropped from the calendar in 1752?",
+      "question": "Why does the British tax year start on a strange date like April 6?",
+      "hook": "Britain's tax year starts on April 6, for no sensible reason.",
+      "angle": "A clerk refuses to lose 11 days of tax. The old year began March 25, the 1752 calendar change cut 11 days, and the Treasury would not give up the revenue. A later one-day shift in 1800 made it April 6.",
+      "variants": {
+        "perspective": "the_rule_maker",
+        "structure": "chain_reaction",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261226-174856-en-why-the-uk-tax-year-starts-o",
+      "status": "produced",
+      "created": "2026-12-26T20:11+05:30"
+    },
+    {
+      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
+      "question": "Why did companies reject an idea that is on every car?",
+      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
+      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "laughed_at_then_right",
+        "hook": "quote_open",
+        "tone": "absurd_deadpan",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-202100-en-mary-anderson-and-the-windsh",
+      "status": "produced",
+      "created": "2026-12-26T23:04+05:30"
+    },
+    {
+      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
+      "question": "How did a machine too pricey to buy sell by the million?",
+      "hook": "A sewing machine cost more than most families earned in months.",
+      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "myth_bust",
+        "hook": "why_question",
+        "tone": "satirical",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261226-231852-en-singer-s-installment-plan",
+      "status": "produced",
+      "created": "2026-12-27T00:44+05:30"
+    },
+    {
+      "canonical_en": "How did the post-Christmas January sales trick shoppers into spending more, through the anchor of a crossed-out price?",
+      "question": "Why does a crossed-out price make a sale feel like a bargain even when it isn't?",
+      "hook": "The sign says half price. The shirt never cost double.",
+      "angle": "A shopper watches a clerk relabel a shirt twice. Anchoring explains how the old price is invented so that the new one feels cheap.",
+      "variants": {
+        "perspective": "the_skeptic",
+        "structure": "the_experiment",
+        "hook": "paradox_fact",
+        "tone": "satirical",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-004615-en-the-crossed-out-price-and-an",
+      "status": "produced",
+      "created": "2026-12-27T03:01+05:30"
+    },
+    {
+      "canonical_en": "Why do we start diets and savings plans on Mondays, birthdays and January 1 (the fresh start effect)?",
+      "question": "Why do you wait for a special date before changing anything?",
+      "hook": "You didn't start that diet last Thursday. You waited for Monday.",
+      "angle": "Follows one person who stalls on a goal until a calendar page flips. It uses the Dai, Milkman and Riis finding that new weeks, months and birthdays work as fresh starts, and that January 1 is not always the strongest.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "the_experiment",
+        "hook": "you_did_this",
+        "tone": "dark_funny",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-030345-en-the-fresh-start-effect",
+      "status": "produced",
+      "created": "2026-12-27T04:05+05:30"
+    },
+    {
+      "canonical_en": "How did the Bank of England stop paying out gold in 1797 and yet people still accepted its paper notes?",
+      "question": "What happened when a bank stopped giving gold for its paper?",
+      "hook": "In 1797, England's bank refused to hand over gold, and shops still took its paper.",
+      "angle": "Explains why money keeps its value through trust, using the 1797 Restriction Act and the Gillray cartoon that gave the Bank the nickname 'Old Lady of Threadneedle Street'.",
+      "variants": {
+        "perspective": "the_crowd",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "cozy_clever",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-045727-en-the-bank-that-stopped-paying",
+      "status": "produced",
+      "created": "2026-12-27T07:47+05:30"
+    },
+    {
+      "canonical_en": "Why was the FDIC created in 1933, and why did a rumour alone empty banks?",
+      "question": "How can a healthy bank collapse just because people line up?",
+      "hook": "A healthy bank can die because of a whisper.",
+      "angle": "Imagine you stand in a bank line in 1933 and walk through the logic: only some of the money is in the vault, you know it, and so you run. Deposit insurance then removes the reason to run.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "countdown_three",
+        "hook": "secret_rule",
+        "tone": "cautionary",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-074952-en-why-bank-runs-happened-and-h",
+      "status": "produced",
+      "created": "2026-12-27T09:51+05:30"
+    },
+    {
+      "canonical_en": "How did the woman who invented the original Monopoly get paid only $500 when Parker Brothers bought it?",
+      "question": "Who really invented the game of Monopoly?",
+      "hook": "Monopoly was invented to teach people to hate landlords.",
+      "angle": "Lizzie Magie's 1904 Landlord's Game was meant as a lesson against monopolies, and she sold the patent to Parker Brothers in 1935 for $500 while Charles Darrow got the credit.",
+      "variants": {
+        "perspective": "the_object",
+        "structure": "rise_and_fall",
+        "hook": "how_question",
+        "tone": "outrage_justice",
+        "ending": "number_punch"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-123738-en-lizzie-magie-and-the-origin",
+      "status": "produced",
+      "created": "2026-12-27T13:39+05:30"
+    },
+    {
+      "canonical_en": "Why do people pay for gym memberships they don't use (DellaVigna & Malmendier)?",
+      "question": "Why do we pay for a gym we never visit?",
+      "hook": "If you join a gym in January, you will probably overpay.",
+      "angle": "The study found members on monthly contracts paid about $600 a year and averaged 4.3 visits a month. Pay-per-visit would have cost less. The video presents it as a behavior pattern, not advice.",
+      "variants": {
+        "perspective": "then_and_now",
+        "structure": "versus",
+        "hook": "conditional_promise",
+        "tone": "dark_funny",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-145510-en-paying-for-gym-memberships-w",
+      "status": "produced",
+      "created": "2026-12-27T17:17+05:30"
+    },
+    {
+      "canonical_en": "How did John Wanamaker's fixed price tags and return policy change shopping in the 1860s?",
+      "question": "Why did stores stop letting you haggle?",
+      "hook": "For centuries, nobody knew the real price of anything in a shop.",
+      "angle": "Shows haggling vs the tag in one scene. Wanamaker's Philadelphia store helped popularise one price for everyone. The quote about wasted advertising is skipped because it is disputed.",
+      "variants": {
+        "perspective": "the_founder",
+        "structure": "two_timelines",
+        "hook": "how_question",
+        "tone": "wonder",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-171946-en-wanamaker-and-the-fixed-pric",
+      "status": "produced",
+      "created": "2026-12-27T18:38+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
+      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
+      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
+      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261227-184044-hi-outgrown-school-uniform-resa",
+      "status": "produced",
+      "created": "2026-12-27T21:07+05:30"
+    },
+    {
+      "canonical_en": "Why did Amsterdam's 1609 Wisselbank money trade above real coins, and what happened when people stopped trusting it?",
+      "question": "Why was paper money in 1600s Amsterdam worth more than the silver it stood for?",
+      "hook": "In 1609, a receipt for silver was worth more than the silver.",
+      "angle": "The agio mechanism: a merchant carrying a pile of worn, mixed coins vs. a clean bank entry. It ends with the premium vanishing around 1790, once word spread that the city had borrowed heavily from the bank.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "result_first",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261227-211717-en-bank-of-amsterdam-agio",
+      "status": "produced",
+      "created": "2026-12-28T00:07+05:30"
+    },
+    {
+      "canonical_en": "Why did the world spend roughly $100 billion or more fixing Y2K, and why can nobody say whether it was needed?",
+      "question": "If Y2K never crashed anything, was it a hoax or a success?",
+      "hook": "The world spent billions on a disaster that never happened.",
+      "angle": "The prevention paradox, told through one office worker retyping dates. Estimates vary (US Commerce put US spending at about $100 billion), so the video would show a range and not claim an exact total.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "myth_flip",
+        "tone": "satirical",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-000840-en-y2k-prevention-paradox",
+      "status": "produced",
+      "created": "2026-12-28T01:02+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
+      "question": "खाली अचार के जार का क्या होता है?",
+      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
+      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
+      "variants": {
+        "perspective": "hero_hustler",
+        "structure": "hi_card_result_first",
+        "hook": "result_rupee",
+        "tone": "mazedaar_desi",
+        "ending": "number_punch"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "status": "produced",
+      "created": "2026-12-28T03:51+05:30"
+    },
+    {
+      "canonical_en": "Why does a restaurant menu show a very pricey dish nobody orders, and how does it change what you pick?",
+      "question": "Why does a menu include a dish almost nobody buys?",
+      "hook": "The most expensive dish on the menu is not there to be sold.",
+      "angle": "The anchor in a diner scene, with a customer comparing two plates. A video would check the claim against studies before airing and call it a common tactic, not a universal one.",
+      "variants": {
+        "perspective": "you_are_there",
+        "structure": "what_if",
+        "hook": "why_question",
+        "tone": "dark_funny",
+        "ending": "you_lesson"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-035310-en-menu-decoy-dishes",
+      "status": "produced",
+      "created": "2026-12-28T05:58+05:30"
+    },
+    {
+      "canonical_en": "Paul Reuter used carrier pigeons in 1850 to fill the telegraph gap between Brussels and Aachen",
+      "question": "How did a man use pigeons to beat the telegraph at its own game?",
+      "hook": "He bet his business on pigeons while everyone else used the telegraph.",
+      "angle": "A gap in the wires became a business: the fastest news wins money. Ties into early news-for-traders.",
+      "variants": {
+        "perspective": "the_detective",
+        "structure": "laughed_at_then_right",
+        "hook": "strange_action",
+        "tone": "cozy_clever",
+        "ending": "still_today"
+      },
+      "language": "en",
+      "theme": "story",
+      "video_id": "20261228-060418-en-reuter-s-pigeons",
+      "status": "produced",
+      "created": "2026-12-28T10:15+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old stitches tricolour cloth hand flags from satin cut-offs and sells them to street vendors before Republic Day, netting ₹23,000 in 29 days (R2)",
+      "question": "26 जनवरी से पहले एक लड़के ने कपड़े की कतरनों से झंडे बनाकर कितना कमाया?",
+      "hook": "इस लड़के ने कपड़े की कतरनों से 29 दिन में ₹23,000 कमा लिए!",
+      "angle": "Sells cloth flags to the vendors who resell them at traffic signals, so the buyer is the street vendor. The window is the 29 days before Jan 26.",
+      "variants": {
+        "perspective": "ghar_wale",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
+      "status": "produced",
+      "created": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "How did J.P. Morgan stop the Panic of 1907 by locking bankers in his library?",
+      "question": "How did one man end a bank panic by locking a door?",
+      "hook": "One banker locked the city's bankers in a room.",
+      "angle": "Told as a single night in a library, with a crowd outside and a key in a pocket, it makes a bank run something you can see.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "quote_open",
+        "tone": "suspense",
+        "ending": "roles_reversed"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "status": "produced",
+      "created": "2026-12-28T14:08+05:30"
+    },
+    {
+      "canonical_en": "Why does a price ending in 9 sell more, and what did the real catalog study find?",
+      "question": "Why do shop prices end in 9, and does it really work?",
+      "hook": "A price went up and the item sold more.",
+      "angle": "Anderson and Simester's catalog test, where a $39 dress outsold $34 and $44, shows that a price ending is a signal as much as a cost.",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-145453-en-why-prices-end-in-9",
+      "status": "produced",
+      "created": "2026-12-28T17:30+05:30"
+    },
+    {
+      "canonical_en": "How did Lloyd's of London come to pay for the gold lost on HMS Lutine in 1799, and why does it still ring a bell?",
+      "question": "Why does a famous insurance market still ring a bell from a sunken ship?",
+      "hook": "A ship sank with a million pounds of gold, and the insurers paid every penny.",
+      "angle": "A bell salvaged from a wreck explains how trust, not size, built the insurance market. Sources disagree on the recovery year (1857 or 1858), so the script should skip it.",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "language": "en",
+      "theme": "explainer",
+      "video_id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "status": "produced",
+      "created": "2026-12-28T19:50+05:30"
     }
   ],
   "backlog": [
@@ -6202,404 +6742,704 @@
       "added": "2026-12-18T09:05+05:30"
     },
     {
-      "canonical_en": "A youth takes free pea pods from frozen-pea processors and sells them to dairy farmers as fodder, netting ₹21,000 in 40 days (R1)",
-      "title": "Matar Chilka Wala 🫛",
-      "question": "मटर के छिलकों का कौन ख़रीदार है?",
-      "hook": "इस लड़के ने मटर के छिलकों से 40 दिन में ₹21,000 कमा लिए!",
-      "angle": "Winter pea shelling creates mountains of pods; dairy owners want cheap green fodder.",
-      "why_care": "Everybody has eaten matar, nobody asked where the pods go.",
-      "payoff": "जो छिलका फेंका जाता था, उसी से ₹21,000 बने।",
+      "canonical_en": "A 20-year-old buys used jute sacks from the mandi and sells them to farmers as frost cover for nurseries, netting ₹18,000 in 35 days (R1)",
+      "title": "Gunny Bori Wala 🌾",
+      "question": "पुरानी बोरी से कोई ₹18,000 कैसे कमा सकता है?",
+      "hook": "इस लड़के ने पुरानी बोरियों से 35 दिन में ₹18,000 कमा लिए!",
+      "angle": "Frost season kills nursery saplings every January, and the cheapest cover is sitting unseen behind every mandi shop. The hero sells protection from cold instead of sacks.",
+      "why_care": "A near-zero-capital idea tied to this exact cold wave.",
+      "payoff": "कबाड़ की बोरी नहीं, सर्दी का बीमा बेचा।",
       "visual_moments": [
-        "Women shelling peas in a heap of pods",
-        "Tempo loaded high with green pods",
-        "Buffaloes eating"
+        "Frosty morning nursery with wilted saplings next to a covered row that stays green",
+        "Mandi shopkeeper laughing as the boy loads 1,500 sacks onto a tempo",
+        "The ledger board building row by row"
       ],
       "fact_status": "documented",
       "category": "business",
-      "format": "explainer",
-      "series": "Kachre Se Kamayi",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
       "hook_type": "story",
       "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
+        "perspective": "kahanikar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
         "tone": "mazedaar_desi",
-        "ending": "number_punch"
+        "ending": "moral_banner"
       },
       "ledger": {
         "items": [
           {
             "kind": "revenue",
-            "qty": 12000,
-            "unit": "kg",
-            "unit_price": 3,
-            "amount": 36000,
+            "qty": 1500,
+            "unit": "sack",
+            "unit_price": 22,
+            "amount": 33000,
             "seller": "hero",
-            "buyer": "dairy farmers"
-          },
-          {
-            "kind": "cost",
-            "amount": 11000,
-            "why": "tempo hire"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "labour"
-          }
-        ],
-        "net": 21000,
-        "context": [],
-        "stock": {
-          "unit": "kg",
-          "total": 13500,
-          "lost": 1500
-        }
-      },
-      "research_basis": "evergreen; winter pea season",
-      "scores": {
-        "curiosity": 6,
-        "originality": 7,
-        "visual": 7,
-        "clarity": 8,
-        "twist": 6
-      },
-      "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
-    },
-    {
-      "canonical_en": "A 21-year-old buys outgrown school uniforms, washes and resells them before the April session, netting ₹21,000 in 50 days (R5 season)",
-      "title": "Uniform Wala 👔",
-      "question": "बच्चों की छोटी हो चुकी यूनिफ़ॉर्म का क्या होता है?",
-      "hook": "इस लड़के ने छोटी पड़ गई यूनिफ़ॉर्म से 50 दिन में ₹21,000 कमा लिए!",
-      "angle": "Parents see a ₹650 new set for a child who outgrows it in a year, so the hero buys at the wrong time for them and sells at the right time.",
-      "why_care": "Every parent's April bill.",
-      "payoff": "जो यूनिफ़ॉर्म घर में पड़ी थी, उसने ₹21,000 बना दिए।",
-      "visual_moments": [
-        "Cupboard of small shirts",
-        "Washing and ironing line",
-        "Parents queue at his stall in April"
-      ],
-      "fact_status": "documented",
-      "category": "business",
-      "format": "explainer",
-      "series": "Galat Time Wala",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
-        "tone": "mazedaar_desi",
-        "ending": "number_punch"
-      },
-      "ledger": {
-        "items": [
-          {
-            "kind": "revenue",
-            "qty": 200,
-            "unit": "set",
-            "unit_price": 200,
-            "amount": 40000,
-            "seller": "hero",
-            "buyer": "parents"
+            "buyer": "nursery owners and farmers"
           },
           {
             "kind": "cost",
             "amount": 12000,
-            "why": "200 used sets at ₹60"
+            "why": "1,500 used sacks at ₹8"
           },
           {
             "kind": "cost",
             "amount": 3000,
-            "why": "washing and ironing"
-          },
-          {
-            "kind": "cost",
-            "amount": 4000,
-            "why": "stall rent"
+            "why": "tempo and washing"
           }
         ],
-        "net": 21000,
+        "net": 18000,
         "context": [
           {
-            "amount": 60,
-            "why": "price paid per used set"
-          },
-          {
-            "amount": 650,
-            "why": "price of a new set"
+            "amount": 45,
+            "why": "price of a new sack"
           }
         ]
       },
-      "research_basis": "evergreen",
+      "research_basis": "evergreen; seasonal winter frost",
       "scores": {
-        "curiosity": 6,
-        "originality": 6,
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys sawmill offcuts by the kilo and sells 5 kg bonfire bundles to night guards, chai stalls and housing societies, netting ₹17,000 in 40 days (R2 evening)",
+      "title": "Aag Ki Lakdi Wala 🔥",
+      "question": "आरी की मिल का बुरादा और टुकड़े सर्दी में सोना कैसे बन गए?",
+      "hook": "इस लड़के ने लकड़ी के टुकड़ों से 40 दिन में ₹17,000 कमा लिए!",
+      "angle": "Sawmills pay to dump offcuts while every guard cabin burns whatever it finds on cold nights. The hero sells a ready, dry, tied bundle each evening.",
+      "why_care": "Feels like something you could start from your own street's workshop.",
+      "payoff": "लोग टुकड़े देखते थे, इसने गर्मी बेची।",
+      "visual_moments": [
+        "Sawmill pile of offcuts being weighed",
+        "Evening bike route: guards and chai stalls lining up",
+        "Bonfire glowing while the ledger builds"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 500,
+            "unit": "bundle",
+            "unit_price": 60,
+            "amount": 30000,
+            "seller": "hero",
+            "buyer": "guards, chai stalls, societies"
+          },
+          {
+            "kind": "cost",
+            "amount": 10000,
+            "why": "2,500 kg offcuts at ₹4"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "ropes, bike fuel"
+          }
+        ],
+        "net": 17000,
+        "context": [
+          {
+            "amount": 12,
+            "why": "price per kg of firewood in the market"
+          }
+        ]
+      },
+      "research_basis": "evergreen; winter",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old buys unsold 2026 diaries cheap at year-end and sells them as rough hisaab registers to shops and coaching students, netting ₹20,000 in 30 days (R5 timing)",
+      "title": "Purani Diary Wala 📒",
+      "question": "साल बदलते ही बेकार हुई डायरी को किसने बेचा?",
+      "hook": "इस लड़के ने बेकार डायरियों से 30 दिन में ₹20,000 कमा लिए!",
+      "angle": "On Jan 1 nobody wants last year's diary, but kirana shops and students only need blank pages.",
+      "why_care": "It's the right week for this: unsold stock is being dumped now.",
+      "payoff": "तारीख़ पुरानी थी, पन्ने नहीं।",
+      "visual_moments": [
+        "Stationer's shelf of unsold diaries marked ₹12",
+        "Boy tearing out the date page and stamping 'हिसाब'",
+        "Shopkeepers at the counter with the new registers"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Ka Khel",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1000,
+            "unit": "register",
+            "unit_price": 35,
+            "amount": 35000,
+            "seller": "hero",
+            "buyer": "kirana shops and students"
+          },
+          {
+            "kind": "cost",
+            "amount": 12000,
+            "why": "1,000 unsold diaries at ₹12"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "binding and stamp"
+          }
+        ],
+        "net": 20000,
+        "context": [
+          {
+            "amount": 120,
+            "why": "original price of the diary"
+          }
+        ]
+      },
+      "research_basis": "year-end timing; evergreen",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
         "visual": 7,
         "clarity": 9,
         "twist": 6
       },
       "language": "hi",
-      "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
     },
     {
-      "canonical_en": "A 20-year-old collects empty pickle jars from hostel messes and sells them to candle makers and home pickle sellers, netting ₹20,000 in 45 days (R1)",
-      "title": "Jaar Wala 🫙",
-      "question": "खाली अचार के जार का क्या होता है?",
-      "hook": "इस लड़के ने खाली जार से 45 दिन में ₹20,000 कमा लिए!",
-      "angle": "Messes pay nothing for jars and just bin them, while hobby candle makers and home pickle sellers buy glass in bulk.",
-      "why_care": "Everyone has a jar drawer at home.",
-      "payoff": "3,000 जार, और कमाई ₹20,000।",
+      "canonical_en": "A 19-year-old buys second-quality rejected kites in bulk in December and sells them in his town before Makar Sankranti on Jan 14, netting ₹16,000 in 30 days (R5 season)",
+      "title": "Patang Wala 🪁",
+      "question": "रिजेक्ट पतंग से Sankranti पर कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने रिजेक्ट पतंगों से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "Makers sell second-quality kites cheap in December. Buying early and selling at the festival rush is the whole trick.",
+      "why_care": "Timing the season is a business lesson, and Sankranti is 19 days away.",
+      "payoff": "माल सस्ता नहीं था, वक़्त सस्ता था।",
       "visual_moments": [
-        "Mess kitchen with a jar mountain",
-        "Washing in soda water tubs",
-        "Candle maker buying a crate"
+        "Sky full of kites over a rooftop",
+        "Kite maker laughing at the boy's bulk order",
+        "Customers queueing at a stall on Jan 13"
       ],
       "fact_status": "documented",
       "category": "business",
-      "format": "explainer",
-      "series": "Kachre Se Kamayi",
+      "format": "story",
+      "series": "Season Ka Khel",
       "hook_type": "story",
       "variants": {
-        "perspective": "hero_hustler",
-        "structure": "hi_card_result_first",
-        "hook": "result_rupee",
+        "perspective": "dukaandaar",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
         "tone": "mazedaar_desi",
-        "ending": "number_punch"
+        "ending": "moral_banner"
       },
       "ledger": {
         "items": [
           {
             "kind": "revenue",
             "qty": 3000,
-            "unit": "jar",
-            "unit_price": 14,
-            "amount": 42000,
+            "unit": "kite",
+            "unit_price": 10,
+            "amount": 30000,
             "seller": "hero",
-            "buyer": "candle makers and home pickle sellers"
+            "buyer": "kids and families near Sankranti"
           },
           {
             "kind": "cost",
             "amount": 12000,
-            "why": "3,000 jars at ₹4"
+            "why": "3,000 rejected kites at ₹4"
           },
           {
             "kind": "cost",
-            "amount": 7000,
-            "why": "washing soda and helper"
+            "amount": 2000,
+            "why": "transport and stall"
+          }
+        ],
+        "net": 16000,
+        "context": [
+          {
+            "amount": 20,
+            "why": "normal kite price on festival day in a big shop"
+          }
+        ]
+      },
+      "research_basis": "Makar Sankranti falls on Jan 14, seasonal; evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 9,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A youth takes radish leaves thrown away at the mandi and sells them to dhabas and street food stalls for saag and paratha filling, netting ₹16,800 in 30 days (R1)",
+      "title": "Mooli Patta Wala 🥬",
+      "question": "मंडी में फेंके जाने वाले मूली के पत्ते कितने के बिकते हैं?",
+      "hook": "इस लड़के ने मूली के पत्तों से 30 दिन में ₹16,800 कमा लिए!",
+      "angle": "Sellers snap the leaves off to make the radish look clean, but dhabas use them for winter parathas.",
+      "why_care": "A familiar winter food hiding a free supply.",
+      "payoff": "जो पत्ते फेंकते थे, उन्हीं से कमाई हुई।",
+      "visual_moments": [
+        "Mandi floor covered in green leaves",
+        "Boy bundling leaves with rope",
+        "Dhaba cook making hot parathas"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Kabaad Se Kamaai",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "cheez_ki_kahani",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "hairani",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1600,
+            "unit": "kg",
+            "unit_price": 16,
+            "amount": 25600,
+            "seller": "hero",
+            "buyer": "dhabas and stalls"
+          },
+          {
+            "kind": "cost",
+            "amount": 4800,
+            "why": "1,600 kg of leaves at ₹3"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "tempo and sorting labour"
+          }
+        ],
+        "net": 16800,
+        "context": [
+          {
+            "amount": 40,
+            "why": "retail price of a bundle of saag in the market"
+          }
+        ]
+      },
+      "research_basis": "evergreen; winter",
+      "scores": {
+        "curiosity": 6,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys cheap broken jaggery crumbs and repacks them with sesame into Sankranti tilgul boxes, netting ₹20,000 in 25 days (R2 season)",
+      "title": "Tilgul Wala 🍬",
+      "question": "टूटे गुड़ से Sankranti पर कमाई कैसे हुई?",
+      "hook": "इस लड़के ने टूटे गुड़ से 25 दिन में ₹20,000 कमा लिए!",
+      "angle": "Broken jaggery gets sold at a discount because it looks bad, but it all gets mixed with til anyway.",
+      "why_care": "A real festival product and the margin is easy to see.",
+      "payoff": "गुड़ टूटा था, बाज़ार नहीं।",
+      "visual_moments": [
+        "Jaggery blocks cracking in the godown",
+        "Women hand-rolling ladoos on a long table",
+        "Gift boxes stacked before Sankranti"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "story",
+      "series": "Season Ka Khel",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "ghar_wale",
+        "structure": "do_raaste",
+        "hook": "ajeeb_kaam",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1000,
+            "unit": "pack",
+            "unit_price": 40,
+            "amount": 40000,
+            "seller": "hero",
+            "buyer": "families and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 9500,
+            "why": "250 kg broken jaggery at ₹38"
+          },
+          {
+            "kind": "cost",
+            "amount": 7500,
+            "why": "50 kg sesame at ₹150"
           },
           {
             "kind": "cost",
             "amount": 3000,
-            "why": "transport"
+            "why": "1,000 pouches at ₹3"
           }
         ],
         "net": 20000,
         "context": [
           {
-            "amount": 4,
-            "why": "price paid per jar"
+            "amount": 60,
+            "why": "price of a branded tilgul pack"
           }
         ]
+      },
+      "research_basis": "Makar Sankranti/Lohri season; evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 8,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "story",
+      "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "title": "Cooler Wala ❄️",
+      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
+      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
+      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
+      "why_care": "It shows what buying at the wrong time costs you, with prices anyone can check.",
+      "payoff": "सही वक़्त पर ख़रीदना — आधा मुनाफ़ा!",
+      "visual_moments": [
+        "Dusty coolers in a shop's back room",
+        "Repairing pumps and swapping pads",
+        "Queue of buyers on the first hot day"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Seasonal Gap Businesses",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 20,
+            "unit": "cooler",
+            "unit_price": 3200,
+            "amount": 64000,
+            "seller": "hero",
+            "buyer": "families and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 36000,
+            "why": "20 used coolers at ₹1,800"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "repair parts and paint"
+          }
+        ],
+        "net": 22000,
+        "context": [
+          {
+            "amount": 6500,
+            "why": "price of a new cooler"
+          }
+        ],
+        "stock": {
+          "unit": "cooler",
+          "total": 20,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (off-season buying)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
+      "title": "Thonga Wala 📰",
+      "question": "रद्दी अख़बार से एक लड़का महीने में ₹28,000 कैसे कमाता है?",
+      "hook": "इस लड़के ने रद्दी अख़बार से 35 दिन में ₹28,000 कमा लिए!",
+      "angle": "Turns raddi into paper packaging for til-gur and namkeen stalls. Two women are paid to fold it and glue it.",
+      "why_care": "Everyone sells raddi to the kabadi by the kilo, but nobody sells it as a finished bag.",
+      "payoff": "रद्दी नहीं, पैकिंग — कचरे से सामान!",
+      "visual_moments": [
+        "Stack of 200 kg of newspaper being weighed",
+        "Hands folding and gluing cones at speed",
+        "A stall owner counting bundles of paper bags"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Waste to Product",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 12000,
+            "unit": "bag",
+            "unit_price": 4,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "sweet and snack stalls"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "200 kg raddi at ₹15 a kg"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "glue and string"
+          },
+          {
+            "kind": "cost",
+            "amount": 15000,
+            "why": "wages of two helpers"
+          }
+        ],
+        "net": 28000,
+        "context": [
+          {
+            "amount": 6,
+            "why": "price of a ready-made paper bag in the market"
+          }
+        ],
+        "stock": {
+          "unit": "bag",
+          "total": 12000,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (Lohri and Sankranti fall in mid-January)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
+      "title": "Bori Wala 🧺",
+      "question": "ख़ाली खाद की बोरी से कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने ख़ाली बोरियों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Washes and grades empty bags for mandi grain sellers, who would otherwise buy new ones.",
+      "why_care": "Bags pile up at every farm store, and traders pay much less for a washed second-hand one than a new one.",
+      "payoff": "बोरी नहीं, दोबारा इस्तेमाल का सौदा!",
+      "visual_moments": [
+        "Pile of empty sacks outside an agri shop",
+        "Washing and drying sacks on a line",
+        "Mandi trader filling them with grain"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Waste to Product",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1800,
+            "unit": "sack",
+            "unit_price": 22,
+            "amount": 39600,
+            "seller": "hero",
+            "buyer": "mandi grain traders"
+          },
+          {
+            "kind": "cost",
+            "amount": 14400,
+            "why": "1,800 empty sacks at ₹8"
+          },
+          {
+            "kind": "cost",
+            "amount": 3200,
+            "why": "washing and transport"
+          }
+        ],
+        "net": 22000,
+        "context": [
+          {
+            "amount": 45,
+            "why": "price of a new sack"
+          }
+        ],
+        "stock": {
+          "unit": "sack",
+          "total": 1800,
+          "lost": 0
+        }
       },
       "research_basis": "evergreen",
       "scores": {
         "curiosity": 6,
         "originality": 6,
         "visual": 7,
-        "clarity": 8,
+        "clarity": 9,
         "twist": 5
       },
       "language": "hi",
       "theme": "explainer",
-      "added": "2026-12-22T03:42+05:30"
+      "added": "2026-12-28T11:39+05:30"
     },
     {
-      "canonical_en": "How did a salesman prove barbed wire could hold longhorn cattle in San Antonio in 1876, after cowboys laughed at the idea?",
-      "title": "The Fence That Cowboys Laughed At",
-      "question": "Could a thin wire really stop a wild longhorn?",
-      "hook": "Cowboys bet that a thin wire fence could not hold one longhorn.",
-      "angle": "Frames the famous San Antonio demonstration as a bet with a crowd. We flag clearly that the details are disputed.",
-      "why_care": "A small product changed who owned the land.",
-      "payoff": "They bet it would not hold one steer. By winter he had orders for every pen.",
+      "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",
+      "title": "Thermocol Wala 📦",
+      "question": "टीवी के डिब्बे के थर्मोकोल से एक लड़का क्या कमाता है?",
+      "hook": "इस लड़के ने डिब्बों के थर्मोकोल से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "Wedding-season decorators need thermocol for stage letters and props, and showrooms throw it out after every delivery.",
+      "why_care": "Every new appliance arrives in it, and it ends up thrown away.",
+      "payoff": "थर्मोकोल नहीं, मंडप का सामान — कचरे की सही मंज़िल!",
       "visual_moments": [
-        "A longhorn charges the wire pen in a plaza",
-        "Crowd leans in while a cow backs away",
-        "Orders pile up on a salesman's desk"
-      ],
-      "fact_status": "disputed",
-      "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "laughed_at_then_right",
-        "hook": "quote_open",
-        "tone": "absurd_deadpan",
-        "ending": "what_happened_next"
-      },
-      "research_basis": "evergreen; the San Antonio demo is a popular tale and the details vary. Tell it as 'the story goes'.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 7,
-        "visual": 9,
-        "clarity": 8,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did Mary Anderson invent a windshield wiper in 1903 after seeing a streetcar driver struggle in sleet, and why did companies say it would never sell?",
-      "title": "The Woman Who Invented the Wiper",
-      "question": "Why did companies reject an idea that is on every car?",
-      "hook": "A tourist watched a driver open his window in the sleet and had an idea.",
-      "angle": "Shows the 'distracting to drivers' objection people actually raised, plus the patent twist that she did not profit.",
-      "why_care": "Good ideas often get dismissed before everyone agrees on them.",
-      "payoff": "They said it would distract drivers. Now it is on every car.",
-      "visual_moments": [
-        "A streetcar driver wipes the glass by hand in sleet",
-        "A woman works the lever on a model",
-        "A row of cars with wipers in the rain"
+        "Showroom back lane stacked with thermocol",
+        "Cutting sheets with a hot wire",
+        "Decorators building a stage with white props"
       ],
       "fact_status": "documented",
       "category": "business",
-      "format": "story",
-      "series": "Laughed At, Then Right",
-      "hook_type": "story",
-      "variants": {
-        "perspective": "narrator_tale",
-        "structure": "laughed_at_then_right",
-        "hook": "quote_open",
-        "tone": "absurd_deadpan",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen; Anderson's 1903 patent and the company rejection letter are often cited. Check the quoted wording before use.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did Isaac Singer's installment plan in the 1850s make a $125 sewing machine something ordinary families could buy?",
-      "title": "The Machine Nobody Could Afford",
-      "question": "How did a machine too pricey to buy sell by the million?",
-      "hook": "A sewing machine cost more than most families earned in months.",
-      "angle": "Explains the first big use of paying in small steps as a trick that changed shop counters.",
-      "why_care": "It explains the roots of 'pay a little each month'.",
-      "payoff": "Critics said nobody would pay in pieces. Now nearly everybody does.",
-      "visual_moments": [
-        "A family stares at a machine in a shop window",
-        "A clerk hands over a machine for a small coin down",
-        "Rows of identical machines in a hall"
-      ],
-      "fact_status": "documented",
-      "category": "money_explained",
-      "format": "story",
-      "series": "Why It Works",
-      "hook_type": "why",
-      "variants": {
-        "perspective": "you_are_there",
-        "structure": "myth_bust",
-        "hook": "why_question",
-        "tone": "satirical",
-        "ending": "you_lesson"
-      },
-      "research_basis": "evergreen; Singer's early hire-purchase is documented. Check the exact price and date. Keep it educational.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 6,
-        "visual": 7,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "story",
-      "added": "2026-12-24T21:03+05:30"
-    },
-    {
-      "canonical_en": "How did a $429 bread maker double sales of a cheaper one (decoy pricing at Williams-Sonoma)?",
-      "title": "The Bread Maker Nobody Was Meant to Buy",
-      "question": "Why would a store add an overpriced product it did not expect to sell?",
-      "hook": "A store added a bread maker nobody wanted, and sales doubled.",
-      "angle": "Told as a shopper standing between two boxes on a shelf. The expensive one is the 'decoy' that makes the cheaper one feel like a bargain.",
-      "why_care": "You can spot it in every menu and shop you walk into.",
-      "payoff": "The expensive bread maker never needed to sell, because it already did its job.",
-      "visual_moments": [
-        "Two boxes on a shelf, then a third giant one appears and the first looks small",
-        "A price tag climbing beside a shopper's thought bubble",
-        "A cash register ringing for the cheaper box"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
       "format": "explainer",
-      "series": "Tricks in the Aisle",
+      "series": "Waste to Product",
       "hook_type": "story",
       "variants": {
-        "perspective": "the_mark",
-        "structure": "versus",
-        "hook": "strange_action",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
       },
-      "research_basis": "evergreen: the case was widely reported (the Williams-Sonoma bread maker anecdote, and Dan Ariely's decoy-pricing work). Treat as a commonly cited case study, not a lab result. No fresh search.",
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 400,
+            "unit": "thermocol block",
+            "unit_price": 70,
+            "amount": 28000,
+            "seller": "hero",
+            "buyer": "wedding decorators"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "400 blocks at ₹20"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "cutting wire and transport"
+          }
+        ],
+        "net": 16000,
+        "context": [
+          {
+            "amount": 150,
+            "why": "price of a cut sheet at a hardware shop"
+          }
+        ],
+        "stock": {
+          "unit": "thermocol block",
+          "total": 400,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (wedding season)",
       "scores": {
-        "curiosity": 7,
-        "originality": 5,
-        "visual": 8,
-        "clarity": 9,
-        "twist": 7
-      },
-      "language": "en",
-      "theme": "explainer",
-      "added": "2026-12-25T16:02+05:30"
-    },
-    {
-      "canonical_en": "Why does a found $20 feel easier to spend than a $20 you earned (the house money effect)?",
-      "title": "Why Found Money Burns a Hole",
-      "question": "Why do we spend money we find more easily than money we earned?",
-      "hook": "If you find twenty dollars, you'll probably waste it.",
-      "angle": "Two people with the same twenty: one found it on the sidewalk, one earned it. We watch the same bill go two ways.",
-      "why_care": "It explains a spending habit everyone has and is easy to catch in yourself.",
-      "payoff": "The twenty was the same, but the story you told about it wasn't.",
-      "visual_moments": [
-        "A bill on a 1930s sidewalk, then a worker handing over a pay envelope",
-        "Two wallets, one with a locked clasp and one open",
-        "A split screen showing the same bill spent two ways"
-      ],
-      "fact_status": "documented",
-      "category": "psychology",
-      "format": "versus",
-      "series": "Why We Do That With Money",
-      "hook_type": "what_if",
-      "variants": {
-        "perspective": "the_mark",
-        "structure": "versus",
-        "hook": "conditional_promise",
-        "tone": "dark_funny",
-        "ending": "ironic_twist"
-      },
-      "research_basis": "evergreen: Thaler and Johnson (1990) on the 'house money' effect and mental accounting. Replications show it is real but varies. No fresh search.",
-      "scores": {
-        "curiosity": 7,
-        "originality": 5,
+        "curiosity": 6,
+        "originality": 6,
         "visual": 7,
         "clarity": 9,
-        "twist": 6
+        "twist": 5
       },
-      "language": "en",
+      "language": "hi",
       "theme": "explainer",
-      "added": "2026-12-25T16:02+05:30"
+      "added": "2026-12-28T11:39+05:30"
     }
   ]
 }

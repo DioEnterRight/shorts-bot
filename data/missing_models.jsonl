@@ -178,3 +178,27 @@
 {"ts": "2026-12-25T11:03:01Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "globe_fuel_tank", "then": "made/globe_fuel_tank", "where": "beat 11 prop 2"}
 {"ts": "2026-12-25T11:03:08Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "fuel gauge", "then": "made/fuel_gauge", "where": "beat 4 prop 1"}
 {"ts": "2026-12-25T11:03:08Z", "video": "20261225-160424-en-delivery-trucks-avoiding-lef", "by": "claude", "asked": "globe fuel tank", "then": "made/globe_fuel_tank", "where": "beat 11 prop 2"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire_pen", "then": "made/wire_pen", "where": "beat 1 prop 1"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "longhorn", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 6 prop 2"}
+{"ts": "2026-12-25T23:29:15Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire_spool", "then": "made/wire_spool", "where": "beat 10 prop 2"}
+{"ts": "2026-12-25T23:29:27Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire pen", "then": "made/wire_pen", "where": "beat 1 prop 1"}
+{"ts": "2026-12-25T23:48:25Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "wire pen", "then": "made/wire_sag", "where": "beat 7 prop 1"}
+{"ts": "2026-12-25T23:48:25Z", "video": "20261226-045722-en-the-barbed-wire-demonstratio", "by": "claude", "asked": "pile of order letters", "then": "made/letter_pile", "where": "beat 11 prop 2"}
+{"ts": "2026-12-26T02:10:26Z", "video": "20261226-073848-en-sweden-s-dagen-h-road-switch", "by": "claude", "asked": "trainbike", "then": "made/trainbike", "where": "beat 10 prop 1"}
+{"ts": "2026-12-26T04:02:38Z", "video": "20261226-085410-hi-selling-free-pea-pods-to-dai", "by": "claude", "asked": "buffalo", "then": "made/buffalo", "where": "beat 6 prop 2"}
+{"ts": "2026-12-26T07:30:33Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
+{"ts": "2026-12-26T07:46:35Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub_drain", "then": "made/bathtub_drain", "where": "beat 9 prop 1"}
+{"ts": "2026-12-26T07:47:08Z", "video": "20261226-125510-en-pain-of-paying-tap-versus-ca", "by": "claude", "asked": "bathtub drain", "then": "made/bathtub_drain", "where": "beat 9 prop 1"}
+{"ts": "2026-12-26T14:52:21Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper_model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
+{"ts": "2026-12-26T14:52:30Z", "video": "20261226-202100-en-mary-anderson-and-the-windsh", "by": "claude", "asked": "wiper model", "then": "made/wiper_model", "where": "beat 1 prop 1"}
+{"ts": "2026-12-26T17:50:26Z", "video": "20261226-231852-en-singer-s-installment-plan", "by": "claude", "asked": "ladder", "then": "make failed: make needs at least 2 materials (colour/rough/metal): never one flat colour", "where": "beat 9 prop 1"}
+{"ts": "2026-12-27T09:43:31Z", "video": "20261227-145510-en-paying-for-gym-memberships-w", "by": "claude", "asked": "turnstile", "then": "made/turnstile", "where": "beat 3 prop 1"}
+{"ts": "2026-12-27T11:51:09Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price_tag", "then": "made/price_tag", "where": "beat 14 prop 1"}
+{"ts": "2026-12-27T11:51:21Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag", "then": "made/price_tag", "where": "beat 14 prop 1"}
+{"ts": "2026-12-27T12:15:15Z", "video": "20261227-171946-en-wanamaker-and-the-fixed-pric", "by": "claude", "asked": "price tag on a coat", "then": "made/price_tag_coat", "where": "beat 14 prop 1"}
+{"ts": "2026-12-27T22:24:34Z", "video": "20261228-035310-en-menu-decoy-dishes", "by": "claude", "asked": "ruler_big", "then": "made/ruler_big", "where": "beat 7 prop 2"}
+{"ts": "2026-12-28T00:57:42Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "border_gate_1850", "then": "made/border_gate_1850", "where": "beat 4 prop 1"}
+{"ts": "2026-12-28T00:57:42Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "pigeon_flying", "then": "made/pigeon_flying", "where": "beat 7 prop 1"}
+{"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "border gate 1850", "then": "made/border_gate_1850", "where": "beat 4 prop 1"}
+{"ts": "2026-12-28T00:57:53Z", "video": "20261228-060418-en-reuter-s-pigeons", "by": "claude", "asked": "pigeon flying", "then": "made/pigeon_flying", "where": "beat 7 prop 1"}
+{"ts": "2026-12-28T12:05:25Z", "video": "20261228-173300-en-lloyd-s-lutine-bell", "by": "claude", "asked": "bell", "then": "made/bell", "where": "beat 8 prop 1"}
