@@ -1,0 +1,29 @@
+{
+ "mode": "paintbrush",
+ "stagecheck_pass": true,
+ "module_sha": "0ef1c555723abe00",
+ "fixture": "ok   paintbrush (expects pass) \u00b7 findings: none",
+ "grips": [
+  {
+   "file": "sz/ours/models/proof/paint_pot/hands/paintbrush/g00_t0.00.jpg",
+   "t": 0.0,
+   "prop": "paint brush",
+   "moment": "touch",
+   "hands": "hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/paint_pot/hands/paintbrush/g01_t2.80.jpg",
+   "t": 2.8,
+   "prop": "paint brush",
+   "moment": "hands change",
+   "hands": "fireman L, hero R"
+  },
+  {
+   "file": "sz/ours/models/proof/paint_pot/hands/paintbrush/g02_t3.20.jpg",
+   "t": 3.2,
+   "prop": "paint brush",
+   "moment": "hands change",
+   "hands": "fireman L"
+  }
+ ]
+}
