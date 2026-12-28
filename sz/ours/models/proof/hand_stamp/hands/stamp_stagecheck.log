@@ -1,0 +1,6 @@
+stagecheck: 2 figures, 8 objects, 60 frames at 10 fps ...
+watch foot-through 2.40-2.40 s: fireman: a foot goes through ends inside crate 2 crate 2
+hint camera-one-side 0 s: every view of this place lies within 0 degrees (under 60): the film is watched from one seat; give the beats places of their own round the action (lib/camera_ride.js, side)
+camera: 0 s: 6 s, views over 0 degrees · followed 0 of 0 planned · flights 0
+places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
+STAGECHECK: pass (no findings)

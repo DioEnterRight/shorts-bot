@@ -1,0 +1,48 @@
+{
+ "size": [
+  0.42,
+  0.54,
+  0.0113
+ ],
+ "min": [
+  -0.21,
+  0,
+  0
+ ],
+ "max": [
+  0.21,
+  0.54,
+  0.0113
+ ],
+ "triangles": 1354,
+ "meshes": 12,
+ "names": [
+  "calendar binding",
+  "calendar leaf 14",
+  "calendar leaf 15",
+  "calendar leaf 16",
+  "calendar nail",
+  "calendar pad",
+  "calendar rail",
+  "calendar sheet"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "day leaf",
+   "part": "calendar leaf 14",
+   "kind": "turn",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     150
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

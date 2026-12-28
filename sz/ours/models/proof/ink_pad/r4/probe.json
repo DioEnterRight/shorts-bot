@@ -1,0 +1,51 @@
+{
+ "size": [
+  0.0732,
+  0.0601,
+  0.0669
+ ],
+ "min": [
+  -0.0366,
+  0,
+  -0.0444
+ ],
+ "max": [
+  0.0366,
+  0.0601,
+  0.0225
+ ],
+ "triangles": 6760,
+ "meshes": 31,
+ "names": [
+  "hinge",
+  "hinge pin",
+  "ink felt",
+  "lid",
+  "pad case",
+  "pad crimp",
+  "pad filling"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "ink pad lid",
+   "part": "ink pad lid",
+   "kind": "hinge",
+   "motion": "flip",
+   "limits": {
+    "deg": [
+     0,
+     109
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "ink felt",
+    "pad crimp"
+   ]
+  }
+ ],
+ "sections": [],
+ "spec": null
+}

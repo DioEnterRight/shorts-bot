@@ -1,0 +1,62 @@
+{
+ "id": "wall_calendar",
+ "stage": "rough",
+ "module_sha": "67be8e4ad3f7d84e",
+ "film_sha": "1d93a8c11b491cc9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "67be8e4ad3f7d84e+1d93a8c11b491cc9+rough",
+  "sight": "3445",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The day leaf is hinged at its top tin strip. At 3.20 s it is near edge-on at the hinge. From 3.91 s it stands lifted, hinged at its base, with a bare paper back. It turns about the hinge. It does not slide, shrink or vanish. The new leaf, 15 Tuesday, is revealed.",
+   "2": "Not a door. The inside is the next leaf, 15 TUESDAY, with its red header, red border and tin strip. It is a thin pad. A cast shadow falls on it at 3.20 s. It is a real next leaf, not an empty shell or a black hole.",
+   "3": "No hole or tear. The lifted leaf's back is solid, bare paper (3.91 to 6.04 s). The hinge base is clean, and the tin strip ends show at both sides. At 3.20 s the old leaf's header ghosts over the new leaf's header. That is the old leaf's front face seen at a grazing angle, not a clip.",
+   "4": "Yes. The new leaf, the hinge and the lifted back are all lit and in focus. The cast shadow at 3.20 s crosses the new leaf's header but does not hide it.",
+   "5": "The day leaf flips 0 to 150 degrees about its top hinge (motion_pairs: 14 Monday at rest, bare back at the end). That is right for a tear-off pad. It does not slide. The pair sheet shows only this one part.",
+   "6": "No hole, see-through wall, floating part or part passing through another in any frame (t00.36 to t06.04). The lifted leaf stays attached at its base. The month sheet, the tin strips and the picture are solid.",
+   "7": "Not seen. side_by_side.jpg is not in the packet, and I found no copy in the proof folder. I made no comparison."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t03.91.jpg",
+    "where": "3.91 to 6.04 s, back of the lifted leaf",
+    "what": "The back reads as flat tan card, darker than the cream front. A back-of-leaf shade is not in the sources.",
+    "viewer": "Probably reads as the paper's back. It might look like a different material.",
+    "fix": "Optional: warm the back toward the front paper tone."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "the pad's edge, 0.36 s",
+    "what": "The pad shows one leaf with a solid red border. No stack of leaf edges shows at the sides. The pad's thickness is [A].",
+    "viewer": "The pad reads as a single card, not a tear-off pad of many leaves.",
+    "fix": "Optional: show a few thin leaf edges at the pad's sides."
+   }
+  ],
+  "right": [
+   "The day leaf turns about its top hinge, and its back is bare paper",
+   "The date is correct: 14 Sept 1896 is a Monday and 15 is a Tuesday. The grid starts on Tuesday 1, with red Sundays",
+   "1890s steam passenger train picture, with the tin strips and nail, matches the facts and the era",
+   "The revealed leaf (15 Tuesday) is clean, lit and in focus",
+   "The hinge base is clean, with no gap or clipping while the leaf lifts"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}
