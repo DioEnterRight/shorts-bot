@@ -32,4 +32,15 @@ Pictures of r4 seen: all twelve, each at 500 px wide.
 
 ## r5 (twelve pictures, module of 235,544 triangles; opencheck and walkcheck pass on this same module)
 Pictures of r5 seen: all twelve on one sheet (r5/small.jpg), the belfry larger.
-- defects: none that needs a change. Small and left: the bell reads now but looks flat, it hangs in full shade; the shaded side of the cut-open view is dark; the lamp in the entrance hall is bright.
+- defects: the lamps were measured after this round: the lights of the entrance, office, low and clock room lamps stood 8, 21, 31 and 38 cm from their own globes (at least 40 wanted), so the entrance globe is too bright.
+- small and left: the bell reads now but looks flat, it hangs in full shade; the shaded side of the cut-open view is dark.
+
+## r6 (twelve pictures, module of 235,544 triangles)
+Pictures of r6 seen: all twelve on one sheet (r6/small.jpg).
+- defects: the light of the left lamp under the gallery came to 35 cm from a gallery post when it was moved (40 wanted), measured, not visible in the pictures.
+- good: the entrance and office globes are no longer blown out.
+
+## r7 (twelve pictures, module of 235,544 triangles; opencheck and walkcheck pass on this same module)
+Pictures of r7 seen: all twelve on one sheet (r7/small.jpg).
+- defects: none that needs a change.
+- small and left: the bell reads but looks flat, it hangs in full shade; the shaded side of the cut-open view is dark. All ten lights stand 41 cm or more from every part, opened doors as well.

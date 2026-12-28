@@ -130,7 +130,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true, time 
       { name: 'the clock room', keys: [[64, .85, 8.55, -1.75, 0, 8.0, -.3, 64], [66, .3, 8.35, -1.8, 0, 7.9, -.4, 62], [68, -.4, 8.3, -1.75, 0, 7.8, -.4, 62], [70, -.8, 8.5, -1.5, .3, 8.0, -.2, 64]] }],
       at: { 'weather arrow': .6, bell: 2.9, 'minute hand': 5.0, 'front door L': 10.0, 'office door': 15.4, 'vault door': 20.6, 'desk drawer': 23.6, 'office sash': 25.8, 'hall door L': 27.4, 'ballot box lid': 33.2, 'hall sash': 37.4, 'stove door': 41.0, 'back door': 44.0, hatch: 62.4, pendulum: 67.4 } } });
   K.tick = (t, hours = 10.15) => K.set({ time: hours + t / 3600, swing: Math.sin(t * Math.PI) });
-  if (lamps) for (const [x, y, z, i, d] of [[-1.6, 4.0, -7.9, 26, 11], [1.6, 4.0, -7.9, 26, 11], [-.8, 4.1, -11.0, 22, 9], [0, 2.65, -2.2, 9, 6], [2.95, 2.55, -2.2, 9, 6], [-2.2, 2.75, -5.1, 6, 5], [2.0, 2.75, -5.1, 6, 5], [1.5, 5.0, -3.7, 13, 8], [-2.9, 4.6, -1.9, 9, 6], [.45, 8.75, -1.45, 7, 5]]) { const l = new THREE.PointLight('#ffd7a4', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
+  if (lamps) for (const [x, y, z, i, d] of [[-1.6, 4.0, -7.9, 26, 11], [1.6, 4.0, -7.9, 26, 11], [-.8, 4.1, -11.0, 22, 9], [0, 2.28, -2.2, 8, 6], [2.95, 2.33, -2.2, 9, 6], [-2.10, 2.60, -5.05, 6, 5], [2.0, 2.63, -5.1, 6, 5], [1.5, 4.96, -3.7, 13, 8], [-2.9, 4.6, -1.9, 9, 6], [.45, 8.70, -1.45, 7, 5]]) { const l = new THREE.PointLight('#ffd7a4', i * scale * scale, d * scale, 2); l.position.set(x, y, z); K.inner.add(l); }
   return K;
 }
 
