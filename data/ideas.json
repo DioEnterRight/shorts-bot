@@ -5781,6 +5781,24 @@
       "video_id": "20261228-060418-en-reuter-s-pigeons",
       "status": "produced",
       "created": "2026-12-28T10:15+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old stitches tricolour cloth hand flags from satin cut-offs and sells them to street vendors before Republic Day, netting ₹23,000 in 29 days (R2)",
+      "question": "26 जनवरी से पहले एक लड़के ने कपड़े की कतरनों से झंडे बनाकर कितना कमाया?",
+      "hook": "इस लड़के ने कपड़े की कतरनों से 29 दिन में ₹23,000 कमा लिए!",
+      "angle": "Sells cloth flags to the vendors who resell them at traffic signals, so the buyer is the street vendor. The window is the 29 days before Jan 26.",
+      "variants": {
+        "perspective": "ghar_wale",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "video_id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
+      "status": "produced",
+      "created": "2026-12-28T11:39+05:30"
     }
   ],
   "backlog": [
@@ -7075,6 +7093,299 @@
       "language": "hi",
       "theme": "story",
       "added": "2026-12-26T17:47+05:30"
+    },
+    {
+      "canonical_en": "A 24-year-old buys old desert coolers cheap in winter, repairs them, and sells them in the first heat of March, netting ₹22,000 in 60 days (R5 season)",
+      "title": "Cooler Wala ❄️",
+      "question": "सर्दी में कूलर ख़रीदकर गर्मी में बेचने से कितना फ़ायदा होता है?",
+      "hook": "इस लड़के ने सर्दी में कूलर ख़रीदकर 60 दिन में ₹22,000 कमा लिए!",
+      "angle": "Buys when nobody wants coolers and sells when everybody does. The mistake is buying in April, so he buys in January.",
+      "why_care": "It shows what buying at the wrong time costs you, with prices anyone can check.",
+      "payoff": "सही वक़्त पर ख़रीदना — आधा मुनाफ़ा!",
+      "visual_moments": [
+        "Dusty coolers in a shop's back room",
+        "Repairing pumps and swapping pads",
+        "Queue of buyers on the first hot day"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Seasonal Gap Businesses",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 20,
+            "unit": "cooler",
+            "unit_price": 3200,
+            "amount": 64000,
+            "seller": "hero",
+            "buyer": "families and shops"
+          },
+          {
+            "kind": "cost",
+            "amount": 36000,
+            "why": "20 used coolers at ₹1,800"
+          },
+          {
+            "kind": "cost",
+            "amount": 6000,
+            "why": "repair parts and paint"
+          }
+        ],
+        "net": 22000,
+        "context": [
+          {
+            "amount": 6500,
+            "why": "price of a new cooler"
+          }
+        ],
+        "stock": {
+          "unit": "cooler",
+          "total": 20,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (off-season buying)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 7,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 7
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "A 20-year-old turns old newspaper into paper cones and bags for sweet and snack stalls before Lohri and Sankranti, netting ₹28,000 in 35 days (R1)",
+      "title": "Thonga Wala 📰",
+      "question": "रद्दी अख़बार से एक लड़का महीने में ₹28,000 कैसे कमाता है?",
+      "hook": "इस लड़के ने रद्दी अख़बार से 35 दिन में ₹28,000 कमा लिए!",
+      "angle": "Turns raddi into paper packaging for til-gur and namkeen stalls. Two women are paid to fold it and glue it.",
+      "why_care": "Everyone sells raddi to the kabadi by the kilo, but nobody sells it as a finished bag.",
+      "payoff": "रद्दी नहीं, पैकिंग — कचरे से सामान!",
+      "visual_moments": [
+        "Stack of 200 kg of newspaper being weighed",
+        "Hands folding and gluing cones at speed",
+        "A stall owner counting bundles of paper bags"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Waste to Product",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 12000,
+            "unit": "bag",
+            "unit_price": 4,
+            "amount": 48000,
+            "seller": "hero",
+            "buyer": "sweet and snack stalls"
+          },
+          {
+            "kind": "cost",
+            "amount": 3000,
+            "why": "200 kg raddi at ₹15 a kg"
+          },
+          {
+            "kind": "cost",
+            "amount": 2000,
+            "why": "glue and string"
+          },
+          {
+            "kind": "cost",
+            "amount": 15000,
+            "why": "wages of two helpers"
+          }
+        ],
+        "net": 28000,
+        "context": [
+          {
+            "amount": 6,
+            "why": "price of a ready-made paper bag in the market"
+          }
+        ],
+        "stock": {
+          "unit": "bag",
+          "total": 12000,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (Lohri and Sankranti fall in mid-January)",
+      "scores": {
+        "curiosity": 7,
+        "originality": 6,
+        "visual": 8,
+        "clarity": 9,
+        "twist": 6
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "A 21-year-old buys empty fertiliser and cement sacks from hardware and agri shops, washes them, and sells them to mandi traders, netting ₹22,000 in 40 days (R1)",
+      "title": "Bori Wala 🧺",
+      "question": "ख़ाली खाद की बोरी से कितनी कमाई हो सकती है?",
+      "hook": "इस लड़के ने ख़ाली बोरियों से 40 दिन में ₹22,000 कमा लिए!",
+      "angle": "Washes and grades empty bags for mandi grain sellers, who would otherwise buy new ones.",
+      "why_care": "Bags pile up at every farm store, and traders pay much less for a washed second-hand one than a new one.",
+      "payoff": "बोरी नहीं, दोबारा इस्तेमाल का सौदा!",
+      "visual_moments": [
+        "Pile of empty sacks outside an agri shop",
+        "Washing and drying sacks on a line",
+        "Mandi trader filling them with grain"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Waste to Product",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 1800,
+            "unit": "sack",
+            "unit_price": 22,
+            "amount": 39600,
+            "seller": "hero",
+            "buyer": "mandi grain traders"
+          },
+          {
+            "kind": "cost",
+            "amount": 14400,
+            "why": "1,800 empty sacks at ₹8"
+          },
+          {
+            "kind": "cost",
+            "amount": 3200,
+            "why": "washing and transport"
+          }
+        ],
+        "net": 22000,
+        "context": [
+          {
+            "amount": 45,
+            "why": "price of a new sack"
+          }
+        ],
+        "stock": {
+          "unit": "sack",
+          "total": 1800,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
+    },
+    {
+      "canonical_en": "A 23-year-old collects TV and fridge packing thermocol from showrooms, cuts it, and sells it to wedding decorators for stage props, netting ₹16,000 in 30 days (R1)",
+      "title": "Thermocol Wala 📦",
+      "question": "टीवी के डिब्बे के थर्मोकोल से एक लड़का क्या कमाता है?",
+      "hook": "इस लड़के ने डिब्बों के थर्मोकोल से 30 दिन में ₹16,000 कमा लिए!",
+      "angle": "Wedding-season decorators need thermocol for stage letters and props, and showrooms throw it out after every delivery.",
+      "why_care": "Every new appliance arrives in it, and it ends up thrown away.",
+      "payoff": "थर्मोकोल नहीं, मंडप का सामान — कचरे की सही मंज़िल!",
+      "visual_moments": [
+        "Showroom back lane stacked with thermocol",
+        "Cutting sheets with a hot wire",
+        "Decorators building a stage with white props"
+      ],
+      "fact_status": "documented",
+      "category": "business",
+      "format": "explainer",
+      "series": "Waste to Product",
+      "hook_type": "story",
+      "variants": {
+        "perspective": "dukaandaar",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "ledger": {
+        "items": [
+          {
+            "kind": "revenue",
+            "qty": 400,
+            "unit": "thermocol block",
+            "unit_price": 70,
+            "amount": 28000,
+            "seller": "hero",
+            "buyer": "wedding decorators"
+          },
+          {
+            "kind": "cost",
+            "amount": 8000,
+            "why": "400 blocks at ₹20"
+          },
+          {
+            "kind": "cost",
+            "amount": 4000,
+            "why": "cutting wire and transport"
+          }
+        ],
+        "net": 16000,
+        "context": [
+          {
+            "amount": 150,
+            "why": "price of a cut sheet at a hardware shop"
+          }
+        ],
+        "stock": {
+          "unit": "thermocol block",
+          "total": 400,
+          "lost": 0
+        }
+      },
+      "research_basis": "evergreen (wedding season)",
+      "scores": {
+        "curiosity": 6,
+        "originality": 6,
+        "visual": 7,
+        "clarity": 9,
+        "twist": 5
+      },
+      "language": "hi",
+      "theme": "explainer",
+      "added": "2026-12-28T11:39+05:30"
     }
   ]
 }

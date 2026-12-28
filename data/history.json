@@ -11242,6 +11242,32 @@
       "tag": "vid-20261228-060418-en-reuter-s-pigeons",
       "status": "queued",
       "created": "2026-12-28T10:15+05:30"
+    },
+    {
+      "id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
+      "title": "Jhanda Wala 🇮🇳 katran se ₹23,000",
+      "topic": "Cloth flags from satin scraps before Republic Day",
+      "canonical_en": "A 21-year-old stitches tricolour cloth hand flags from satin cut-offs and sells them to street vendors before Republic Day, netting ₹23,000 in 29 days (R2)",
+      "language": "hi",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "पड़ोसी बोले, पागल है क्या? कतरनों से झंडे बनाएगा? ये कूड़ा है!",
+      "duration": 75.22,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "kokoro",
+      "brain": "claude",
+      "variants": {
+        "perspective": "ghar_wale",
+        "structure": "pehle_aur_baad",
+        "hook": "taana_open",
+        "tone": "mazedaar_desi",
+        "ending": "moral_banner"
+      },
+      "tag": "vid-20261228-101731-hi-cloth-flags-from-satin-scrap",
+      "status": "queued",
+      "created": "2026-12-28T11:39+05:30"
     }
   ],
   "version": 2,
