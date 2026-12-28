@@ -3,18 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-28T04:39:31+00:00",
-      "video_id": "YjLhm-8ExMM",
-      "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day",
-      "source": "this-repo"
-    },
-    {
-      "ts": "2026-11-28T06:03:07+00:00",
-      "video_id": "T1J25sxlOh0",
-      "local_id": "20261128-093136-en-the-serum-run-hero",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-28T07:17:07+00:00",
       "video_id": "eqj6Abi_yVI",
       "local_id": "20261128-103702-en-the-schlitz-cost-cutting-col",
@@ -1663,17 +1651,15 @@
       "video_id": "xH3hZ8gTCTU",
       "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T06:34:02+00:00",
+      "video_id": "mGZiOw5q4_k",
+      "local_id": "20261228-060418-en-reuter-s-pigeons",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-28T04:39:31+00:00",
-      "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day"
-    },
-    {
-      "ts": "2026-11-28T06:03:07+00:00",
-      "local_id": "20261128-093136-en-the-serum-run-hero"
-    },
     {
       "ts": "2026-11-28T07:17:07+00:00",
       "local_id": "20261128-103702-en-the-schlitz-cost-cutting-col"
@@ -2773,19 +2759,13 @@
     {
       "ts": "2026-12-28T04:30:57+00:00",
       "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr"
+    },
+    {
+      "ts": "2026-12-28T06:34:02+00:00",
+      "local_id": "20261228-060418-en-reuter-s-pigeons"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-28T04:39:31+00:00",
-      "local_id": "20261128-082855-en-henry-ford-s-five-dollar-day",
-      "result": "ok"
-    },
-    {
-      "ts": "2026-11-28T06:03:07+00:00",
-      "local_id": "20261128-093136-en-the-serum-run-hero",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-28T07:17:07+00:00",
       "local_id": "20261128-103702-en-the-schlitz-cost-cutting-col",
@@ -4160,6 +4140,11 @@
       "ts": "2026-12-28T04:30:57+00:00",
       "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T06:34:02+00:00",
+      "local_id": "20261228-060418-en-reuter-s-pigeons",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4370,5 +4355,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T04:30:57+00:00"
+  "last_reconcile": "2026-12-28T06:34:02+00:00"
 }

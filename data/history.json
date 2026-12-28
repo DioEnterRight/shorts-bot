@@ -6728,7 +6728,8 @@
       "ig_state": "posted",
       "yt_video_id": "3g5YJljWSCg",
       "yt_state": "posted",
-      "published_at": "2026-12-14T12:03+05:30"
+      "published_at": "2026-12-14T12:03+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-125504-en-the-end-of-the-us-penny",
@@ -11240,8 +11241,15 @@
         "ending": "still_today"
       },
       "tag": "vid-20261228-060418-en-reuter-s-pigeons",
-      "status": "queued",
-      "created": "2026-12-28T10:15+05:30"
+      "status": "published",
+      "created": "2026-12-28T10:15+05:30",
+      "slot": "2026-12-28 12:00",
+      "ig_media_id": "18080303639750930",
+      "ig_link": "https://www.instagram.com/reel/Dhe3hYtisa-/",
+      "ig_state": "posted",
+      "yt_video_id": "mGZiOw5q4_k",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T12:04+05:30"
     },
     {
       "id": "20261228-101731-hi-cloth-flags-from-satin-scrap",
