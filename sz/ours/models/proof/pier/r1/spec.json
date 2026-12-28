@@ -1,0 +1,42 @@
+{
+ "ok": false,
+ "rows": [
+  {
+   "rule": "angles",
+   "ok": true,
+   "detail": "12 angles rendered (3 at least)"
+  },
+  {
+   "rule": "tags",
+   "ok": true,
+   "detail": "{'kind': 'bridge', 'power': 'none', 'era': [1890, 2030], 'region': 'US', 'scale': 1}"
+  },
+  {
+   "rule": "size",
+   "ok": false,
+   "detail": "measured [6.5257, 9.52, 12.9191] m vs target [6.6, 10.0, 12.9] (worst 4.8%, tolerance 3%)"
+  },
+  {
+   "rule": "poly",
+   "ok": true,
+   "detail": "127074 triangles (budget 150000)"
+  },
+  {
+   "rule": "motions",
+   "ok": true,
+   "detail": "7 parts work, 0 without motion, limits or source"
+  },
+  {
+   "rule": "grips",
+   "ok": true,
+   "detail": "0 grip points (not hand-held)"
+  }
+ ],
+ "angles": 12,
+ "size": [
+  6.5257,
+  9.52,
+  12.9191
+ ],
+ "triangles": 127074
+}

@@ -69,7 +69,7 @@ def wall(holes, skirt=True):
     for s in (-1, 1):
         bar(.075, HT + .15, .022, (s * (H - .0375 + .012), HT / 2 - .025, .006), B, "trim", "corner board", .004, longest=1.3)
     for q in holes:
-        frame(*q, -T - .004, .004, .020, "trim", "booth jamb", sill=q[2] > .1)
+        frame(*q, -T, .004, .020, "trim", "booth jamb", sill=q[2] > .1)
         frame(q[0] - .012, q[1] + .012, q[2], q[3] + .012, .004, .024, .066, "trim", "booth casing", sill=q[2] > .1)
         frame(*q, -T - .014, -T, .060, "trim_in", "inner casing", sill=q[2] > .1)
 
@@ -451,7 +451,7 @@ for z in (-.74, -.36):
     with named("wall bracket"):
         S.box(.012, .13, .014, (X1 - .006, F + .945, CZ + z), B, "iron", .002, None, 1)
         S.box(.15, .012, .014, (X1 - .075, F + 1.004, CZ + z), B, "iron", .002, None, 1)
-        S.box(.165, .010, .012, (X1 - .068, F + .955, CZ + z), B, "iron", .002, [("Z", 40)], 1)
+        S.box(.165, .010, .012, (X1 - .068, F + .950, CZ + z), B, "iron", .002, [("Z", -40)], 1)
 put("oil lantern", lantern, (X1 - .100, F + 1.030, CZ - .72), [("Y", 90)])
 put("ticket box 4", spare, (X1 - .095, F + 1.030, CZ - .42), [("Y", 94)], w=.20, h=.10, d=.14)
 

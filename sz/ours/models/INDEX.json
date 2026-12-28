@@ -18989,6 +18989,66 @@
      "records vault"
     ]
    }
+  },
+  {
+   "id": "pier",
+   "what": "one section, 12.8 x 6.1 m, of an American seaside pleasure pier of about 1905: nine round piles in three bents with crossed braces, beams, stringers and a plank deck 3.2 m over half tide, tide line, weed and barnacles, white rails with a gate over a ladder to the water, benches, lamp posts, life ring; a ticket booth to walk into with a sash window, door, counter, cash drawer, three ticket rolls that turn, stool, price board and lamp; sections go on end to end; without the two roller coasters of the old place (ours, real size)",
+   "module": "sz/ours/lib/en/props/pier.js",
+   "episode_path": "props/pier.js",
+   "demo": "m=props/pier",
+   "tags": {
+    "kind": "pier",
+    "power": "none",
+    "era": [
+     1895,
+     2030
+    ],
+    "region": "US",
+    "scale": 1
+   },
+   "type": "timber pleasure pier, one section with a ticket booth",
+   "copy_for": "sz/ours/lib/en/props/pier.js",
+   "target_m": [
+    6.6,
+    9.5,
+    12.95
+   ],
+   "source": "built by sz/ours/blender/pier.py (with pier_kit.py, pier_booth.py, pier_things.py) for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/pier/",
+   "glb": "sz/ours/models/glb/pier.glb",
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "Round timber piles 12 to 14 in thick, bents about 14 ft apart, three piles in a bent (environmental review of the Frisco Pier, North Carolina, a pier of 1962; search summary); piles 13 ft apart at the pier of South Haven, Michigan, 1904-05 (search summary); a row of piles is a bent, its deck may lie 22 ft over the water (Santa Cruz wharf; search summary); a wooden ticket booth with a worn hollow in the shelf under its window (Heinz History Center; search summary); a ticket holder with a place for every roll and a cash drawer under it (US patent 632,070, granted 29 August 1899; page read). Ours: piles 12 to 13 in, bents 4.267 m (14 ft) apart, three piles in each. All else is [A]: deck 5.50 m over the sea bed and 3.20 m over the water at half tide, 20 ft wide, beams 12 x 12 in, stringers 4 x 12, planks 3 x 10, braces 3 x 9, rail 1.09 m, booth 8 x 8 ft and 2.35 m high inside, its furniture, prices, colours, the ticket window as a sliding sash, every travel. No measured drawing of a pier of 1905 was found. The two roller coasters of the old place 'pier' are not in this model. The triangle count counts every shape once: planks, piles, beams, braces, straps, rail posts, shingles, barnacles and weed are drawn as copies. The tag power 'none' means that no engine drives the thing; the booth has one electric bulb and the two deck lamps are electric. Looks strange but is right: the piles stand 2.3 m deep in the water and are green and dark up to high water, with a pale line of salt over it; thin gaps between the planks show the water; the crossed braces go down into the water and end past the outer piles; the ladder hangs outside the rail behind a gate that swings inward over the deck, and its two bent irons are hand holds; the lower half of the ticket window goes up behind the upper one, so one looks through two panes when it is open; the little barrel is a litter bin; on a second section the end rail and the booth are left out.",
+   "replaces": [
+    "pier"
+   ],
+   "needs": [
+    "sz/ours/lib/en/props/pier_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "shore",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0,
+    "fill": [
+     1.8,
+     0.9
+    ],
+    "beside": {
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
+   }
   }
  ]
 }
