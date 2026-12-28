@@ -1,0 +1,51 @@
+{
+ "id": "corner_grocery",
+ "module_sha": "22ef36af924875f2",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "22ef36af924875f2",
+  "sight": "6731",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It reads as a one-storey brick corner grocery with counter service, not yet stocked. Brick front with a stone-capped parapet, a recessed entry, big display windows with a striped awning, and a green-and-gold sign. Inside there is a long counter with a wooden top and a paper roller, wall shelving with a rolling ladder, a tin ceiling, a checkerboard floor, a pendant lamp, an upright glass-door cooler, an '10¢ eggs / coffee ground here' sign, and a back room with wainscot. I see nothing from another type, era or region. The 10¢ eggs sign fits the 1930s.",
+   "2": "No floating parts, holes or tears. The see-through areas are the shop windows and the open back-room door, which show the interior with clean frames, as on a real shopfront. The wall shelf in the back room sits on visible iron brackets. Two minor points, both notes: (a) at the right edge of the t1.00 frame (about 3.0 s of the r4 proof) a bare grey wall strip with no interior finish sits beside the cornice; it could read as unfinished if it shows in the film. (b) A small lone wall bracket by the back-room door (t0.00) holds nothing.",
+   "3": "Yes. The door, counter height, shelf wall with ladder, cooler and display unit all look like real-size shop fittings. The facade proportions are right for a one-storey corner store, at about 9 x 5 x 14 m. No figure is in frame to measure against.",
+   "4": "Yes. It has clean PBR materials (brick, wood grain, tiles, tin ceiling), beveled edges that catch the light, warm light, and readable shapes. It is a little more realistic than the look_pack frames but sits in the same world.",
+   "5": "Ours holds up well against the PACK models in shapes, bevels, materials and interior depth. Nothing is clearly worse. The foreground display unit in t1.00 with its scalloped end looks a bit like a church pew. That is taste, so a note."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t1.00",
+    "what": "The foreground shelf unit with a scalloped end reads somewhat like a pew rather than a grocery gondola or display table.",
+    "fix": "Optional: square the end profile or add a back or price rail."
+   },
+   {
+    "severity": "note",
+    "time": "t1.00, right edge",
+    "what": "A bare grey wall strip beside the cornice looks unfinished.",
+    "fix": "Optional: give it the plaster and wainscot finish if the camera ever sees it."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "A small wall bracket by the back-room door holds nothing.",
+    "fix": "Optional: add a clock or sign, or remove the bracket."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

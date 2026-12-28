@@ -1,6 +1,6 @@
 {
  "id": "corner_grocery",
- "module_sha": "41e3da55b3bc513d",
+ "module_sha": "22ef36af924875f2",
  "tool_sha": "c5d8427a7d1eb4d1",
  "ok": true,
  "opens": [
@@ -380,7 +380,7 @@
    "opening": "refrigerator door 1",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, refrigerator shelves, drip tray, cooling unit), 7 depths"
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, refrigerator shelves, drip tray, cooling unit), 8 depths"
   },
   {
    "opening": "refrigerator door 1",
@@ -428,7 +428,7 @@
    "opening": "refrigerator door 2",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, drip tray, cooling unit, refrigerator shelves), 7 depths"
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, refrigerator shelves, drip tray, cooling unit), 7 depths"
   },
   {
    "opening": "refrigerator door 2",
@@ -476,7 +476,7 @@
    "opening": "refrigerator door 3",
    "rule": "inside",
    "ok": true,
-   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, drip tray, cooling unit, refrigerator shelves), 7 depths"
+   "detail": "open, 100 % of the rays land on 4 inside parts (refrigerator, refrigerator shelves, drip tray, cooling unit), 8 depths"
   },
   {
    "opening": "refrigerator door 3",

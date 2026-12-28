@@ -1,0 +1,264 @@
+{
+ "size": [
+  9.1868,
+  4.9,
+  13.872
+ ],
+ "min": [
+  -5.1162,
+  0,
+  -12.4711
+ ],
+ "max": [
+  4.0706,
+  4.9,
+  1.4008
+ ],
+ "triangles": 143540,
+ "meshes": 126,
+ "names": [
+  "A-board lettering",
+  "brick walls",
+  "ceiling bed",
+  "ceiling cove",
+  "ceiling joists",
+  "cooling unit",
+  "corner grocery concrete",
+  "corner grocery frame",
+  "corner grocery galvanized",
+  "corner grocery gilt",
+  "corner grocery glass",
+  "corner grocery green",
+  "corner grocery iron",
+  "corner grocery oak",
+  "corner grocery oak_dark",
+  "corner grocery soil",
+  "corner grocery stone",
+  "corner grocery tar",
+  "corner grocery timber",
+  "counter boards",
+  "counter mouldings",
+  "dairy sign posts",
+  "drip tray",
+  "floor bed",
+  "front wall lining",
+  "gondola",
+  "hand truck",
+  "ladder rail",
+  "lamp rods",
+  "linoleum floor",
+  "opal lamps",
+  "paper stand",
+  "partition",
+  "plant shelf",
+  "plaster walls",
+  "rack irons",
+  "rear reveal",
+  "refrigerator",
+  "refrigerator grille",
+  "refrigerator shelves",
+  "service counter",
+  "service counter front",
+  "shelf backs",
+  "shop sign",
+  "skirting",
+  "stock floor bed",
+  "stock room boarding",
+  "stock room bulb",
+  "stock room ceiling",
+  "stock room floor",
+  "stock room frame",
+  "stock shelves",
+  "tin ceiling",
+  "wall rack",
+  "wall shelves",
+  "window steps",
+  "wrapping paper"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [
+  {
+   "name": "awning arms",
+   "part": "awning arms",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     72
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "front door",
+   "part": "front door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     92
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "linoleum floor",
+    "gondola",
+    "service counter",
+    "service counter front",
+    "tin ceiling",
+    "wall shelves",
+    "partition",
+    "plaster walls",
+    "stock room door"
+   ]
+  },
+  {
+   "name": "rear door",
+   "part": "rear door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     100
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stock room floor",
+    "stock shelves",
+    "partition",
+    "stock room ceiling",
+    "plaster walls",
+    "stock room door",
+    "hand truck",
+    "stock room frame"
+   ]
+  },
+  {
+   "name": "A-board rear leaf",
+   "part": "A-board rear leaf",
+   "kind": "turn",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     19
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "stock room door",
+   "part": "stock room door",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "stock room floor",
+    "stock shelves",
+    "plaster walls",
+    "stock room ceiling",
+    "stock room boarding",
+    "wall rack"
+   ]
+  },
+  {
+   "name": "refrigerator door 1",
+   "part": "refrigerator door 1",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "refrigerator shelves",
+    "refrigerator",
+    "cooling unit",
+    "drip tray"
+   ]
+  },
+  {
+   "name": "refrigerator door 2",
+   "part": "refrigerator door 2",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "refrigerator shelves",
+    "refrigerator",
+    "cooling unit",
+    "drip tray"
+   ]
+  },
+  {
+   "name": "refrigerator door 3",
+   "part": "refrigerator door 3",
+   "kind": "hinge",
+   "motion": "swing",
+   "limits": {
+    "deg": [
+     0,
+     95
+    ]
+   },
+   "source": "A",
+   "inside": [
+    "refrigerator shelves",
+    "refrigerator",
+    "cooling unit",
+    "drip tray"
+   ]
+  },
+  {
+   "name": "rolling ladder",
+   "part": "rolling ladder",
+   "kind": "push",
+   "motion": "slide",
+   "limits": {
+    "m": [
+     0,
+     2.5
+    ]
+   },
+   "source": "A"
+  },
+  {
+   "name": "hand truck wheels",
+   "part": "hand truck wheels",
+   "kind": "turn",
+   "motion": "wheel",
+   "limits": {
+    "deg": [
+     0,
+     360
+    ]
+   },
+   "source": "A"
+  }
+ ],
+ "sections": [
+  "sales floor",
+  "stock room"
+ ],
+ "spec": null
+}

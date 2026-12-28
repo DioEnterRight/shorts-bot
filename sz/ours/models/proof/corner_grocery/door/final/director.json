@@ -1,0 +1,69 @@
+{
+ "id": "corner_grocery",
+ "stage": "final",
+ "module_sha": "22ef36af924875f2",
+ "film_sha": "2857de3f1e2f8f35",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "22ef36af924875f2+2857de3f1e2f8f35+final",
+  "sight": "8486",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. The front door swings out about a vertical hinge (5.5-7 s). The refrigerator door swings about its edge hinges, which are visible (16-19.5 s). The stock room door swings about its hinge (20-21.6 s) and the rear door does too (22.5-26 s). The awning arms rotate down and out (2-3.5 s). The A-board leaf swings, the ladder slides on its rail, and the hand truck wheels turn. Nothing slides, shrinks or vanishes except the ladder, which is meant to slide.",
+   "2": "Yes. Behind the front door: a checkerboard floor, a pressed-tin ceiling, pendant lamps, a panelled back door, a counter with a roll of paper on it, a pew-style bench and the bookshelves. Inside the refrigerator: wire shelves at different depths, bottles and crates, a back wall and a floor vent. Stock room: a wall shelf on brackets, green wainscot, a plank floor and the hand truck.",
+   "3": "No hole, missing face or clipping found. The see-through gaps are real glass: the shop window, the door glass and the refrigerator doors. Their frames are clean and the interior shows through. The awning is solid cloth. The only oddity is a horizontal haze band across the window glass and a dark pillar at 3-6 s (see the note).",
+   "4": "Yes. The front door interior, the open refrigerator (16-19.5 s), the stock room door and the rear door opening onto a lawn are lit, in focus and unobstructed. The refrigerator door's own frame briefly fills the screen at 17-18 s, but that is the door swinging past the camera and it reads fine.",
+   "5": "All eight pairs are right for the real type. Awning arms: pivot at the wall bracket and rise to a slope with the cloth following. Front door: hinged, opens inward to about 90 deg. Rear door: hinged plank door opens. A-board leaf: opens a few degrees, like a real sandwich board. Stock room door: hinged. Refrigerator door: hinged at the edge with visible hinges. Rolling ladder: slides along the shelf rail. Hand truck wheels: rotate about the axle. None slides, shrinks or cannot move where it is.",
+   "6": "No hole, see-through wall, flat picture standing in for a part, floating part or part passing through another. The ladder foot touches the floor and its top hangs on the rail. The hand truck stands on its foot plate. The refrigerator hinges are attached to the door and the body. The roof edge, sign, awning and brick are solid.",
+   "7": "side_by_side.jpg was not among the files I was given, so I cannot compare. The model on its own looks well made: bevelled frames, brick relief, wainscot, hardware, gilded sign lettering and wire shelves."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "3.0-6.1 s",
+    "what": "A horizontal fog or haze band crosses the shop window glass and the dark door pillar at about 55% of the frame height. The pillar changes shade abruptly there and the window glass whitens. A viewer may read it as a smear, though it looks like height fog behind glass.",
+    "fix": "Optional. Reduce the interior ground-fog layer or fade it more softly so it does not show as a line on the glass."
+   },
+   {
+    "severity": "note",
+    "time": "20.0-21.6 s",
+    "what": "Stock room door interior looks flat and empty (plain wall, shelf and wainscot), but nothing is broken.",
+    "fix": "None needed."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.55.jpg",
+  "t01.66.jpg",
+  "t02.77.jpg",
+  "t03.88.jpg",
+  "t04.99.jpg",
+  "t06.10.jpg",
+  "t07.20.jpg",
+  "t08.31.jpg",
+  "t09.42.jpg",
+  "t10.53.jpg",
+  "t11.64.jpg",
+  "t12.75.jpg",
+  "t13.85.jpg",
+  "t14.96.jpg",
+  "t16.07.jpg",
+  "t17.18.jpg",
+  "t18.29.jpg",
+  "t19.40.jpg",
+  "t20.50.jpg",
+  "t21.61.jpg",
+  "t22.72.jpg",
+  "t23.83.jpg",
+  "t24.94.jpg",
+  "t26.05.jpg"
+ ]
+}
