@@ -52,3 +52,5 @@ bier, lantern. No name is carved; a year stone only.
 
 ## r5
 - defects: r4 was measured before the hanging ring got its last place on the iron door, so its count was 576 triangles short. Measured again on the module as it stands; nothing in the module is changed.
+
+Pictures of r5 seen: whole house, door bay with the iron door open, side wall, inside with coffin and lamp, cut-open view: as in r4, nothing broken.

@@ -13122,7 +13122,7 @@
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "16 x 20 ft stone vault (NPS, Oakdale); coffins on shelves behind a heavy lockable door (Wikipedia, Receiving vault). [A] heights, steps, iron door, inside, lantern.",
-   "poly": 140721,
+   "poly": 141297,
    "grips": [
     {
      "name": "door ring",
@@ -13130,8 +13130,8 @@
      "kind": "pull",
      "at": {
       "x": 0.4,
-      "y": 1.45,
-      "z": 3.07
+      "y": 1.385,
+      "z": 3.097
      }
     }
    ],
