@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-27T23:56:25+00:00",
-      "video_id": "NIIJw3hUamA",
-      "local_id": "20261128-043316-en-mental-accounting-and-pain-o",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-28T02:36:04+00:00",
       "video_id": "Dh1HGeGumMQ",
       "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real",
@@ -1663,13 +1657,15 @@
       "video_id": "JkgF8P3sVE8",
       "local_id": "20261228-000840-en-y2k-prevention-paradox",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T01:47:52+00:00",
+      "video_id": "Mo-foHTUi70",
+      "local_id": "20261228-035310-en-menu-decoy-dishes",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-27T23:56:25+00:00",
-      "local_id": "20261128-043316-en-mental-accounting-and-pain-o"
-    },
     {
       "ts": "2026-11-28T02:36:04+00:00",
       "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real"
@@ -2773,14 +2769,13 @@
     {
       "ts": "2026-12-27T23:32:35+00:00",
       "local_id": "20261228-000840-en-y2k-prevention-paradox"
+    },
+    {
+      "ts": "2026-12-28T01:47:52+00:00",
+      "local_id": "20261228-035310-en-menu-decoy-dishes"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-27T23:56:25+00:00",
-      "local_id": "20261128-043316-en-mental-accounting-and-pain-o",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-28T02:36:04+00:00",
       "local_id": "20261128-065034-en-the-500-toy-that-isn-t-real",
@@ -4160,16 +4155,14 @@
       "ts": "2026-12-27T23:32:35+00:00",
       "local_id": "20261228-000840-en-y2k-prevention-paradox",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T01:47:52+00:00",
+      "local_id": "20261228-035310-en-menu-decoy-dishes",
+      "result": "ok"
     }
   ],
   "rejected": [
-    {
-      "ts": "2026-11-28T01:16:06+00:00",
-      "local_id": "20261128-052854-en-the-day-blockbuster-laughed",
-      "reasons": [
-        "channel cap: 10 successful upload(s) in the last 24 h (cap 10)"
-      ]
-    },
     {
       "ts": "2026-11-28T10:30:29+00:00",
       "local_id": "20261128-142824-en-the-1970-irish-bank-strike",
@@ -4377,5 +4370,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-27T23:32:35+00:00"
+  "last_reconcile": "2026-12-28T01:47:52+00:00"
 }
