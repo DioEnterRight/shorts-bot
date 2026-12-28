@@ -45,6 +45,7 @@ Four skills for buyers: `org-claude-hindi`, `org-claude-english`, `org-free-hind
 | Setup on clean Windows, Hindi and English, with the newest setup.py | run 52231776563 |
 | Strict build of all four: 0 leaks, 0 gaps, 0 undecided files | `build.py --strict` |
 | Full test suite, smoke and both listeners on GitHub green with the big check's repairs (base b1deedf5 merged) | run 52234600917 |
+| **Buyer test, machine part: all four skills from the zip alone, no repository there** (Windows, macOS, Linux; 24 of 24 steps each) | run 52274811205 |
 | "See inside" (cut-open things) works from the package alone | seen in a proof film |
 | The judge knows the script: an odd picture passes with its line and is caught without it | `wanted_proof.py`; eight odd scenes, run 52156722136: with its line 5 of 7 pass, without it 8 of 8 are stopped (any complaint counts here) |
 | Eight people from one voice, loudness gap at most 0.4 dB; 14 feelings | `pipeline/persons.py`, `tests/test_persons.py`, `tests/test_story_craft.py` |
