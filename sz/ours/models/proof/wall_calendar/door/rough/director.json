@@ -1,0 +1,81 @@
+{
+ "id": "wall_calendar",
+ "stage": "rough",
+ "module_sha": "0f271f9f9124a5e0",
+ "film_sha": "1d93a8c11b491cc9",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "about": "model",
+   "file": "t04.62.jpg",
+   "where": "t04.62.jpg 2.49 s onward, the lifted 14 leaf, its back face: mirrored 'MONDAY', '14' and 'SEPTEMBER 1896'",
+   "what": "The back of the flipped leaf carries the front print mirrored at full ink strength. It is the front texture seen from behind, not a blank or lightly printed paper back.",
+   "viewer": "Backwards text on the leaf reads as a rendering bug or a see-through sheet. It breaks the sense of real paper at the exact moment the flip is meant to be read.",
+   "fix": "Give the leaf a separate back face. Use plain paper colour with at most a faint, unmirrored show-through or a small printed back, and do not reuse the front texture."
+  }
+ ],
+ "answer": {
+  "film_sha": "0f271f9f9124a5e0+1d93a8c11b491cc9+rough",
+  "sight": "9673",
+  "verdict": "fix",
+  "answers": {
+   "1": "Yes. The 14 leaf is hinged at its top edge under the tin strip and swings up and back over the month grid. In t03.20 to t06.04 it rests at about 150 deg, and the 15 leaf is revealed. It does not slide, shrink or vanish. The 4 s frames between 2.49 and 3.20 are not in the set, so the swing itself is not seen. Only the start and end poses are shown.",
+   "2": "This is a flat paper calendar, not a door, so there is no cavity. What is behind the leaf is real and layered: the 15 leaf with its red header, the tin strip with its two slots, the month sheet with its grid, the picture, and the lower rail. Nothing is empty or black.",
+   "3": "No hole, and nothing passes through anything. The one fault is the back face of the lifted leaf (see the finding). The leaf shows a crisp, full-strength mirrored 'MONDAY / 14 / SEPTEMBER 1896' on a tan face. It reads as the front texture seen from behind, not as paper. There are no see-through gaps.",
+   "4": "Yes. The pad and the leaf are lit, in focus and unobstructed in every frame. A diagonal shadow falls across the 15 leaf at 2.49 to 3.20, but it is clean and does not hide anything.",
+   "5": "The single motion pair (day leaf at rest | at the end of travel) is right for a tear-off pad: the leaf hinges at the top and flips up and back, and the next day shows. It is a hinged part and it does not slide. The 150 deg travel is [A].",
+   "6": "No hole, floating part or part passing through another. The leaf stays attached at the tin strip. The only fault is the mirrored back face of the leaf, noted in the findings.",
+   "7": "side_by_side.jpg was not in the supplied files, so I could not judge it. In the stills alone, the flat lithograph, the train picture, the lettering and the tin strip look cleanly made. The back of the leaf is the one clearly worse part, because it is untreated mirrored front art."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "blocking",
+    "file": "t04.62.jpg",
+    "where": "2.49 s onward, the lifted 14 leaf, its back face: mirrored 'MONDAY', '14' and 'SEPTEMBER 1896'",
+    "what": "The back of the flipped leaf carries the front print mirrored at full ink strength. It is the front texture seen from behind, not a blank or lightly printed paper back.",
+    "viewer": "Backwards text on the leaf reads as a rendering bug or a see-through sheet. It breaks the sense of real paper at the exact moment the flip is meant to be read.",
+    "fix": "Give the leaf a separate back face. Use plain paper colour with at most a faint, unmirrored show-through or a small printed back, and do not reuse the front texture."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t01.07.jpg",
+    "where": "0 to 2 s, the 'SAT' column and the right edge of the month grid",
+    "what": "The Sunday-first grid is cut off at the sheet's right edge in these crops. This comes from the framing, and the sheet itself is fine.",
+    "viewer": "Little. It reads as a close crop.",
+    "fix": "Frame the demo a little wider if the full week should show."
+   },
+   {
+    "about": "other",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "whole sheet",
+    "what": "The printed words, the train picture, the colours and the tin strips are [A]: the sources do not name them. The painted wooden-style 1896 locomotive and red coaches are plausible for the US/Canada, 1890s.",
+    "viewer": "Nothing wrong. A note only.",
+    "fix": "None required."
+   }
+  ],
+  "right": [
+   "The hinge sits at the top edge under the tin strip, and the leaf turns about it.",
+   "September 1896 is correct: the 14th is a Monday and the 1st a Tuesday. The grid, the red Sundays and the 14 to 15 leaf change are right.",
+   "The 1890s American passenger train picture (a wood-burning 4-4-0 style engine with coaches) fits the era and region.",
+   "The lighting and the warm, soft paper look match the look_pack's house style."
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}

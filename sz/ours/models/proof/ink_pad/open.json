@@ -1,8 +1,8 @@
 {
  "id": "ink_pad",
- "module_sha": "72801b106b03cf4f",
- "tool_sha": "c5d8427a7d1eb4d1",
- "ok": false,
+ "module_sha": "4e5d2f342c1072e6",
+ "tool_sha": "29d7d9208bb77719",
+ "ok": true,
  "opens": [
   {
    "name": "ink pad lid",
@@ -58,8 +58,8 @@
   {
    "opening": "ink pad lid",
    "rule": "inside",
-   "ok": false,
-   "detail": "open, 86 % of the rays land on 1 inside parts (ink felt), 1 depths"
+   "ok": true,
+   "detail": "open, 100 % of the rays land on 2 inside parts (pad crimp, ink felt), 3 depths (a shallow thing: steps of 1 mm)"
   },
   {
    "opening": "ink pad lid",

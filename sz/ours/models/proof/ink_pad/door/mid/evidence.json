@@ -1,9 +1,9 @@
 {
  "id": "ink_pad",
  "stage": "mid",
- "module_sha": "ac0b2d3a32dff695",
+ "module_sha": "4e5d2f342c1072e6",
  "film_sha": "2599cd160bb75448",
- "opencheck": false,
+ "opencheck": true,
  "walkcheck": true,
  "files": [
   "motion_pairs.jpg",
