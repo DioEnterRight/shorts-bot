@@ -1,3 +1,5 @@
-round cabin 3 0,1,2,3,4,5,6,7,8
-cabin_c props/cabin 0 .5 check
-cabin_p props/cabin_part 0,1,2 .5
+cp_a props/cabin_lantern 0 .5 check
+cp_b props/cabin_chair 0 .5 check
+cp_c props/cabin_front_door 0 .5 check
+cp_d props/cabin_water_pail 0 .5 check
+cp_e props/cabin_tin_box 0 .5 check

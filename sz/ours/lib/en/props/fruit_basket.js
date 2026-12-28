@@ -67,11 +67,14 @@ function exact(I, geo) { const p = geo.attributes.position, m = new THREE.Matrix
   I.boundingBox = box; I.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); }
 
 // a twisted willow cord: three strands wound round one another along a path
-function cord(G, mat, name, path, N, turns, closed) {
+function cord(G, mat, name, path, N, turns, closed, hold = null) {
   const F = path.computeFrenetFrames(N, closed), len = path.getLength();
   for (let k = 0; k < 3; k++) {
     const pts = []; for (let i = 0; i < (closed ? N : N + 1); i++) { const u = i / N, a = u * 2 * PI * turns + k * 2 * PI / 3; pts.push(path.getPointAt(u).addScaledVector(F.normals[i], .0048 * Math.cos(a)).addScaledVector(F.binormals[i], .0048 * Math.sin(a))); }
-    rod(G, mat, name, new THREE.CatmullRomCurve3(pts, closed), N, .0055, closed, len);
+    const whole = rod(G, mat, name, new THREE.CatmullRomCurve3(pts, closed), N, .0055, closed, len);
+    if (!hold) continue;
+    for (const [i0, i1, into, n] of [[0, hold.from, G, name], [hold.from, hold.to, hold.group, hold.group.name], [hold.to, N, G, name]]) part(into, whole, n, i0, i1);
+    whole.removeFromParent();
   }
 }
 function rod(G, mat, name, curve, N, r, closed, len = curve.getLength()) {
@@ -79,6 +82,15 @@ function rod(G, mat, name, curve, N, r, closed, len = curve.getLength()) {
   const m = new THREE.Mesh(g, mat); m.name = name; m.castShadow = m.receiveShadow = true; G.add(m); return m;
 }
 
+// the rings i0..i1 of a finished tube as a mesh of their own (the same vertices at the cut, so no crack opens there)
+function part(G, whole, name, i0, i1) {
+  const g = whole.geometry, ring = 9, out = new THREE.BufferGeometry();
+  for (const [k, a] of Object.entries(g.attributes)) out.setAttribute(k, new THREE.BufferAttribute(a.array.slice(i0 * ring * a.itemSize, (i1 + 1) * ring * a.itemSize), a.itemSize));
+  out.setIndex(Array.from(g.index.array.slice(0, (i1 - i0) * 48)));
+  const m = new THREE.Mesh(out, whole.material); m.name = name; m.castShadow = m.receiveShadow = true; G.add(m);
+}
+
+const HOLD = V(.138, .334, 0);   // where the handle is taken: its right shoulder, above the fruit and the rim
 // the basket, woven as a willow basket is: upright stakes, round rods passing before one and behind the next, the rows breaking joint, a twisted border on top and at the foot, a twisted handle
 function willow(mat) {
   const W = new THREE.Group(); W.name = 'basket';
@@ -91,7 +103,11 @@ function willow(mat) {
   cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.0103), 384, 34, true);
   const floor = new THREE.Mesh(new THREE.CylinderGeometry(.142, .142, .0095, 64), mat); floor.name = 'floor'; floor.position.y = FLOOR - .00475; floor.receiveShadow = true; W.add(floor);
   const H = new THREE.Group(); H.name = 'handle'; W.add(H);
-  cord(H, mat, 'handle', new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), 160, 7, false);
+  const arch = new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0)));
+  // the stretch of the handle the hand closes round is a node of its own ('hand hold'): the same cord, cut there
+  let near = 0; for (let i = 1; i <= 160; i++) if (arch.getPointAt(i / 160).distanceTo(HOLD) < arch.getPointAt(near / 160).distanceTo(HOLD)) near = i;
+  const hand = new THREE.Group(); hand.name = 'hand hold'; H.add(hand);
+  cord(H, mat, 'handle', arch, 160, 7, false, { from: near - 18, to: near + 18, group: hand });
   return W;
 }
 
@@ -120,7 +136,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: V(k(.105), k(.353), 0), along: [1, -.45, 0], palm: [-.45, -1, 0], from: [1, .15, 0] }],   // the top of the handle, the palm down on the willow: the fist stands clear of the rim and the fruit; reached from the side, round what the basket stands on
+    grips: [{ name: 'handle', part: 'hand hold', kind: 'bar', at: HOLD.clone().multiplyScalar(scale), along: [1, -.8, 0], palm: [-.8, -1, 0], from: [1, .1, 0] }],   // the handle's right shoulder, the palm on the willow from above: the fist stands clear of the rim and the fruit; reached from the side, round what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
