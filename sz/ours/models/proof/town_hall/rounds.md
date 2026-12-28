@@ -50,3 +50,9 @@ Pictures of r8 seen: all twelve, and eight of the test film on the stair (52 to 
 Changed: the two sashes that slide up are now named `office window sash` and `hall window sash` (the rough film's stage check took a "sash" standing open for a loose thing in mid-air); the camera turns past the stair window instead of a bare wall at 54 s.
 - defects: none that needs a change.
 - small and left: the bell in the shaded belfry reads dark from the front; the shaded side of the cut-open view is dark.
+
+## r9 (twelve pictures, module of 235,544 triangles; opencheck 102 rows and walkcheck 23 rows pass on this same module)
+Pictures of r9 seen: all twelve on one sheet (r9/small.jpg), and ten of the test film (1.8 to 67 s); four of them under the old ones: r9/film_before_after.jpg (top row old, bottom row new).
+Changed: the film judge saw flat blue planes at 56.9 and 62.7 s (gallery beam, trusses, hatch frame; the hearth at 39.4 s was blue as well). The normals were right: the blue sky picture that lights the scene reached every face indoors, straight through walls and roof. Inside the rooms that light now keeps its brightness but has the warm tone of the room, and its reflection is a third as strong; the tin is duller. Measured on the beam: 136,134,138 before, 159,132,84 now; on the hearth 31,45,91 before, 91,78,54 now. Outside nothing changes.
+- defects: none that needs a change.
+- small and left: the beam and the trusses are plain painted boards and stay a flat grey-beige in the shade; the bell in the shaded belfry reads dark; the shaded side of the cut-open view is dark; at 54 s of the film a bare sunny wall fills the picture.

@@ -1,6 +1,6 @@
 # town_hall: report
 
-Facts, assumed measures and every round: `rounds.md`. Checks: `open.json`, `walk.json`, `r7/spec.json`. Small sheet: `r7/small.jpg`.
+Facts, assumed measures and every round: `rounds.md`. Checks: `open.json`, `walk.json`, `r9/spec.json`. Small sheet: `r9/small.jpg`.
 
 ## Failures on the way
 - First build 411,023 triangles, over the budget of 240,000; bevels and edge lengths cut, budget untouched.
