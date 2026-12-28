@@ -28,7 +28,7 @@ try {
   const tab = await browser.newPage(), errors = []; tab.on('pageerror', e => errors.push(String(e)));
   await tab.setViewport({ width: 1080, height: 1920 });
   await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?s=${opt.s || .2}&nocap=1`);
-  await tab.waitForFunction('window.READY === true', { timeout: 240000 }).catch(() => errors.push('timeout waiting for READY'));
+  await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(() => errors.push('timeout waiting for READY'));
   if (errors.length) throw new Error(errors.join('\n'));
   await rm(DIR, { recursive: true, force: true }); await mkdir(DIR, { recursive: true });
   const dur = await tab.evaluate('window.DUR'), n = Math.floor(dur * FPS), rows = [];

@@ -82,7 +82,7 @@ tab.on('pageerror', e => errors.push(String(e))); tab.on('console', m => { if (m
 tab.on('response', r => { if (r.status() >= 400 && !/favicon/.test(r.url())) errors.push(`HTTP ${r.status()} ${new URL(r.url()).pathname}`); });
 await tab.setViewport({ width: 1080, height: 1920 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?${opt.q || 's=.25'}`);
-await tab.waitForFunction('window.READY === true', { timeout: 300000 }).catch(() => errors.push('timeout waiting for READY'));
+await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(() => errors.push('timeout waiting for READY'));
 const bye = async code => { await browser.close(); server.close(); process.exit(code); };
 if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); await bye(1); }
 

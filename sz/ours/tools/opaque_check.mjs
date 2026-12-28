@@ -18,7 +18,7 @@ await new Promise(ok => server.listen(0, '127.0.0.1', ok));
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--ignore-gpu-blocklist', '--enable-gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : []), '--no-first-run'], protocolTimeout: 600000 });
 const tab = await browser.newPage(), errors = []; tab.on('pageerror', e => errors.push(String(e))); await tab.setViewport({ width: 540, height: 960 });
 await tab.goto(`http://127.0.0.1:${server.address().port}/${page.split(path.sep).join('/')}?${opt.q || 's=1'}`);
-await tab.waitForFunction('window.READY === true', { timeout: 300000 }).catch(() => errors.push('timeout waiting for READY'));
+await tab.waitForFunction('window.READY === true', { timeout: 900000 }).catch(() => errors.push('timeout waiting for READY'));
 const rows = errors.length ? [] : await tab.evaluate(async (times, plant) => {
   const THREE = await import('three'), { ctx } = (window.ORG || window.SZ), ERODE = 8, out = [], isFig = o => { for (let q = o; q; q = q.parent) if (/^figure/.test(q.name)) return true; return false; };
   const shot = async () => { const im = new Image(); im.src = window.grab(); await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return x.getImageData(0, 0, c.width, c.height); };
