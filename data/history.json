@@ -6526,7 +6526,8 @@
       "ig_state": "posted",
       "yt_video_id": "kt9EFnRsQK8",
       "yt_state": "posted",
-      "published_at": "2026-12-14T14:37+05:30"
+      "published_at": "2026-12-14T14:37+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261213-194300-en-the-cardiff-giant-and-barnum",
@@ -6762,7 +6763,8 @@
       "ig_state": "posted",
       "yt_video_id": "uPIMKxns9ks",
       "yt_state": "posted",
-      "published_at": "2026-12-14T17:19+05:30"
+      "published_at": "2026-12-14T17:19+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-144859-en-the-deadweight-loss-of-gifts",
@@ -6795,7 +6797,8 @@
       "ig_state": "posted",
       "yt_video_id": "iv4-ftV_Pks",
       "yt_state": "posted",
-      "published_at": "2026-12-14T19:26+05:30"
+      "published_at": "2026-12-14T19:26+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-163746-hi-sankranti-rooftop-rental-bus",
@@ -11307,8 +11310,74 @@
         "ending": "roles_reversed"
       },
       "tag": "vid-20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "status": "published",
+      "created": "2026-12-28T14:08+05:30",
+      "slot": "2026-12-28 16:48",
+      "ig_media_id": "18088779227720858",
+      "ig_link": "https://www.instagram.com/reel/DhfYVyghlve/",
+      "ig_state": "posted",
+      "yt_video_id": "i9E9SDFfaFo",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T17:01+05:30"
+    },
+    {
+      "id": "20261228-145453-en-why-prices-end-in-9",
+      "title": "The Number That Sells Without Telling You",
+      "topic": "Why prices end in 9",
+      "canonical_en": "Why does a price ending in 9 sell more, and what did the real catalog study find?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "psychology",
+      "hook_type": "paradox",
+      "hook_line": "A store raised a price, and the item sold more.",
+      "duration": 61.49,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "the_brain",
+        "structure": "myth_bust",
+        "hook": "paradox_fact",
+        "tone": "cautionary",
+        "ending": "callback"
+      },
+      "tag": "vid-20261228-145453-en-why-prices-end-in-9",
+      "status": "published",
+      "created": "2026-12-28T17:30+05:30",
+      "slot": "2026-12-28 19:12",
+      "ig_media_id": "18125265799997148",
+      "ig_link": "https://www.instagram.com/reel/Dhfo3hDBGpG/",
+      "ig_state": "posted",
+      "yt_video_id": "s9yM5tnOmWQ",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T19:36+05:30"
+    },
+    {
+      "id": "20261228-173300-en-lloyd-s-lutine-bell",
+      "title": "The Bell That Rang for Sunken Gold",
+      "topic": "Lloyd's Lutine Bell",
+      "canonical_en": "How did Lloyd's of London come to pay for the gold lost on HMS Lutine in 1799, and why does it still ring a bell?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "paradox",
+      "hook_line": "A ship's gold was lost at sea, and the insurers paid every penny.",
+      "duration": 62.89,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "why_mechanism",
+        "hook": "giant_number",
+        "tone": "wonder",
+        "ending": "ironic_twist"
+      },
+      "tag": "vid-20261228-173300-en-lloyd-s-lutine-bell",
       "status": "queued",
-      "created": "2026-12-28T14:08+05:30"
+      "created": "2026-12-28T19:50+05:30"
     }
   ],
   "version": 2,
