@@ -18935,6 +18935,10 @@
      28
     ],
     "yaw": 0,
+    "fill": [
+     1.6,
+     0.3
+    ],
     "beside": {
      "pack": [
       [
@@ -18992,33 +18996,33 @@
   },
   {
    "id": "pier",
-   "what": "one 12.8 m section of an American seaside pleasure pier of about 1905 (ours, real size)",
+   "what": "one section, 12.8 x 6.1 m, of an American seaside pleasure pier of about 1905: nine round piles in three bents with crossed braces, beams, stringers and a plank deck 3.2 m over half tide, tide line, weed and barnacles, white rails with a gate over a ladder to the water, benches, lamp posts, life ring; a ticket booth to walk into with a sash window, door, counter, cash drawer, three ticket rolls that turn, stool, price board and lamp; sections go on end to end; without the two roller coasters of the old place (ours, real size)",
    "module": "sz/ours/lib/en/props/pier.js",
    "episode_path": "props/pier.js",
    "demo": "m=props/pier",
    "tags": {
-    "kind": "bridge",
+    "kind": "pier",
     "power": "none",
     "era": [
-     1890,
+     1895,
      2030
     ],
     "region": "US",
     "scale": 1
    },
-   "type": "timber pleasure pier, one section",
+   "type": "timber pleasure pier, one section with a ticket booth",
    "copy_for": "sz/ours/lib/en/props/pier.js",
    "target_m": [
     6.6,
-    10.0,
-    12.9
+    9.5,
+    12.95
    ],
-   "source": "built by sz/ours/blender/pier.py for Cons & Coins, 2026-12-28",
+   "source": "built by sz/ours/blender/pier.py (with pier_kit.py, pier_booth.py, pier_things.py) for Cons & Coins, 2026-12-28",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/pier/",
    "glb": "sz/ours/models/glb/pier.glb",
    "budget": "Building: up to 150,000 triangles.",
-   "facts": "",
+   "facts": "Round timber piles 12 to 14 in thick, bents about 14 ft apart, three piles in a bent (environmental review of the Frisco Pier, North Carolina, a pier of 1962; search summary); piles 13 ft apart at the pier of South Haven, Michigan, 1904-05 (search summary); a row of piles is a bent, its deck may lie 22 ft over the water (Santa Cruz wharf; search summary); a wooden ticket booth with a worn hollow in the shelf under its window (Heinz History Center; search summary); a ticket holder with a place for every roll and a cash drawer under it (US patent 632,070, granted 29 August 1899; page read). Ours: piles 12 to 13 in, bents 4.267 m (14 ft) apart, three piles in each. All else is [A]: deck 5.50 m over the sea bed and 3.20 m over the water at half tide, 20 ft wide, beams 12 x 12 in, stringers 4 x 12, planks 3 x 10, braces 3 x 9, rail 1.09 m, booth 8 x 8 ft and 2.35 m high inside, its furniture, prices, colours, the ticket window as a sliding sash, every travel. No measured drawing of a pier of 1905 was found. The two roller coasters of the old place 'pier' are not in this model. The triangle count counts every shape once: planks, piles, beams, braces, straps, rail posts, shingles, barnacles and weed are drawn as copies. The tag power 'none' means that no engine drives the thing; the booth has one electric bulb and the two deck lamps are electric. Looks strange but is right: the piles stand 2.3 m deep in the water and are green and dark up to high water, with a pale line of salt over it; thin gaps between the planks show the water; the crossed braces go down into the water and end past the outer piles; the ladder hangs outside the rail behind a gate that swings inward over the deck, and its two bent irons are hand holds; the lower half of the ticket window goes up behind the upper one, so one looks through two panes when it is open; the little barrel is a litter bin; on a second section the end rail and the booth are left out.",
    "replaces": [
     "pier"
    ],
@@ -19037,8 +19041,121 @@
      0,
      0
     ],
-    "yaw": 0
+    "yaw": 0,
+    "fill": [
+     1.8,
+     0.9
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t1.00"
+     ]
+    }
    }
+  },
+  {
+   "id": "fishing_boat",
+   "what": "A blue wooden motor fishing boat, whole: a Danish cutter of the 1930s, 12.2 m, with planked hull, frames, keel, rudder, two-bladed propeller; wheelhouse, engine room with a hot-bulb engine, fish hold with ice pounds, forecastle with bunks and stove; winch, mast, boom, net, floats, anchor, lamps; it stands in timber chocks that can be hidden. Invented letters QX 47, no name (ours, real size).",
+   "module": "sz/ours/lib/en/props/fishing_boat.js",
+   "episode_path": "props/fishing_boat.js",
+   "demo": "m=props/fishing_boat",
+   "tags": {
+    "kind": "boat",
+    "power": "diesel",
+    "era": [
+     1930,
+     1965
+    ],
+    "region": "Europe",
+    "scale": 1.0
+   },
+   "type": "Danish oak motor cutter with sharp stern and wheelhouse aft, about 1932, single-cylinder hot-bulb engine",
+   "copy_for": "sz/ours/lib/en/props/fishing_boat.js",
+   "target_m": [
+    12.51,
+    8.11,
+    5.01
+   ],
+   "source": "built by sz/ours/blender/fishing_boat.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/fishing_boat/",
+   "facts": "Type: a Danish cutter of 1932, 12.20 m long, 4.20 m wide, 1.65 m deep, oak, first painted all blue (oostendevooranker.be, Vesterhavet NG63); 2.5 in planks on heavy sawn oak frames, high bulwark on oak stanchions with a heavy cap rail, pine deck, wheelhouse and engine room aft, two-stroke engine straight on the shaft without a gear box, two-bladed propeller of variable pitch (woodenships.co.uk, Danish boat of 1941); such cutters were at work in 1943 (visitdenmark.com, cutter Elisabeth K571). It is a boat of the North Sea and the Baltic: on a coast of Brittany, Spain or Portugal its size and age are right, not its local type. QX 47 is invented: no port is listed as QX. The boat has no name. All else is [A]: the lines of the hull, the rooms, the engine of about 30 hp and every part and pipe of it, pitch gear, winch, steering wires, hatches, all travels, colours inside, furniture and gear. The flywheel is smaller (0.67 m) than on real engines of this kind (about 1 m). The lamps in the four rooms are electric, from a dynamo on a belt and a battery; the red, green and white lamps outside are lanterns with bulbs on the same battery. The blue, the red bottom and the white line are paint. It stands on its keel on timber blocks with six shores: set chocks = false for scenes afloat and put the model 1.90 m lower than the water; its rooms lie below that line and a set's sheet of water runs through them, so keep the hatches shut or the camera outside when it floats. Looks strange but is right: the bow is on the right-hand side and the rudder hangs outside the stern; both ends of the hull are pointed; the propeller has only two blades and turns when the engine turns, ahead and astern alike, because its blades turn on their hub instead; the engine is one single tall cylinder with a rusty iron bulb on top that is heated with a blowlamp to start; the winch has no chain, an upright shaft drives it through the deck; the hatch lids of the hold lean on the side of their frame; the bulwark has a gap along its foot where the water runs off; the shores lean against the hull and are not nailed to it; the net lies as a heap; one window in each side of the wheelhouse goes down into the wall; the floor of the forecastle is narrow because the hull is, and the frames of the hull show in every room below deck.",
+   "needs": [
+    "sz/ours/lib/en/props/fishing_boat_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "replaces": [
+    "blend/boat_fishing_blue"
+   ],
+   "budget": "A vehicle seen close, with its inside: 150,000 triangles, 30,000 more for each of two sections past the second = under 210,000.",
+   "grips": [],
+   "film": {
+    "set": "meadow",
+    "at": [
+     365,
+     0,
+     28
+    ],
+    "yaw": 0,
+    "fill": [
+     1.2,
+     0.6
+    ],
+    "beside": {
+     "pack": [
+      [
+       "guard_post",
+       "0"
+      ],
+      [
+       "vault_door",
+       "0"
+      ]
+     ],
+     "ours": [
+      "t0.00",
+      "t2.00"
+     ]
+    },
+    "state": {
+     "lit": 0
+    }
+   },
+   "inside": {
+    "shell": [
+     "hull planking",
+     "bottom planking",
+     "water line",
+     "inner planking",
+     "wheelhouse side",
+     "side lining"
+    ],
+    "works": [
+     "engine crankcase",
+     "engine cylinder",
+     "flywheel",
+     "propeller shaft",
+     "fuel tank",
+     "pound board",
+     "bunk"
+    ]
+   },
+   "glb": "sz/ours/models/glb/fishing_boat.glb",
+   "triangles": null
   }
  ]
 }
