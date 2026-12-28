@@ -250,7 +250,7 @@ def _private(monkeypatch, status=200, source=SOURCE):
     monkeypatch.setattr(requests, "get", store)
     monkeypatch.setattr(voice_farm.time, "sleep", lambda s: None)
     monkeypatch.setenv("VOICE_PACK_SOURCE", source)
-    monkeypatch.setenv("VOICE_HF_TOKEN", "hf_secret_token_value")
+    monkeypatch.setenv("VOICE_HF_TOKEN", "fake-hf-value")
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
     return store
 
@@ -260,7 +260,7 @@ def test_private_pack_is_fetched_and_never_shown(monkeypatch, tmp_path, capsys):
     pack = voice_farm.voice_pack("hi", tmp_path / "p")
     assert pack["private"] and pack["transcript"] == SAID and pack["lora"] == tmp_path / "p"
     assert [u.rsplit("/", 1)[1] for u, _, _ in store.urls] == list(voice_farm.PACK_FILES["hi"])
-    assert all(h == {"Authorization": "Bearer hf_secret_token_value"} for _, h, _ in store.urls)
+    assert all(h == {"Authorization": "Bearer fake-hf-value"} for _, h, _ in store.urls)
     out = capsys.readouterr().out
     assert not any(s in out for s in (SAID, "someone-private", "hidden-voice", "hf_secret"))
 
@@ -270,10 +270,10 @@ def test_one_github_key_is_enough(monkeypatch, tmp_path, capsys):
     store = _private(monkeypatch)
     monkeypatch.delenv("VOICE_PACK_SOURCE")
     monkeypatch.delenv("VOICE_PART_KEY", raising=False)
-    monkeypatch.setenv("VOICE_GH_TOKEN", "github_pat_secret_value")
+    monkeypatch.setenv("VOICE_GH_TOKEN", "fake-gh-value")
     assert voice_farm.voice_pack("hi", tmp_path / "p")["private"]
     assert all(u.startswith("https://api.github.com/repos/") and "/contents/voice/" in u for u, _, _ in store.urls)
-    assert all(h["Authorization"] == "Bearer github_pat_secret_value" for _, h, _ in store.urls)
+    assert all(h["Authorization"] == "Bearer fake-gh-value" for _, h, _ in store.urls)
     key = voice_farm.part_key()
     assert len(key) == 64 and "github_pat" not in key
     monkeypatch.setenv("VOICE_PART_KEY", "own")
