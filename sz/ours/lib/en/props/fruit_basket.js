@@ -86,9 +86,9 @@ function willow(mat) {
   for (let i = 0; i < STAKES; i++) { const a = i / STAKES * 2 * PI; rod(W, mat, 'stake', new THREE.CatmullRomCurve3([.008, .04, .09, .135, .178].map(y => on(a, at(y), y))), 24, .004, false); }
   for (let row = 0; row < 18; row++) { const y = .014 + row * .0092, pts = [];
     for (let i = 0; i < STAKES * 6; i++) { const a = i / (STAKES * 6) * 2 * PI; pts.push(on(a, at(y) + .0045 * Math.cos(a * STAKES / 2 + row * PI), y)); }
-    rod(W, mat, 'weaver', new THREE.CatmullRomCurve3(pts, true), STAKES * 8, .0048, true); }
+    rod(W, mat, 'weaver', new THREE.CatmullRomCurve3(pts, true), STAKES * 8, .0054, true); }   // thick enough that no slit opens between the rows
   const ring = y => new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => on(i / 48 * 2 * PI, at(y), y)), true);
-  cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.008), 384, 34, true);
+  cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.0103), 384, 34, true);
   const floor = new THREE.Mesh(new THREE.CylinderGeometry(.142, .142, .0095, 64), mat); floor.name = 'floor'; floor.position.y = FLOOR - .00475; floor.receiveShadow = true; W.add(floor);
   const H = new THREE.Group(); H.name = 'handle'; W.add(H);
   cord(H, mat, 'handle', new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), 160, 7, false);
