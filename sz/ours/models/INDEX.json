@@ -18972,8 +18972,8 @@
      "window hall R3",
      "window gallery R",
      "window office side",
-     "hall sash",
-     "office sash",
+     "hall window sash",
+     "office window sash",
      "casing hall R1",
      "casing hall R2",
      "casing hall R3",
@@ -18988,6 +18988,56 @@
      "great wheel",
      "records vault"
     ]
+   }
+  },
+  {
+   "id": "pier",
+   "what": "one 12.8 m section of an American seaside pleasure pier of about 1905 (ours, real size)",
+   "module": "sz/ours/lib/en/props/pier.js",
+   "episode_path": "props/pier.js",
+   "demo": "m=props/pier",
+   "tags": {
+    "kind": "bridge",
+    "power": "none",
+    "era": [
+     1890,
+     2030
+    ],
+    "region": "US",
+    "scale": 1
+   },
+   "type": "timber pleasure pier, one section",
+   "copy_for": "sz/ours/lib/en/props/pier.js",
+   "target_m": [
+    6.6,
+    10.0,
+    12.9
+   ],
+   "source": "built by sz/ours/blender/pier.py for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/pier/",
+   "glb": "sz/ours/models/glb/pier.glb",
+   "budget": "Building: up to 150,000 triangles.",
+   "facts": "",
+   "replaces": [
+    "pier"
+   ],
+   "needs": [
+    "sz/ours/lib/en/props/pier_mesh.js",
+    "sz/ours/lib/thing.js",
+    "sz/ours/lib/meshpack.js",
+    "sz/ours/lib/aged.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "grips": [],
+   "film": {
+    "set": "shore",
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "yaw": 0
    }
   }
  ]
