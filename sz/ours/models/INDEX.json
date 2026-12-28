@@ -14881,12 +14881,93 @@
    "source": "built by sz/ours/blender/bank.py for Cons & Coins, 2026-12-28; size and make-up: HABS GA-2218 written data (Library of Congress)",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/bank/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/bank.glb",
    "triangles": null,
    "budget": "Building: up to 150,000 triangles.",
    "facts": "HABS GA-2218: about 23 x 45 ft, one storey, flat roof behind parapets, brick, three front bays in a round-arched blind arcade, corbelled cornice, brick date panel 1901, door in the west bay, two four-light windows, four four-over-four sash windows on the east side, rear window and rear door, 14 ft pressed-tin ceiling, caged teller windows, vault halfway back on the west side with walls over 1 ft, heavy iron door with a thin inner door, back room with a fireplace, tin canopy on posts. [A] counter and cage sizes, floor, furniture, lamps, door leaves, the word BANK.",
-   "poly": null,
-   "grips": [],
+   "poly": 145650,
+   "grips": [
+    {
+     "name": "front door handle L",
+     "part": "front door L",
+     "kind": "pull",
+     "at": {
+      "x": -2.255,
+      "y": 1.21,
+      "z": -0.059
+     }
+    },
+    {
+     "name": "front door handle R",
+     "part": "front door R",
+     "kind": "pull",
+     "at": {
+      "x": -2.085,
+      "y": 1.21,
+      "z": -0.059
+     }
+    },
+    {
+     "name": "counter gate rail",
+     "part": "counter gate",
+     "kind": "bar",
+     "at": {
+      "x": 2.58,
+      "y": 1.255,
+      "z": -4.6
+     }
+    },
+    {
+     "name": "cash drawer knob",
+     "part": "cash drawer",
+     "kind": "knob",
+     "at": {
+      "x": 0.084,
+      "y": 0.8,
+      "z": -2.48
+     }
+    },
+    {
+     "name": "vault wheel",
+     "part": "vault door",
+     "kind": "knob",
+     "at": {
+      "x": 2.008,
+      "y": 1.278,
+      "z": -6.038
+     }
+    },
+    {
+     "name": "safe handle",
+     "part": "safe door",
+     "kind": "pull",
+     "at": {
+      "x": 1.58,
+      "y": 0.49,
+      "z": -7.502
+     }
+    },
+    {
+     "name": "office door knob",
+     "part": "office door",
+     "kind": "knob",
+     "at": {
+      "x": -1.12,
+      "y": 1.05,
+      "z": -8.73
+     }
+    },
+    {
+     "name": "rear door handle",
+     "part": "rear door",
+     "kind": "pull",
+     "at": {
+      "x": -1.75,
+      "y": 1.21,
+      "z": -13.519
+     }
+    }
+   ],
    "film": {
     "set": "shop_street",
     "at": [
@@ -14922,7 +15003,123 @@
      "cage",
      "safe"
     ]
-   }
+   },
+   "size_m": [
+    7.1097,
+    6.945,
+    16.44
+   ],
+   "sections": [
+    "banking room",
+    "vault",
+    "back office"
+   ],
+   "opens": [
+    {
+     "name": "front door L",
+     "part": "front door L",
+     "kind": "hinge",
+     "motion": "the two leaves swung together into the banking room",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "counter gate",
+     "part": "counter gate",
+     "kind": "turn",
+     "motion": "a low barred gate in the counter, swung into the tellers’ room",
+     "limits": {
+      "deg": [
+       0,
+       95
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "cash drawer",
+     "part": "cash drawer",
+     "kind": "push",
+     "motion": "drawn out of the teller’s shelf",
+     "limits": {
+      "m": [
+       0,
+       0.22
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "vault door",
+     "part": "vault door",
+     "kind": "hinge",
+     "motion": "the heavy iron door swung out on its two hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "HABS GA-2218: a heavy metal door with an inner thin one"
+    },
+    {
+     "name": "vault inner door",
+     "part": "vault inner door",
+     "kind": "turn",
+     "motion": "the thin barred door behind it, swung into the vault",
+     "limits": {
+      "deg": [
+       0,
+       92
+      ]
+     },
+     "source": "HABS GA-2218; the bars A"
+    },
+    {
+     "name": "safe door",
+     "part": "safe door",
+     "kind": "hinge",
+     "motion": "swung on its hinges",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "office door",
+     "part": "office door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the back office",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rear door",
+     "part": "rear door",
+     "kind": "hinge",
+     "motion": "swung on its hinges, into the back office",
+     "limits": {
+      "deg": [
+       0,
+       100
+      ]
+     },
+     "source": "HABS GA-2218: a four-light panelled door"
+    }
+   ]
   },
   {
    "id": "umbrella",

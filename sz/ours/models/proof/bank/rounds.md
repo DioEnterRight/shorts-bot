@@ -33,3 +33,7 @@ Added while building [A]: canopy 2.32 m deep on four posts; the counter stops at
 ## r7
 - all seven views on the final module: open and walk check pass, spec ok, 145,650 triangles; vault and back office read clearly.
 - defects: the money sacks look smooth, more like small jars than cloth; at the frame edge of the vault view a deposit box is cut off; faint joint line in the side brick and the canopy post over "BANK" as before.
+
+## Films and save
+- first rough film failed (cash drawer in the air, vault black); after the fix rough, mid, final and the model pass, saved: 145,650 triangles, GLB 18.0 MB.
+- defects: back office and lower vault dim (safe nearly black); money sacks read as smooth jars; the "BANK" sign sits in porch shadow from the street; a thin row of bright dots by the office door in two rough stills (not seen in the final).

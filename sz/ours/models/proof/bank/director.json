@@ -1,0 +1,63 @@
+{
+ "id": "bank",
+ "module_sha": "a513f3a51eac1f9b",
+ "hands_sha": "f74155e782edf3bb",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a513f3a51eac1f9b+f74155e782edf3bb",
+  "sight": "3682",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. It is a narrow, deep, one-storey red brick bank with a flat roof behind parapets and a corbelled cornice. It has a brick date panel reading 1901 and three front bays in a round-arched blind arcade. The door is in the west (left) bay and the other two bays have four-light windows. The east side has sash windows with brick arches. Inside are a pressed-tin ceiling, caged teller windows and a counter, a vault with thick walls halfway back, and a back room with a brick fireplace. A tin canopy on posts covers the front. Nothing belongs to another type, era or region. The checkerboard tile floor, globe lamps and rug are all [A] and period-plausible.",
+   "2": "No floating parts, holes or unfinished faces. The see-through glass in the doors and windows is real glazing with clean edges. The ghosted walls in the t6.00 cutaway are an intentional section view. The vault shows a small safe with its door open, on feet, with jugs and cases on the shelves. Notes only: (a) a small translucent rectangle on the ground behind the building in t6.00, near the hedge, looks like a cutaway helper and not part of the model; (b) the wall visible on the left in t0.00 has an arched window, but the facts name windows only on the east side. I could not tell which wall that is, so I did not block on it.",
+   "3": "The size is plausible. The door is about 2.2 m, the 14 ft tin ceiling reads right against the cage and counter, and the posts and canopy are in scale. The drawn module is 7.10 x 6.90 x 16.10 m, against the real 23 x 45 ft (about 7 x 13.7 m) plus the canopy. The front parapet and date panel look slightly tall at roughly 6 m or more, but it is not clearly wrong. The mitten on the door pull is in scale with the handle.",
+   "4": "Yes. The brick has varied courses, the bevelled sills and cornice catch the light, and the shapes read clearly. The tin ceiling, counter panels and cage have real depth, and the interior is lit properly. It is a little more photoreal and weathered than the look_pack's stylised frames (cracked counter, scratched floor), but it is clean PBR and not a stack of primitives.",
+   "5": "Ours looks as well made as the PACK models: the bevels, materials and an interior you can see into. I found nothing clearly worse. The PACK models are more stylised and chunky, and ours is more realistic, which is a style difference and not a flaw."
+  },
+  "hands": {
+   "counter-g00": "ok",
+   "counter-g01": "ok"
+  },
+  "findings": [
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The left wall shows an arched window, but the facts source windows only on the east side (four sash windows, plus a rear window).",
+    "fix": "If that wall is the west one, confirm the window is intended, or remove it. Not blocking."
+   },
+   {
+    "severity": "note",
+    "time": "t6.00",
+    "what": "A small translucent rectangle sits on the ground behind the building, near the hedge, in the cutaway view.",
+    "fix": "Hide the helper panel if it is not part of the model."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The tin canopy reads as dark shingle or asphalt and not pressed tin. The front parapet looks slightly tall.",
+    "fix": "Optional polish: a tin-like canopy material, and trim the parapet height a little."
+   },
+   {
+    "severity": "note",
+    "time": "t2.00-t4.00",
+    "what": "The floor tile, lamps, rug and furniture are [A] (not in the sources). They look fine and period-plausible.",
+    "fix": "None."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg",
+  "t6.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 2
+}
