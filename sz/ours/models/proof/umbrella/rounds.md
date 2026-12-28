@@ -33,3 +33,6 @@ Spec ok (58,992 triangles), open and walk pass; half open the folds now hang bet
 
 ## r6
 - defects: half open (runner .12, .3, .5) the ribs stay under the cloth, only the short tips show below the hem, as on a real one; the cloth there is smooth with few small folds.
+
+## r7
+- defects: none seen. Rib tips now end at the cloth hem, shut, half open and open (cloth cut to .599 of the .60 m rib, tips drawn back). Seams faint pinstripes when furled.

@@ -51,11 +51,11 @@ function settle(seed) {
   for (let s = 0; s < 120; s++) solve();
   // laid on by hand, as a shopkeeper finishes a basket: on their sides (the neck a little down, as a pear lies), each let down into the lowest hollow near its place until it touches
   const rest = V(...BALLS.pear.at(-1).slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).normalize();
-  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, .8, -.6]].forEach(([x, z, ax, az], n) => {
+  [[-.075, .05, -1, .35], [.06, .065, 1, .3], [.0, -.045, 1, -.15]].forEach(([x, z, ax, az], n) => {
     const f = fruit[fruit.length - 3 + n], dir = V(ax, 0, az).normalize().multiplyScalar(.9).setY(-.36).normalize(), q = new THREE.Quaternion().setFromUnitVectors(rest, dir);
     const off = BALLS.pear.map(b => V(...b.slice(0, 3)).sub(V(...BALLS.pear[0].slice(0, 3))).applyQuaternion(q));
-    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r - .0065); });   // .0065 = the margin both balls carry: here skin must rest on skin
-    let best = null; for (let u = -3; u <= 3; u++) for (let w = -3; w <= 3; w++) { const c = V(x + u * .008, .4, z + w * .008); while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
+    const hits = c => off.some((o, k) => { const p = D.copy(c).add(o), r = f.balls[k].r; return p.y < FLOOR + r || live.some(b => p.distanceTo(b.p) < b.r + r - .0095); });   // .0095 = the margin both balls carry and a hair more: skin must rest on skin
+    let best = null; for (let u = -5; u <= 5; u++) for (let w = -5; w <= 5; w++) { const c = V(x + u * .008, .4, z + w * .008); if (Math.hypot(c.x, c.z) > .115) continue; while (!hits(c)) c.y -= .001; c.y += .001; if (!best || c.y < best.y) best = c.clone(); }
     f.q = q; f.balls.forEach((b, k) => b.p.copy(best).add(off[k])); live.push(...f.balls);
   });
   return fruit;

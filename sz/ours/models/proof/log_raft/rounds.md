@@ -62,5 +62,8 @@ Final seen at full size by the library session: the cross poles hover about a ha
   The loose log has no grip: a kneeling hero cannot reach a log 20 cm off the ground in the hand test (11 to 19 cm short); it still draws out. Soft: in the close view the pole's underside stands clear of the logs
   (that is where it rests on the cross poles, out of the picture). Open, walk and spec ok.
 
-## Open at the 95 % stop (28 December)
-- defects: not saved. Films not drawn yet for the r8 module: /tmp/both_log_raft.log (films.sh: place check, then rough, mid, final) ends with "log_raft: ready to look" when all pass; judges wait while /tmp/claude_stop stands. Then: look at every final at full size, save.
+## r9
+- defects: the pole's grain ran round the pole like rings, so it looked turned, not peeled; pole ends stick out about 0.27 m past the outer cross poles. Pole lies flat on the cross poles, loose log draws out clean. Grain fixed after this round (a lengthwise peeled-wood picture).
+
+## r10
+- defects: none that stops it. Grain now runs along the pole (hand test on GitHub: STAGECHECK pass, picture viewed). Still soft: pole plain and light beside the bark logs; ropes read as loops standing on the cross poles; dark ground patches come from the meadow set. Open, walk and spec ok; rough and mid judged pass.

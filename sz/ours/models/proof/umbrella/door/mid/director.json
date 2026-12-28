@@ -1,39 +1,45 @@
 {
  "id": "umbrella",
  "stage": "mid",
- "module_sha": "100fc18784aa1ebb",
+ "module_sha": "e31ae836b3c9bb43",
  "film_sha": "89e62d1925883381",
  "verdict": "pass",
  "judge": "claude",
  "fixes": [],
  "answer": {
-  "film_sha": "100fc18784aa1ebb+89e62d1925883381+mid",
-  "sight": "8800",
+  "film_sha": "e31ae836b3c9bb43+89e62d1925883381+mid",
+  "sight": "3055",
   "verdict": "pass",
   "pass": true,
   "answers": {
-   "1": "Yes. The umbrella opens about its hinges, not by sliding, shrinking or vanishing. At 5.0-5.5 s it is shut. At 5.74 s the canopy has loosened into a bell with the rib tips showing. At 6.0 s it is mostly open, and by 6.34 s the ribs are spread and the brass runner has moved up toward the top catch. The motion_pairs sheet shows the runner at rest (low, shut) and at the end of its travel (high, open). It matches the real type.",
-   "2": "Yes, a real inside. Looking up from 6.34 to 8.76 s I see the black steel shaft, the brass runner with its ring, and the upper hub. Eight thin ribs run out from the hub, and eight stretchers run from the runner to the ribs at different depths. There is also the tie strap with a brass button hanging at the canopy edge, and rib tips at the rim. The underside is dark but readable.",
-   "3": "No hole, see-through wall or part passing through another. When shut, the rib ends and runner sit low inside the furled cloth, with black rib tips poking out below it (0.3 s, 5.14 s), as the maker says. The gaps between ribs are only the open design of the frame, with the wall behind and clean edges.",
-   "4": "Yes. The runner, stretchers and hub are lit by the warm light and in focus from 6.34 to 8.76 s. The canopy underside is dark, which is natural for navy cloth, and the structure still reads. Nothing hides the opening.",
-   "5": "No wrong motion. The runner is the only mechanism sheeted: it slides up the shaft until the upper catch, as on a real umbrella. The ribs and stretchers pivot about the hub and runner, and the canopy follows. Nothing hinged slides and nothing moves where it cannot.",
-   "6": "None found. The canopy is a closed navy surface with seams, and the shaft, crook, ferrule and runner are solid and connected. The crook sits on its stand. The wavy canopy edge near the camera at 6.34-8.76 s is wide-angle perspective on a drooping rim, not a tear.",
-   "7": "Nothing clearly worse. The bevelled brass runner and ferrule, the elmwood crook with its grain, the stitched, textured canopy with seams, the strap with a button and the stand all look as well made as a typical pack prop.",
-   "8": "The pictures match the maker's word: straight ribs while shut, curved ribs open, runner and rib ends low inside the furled cloth, and a small catch dot on the shaft near 0.3 s and 6.34 s. I see nothing else unexplained."
+   "1": "Yes. Shut and furled until about 5.5 s. At 5.74 s the cloth flares out as a cone with the pleats opening. At 6.0 s it is a dome, and from 6.34 s it is fully open on the stretchers. The canopy keeps its shape and size, with no sliding, shrinking or vanishing. The runner rises from the low shut position to mid-shaft under the stretchers, as the motion pair shows (rest left, end of travel right). I could not judge the exact pivot angles from stills.",
+   "2": "Yes, there is a real inside, seen at 6.34–8.76 s. I can see 8 thin ribs, the stretchers running from the brass runner up to the ribs, the brass top notch, the black steel shaft with a small brass spring-catch dot lower down, the hanging furl strap with its stud, and the scalloped cloth edge. These sit at different depths. It is not an empty shell.",
+   "3": "I found no hole, torn face or part passing through another. The canopy is closed all round, with its edge visible at 14.2 s. The see-through space under the canopy is just the room behind it, which is correct. At 6.0 s, mid-open, two cloth layers overlap for a moment. That is the dome against its underside during the camera move, not a tear. Nothing clips through anything.",
+   "4": "Mostly. The runner, stretchers, ribs and strap are in focus and readable. The underside is very dark and low in contrast, so the fine rib lines read mainly as thin highlights. That is a lighting note, not a fault.",
+   "5": "The only moving part is the runner, shown at rest and at the end of its travel. Shut it sits low inside the furled cloth. Moved, it sits mid-shaft with the stretchers lifting the ribs. That is right for a real umbrella and nothing slides where it should hinge. The ribs bow when open, which is right.",
+   "6": "None of those faults. There are no flat pictures standing in for parts, nothing floats, and nothing passes through anything. The crook sits in its stand, the tip ferrule sits on the canopy top, and the strap hangs from the canopy edge.",
+   "7": "I cannot answer this one. side_by_side.jpg was not in the image list, so I did not see it. From the stills alone, the model looks well made: it has bevelled brass fittings, a woven cloth texture, a wood grain crook and a pleated furl.",
+   "8": "The pictures match the maker's word. Shut, the cloth is furled with the runner hidden inside it at the low end. Open, the ribs are curved. The catch dots on the shaft are visible. Beyond that I see nothing unexplained. The shut furl looks slightly twisted and lumpy, which is plausible for a real furl. The damp-looking dark mottling on the top of the open canopy at 9.97–14.2 s is not explained by the maker; I treat it as a note about taste, not a fault."
   },
   "hands": {},
   "findings": [
    {
     "severity": "note",
     "time": "6.34-8.76 s",
-    "what": "The underside is dark, so the stretchers and ribs are faint on a phone.",
-    "fix": "Optional: lift the fill light a little under the canopy."
+    "what": "The canopy underside is very dark, so the ribs and stretchers are low in contrast.",
+    "fix": "Optional: lift the fill light a little when the inside is shown."
    },
    {
     "severity": "note",
-    "time": "0.3 s",
-    "what": "The tip glints with a bright bloom.",
-    "fix": "Optional: reduce the highlight."
+    "time": "9.97-14.2 s",
+    "what": "The top of the canopy has blotchy dark patches that read as damp stains or an aged texture. This is not in the facts, so it is taste.",
+    "fix": "Optional: soften or remove it if a clean dry umbrella is wanted."
+   },
+   {
+    "severity": "note",
+    "time": "6.0 s",
+    "what": "For a frame or two, two cloth layers overlap mid-open.",
+    "fix": "None needed, it is a transient seen from the camera move."
    }
   ],
   "fixes": []

@@ -1,0 +1,42 @@
+van\)$/ 31.3–32.2 · the full-model test works 'main door left' by itself
+  free: /^mail van$/ 21.4–22.299999999999997 · the full-model test works 'end door 1' by itself
+  free: /^end door 1 \(in mail van\)$/ 21.4–22.299999999999997 · the full-model test works 'end door 1' by itself
+  free: /^mail van$/ 0.5–1.4 · the full-model test works 'end door 2' by itself
+  free: /^end door 2 \(in mail van\)$/ 0.5–1.4 · the full-model test works 'end door 2' by itself
+  free: /^mail van$/ 15.7–16.599999999999998 · the full-model test works 'crew door' by itself
+  free: /^crew door \(in mail van\)$/ 15.7–16.599999999999998 · the full-model test works 'crew door' by itself
+  free: /^mail van$/ 14.6–15.5 · the full-model test works 'crew window' by itself
+  free: /^crew window \(in mail van\)$/ 14.6–15.5 · the full-model test works 'crew window' by itself
+  free: /^mail van$/ 13.1–14 · the full-model test works 'window right' by itself
+  free: /^window right \(in mail van\)$/ 13.1–14 · the full-model test works 'window right' by itself
+  free: /^mail van$/ 33.2–34.1 · the full-model test works 'window left' by itself
+  free: /^window left \(in mail van\)$/ 33.2–34.1 · the full-model test works 'window left' by itself
+  free: /^mail van$/ 28.8–29.7 · the full-model test works 'cupboard door' by itself
+  free: /^cupboard door \(in mail van\)$/ 28.8–29.7 · the full-model test works 'cupboard door' by itself
+  free: /^mail van$/ 34.4–35.3 · the full-model test works 'table drawer' by itself
+  free: /^table drawer \(in mail van\)$/ 34.4–35.3 · the full-model test works 'table drawer' by itself
+  free: /^mail van$/ 35.3–36.199999999999996 · the full-model test works 'stool seat' by itself
+  free: /^stool seat \(in mail van\)$/ 35.3–36.199999999999996 · the full-model test works 'stool seat' by itself
+  free: /^mail van$/ 36.8–37.699999999999996 · the full-model test works 'heater wheel' by itself
+  free: /^heater wheel \(in mail van\)$/ 36.8–37.699999999999996 · the full-model test works 'heater wheel' by itself
+  free: /^mail van$/ 41–41.9 · the full-model test works 'emergency brake handle' by itself
+  free: /^emergency brake handle \(in mail van\)$/ 41–41.9 · the full-model test works 'emergency brake handle' by itself
+  free: /^mail van$/ 39–39.9 · the full-model test works 'light switch' by itself
+  free: /^light switch \(in mail van\)$/ 39–39.9 · the full-model test works 'light switch' by itself
+  free: /^mail van$/ 17.5–18.4 · the full-model test works 'bogie 1' by itself
+  free: /^bogie 1 \(in mail van\)$/ 17.5–18.4 · the full-model test works 'bogie 1' by itself
+  free: /^mail van$/ 6.1–7 · the full-model test works 'bogie 2' by itself
+  free: /^bogie 2 \(in mail van\)$/ 6.1–7 · the full-model test works 'bogie 2' by itself
+  free: /^mail van$/ 18.75–19.65 · the full-model test works 'wheelset 1' by itself
+  free: /^wheelset 1 \(in mail van\)$/ 18.75–19.65 · the full-model test works 'wheelset 1' by itself
+  free: /^mail van$/ 16.8–17.7 · the full-model test works 'wheelset 2' by itself
+  free: /^wheelset 2 \(in mail van\)$/ 16.8–17.7 · the full-model test works 'wheelset 2' by itself
+  free: /^mail van$/ 6.9–7.800000000000001 · the full-model test works 'wheelset 3' by itself
+  free: /^wheelset 3 \(in mail van\)$/ 6.9–7.800000000000001 · the full-model test works 'wheelset 3' by itself
+  free: /^mail van$/ 5.2–6.1000000000000005 · the full-model test works 'wheelset 4' by itself
+  free: /^wheelset 4 \(in mail van\)$/ 5.2–6.1000000000000005 · the full-model test works 'wheelset 4' by itself
+  free: /^mail van$/ 22.9–23.799999999999997 · the full-model test works 'screw coupling 1' by itself
+  free: /^screw coupling 1 \(in mail van\)$/ 22.9–23.799999999999997 · the full-model test works 'screw coupling 1' by itself
+  free: /^mail van$/ 2.2–3.1 · the full-model test works 'screw coupling 2' by itself
+  free: /^screw coupling 2 \(in mail van\)$/ 2.2–3.1 · the full-model test works 'screw coupling 2' by itself
+STAGECHECK: pass (no findings)

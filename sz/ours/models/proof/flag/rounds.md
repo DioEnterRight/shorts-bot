@@ -19,3 +19,8 @@ Pictures of r2 seen at full size: ball gilt, zinc fine, the cloth ripples and ha
 - defects: (changed for it) the final film showed the truck turning away from its rope, the loop hung in the air. Now the halyard and the flag turn with the truck, the rope twists slowly round the pole down to the cleat.
 
 Pictures of r4 seen: nothing broken at rest, open and walk check pass. No view of this round shows the truck turned: that is to be looked at in the rough film (7.9 to 8.8 s).
+
+## r5
+- defects: (changed for it) the final film showed a white glare star on the cast collar under the ball at 8.0 s: the cast metal is duller now.
+
+Pictures of r5 seen: pole, cloth, rope and toggles as before. The collar is small in these views: whether the glare is gone is to be looked at in the rough film at 7.5 to 8.5 s.

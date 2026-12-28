@@ -1,0 +1,77 @@
+{
+ "id": "mail_van",
+ "stage": "final",
+ "module_sha": "2e7e7b67a137bf66",
+ "film_sha": "0a2e40c22acded35",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "2e7e7b67a137bf66+0a2e40c22acded35+final",
+  "sight": "5760",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. In the strips and pairs the doors move as built. The main doors (strip1 t11.43, strip3 t31.5-33) slide sideways along a rail inside the body and the opening widens cleanly. The end doors (t0-2, t21-22) slide aside the same way. The crew door (t16-17.5) swings on its hinge edge, and the cupboard door (t29-30.5) swings on its hinge edge. None of them shrinks or vanishes. The windows drop and the brake handle pivots at its stem. The window drop is the weakest to read: the right window pair looks almost the same at rest and at travel.",
+   "2": "There is a real inside. Seen through the doors and the end vestibules: a long counter with a raised lip and a cupboard under it; tiered rows of pigeonholes with mail items in them; a curved roof with a ceiling lamp and a roof rib; a desk with a mug, tray, stamp and papers, an opening drawer and a round stool; a heater grille with a red valve wheel; MAIL sacks and a parcel on the floor; a fire extinguisher; a light switch; a wall dial; the brake handle with its pipe; wood plank flooring and cream panelled walls. It reads at several depths.",
+   "3": "I found no hole, torn face or back-face. The see-through gaps are real design openings: the open door gaps, the let-down window openings, the open vestibule recess, and the underframe between bogies showing track and grass. Their edges are clean and the background shows through. I saw no part passing through another while moving. The cupboard door at t30.5 swings clear of the counter.",
+   "4": "Yes. The openings and the inside are warmly lit and in focus, and nothing blocks them. The camera comes close to the opening at t0-2, t21-23 and t31-33 and the interior stays readable. The strip3 close-ups of the heater valve and the light switch are soft but readable, and the pairs sheet is clear.",
+   "5": "Nothing is wrong for the type. The sliding doors slide, the crew door and cupboard door swing about their hinge edges, the windows drop, the drawer is drawn out, the brake handle is pulled down, and the screw coupling lifts to the next hook. The bogie (3 deg), wheelset and stool pairs look nearly identical, which is expected for a 3 deg steer and a symmetric rolling or turning part. The right and left window pairs show only a modest difference. All of these are notes, not faults.",
+   "6": "None found. Nothing floats or passes through anything, and no flat picture stands in for a part. The seen parts have depth: pigeonholes, sacks, drawer, valve wheel, bogie springs and axle boxes, buffers, bellows and coupling. The grey vestibule frame around the end doors is a solid, closed box with an open door hole, which matches a gangway recess.",
+   "7": "side_by_side.jpg was not in the files I was given, so I cannot compare against PACK and make no claim. The model looks well made in the pictures I did see: riveted panels, moulded rails, bevelled frames, wood grain, cloth sacks.",
+   "8": "The pictures bear out the maker's word. The main doors sit recessed with the door panel sliding behind the body skin (t11.43). The high narrow toplights run above the pigeonhole rows (strip2 t24-28). Nothing else is left unexplained, and I saw no extra fault."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "13.55 s, 33.65 s",
+    "what": "The window right and window left pairs show only a small difference between rest and moved, so a 0.63 m drop is hard to read.",
+    "fix": "Optional: use a tighter crop with the sash at both extremes so the drop reads."
+   },
+   {
+    "severity": "note",
+    "time": "37.25 s",
+    "what": "The heater wheel sits behind the desk corner, which partly covers it in the pair crop. It is not clipping.",
+    "fix": "Optional: move the pair camera so the wheel is not partly covered."
+   },
+   {
+    "severity": "note",
+    "time": "6.55 s, 17.25 s, 35.75 s",
+    "what": "The bogie, wheelset and stool pairs look almost identical because the motion is small or symmetric.",
+    "fix": "Optional: mark the part or choose an angle where the motion shows."
+   }
+  ],
+  "fixes": []
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "strip3.jpg",
+  "t00.88.jpg",
+  "t02.64.jpg",
+  "t04.40.jpg",
+  "t06.15.jpg",
+  "t07.91.jpg",
+  "t09.67.jpg",
+  "t11.43.jpg",
+  "t13.19.jpg",
+  "t14.95.jpg",
+  "t16.70.jpg",
+  "t18.46.jpg",
+  "t20.22.jpg",
+  "t21.98.jpg",
+  "t23.74.jpg",
+  "t25.50.jpg",
+  "t27.25.jpg",
+  "t29.01.jpg",
+  "t30.77.jpg",
+  "t32.53.jpg",
+  "t34.29.jpg",
+  "t36.05.jpg",
+  "t37.80.jpg",
+  "t39.56.jpg",
+  "t41.32.jpg"
+ ]
+}

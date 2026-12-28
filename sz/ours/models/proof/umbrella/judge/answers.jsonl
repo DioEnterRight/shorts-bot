@@ -2,3 +2,6 @@
 {"key": "cefe583cbcf18f2718f9", "verdict": "fix", "fixes": [{"kind": "judge", "what": "The rib tips overshoot the cloth hem while the umbrella opens", "where": "sz/ours/lib/en/props/umbrella_mesh.js, the open animation, about 5.5-6.5 s", "fix": "Tie the cloth hem to the rib tips through the whole opening, or shorten the visible rib tips to a few cm. Re-render the door-open strip and check the 5.5-6.5 s frames."}, {"kind": "judge:blocking", "what": "While the umbrella opens, the ribs are longer than the cloth hem. Thin black rib tips stick out 10 cm or more past the cloth, left, right and below. Some look detached from the canopy. The shut umbrella shows the same black tips below the furl, but only a little.", "where": "5.5-6.5 s (clearest at 5.74)", "fix": "Fit the cloth to the rib tips through the whole opening: scale the cloth hem with the rib angle, or shorten the visible rib tips to a few cm so that the ribs end at the hem in every frame of the opening."}]}
 {"key": "6b8927eecb2f69f92752", "verdict": "pass", "fixes": []}
 {"key": "005a7cf05940a62d397b", "verdict": "pass", "fixes": []}
+{"key": "dbf9ddb80d5150440580", "verdict": "pass", "fixes": []}
+{"key": "e34121767b383fb06744", "verdict": "pass", "fixes": []}
+{"key": "d2708598198a4e88a356", "verdict": "pass", "fixes": []}

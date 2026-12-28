@@ -46,3 +46,8 @@ Middle film: the lamp's disc is back, larger. Third time the same fault: built a
 - defects: (changed for it) the glass leaves out the bare lamps' own mirror picture and keeps the room's.
 
 Pictures of r8 seen: glass clear, the room's soft reflection stays, no lamp disc.
+
+## r9
+- defects: (changed for it) the model judge saw the upright bangles in the counter stand on bare glass with nothing holding them. Every three now sit on a velvet roll between two wooden discs.
+
+Pictures of r9 seen: every three bangles sit on their velvet roll, the discs stand on the glass shelf; all else as before.

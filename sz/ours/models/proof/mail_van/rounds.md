@@ -46,4 +46,6 @@
 - defects: size, open and walk pass (148,909 triangles). Seen at full size: the streaks on the sills are gone; a single white dot stands on the sill of the third and of the sixth toplight from outside and a thin white line on the sills inside: the last 6 mm of the hole are still the glossy skin; the dull frame now runs through the whole hole and 1.5 mm out of the skin.
 
 ## r8
-- defects: none left that a repair is known for. Size, open and walk pass (148,909 triangles). The white dots on the toplight sills are gone; the thin light line on some sills inside is daylight on the sill.
+- defects: none left that a repair is known for. Size, open and walk pass (148,909 triangles). The white dots on the toplight sills are gone; the thin light line on some sills inside is unchanged from r7, its cause not proven; every judge passed it. No hand test: the van offers no hand places (api.grips is empty).
+
+Final film and side picture looked at by S4: whole and clean; corridor ends, vestibule, sorting racks, sacks, sliding door seen.

@@ -1,19 +1,49 @@
 {
  "id": "umbrella",
  "stage": "final",
- "module_sha": "100fc18784aa1ebb",
+ "module_sha": "e31ae836b3c9bb43",
  "film_sha": "89e62d1925883381",
- "verdict": "fix",
- "judge": "machine",
- "fixes": [
-  {
-   "kind": "door:skipped",
-   "what": "the stage before it (mid) has no pass on this module and film",
-   "where": "proof/umbrella/door/final",
-   "fix": "walk the stages in order"
-  }
- ],
- "answer": null,
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "e31ae836b3c9bb43+89e62d1925883381+final",
+  "sight": "8492",
+  "verdict": "pass",
+  "pass": true,
+  "answers": {
+   "1": "Yes. Shut and furled with a strap at 0-5 s. At 5.5 s the cloth lifts into a folded cone, and by 6 s the ribs are swung out about the top notch, with the canopy opening from the crown. It does not slide, shrink or vanish. The runner, hidden in the cloth when shut, ends up on the shaft below the stretchers. I did not see the rib pivots in close-up, so this rests on the 4 fps strip and the stills.",
+   "2": "Open, the underside shows 8 ribs, the stretchers running from the brass runner to the ribs, the brass crown notch at the top, the black steel shaft, and the tie strap hanging from the canopy with its button. These sit at different depths, so it is not an empty shell. Shut, the inside is the furled cloth, the strap with its stud, and the tip ferrule, as expected.",
+   "3": "I found no hole, tear or missing face on the canopy, which is closed all round with a clean hem. The only see-through gaps are between the ribs and stretchers under the canopy, and these are a real open part of the design. I saw no part passing through another. The mid-opening cone at 5.5 s has a slightly ragged hem, but it lasts about half a second.",
+   "4": "Mostly yes. At t05.74 the underside is very dark, but the runner, stretchers, ribs and strap are readable against it with the brass catching the light. The top surface at t08.16-t14.20 is lit, though blotchy soft shadows on the cloth read a little like stains (note only).",
+   "5": "The motion_pairs sheet shows only the runner: rest on the left, end of travel on the right. Shut, the runner is not visible inside the cloth. Moved, it sits on the shaft at the stretcher joint with its brass band. A runner that slides up a shaft is correct for the real type. I saw no hinged part sliding.",
+   "6": "No hole, see-through wall, flat stand-in or floating part. The shaft meets the crook at the brass ferrule, the crook sits on the stand, and the ferrule tip sits on the crown. I saw no clipping.",
+   "7": "side_by_side.jpg was not in my image list, so I did not compare it. The stills alone show good bevels on the crook, brass fittings, cloth seams and a woven cloth texture. Nothing is clearly worse.",
+   "8": "The pictures match the maker's word: the shut ribs are straight inside a furled cloth, the open ribs are curved at the canopy edge, and the runner and rib ends are hidden when shut. The two spring catches are too small to see at this scale, so I can't confirm them. Nothing else is unexplained."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "note",
+    "time": "8.2-14.2 s",
+    "what": "Blotchy dark cloud-like shadow patches on the canopy top read slightly as stains.",
+    "fix": "Optional: soften the shadow noise or reduce the shadow-map contrast on the canopy."
+   },
+   {
+    "severity": "note",
+    "time": "5.5 s",
+    "what": "The mid-opening cone has a slightly ragged hem and the cloth hangs straight, with no visible ribs.",
+    "fix": "Optional polish only."
+   },
+   {
+    "severity": "note",
+    "time": "6-9 s",
+    "what": "The underside is very dark, so the stretchers are thin lines.",
+    "fix": "Optional: lift the underside fill light."
+   }
+  ],
+  "fixes": []
+ },
  "files": [
   "motion_pairs.jpg",
   "strip1.jpg",

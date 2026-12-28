@@ -29,8 +29,15 @@ def rect(x0, x1, y0, y1):
     return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
 
 
-def arcade(cx, r=RI, y0=.001, n=20):
-    return [(cx - r, y0), (cx + r, y0)] + [(cx + r * math.cos(math.pi * i / n), SP + r * math.sin(math.pi * i / n)) for i in range(n + 1)]
+def notched(x0, x1, y0, y1, *cuts):
+    """the outline of a wall from x0 to x1 with openings cut up from its foot, left to right; a cut is (a, b, top) or ("arch", centre)"""
+    out = [(x0, y0)]
+    for c in cuts:
+        if c[0] == "arch":
+            out += [(c[1] - RI, y0)] + [(c[1] + RI * math.cos(math.pi * (1 - i / 20)), SP + RI * math.sin(math.pi * i / 20)) for i in range(21)] + [(c[1] + RI, y0)]
+        else:
+            out += [(c[0], y0), (c[0], c[2]), (c[1], c[2]), (c[1], y0)]
+    return out + [(x1, y0), (x1, y1), (x0, y1)]
 
 
 DOOR = (BAYS[0] - .66, BAYS[0] + .66, FL, 2.26)
@@ -39,10 +46,10 @@ OPEN_F = [DOOR, *WINS]
 
 # ---- front wall: two brick skins, the outer one cut with the three arcades
 with S.part(name="front wall", longest=1.2):
-    S.plate(rect(-HX, HX, 0, PF), [arcade(cx) for cx in BAYS], .07, (0, 0, -.07), "", "brick", .004, seg=1)
+    S.plate(notched(-HX, HX, 0, PF, *[("arch", cx) for cx in BAYS]), [], .07, (0, 0, -.07), "", "brick", .004, seg=1)
     S.plate(rect(-HX, HX, 0, PF), [rect(*o) for o in OPEN_F], T - .07, (0, 0, -T), "", "brickdark", .003, seg=1)
 with S.part(name="front plaster", longest=1.2):
-    S.plate(rect(-IX, IX, FL, CE), [rect(o[0], o[1], max(o[2], FL + .001), o[3]) for o in OPEN_F], .016, (0, 0, -T - .016), "", "plaster", 0)
+    S.plate(notched(-IX, IX, FL, CE, (DOOR[0], DOOR[1], DOOR[3])), [rect(*o) for o in WINS], .016, (0, 0, -T - .016), "", "plaster", 0)
 
 # three rings of header bricks over each arcade, painted
 for k, cx in enumerate(BAYS):
@@ -138,7 +145,7 @@ with S.part(name="rear wall", longest=1.2):
     S.plate(rect(-HX, HX, 0, PS1), [rect(*RW[:2], RW[2], RW[3]), rect(*RD)], T, (0, 0, -D), "", "brickside", .004, seg=1)
     B(-HX - .02, HX + .02, PS1, PS1 + .075, -D - .035, -D + T + .035, "stone", bevel=.012, seg=2)
 with S.part(name="rear plaster", longest=1.2):
-    S.plate(rect(-IX, IX, FL, CE), [rect(*RW), rect(RD[0], RD[1], FL + .001, RD[3])], .016, (0, 0, -D + T), "", "plaster", 0)
+    S.plate(notched(-IX, IX, FL, CE, (RD[0], RD[1], RD[3])), [rect(*RW)], .016, (0, 0, -D + T), "", "plaster", 0)
 with S.part(name="rear lintels", longest=1.4):
     for o in (RW, RD):
         B(o[0] - .1, o[1] + .1, o[3], o[3] + .15, -D - .012, -D + .04, "stone", bevel=.008)
@@ -226,12 +233,12 @@ def leaf(node, x0, x1, y0, y1, z, out, pulls, lights=1):
 dx0, dx1 = DOOR[0] + .055, DOOR[1] - .055
 mid = (dx0 + dx1) / 2
 frame_round(DOOR, -.2, -.075, "front door frame")
-S.node("front door L", (dx0, FL, -.135))
-S.node("front door R", (dx1, FL, -.135))
-leaf("front door L", dx0 + .004, mid - .003, FL + .006, 2.20, -.135, 1, mid - .085)
-leaf("front door R", mid + .003, dx1 - .004, FL + .006, 2.20, -.135, 1, mid + .085)
+S.node("front door L", (dx0 + .004, FL, -.159))
+S.node("front door R", (dx1 - .004, FL, -.159))
+leaf("front door L", dx0 + .004, mid - .002, FL + .006, 2.20, -.135, 1, mid - .085)
+leaf("front door R", mid + .002, dx1 - .004, FL + .006, 2.20, -.135, 1, mid + .085)
 frame_round(RD, -D + .06, -D + .19, "rear door frame")
-S.node("rear door", (RD[0] + .06, FL, -D + .125))
+S.node("rear door", (RD[0] + .06, FL, -D + .149))
 B(mid - .014, mid + .014, FL + .02, 2.19, -.165, -.1595, "door", "front door L", .001)          # the astragal over the meeting edges, inside
 for name, o, z0, z1 in (("front door frame", DOOR, -.108, -.09), ("rear door frame", RD, -D + .08, -D + .098)):
     x0, x1, y0, y1 = o
@@ -530,7 +537,7 @@ with S.part(name="wall E hangings", longest=2.4):
 VX, VZ0, VZ1, VW, VH = .75, -6.2, -8.75, .34, FL + 2.55
 VD = (1.45, 2.45, FL, FL + 2.02)
 with S.part(name="vault walls", longest=1.2):
-    S.plate(rect(VX, IX - .016, FL, VH), [rect(VD[0], VD[1], FL + .001, VD[3])], VW, (0, 0, VZ0 - VW), "", "plaster", .008, seg=1)
+    S.plate(notched(VX, IX - .016, FL, VH, (VD[0], VD[1], VD[3])), [], VW, (0, 0, VZ0 - VW), "", "plaster", .008, seg=1)
     B(VX, VX + VW, FL, VH, VZ1, VZ0 - VW, "plaster", bevel=.008)
     B(VX + VW, IX - .016, FL, VH, VZ1, VZ1 + VW, "plaster", bevel=.008)
     B(VX - .03, IX - .016, VH, VH + .22, VZ1 - .02, VZ0 + .02, "plaster", bevel=.012)
@@ -647,7 +654,7 @@ with S.part(name="safe door", longest=2.4):
     S.cyl(.02, .03, ((x0 + x1) / 2, y0 + .37, z1 + .052), sd, "brass", "Z", 14, .004)
     P.sweep([((x0 + x1) / 2, y0 + .37, z1 + .068), ((x0 + x1) / 2 - .11, y0 + .37, z1 + .07)], .011, sd, "brass", 9)
     for y in (y0 + .2, y1 - .14):
-        S.cyl(.018, .09, (x1 - .012, y, z1 + .02), sd, "iron", "Y", 12, .004)
+        S.cyl(.018, .09, (x1 - .03, y, z1 + .022), sd, "iron", "Y", 12, .004)
 
 with S.part(name="vault lamp", longest=2.4):
     S.cyl(.05, .03, (2.1, VH - .015, -7.45), "", "brass", "Y", 14, .004)
@@ -655,7 +662,7 @@ with S.part(name="vault lamp", longest=2.4):
 
 # ---- the partition and the back room
 with S.part(name="partition", longest=1.2):
-    S.plate(rect(-IX + .016, VX + .02, FL, CE), [rect(-2.05, -1.05, FL + .001, FL + 2.15)], .11, (0, 0, ZP - .11), "", "plaster", .006, seg=1)
+    S.plate(notched(-IX + .016, VX + .02, FL, CE, (-2.05, -1.05, FL + 2.15)), [], .11, (0, 0, ZP - .11), "", "plaster", .006, seg=1)
     S.plate(rect(VX + .02, IX - .016, FL, CE), [], .11, (0, 0, ZP - .11), "", "plaster", .006, seg=1)
     for a, b in ((-2.05, -2.028), (-1.072, -1.05)):
         B(a, b, FL, FL + 2.15, ZP - .032, ZP - .016, "oak", bevel=.002)
@@ -664,7 +671,7 @@ with S.part(name="partition", longest=1.2):
     for a, b in ((-2.13, -2.05), (-1.05, -.97)):
         B(a, b, FL, FL + 2.15, ZP - .125, ZP + .015, "oak", bevel=.006)
     B(-2.13, -.97, FL + 2.15, FL + 2.24, ZP - .125, ZP + .015, "oak", bevel=.006)
-S.node("office door", (-2.04, FL, ZP - .055))
+S.node("office door", (-2.04, FL, ZP - .075))
 with S.part(name="office door", longest=1.9):
     n = "office door"
     for a, b in ((-2.043, -1.93), (-1.17, -1.057)):
@@ -730,7 +737,7 @@ def lamp(x, z, y):
         S.lathe([(0, 0), (.075, 0), (.06, -.025), (0, -.03)], (x, CE, z), "", "brass", "Y", 20)
         P.sweep([(x, CE - .02, z), (x, y + .2, z)], .011, "", "brass", 9)
         S.lathe([(0, .21), (.03, .2), (.085, .16), (.09, .14), (0, .14)], (x, y, z), "", "brass", "Y", 24)
-        S.lathe([(0, -.14), (.07, -.125), (.125, -.07), (.145, 0), (.125, .075), (.08, .135), (0, .145)], (x, y, z), "", "globe", "Y", 28)
+        S.lathe([(0, -.145)] + [(.145 * math.cos(math.radians(a)), .145 * math.sin(math.radians(a))) for a in range(-75, 76, 15)] + [(0, .145)], (x, y, z), "", "globe", "Y", 32)
 
 
 for x, z in ((-1.7, -2.6), (-1.7, -5.9), (1.4, -3.4), (.3, -11.3)):

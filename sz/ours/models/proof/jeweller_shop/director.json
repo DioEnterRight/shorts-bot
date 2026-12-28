@@ -1,0 +1,106 @@
+{
+ "id": "jeweller_shop",
+ "module_sha": "e94010e480a6c20e",
+ "hands_sha": "none",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge",
+   "what": "Floating wall lettering",
+   "where": "back-wall sign 'Ornaments made to order' / 'JEWELLERS' (t4.00 top, t0.00 window)",
+   "fix": "Attach it to a visible wall or pane at wall height, below the ceiling line."
+  },
+  {
+   "kind": "judge",
+   "what": "Floating bangles",
+   "where": "counter case (t1.00, t2.00)",
+   "fix": "Give each bangle a visible support: a glass shelf with an edge, stands, or lay them flat."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "The upright bangles in the counter case stand well above the tray floor with nothing visibly under them, so they read as floating.",
+   "where": "t1.00, t2.00",
+   "fix": "Add a visible glass shelf, or stands or a slot bar under each bangle, or lay them flat on the tray."
+  },
+  {
+   "kind": "judge:blocking",
+   "what": "'Ornaments made to order' (and the 'JEWELLERS' lettering) floats over the ceiling and tube light with no visible pane or wall behind it.",
+   "where": "t4.00 (and t0.00)",
+   "fix": "Fix the text to a visible surface: paint it on the back wall at wall height, or add a visible glass pane with edge and reflection. Drop the lettering if neither works."
+  }
+ ],
+ "answer": {
+  "film_sha": "e94010e480a6c20e",
+  "sight": "1736",
+  "verdict": "fix",
+  "pass": false,
+  "answers": {
+   "1": "Yes, it reads as a small street-front Indian jeweller of the 1980s: terrazzo floor, ceiling fan, tube light, chalk rate board with Rs prices, garlanded portrait, a grey Godrej-style safe, a balance, glass counter with trays, red chrome stools, and a front with a sign, a glass window and a wooden door. I see nothing from another type, era or region. The English-only sign and the rates are [A], so only a note.",
+   "2": "Two faults. (a) In t4.00 the yellow lettering 'Ornaments made to order' sits above the wall/ceiling line, over the ceiling and the tube light, with no visible pane, so it floats in air. In t0.00 the same words sit on the back wall behind the window. (b) The upright bangles in the counter case (t1.00 diagonal row, t2.00 right side) stand well above the tray floor with no visible shelf or stand, so they read as hovering. The pulled-out trays in t2.00 sit in the drawer boxes and cut through nothing. The open cabinet door and the open safe (t3.00) are real openings with clean edges, so they are fine. The glass-edge glint in t2.00 is a specular highlight on the glass, not a fault.",
+   "3": "No figure stands beside it, so I judge from the parts. Counter ~95 cm against the stools, door about 2.1 m, ceiling about 2.9 m. These proportions look right. The room is 3.6 x 5.1 x 2.9 m, which suits a small shop.",
+   "4": "Yes. It is clean PBR with bevelled wood panelling, glass that catches light, terrazzo and readable shapes. It is not a stack of raw primitives. The wood grain is loud and procedural, which is a note only.",
+   "5": "Ours is as well made as the PACK models in materials and interior (glass, trays, safe contents). It is clearly worse only in the flat facade wall and roof slab, which have little bevel or edge catch. The safe's closed front, its hardware and the door's inner face are also never shown. These are notes."
+  },
+  "hands": {},
+  "findings": [
+   {
+    "severity": "blocking",
+    "time": "t4.00 (and t0.00)",
+    "what": "'Ornaments made to order' (and the 'JEWELLERS' lettering) floats over the ceiling and tube light with no visible pane or wall behind it.",
+    "fix": "Fix the text to a visible surface: paint it on the back wall at wall height, or add a visible glass pane with edge and reflection. Drop the lettering if neither works."
+   },
+   {
+    "severity": "blocking",
+    "time": "t1.00, t2.00",
+    "what": "The upright bangles in the counter case stand well above the tray floor with nothing visibly under them, so they read as floating.",
+    "fix": "Add a visible glass shelf, or stands or a slot bar under each bangle, or lay them flat on the tray."
+   },
+   {
+    "severity": "note",
+    "time": "t0.00",
+    "what": "The facade wall and roof slab are flat with little bevel next to the PACK models. The shutter is assumed ([A]) and shown only as a dark box with green rails.",
+    "fix": "Optional: bevel the fascia and roof edge."
+   },
+   {
+    "severity": "note",
+    "time": "t3.00",
+    "what": "The safe's closed front and hardware are not shown, and the inside face of the door is blank.",
+    "fix": "Optional: add a dial or handle and a lock bolt plate."
+   }
+  ],
+  "fixes": [
+   {
+    "what": "Floating wall lettering",
+    "where": "back-wall sign 'Ornaments made to order' / 'JEWELLERS' (t4.00 top, t0.00 window)",
+    "fix": "Attach it to a visible wall or pane at wall height, below the ceiling line."
+   },
+   {
+    "what": "Floating bangles",
+    "where": "counter case (t1.00, t2.00)",
+    "fix": "Give each bangle a visible support: a glass shelf with an edge, stands, or lay them flat."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "'Ornaments made to order' (and the 'JEWELLERS' lettering) floats over the ceiling and tube light with no visible pane or wall behind it.",
+    "where": "t4.00 (and t0.00)",
+    "fix": "Fix the text to a visible surface: paint it on the back wall at wall height, or add a visible glass pane with edge and reflection. Drop the lettering if neither works."
+   },
+   {
+    "kind": "judge:blocking",
+    "what": "The upright bangles in the counter case stand well above the tray floor with nothing visibly under them, so they read as floating.",
+    "where": "t1.00, t2.00",
+    "fix": "Add a visible glass shelf, or stands or a slot bar under each bangle, or lay them flat on the tray."
+   }
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "side_by_side.jpg"
+ ],
+ "grips": 0
+}

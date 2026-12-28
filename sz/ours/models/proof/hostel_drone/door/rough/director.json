@@ -1,91 +1,42 @@
 {
  "id": "hostel_drone",
  "stage": "rough",
- "module_sha": "d24becc6d1aa7277",
+ "module_sha": "2043e20e1ee54c1c",
  "film_sha": "04acf6838a38b083",
- "verdict": "fix",
+ "verdict": "pass",
  "judge": "claude",
- "fixes": [
-  {
-   "kind": "judge",
-   "what": "Glare blobs blown to white on the floor and the fan rotor",
-   "where": "door test t13.81 and t15.23",
-   "fix": "Re-aim the camera or lower the sun glint at those times, then re-render the door test."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
-   "where": "13.81 s",
-   "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
-  },
-  {
-   "kind": "judge:blocking",
-   "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
-   "where": "15.23 s",
-   "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
-  }
- ],
+ "fixes": [],
  "answer": {
-  "film_sha": "d24becc6d1aa7277+04acf6838a38b083+rough",
-  "sight": "1186",
-  "verdict": "fix",
-  "pass": false,
+  "film_sha": "2043e20e1ee54c1c+04acf6838a38b083+rough",
+  "sight": "5234",
+  "verdict": "pass",
+  "pass": true,
   "answers": {
-   "1": "Yes. The hood is a domed orange shell with two gold hinges at the back. It tips back about 78 deg about those hinges (t03.19, t05.31, t08.85). It does not slide, shrink or vanish. The battery draws straight out to the back (t11.69, motion_pairs). The bell striker flicks sideways on its pivot. No hand appears, as expected.",
-   "2": "Yes, a real inside at several depths. In the white tray there is a wooden deck. On it stand a green PCB on standoffs, with a blue capacitor and chips. There are four yellow connector/ESC blocks with red, yellow and white wires, a white box, grey corner clamps, and a black antenna wire. Under the tray are black motor blocks and a blue and yellow battery on a strap (t15.23). It is not an empty shell, a flat picture or a black hole.",
-   "3": "No faulty hole found. The open tray with the board visible is the designed opening, with clean edges and the background not showing through any wall. Nothing clips through anything. I saw no face missing from a solid part. The hood is solid on both faces (the orange inside is seen at t03.19).",
-   "4": "Mostly yes. The inside is lit and in focus at t03.19, t05.31 and t08.85. Two frames are blown out by sun glare. At t13.81 the floor at right is a white glow blob, and at t15.23 the teal fan rotor is a white-hot blob. That hides the part and reads as a render fault.",
-   "5": "All five pairs are right for the type. The hood turns about its back hinge. The battery slides out, as a strapped battery does. The rotors turn with their motors, a prop spinning with the same hub and blur shape. The fan rotor turns on its own motor, and the bell striker swings on its pivot. None is a hinged part that slides or a part that cannot move there.",
-   "6": "No hole, back-of-face, flat stand-in or floating part found. The paper tag is a thin card hung by a ring, which is a real thin part. The motor blocks under the tray sit on the arms. The ladle, the fan blades and the umbrella-rib cloth are all solid, attached and 3D.",
-   "7": "side_by_side.jpg was not among the files given, so I cannot compare. On its own, the model is well made. It has bevelled domed hood, brushed metal bell, PCB detail, wood grain and cloth folds on the umbrella. I name nothing as clearly worse.",
-   "8": "The pictures show the repairs. The ladle sits on one front corner (t00.35, t08.85). The three-blade teal table-fan rotor and the umbrella-rib cloth sit on the other (t05.31, t15.23). The bicycle bell is on the hood (t00.35, t08.85, t11.69). The front corners are unlike each other, as stated. Not shown: the broken state (lying on its nose, one arm snapped). It is in no door-test frame, so I could not check it. I found nothing else the word fails to explain except the glare."
+   "1": "Yes. The hood is a one-piece orange shell with two gold hinges at the rear rim, and at t03.19 and t06.73 it has tipped back about 75-80 deg about those hinges. It does not slide, shrink or vanish, and it stays attached to the hinges from t01.06 to t13.81. In the motion_pairs sheet the bell striker swings about its pivot and the battery slides out to the back. Both read correctly. I could not see the broken pose (it lies on its nose, one arm snapped) in any frame.",
+   "2": "There is a real inside. A pale ring rim holds a wooden floor, a green circuit board on standoffs with a blue capacitor and black chips, four yellow ESC modules with wires, a white box (receiver), a thin antenna wire, white wire runs to the arms, and a blue and yellow battery below the floor. These sit at different depths and the board stands clear of the floor. It is neither an empty shell nor a black hole.",
+   "3": "I found no hole, missing face or part passing through another. The hood is shell-thin with a lit orange inside. The hood floats slightly above the rim only because of its hinges, which looks right. The gap under the body at t11.69 is a real open design part: the table shows through and the edges are clean. The arms are open bars and the umbrella rib is open ribbed cloth, both as intended. No clipping at t13.81 or t15.23.",
+   "4": "Yes. The opening is lit and in focus in t03.19, t06.73, t13.81 and t15.23, and nothing hides it. The hood, held open, does not cover the board in the front or side views. In t13.81 and t15.23 the hood tilts toward the camera and covers about 30% of the frame edge, but the inside stays visible.",
+   "5": "All five pairs are right for the real type. The hood hinges back on two hinges. The battery pulls out of its strap to the back, with the XT60-style yellow connector following. The orange rotor and teal fan rotor only turn about their own hubs (a blur or angle change, hub fixed). The bell striker flicks about its pivot and springs back. None slides, floats or passes through another part.",
+   "6": "No hole, see-through wall, flat picture or floating part. The paper card hangs from the ring by an eyelet and is a thin paper tag, as it should be. The ladle hangs from the arm and its bowl rests on the table. The umbrella rib has real cloth. The motors have bells, washers and legs that stand on the table. No part passes through another.",
+   "7": "side_by_side.jpg was not among the images I was given, so I cannot compare against PACK. On what I can see, ours has rounded bevels on the hood, a believable ring rim, detailed PCB parts, taped joints and glossy bell metal, in the same soft lit look as the look_pack frames. Nothing looks clearly worse.",
+   "8": "The maker's word explains what I see: the ladle on the front-right arm, the teal three-blade table fan rotor on the umbrella-rib arm, the bicycle bell on the hood, and the two unlike front corners. The pictures show nothing else odd. The broken pose (on its nose, one arm snapped beside it) is not in this door test, so it is unverified, not a fault."
   },
   "hands": {},
   "findings": [
    {
-    "severity": "blocking",
-    "time": "13.81 s",
-    "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
-    "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
-   },
-   {
-    "severity": "blocking",
-    "time": "15.23 s",
-    "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
-    "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
+    "severity": "note",
+    "time": "t13.81-t15.23",
+    "what": "The open hood hangs over the table edge near the camera and covers part of the frame. Everything inside the ring stays readable.",
+    "fix": "None needed. Optionally frame the camera a little wider on the hood-open beat."
    },
    {
     "severity": "note",
-    "time": "whole test",
-    "what": "The broken pose (on its nose, one arm snapped) is stated in the facts but not shown in the door test.",
-    "fix": "Show it in a later step, or add a frame, so it can be checked."
-   },
-   {
-    "severity": "note",
-    "time": "13.81 s",
-    "what": "The rotor blade is a flat, thin orange blade with a blunt end. It is fine for a toy-drone prop.",
-    "fix": "None."
+    "time": "whole film",
+    "what": "The broken pose (on its nose, one arm snapped beside it) is not shown in any frame I saw, so I could not judge it.",
+    "fix": "Check it in the next step if the film needs it."
    }
   ],
-  "fixes": [
-   {
-    "what": "Glare blobs blown to white on the floor and the fan rotor",
-    "where": "door test t13.81 and t15.23",
-    "fix": "Re-aim the camera or lower the sun glint at those times, then re-render the door test."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The sun glint on the floor is a white blown-out glow blob at right. It reads as a render fault (mistake SZ43).",
-    "where": "13.81 s",
-    "fix": "Move the camera off the line to the sun, or lower the glint so the floor shows its wood."
-   },
-   {
-    "kind": "judge:blocking",
-    "what": "The teal fan rotor is blown to pure white by a glint, so the part cannot be read.",
-    "where": "15.23 s",
-    "fix": "Change the camera angle or light there so the rotor keeps its teal colour and shape."
-   }
-  ]
+  "fixes": []
  },
  "files": [
   "motion_pairs.jpg",
