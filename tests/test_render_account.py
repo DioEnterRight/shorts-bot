@@ -295,7 +295,10 @@ def test_the_hash_covers_the_films_own_files_beside_film_js(ep):
     sys.path.insert(0, str(ROOT / "sz" / "ours" / "tools"))
     import sz_rules
 
-    both = lambda: (a := ra.film_sha(ep), sz_rules.film_sha(ep))[1] if ra.film_sha(ep) == sz_rules.film_sha(ep) else pytest.fail("the two hashes differ")
+    def both():
+        assert ra.film_sha(ep) == sz_rules.film_sha(ep)
+        return ra.film_sha(ep)
+
     (ep / "film.js").write_text("import { SET } from './world.js';\nimport './main.js';", encoding="utf-8")
     (ep / "world.js").write_text("export * from './things.js?v=2';", encoding="utf-8")
     for n in ("things.js", "main.js", "film_dry.js"):
