@@ -336,7 +336,13 @@ def words(s: Skill) -> None:
     s.text("SKILL.md", fill((SRC / "SKILL.md").read_text(encoding="utf-8")))
     s.text("setup.py", (SRC / "setup.py").read_text(encoding="utf-8"))
     for f in sorted((SRC / "guide").glob("*.md")):
-        s.text(f"guide/{f.name}", fill(f.read_text(encoding="utf-8")))
+        if (t := fill(f.read_text(encoding="utf-8"))).strip():      # a guide for the other kind of skill stays out
+            s.text(f"guide/{f.name}", t)
+    if s.who == "free":      # the runner without an AI program, and how it runs on GitHub
+        s.text("studio/free_run.py", (SRC / "free_run.py").read_text(encoding="utf-8"))
+        image = re.search(r"(?m)^[^#\s]\S*@sha256:[0-9a-f]{64}$", (ROOT / "freellmapi.lock").read_text(encoding="utf-8"))[0]
+        for f in ("free-video.yml", "start_free_models.sh"):
+            s.text(f"github/{f}", (SRC / "github" / f).read_text(encoding="utf-8").replace("{{IMAGE}}", image))
 
 
 def leaks(s: Skill) -> list[str]:
@@ -345,6 +351,8 @@ def leaks(s: Skill) -> list[str]:
     for f in s.dir.rglob("*"):
         if f.is_file() and f.suffix in TEXT and f.name != "package-lock.json" and not re.fullmatch(r"(?i)(?:LICENSE|CREDITS|.*\.license)\.txt", f.name):      # the licence texts name their owner and go in as they are
             t = f.read_text(encoding="utf-8", errors="replace")
+            if s.who == "free" and f.name in ("free_run.py", "start_free_models.sh"):      # the two names under which any free gateway is found; no other file may know them
+                t = re.sub(r"\bFREELLM_(?:BASE_URL|API_KEY)\b", "gateway", t)
             if f.suffix == ".js":
                 t = PACKED.sub("packed", t)      # letters of a packed shape are no words (clean() leaves them alone); every other file is read whole
             out += [f"{f.relative_to(s.dir).as_posix()}:{t.count(chr(10), 0, m.start()) + 1}: {t[max(0, m.start() - 30):m.end() + 40]!r}" for m in LEAKS.finditer(t) if not ("outrichguy" in m[0].lower() and "OUTRICHGUY" in t.upper() and re.search(r"(?i)private \| one authorized|org/pack/", t[:200] + t[-900:] + f.as_posix()))]
