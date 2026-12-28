@@ -10624,7 +10624,7 @@
     "sz/pack/plugin/skills/sz-visual/engine/sets/town_kit.js (place() only)"
    ],
    "grips": [],
-   "poly": null,
+   "poly": 90490,
    "size_m": [
     11.08,
     6.69,
@@ -10638,7 +10638,7 @@
    "source": "built for Cons & Coins inside the film Crash at Crush, made whole by sz/ours/models/MODELS.md, 2026-12-27",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/crush_depot/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/crush_depot.glb",
    "facts": "Berg 1893 (Buildings and Structures of American Railroads, ch. XIX and appendix) and NPS form 64500223 (Railroad Resources of Kansas): passengers and freight under one roof, waiting room / office / freight and baggage, a picketed corner for baggage, upward sliding ticket panel over an oak shelf on brackets, fixed transom over the outside door, 6 x 7 ft sliding freight door on barn-door hangers, 3 1/2 ft wainscot under plaster, rough-lined freight room, stove on an iron pan, wide bracketed eaves, shingles, low platforms on all sides. A ticket window leading on to a platform is named by Berg; small depots without a bay window by NPS. Size with platform; the building alone 6.0 x 11.0 m (19.7 x 36.1 ft; Berg's plans 16 x 40 and 20 x 44 ft). [A] ochre and brown paint, ticket window 1.10 x 1.07 m with a brass grille (Berg: 20 x 24 in, iron wicket), all heights and room sizes, lamps, train board, check board, racks, hooks, all travels, the end of the era.",
    "keywords": [
     {
@@ -10697,7 +10697,145 @@
       "t4.00"
      ]
     }
-   }
+   },
+   "sections": [
+    "ticket office",
+    "waiting room",
+    "baggage room",
+    "freight room"
+   ],
+   "opens": [
+    {
+     "name": "ticket shutter",
+     "part": "ticket_window shutter",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.17
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "waiting-room door",
+     "part": "waiting-room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       83
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "office door",
+     "part": "office door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       85
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "baggage-room door",
+     "part": "baggage-room door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       88
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "freight door",
+     "part": "freight door",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       1.92
+      ]
+     },
+     "source": "Berg 1893"
+    },
+    {
+     "name": "baggage-room window sash",
+     "part": "baggage-room window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.63
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "end window sash",
+     "part": "end window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.595
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "back window sash",
+     "part": "back window sash",
+     "kind": "slide",
+     "motion": "slide",
+     "limits": {
+      "m": [
+       0,
+       0.595
+      ]
+     },
+     "source": "NPS Kansas"
+    },
+    {
+     "name": "stove door",
+     "part": "stove door",
+     "kind": "hinge",
+     "motion": "swing",
+     "limits": {
+      "deg": [
+       0,
+       110
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "telegraph key",
+     "part": "telegraph key",
+     "kind": "turn",
+     "motion": "push",
+     "limits": {
+      "deg": [
+       0,
+       3
+      ]
+     },
+     "source": "A"
+    }
+   ]
   }
  ]
 }
