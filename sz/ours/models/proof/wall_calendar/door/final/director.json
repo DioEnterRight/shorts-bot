@@ -1,0 +1,55 @@
+{
+ "id": "wall_calendar",
+ "stage": "final",
+ "module_sha": "a41ca1a80613679b",
+ "film_sha": "1d93a8c11b491cc9",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a41ca1a80613679b+1d93a8c11b491cc9+final",
+  "sight": "9728",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The day leaf hinges at its top edge under the tin strip and swings up (strip2 3.0-3.5 s). At 3.2 s it is a foreshortened sliver, which is what a turning leaf looks like. It does not slide, shrink or vanish. It ends leaning back at about 150 degrees over the month grid, showing its blank card back (t04.62 and t06.04). The leaf underneath then reads 15 TUESDAY.",
+   "2": "This is a flat paper calendar, so the 'inside' is the next leaf. Once the 14 is lifted I can see the 15 TUESDAY leaf with its red header, the large numeral and the weekday. I can also see the grey tin strip with two slots, the leaf's cast shadow on the sheet, and the card back of the lifted leaf. It is not a black hole or an empty shell.",
+   "3": "No holes, tears or see-through faces. The lifted leaf is opaque card. It casts a shadow on the sheet and does not pass through the strip or the sheet. In motion_pairs the leaf's lower edge sits at the strip.",
+   "4": "Yes. The leaf and the new face are well lit and in focus, with a clear warm light and shadows. Nothing hides them. In t03.20 the 14 leaf and the faint header text on the 15 leaf are small and brief, which is acceptable.",
+   "5": "The motion_pairs sheet shows the day leaf at rest (14 MONDAY) and at the end of its travel (leaf lifted, 15 TUESDAY showing). It is a hinged flip about the top edge, which is right for a tear-off or flip day pad. The travel is plausible, and the real type has this part [A].",
+   "6": "No hole, back-of-face, flat stand-in or floating part. The leaf is hinged at the strip. The pad is a thin flat leaf on the sheet, which is acceptable for a day-pad calendar. The pad has no visible stack thickness (see the note).",
+   "7": "side_by_side.jpg was not among the files, so I cannot compare. Judged alone, the lithograph look is well made: the train picture, the typography, the red header, the tin strip with slots, the paper grain and the soft shadows."
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "pad at the bottom of the sheet, whole film",
+    "what": "The day pad shows no stack of leaves, only one leaf with a thin tin strip. A pad of day leaves would show a few mm of paper edge at the sides.",
+    "viewer": "It reads as a single card pinned on, not a tear-off pad. This is minor.",
+    "fix": "Optional: add 3-5 mm of stacked leaf edge, or thin offset sheets, behind the top leaf."
+   }
+  ],
+  "right": [
+   "The flip hinges at the top under the tin strip and swings cleanly, with no sliding or shrinking.",
+   "The 1896 calendar logic is right: Sept 1 is a Tuesday and Sept 14 is a Monday. The weekday on each leaf matches the date.",
+   "The 1890s steam train lithograph and the typography suit the era.",
+   "The lit paper, soft shadows and warm wall match the look pack's warm tone.",
+   "The lifted leaf's cast shadow and the card back make the lifted leaf read as a solid object."
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}

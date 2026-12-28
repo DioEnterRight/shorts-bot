@@ -1,0 +1,34 @@
+{
+ "id": "ink_pad",
+ "stage": "final",
+ "module_sha": "4e5d2f342c1072e6",
+ "film_sha": "2599cd160bb75448",
+ "opencheck": true,
+ "walkcheck": true,
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ],
+ "holds": [],
+ "film": {
+  "file": "ink_pad.mp4",
+  "width": 1080,
+  "height": 1920,
+  "frames": 192,
+  "seconds": 6.4,
+  "expect": 6.4,
+  "quality": "s=2&mb=6&mbmax=32&sh=.7",
+  "bytes": 8808887
+ },
+ "stagecheck": true
+}

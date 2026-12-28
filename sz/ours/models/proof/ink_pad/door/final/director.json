@@ -1,0 +1,55 @@
+{
+ "id": "ink_pad",
+ "stage": "final",
+ "module_sha": "4e5d2f342c1072e6",
+ "film_sha": "2599cd160bb75448",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "4e5d2f342c1072e6+2599cd160bb75448+final",
+  "sight": "8377",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. The lid starts shut (t00.36, t01.07), lifts at the back edge at about 1.5 to 1.75 s, and swings up on a visible hinge barrel with brass pin ends. It ends near 109 degrees, leaning back (t02.49, motion_pairs). It does not slide, shrink or vanish, and the lid keeps its size and thickness through the swing.",
+   "2": "Yes, there is a real inside at different depths. A brass-coloured tray rim with corner seams sits inside the dark blue case. A raised purple felt pad with a rounded edge, a woven texture and darker ink-smudge patches sits in the tray. The lid's underside is a flat grey speckled lining with fibres and a blue rim lip. The hinge barrel and pin ends sit at the back edge. It is not an empty shell.",
+   "3": "No holes or see-through walls. The only gap is the thin slit between lid and case while the lid starts to lift (strip1, 1.5 s). That is a real part of the design, and it has clean edges. The lid skirt and case wall stay solid, and nothing clips through anything during the swing or when it is shut.",
+   "4": "Yes. The pad, the tray and the lid lining are lit and in focus in every open frame from t02.49 to t06.04. The camera orbit and push-in keep the opening in view. The wood table is streaky, which is only motion blur on the background.",
+   "5": "The lid is a flip about a hinge at the back long edge, from 0 to 109 degrees (A, assumed). In the motion_pairs sheet, at rest (left) and at the end of its travel (right), it is a correct rotation. It is hinged, not slid, and it is right for a hinged-cover ink pad (the patents say hinged metal cover). Nothing is wrong.",
+   "6": "No hole, back face, flat stand-in or floating part. The pad sits in the tray, the lid is joined at the hinge, and the lining is a real face with a rim around it. The one visible gap, the lid slit during lift-off, is a real part of the design.",
+   "7": "side_by_side.jpg was not among the files given, so I could not compare. The ink pad looks well made on its own: bevelled pad edge, felt weave, hinge barrel, tray rim and lining texture. I see nothing clearly worse."
+  },
+  "findings": [
+   {
+    "about": "other",
+    "severity": "note",
+    "file": "t00.36.jpg",
+    "where": "closed lid top face",
+    "what": "The triple gold line border, the japanned blue and the gilt are marked [A] in the facts and are not sourced. The lid top has no embossed maker's mark or text, which the patents do not name either.",
+    "viewer": "Nothing wrong. It reads as a plain period ink pad.",
+    "fix": "None required. Optionally source the gilt border from a real japanned pad."
+   }
+  ],
+  "right": [
+   "The lid hinges at the back long edge and swings to about 109 degrees without sliding or shrinking",
+   "The inside is real: brass tray rim, raised purple felt pad with smudge, and a lined lid underside",
+   "The hinge barrel and pin ends are visible and joined to both lid and case",
+   "The proportions are right for a hand-size pad (about 7 x 6 x 7 cm in the packet)",
+   "The lighting and focus on the opening are clear along the whole orbit"
+  ]
+ },
+ "files": [
+  "motion_pairs.jpg",
+  "strip1.jpg",
+  "strip2.jpg",
+  "t00.36.jpg",
+  "t01.07.jpg",
+  "t01.78.jpg",
+  "t02.49.jpg",
+  "t03.20.jpg",
+  "t03.91.jpg",
+  "t04.62.jpg",
+  "t05.33.jpg",
+  "t06.04.jpg"
+ ]
+}

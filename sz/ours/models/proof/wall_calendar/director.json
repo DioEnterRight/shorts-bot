@@ -1,0 +1,80 @@
+{
+ "id": "wall_calendar",
+ "quality": {
+  "ok": true,
+  "ours": 3.24,
+  "refs": 3.46,
+  "pictures": {
+   "t0.00.jpg": 2.95,
+   "t3.00.jpg": 3.2,
+   "t1.00.jpg": 3.4,
+   "t2.00.jpg": 3.4
+  },
+  "below": [
+   "detail",
+   "shape",
+   "design"
+  ],
+  "weakest": []
+ },
+ "advice": [],
+ "module_sha": "a41ca1a80613679b",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "a41ca1a80613679b",
+  "sight": "2894",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It is a US advertising wall calendar from the 1890s. It has a framed colour lithograph of a wood-era 4-4-0 steam train with a tender and two red coaches. It has a slogan, a month grid for September 1896 (the 14th is a Monday, correct) and a tear-off day pad on a month sheet. Tin strips run along the top and bottom, and a nail hangs it. Nothing belongs to another type, era or region. The pad is an [A] assumption in the facts, and the facts source a pad of tear-away leaves. The slogan 'FAST PASSENGER TRAINS DAILY' fits the era.",
+   "2": "Nothing floats, clips or shows a hole. The lifted leaf at 2.00 s shows the next leaf, '15 TUESDAY', underneath. The gap there is a real open part of the design, with clean edges. The pad's grey head strip and the top and bottom rails are closed and have thickness. The nail sits in the top rail.",
+   "3": "Yes. It is drawn 0.42 x 0.54 m, between the visible and over-all sizes of the 1898 source piece. No figure stands beside it, so this rests on the facts only.",
+   "4": "Yes. The flat, soft-lit illustrated look matches the pack's warm colour and soft shadows. The wallpaper behind it is warm, and dappled window light falls across it. The edges are clean and the shapes are readable.",
+   "5": "Yes. The pad has separate leaves with a thickness edge. The leaf lifts and curls at 2.00 s. The tin strips and the nail are real forms, not boxes stuck together.",
+   "6": "Yes. The paper is matte, warm and speckled. The tin strips are a duller metal with a slight sheen, and the nail head glints. The materials do not share one shine. As a note, the tin strips could catch a little more light.",
+   "7": "No. The leaf lifts as a real tear-off pad does. Nothing impossible was added."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "open",
+   "v04": "none"
+  },
+  "findings": [
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t1.00.jpg",
+    "where": "1.00 s, top and bottom tin rails",
+    "what": "The tin strips read as dull grey with little metallic highlight.",
+    "viewer": "The strips look like grey plastic, not bright advertising tin.",
+    "fix": "Raise the metalness or add a soft highlight to the tin strips."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0.00 s, the printed picture and slogan",
+    "what": "The slogan, the train picture and the pad wording are not in the sources. The facts mark them [A].",
+    "viewer": "Nothing a viewer would read as a mistake.",
+    "fix": "No change needed. This is only a sourcing note."
+   }
+  ],
+  "right": [
+   "The date (Monday 14 September 1896) matches the calendar grid.",
+   "The train is a 4-4-0 steam locomotive with a tender and coaches, right for the 1890s US.",
+   "The pad sits on the month sheet with a tin head strip and shows the next leaf when lifted.",
+   "The lithograph frame, the red Sunday numbers and the warm paper tone read cleanly on a phone.",
+   "The nail and the top rail are placed correctly."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 0
+}
