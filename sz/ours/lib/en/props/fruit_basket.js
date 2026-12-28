@@ -18,6 +18,7 @@ const PAD = { apple: .0036, orange: .0014, pear: .0019, lemon: .0028 };
 const COUNT = { apple: 13, orange: 11, pear: 8, lemon: 9 };
 // calm(): the shine never gets brighter than the lit skin allows: on the round shoulder of an apple the low sun drew a glowing white ring
 const calm = (m, a = .7, b = .03) => { const f = m.onBeforeCompile, k = m.customProgramCacheKey(); m.onBeforeCompile = (sh, r) => { f.call(m, sh, r); sh.fragmentShader = sh.fragmentShader.replace('vec3 totalDiffuse =', `{ vec3 cap = ${a.toFixed(3)} * ( reflectedLight.directDiffuse + reflectedLight.indirectDiffuse ) + ${b.toFixed(3)}; reflectedLight.directSpecular = min( reflectedLight.directSpecular, cap ); reflectedLight.indirectSpecular = min( reflectedLight.indirectSpecular, cap ); }
+	vec3 totalDiffuse =`); }; m.customProgramCacheKey = () => `${k} calm ${a} ${b}`; return m; };
 const SHINE = { apple: [.4, .09], orange: [.42, .10], pear: [.38, .08], lemon: [.36, .11] };   // roughness, the soft light in the flesh
 // the willow from inside: its floor, and how wide it is at a height (blender/shop_goods.py, less the rods and their weave)
 const FLOOR = .0135, wall = y => .142 + .05 * Math.pow(Math.max(0, Math.min(y, .178)) / .17, .8) - .0092, RIM = .186;
