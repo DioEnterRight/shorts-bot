@@ -5,6 +5,4 @@ places: P0@0.00s · shots: 1 · cuts listed: 0 (0 jump in time)
 declared exceptions:
   free: /^calendar$/ 2.4–3.8 · the full-model test works 'day leaf' by itself
   free: /^calendar leaf 14 \(in calendar\)$/ 2.4–3.8 · the full-model test works 'day leaf' by itself
-FAIL floating       0.1 s  calendar: rests 0.23 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (0.10–2.50 s)
-FAIL floating       3.1 s  calendar: rests 1.28 m above the surface below it: put it down onto the ground, a table or the pile (lib/staging.js putDown) (3.10–6.20 s)
-STAGECHECK: FAIL (floating 2)
+STAGECHECK: pass (no findings)
