@@ -1,0 +1,31 @@
+{
+ "size": [
+  0.0692,
+  0.0524,
+  0.043
+ ],
+ "min": [
+  -0.0346,
+  0,
+  -0.0215
+ ],
+ "max": [
+  0.0346,
+  0.0524,
+  0.0215
+ ],
+ "triangles": 2976,
+ "meshes": 16,
+ "names": [
+  "box corner",
+  "stack box",
+  "ticket 1",
+  "ticket 2",
+  "ticket stack"
+ ],
+ "handles": [],
+ "grips": [],
+ "opens": [],
+ "sections": [],
+ "spec": null
+}

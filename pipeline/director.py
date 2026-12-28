@@ -386,6 +386,8 @@ def model_check(needs: list | None, modules: list[str], table: dict | None = Non
                     "where": "lines.json", "fix": "add \"models\": [{what, kind, traction, year, region, module}] from the sources of the script"})
     used = set()
     for n in needs or []:
+        if str(n.get("file") or "").startswith("cast/"):   # people are the cast, never a model: a film once listed its own cast file here and was stopped
+            continue
         mod = n.get("module")
         if mod and mod != "build" and mod not in table:
             out.append({"kind": "model:no-facts", "what": f"module {mod} is not in the model library", "where": "sz/ours/models/INDEX.json",
