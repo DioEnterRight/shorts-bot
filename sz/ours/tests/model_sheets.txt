@@ -1,1 +1,2 @@
-door crush_depot mid
+b2 sets/crush_depot 5,20 2
+b10 sets/crush_depot 2,5,8,11,14,17,20,23,25,27 2
