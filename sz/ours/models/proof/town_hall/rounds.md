@@ -44,3 +44,9 @@ Pictures of r6 seen: all twelve on one sheet (r6/small.jpg).
 Pictures of r7 seen: all twelve on one sheet (r7/small.jpg).
 - defects: none that needs a change.
 - small and left: the bell reads but looks flat, it hangs in full shade; the shaded side of the cut-open view is dark. All ten lights stand 41 cm or more from every part, opened doors as well.
+
+## r8 (twelve pictures, module of 235,544 triangles; opencheck 102 rows and walkcheck 23 rows pass on this same module)
+Pictures of r8 seen: all twelve, and eight of the test film on the stair (52 to 57 s).
+Changed: the two sashes that slide up are now named `office window sash` and `hall window sash` (the rough film's stage check took a "sash" standing open for a loose thing in mid-air); the camera turns past the stair window instead of a bare wall at 54 s.
+- defects: none that needs a change.
+- small and left: the bell in the shaded belfry reads dark from the front; the shaded side of the cut-open view is dark.

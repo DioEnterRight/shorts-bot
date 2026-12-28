@@ -1,6 +1,6 @@
 {
  "id": "town_hall",
- "module_sha": "95290f940c53a535",
+ "module_sha": "0d9a0fc08db5f625",
  "tool_sha": "ddf6a773b340434b",
  "ok": true,
  "seconds": 70,
@@ -13,8 +13,8 @@
   "vault door": 20.6,
   "hatch": 62.4,
   "desk drawer": 23.6,
-  "office sash": 25.8,
-  "hall sash": 37.4,
+  "office window sash": 25.8,
+  "hall window sash": 37.4,
   "ballot box lid": 33.2,
   "stove door": 41,
   "minute hand": 5,
@@ -33,7 +33,7 @@
    "what": "-",
    "rule": "blank",
    "ok": true,
-   "detail": "no picture filled by one part (over 80 %) for half a second"
+   "detail": "one thing on its own: open air round it"
   },
   {
    "what": "entrance hall",
@@ -57,7 +57,7 @@
    "what": "gallery",
    "rule": "rooms",
    "ok": true,
-   "detail": "10.8 s inside, 21 of 28 named parts in the picture"
+   "detail": "11.0 s inside, 22 of 28 named parts in the picture"
   },
   {
    "what": "clock room",
@@ -240,7 +240,7 @@
    ]
   },
   {
-   "what": "office sash",
+   "what": "office window sash",
    "rule": "works",
    "ok": true,
    "detail": "25.8 s: seen at 5 of 5 moments, moves 97 % of its way",
@@ -264,7 +264,7 @@
    ]
   },
   {
-   "what": "hall sash",
+   "what": "hall window sash",
    "rule": "works",
    "ok": true,
    "detail": "37.4 s: seen at 5 of 5 moments, moves 97 % of its way",

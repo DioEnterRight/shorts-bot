@@ -256,7 +256,7 @@ def panes(c, w, y0, spring, rise, cols, bar=.024, rows=(), n=6):
     return out
 
 
-SLIDE = {"window office side": "office sash", "window hall R2": "hall sash"}          # the two lower sashes that slide up
+SLIDE = {"window office side": "office window sash", "window hall R2": "hall window sash"}          # the two lower sashes that slide up
 for n, F, c, w, s, sp, r in WINS:
     rise = w / 2 if r is None else r
     wall = TT if F[1] in (TZ, -TX, TX) else T
