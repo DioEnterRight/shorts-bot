@@ -13601,7 +13601,7 @@
    "source": "built by sz/ours/blender/flag.py for Cons & Coins, 2026-12-27; the cloth is computed in the module",
    "licence": "own work (Cons & Coins) on the Segment Zero engine",
    "proof": "sz/ours/models/proof/flag/",
-   "glb": null,
+   "glb": "sz/ours/models/glb/flag.glb",
    "triangles": null,
    "budget": "Street thing: up to about 100,000 triangles and 4 MB.",
    "facts": "A 6 m pole usually measures 60 to 120 mm; a flag's length is a quarter to a third of the pole's height, 1.83 x .91 m at most (flag makers' guides: hampshireflag.co.uk, flagpoles.co.uk, inchcalculator.com, read 27 December 2026). Czech flag and French tricolour 2:3. Width as it flies at wind .62: 1.70 m from the block's edge to the fly. [A] foot, truck, cleat, rope. Looks strange but is right: without wind the cloth hangs straight down beside the pole in folds.",
@@ -13630,7 +13630,55 @@
       "t1.00"
      ]
     }
-   }
+   },
+   "poly": 47912,
+   "size_m": [
+    1.6888,
+    6.144,
+    0.46
+   ],
+   "sections": [],
+   "opens": [
+    {
+     "name": "hoisted flag",
+     "part": "hoisted flag",
+     "kind": "push",
+     "motion": "struck and hoisted on the halyard",
+     "limits": {
+      "m": [
+       0,
+       3.36
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "truck",
+     "part": "truck",
+     "kind": "turn",
+     "motion": "turns on the pole with the wind and takes the halyard and the flag along",
+     "limits": {
+      "deg": [
+       0,
+       40
+      ]
+     },
+     "source": "A"
+    },
+    {
+     "name": "rope wheel",
+     "part": "rope wheel",
+     "kind": "turn",
+     "motion": "runs with the rope",
+     "limits": {
+      "deg": [
+       0,
+       330
+      ]
+     },
+     "source": "A"
+    }
+   ]
   },
   {
    "id": "striped_scarf",
@@ -14688,7 +14736,7 @@
    "glb": null,
    "poly": null,
    "triangles": null,
-   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it.",
+   "facts": "Round peeled logs with saddle notches and battered ends, about 12 x 14 ft inside (ours 3.66 x 4.27 m), a medium gable roof with wide eaves that runs on 4 to 6 ft as a porch (ours 1.75 m), porch gable of poles with tie beam and posts: National Park Service, National Register nomination form 64000001 (npgallery.nps.gov). Logs about 10 in thick, saddle notch, one-third roof pitch, eaves out about 18 in: USDA, Building with Logs (gutenberg.org 59380). [A] = our choice, no size found: wall height, door 0.87 x 1.91 m, windows 0.78 x 0.70 m, shutters, stove, bunk, table, shelves, chest and all things in the room, the paint colours, the snow depth of about 24 cm, all travels. No text and no maker's name on anything. Looks strange but is right: the ends of the logs are rounded, not sawn flat, as these cabins had battered log ends; and the snow is thin round the stove pipe, because the warm pipe melts it. The soft pale patches on the blue chest and on the right wall are the low sun, which shines through the side window and the front window (checked by rays), no gloss.",
    "needs": [
     "sz/ours/lib/en/props/cabin_mesh.js",
     "sz/ours/lib/thing.js",

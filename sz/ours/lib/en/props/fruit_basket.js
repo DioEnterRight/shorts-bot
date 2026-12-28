@@ -86,9 +86,9 @@ function willow(mat) {
   for (let i = 0; i < STAKES; i++) { const a = i / STAKES * 2 * PI; rod(W, mat, 'stake', new THREE.CatmullRomCurve3([.008, .04, .09, .135, .178].map(y => on(a, at(y), y))), 24, .004, false); }
   for (let row = 0; row < 18; row++) { const y = .014 + row * .0092, pts = [];
     for (let i = 0; i < STAKES * 6; i++) { const a = i / (STAKES * 6) * 2 * PI; pts.push(on(a, at(y) + .0045 * Math.cos(a * STAKES / 2 + row * PI), y)); }
-    rod(W, mat, 'weaver', new THREE.CatmullRomCurve3(pts, true), STAKES * 8, .0048, true); }
+    rod(W, mat, 'weaver', new THREE.CatmullRomCurve3(pts, true), STAKES * 8, .0054, true); }   // thick enough that no slit opens between the rows
   const ring = y => new THREE.CatmullRomCurve3(Array.from({ length: 48 }, (_, i) => on(i / 48 * 2 * PI, at(y), y)), true);
-  cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.008), 384, 34, true);
+  cord(W, mat, 'rim', ring(.179), 480, 44, true); cord(W, mat, 'foot', ring(.0103), 384, 34, true);
   const floor = new THREE.Mesh(new THREE.CylinderGeometry(.142, .142, .0095, 64), mat); floor.name = 'floor'; floor.position.y = FLOOR - .00475; floor.receiveShadow = true; W.add(floor);
   const H = new THREE.Group(); H.name = 'handle'; W.add(H);
   cord(H, mat, 'handle', new THREE.CatmullRomCurve3([[-.189, .16], [-.195, .19], [-.178, .28], [-.11, .352], [0, .375], [.11, .352], [.178, .28], [.195, .19], [.189, .16]].map(([x, y]) => V(x, y, 0))), 160, 7, false);
@@ -120,7 +120,7 @@ export async function build(ctx, { parent = null, scale = 1 } = {}) {
   const k = q => q * scale, key = (t, x, y, z, ly, f) => [t, k(x), k(y), k(z), 0, k(ly), 0, f];
   const walk = { for: .9, legs: [{ name: 'round it', keys: [key(0, -.55, .55, .75, .16, 34), key(2.5, 0, .50, .82, .17, 32), key(5, .60, .52, .62, .16, 34), key(7, .22, .80, .40, .13, 36)] }], at: {} };
   const api = { group, opens: [], sections: [], plain: 'a basket of fruit: nothing on it opens', fixed: { handle: 'a willow basket\'s handle is bound fast into its wall: it does not swing' }, drawn: {}, walk,
-    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: V(0, k(.375), 0), along: [1, 0, 0], palm: [0, -1, 0], from: [1, .5, 0] }],   // the top of the handle, the palm down on the willow: the fist stands clear of the rim and the fruit; reached from the side, round what the basket stands on
+    grips: [{ name: 'handle', part: 'handle', kind: 'bar', at: V(k(.172), k(.291), 0), along: [1, -1.6, 0], palm: [-1.6, -1, 0], from: [1, .2, 0] }],   // the top of the handle, the palm down on the willow: the fist stands clear of the rim and the fruit; reached from the side, round what the basket stands on
     dims: { W: size.x, H: size.y, D: size.z }, anchors: { middle: V(0, k(.16), 0), top: V(0, k(.381), 0) }, set: () => api, tick: () => api, lies: fruit.map(f => ({ kind: f.kind, balls: f.balls.map(b => [b.p.x, b.p.y, b.p.z, b.r]) })) };
   return api;
 }
