@@ -11504,8 +11504,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261229-010638-en-the-pet-rock",
-      "status": "queued",
-      "created": "2026-12-29T03:44+05:30"
+      "status": "published",
+      "created": "2026-12-29T03:44+05:30",
+      "slot": "2026-12-29 04:48",
+      "ig_media_id": "18000633387115276",
+      "ig_link": "https://www.instagram.com/reel/DhgsHhFh5jV/",
+      "ig_state": "posted",
+      "yt_video_id": "GBRdcQVX9HI",
+      "yt_state": "posted",
+      "published_at": "2026-12-29T05:02+05:30"
     },
     {
       "id": "20261229-034622-en-the-what-the-hell-effect-and",

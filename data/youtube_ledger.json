@@ -3,12 +3,6 @@
   "channel_id": "UCJ8akMKwf-Zfh1HolLgk6qA",
   "uploads": [
     {
-      "ts": "2026-11-28T21:50:08+00:00",
-      "video_id": "BaymXbafJXI",
-      "local_id": "20261129-022457-en-the-montana-bachelor-tax",
-      "source": "this-repo"
-    },
-    {
       "ts": "2026-11-28T23:46:25+00:00",
       "video_id": "bG71Bs-Otxg",
       "local_id": "20261129-032247-en-the-osborne-effect",
@@ -1675,13 +1669,15 @@
       "video_id": "qrKtBoH_Q-8",
       "local_id": "20261228-223637-en-timothy-dexter-and-the-legen",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T23:32:47+00:00",
+      "video_id": "GBRdcQVX9HI",
+      "local_id": "20261229-010638-en-the-pet-rock",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
-    {
-      "ts": "2026-11-28T21:50:08+00:00",
-      "local_id": "20261129-022457-en-the-montana-bachelor-tax"
-    },
     {
       "ts": "2026-11-28T23:46:25+00:00",
       "local_id": "20261129-032247-en-the-osborne-effect"
@@ -2793,14 +2789,13 @@
     {
       "ts": "2026-12-28T21:19:06+00:00",
       "local_id": "20261228-223637-en-timothy-dexter-and-the-legen"
+    },
+    {
+      "ts": "2026-12-28T23:32:47+00:00",
+      "local_id": "20261229-010638-en-the-pet-rock"
     }
   ],
   "attempts": [
-    {
-      "ts": "2026-11-28T21:50:08+00:00",
-      "local_id": "20261129-022457-en-the-montana-bachelor-tax",
-      "result": "ok"
-    },
     {
       "ts": "2026-11-28T23:46:25+00:00",
       "local_id": "20261129-032247-en-the-osborne-effect",
@@ -4190,6 +4185,11 @@
       "ts": "2026-12-28T21:19:06+00:00",
       "local_id": "20261228-223637-en-timothy-dexter-and-the-legen",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T23:32:47+00:00",
+      "local_id": "20261229-010638-en-the-pet-rock",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4323,5 +4323,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T21:19:06+00:00"
+  "last_reconcile": "2026-12-28T23:32:47+00:00"
 }
