@@ -109,7 +109,7 @@ export async function build(ctx, { parent = null, scale = 1, lamps = true } = {}
       { name: 'office window sash', key: 'officesash', m: .55, axis: [0, 1, 0], kind: 'push', motion: 'the lower sash slid up behind the upper one', source: 'NR form, Bryce Canyon Airport Hangar: double-hung windows', seal: ['office window', 'office window frame'] },
     ],
     grips: [
-      { name: 'big door pull R', part: 'hangar door R1', kind: 'pull', at: V(2.30, 1.25, .30) }, { name: 'big door pull L', part: 'hangar door L1', kind: 'pull', at: V(-2.30, 1.25, .30) }, { name: 'wicket latch', part: 'wicket door', kind: 'pull', at: V(.98, 1.20, .30) },
+      { name: 'big door pull R', part: 'hangar door R1', kind: 'pull', at: V(1.32, 1.18, .28) }, { name: 'big door pull L', part: 'hangar door L1', kind: 'pull', at: V(-.17, 1.18, .28) }, { name: 'wicket latch', part: 'wicket door', kind: 'pull', at: V(.991, 1.16, .278) },
       { name: 'office door knob', part: 'office door', kind: 'knob', at: V(3.82, 1.08, -8.10) }, { name: 'grinder handle', part: 'grinder crank', kind: 'crank', at: V(-2.50, 1.25, -10.22) }, { name: 'hoist hand chain', part: 'hoist trolley', kind: 'pull', at: V(X0 + .111, 1.75, HZ - .066) }, { name: 'hoist hook', part: 'hoist hook', kind: 'handle', at: V(X0 + .04, 2.70, HZ) },
     ],
     anchors: { front: [0, 3.6, .3], middle: [0, FL, -4.2], bench: [-3.9, .96, -9.9], office: [4.3, 1.5, -9.3], hook: [X0 + .04, 2.63, HZ], sock: [1.2, 8.2, -.55], wicket: [.6, FL, .9] },
