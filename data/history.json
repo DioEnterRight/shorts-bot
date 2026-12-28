@@ -11276,6 +11276,32 @@
       "tag": "vid-20261228-101731-hi-cloth-flags-from-satin-scrap",
       "status": "queued",
       "created": "2026-12-28T11:39+05:30"
+    },
+    {
+      "id": "20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "title": "The Night Bankers Were Locked In",
+      "topic": "J.P. Morgan and the Panic of 1907",
+      "canonical_en": "How did J.P. Morgan stop the Panic of 1907 by locking bankers in his library?",
+      "language": "en",
+      "theme": "explainer",
+      "category": "business",
+      "hook_type": "story",
+      "hook_line": "One banker locked the city's bankers in a room.",
+      "duration": 74.27,
+      "storyboard": "kit",
+      "studio_error": null,
+      "voice_engine": "gemini",
+      "brain": "claude",
+      "variants": {
+        "perspective": "narrator_tale",
+        "structure": "cold_open_rewind",
+        "hook": "quote_open",
+        "tone": "suspense",
+        "ending": "roles_reversed"
+      },
+      "tag": "vid-20261228-125547-en-j-p-morgan-and-the-panic-of",
+      "status": "queued",
+      "created": "2026-12-28T14:08+05:30"
     }
   ],
   "version": 2,
