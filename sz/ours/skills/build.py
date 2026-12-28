@@ -201,6 +201,7 @@ def brains(s: Skill) -> None:
     use |= {f"sz_craft_{k}": craft[f"free_{k}"] for k in ("script", "camera", "film") if s.who == "free"}      # Claude reads the menu in desk/story_craft.py
     use |= {"sz_steps": own[f"steps_{s.who}"], "sz_sound": own["sound"]}
     use = {k: re.sub(r"\blib/(?:en|hi)/INDEX\.json", "org/ours/lib/INDEX.json", v) for k, v in use.items()}      # a skill has one library only
+    use["sz_film"] = re.sub(r" ?Same rules as English: catalog modules or a copy of\s+the closest one\s+only", " A library thing or a copy of the closest one only", use["sz_film"].replace(" same engine and rules as English;", ""))
     if s.who == "claude":      # the channel tells true stories only; a buyer may bring his own
         use = {k: swap(v, ("A true micro-history with a twist on", "A story, true or the buyer's own, with a twist on")) if k == "sz_script" else v for k, v in use.items()}
     if s.lang == "hi":      # how Hindi sounds; the channel's own page also carries caption rules of the old reels
@@ -208,6 +209,7 @@ def brains(s: Skill) -> None:
     fmt = lambda d: "\n\n".join(f"<!-- packet:{k} -->\n{v.strip()}\n<!-- /packet -->" for k, v in d.items())
     s.text(f"studio/brain/{who}/RULES.md", clean(f"# Rules of the maker ({who})\n\n" + fmt(use)) + "\n")
     d = dict(PACKET.findall((KIT / "brains" / "director" / "SKILL.md").read_text(encoding="utf-8"))) | {"step_camera": own["step_camera"]}
+    d["step_script"] = swap(d["step_script"], ("and 3-20 s after it;", "0-20 s before the end;"))      # half of the story shapes end on the payoff: a free judge refused the scripts that did what their plan said
     d["step_script"] = d["step_script"].strip() + "\n" + own["script_again"].strip()
     d["step_camera"] = d["step_camera"].strip() + "\n" + craft["judge_camera"].strip()
     assert "thumbnail and UPLOAD.md ready" in d["step_final"]
@@ -263,6 +265,7 @@ def library(s: Skill) -> None:
 
 def book(t: str) -> str:
     """The workshop's own programs are not in the skill: a buyer's AI that reads their commands would run them. One command does it here."""
+    t = re.sub(r"(?ms)^```\n(?:python [^\n]*(?:model_lib\.py|pipeline\.director)[^\n]*\n)+```\n", "`python studio.py thing` (guide/new_thing.md) runs all of it.\n", t).replace("pack acting.md", "the engine's cast/acting.js")
     t = re.sub(r"python -m (?:pipeline|desk)\.look plan <episode>", "python studio.py look <video> --plan", t)
     return re.sub(r"(?:PYTHONUTF8=1 )?(?:python|node|bash) (?:-m (?:pipeline|desk)\.\w+|(?:sz|org)/ours/tools/[\w.]+|tools/(?:cast|bat|model|spares)\w*\.\w+)[^`\n|]*", "python studio.py thing ...", t)
 

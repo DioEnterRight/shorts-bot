@@ -62,7 +62,7 @@ def drawing_device():
     return ", ".join(real or names) or "none found", bool(real)
 
 
-def missing(out=print):
+def missing(out=print, target=None):
     rows, bad = [], []
     for p, (why, *_rest) in PROGRAMS.items():
         at = chrome() if p == "chrome" else python() if p == "python" else shutil.which(p)
@@ -72,7 +72,7 @@ def missing(out=print):
             ok, at = int((v.lstrip("v").split(".") or ["0"])[0] or 0) >= 20, v
         rows.append((f"{p} ({why})", ok, at or f"not found{', this one is ' + sys.version.split()[0] if p == 'python' else ''}"))
         bad += [] if ok else [p]
-    free = shutil.disk_usage(Path.cwd()).free / 1e9
+    free = shutil.disk_usage(next(p for p in (target or Path.cwd(), *(target or Path.cwd()).parents) if p.exists())).free / 1e9
     rows.append(("10 GB free disk", free >= 10, f"{free:.0f} GB"))
     for n, ok, d in rows:
         out(f"{'OK     ' if ok else 'MISSING'} {n}: {d}")
@@ -175,7 +175,8 @@ def main(argv):
     if "--offline-voice" in argv:
         offline_voice()
         return 0
-    bad, ok = missing()
+    where = next((Path(a).resolve() for a in argv if not a.startswith("--")), None)
+    bad, ok = missing(target=where)
     if "--check" in argv:
         return 0 if ok else 1
     if "--install-tools" in argv:

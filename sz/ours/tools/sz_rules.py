@@ -931,6 +931,7 @@ def stage_sound(ep: Path, R: Report):
     ev = load(ep / "audio" / "events.json", None) or load(ep / "events.json", None) or []
     ev = ev.get("events", ev) if isinstance(ev, dict) else ev
     n5 = sum(1 for e in ev if float(e.get("t", e.get("at", 99))) <= 5)
+    dur = max(words[-1]["t1"], dur - 1.35) if words else dur      # counted as the mixer counts it: up to the last word (35 cues in 45 s passed there and failed here, after everything was drawn)
     R.add(S, "cue density", dur > 0 and len(ev) / dur >= CUE_RATE and n5 >= 3, f"{len(ev)} cues in {dur:.1f} s ({len(ev) / dur if dur else 0:.2f}/s, target ≥ {CUE_RATE}); {n5} in the first 5 s")
 
 

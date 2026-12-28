@@ -298,3 +298,19 @@ def test_look_picture_of_a_film_without_a_plan_makes_its_folder(tmp_path, monkey
     monkeypatch.setattr(look.subprocess, "run", shot)
     frames, why = look.own_frames(ep, "abc")
     assert why is None and frames[0] == ep / "look" / "frame.jpg" and frames[0].read_bytes() == b"jpg"
+
+
+@pytest.mark.slow
+@pytest.mark.parametrize("name", list(B.SKILLS) if hasattr(B, "SKILLS") else ["org-free-hindi", "org-claude-english"])
+def test_the_books_of_a_skill_agree_with_its_rules(tmp_path, name):
+    """The big check's leftovers: cuts, the story's end, the camera's sides, commands that do not exist, an unknown mood."""
+    s = B.build(name, tmp_path)
+    read = lambda p: (s.studio / p).read_text(encoding="utf-8")
+    judge, packet = read("brain/director/RULES.md"), read("org/ours/RULES_PACKET.md")
+    assert "0-20 s before the end" in judge and "3-20 s after" not in judge and "(at most 3)" in packet and "at most 2)" not in packet
+    texts = "".join(p.read_text(encoding="utf-8") for p in (s.studio / "brain").glob("*/RULES.md"))
+    assert "Same rules as English" not in texts and "same engine and rules as English" not in texts
+    assert "90 = at their left hand" in (s.dir / "guide/camera.md").read_text(encoding="utf-8")
+    assert "studio.py thing ..." not in read("org/ours/MODEL_STANDARD.md").split("## 7.")[1].split("- **")[0] and "acting.md" not in read("org/ours/LOOK_LIBRARY.md")
+    r = subprocess.run([sys.executable, "studio.py", "new", "x", "--topic", "t", "--mood", "angry"], check=False, cwd=s.studio, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 1 and "no mood 'angry'" in r.stdout + r.stderr and not (s.studio / "org/ws/episodes/x").exists()

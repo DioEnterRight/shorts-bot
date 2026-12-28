@@ -20,7 +20,7 @@ Dramatised: <what was staged>
 ## Pinned comment
 <one question about the story>
 ```
-No `<...>` may be left in it.
+No `<...>` may be left in it. When the brief of your final names a DESC option, its order of paragraphs wins over this one.
 2. `meta.json`: `{"title": "<the same title>", "description": "...", "hashtags": ["#one", "#two", "#three"], "language": "...", "comment_hook": "<one short question to the viewers>"}`
 3. `thumb.json`: `{"t": 12.4, "hero": [x, y, w, h], "prop": [x, y, w, h], "words": "ONE *STRONG* PICTURE", "option": "<an id of org/ours/variety/thumb.json>"}`: t = the second of a clean picture, the boxes are
 fractions of that picture, at most four words, one of them in stars.

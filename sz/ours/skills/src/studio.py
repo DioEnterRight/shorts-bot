@@ -501,9 +501,11 @@ def c_new(a) -> int:
     ready = load(OURS / "sound" / "voices.json")[LANG]["choices"]
     if eng != "own" and nm not in ready.get(eng, {}):
         stop(f"no voice '{a.voice}': python studio.py voices")
+    mood = [m.strip().lower() for m in (a.mood or "").split(",") if m.strip()]
+    if wrong := [m for m in mood if m not in variety._moods()]:
+        stop(f"no mood '{wrong[0]}'. One to three of: {' '.join(variety._moods())}")
     ep.mkdir(parents=True, exist_ok=True)      # a `new` that was stopped in the middle, or a file written before it
     work(ep).mkdir(parents=True, exist_ok=True)
-    mood = [m.strip() for m in (a.mood or "").split(",") if m.strip()]
     d = desk()
     d.start_video(ep)
     if WHO == "free" or (a.style != "surprise" and "own" in shapes[a.style]["p"]):      # the free maker follows a plan; the Claude maker gets the chosen style as an idea (c_brief)

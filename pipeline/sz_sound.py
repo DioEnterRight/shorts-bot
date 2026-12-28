@@ -147,6 +147,10 @@ def clean(w: str) -> str:
     return re.sub(r"[^\wऀ-ॿ]", "", w.lower())
 
 
+ENDINGS = set("ािीुूेैोौंँय")      # what a Hindi word may take behind a short stem
+NOT_THE_STEM = frozenset("trained trainer trainers training trainee portrait portraits portion portions".split())      # begins like a train, a port; is none
+
+
 SOUNDS = str.maketrans("टठथडढधखघछझभफशषणञङवळ", "तततदददकगचजबपससनननबल", "़्ािीुूृेैोौंँःॅॉअआइईउऊएऐओऔह")
 
 
@@ -158,9 +162,11 @@ def by_sound(w: str) -> str:
 
 
 def starts(word: str, stems: str) -> bool:
-    """A short stem takes short endings only: "car" is in cars, not in carpet."""
+    """A short stem takes short endings only: "car" is in cars, not in card or carpet; कार is in कारों, not in कारण."""
     w = clean(word)
-    return any(w.startswith(s) and (len(s) > 3 or len(w) <= len(s) + 1) for s in map(clean, stems.split()))
+    if w in NOT_THE_STEM:
+        return False
+    return any(w.startswith(s) and (len(s) > 3 or w[len(s):] in ("", "s") or (len(w) <= len(s) + 2 and set(w[len(s):]) <= ENDINGS)) for s in map(clean, stems.split()))
 
 
 def script_of(ep: Path) -> dict:

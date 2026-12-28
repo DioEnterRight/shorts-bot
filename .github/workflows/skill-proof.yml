@@ -2,6 +2,7 @@ name: Skill proof
 
 # The four skills on clean machines, from the skill's own files only (sz/ours/skills/proofs.json names what to run):
 #   setup  a fresh Windows machine for each language: check, install, full setup, offline voice, then every step after the camera plan once without a model (smoke.py)
+#   buyer  the four zip files on machines that never see this repository (Windows, macOS, Linux): setup, then every step after the camera plan (sz/ours/skills/BUYER_TEST.md)
 #   listen which free listener hears a right voice as right (listen_proof.py)
 #   free   a free model works through a free skill: up to the look picture (sz/ours/skills/free_proof.py)
 #   craft  the same topics written with and without the story craft, read blind (craft_proof.py)
@@ -167,6 +168,84 @@ jobs:
             ${{ runner.temp }}/studio/org/ws/qc/smoke/**
             ${{ runner.temp }}/studio/org/ws/episodes/smoke/out/*.mp4
             ${{ runner.temp }}/studio/org/ws/episodes/smoke/audio/*.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  zips:   # what a buyer gets, and nothing else, goes to the next machines
+    needs: plan
+    if: contains(fromJSON(needs.plan.outputs.run), 'buyer')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          pip install -q pyyaml
+          python3 sz/ours/skills/build.py --out dist --strict --zip
+          mkdir gift && mv dist/*.zip sz/ours/skills/smoke.py gift/ && ls -l gift
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: buyer-zips
+          path: gift
+          compression-level: 0
+          retention-days: 3
+
+  buyer:   # no checkout here on purpose
+    needs: zips
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {skill: org-claude-english, os: windows-latest}
+          - {skill: org-claude-hindi, os: macos-latest}
+          - {skill: org-free-english, os: ubuntu-24.04}
+          - {skill: org-free-hindi, os: ubuntu-24.04}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 100
+    permissions:
+      actions: read      # only to fetch the zip files of this run
+    env:
+      PYTHONIOENCODING: utf-8
+      SKILL: ${{ matrix.skill }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP" && gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n buyer-zips -D gift
+          python -m zipfile -e "gift/$SKILL.zip" bought
+          test ! -e "$GITHUB_WORKSPACE/sz" && ls bought "bought/$SKILL"
+      - name: What is missing, as SKILL.md says
+        run: |
+          cd "$RUNNER_TEMP"
+          python "bought/$SKILL/setup.py" --check || true
+          python "bought/$SKILL/setup.py" --install-tools
+          if [ "$RUNNER_OS" = Linux ]; then sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg pciutils; fi
+          if [ "$RUNNER_OS" = Windows ]; then cygpath -w "$LOCALAPPDATA/Microsoft/WinGet/Links" >> "$GITHUB_PATH"; fi
+      - name: Setup, voices, the first brief
+        run: |
+          cd "$RUNNER_TEMP" && python "bought/$SKILL/setup.py" --check && python "bought/$SKILL/setup.py" "my videos"
+          rm -rf bought && cd "my videos"
+          python setup.py --offline-voice && python studio.py voices --samples && python studio.py styles && python studio.py check
+          python studio.py new first --topic "a test" && python studio.py next first && python studio.py brief first script
+      - name: Every step after the camera plan, without a model
+        run: |
+          cd "$RUNNER_TEMP/my videos" && PY=.venv/bin/python && if [ "$RUNNER_OS" = Windows ]; then PY=.venv/Scripts/python.exe; fi
+          "$PY" ../gift/smoke.py "$PWD"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: buyer-${{ matrix.skill }}
+          path: |
+            ${{ runner.temp }}/my videos/org/ws/qc/smoke/**
+            ${{ runner.temp }}/my videos/org/ws/episodes/smoke/out/*.mp4
+            ${{ runner.temp }}/my videos/OUTPUT/**
           if-no-files-found: ignore
           retention-days: 7
 
