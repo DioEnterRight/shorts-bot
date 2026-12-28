@@ -1,33 +1,8 @@
 {
  "id": "fruit_basket",
- "module_sha": "a97123541e98fe6a",
+ "module_sha": "3db598bf061cf948",
  "tool_sha": "c5d8427a7d1eb4d1",
- "ok": true,
+ "ok": false,
  "opens": [],
- "rows": [
-  {
-   "opening": "-",
-   "rule": "declared",
-   "ok": true,
-   "detail": "a basket of fruit: nothing on it opens"
-  },
-  {
-   "opening": "-",
-   "rule": "sections",
-   "ok": true,
-   "detail": "a basket of fruit: nothing on it opens"
-  },
-  {
-   "opening": "-",
-   "rule": "whole",
-   "ok": true,
-   "detail": "every part named like one that works does, or is listed: 1 fixed, 0 drawn"
-  },
-  {
-   "opening": "-",
-   "rule": "flat face",
-   "ok": true,
-   "detail": "no opaque plane but the listed paint and paper"
-  }
- ]
+ "rows": []
 }

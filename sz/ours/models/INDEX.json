@@ -13999,8 +13999,16 @@
      ]
     }
    },
-   "glb": null,
-   "triangles": null
+   "glb": "sz/ours/models/glb/deer_head.glb",
+   "triangles": null,
+   "poly": 145630,
+   "size_m": [
+    0.4748,
+    0.7915,
+    0.3293
+   ],
+   "sections": [],
+   "opens": []
   },
   {
    "id": "tin_sauce",
