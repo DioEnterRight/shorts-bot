@@ -1,0 +1,3 @@
+round bank 9 0,3,4,5
+bank_c props/bank 0 .5 check
+hands bank
