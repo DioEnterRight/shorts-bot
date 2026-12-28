@@ -6694,7 +6694,8 @@
       "ig_state": "manual_notified",
       "yt_video_id": "ltSxH8TdvMQ",
       "yt_state": "posted",
-      "published_at": "2026-12-14T09:51+05:30"
+      "published_at": "2026-12-14T09:51+05:30",
+      "release_deleted": true
     },
     {
       "id": "20261214-072110-en-s-h-green-stamps",
@@ -11173,12 +11174,15 @@
         "ending": "number_punch"
       },
       "tag": "vid-20261228-011434-hi-selling-empty-pickle-jars-fr",
-      "status": "queued",
+      "status": "published",
       "created": "2026-12-28T03:51+05:30",
       "slot": "2026-12-28 09:36",
       "ig_media_id": "18175733503466599",
       "ig_link": "https://www.instagram.com/reel/Dhem4wuAOPU/",
-      "ig_state": "posted"
+      "ig_state": "posted",
+      "yt_video_id": "xH3hZ8gTCTU",
+      "yt_state": "posted",
+      "published_at": "2026-12-28T10:00+05:30"
     },
     {
       "id": "20261228-035310-en-menu-decoy-dishes",

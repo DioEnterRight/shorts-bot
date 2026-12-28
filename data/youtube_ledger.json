@@ -1657,6 +1657,12 @@
       "video_id": "Mo-foHTUi70",
       "local_id": "20261228-035310-en-menu-decoy-dishes",
       "source": "this-repo"
+    },
+    {
+      "ts": "2026-12-28T04:30:57+00:00",
+      "video_id": "xH3hZ8gTCTU",
+      "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "source": "this-repo"
     }
   ],
   "insert_calls": [
@@ -2763,6 +2769,10 @@
     {
       "ts": "2026-12-28T01:47:52+00:00",
       "local_id": "20261228-035310-en-menu-decoy-dishes"
+    },
+    {
+      "ts": "2026-12-28T04:30:57+00:00",
+      "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr"
     }
   ],
   "attempts": [
@@ -4145,6 +4155,11 @@
       "ts": "2026-12-28T01:47:52+00:00",
       "local_id": "20261228-035310-en-menu-decoy-dishes",
       "result": "ok"
+    },
+    {
+      "ts": "2026-12-28T04:30:57+00:00",
+      "local_id": "20261228-011434-hi-selling-empty-pickle-jars-fr",
+      "result": "ok"
     }
   ],
   "rejected": [
@@ -4355,5 +4370,5 @@
   "errors": [],
   "pause": null,
   "pending": null,
-  "last_reconcile": "2026-12-28T04:18:49+00:00"
+  "last_reconcile": "2026-12-28T04:30:57+00:00"
 }
