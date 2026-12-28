@@ -1,0 +1,125 @@
+{
+ "id": "crush_field",
+ "quality": {
+  "ok": false,
+  "ours": 2.0,
+  "refs": 3.88,
+  "pictures": {
+   "t0.00.jpg": 1.5,
+   "t4.00.jpg": 1.5,
+   "t1.00.jpg": 1.8,
+   "t5.00.jpg": 1.8,
+   "t3.00.jpg": 2.6,
+   "t2.00.jpg": 2.8
+  },
+  "below": [
+   "shape",
+   "design",
+   "detail"
+  ],
+  "weakest": [
+   "t0.00.jpg: foreground: one bare post and rope on an empty flat field -> add more fence posts with sag and weathering, plus ground texture variation and debris",
+   "t4.00.jpg: tent: flat untextured canvas cone and wall panels with no seams, guy ropes or stakes -> add canvas sag, seams, scalloped valance, ropes and pegs, and shadow at the base",
+   "t1.00.jpg: foreground field: large flat bare ground with tiny repeated grass tufts -> add terrain variation, worn paths, rocks and grass clumps of different sizes near the camera"
+  ]
+ },
+ "advice": [
+  {
+   "kind": "quality:level",
+   "about": "model",
+   "where": "t0.00.jpg",
+   "fix": "build it at the level of sz/ours/models/quality_refs: first shape, design, detail",
+   "what": "built below the pack's own models: t0.00.jpg has 1.5 of 5, every picture needs 2.6 (this model 2.0, the pack 3.88); weakest in shape, design, detail"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t0.00.jpg: foreground: one bare post and rope on an empty flat field -> add more fence posts with sag and weathering, plus ground texture variation and debris",
+   "where": "t0.00.jpg",
+   "fix": "add more fence posts with sag and weathering, plus ground texture variation and debris"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t4.00.jpg: tent: flat untextured canvas cone and wall panels with no seams, guy ropes or stakes -> add canvas sag, seams, scalloped valance, ropes and pegs, and shadow at the base",
+   "where": "t4.00.jpg",
+   "fix": "add canvas sag, seams, scalloped valance, ropes and pegs, and shadow at the base"
+  },
+  {
+   "kind": "quality:weakest",
+   "about": "model",
+   "what": "t1.00.jpg: foreground field: large flat bare ground with tiny repeated grass tufts -> add terrain variation, worn paths, rocks and grass clumps of different sizes near the camera",
+   "where": "t1.00.jpg",
+   "fix": "add terrain variation, worn paths, rocks and grass clumps of different sizes near the camera"
+  }
+ ],
+ "module_sha": "59030083f73c63f4",
+ "hands_sha": "none",
+ "verdict": "pass",
+ "judge": "claude",
+ "fixes": [],
+ "answer": {
+  "film_sha": "59030083f73c63f4",
+  "sight": "1502",
+  "verdict": "pass",
+  "answers": {
+   "1": "Yes. It reads as a shallow prairie valley with low hills, a single standard-gauge track on ballast and ties, and a rope with posts. The far-side crowd is in 1890s dress: long skirts, bowler and wide-brim hats, parasols. White tents and a big circus tent with red pennants stand on the hill. Nothing is from another era, region or power type: no wires, poles, cars or modern clothes. Not in frame at all: the 'rope 51 m from the track' reads only roughly (t0 rope, t5 crowd mass), but that is not wrong.",
+   "2": "Nothing floats, clips or shows a hole. The big tent (t4.00) has an open side panel with a dark interior, which looks like a deliberate open flap and not a tear. The tent's left and right walls are plain and flat, a little unfinished but closed. The rail in t2.00 is a thick pale slab with a blue highlight line, and the second rail is not clearly seen. It is closed and has no gaps. The ties sit on the ballast with no gap.",
+   "3": "The sizes look right. The ties are about 2.5 m long against figures of about 1.7 m, and the tent is larger than any figure beside it, as a circus restaurant tent should be. The figures at t3.00 stand about 1.7 m against the rope post, which is about 1.3 m. The track reads small and distant at t0 and t5, as 51 m of distance would give.",
+   "4": "Yes, mostly. The soft pink-gold light, simple rounded trees and hills, and clean figures with flat-coloured clothes sit well beside the look_pack frames. The rail, ties and ballast are less rich than the pack's glossy train. The tent and the grass fields are simple, close to raw shapes. None of this is a mistake a viewer would call out."
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "none",
+   "v05": "open",
+   "v06": "none"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t2.00.jpg",
+    "where": "rail and ties close-up, the whole middle band",
+    "what": "The rail is a very wide, flat pale slab with a blue stripe, not a clear T-section with a head, web and foot. The tie plates and spikes are tiny dots.",
+    "viewer": "The rail may read as a plank or a pipe, not a steel rail.",
+    "fix": "Narrow the rail head and give it a visible web and foot in dark steel. This is polish; the facts name only the rail section as assumed."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t4.00.jpg",
+    "where": "big tent, side walls",
+    "what": "The tent walls are flat cream panels with no seams, and one side is open onto a dark interior. The pole bases are barely seen.",
+    "viewer": "It reads as a plain white box and roof, not as canvas.",
+    "fix": "Add wall seams, a skirt hem and a visible guy rope or stake detail. This is polish only."
+   },
+   {
+    "about": "story",
+    "severity": "note",
+    "file": "t5.00.jpg",
+    "where": "foreground crowd",
+    "what": "The nearer crowd is scattered in loose rows, with no clear rope line between it and the track at this height.",
+    "viewer": "The roped-off boundary is hard to read from above.",
+    "fix": "Show the rope line with its posts along the front edge of the crowd. This is a note only, since the rope is clear at t0 and t3."
+   }
+  ],
+  "right": [
+   "Warm pink-gold light and soft sky match the house look.",
+   "The 1890s crowd costumes (hats, long skirts, parasols) read clearly at t3.00.",
+   "The track on ballast with wide-spaced ties sits in a shallow valley between low hills.",
+   "The rope on a wooden post is clear at t0 and t3.",
+   "The circus tent with red pennants and white tents on the hill suit the facts."
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg",
+  "t4.00.jpg",
+  "t5.00.jpg"
+ ],
+ "grips": 0
+}

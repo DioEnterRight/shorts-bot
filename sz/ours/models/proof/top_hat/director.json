@@ -1,0 +1,99 @@
+{
+ "id": "top_hat",
+ "quality": null,
+ "advice": [],
+ "module_sha": "704c0c9f37c8b942",
+ "hands_sha": "c9e90bfd9ab56937",
+ "verdict": "fix",
+ "judge": "claude",
+ "fixes": [
+  {
+   "kind": "judge:blocking",
+   "about": "model",
+   "file": "t0.00.jpg",
+   "where": "t0.00.jpg 0.00 s, flat top of the crown at the centre of the frame",
+   "what": "The crown top is a pale tan disc with concentric wood-grain rings. At t1.00 the same top is black, so at t0.00 the material or lighting is wrong. The facts say black silk plush.",
+   "viewer": "The hat looks as if it has a wooden or cork lid, or a hole filled with something. It does not read as one piece of silk plush.",
+   "fix": "Give the crown top the same black plush material as the crown side, and remove the wood-ring texture and any tan colour bleed. Check that the top is not sampling the table texture."
+  }
+ ],
+ "answer": {
+  "film_sha": "704c0c9f37c8b942+c9e90bfd9ab56937",
+  "sight": "6646",
+  "verdict": "fix",
+  "answers": {
+   "1": "Mostly yes: a tall black crown that flares toward the top, a narrow brim rolled up at the sides and bound at the edge, a grosgrain band with a flat bow, and a leather sweatband and cream lining inside. This matches an 1880-1910 US silk top hat. Two features do not fit. The crown top at t0.00 reads as pale wood, not black plush. The wine band is the film's costume choice, and the facts say real bands were black. That second one is a note only.",
+   "2": "Nothing floats or passes through another part. The crown top at t0.00 shows a tan disc with concentric wood-like rings, which looks like a wooden lid and not silk plush. At t3.00 the inside of the hat shows two small white slits in the sweatband, at left and right. They look like cut-outs or a seam, and the facts do not source them. The hat is open on purpose, and the leather band and cream lining have clean edges, so the opening itself is correct.",
+   "3": "It is drawn about 2x real size, which is above the 1.3-1.5x guideline for a held hero prop. In the grip crops it is as wide as the figure's torso, so it reads as an oversized hero prop. That is acceptable but heavy. The facts already flag the 2x scale as chosen, so I treat it as a note.",
+   "4": "Yes for the most part. The crown, brim and band have clean bevels and soft sheen, and the lit wood table, shelf and green wainscot match the pack's warm, clean PBR look. The pale crown top at t0.00 and the washed-out grey brim top at t2.00 are the exceptions, because they look unlike black plush.",
+   "5": "Yes. The crown is a lathe-turned flare, hollow when seen from above at t3.00, with a rolled bound brim, a separate band with a bow, and a sweatband and lining inside. None of it is boxes stuck together.",
+   "6": "Mostly yes. The plush has a directional sheen, the ribbon is ribbed, the leather sweatband is orange-brown and the lining is cream. The exception is the crown top at t0.00, which reads as wood or cork and not plush, so one surface is wrong. The brim top at t2.00 is also too pale and grey.",
+   "7": "No whole part, motion or effect was added that a top hat never has. The only questionable detail is the small white slits in the sweatband at t3.00."
+  },
+  "hands": {
+   "hat-g00": "ok",
+   "hat-g01": "ok",
+   "hat-g02": "ok",
+   "hat-g03": "ok",
+   "hat-g04": "ok"
+  },
+  "gaps": {
+   "v01": "none",
+   "v02": "none",
+   "v03": "none",
+   "v04": "open"
+  },
+  "findings": [
+   {
+    "about": "model",
+    "severity": "blocking",
+    "file": "t0.00.jpg",
+    "where": "0.00 s, flat top of the crown at the centre of the frame",
+    "what": "The crown top is a pale tan disc with concentric wood-grain rings. At t1.00 the same top is black, so at t0.00 the material or lighting is wrong. The facts say black silk plush.",
+    "viewer": "The hat looks as if it has a wooden or cork lid, or a hole filled with something. It does not read as one piece of silk plush.",
+    "fix": "Give the crown top the same black plush material as the crown side, and remove the wood-ring texture and any tan colour bleed. Check that the top is not sampling the table texture."
+   },
+   {
+    "about": "light",
+    "severity": "note",
+    "file": "t2.00.jpg",
+    "where": "2.00 s, upper surface of the brim",
+    "what": "The brim top is pale grey-beige and much lighter than the black crown, so it looks like felt or card. The facts say black plush with black grosgrain binding.",
+    "viewer": "The brim looks like a different, lighter material from the crown.",
+    "fix": "Darken the brim top toward black and keep the sheen subtle."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t3.00.jpg",
+    "where": "3.00 s, sweatband inside at left and right edges",
+    "what": "Two small white slits cut through the sweatband. The facts name only a small cream bow at the back, not slots.",
+    "viewer": "They read as tears or holes in the band.",
+    "fix": "Remove the slits, or make them a visible flat cream bow sitting on the band."
+   },
+   {
+    "about": "model",
+    "severity": "note",
+    "file": "t0.00.jpg",
+    "where": "0.00 s, hat band",
+    "what": "The band is wine red. The facts say real bands were black, and that the wine colour is the film's costume choice, so it is not sourced.",
+    "viewer": "Most viewers will not notice. A hat expert would see a non-period band colour.",
+    "fix": "None needed beyond the note, unless period accuracy matters more than the costume match."
+   }
+  ],
+  "right": [
+   "Flared lathe-turned crown with a clean silhouette",
+   "Rolled, bound brim that lifts at the sides",
+   "Ribbed grosgrain band with a flat bow",
+   "Hollow interior with an orange leather sweatband and cream lining at t3.00",
+   "Grips rest on the hat with no clipping, no gap and no jump in any of the five crops"
+  ]
+ },
+ "files": [
+  "t0.00.jpg",
+  "t1.00.jpg",
+  "t2.00.jpg",
+  "t3.00.jpg"
+ ],
+ "grips": 5
+}

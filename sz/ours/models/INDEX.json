@@ -12308,6 +12308,284 @@
    "licence": "own work (Cons & Coins) on the ORG engine",
    "proof": "sz/ours/models/spares/mill_yard.json",
    "glb": null
+  },
+  {
+   "id": "top_hat",
+   "what": "Man's black silk top hat of the 1890s, hollow: flared crown, wine ribbon band with a flat bow, bound brim rolled at the sides, leather sweatband, cream lining (ours, 2x, held by the edge of its brim)",
+   "module": "sz/ours/lib/en/props/top_hat.js",
+   "episode_path": "props/top_hat.js",
+   "demo": "m=props/top_hat",
+   "tags": {
+    "kind": "top hat",
+    "power": "none",
+    "era": [
+     1880,
+     1910
+    ],
+    "region": "US",
+    "scale": 2.0
+   },
+   "type": "man's silk plush top hat with a flared crown",
+   "copy_for": "sz/ours/lib/en/props/top_hat.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.5456,
+    0.26,
+    0.5456
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/top_hat/",
+   "glb": null,
+   "status": "building: not through the pass yet",
+   "facts": "A man's hat of about 1890 at The Museum at FIT: black silk plush, flared crown, grosgrain trim, the brim rolled at the sides. Connecticut Historical Society top hats: crown 21 7/8 in round at the brim and 22 7/8 in at the top, brim edge bound with black grosgrain, leather sweatband 2 1/4 in wide with a small cream silk bow at the back, cream silk lining, hat band about 1 1/4 in (search extracts). [A] the crown's height, the brim's width and thickness, the flat bow. [A] drawn about 2x to fit the puppet's large head, so it flares more than the measured one; the wine band is the film's costume, real bands were black.",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "the brim as one rolled strip, the lathe-turned hollow crown"
+    },
+    {
+     "k": "PBR materials",
+     "where": "silk plush with sheen, ribbed ribbon, leather, silk lining"
+    }
+   ]
+  },
+  {
+   "id": "sign_board",
+   "what": "Painted sign board carried in two hands: three pine boards on two screwed ledges, cream ground, red border, 20,000 painted over to 40,000 in three strokes (ours, real size)",
+   "module": "sz/ours/lib/en/props/sign_board.js",
+   "episode_path": "props/sign_board.js",
+   "demo": "m=props/sign_board",
+   "tags": {
+    "kind": "sign board",
+    "power": "none",
+    "era": [
+     1880,
+     1920
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "hand-lettered pine sign board with two ledges on its back",
+   "copy_for": "sz/ours/lib/en/props/sign_board.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.9,
+    0.6,
+    0.0492
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/sign_board/",
+   "glb": null,
+   "status": "building: not through the pass yet",
+   "facts": "P. N. Hasluck, How to Write Signs, Tickets and Posters (a trade handbook of the period, scan at antiquepatternlibrary.org): old yellow pine is best for signboards; boards planed, laid edge to edge face down, ledges not more than 2 ft 6 in apart fixed to the back with strong screws, no glue in the joints. Atkinson, Sign Painting (gutenberg.org 67109, a US handbook, a little later): board signs priced with three coats of paint and lettering. Crash at Crush, 15 September 1896: 20,000 to 25,000 people expected, about 40,000 came (Wikipedia). [A] three boards, every size, the colours, the chalk lines, the figures' form, two screws a board. A British handbook stands in for US practice. The number changed by brush is the film's own story, not a record.",
+   "grips": [
+    {
+     "kind": "sides",
+     "name": "side edges",
+     "at": [
+      0,
+      0.03,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "three boards, two ledges, twelve slotted screws"
+    },
+    {
+     "k": "PBR materials",
+     "where": "painted wood, raw pine, iron screws"
+    },
+    {
+     "k": "weathering",
+     "where": "cracked paint along the joints, the old figure under the fresh cream"
+    }
+   ]
+  },
+  {
+   "id": "paint_pot",
+   "what": "Sign painter's things: flat brush with a wet black tip, open tin of black paint with runs and a wire bail, nailed packing crate; three parts that come apart (ours, brush and tin 1.4x, crate real size)",
+   "module": "sz/ours/lib/en/props/paint_pot.js",
+   "episode_path": "props/paint_pot.js",
+   "demo": "m=props/paint_pot",
+   "tags": {
+    "kind": "paint tin",
+    "power": "none",
+    "era": [
+     1880,
+     1920
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "sign painter's brush, tin of paint and packing crate",
+   "copy_for": "sz/ours/lib/en/props/paint_pot.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.5,
+    0.5053,
+    0.38
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/paint_pot/",
+   "glb": null,
+   "status": "building: not through the pass yet",
+   "facts": "P. N. Hasluck, How to Write Signs, Tickets and Posters (trade handbook of the period, scan at antiquepatternlibrary.org): a short-hair filling-in brush with a tin ferrule for the inside of letters, long-hair pencils in quills for their edges. Atkinson, Sign Painting (gutenberg.org 67109): paint mixed and used from pots. US patent 795126 (friction-top can, filed 1904) and US patent 126775 (paint can, lid soldered on): round sheet-metal cans with soldered seams. [A] every size, the bail, the runs of paint; the crate is a plain nailed packing box with two cleats on each end, no source for its form. Brush and tin are drawn 1.4x for the puppets' hands.",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "lofted flat brush, lathe-turned hollow tin, twenty boards with nails"
+    },
+    {
+     "k": "PBR materials",
+     "where": "tin plate, wet paint, varnished wood, raw boards"
+    },
+    {
+     "k": "weathering",
+     "where": "paint runs, worn boards"
+    }
+   ]
+  },
+  {
+   "id": "ticket_stubs",
+   "what": "Torn halves of card train tickets: a loose heap of 150, two counted piles, two single stubs to hold (ours, 1.4x)",
+   "module": "sz/ours/lib/en/props/ticket_stubs.js",
+   "episode_path": "props/ticket_stubs.js",
+   "demo": "m=props/ticket_stubs",
+   "tags": {
+    "kind": "ticket stub",
+    "power": "none",
+    "era": [
+     1880,
+     1930
+    ],
+    "region": "US",
+    "scale": 1.4
+   },
+   "type": "torn card railway tickets",
+   "copy_for": "sz/ours/lib/en/props/ticket_stubs.js",
+   "needs": [
+    "sz/ours/lib/en/props/desk_kit.js",
+    "sz/ours/lib/stage.js (demo only)"
+   ],
+   "target_m": [
+    0.3,
+    0.04,
+    0.2
+   ],
+   "source": "built by sz/ours/models/MODELS.md for Cons & Coins, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/ticket_stubs/",
+   "glb": null,
+   "status": "building: not through the pass yet",
+   "facts": "Card railway tickets of the Edmondson kind: 1 3/16 by 2 1/4 inches and about 1/32 inch thick (search extract, a British standard also used elsewhere); a stub is a bit over half of one. Crash at Crush, 15 September 1896: excursion tickets sold for the day (Wikipedia). [A] that this railroad used card tickets of this form, the print, the red band, the violet stamp, the tear. Drawn 1.4x for the puppets' hands.",
+   "grips": [
+    {
+     "kind": "handle",
+     "name": "handle",
+     "part": "handle",
+     "at": [
+      0.0112,
+      0,
+      0
+     ]
+    }
+   ],
+   "held": true,
+   "keywords": [
+    {
+     "k": "procedural modeling",
+     "where": "a tear that slopes through the card"
+    },
+    {
+     "k": "instancing",
+     "where": "heap and piles are one mesh each"
+    },
+    {
+     "k": "PBR materials",
+     "where": "printed card, pale torn core"
+    }
+   ]
+  },
+  {
+   "id": "crush_field",
+   "what": "The site of the staged train crash of 1896 near Waco, Texas: dry grass valley, straight single track on ballast, spectators' rope on split posts, tent town with one circus tent, a far crowd on both slopes (ours, real size)",
+   "module": "sz/ours/lib/en/sets/crush_field.js",
+   "episode_path": "sets/crush_field.js",
+   "demo": "m=sets/crush_field",
+   "tags": {
+    "kind": "crash site",
+    "power": "none",
+    "era": [
+     1885,
+     1910
+    ],
+    "region": "US",
+    "scale": 1.0
+   },
+   "type": "prairie valley with a railroad track, a roped-off crowd and tents",
+   "copy_for": "sz/ours/lib/en/sets/crush_field.js",
+   "needs": [],
+   "grips": [],
+   "poly": 97556,
+   "size_m": [
+    2141.1162,
+    60.3549,
+    1532.4842
+   ],
+   "target_m": [
+    2141.1,
+    60.35,
+    1532.5
+   ],
+   "source": "built for Cons & Coins inside the film Crash at Crush, made whole by sz/ours/models/MODELS.md, 2026-12-28",
+   "licence": "own work (Cons & Coins) on the Segment Zero engine",
+   "proof": "sz/ours/models/proof/crush_field/",
+   "glb": "sz/ours/models/glb/crush_field.glb",
+   "facts": "Wikipedia, Crash at Crush: 15 September 1896, about 14 miles north of Waco, a separate track in a shallow valley between low hills, crowd kept 200 yards off, about 40,000 people, a circus tent as restaurant. [A] the rope and its place 51 m from the track (the film's), number, form and size of the tents, about 2,500 people drawn, ballast, ties at .62 m, rail section, joints every 9.14 m, trees, hills, clothes, all colours; grandstand, speakers' stands and wells left out.",
+   "sections": [],
+   "opens": []
   }
  ]
 }
